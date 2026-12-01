@@ -12,13 +12,13 @@ namespace BattleArena.Verification
     {
         void PrepareUnlockedWardrobe()
         {
-            new JourneyStore(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>p.skinsUnlocked=true);
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>p.skinsUnlocked=true);
         }
 
         void PrepareOwnedHeroTabs()
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            new JourneyStore(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
             {
                 p.introductoryBattleWon=true;
                 p.sideIntroductionLinesRead=2;

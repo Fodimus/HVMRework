@@ -16,7 +16,7 @@ namespace BattleArena.Verification
         void PreparePetOwnerCheck()
         {
             var catalog=CampaignCatalog.Load();
-            var store=new JourneyStore(folder,()=>PlayerJourney.Create(catalog,30));
+            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30));
             store.Change(p=>{
                 p.teamLevel=checkMode=="pet-building-locked" ? 22 : 130;
                 p.landingMap=LandingMap.City;

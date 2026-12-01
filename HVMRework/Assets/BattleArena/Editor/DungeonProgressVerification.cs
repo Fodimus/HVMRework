@@ -15,8 +15,8 @@ namespace BattleArena.Editor
             var catalog=CampaignCatalog.Load();
             try
             {
-                var store=new JourneyStore(directory,()=>PlayerJourney.Create(catalog,30));
-                var game=new CampaignProgress(catalog,directory);
+                var store=ProfileStores.OpenJourney(directory,()=>PlayerJourney.Create(catalog,30));
+                var game=ProfileStores.OpenProgress(catalog,directory);
                 var dungeon=DungeonCatalog.Load();
                 Check(game.Profile.DungeonFloorNumber==1 && game.Profile.dungeonCoins==0 && game.Profile.DungeonClearedThrough==0);
                 Check(dungeon.RequiredTeamLevel==11 && dungeon.TryGetFloor(1,out var first) && first.EnergyCost==5);
@@ -33,7 +33,7 @@ namespace BattleArena.Editor
                 var firstTicket=game.EnterDungeon(1);
                 Check(firstTicket.Kind==StageAttemptKind.Dungeon && firstTicket.team.SequenceEqual(own) &&
                     game.Profile.team.SequenceEqual(normalTeam) && game.Profile.energy==55);
-                var resumed=new CampaignProgress(catalog,directory);
+                var resumed=ProfileStores.OpenProgress(catalog,directory);
                 Check(resumed.EnterDungeon(1).token==firstTicket.token && resumed.Profile.energy==55);
                 Reject(()=>resumed.SelectDungeonTeam(new[]{2}));
                 var full=new[]{396f,396f,396f,396f,396f};
@@ -53,7 +53,7 @@ namespace BattleArena.Editor
                 Check(money>=0);
                 var claimed=resumed.OpenDungeonChest(1,money,0);
                 Check(claimed.Type==21 && resumed.Profile.dungeonCoins==50 && resumed.Profile.gems==25);
-                resumed=new CampaignProgress(catalog,directory);
+                resumed=ProfileStores.OpenProgress(catalog,directory);
                 resumed.OpenDungeonChest(1,money,0);
                 Check(resumed.Profile.dungeonCoins==50 && resumed.Profile.dungeon.OpenedChestCount==1);
                 int paid=(money+1)%3;
@@ -67,7 +67,7 @@ namespace BattleArena.Editor
                 resumed.ClaimDungeonMilestone(1);
                 Reject(()=>resumed.ClaimDungeonMilestone(1));
                 Check(resumed.Profile.GetItemCount(218)==potion+1 && resumed.Profile.DungeonClearedThrough==1);
-                var levelTwo=new CampaignProgress(catalog,directory);
+                var levelTwo=ProfileStores.OpenProgress(catalog,directory);
                 levelTwo.SelectDungeonTeam(new[]{2});
                 long coins=levelTwo.Profile.dungeonCoins;
                 long experience=levelTwo.Profile.teamExperience;
@@ -83,14 +83,14 @@ namespace BattleArena.Editor
                 Reject(()=>levelTwo.SelectDungeonTeam(new[]{2}));
                 Reject(()=>levelTwo.EnterDungeon(2));
                 Reject(()=>levelTwo.ResetDungeonFloor(2,levelTwo.Profile.DungeonRevision));
-                levelTwo=new CampaignProgress(catalog,directory);
+                levelTwo=ProfileStores.OpenProgress(catalog,directory);
                 Check(levelTwo.Profile.dungeon.enemyHealth.SequenceEqual(hp) && levelTwo.Profile.DungeonHeroHealthFraction(2)==0);
                 string resetPath=Path.Combine(directory,"reset-fixture");
                 Directory.CreateDirectory(resetPath);
                 File.Copy(Path.Combine(directory,"campaign-v1.json"),Path.Combine(resetPath,"campaign-v1.json"));
-                var resetStore=new JourneyStore(resetPath,()=>PlayerJourney.Create(catalog,30));
+                var resetStore=ProfileStores.OpenJourney(resetPath,()=>PlayerJourney.Create(catalog,30));
                 resetStore.Change(p=>p.gems=150);
-                var reset=new CampaignProgress(catalog,resetPath);
+                var reset=ProfileStores.OpenProgress(catalog,resetPath);
                 int revision=reset.Profile.DungeonRevision;
                 Check(reset.DungeonResetCost==100);
                 reset.ResetDungeonFloor(2,revision,100);
@@ -98,7 +98,7 @@ namespace BattleArena.Editor
                     reset.Profile.DungeonHeroEnergy(1)==0 && (reset.Profile.dungeon.enemyHealth?.Length??0)==0);
                 Reject(()=>reset.ResetDungeonFloor(2,revision,100));
                 resetStore.Change(p=>{p.dungeon.lastResetDay--; p.gems=0;});
-                reset=new CampaignProgress(catalog,resetPath);
+                reset=ProfileStores.OpenProgress(catalog,resetPath);
                 Check(reset.DungeonResetCost==0);
                 Reject(()=>reset.ResetDungeonFloor(2,reset.Profile.DungeonRevision,100));
                 reset.ResetDungeonFloor(2,reset.Profile.DungeonRevision,0);
@@ -123,7 +123,7 @@ namespace BattleArena.Editor
         static void VerifySplitTenthFloor(CampaignCatalog campaign,JourneyStore store,string directory)
         {
             store.Change(p=>p.dungeon=new DungeonLedger {floor=10});
-            var game=new CampaignProgress(campaign,directory);
+            var game=ProfileStores.OpenProgress(campaign,directory);
             game.SelectDungeonTeam(new[]{1});
             var attempt=game.EnterDungeon(10);
             // Front to back, using the catalog's fitted distribution of the observed 2461 HP.
@@ -133,7 +133,7 @@ namespace BattleArena.Editor
             long balance=game.Profile.dungeonCoins;
             var first=game.FinishDungeon(10,attempt.token,false,left,max,new[]{0f},new[]{900f});
             Check(first.damage==2219 && first.coins==9 && first.teamExperience==0 && first.returnedEnergy==2);
-            var resumed=new CampaignProgress(campaign,directory);
+            var resumed=ProfileStores.OpenProgress(campaign,directory);
             resumed.SelectDungeonTeam(new[]{45});
             var retry=resumed.EnterDungeon(10);
             var defeated=new float[5];

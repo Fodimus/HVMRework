@@ -25,15 +25,15 @@ namespace BattleArena.Items.Editor
                     rules.Grade(3).Points.SequenceEqual(new[]{12,18,28}) && rules.Grade(6).Capacity==660 &&
                     rules.MaterialPoints(368)==4 && rules.MaterialPoints(369)==24 && rules.MaterialPoints(370)==80 &&
                     rules.MaterialPoints(124)==0 && rules.MaterialPoints(162)==0,"Source grades, dust and protected material IDs.");
-                var store=new JourneyStore(dir,()=>PlayerJourney.Create(catalog,30));
+                var store=ProfileStores.OpenJourney(dir,()=>PlayerJourney.Create(catalog,30));
                 store.Change(p=>
                 {
                     p.coins=500000;p.teamLevel=19;p.Hero(1).level=21;p.Hero(1).rank=2;
                     p.AddItem(181,1);p.AddItem(101,1);
                     p.items.Add(new ItemQuantity{id=368,count=1});p.items.Add(new ItemQuantity{id=368,count=2});
                 });
-                var a=new CampaignProgress(catalog,dir);
-                var b=new CampaignProgress(catalog,dir);
+                var a=ProfileStores.OpenProgress(catalog,dir);
+                var b=ProfileStores.OpenProgress(catalog,dir);
                 a.Equip(1,3);a.Equip(1,0);
                 Verify(a.Profile.Hero(1).GetEnchantmentLevels().Length==0 && !a.GetEquipmentEnchantment(1,3,368).CanApply,"Legacy equipment and level gate.");
                 store.Change(p=>p.teamLevel=20);
@@ -76,7 +76,7 @@ namespace BattleArena.Items.Editor
                     $"armor {unenchanted[0]:R}→{stats[0]:R}, recovery {unenchanted[1]:R}→{stats[1]:R}.");
                 Reject(()=>b.EnchantEquipment(second));
                 Verify(!b.GetEquipmentEnchantment(1,3,368).CanApply,"Fully enchanted gear allowed another purchase.");
-                var restored=new CampaignProgress(catalog,dir);
+                var restored=ProfileStores.OpenProgress(catalog,dir);
                 var claim=restored.ClaimDailyQuest(15,CampaignProgress.CurrentQuestDay);
                 Verify(claim.Claimed && restored.Profile.coins==4000 && claim.Award.TeamExperience==5,"Daily objective reached and claimed.");
                 items.TryGetEquipment(1,2,out var rank);

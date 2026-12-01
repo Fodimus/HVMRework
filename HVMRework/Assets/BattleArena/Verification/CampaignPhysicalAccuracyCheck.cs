@@ -17,7 +17,7 @@ namespace BattleArena.Verification
         void PrepareAccuracyPlayerCheck()
         {
             PreparePetOctopusCheck();
-            new JourneyStore(folder,()=>throw new InvalidDataException()).Change(p=>{
+            ProfileStores.OpenJourney(folder,()=>throw new InvalidDataException()).Change(p=>{
                 p.teamLevel=p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=64;
                 var arrow=p.Hero(2); arrow.rank=7; arrow.level=64; arrow.equipment=new[]{0,0,306,0,0,0};
                 var pet=p.GetPet(5105); pet.rank=7; pet.level=55; pet.skillLevels=new[]{2,2,21,41,1};

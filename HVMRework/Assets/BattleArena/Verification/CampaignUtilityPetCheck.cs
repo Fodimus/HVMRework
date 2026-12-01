@@ -25,7 +25,7 @@ namespace BattleArena.Verification
         void PrepareUtilityPetCampaign()
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
-            new JourneyStore(folder, () => PlayerJourney.Create(CampaignCatalog.Load(), 100)).Change(p =>
+            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(CampaignCatalog.Load(), 100)).Change(p =>
             {
                 p.teamLevel = p.teamRewardEarnedThrough = p.teamRewardClaimedThrough = 95;
                 p.energy = 100;

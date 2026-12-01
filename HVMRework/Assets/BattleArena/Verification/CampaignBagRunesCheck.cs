@@ -19,7 +19,7 @@ namespace BattleArena.Verification
             var season=CityEventCatalog.Load().seasons.First(s=>s.rewards_config=="runes_1");
             CampaignProgress.CityEventTestTime=DateTimeOffset.FromUnixTimeSeconds(season.start_at+3600);
             if(checkMode!="bag-runes" || File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            new JourneyStore(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
             {
                 p.teamLevel=30;
                 p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=p.teamLevel;
@@ -39,7 +39,7 @@ namespace BattleArena.Verification
 
         IEnumerator BagRunesScenario()
         {
-            var game=new CampaignProgress(CampaignCatalog.Load(),folder);
+            var game=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
             var now=CampaignProgress.CityEventNow.ToUnixTimeSeconds();
             var season=CityEventCatalog.Load().Season(Saved().teamLevel,now);
             long coins=Saved().coins;
@@ -58,7 +58,7 @@ namespace BattleArena.Verification
                 yield return PressVisibleWindowButton("Back");
                 yield return PressVisibleWindowButton("Back");
                 // Isolated restored purchase and split loose balances exercise the production claim and bag.
-                new JourneyStore(folder,()=>throw new InvalidOperationException()).Change(p=>
+                ProfileStores.OpenJourney(folder,()=>throw new InvalidOperationException()).Change(p=>
                 {
                     p.valorPassPurchases=new List<ValorPassPurchase>{new ValorPassPurchase{donateId=58101,lastPurchasedAt=now-1}};
                     p.AddLooseRune(1,5,1,1);

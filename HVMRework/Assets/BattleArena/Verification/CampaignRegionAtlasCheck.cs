@@ -16,7 +16,7 @@ namespace BattleArena.Verification
         {
             var catalog=CampaignCatalog.Load();
             var nextRegion=CampaignChapterNotices.Load().For(21);
-            new JourneyStore(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>
             {
                 p.introductoryBattleWon=true;
                 p.sideIntroductionLinesRead=2;

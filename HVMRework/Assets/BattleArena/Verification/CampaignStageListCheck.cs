@@ -18,7 +18,7 @@ namespace BattleArena.Verification
         {
             var catalog=CampaignCatalog.Load();
             bool levelGate=checkMode.EndsWith("-level");
-            new JourneyStore(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=levelGate ? 203 : 205;
                 p.introductoryBattleWon=true;

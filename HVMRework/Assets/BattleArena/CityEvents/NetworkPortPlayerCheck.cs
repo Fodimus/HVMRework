@@ -62,9 +62,9 @@ namespace BattleArena.Verification
             if(checkMode.EndsWith("-start",StringComparison.Ordinal))
             {
                 string peerDir=Path.Combine(folder,"port-defender");Directory.CreateDirectory(peerDir);
-                var own=new CampaignProgress(catalog,folder);
+                var own=ProfileStores.OpenProgress(catalog,folder);
                 int power=own.PortSquadPower(own.Profile.team);
-                var peerStore=new JourneyStore(peerDir,()=>PlayerJourney.Create(catalog,30));
+                var peerStore=ProfileStores.OpenJourney(peerDir,()=>PlayerJourney.Create(catalog,30));
                 var peer=peerStore.Change(p=>
                 {
                     p.teamLevel=30;
@@ -76,7 +76,7 @@ namespace BattleArena.Verification
                     var hero=p.Hero(possible.unitId);hero.level=possible.level;hero.stars=possible.stars;hero.rank=1;hero.equipment=Array.Empty<int>();
                     p.SetTeam(new[]{hero.unitId});
                 });
-                var state=new CampaignProgress(catalog,peerDir);
+                var state=ProfileStores.OpenProgress(catalog,peerDir);
                 using(var api=new LocalGuildClient(peerDir))
                 {
                     if(!api.HasIdentity)yield return AwaitPortTask(api.Register("Вега"+Path.GetFileName(folder).Substring(0,5)));

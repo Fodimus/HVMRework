@@ -32,7 +32,7 @@ namespace BattleArena.Verification
             const int level=28;
             Require(campaign.TryGetTeamLevel(level,out var cap) && cap.MaxHeroLevel>=level,"Published team cap");
             var gear=ItemCatalog.Load();
-            var store=new JourneyStore(folder,()=>PlayerJourney.Create(campaign,120));
+            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(campaign,120));
             store.Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=level;
@@ -47,7 +47,7 @@ namespace BattleArena.Verification
                         foreach (int itemId in row.ItemIds) p.AddItem(itemId,1);
                     }
             });
-            var game=new CampaignProgress(campaign,folder);
+            var game=ProfileStores.OpenProgress(campaign,folder);
             game.ClaimCampaignQuest(40001); // Stage 4 supplied Raven's ten stones.
             foreach (int id in new[]{4,3})
             {
@@ -56,7 +56,7 @@ namespace BattleArena.Verification
                 game.PurchaseHero(id,0);
             }
             store.Change(p=>{foreach(int id in ExpeditionHeroes) p.Hero(id).level=level;});
-            game=new CampaignProgress(campaign,folder);
+            game=ProfileStores.OpenProgress(campaign,folder);
             foreach (int id in ExpeditionHeroes)
             {
                 for(int rank=1;rank<=3;rank++)
@@ -122,7 +122,7 @@ namespace BattleArena.Verification
                     !CampaignProgress.Pending(saved) && Enumerable.Range(1,10).All(saved.DungeonMilestoneClaimed),"Restored floor, team or Kitty stones");
                 Require(ButtonNamed("DungeonGateOpen")==DungeonCatalog.Load().TryGetFloor(11,out _),"Floor 11 gate disagrees with the available battle data");
                 Require(!ButtonNamed("DungeonMilestone10"),"The paid tenth milestone can be clicked");
-                var service=new CampaignProgress(CampaignCatalog.Load(),folder);
+                var service=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
                 bool rejected=false;
                 try {service.ClaimDungeonMilestone(10);} catch(InvalidOperationException){rejected=true;}
                 Require(rejected && ExpeditionBalances(Saved())==ExpeditionBalances(saved),"Repeated milestone changed the profile");

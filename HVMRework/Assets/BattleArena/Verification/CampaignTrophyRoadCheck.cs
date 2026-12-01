@@ -16,7 +16,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            var store = new JourneyStore(folder, () => PlayerJourney.Create(catalog, 90));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 90));
             store.Change(p =>
             {
                 p.introductoryBattleWon = true;
@@ -74,7 +74,7 @@ namespace BattleArena.Verification
                 "Persisted items, chest, milestone IDs and wallet");
             Require(!ButtonNamed("ClaimCampaignTrophy1") && !ButtonNamed("ClaimCampaignTrophy2") &&
                 !ButtonNamed("ClaimCampaignTrophy3") && GameObject.Find("TrophyClaimed3"), "Already paid milestones remained claimable");
-            var service=new CampaignProgress(CampaignCatalog.Load(),folder);
+            var service=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
             Require(!service.ClaimCampaignTrophy(2) && service.Profile.coins==saved.coins,"Duplicate monetary credit");
             yield return new WaitForEndOfFrame();
             Capture(checkMode+"-complete.png");

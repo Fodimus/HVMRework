@@ -19,7 +19,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             PreparePetMineCheck();
-            new JourneyStore(folder,()=>throw new InvalidDataException()).Change(p=>{
+            ProfileStores.OpenJourney(folder,()=>throw new InvalidDataException()).Change(p=>{
                 p.pets.roster.Clear();
                 p.pets.roster.Add(new PetProgress {id=5105,level=50,rank=4,stars=2,connectionLevel=1,
                     skillLevels=new[]{3,4,21,0,1}});

@@ -29,7 +29,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var campaign = CampaignCatalog.Load();
             Require(campaign.TryGetTeamLevel(42, out var teamLevel), "Missing team level 42.");
-            var store = new JourneyStore(folder, () => PlayerJourney.Create(campaign, teamLevel.MaxEnergy));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, teamLevel.MaxEnergy));
             store.Change(p =>
             {
                 p.teamLevel = p.teamRewardEarnedThrough = p.teamRewardClaimedThrough = 42;
@@ -49,7 +49,7 @@ namespace BattleArena.Verification
                 p.SetTeam(EnergyTeam);
             });
             // A post-stage-4 profile opens the tutorial journal and recruitment before the map.
-            var progress = new CampaignProgress(campaign, folder);
+            var progress = ProfileStores.OpenProgress(campaign, folder);
             progress.ClaimCampaignQuest(40001);
             progress.PurchaseHero(4, 0);
         }

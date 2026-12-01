@@ -22,7 +22,7 @@ namespace BattleArena.Verification
         void PrepareTrialCheck()
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            var c=CampaignCatalog.Load(); var store=new JourneyStore(folder,()=>PlayerJourney.Create(c,30));
+            var c=CampaignCatalog.Load(); var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(c,30));
             store.Change(p=>
             {
                 p.teamLevel=checkMode switch { "trial-portal-locked"=>24, "trial-portal-city"=>25, _=>160 };

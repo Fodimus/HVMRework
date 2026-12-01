@@ -120,7 +120,7 @@ namespace BattleArena
             campaign = CampaignCatalog.Load();
             try
             {
-                progress = new CampaignProgress(campaign, profileLocation.Directory, storageFactory);
+                progress = new CampaignProgress(campaign, profileLocation.Directory, storageFactory, new JourneyFormat());
                 progress.RecordLoginVisit();
                 if (progress.Profile.Hero(inspectingHero) == null && progress.Profile.heroes.Count > 0)
                     inspectingHero = progress.Profile.heroes[0].unitId;

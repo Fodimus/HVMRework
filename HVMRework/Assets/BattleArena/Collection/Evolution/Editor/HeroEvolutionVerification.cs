@@ -46,8 +46,8 @@ namespace BattleArena.Collection.Evolution.Editor
             try
             {
                 var campaign = CampaignCatalog.Load();
-                var service = new CampaignProgress(campaign, directory);
-                var store = new JourneyStore(directory, () => throw new InvalidOperationException("Missing profile"));
+                var service = ProfileStores.OpenProgress(campaign, directory);
+                var store = ProfileStores.OpenJourney(directory, () => throw new InvalidOperationException("Missing profile"));
                 var questCatalog = CampaignQuestCatalog.Load();
                 var road = questCatalog.FindByRewardItem(127).Where(q => q.LineId == 40)
                     .OrderBy(q => q.Id).TakeWhile(q => q.Id <= 40013).ToArray();
@@ -88,7 +88,7 @@ namespace BattleArena.Collection.Evolution.Editor
                 store.Change(p => p.coins = 40000);
                 service.PurchaseHero(4, 1);
                 Reject(() => service.PurchaseHero(4, 1));
-                var saved = new CampaignProgress(campaign, directory).Profile;
+                var saved = ProfileStores.OpenProgress(campaign, directory).Profile;
                 var raven = saved.Hero(4);
                 Require(raven.stars == 2 && raven.rank == 1 && raven.level == 10 && raven.experience == 2
                     && saved.coins == 0 && saved.items.Single(i => i.id == 127).count == 2, "Committed evolution");

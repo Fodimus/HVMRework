@@ -9,7 +9,7 @@ using Newtonsoft.Json.Linq;
 
 namespace BattleArena.Market
 {
-    internal static class GuildExpeditionImport
+    public static class GuildExpeditionImport
     {
         // Unity serialization handles the profile. The web shop has numeric property names instead of an array.
         public static void Read(PlayerJourney player,string json)

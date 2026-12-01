@@ -22,7 +22,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var stages = CampaignCatalog.Load();
-            var store = new JourneyStore(folder, () => PlayerJourney.Create(stages, 30));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(stages, 30));
             int[] party = { 1, 2, 45, 4, 593 };
             store.Change(p =>
             {
@@ -43,7 +43,7 @@ namespace BattleArena.Verification
                 p.AddItem(368,2);
                 p.SetTeam(new[] { 8 });
             });
-            var service = new CampaignProgress(stages, folder);
+            var service = ProfileStores.OpenProgress(stages, folder);
             var camp = ArenaTrainingCatalog.Load();
             var enemy = camp.Opponents[0];
             var bots = new ArenaParty { IsBot = true, Members = enemy.Heroes.Select(h => new ArenaMember {
@@ -168,7 +168,7 @@ namespace BattleArena.Verification
 
         IEnumerator DailyChestRoyalScenario(string mode)
         {
-            var service = new CampaignProgress(CampaignCatalog.Load(),folder);
+            var service = ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
             string proofFile = Path.Combine(folder,"daily-royal-proof.txt");
             yield return AwaitButton("Quests"); Click("Quests"); yield return AwaitButton("DailyQuestTab");
             Click("DailyQuestTab"); yield return null;

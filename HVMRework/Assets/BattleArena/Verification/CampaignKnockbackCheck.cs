@@ -16,7 +16,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             PrepareCombatEnergyCheck();
-            new JourneyStore(folder,()=>throw new InvalidDataException("Missing knockback fixture.")).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>throw new InvalidDataException("Missing knockback fixture.")).Change(p=>
             {
                 void AddFighter(int id,int level,int stars) => p.heroes.Add(new HeroProgress
                 {

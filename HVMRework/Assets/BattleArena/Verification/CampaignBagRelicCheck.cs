@@ -17,7 +17,7 @@ namespace BattleArena.Verification
         {
             if (checkMode.EndsWith("-cold",StringComparison.Ordinal) || File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            new JourneyStore(folder, () => PlayerJourney.Create(catalog,100)).Change(p =>
+            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog,100)).Change(p =>
             {
                 p.landingMap = LandingMap.City;
                 p.introductoryBattleWon = true;
@@ -105,7 +105,7 @@ namespace BattleArena.Verification
             {
                 var relic=before.EquippedRelic(1,1);
                 Require(relic!=null && before.Hero(1).RelicSocketQuality(1)==6,"Cold profile lost socket or relic");
-                var model=new CampaignProgress(CampaignCatalog.Load(),folder);
+                var model=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
                 bool rejected=false;
                 try {model.MoveHeroRelic(relic,0,before.heroRelicRevision);}
                 catch(InvalidOperationException){rejected=true;}
@@ -167,7 +167,7 @@ namespace BattleArena.Verification
                         Require(Saved().teamLevel==1 && SkillDetailText("RelicOwned")=="2","Item gate or initial quantity");
                         var before = Saved();
                         var sample = before.heroRelics.Single();
-                        var foreign = new CampaignProgress(CampaignCatalog.Load(),folder);
+                        var foreign = ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
                         bool denied = false;
                         try { foreign.MoveHeroRelic(sample,99999,before.heroRelicRevision); }
                         catch (InvalidOperationException) { denied=true; }

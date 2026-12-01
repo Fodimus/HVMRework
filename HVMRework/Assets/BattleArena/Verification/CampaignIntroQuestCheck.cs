@@ -17,7 +17,7 @@ namespace BattleArena.Verification
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
             Require(catalog.TryGetTeamLevel(25,out var level),"Team level 25");
-            var store=new JourneyStore(folder,()=>PlayerJourney.Create(catalog,level.MaxEnergy));
+            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,level.MaxEnergy));
             store.Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=25;
@@ -60,7 +60,7 @@ namespace BattleArena.Verification
                 Require(GameObject.Find("IntroTask7"),"Reopened unlocked group");
             }
             Click("IntroGroup1"); yield return null;
-            var service=new CampaignProgress(CampaignCatalog.Load(),folder);
+            var service=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
             Require(GameObject.Find("IntroClaimed1") && !ButtonNamed("ClaimIntroQuest1") && !service.ClaimIntroQuest(1) &&
                 service.Profile.introQuests.points==20 && service.Profile.coins.ToString(CultureInfo.InvariantCulture)==File.ReadAllText(proof),
                 "Saved completion or repeated payout");

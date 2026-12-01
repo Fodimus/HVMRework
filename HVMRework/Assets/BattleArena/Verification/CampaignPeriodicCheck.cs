@@ -20,7 +20,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             PrepareCombatEnergyCheck();
-            new JourneyStore(folder, () => throw new InvalidDataException()).Change(p =>
+            ProfileStores.OpenJourney(folder, () => throw new InvalidDataException()).Change(p =>
             {
                 p.teamLevel = p.teamRewardEarnedThrough = p.teamRewardClaimedThrough = 110;
                 int[] skills = {72, 222, 5013, 5072};

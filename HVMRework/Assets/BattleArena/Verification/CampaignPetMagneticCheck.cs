@@ -17,7 +17,7 @@ namespace BattleArena.Verification
         void PrepareMagneticCheck()
         {
             PreparePetMineCheck();
-            new JourneyStore(folder,()=>throw new InvalidDataException()).Change(p=>{
+            ProfileStores.OpenJourney(folder,()=>throw new InvalidDataException()).Change(p=>{
                 var pet=p.GetPet(5110);
                 pet.level=55; pet.rank=7; pet.skillLevels=new[]{2,2,21,41,1};
                 p.teamLevel=p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=55;

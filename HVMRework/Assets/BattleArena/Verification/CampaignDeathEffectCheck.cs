@@ -17,7 +17,7 @@ namespace BattleArena.Verification
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             PrepareCombatEnergyCheck();
-            new JourneyStore(folder,()=>throw new InvalidDataException("Missing campaign fixture")).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>throw new InvalidDataException("Missing campaign fixture")).Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=110;
                 foreach(var entry in new[]{(611,6114),(624,6244),(8,0),(655,6554),(4,0)})

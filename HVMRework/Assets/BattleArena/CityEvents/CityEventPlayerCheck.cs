@@ -17,7 +17,7 @@ namespace BattleArena.Verification
         {
             CampaignProgress.CityEventTestTime=new DateTimeOffset(2026,11,29,13,0,0,TimeSpan.Zero);
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            new JourneyStore(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
             {
                 p.teamLevel=checkMode.EndsWith("-locked",StringComparison.Ordinal)?9:30;
                 p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=p.teamLevel;

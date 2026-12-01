@@ -18,14 +18,14 @@ namespace BattleArena.Verification
                 throw new InvalidOperationException("Повреждены исходные шаблоны календаря.");
             string path=Path.Combine(Path.GetTempPath(),"ba-login-calendar-"+Guid.NewGuid().ToString("N"));
             var campaign=CampaignCatalog.Load();
-            var storage=new JourneyStore(path,()=>PlayerJourney.Create(campaign,30));
-            var game=new CampaignProgress(campaign,path);
+            var storage=ProfileStores.OpenJourney(path,()=>PlayerJourney.Create(campaign,30));
+            var game=ProfileStores.OpenProgress(campaign,path);
             long first=new DateTimeOffset(2026,12,20,5,0,0,TimeSpan.Zero).ToUnixTimeSeconds();
             long day=first/86400;
             game.RecordLoginVisitAt(first);
             game.RecordLoginVisitAt(first+800);
             game.RecordLoginVisitAt(first-86400);
-            var other=new CampaignProgress(campaign,path);
+            var other=ProfileStores.OpenProgress(campaign,path);
             other.RecordLoginVisitAt(first);
             if(storage.Load().loginCalendar.visits!=1) throw new InvalidOperationException("Повторный вход за один день.");
             storage.Change(p=>p.signs=new System.Collections.Generic.List<ItemQuantity>{new ItemQuantity{id=26,count=long.MaxValue}});
@@ -46,7 +46,7 @@ namespace BattleArena.Verification
             catch(InvalidOperationException) { }
             if(left.rewards.Single().amount!=5 || storage.Load().loginCalendar.gifts.Last().step!=1)
                 throw new InvalidOperationException("Повторный выбор выдал кванты.");
-            var resumed=new CampaignProgress(campaign,path);
+            var resumed=ProfileStores.OpenProgress(campaign,path);
             resumed.ChooseCalendarHero(day+1,1,pair.offered[3]);
             foreach(int i in Enumerable.Range(2,8)) resumed.RecordLoginVisitAt(first+i*86400);
             var prize=resumed.ClaimCalendarStreak(day+9);

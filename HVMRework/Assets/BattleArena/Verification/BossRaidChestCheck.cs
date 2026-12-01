@@ -65,7 +65,7 @@ namespace BattleArena.Verification
             try
             {
                 var campaign = CampaignCatalog.Load();
-                var store = new JourneyStore(directory, () => PlayerJourney.Create(campaign, 30));
+                var store = ProfileStores.OpenJourney(directory, () => PlayerJourney.Create(campaign, 30));
                 store.Change(p =>
                 {
                     p.gems = 20;
@@ -77,8 +77,8 @@ namespace BattleArena.Verification
                         new BossRaidChest { chestId = 45, chestKey = "legend", count = 1 },
                         new BossRaidChest { chestId = 45, chestKey = "legend", count = 2 } };
                 });
-                var first = new CampaignProgress(campaign, directory);
-                var stale = new CampaignProgress(campaign, directory);
+                var first = ProfileStores.OpenProgress(campaign, directory);
+                var stale = ProfileStores.OpenProgress(campaign, directory);
                 Check(first.Profile.BossRaidChestCount(4) == 1 && first.Profile.BossRaidChestCount(5) == 1 &&
                     first.Profile.BossRaidChestCount(45) == 3, "visible stock from all positive legacy rows");
                 string request = Guid.NewGuid().ToString("N");
@@ -122,7 +122,7 @@ namespace BattleArena.Verification
                     p.items.RemoveAt(p.items.FindLastIndex(x => x.id == lastItem));
                 });
                 var gold = stale.OpenBossRaidChest(4, goldRequest);
-                var restored = new CampaignProgress(campaign, directory);
+                var restored = ProfileStores.OpenProgress(campaign, directory);
                 Check(restored.Profile.BossRaidChestCount(4) == 0 && restored.Profile.BossRaidChestCount(5) == 0 &&
                     restored.Profile.BossRaidChestCount(45) == 3 && restored.Profile.gems == 34 && restored.Profile.bossRaidChestReceipts.Count == 2 &&
                     restored.Profile.LastBossRaidChestReceipt.requestId == goldRequest && restored.Profile.introQuests.arenaChestsOpened == 0,

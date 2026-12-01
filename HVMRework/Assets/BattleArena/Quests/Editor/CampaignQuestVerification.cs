@@ -19,7 +19,7 @@ namespace BattleArena.Quests.Editor
             Directory.CreateDirectory(directory);
             try
             {
-                var progress = new CampaignProgress(campaign, directory);
+                var progress = ProfileStores.OpenProgress(campaign, directory);
                 var original = progress.GetCampaignQuests();
                 Require(original.Select(q => q.Id).SequenceEqual(new[] { 40001, 3001, 22001, 25001, 50001, 30001, 60001 }), "Starting quest lines");
                 Require(original.All(q => !q.Claimable), "Fresh guest could claim campaign rewards");
@@ -37,13 +37,13 @@ namespace BattleArena.Quests.Editor
                     Require(progress.GetCampaignQuests()[0].Claimable == (stageId == 4), "Stage eligibility " + stageId);
                 }
                 RequireBlocked(progress, 40002);
-                var other = new CampaignProgress(campaign, directory);
+                var other = ProfileStores.OpenProgress(campaign, directory);
                 long before = CountStones(progress.Profile);
                 var receipt = progress.ClaimCampaignQuest(40001);
                 Require(receipt.Claimed && CountStones(progress.Profile) == before + 10, "Claim did not grant ten stones");
                 var repeat = other.ClaimCampaignQuest(40001);
                 Require(repeat.Claimed && CountStones(other.Profile) == before + 10, "Repeated or stale claim duplicated reward");
-                var loaded = new CampaignProgress(campaign, directory);
+                var loaded = ProfileStores.OpenProgress(campaign, directory);
                 Require(loaded.GetCampaignQuests()[0].Id == 40002 && !loaded.GetCampaignQuests()[0].Claimable &&
                     CountStones(loaded.Profile) == before + 10, "Claim did not survive reopening save");
                 var oldProfile = new PlayerJourney { teamLevel = 1, claimedCampaignQuests = null };

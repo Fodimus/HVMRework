@@ -14,8 +14,8 @@ namespace BattleArena.Editor
             var catalog=CampaignCatalog.Load();
             try
             {
-                var storage=new JourneyStore(directory,()=>PlayerJourney.Create(catalog,30));
-                var game=new CampaignProgress(catalog,directory);
+                var storage=ProfileStores.OpenJourney(directory,()=>PlayerJourney.Create(catalog,30));
+                var game=ProfileStores.OpenProgress(catalog,directory);
                 Check(game.GetDungeonMarket()==null);
                 storage.Change(p=>{p.teamLevel=18;p.dungeonCoins=50;p.gems=200;});
                 var shelf=game.GetDungeonMarket();
@@ -34,7 +34,7 @@ namespace BattleArena.Editor
                 game.BuyDungeonMarket(first);
                 Reject(()=>game.BuyDungeonMarket(first));
                 Reject(()=>game.BuyDungeonMarket(whole));
-                game=new CampaignProgress(catalog,directory);
+                game=ProfileStores.OpenProgress(catalog,directory);
                 shelf=game.GetDungeonMarket();
                 var next=CampaignProgress.QuoteDungeonMarket(shelf,157);
                 var remaining=CampaignProgress.QuoteDungeonMarket(shelf,157,true);
@@ -60,7 +60,7 @@ namespace BattleArena.Editor
                 game.RefreshDungeonMarket(shelf.batch,50);
                 Reject(()=>game.RefreshDungeonMarket(shelf.batch,50));
                 Reject(()=>game.BuyDungeonMarket(leftover));
-                game=new CampaignProgress(catalog,directory);
+                game=ProfileStores.OpenProgress(catalog,directory);
                 var fresh=game.GetDungeonMarket();
                 Check(game.Profile.coins==gold && game.Profile.gems==150 && fresh.batch!=shelf.batch &&
                     fresh.offers.All(o=>!o.sold) && CampaignProgress.QuoteDungeonMarket(fresh,157).Cost==20);

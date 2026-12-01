@@ -18,8 +18,8 @@ namespace BattleArena.Arena.Training.Editor
             {
                 var catalog = ArenaTrainingCatalog.Load();
                 var campaign = CampaignCatalog.Load();
-                var service = new CampaignProgress(campaign, directory);
-                var store = new JourneyStore(directory, () => throw new InvalidOperationException("Lost test profile"));
+                var service = ProfileStores.OpenProgress(campaign, directory);
+                var store = ProfileStores.OpenJourney(directory, () => throw new InvalidOperationException("Lost test profile"));
                 var initial = service.GetArenaTraining();
                 Require(initial.RequiredTeamLevel == 8 && catalog.RequiredStageId == 16 && catalog.TimeoutSeconds == 180 &&
                     !initial.IsAccessible, "fresh access and training clock");
@@ -35,7 +35,7 @@ namespace BattleArena.Arena.Training.Editor
                 int energy = player.energy;
                 Reject(() => service.EnterArenaTraining(2));
                 var first = service.EnterArenaTraining(1);
-                var reopened = new CampaignProgress(campaign, directory);
+                var reopened = ProfileStores.OpenProgress(campaign, directory);
                 Require(reopened.GetArenaTraining().PendingOpponent?.Id == 1 && reopened.EnterArenaTraining(1).token == first.token, "resume");
                 var trainingStage = new CampaignStage { Id = first.stageId };
                 Reject(() => reopened.Enter(trainingStage));
@@ -56,7 +56,7 @@ namespace BattleArena.Arena.Training.Editor
                     Require(result.OpponentId == i && result.Wins == i && result.Completed == (i == 5), "win " + i);
                     Require(service.FinishArenaTraining(next.token, true).Wins == i, "duplicate " + i);
                 }
-                var final = new CampaignProgress(campaign, directory);
+                var final = ProfileStores.OpenProgress(campaign, directory);
                 Require(final.GetArenaTraining().NextOpponent == null && final.GetArenaTraining().Completed, "five wins persisted");
                 Require(final.FinishArenaTraining(firstWin, true).Wins == 5 && final.Profile.dailyQuests.arenaBattles == 6,
                     "old win retry or arena daily progress");

@@ -23,9 +23,9 @@ namespace BattleArena.Quests.Editor
             try
             {
                 var catalog = CampaignCatalog.Load();
-                var store = new JourneyStore(directory, () => PlayerJourney.Create(catalog, 30));
-                var game = new CampaignProgress(catalog, directory);
-                var staleClient = new CampaignProgress(catalog, directory);
+                var store = ProfileStores.OpenJourney(directory, () => PlayerJourney.Create(catalog, 30));
+                var game = ProfileStores.OpenProgress(catalog, directory);
+                var staleClient = ProfileStores.OpenProgress(catalog, directory);
                 Require(game.GetDailyChestBoard().Points == 0, "Fresh wallet.");
                 Reject(() => game.ClaimDailyChest(1, sunday));
                 var historical = new List<int> { 10,11,12,13,15,16,17,18,21,22,23,24,25,26,10,1,2,3,312,99999 };
@@ -90,7 +90,7 @@ namespace BattleArena.Quests.Editor
                         after==DailyChestWalletCheck.Proof(store.Load(),staleClient.GetDailyChestBoard()),
                         "Second client rerolled or paid a previous slot again.");
                 }
-                var reopened=new CampaignProgress(catalog,directory);
+                var reopened=ProfileStores.OpenProgress(catalog,directory);
                 string paid=DailyChestWalletCheck.Proof(store.Load(),reopened.GetDailyChestBoard());
                 Require(reopened.GetDailyChestBoard().Receipts.Length==5 && reopened.GetDailyChestBoard().Milestones
                     .All(m=>m.Claimed && !m.Claimable),"Paid milestones on restart.");

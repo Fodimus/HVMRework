@@ -70,9 +70,9 @@ namespace BattleArena.Editor
             string path=Path.Combine(Path.GetTempPath(),"ba-trials-test-"+Guid.NewGuid().ToString("N"));
             try
             {
-                var store=new JourneyStore(path,()=>PlayerJourney.Create(campaign,30));
+                var store=ProfileStores.OpenJourney(path,()=>PlayerJourney.Create(campaign,30));
                 store.Change(p=>{p.teamLevel=24; p.coins=1000;});
-                var a=new CampaignProgress(campaign,path);
+                var a=ProfileStores.OpenProgress(campaign,path);
                 Reject(()=>a.EnterTrial(20003));
                 store.Change(p=>p.teamLevel=25);
                 Reject(()=>a.EnterTrial(21003));
@@ -80,7 +80,7 @@ namespace BattleArena.Editor
                 Require(a.EnterTrial(20003).token==first,"duplicate start");
                 Reject(()=>a.EnterTrial(20004));
                 Reject(()=>a.FinishTrial(20003,"different",true));
-                var b=new CampaignProgress(campaign,path);
+                var b=ProfileStores.OpenProgress(campaign,path);
                 Require(b.EnterTrial(20003).token==first && b.FinishTrial(20003,first,false)==0,"resume and defeat");
                 Reject(()=>a.FinishTrial(20003,first,true));
                 var rule=IslandRules.Get(20003).island;

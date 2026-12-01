@@ -15,7 +15,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             PrepareCombatEnergyCheck();
-            var store = new JourneyStore(folder, () => throw new InvalidDataException("Missing prepared stage 39 profile."));
+            var store = ProfileStores.OpenJourney(folder, () => throw new InvalidDataException("Missing prepared stage 39 profile."));
             store.Change(p =>
             {
                 p.heroes.Add(new HeroProgress { unitId = 516, level = 32, rank = 4, stars = 3 });

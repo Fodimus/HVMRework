@@ -17,7 +17,7 @@ namespace BattleArena.Progression.Editor
             Directory.CreateDirectory(directory);
             try
             {
-                var progress = new CampaignProgress(campaign, directory);
+                var progress = ProfileStores.OpenProgress(campaign, directory);
                 Require(progress.GetPendingTeamReward() == null, "A new guest already has a level reward");
                 for (int id = 1; id <= 4; id++)
                 {
@@ -25,7 +25,7 @@ namespace BattleArena.Progression.Editor
                     var attempt = progress.Enter(stage);
                     progress.Finish(stage, attempt.token, true);
                 }
-                var reloaded = new CampaignProgress(campaign, directory);
+                var reloaded = ProfileStores.OpenProgress(campaign, directory);
                 Require(reloaded.Profile.teamLevel == 3 && reloaded.GetPendingTeamReward()?.Level == 2, "Pending consecutive rewards after restart");
                 Require(reloaded.GetCampaignQuests().First(q => q.Id == 40001).Claimable, "The stage-four quest should also be available");
                 long coins = reloaded.Profile.coins;
@@ -44,11 +44,11 @@ namespace BattleArena.Progression.Editor
                 var three = progress.ClaimTeamLevelReward(3);
                 Require(three.Claimed && three.SourceLevel == 2 && progress.Profile.coins == coins + 1400 &&
                     progress.Profile.energy == energy + 8 && progress.GetPendingTeamReward() == null, "Acceptance for reaching level three");
-                Require(new CampaignProgress(campaign, directory).GetPendingTeamReward() == null, "Claim resurrected on restart");
+                Require(ProfileStores.OpenProgress(campaign, directory).GetPendingTeamReward() == null, "Claim resurrected on restart");
 
                 // A full guest crossed 8 -> 9 by claiming Conqueror on the web client.
                 string fullPath=Path.Combine(directory,"conqueror-full-energy");
-                var fullStore=new JourneyStore(fullPath,()=>PlayerJourney.Create(campaign,34));
+                var fullStore=ProfileStores.OpenJourney(fullPath,()=>PlayerJourney.Create(campaign,34));
                 long day=CampaignProgress.CurrentQuestDay;
                 fullStore.Change(p=>
                 {
@@ -57,12 +57,12 @@ namespace BattleArena.Progression.Editor
                     p.coins=5028;
                     p.dailyQuests=new DailyQuestLedger { utcDay=day,campaignWins=10 };
                 });
-                var full=new CampaignProgress(campaign,fullPath);
+                var full=ProfileStores.OpenProgress(campaign,fullPath);
                 full.ClaimDailyQuest(10,day);
                 Require(full.Profile.teamLevel==9 && full.Profile.teamExperience==0 && full.Profile.coins==7028 &&
                     full.Profile.energy==34 && full.GetPendingTeamReward()?.Level==9,"Level 9 before explicit acceptance");
                 full.ClaimTeamLevelReward(9);
-                full=new CampaignProgress(campaign,fullPath);
+                full=ProfileStores.OpenProgress(campaign,fullPath);
                 full.ClaimTeamLevelReward(9);
                 Require(campaign.TryGetTeamLevel(9,out var ninth) && ninth.MaxEnergy==34 &&
                     full.Profile.energy==38 && full.Profile.coins==10028,"Preserve the observed 38/34 after restart and duplicate acceptance");
@@ -76,12 +76,12 @@ namespace BattleArena.Progression.Editor
                     p.gems=10;
                     p.dailyQuests.skillPurchases=10;
                 });
-                full=new CampaignProgress(campaign,fullPath);
+                full=ProfileStores.OpenProgress(campaign,fullPath);
                 full.ClaimDailyQuest(13,day);
                 Require(full.Profile.teamLevel==10 && full.Profile.energy==155 && full.Profile.coins==6820,
                     "Raising the energy cap should preserve purchased energy before acceptance");
                 full.ClaimTeamLevelReward(10);
-                full=new CampaignProgress(campaign,fullPath);
+                full=ProfileStores.OpenProgress(campaign,fullPath);
                 Require(campaign.TryGetTeamLevel(10,out var tenth) && tenth.MaxEnergy==35 && full.Profile.energy==159 &&
                     full.Profile.coins==10820 && full.Profile.gems==10,"Observed level 10 totals with above-cap energy");
 
@@ -96,7 +96,7 @@ namespace BattleArena.Progression.Editor
                     profile.teamRewardEarnedThrough = version == 2 ? 0 : level;
                     profile.teamRewardClaimedThrough = lastPaid;
                     File.WriteAllText(Path.Combine(path, "campaign-v1.json"), JsonUtility.ToJson(profile));
-                    return new CampaignProgress(campaign, path);
+                    return ProfileStores.OpenProgress(campaign, path);
                 }
                 var legacy = Fixture("legacy", 3, 2, 0);
                 Require(legacy.GetPendingTeamReward()?.Level == 2 && legacy.Profile.coins == 20 && legacy.Profile.energy == 10,

@@ -22,7 +22,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
             if (!catalog.TryGetStage(PiercingStage,out var stage)) throw new InvalidOperationException("Missing stage 109.");
-            new JourneyStore(folder,()=>PlayerJourney.Create(catalog,100)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,100)).Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=95;
                 p.energy=100; p.energyUpdatedAt=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -32,7 +32,7 @@ namespace BattleArena.Verification
                 p.heroes=PiercingParty.Select(id=>new HeroProgress {unitId=id,level=90,rank=7,stars=5}).ToList();
                 p.SetTeam(PiercingParty);
             });
-            var progress=new CampaignProgress(catalog,folder);
+            var progress=ProfileStores.OpenProgress(catalog,folder);
             progress.ClaimCampaignQuest(40001);
             progress.PurchaseHero(4,0);
         }

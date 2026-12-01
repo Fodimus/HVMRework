@@ -20,7 +20,7 @@ namespace BattleArena.Combat.Editor
             Directory.CreateDirectory(directory);
             try
             {
-                var progress = new CampaignProgress(campaign, directory);
+                var progress = ProfileStores.OpenProgress(campaign, directory);
                 foreach (var heroId in new[] { 1, 2, 45 })
                 {
                     Verify(fighters.TryGetFighter(heroId, out var definition), "Missing starter");
@@ -29,7 +29,7 @@ namespace BattleArena.Combat.Editor
                     long oldCoins = progress.Profile.coins;
                     int oldPoints = progress.Profile.skillPoints;
                     progress.Train(heroId, 0);
-                    progress = new CampaignProgress(campaign, directory);
+                    progress = ProfileStores.OpenProgress(campaign, directory);
                     Verify(progress.Profile.coins == oldCoins - 100 && progress.Profile.skillPoints == oldPoints - 1 &&
                         progress.Profile.Hero(heroId).SkillLevelOverride(skillId) == 2, "Purchase after reopening save");
                     var after = Cast(fighters, campaign, progress.Profile, heroId, skillId);

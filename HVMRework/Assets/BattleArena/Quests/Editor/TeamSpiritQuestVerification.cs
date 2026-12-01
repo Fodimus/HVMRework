@@ -17,8 +17,8 @@ namespace BattleArena.Quests.Editor
             try
             {
                 var campaign = CampaignCatalog.Load();
-                var progress = new CampaignProgress(campaign, folder);
-                var store = new JourneyStore(folder, () => throw new InvalidOperationException("Missing fixture"));
+                var progress = ProfileStores.OpenProgress(campaign, folder);
+                var store = ProfileStores.OpenJourney(folder, () => throw new InvalidOperationException("Missing fixture"));
                 var start = progress.GetCampaignQuests().Single(q => q.LineId == 50);
                 Check(start.Progress == 1 && start.Target == 5 && !start.Claimable, "Fresh team progress");
                 campaign.TryGetTeamLevel(4, out var levelFour);
@@ -37,7 +37,7 @@ namespace BattleArena.Quests.Editor
                 progress.Finish(stage, attempt.token, true);
                 Check(progress.Profile.teamLevel == 5 && progress.GetPendingTeamReward()?.Level == 5, "Real stage XP and level reward");
                 long baseGems = progress.Profile.gems;
-                var second = new CampaignProgress(campaign, folder);
+                var second = ProfileStores.OpenProgress(campaign, folder);
                 Reject(() => progress.ClaimCampaignQuest(50002));
                 var pending = progress.Enter(stage);
                 Reject(() => progress.ClaimCampaignQuest(50001));
@@ -57,7 +57,7 @@ namespace BattleArena.Quests.Editor
                     var receipt = progress.ClaimCampaignQuest(id);
                     Check(receipt.Target == (id - 50000) * 5 && receipt.Rewards.Single().Type == 10, "Published tier " + id);
                 }
-                var restored = new CampaignProgress(campaign, folder);
+                var restored = ProfileStores.OpenProgress(campaign, folder);
                 var last = restored.GetCampaignQuests().Single(q => q.LineId == 50);
                 Check(last.Id == 50070 && last.Claimed && restored.Profile.gems == baseGems + 13705, "Completed 70-stage ledger");
                 Debug.Log("Team spirit passed: stage XP to level 5, recoverable legacy profile, separate reward queue, 70 tiers and 13705 crystals.");

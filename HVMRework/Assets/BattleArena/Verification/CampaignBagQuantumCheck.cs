@@ -15,7 +15,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            new JourneyStore(folder, () => PlayerJourney.Create(catalog, 100)).Change(player =>
+            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100)).Change(player =>
             {
                 player.landingMap = LandingMap.City;
                 player.introductoryBattleWon = true;
@@ -34,7 +34,7 @@ namespace BattleArena.Verification
             yield return PressVisibleWindowButton("BagTabQuanta");
             if (checkMode == "bag-quantum")
             {
-                var other = new CampaignProgress(CampaignCatalog.Load(), folder);
+                var other = ProfileStores.OpenProgress(CampaignCatalog.Load(), folder);
                 foreach (int invalid in new[] { 2, 567, 691, 4 })
                 {
                     bool rejectedHero = false;
@@ -69,7 +69,7 @@ namespace BattleArena.Verification
                     "Incorrect exchange ratio");
                 yield return new WaitForSecondsRealtime(.42f);
                 yield return new WaitForEndOfFrame(); Capture("backpack-quantum-exchange.png");
-                var foreign = new CampaignProgress(CampaignCatalog.Load(), folder);
+                var foreign = ProfileStores.OpenProgress(CampaignCatalog.Load(), folder);
                 var gold = Saved().coins;
                 yield return PressVisibleWindowButton("ConfirmQuantumExchange");
                 var reward = GameObject.Find("ReceivedQuantum");

@@ -16,13 +16,13 @@ namespace BattleArena.Progression.Editor
             var directory = Path.Combine(Path.GetTempPath(), "battle-arena-potions-" + Guid.NewGuid().ToString("N"));
             try
             {
-                var game = new CampaignProgress(campaign, directory);
+                var game = ProfileStores.OpenProgress(campaign, directory);
                 var empty = game.GetHeroPotions(4);
                 Require(empty.All(p => !p.CanUse && p.Owned == 0), "Fresh profile received unearned potions");
                 Require(empty.Select(p => p.ItemId).SequenceEqual(new[] { 169, 218, 290, 440 })
                     && empty.Select(p => p.Experience).SequenceEqual(new[] { 24, 120, 600, 3000 }), "Potion table");
 
-                var seed = new JourneyStore(directory, () => throw new InvalidOperationException("Lost test profile"));
+                var seed = ProfileStores.OpenJourney(directory, () => throw new InvalidOperationException("Lost test profile"));
                 seed.Change(p =>
                 {
                     p.heroes.Add(new HeroProgress { unitId = 4, level = 1 });
@@ -30,7 +30,7 @@ namespace BattleArena.Progression.Editor
                     p.items.Add(new ItemQuantity { id = 169, count = 2 });
                 });
                 game.UseHeroPotion(4, 169);
-                var reopened = new CampaignProgress(campaign, directory);
+                var reopened = ProfileStores.OpenProgress(campaign, directory);
                 Require(reopened.Profile.Hero(4).level == 3 && reopened.Profile.Hero(4).experience == 4,
                     "A 24 XP potion should leave level-one Raven at level three, 4/20");
                 Require(reopened.GetHeroPotions(4).Single(p => p.ItemId == 169).Owned == 1, "First consumption");
@@ -53,7 +53,7 @@ namespace BattleArena.Progression.Editor
                 Reject(() => game.UseHeroPotion(4, 218, 4));
                 game.UseHeroPotion(4, 218, 3);
                 Reject(() => game.UseHeroPotion(4, 218, 2));
-                var saved = new CampaignProgress(campaign, directory);
+                var saved = ProfileStores.OpenProgress(campaign, directory);
                 Require(saved.Profile.Hero(4).experience == 110 && saved.Profile.GetItemCount(218) == 2,
                     "A second dose should fill the bar once, including after a restart");
                 seed.Change(p => p.teamLevel = 16);

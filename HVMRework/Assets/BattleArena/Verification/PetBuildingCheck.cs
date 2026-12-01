@@ -30,7 +30,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            new JourneyStore(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>{
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>{
                 p.teamLevel = p.teamRewardClaimedThrough = p.teamRewardEarnedThrough = 23;
                 p.heroes = PetCheckHeroes.Select(id=>new HeroProgress { unitId=id, level=23, rank=2, stars=2 }).ToList();
                 p.SetTeam(PetCheckHeroes);
@@ -87,7 +87,7 @@ namespace BattleArena.Verification
                     Debug.Log("PET_RESTORED "+JsonUtility.ToJson(proof));
                     yield break;
                 }
-                var campaign=new CampaignProgress(CampaignCatalog.Load(),folder);
+                var campaign=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
                 if (opening)
                 {
                     var board=campaign.GetPetAssignmentBoard();

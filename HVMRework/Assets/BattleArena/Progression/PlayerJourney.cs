@@ -189,15 +189,10 @@ namespace BattleArena.Progression
         readonly IDocumentStorage<PlayerJourney> storage;
         readonly Func<PlayerJourney> create;
 
-        // Transitional for the verification scenarios that build a store directly; the game passes the storage from DI.
-        public JourneyStore(string directory, Func<PlayerJourney> create)
-            : this(directory, create, new BattleArena.Infrastructure.GreenTDocumentStorageFactory())
+        public JourneyStore(string directory, Func<PlayerJourney> create, IDocumentStorageFactory storageFactory,
+            IDocumentFormat<PlayerJourney> format)
         {
-        }
-
-        public JourneyStore(string directory, Func<PlayerJourney> create, IDocumentStorageFactory storageFactory)
-        {
-            storage = storageFactory.Create(directory, FileName, new JourneyFormat(), UnreadableMessage);
+            storage = storageFactory.Create(directory, FileName, format, UnreadableMessage);
             this.create = create;
         }
 
@@ -236,24 +231,6 @@ namespace BattleArena.Progression
             return profile.teamLevel > 0 && profile.heroes != null && profile.heroes.Count > 0
                 && profile.heroes.All(h => h != null && h.unitId > 0 && h.level > 0)
                 && profile.team != null && profile.items != null && profile.completedStages != null;
-        }
-
-        // The profile JSON exactly as Unity serializes it, so existing saves and verification fixtures stay readable.
-        sealed class JourneyFormat : IDocumentFormat<PlayerJourney>
-        {
-            public string Serialize(PlayerJourney profile) => BattleArena.Infrastructure.UnityJson.ToJson(profile);
-
-            public PlayerJourney Deserialize(string json)
-            {
-                try
-                {
-                    var profile = BattleArena.Infrastructure.UnityJson.FromJson<PlayerJourney>(json);
-                    if (profile != null) BattleArena.Market.GuildExpeditionImport.Read(profile, json);
-                    return profile;
-                }
-                catch (ArgumentException) { return null; }
-                catch (Newtonsoft.Json.JsonException) { return null; }
-            }
         }
     }
 }

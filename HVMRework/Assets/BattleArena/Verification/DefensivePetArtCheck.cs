@@ -32,7 +32,7 @@ namespace BattleArena.Verification
             var stages=CampaignCatalog.Load();
             var rules=PetCatalog.Load();
             string directory=Path.Combine(Path.GetTempPath(),"ba-defensive-pet-art-"+Guid.NewGuid().ToString("N"));
-            var store=new JourneyStore(directory,()=>PlayerJourney.Create(stages,30));
+            var store=ProfileStores.OpenJourney(directory,()=>PlayerJourney.Create(stages,30));
             store.Change(p=>
             {
                 p.teamLevel=65;
@@ -40,7 +40,7 @@ namespace BattleArena.Verification
                 foreach(var e in Expected)
                     p.pets.roster.Add(new PetProgress { id=e.id,level=65,rank=7,stars=2,connectionLevel=1 });
             });
-            var game=new CampaignProgress(stages,directory);
+            var game=ProfileStores.OpenProgress(stages,directory);
             foreach(var e in Expected)
             {
                 game.SelectActivePet(e.id,game.Profile.pets.revision);

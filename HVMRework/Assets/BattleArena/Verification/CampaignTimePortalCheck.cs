@@ -16,7 +16,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
             catalog.TryGetTeamLevel(1,out var first);
-            var store = new JourneyStore(folder, () => PlayerJourney.Create(catalog,first.MaxEnergy));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog,first.MaxEnergy));
             store.Change(p =>
             {
                 p.teamLevel = checkMode == "portal-loss" ? 14 : 61;

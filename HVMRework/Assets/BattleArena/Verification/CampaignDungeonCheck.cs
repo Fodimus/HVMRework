@@ -21,7 +21,7 @@ namespace BattleArena.Verification
                 checkMode!="dungeon-reset" && checkMode!="dungeon-leaders-new")
                 throw new InvalidOperationException("Missing profile from the preceding dungeon run");
             var catalog=CampaignCatalog.Load();
-            new JourneyStore(folder,()=>PlayerJourney.Create(catalog,61)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,61)).Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=checkMode=="dungeon-locked" ? 10 : 18;
                 p.teamExperience=0; p.energy=61; p.gems=checkMode=="dungeon-reset" ? 100 : 10;

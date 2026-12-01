@@ -26,9 +26,9 @@ namespace BattleArena.Verification
             long start=DateTimeOffset.UtcNow.ToUnixTimeSeconds()/86400*86400;
             try
             {
-                var store=new JourneyStore(folder,()=>PlayerJourney.Create(campaign,30));
+                var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(campaign,30));
                 store.Change(p=>{p.workshopCreatedAt=start;p.coins=340000;p.gems=80;});
-                var service=new CampaignProgress(campaign,folder);
+                var service=ProfileStores.OpenProgress(campaign,folder);
                 var cards=service.GetWorkshop(start);
                 Check(cards.Select(c=>c.Offer.ChestId).SequenceEqual(new[]{1,2,45}) &&
                     cards.Select(c=>c.NextFree-start).SequenceEqual(new long[]{3600,172800,7200}),"Initial timers and three chests");
@@ -47,7 +47,7 @@ namespace BattleArena.Verification
                 var free=service.OpenWorkshopChestAt(1,1,true,0,1,token,start+3600);
                 Check(free.price==0 && free.rewards.Count>0 && service.Profile.coins==340000,"Free opening");
                 Reject(()=>service.OpenWorkshopChestAt(1,1,true,0,1,Guid.NewGuid().ToString("N"),start+3601));
-                var peer=new CampaignProgress(campaign,folder);
+                var peer=ProfileStores.OpenProgress(campaign,folder);
                 var again=peer.OpenWorkshopChestAt(1,1,true,0,1,token,start+3700);
                 Check(again.id==free.id && peer.Profile.workshopReceipts.Count==1,"Reopened confirmation");
                 Reject(()=>peer.OpenWorkshopChestAt(1,10,false,135000,1,token,start+3700));

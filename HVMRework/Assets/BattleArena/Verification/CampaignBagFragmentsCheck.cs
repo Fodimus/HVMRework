@@ -15,7 +15,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            new JourneyStore(folder, () => PlayerJourney.Create(catalog, 100)).Change(player =>
+            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100)).Change(player =>
             {
                 player.introductoryBattleWon = true;
                 player.landingMap = LandingMap.City;
@@ -48,7 +48,7 @@ namespace BattleArena.Verification
                 yield return PressVisibleWindowButton("AssembleFragments");
                 Require(Saved().GetItemCount(282) == 6 && Saved().GetItemCount(223) == 2 && Saved().coins == 0,
                     "Fragment assembly did not settle two copies at the published price");
-                var progress = new CampaignProgress(CampaignCatalog.Load(), folder);
+                var progress = ProfileStores.OpenProgress(CampaignCatalog.Load(), folder);
                 progress.CraftEquipmentItem(223, 0, 2);
                 bool rejected = false;
                 try { progress.CraftEquipmentItem(223, 0, 1); }

@@ -44,7 +44,7 @@ namespace BattleArena.Tests.Game
             var expected = JsonUtility.FromJson<PlayerJourney>(saved);
 
             var store = new JourneyStore(folder, () => throw new AssertionException("The saved profile was not found."),
-                new GreenTDocumentStorageFactory());
+                new GreenTDocumentStorageFactory(), new JourneyFormat());
             var profile = store.Load();
 
             Assert.AreEqual(PlayerJourney.CurrentVersion, profile.version);
@@ -72,7 +72,7 @@ namespace BattleArena.Tests.Game
             File.WriteAllText(Path.Combine(folder, JourneyStore.FileName), "{ broken");
             File.WriteAllText(Path.Combine(folder, JourneyStore.FileName + ".bak"), saved);
 
-            var profile = new JourneyStore(folder, () => throw new AssertionException("unused"), new GreenTDocumentStorageFactory()).Load();
+            var profile = new JourneyStore(folder, () => throw new AssertionException("unused"), new GreenTDocumentStorageFactory(), new JourneyFormat()).Load();
 
             Assert.AreEqual(JsonUtility.FromJson<PlayerJourney>(saved).teamLevel, profile.teamLevel);
             Assert.AreEqual(JsonUtility.ToJson(profile), File.ReadAllText(Path.Combine(folder, JourneyStore.FileName)),
@@ -84,7 +84,7 @@ namespace BattleArena.Tests.Game
         {
             Directory.CreateDirectory(folder);
             File.WriteAllText(Path.Combine(folder, JourneyStore.FileName), "{ broken");
-            var store = new JourneyStore(folder, () => throw new AssertionException("unused"), new GreenTDocumentStorageFactory());
+            var store = new JourneyStore(folder, () => throw new AssertionException("unused"), new GreenTDocumentStorageFactory(), new JourneyFormat());
             var error = Assert.Throws(Is.InstanceOf<InvalidDataException>(), () => store.Load());
             Assert.AreEqual("Не удалось прочитать сохранение кампании и его резервную копию.", error.Message);
         }
@@ -94,7 +94,7 @@ namespace BattleArena.Tests.Game
         {
             var campaign = CampaignCatalog.Load();
             campaign.TryGetTeamLevel(1, out var first);
-            var profile = new JourneyStore(folder, () => PlayerJourney.Create(campaign, first.MaxEnergy), new GreenTDocumentStorageFactory()).Load();
+            var profile = new JourneyStore(folder, () => PlayerJourney.Create(campaign, first.MaxEnergy), new GreenTDocumentStorageFactory(), new JourneyFormat()).Load();
             Assert.AreEqual(PlayerJourney.CurrentVersion, profile.version);
             Assert.IsTrue(File.Exists(Path.Combine(folder, JourneyStore.FileName)));
         }

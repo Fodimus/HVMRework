@@ -17,7 +17,7 @@ namespace BattleArena.Verification
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var campaign=CampaignCatalog.Load();
             var rules=HeroCollectionRules.Load();
-            new JourneyStore(folder,()=>PlayerJourney.Create(campaign,30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(campaign,30)).Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=12;
                 p.introductoryBattleWon=true;

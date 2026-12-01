@@ -21,7 +21,7 @@ namespace BattleArena.Campaign.Editor
             var folder=Path.Combine(Path.GetTempPath(),"ba-campaign-trophy-road-"+Guid.NewGuid().ToString("N"));
             try
             {
-                var store=new JourneyStore(folder,()=>PlayerJourney.Create(catalog,30));
+                var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30));
                 store.Change(p=>
                 {
                     p.completedStages.AddRange(new[]{1,2,3,4});
@@ -29,20 +29,20 @@ namespace BattleArena.Campaign.Editor
                     p.stageGrades=new List<CampaignStageGrade> {
                         Grade(1,2),Grade(2,1),Grade(2,1),Grade(9999998,3),Grade(3,4)};
                 });
-                var game=new CampaignProgress(catalog,folder);
+                var game=ProfileStores.OpenProgress(catalog,folder);
                 Check(game.CampaignTrophyStars(out int old)==4 && old==2,"Distinct published grades and old ungraded clears");
                 Reject(()=>game.ClaimCampaignTrophy(1)); Reject(()=>game.ClaimCampaignTrophy(9999));
                 store.Change(p=>p.stageGrades.Add(Grade(2,2)));
-                game=new CampaignProgress(catalog,folder);
+                game=ProfileStores.OpenProgress(catalog,folder);
                 Check(game.CampaignTrophyStars(out _)==5 && game.ClaimCampaignTrophy(1) && game.Profile.GetItemCount(218)==2, "Five-star payment");
-                var stale=new CampaignProgress(catalog,folder);
+                var stale=ProfileStores.OpenProgress(catalog,folder);
                 Check(!stale.ClaimCampaignTrophy(1) && stale.Profile.GetItemCount(218)==2,"Retry item payment");
                 store.Change(p=>
                 {
                     p.stageGrades.Add(Grade(3,2)); p.stageGrades.Add(Grade(4,2)); p.coins=98;
                     p.attempt=new StageAttempt {token="pending",kind=StageAttemptKind.TimePortal};
                 });
-                game=new CampaignProgress(catalog,folder);
+                game=ProfileStores.OpenProgress(catalog,folder);
                 Check(game.CampaignTrophyStars(out _)==9,"Nine stars");
                 Reject(()=>game.ClaimCampaignTrophy(2));
                 store.Change(p=>p.stageGrades.Add(Grade(4,3)));
@@ -66,7 +66,7 @@ namespace BattleArena.Campaign.Editor
                     Check(game.ClaimCampaignTrophy(id) && game.Profile.CampaignTrophyBalance(rows[id-1])==rows[id-1].Amount,
                         "Separate wallet types "+id);
                 Reject(()=>game.ClaimCampaignTrophy(93));
-                var reread=new CampaignProgress(catalog,folder);
+                var reread=ProfileStores.OpenProgress(catalog,folder);
                 Check(reread.CampaignTrophyStars(out _)==1878 && !reread.ClaimCampaignTrophy(3) &&
                     reread.Profile.GetItemCount(218)==2 && reread.Profile.CampaignTrophyBalance(rows[27])==1,
                     "Reopened profile and distinct pair-chest IDs");

@@ -15,9 +15,9 @@ namespace BattleArena.Progression.Editor
             try
             {
                 var campaign = CampaignCatalog.Load();
-                var one = new CampaignProgress(campaign, folder);
-                var stale = new CampaignProgress(campaign, folder);
-                var store = new JourneyStore(folder, () => throw new InvalidOperationException("Missing fixture"));
+                var one = ProfileStores.OpenProgress(campaign, folder);
+                var stale = ProfileStores.OpenProgress(campaign, folder);
+                var store = ProfileStores.OpenJourney(folder, () => throw new InvalidOperationException("Missing fixture"));
                 var offer = one.GetEnergyPurchase();
                 Check(offer.Energy == 30 && offer.MaximumEnergy == 30 && offer.Gems == 10 && !offer.CanBuy, "Guest wallet");
                 Reject(() => one.PurchaseEnergy(offer.UtcDay));
@@ -28,7 +28,7 @@ namespace BattleArena.Progression.Editor
                 offer = one.GetEnergyPurchase();
                 Check(offer.CanBuy && offer.Purchased == 0 && stale.GetEnergyPurchase().CanBuy, "Full energy offer");
                 Check(one.PurchaseEnergy(offer.UtcDay) && !stale.PurchaseEnergy(offer.UtcDay), "Payment or stale repeat");
-                var restored = new CampaignProgress(campaign, folder);
+                var restored = ProfileStores.OpenProgress(campaign, folder);
                 var receipt = restored.GetEnergyPurchase();
                 Check(receipt.Energy == 150 && receipt.Gems == 0 && receipt.Purchased == 1 && !receipt.CanBuy && receipt.NextEnergyAt == 0,
                     "Daily limit, wallet or overflow energy after reopening");
@@ -58,7 +58,7 @@ namespace BattleArena.Progression.Editor
                 Check(original.Energy == 28 && original.MaximumEnergy == 31 && original.Gems == 70 &&
                     original.FullEnergyAt - original.NextEnergyAt == 1440, "Published guest before purchase");
                 Check(restored.PurchaseEnergy(original.UtcDay), "Published guest could not purchase");
-                var seen = new CampaignProgress(campaign, folder).GetEnergyPurchase();
+                var seen = ProfileStores.OpenProgress(campaign, folder).GetEnergyPurchase();
                 Check(seen.Energy == 148 && seen.MaximumEnergy == 31 && seen.Gems == 10 && store.Load().coins == 748 &&
                     seen.Purchased == 1 && !seen.CanBuy && seen.NextEnergyAt == 0, "Published guest receipt after reloading");
                 Debug.Log("Energy purchase passed: original 70→10 gems and 28→148 energy, 748 gold, full 30→150 stock, repeats, recovery and UTC reset.");

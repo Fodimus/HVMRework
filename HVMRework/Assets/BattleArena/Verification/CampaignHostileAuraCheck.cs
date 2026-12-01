@@ -17,7 +17,7 @@ namespace BattleArena.Verification
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             PrepareCombatEnergyCheck();
-            new JourneyStore(folder,()=>throw new InvalidDataException("Missing stage fixture.")).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>throw new InvalidDataException("Missing stage fixture.")).Change(p=>
             {
                 foreach(var entry in new[]{(25,254),(558,5584),(614,6144)})
                 {

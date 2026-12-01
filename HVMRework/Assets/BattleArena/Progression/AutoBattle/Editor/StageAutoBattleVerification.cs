@@ -15,9 +15,9 @@ namespace BattleArena.Progression.Editor
             try
             {
                 var catalog = CampaignCatalog.Load();
-                var game = new CampaignProgress(catalog,folder);
-                var second = new CampaignProgress(catalog,folder);
-                var store = new JourneyStore(folder,() => throw new InvalidOperationException("Missing profile"));
+                var game = ProfileStores.OpenProgress(catalog,folder);
+                var second = ProfileStores.OpenProgress(catalog,folder);
+                var store = ProfileStores.OpenJourney(folder,() => throw new InvalidOperationException("Missing profile"));
                 Require(catalog.TryGetStage(1,out var one),"First stage missing");
                 Require(catalog.TryGetStage(2,out var two),"Second stage missing");
                 Reject(() => game.RunStageAutoBattle(1,0));
@@ -56,11 +56,11 @@ namespace BattleArena.Progression.Editor
                 Reject(() => game.RunStageAutoBattle(1,2));
                 store.Change(p => { p.energy = 20; p.coins = long.MaxValue - 1; });
                 try { game.RunStageAutoBattle(1,2); throw new Exception("Overflow was accepted"); } catch (OverflowException) { }
-                var reopened = new CampaignProgress(catalog,folder).Profile;
+                var reopened = ProfileStores.OpenProgress(catalog,folder).Profile;
                 Require(reopened.energy == 20 && reopened.autoBattleSequence == 2 && reopened.BestStageStars(2) == 3,
                     "Rejected operations altered save");
                 store.Change(p => { p.threeStarStages.Remove(2); p.stageGrades = null; });
-                Require(!new CampaignProgress(catalog,folder).GetStageAutoBattle(2).CanRun,"Unknown legacy score was inferred");
+                Require(!ProfileStores.OpenProgress(catalog,folder).GetStageAutoBattle(2).CanRun,"Unknown legacy score was inferred");
                 store.Change(p =>
                 {
                     p.completedStages.Add(3);
@@ -73,7 +73,7 @@ namespace BattleArena.Progression.Editor
                     p.AddItem(169,5);
                 });
                 for (int i=0; i<6; i++) game.RunStageAutoBattle(3,2+i);
-                var series = new CampaignProgress(catalog,folder).Profile;
+                var series = ProfileStores.OpenProgress(catalog,folder).Profile;
                 Require(series.GetItemCount(169) == 11 && series.coins == 3510 + 6 * 280 && series.energy == 2 &&
                     series.teamLevel == 8 && series.teamExperience == 0 && series.autoBattleSequence == 8,
                     "Six stage-three raids accumulated fractional XP or awarded the wrong wallet");

@@ -23,7 +23,7 @@ namespace BattleArena.Verification
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             if(checkMode=="login-calendar-restore") return;
             var c=CampaignCatalog.Load();
-            new JourneyStore(folder,()=>PlayerJourney.Create(c,30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(c,30)).Change(p=>
             {
                 p.landingMap=LandingMap.City;
                 p.introductoryBattleWon=true;
@@ -91,7 +91,7 @@ namespace BattleArena.Verification
             Require(result.Claimed,"Ten genuine dated visits did not produce a legendary chest.");
             yield return new WaitForEndOfFrame(); Capture("login-calendar-windows-streak.png");
             string loot=JsonUtility.ToJson(result);
-            var check=new CampaignProgress(CampaignCatalog.Load(),folder);
+            var check=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
             Require(JsonUtility.ToJson(check.ClaimCalendarStreak(result.day))==loot,"The streak claim rerolled.");
             Click("CalendarDone"); yield return AwaitButton("CalendarDay1");
             loginCalendarTestTime=CalendarDate(2026,12,12);

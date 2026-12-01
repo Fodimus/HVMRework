@@ -15,7 +15,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var source = CampaignCatalog.Load();
-            var store = new JourneyStore(folder,() => PlayerJourney.Create(source,30));
+            var store = ProfileStores.OpenJourney(folder,() => PlayerJourney.Create(source,30));
             store.Change(p =>
             {
                 bool below = checkMode == "arena-below-access";

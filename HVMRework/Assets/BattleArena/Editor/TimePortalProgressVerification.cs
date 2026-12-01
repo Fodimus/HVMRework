@@ -19,8 +19,8 @@ namespace BattleArena.Editor
             string path = Path.Combine(Path.GetTempPath(),"arena-portal-"+Guid.NewGuid().ToString("N"));
             try
             {
-                var store = new JourneyStore(path, () => PlayerJourney.Create(catalog,first.MaxEnergy));
-                var game = new CampaignProgress(catalog,path);
+                var store = ProfileStores.OpenJourney(path, () => PlayerJourney.Create(catalog,first.MaxEnergy));
+                var game = ProfileStores.OpenProgress(catalog,path);
                 const int well = 20001, mine = 20002;
                 var rule = PortalEconomy.For(well);
                 Refuses(() => game.EnterTimePortal(well));
@@ -30,7 +30,7 @@ namespace BattleArena.Editor
                 Refuses(() => game.EnterTimePortal(mine));
                 Refuses(() => game.FinishTimePortal(mine,ticket.token,true));
                 Refuses(() => game.FinishTimePortal(well,Guid.NewGuid().ToString("N"),true));
-                game = new CampaignProgress(catalog,path);
+                game = ProfileStores.OpenProgress(catalog,path);
                 using (IslandRules.UseVerificationDay(20787))
                 {
                     if (game.EnterTimePortal(well).token!=ticket.token) throw new Exception("Midnight lost the active ticket.");

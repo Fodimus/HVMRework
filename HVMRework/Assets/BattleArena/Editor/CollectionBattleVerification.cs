@@ -28,8 +28,8 @@ namespace BattleArena.Editor
             var directory = Path.Combine(Path.GetTempPath(),"battle-arena-evolution-"+Guid.NewGuid().ToString("N"));
             try
             {
-                var progress = new CampaignProgress(campaign,directory);
-                var store = new JourneyStore(directory,()=>throw new InvalidOperationException());
+                var progress = ProfileStores.OpenProgress(campaign,directory);
+                var store = ProfileStores.OpenJourney(directory,()=>throw new InvalidOperationException());
                 long initial = progress.Profile.coins;
                 bool denied = false;
                 try { progress.PurchaseHero(1,1); }
@@ -48,7 +48,7 @@ namespace BattleArena.Editor
                 }
                 float oldHealth=MaxHealth(store.Load());
                 progress.PurchaseHero(1,1);
-                var reopened=new CampaignProgress(campaign,directory);
+                var reopened=ProfileStores.OpenProgress(campaign,directory);
                 if(reopened.Profile.coins!=0 || reopened.Profile.Hero(1).stars!=2 ||
                     reopened.Profile.items.Any(i=>i.id==cost.SoulStoneId) || MaxHealth(reopened.Profile)<=oldHealth)
                     throw new InvalidDataException("Evolution settlement or battle projection failed.");

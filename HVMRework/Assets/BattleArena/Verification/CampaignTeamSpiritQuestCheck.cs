@@ -16,7 +16,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var campaign = CampaignCatalog.Load();
             Require(campaign.TryGetTeamLevel(4, out var row), "Missing level-four data");
-            var store = new JourneyStore(folder, () => PlayerJourney.Create(campaign, row.MaxEnergy));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, row.MaxEnergy));
             store.Change(p =>
             {
                 p.teamLevel = 4;

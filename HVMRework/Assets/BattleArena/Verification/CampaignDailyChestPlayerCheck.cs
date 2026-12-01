@@ -19,7 +19,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
             Require(catalog.TryGetStage(1, out var stage), "Missing first campaign stage.");
-            var store = new JourneyStore(folder, () => PlayerJourney.Create(catalog, 100));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100));
             store.Change(p =>
             {
                 p.teamLevel = p.teamRewardClaimedThrough = p.teamRewardEarnedThrough = 25;
@@ -33,7 +33,7 @@ namespace BattleArena.Verification
                     new BossRaidChest { chestId=2, count=2 }, new BossRaidChest { chestId=3, count=3 }
                 };
             });
-            var service = new CampaignProgress(catalog, folder);
+            var service = ProfileStores.OpenProgress(catalog, folder);
             for (int i = 0; i < 10; i++)
             {
                 var fight = service.Enter(stage);
@@ -55,7 +55,7 @@ namespace BattleArena.Verification
         IEnumerator RunDailyChestPlayerCheck()
         {
             bool opening = checkMode == "daily-chest-open";
-            var service = new CampaignProgress(CampaignCatalog.Load(), folder);
+            var service = ProfileStores.OpenProgress(CampaignCatalog.Load(), folder);
             string proof = Path.Combine(folder, "daily-chest-paid.txt");
             yield return AwaitButton("Quests");
             if (opening)

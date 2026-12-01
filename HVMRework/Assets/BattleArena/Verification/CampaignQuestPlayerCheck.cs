@@ -11,7 +11,7 @@ namespace BattleArena.Verification
     {
         void AcceptEarnedTeamReward()
         {
-            var service = new CampaignProgress(CampaignCatalog.Load(), folder);
+            var service = ProfileStores.OpenProgress(CampaignCatalog.Load(), folder);
             var reward = service.GetPendingTeamReward();
             Require(reward!=null,"A team reward screen appeared without a corresponding pending grant.");
             var before=Saved();
@@ -20,7 +20,7 @@ namespace BattleArena.Verification
             if (reward.Level==2 || reward.Level==3)
                 Require(after.coins==before.coins+(reward.Level==2 ? 400 : 1000) && after.energy==before.energy+4,
                     "The original level-two/three team reward was not paid on acceptance.");
-            var next=new CampaignProgress(CampaignCatalog.Load(), folder).GetPendingTeamReward();
+            var next=ProfileStores.OpenProgress(CampaignCatalog.Load(), folder).GetPendingTeamReward();
             Require(next==null || next.Level!=reward.Level,"Team reward is still available after payment.");
         }
 

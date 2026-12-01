@@ -23,7 +23,7 @@ namespace BattleArena.Verification
         void PrepareQuestBattleStory()
         {
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            new JourneyStore(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
             {
                 int stage=StoryStage;
                 for(int i=1;i<stage;i++)

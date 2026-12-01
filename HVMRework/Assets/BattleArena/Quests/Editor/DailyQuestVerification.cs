@@ -17,9 +17,9 @@ namespace BattleArena.Quests.Editor
             try
             {
                 var campaign = CampaignCatalog.Load();
-                var game = new CampaignProgress(campaign, folder);
-                var second = new CampaignProgress(campaign, folder);
-                var store = new JourneyStore(folder, () => throw new InvalidOperationException("Missing profile"));
+                var game = ProfileStores.OpenProgress(campaign, folder);
+                var second = ProfileStores.OpenProgress(campaign, folder);
+                var store = ProfileStores.OpenJourney(folder, () => throw new InvalidOperationException("Missing profile"));
                 campaign.TryGetStage(1, out var first);
                 Require(game.GetDailyQuests(out long day).All(q => q.Progress == 0), "Fresh counters");
                 store.Change(p =>
@@ -70,7 +70,7 @@ namespace BattleArena.Quests.Editor
                 game.ClaimDailyQuest(13,day);
                 Require(game.Profile.coins == 3700 && game.Profile.teamExperience == 2 && game.Profile.questSkillPurchases == 40,
                     "Skill payout or permanent ledger");
-                var restored = new CampaignProgress(campaign, folder);
+                var restored = ProfileStores.OpenProgress(campaign, folder);
                 Require(Status(restored,10).Claimed && Status(restored,13).Claimed && !Status(restored,17).Claimed, "Reopen paid entries");
                 store.Change(p => p.dailyQuests.utcDay = day - 1);
                 Require(restored.GetDailyQuests(out _).All(q => !q.Claimed && q.Progress == 0), "Previous day counters leaked");
@@ -195,8 +195,8 @@ namespace BattleArena.Quests.Editor
 
         static void CheckDungeonJournal(CampaignCatalog campaign,string directory)
         {
-            var game=new CampaignProgress(campaign,directory);
-            var store=new JourneyStore(directory,()=>throw new InvalidOperationException("Missing fixture"));
+            var game=ProfileStores.OpenProgress(campaign,directory);
+            var store=ProfileStores.OpenJourney(directory,()=>throw new InvalidOperationException("Missing fixture"));
             var daily=DailyQuestCatalog.Get(DailyQuestCatalog.DungeonBattles);
             var intro=IntroQuestCatalog.Load().Get(9);
             Require(DailyQuestCatalog.All.Count==19 && !daily.Available(10) && daily.Available(11) && daily.ChestPoint &&
@@ -224,7 +224,7 @@ namespace BattleArena.Quests.Editor
                 bool win=i==3;
                 var hp=win?empty:full;
                 game.FinishDungeon(1,entry.token,win,hp,full,allies,allies);
-                game=new CampaignProgress(campaign,directory);
+                game=ProfileStores.OpenProgress(campaign,directory);
                 game.FinishDungeon(1,entry.token,win,hp,full,allies,allies);
                 Require(game.Profile.IntroTaskProgress(intro)==i && Status(game,daily.Id).Progress==1,
                     "Repeated or restored settlement changed the count");
@@ -237,7 +237,7 @@ namespace BattleArena.Quests.Editor
             Require(game.Profile.coins==gold+5000 && game.Profile.teamLevel==12 && game.Profile.teamExperience==3 &&
                 game.Profile.introQuests.points==points+20 && game.GetDailyChestBoard().Points==1,
                 "Intro reward must give 5000 gold, 20 points and advance the team from level 11 with 8 XP to level 12 with 3 XP");
-            game=new CampaignProgress(campaign,directory);
+            game=ProfileStores.OpenProgress(campaign,directory);
             Require(!game.ClaimIntroQuest(9),"Repeated intro claim paid");
             Require(game.ClaimDailyQuest(daily.Id,day).Claimed,"Missing prior daily receipt");
             Require(game.Profile.coins==gold+5000 && game.Profile.teamLevel==12 && game.Profile.teamExperience==3 &&

@@ -17,7 +17,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             PrepareCombatEnergyCheck();
-            new JourneyStore(folder, () => throw new InvalidDataException("No stage 39 fixture.")).Change(p =>
+            ProfileStores.OpenJourney(folder, () => throw new InvalidDataException("No stage 39 fixture.")).Change(p =>
             {
                 p.heroes.Add(new HeroProgress { unitId = 660, level = 18, rank = 2, stars = 1,
                     trainedSkills = new List<LearnedSkill> { new LearnedSkill { skillId = 6602, level = 3 } } });

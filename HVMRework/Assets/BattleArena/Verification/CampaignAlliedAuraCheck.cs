@@ -37,7 +37,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             PrepareCombatEnergyCheck();
-            new JourneyStore(folder,()=>throw new InvalidDataException("Missing campaign fixture.")).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>throw new InvalidDataException("Missing campaign fixture.")).Change(p=>
             {
                 foreach (int unit in AlliedAuraTeam)
                 {

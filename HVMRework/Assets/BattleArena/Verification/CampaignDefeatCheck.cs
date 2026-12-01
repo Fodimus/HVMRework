@@ -19,7 +19,7 @@ namespace BattleArena.Verification
             var catalog=CampaignCatalog.Load();
             var stage=catalog.Stages.First(s=>s.ChapterId==24 && s.Level==1 && s.StageNumber==1);
             var region=CampaignChapterNotices.Load().For(24);
-            new JourneyStore(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>
             {
                 p.introductoryBattleWon=true; p.sideIntroductionLinesRead=2;
                 p.chapterAnnouncementsThrough=24;
@@ -31,7 +31,7 @@ namespace BattleArena.Verification
                 p.AddItem(290,1);
                 p.mapChapter=24; p.landingMap=LandingMap.Chapter;
             });
-            new CampaignProgress(catalog,folder).Enter(stage);
+            ProfileStores.OpenProgress(catalog,folder).Enter(stage);
         }
 
         IEnumerator RunCampaignDefeat()

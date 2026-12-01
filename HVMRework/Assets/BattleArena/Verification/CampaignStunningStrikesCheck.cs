@@ -18,7 +18,7 @@ namespace BattleArena.Verification
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
-            new JourneyStore(folder,()=>PlayerJourney.Create(catalog,70)).Change(p=>{
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,70)).Change(p=>{
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=30;
                 p.introductoryBattleWon=true;
                 p.completedStages=Enumerable.Range(1,13).ToList();
@@ -33,7 +33,7 @@ namespace BattleArena.Verification
                 p.landingMap=LandingMap.Chapter;
                 p.mapChapter=p.mapDifficulty=1;
             });
-            var progress=new CampaignProgress(catalog,folder);
+            var progress=ProfileStores.OpenProgress(catalog,folder);
             progress.ClaimCampaignQuest(40001);
             progress.PurchaseHero(4,0);
         }

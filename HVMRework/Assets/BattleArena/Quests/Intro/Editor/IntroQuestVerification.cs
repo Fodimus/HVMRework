@@ -21,7 +21,7 @@ namespace BattleArena.Quests.Editor
             var folder=Path.Combine(Path.GetTempPath(),"ba-intro-quests-"+Guid.NewGuid().ToString("N"));
             try
             {
-                var store=new JourneyStore(folder,()=>PlayerJourney.Create(catalog,200));
+                var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,200));
                 store.Change(p=>
                 {
                     p.teamLevel=p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=25;
@@ -29,7 +29,7 @@ namespace BattleArena.Quests.Editor
                     p.threeStarStages.Add(3); p.items.Add(new ItemQuantity {id=127,count=7});
                     p.questSkillPurchasesInitialized=true; p.questSkillPurchases=9; p.coins=80000;
                 });
-                var game=new CampaignProgress(catalog,folder);
+                var game=ProfileStores.OpenProgress(catalog,folder);
                 Check(game.Profile.IntroTaskProgress(quests.Get(1))==4 && game.Profile.IntroTaskProgress(quests.Get(3))==7,
                     "Conservative old save");
                 Reject(()=>game.ClaimIntroQuest(1)); Reject(()=>game.ClaimIntroQuest(7)); Reject(()=>game.ClaimIntroQuest(5));
@@ -52,7 +52,7 @@ namespace BattleArena.Quests.Editor
                     game.ClaimIntroQuest(12) && game.Profile.OpenIntroGroup()==4,"Gold expenditure and chapter completion");
                 Check(game.ClaimIntroQuest(16) && game.Profile.OpenIntroGroup()==5,"Team level and fifth group");
                 store.Change(p=>{p.introQuests.gemsSpent=240;p.gems=60;});
-                game=new CampaignProgress(catalog,folder);
+                game=ProfileStores.OpenProgress(catalog,folder);
                 Check(game.PurchaseEnergy(game.GetEnergyPurchase().UtcDay) && game.Profile.introQuests.gemsSpent==300,
                     "Crystals actually spent");
                 store.Change(p=>p.attempt=new StageAttempt {stageId=3,token="open"});
@@ -63,7 +63,7 @@ namespace BattleArena.Quests.Editor
                 Check(failed && !store.Load().introQuests.claimed.Contains(22),"Overflow rollback");
                 store.Change(p=>p.coins=65);
                 Check(game.ClaimIntroQuest(22) && game.Profile.coins==5065,"Actual gem purchase reward");
-                var again=new CampaignProgress(catalog,folder);
+                var again=ProfileStores.OpenProgress(catalog,folder);
                 Check(!again.ClaimIntroQuest(1) && !again.ClaimIntroQuest(22) && again.Profile.introQuests.claimed.Count==8 &&
                     again.Profile.introQuests.points==170 && again.Profile.coins==5065,"Restored profile and idempotence");
                 var guest=Guid.NewGuid().ToString("N");

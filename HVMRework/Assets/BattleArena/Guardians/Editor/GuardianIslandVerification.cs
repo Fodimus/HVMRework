@@ -33,11 +33,11 @@ namespace BattleArena.Editor
 
             var campaign = CampaignCatalog.Load();
             string path = Path.Combine(Path.GetTempPath(),"ba-guardian-validation-"+Guid.NewGuid().ToString("N"));
-            var store = new JourneyStore(path,() => PlayerJourney.Create(campaign,30));
+            var store = ProfileStores.OpenJourney(path,() => PlayerJourney.Create(campaign,30));
             try
             {
                 store.Change(p => { p.teamLevel=54; p.energy=30; });
-                var game = new CampaignProgress(campaign,path);
+                var game = ProfileStores.OpenProgress(campaign,path);
                 Refuses(() => game.EnterGuardian(20006));
                 store.Change(p => p.teamLevel=55);
                 Refuses(() => game.EnterGuardian(95006));
@@ -47,7 +47,7 @@ namespace BattleArena.Editor
                 Refuses(() => game.EnterGuardian(20007));
                 Refuses(() => game.FinishGuardian(95006,token,true));
                 Refuses(() => game.FinishGuardian(20006,"unrelated",true));
-                var resumed = new CampaignProgress(campaign,path);
+                var resumed = ProfileStores.OpenProgress(campaign,path);
                 Check(resumed.EnterGuardian(20006).token == token && resumed.FinishGuardian(20006,token,false) == 0 &&
                     !CampaignProgress.CanEnterGuardian(resumed.Profile,95006),"loss and resume");
                 long starting = resumed.Profile.coins;
@@ -66,7 +66,7 @@ namespace BattleArena.Editor
                 Check(preserved.attempt.token == hard && preserved.GuardianWinCount(95006)==0,"overflow rollback");
                 store.Change(p => p.coins=starting+5000);
                 Check(resumed.FinishGuardian(95006,hard,true)==20000,"advanced first win");
-                var final = new CampaignProgress(campaign,path).Profile;
+                var final = ProfileStores.OpenProgress(campaign,path).Profile;
                 Check(final.coins==starting+25000 && final.GuardianWinCount(20006)==2 && final.GuardianWinCount(95006)==1 &&
                     final.completedStages.Count==0 && final.energy==30 && !CampaignProgress.Pending(final),"persistent payout and wallet");
             }

@@ -22,9 +22,9 @@ namespace BattleArena.Pets.Editor
             string folder = Path.Combine(Path.GetTempPath(), "ba-pets-" + Guid.NewGuid().ToString("N"));
             try
             {
-                var game = new CampaignProgress(campaign, folder);
-                var other = new CampaignProgress(campaign, folder);
-                var store = new JourneyStore(folder, () => throw new InvalidOperationException("Missing profile"));
+                var game = ProfileStores.OpenProgress(campaign, folder);
+                var other = ProfileStores.OpenProgress(campaign, folder);
+                var store = ProfileStores.OpenJourney(folder, () => throw new InvalidOperationException("Missing profile"));
                 store.Change(p => { p.teamLevel = 22; p.pets = null; });
                 Reject(() => game.OpenPets());
                 Require(store.Load().pets == null || !store.Load().pets.initialized, "locked legacy profile");
@@ -106,7 +106,7 @@ namespace BattleArena.Pets.Editor
                 });
                 Reject(() => game.BindPetOwner(5111, 2, rev + 3));
                 game.BindPetOwner(petId, 18, rev + 3);
-                var restored = new CampaignProgress(campaign, folder);
+                var restored = ProfileStores.OpenProgress(campaign, folder);
                 Require(!restored.Profile.TryGetPetBond(2, out _, out _) &&
                     restored.Profile.TryGetPetBond(18, out var moved, out _) && moved.connectionLevel == 1 &&
                     restored.Profile.pets.activePetId == 0 && restored.Profile.pets.summonStones == 3,

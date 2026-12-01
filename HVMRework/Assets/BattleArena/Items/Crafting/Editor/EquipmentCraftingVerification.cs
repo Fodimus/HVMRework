@@ -21,9 +21,9 @@ namespace BattleArena.Items.Crafting.Editor
             try
             {
                 var campaign = CampaignCatalog.Load();
-                var one = new CampaignProgress(campaign, directory);
-                var stale = new CampaignProgress(campaign, directory);
-                var store = new JourneyStore(directory, () => throw new InvalidOperationException("Missing test profile"));
+                var one = ProfileStores.OpenProgress(campaign, directory);
+                var stale = ProfileStores.OpenProgress(campaign, directory);
+                var store = ProfileStores.OpenJourney(directory, () => throw new InvalidOperationException("Missing test profile"));
                 store.Change(p =>
                 {
                     p.coins = 4800;
@@ -44,7 +44,7 @@ namespace BattleArena.Items.Crafting.Editor
                 Require(stale.Profile.coins == 3900 && Count(stale.Profile, 223) == 1, "duplicate confirmation");
                 Reject(() => stale.CraftEquipmentItem(227, 0));
                 stale.CraftEquipmentItem(227, 1);
-                var reopened = new CampaignProgress(campaign, directory);
+                var reopened = ProfileStores.OpenProgress(campaign, directory);
                 var quote = reopened.GetCraftingQuote(254);
                 Require(quote.CanCraft && quote.Revision == 2 && quote.Ingredients.All(x => x.Owned == 1 && x.HasRecipe), "nested accounting");
                 store.Change(p => p.coins = 2999);
@@ -56,7 +56,7 @@ namespace BattleArena.Items.Crafting.Editor
                 Require(one.Profile.coins == 0 && Count(one.Profile, 254) == 1 && Count(one.Profile, 223) == 0
                     && Count(one.Profile, 227) == 0 && one.Profile.Hero(1).equipment.Length == 0, "one completed staff");
                 one.Equip(1, 0);
-                var saved = new CampaignProgress(campaign, directory).Profile;
+                var saved = ProfileStores.OpenProgress(campaign, directory).Profile;
                 Require(saved.Hero(1).equipment[0] == 254 && Count(saved, 254) == 0 && saved.equipmentCraftRevision == 3, "persisted slot");
                 Debug.Log("Crafting passed: 284 recipes, two fragment stacks, two intermediates, a staff, stale confirmations and equip.");
             }

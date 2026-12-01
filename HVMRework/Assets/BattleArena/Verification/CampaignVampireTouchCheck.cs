@@ -22,7 +22,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
             Require(catalog.TryGetStage(VampireStage, out var stage), "Missing Vampire Touch stage.");
-            new JourneyStore(folder, () => PlayerJourney.Create(catalog, 100)).Change(p =>
+            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100)).Change(p =>
             {
                 p.teamLevel = p.teamRewardEarnedThrough = p.teamRewardClaimedThrough = 75;
                 p.introductoryBattleWon = true;
@@ -36,7 +36,7 @@ namespace BattleArena.Verification
                 p.Hero(580).trainedSkills.Add(new LearnedSkill { skillId = 5804, level = 41 });
                 p.SetTeam(VampireParty);
             });
-            var progress = new CampaignProgress(catalog, folder);
+            var progress = ProfileStores.OpenProgress(catalog, folder);
             progress.ClaimCampaignQuest(40001);
             progress.PurchaseHero(4, 0);
         }

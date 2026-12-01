@@ -29,7 +29,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             PreparePetMineCheck();
-            new JourneyStore(folder, () => throw new InvalidDataException()).Change(profile =>
+            ProfileStores.OpenJourney(folder, () => throw new InvalidDataException()).Change(profile =>
             {
                 profile.teamLevel = profile.teamRewardEarnedThrough = profile.teamRewardClaimedThrough = 65;
                 profile.pets.roster.Clear();

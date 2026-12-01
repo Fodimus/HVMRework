@@ -19,7 +19,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             PrepareCombatEnergyCheck();
-            var store = new JourneyStore(folder, () => throw new InvalidDataException("Stage 39 fixture missing."));
+            var store = ProfileStores.OpenJourney(folder, () => throw new InvalidDataException("Stage 39 fixture missing."));
             store.Change(p =>
             {
                 foreach (int id in new[] { 2, 31, 4 })

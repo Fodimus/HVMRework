@@ -22,7 +22,7 @@ namespace BattleArena.Verification
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
-            new JourneyStore(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>
             {
                 p.teamLevel=p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=18;
                 p.introductoryBattleWon=true; p.sideIntroductionLinesRead=2;
@@ -47,7 +47,7 @@ namespace BattleArena.Verification
                 var list=client.CampaignMercenaryOffers(identity.Result.guildId,Saved().teamLevel);
                 yield return new WaitUntil(()=>list.IsCompleted);
                 var offer=list.Result.offers.Single(a=>a.available && a.hero.unitId==LoanUnit);
-                var wallet=new CampaignProgress(CampaignCatalog.Load(),folder);
+                var wallet=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
                 var order=wallet.ReserveCampaignHire(identity.Result.id,offer);
                 var payment=client.HireCampaignMercenary(order.guildId,order.postingId,order.requestId,order.teamLevel,order.price);
                 yield return new WaitUntil(()=>payment.IsCompleted);
@@ -132,7 +132,7 @@ namespace BattleArena.Verification
             var mail=inbox.Result.rewards.Single(r=>r.unitId==LoanUnit);
             if(checkMode=="campaign-loan-owner-pending")
             {
-                var wallet=new CampaignProgress(CampaignCatalog.Load(),folder);
+                var wallet=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
                 wallet.RememberHireMail(inbox.Result.rewards);
                 Require(wallet.ReserveHireRoyalty(mail.requestId),"Cannot reserve owner mail");
                 var ack=client.ClaimCampaignMercenaryReward(mail.requestId);

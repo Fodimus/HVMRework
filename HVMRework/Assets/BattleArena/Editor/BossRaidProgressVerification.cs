@@ -19,8 +19,8 @@ namespace BattleArena.Editor
                 if (raids.RequiredTeamLevel != 35 || raids.Stages.Count != 2 || !raids.TryGetStage(1001,out var raid) ||
                     !c.TryGetStage(1001,out var campaign) || raid.Battle.Waves[0].Enemies.Last().UnitId != 5033 ||
                     raid.Battle.Waves.Length != 1 || campaign.Waves.Length != 3) throw new Exception("Overlapping stage catalogs.");
-                var storage = new JourneyStore(path, () => PlayerJourney.Create(c, 30));
-                var game = new CampaignProgress(c,path);
+                var storage = ProfileStores.OpenJourney(path, () => PlayerJourney.Create(c, 30));
+                var game = ProfileStores.OpenProgress(c,path);
                 Reject(() => game.EnterBossRaid(1001));
                 storage.Change(p => { p.teamLevel=35; p.energy=19; });
                 Reject(() => game.EnterBossRaid(1001));
@@ -34,7 +34,7 @@ namespace BattleArena.Editor
                 Reject(() => game.EnterTimePortal(20001));
                 Reject(() => game.FinishBossRaid(1002,ticket.token,true));
                 Reject(() => game.FinishBossRaid(1001,Guid.NewGuid().ToString("N"),true));
-                game = new CampaignProgress(c,path);
+                game = ProfileStores.OpenProgress(c,path);
                 long gold = game.Profile.coins;
                 game.FinishBossRaid(1001,ticket.token,false);
                 if (game.Profile.energy!=100 || game.Profile.coins!=gold || game.Profile.BossRaidWinCount(1001)!=0 ||
@@ -47,7 +47,7 @@ namespace BattleArena.Editor
                     if (reward.ExperiencePerHero!=48 || reward.Gold!=2) throw new Exception("Experience or gold.");
                     Reject(() => game.FinishBossRaid(id,next.token,true));
                 }
-                game = new CampaignProgress(c,path);
+                game = ProfileStores.OpenProgress(c,path);
                 var end = game.Profile;
                 if (end.energy!=40 || end.coins!=gold+6 || end.BossRaidWinCount(1001)!=2 || end.BossRaidWinCount(1002)!=1 ||
                     end.BossRaidChestCount(5)!=2 || end.BossRaidChestCount(4)!=1 || end.heroes.Any(h=>h.experience!=144) ||

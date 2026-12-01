@@ -18,7 +18,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             PrepareCombatEnergyCheck();
-            var store = new JourneyStore(folder, () => throw new InvalidDataException("Missing stage 39 fixture."));
+            var store = ProfileStores.OpenJourney(folder, () => throw new InvalidDataException("Missing stage 39 fixture."));
             store.Change(p =>
             {
                 var king = new HeroProgress { unitId = 518, level = 32, rank = 4, stars = 3 };

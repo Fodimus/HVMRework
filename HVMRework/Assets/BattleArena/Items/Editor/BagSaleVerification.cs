@@ -17,8 +17,8 @@ namespace BattleArena.Items.Editor
             var directory = Path.Combine(Path.GetTempPath(), "battle-arena-bag-" + Guid.NewGuid().ToString("N"));
             try
             {
-                var game = new CampaignProgress(campaign, directory);
-                var store = new JourneyStore(directory, () => throw new InvalidOperationException("Missing fixture."));
+                var game = ProfileStores.OpenProgress(campaign, directory);
+                var store = ProfileStores.OpenJourney(directory, () => throw new InvalidOperationException("Missing fixture."));
                 store.Change(p =>
                 {
                     p.Hero(1).equipment = new[] {102};
@@ -28,7 +28,7 @@ namespace BattleArena.Items.Editor
                     p.AddItem(169, 2);
                 });
                 var quote = game.GetBagSale(102);
-                var other = new CampaignProgress(campaign, directory);
+                var other = ProfileStores.OpenProgress(campaign, directory);
                 var stale = other.GetBagSale(102);
                 long gold = game.Profile.coins;
                 Require(quote.UnitPrice == 50 && quote.Owned == 3 && quote.Maximum == 3, "Bag and equipment were mixed");
@@ -46,7 +46,7 @@ namespace BattleArena.Items.Editor
                 Require(pick.Owned == 1 && pick.Maximum == 0, "Tool without sell price");
                 Reject(() => game.SellBagItem(4000, 1, 1, pick.Revision));
                 Require(game.SellBagItem(102, 3, again.Owned, again.Revision) == 150, "Sell complete remaining stack");
-                var restored = new CampaignProgress(campaign, directory);
+                var restored = ProfileStores.OpenProgress(campaign, directory);
                 Require(restored.Profile.coins == gold + 250 && !restored.GetBagItems().Any(i => i.ItemId == 102) &&
                     restored.Profile.Hero(1).equipment[0] == 102 && restored.GetBagSale(169).Owned == 2,
                     "Committed receipt, unsold potion or equipped rune was lost on reload");

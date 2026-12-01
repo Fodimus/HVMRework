@@ -19,7 +19,7 @@ namespace BattleArena.Verification
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var definitions=OverviewPets();
             Require(definitions.Length==3,"Arrow must have three documented compatible pets");
-            new JourneyStore(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
             {
                 bool rating=checkMode.Contains("-rating-");
                 p.introductoryBattleWon=true;

@@ -50,7 +50,7 @@ namespace BattleArena.Verification
         void PrepareBookBoundary(int stars)
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) throw new InvalidOperationException("Use a fresh book boundary profile.");
-            new JourneyStore(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
             {
                 p.introductoryBattleWon=true;
                 p.sideIntroductionLinesRead=2;
@@ -114,7 +114,7 @@ namespace BattleArena.Verification
         {
             var catalog=StoryBookCatalog.Load();
             var granted=catalog.rewards.Where(r=>r.CanGrant).ToArray();
-            var other=new CampaignProgress(CampaignCatalog.Load(),folder);
+            var other=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
             int initialPoints=SkillProgressionRules.Load().MaxSkillPoints;
             yield return AwaitButton("MissionRead1");
             if(!checkMode.EndsWith("-cold",StringComparison.Ordinal))
@@ -192,7 +192,7 @@ namespace BattleArena.Verification
             var after=Saved();
             Require(after.forbiddenBookGoldClaimed && after.coins==6253 && after.energy==energy && !after.forbiddenBookFirstRewardClaimed &&
                 !ButtonNamed("MissionClaim12") && ButtonNamed("MissionClaim3"),"Gold payment changed the three-star reward or paid an incorrect amount.");
-            var other=new CampaignProgress(CampaignCatalog.Load(),folder);
+            var other=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
             other.ClaimForbiddenBookGold();
             Require(other.Profile.coins==after.coins,"Second claim credited another 3000 gold.");
             yield return press("MissionRead1",0,null); yield return VerifySpread(1);
@@ -219,7 +219,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder,"campaign-v1.json")))
                 throw new InvalidOperationException("Expiry check requires a new isolated verification profile.");
-            new JourneyStore(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
             {
                 p.sideIntroductionLinesRead=2;
                 p.introductoryBattleWon=true;
@@ -312,7 +312,7 @@ namespace BattleArena.Verification
             if (checkMode.EndsWith("-expired",StringComparison.Ordinal))
             {
                 yield return AwaitButton("Stage2");
-                var state=new CampaignProgress(CampaignCatalog.Load(),folder);
+                var state=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
                 int energy=state.Profile.energy;
                 state.ClaimFirstForbiddenBookReward();
                 Require(!state.HasBookIntroduction && state.SecretMissionSecondsLeft==0 && state.Profile.energy==energy
@@ -412,7 +412,7 @@ namespace BattleArena.Verification
                 Require(!ButtonNamed("EpisodeDialogNext") && !ButtonNamed("MissionClose"),"The dismissed mission reopened on cold launch.");
                 yield return press("OpenSecretMission",0,null); yield return AwaitButton("MissionRead1");
                 int balance=Saved().energy;
-                var state=new CampaignProgress(CampaignCatalog.Load(),folder);
+                var state=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
                 state.ClaimFirstForbiddenBookReward();
                 Require(state.Profile.energy==balance && !ButtonNamed("MissionClaim3") && state.GetBagItems().All(i=>i.ItemId!=100022),
                     "A duplicate claim paid out or the quest book appeared in the regular bag.");

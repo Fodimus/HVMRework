@@ -18,7 +18,7 @@ namespace BattleArena.Verification
             var campaign = CampaignCatalog.Load();
             Require(campaign.TryGetTeamLevel(1, out var start), "First level missing");
             Require(campaign.TryGetStage(1, out var stage), "First stage missing");
-            var store = new JourneyStore(folder, () => PlayerJourney.Create(campaign, start.MaxEnergy));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, start.MaxEnergy));
             store.Change(p =>
             {
                 p.coins = 500000;
@@ -28,7 +28,7 @@ namespace BattleArena.Verification
                 p.Hero(1).equipment = new[] {102};
                 p.Hero(1).level = 12;
             });
-            var service = new CampaignProgress(campaign, folder);
+            var service = ProfileStores.OpenProgress(campaign, folder);
             for (int i = 0; i < 9; i++)
             {
                 var attempt = service.Enter(stage);

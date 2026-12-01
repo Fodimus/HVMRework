@@ -15,8 +15,8 @@ namespace BattleArena.Pets
             try
             {
                 var catalog=CampaignCatalog.Load();
-                var campaign=new CampaignProgress(catalog,folder);
-                var store=new JourneyStore(folder,()=>throw new InvalidDataException());
+                var campaign=ProfileStores.OpenProgress(catalog,folder);
+                var store=ProfileStores.OpenJourney(folder,()=>throw new InvalidDataException());
                 long start=1728000000+20*3600;
                 int[] ids={1,2,4,8,45};
                 Action<bool,string> check=(ok,message)=>{if (!ok) throw new InvalidOperationException("Assignments: "+message);};
@@ -56,12 +56,12 @@ namespace BattleArena.Pets
                     check(!campaign.TryClaimPetAssignment(expertId,out _) && campaign.GetPetAssignmentBoard().Keys==11,"early claim");
                 }
                 using(PetAssignmentClock.UseVerificationTime(start+7199))
-                    check(new CampaignProgress(catalog,folder).GetPetAssignmentBoard().Keys==11,"disk restore before key");
+                    check(ProfileStores.OpenProgress(catalog,folder).GetPetAssignmentBoard().Keys==11,"disk restore before key");
                 using(PetAssignmentClock.UseVerificationTime(start+7200))
                     check(campaign.GetPetAssignmentBoard().Keys==12 && campaign.GetPetAssignmentBoard().NextKeyAt==0,"one key in two hours");
                 using(PetAssignmentClock.UseVerificationTime(start+28800))
                 {
-                    campaign=new CampaignProgress(catalog,folder);
+                    campaign=ProfileStores.OpenProgress(catalog,folder);
                     var board=campaign.GetPetAssignmentBoard();
                     check(board.Offers.Length==7 && board.Offers.Count(o=>o.Status=="open")==6 &&
                         board.Offers.Select(o=>o.Place).Distinct().Count()==7 && board.Offers.Single(o=>o.Id==expertId).Status=="ready",
@@ -70,7 +70,7 @@ namespace BattleArena.Pets
                     long previousStones=campaign.Profile.pets.summonStones,previousScrolls=campaign.Profile.pets.powerScrolls;
                     check(campaign.TryClaimPetAssignment(expertId,out var receipt) && receipt.Id==expertId &&
                         receipt.Stones==1 && receipt.Scrolls==12 && receipt.Items.Length==0,"published expert reward");
-                    check(!new CampaignProgress(catalog,folder).TryClaimPetAssignment(expertId,out _) &&
+                    check(!ProfileStores.OpenProgress(catalog,folder).TryClaimPetAssignment(expertId,out _) &&
                         campaign.Profile.pets.summonStones==previousStones+1 && campaign.Profile.pets.powerScrolls==previousScrolls+12,
                         "idempotent reward on disk");
                     var normal=campaign.GetPetAssignmentBoard().Offers.First(o=>o.Difficulty==1);

@@ -15,8 +15,8 @@ namespace BattleArena.Pets.Editor
             string dir=Path.Combine(Path.GetTempPath(),"ba-pet-skill-"+Guid.NewGuid().ToString("N"));
             try
             {
-                var progress=new CampaignProgress(catalog,dir);
-                var store=new JourneyStore(dir,()=>PlayerJourney.Create(catalog,30));
+                var progress=ProfileStores.OpenProgress(catalog,dir);
+                var store=ProfileStores.OpenJourney(dir,()=>PlayerJourney.Create(catalog,30));
                 store.Change(p=>{
                     p.teamLevel=23;
                     var ledger=p.EnsurePetSystem();
@@ -34,7 +34,7 @@ namespace BattleArena.Pets.Editor
                 progress.TrainPetSkill(5110,0,rev);
                 progress.TrainPetSkill(5110,0,rev);
                 Reject(()=>progress.TrainPetSkill(5110,0,rev+1));
-                var restored=new CampaignProgress(catalog,dir);
+                var restored=ProfileStores.OpenProgress(catalog,dir);
                 var pet=restored.Profile.SelectedCampaignPet();
                 if (pet.PrimaryLevel!=2 || pet.SupportLevel!=0 || restored.Profile.pets.powerScrolls!=19 ||
                     restored.Profile.pets.revision!=rev+1) throw new InvalidOperationException("Pet skill receipt or saved levels.");

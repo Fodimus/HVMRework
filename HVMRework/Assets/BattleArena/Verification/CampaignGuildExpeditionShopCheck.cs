@@ -91,7 +91,7 @@ namespace BattleArena.Verification
             yield return PressVisibleWindowButton("GuildShopOffer1");
             yield return new WaitForSecondsRealtime(.36f);
             yield return new WaitForEndOfFrame();Capture("guild-shop-purchase.png");
-            var progress=new CampaignProgress(CampaignCatalog.Load(),folder);
+            var progress=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
             var stock=progress.Profile.guildExpeditionShop;
             var quote=stock.rows[0].Quote(stock.level,out _,out _);
             long gems=progress.Profile.gems,gold=progress.Profile.coins;

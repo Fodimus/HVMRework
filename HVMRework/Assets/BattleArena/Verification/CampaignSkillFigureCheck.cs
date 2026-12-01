@@ -25,7 +25,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var campaign = CampaignCatalog.Load();
             Require(campaign.TryGetTeamLevel(1, out var level), "Missing first team level");
-            var store = new JourneyStore(folder, () => PlayerJourney.Create(campaign, level.MaxEnergy));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, level.MaxEnergy));
             store.Change(p =>
             {
                 foreach (int id in FigureParty)
@@ -36,7 +36,7 @@ namespace BattleArena.Verification
                 p.landingMap=LandingMap.Chapter;
                 p.mapChapter=p.mapDifficulty=1;
             });
-            var progress = new CampaignProgress(campaign,folder);
+            var progress = ProfileStores.OpenProgress(campaign,folder);
             progress.ClaimCampaignQuest(40001);
             if(progress.Profile.Hero(4)==null) progress.PurchaseHero(4,0);
         }

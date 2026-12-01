@@ -19,7 +19,7 @@ namespace BattleArena.Verification
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
             Require(catalog.TryGetStage(112,out var stage),"Missing stage 112");
-            new JourneyStore(folder,()=>PlayerJourney.Create(catalog,100)).Change(p=>{
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,100)).Change(p=>{
                 p.introductoryBattleWon=true;
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=95;
                 p.energy=100;p.energyUpdatedAt=DateTimeOffset.UtcNow.ToUnixTimeSeconds();

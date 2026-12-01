@@ -23,7 +23,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var campaign = CampaignCatalog.Load();
             Require(campaign.TryGetStage(InjuryStage, out var stage), "Missing Napalm stage.");
-            new JourneyStore(folder, () => PlayerJourney.Create(campaign, 100)).Change(p =>
+            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, 100)).Change(p =>
             {
                 p.introductoryBattleWon = true;
                 p.teamLevel = p.teamRewardClaimedThrough = p.teamRewardEarnedThrough = 105;

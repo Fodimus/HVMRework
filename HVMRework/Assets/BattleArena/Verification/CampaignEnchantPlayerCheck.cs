@@ -18,7 +18,7 @@ namespace BattleArena.Verification
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
-            var store=new JourneyStore(folder,()=>PlayerJourney.Create(catalog,70));
+            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,70));
             store.Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=21;
@@ -28,7 +28,7 @@ namespace BattleArena.Verification
                 foreach(int itemId in rank.ItemIds) p.AddItem(itemId,1);
                 p.items.Add(new ItemQuantity{id=368,count=1});p.items.Add(new ItemQuantity{id=368,count=1});
             });
-            new CampaignProgress(catalog,folder).Equip(1,3);
+            ProfileStores.OpenProgress(catalog,folder).Equip(1,3);
         }
 
         IEnumerator EnchantPlayerScenario()
