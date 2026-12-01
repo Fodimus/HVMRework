@@ -25,6 +25,11 @@ namespace BattleArena.Editor.Builds
             if (scenes.Length == 0)
                 throw new InvalidOperationException("No enabled scenes in Build Settings.");
 
+            // Addressables content first: the Player loads every table and asset from these bundles.
+            UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.BuildPlayerContent(out var content);
+            if (!string.IsNullOrEmpty(content.Error))
+                throw new BuildFailedException("Addressables content build failed: " + content.Error);
+
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = scenes,

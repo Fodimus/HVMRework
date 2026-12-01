@@ -12,7 +12,7 @@ from PIL import Image, ImageOps
 
 project = Path(__file__).resolve().parents[1]
 source = project.parent / "BattleArenaRPG-184531/port-assets"
-output = project / "Assets/BattleArena/Resources/BattleArena/Presentation/SecretBook"
+output = project / "Assets/BattleArena/Content/BattleArena/Presentation/SecretBook"
 output.mkdir(exist_ok=True)
 copyfile(source / "main/shared/gamedata/art/story_event/bg.jpg", output / "Room.jpg")
 chapters = source / "additional/gamedata/art/story_event/chapters"

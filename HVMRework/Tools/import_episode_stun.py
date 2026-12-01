@@ -31,7 +31,7 @@ def bake():
         for index, pose in enumerate(poses):
             sheet.paste(render(pose, scale, lo, hi), (index % 8 * 128, index // 8 * 96))
 
-    dest = PROJECT / "Assets/BattleArena/Resources/BattleArena/Presentation/EpisodeBattle/Stun.png"
+    dest = PROJECT / "Assets/BattleArena/Content/BattleArena/Presentation/EpisodeBattle/Stun.png"
     sheet.save(dest)
     meta = dest.with_suffix(".png.meta")
     if not meta.exists():

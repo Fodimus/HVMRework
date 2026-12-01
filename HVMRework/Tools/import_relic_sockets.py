@@ -7,7 +7,7 @@ from PIL import Image, ImageChops
 from web_ui_skins import ROOT, UI, background, meta, skin
 
 archive = ROOT.parent / "BattleArenaRPG-184531"
-destination = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows"
+destination = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows"
 
 
 def save(name, picture):

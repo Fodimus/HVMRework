@@ -6,7 +6,7 @@ from PIL import Image, ImageChops
 from web_ui_skins import ROOT, UI, skin, skins, meta
 
 
-DEST = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows"
+DEST = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows"
 ART_ROOTS = [UI.parent / "gamedata/art", UI.parents[1] / "additional/gamedata/art"]
 
 

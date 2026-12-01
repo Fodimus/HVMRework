@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -20,7 +21,7 @@ namespace BattleArena.Presentation
 
         CampaignAtlasMasks()
         {
-            using var reader=new BinaryReader(new MemoryStream(Resources.Load<TextAsset>("BattleArena/Presentation/Maps/AtlasReveal").bytes));
+            using var reader=new BinaryReader(new MemoryStream(GameAssets.Load<TextAsset>("BattleArena/Presentation/Maps/AtlasReveal").bytes));
             Width=reader.ReadInt16(); Height=reader.ReadInt16();
             int count=reader.ReadInt16();
             for(int i=0;i<count;i++)
@@ -64,7 +65,7 @@ namespace BattleArena.Presentation
         {
             openChapters=new HashSet<int>(unlocked);
             reveal=CampaignAtlasMasks.Load().MakeFogMask(openChapters);
-            material=new Material(Resources.Load<Shader>("BattleArena/Presentation/Maps/CampaignClouds"));
+            material=new Material(GameAssets.Load<Shader>("BattleArena/Presentation/Maps/CampaignClouds"));
             material.SetTexture("_Reveal",reveal);
             image.material=material;
         }

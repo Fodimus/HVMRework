@@ -13,7 +13,7 @@ project = Path(__file__).resolve().parents[1]
 def meta(path):
     if Path(str(path)+".meta").exists():
         return
-    sample = project / ("Assets/BattleArena/Resources/BattleArena/Presentation/SecretBook/Chapter1.json.meta" if path.suffix==".bytes" else "Assets/BattleArena/Resources/BattleArena/Presentation/EpisodeBattle/Speaker1Loop.png.meta")
+    sample = project / ("Assets/BattleArena/Content/BattleArena/Presentation/SecretBook/Chapter1.json.meta" if path.suffix==".bytes" else "Assets/BattleArena/Content/BattleArena/Presentation/EpisodeBattle/Speaker1Loop.png.meta")
     guid = uuid.uuid5(uuid.NAMESPACE_URL, path.relative_to(project).as_posix()).hex
     text = sample.read_text().splitlines()
     Path(str(path)+".meta").write_text("\n".join("guid: "+guid if line.startswith("guid: ") else line for line in text)+"\n")

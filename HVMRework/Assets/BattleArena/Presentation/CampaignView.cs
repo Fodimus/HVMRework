@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -112,7 +113,7 @@ namespace BattleArena.Presentation
         {
             if (!art.TryGetValue(path, out Texture2D texture))
             {
-                texture = Resources.Load<Texture2D>("BattleArena/Presentation/" + path);
+                texture = GameAssets.Load<Texture2D>("BattleArena/Presentation/" + path);
                 art[path] = texture;
             }
             return texture;

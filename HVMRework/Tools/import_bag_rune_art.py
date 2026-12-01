@@ -11,7 +11,7 @@ from web_ui_skins import background, meta, skin, skins, UI
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT.parent / "BattleArenaRPG-184531"
 CONTENT = SOURCE / "additional-content"
-OUT = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows/RuneAtlas.png"
+OUT = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows/RuneAtlas.png"
 TYPES = ("hp", "pdmg", "mdmg", "pdef", "mres", "crm", "crp", "bottle")
 
 

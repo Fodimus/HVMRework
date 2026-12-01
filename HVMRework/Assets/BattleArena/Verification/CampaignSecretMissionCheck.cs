@@ -8,6 +8,7 @@ using BattleArena.Presentation;
 using BattleArena.Progression;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Verification
 {
@@ -339,7 +340,7 @@ namespace BattleArena.Verification
                 Require(ButtonNamed("Next") && result.BestStageStars(2)>=1 && !CampaignProgress.Pending(result)
                     && result.GetItemCount(100022)==1 && result.forbiddenBookStartedAt>0,
                     "Stage two did not award the forbidden book.");
-                var bookIcon=Resources.Load<Texture2D>("BattleArena/ItemIcons/100022");
+                var bookIcon=GameAssets.Load<Texture2D>("BattleArena/ItemIcons/100022");
                 var resultWindow=ButtonNamed("Next").transform.parent;
                 var trophy=resultWindow.GetComponentsInChildren<RawImage>().Single(image=>
                     image.name.StartsWith("LootIcon",StringComparison.Ordinal) && image.texture==bookIcon);

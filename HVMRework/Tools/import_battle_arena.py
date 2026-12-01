@@ -9,7 +9,7 @@ from PIL import Image, ImageOps
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-RESOURCES = PROJECT / "Assets/BattleArena/Resources/BattleArena"
+RESOURCES = PROJECT / "Assets/BattleArena/Content/BattleArena"
 
 
 def write_changed(path, data):
@@ -106,7 +106,7 @@ def import_portrait(unit, portraits):
     data = BytesIO()
     canvas.save(data, "JPEG", quality=94, subsampling=0)
     write_changed(target, data.getvalue())
-    return "Resources/BattleArena/Portraits/" + target.name
+    return "Content/BattleArena/Portraits/" + target.name
 
 
 def build(root):

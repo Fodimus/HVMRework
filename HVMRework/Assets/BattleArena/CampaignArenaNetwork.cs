@@ -7,6 +7,7 @@ using BattleArena.Combat;
 using BattleArena.Online;
 using BattleArena.Presentation;
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena
 {
@@ -21,7 +22,7 @@ namespace BattleArena
         bool arenaSearchUnrated,arenaRevealingMatch,arenaCancelPending;
 
         ArenaPlayerCard arenaAllyCard,arenaOpponentCard;
-        Texture2D ArenaGuestAvatar() => Resources.Load<Texture2D>("BattleArena/HeroEquippedLooks/HeroThunder_rare_1");
+        Texture2D ArenaGuestAvatar() => GameAssets.Load<Texture2D>("BattleArena/HeroEquippedLooks/HeroThunder_rare_1");
 
         ArenaPlayerCard ArenaSearchSelf() => ArenaPlayerCard.Waiting(arenaGuest,progress.Profile.teamLevel,
             arenaHistory?.self?.rating??0,ArenaGuestAvatar());

@@ -4,6 +4,7 @@ using BattleArena.CityEvents;
 using BattleArena.Progression;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -124,9 +125,9 @@ namespace BattleArena.Presentation
         {
             if(prize.type==9) return Art("FirstEpisode/Energy");
             if(prize.type==43 && prize.choose) return Art("CityEvents/add_rune_0"+prize.tag);
-            if(prize.type==0 && prize.tag=="legend") return Resources.Load<Texture2D>("BattleArena/LeagueChestIcons/legend");
+            if(prize.type==0 && prize.tag=="legend") return GameAssets.Load<Texture2D>("BattleArena/LeagueChestIcons/legend");
             if(prize.type==1 && Items.ItemCatalog.Load().TryGetItem(prize.id,out var item) && !string.IsNullOrEmpty(item.Icon))
-                return Resources.Load<Texture2D>("BattleArena/ItemIcons/"+item.Icon);
+                return GameAssets.Load<Texture2D>("BattleArena/ItemIcons/"+item.Icon);
             string name=prize.type switch{17=>"icons_currency_attackpoints",28=>"icons_currency_skin_coins",
                 40=>"icons_currency_pet_coins",41=>"icons_currency_pet_fragments",44=>"icons_currency_paragon_mana",
                 46=>"icons_currency_essence",100=>"pair_chest",107=>"skillpoints",_=>null};

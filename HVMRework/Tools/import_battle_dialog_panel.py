@@ -16,7 +16,7 @@ for part in resource.findall("BasisSkin"):
     sx, sy, sw, sh = map(int, part.find("State[@name='normal']").get("offset").split())
     assert (w,h) == (sw,sh)
     panel.paste(atlas.crop((2*sx,2*sy,2*(sx+w),2*(sy+h))), (2*x,2*y))
-dest = project / "Assets/BattleArena/Resources/BattleArena/Presentation/EpisodeBattle/DialogPanel.png"
+dest = project / "Assets/BattleArena/Content/BattleArena/Presentation/EpisodeBattle/DialogPanel.png"
 panel.save(dest)
 meta = dest.with_suffix(".png.meta")
 if not meta.exists():

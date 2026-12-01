@@ -10,7 +10,7 @@ namespace BattleArena.Editor
     public static class HeroPrefabs
     {
         public const string Folder = "Assets/BattleArena/Prefabs/Heroes";
-        private const string PortraitFolder = "Assets/BattleArena/Resources/BattleArena/Portraits";
+        private const string PortraitFolder = "Assets/BattleArena/Content/BattleArena/Portraits";
 
         [MenuItem("Tools/Battle Arena/Generate hero prefabs")]
         public static void Generate()

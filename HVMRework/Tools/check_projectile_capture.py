@@ -11,7 +11,7 @@ from PIL import Image
 from import_battle_figures import PROJECT
 from projectile_blend_layers import over
 
-EFFECTS=PROJECT/"Assets/BattleArena/Resources/BattleArena/Presentation/Effects"
+EFFECTS=PROJECT/"Assets/BattleArena/Content/BattleArena/Presentation/Effects"
 IDS=(21,22,31,100,103,121,451,452)
 
 

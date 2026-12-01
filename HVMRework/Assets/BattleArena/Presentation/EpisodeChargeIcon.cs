@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -19,7 +20,7 @@ namespace BattleArena.Presentation
             raycastTarget=false;
             enabled=icon;
             if(!icon) return;
-            chargeMaterial=new Material(Resources.Load<Shader>("BattleArena/Presentation/EpisodeBattle/SkillCharge"));
+            chargeMaterial=new Material(GameAssets.Load<Shader>("BattleArena/Presentation/EpisodeBattle/SkillCharge"));
             material=chargeMaterial;
             SetCharge(0);
         }
@@ -34,7 +35,7 @@ namespace BattleArena.Presentation
 
         public void BindReadyPortrait(RawImage glow,Texture2D sourceMask)
         {
-            glowMaterial=new Material(Resources.Load<Shader>("BattleArena/Presentation/EpisodeBattle/ReadyPortrait"));
+            glowMaterial=new Material(GameAssets.Load<Shader>("BattleArena/Presentation/EpisodeBattle/ReadyPortrait"));
             glowMaterial.SetTexture("_FrameMask",sourceMask);
             glow.material=glowMaterial;
         }

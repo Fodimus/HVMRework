@@ -14,7 +14,7 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
 DEFAULT_ARCHIVE = PROJECT.parent / "BattleArenaRPG-184531"
-CAMPAIGN = "Assets/BattleArena/Resources/BattleArena/CampaignStages.json"
+CAMPAIGN = "Assets/BattleArena/Content/BattleArena/CampaignStages.json"
 
 
 def read_json(path):

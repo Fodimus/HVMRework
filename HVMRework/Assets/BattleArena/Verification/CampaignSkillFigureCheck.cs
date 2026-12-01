@@ -10,6 +10,7 @@ using BattleArena.Presentation;
 using BattleArena.Progression;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Verification
 {
@@ -60,12 +61,12 @@ namespace BattleArena.Verification
             Require(battle != null && battle.Heroes.Select(h => h.UnitId).SequenceEqual(FigureParty),
                 "Use a fresh verification GUID for skill-figures");
 
-            var idle = JsonUtility.FromJson<CampaignView.FigureClips>(Resources.Load<TextAsset>(
+            var idle = JsonUtility.FromJson<CampaignView.FigureClips>(GameAssets.Load<TextAsset>(
                 "BattleArena/Presentation/Actors/Clips").text).actors.ToDictionary(c => c.unitId);
-            var skills = JsonUtility.FromJson<CampaignView.SkillFigureClips>(Resources.Load<TextAsset>(
+            var skills = JsonUtility.FromJson<CampaignView.SkillFigureClips>(GameAssets.Load<TextAsset>(
                 "BattleArena/Presentation/SkillActors/Clips").text).clips
                 .Where(c=>battle.Heroes.Any(hero=>hero.UnitId==c.unitId && hero.UltimateSkillId==c.skillId)).ToDictionary(c=>c.unitId);
-            var moves=JsonUtility.FromJson<CampaignView.MotionClips>(Resources.Load<TextAsset>(
+            var moves=JsonUtility.FromJson<CampaignView.MotionClips>(GameAssets.Load<TextAsset>(
                 "BattleArena/Presentation/ActorMotion/Clips").text).clips.ToDictionary(c=>c.texture);
             var figures = battle.Heroes.Select((h, i) => GameObject.Find("Ally" + i).transform
                 .Find("Actor/AnimatedFigure").GetComponent<RawImage>()).ToArray();

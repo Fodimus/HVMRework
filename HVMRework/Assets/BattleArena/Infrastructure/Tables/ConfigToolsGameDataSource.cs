@@ -61,17 +61,4 @@ namespace BattleArena.Infrastructure
     {
         public GameDataBridge(IGameDataSource source) => GameData.Source = source;
     }
-
-#if UNITY_EDITOR
-    // Editor tools, importers and edit-mode tests run without a Zenject container; give them the same source.
-    static class EditorGameDataSource
-    {
-        [UnityEditor.InitializeOnLoadMethod]
-        static void Install()
-        {
-            try { GameData.Source ??= new ConfigToolsGameDataSource(new ResourcesTableAssetReader()); }
-            catch (InvalidOperationException error) { UnityEngine.Debug.LogWarning(error.Message + " Run ba_config_manifest."); }
-        }
-    }
-#endif
 }

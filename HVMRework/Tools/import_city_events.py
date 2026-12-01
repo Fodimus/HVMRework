@@ -11,7 +11,7 @@ from battle_figure_rig import Rig
 from import_battle_figures import render
 from web_ui_skins import ROOT, UI, background, meta, skin, skins
 
-ART = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation"
+ART = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation"
 ARCHIVE = ROOT.parent / "BattleArenaRPG-184531"
 OUT = ART / "CityEvents"
 SNAPSHOT = ROOT / "Assets/BattleArena/CityEvents/Source~/published-city-events.json.gz"

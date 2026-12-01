@@ -8,7 +8,7 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 AREA = PROJECT / "Assets/BattleArena"
 SOURCE = AREA / "Tournaments/Source~/tournament-access.json"
-RESOURCE = AREA / "Resources/BattleArena/TournamentCatalog.json"
+RESOURCE = AREA / "Content/BattleArena/TournamentCatalog.json"
 
 
 def read(path):

@@ -15,7 +15,7 @@ from self_test import request, running
 from spaceport_self_test import roster
 
 
-CATALOG = Path(__file__).resolve().parents[2] / "Assets/BattleArena/Resources/BattleArena/CityEvents.json"
+CATALOG = Path(__file__).resolve().parents[2] / "Assets/BattleArena/Content/BattleArena/CityEvents.json"
 
 
 def free_port():

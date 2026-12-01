@@ -6,7 +6,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 evidence = root / "Docs" / "Наблюдения" / "Питомцы"
-out = root / "Assets/BattleArena/Pets/Resources/BattleArena/PetAssignments.json"
+out = root / "Assets/BattleArena/Pets/Content/BattleArena/PetAssignments.json"
 
 
 def compile_rules():

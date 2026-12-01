@@ -12,7 +12,7 @@ from uuid import uuid4
 
 
 PROJECT = Path(__file__).resolve().parents[2]
-RESOURCES = PROJECT / "Assets/BattleArena/Resources/BattleArena"
+RESOURCES = PROJECT / "Assets/BattleArena/Content/BattleArena"
 
 
 def read(path):

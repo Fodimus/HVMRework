@@ -7,7 +7,7 @@ from PIL import Image
 
 from web_ui_skins import ROOT, UI, background, meta, skin, skins
 
-dest = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows"
+dest = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows"
 template = dest.parent / "Interface/Star.png.meta"
 resources = {node.get("name"): node for node in ET.parse(UI / "common/nx_templates.xml").iter("Resource")}
 for node in ET.parse(UI / "guild/skin.xml").iter("Resource"):

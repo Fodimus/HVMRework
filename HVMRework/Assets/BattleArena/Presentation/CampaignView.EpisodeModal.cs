@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -39,7 +40,7 @@ namespace BattleArena.Presentation
             }
             if(!active) return;
             if(!episodeFocus)
-                episodeFocus=new Material(Resources.Load<Shader>("BattleArena/Presentation/EpisodeBattle/Focus"));
+                episodeFocus=new Material(GameAssets.Load<Shader>("BattleArena/Presentation/EpisodeBattle/Focus"));
             episodeFocus.SetFloat("_Strength",Mathf.Clamp01(strength));
             if(focusApplied) return;
             focusedSpeaker=speaker;
@@ -91,7 +92,7 @@ namespace BattleArena.Presentation
             episodeDialogPose = !onMap;
             dialogueAdvance = advance;
             if (!episodeFocus)
-                episodeFocus = new Material(Resources.Load<Shader>("BattleArena/Presentation/EpisodeBattle/Focus"));
+                episodeFocus = new Material(GameAssets.Load<Shader>("BattleArena/Presentation/EpisodeBattle/Focus"));
             episodeFocus.SetFloat("_Strength", 1);
             if (!onMap)
             {

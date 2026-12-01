@@ -3,6 +3,7 @@ using System.Collections;
 using BattleArena.Campaign;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -187,7 +188,7 @@ namespace BattleArena.Presentation
                 var viewport=Area(cell,"CoverViewport",0,0,108,202);
                 viewport.gameObject.AddComponent<RectMask2D>();
                 var animation=Area(viewport,"CoverAnimation",0,0,108,202).gameObject.AddComponent<IllustrationMotionGraphic>();
-                var motion=Resources.Load<TextAsset>("BattleArena/Presentation/SecretMission/Cover"+chapter+"Motion");
+                var motion=GameAssets.Load<TextAsset>("BattleArena/Presentation/SecretMission/Cover"+chapter+"Motion");
                 animation.Play(motion,Art("SecretMission/Cover"+chapter+"Atlas"),0,true,"Cover"+chapter);
             }
             MissionArt(cell,"CoverFrame",0,0,108,202);

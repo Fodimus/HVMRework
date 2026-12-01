@@ -17,7 +17,7 @@ def short_squad_frame():
 
 
 def main():
-    dest = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows"
+    dest = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows"
     textures = {
         "CampaignHireLocked": skin("nx_common_green_button", 80, 22, "disabled"),
         "CampaignHireMessage": background(226, 124, []),

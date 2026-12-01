@@ -4,6 +4,7 @@ using System.Linq;
 using BattleArena.Campaign;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -87,7 +88,7 @@ namespace BattleArena.Presentation
                     var image=pair.Image;
                     var rect=image.rectTransform;
                     bool visible=rect.anchoredPosition.x+rect.rect.width>left-48 && rect.anchoredPosition.x<left+width+48;
-                    if(visible && !image.texture) image.texture=Resources.Load<Texture2D>("BattleArena/Presentation/Maps/"+pair.Key);
+                    if(visible && !image.texture) image.texture=GameAssets.Load<Texture2D>("BattleArena/Presentation/Maps/"+pair.Key);
                     image.enabled=visible && image.texture;
                     if(!visible) image.texture=null;
                 }

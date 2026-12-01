@@ -6,6 +6,7 @@ using BattleArena.Items;
 using BattleArena.Presentation;
 using BattleArena.Progression;
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena
 {
@@ -61,7 +62,7 @@ namespace BattleArena
             if (current==Screen.LoginCalendar && !loginCalendarDetail) OpenLoginCalendar();
         }
 
-        static Texture2D CalendarArt(string key) => Resources.Load<Texture2D>("BattleArena/Presentation/Interface/"+key);
+        static Texture2D CalendarArt(string key) => GameAssets.Load<Texture2D>("BattleArena/Presentation/Interface/"+key);
         LoginGiftCard CalendarCard(LoginCalendarDay d,LoginMonth month,CalendarGift earned)
         {
             var cat=LoginCalendarCatalog.Load();
@@ -141,7 +142,7 @@ namespace BattleArena
         {
             loginCalendarDetail=true;
             view.ShowLoginDay(ProfileText(),"Сундук за серию входов",prize.Claimed?"Награда получена":"Легендарный сундук за 10 дней подряд",
-                Resources.Load<Texture2D>("BattleArena/LeagueChestIcons/legend"),
+                GameAssets.Load<Texture2D>("BattleArena/LeagueChestIcons/legend"),
                 prize.Claimed?"CalendarDone":"CalendarTakeStreak",prize.Claimed?"К календарю":"Открыть сундук",()=>
                 {
                     if(prize.Claimed) {OpenLoginCalendar();return;}

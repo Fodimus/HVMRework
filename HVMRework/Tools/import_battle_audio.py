@@ -61,7 +61,7 @@ def read_actions(path, recordings, missing):
 
 
 def main():
-    out = PROJECT / 'Assets/BattleArena/Resources/BattleArena/Audio'
+    out = PROJECT / 'Assets/BattleArena/Content/BattleArena/Audio'
     roots = [DEFAULT_ARCHIVE/'port-assets'/group for group in ('additional','main')]
     recordings = {}
     for root in roots:

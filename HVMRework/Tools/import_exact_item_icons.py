@@ -14,7 +14,7 @@ def main():
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
     archive=root.parent/"BattleArenaRPG-184531"
-    resources=root/"Assets/BattleArena/Resources/BattleArena"
+    resources=root/"Assets/BattleArena/Content/BattleArena"
     out=resources/"ItemIcons"
     template=(out/"1321.jpg.meta").read_text()
     keys={item["Icon"] for item in json.loads((resources/"ItemsCatalog.json").read_text(encoding="utf-8-sig"))["Items"]}

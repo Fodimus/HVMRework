@@ -9,7 +9,7 @@ from PIL import Image
 from web_ui_skins import ROOT, UI, background, meta, skin, skins
 
 ARCHIVE = ROOT.parent / "BattleArenaRPG-184531"
-RESOURCES = ROOT / "Assets/BattleArena/Resources/BattleArena"
+RESOURCES = ROOT / "Assets/BattleArena/Content/BattleArena"
 WINDOWS = RESOURCES / "Presentation/Windows"
 CATALOG = RESOURCES / "HeroRelicSkills.json"
 CONTENT = ARCHIVE / "additional-content"

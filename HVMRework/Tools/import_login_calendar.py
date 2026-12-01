@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "Assets" / "BattleArena"
-RESOURCE = ASSETS / "Resources" / "BattleArena"
+RESOURCE = ASSETS / "Content" / "BattleArena"
 
 
 def read_json(path):

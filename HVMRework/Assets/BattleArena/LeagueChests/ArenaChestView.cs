@@ -6,6 +6,7 @@ using BattleArena.Items;
 using BattleArena.Online;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -94,7 +95,7 @@ namespace BattleArena.Presentation
         static Texture2D LeagueChestIcon(int type)
         {
             string key=type switch {0=>"wood",1=>"silver",2=>"gold",3=>"royal",4 or 100=>"heroes",5=>"legend",_=>null};
-            return key==null ? null : Resources.Load<Texture2D>("BattleArena/LeagueChestIcons/"+key);
+            return key==null ? null : GameAssets.Load<Texture2D>("BattleArena/LeagueChestIcons/"+key);
         }
         static string ChestDuration(long seconds)
         {
@@ -110,7 +111,7 @@ namespace BattleArena.Presentation
         }
 
         RawImage ChestDockArt(RectTransform root,string name,float x,float y,float w,float h) =>
-            Picture(root,name,x,y,w,h,Resources.Load<Texture2D>("BattleArena/ChestDock/"+name));
+            Picture(root,name,x,y,w,h,GameAssets.Load<Texture2D>("BattleArena/ChestDock/"+name));
 
         IllustrationMotionGraphic ChestMotion(RectTransform parent,string name,string art,string motion,float x,float y,float w,float h)
         {
@@ -123,7 +124,7 @@ namespace BattleArena.Presentation
         static void PlayChestMotion(IllustrationMotionGraphic graphic,string art,string motion)
         {
             const string path="BattleArena/ChestDock/";
-            graphic.Play(Resources.Load<TextAsset>(path+art+motion),Resources.Load<Texture2D>(path+art+"Atlas"),
+            graphic.Play(GameAssets.Load<TextAsset>(path+art+motion),GameAssets.Load<Texture2D>(path+art+"Atlas"),
                 0,motion!="Opening",motion);
         }
 
@@ -259,7 +260,7 @@ namespace BattleArena.Presentation
             float w=Width/EpisodeScale;
             var root=(RectTransform)screen.Find("ArenaMap");
             var overlay=Area(root,"ArenaChestReceipt",0,0,w,320);
-            var background=Resources.Load<Texture2D>("BattleArena/ChestDock/Opening");
+            var background=GameAssets.Load<Texture2D>("BattleArena/ChestDock/Opening");
             float fill=Mathf.Max(w/background.width,320f/background.height);
             float bw=background.width*fill,bh=background.height*fill;
             Picture(overlay,"OpeningBackdrop",(w-bw)/2,(320-bh)/2,bw,bh,background).raycastTarget=true;
@@ -272,8 +273,8 @@ namespace BattleArena.Presentation
                 Picture(overlay,name+"Icon",x+80,4,22,18,icon,true);
                 EpisodeModalText(overlay,name,amount.ToString("N0"),x+4,2,73,20,12,TextAnchor.MiddleRight);
             }
-            Wallet("Gold",gold,0,Resources.Load<Texture2D>("BattleArena/ChestDock/gold"));
-            Wallet("Gems",gems,110,Resources.Load<Texture2D>("BattleArena/ChestDock/gems"));
+            Wallet("Gold",gold,0,GameAssets.Load<Texture2D>("BattleArena/ChestDock/gold"));
+            Wallet("Gems",gems,110,GameAssets.Load<Texture2D>("BattleArena/ChestDock/gems"));
             Wallet("ArenaCoins",coins,220,Art("ArenaMap/Coin"));
             var cross=EpisodeArt(overlay,"CloseButton",w-30,5,25,26);
             EpisodeArt(overlay,"Cross",w-25,9,15,16);

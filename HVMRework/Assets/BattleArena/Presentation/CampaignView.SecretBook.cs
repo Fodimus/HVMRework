@@ -4,6 +4,7 @@ using BattleArena.Campaign;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -87,7 +88,7 @@ namespace BattleArena.Presentation
             bookViewport = Vector2.zero;
             LayoutSecretBook();
             var opening=Area(bookSpread,"BookOpening",21,-7,433,298).gameObject.AddComponent<IllustrationMotionGraphic>();
-            var motion=Resources.Load<TextAsset>("BattleArena/Presentation/SecretBook/"+clip+"Motion");
+            var motion=GameAssets.Load<TextAsset>("BattleArena/Presentation/SecretBook/"+clip+"Motion");
             opening.Play(motion,Art("SecretBook/MotionAtlas"),(lowerChapter-1)*2,false,clip=="Open"?"Opening"+number:clip);
             StartCoroutine(PlayBookMotion(opening,pages));
         }

@@ -7,7 +7,7 @@ Requires Python 3.9+, numpy and Pillow. Example, from the Unity project:
 
 The destination receives Clips.json and two 1024×512 PNGs per unit. With --reuse, complete
 existing sheets in the supplied directory are validated and copied. Outputs can be staged
-outside Assets, then copied into Resources/BattleArena/Presentation/Actors together.
+outside Assets, then copied into Content/BattleArena/Presentation/Actors together.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -307,7 +307,7 @@ def bake_roster(args, units):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--archive', type=Path, default=DEFAULT_ARCHIVE)
-    parser.add_argument('--campaign', type=Path, default=PROJECT/'Assets/BattleArena/Resources/BattleArena/CampaignStages.json')
+    parser.add_argument('--campaign', type=Path, default=PROJECT/'Assets/BattleArena/Content/BattleArena/CampaignStages.json')
     select = parser.add_mutually_exclusive_group(required=True)
     select.add_argument('--chapter', type=int)
     select.add_argument('--units', type=int, nargs='+')

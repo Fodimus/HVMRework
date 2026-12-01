@@ -10,7 +10,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 
 // Reads the Unity project's published tables for the replay and coverage tools.
-// "BattleArena/ItemsCatalog" resolves to <root>/**/Resources/BattleArena/ItemsCatalog.json; the fighter catalog
+// "BattleArena/ItemsCatalog" resolves to <root>/**/Content/BattleArena/ItemsCatalog.json; the fighter catalog
 // to Fighters.battlefighters. Like JsonUtility, only public instance fields are deserialized.
 internal sealed class ToolGameDataSource : IGameDataSource
 {
@@ -33,7 +33,7 @@ internal sealed class ToolGameDataSource : IGameDataSource
     private object Load<T>(string key)
     {
         string extension = typeof(T) == typeof(FighterCatalog) ? ".battlefighters" : ".json";
-        string suffix = Path.DirectorySeparatorChar + "Resources" + Path.DirectorySeparatorChar
+        string suffix = Path.DirectorySeparatorChar + "Content" + Path.DirectorySeparatorChar
             + key.Replace('/', Path.DirectorySeparatorChar) + extension;
         string path = Directory.EnumerateFiles(root, Path.GetFileName(suffix), SearchOption.AllDirectories)
             .Single(candidate => candidate.EndsWith(suffix, StringComparison.Ordinal));

@@ -3,6 +3,7 @@ using System.Linq;
 using BattleArena.Titans;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -11,7 +12,7 @@ namespace BattleArena.Presentation
         const float TitanMapTop=86, TitanViewportWidth=1090, TitanViewportHeight=Height-TitanMapTop;
         // The central arena and the four approach islands register the 1600-high point map within the JPEG.
         const float TitanPointMapHeight=1600;
-        static Texture2D TitanArt(string name) => Resources.Load<Texture2D>("BattleArena/TitanMaps/"+name);
+        static Texture2D TitanArt(string name) => GameAssets.Load<Texture2D>("BattleArena/TitanMaps/"+name);
         static string TitanHomeIcon(int id) => id switch {1=>"Book",2=>"Chest",3=>"main_boss",4=>"Items",5=>"Market",7=>"Arena",_=>null};
 
         void TitanHomeHall(string heading,string profile)

@@ -9,7 +9,7 @@ from ui_illustration_motion import atlas, write_clip
 from web_ui_skins import ROOT, UI, meta, skin
 
 
-OUT = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/ArenaSearch"
+OUT = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/ArenaSearch"
 RIGS = UI.parent / "images/animations"
 FPS = 30
 

@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ARENA = Path(__file__).resolve().parents[1] / "Assets/BattleArena"
-RESOURCES = ARENA / "Resources/BattleArena"
+RESOURCES = ARENA / "Content/BattleArena"
 
 
 def read(path):

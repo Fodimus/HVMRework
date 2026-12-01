@@ -13,7 +13,7 @@ from import_battle_figures import DEFAULT_ARCHIVE, PROJECT, render
 def main():
     tables = DEFAULT_ARCHIVE / "game-tables/embedded"
     art = DEFAULT_ARCHIVE / "port-assets"
-    output = PROJECT / "Assets/BattleArena/Titans/Resources/BattleArena/TitanMaps"
+    output = PROJECT / "Assets/BattleArena/Titans/Content/BattleArena/TitanMaps"
     output.mkdir(parents=True, exist_ok=True)
     def rows(name):
         return json.loads((tables / (name+".json")).read_bytes())

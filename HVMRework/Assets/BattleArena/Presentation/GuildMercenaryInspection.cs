@@ -8,6 +8,7 @@ using BattleArena.Online;
 using BattleArena.Progression;
 using UnityEngine;
 using BattleArena.Tables;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -94,7 +95,7 @@ namespace BattleArena.Presentation
                 var (x,y)=positions[slot];
                 var mask=EpisodeArt(p,"ItemMask",x,y,44,39);
                 mask.gameObject.AddComponent<UnityEngine.UI.Mask>().showMaskGraphic=false;
-                var icon=Picture(mask.rectTransform,"CampGearIcon"+slot,0,0,44,39,Resources.Load<Texture2D>("BattleArena/ItemIcons/"+item.Icon),true);
+                var icon=Picture(mask.rectTransform,"CampGearIcon"+slot,0,0,44,39,GameAssets.Load<Texture2D>("BattleArena/ItemIcons/"+item.Icon),true);
                 if(worn==0) icon.color=new Color(.32f,.32f,.32f);
                 EpisodeArt(p,"ItemFrame",x,y,44,39);
                 EpisodeClick(p,"CampGear"+slot,x,y,44,39,()=>explain(item.Name,item.Description));
@@ -115,7 +116,7 @@ namespace BattleArena.Presentation
                 string name=HeroSkillDetails.ReadName(definition,skill);
                 var row=Area(list.content,"CampSkillRow"+slot.SkillId,0,i*53,178,50);
                 WindowArt(row,"HeroPlate",0,0,178,50);
-                var icon=Picture(row,"CampSkillIcon"+skill.Id,6,4,50,44,Resources.Load<Texture2D>("BattleArena/SkillIcons/"+Path.GetFileNameWithoutExtension(slot.IconPath??"")),true);
+                var icon=Picture(row,"CampSkillIcon"+skill.Id,6,4,50,44,GameAssets.Load<Texture2D>("BattleArena/SkillIcons/"+Path.GetFileNameWithoutExtension(slot.IconPath??"")),true);
                 if(locked){icon.color=new Color(.48f,.48f,.48f);WindowArt(row,"HeroSkillLock",31,0,22,22);}
                 EpisodeModalText(row,"CampSkillName"+skill.Id,name,58,3,117,20,11,TextAnchor.MiddleLeft);
                 var grade=HeroRankStyle.At(rank);

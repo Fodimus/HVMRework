@@ -6,7 +6,7 @@ from web_ui_skins import ROOT, UI, background, meta, skin, skins
 
 
 def write(name, image):
-    out = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows"
+    out = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows"
     path = out / (name + ".png")
     buffer = BytesIO()
     image.save(buffer, format="PNG", optimize=True)

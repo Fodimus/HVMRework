@@ -4,6 +4,7 @@ using BattleArena.Collection;
 using BattleArena.Combat;
 using BattleArena.Items;
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -93,7 +94,7 @@ namespace BattleArena.Presentation
             {
                 if (!catalog.TryGetItem(rank.ItemIds[i],out var item)) continue;
                 float x=4+i*28;
-                var icon=Resources.Load<Texture2D>("BattleArena/ItemIcons/"+item.Icon);
+                var icon=GameAssets.Load<Texture2D>("BattleArena/ItemIcons/"+item.Icon);
                 Picture(list.content,"GearPreview"+i,x,104,27,26,icon,true);
                 EpisodeArt(list.content,"ItemFrame",x,104,27,26);
             }

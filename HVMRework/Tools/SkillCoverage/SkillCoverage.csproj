@@ -14,7 +14,7 @@
     <Compile Include="$(Game)/Verification/CombatPiercingCheck.cs" />
     <Compile Include="$(Game)/Verification/CombatStunningStrikesCheck.cs" />
     <Compile Include="$(Game)/Tests/Domain/Replay/RavenWoundsChecks.cs" Link="RavenWoundsChecks.cs" />
-    <Content Include="$(Game)/Pets/Resources/BattleArena/Pets.json" Link="Pets.json" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="$(Game)/Resources/BattleArena/ItemsCatalog.json;$(Game)/Ranks/Resources/BattleArena/HeroRankBonuses.json;$(Game)/Combat/Resources/BattleArena/CombatTimings.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(Game)/Pets/Content/BattleArena/Pets.json" Link="Pets.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(Game)/Content/BattleArena/ItemsCatalog.json;$(Game)/Ranks/Content/BattleArena/HeroRankBonuses.json;$(Game)/Combat/Content/BattleArena/CombatTimings.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

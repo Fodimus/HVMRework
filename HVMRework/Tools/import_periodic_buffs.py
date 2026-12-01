@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 COMBAT = ROOT / "Assets/BattleArena/Combat"
 SOURCE = COMBAT / "Source~"
-FIGHTERS = ROOT / "Assets/BattleArena/Resources/BattleArena/Fighters.battlefighters"
+FIGHTERS = ROOT / "Assets/BattleArena/Content/BattleArena/Fighters.battlefighters"
 
 
 def load(path):

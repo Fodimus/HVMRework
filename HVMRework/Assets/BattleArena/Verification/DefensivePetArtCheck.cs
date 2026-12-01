@@ -8,6 +8,7 @@ using BattleArena.Combat;
 using BattleArena.Pets;
 using BattleArena.Progression;
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena.Verification
 {
@@ -26,7 +27,7 @@ namespace BattleArena.Verification
         public static string Run()
         {
             const string prefix="BattleArena/Presentation/Pets/";
-            var sheets=JsonUtility.FromJson<SheetCatalog>(Resources.Load<TextAsset>(prefix+"BattleClips").text);
+            var sheets=JsonUtility.FromJson<SheetCatalog>(GameAssets.Load<TextAsset>(prefix+"BattleClips").text);
             var fighters=FighterCatalog.Load();
             var stages=CampaignCatalog.Load();
             var rules=PetCatalog.Load();
@@ -55,7 +56,7 @@ namespace BattleArena.Verification
                 if(hud!=expectedStat+"\n"+HeroSkillDetails.TagName(e.tag)+"   +12,5")
                     throw new InvalidDataException("Неверный получатель или тип защитной ауры "+e.id+": "+hud);
                 var clip=sheets.Clips.Single(c=>c.Id==e.id);
-                var image=Resources.Load<Texture2D>(prefix+e.id+"-idle");
+                var image=GameAssets.Load<Texture2D>(prefix+e.id+"-idle");
                 if (!image || image.width!=512 || image.height!=512 || clip.Idle<=0 || clip.Attack!=0 || clip.DisplaySize!=164)
                     throw new InvalidDataException("Нет исходной стойки "+e.id);
             }

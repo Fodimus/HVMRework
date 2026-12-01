@@ -58,7 +58,7 @@ def bake(archive, output, unit, name, skill, duration, *, clip="start", prefix="
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
-    parser.add_argument("--output", type=Path, default=PROJECT / "Assets/BattleArena/Resources/BattleArena/Presentation/Effects")
+    parser.add_argument("--output", type=Path, default=PROJECT / "Assets/BattleArena/Content/BattleArena/Presentation/Effects")
     args = parser.parse_args()
     bake(args.archive, args.output, "HeroRaven_rare_1", "Raven_rare_1_sp2_goal", 42, 2)
     bake(args.archive, args.output, "HeroRaven", "Raven_sp3_explosion", 43, 1.6667)

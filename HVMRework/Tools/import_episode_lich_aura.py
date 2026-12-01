@@ -61,8 +61,8 @@ def bake(archive, output):
     output.parent.mkdir(parents=True,exist_ok=True)
     sheet.save(output)
     if not Path(str(output)+".meta").exists():
-        template=PROJECT/"Assets/BattleArena/Resources/BattleArena/Presentation/SkillActors/10.png.meta"
-        asset="Assets/BattleArena/Resources/BattleArena/Presentation/EpisodeBattle/LichAura.png"
+        template=PROJECT/"Assets/BattleArena/Content/BattleArena/Presentation/SkillActors/10.png.meta"
+        asset="Assets/BattleArena/Content/BattleArena/Presentation/EpisodeBattle/LichAura.png"
         guid=uuid.uuid5(uuid.NAMESPACE_URL,asset).hex
         Path(str(output)+".meta").write_text("\n".join("guid: "+guid if s.startswith("guid: ") else
             s.replace("enableMipMap: 1","enableMipMap: 0").replace("nPOTScale: 1","nPOTScale: 0")
@@ -73,6 +73,6 @@ def bake(archive, output):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive",type=Path,default=DEFAULT_ARCHIVE)
-    parser.add_argument("--output",type=Path,default=PROJECT/"Assets/BattleArena/Resources/BattleArena/Presentation/EpisodeBattle/LichAura.png")
+    parser.add_argument("--output",type=Path,default=PROJECT/"Assets/BattleArena/Content/BattleArena/Presentation/EpisodeBattle/LichAura.png")
     args=parser.parse_args()
     bake(args.archive,args.output)

@@ -11,7 +11,7 @@ from PIL import Image
 from import_battle_figures import DEFAULT_ARCHIVE, PROJECT, Rig, render, visible_bounds
 
 
-DESTINATION = PROJECT / "Assets/BattleArena/Resources/BattleArena/Presentation/EpisodeBattle"
+DESTINATION = PROJECT / "Assets/BattleArena/Content/BattleArena/Presentation/EpisodeBattle"
 # Match the resting portrait's framing. Leave room for the sword and helmet at the
 # extremes of the loop. All frames share one origin, including the listener's poses.
 SIDE_PADDING = .08

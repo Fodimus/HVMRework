@@ -12,7 +12,7 @@ from PIL import Image, ImageChops
 PROJECT = Path(__file__).resolve().parents[1]
 ARCHIVE = PROJECT.parent / "BattleArenaRPG-184531"
 SOURCE = ARCHIVE / "port-assets" / "main"
-OUT = PROJECT / "Assets/BattleArena/Resources/BattleArena/Presentation/EpisodeBattle"
+OUT = PROJECT / "Assets/BattleArena/Content/BattleArena/Presentation/EpisodeBattle"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -78,7 +78,7 @@ icons_by_skill = {g["skill_id"]: g["icon"] for r in slots for g in r["groups"] i
 for unit, rig in [(1, "HeroThunder"), (2, "HeroArrow"), (45, "HeroForestPriestess")]:
     source = SOURCE / "gamedata/art/avatar" / (rig + "_rare_1.jpg")
     shutil.copyfile(source, OUT / f"Portrait{unit}.jpg")
-    icon = PROJECT / f"Assets/BattleArena/Resources/BattleArena/SkillIcons/{icons_by_skill[unit * 10]}.jpg"
+    icon = PROJECT / f"Assets/BattleArena/Content/BattleArena/SkillIcons/{icons_by_skill[unit * 10]}.jpg"
     im = Image.open(icon).convert("RGBA")
     im.putalpha(ImageChops.multiply(im.getchannel("A"), mask.resize(im.size, Image.Resampling.LANCZOS)))
     im.save(OUT / f"Skill{unit}.png")

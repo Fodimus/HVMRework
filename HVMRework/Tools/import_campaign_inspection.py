@@ -6,7 +6,7 @@ from web_ui_skins import ROOT, UI, background, meta, skin, skins
 
 
 def main():
-    out = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/FirstEpisode"
+    out = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/FirstEpisode"
     for relative in ("campaign/skin.xml", "player_cell/nx_skin.xml", "battle_end/skin.xml"):
         for row in ElementTree.parse(UI / relative).iter("Resource"):
             if row.get("type") == "ResourceSkin":

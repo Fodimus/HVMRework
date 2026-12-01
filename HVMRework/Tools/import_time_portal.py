@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'Assets/BattleArena'
-RESOURCE = ASSETS / 'Resources/BattleArena'
+RESOURCE = ASSETS / 'Content/BattleArena'
 SNAPSHOT = ASSETS / 'Portals/Source~/time-portal.json'
 ARCHIVE = ROOT.parent / 'BattleArenaRPG-184531'
 

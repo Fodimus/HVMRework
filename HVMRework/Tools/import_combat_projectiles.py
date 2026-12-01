@@ -111,10 +111,10 @@ def bake_action_swarm(archive, output, entry):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
-    parser.add_argument("--output", type=Path, default=PROJECT / "Assets/BattleArena/Resources/BattleArena/Presentation/Effects")
+    parser.add_argument("--output", type=Path, default=PROJECT / "Assets/BattleArena/Content/BattleArena/Presentation/Effects")
     parser.add_argument("--skills", type=int, nargs="+", help="Rebuild the selected skill IDs")
     args = parser.parse_args()
-    manifest = PROJECT / "Assets/BattleArena/Resources/BattleArena/Presentation/Effects/ProjectileClips.json"
+    manifest = PROJECT / "Assets/BattleArena/Content/BattleArena/Presentation/Effects/ProjectileClips.json"
     clips = json.loads(manifest.read_text(encoding="utf-8"))["clips"]
     skills = {row["id"]: row for row in json.loads(
         (args.archive / "game-tables/live-balance/skills.json").read_text(encoding="utf-8-sig"))}

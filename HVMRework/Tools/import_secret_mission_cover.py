@@ -14,7 +14,7 @@ from PIL import Image
 from import_battle_figures import DEFAULT_ARCHIVE, PROJECT, Rig, render
 
 
-DESTINATION = PROJECT / "Assets/BattleArena/Resources/BattleArena/Presentation/SecretMission"
+DESTINATION = PROJECT / "Assets/BattleArena/Content/BattleArena/Presentation/SecretMission"
 CELL = (180, 330)
 COLUMNS = 16
 # The first chapter uses the sixth illustration in the original cover order.
@@ -64,7 +64,7 @@ def bake(archive, chapter, output):
         output = output or destination
         output.parent.mkdir(exist_ok=True, parents=True)
         sheet.save(output)
-    meta = PROJECT / "Assets/BattleArena/Resources/BattleArena/Presentation/EpisodeBattle/Speaker1Loop.png.meta"
+    meta = PROJECT / "Assets/BattleArena/Content/BattleArena/Presentation/EpisodeBattle/Speaker1Loop.png.meta"
     guid = uuid.uuid5(uuid.NAMESPACE_URL, destination.relative_to(PROJECT).as_posix()).hex
     lines = ["guid: " + guid if value.startswith("guid: ") else value for value in meta.read_text().splitlines()]
     Path(str(output) + ".meta").write_text("\n".join(lines) + "\n", encoding="utf-8")

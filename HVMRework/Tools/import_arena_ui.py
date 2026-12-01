@@ -18,7 +18,7 @@ from web_ui_skins import UI, background, meta, skin, skins
 sys.path.insert(0,str(archive/"recovery-tools"))
 from export_art import entries,texture
 
-out=PROJECT/"Assets/BattleArena/Resources/BattleArena/Presentation/ArenaMap"
+out=PROJECT/"Assets/BattleArena/Content/BattleArena/Presentation/ArenaMap"
 out.mkdir(exist_ok=True)
 meta(out,out.parent/"FirstEpisode.meta")
 catalog={r["path_hash"]:r for r in csv.DictReader((archive/"active-catalog.csv").open(encoding="utf-8-sig"))}

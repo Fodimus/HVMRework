@@ -1,4 +1,5 @@
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena
 {
@@ -9,7 +10,7 @@ namespace BattleArena
         {
             return string.IsNullOrEmpty(fighter.PortraitPath)
                 ? null
-                : Resources.Load<Texture2D>("BattleArena/Portraits/" + fighter.SourceKey);
+                : GameAssets.Load<Texture2D>("BattleArena/Portraits/" + fighter.SourceKey);
         }
     }
 }

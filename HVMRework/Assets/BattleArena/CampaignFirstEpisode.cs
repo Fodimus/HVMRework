@@ -7,6 +7,7 @@ using BattleArena.Items;
 using BattleArena.Presentation;
 using BattleArena.Progression;
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena
 {
@@ -64,7 +65,7 @@ namespace BattleArena
             fighters.TryGetFighter(id,out var def);
             Texture2D portrait=null;
             if(Array.IndexOf(FirstPortraitOrder,id)>=0)
-                portrait=Resources.Load<Texture2D>("BattleArena/Presentation/EpisodeBattle/Portrait"+id);
+                portrait=GameAssets.Load<Texture2D>("BattleArena/Presentation/EpisodeBattle/Portrait"+id);
             return new EpisodePortrait { Id=id,Level=level,Stars=stars,Name=def?.DisplayName,
                 Role=def!=null && def.UnitFields.TryGetNumber("role",out var role) ? (int)role : 0,
                 Image=portrait ? portrait : Portrait(id) };

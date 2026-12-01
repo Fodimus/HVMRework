@@ -8,7 +8,7 @@ import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RESOURCES = ROOT / "Assets/BattleArena/Resources/BattleArena"
+RESOURCES = ROOT / "Assets/BattleArena/Content/BattleArena"
 ARCHIVE = ROOT / "Assets/BattleArena/Quests/Source~/campaign-lines.json.gz"
 STAGE_NAME = re.compile(r"#\{stage\.(\d+)\.name\}")
 

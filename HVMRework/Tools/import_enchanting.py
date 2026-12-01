@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "Assets/BattleArena/Items/Enchanting/Source~/enchanting.json"
-OUTPUT = ROOT / "Assets/BattleArena/Resources/BattleArena/EquipmentEnchanting.json"
+OUTPUT = ROOT / "Assets/BattleArena/Content/BattleArena/EquipmentEnchanting.json"
 
 
 def main():

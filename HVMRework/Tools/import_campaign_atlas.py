@@ -12,7 +12,7 @@ from PIL import Image, ImageFilter
 from web_ui_skins import ROOT, UI, background, meta
 
 
-ART = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation"
+ART = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation"
 DEST = ART / "Maps"
 SOURCE = UI.parent / "images/scenes/campaign/map"
 SPRITES = UI.parents[1] / "ui-sprites"

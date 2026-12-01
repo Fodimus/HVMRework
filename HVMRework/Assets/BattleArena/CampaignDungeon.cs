@@ -6,6 +6,7 @@ using BattleArena.Items;
 using BattleArena.Presentation;
 using BattleArena.Progression;
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena
 {
@@ -82,8 +83,8 @@ namespace BattleArena
         Texture2D DungeonRewardIcon(DungeonReward reward)
         {
             if (reward.Type==1 && ItemCatalog.Load().TryGetItem(reward.ItemId,out var item)) return ItemIcon(item);
-            if (reward.Type==9) return Resources.Load<Texture2D>("BattleArena/Presentation/Interface/LoginEnergy");
-            if (reward.Type==21) return Resources.Load<Texture2D>("BattleArena/Presentation/Dungeon/Coin");
+            if (reward.Type==9) return GameAssets.Load<Texture2D>("BattleArena/Presentation/Interface/LoginEnergy");
+            if (reward.Type==21) return GameAssets.Load<Texture2D>("BattleArena/Presentation/Dungeon/Coin");
             return null;
         }
 
@@ -91,7 +92,7 @@ namespace BattleArena
         {
             if (!string.IsNullOrEmpty(key) && key!=fighter.SourceKey)
             {
-                var texture=Resources.Load<Texture2D>("BattleArena/Presentation/Dungeon/"+key);
+                var texture=GameAssets.Load<Texture2D>("BattleArena/Presentation/Dungeon/"+key);
                 if (texture) return texture;
             }
             return Portrait(fighter.UnitId);

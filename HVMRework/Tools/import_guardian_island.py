@@ -35,7 +35,7 @@ def capture(folder):
 
 
 def produce(source):
-    fighters = {r["unitId"]: r for r in load(ASSETS / "Resources/BattleArena/Fighters.battlefighters")["fighters"]}
+    fighters = {r["unitId"]: r for r in load(ASSETS / "Content/BattleArena/Fighters.battlefighters")["fighters"]}
     islands = []
     for row in source["islands"]:
         node, record, quest = row["map"], row["record"], row["quest"]
@@ -81,7 +81,7 @@ if __name__ == "__main__":
         output(SNAPSHOT, (json.dumps(source, ensure_ascii=False, indent=2) + "\n").encode(), args.check)
     else:
         source = load(SNAPSHOT)
-    resource = ASSETS / "Resources/BattleArena"
+    resource = ASSETS / "Content/BattleArena"
     catalog = produce(source)
     output(resource / "GuardianIsland.json", (json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n").encode(), args.check)
     for row in source["islands"]:

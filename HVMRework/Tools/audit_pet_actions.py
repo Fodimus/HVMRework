@@ -24,11 +24,11 @@ def main():
     units = {r["id"]: r for r in read(ARCHIVE / "units.json")}
     buff_file = ROOT / "Assets/BattleArena/Combat/Source~/periodic-buff-rows.json.gz"
     buffs = {r["id"]: r for r in read(buff_file)}
-    domain = read(ROOT / "Assets/BattleArena/Pets/Resources/BattleArena/Pets.json")
+    domain = read(ROOT / "Assets/BattleArena/Pets/Content/BattleArena/Pets.json")
     tables = read(OBS / "published-pet-tables.json.gz")
     sphere = next(s for s in domain["Spheres"] if s["Id"] == 1)
     report = {"sources": ["pets-and-skill-slots.json.gz", "published-pet-tables.json.gz", "live-balance/skills.json", "live-balance/units.json",
-                          "Combat/Source~/periodic-buff-rows.json.gz", "Pets/Resources/BattleArena/Pets.json"],
+                          "Combat/Source~/periodic-buff-rows.json.gz", "Pets/Content/BattleArena/Pets.json"],
               "sphere_id": sphere["Id"], "pool_arena_ceiling_in_port": sphere["PoolArena"], "slot_census": [],
               "selected_pets": []}
     census = [Counter() for _ in range(4)]

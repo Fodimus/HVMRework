@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using BattleArena.Tables;
+using BattleArena.Ports;
 
 namespace BattleArena.Collection
 {
@@ -65,14 +66,14 @@ namespace BattleArena.Collection
             // Both the recruitment cell and the episode 5 squad show this appearance before a wardrobe choice.
             if(unitId!=4) return null;
             if(!ravenDefaultPortrait)
-                ravenDefaultPortrait=Resources.Load<Texture2D>("BattleArena/Presentation/Dungeon/HeroRaven_rare_1");
+                ravenDefaultPortrait=GameAssets.Load<Texture2D>("BattleArena/Presentation/Dungeon/HeroRaven_rare_1");
             return ravenDefaultPortrait;
         }
 
         public Texture2D LoadEquippedPortrait(int unitId,string key)
         {
             if (unitId is 1 or 2 or 45 && TryGetHero(unitId,out var set) && key==set.baseKey+"_rare_1")
-                return Resources.Load<Texture2D>("BattleArena/HeroEquippedLooks/"+key);
+                return GameAssets.Load<Texture2D>("BattleArena/HeroEquippedLooks/"+key);
             return FighterCatalog.Load().TryGetFighter(unitId,out var fighter)?fighter.LoadPortrait():null;
         }
     }

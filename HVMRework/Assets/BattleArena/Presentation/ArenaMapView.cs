@@ -6,6 +6,7 @@ using BattleArena.Online;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -190,7 +191,7 @@ namespace BattleArena.Presentation
         IllustrationMotionGraphic ArenaIslandGraphic(RectTransform parent,string id,ArenaIsland island,float x,float y,float size)
         {
             var rig=Area(parent,id,x,y,size,size).gameObject.AddComponent<IllustrationMotionGraphic>();
-            var clip=Resources.Load<TextAsset>("BattleArena/Presentation/ArenaMap/League"+island.id+"Motion");
+            var clip=GameAssets.Load<TextAsset>("BattleArena/Presentation/ArenaMap/League"+island.id+"Motion");
             rig.Play(clip,Art("ArenaMap/League"+island.id+"Atlas"),0,true,island.name);
             return rig;
         }

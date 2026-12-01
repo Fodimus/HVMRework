@@ -4,6 +4,7 @@ using System.Linq;
 using BattleArena.Campaign;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -233,7 +234,7 @@ namespace BattleArena.Presentation
             if (world.Find("SecretMissionShortcut")) return;
             var panel=Area(world,"SecretMissionShortcut",5,76,44,44);
             EpisodeArt(panel,"MapGold",0,0,44,44);
-            var icon=Resources.Load<Texture2D>("BattleArena/ItemIcons/100022");
+            var icon=GameAssets.Load<Texture2D>("BattleArena/ItemIcons/100022");
             Picture(panel,"BookCover",3,3,38,38,icon,true);
             secretMissionShortcut=panel;
             genericMissionShortcut=false;

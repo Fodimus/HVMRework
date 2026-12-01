@@ -3,6 +3,7 @@ using System.IO;
 using BattleArena.Collection;
 using BattleArena.Presentation;
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena
 {
@@ -15,7 +16,7 @@ namespace BattleArena
             string key = Path.GetFileNameWithoutExtension(assignment.IconPath ?? "");
             if (string.IsNullOrEmpty(key)) return null;
             if (skillIcons.TryGetValue(key, out var texture)) return texture;
-            texture = Resources.Load<Texture2D>("BattleArena/SkillIcons/" + key);
+            texture = GameAssets.Load<Texture2D>("BattleArena/SkillIcons/" + key);
             skillIcons[key] = texture;
             return texture;
         }

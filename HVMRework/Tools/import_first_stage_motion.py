@@ -17,7 +17,7 @@ from PIL import Image
 from import_battle_figures import DEFAULT_ARCHIVE, PROJECT, Rig, file_digest, render, visible_bounds
 
 
-PRESENTATION = PROJECT / "Assets/BattleArena/Resources/BattleArena/Presentation"
+PRESENTATION = PROJECT / "Assets/BattleArena/Content/BattleArena/Presentation"
 DESTINATION = PRESENTATION / "ActorMotion"
 CELL = 192
 FPS = 20
@@ -157,7 +157,7 @@ def speakers(archive, output):
         bust.crop(box).save(file)
         meta=Path(str(file)+".meta")
         if not meta.exists():
-            asset=f"Assets/BattleArena/Resources/BattleArena/Presentation/EpisodeBattle/{file.name}"
+            asset=f"Assets/BattleArena/Content/BattleArena/Presentation/EpisodeBattle/{file.name}"
             guid=uuid.uuid5(uuid.NAMESPACE_URL,asset).hex
             template=(PRESENTATION/"SkillActors/10.png.meta").read_text(encoding="utf-8").splitlines()
             meta.write_text("\n".join("guid: "+guid if line.startswith("guid: ") else

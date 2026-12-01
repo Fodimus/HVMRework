@@ -6,6 +6,7 @@ using System.Linq;
 using BattleArena.Combat;
 using BattleArena.Presentation;
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena.Verification
 {
@@ -16,7 +17,7 @@ namespace BattleArena.Verification
             Application.runInBackground=true;
             yield return AwaitButton("Arena");
             const string root="BattleArena/Presentation/Actors/";
-            var metadata=Resources.Load<TextAsset>(root+"Clips");
+            var metadata=GameAssets.Load<TextAsset>(root+"Clips");
             Require(metadata,"Missing battle figure manifest in Player.");
             var clips=JsonUtility.FromJson<CampaignView.FigureClips>(metadata.text).actors;
             var catalog=FighterCatalog.Load();
@@ -29,7 +30,7 @@ namespace BattleArena.Verification
             {
                 var portrait=unit.LoadPortrait();
                 Require(portrait && portrait.width>0 && portrait.height>0,"Missing portrait for "+unit.UnitId);
-                Resources.UnloadAsset(portrait);
+                GameAssets.Release(portrait);
                 foreach (var assignment in unit.AssignedSkills)
                 {
                     string name=Path.GetFileNameWithoutExtension(assignment.IconPath);
@@ -37,9 +38,9 @@ namespace BattleArena.Verification
                         "Wrong native icon assignment "+unit.UnitId+"/"+assignment.SkillId);
                     assignments++;
                     if (!verifiedIcons.Add(name)) continue;
-                    var texture=Resources.Load<Texture2D>("BattleArena/SkillIcons/"+name);
+                    var texture=GameAssets.Load<Texture2D>("BattleArena/SkillIcons/"+name);
                     Require(texture && texture.width>0 && texture.height>0,"Missing skill texture "+name);
-                    Resources.UnloadAsset(texture);
+                    GameAssets.Release(texture);
                 }
                 if (++portraits%8==0) yield return null;
             }
@@ -61,9 +62,9 @@ namespace BattleArena.Verification
                     "Invalid clip dimensions for "+clip.unitId);
                 foreach(string suffix in new[]{"_idle","_atk"})
                 {
-                    var texture=Resources.Load<Texture2D>(root+clip.unitId+suffix);
+                    var texture=GameAssets.Load<Texture2D>(root+clip.unitId+suffix);
                     Require(texture && texture.width==1024 && texture.height==512,"Missing battle animation "+clip.unitId+suffix);
-                    Resources.UnloadAsset(texture);
+                    GameAssets.Release(texture);
                 }
                 if(++count%8==0) yield return null;
             }

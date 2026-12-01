@@ -11,7 +11,7 @@ import math
 from PIL import Image, ImageFilter, ImageOps
 from web_ui_skins import ROOT, UI, skin, meta, background
 
-OUT = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/FirstEpisode"
+OUT = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/FirstEpisode"
 SPRITES = UI.parents[1] / "ui-sprites"
 
 def save(name, im):

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -72,9 +73,9 @@ namespace BattleArena.Presentation
                 if (string.IsNullOrEmpty(key) || motions==null || !motions.TryGetValue(key,out var selected)) return null;
                 if (!selected.sheet)
                 {
-                    selected.sheet=Resources.Load<Texture2D>(selected.resourceFolder+selected.texture);
+                    selected.sheet=GameAssets.Load<Texture2D>(selected.resourceFolder+selected.texture);
                     if(selected.detailSize>0)
-                        selected.detailSheet=Resources.Load<Texture2D>(selected.resourceFolder+selected.texture+"_detail");
+                        selected.detailSheet=GameAssets.Load<Texture2D>(selected.resourceFolder+selected.texture+"_detail");
                 }
                 return selected.sheet ? selected : null;
             }
@@ -167,8 +168,8 @@ namespace BattleArena.Presentation
             if(!motionClips.TryGetValue((unit,firstEpisodeLook),out var actions)) return;
             foreach(var clip in actions.Values)
             {
-                if(clip.sheet) Resources.UnloadAsset(clip.sheet);
-                if(clip.detailSheet) Resources.UnloadAsset(clip.detailSheet);
+                if(clip.sheet) GameAssets.Release(clip.sheet);
+                if(clip.detailSheet) GameAssets.Release(clip.detailSheet);
                 clip.sheet=clip.detailSheet=null;
             }
         }
@@ -266,7 +267,7 @@ namespace BattleArena.Presentation
             var root=token.Root;
             var rune=Picture(root,"LichHasteRune",root.rect.width/2-width/2,root.rect.height-4-height/2,width,height,sheet);
             rune.transform.SetAsFirstSibling();
-            rune.material=Resources.Load<Material>("BattleArena/Presentation/Effects/Materials/additive");
+            rune.material=GameAssets.Load<Material>("BattleArena/Presentation/Effects/Materials/additive");
             token.LichRune=rune;
             StartCoroutine(EpisodeRune(token,rune));
         }

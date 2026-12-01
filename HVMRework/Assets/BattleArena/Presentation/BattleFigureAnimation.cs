@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -81,9 +82,9 @@ namespace BattleArena.Presentation
                 cheering = false;
                 if (skill == null && skills != null && skills.TryGetValue(skillId, out skill) && !skill.sheet)
                 {
-                    skill.sheet = Resources.Load<Texture2D>("BattleArena/Presentation/SkillActors/" + skillId);
+                    skill.sheet = GameAssets.Load<Texture2D>("BattleArena/Presentation/SkillActors/" + skillId);
                     if (skill.detailSize > 0)
-                        skill.detailSheet = Resources.Load<Texture2D>("BattleArena/Presentation/SkillActors/" + skillId + "_detail");
+                        skill.detailSheet = GameAssets.Load<Texture2D>("BattleArena/Presentation/SkillActors/" + skillId + "_detail");
                 }
                 if ((skill == null || !skill.sheet) && motions != null)
                 {
@@ -199,8 +200,8 @@ namespace BattleArena.Presentation
             foreach (var id in retiredFigures)
             {
                 var sheet = figureSheets[id];
-                if (sheet.idle) Resources.UnloadAsset(sheet.idle);
-                if (sheet.attack) Resources.UnloadAsset(sheet.attack);
+                if (sheet.idle) GameAssets.Release(sheet.idle);
+                if (sheet.attack) GameAssets.Release(sheet.attack);
                 if (id.form==0) { ReleaseMotion(id.unitId,false); ReleaseMotion(id.unitId,true); }
                 if (id.form==0) ReleaseSkillSheets(id.unitId);
                 figureSheets.Remove(id);
@@ -217,8 +218,8 @@ namespace BattleArena.Presentation
                 cast.sheet = cast.detailSheet = null;
                 // Forest Guards can share a single original skill texture.
                 if (skillSheetOwners[cast.skillId].Exists(other => other.sheet)) continue;
-                if (outer) Resources.UnloadAsset(outer);
-                if (center) Resources.UnloadAsset(center);
+                if (outer) GameAssets.Release(outer);
+                if (center) GameAssets.Release(center);
             }
         }
 
@@ -261,7 +262,7 @@ namespace BattleArena.Presentation
             {
                 string path = form == 0 ? "BattleArena/Presentation/Actors/" + unitId :
                     "BattleArena/Presentation/HydraForms/" + unitId + "_" + form;
-                sheets = (Resources.Load<Texture2D>(path + "_idle"), Resources.Load<Texture2D>(path + "_atk"));
+                sheets = (GameAssets.Load<Texture2D>(path + "_idle"), GameAssets.Load<Texture2D>(path + "_atk"));
                 figureSheets.Add(key, sheets);
             }
             var (idle, attack) = sheets;

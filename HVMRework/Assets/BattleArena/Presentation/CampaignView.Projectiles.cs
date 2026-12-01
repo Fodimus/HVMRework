@@ -4,6 +4,7 @@ using BattleArena.Combat;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -62,7 +63,7 @@ namespace BattleArena.Presentation
             for(int i=0;i<textures.Length;i++)
             {
                 textures[i]=Art("Effects/"+layers[i].texture);
-                materials[i]=Resources.Load<Material>("BattleArena/Presentation/Effects/Materials/"+layers[i].mode);
+                materials[i]=GameAssets.Load<Material>("BattleArena/Presentation/Effects/Materials/"+layers[i].mode);
                 if (!textures[i] || !materials[i] || !materials[i].shader || !materials[i].shader.isSupported) layered=false;
             }
             var texture=layered?textures[0]:(clip!=null?Art("Effects/Projectile"+(clip.textureSkillId>0?clip.textureSkillId:id)):null);
@@ -165,7 +166,7 @@ namespace BattleArena.Presentation
             var fire=Picture(companionLayer,"Impact10008",0,0,size,size,sheet);
             fire.rectTransform.pivot=new Vector2(.5f,.5f);
             fire.rectTransform.anchoredPosition=EpisodeWorldGround(worldX,worldY);
-            fire.material=Resources.Load<Material>("BattleArena/Presentation/Effects/Materials/additive");
+            fire.material=GameAssets.Load<Material>("BattleArena/Presentation/Effects/Materials/additive");
             float start=FigureTime;
             while(fire && screenType=="Battle" && drawnWave==wave && FigureTime-start<seconds)
             {

@@ -1,4 +1,4 @@
-﻿using Zenject;
+using Zenject;
 
 namespace GreenT.Modules.Addressables
 {
@@ -13,6 +13,8 @@ namespace GreenT.Modules.Addressables
             Container.Bind<AddressablesService>()
                 .AsSingle();
             Container.BindInterfacesAndSelfTo<AddressableAssetCache>()
+                .AsSingle();
+            Container.BindInterfacesAndSelfTo<AddressableKeyLoader>()
                 .AsSingle();
         }
     }

@@ -52,7 +52,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    resource = ARENA / "Resources/BattleArena"
+    resource = ARENA / "Content/BattleArena"
     source = ARENA / "Arena/Training/Source~"
     data = build(read(source / "arena-training.json"), read(resource / "HeroCollection.json"),
                  read(source / "guest-early-access.json"))

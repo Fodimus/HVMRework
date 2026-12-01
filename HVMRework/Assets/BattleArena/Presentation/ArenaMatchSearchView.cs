@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -91,7 +92,7 @@ namespace BattleArena.Presentation
 
         void PlaySearchMotion(IllustrationMotionGraphic graphic,string rig,string clip,bool loop)
         {
-            graphic.Play(Resources.Load<TextAsset>("BattleArena/Presentation/ArenaSearch/"+rig+clip),
+            graphic.Play(GameAssets.Load<TextAsset>("BattleArena/Presentation/ArenaSearch/"+rig+clip),
                 Art("ArenaSearch/"+rig+"Atlas"),0,loop,clip);
         }
 

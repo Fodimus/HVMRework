@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using BattleArena.Tables;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -38,7 +39,7 @@ namespace BattleArena.Presentation
                             singleLinkBeams[entry.SkillId]=entry;
             }
             if (!singleLinkBeams.TryGetValue(skillId,out clip)) return false;
-            if (!clip.Texture) clip.Texture=Resources.Load<Texture2D>(clip.Sheet);
+            if (!clip.Texture) clip.Texture=GameAssets.Load<Texture2D>(clip.Sheet);
             return clip.Texture;
         }
 

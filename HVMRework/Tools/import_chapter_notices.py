@@ -4,7 +4,7 @@ from PIL import Image
 from web_ui_skins import ROOT, UI, background, meta
 
 source = ROOT.parent / "BattleArenaRPG-184531/game-tables/campaign-story"
-res = ROOT / "Assets/BattleArena/Resources/BattleArena"
+res = ROOT / "Assets/BattleArena/Content/BattleArena"
 presentation = res / "Presentation"
 target = presentation / "ChapterNotices"
 target.mkdir(exist_ok=True)

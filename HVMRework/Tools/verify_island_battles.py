@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "Assets" / "BattleArena"
 SOURCE = ROOT / "Portals" / "Source~"
-RESOURCES = ROOT / "Resources" / "BattleArena"
+RESOURCES = ROOT / "Content" / "BattleArena"
 
 
 def read(path):

@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "Assets/BattleArena"
 SOURCE = ASSETS / "GuildBosses/Source~"
-RESOURCES = ASSETS / "Resources/BattleArena"
+RESOURCES = ASSETS / "Content/BattleArena"
 
 
 def read(path):

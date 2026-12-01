@@ -11,7 +11,7 @@ from battle_figure_rig import Rig
 from import_battle_figures import DEFAULT_ARCHIVE, PROJECT, render
 
 
-RESOURCES = PROJECT / "Assets/BattleArena/Resources/BattleArena"
+RESOURCES = PROJECT / "Assets/BattleArena/Content/BattleArena"
 OUT = RESOURCES / "Presentation/City"
 ROUTES = {1: "Кампания", 2: "Арена", 3: "Космопорт", 4: "Мастерская сундуков", 5: "Зал магии",
           6: "Альянс", 7: "Портал времени", 9: "Рынок", 14: "Портал испытаний",

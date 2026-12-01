@@ -11,6 +11,7 @@ using BattleArena.Progression;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using BattleArena.Ports;
 
 namespace BattleArena.Verification
 {
@@ -47,7 +48,7 @@ namespace BattleArena.Verification
             RawImage Portrait(int id)
             {
                 var image=portraits.Single(p=>p.name=="Speaker"+id);
-                var texture=Resources.Load<Texture2D>("BattleArena/Presentation/EpisodeBattle/Speaker"+id+"Loop");
+                var texture=GameAssets.Load<Texture2D>("BattleArena/Presentation/EpisodeBattle/Speaker"+id+"Loop");
                 Require(image.isActiveAndEnabled && texture && image.texture==texture,"Missing original speaker portrait "+id);
                 return image;
             }

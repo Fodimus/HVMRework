@@ -6,6 +6,7 @@ using BattleArena.Collection;
 using BattleArena.Items;
 using BattleArena.Presentation;
 using BattleArena.Progression;
+using BattleArena.Ports;
 
 namespace BattleArena
 {
@@ -57,7 +58,7 @@ namespace BattleArena
                     string name = gems ? "Самоцветы" : Campaign.CampaignTrophyMilestone.SignName(reward.itemId);
                     string art = gems ? "ChestGems" : "ChestSign" + reward.itemId;
                     return new RaidLootRow { Name = name, Amount = reward.amount,
-                        Icon = UnityEngine.Resources.Load<UnityEngine.Texture2D>("BattleArena/Presentation/Interface/" + art) };
+                        Icon = GameAssets.Load<UnityEngine.Texture2D>("BattleArena/Presentation/Interface/" + art) };
                 }
                 if (reward.type != 1 || !items.TryGetItem(reward.itemId,out var item)) throw new InvalidOperationException("Неизвестная награда сундука " + reward.itemId);
                 var icon = ItemIcon(item);

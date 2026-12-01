@@ -13,9 +13,9 @@ from ui_illustration_motion import atlas, write_clip
 from web_ui_skins import ROOT, UI, background, meta, skin, skins
 
 
-OUT = ROOT / "Assets/BattleArena/LeagueChests/Resources/BattleArena/ChestDock"
+OUT = ROOT / "Assets/BattleArena/LeagueChests/Content/BattleArena/ChestDock"
 SOURCE = UI.parent / "images"
-TEMPLATE = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/FirstEpisode/MapHeroes.png.meta"
+TEMPLATE = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/FirstEpisode/MapHeroes.png.meta"
 
 
 def export_image(name, image):
@@ -83,7 +83,7 @@ def main():
         kind["rewards"] = record["rewards"]
     rules = OUT/"Types.json"
     rules.write_text(json.dumps(table, ensure_ascii=False, separators=(",", ":"))+"\n", encoding="utf-8")
-    meta(rules, ROOT/"Assets/BattleArena/Resources/BattleArena/Presentation/SecretBook/Chapter1.json.meta")
+    meta(rules, ROOT/"Assets/BattleArena/Content/BattleArena/Presentation/SecretBook/Chapter1.json.meta")
     motion("Timer", SOURCE/"animations/timer", {"loop":"Loop"}, (-50,-50), (100,100))
     # The source panel slides a narrow glint across a much wider authored bounding box.
     motion("Glint", SOURCE/"animations/panel", {"loop":"Loop"}, (-230,113), (460,86))

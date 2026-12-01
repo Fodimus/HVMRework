@@ -8,6 +8,7 @@ using BattleArena.Campaign;
 using BattleArena.Combat;
 using BattleArena.Presentation;
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena.Verification
 {
@@ -18,7 +19,7 @@ namespace BattleArena.Verification
             yield return null;
             const string path = "BattleArena/Presentation/SkillActors/";
             var catalog=FighterCatalog.Load();
-            var clips=JsonUtility.FromJson<CampaignView.SkillFigureClips>(Resources.Load<TextAsset>(path+"Clips").text).clips;
+            var clips=JsonUtility.FromJson<CampaignView.SkillFigureClips>(GameAssets.Load<TextAsset>(path+"Clips").text).clips;
             var pairs=new HashSet<(int unit,int skill)>();
             var rosterManuals=new HashSet<int>();
             var rows=new List<string>{"unit_id\tskill_id\taction\tart_seconds\tcombat_seconds\tframes\tvisible_at_32px\troster_ultimate\tdetail\towner_type\troute\tpresentation_seconds"};
@@ -42,7 +43,7 @@ namespace BattleArena.Verification
                     Require(hasDuration && clip.duration>0 && clip.sideToHeight>0 &&
                         clip.footX>=0 && clip.footX<=1 && clip.footY>=0 && clip.footY<=1,
                         "Authored cast duration or figure anchor mismatch: "+clip.skillId);
-                    var sheet=Resources.Load<Texture2D>(path+clip.skillId);
+                    var sheet=GameAssets.Load<Texture2D>(path+clip.skillId);
                     Require(sheet && sheet.width==2048 && sheet.height==1024 && clip.columns==8 && clip.rows==4 &&
                         clip.frames==32, "Missing imported cast sheet: "+clip.skillId);
                     Texture2D detail = null;
@@ -53,7 +54,7 @@ namespace BattleArena.Verification
                         ScanFrames(sheet);
                         if (clip.detailSize > 0)
                         {
-                            detail = Resources.Load<Texture2D>(path+clip.skillId+"_detail");
+                            detail = GameAssets.Load<Texture2D>(path+clip.skillId+"_detail");
                             Require(detail && detail.width==sheet.width && detail.height==sheet.height &&
                                 clip.detailLeft>=0 && clip.detailTop>=0 && clip.detailLeft+clip.detailSize<=1 &&
                                 clip.detailTop+clip.detailSize<=1, "Missing or misplaced caster detail: "+clip.skillId);
@@ -63,8 +64,8 @@ namespace BattleArena.Verification
                     finally
                     {
                         RenderTexture.active=previous;
-                        Resources.UnloadAsset(sheet);
-                        if (detail) Resources.UnloadAsset(detail);
+                        GameAssets.Release(sheet);
+                        if (detail) GameAssets.Release(detail);
                     }
                     int visible = seenFrames.Count(value=>value);
                     Require(visible>0, "All cast frames transparent in Player: "+clip.skillId);

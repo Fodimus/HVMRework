@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--archive", type=Path, default=ARCHIVE)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    resources = PROJECT / "Assets/BattleArena/Resources/BattleArena"
+    resources = PROJECT / "Assets/BattleArena/Content/BattleArena"
     names = read(args.archive / "recovery-tools/fighter-guide/sources/extra-names.json")
     balance = read(resources / "Fighters.battlefighters")
     skills = {skill["id"]: skill for skill in balance["skills"]}
@@ -43,7 +43,7 @@ def main():
                 raise ValueError("Unexpected missing translation: " + str(skill["id"]))
     if elements != {"time": 7, "void": 8, "destiny": 9, "shadow": 7, "sun": 8} or counts != {"localized": 214, "basic": 39}:
         raise ValueError((elements, counts))
-    destination = PROJECT / "Assets/BattleArena/Titans/Resources/BattleArena/TitanNames.json"
+    destination = PROJECT / "Assets/BattleArena/Titans/Content/BattleArena/TitanNames.json"
     result = {"Rows": rows}
     if args.check:
         if read(destination) != result:

@@ -44,6 +44,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument("--output", type=Path, default=PROJECT /
-                        "Assets/BattleArena/Resources/BattleArena/Presentation/Effects/MerlinBeam5163.png")
+                        "Assets/BattleArena/Content/BattleArena/Presentation/Effects/MerlinBeam5163.png")
     args = parser.parse_args()
     bake(args.archive, args.output)

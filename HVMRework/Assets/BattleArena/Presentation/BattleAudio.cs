@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using BattleArena.Combat;
 using UnityEngine;
 using BattleArena.Tables;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -57,7 +58,7 @@ namespace BattleArena.Presentation
 
         AudioClip Clip(string key)
         {
-            if (!clips.TryGetValue(key, out var clip)) clips.Add(key,clip=Resources.Load<AudioClip>(Root+key));
+            if (!clips.TryGetValue(key, out var clip)) clips.Add(key,clip=GameAssets.Load<AudioClip>(Root+key));
             return clip;
         }
 

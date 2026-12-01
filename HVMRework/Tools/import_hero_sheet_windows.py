@@ -10,7 +10,7 @@ from web_ui_skins import ROOT, UI, background, meta, skin
 
 
 def write(name, image):
-    dest = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows"
+    dest = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows"
     path = dest / (name + ".png")
     image.save(path, optimize=True)
     meta(path, dest / "Bag.png.meta")

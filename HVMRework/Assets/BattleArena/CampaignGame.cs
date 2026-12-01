@@ -54,7 +54,7 @@ namespace BattleArena
             view = gameObject.AddComponent<CampaignView>();
             sound = gameObject.AddComponent<AudioSource>();
             sound.playOnAwake = false;
-            rewardSound = Resources.Load<AudioClip>("BattleArena/Audio/level_up");
+            rewardSound = GameAssets.Load<AudioClip>("BattleArena/Audio/level_up");
             BindAudio();
             BindEpisodeBattle();
             BindNavigation();
@@ -216,7 +216,7 @@ namespace BattleArena
             string path = (item.Category is 14 or 16 ? "BattleArena/Portraits/" : "BattleArena/ItemIcons/") + item.Icon;
             if (!itemIcons.TryGetValue(path, out var icon))
             {
-                icon = Resources.Load<Texture2D>(path);
+                icon = GameAssets.Load<Texture2D>(path);
                 itemIcons.Add(path, icon);
             }
             return icon;

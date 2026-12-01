@@ -16,7 +16,7 @@ from import_battle_figures import render
 project = Path(__file__).resolve().parents[1]
 archive = project.parent / "BattleArenaRPG-184531"
 source = archive / "port-assets/main/images/animations/story_book"
-output = project / "Assets/BattleArena/Resources/BattleArena/Presentation/SecretBook"
+output = project / "Assets/BattleArena/Content/BattleArena/Presentation/SecretBook"
 
 
 def print_page(image, bubbles):

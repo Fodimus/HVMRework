@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 from web_ui_skins import ROOT, UI, background, meta, skin
 from import_hero_roster_art import write_roster_frame
 
-out = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows"
+out = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows"
 out.mkdir(exist_ok=True)
 meta(out, out.parent / "Interface.meta")
 

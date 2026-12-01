@@ -7,6 +7,7 @@ using BattleArena.Campaign;
 using BattleArena.Progression;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Verification
 {
@@ -44,7 +45,7 @@ namespace BattleArena.Verification
                 var entry=data.For(n);
                 Require(entry!=null && stages.TryGetStage(entry.FirstStage,out var first) && first.ChapterId==n &&
                     first.Level==1 && first.RequiredStageId==entry.RequiredStage && entry.TeamLevel>0 &&
-                    Resources.Load<Texture2D>("BattleArena/Presentation/ChapterNotices/Chapter"+n),"Chapter link or icon "+n);
+                    GameAssets.Load<Texture2D>("BattleArena/Presentation/ChapterNotices/Chapter"+n),"Chapter link or icon "+n);
             }
             int stage=data.For(chapter).FirstStage;
             if(checkMode.EndsWith("-map",StringComparison.Ordinal))

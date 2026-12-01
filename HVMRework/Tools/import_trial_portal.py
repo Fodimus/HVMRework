@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "Assets/BattleArena"
-RESOURCE = ASSETS / "Resources/BattleArena"
+RESOURCE = ASSETS / "Content/BattleArena"
 ARCHIVE = ROOT.parent / "BattleArenaRPG-184531"
 SOURCE = ASSETS / "Trials/Source~/trials.json"
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
 ARCHIVE = PROJECT.parent / "BattleArenaRPG-184531"
-OUT = PROJECT / "Assets/BattleArena/Resources/BattleArena/HeroAppearances"
+OUT = PROJECT / "Assets/BattleArena/Content/BattleArena/HeroAppearances"
 FAMILIES = ("rare", "heroic", "epic")
 
 

@@ -43,8 +43,8 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     project = next(p for p in (root, *root.parents) if (p/"ProjectSettings/ProjectVersion.txt").is_file())
     assets = root/"Assets/BattleArena"
-    data = build(read(assets/"BossRaids/Source~/boss-battles.json"), read(project/"Assets/BattleArena/Resources/BattleArena/Fighters.battlefighters"))
-    output = assets/"Resources/BattleArena/BossRaids.json"
+    data = build(read(assets/"BossRaids/Source~/boss-battles.json"), read(project/"Assets/BattleArena/Content/BattleArena/Fighters.battlefighters"))
+    output = assets/"Content/BattleArena/BossRaids.json"
     payload = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
     if args.check:
         if output.read_bytes() != payload:

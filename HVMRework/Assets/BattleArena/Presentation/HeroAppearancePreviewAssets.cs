@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BattleArena.Collection;
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -20,10 +21,10 @@ namespace BattleArena.Presentation
         public void Open(HeroAppearanceSet hero)
         {
             if (hero.variants.Length == 0) return;
-            var asset = Resources.Load<TextAsset>("BattleArena/HeroAppearances/" + hero.unitId);
+            var asset = GameAssets.Load<TextAsset>("BattleArena/HeroAppearances/" + hero.unitId);
             if (!asset) throw new InvalidOperationException("Отсутствуют портреты героя " + hero.unitId);
             portraits = asset.bytes;
-            Resources.UnloadAsset(asset);
+            GameAssets.Release(asset);
         }
 
         public Texture2D Portrait(HeroAppearance look,Texture2D basePortrait)
@@ -50,15 +51,15 @@ namespace BattleArena.Presentation
             ReleaseMotion();
             if (clip.packet==0)
             {
-                activeMotion=Resources.Load<Texture2D>("BattleArena/Presentation/"+clip.asset);
+                activeMotion=GameAssets.Load<Texture2D>("BattleArena/Presentation/"+clip.asset);
                 ownsImportedMotion=clip.asset.StartsWith("AppearanceMotion/",StringComparison.Ordinal);
                 return activeMotion;
             }
             if (packetId!=clip.packet)
             {
-                var packet=Resources.Load<TextAsset>("BattleArena/Presentation/WardrobeMotion/"+clip.packet);
+                var packet=GameAssets.Load<TextAsset>("BattleArena/Presentation/WardrobeMotion/"+clip.packet);
                 motionPacket=packet.bytes;
-                Resources.UnloadAsset(packet);
+                GameAssets.Release(packet);
                 packetId=clip.packet;
             }
             var png=new byte[clip.length];
@@ -78,7 +79,7 @@ namespace BattleArena.Presentation
             if (activeMotion)
             {
                 if (createdMotion) Destroy(activeMotion);
-                else if (ownsImportedMotion) Resources.UnloadAsset(activeMotion);
+                else if (ownsImportedMotion) GameAssets.Release(activeMotion);
             }
             activeMotion=null;
             createdMotion=ownsImportedMotion=false;

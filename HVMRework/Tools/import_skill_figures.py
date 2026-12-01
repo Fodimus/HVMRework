@@ -28,7 +28,7 @@ FRAMES = ROWS * COLUMNS
 # HeroSpider/atk2 carries the travelling swarm, stains and their shadows in the actor rig.
 # Projectile5612 draws those attachments separately at the simulation's projectile position.
 SPIDER_PROJECTILE_SLOTS = frozenset(range(1, 13)) | {19, 22, 23, 26, 27, 63, 144, 146, 147, 148}
-OUTPUT = PROJECT / 'Assets/BattleArena/Resources/BattleArena/Presentation/SkillActors'
+OUTPUT = PROJECT / 'Assets/BattleArena/Content/BattleArena/Presentation/SkillActors'
 
 
 def read(path):

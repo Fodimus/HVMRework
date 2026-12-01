@@ -6,7 +6,7 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
 ARENA = PROJECT / "Assets/BattleArena"
-RESOURCES = ARENA / "Resources/BattleArena"
+RESOURCES = ARENA / "Content/BattleArena"
 BALANCE = PROJECT.parent / "BattleArenaRPG-184531/game-tables/live-balance"
 
 

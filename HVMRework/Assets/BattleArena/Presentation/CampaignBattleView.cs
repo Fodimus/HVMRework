@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -200,8 +201,8 @@ namespace BattleArena.Presentation
         {
             if (loadedField && loadedFieldKey == key) return loadedField;
             string path = "BattleArena/Presentation/Fields/";
-            var next = Resources.Load<Texture2D>(path + key) ?? Resources.Load<Texture2D>(path + "bg_ch_forest");
-            if (loadedField && loadedField != next) Resources.UnloadAsset(loadedField);
+            var next = GameAssets.Load<Texture2D>(path + key) ?? GameAssets.Load<Texture2D>(path + "bg_ch_forest");
+            if (loadedField && loadedField != next) GameAssets.Release(loadedField);
             loadedField = next;
             loadedFieldKey = key;
             return next;
@@ -209,7 +210,7 @@ namespace BattleArena.Presentation
 
         private void ReleaseField()
         {
-            if (loadedField) Resources.UnloadAsset(loadedField);
+            if (loadedField) GameAssets.Release(loadedField);
             loadedField = null;
             loadedFieldKey = null;
         }

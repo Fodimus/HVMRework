@@ -3,7 +3,7 @@ from io import BytesIO
 from PIL import Image, ImageChops
 from web_ui_skins import ROOT, UI, background, meta, skin
 
-dest = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows"
+dest = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows"
 
 
 def save(name, image):

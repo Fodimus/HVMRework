@@ -7,7 +7,7 @@ from PIL import Image, ImageChops
 from web_ui_skins import ROOT, UI, background, meta, skin, skins
 
 
-OUT = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows"
+OUT = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows"
 for node in ElementTree.parse(UI/"player_cell/nx_skin.xml").iter("Resource"):
     if node.get("type")=="ResourceSkin":
         skins[node.get("name")]=node

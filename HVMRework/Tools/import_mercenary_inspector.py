@@ -4,7 +4,7 @@ from PIL import Image, ImageChops
 
 from web_ui_skins import ROOT, UI, background, meta, skin, skins
 
-dest = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows"
+dest = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows"
 for row in ET.parse(UI / "hero_info/skin.xml").iter("Resource"):
     if row.get("type") == "ResourceSkin":
         skins[row.get("name")] = row

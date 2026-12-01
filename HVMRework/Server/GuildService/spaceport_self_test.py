@@ -77,7 +77,7 @@ def run(dll):
             assert state["pending"] is None and state["run"]["cleared"] == [1] and state["receipts"] == [lost,first]
         with running(port, db, dll):
             assert local("GET", "") == state
-            rules=json.loads((Path(__file__).resolve().parents[2]/"Assets/BattleArena/Resources/BattleArena/CityEvents.json").read_text(encoding="utf-8"))
+            rules=json.loads((Path(__file__).resolve().parents[2]/"Assets/BattleArena/Content/BattleArena/CityEvents.json").read_text(encoding="utf-8"))
             flight=rules["flights"][0]
             bands={(s["opponent_team_power_from"],s["opponent_team_power_to"]) for s in flight["opponents"]}
             suitable={}

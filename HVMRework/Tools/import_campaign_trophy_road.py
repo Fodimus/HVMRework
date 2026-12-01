@@ -7,7 +7,7 @@ from pathlib import Path
 
 ASSET_ROOT = Path(__file__).resolve().parents[1] / "Assets/BattleArena"
 SOURCE = ASSET_ROOT / "Campaign/TrophyRoad/Source~/campaign_trophy_road.json"
-RES = ASSET_ROOT / "Resources/BattleArena"
+RES = ASSET_ROOT / "Content/BattleArena"
 
 
 def build():

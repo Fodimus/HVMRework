@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "Docs/Наблюдения/Питомцы"
 ASSETS = ROOT / "Assets/BattleArena"
-OUTPUT = ASSETS / "Pets/Resources/BattleArena/Pets.json"
+OUTPUT = ASSETS / "Pets/Content/BattleArena/Pets.json"
 
 
 def load(p):

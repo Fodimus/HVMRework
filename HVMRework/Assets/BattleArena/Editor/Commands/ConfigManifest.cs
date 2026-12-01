@@ -15,7 +15,7 @@ namespace BattleArena.Editor.Commands
     // and SHA-256 ("hash"). Run it after an importer changes a table; a test fails while the manifest is stale.
     public static class ConfigManifest
     {
-        public const string ManifestPath = "Assets/BattleArena/Resources/BattleArena/GameConfig.json";
+        public const string ManifestPath = "Assets/BattleArena/Content/BattleArena/GameConfig.json";
         const string ManifestKey = "BattleArena/GameConfig";
 
         static readonly (string Prefix, string Category)[] Folders =
@@ -50,7 +50,7 @@ namespace BattleArena.Editor.Commands
             public string Key, Category, Path, Hash;
         }
 
-        [CliCommand("ba_config_manifest", "Regenerate the GreenT ConfigTools manifest of all game tables (Resources/BattleArena/GameConfig.json). Not undoable via Ctrl+Z.")]
+        [CliCommand("ba_config_manifest", "Regenerate the GreenT ConfigTools manifest of all game tables (Content/BattleArena/GameConfig.json). Not undoable via Ctrl+Z.")]
         internal static ExitCode Generate(CommandContext cmd)
         {
             var tables = Scan();
@@ -71,7 +71,7 @@ namespace BattleArena.Editor.Commands
             return ExitCode.Success;
         }
 
-        // Every published table under Assets/BattleArena/**/Resources/BattleArena, with its category and hash.
+        // Every published table under Assets/BattleArena/**/Content/BattleArena, with its category and hash.
         public static List<Table> Scan()
         {
             var game = Path.Combine(Application.dataPath, "BattleArena");
@@ -81,9 +81,9 @@ namespace BattleArena.Editor.Commands
                 var extension = Path.GetExtension(file);
                 if (extension != ".json" && extension != ".battlefighters") continue;
                 var normalized = file.Replace('\\', '/');
-                int resources = normalized.IndexOf("/Resources/BattleArena/", StringComparison.Ordinal);
-                if (resources < 0 || normalized.Contains("/Tests/")) continue;
-                var key = normalized.Substring(resources + "/Resources/".Length);
+                int resources = normalized.IndexOf("/Content/BattleArena/", StringComparison.Ordinal);
+                if (resources < 0 || normalized.Contains("/Tests/") || ContentMigration.IsIgnoredByUnity(normalized)) continue;
+                var key = normalized.Substring(resources + "/Content/".Length);
                 key = key.Substring(0, key.Length - extension.Length);
                 if (key == ManifestKey) continue;
                 tables.Add(new Table

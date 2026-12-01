@@ -9,7 +9,7 @@ import import_first_stage_motion as motion
 from web_ui_skins import ROOT, meta
 
 
-PRESENTATION = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation"
+PRESENTATION = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation"
 ARCHIVE = ROOT.parent / "BattleArenaRPG-184531"
 
 

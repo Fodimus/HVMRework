@@ -3,7 +3,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from web_ui_skins import ROOT, UI, background, skin, meta
 
-out = ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/FirstEpisode"
+out = ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/FirstEpisode"
 
 def save(name, texture):
     path = out / (name + ".png")

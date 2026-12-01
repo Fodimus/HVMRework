@@ -7,6 +7,7 @@ using BattleArena.Items;
 using BattleArena.Progression;
 using BattleArena.Online;
 using UnityEngine;
+using BattleArena.Ports;
 
 namespace BattleArena
 {
@@ -256,10 +257,10 @@ namespace BattleArena
                     var icon=r.type switch
                     {
                         1 when item!=null => ItemIcon(item),
-                        6 => Resources.Load<Texture2D>("BattleArena/Presentation/ArenaMap/Coin"),
-                        12 => Resources.Load<Texture2D>("BattleArena/Presentation/ArenaMap/RelicCoin"),
-                        3 => Resources.Load<Texture2D>("BattleArena/ChestDock/gold"),
-                        10 => Resources.Load<Texture2D>("BattleArena/ChestDock/gems"),
+                        6 => GameAssets.Load<Texture2D>("BattleArena/Presentation/ArenaMap/Coin"),
+                        12 => GameAssets.Load<Texture2D>("BattleArena/Presentation/ArenaMap/RelicCoin"),
+                        3 => GameAssets.Load<Texture2D>("BattleArena/ChestDock/gold"),
+                        10 => GameAssets.Load<Texture2D>("BattleArena/ChestDock/gems"),
                         _ => null
                     };
                     return (LeagueChestPrizeName(r),r.amount,icon,item);

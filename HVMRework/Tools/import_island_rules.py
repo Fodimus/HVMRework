@@ -7,7 +7,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1] / "Assets/BattleArena"
 SOURCE = BASE / "Portals/Source~/island-rules.json.gz"
-TARGET = BASE / "Resources/BattleArena/IslandRules.json"
+TARGET = BASE / "Content/BattleArena/IslandRules.json"
 
 
 def build():

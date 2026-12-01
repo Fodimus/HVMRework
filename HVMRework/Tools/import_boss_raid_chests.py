@@ -7,8 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "Assets/BattleArena"
-RESOURCE = ASSETS / "Resources/BattleArena/BossRaidChestLoot.json"
-DAILY_BOARD = ASSETS / "Resources/BattleArena/DailyChestMilestones.json"
+RESOURCE = ASSETS / "Content/BattleArena/BossRaidChestLoot.json"
+DAILY_BOARD = ASSETS / "Content/BattleArena/DailyChestMilestones.json"
 
 
 def read(path):
@@ -27,7 +27,7 @@ def build():
         assert slot["id"] not in slots or slot == slots[slot["id"]]
         slots[slot["id"]] = slot
     slots.update({row["id"]: row for row in workshop["chest_slots"]})
-    items = read(ASSETS / "Resources/BattleArena/ItemsCatalog.json")["Items"]
+    items = read(ASSETS / "Content/BattleArena/ItemsCatalog.json")["Items"]
     keys = {r[field] for r in raids for field in ("first_chest_type_name", "chest_type_name")}
     assert keys == {"gold", "royal"}
     daily_rows = daily["chests_daily"]

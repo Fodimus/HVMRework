@@ -8,7 +8,7 @@ from PIL import Image, ImageChops
 from web_ui_skins import ROOT, UI, background, meta, skin, skins
 
 archive=ROOT.parent / "BattleArenaRPG-184531"
-dest=ROOT / "Assets/BattleArena/Resources/BattleArena/Presentation/Windows"
+dest=ROOT / "Assets/BattleArena/Content/BattleArena/Presentation/Windows"
 template=dest.parent / "Interface/Star.png.meta"
 with (archive/"active-catalog.csv").open(encoding="utf-8-sig",newline="") as fp:
     rows={row["path_hash"]:row for row in csv.DictReader(fp)}

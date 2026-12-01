@@ -9,7 +9,7 @@ namespace BattleArena.Tests.Infrastructure
 {
     public sealed class ConfigToolsGameDataSourceTests
     {
-        static ConfigToolsGameDataSource Source() => new ConfigToolsGameDataSource(new ResourcesTableAssetReader());
+        static ConfigToolsGameDataSource Source() => new ConfigToolsGameDataSource(new AssetTableReader(new EditorAssetProvider()));
 
         [Test]
         public void ManifestIsUpToDate()
@@ -36,7 +36,7 @@ namespace BattleArena.Tests.Infrastructure
         public void ReadsEveryTableAndTheFighterCatalog()
         {
             var source = Source();
-            var reader = new ResourcesTableAssetReader();
+            var reader = new AssetTableReader(new EditorAssetProvider());
             foreach (var key in source.Keys.Where(k => k != "BattleArena/Fighters"))
                 Assert.IsFalse(string.IsNullOrEmpty(reader.ReadText(key)), key);
             var fighters = source.Read<FighterCatalog>("BattleArena/Fighters");

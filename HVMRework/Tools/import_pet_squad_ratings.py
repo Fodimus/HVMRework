@@ -4,7 +4,7 @@ import json
 
 from import_pets import ASSETS, SRC, load
 
-OUTPUT = ASSETS / "Pets/Resources/BattleArena/PetSquadRatings.json"
+OUTPUT = ASSETS / "Pets/Content/BattleArena/PetSquadRatings.json"
 
 
 def pack():

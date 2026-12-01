@@ -26,7 +26,7 @@ namespace BattleArena.Tests.Game
         public void InstallGameSource()
         {
             previous = GameData.Source;
-            GameData.Source = new ConfigToolsGameDataSource(new ResourcesTableAssetReader());
+            GameData.Source = new ConfigToolsGameDataSource(new AssetTableReader(new EditorAssetProvider()));
         }
 
         [OneTimeTearDown]

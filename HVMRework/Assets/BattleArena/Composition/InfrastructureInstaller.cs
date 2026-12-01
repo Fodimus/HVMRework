@@ -1,5 +1,6 @@
 using BattleArena.Infrastructure;
 using BattleArena.Ports;
+using GreenT.Modules.Addressables;
 using GreenT.Modules.Currency;
 using GreenT.Modules.Localization;
 using GreenT.Modules.Steam;
@@ -25,7 +26,11 @@ namespace BattleArena.Composition
             Container.Bind<GreenTClockSource>().To<GreenTSystemClock>().AsSingle();
             Container.Bind<IClock>().To<GreenTClock>().AsSingle();
 
-            Container.Bind<ITableAssetReader>().To<ResourcesTableAssetReader>().AsSingle();
+            AddressablesInstaller.Install(Container);
+            Container.Bind<IAssetProvider>().To<GreenTAssetProvider>().AsSingle();
+            Container.Bind<GameAssetsBridge>().AsSingle().NonLazy();
+
+            Container.Bind<ITableAssetReader>().To<AssetTableReader>().AsSingle();
             Container.Bind<BattleArena.Tables.IGameDataSource>().To<ConfigToolsGameDataSource>().AsSingle();
             Container.Bind<GameDataBridge>().AsSingle().NonLazy();
 
