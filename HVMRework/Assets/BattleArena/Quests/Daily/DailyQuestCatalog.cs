@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Quests
 {
@@ -46,9 +47,7 @@ namespace BattleArena.Quests
             get
             {
                 if (entries != null) return entries;
-                var resource = Resources.Load<TextAsset>("BattleArena/DailyQuests");
-                if (resource == null) throw new InvalidOperationException("Отсутствует каталог ежедневных заданий.");
-                entries = JsonUtility.FromJson<Content>(resource.text).Quests;
+                entries = GameData.Read<Content>("BattleArena/DailyQuests").Quests;
                 return entries;
             }
         }

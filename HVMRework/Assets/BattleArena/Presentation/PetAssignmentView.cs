@@ -4,6 +4,7 @@ using System.Linq;
 using BattleArena.Progression;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -72,7 +73,7 @@ namespace BattleArena.Presentation
             var panel = Box(screen, "PetMap", 34, 171, 866, 604, Panel).rectTransform;
             Picture(panel, "Landscape", 0, 0, 866, 538, Art("Pets/Assignments"));
             if (petMapArt == null)
-                petMapArt = JsonUtility.FromJson<PetMapArt>(Resources.Load<TextAsset>("BattleArena/Presentation/Pets/Map").text);
+                petMapArt = GameData.Read<PetMapArt>("BattleArena/Presentation/Pets/Map");
             foreach (var offer in board.Offers)
             {
                 var place = Array.Find(petMapArt.Places, p => p.Place == offer.Place);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BattleArena.Campaign;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.GuildBosses
 {
@@ -56,9 +57,7 @@ namespace BattleArena.GuildBosses
         public static GuildBossCatalog Load()
         {
             if (instance != null) return instance;
-            var resource = Resources.Load<TextAsset>("BattleArena/GuildBoss");
-            if (resource == null) throw new InvalidOperationException("Не найден каталог гильдейской Гидры.");
-            return instance = new GuildBossCatalog(JsonUtility.FromJson<Content>(resource.text));
+            return instance = new GuildBossCatalog(GameData.Read<Content>("BattleArena/GuildBoss"));
         }
 
         public bool TryGetLevel(int level, out GuildBossLevel result)

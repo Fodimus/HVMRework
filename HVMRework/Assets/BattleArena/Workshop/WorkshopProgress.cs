@@ -6,6 +6,7 @@ using BattleArena.BossRaids;
 using BattleArena.Collection;
 using BattleArena.Quests;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Progression
 {
@@ -29,9 +30,7 @@ namespace BattleArena.Progression
             get
             {
                 if (offers != null) return offers;
-                var text = Resources.Load<TextAsset>("BattleArena/WorkshopOffers");
-                if (!text) throw new InvalidDataException("Отсутствуют цены Мастерской сундуков.");
-                return offers = JsonUtility.FromJson<Data>(text.text).Offers;
+                return offers = GameData.Read<Data>("BattleArena/WorkshopOffers").Offers;
             }
         }
     }

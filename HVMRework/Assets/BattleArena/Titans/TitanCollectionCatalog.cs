@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using BattleArena.Combat;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Titans
 {
@@ -30,9 +31,7 @@ namespace BattleArena.Titans
         public TitanCollectionCatalog(FighterCatalog fighters)
         {
             Fighters=fighters;
-            var file=Resources.Load<TextAsset>("BattleArena/TitanNames");
-            if (!file) throw new InvalidOperationException("Не найдены имена титанов.");
-            var names=JsonUtility.FromJson<Names>(file.text).Rows.ToDictionary(x=>x.Id,x=>x.Name);
+            var names=GameData.Read<Names>("BattleArena/TitanNames").Rows.ToDictionary(x=>x.Id,x=>x.Name);
             All=fighters.Fighters.Where(f=>f.UnitType==5).OrderBy(f=>f.UnitId)
                 .Select(f=>new TitanEntry(f,names[f.UnitId])).ToArray();
         }

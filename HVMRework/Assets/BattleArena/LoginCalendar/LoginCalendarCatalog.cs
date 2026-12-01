@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using BattleArena.Items;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Progression
 {
@@ -23,9 +24,7 @@ namespace BattleArena.Progression
         public static LoginCalendarCatalog Load()
         {
             if (instance != null) return instance;
-            var resource = Resources.Load<TextAsset>("BattleArena/LoginCalendar");
-            if (!resource) throw new InvalidDataException("Не найден календарь подарков.");
-            return instance = new LoginCalendarCatalog(JsonUtility.FromJson<Data>(resource.text));
+            return instance = new LoginCalendarCatalog(GameData.Read<Data>("BattleArena/LoginCalendar"));
         }
 
         public LoginMonth Month(int year, int month) =>

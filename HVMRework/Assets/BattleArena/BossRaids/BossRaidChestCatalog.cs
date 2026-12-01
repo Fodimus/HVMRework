@@ -5,6 +5,7 @@ using System.Linq;
 using BattleArena.Collection;
 using BattleArena.Progression;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.BossRaids
 {
@@ -32,9 +33,7 @@ namespace BattleArena.BossRaids
         internal static BossRaidChestCatalog Load()
         {
             if (instance != null) return instance;
-            var text = Resources.Load<TextAsset>("BattleArena/BossRaidChestLoot");
-            if (text == null) throw new InvalidDataException("Не найдена таблица наград сундуков босса.");
-            return instance = new BossRaidChestCatalog(JsonUtility.FromJson<Data>(text.text));
+            return instance = new BossRaidChestCatalog(GameData.Read<Data>("BattleArena/BossRaidChestLoot"));
         }
 
         internal static bool CanDropStone(HeroCollectionEntry hero, long at)

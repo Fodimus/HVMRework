@@ -7,6 +7,7 @@ using BattleArena.Items;
 using BattleArena.Online;
 using BattleArena.Progression;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -40,7 +41,7 @@ namespace BattleArena.Presentation
             WindowArt(p,"Price",87,43,108,16);
             EpisodeArt(p,"LevelStar",68,37,30,30);
             EpisodeModalText(p,"MercenaryLevel",hero.level.ToString(),68,37,30,29,12);
-            var required=JsonUtility.FromJson<HeroExperienceTable>(Resources.Load<TextAsset>("BattleArena/HeroExperience").text).thresholds;
+            var required=GameData.Read<HeroExperienceTable>("BattleArena/HeroExperience").thresholds;
             if(hero.level>0 && hero.level<=required.Length)
                 EpisodeModalText(p,"MercenaryExperience","0 / "+required[hero.level-1],91,41,98,18,11);
             var grade=HeroRankStyle.At(hero.rank);

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using BattleArena.BossRaids;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Progression
 {
@@ -55,9 +56,7 @@ namespace BattleArena.Progression
         internal static DailyChestCatalog Load()
         {
             if (instance != null) return instance;
-            var file = Resources.Load<TextAsset>("BattleArena/DailyChestMilestones");
-            if (file == null) throw new InvalidDataException("Не найдены дневные пороги сундуков.");
-            return instance = new DailyChestCatalog(JsonUtility.FromJson<Data>(file.text));
+            return instance = new DailyChestCatalog(GameData.Read<Data>("BattleArena/DailyChestMilestones"));
         }
 
         // The guest journal shows set 3 at levels 1 and 8. Sets 4 and 5 have distinct higher gates.

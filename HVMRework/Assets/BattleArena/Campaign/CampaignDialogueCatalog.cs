@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Campaign
 {
@@ -28,8 +29,7 @@ namespace BattleArena.Campaign
         public static CampaignDialogueCatalog Load()
         {
             if (instance != null) return instance;
-            var json = Resources.Load<TextAsset>("BattleArena/CampaignDialogues");
-            instance = JsonUtility.FromJson<CampaignDialogueCatalog>(json.text);
+            instance = GameData.Read<CampaignDialogueCatalog>("BattleArena/CampaignDialogues");
             Array.Sort(instance.Scenes, (a,b) => a.TaskId.CompareTo(b.TaskId));
             return instance;
         }

@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Campaign
 {
@@ -21,9 +22,7 @@ namespace BattleArena.Campaign
         public static NavigationMaps Load()
         {
             if (instance != null) return instance;
-            var resource = Resources.Load<TextAsset>("BattleArena/NavigationMaps");
-            if (!resource) throw new InvalidOperationException("Карты города и глав не найдены.");
-            var maps = JsonUtility.FromJson<NavigationMaps>(resource.text);
+            var maps = GameData.Read<NavigationMaps>("BattleArena/NavigationMaps");
             if (maps.Height <= 0 || maps.Width <= 0 || maps.Buildings==null ||
                 !maps.Buildings.Select(b=>b.Id).OrderBy(id=>id).SequenceEqual(new[] {1,2,3,4,5,6,7,9,14,15,18,19,22,28}) || maps.Chapters?.Length != 24
                 || maps.Chapters.Select(c => c.Id).Distinct().Count() != 24)

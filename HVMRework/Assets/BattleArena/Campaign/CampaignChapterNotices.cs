@@ -2,6 +2,7 @@ using System;
 using BattleArena.Campaign;
 using BattleArena.Progression;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Campaign
 {
@@ -15,8 +16,7 @@ namespace BattleArena.Campaign
         public CampaignChapterRequirement[] Chapters;
         public string Heading, Description, Show;
         static CampaignChapterNotices instance;
-        public static CampaignChapterNotices Load() => instance ??= JsonUtility.FromJson<CampaignChapterNotices>(
-            Resources.Load<TextAsset>("BattleArena/CampaignChapterNotices").text);
+        public static CampaignChapterNotices Load() => instance ??= GameData.Read<CampaignChapterNotices>("BattleArena/CampaignChapterNotices");
 
         public CampaignChapterRequirement For(int id)
             => id>0 && id<=Chapters.Length && Chapters[id-1].Id==id ? Chapters[id-1] : null;

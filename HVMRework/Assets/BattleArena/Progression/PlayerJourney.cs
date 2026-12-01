@@ -238,16 +238,16 @@ namespace BattleArena.Progression
                 && profile.team != null && profile.items != null && profile.completedStages != null;
         }
 
-        // The profile JSON as JsonUtility writes it, so existing saves and verification fixtures stay readable.
+        // The profile JSON exactly as Unity serializes it, so existing saves and verification fixtures stay readable.
         sealed class JourneyFormat : IDocumentFormat<PlayerJourney>
         {
-            public string Serialize(PlayerJourney profile) => JsonUtility.ToJson(profile);
+            public string Serialize(PlayerJourney profile) => BattleArena.Infrastructure.UnityJson.ToJson(profile);
 
             public PlayerJourney Deserialize(string json)
             {
                 try
                 {
-                    var profile = JsonUtility.FromJson<PlayerJourney>(json);
+                    var profile = BattleArena.Infrastructure.UnityJson.FromJson<PlayerJourney>(json);
                     if (profile != null) BattleArena.Market.GuildExpeditionImport.Read(profile, json);
                     return profile;
                 }

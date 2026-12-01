@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Collection
 {
@@ -41,19 +42,18 @@ namespace BattleArena.Collection
         public static HeroAppearanceCatalog Load() => cached ??= new HeroAppearanceCatalog();
         HeroAppearanceCatalog()
         {
-            var catalog = Resources.Load<TextAsset>("BattleArena/HeroAppearances/Catalog");
-            foreach (var set in JsonUtility.FromJson<Data>(catalog.text).heroes)
+            foreach (var set in GameData.Read<Data>("BattleArena/HeroAppearances/Catalog").heroes)
             {
                 set.Base = new HeroAppearance { key=set.baseKey, hasRig=true };
                 heroes.Add(set.unitId,set);
             }
-            var motions = Resources.Load<TextAsset>("BattleArena/Presentation/AppearanceMotion/Clips");
-            if (motions)
-                foreach (var clip in JsonUtility.FromJson<MotionData>(motions.text).clips)
+            var motions = GameData.ReadOptional<MotionData>("BattleArena/Presentation/AppearanceMotion/Clips");
+            if (motions != null)
+                foreach (var clip in motions.clips)
                     animations.Add(clip.key,clip);
-            var wardrobe=Resources.Load<TextAsset>("BattleArena/Presentation/WardrobeMotion/Clips");
-            if (wardrobe)
-                foreach (var clip in JsonUtility.FromJson<MotionData>(wardrobe.text).clips)
+            var wardrobe=GameData.ReadOptional<MotionData>("BattleArena/Presentation/WardrobeMotion/Clips");
+            if (wardrobe != null)
+                foreach (var clip in wardrobe.clips)
                     animations.Add(clip.key,clip);
         }
 

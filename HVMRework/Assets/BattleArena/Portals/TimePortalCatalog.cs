@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using BattleArena.Campaign;
+using BattleArena.Tables;
 
 namespace BattleArena.Portals
 {
@@ -71,9 +72,7 @@ namespace BattleArena.Portals
         public static TimePortalCatalog Load()
         {
             if (instance != null) return instance;
-            var text = Resources.Load<TextAsset>("BattleArena/TimePortal");
-            if (text == null) throw new InvalidOperationException("Missing time portal catalog.");
-            instance = new TimePortalCatalog(JsonUtility.FromJson<Content>(text.text));
+            instance = new TimePortalCatalog(GameData.Read<Content>("BattleArena/TimePortal"));
             return instance;
         }
     }

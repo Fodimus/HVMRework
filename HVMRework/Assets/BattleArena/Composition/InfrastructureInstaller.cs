@@ -25,6 +25,10 @@ namespace BattleArena.Composition
             Container.Bind<GreenTClockSource>().To<GreenTSystemClock>().AsSingle();
             Container.Bind<IClock>().To<GreenTClock>().AsSingle();
 
+            Container.Bind<ITableAssetReader>().To<ResourcesTableAssetReader>().AsSingle();
+            Container.Bind<BattleArena.Tables.IGameDataSource>().To<ConfigToolsGameDataSource>().AsSingle();
+            Container.Bind<GameDataBridge>().AsSingle().NonLazy();
+
             Container.Bind<IDocumentStorageFactory>().To<GreenTDocumentStorageFactory>().AsSingle();
             Container.Bind<IProfileLocation>().FromMethod(_ => new CommandLineProfileLocation()).AsSingle();
 

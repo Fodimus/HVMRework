@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Items.Crafting
 {
@@ -47,9 +48,7 @@ namespace BattleArena.Items.Crafting
         public static EquipmentCraftingCatalog Load()
         {
             if (instance != null) return instance;
-            var asset = Resources.Load<TextAsset>("BattleArena/EquipmentCrafting");
-            if (asset == null) throw new InvalidOperationException("Отсутствует таблица рецептов снаряжения.");
-            instance = new EquipmentCraftingCatalog(JsonUtility.FromJson<Content>(asset.text).Recipes);
+            instance = new EquipmentCraftingCatalog(GameData.Read<Content>("BattleArena/EquipmentCrafting").Recipes);
             return instance;
         }
     }

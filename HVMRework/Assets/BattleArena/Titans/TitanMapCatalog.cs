@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Titans
 {
@@ -23,9 +24,7 @@ namespace BattleArena.Titans
         public TitanPotion[] Potions;
         public static TitanMapCatalog Load()
         {
-            var content=Resources.Load<TextAsset>("BattleArena/TitanMaps/Maps");
-            if (!content) throw new InvalidOperationException("Отсутствует карта титанов.");
-            return JsonUtility.FromJson<TitanMapCatalog>(content.text);
+            return GameData.Read<TitanMapCatalog>("BattleArena/TitanMaps/Maps");
         }
         public TitanFlag Flag(string kind) => Markers.First(m=>m.Kind==kind);
         public static string TypeName(string kind) => kind switch

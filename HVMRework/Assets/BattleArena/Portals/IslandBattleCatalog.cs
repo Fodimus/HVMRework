@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BattleArena.Campaign;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Portals
 {
@@ -16,9 +17,7 @@ namespace BattleArena.Portals
 
         static IslandBattleCatalog()
         {
-            var text = Resources.Load<TextAsset>("BattleArena/IslandBattles");
-            if (!text) throw new InvalidOperationException("Нет таблицы боёв островов.");
-            var source = JsonUtility.FromJson<Source>(text.text);
+            var source = GameData.Read<Source>("BattleArena/IslandBattles");
             foreach (var island in source.Islands)
             {
                 byExercise.Add(island.ExerciseId,island.Stages);
@@ -39,9 +38,7 @@ namespace BattleArena.Portals
         {
             if (legacy==null)
             {
-                var text = Resources.Load<TextAsset>("BattleArena/LegacyIslandBattles");
-                if (!text) throw new InvalidOperationException("Нет таблицы сохранённого боя острова.");
-                var rows=JsonUtility.FromJson<LegacySource>(text.text).Stages;
+                var rows=GameData.Read<LegacySource>("BattleArena/LegacyIslandBattles").Stages;
                 legacy=new Dictionary<int,CampaignStage>(rows.Length);
                 foreach (var row in rows) legacy.Add(row.Id,row);
             }

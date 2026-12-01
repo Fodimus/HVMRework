@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BattleArena.Combat;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -40,8 +41,7 @@ namespace BattleArena.Presentation
             effects.playOnAwake = music.playOnAwake = false;
             music.loop = true;
             music.priority = 40;
-            var data = Resources.Load<TextAsset>(Root+"Cues");
-            foreach (var rig in JsonUtility.FromJson<Catalog>(data.text).rigs)
+            foreach (var rig in GameData.Read<Catalog>(Root+"Cues").rigs)
             {
                 var actions = new Dictionary<string, Cue[]>(StringComparer.OrdinalIgnoreCase);
                 foreach (var action in rig.actions) actions[action.action] = action.cues;

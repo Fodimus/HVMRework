@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using BattleArena.Online;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Arena
 {
@@ -13,7 +14,7 @@ namespace BattleArena.Arena
         [Serializable] internal sealed class Kind { public int id, duration; public string art; public Reward[] rewards; }
         [Serializable] sealed class Catalog { public int capacity; public Kind[] types; }
         static Catalog data;
-        static Catalog Data => data ??= JsonUtility.FromJson<Catalog>(Resources.Load<TextAsset>("BattleArena/ChestDock/Types").text);
+        static Catalog Data => data ??= GameData.Read<Catalog>("BattleArena/ChestDock/Types");
         internal static Kind Type(int type) => Data.types.First(k=>k.id==type);
         internal static NetworkArenaChest At(NetworkArenaChestState state,int slot) =>
             state?.chests?.FirstOrDefault(c=>c!=null && c.slot==slot && !string.IsNullOrEmpty(c.id));

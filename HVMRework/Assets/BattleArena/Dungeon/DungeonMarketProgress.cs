@@ -3,6 +3,7 @@ using System.Linq;
 using BattleArena.Dungeon;
 using BattleArena.Market;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Progression
 {
@@ -23,9 +24,7 @@ namespace BattleArena.Progression
         public static DungeonShopCatalog Load()
         {
             if (instance!=null) return instance;
-            var asset=Resources.Load<TextAsset>("BattleArena/DungeonShop");
-            if (asset==null) throw new InvalidOperationException("Не найден ассортимент Подземелья.");
-            return instance=new DungeonShopCatalog(JsonUtility.FromJson<Rows>(asset.text));
+            return instance=new DungeonShopCatalog(GameData.Read<Rows>("BattleArena/DungeonShop"));
         }
 
         internal MarketOffer[] Refill() => rows.Select(r=>new MarketOffer {slot=r.ItemId,item=r.ItemId,quantity=r.Quantity,

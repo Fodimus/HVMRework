@@ -5,6 +5,7 @@ using BattleArena.Arena.Training;
 using BattleArena.Online;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -32,8 +33,7 @@ namespace BattleArena.Presentation
             Open("Arena");
             arenaInfo=null;
             soulDockLabel=null;
-            arenaIslands ??= JsonUtility.FromJson<ArenaIslandCatalog>(
-                Resources.Load<TextAsset>("BattleArena/Presentation/ArenaMap/Leagues").text).leagues;
+            arenaIslands ??= GameData.Read<ArenaIslandCatalog>("BattleArena/Presentation/ArenaMap/Leagues").leagues;
             const float h=320;
             float w=Width/EpisodeScale;
             var root=Area(screen,"ArenaMap",0,0,w,h);

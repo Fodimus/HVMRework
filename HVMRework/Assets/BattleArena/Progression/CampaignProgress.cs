@@ -5,6 +5,7 @@ using System.Linq;
 using BattleArena.Campaign;
 using BattleArena.Items;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Progression
 {
@@ -47,8 +48,7 @@ namespace BattleArena.Progression
             SkillRules = SkillProgressionRules.Load();
             if (!campaign.TryGetTeamLevel(1, out var first))
                 throw new InvalidDataException("В каталоге отсутствует первый уровень команды.");
-            heroThresholds = JsonUtility.FromJson<HeroExperienceTable>(
-                Resources.Load<TextAsset>("BattleArena/HeroExperience").text).thresholds;
+            heroThresholds = GameData.Read<HeroExperienceTable>("BattleArena/HeroExperience").thresholds;
             store = new JourneyStore(directory, () => PlayerJourney.Create(campaign, first.MaxEnergy), storageFactory);
             Profile = store.Load();
             InitializeChapterAnnouncements();

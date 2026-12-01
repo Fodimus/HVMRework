@@ -3,7 +3,7 @@ using System;
 namespace BattleArena.Tables
 {
     // Supplies a published game table by its resource key, for example "BattleArena/ItemsCatalog".
-    // The host deserializes it: the Unity Player reads Resources with JsonUtility, the guild service and
+    // The host deserializes it: the Unity Player reads them through GreenT ConfigTools, the guild service and
     // the replay tools read files next to their binaries.
     public interface IGameDataSource
     {
@@ -21,6 +21,14 @@ namespace BattleArena.Tables
             var source = Source ?? throw new InvalidOperationException(
                 "No game data source is installed. The host must set GameData.Source before loading catalogs.");
             return source.Read<T>(key) ?? throw new InvalidOperationException($"Game data '{key}' is missing.");
+        }
+
+        // For optional tables (presentation manifests): null when the table is absent.
+        public static T ReadOptional<T>(string key) where T : class
+        {
+            var source = Source ?? throw new InvalidOperationException(
+                "No game data source is installed. The host must set GameData.Source before loading catalogs.");
+            return source.Read<T>(key);
         }
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -229,14 +230,14 @@ namespace BattleArena.Presentation
                 ReadMotionClips();
                 foreach (string folder in new[] { "Actors", "HydraForms" })
                 {
-                    var manifest = Resources.Load<TextAsset>("BattleArena/Presentation/" + folder + "/Clips");
-                    if (manifest)
-                        foreach (var clip in JsonUtility.FromJson<FigureClips>(manifest.text).actors)
+                    var manifest = GameData.ReadOptional<FigureClips>("BattleArena/Presentation/" + folder + "/Clips");
+                    if (manifest != null)
+                        foreach (var clip in manifest.actors)
                             figureClips.Add((clip.unitId, clip.form), clip);
                 }
-                var skills = Resources.Load<TextAsset>("BattleArena/Presentation/SkillActors/Clips");
-                if (skills)
-                    foreach (var clip in JsonUtility.FromJson<SkillFigureClips>(skills.text).clips)
+                var skills = GameData.ReadOptional<SkillFigureClips>("BattleArena/Presentation/SkillActors/Clips");
+                if (skills != null)
+                    foreach (var clip in skills.clips)
                     {
                         if (!skillFigureClips.TryGetValue(clip.unitId, out var bySkill))
                             skillFigureClips.Add(clip.unitId, bySkill=new Dictionary<int, SkillFigureClip>());

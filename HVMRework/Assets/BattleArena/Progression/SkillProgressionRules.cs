@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Progression
 {
@@ -37,10 +38,7 @@ namespace BattleArena.Progression
         {
             if (instance != null)
                 return instance;
-            var asset = Resources.Load<TextAsset>("BattleArena/SkillProgression");
-            if (asset == null)
-                throw new InvalidOperationException("Missing BattleArena/SkillProgression resource.");
-            instance = new SkillProgressionRules(JsonUtility.FromJson<RulesData>(asset.text), FighterCatalog.Load());
+            instance = new SkillProgressionRules(GameData.Read<RulesData>("BattleArena/SkillProgression"), FighterCatalog.Load());
             return instance;
         }
 

@@ -11,7 +11,7 @@ namespace BattleArena.Market
 {
     internal static class GuildExpeditionImport
     {
-        // JsonUtility handles the Unity profile. The web shop has numeric property names instead of an array.
+        // Unity serialization handles the profile. The web shop has numeric property names instead of an array.
         public static void Read(PlayerJourney player,string json)
         {
             if(json.IndexOf("\"shop_guild_expedition\"",StringComparison.Ordinal)<0 &&

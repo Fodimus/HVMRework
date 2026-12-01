@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BattleArena.Campaign;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.BossRaids
 {
@@ -34,9 +35,7 @@ namespace BattleArena.BossRaids
         public static BossRaidCatalog Load()
         {
             if (instance != null) return instance;
-            var text = Resources.Load<TextAsset>("BattleArena/BossRaids");
-            if (text == null) throw new InvalidOperationException("Не найден каталог боссов.");
-            return instance = new BossRaidCatalog(JsonUtility.FromJson<Data>(text.text));
+            return instance = new BossRaidCatalog(GameData.Read<Data>("BattleArena/BossRaids"));
         }
     }
 }

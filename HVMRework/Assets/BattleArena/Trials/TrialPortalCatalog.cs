@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BattleArena.Campaign;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Trials
 {
@@ -53,9 +54,7 @@ namespace BattleArena.Trials
         public static TrialPortalCatalog Load()
         {
             if (instance != null) return instance;
-            var text = Resources.Load<TextAsset>("BattleArena/TrialPortal");
-            if (text == null) throw new InvalidOperationException("Нет таблицы портала испытаний.");
-            return instance = new TrialPortalCatalog(JsonUtility.FromJson<Data>(text.text));
+            return instance = new TrialPortalCatalog(GameData.Read<Data>("BattleArena/TrialPortal"));
         }
     }
 }

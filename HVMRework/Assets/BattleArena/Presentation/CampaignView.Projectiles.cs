@@ -3,6 +3,7 @@ using System.Collections;
 using BattleArena.Combat;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -26,8 +27,7 @@ namespace BattleArena.Presentation
         {
             if (projectileClips == null)
             {
-                var asset = Resources.Load<TextAsset>("BattleArena/Presentation/Effects/ProjectileClips");
-                projectileClips = JsonUtility.FromJson<ProjectileClips>(asset.text);
+                projectileClips = GameData.Read<ProjectileClips>("BattleArena/Presentation/Effects/ProjectileClips");
             }
             return Array.Find(projectileClips.clips, entry => entry.skillId == skillId);
         }

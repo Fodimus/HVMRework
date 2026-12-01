@@ -4,6 +4,7 @@ using System.Linq;
 using BattleArena.Progression;
 using BattleArena.Items;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Quests
 {
@@ -92,9 +93,7 @@ namespace BattleArena.Quests
 
         private static CampaignQuestDefinition[] Read(string resource)
         {
-            var asset = Resources.Load<TextAsset>("BattleArena/" + resource);
-            if (asset == null) throw new InvalidOperationException("В проекте отсутствует каталог заданий " + resource);
-            return JsonUtility.FromJson<Content>(asset.text).Quests;
+            return GameData.Read<Content>("BattleArena/" + resource).Quests;
         }
 
         public IReadOnlyList<CampaignQuestDefinition> FindByRewardItem(int itemId) =>

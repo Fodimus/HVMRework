@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -20,8 +21,7 @@ namespace BattleArena.Presentation
         {
             if (dialogPoses.Count==0)
             {
-                var json=Resources.Load<TextAsset>("BattleArena/Presentation/EpisodeBattle/DialogPortraits");
-                foreach(var pose in JsonUtility.FromJson<DialogPortraitList>(json.text).Poses)
+                foreach(var pose in GameData.Read<DialogPortraitList>("BattleArena/Presentation/EpisodeBattle/DialogPortraits").Poses)
                     dialogPoses.Add(pose.UnitId,pose);
             }
             return dialogPoses.TryGetValue(id,out var found) ? found : null;

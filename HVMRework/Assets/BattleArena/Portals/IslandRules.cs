@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BattleArena.Items;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Portals
 {
@@ -39,9 +40,7 @@ namespace BattleArena.Portals
         {
             if (byStage==null)
             {
-                var text=Resources.Load<TextAsset>("BattleArena/IslandRules");
-                if (!text) throw new InvalidOperationException("Нет правил порталов.");
-                byStage=JsonUtility.FromJson<Data>(text.text).Islands.SelectMany(i=>i.Stages.Select(s=>(island:i,stage:s)))
+                byStage=GameData.Read<Data>("BattleArena/IslandRules").Islands.SelectMany(i=>i.Stages.Select(s=>(island:i,stage:s)))
                     .ToDictionary(r=>r.stage.Id);
             }
             return byStage.TryGetValue(id,out var result) ? result : throw new ArgumentOutOfRangeException(nameof(id));

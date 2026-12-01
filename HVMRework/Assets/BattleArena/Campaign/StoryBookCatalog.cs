@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Campaign
 {
@@ -30,8 +31,7 @@ namespace BattleArena.Campaign
         public static StoryBookCatalog Load()
         {
             if (instance != null) return instance;
-            var resource = Resources.Load<TextAsset>("BattleArena/Presentation/SecretBook/Catalog");
-            var catalog = JsonUtility.FromJson<StoryBookCatalog>(resource.text);
+            var catalog = GameData.Read<StoryBookCatalog>("BattleArena/Presentation/SecretBook/Catalog");
             int previous = 0;
             foreach (var reward in catalog.rewards)
             {

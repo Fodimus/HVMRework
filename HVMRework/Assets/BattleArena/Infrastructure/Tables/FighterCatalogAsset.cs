@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace BattleArena.Tables
+namespace BattleArena.Infrastructure
 {
     // Unity container for the engine-free FighterCatalog, produced by FighterCatalogImporter from Fighters.battlefighters.
     public sealed class FighterCatalogAsset : ScriptableObject

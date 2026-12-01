@@ -26,6 +26,8 @@ namespace GreenT.Modules.Configs
         Tower = 112,
         Guild = 113,
         Mail = 114,
-        Audio = 115
+        Audio = 115,
+        Presentation = 116,
+        Pets = 117
     }
 }

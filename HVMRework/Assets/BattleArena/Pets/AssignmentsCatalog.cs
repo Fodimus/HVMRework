@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Pets
 {
@@ -20,9 +21,7 @@ namespace BattleArena.Pets
         public static AssignmentsCatalog Load()
         {
             if (loaded != null) return loaded;
-            var asset = Resources.Load<TextAsset>("BattleArena/PetAssignments");
-            if (asset == null) throw new InvalidOperationException("Нет таблицы поручений питомцев.");
-            loaded = JsonUtility.FromJson<AssignmentsCatalog>(asset.text);
+            loaded = GameData.Read<AssignmentsCatalog>("BattleArena/PetAssignments");
             return loaded;
         }
     }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BattleArena.Collection;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Market
 {
@@ -48,9 +49,7 @@ namespace BattleArena.Market
         public static CityMarketCatalog Load(MarketKind kind=MarketKind.City)
         {
             if (catalogs.TryGetValue(kind,out var existing)) return existing;
-            var asset=Resources.Load<TextAsset>(kind==MarketKind.Arena ? "BattleArena/ArenaMarket" : "BattleArena/CityMarket");
-            if (asset==null) throw new InvalidOperationException("Отсутствует каталог рынка.");
-            return catalogs[kind]=new CityMarketCatalog(JsonUtility.FromJson<Data>(asset.text),kind);
+            return catalogs[kind]=new CityMarketCatalog(GameData.Read<Data>(kind==MarketKind.Arena ? "BattleArena/ArenaMarket" : "BattleArena/CityMarket"),kind);
         }
         CityMarketCatalog(Data data,MarketKind kind)
         {

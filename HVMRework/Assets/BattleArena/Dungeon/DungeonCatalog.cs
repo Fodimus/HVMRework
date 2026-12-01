@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BattleArena.Campaign;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Dungeon
 {
@@ -84,9 +85,7 @@ namespace BattleArena.Dungeon
         public static DungeonCatalog Load()
         {
             if (instance != null) return instance;
-            var asset = Resources.Load<TextAsset>("BattleArena/Dungeon");
-            if (asset == null) throw new InvalidOperationException("Dungeon data missing.");
-            instance = new DungeonCatalog(JsonUtility.FromJson<Source>(asset.text));
+            instance = new DungeonCatalog(GameData.Read<Source>("BattleArena/Dungeon"));
             return instance;
         }
 

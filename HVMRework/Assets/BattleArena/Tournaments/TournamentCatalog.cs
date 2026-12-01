@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Tournaments
 {
@@ -51,9 +52,7 @@ namespace BattleArena.Tournaments
         public static TournamentCatalog Load()
         {
             if (instance != null) return instance;
-            var asset = Resources.Load<TextAsset>("BattleArena/TournamentCatalog");
-            if (asset == null) throw new InvalidOperationException("Не найден каталог турнира.");
-            var data = JsonUtility.FromJson<Content>(asset.text);
+            var data = GameData.Read<Content>("BattleArena/TournamentCatalog");
             if (data?.OpeningQuest == null || data.TicketWindows == null || data.RequiredTeamLevel <= 0)
                 throw new InvalidOperationException("Каталог турнира не содержит условий доступа или награды.");
             instance = new TournamentCatalog(data);

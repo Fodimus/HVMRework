@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -40,7 +41,7 @@ namespace BattleArena.Presentation
             var cancel=ArenaArt(searchCancel,"Search",0,0,120,28);
             EpisodeModalText(searchCancel,"Caption","Отмена",0,0,120,28,13);
             EpisodeClick(searchCancel,"ArenaCancel",0,0,120,28,()=>ArenaCancel?.Invoke(),face:cancel);
-            searchEntrance??=JsonUtility.FromJson<ArenaSearchEntry>(Resources.Load<TextAsset>("BattleArena/Presentation/ArenaSearch/Entry").text);
+            searchEntrance??=GameData.Read<ArenaSearchEntry>("BattleArena/Presentation/ArenaSearch/Entry");
             searchEntryMotion=StartCoroutine(BringInSearchCards(searchStage));
         }
 

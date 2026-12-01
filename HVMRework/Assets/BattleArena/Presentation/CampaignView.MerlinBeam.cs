@@ -2,6 +2,7 @@ using System.Collections;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -29,9 +30,9 @@ namespace BattleArena.Presentation
             if (singleLinkBeams==null)
             {
                 singleLinkBeams=new Dictionary<int,BeamClip>();
-                var asset=Resources.Load<TextAsset>("BattleArena/Presentation/Effects/SingleLink/Clips");
-                if (asset)
-                    foreach (var entry in JsonUtility.FromJson<BeamClips>(asset.text).Entries)
+                var beams=GameData.ReadOptional<BeamClips>("BattleArena/Presentation/Effects/SingleLink/Clips");
+                if (beams != null)
+                    foreach (var entry in beams.Entries)
                         if (entry.Frames>0 && entry.Rows>0 && entry.Columns>0 && entry.Frames<=entry.Rows*entry.Columns &&
                             entry.Duration>0 && entry.Width>0 && entry.Height>0 && !string.IsNullOrEmpty(entry.Sheet))
                             singleLinkBeams[entry.SkillId]=entry;

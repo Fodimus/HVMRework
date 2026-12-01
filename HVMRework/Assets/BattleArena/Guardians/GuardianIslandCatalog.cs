@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BattleArena.Campaign;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Guardians
 {
@@ -44,9 +45,7 @@ namespace BattleArena.Guardians
         public static GuardianIslandCatalog Load()
         {
             if (instance != null) return instance;
-            var source = Resources.Load<TextAsset>("BattleArena/GuardianIsland");
-            if (source == null) throw new InvalidOperationException("Нет таблицы Острова стражей.");
-            return instance = new GuardianIslandCatalog(JsonUtility.FromJson<Data>(source.text));
+            return instance = new GuardianIslandCatalog(GameData.Read<Data>("BattleArena/GuardianIsland"));
         }
     }
 }

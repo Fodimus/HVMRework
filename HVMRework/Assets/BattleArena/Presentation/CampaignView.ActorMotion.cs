@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -43,9 +44,9 @@ namespace BattleArena.Presentation
         {
             foreach (string folder in new[]{"ActorMotion","HeroCheers"})
             {
-                var manifest=Resources.Load<TextAsset>("BattleArena/Presentation/"+folder+"/Clips");
-                if (!manifest) continue;
-                foreach (var clip in JsonUtility.FromJson<MotionClips>(manifest.text).clips)
+                var manifest=GameData.ReadOptional<MotionClips>("BattleArena/Presentation/"+folder+"/Clips");
+                if (manifest == null) continue;
+                foreach (var clip in manifest.clips)
                 {
                     clip.resourceFolder="BattleArena/Presentation/"+folder+"/";
                     var key=(clip.unitId,clip.firstEpisodeLook);

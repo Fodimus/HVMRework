@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.CityEvents
 {
@@ -72,9 +73,7 @@ namespace BattleArena.CityEvents
         public static CityEventCatalog Load()
         {
             if(cached!=null) return cached;
-            var file=Resources.Load<TextAsset>("BattleArena/CityEvents");
-            if(!file) throw new InvalidOperationException("Не найдены данные событий города.");
-            var data=JsonUtility.FromJson<CityEventCatalog>(file.text);
+            var data=GameData.Read<CityEventCatalog>("BattleArena/CityEvents");
             if(data?.seasons==null || data.spaceportLevel<=0 || data.flights.Length==0 ||
                 data.mail.Length==0 || data.seasons.Any(s=>data.trees.All(t=>t.name!=s.rewards_config)))
                 throw new InvalidOperationException("Повреждены данные событий города.");

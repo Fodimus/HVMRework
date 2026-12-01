@@ -3,6 +3,7 @@ using System.Collections;
 using BattleArena.Campaign;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -46,7 +47,7 @@ namespace BattleArena.Presentation
             string path = "SecretBook/Chapter"+number;
             var leftPage = Picture(pages,"BookPage1",63,24,166,232,Art(path+"Page1"));
             var rightPage = Picture(pages,"BookPage2",249,24,166,232,Art(path+"Page2"));
-            var chapter = JsonUtility.FromJson<BookChapter>(Resources.Load<TextAsset>("BattleArena/Presentation/"+path).text);
+            var chapter = GameData.Read<BookChapter>("BattleArena/Presentation/"+path);
             foreach (var bubble in chapter.left) BookCaption(leftPage,bubble);
             foreach (var bubble in chapter.right) BookCaption(rightPage,bubble);
 

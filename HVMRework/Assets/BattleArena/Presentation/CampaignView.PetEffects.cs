@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using BattleArena.Combat;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
@@ -15,8 +16,7 @@ namespace BattleArena.Presentation
         {
             if (petClips==null)
             {
-                var manifest=Resources.Load<TextAsset>("BattleArena/Presentation/Pets/BattleClips");
-                if (manifest) petClips=JsonUtility.FromJson<PetClips>(manifest.text);
+                petClips=GameData.ReadOptional<PetClips>("BattleArena/Presentation/Pets/BattleClips");
             }
             display.Clip=Array.Find(petClips?.Clips??Array.Empty<PetClip>(),entry=>entry.Id==id);
             if (display.Clip==null || display.Clip.Idle<=0) return;

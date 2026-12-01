@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor.AssetImporters;
-using BattleArena.Tables;
+using BattleArena.Infrastructure;
 using UnityEngine;
 
 namespace BattleArena.Editor
 {
-    [ScriptedImporter(2, "battlefighters")]
+    [ScriptedImporter(3, "battlefighters")]
     public sealed class FighterCatalogImporter : ScriptedImporter
     {
         public override void OnImportAsset(AssetImportContext context)

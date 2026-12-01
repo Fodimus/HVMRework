@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Items
 {
@@ -36,8 +37,7 @@ namespace BattleArena.Items
         {
             if (bySkill == null)
             {
-                var data = Resources.Load<TextAsset>("BattleArena/HeroRelicSkills");
-                bySkill = JsonUtility.FromJson<Data>(data.text).skills.ToDictionary(row => row.id);
+                bySkill = GameData.Read<Data>("BattleArena/HeroRelicSkills").skills.ToDictionary(row => row.id);
             }
             return bySkill.TryGetValue(skillId, out var row) ? row : null;
         }

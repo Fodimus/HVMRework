@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BattleArena.Portals;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Progression
 {
@@ -34,9 +35,7 @@ namespace BattleArena.Progression
         {
             if (instance == null)
             {
-                var asset = Resources.Load<TextAsset>("BattleArena/TimePortalEconomy");
-                if (!asset) throw new InvalidOperationException("Не найдены параметры наград Портала времени.");
-                var data = JsonUtility.FromJson<PortalEconomy>(asset.text);
+                var data = GameData.Read<PortalEconomy>("BattleArena/TimePortalEconomy");
                 foreach (var island in TimePortalCatalog.Load().Stages)
                 {
                     var rule = data.Islands.Single(x => x.IslandId == island.Battle.Id);

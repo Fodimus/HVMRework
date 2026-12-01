@@ -1,6 +1,7 @@
 using System;
 using BattleArena.Campaign;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Pets
 {
@@ -15,7 +16,7 @@ namespace BattleArena.Pets
 
         internal static CampaignSquadMemberRating Measure(PetProgress pet,int teamLevel)
         {
-            if(points==null) points=JsonUtility.FromJson<Points>(Resources.Load<TextAsset>("BattleArena/PetSquadRatings").text);
+            if(points==null) points=GameData.Read<Points>("BattleArena/PetSquadRatings");
             var catalog=PetCatalog.Load();
             var definition=catalog.Get(pet.id);
             int maxLevel=catalog.MaxLevel(teamLevel);

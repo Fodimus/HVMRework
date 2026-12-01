@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Quests
 {
@@ -31,9 +32,7 @@ namespace BattleArena.Quests
         public static IntroQuestCatalog Load()
         {
             if(instance!=null) return instance;
-            var text=Resources.Load<TextAsset>("BattleArena/IntroQuests");
-            if(text==null) throw new InvalidOperationException("Не найден каталог вступительных задач.");
-            return instance=new IntroQuestCatalog(JsonUtility.FromJson<Content>(text.text));
+            return instance=new IntroQuestCatalog(GameData.Read<Content>("BattleArena/IntroQuests"));
         }
     }
 }

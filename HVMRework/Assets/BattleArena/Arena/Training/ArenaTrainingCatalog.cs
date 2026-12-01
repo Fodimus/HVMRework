@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Arena.Training
 {
@@ -57,9 +58,7 @@ namespace BattleArena.Arena.Training
         public static ArenaTrainingCatalog Load()
         {
             if (instance != null) return instance;
-            var asset = Resources.Load<TextAsset>("BattleArena/ArenaTraining");
-            if (asset == null) throw new InvalidOperationException("Не найден каталог тренировочного лагеря.");
-            instance = new ArenaTrainingCatalog(JsonUtility.FromJson<Content>(asset.text));
+            instance = new ArenaTrainingCatalog(GameData.Read<Content>("BattleArena/ArenaTraining"));
             return instance;
         }
     }

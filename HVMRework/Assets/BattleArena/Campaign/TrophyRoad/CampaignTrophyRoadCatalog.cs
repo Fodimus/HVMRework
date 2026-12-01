@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BattleArena.Items;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Campaign
 {
@@ -59,9 +60,7 @@ namespace BattleArena.Campaign
         public static CampaignTrophyRoadCatalog Load()
         {
             if (instance != null) return instance;
-            var text = Resources.Load<TextAsset>("BattleArena/CampaignTrophyRoad");
-            if (text == null) throw new InvalidOperationException("Не найден каталог наград за звёзды.");
-            return instance = new CampaignTrophyRoadCatalog(JsonUtility.FromJson<Data>(text.text));
+            return instance = new CampaignTrophyRoadCatalog(GameData.Read<Data>("BattleArena/CampaignTrophyRoad"));
         }
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using BattleArena.Tables;
 
 namespace BattleArena.Collection
 {
@@ -86,10 +87,7 @@ namespace BattleArena.Collection
         {
             if (instance == null)
             {
-                var asset = Resources.Load<TextAsset>("BattleArena/HeroCollection");
-                if (asset == null)
-                    throw new InvalidOperationException("Missing BattleArena/HeroCollection resource.");
-                instance = new HeroCollectionRules(JsonUtility.FromJson<Catalog>(asset.text));
+                instance = new HeroCollectionRules(GameData.Read<Catalog>("BattleArena/HeroCollection"));
             }
             return instance;
         }
