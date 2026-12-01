@@ -38,7 +38,7 @@ unity command build run --project-path $unityProject --target StandaloneWindows6
 
 ## Где вносить изменения
 
-- **Игра.** В `Assets/BattleArena/` код сгруппирован по игровым системам. Интерфейс находится в `Presentation/`, данные профиля и правила прогрессии — в `Progression/`. Данные кампании, диалогов и городских событий загружаются из ресурсов. [Игровые модули](HVMRework/Assets/BattleArena/) · [Ресурсы](HVMRework/Assets/BattleArena/Resources/BattleArena/)
+- **Игра.** В `Assets/BattleArena/` код сгруппирован по игровым системам. Интерфейс находится в `Presentation/`, данные профиля и правила прогрессии — в `Progression/`. Данные кампании, диалогов и городских событий загружаются из ресурсов. [Игровые модули](HVMRework/Assets/BattleArena/) · [Ресурсы](HVMRework/Assets/BattleArena/Content/BattleArena/)
 - **Сетевая часть.** `GuildService` обслуживает гостевые профили и сетевые режимы. Проект `CombatSimulation` подключает общий боевой код из Unity-проекта. [Служба](HVMRework/Server/GuildService/) · [Состав боевой библиотеки](HVMRework/Server/CombatSimulation/CombatSimulation.csproj)
 - **Инструменты и проверки.** Импортёры готовят игровые ресурсы, а диагностический Player проверяет действия через интерфейс и сохранение прогресса. [Инструменты](HVMRework/Tools/) · [Проверки в Player](HVMRework/Assets/BattleArena/Verification/) · [Подготовка исходных материалов](BattleArenaRPG-184531/recovery-tools/)
 
