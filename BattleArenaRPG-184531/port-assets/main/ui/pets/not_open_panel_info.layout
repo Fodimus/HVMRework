@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 190 27" name="tabs_panel" align="HStretch Top">
+		<Widget type="XButton" skin="nx_common_tab_button" position="1 0 55 27" name="goto_skills" style="Overlapped">
+			<Property key="NormalColour" value="#203F56" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_skill_tab" position="18 5 22 20" name="skills_icon" style="Overlapped" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="54 0 55 27" name="goto_info">
+			<Property key="NormalColour" value="#203F56" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_params_tab" position="18 5 22 20" name="params_icon" />
+		</Widget>
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="0 25 190 269" name="panel_skills" style="Overlapped">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="ItemsList" skin="nx_common_v_list" position="5 5 185 264" name="skill_list" style="Overlapped">
+			<Property key="ItemSize" value="56" />
+			<Property key="SubItemsCount" value="1" />
+		</Widget>
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="0 25 194 274" name="panel_info">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="0 0 190 270" name="info_scroll_area">
+			<Property key="CanvasSize" value="181 270" />
+			<Widget type="Widget" skin="PanelEmpty" position="2 4 182 65" name="info_back">
+				<Widget type="Widget" skin="nx_common_panel" position="2 2 178 54" name="common_info_back">
+					<Widget type="TextBox" skin="nx_label_h2" position="4 2 170 20" nane="general_info_title">
+						<Property key="Caption" value="#{hero_info.common_info}" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_text10" position="4 26 170 25" name="hero_descr_text" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="2 60 178 68" name="hero_descr_main_attribs">
+					<Widget type="TextBox" skin="nx_label_h2" position="4 0 170 20" name="hero_descr_params_caption">
+						<Property key="Caption" value="#{pet_info.hero_parameters}" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4" position="4 22 100 14" name="hero_descr_spirit">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4" position="4 36 100 14" name="hero_descr_ingenuity">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4" position="4 50 100 14" name="hero_descr_quickness">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="2 132 178 50" name="equip_back">
+					<Widget type="TextBox" skin="nx_label_h2" position="8 2 170 20" name="hero_descr_equip_caption">
+						<Property key="Caption" value="#{hero_info.hero_equip_caption}" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="8 22 178 0" name="hero_descr_equip" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

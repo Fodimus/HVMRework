@@ -1,0 +1,196 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background_bingo">
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 500 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1_gold" position="100 4 280 18" align="HStretch Top">
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#ffcd32" />
+				<Property key="TextOutlineColour" value="#382c18" />
+				<Property key="Caption" value="#{action.bingo_titans.title}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="10 4 93 26" name="timer_panel" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 5 16 16">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.clock_battle_icon" />
+				</Widget>
+				<Widget type="TextBox" skin="ng_label_autosize" position="17 1 42 24" name="timer">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="10 35 170 48" align="Top Left" style="Overlapped" name="trophy_road_panel">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="XButton" skin="PanelEmpty" position="0 4 40 40" name="pass_button" style="Overlapped">
+					<Property key="InheritsPick" value="false" />
+					<Property key="CancelScroll" value="false" />
+					<Widget type="Widget" skin="nx_icon_special_action" position="0 0 40 40" style="Overlapped" name="pass_frame">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="25 8 11 11" name="red_dot" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="TextBox" skin="ng_label_autosize" position="43 7 100 16" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{titans_pve.rewards_road.name}" />
+					<Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_bg" position="53 25 64 14" name="progress_bg">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="ProgressBar" skin="nx_common_progress" position="0 0 64 14" name="full_progress">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Colour" value="#f3ce48" />
+					</Widget>
+					<Widget type="TextBox" skin="ng_label_autosize" position="5 1 50 11" name="progress_label">
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="41 24 16 16" name="bingo_titans_progress" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_reward_bg_story" position="10 260 480 50" align="HStretch Bottom" name="cell_area" style="Overlapped">
+				<Property key="CancelScroll" value="false" />
+				<Widget type="Widget" skin="nx_common_panel" position="1 1 478 48" align="HStretch Bottom" name="cell_bg">
+					<Property key="Colour" value="#b0aeae" />
+				</Widget>
+				<Widget type="Widget" skin="nx_icon_action_36_31" position="18 8 40 35" name="quest_image">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="67 5 145 22" name="descr">
+					<Property key="TextAlign" value="Left" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="67 29 145 14" name="quest_progress">
+					<Property key="InheritsPick" value="false" />
+					<Property key="Colour" value="#2DBFE4" />
+					<Widget type="TextBox" skin="ng_label_autosize" position="0 1 145 10" name="progress_label">
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+						<Property key="TextAlign" value="HCenter VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="250 5 800 40" style="Overlapped" name="rewards_container">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="dnt_destroy" value="true" />
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 3 34 34" align="Top Left" style="Overlapped" name="reward1">
+						<OverrideType value="DelayedImageWidget" />
+						<Widget type="TextBox" skin="nx_label_h3" position="25 17 30 20" name="amount1">
+							<Property key="TextAlign" value="Left VCenter" />
+							<Property key="FontName" value="ng_main_12_ol" />
+							<Property key="TextOutlineColour" value="#000000" />
+						</Widget>
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="42 3 26 34" align="Top Left" style="Overlapped" name="reward2">
+						<OverrideType value="DelayedImageWidget" />
+						<Widget type="TextBox" skin="nx_label_h3" position="18 17 30 20" name="amount2">
+							<Property key="TextAlign" value="Left VCenter" />
+							<Property key="FontName" value="ng_main_12_ol" />
+							<Property key="TextOutlineColour" value="#000000" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_blue_button" position="362 12 100 28" align="Right Top" name="skip_button" style="Overlapped">
+					<Property key="Caption" value="#{tutorial.skip}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="362 12 100 28" align="Right Top" name="take_button" style="Overlapped">
+					<Property key="Caption" value="#{month_bonus_chest.get}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_button" position="362 12 100 28" align="Right Top" name="take_gray_button" style="Overlapped">
+					<Property key="Caption" value="#{month_bonus_chest.get}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="ng_common_icon_switch_green" position="2 254 25 25" name="switch" style="Overlapped" />
+			<Widget type="Widget" skin="PanelEmpty" position="10 80 200 172" align="Stretch" name="chest_area" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 5 190 30" style="Overlapped" name="chest_title_shadow">
+					<OverrideType value="DelayedImageWidget" />
+					<Widget type="TextBox" skin="ng_label_autosize" position="28 1 131 27" align="HStretch Top" name="chest_name">
+						<Property key="TextColour" value="#ffcd32" />
+						<Property key="TextOutlineColour" value="#382c18" />
+						<Property key="FontName" value="ng_main_12_ol" />
+						<Property key="TextAlign" value="Center" />
+						<Property key="WordWrap" value="true" />
+						<Property key="Caption" value="#{bingo_titans.chest_name}" />
+					</Widget>
+					<Widget type="XButton" skin="ng_common_info_small" position="7 8 20 15" name="chest_info" style="Overlapped" />
+				</Widget>
+				<Widget type="XButton" skin="PanelEmpty" position="40 35 100 100" align="Left Top" name="chest_button" style="Overlapped">
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="50 54 80 83" name="anim_scene_w">
+						<Property key="NeedMouse" value="true" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Depth" value="2" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" style="Overlapped" position="12 0 80 83" name="chest_icon">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="36 85 124 62" name="chest_stand">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="66 115 60 16" align="Left Top" name="progress_chest" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#ea78e4" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 0 60 15" name="chest_progress_label" align="Stretch">
+						<Property key="InheritsPick" value="true" />
+						<Property key="FontName" value="ng_main_11_ol" />
+						<Property key="TextAlign" value="Center" />
+						<Property key="TextOutlineColour" value="0 0 0 0.75" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="50 113 20 20" align="Left Top" name="chest_lvl_bg" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+					<Widget type="TextBox" skin="nx_label_h2" position="0 0 20 20" name="chest_level" align="Stretch" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="Center" />
+						<Property key="TextOutlineColour" value="0 0 0 0.75" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 135 190 40" align="Top Left" style="Overlapped" name="chest_descr_shadow">
+					<OverrideType value="DelayedImageWidget" />
+					<Widget type="TextWidget" skin="nx_label_h4" position="5 0 180 37">
+						<Property key="WordWrap" value="true" />
+						<Property key="TextAlign" value="HCenter VCenter" />
+						<Property key="Caption" value="#{bingo_titans.chest_text}" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="170 25 320 230" align="Stretch" name="grid_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" position="385 5 60 26" align="Right Top" name="attack_panel" style="Overlapped">
+				<Widget type="TextBox" skin="nx_label_h2" position="1 4 31 16" style="Overlapped" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="36 3 18 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="bingo_skip" />
+					<UserString key="icon" value="he_attack" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_close" position="460 5 25 26" name="close" align="Right Top" style="Overlapped" />
+		</Widget>
+	</Widget>
+</MyGUI>

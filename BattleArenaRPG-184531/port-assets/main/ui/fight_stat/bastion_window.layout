@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_hero_info_window" position="-29 0 538 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{stat.detailed_statistics}" />
+		<Widget type="Widget" skin="nx_common_blades" position="228 32 24 20">
+			<Property key="InheritsState" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="16 28 200 26" name="player_label_panel">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 0 200 24">
+				<Property key="Caption" value="#{guild_expedition.my_squad}" />
+			</Widget>
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="264 28 200 26" name="opponent_label_panel">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 0 200 24">
+				<Property key="Caption" value="#{guild_expedition.opponent_squad}" />
+			</Widget>
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="16 54 214 228" name="player_panel">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="250 54 214 228" name="opponent_panel">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="16 54 224 230" name="hero_container">
+			<Property key="VisibleVScroll" value="false" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="250 54 224 230" name="opponent_container">
+			<Property key="VisibleVScroll" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="115 272 280 46" name="kill_time_panel">
+			<Widget type="Widget" skin="ng_fight_stat_kill_bg" position="0 20 250 14">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="15 4 220 46" name="kill_time_container" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="16 287 80 26" style="Overlapped" name="replay">
+			<Property key="Caption" value="#{stat.replay}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="384 287 80 26" style="Overlapped" name="share">
+			<Property key="Caption" value="#{CONTINUE_BUTTON}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="16 28 200 26" name="players_place">
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="264 28 200 26" name="opponent_place">
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

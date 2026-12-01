@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="PanelEmpty" position="0 0 130 240" name="pack_base" style="Overlapped">
+		<Widget type="Widget" skin="cell_gold_frame_w_sh" position="0 11 130 229" name="pack_frame">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="20 4 90 24" name="hot">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="2 1 20 21" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 -1 20 21" name="hot_count">
+						<Property key="Caption" value="x5" />
+						<Property key="TextOutlineColour" value="#710d30" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_blue" position="26 3 70 16" name="hot_descr">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Left" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="3 14 124 177" name="glow">
+				<OverrideType value="DelayedImageWidget" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="5 24 120 16" name="relic_name" style="Overlapped" />
+			<Widget type="Widget" skin="PanelEmpty" position="40 50 60 60" name="relic_cell" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="45 110 41 41" name="tag_cell" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 41 41" name="tag_bg">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="7 7 26 26" align="Center" name="tag_image">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 5 40 31" name="tag_swap">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 146 130 44" name="rewards_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="20 160 90 16" name="gems_all_tb">
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_14_ns" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="20 174 90 16" name="vip_points">
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="20 190 90 28" name="buy" style="Overlapped" />
+		</Widget>
+	</Widget>
+</MyGUI>

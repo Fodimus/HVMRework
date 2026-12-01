@@ -1,0 +1,106 @@
+================================================================================
+           ANALYTICS MODULE — БЫСТРАЯ ИНТЕГРАЦИЯ
+================================================================================
+
+Краткая инструкция по подключению модуля Analytics (Amplitude) в проект.
+Полная документация — в README.txt.
+
+================================================================================
+ЗАВИСИМОСТИ
+================================================================================
+
+- Zenject, UniRx, Newtonsoft.Json
+- Unity 2020.2+ (используется UnityWebRequest.Result)
+
+================================================================================
+ШАГ 1. КОНФИГ
+================================================================================
+
+ПКМ в Project -> Create -> GreenT -> Analytics -> Amplitude Config
+
+Заполнить:
+- Api Key          — ключ платформы (должен быть в allowed-keys прокси; длина > 8).
+- Server Proxy Url — эндпоинт вашего прокси, например:
+                     https://event.pandasdeal.com/api/amplitude_event_f
+                     (тело запроса = { api_key, event(base64) } — это формат ПРОКСИ;
+                      напрямую в Amplitude этот формат не подойдёт).
+- Debug Messages   — вкл/выкл info-логи в консоли (ошибки логируются всегда).
+
+================================================================================
+ШАГ 2. IAnalyticUser
+================================================================================
+
+Класс User реализует IAnalyticUser (одно свойство UserID — string).
+
+================================================================================
+ШАГ 3. УСТАНОВКА В ПРОЕКТ (MonoInstaller)
+================================================================================
+
+1. [SerializeField] AmplitudeConfig + (опц.) [SerializeField] bool sendInEditor
+2. Container.Bind<IAnalyticUser>().To<User>().AsSingle();
+3. Container.Bind<AmplitudeConfig>().FromInstance(config).AsSingle();
+4. (опц.) Container.BindInstance(sendInEditor).WhenInjectedInto<AnalyticsInstaller>();
+5. (опц.) Container.Bind<Action<AmplitudeEvent>>().FromInstance(AddUserProperties).AsSingle();
+6. AnalyticsInstaller.Install(Container);
+
+================================================================================
+ШАГ 4. ОТПРАВКА СОБЫТИЙ
+================================================================================
+
+[Inject] IAmplitudeSender<AmplitudeEvent> amplitude;
+
+var evt = new AmplitudeEvent("level_complete");
+evt.AddEventParams("level", 5);
+evt.AddEventParams("cleared", true);   // bool/int/long/float/string поддерживаются
+amplitude.AddEvent(evt);
+
+Покупка (revenue):
+new AmplitudeEvent(productId, price, quantity, AmplitudeEvent.RevenueType.Purchase);
+
+================================================================================
+ВАЖНО ПРО ОТПРАВКУ
+================================================================================
+
+- В Editor события НЕ уходят по сети — только логируются. Чтобы реально
+  отправлять из Editor — включи "Send In Editor". Иначе проверяй в билде.
+- Очередь сливается фоновым таймером (~0.25с): событие уходит почти сразу.
+- Успех в консоли:  [Analytics] Event 'level_complete' sent (code 200)
+- Логи модуля идут через UnityEngine.Debug с префиксом [Analytics] и НЕ зависят
+  от проектных логгеров (никакого [Conditional]-вырезания).
+
+================================================================================
+КАСТОМНАЯ АНАЛИТИКА (по желанию)
+================================================================================
+
+1. Класс наследует BaseAnalytic, в Track() подписывается на игровые события
+   (UniRx) и шлёт AmplitudeEvent.
+2. Регистрация:
+   Container.BindInterfacesAndSelfTo<MyAnalytic>().AsSingle()
+       .OnInstantiated<MyAnalytic>((ctx, o) =>
+           Container.Resolve<AnalyticSystemManager>().Add(o))
+       .NonLazy();
+3. Track() у зарегистрированных аналитик вызывает AnalyticStarter — убедись,
+   что где-то в бутстрапе вызывается AnalyticStarter.Start() (для прямых
+   amplitude.AddEvent(...) стартер не нужен).
+
+================================================================================
+ЧАСТЫЕ ПРОБЛЕМЫ
+================================================================================
+
+- Ничего не шлётся: Editor шлёт только при "Send In Editor"; иначе билд.
+- Нет info-логов: включи "Debug Messages" (ошибки видны всегда).
+- Сервер не 200: проверь Server Proxy Url (формат {api_key, event}) и что ключ
+  в allowed-keys прокси.
+- Сендер не инициализируется: Api Key пустой или короче 9 символов.
+
+================================================================================
+NAMESPACES
+================================================================================
+
+GreenT.Modules.Analytics
+GreenT.Modules.Analytics.Infrastructure
+GreenT.Modules.Analytics.Config
+GreenT.Modules.Analytics.Extensions
+
+Полная документация и примеры — README.txt.
+================================================================================

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window_no_close" position="0 0 280 174" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="cancel" />
+		<Property key="Caption" value="#{replays.share.window_title}" />
+		<Widget type="Widget" skin="nx_common_panel" position="12 36 256 92">
+			<Widget type="TextWidget" skin="nx_label_h3" position="4 2 246 20">
+				<Property key="Caption" value="#{replays.share.text}" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="5 24 246 64">
+				<Widget type="TextEdit" skin="ng_settings_name_edit" position="4 7 238 53" name="text">
+					<Property key="Caption" value="" />
+					<Property key="Placeholder" value="#{replays.share.default_text}" />
+					<Property key="WordWrap" value="true" />
+					<Property key="MaxTextLength" value="80" />
+					<Property key="TextAlign" value="Left Top" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_red_button" position="12 134 124 28" style="Overlapped" name="cancel">
+			<Property key="Caption" value="#{CANCEL}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="143 134 124 28" style="Overlapped" name="share">
+			<Property key="Caption" value="#{replays.share}" />
+		</Widget>
+	</Widget>
+</MyGUI>

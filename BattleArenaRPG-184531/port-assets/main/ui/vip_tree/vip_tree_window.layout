@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="none" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/vip_tree/back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 3 425 51" align="Center Top" name="top_content">
+			<Widget type="Widget" skin="PanelEmpty" position="0 -1 80 52">
+				<Widget type="TextWidget" skin="nx_label_h3" position="1 8 78 15">
+					<Property key="FontName" value="ng_main_11_ns" />
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{vip_tree.points}" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 23 80 37" name="points_label">
+					<Widget type="Widget" skin="nx_counter_text_bg" position="7 8 64 20" name="point_counter">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="22 -1 36 20" name="label">
+							<Property key="FontName" value="ng_main_12_ns" />
+							<Property key="TextAlign" value="Right VCenter" />
+							<Property key="InheritsPick" value="true" />
+							<Property key="Caption" value="11 234" />
+						</Widget>
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="1 0 29 29" name="icon" style="Overlapped">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<UserString key="resource" value="excellence_points" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_offers_shop_panel_gold_frame" position="99 3 186 48" align="Left Top">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="ng_label_autosize" position="8 4 170 40" name="point_descr">
+					<Property key="FontName" value="ng_main_10_ns" />
+					<Property key="TextAlign" value="Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="290 3 135 48" align="Left Top">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="75 2 60 44">
+					<Widget type="Widget" skin="nx_pass_bubble_back" position="0 -25 60 105" align="Stretch" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="6 12 67 25" style="Overlapped" name="activate">
+					<UserString key="PressSound" value="tap_gui" />
+					<Widget type="TextWidget" skin="nx_label_h3" position="3 1 61 21" align="Stretch">
+						<Property key="TextAlign" value="Center VCenter" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextColour" value="#ffffff" />
+						<Property key="FontName" value="ng_main_10_ns" />
+						<Property key="Caption" value="#{ACTIVATE}" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="6 4 67 40" name="pass_active">
+					<Property key="FontName" value="ng_main_10_ns" />
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="368 -1 57 57" name="pass_icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 40 480 280" align="Stretch">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 480 256" align="Center" name="main_content">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="MultistateWidget" skin="line_straight_h" position="20 114 20 7" name="line_0_0" />
+				<Widget type="MultistateWidget" skin="line_straight_h" position="440 114 20 7" name="line_0_1" />
+				<Widget type="Widget" skin="PanelEmpty" position="30 0 460 256">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="MultistateWidget" skin="line_straight_v" position="30 60 7 46" name="line_1_1" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="48 42 41 7" name="line_1_2" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="48 114 41 7" name="line_1_3" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="48 190 41 7" name="line_1_4" />
+					<Widget type="MultistateWidget" skin="line_straight_v" position="30 140 7 46" name="line_1_5" />
+					<Widget type="Widget" skin="nx_circle_reward" position="0 12 64 64" name="reward_1_1" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="0 84 64 64" name="reward_1_2" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="0 160 64 64" name="reward_1_3" style="Overlapped" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="109 114 48 7" name="line_2_2" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="109 42 48 7" name="line_2_4" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="109 190 48 7" name="line_2_5" />
+					<Widget type="Widget" skin="nx_circle_reward" position="61 12 64 64" name="reward_2_1" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="61 84 64 64" name="reward_2_2" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="61 160 64 64" name="reward_2_3" style="Overlapped" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="177 42 48 7" name="line_3_1" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="177 114 48 7" name="line_3_2" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="177 190 48 7" name="line_3_3" />
+					<Widget type="Widget" skin="nx_circle_reward" position="129 12 64 64" name="reward_3_1" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="129 84 64 64" name="reward_3_2" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="129 160 64 64" name="reward_3_3" style="Overlapped" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="245 42 58 7" name="line_4_1" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="245 114 58 7" name="line_4_2" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="245 190 58 7" name="line_4_3" />
+					<Widget type="Widget" skin="nx_circle_reward" position="197 12 64 64" name="reward_4_1" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="197 84 64 64" name="reward_4_2" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="197 160 64 64" name="reward_4_3" style="Overlapped" />
+					<Widget type="MultistateWidget" skin="line_dd" position="315 50 70 87" name="line_5_1" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="313 42 75 7" name="line_5_4" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="313 114 75 7" name="line_5_2" />
+					<Widget type="MultistateWidget" skin="line_straight_h" position="313 190 75 7" name="line_5_5" />
+					<Widget type="MultistateWidget" skin="line_du" position="315 105 70 87" name="line_5_3" />
+					<Widget type="Widget" skin="nx_circle_reward" position="265 12 64 64" name="reward_5_1" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="265 84 64 64" name="reward_5_2" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="265 160 64 64" name="reward_5_3" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="343 12 64 64" name="reward_5_4" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="343 160 64 64" name="reward_5_5" style="Overlapped" />
+					<Widget type="Widget" skin="nx_circle_reward" position="335 74 85 85" name="reward_6_1" style="Overlapped" />
+					<Widget type="Widget" skin="PanelEmpty" position="0 230 460 20" name="pointer_panel" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_big_pointer_left" position="0 93 29 49" name="prev_button" style="Overlapped">
+					<UserString key="ClickSound" value="tap_gui" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_big_pointer_right" position="451 93 29 49" name="nex_button" style="Overlapped">
+					<UserString key="ClickSound" value="tap_gui" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

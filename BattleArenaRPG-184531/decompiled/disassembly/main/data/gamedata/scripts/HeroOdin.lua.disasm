@@ -1,0 +1,1348 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	34
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.battle.area"
+.constant	k2	"HeroOdin"
+.constant	k3	"sp1_goal"
+.constant	k4	"HeroOdin_sp1_goal"
+.constant	k5	"sp2_mob_skelet"
+.constant	k6	"MonsFrekiWolf"
+.constant	k7	"sp3_spear"
+.constant	k8	"HeroOdin_sp3_spear"
+.constant	k9	"sp3_spear_effect"
+.constant	k10	"HeroOdin#animation_HeroOdin_sp3_spear"
+.constant	k11	"sp3_goal"
+.constant	k12	"HeroOdin_sp3_goal"
+.constant	k13	"HeroOdin_rare_1"
+.constant	k14	"HeroOdin_rare_1_sp1_goal"
+.constant	k15	"HeroOdin_rare_1_sp3_spear"
+.constant	k16	"HeroOdin_rare_1#animation_HeroOdin_rare_1_sp3_spear"
+.constant	k17	"HeroOdin_epic_1"
+.constant	k18	"HeroOdin_epic_1_sp1_goal"
+.constant	k19	"HeroOdin_epic_1_sp3_spear"
+.constant	k20	"HeroOdin_epic_1#animation_HeroOdin_epic_1_sp3_spear"
+.constant	k21	"HeroOdin_epic_2"
+.constant	k22	"HeroOdin_epic_2_sp1_goal"
+.constant	k23	"HeroOdin_epic_2_sp3_spear"
+.constant	k24	"HeroOdin_epic_2#animation_HeroOdin_epic_2_sp3_spear"
+.constant	k25	"HeroOdin_epic_3"
+.constant	k26	"HeroOdin_epic_3_sp1_goal"
+.constant	k27	"HeroOdin_epic_3_sp3_spear"
+.constant	k28	"HeroOdin_epic_3#animation_HeroOdin_epic_3_sp3_spear"
+.constant	k29	"HeroOdin_epic_4"
+.constant	k30	"HeroOdin_epic_4_sp1_goal"
+.constant	k31	"HeroOdin_epic_4_sp3_spear"
+.constant	k32	"HeroOdin_epic_4#animation_HeroOdin_epic_4_sp3_spear"
+.constant	k33	"HeroOdin_epic_4_sp3_goal"
+.constant	k34	"HeroOdin_epic_5"
+.constant	k35	"HeroOdin_epic_5_sp1_goal"
+.constant	k36	"HeroOdin_epic_5_sp3_spear"
+.constant	k37	"HeroOdin_epic_5#animation_HeroOdin_epic_5_sp3_spear"
+.constant	k38	"HeroOdin_epic_6"
+.constant	k39	"HeroOdin_epic_6_sp1_goal"
+.constant	k40	"HeroOdin_epic_6_sp3_spear"
+.constant	k41	"HeroOdin_epic_6#animation_HeroOdin_epic_6_sp3_spear"
+.constant	k42	"HeroOdin_epic_7"
+.constant	k43	"HeroOdin_epic_7_sp3_spear"
+.constant	k44	"HeroOdin_epic_7#animation_HeroOdin_epic_7_sp3_spear"
+.constant	k45	"HeroOdin_epic_8"
+.constant	k46	"HeroOdin_epic_8_sp1_goal"
+.constant	k47	"HeroOdin_epic_8_sp3_spear"
+.constant	k48	"HeroOdin_epic_8#animation_HeroOdin_epic_8_sp3_spear"
+.constant	k49	"HeroOdin_epic_8_sp3_goal"
+.constant	k50	"HeroOdin_epic_9"
+.constant	k51	"HeroOdin_epic_9_sp1_goal"
+.constant	k52	"MonsFrekiWolf_epic_1"
+.constant	k53	"HeroOdin_epic_9_sp3_spear"
+.constant	k54	"HeroOdin_epic_9#animation_HeroOdin_epic_9_sp3_spear"
+.constant	k55	"HeroOdin_epic_9_sp3_goal"
+.constant	k56	"HeroOdin_epic_10"
+.constant	k57	"HeroOdin_epic_10_sp1_goal"
+.constant	k58	"HeroOdin_epic_10_sp3_spear"
+.constant	k59	"HeroOdin_epic_10#animation_HeroOdin_epic_10_sp3_spear"
+.constant	k60	"HeroOdin_heroic_1"
+.constant	k61	"HeroOdin_heroic_1_sp1_goal"
+.constant	k62	"MonsFrekiWolf_heroic_1"
+.constant	k63	"HeroOdin_heroic_1_sp3_spear"
+.constant	k64	"HeroOdin_heroic_1#animation_HeroOdin_heroic_1_sp3_spear"
+.constant	k65	"HeroOdin_heroic_1_sp3_goal"
+.constant	k66	"HeroOdin_epic_11"
+.constant	k67	"HeroOdin_epic_11_sp1_goal"
+.constant	k68	"HeroOdin_epic_11_sp3_spear"
+.constant	k69	"HeroOdin_epic_11#animation_HeroOdin_epic_11_sp3_spear"
+.constant	k70	"HeroOdin_epic_12"
+.constant	k71	"HeroOdin_epic_12_sp1_goal"
+.constant	k72	"HeroOdin_epic_12_sp3_spear"
+.constant	k73	"HeroOdin_epic_12#animation_HeroOdin_epic_12_sp3_spear"
+.constant	k74	"HeroOdin_epic_13"
+.constant	k75	"HeroOdin_epic_13_sp1_goal"
+.constant	k76	"HeroOdin_epic_13_sp3_spear"
+.constant	k77	"HeroOdin_epic_13#animation_HeroOdin_epic_13_sp3_spear"
+.constant	k78	"HeroOdin_epic_14"
+.constant	k79	"HeroOdin_epic_14_sp1_goal"
+.constant	k80	"HeroOdin_epic_14_sp3_spear"
+.constant	k81	"HeroOdin_epic_14#animation_HeroOdin_epic_14_sp3_spear"
+.constant	k82	2
+.constant	k83	138
+.constant	k84	3001
+.constant	k85	"model.battle.buffs.retract"
+.constant	k86	"hero"
+.constant	k87	"reset"
+.constant	k88	"override_method"
+.constant	k89	"skills"
+.constant	k90	"HeroOdin_ult"
+.constant	k91	"register_additional_effect"
+.constant	k92	"Defs"
+.constant	k93	"effects"
+.constant	k94	"by_name"
+.constant	k95	"def"
+.constant	k96	"skelet"
+.constant	k97	"take_effect_at"
+.constant	k98	"HeroOdin_atk2"
+.constant	k99	"summon_mobs"
+.constant	k100	"register_additional_unit"
+.constant	k101	"Death"
+.constant	k102	"Damaged"
+.constant	k103	"atk"
+.constant	k104	"Move"
+.constant	k105	"Idle"
+.constant	k106	"Appear"
+.constant	k107	"register_additional_skelet"
+.constant	k108	"Disappear"
+.constant	k109	"do_die"
+.constant	k110	"take_effect_on"
+.constant	k111	"can_cast_with_target"
+.constant	k112	"calc_gs"
+.constant	k113	"HeroOdin_atk3"
+.constant	k114	"HeroOdin_pasv2"
+.constant	k115	"power"
+
+.line	10	gettabup      r0    u0    k0 ; k0 = "require"
+.line	10	loadk         r1    k1 ; k1 = "model.battle.area"
+.line	10	call          r0     2     2
+.line	12	newtable      r1     0    17
+.line	13	newtable      r2     0     5
+.line	14	settable      r2    k3    k4 ; k4 = "HeroOdin_sp1_goal"
+.line	15	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	16	settable      r2    k7    k8 ; k8 = "HeroOdin_sp3_spear"
+.line	17	settable      r2    k9   k10 ; k10 = "HeroOdin#animation_H" (truncated)
+.line	18	settable      r2   k11   k12 ; k12 = "HeroOdin_sp3_goal"
+.line	19	settable      r1    k2    r2 ; k2 = "HeroOdin"
+.line	20	newtable      r2     0     5
+.line	21	settable      r2    k3   k14 ; k14 = "HeroOdin_rare_1_sp1_" (truncated)
+.line	22	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	23	settable      r2    k7   k15 ; k15 = "HeroOdin_rare_1_sp3_" (truncated)
+.line	24	settable      r2    k9   k16 ; k16 = "HeroOdin_rare_1#anim" (truncated)
+.line	25	settable      r2   k11   k12 ; k12 = "HeroOdin_sp3_goal"
+.line	26	settable      r1   k13    r2 ; k13 = "HeroOdin_rare_1"
+.line	27	newtable      r2     0     5
+.line	28	settable      r2    k3   k18 ; k18 = "HeroOdin_epic_1_sp1_" (truncated)
+.line	29	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	30	settable      r2    k7   k19 ; k19 = "HeroOdin_epic_1_sp3_" (truncated)
+.line	31	settable      r2    k9   k20 ; k20 = "HeroOdin_epic_1#anim" (truncated)
+.line	32	settable      r2   k11   k12 ; k12 = "HeroOdin_sp3_goal"
+.line	33	settable      r1   k17    r2 ; k17 = "HeroOdin_epic_1"
+.line	34	newtable      r2     0     5
+.line	35	settable      r2    k3   k22 ; k22 = "HeroOdin_epic_2_sp1_" (truncated)
+.line	36	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	37	settable      r2    k7   k23 ; k23 = "HeroOdin_epic_2_sp3_" (truncated)
+.line	38	settable      r2    k9   k24 ; k24 = "HeroOdin_epic_2#anim" (truncated)
+.line	39	settable      r2   k11   k12 ; k12 = "HeroOdin_sp3_goal"
+.line	40	settable      r1   k21    r2 ; k21 = "HeroOdin_epic_2"
+.line	41	newtable      r2     0     5
+.line	42	settable      r2    k3   k26 ; k26 = "HeroOdin_epic_3_sp1_" (truncated)
+.line	43	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	44	settable      r2    k7   k27 ; k27 = "HeroOdin_epic_3_sp3_" (truncated)
+.line	45	settable      r2    k9   k28 ; k28 = "HeroOdin_epic_3#anim" (truncated)
+.line	46	settable      r2   k11   k12 ; k12 = "HeroOdin_sp3_goal"
+.line	47	settable      r1   k25    r2 ; k25 = "HeroOdin_epic_3"
+.line	48	newtable      r2     0     5
+.line	49	settable      r2    k3   k30 ; k30 = "HeroOdin_epic_4_sp1_" (truncated)
+.line	50	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	51	settable      r2    k7   k31 ; k31 = "HeroOdin_epic_4_sp3_" (truncated)
+.line	52	settable      r2    k9   k32 ; k32 = "HeroOdin_epic_4#anim" (truncated)
+.line	53	settable      r2   k11   k33 ; k33 = "HeroOdin_epic_4_sp3_" (truncated)
+.line	54	settable      r1   k29    r2 ; k29 = "HeroOdin_epic_4"
+.line	55	newtable      r2     0     5
+.line	56	settable      r2    k3   k35 ; k35 = "HeroOdin_epic_5_sp1_" (truncated)
+.line	57	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	58	settable      r2    k7   k36 ; k36 = "HeroOdin_epic_5_sp3_" (truncated)
+.line	59	settable      r2    k9   k37 ; k37 = "HeroOdin_epic_5#anim" (truncated)
+.line	60	settable      r2   k11   k12 ; k12 = "HeroOdin_sp3_goal"
+.line	61	settable      r1   k34    r2 ; k34 = "HeroOdin_epic_5"
+.line	62	newtable      r2     0     5
+.line	63	settable      r2    k3   k39 ; k39 = "HeroOdin_epic_6_sp1_" (truncated)
+.line	64	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	65	settable      r2    k7   k40 ; k40 = "HeroOdin_epic_6_sp3_" (truncated)
+.line	66	settable      r2    k9   k41 ; k41 = "HeroOdin_epic_6#anim" (truncated)
+.line	67	settable      r2   k11   k12 ; k12 = "HeroOdin_sp3_goal"
+.line	68	settable      r1   k38    r2 ; k38 = "HeroOdin_epic_6"
+.line	69	newtable      r2     0     5
+.line	70	settable      r2    k3   k39 ; k39 = "HeroOdin_epic_6_sp1_" (truncated)
+.line	71	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	72	settable      r2    k7   k43 ; k43 = "HeroOdin_epic_7_sp3_" (truncated)
+.line	73	settable      r2    k9   k44 ; k44 = "HeroOdin_epic_7#anim" (truncated)
+.line	74	settable      r2   k11   k12 ; k12 = "HeroOdin_sp3_goal"
+.line	75	settable      r1   k42    r2 ; k42 = "HeroOdin_epic_7"
+.line	76	newtable      r2     0     5
+.line	77	settable      r2    k3   k46 ; k46 = "HeroOdin_epic_8_sp1_" (truncated)
+.line	78	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	79	settable      r2    k7   k47 ; k47 = "HeroOdin_epic_8_sp3_" (truncated)
+.line	80	settable      r2    k9   k48 ; k48 = "HeroOdin_epic_8#anim" (truncated)
+.line	81	settable      r2   k11   k49 ; k49 = "HeroOdin_epic_8_sp3_" (truncated)
+.line	82	settable      r1   k45    r2 ; k45 = "HeroOdin_epic_8"
+.line	83	newtable      r2     0     5
+.line	84	settable      r2    k3   k51 ; k51 = "HeroOdin_epic_9_sp1_" (truncated)
+.line	85	settable      r2    k5   k52 ; k52 = "MonsFrekiWolf_epic_1"
+.line	86	settable      r2    k7   k53 ; k53 = "HeroOdin_epic_9_sp3_" (truncated)
+.line	87	settable      r2    k9   k54 ; k54 = "HeroOdin_epic_9#anim" (truncated)
+.line	88	settable      r2   k11   k55 ; k55 = "HeroOdin_epic_9_sp3_" (truncated)
+.line	89	settable      r1   k50    r2 ; k50 = "HeroOdin_epic_9"
+.line	90	newtable      r2     0     5
+.line	91	settable      r2    k3   k57 ; k57 = "HeroOdin_epic_10_sp1" (truncated)
+.line	92	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	93	settable      r2    k7   k58 ; k58 = "HeroOdin_epic_10_sp3" (truncated)
+.line	94	settable      r2    k9   k59 ; k59 = "HeroOdin_epic_10#ani" (truncated)
+.line	95	settable      r2   k11   k12 ; k12 = "HeroOdin_sp3_goal"
+.line	96	settable      r1   k56    r2 ; k56 = "HeroOdin_epic_10"
+.line	97	newtable      r2     0     5
+.line	98	settable      r2    k3   k61 ; k61 = "HeroOdin_heroic_1_sp" (truncated)
+.line	99	settable      r2    k5   k62 ; k62 = "MonsFrekiWolf_heroic" (truncated)
+.line	100	settable      r2    k7   k63 ; k63 = "HeroOdin_heroic_1_sp" (truncated)
+.line	101	settable      r2    k9   k64 ; k64 = "HeroOdin_heroic_1#an" (truncated)
+.line	102	settable      r2   k11   k65 ; k65 = "HeroOdin_heroic_1_sp" (truncated)
+.line	103	settable      r1   k60    r2 ; k60 = "HeroOdin_heroic_1"
+.line	104	newtable      r2     0     5
+.line	105	settable      r2    k3   k67 ; k67 = "HeroOdin_epic_11_sp1" (truncated)
+.line	106	settable      r2    k5   k52 ; k52 = "MonsFrekiWolf_epic_1"
+.line	107	settable      r2    k7   k68 ; k68 = "HeroOdin_epic_11_sp3" (truncated)
+.line	108	settable      r2    k9   k69 ; k69 = "HeroOdin_epic_11#ani" (truncated)
+.line	109	settable      r2   k11   k55 ; k55 = "HeroOdin_epic_9_sp3_" (truncated)
+.line	110	settable      r1   k66    r2 ; k66 = "HeroOdin_epic_11"
+.line	111	newtable      r2     0     5
+.line	112	settable      r2    k3   k71 ; k71 = "HeroOdin_epic_12_sp1" (truncated)
+.line	113	settable      r2    k5   k52 ; k52 = "MonsFrekiWolf_epic_1"
+.line	114	settable      r2    k7   k72 ; k72 = "HeroOdin_epic_12_sp3" (truncated)
+.line	115	settable      r2    k9   k73 ; k73 = "HeroOdin_epic_12#ani" (truncated)
+.line	116	settable      r2   k11   k55 ; k55 = "HeroOdin_epic_9_sp3_" (truncated)
+.line	117	settable      r1   k70    r2 ; k70 = "HeroOdin_epic_12"
+.line	118	newtable      r2     0     5
+.line	119	settable      r2    k3   k75 ; k75 = "HeroOdin_epic_13_sp1" (truncated)
+.line	120	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	121	settable      r2    k7   k76 ; k76 = "HeroOdin_epic_13_sp3" (truncated)
+.line	122	settable      r2    k9   k77 ; k77 = "HeroOdin_epic_13#ani" (truncated)
+.line	123	settable      r2   k11   k55 ; k55 = "HeroOdin_epic_9_sp3_" (truncated)
+.line	124	settable      r1   k74    r2 ; k74 = "HeroOdin_epic_13"
+.line	125	newtable      r2     0     5
+.line	126	settable      r2    k3   k79 ; k79 = "HeroOdin_epic_14_sp1" (truncated)
+.line	127	settable      r2    k5    k6 ; k6 = "MonsFrekiWolf"
+.line	128	settable      r2    k7   k80 ; k80 = "HeroOdin_epic_14_sp3" (truncated)
+.line	129	settable      r2    k9   k81 ; k81 = "HeroOdin_epic_14#ani" (truncated)
+.line	130	settable      r2   k11   k55 ; k55 = "HeroOdin_epic_9_sp3_" (truncated)
+.line	131	settable      r1   k78    r2 ; k78 = "HeroOdin_epic_14"
+.line	146	closure       r2    f0
+.line	156	closure       r3    f1
+.line	165	closure       r4    f2
+.line	174	closure       r5    f3
+.line	177	loadk         r6   k82 ; k82 = 2
+.line	178	loadk         r7   k83 ; k83 = 138
+.line	189	closure       r8    f4
+.line	193	closure       r9    f5
+.line	202	closure      r10    f6
+.line	213	closure      r11    f7
+.line	239	closure      r12    f8
+.line	255	closure      r13    f9
+.line	262	closure      r14   f10
+.line	270	closure      r15   f11
+.line	287	closure      r16   f12
+.line	289	loadk        r17   k84 ; k84 = 3001
+.line	290	gettabup     r18    u0    k0 ; k0 = "require"
+.line	290	loadk        r19   k85 ; k85 = "model.battle.buffs.r" (truncated)
+.line	290	call         r18     2     2
+.line	297	closure      r19   f13
+.line	320	closure      r20   f14
+.line	364	closure      r21   f15
+.line	366	gettabup     r22    u0   k86 ; k86 = "hero"
+.line	366	gettabup     r23    u0   k88 ; k88 = "override_method"
+.line	366	gettabup     r24    u0   k86 ; k86 = "hero"
+.line	366	gettable     r24   r24   k87 ; k87 = "reset"
+.line	366	move         r25    r2
+.line	366	call         r23     3     2
+.line	366	settable     r22   k87   r23 ; k87 = "reset"
+.line	368	gettabup     r22    u0   k86 ; k86 = "hero"
+.line	368	gettable     r22   r22   k89 ; k89 = "skills"
+.line	368	gettable     r22   r22   k90 ; k90 = "HeroOdin_ult"
+.line	369	test         r22     0
+.line	369	jmp            0  l174
+.line	370	self         r23   r22   k91 ; k91 = "register_additional_" (truncated)
+.line	370	gettabup     r25    u0   k92 ; k92 = "Defs"
+.line	370	gettable     r25   r25   k93 ; k93 = "effects"
+.line	370	gettable     r25   r25   k94 ; k94 = "by_name"
+.line	370	gettabup     r26    u0   k86 ; k86 = "hero"
+.line	370	gettable     r26   r26   k95 ; k95 = "def"
+.line	370	gettable     r26   r26   k96 ; k96 = "skelet"
+.line	370	gettable     r26    r1   r26
+.line	370	gettable     r26   r26    k3 ; k3 = "sp1_goal"
+.line	370	gettable     r25   r25   r26
+.line	370	call         r23     3     1
+.line	371	gettabup     r23    u0   k88 ; k88 = "override_method"
+.line	371	gettable     r24   r22   k97 ; k97 = "take_effect_at"
+.line	371	move         r25    r3
+.line	371	call         r23     3     2
+.line	371	settable     r22   k97   r23 ; k97 = "take_effect_at"
+.label	l174
+.line	374	gettabup     r23    u0   k86 ; k86 = "hero"
+.line	374	gettable     r23   r23   k89 ; k89 = "skills"
+.line	374	gettable     r23   r23   k98 ; k98 = "HeroOdin_atk2"
+.line	375	test         r23     0
+.line	375	jmp            0  l232
+.line	376	gettabup     r24    u0   k86 ; k86 = "hero"
+.line	376	newtable     r25     0     0
+.line	376	settable     r24   k99   r25 ; k99 = "summon_mobs"
+.line	377	gettabup     r24    u0   k86 ; k86 = "hero"
+.line	377	self         r24   r24  k100 ; k100 = "register_additional_" (truncated)
+.line	377	move         r26    r7
+.line	377	newtable     r27     6     0
+.line	377	loadk        r28  k101 ; k101 = "Death"
+.line	377	loadk        r29  k102 ; k102 = "Damaged"
+.line	377	loadk        r30  k103 ; k103 = "atk"
+.line	377	loadk        r31  k104 ; k104 = "Move"
+.line	377	loadk        r32  k105 ; k105 = "Idle"
+.line	377	loadk        r33  k106 ; k106 = "Appear"
+.line	377	setlist      r27     6     1
+.line	377	call         r24     4     1
+.line	378	gettabup     r24    u0   k86 ; k86 = "hero"
+.line	378	self         r24   r24  k107 ; k107 = "register_additional_" (truncated)
+.line	378	gettabup     r26    u0   k86 ; k86 = "hero"
+.line	378	gettable     r26   r26   k95 ; k95 = "def"
+.line	378	gettable     r26   r26   k96 ; k96 = "skelet"
+.line	378	gettable     r26    r1   r26
+.line	378	gettable     r26   r26    k5 ; k5 = "sp2_mob_skelet"
+.line	378	newtable     r27     6     0
+.line	378	loadk        r28  k108 ; k108 = "Disappear"
+.line	378	loadk        r29  k106 ; k106 = "Appear"
+.line	378	loadk        r30  k104 ; k104 = "Move"
+.line	378	loadk        r31  k102 ; k102 = "Damaged"
+.line	378	loadk        r32  k105 ; k105 = "Idle"
+.line	378	loadk        r33  k103 ; k103 = "atk"
+.line	378	setlist      r27     6     1
+.line	378	call         r24     4     1
+.line	379	gettabup     r24    u0   k86 ; k86 = "hero"
+.line	379	gettabup     r25    u0   k88 ; k88 = "override_method"
+.line	379	gettabup     r26    u0   k86 ; k86 = "hero"
+.line	379	gettable     r26   r26  k109 ; k109 = "do_die"
+.line	379	move         r27    r8
+.line	379	call         r25     3     2
+.line	379	settable     r24  k109   r25 ; k109 = "do_die"
+.line	380	gettabup     r24    u0   k88 ; k88 = "override_method"
+.line	380	gettable     r25   r23  k110 ; k110 = "take_effect_on"
+.line	380	move         r26   r13
+.line	380	call         r24     3     2
+.line	380	settable     r23   k97   r24 ; k97 = "take_effect_at"
+.line	381	gettabup     r24    u0   k88 ; k88 = "override_method"
+.line	381	gettable     r25   r23  k111 ; k111 = "can_cast_with_target"
+.line	381	move         r26   r14
+.line	381	call         r24     3     2
+.line	381	settable     r23  k111   r24 ; k111 = "can_cast_with_target"
+.line	382	gettabup     r24    u0   k88 ; k88 = "override_method"
+.line	382	gettable     r25   r23  k112 ; k112 = "calc_gs"
+.line	382	move         r26   r15
+.line	382	call         r24     3     2
+.line	382	settable     r23  k112   r24 ; k112 = "calc_gs"
+.label	l232
+.line	385	gettabup     r24    u0   k86 ; k86 = "hero"
+.line	385	gettable     r24   r24   k89 ; k89 = "skills"
+.line	385	gettable     r24   r24  k113 ; k113 = "HeroOdin_atk3"
+.line	386	test         r24     0
+.line	386	jmp            0  l264
+.line	387	self         r25   r24   k91 ; k91 = "register_additional_" (truncated)
+.line	387	gettabup     r27    u0   k92 ; k92 = "Defs"
+.line	387	gettable     r27   r27   k93 ; k93 = "effects"
+.line	387	gettable     r27   r27   k94 ; k94 = "by_name"
+.line	387	gettabup     r28    u0   k86 ; k86 = "hero"
+.line	387	gettable     r28   r28   k95 ; k95 = "def"
+.line	387	gettable     r28   r28   k96 ; k96 = "skelet"
+.line	387	gettable     r28    r1   r28
+.line	387	gettable     r28   r28    k7 ; k7 = "sp3_spear"
+.line	387	gettable     r27   r27   r28
+.line	387	call         r25     3     1
+.line	388	self         r25   r24   k91 ; k91 = "register_additional_" (truncated)
+.line	388	gettabup     r27    u0   k92 ; k92 = "Defs"
+.line	388	gettable     r27   r27   k93 ; k93 = "effects"
+.line	388	gettable     r27   r27   k94 ; k94 = "by_name"
+.line	388	gettabup     r28    u0   k86 ; k86 = "hero"
+.line	388	gettable     r28   r28   k95 ; k95 = "def"
+.line	388	gettable     r28   r28   k96 ; k96 = "skelet"
+.line	388	gettable     r28    r1   r28
+.line	388	gettable     r28   r28   k11 ; k11 = "sp3_goal"
+.line	388	gettable     r27   r27   r28
+.line	388	call         r25     3     1
+.line	389	gettabup     r25    u0   k88 ; k88 = "override_method"
+.line	389	gettable     r26   r24  k110 ; k110 = "take_effect_on"
+.line	389	move         r27   r21
+.line	389	call         r25     3     2
+.line	389	settable     r24   k97   r25 ; k97 = "take_effect_at"
+.label	l264
+.line	392	gettabup     r25    u0   k86 ; k86 = "hero"
+.line	392	gettable     r25   r25   k89 ; k89 = "skills"
+.line	392	gettable     r25   r25  k114 ; k114 = "HeroOdin_pasv2"
+.line	393	test         r25     0
+.line	393	jmp            0  l279
+.line	394	gettabup     r26    u0   k88 ; k88 = "override_method"
+.line	394	gettable     r27   r22  k115 ; k115 = "power"
+.line	394	move         r28    r5
+.line	394	call         r26     3     2
+.line	394	settable     r22  k115   r26 ; k115 = "power"
+.line	395	gettabup     r26    u0   k88 ; k88 = "override_method"
+.line	395	gettable     r27   r22  k110 ; k110 = "take_effect_on"
+.line	395	move         r28    r4
+.line	395	call         r26     3     2
+.line	395	settable     r22  k110   r26 ; k110 = "take_effect_on"
+.label	l279
+.line	396	return        r0     1
+
+.function	main/f0
+
+.linedefined	134
+.lastlinedefined	146
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"def"
+.constant	k1	"skelet"
+.constant	k2	"skills"
+.constant	k3	"HeroOdin_ult"
+.constant	k4	"common"
+.constant	k5	"wraptable"
+.constant	k6	"impact_effect"
+.constant	k7	"Defs"
+.constant	k8	"effects"
+.constant	k9	"by_name"
+.constant	k10	"sp1_goal"
+.constant	k11	"impact_effect_name"
+
+.line	135	move          r2    r0
+.line	135	move          r3    r1
+.line	135	call          r2     2     1
+.line	137	gettable      r2    r1    k0 ; k0 = "def"
+.line	137	gettable      r2    r2    k1 ; k1 = "skelet"
+.line	138	gettable      r3    r1    k2 ; k2 = "skills"
+.line	138	gettable      r3    r3    k3 ; k3 = "HeroOdin_ult"
+.line	140	test          r3     0
+.line	140	jmp            0   l26
+.line	141	gettabup      r4    u0    k4 ; k4 = "common"
+.line	141	gettable      r4    r4    k5 ; k5 = "wraptable"
+.line	141	gettable      r5    r3    k0 ; k0 = "def"
+.line	141	newtable      r6     0     2
+.line	142	gettabup      r7    u0    k7 ; k7 = "Defs"
+.line	142	gettable      r7    r7    k8 ; k8 = "effects"
+.line	142	gettable      r7    r7    k9 ; k9 = "by_name"
+.line	142	gettabup      r8    u1    r2
+.line	142	gettable      r8    r8   k10 ; k10 = "sp1_goal"
+.line	142	gettable      r7    r7    r8
+.line	142	settable      r6    k6    r7 ; k6 = "impact_effect"
+.line	143	gettabup      r7    u1    r2
+.line	143	gettable      r7    r7   k10 ; k10 = "sp1_goal"
+.line	143	settable      r6   k11    r7 ; k11 = "impact_effect_name"
+.line	141	call          r4     3     2
+.line	144	settable      r3    k0    r4 ; k0 = "def"
+.label	l26
+.line	146	return        r0     1
+
+.function	main/f1
+
+.linedefined	148
+.lastlinedefined	156
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"unit"
+.constant	k1	"get_affected_camp"
+.constant	k2	"affected_camp"
+.constant	k3	"ipairs"
+.constant	k4	"buff_effects"
+.constant	k5	"untargetable"
+.constant	k6	"take_effect_on"
+
+.line	149	gettable      r2    r1    k0 ; k0 = "unit"
+.line	149	self          r2    r2    k1 ; k1 = "get_affected_camp"
+.line	149	self          r4    r1    k2 ; k2 = "affected_camp"
+.line	149	call          r4     2     0
+.line	149	call          r2     0     2
+.line	150	gettabup      r3    u0    k3 ; k3 = "ipairs"
+.line	150	move          r4    r2
+.line	150	call          r3     2     4
+.line	150	jmp            0   l18
+.label	l10
+.line	151	gettable      r8    r7    k4 ; k4 = "buff_effects"
+.line	151	gettable      r8    r8    k5 ; k5 = "untargetable"
+.line	151	test          r8     0
+.line	151	jmp            0   l15
+.line	151	jmp            0   l18
+.label	l15
+.line	153	self          r8    r1    k6 ; k6 = "take_effect_on"
+.line	153	move         r10    r7
+.line	153	call          r8     3     1
+.label	l18
+.line	150	tforcall      r3     2
+.line	150	tforloop      r5   l10
+.line	156	return        r0     1
+
+.function	main/f2
+
+.linedefined	158
+.lastlinedefined	165
+.numparams	4
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.constant	k0	"unit"
+.constant	k1	"skills"
+.constant	k2	"HeroOdin_pasv2"
+.constant	k3	"take_effect_on"
+
+.line	159	move          r4    r0
+.line	159	move          r5    r1
+.line	159	move          r6    r2
+.line	159	move          r7    r3
+.line	159	call          r4     4     3
+.line	160	test          r4     0
+.line	160	jmp            0   l14
+.line	161	gettable      r6    r1    k0 ; k0 = "unit"
+.line	161	gettable      r6    r6    k1 ; k1 = "skills"
+.line	161	gettable      r6    r6    k2 ; k2 = "HeroOdin_pasv2"
+.line	162	self          r7    r6    k3 ; k3 = "take_effect_on"
+.line	162	move          r9    r2
+.line	162	call          r7     3     1
+.label	l14
+.line	164	move          r6    r4
+.line	164	move          r7    r5
+.line	164	return        r6     3
+.line	165	return        r0     1
+
+.function	main/f3
+
+.linedefined	167
+.lastlinedefined	174
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.constant	k0	"unit"
+.constant	k1	"skills"
+.constant	k2	"HeroOdin_pasv2"
+.constant	k3	"def"
+.constant	k4	"base_value"
+
+.line	168	move          r4    r0
+.line	168	move          r5    r1
+.line	168	move          r6    r2
+.line	168	move          r7    r3
+.line	168	call          r4     4     3
+.line	169	gettable      r6    r1    k0 ; k0 = "unit"
+.line	169	gettable      r6    r6    k1 ; k1 = "skills"
+.line	169	gettable      r6    r6    k2 ; k2 = "HeroOdin_pasv2"
+.line	170	test          r6     0
+.line	170	jmp            0   l14
+.line	171	gettable      r7    r6    k3 ; k3 = "def"
+.line	171	gettable      r7    r7    k4 ; k4 = "base_value"
+.line	171	add           r4    r4    r7
+.label	l14
+.line	173	move          r7    r4
+.line	173	move          r8    r5
+.line	173	return        r7     3
+.line	174	return        r0     1
+
+.function	main/f4
+
+.linedefined	180
+.lastlinedefined	189
+.numparams	4
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.constant	k0	"summon_mobs"
+.constant	k1	1
+.constant	k2	-1
+.constant	k3	"do_die"
+
+.line	181	gettable      r4    r1    k0 ; k0 = "summon_mobs"
+.line	181	len           r4    r4
+.line	182	move          r5    r4
+.line	182	loadk         r6    k1 ; k1 = 1
+.line	182	loadk         r7    k2 ; k2 = -1
+.line	182	forprep       r5   l13
+.label	l7
+.line	183	gettable      r9    r1    k0 ; k0 = "summon_mobs"
+.line	183	gettable      r9    r9    r8
+.line	184	test          r9     0
+.line	184	jmp            0   l13
+.line	185	self         r10    r9    k3 ; k3 = "do_die"
+.line	185	call         r10     2     1
+.label	l13
+.line	182	forloop       r5    l7
+.line	188	move          r5    r0
+.line	188	move          r6    r1
+.line	188	move          r7    r2
+.line	188	move          r8    r3
+.line	188	call          r5     4     1
+.line	189	return        r0     1
+
+.function	main/f5
+
+.linedefined	191
+.lastlinedefined	193
+.numparams	3
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.constant	k0	"do_die"
+
+.line	192	self          r3    r1    k0 ; k0 = "do_die"
+.line	192	call          r3     2     1
+.line	193	return        r0     1
+
+.function	main/f6
+
+.linedefined	195
+.lastlinedefined	202
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.constant	k0	"mDuration"
+.constant	k1	0
+.constant	k2	"do_die"
+
+.line	196	gettable      r3    r1    k0 ; k0 = "mDuration"
+.line	196	sub           r3    r3    r2
+.line	196	settable      r1    k0    r3 ; k0 = "mDuration"
+.line	197	gettable      r3    r1    k0 ; k0 = "mDuration"
+.line	197	le             0    r3    k1 ; k1 = 0
+.line	197	jmp            0   l10
+.line	198	self          r3    r1    k2 ; k2 = "do_die"
+.line	198	call          r3     2     1
+.line	198	jmp            0   l14
+.label	l10
+.line	200	move          r3    r0
+.line	200	move          r4    r1
+.line	200	move          r5    r2
+.line	200	call          r3     3     1
+.label	l14
+.line	202	return        r0     1
+
+.function	main/f7
+
+.linedefined	204
+.lastlinedefined	213
+.numparams	4
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"config"
+.constant	k1	"summoner"
+.constant	k2	"ipairs"
+.constant	k3	"summon_mobs"
+.constant	k4	"table"
+.constant	k5	"remove"
+
+.line	205	gettable      r4    r1    k0 ; k0 = "config"
+.line	205	gettable      r4    r4    k1 ; k1 = "summoner"
+.line	206	gettabup      r5    u0    k2 ; k2 = "ipairs"
+.line	206	gettable      r6    r4    k3 ; k3 = "summon_mobs"
+.line	206	call          r5     2     4
+.line	206	jmp            0   l15
+.label	l7
+.line	207	eq             0    r9    r1
+.line	207	jmp            0   l15
+.line	208	gettabup     r10    u0    k4 ; k4 = "table"
+.line	208	gettable     r10   r10    k5 ; k5 = "remove"
+.line	208	gettable     r11    r4    k3 ; k3 = "summon_mobs"
+.line	208	move         r12    r8
+.line	208	call         r10     3     1
+.line	208	jmp            0   l17
+.label	l15
+.line	206	tforcall      r5     2
+.line	206	tforloop      r7    l7
+.label	l17
+.line	212	move          r5    r0
+.line	212	move          r6    r1
+.line	212	move          r7    r2
+.line	212	move          r8    r3
+.line	212	call          r5     4     1
+.line	213	return        r0     1
+
+.function	main/f8
+
+.linedefined	215
+.lastlinedefined	239
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.upvalue	null	7	true
+.upvalue	null	0	false
+.upvalue	null	9	true
+.upvalue	null	11	true
+.upvalue	null	10	true
+.upvalue	null	1	true
+
+.constant	k0	"unit"
+.constant	k1	"id"
+.constant	k2	"level"
+.constant	k3	1
+.constant	k4	"stars"
+.constant	k5	"rank"
+.constant	k6	"is_monster"
+.constant	k7	true
+.constant	k8	"estimate_skill"
+.constant	k9	"hp_mod"
+.constant	k10	"config"
+.constant	k11	"dps_mod"
+.constant	k12	"Unit"
+.constant	k13	"create"
+.constant	k14	"self_camp"
+.constant	k15	"mDuration"
+.constant	k16	"def"
+.constant	k17	"script_args"
+.constant	k18	5
+.constant	k19	"direction"
+.constant	k20	"on_end_battle"
+.constant	k21	"override_method"
+.constant	k22	"do_die"
+.constant	k23	"update"
+.constant	k24	"common"
+.constant	k25	"wraptable"
+.constant	k26	"skelet"
+.constant	k27	"sp2_mob_skelet"
+
+.line	216	gettable      r1    r0    k0 ; k0 = "unit"
+.line	217	newtable      r2     0     4
+.line	218	getupval      r3    u0
+.line	218	settable      r2    k1    r3 ; k1 = "id"
+.line	219	gettable      r3    r0    k2 ; k2 = "level"
+.line	219	test          r3     1
+.line	219	jmp            0    l9
+.line	219	loadk         r3    k3 ; k3 = 1
+.label	l9
+.line	219	settable      r2    k2    r3 ; k2 = "level"
+.line	220	gettable      r3    r1    k4 ; k4 = "stars"
+.line	220	settable      r2    k4    r3 ; k4 = "stars"
+.line	221	gettable      r3    r1    k5 ; k5 = "rank"
+.line	221	settable      r2    k5    r3 ; k5 = "rank"
+.line	223	newtable      r3     0     4
+.line	224	settable      r3    k6    k7 ; k7 = true
+.line	225	settable      r3    k8    k7 ; k7 = true
+.line	226	gettable      r4    r1   k10 ; k10 = "config"
+.line	226	gettable      r4    r4    k9 ; k9 = "hp_mod"
+.line	226	test          r4     1
+.line	226	jmp            0   l22
+.line	226	loadk         r4    k3 ; k3 = 1
+.label	l22
+.line	226	settable      r3    k9    r4 ; k9 = "hp_mod"
+.line	227	gettable      r4    r1   k10 ; k10 = "config"
+.line	227	gettable      r4    r4   k11 ; k11 = "dps_mod"
+.line	227	test          r4     1
+.line	227	jmp            0   l28
+.line	227	loadk         r4    k3 ; k3 = 1
+.label	l28
+.line	227	settable      r3   k11    r4 ; k11 = "dps_mod"
+.line	229	gettabup      r4    u1   k12 ; k12 = "Unit"
+.line	229	gettable      r4    r4   k13 ; k13 = "create"
+.line	229	move          r5    r2
+.line	229	gettable      r6    r1   k14 ; k14 = "self_camp"
+.line	229	move          r7    r3
+.line	229	call          r4     4     2
+.line	230	gettable      r5    r0   k16 ; k16 = "def"
+.line	230	gettable      r5    r5   k17 ; k17 = "script_args"
+.line	230	gettable      r5    r5    k3 ; k3 = 1
+.line	230	test          r5     1
+.line	230	jmp            0   l41
+.line	230	loadk         r5   k18 ; k18 = 5
+.label	l41
+.line	230	settable      r4   k15    r5 ; k15 = "mDuration"
+.line	231	gettable      r5    r1   k19 ; k19 = "direction"
+.line	231	settable      r4   k19    r5 ; k19 = "direction"
+.line	232	gettabup      r5    u1   k21 ; k21 = "override_method"
+.line	232	gettable      r6    r4   k20 ; k20 = "on_end_battle"
+.line	232	getupval      r7    u2
+.line	232	call          r5     3     2
+.line	232	settable      r4   k20    r5 ; k20 = "on_end_battle"
+.line	233	gettabup      r5    u1   k21 ; k21 = "override_method"
+.line	233	gettable      r6    r4   k22 ; k22 = "do_die"
+.line	233	getupval      r7    u3
+.line	233	call          r5     3     2
+.line	233	settable      r4   k22    r5 ; k22 = "do_die"
+.line	234	gettabup      r5    u1   k21 ; k21 = "override_method"
+.line	234	gettable      r6    r4   k23 ; k23 = "update"
+.line	234	getupval      r7    u4
+.line	234	call          r5     3     2
+.line	234	settable      r4   k23    r5 ; k23 = "update"
+.line	235	gettabup      r5    u1   k24 ; k24 = "common"
+.line	235	gettable      r5    r5   k25 ; k25 = "wraptable"
+.line	235	gettable      r6    r4   k16 ; k16 = "def"
+.line	235	newtable      r7     0     1
+.line	236	gettable      r8    r1   k16 ; k16 = "def"
+.line	236	gettable      r8    r8   k26 ; k26 = "skelet"
+.line	236	gettabup      r8    u5    r8
+.line	236	gettable      r8    r8   k27 ; k27 = "sp2_mob_skelet"
+.line	236	settable      r7   k26    r8 ; k26 = "skelet"
+.line	235	call          r5     3     2
+.line	237	settable      r4   k16    r5 ; k16 = "def"
+.line	238	return        r4     2
+.line	239	return        r0     1
+
+.function	main/f9
+
+.linedefined	241
+.lastlinedefined	255
+.numparams	3
+.is_vararg	0
+.maxstacksize	18
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.upvalue	null	6	true
+.upvalue	null	12	true
+.upvalue	null	0	false
+
+.constant	k0	"unit"
+.constant	k1	"summon_mobs"
+.constant	k2	1
+.constant	k3	-1
+.constant	k4	"position"
+.constant	k5	2
+.constant	k6	"direction"
+.constant	k7	30
+.constant	k8	"battle"
+.constant	k9	"summon_unit"
+.constant	k10	"Appear"
+.constant	k11	"table"
+.constant	k12	"insert"
+
+.line	242	gettable      r3    r1    k0 ; k0 = "unit"
+.line	244	getupval      r4    u0
+.line	244	gettable      r5    r3    k1 ; k1 = "summon_mobs"
+.line	244	len           r5    r5
+.line	244	sub           r4    r4    r5
+.line	245	loadk         r5    k2 ; k2 = 1
+.line	245	move          r6    r4
+.line	245	loadk         r7    k2 ; k2 = 1
+.line	245	forprep       r5   l41
+.label	l10
+.line	246	getupval      r9    u1
+.line	246	move         r10    r1
+.line	246	call          r9     2     2
+.line	247	eq             0    r8    k2 ; k2 = 1
+.line	247	jmp            0   l18
+.line	247	loadk        r10    k2 ; k2 = 1
+.line	247	test         r10     1
+.line	247	jmp            0   l19
+.label	l18
+.line	247	loadk        r10    k3 ; k3 = -1
+.label	l19
+.line	248	newtable     r11     2     0
+.line	249	gettable     r12    r3    k4 ; k4 = "position"
+.line	249	gettable     r12   r12    k2 ; k2 = 1
+.line	250	gettable     r13    r3    k4 ; k4 = "position"
+.line	250	gettable     r13   r13    k5 ; k5 = 2
+.line	250	gettable     r14    r9    k6 ; k6 = "direction"
+.line	250	mul          r14   r10   r14
+.line	250	mul          r14   r14    k7 ; k7 = 30
+.line	250	add          r13   r13   r14
+.line	251	setlist      r11     2     1
+.line	252	gettable     r12    r3    k8 ; k8 = "battle"
+.line	252	self         r12   r12    k9 ; k9 = "summon_unit"
+.line	252	move         r14    r9
+.line	252	move         r15   r11
+.line	252	move         r16    r3
+.line	252	loadk        r17   k10 ; k10 = "Appear"
+.line	252	call         r12     6     1
+.line	253	gettabup     r12    u2   k11 ; k11 = "table"
+.line	253	gettable     r12   r12   k12 ; k12 = "insert"
+.line	253	gettable     r13    r3    k1 ; k1 = "summon_mobs"
+.line	253	move         r14    r9
+.line	253	call         r12     3     1
+.label	l41
+.line	245	forloop       r5   l10
+.line	255	return        r0     1
+
+.function	main/f10
+
+.linedefined	257
+.lastlinedefined	262
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	"unit"
+.constant	k1	"summon_mobs"
+.constant	k2	"max_mobs"
+
+.line	258	gettable      r3    r1    k0 ; k0 = "unit"
+.line	258	gettable      r3    r3    k1 ; k1 = "summon_mobs"
+.line	258	len           r3    r3
+.line	258	getupval      r4    u0
+.line	258	le             0    r4    r3
+.line	258	jmp            0   l10
+.line	259	loadbool      r3     0     0
+.line	259	loadk         r4    k2 ; k2 = "max_mobs"
+.line	259	return        r3     3
+.label	l10
+.line	261	move          r3    r0
+.line	261	move          r4    r1
+.line	261	move          r5    r2
+.line	261	tailcall      r3     3
+.line	261	return        r3     0
+.line	262	return        r0     1
+
+.function	main/f11
+
+.linedefined	264
+.lastlinedefined	270
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	1.5
+.constant	k1	0.5
+
+.line	265	loadk         r2    k0 ; k0 = 1.5
+.line	266	loadk         r3    k1 ; k1 = 0.5
+.line	267	move          r4    r0
+.line	267	move          r5    r1
+.line	267	call          r4     2     2
+.line	268	add           r5    r2    r3
+.line	268	mul           r5    r4    r5
+.line	268	getupval      r6    u0
+.line	268	mul           r4    r5    r6
+.line	269	return        r4     2
+.line	270	return        r0     1
+
+.function	main/f12
+
+.linedefined	274
+.lastlinedefined	287
+.numparams	3
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"common"
+.constant	k1	"is_element_in_table"
+.constant	k2	"skill_atk3_affected_units"
+.constant	k3	"take_damage"
+.constant	k4	"damage"
+.constant	k5	"add_effect"
+.constant	k6	"def"
+.constant	k7	"Defs"
+.constant	k8	"effects"
+.constant	k9	"by_name"
+.constant	k10	"hero"
+.constant	k11	"skelet"
+.constant	k12	"sp3_goal"
+.constant	k13	"table"
+.constant	k14	"insert"
+
+.line	275	move          r3    r0
+.line	275	move          r4    r1
+.line	275	move          r5    r2
+.line	275	call          r3     3     2
+.line	276	test          r3     0
+.line	276	jmp            0   l37
+.line	277	gettabup      r4    u0    k0 ; k0 = "common"
+.line	277	gettable      r4    r4    k1 ; k1 = "is_element_in_table"
+.line	277	gettable      r5    r1    k2 ; k2 = "skill_atk3_affected_" (truncated)
+.line	277	move          r6    r2
+.line	277	call          r4     3     2
+.line	278	test          r4     1
+.line	278	jmp            0   l37
+.line	279	self          r5    r2    k3 ; k3 = "take_damage"
+.line	279	gettable      r7    r1    k4 ; k4 = "damage"
+.line	279	call          r5     3     2
+.line	280	test          r5     0
+.line	280	jmp            0   l37
+.line	281	self          r6    r2    k5 ; k5 = "add_effect"
+.line	281	newtable      r8     0     1
+.line	281	gettabup      r9    u0    k7 ; k7 = "Defs"
+.line	281	gettable      r9    r9    k8 ; k8 = "effects"
+.line	281	gettable      r9    r9    k9 ; k9 = "by_name"
+.line	281	gettabup     r10    u0   k10 ; k10 = "hero"
+.line	281	gettable     r10   r10    k6 ; k6 = "def"
+.line	281	gettable     r10   r10   k11 ; k11 = "skelet"
+.line	281	gettabup     r10    u1   r10
+.line	281	gettable     r10   r10   k12 ; k12 = "sp3_goal"
+.line	281	gettable      r9    r9   r10
+.line	281	settable      r8    k6    r9 ; k6 = "def"
+.line	281	call          r6     3     1
+.line	282	gettabup      r6    u0   k13 ; k13 = "table"
+.line	282	gettable      r6    r6   k14 ; k14 = "insert"
+.line	282	gettable      r7    r1    k2 ; k2 = "skill_atk3_affected_" (truncated)
+.line	282	move          r8    r2
+.line	282	call          r6     3     1
+.label	l37
+.line	286	return        r3     2
+.line	287	return        r0     1
+
+.function	main/f13
+
+.linedefined	292
+.lastlinedefined	297
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.constant	k0	"unit"
+.constant	k1	"walk_velocity"
+.constant	k2	1
+.constant	k3	"force_velocity"
+.constant	k4	2
+.constant	k5	0
+.constant	k6	"update_velocity"
+
+.line	293	gettable      r3    r1    k0 ; k0 = "unit"
+.line	294	gettable      r4    r3    k1 ; k1 = "walk_velocity"
+.line	294	gettable      r5    r1    k3 ; k3 = "force_velocity"
+.line	294	settable      r4    k2    r5 ; k2 = 1
+.line	295	gettable      r4    r3    k1 ; k1 = "walk_velocity"
+.line	295	settable      r4    k4    k5 ; k5 = 0
+.line	296	self          r4    r3    k6 ; k6 = "update_velocity"
+.line	296	call          r4     2     1
+.line	297	return        r0     1
+
+.function	main/f14
+
+.linedefined	299
+.lastlinedefined	320
+.numparams	3
+.is_vararg	0
+.maxstacksize	19
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.upvalue	null	0	false
+.upvalue	null	17	true
+.upvalue	null	18	true
+.upvalue	null	19	true
+
+.constant	k0	"ipairs"
+.constant	k1	"skill_atk3_affected_units"
+.constant	k2	"is_stable"
+.constant	k3	"def"
+.constant	k4	"no_retraction"
+.constant	k5	"buff_effects"
+.constant	k6	"immoblilize"
+.constant	k7	"unit"
+.constant	k8	"Defs"
+.constant	k9	"buffs"
+.constant	k10	"by_id"
+.constant	k11	"end_x"
+.constant	k12	"position"
+.constant	k13	2
+.constant	k14	"create"
+.constant	k15	100
+.constant	k16	"do_retraction"
+.constant	k17	"override_method"
+.constant	k18	"force_velocity"
+.constant	k19	"velocity"
+.constant	k20	1
+.constant	k21	"add_buff"
+.constant	k22	"reflection"
+.constant	k23	"terminate"
+
+.line	300	gettabup      r3    u0    k0 ; k0 = "ipairs"
+.line	300	gettable      r4    r1    k1 ; k1 = "skill_atk3_affected_" (truncated)
+.line	300	call          r3     2     4
+.line	300	jmp            0   l48
+.label	l5
+.line	301	self          r8    r7    k2 ; k2 = "is_stable"
+.line	301	call          r8     2     2
+.line	301	test          r8     1
+.line	301	jmp            0   l48
+.line	301	gettable      r8    r7    k3 ; k3 = "def"
+.line	301	gettable      r8    r8    k4 ; k4 = "no_retraction"
+.line	301	test          r8     1
+.line	301	jmp            0   l48
+.line	301	gettable      r8    r7    k5 ; k5 = "buff_effects"
+.line	301	gettable      r8    r8    k6 ; k6 = "immoblilize"
+.line	301	test          r8     1
+.line	301	jmp            0   l48
+.line	302	gettable      r8    r1    k7 ; k7 = "unit"
+.line	303	gettabup      r9    u0    k8 ; k8 = "Defs"
+.line	303	gettable      r9    r9    k9 ; k9 = "buffs"
+.line	303	gettable      r9    r9   k10 ; k10 = "by_id"
+.line	303	getupval     r10    u1
+.line	303	gettable      r9    r9   r10
+.line	304	newtable     r10     2     0
+.line	304	gettable     r11    r1   k11 ; k11 = "end_x"
+.line	304	gettable     r12    r7   k12 ; k12 = "position"
+.line	304	gettable     r12   r12   k13 ; k13 = 2
+.line	304	setlist      r10     2     1
+.line	305	gettabup     r11    u2   k14 ; k14 = "create"
+.line	305	move         r12    r9
+.line	305	move         r13    r7
+.line	305	move         r14    r8
+.line	305	loadk        r15   k15 ; k15 = 100
+.line	305	loadnil      r16     1
+.line	305	move         r18   r10
+.line	305	call         r11     8     2
+.line	306	gettabup     r12    u0   k17 ; k17 = "override_method"
+.line	306	gettable     r13   r11   k16 ; k16 = "do_retraction"
+.line	306	getupval     r14    u3
+.line	306	call         r12     3     2
+.line	306	settable     r11   k16   r12 ; k16 = "do_retraction"
+.line	307	gettable     r12    r1   k19 ; k19 = "velocity"
+.line	307	gettable     r12   r12   k20 ; k20 = 1
+.line	307	settable     r11   k18   r12 ; k18 = "force_velocity"
+.line	308	self         r12    r7   k21 ; k21 = "add_buff"
+.line	308	move         r14   r11
+.line	308	move         r15    r8
+.line	308	call         r12     4     1
+.label	l48
+.line	300	tforcall      r3     2
+.line	300	tforloop      r5    l5
+.line	312	move          r3    r0
+.line	312	move          r4    r1
+.line	312	move          r5    r2
+.line	312	call          r3     3     1
+.line	314	gettable      r3    r1   k22 ; k22 = "reflection"
+.line	314	test          r3     1
+.line	314	jmp            0   l62
+.line	314	gettable      r3    r1   k12 ; k12 = "position"
+.line	314	gettable      r3    r3   k20 ; k20 = 1
+.line	314	gettable      r4    r1   k11 ; k11 = "end_x"
+.line	314	lt             1    r4    r3
+.line	314	jmp            0   l70
+.label	l62
+.line	315	gettable      r3    r1   k22 ; k22 = "reflection"
+.line	315	test          r3     0
+.line	315	jmp            0   l73
+.line	315	gettable      r3    r1   k12 ; k12 = "position"
+.line	315	gettable      r3    r3   k20 ; k20 = 1
+.line	315	gettable      r4    r1   k11 ; k11 = "end_x"
+.line	315	lt             0    r3    r4
+.line	315	jmp            0   l73
+.label	l70
+.line	316	self          r3    r1   k23 ; k23 = "terminate"
+.line	316	call          r3     2     1
+.line	317	return        r0     1
+.label	l73
+.line	320	return        r0     1
+
+.function	main/f15
+
+.linedefined	322
+.lastlinedefined	364
+.numparams	4
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/gamedata/scripts/HeroOdin.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	0	true
+.upvalue	null	20	true
+.upvalue	null	16	true
+
+.constant	k0	"unit"
+.constant	k1	"def"
+.constant	k2	"script_args"
+.constant	k3	1
+.constant	k4	"common"
+.constant	k5	"copy"
+.constant	k6	"position"
+.constant	k7	"direction"
+.constant	k8	"damage_type"
+.constant	k9	"Constants"
+.constant	k10	"phisical"
+.constant	k11	"field"
+.constant	k12	"hp"
+.constant	k13	"amount"
+.constant	k14	"base_value"
+.constant	k15	"source"
+.constant	k16	"affected_camp"
+.constant	k17	"opp_camp"
+.constant	k18	"effect_scale"
+.constant	k19	0.14
+.constant	k20	"effect"
+.constant	k21	"skelet"
+.constant	k22	"sp3_spear_effect"
+.constant	k23	"interval"
+.constant	k24	0.1
+.constant	k25	"time"
+.constant	k26	10
+.constant	k27	"z"
+.constant	k28	"reflection"
+.constant	k29	-1
+.constant	k30	"math"
+.constant	k31	"max"
+.constant	k32	-100
+.constant	k33	"min"
+.constant	k34	"battle"
+.constant	k35	"stage_rect"
+.constant	k36	"maxX"
+.constant	k37	100
+.constant	k38	"caster"
+.constant	k39	"velocity"
+.constant	k40	400
+.constant	k41	0
+.constant	k42	"end_x"
+.constant	k43	"aoe"
+.constant	k44	"damage"
+.constant	k45	"step"
+.constant	k46	"skill_atk3_affected_units"
+.constant	k47	"create"
+.constant	k48	"update"
+.constant	k49	"override_method"
+.constant	k50	"take_effect_on"
+.constant	k51	"add_area"
+
+.line	323	gettable      r4    r1    k0 ; k0 = "unit"
+.line	324	gettable      r5    r1    k1 ; k1 = "def"
+.line	324	gettable      r5    r5    k2 ; k2 = "script_args"
+.line	324	gettable      r5    r5    k3 ; k3 = 1
+.line	326	gettabup      r6    u0    k4 ; k4 = "common"
+.line	326	gettable      r6    r6    k5 ; k5 = "copy"
+.line	326	gettable      r7    r4    k6 ; k6 = "position"
+.line	326	call          r6     2     2
+.line	327	gettable      r7    r4    k7 ; k7 = "direction"
+.line	327	mul           r7    r7    r5
+.line	327	gettable      r8    r6    k3 ; k3 = 1
+.line	327	add           r7    r7    r8
+.line	330	newtable      r8     0     4
+.line	331	gettabup      r9    u0    k9 ; k9 = "Constants"
+.line	331	gettable      r9    r9    k8 ; k8 = "damage_type"
+.line	331	gettable      r9    r9   k10 ; k10 = "phisical"
+.line	331	settable      r8    k8    r9 ; k8 = "damage_type"
+.line	332	settable      r8   k11   k12 ; k12 = "hp"
+.line	333	gettable      r9    r1    k1 ; k1 = "def"
+.line	333	gettable      r9    r9   k14 ; k14 = "base_value"
+.line	333	settable      r8   k13    r9 ; k13 = "amount"
+.line	334	settable      r8   k15    r4 ; k15 = "source"
+.line	337	newtable      r9     0     0
+.line	338	gettable     r10    r4   k17 ; k17 = "opp_camp"
+.line	338	settable      r9   k16   r10 ; k16 = "affected_camp"
+.line	339	settable      r9    k6    r6 ; k6 = "position"
+.line	340	settable      r9   k18   k19 ; k19 = 0.14
+.line	341	gettable     r10    r4    k1 ; k1 = "def"
+.line	341	gettable     r10   r10   k21 ; k21 = "skelet"
+.line	341	gettabup     r10    u1   r10
+.line	341	gettable     r10   r10   k22 ; k22 = "sp3_spear_effect"
+.line	341	settable      r9   k20   r10 ; k20 = "effect"
+.line	342	settable      r9   k23   k24 ; k24 = 0.1
+.line	343	settable      r9   k25   k26 ; k26 = 10
+.line	344	settable      r9   k27    k3 ; k3 = 1
+.line	346	gettable     r10    r4    k7 ; k7 = "direction"
+.line	346	eq             1   r10   k29 ; k29 = -1
+.line	346	jmp            0   l40
+.line	346	loadbool     r10     0     1
+.label	l40
+.line	346	loadbool     r10     1     0
+.line	346	settable      r9   k28   r10 ; k28 = "reflection"
+.line	347	gettable     r10    r9   k28 ; k28 = "reflection"
+.line	347	test         r10     0
+.line	347	jmp            0   l52
+.line	347	gettabup     r10    u0   k30 ; k30 = "math"
+.line	347	gettable     r10   r10   k31 ; k31 = "max"
+.line	347	move         r11    r7
+.line	347	loadk        r12   k32 ; k32 = -100
+.line	347	call         r10     3     2
+.line	347	testset       r7   r10     1
+.line	347	jmp            0   l61
+.label	l52
+.line	347	gettabup     r10    u0   k30 ; k30 = "math"
+.line	347	gettable     r10   r10   k33 ; k33 = "min"
+.line	347	move         r11    r7
+.line	347	gettable     r12    r4   k34 ; k34 = "battle"
+.line	347	gettable     r12   r12   k35 ; k35 = "stage_rect"
+.line	347	gettable     r12   r12   k36 ; k36 = "maxX"
+.line	347	add          r12   r12   k37 ; k37 = 100
+.line	347	call         r10     3     2
+.line	347	move          r7   r10
+.label	l61
+.line	349	newtable     r10     0     8
+.line	350	settable     r10   k38    r4 ; k38 = "caster"
+.line	351	gettabup     r11    u0    k4 ; k4 = "common"
+.line	351	gettable     r11   r11    k5 ; k5 = "copy"
+.line	351	gettable     r12    r1    k0 ; k0 = "unit"
+.line	351	gettable     r12   r12    k7 ; k7 = "direction"
+.line	351	call         r11     2     2
+.line	351	settable     r10    k7   r11 ; k7 = "direction"
+.line	352	newtable     r11     2     0
+.line	352	gettable     r12    r1    k0 ; k0 = "unit"
+.line	352	gettable     r12   r12    k7 ; k7 = "direction"
+.line	352	mul          r12   r12   k40 ; k40 = 400
+.line	352	loadk        r13   k41 ; k41 = 0
+.line	352	setlist      r11     2     1
+.line	352	settable     r10   k39   r11 ; k39 = "velocity"
+.line	353	settable     r10   k42    r7 ; k42 = "end_x"
+.line	354	settable     r10   k43   k37 ; k37 = 100
+.line	355	settable     r10   k44    r8 ; k44 = "damage"
+.line	356	settable     r10   k45   k41 ; k41 = 0
+.line	357	newtable     r11     0     0
+.line	357	settable     r10   k46   r11 ; k46 = "skill_atk3_affected_" (truncated)
+.line	360	gettabup     r11    u2   k47 ; k47 = "create"
+.line	360	move         r12    r4
+.line	360	move         r13    r9
+.line	360	move         r14   r10
+.line	360	call         r11     4     2
+.line	361	gettabup     r12    u0   k49 ; k49 = "override_method"
+.line	361	gettable     r13   r11   k48 ; k48 = "update"
+.line	361	getupval     r14    u3
+.line	361	call         r12     3     2
+.line	361	settable     r11   k48   r12 ; k48 = "update"
+.line	362	gettabup     r12    u0   k49 ; k49 = "override_method"
+.line	362	gettable     r13   r11   k50 ; k50 = "take_effect_on"
+.line	362	getupval     r14    u4
+.line	362	call         r12     3     2
+.line	362	settable     r11   k50   r12 ; k50 = "take_effect_on"
+.line	363	gettable     r12    r4   k34 ; k34 = "battle"
+.line	363	self         r12   r12   k51 ; k51 = "add_area"
+.line	363	move         r14   r11
+.line	363	call         r12     3     1
+.line	364	return        r0     1
+

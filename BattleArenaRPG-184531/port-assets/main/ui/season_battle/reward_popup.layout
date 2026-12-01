@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="ClickCatchWidget" skin="nx_nocaption_window" position="250 102 200 90" name="notification_popup" style="Popup" layer="ToolTip">
+		<Property key="NeedMouse" value="true" />
+		<UserString key="ShowSound" value="tap_gui" />
+		<Property key="Visible" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="10 10 180 70" align="Left Top" name="content">
+			<Widget type="TextWidget" skin="ng_label" position="0 0 180 24" name="title" align="Left Top">
+				<Property key="NeedMouse" value="false" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#FFFFF3" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label" position="0 30 180 42" name="description" align="Left Top">
+				<Property key="NeedMouse" value="false" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#FFFFF3" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label" position="0 30 180 24" name="status" align="Left Top">
+				<Property key="NeedMouse" value="false" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#FFFFF3" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 34 14 14" name="scores_icon" align="Left Top">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="60 55 60 22" style="Overlapped" name="preview">
+				<UserString key="PressSound" value="" />
+				<Property key="Visible" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="Caption" value="#{hero_skin.preview_skin}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

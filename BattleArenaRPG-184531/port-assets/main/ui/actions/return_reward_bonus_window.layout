@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="8 9 420 300" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 90 26">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="36 1 30 24" name="timer_caption">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h1" position="6 7 408 26" name="Caption" align="Top HStretch">
+			<Property key="Caption" value="#{returning_gift.caption}" />
+		</Widget>
+		<UserString key="WithoutSkillSize" value="420 284" />
+		<UserString key="WithSkillSize" value="420 320" />
+		<Widget type="Widget" skin="PanelEmpty" position="6 37 155 273" name="hero_scene_w" style="Overlapped" align="Stretch">
+			<Property key="NeedMouse" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 37 155 251" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="5 3 145 20" align="Top HCenter" style="Overlapped">
+				<Property key="Caption" value="#{returning_gift.get_label_text}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="165 37     249 46">
+			<Widget type="TextWidget" skin="nx_label_h3_ol" position="5 5 239 36" align="Center">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{returning_gift.descr}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="165 87 249 151" align="Stretch">
+			<Widget type="Widget" skin="nx_common_panel_line" style="Overlapped" position="4 4      241 143" name="reward_panel" align="Stretch">
+				<Widget type="Widget" skin="nx_common_panel_line" style="Overlapped" position="3 22      235 29">
+					<UserString key="dnt_destroy" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" style="Overlapped" position="3 76       235 29">
+					<UserString key="dnt_destroy" value="false" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="10 121 221 26" name="unlimited_skill">
+					<Property key="TextAlign" value="Center" />
+					<Property key="WordWrap" value="true" />
+					<Property key="TextColour" value="#ffed71" />
+					<UserString key="dnt_destroy" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="165 242 249 46" align="Bottom Right">
+			<Widget type="XButton" skin="nx_common_gold_button" position="24 8 201 30" style="Overlapped" align="Center" name="get_btn">
+				<Property key="Caption" value="#{returning_gift.button}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

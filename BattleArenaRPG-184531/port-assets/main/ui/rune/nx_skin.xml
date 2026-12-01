@@ -1,0 +1,424 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="nx_rune_mask_hp" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="321 1 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="321 1 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_mask_crm" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="215 1 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="215 1 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_mask_crp" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="268 1 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="268 1 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_mask_mdmg" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="374 1 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="374 1 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_mask_mres" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="427 1 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="427 1 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_mask_pdef" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="1 77 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="1 77 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_mask_pdmg" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="1 130 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="1 130 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_level" size="20 21" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 20 21" align="Stretch">
+			<State name="normal" offset="215 54 20 21" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_item_slot" size="16 16" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 5 5" align="Left Top">
+			<State name="normal" offset="237 54 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 6 5" align="HStretch Top">
+			<State name="normal" offset="242 54 6 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 0 5 5" align="Right Top">
+			<State name="normal" offset="248 54 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 5 6" align="Left VStretch">
+			<State name="normal" offset="237 59 5 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 5 6 6" align="HStretch VStretch">
+			<State name="normal" offset="242 59 6 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 5 5 6" align="Right VStretch">
+			<State name="normal" offset="248 59 5 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 11 5 5" align="Left Bottom">
+			<State name="normal" offset="237 65 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 11 6 5" align="HStretch Bottom">
+			<State name="normal" offset="242 65 6 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 11 5 5" align="Right Bottom">
+			<State name="normal" offset="248 65 5 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_item_slot_disabled" size="16 16" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 5 5" align="Left Top">
+			<State name="normal" offset="268 54 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 6 5" align="HStretch Top">
+			<State name="normal" offset="273 54 6 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 0 5 5" align="Right Top">
+			<State name="normal" offset="279 54 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 5 6" align="Left VStretch">
+			<State name="normal" offset="268 59 5 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 5 6 6" align="HStretch VStretch">
+			<State name="normal" offset="273 59 6 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 5 5 6" align="Right VStretch">
+			<State name="normal" offset="279 59 5 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 11 5 5" align="Left Bottom">
+			<State name="normal" offset="268 65 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 11 6 5" align="HStretch Bottom">
+			<State name="normal" offset="273 65 6 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 11 5 5" align="Right Bottom">
+			<State name="normal" offset="279 65 5 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_content_bg" size="23 23" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 5 5" align="Left Top">
+			<State name="normal" offset="82 194 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 13 5" align="HStretch Top">
+			<State name="normal" offset="87 194 13 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="18 0 5 5" align="Right Top">
+			<State name="normal" offset="100 194 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 5 13" align="Left VStretch">
+			<State name="normal" offset="82 199 5 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 5 13 13" align="HStretch VStretch">
+			<State name="normal" offset="87 199 13 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="18 5 5 13" align="Right VStretch">
+			<State name="normal" offset="100 199 5 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 18 5 5" align="Left Bottom">
+			<State name="normal" offset="82 212 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 18 13 5" align="HStretch Bottom">
+			<State name="normal" offset="87 212 13 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="18 18 5 5" align="Right Bottom">
+			<State name="normal" offset="100 212 5 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_action_bg_blue" size="30 30" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 5 5" align="Left Top">
+			<State name="normal" offset="480 1 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 20 5" align="HStretch Top">
+			<State name="normal" offset="485 1 20 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 0 5 5" align="Right Top">
+			<State name="normal" offset="505 1 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 5 20" align="Left VStretch">
+			<State name="normal" offset="480 6 5 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 5 20 20" align="HStretch VStretch">
+			<State name="normal" offset="485 6 20 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 5 5 20" align="Right VStretch">
+			<State name="normal" offset="505 6 5 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 25 5 5" align="Left Bottom">
+			<State name="normal" offset="480 26 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 25 20 5" align="HStretch Bottom">
+			<State name="normal" offset="485 26 20 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 25 5 5" align="Right Bottom">
+			<State name="normal" offset="505 26 5 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_action_bg_green" size="30 30" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 5 5" align="Left Top">
+			<State name="normal" offset="480 33 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 20 5" align="HStretch Top">
+			<State name="normal" offset="485 33 20 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 0 5 5" align="Right Top">
+			<State name="normal" offset="505 33 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 5 20" align="Left VStretch">
+			<State name="normal" offset="480 38 5 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 5 20 20" align="HStretch VStretch">
+			<State name="normal" offset="485 38 20 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 5 5 20" align="Right VStretch">
+			<State name="normal" offset="505 38 5 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 25 5 5" align="Left Bottom">
+			<State name="normal" offset="480 58 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 25 20 5" align="HStretch Bottom">
+			<State name="normal" offset="485 58 20 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 25 5 5" align="Right Bottom">
+			<State name="normal" offset="505 58 5 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_action_bg_purple" size="30 30" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 5 5" align="Left Top">
+			<State name="normal" offset="54 162 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 20 5" align="HStretch Top">
+			<State name="normal" offset="59 162 20 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 0 5 5" align="Right Top">
+			<State name="normal" offset="79 162 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 5 20" align="Left VStretch">
+			<State name="normal" offset="54 167 5 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 5 20 20" align="HStretch VStretch">
+			<State name="normal" offset="59 167 20 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 5 5 20" align="Right VStretch">
+			<State name="normal" offset="79 167 5 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 25 5 5" align="Left Bottom">
+			<State name="normal" offset="54 187 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 25 20 5" align="HStretch Bottom">
+			<State name="normal" offset="59 187 20 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 25 5 5" align="Right Bottom">
+			<State name="normal" offset="79 187 5 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_action_bg_orange" size="30 30" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 5 5" align="Left Top">
+			<State name="normal" offset="54 130 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 20 5" align="HStretch Top">
+			<State name="normal" offset="59 130 20 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 0 5 5" align="Right Top">
+			<State name="normal" offset="79 130 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 5 20" align="Left VStretch">
+			<State name="normal" offset="54 135 5 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 5 20 20" align="HStretch VStretch">
+			<State name="normal" offset="59 135 20 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 5 5 20" align="Right VStretch">
+			<State name="normal" offset="79 135 5 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 25 5 5" align="Left Bottom">
+			<State name="normal" offset="54 155 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 25 20 5" align="HStretch Bottom">
+			<State name="normal" offset="59 155 20 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 25 5 5" align="Right Bottom">
+			<State name="normal" offset="79 155 5 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_glare" size="26 30" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 26 30" align="Stretch">
+			<State name="normal" offset="54 194 26 30" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_runes_tab" size="22 20" texture="ui/rune/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 22 20" align="Center">
+			<State name="normal" offset="74 252 22 20" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_lock_1" size="18 24" texture="ui/rune/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 18 24" align="Stretch">
+			<State name="normal" offset="86 130 18 24" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_lock_2" size="18 24" texture="ui/rune/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 18 24" align="Stretch">
+			<State name="normal" offset="86 130 18 24" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_lock_3" size="18 24" texture="ui/rune/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 18 24" align="Stretch">
+			<State name="normal" offset="86 162 18 24" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_lock_4" size="18 24" texture="ui/rune/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 18 24" align="Stretch">
+			<State name="normal" offset="54 226 18 24" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_lock_5" size="18 24" texture="ui/rune/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 18 24" align="Stretch">
+			<State name="normal" offset="74 226 18 24" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_lock_6" size="18 24" texture="ui/rune/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 18 24" align="Stretch">
+			<State name="normal" offset="54 252 18 24" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_rune_tree_bg" size="56 56" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 56 56" align="Stretch">
+			<State name="normal" offset="99 1 56 56" texture="ui/rune/atlas.nxi" variant="true" />
+			<State name="normal_1" offset="99 1 56 56" texture="ui/rune/atlas.nxi" variant="true" />
+			<State name="normal_2" offset="157 1 56 56" texture="ui/rune/atlas.nxi" variant="true" />
+			<State name="disabled" offset="99 1 56 56" texture="ui/rune/atlas.nxi" variant="true" />
+			<State name="disabled_1" offset="99 1 56 56" texture="ui/rune/atlas.nxi" variant="true" />
+			<State name="disabled_2" offset="157 1 56 56" texture="ui/rune/atlas.nxi" variant="true" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_rune_tree_bg" size="96 74" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 40 12" align="Left Top">
+			<State name="normal" offset="1 1 40 12" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="40 0 16 12" align="HStretch Top">
+			<State name="normal" offset="41 1 16 12" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="56 0 40 12" align="Right Top">
+			<State name="normal" offset="57 1 40 12" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 12 40 22" align="Left VStretch">
+			<State name="normal" offset="1 13 40 22" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="40 12 16 22" align="HStretch VStretch">
+			<State name="normal" offset="41 13 16 22" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="56 12 40 22" align="Right VStretch">
+			<State name="normal" offset="57 13 40 22" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 34 40 40" align="Left Bottom">
+			<State name="normal" offset="1 35 40 40" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="40 34 16 40" align="HStretch Bottom">
+			<State name="normal" offset="41 35 16 40" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="56 34 40 40" align="Right Bottom">
+			<State name="normal" offset="57 35 40 40" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_titans_rune_mask_hp" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="1 289 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="1 289 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_titans_rune_mask_crm" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="1 183 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="1 183 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_titans_rune_mask_crp" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="1 236 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="1 236 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_titans_rune_mask_mdmg" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="1 342 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="1 342 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_titans_rune_mask_mres" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="1 395 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="1 395 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_titans_rune_mask_pdef" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="1 448 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="1 448 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_titans_rune_mask_pdmg" size="51 51" texture="ui/rune/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 51 51" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="54 77 51 51" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 51 51" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="54 77 51 51" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 51 51" align="Stretch" />
+	</Resource>
+</MyGUI>

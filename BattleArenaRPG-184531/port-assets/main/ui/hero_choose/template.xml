@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_hero_choose_tab_button" version="3.2.0">
+		<Widget type="XButton" skin="nx_hero_choose_tab" position="0 0 60 27" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Property key="PressOrigin" value="1.0 0.5" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#131618" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_choose_tags_tab_button" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_tab_button_skin" position="0 0 60 27" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Property key="PressOrigin" value="0.5 1.0" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#131618" />
+			<Property key="NormalColour" value="#1d5978" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_choose_tags_tab_button_left_sq" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_tab_button_skin_left_sq" position="0 0 60 27" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Property key="PressOrigin" value="0.5 1.0" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#131618" />
+			<Property key="NormalColour" value="#1d5978" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_hero_choose_hero_list" version="3.2.0">
+		<Widget type="ScrollList" skin="PanelEmpty" position="0 0 453 166" name="Root">
+			<UserString key="ClickAddSound" value="tap_gui" />
+			<UserString key="ClickRemoveSound" value="tap_gui" />
+			<Property key="ItemSize" value="70" />
+			<Property key="SubItemsCount" value="6" />
+			<Property key="VerticalAlignment" value="true" />
+			<Property key="ContentMargins" value="0 0 0 0" />
+			<Widget type="CachedWidget" skin="ng_common_fade_up_down_16" position="0 1 444 165" name="Client" align="Stretch" />
+			<Widget type="ScrollBar" skin="nx_common_scroll_bar" position="448 0 5 159" align="Right VStretch" name="VScroll">
+				<UserString key="Overlapped" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

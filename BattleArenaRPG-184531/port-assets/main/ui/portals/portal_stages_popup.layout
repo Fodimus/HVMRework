@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="nx_common_window" layer="Modal" position="215 3 260 314" align="Right VStretch" name="panel" style="Overlapped">
+		<Widget type="Widget" skin="nx_common_panel_line" position="8 4 70 26" name="action_timer">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="3 3 18 18" name="image_timer">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.action_green_icon" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="3 2 18 18" name="action_notification_text" style="Overlapped">
+				<Property key="Caption" value="#{x2}" />
+				<Property key="TextOutlineColour" value="#3d583d" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="24 1 36 24" name="timer_caption">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{OK}" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="90 0 150 30" name="name_with_action">
+			<Property key="TextAlign" value="Center" />
+			<Property key="WordWrap" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="8 31 252 277" align="Stretch" name="scroll_w">
+			<Property key="ItemSize" value="66" />
+		</Widget>
+		<Property key="InheritsPick" value="true" />
+	</Widget>
+</MyGUI>

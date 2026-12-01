@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 107 134" align="Left Top" name="jane_cell" style="Overlapped">
+		<Property key="CancelScroll" value="false" />
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 107 130" name="element_bg" align="Stretch">
+			<Widget type="Widget" skin="nx_sale_day_rounded_bg" position="0 0 107 46">
+				<Widget type="TextWidget" skin="nx_label_h4" position="3 9 101 17" name="element_name_tb">
+					<Property key="Caption" value="#{vip_shop.sale_day.jane_descr}" />
+					<Property key="FontName" value="ng_main_10_ns" />
+					<Property key="LineSpacing" value="0.88" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="17 54 72 80" name="jane" />
+	</Widget>
+</MyGUI>

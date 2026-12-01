@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 157 263" align="Top Left" name="element_cell">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="2 0 153 263" name="element_bg">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="10 8 133 20" name="item_name_tb" TextAlign="Center" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="5 34 143 186" name="container">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h1" position="31 5 82 14" name="element_name_tb" TextAlign="Center" />
+				<Widget type="Widget" skin="PanelEmpty" position="2 1 22 22" name="hot">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="2 1 20 21">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="hot_count">
+							<Property key="Caption" value="x5" />
+							<Property key="TextOutlineColour" value="#710d30" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 143 186" name="element_item">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="30 40 75 69" name="item_animation">
+						<Property key="Depth" value="1" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_hero_cell_with_level" position="32 40 73 73" name="hero_cell">
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="ItemWidget" skin="nx_item_79x69" position="32 40 79 69" name="item_cell">
+						<Property key="NeedMouse" value="true" />
+						<Property key="InheritsPick" value="false" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="2 122 140 60" name="info_panel">
+						<Widget type="ItemWidget" skin="nx_item_38x33_text" position="51 5 38 33" name="resource_cell" style="Overlapped">
+							<UserString key="dnt_destroy" value="true" />
+							<Property key="InheritsPick" value="false" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 143 186" name="element_skin">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="70 78 110 100" name="anim_scene_w">
+						<Property key="NeedMouse" value="true" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Depth" value="2" />
+					</Widget>
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="20 28 110 100" name="hero_scene_w">
+						<Property key="NeedMouse" value="true" />
+						<Property key="Depth" value="1" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="2 122 140 60" name="info_panel">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="ItemWidget" skin="nx_item_38x33_text" position="4 3 38 33" name="item_cell">
+							<Property key="NeedMouse" value="true" />
+							<Property key="InheritsPick" value="false" />
+							<UserString key="dnt_destroy" value="true" />
+						</Widget>
+						<Widget type="Widget" skin="nx_mini_hero_cell_with_level" position="4 6 36 36" name="hero_cell">
+							<UserString key="dnt_destroy" value="true" />
+						</Widget>
+						<Widget type="Widget" skin="ng_hero_info_icon_plus_outline" position="42 17 8 8">
+							<Property key="TextColour" value="#ffea70" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="Widget" skin="PanelEmpty" position="48 0 40 40" name="skin_cell" style="Overlapped">
+							<UserString key="dnt_destroy" value="true" />
+							<UserString key="drop_to" value="heroes" />
+							<Property key="InheritsPick" value="false" />
+						</Widget>
+						<Widget type="Widget" skin="ng_hero_info_icon_plus_outline" position="84 17 8 8">
+							<Property key="TextColour" value="#ffea70" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="ItemWidget" skin="nx_item_38x33_text" position="93 5 38 33" name="resource_cell" style="Overlapped">
+							<UserString key="dnt_destroy" value="true" />
+							<Property key="InheritsPick" value="false" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="5 162 133 14" name="vip_points_tb">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="ng_common_info_small" position="130 32 22 18" name="skin_descr_info" style="Overlapped" />
+			<Widget type="XButton" skin="nx_common_gold_button" position="33 227 87 28" name="price_btn" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="13 227 127 28" name="completed" TextAlign="Center">
+				<Property key="Caption" value="#{action_skin.bought}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

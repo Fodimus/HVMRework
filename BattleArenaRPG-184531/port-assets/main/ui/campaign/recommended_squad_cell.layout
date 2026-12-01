@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 447 44" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_player_cell_35" position="3 5 35 35" name="player_icon">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="40 2 76 12" name="user_name" align="HStretch Top">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Caption" value="N_A_M_E" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3_blue" position="40 14 76 14" name="user_power">
+			<Property key="TextAlign" value="VCenter Left" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Caption" value="Power 100500" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_power_progress_52" position="40 28 52 14" name="power_progress">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="96 29 19 14" name="power_percent">
+			<Property key="Caption" value="100%" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="118 6 80 34" align="Right Top" name="rating_panel">
+			<Property key="Colour" value="#969696" />
+			<Widget type="TextBox" skin="nx_label_h4" position="5 1 70 14">
+				<Property key="Caption" value="#{guild_expedition.zone_stat.damage}" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="5 15 70 14" name="damage">
+				<Property key="Caption" value="100 500" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="200 10 180 26" align="Right Top" name="units_panel" />
+		<Widget type="Widget" skin="PanelEmpty" position="200 6 210 34" name="units_container" />
+		<Widget type="XButton" skin="nx_arena_copy_gray" position="397 5 29 35" style="Overlapped" name="copy" />
+	</Widget>
+</MyGUI>

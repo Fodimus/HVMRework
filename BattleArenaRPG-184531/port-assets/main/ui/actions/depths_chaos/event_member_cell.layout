@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 122 42">
+		<Widget type="Widget" skin="depths_chaos_guild_member_background" position="0 0 122 42" name="member_background" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="depths_chaos_guild_first_member_background" position="0 0 122 42" name="first_member_background" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="depths_chaos_guild_self_member_background" position="0 0 122 42" name="self_member_background" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="depths_chaos_guild_self_member_frame" position="0 0 122 42" name="self_member_frame" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 122 42" name="selected" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2_autosize" position="2 0 17 42" name="place">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="Widget" skin="nx_player_cell_35" position="16 3 35 35" name="avatar">
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="53 5 67 12" name="player_name">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 20 17 12" name="contribution_icon">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.blades_battle_icon" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="53 20 66 12" name="contribution">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 240 62" style="Overlapped" name="cell" align="Top Left">
+		<Widget type="SelectableWidget" skin="nx_common_blue_panel_push" position="5 0 235 62" style="Overlapped" name="cell_bg" align="Top Left">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 235 62" style="Overlapped" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h3" position="7 7 177 12" name="chest_name">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text8" position="7 21 150 21" align="HStretch" name="text" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="5 0 225 62" align="HStretch" name="open" style="Overlapped">
+					<Property key="Caption" value="#{take}" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="SceneObjectWidget" style="Overlapped" skin="ng_common_object" position="170 7 58 48" align="Right VStretch" name="chest">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="7 40 100 16" align="Top HStretch" name="progress" align="Stretch" style="Overlapped">
+					<Property key="Colour" value="#e49313" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h4" position="32 1 24 14" align="HStretch" name="label">
+						<Property key="TextAlign" value="Right VCenter" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_icon" position="57 2 14 14">
+						<Property key="Image" value="icons.star" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="7 31 100 14" align="Top HStretch" name="taken_label">
+					<Property key="Caption" value="#{chest.taken_text}" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 55 80">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_icon_special_action" position="5 4 46 46" name="image">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="common_red_dot_big" position="41 0 14 14" name="notification">
+			<Property key="Visible" value="false" />
+			<Widget type="TextWidget" skin="nx_label_h4_ol" position="2 2 10 10" name="counter">
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#191919" />
+			</Widget>
+		</Widget>
+		<Widget type="ProgressBar" skin="nx_common_progress" position="17 51 34 15" name="progress">
+			<Property key="TrackColour" value="#f3ce48" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h4_autosize" position="4 1 28 12" name="progress_lable">
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#191919" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 44 24 24" name="drop_target_titans_arena_road_progress" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 24 24" name="icon" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="titans_arena_road_progress" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 24 24" name="progress_icon" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="0 0 1 1" name="label">
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

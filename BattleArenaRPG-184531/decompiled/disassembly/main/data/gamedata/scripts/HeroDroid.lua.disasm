@@ -1,0 +1,727 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	17
+.source	"@shared/gamedata/scripts/HeroDroid.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.battle.area"
+.constant	k2	"HeroDroid"
+.constant	k3	"sp1_effect"
+.constant	k4	"HeroDroid_sp1_goal"
+.constant	k5	"atk_goal"
+.constant	k6	"HeroCyberGirl_atk_goal"
+.constant	k7	"sp3_goal"
+.constant	k8	"HeroDroid_sp3_goal"
+.constant	k9	"bug"
+.constant	k10	"HeroDroid_sp2_bug"
+.constant	k11	"bug_effect"
+.constant	k12	"HeroDroid#animation_HeroDroid_sp2_bug"
+.constant	k13	"HeroDroid_epic_1"
+.constant	k14	"HeroDroid_epic_1_sp1_goal"
+.constant	k15	"HeroCyberGirl_epic_1_atk_goal"
+.constant	k16	"HeroDroid_epic_1_sp3_goal"
+.constant	k17	"HeroDroid_epic_1_sp2_bug"
+.constant	k18	"HeroDroid_epic_1#animation_HeroDroid_epic_1_sp2_bug"
+.constant	k19	"HeroDroid_epic_2"
+.constant	k20	"HeroDroid_epic_2_sp3_goal"
+.constant	k21	6861
+.constant	k22	"hero"
+.constant	k23	"reset"
+.constant	k24	"override_method"
+.constant	k25	"skills"
+.constant	k26	"HeroDroid_ult"
+.constant	k27	"take_effect_on"
+.constant	k28	"register_additional_effect"
+.constant	k29	"Defs"
+.constant	k30	"effects"
+.constant	k31	"by_name"
+.constant	k32	"def"
+.constant	k33	"skelet"
+.constant	k34	"HeroDroid_atk"
+.constant	k35	"HeroDroid_atk2"
+.constant	k36	"take_effect_at"
+.constant	k37	"HeroDroid_atk3"
+.constant	k38	"HeroDroid_pasv2"
+.constant	k39	"create_buff"
+
+.line	10	gettabup      r0    u0    k0 ; k0 = "require"
+.line	10	loadk         r1    k1 ; k1 = "model.battle.area"
+.line	10	call          r0     2     2
+.line	12	newtable      r1     0     3
+.line	13	newtable      r2     0     5
+.line	14	settable      r2    k3    k4 ; k4 = "HeroDroid_sp1_goal"
+.line	15	settable      r2    k5    k6 ; k6 = "HeroCyberGirl_atk_go" (truncated)
+.line	16	settable      r2    k7    k8 ; k8 = "HeroDroid_sp3_goal"
+.line	17	settable      r2    k9   k10 ; k10 = "HeroDroid_sp2_bug"
+.line	18	settable      r2   k11   k12 ; k12 = "HeroDroid#animation_" (truncated)
+.line	19	settable      r1    k2    r2 ; k2 = "HeroDroid"
+.line	20	newtable      r2     0     5
+.line	21	settable      r2    k3   k14 ; k14 = "HeroDroid_epic_1_sp1" (truncated)
+.line	22	settable      r2    k5   k15 ; k15 = "HeroCyberGirl_epic_1" (truncated)
+.line	23	settable      r2    k7   k16 ; k16 = "HeroDroid_epic_1_sp3" (truncated)
+.line	24	settable      r2    k9   k17 ; k17 = "HeroDroid_epic_1_sp2" (truncated)
+.line	25	settable      r2   k11   k18 ; k18 = "HeroDroid_epic_1#ani" (truncated)
+.line	26	settable      r1   k13    r2 ; k13 = "HeroDroid_epic_1"
+.line	27	newtable      r2     0     5
+.line	28	settable      r2    k3    k4 ; k4 = "HeroDroid_sp1_goal"
+.line	29	settable      r2    k5    k6 ; k6 = "HeroCyberGirl_atk_go" (truncated)
+.line	30	settable      r2    k7   k20 ; k20 = "HeroDroid_epic_2_sp3" (truncated)
+.line	31	settable      r2    k9   k10 ; k10 = "HeroDroid_sp2_bug"
+.line	32	settable      r2   k11   k12 ; k12 = "HeroDroid#animation_" (truncated)
+.line	33	settable      r1   k19    r2 ; k19 = "HeroDroid_epic_2"
+.line	36	loadk         r2   k21 ; k21 = 6861
+.line	66	closure       r3    f0
+.line	76	closure       r4    f1
+.line	108	closure       r5    f2
+.line	147	closure       r6    f3
+.line	163	closure       r7    f4
+.line	178	closure       r8    f5
+.line	180	gettabup      r9    u0   k22 ; k22 = "hero"
+.line	180	gettabup     r10    u0   k24 ; k24 = "override_method"
+.line	180	gettabup     r11    u0   k22 ; k22 = "hero"
+.line	180	gettable     r11   r11   k23 ; k23 = "reset"
+.line	180	move         r12    r3
+.line	180	call         r10     3     2
+.line	180	settable      r9   k23   r10 ; k23 = "reset"
+.line	183	gettabup      r9    u0   k22 ; k22 = "hero"
+.line	183	gettable      r9    r9   k25 ; k25 = "skills"
+.line	183	gettable      r9    r9   k26 ; k26 = "HeroDroid_ult"
+.line	184	test          r9     0
+.line	184	jmp            0   l61
+.line	185	gettabup     r10    u0   k24 ; k24 = "override_method"
+.line	185	gettable     r11    r9   k27 ; k27 = "take_effect_on"
+.line	185	move         r12    r7
+.line	185	call         r10     3     2
+.line	185	settable      r9   k27   r10 ; k27 = "take_effect_on"
+.line	186	self         r10    r9   k28 ; k28 = "register_additional_" (truncated)
+.line	186	gettabup     r12    u0   k29 ; k29 = "Defs"
+.line	186	gettable     r12   r12   k30 ; k30 = "effects"
+.line	186	gettable     r12   r12   k31 ; k31 = "by_name"
+.line	186	gettabup     r13    u0   k22 ; k22 = "hero"
+.line	186	gettable     r13   r13   k32 ; k32 = "def"
+.line	186	gettable     r13   r13   k33 ; k33 = "skelet"
+.line	186	gettable     r13    r1   r13
+.line	186	gettable     r13   r13    k3 ; k3 = "sp1_effect"
+.line	186	gettable     r12   r12   r13
+.line	186	call         r10     3     1
+.label	l61
+.line	189	gettabup     r10    u0   k22 ; k22 = "hero"
+.line	189	gettable     r10   r10   k25 ; k25 = "skills"
+.line	189	gettable     r10   r10   k34 ; k34 = "HeroDroid_atk"
+.line	190	test         r10     0
+.line	190	jmp            0   l77
+.line	191	self         r11   r10   k28 ; k28 = "register_additional_" (truncated)
+.line	191	gettabup     r13    u0   k29 ; k29 = "Defs"
+.line	191	gettable     r13   r13   k30 ; k30 = "effects"
+.line	191	gettable     r13   r13   k31 ; k31 = "by_name"
+.line	191	gettabup     r14    u0   k22 ; k22 = "hero"
+.line	191	gettable     r14   r14   k32 ; k32 = "def"
+.line	191	gettable     r14   r14   k33 ; k33 = "skelet"
+.line	191	gettable     r14    r1   r14
+.line	191	gettable     r14   r14    k5 ; k5 = "atk_goal"
+.line	191	gettable     r13   r13   r14
+.line	191	call         r11     3     1
+.label	l77
+.line	194	gettabup     r11    u0   k22 ; k22 = "hero"
+.line	194	gettable     r11   r11   k25 ; k25 = "skills"
+.line	194	gettable     r11   r11   k35 ; k35 = "HeroDroid_atk2"
+.line	195	test         r11     0
+.line	195	jmp            0   l98
+.line	196	self         r12   r11   k28 ; k28 = "register_additional_" (truncated)
+.line	196	gettabup     r14    u0   k29 ; k29 = "Defs"
+.line	196	gettable     r14   r14   k30 ; k30 = "effects"
+.line	196	gettable     r14   r14   k31 ; k31 = "by_name"
+.line	196	gettabup     r15    u0   k22 ; k22 = "hero"
+.line	196	gettable     r15   r15   k32 ; k32 = "def"
+.line	196	gettable     r15   r15   k33 ; k33 = "skelet"
+.line	196	gettable     r15    r1   r15
+.line	196	gettable     r15   r15    k9 ; k9 = "bug"
+.line	196	gettable     r14   r14   r15
+.line	196	call         r12     3     1
+.line	197	gettabup     r12    u0   k24 ; k24 = "override_method"
+.line	197	gettable     r13   r11   k36 ; k36 = "take_effect_at"
+.line	197	move         r14    r6
+.line	197	call         r12     3     2
+.line	197	settable     r11   k36   r12 ; k36 = "take_effect_at"
+.label	l98
+.line	200	gettabup     r12    u0   k22 ; k22 = "hero"
+.line	200	gettable     r12   r12   k25 ; k25 = "skills"
+.line	200	gettable     r12   r12   k37 ; k37 = "HeroDroid_atk3"
+.line	201	test         r12     0
+.line	201	jmp            0  l114
+.line	202	self         r13   r12   k28 ; k28 = "register_additional_" (truncated)
+.line	202	gettabup     r15    u0   k29 ; k29 = "Defs"
+.line	202	gettable     r15   r15   k30 ; k30 = "effects"
+.line	202	gettable     r15   r15   k31 ; k31 = "by_name"
+.line	202	gettabup     r16    u0   k22 ; k22 = "hero"
+.line	202	gettable     r16   r16   k32 ; k32 = "def"
+.line	202	gettable     r16   r16   k33 ; k33 = "skelet"
+.line	202	gettable     r16    r1   r16
+.line	202	gettable     r16   r16    k7 ; k7 = "sp3_goal"
+.line	202	gettable     r15   r15   r16
+.line	202	call         r13     3     1
+.label	l114
+.line	205	gettabup     r13    u0   k22 ; k22 = "hero"
+.line	205	gettable     r13   r13   k25 ; k25 = "skills"
+.line	205	gettable     r13   r13   k38 ; k38 = "HeroDroid_pasv2"
+.line	206	test          r9     0
+.line	206	jmp            0  l126
+.line	206	test         r13     0
+.line	206	jmp            0  l126
+.line	207	gettabup     r14    u0   k24 ; k24 = "override_method"
+.line	207	gettable     r15    r9   k39 ; k39 = "create_buff"
+.line	207	move         r16    r8
+.line	207	call         r14     3     2
+.line	207	settable      r9   k39   r14 ; k39 = "create_buff"
+.label	l126
+.line	208	return        r0     1
+
+.function	main/f0
+
+.linedefined	38
+.lastlinedefined	66
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/gamedata/scripts/HeroDroid.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"def"
+.constant	k1	"skelet"
+.constant	k2	"skills"
+.constant	k3	"HeroDroid_atk"
+.constant	k4	"HeroDroid_atk3"
+.constant	k5	"HeroDroid_ult"
+.constant	k6	"buff_def"
+.constant	k7	"common"
+.constant	k8	"wraptable"
+.constant	k9	"effect_name"
+.constant	k10	"sp1_effect"
+.constant	k11	"effect"
+.constant	k12	"Defs"
+.constant	k13	"effects"
+.constant	k14	"by_name"
+.constant	k15	"impact_effect"
+.constant	k16	"atk_goal"
+.constant	k17	"impact_effect_name"
+.constant	k18	"atk_impact"
+.constant	k19	"sp3_goal"
+
+.line	39	move          r2    r0
+.line	39	move          r3    r1
+.line	39	call          r2     2     1
+.line	41	gettable      r2    r1    k0 ; k0 = "def"
+.line	41	gettable      r2    r2    k1 ; k1 = "skelet"
+.line	42	gettable      r3    r1    k2 ; k2 = "skills"
+.line	42	gettable      r3    r3    k3 ; k3 = "HeroDroid_atk"
+.line	43	gettable      r4    r1    k2 ; k2 = "skills"
+.line	43	gettable      r4    r4    k4 ; k4 = "HeroDroid_atk3"
+.line	44	gettable      r5    r1    k2 ; k2 = "skills"
+.line	44	gettable      r5    r5    k5 ; k5 = "HeroDroid_ult"
+.line	46	test          r5     0
+.line	46	jmp            0   l30
+.line	47	gettabup      r6    u0    k7 ; k7 = "common"
+.line	47	gettable      r6    r6    k8 ; k8 = "wraptable"
+.line	47	gettable      r7    r5    k6 ; k6 = "buff_def"
+.line	47	newtable      r8     0     2
+.line	48	gettabup      r9    u1    r2
+.line	48	gettable      r9    r9   k10 ; k10 = "sp1_effect"
+.line	48	settable      r8    k9    r9 ; k9 = "effect_name"
+.line	49	gettabup      r9    u0   k12 ; k12 = "Defs"
+.line	49	gettable      r9    r9   k13 ; k13 = "effects"
+.line	49	gettable      r9    r9   k14 ; k14 = "by_name"
+.line	49	gettabup     r10    u1    r2
+.line	49	gettable     r10   r10   k10 ; k10 = "sp1_effect"
+.line	49	gettable      r9    r9   r10
+.line	49	settable      r8   k11    r9 ; k11 = "effect"
+.line	47	call          r6     3     2
+.line	50	settable      r5    k6    r6 ; k6 = "buff_def"
+.label	l30
+.line	53	test          r3     0
+.line	53	jmp            0   l48
+.line	54	gettabup      r6    u0    k7 ; k7 = "common"
+.line	54	gettable      r6    r6    k8 ; k8 = "wraptable"
+.line	54	gettable      r7    r3    k0 ; k0 = "def"
+.line	54	newtable      r8     0     2
+.line	55	gettabup      r9    u0   k12 ; k12 = "Defs"
+.line	55	gettable      r9    r9   k13 ; k13 = "effects"
+.line	55	gettable      r9    r9   k14 ; k14 = "by_name"
+.line	55	gettabup     r10    u1    r2
+.line	55	gettable     r10   r10   k16 ; k16 = "atk_goal"
+.line	55	gettable      r9    r9   r10
+.line	55	settable      r8   k15    r9 ; k15 = "impact_effect"
+.line	56	gettabup      r9    u1    r2
+.line	56	gettable      r9    r9   k18 ; k18 = "atk_impact"
+.line	56	settable      r8   k17    r9 ; k17 = "impact_effect_name"
+.line	54	call          r6     3     2
+.line	57	settable      r3    k0    r6 ; k0 = "def"
+.label	l48
+.line	60	test          r4     0
+.line	60	jmp            0   l66
+.line	61	gettabup      r6    u0    k7 ; k7 = "common"
+.line	61	gettable      r6    r6    k8 ; k8 = "wraptable"
+.line	61	gettable      r7    r4    k0 ; k0 = "def"
+.line	61	newtable      r8     0     2
+.line	62	gettabup      r9    u0   k12 ; k12 = "Defs"
+.line	62	gettable      r9    r9   k13 ; k13 = "effects"
+.line	62	gettable      r9    r9   k14 ; k14 = "by_name"
+.line	62	gettabup     r10    u1    r2
+.line	62	gettable     r10   r10   k19 ; k19 = "sp3_goal"
+.line	62	gettable      r9    r9   r10
+.line	62	settable      r8   k15    r9 ; k15 = "impact_effect"
+.line	63	gettabup      r9    u1    r2
+.line	63	gettable      r9    r9   k19 ; k19 = "sp3_goal"
+.line	63	settable      r8   k17    r9 ; k17 = "impact_effect_name"
+.line	61	call          r6     3     2
+.line	64	settable      r4    k0    r6 ; k0 = "def"
+.label	l66
+.line	66	return        r0     1
+
+.function	main/f1
+
+.linedefined	70
+.lastlinedefined	76
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/gamedata/scripts/HeroDroid.lua"
+
+.constant	k0	"take_damage"
+.constant	k1	"damage"
+
+.line	71	move          r3    r0
+.line	71	move          r4    r1
+.line	71	move          r5    r2
+.line	71	call          r3     3     2
+.line	72	test          r3     0
+.line	72	jmp            0   l10
+.line	73	self          r4    r2    k0 ; k0 = "take_damage"
+.line	73	gettable      r6    r1    k1 ; k1 = "damage"
+.line	73	call          r4     3     1
+.label	l10
+.line	75	return        r3     2
+.line	76	return        r0     1
+
+.function	main/f2
+
+.linedefined	78
+.lastlinedefined	108
+.numparams	3
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/gamedata/scripts/HeroDroid.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"baseclass"
+.constant	k1	"update"
+.constant	k2	"time_out"
+.constant	k3	1.76
+.constant	k4	"terminate"
+.constant	k5	"reflection"
+.constant	k6	"position"
+.constant	k7	1
+.constant	k8	"end_x"
+.constant	k9	"unit"
+.constant	k10	"battle"
+.constant	k11	"foreach_alive_unit"
+.constant	k12	"affect_camp"
+.constant	k13	"Engine"
+.constant	k14	"calc_distance_sq"
+.constant	k15	0.5
+.constant	k16	"aoe"
+.constant	k17	"take_effect_at"
+.constant	k18	"delegate"
+.constant	k19	"do_action"
+.constant	k20	"End"
+.constant	k21	"velocity"
+.constant	k22	0
+
+.line	79	gettabup      r3    u0    k0 ; k0 = "baseclass"
+.line	79	gettable      r3    r3    k1 ; k1 = "update"
+.line	79	move          r4    r1
+.line	79	move          r5    r2
+.line	79	call          r3     3     1
+.line	81	gettable      r3    r1    k2 ; k2 = "time_out"
+.line	81	test          r3     0
+.line	81	jmp            0   l19
+.line	82	gettable      r3    r1    k2 ; k2 = "time_out"
+.line	82	add           r3    r3    r2
+.line	82	settable      r1    k2    r3 ; k2 = "time_out"
+.line	83	gettable      r3    r1    k2 ; k2 = "time_out"
+.line	83	lt             0    k3    r3 ; k3 = 1.76
+.line	83	jmp            0   l73
+.line	84	self          r3    r1    k4 ; k4 = "terminate"
+.line	84	call          r3     2     1
+.line	85	return        r0     1
+.line	86	jmp            0   l73
+.label	l19
+.line	88	gettable      r3    r1    k5 ; k5 = "reflection"
+.line	88	test          r3     1
+.line	88	jmp            0   l27
+.line	88	gettable      r3    r1    k6 ; k6 = "position"
+.line	88	gettable      r3    r3    k7 ; k7 = 1
+.line	88	gettable      r4    r1    k8 ; k8 = "end_x"
+.line	88	lt             1    r4    r3
+.line	88	jmp            0   l35
+.label	l27
+.line	89	gettable      r3    r1    k5 ; k5 = "reflection"
+.line	89	test          r3     0
+.line	89	jmp            0   l38
+.line	89	gettable      r3    r1    k6 ; k6 = "position"
+.line	89	gettable      r3    r3    k7 ; k7 = 1
+.line	89	gettable      r4    r1    k8 ; k8 = "end_x"
+.line	89	lt             0    r3    r4
+.line	89	jmp            0   l38
+.label	l35
+.line	90	self          r3    r1    k4 ; k4 = "terminate"
+.line	90	call          r3     2     1
+.line	91	return        r0     1
+.label	l38
+.line	94	gettable      r3    r1    k9 ; k9 = "unit"
+.line	94	gettable      r3    r3   k10 ; k10 = "battle"
+.line	94	self          r3    r3   k11 ; k11 = "foreach_alive_unit"
+.line	94	gettable      r5    r1   k12 ; k12 = "affect_camp"
+.line	94	call          r3     3     4
+.line	94	jmp            0   l71
+.label	l44
+.line	95	gettabup      r7    u1   k13 ; k13 = "Engine"
+.line	95	gettable      r7    r7   k14 ; k14 = "calc_distance_sq"
+.line	95	gettable      r8    r6    k6 ; k6 = "position"
+.line	95	gettable      r9    r1    k6 ; k6 = "position"
+.line	95	call          r7     3     2
+.line	95	pow           r7    r7   k15 ; k15 = 0.5
+.line	96	gettable      r8    r1   k16 ; k16 = "aoe"
+.line	96	lt             0    r7    r8
+.line	96	jmp            0   l71
+.line	97	self          r8    r1   k17 ; k17 = "take_effect_at"
+.line	97	move         r10    r6
+.line	97	call          r8     3     1
+.line	98	gettable      r8    r1   k18 ; k18 = "delegate"
+.line	98	test          r8     0
+.line	98	jmp            0   l64
+.line	99	gettable      r8    r1   k18 ; k18 = "delegate"
+.line	99	self          r8    r8   k19 ; k19 = "do_action"
+.line	99	loadk        r10   k20 ; k20 = "End"
+.line	99	loadbool     r11     0     0
+.line	99	call          r8     4     1
+.label	l64
+.line	101	newtable      r8     2     0
+.line	101	loadk         r9   k22 ; k22 = 0
+.line	101	loadk        r10   k22 ; k22 = 0
+.line	101	setlist       r8     2     1
+.line	101	settable      r1   k21    r8 ; k21 = "velocity"
+.line	102	settable      r1    k2   k22 ; k22 = 0
+.line	103	return        r0     1
+.label	l71
+.line	94	tforcall      r3     1
+.line	94	tforloop      r5   l44
+.label	l73
+.line	108	return        r0     1
+
+.function	main/f3
+
+.linedefined	110
+.lastlinedefined	147
+.numparams	4
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/gamedata/scripts/HeroDroid.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	0	true
+.upvalue	null	5	true
+.upvalue	null	4	true
+
+.constant	k0	"unit"
+.constant	k1	"common"
+.constant	k2	"copy"
+.constant	k3	"position"
+.constant	k4	"direction"
+.constant	k5	1
+.constant	k6	900
+.constant	k7	-100
+.constant	k8	"damage_type"
+.constant	k9	"Constants"
+.constant	k10	"phisical"
+.constant	k11	"field"
+.constant	k12	"hp"
+.constant	k13	"amount"
+.constant	k14	"def"
+.constant	k15	"base_value"
+.constant	k16	"source"
+.constant	k17	"affected_camp"
+.constant	k18	"opp_camp"
+.constant	k19	"effect"
+.constant	k20	"skelet"
+.constant	k21	"bug_effect"
+.constant	k22	"z"
+.constant	k23	"reflection"
+.constant	k24	-1
+.constant	k25	"math"
+.constant	k26	"max"
+.constant	k27	"min"
+.constant	k28	"battle"
+.constant	k29	"stage_rect"
+.constant	k30	"maxX"
+.constant	k31	100
+.constant	k32	"caster"
+.constant	k33	"velocity"
+.constant	k34	0
+.constant	k35	"end_x"
+.constant	k36	"aoe"
+.constant	k37	"damage"
+.constant	k38	"step"
+.constant	k39	"create"
+.constant	k40	"update"
+.constant	k41	"override_method"
+.constant	k42	"take_effect_on"
+.constant	k43	"add_area"
+
+.line	111	gettable      r4    r1    k0 ; k0 = "unit"
+.line	113	gettabup      r5    u0    k1 ; k1 = "common"
+.line	113	gettable      r5    r5    k2 ; k2 = "copy"
+.line	113	gettable      r6    r4    k3 ; k3 = "position"
+.line	113	call          r5     2     2
+.line	114	gettable      r6    r4    k4 ; k4 = "direction"
+.line	114	eq             0    r6    k5 ; k5 = 1
+.line	114	jmp            0   l12
+.line	114	loadk         r6    k6 ; k6 = 900
+.line	114	test          r6     1
+.line	114	jmp            0   l13
+.label	l12
+.line	114	loadk         r6    k7 ; k7 = -100
+.label	l13
+.line	116	newtable      r7     0     4
+.line	117	gettabup      r8    u0    k9 ; k9 = "Constants"
+.line	117	gettable      r8    r8    k8 ; k8 = "damage_type"
+.line	117	gettable      r8    r8   k10 ; k10 = "phisical"
+.line	117	settable      r7    k8    r8 ; k8 = "damage_type"
+.line	118	settable      r7   k11   k12 ; k12 = "hp"
+.line	119	gettable      r8    r1   k14 ; k14 = "def"
+.line	119	gettable      r8    r8   k15 ; k15 = "base_value"
+.line	119	settable      r7   k13    r8 ; k13 = "amount"
+.line	120	settable      r7   k16    r4 ; k16 = "source"
+.line	123	newtable      r8     0     0
+.line	124	gettable      r9    r4   k18 ; k18 = "opp_camp"
+.line	124	settable      r8   k17    r9 ; k17 = "affected_camp"
+.line	125	settable      r8    k3    r5 ; k3 = "position"
+.line	127	gettable      r9    r1    k0 ; k0 = "unit"
+.line	127	gettable      r9    r9   k14 ; k14 = "def"
+.line	127	gettable      r9    r9   k20 ; k20 = "skelet"
+.line	127	gettabup      r9    u1    r9
+.line	127	gettable      r9    r9   k21 ; k21 = "bug_effect"
+.line	127	settable      r8   k19    r9 ; k19 = "effect"
+.line	128	settable      r8   k22    k5 ; k5 = 1
+.line	130	gettable      r9    r4    k4 ; k4 = "direction"
+.line	130	eq             1    r9   k24 ; k24 = -1
+.line	130	jmp            0   l38
+.line	130	loadbool      r9     0     1
+.label	l38
+.line	130	loadbool      r9     1     0
+.line	130	settable      r8   k23    r9 ; k23 = "reflection"
+.line	131	gettable      r9    r8   k23 ; k23 = "reflection"
+.line	131	test          r9     0
+.line	131	jmp            0   l50
+.line	131	gettabup      r9    u0   k25 ; k25 = "math"
+.line	131	gettable      r9    r9   k26 ; k26 = "max"
+.line	131	move         r10    r6
+.line	131	loadk        r11    k7 ; k7 = -100
+.line	131	call          r9     3     2
+.line	131	testset       r6    r9     1
+.line	131	jmp            0   l59
+.label	l50
+.line	131	gettabup      r9    u0   k25 ; k25 = "math"
+.line	131	gettable      r9    r9   k27 ; k27 = "min"
+.line	131	move         r10    r6
+.line	131	gettable     r11    r4   k28 ; k28 = "battle"
+.line	131	gettable     r11   r11   k29 ; k29 = "stage_rect"
+.line	131	gettable     r11   r11   k30 ; k30 = "maxX"
+.line	131	add          r11   r11   k31 ; k31 = 100
+.line	131	call          r9     3     2
+.line	131	move          r6    r9
+.label	l59
+.line	133	newtable      r9     0     7
+.line	134	settable      r9   k32    r4 ; k32 = "caster"
+.line	135	gettabup     r10    u0    k1 ; k1 = "common"
+.line	135	gettable     r10   r10    k2 ; k2 = "copy"
+.line	135	gettable     r11    r1    k0 ; k0 = "unit"
+.line	135	gettable     r11   r11    k4 ; k4 = "direction"
+.line	135	call         r10     2     2
+.line	135	settable      r9    k4   r10 ; k4 = "direction"
+.line	136	newtable     r10     2     0
+.line	136	gettable     r11    r1    k0 ; k0 = "unit"
+.line	136	gettable     r11   r11    k4 ; k4 = "direction"
+.line	136	mul          r11   r11   k31 ; k31 = 100
+.line	136	loadk        r12   k34 ; k34 = 0
+.line	136	setlist      r10     2     1
+.line	136	settable      r9   k33   r10 ; k33 = "velocity"
+.line	137	settable      r9   k35    r6 ; k35 = "end_x"
+.line	138	settable      r9   k36   k31 ; k31 = 100
+.line	139	settable      r9   k37    r7 ; k37 = "damage"
+.line	140	settable      r9   k38   k34 ; k34 = 0
+.line	143	gettabup     r10    u2   k39 ; k39 = "create"
+.line	143	move         r11    r4
+.line	143	move         r12    r8
+.line	143	move         r13    r9
+.line	143	call         r10     4     2
+.line	144	gettabup     r11    u0   k41 ; k41 = "override_method"
+.line	144	gettable     r12   r10   k40 ; k40 = "update"
+.line	144	getupval     r13    u3
+.line	144	call         r11     3     2
+.line	144	settable     r10   k40   r11 ; k40 = "update"
+.line	145	gettabup     r11    u0   k41 ; k41 = "override_method"
+.line	145	gettable     r12   r10   k42 ; k42 = "take_effect_on"
+.line	145	getupval     r13    u4
+.line	145	call         r11     3     2
+.line	145	settable     r10   k42   r11 ; k42 = "take_effect_on"
+.line	146	gettable     r11    r4   k28 ; k28 = "battle"
+.line	146	self         r11   r11   k43 ; k43 = "add_area"
+.line	146	move         r13   r10
+.line	146	call         r11     3     1
+.line	147	return        r0     1
+
+.function	main/f4
+
+.linedefined	151
+.lastlinedefined	163
+.numparams	3
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/gamedata/scripts/HeroDroid.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"Defs"
+.constant	k1	"buffs"
+.constant	k2	"by_id"
+.constant	k3	"Buff"
+.constant	k4	"create"
+.constant	k5	"unit"
+.constant	k6	"add_buff"
+.constant	k7	"skills"
+.constant	k8	"HeroDroid_pasv2"
+.constant	k9	"take_damage"
+.constant	k10	"amount"
+.constant	k11	"def"
+.constant	k12	"base_value"
+.constant	k13	"damage_type"
+.constant	k14	"Constants"
+.constant	k15	"holy"
+.constant	k16	"field"
+.constant	k17	"mp"
+.constant	k18	"source"
+
+.line	152	move          r3    r0
+.line	152	move          r4    r1
+.line	152	move          r5    r2
+.line	152	call          r3     3     3
+.line	153	test          r3     0
+.line	153	jmp            0   l40
+.line	154	gettabup      r5    u0    k0 ; k0 = "Defs"
+.line	154	gettable      r5    r5    k1 ; k1 = "buffs"
+.line	154	gettable      r5    r5    k2 ; k2 = "by_id"
+.line	154	getupval      r6    u1
+.line	154	gettable      r5    r5    r6
+.line	155	gettabup      r6    u0    k3 ; k3 = "Buff"
+.line	155	gettable      r6    r6    k4 ; k4 = "create"
+.line	155	move          r7    r5
+.line	155	move          r8    r2
+.line	155	gettable      r9    r1    k5 ; k5 = "unit"
+.line	155	call          r6     4     2
+.line	156	self          r7    r2    k6 ; k6 = "add_buff"
+.line	156	move          r9    r6
+.line	156	gettable     r10    r1    k5 ; k5 = "unit"
+.line	156	call          r7     4     1
+.line	158	gettable      r7    r1    k5 ; k5 = "unit"
+.line	158	gettable      r7    r7    k7 ; k7 = "skills"
+.line	158	gettable      r7    r7    k8 ; k8 = "HeroDroid_pasv2"
+.line	159	test          r7     0
+.line	159	jmp            0   l40
+.line	160	self          r8    r2    k9 ; k9 = "take_damage"
+.line	160	newtable     r10     0     4
+.line	160	gettable     r11    r7   k11 ; k11 = "def"
+.line	160	gettable     r11   r11   k12 ; k12 = "base_value"
+.line	160	settable     r10   k10   r11 ; k10 = "amount"
+.line	160	gettabup     r11    u0   k14 ; k14 = "Constants"
+.line	160	gettable     r11   r11   k13 ; k13 = "damage_type"
+.line	160	gettable     r11   r11   k15 ; k15 = "holy"
+.line	160	settable     r10   k13   r11 ; k13 = "damage_type"
+.line	160	settable     r10   k16   k17 ; k17 = "mp"
+.line	160	gettable     r11    r1    k5 ; k5 = "unit"
+.line	160	settable     r10   k18   r11 ; k18 = "source"
+.line	160	call          r8     3     1
+.label	l40
+.line	163	return        r0     1
+
+.function	main/f5
+
+.linedefined	165
+.lastlinedefined	178
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/gamedata/scripts/HeroDroid.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	0
+.constant	k1	"buff_def"
+.constant	k2	"unit"
+.constant	k3	"skills"
+.constant	k4	"HeroDroid_pasv2"
+.constant	k5	"HEALTH_SUPPLY"
+.constant	k6	"def"
+.constant	k7	"script_args"
+.constant	k8	1
+.constant	k9	"common"
+.constant	k10	"wraptable"
+
+.line	166	loadk         r3    k0 ; k0 = 0
+.line	167	gettable      r4    r1    k1 ; k1 = "buff_def"
+.line	168	gettable      r5    r1    k2 ; k2 = "unit"
+.line	168	gettable      r5    r5    k3 ; k3 = "skills"
+.line	168	gettable      r5    r5    k4 ; k4 = "HeroDroid_pasv2"
+.line	169	test          r5     0
+.line	169	jmp            0   l13
+.line	170	gettable      r6    r4    k5 ; k5 = "HEALTH_SUPPLY"
+.line	170	gettable      r7    r5    k6 ; k6 = "def"
+.line	170	gettable      r7    r7    k7 ; k7 = "script_args"
+.line	170	gettable      r7    r7    k8 ; k8 = 1
+.line	170	add           r3    r6    r7
+.label	l13
+.line	172	gettabup      r6    u0    k9 ; k9 = "common"
+.line	172	gettable      r6    r6   k10 ; k10 = "wraptable"
+.line	172	move          r7    r4
+.line	172	newtable      r8     0     1
+.line	173	settable      r8    k5    r3 ; k5 = "HEALTH_SUPPLY"
+.line	172	call          r6     3     2
+.line	174	settable      r1    k1    r6 ; k1 = "buff_def"
+.line	175	move          r6    r0
+.line	175	move          r7    r1
+.line	175	move          r8    r2
+.line	175	call          r6     3     2
+.line	176	settable      r1    k1    r4 ; k1 = "buff_def"
+.line	177	return        r6     2
+.line	178	return        r0     1
+

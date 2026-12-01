@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="PanelEmpty" position="0 0 130 52" style="Overlapped" name="cell">
+		<Property key="CancelScroll" value="false" />
+		<Widget type="Widget" skin="nx_common_blue_panel_push" position="0 0 130 52">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_pet_cell_with_level_49" position="1 4 49 48" name="item_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="50 0 73 46" name="info_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="2 3 71 26" name="item_name">
+					<Property key="WordWrap" value="true" />
+					<Property key="TextAlign" value="Top HCenter" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="2 30 71 16" name="progress_bar">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#fe7100" />
+					<Widget type="TextBox" skin="nx_label_h3" position="16 1 50 14" name="progress_bar_label" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="48 28 18 18" name="progress_icon">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.loot.icon_pet_stone" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

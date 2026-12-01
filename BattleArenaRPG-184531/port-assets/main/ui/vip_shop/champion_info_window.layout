@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 420 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{champion_privilege.name}" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 5 62 22" name="champion_timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 12 12">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="19 1 40 20" name="champion_timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 408 250" />
+		<Widget type="XScrollList" skin="nx_common_v_list" position="10 34 411 243" name="scroll_w" align="Stretch">
+			<Property key="ItemSize" value="46" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="8 285 333 14" name="descr" align="Center">
+			<Property key="TextAlign" value="Left Top" />
+			<Property key="Caption" value="#{champion_privilege.list_description}" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="8 295 333 14" name="rewards_text" align="Center">
+			<Property key="TextAlign" value="Left Top" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="345 285 70 28" style="Overlapped" name="champion_upgrade">
+			<UserString key="PressSound" value="tap_gui" />
+		</Widget>
+	</Widget>
+</MyGUI>

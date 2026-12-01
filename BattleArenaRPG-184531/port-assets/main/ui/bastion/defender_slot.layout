@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 458 46" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="6 1 65 40" name="power_line">
+			<Widget type="TextWidget" skin="nx_label_h2" position="2 0 61 14">
+				<Property key="Caption" value="#{hero_info.power}" />
+				<Property key="TextAlign" value="Left Bottom" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 16 65 26">
+				<Widget type="TextBox" skin="nx_label_h3_blue" position="0 2 45 22" name="power">
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_power_icon" position="47 3 16 20">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="75 10 270 26" align="Right Top">
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="79 4 260 45" name="empty_container" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="79 4 260 45" name="units_container" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="362 10 80 26" name="setup" style="Overlapped">
+			<Property key="Caption" value="#{guild.edit}" />
+		</Widget>
+	</Widget>
+</MyGUI>

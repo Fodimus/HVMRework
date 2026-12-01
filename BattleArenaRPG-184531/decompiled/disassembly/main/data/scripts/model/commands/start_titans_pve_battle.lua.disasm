@@ -1,0 +1,353 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	6
+.source	"@shared/scripts/model/commands/start_titans_pve_battle.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.commands.base"
+.constant	k3	"model.constants"
+.constant	k4	"class"
+.constant	k5	"arguments_def"
+.constant	k6	"heroes"
+.constant	k7	"type"
+.constant	k8	"table"
+.constant	k9	"opponent_id"
+.constant	k10	"number"
+.constant	k11	"complexity"
+.constant	k12	"is_enum"
+.constant	k13	"titans_pve_complexity"
+.constant	k14	"_init"
+.constant	k15	"execute_impl"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.commands.base"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.constants"
+.line	3	call          r2     2     2
+.line	5	gettable      r3    r0    k4 ; k4 = "class"
+.line	5	move          r4    r1
+.line	5	call          r3     2     2
+.line	7	newtable      r4     0     3
+.line	8	newtable      r5     0     1
+.line	8	settable      r5    k7    k8 ; k8 = "table"
+.line	8	settable      r4    k6    r5 ; k6 = "heroes"
+.line	9	newtable      r5     0     1
+.line	9	settable      r5    k7   k10 ; k10 = "number"
+.line	9	settable      r4    k9    r5 ; k9 = "opponent_id"
+.line	10	newtable      r5     0     2
+.line	10	settable      r5    k7   k10 ; k10 = "number"
+.line	10	settable      r5   k12   k13 ; k13 = "titans_pve_complexit" (truncated)
+.line	10	settable      r4   k11    r5 ; k11 = "complexity"
+.line	11	settable      r3    k5    r4 ; k5 = "arguments_def"
+.line	15	closure       r4    f0
+.line	13	settable      r3   k14    r4 ; k14 = "_init"
+.line	92	closure       r4    f1
+.line	17	settable      r3   k15    r4 ; k15 = "execute_impl"
+.line	94	return        r3     2
+.line	94	return        r0     1
+
+.function	main/f0
+
+.linedefined	13
+.lastlinedefined	15
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/commands/start_titans_pve_battle.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"start_titans_pve_battle"
+
+.line	14	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	14	gettable      r2    r2    k1 ; k1 = "_init"
+.line	14	move          r3    r0
+.line	14	loadk         r4    k2 ; k2 = "start_titans_pve_bat" (truncated)
+.line	14	move          r5    r1
+.line	14	call          r2     4     1
+.line	15	return        r0     1
+
+.function	main/f1
+
+.linedefined	17
+.lastlinedefined	92
+.numparams	2
+.is_vararg	0
+.maxstacksize	19
+.source	"@shared/scripts/model/commands/start_titans_pve_battle.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"ds"
+.constant	k1	"actions"
+.constant	k2	"titans_pve"
+.constant	k3	"is_active"
+.constant	k4	"exec_time"
+.constant	k5	"throw"
+.constant	k6	"event not active"
+.constant	k7	"titans_pve_map"
+.constant	k8	"get"
+.constant	k9	"args"
+.constant	k10	"opponent_id"
+.constant	k11	"divide_units"
+.constant	k12	"heroes"
+.constant	k13	"def"
+.constant	k14	"type"
+.constant	k15	"titans_map_point_type"
+.constant	k16	"titans"
+.constant	k17	"main_boss"
+.constant	k18	"titans_pve_titans"
+.constant	k19	1
+.constant	k20	"need more titans"
+.constant	k21	5
+.constant	k22	"too many titans"
+.constant	k23	0
+.constant	k24	"too many pets"
+.constant	k25	"too many heroes"
+.constant	k26	"need more heroes"
+.constant	k27	"ipairs"
+.constant	k28	"titans_pve_heroes"
+.constant	k29	"id"
+.constant	k30	"dump"
+.constant	k31	"is_dead"
+.constant	k32	"is_defend"
+.constant	k33	"try use lock unit"
+.constant	k34	"squad"
+.constant	k35	"set"
+.constant	k36	"can_be_attacket"
+.constant	k37	"complexity"
+.constant	k38	"locked"
+.constant	k39	"get_info"
+.constant	k40	"price"
+.constant	k41	"attack_type"
+.constant	k42	"titan_trophy"
+.constant	k43	"get_trophy"
+.constant	k44	"need more trophy"
+.constant	k45	"user"
+.constant	k46	"spend_titan_attack"
+.constant	k47	"need more attacks"
+.constant	k48	"spend_currency"
+.constant	k49	"spend_price"
+.constant	k50	"rand"
+.constant	k51	"rand32"
+.constant	k52	"on_battle_start"
+.constant	k53	"battle_data"
+.constant	k54	"battle_start_at"
+.constant	k55	"battle_id"
+.constant	k56	"battle_complexity"
+.constant	k57	"battle_opponent_id"
+
+.line	18	gettable      r2    r1    k0 ; k0 = "ds"
+.line	18	gettable      r2    r2    k1 ; k1 = "actions"
+.line	18	gettable      r2    r2    k2 ; k2 = "titans_pve"
+.line	19	self          r3    r2    k3 ; k3 = "is_active"
+.line	19	gettable      r5    r1    k4 ; k4 = "exec_time"
+.line	19	call          r3     3     2
+.line	19	test          r3     1
+.line	19	jmp            0   l12
+.line	20	gettable      r3    r0    k5 ; k5 = "throw"
+.line	20	loadk         r4    k6 ; k6 = "event not active"
+.line	20	call          r3     2     1
+.label	l12
+.line	23	gettable      r3    r1    k0 ; k0 = "ds"
+.line	23	gettable      r3    r3    k7 ; k7 = "titans_pve_map"
+.line	23	self          r3    r3    k8 ; k8 = "get"
+.line	23	gettable      r5    r0    k9 ; k9 = "args"
+.line	23	gettable      r5    r5   k10 ; k10 = "opponent_id"
+.line	23	call          r3     3     2
+.line	24	self          r4    r0   k11 ; k11 = "divide_units"
+.line	24	gettable      r6    r0    k9 ; k9 = "args"
+.line	24	gettable      r6    r6   k12 ; k12 = "heroes"
+.line	24	call          r4     3     4
+.line	25	len           r7    r4
+.line	26	len           r8    r6
+.line	28	loadk         r9    k2 ; k2 = "titans_pve"
+.line	29	gettable     r10    r3   k13 ; k13 = "def"
+.line	29	gettable     r10   r10   k14 ; k14 = "type"
+.line	29	gettabup     r11    u0   k15 ; k15 = "titans_map_point_typ" (truncated)
+.line	29	gettable     r11   r11   k16 ; k16 = "titans"
+.line	29	eq             1   r10   r11
+.line	29	jmp            0   l37
+.line	29	gettable     r10    r3   k13 ; k13 = "def"
+.line	29	gettable     r10   r10   k14 ; k14 = "type"
+.line	29	gettabup     r11    u0   k15 ; k15 = "titans_map_point_typ" (truncated)
+.line	29	gettable     r11   r11   k17 ; k17 = "main_boss"
+.line	29	eq             0   r10   r11
+.line	29	jmp            0   l60
+.label	l37
+.line	30	loadk         r9   k18 ; k18 = "titans_pve_titans"
+.line	31	lt             0    r8   k19 ; k19 = 1
+.line	31	jmp            0   l43
+.line	32	gettable     r10    r0    k5 ; k5 = "throw"
+.line	32	loadk        r11   k20 ; k20 = "need more titans"
+.line	32	call         r10     2     1
+.label	l43
+.line	34	lt             0   k21    r8 ; k21 = 5
+.line	34	jmp            0   l48
+.line	35	gettable     r10    r0    k5 ; k5 = "throw"
+.line	35	loadk        r11   k22 ; k22 = "too many titans"
+.line	35	call         r10     2     1
+.label	l48
+.line	37	len          r10    r5
+.line	37	lt             0   k23   r10 ; k23 = 0
+.line	37	jmp            0   l54
+.line	38	gettable     r10    r0    k5 ; k5 = "throw"
+.line	38	loadk        r11   k24 ; k24 = "too many pets"
+.line	38	call         r10     2     1
+.label	l54
+.line	40	lt             0   k23    r7 ; k23 = 0
+.line	40	jmp            0   l76
+.line	41	gettable     r10    r0    k5 ; k5 = "throw"
+.line	41	loadk        r11   k25 ; k25 = "too many heroes"
+.line	41	call         r10     2     1
+.line	42	jmp            0   l76
+.label	l60
+.line	44	lt             0    r7   k19 ; k19 = 1
+.line	44	jmp            0   l65
+.line	45	gettable     r10    r0    k5 ; k5 = "throw"
+.line	45	loadk        r11   k26 ; k26 = "need more heroes"
+.line	45	call         r10     2     1
+.label	l65
+.line	47	lt             0   k21    r7 ; k21 = 5
+.line	47	jmp            0   l70
+.line	48	gettable     r10    r0    k5 ; k5 = "throw"
+.line	48	loadk        r11   k25 ; k25 = "too many heroes"
+.line	48	call         r10     2     1
+.label	l70
+.line	50	len          r10    r5
+.line	50	lt             0   k19   r10 ; k19 = 1
+.line	50	jmp            0   l76
+.line	51	gettable     r10    r0    k5 ; k5 = "throw"
+.line	51	loadk        r11   k24 ; k24 = "too many pets"
+.line	51	call         r10     2     1
+.label	l76
+.line	55	gettabup     r10    u1   k27 ; k27 = "ipairs"
+.line	55	gettable     r11    r0    k9 ; k9 = "args"
+.line	55	gettable     r11   r11   k12 ; k12 = "heroes"
+.line	55	call         r10     2     4
+.line	55	jmp            0   l97
+.label	l81
+.line	56	gettable     r15    r1    k0 ; k0 = "ds"
+.line	56	gettable     r15   r15   k28 ; k28 = "titans_pve_heroes"
+.line	56	gettable     r16   r14   k29 ; k29 = "id"
+.line	56	gettable     r15   r15   r16
+.line	56	self         r15   r15   k30 ; k30 = "dump"
+.line	56	gettable     r17    r1    k4 ; k4 = "exec_time"
+.line	56	call         r15     3     2
+.line	57	gettable     r16   r15   k31 ; k31 = "is_dead"
+.line	57	test         r16     1
+.line	57	jmp            0   l94
+.line	57	gettable     r16   r15   k32 ; k32 = "is_defend"
+.line	57	test         r16     0
+.line	57	jmp            0   l97
+.label	l94
+.line	58	gettable     r16    r0    k5 ; k5 = "throw"
+.line	58	loadk        r17   k33 ; k33 = "try use lock unit"
+.line	58	call         r16     2     1
+.label	l97
+.line	55	tforcall     r10     2
+.line	55	tforloop     r12   l81
+.line	61	gettable     r10    r1    k0 ; k0 = "ds"
+.line	61	gettable     r10   r10   k34 ; k34 = "squad"
+.line	61	gettable     r10   r10    r9
+.line	61	self         r10   r10   k35 ; k35 = "set"
+.line	61	gettable     r12    r0    k9 ; k9 = "args"
+.line	61	gettable     r12   r12   k12 ; k12 = "heroes"
+.line	61	gettable     r13    r0    k5 ; k5 = "throw"
+.line	61	call         r10     4     1
+.line	63	self         r10    r3   k36 ; k36 = "can_be_attacket"
+.line	63	gettable     r12    r0    k9 ; k9 = "args"
+.line	63	gettable     r12   r12   k37 ; k37 = "complexity"
+.line	63	call         r10     3     2
+.line	63	test         r10     1
+.line	63	jmp            0  l116
+.line	64	gettable     r10    r0    k5 ; k5 = "throw"
+.line	64	loadk        r11   k38 ; k38 = "locked"
+.line	64	call         r10     2     1
+.label	l116
+.line	67	self         r10    r3   k39 ; k39 = "get_info"
+.line	67	gettable     r12    r0    k9 ; k9 = "args"
+.line	67	gettable     r12   r12   k37 ; k37 = "complexity"
+.line	67	call         r10     3     2
+.line	68	gettable     r11   r10   k40 ; k40 = "price"
+.line	69	gettable     r12   r10   k41 ; k41 = "attack_type"
+.line	69	eq             0   r12   k42 ; k42 = "titan_trophy"
+.line	69	jmp            0  l134
+.line	70	gettable     r12    r1    k0 ; k0 = "ds"
+.line	70	gettable     r12   r12    k2 ; k2 = "titans_pve"
+.line	70	self         r12   r12   k43 ; k43 = "get_trophy"
+.line	70	call         r12     2     2
+.line	71	lt             0   r12   r11
+.line	71	jmp            0  l150
+.line	72	gettable     r13    r0    k5 ; k5 = "throw"
+.line	72	loadk        r14   k44 ; k44 = "need more trophy"
+.line	72	call         r13     2     1
+.line	73	jmp            0  l150
+.label	l134
+.line	75	gettable     r12    r1    k0 ; k0 = "ds"
+.line	75	gettable     r12   r12   k45 ; k45 = "user"
+.line	75	self         r12   r12   k46 ; k46 = "spend_titan_attack"
+.line	75	move         r14   r11
+.line	75	gettable     r15    r1    k4 ; k4 = "exec_time"
+.line	75	move         r16    r0
+.line	75	call         r12     5     2
+.line	75	test         r12     1
+.line	75	jmp            0  l147
+.line	76	gettable     r12    r0    k5 ; k5 = "throw"
+.line	76	loadk        r13   k47 ; k47 = "need more attacks"
+.line	76	call         r12     2     1
+.line	76	jmp            0  l150
+.label	l147
+.line	78	gettable     r12   r10   k41 ; k41 = "attack_type"
+.line	78	settable      r0   k48   r12 ; k48 = "spend_currency"
+.line	79	settable      r0   k49   r11 ; k49 = "spend_price"
+.label	l150
+.line	83	gettable     r12    r1   k50 ; k50 = "rand"
+.line	83	self         r12   r12   k51 ; k51 = "rand32"
+.line	83	call         r12     2     2
+.line	84	gettable     r13    r1    k0 ; k0 = "ds"
+.line	84	gettable     r13   r13    k2 ; k2 = "titans_pve"
+.line	84	self         r13   r13   k52 ; k52 = "on_battle_start"
+.line	84	gettable     r15    r0    k9 ; k9 = "args"
+.line	84	gettable     r15   r15   k10 ; k10 = "opponent_id"
+.line	84	move         r16   r12
+.line	84	gettable     r17    r1    k4 ; k4 = "exec_time"
+.line	84	gettable     r18    r0    k9 ; k9 = "args"
+.line	84	gettable     r18   r18   k37 ; k37 = "complexity"
+.line	84	call         r13     6     1
+.line	86	newtable     r13     0     4
+.line	87	gettable     r14    r1    k4 ; k4 = "exec_time"
+.line	87	settable     r13   k54   r14 ; k54 = "battle_start_at"
+.line	88	settable     r13   k55   r12 ; k55 = "battle_id"
+.line	89	gettable     r14    r0    k9 ; k9 = "args"
+.line	89	gettable     r14   r14   k37 ; k37 = "complexity"
+.line	89	settable     r13   k56   r14 ; k56 = "battle_complexity"
+.line	90	gettable     r14    r0    k9 ; k9 = "args"
+.line	90	gettable     r14   r14   k10 ; k10 = "opponent_id"
+.line	90	settable     r13   k57   r14 ; k57 = "battle_opponent_id"
+.line	91	settable      r0   k53   r13 ; k53 = "battle_data"
+.line	92	return        r0     1
+

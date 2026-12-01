@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel_line" position="5 31 136 48" align="Top Left" name="trophy_road_panel">
+		<Property key="InheritsPick" value="false" />
+		<Property key="Visible" value="false" />
+		<Widget type="TextBox" skin="ng_label_autosize" position="6 0 100 14" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="Caption" value="#{trophy_road.name}" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextOutlineColour" value="#000000" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 16 116 27" name="progress_container">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_progress_bg" position="5 5 92 16" name="progress_bg">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ProgressBar" skin="nx_common_progress" position="0 0 92 16" name="full_progress">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#e49313" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="0 0 92 16" name="progress_label">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 0 24 24" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.icon_sword" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="90 2 44 44" name="reward_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="123 1 11 11" name="red_dot" style="Overlapped">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

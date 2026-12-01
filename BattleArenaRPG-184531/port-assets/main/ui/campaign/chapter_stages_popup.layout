@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" layer="Modal" position="215 3 260 314" align="Right VStretch" name="panel" style="Overlapped">
+		<UserString key="OnOutsidePressed" value="" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 248 279" align="Stretch" name="client_bg" />
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 248 27" align="HStretch Top" name="tabs_panel">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 74 27" name="normal" style="Overlapped">
+				<Property key="Caption" value="#{battle.hardness.1}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="74 0 74 27" name="hard" style="Overlapped">
+				<Property key="Caption" value="#{battle.hardness.2}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="148 0 74 27" name="expert" style="Overlapped">
+				<Property key="Caption" value="#{battle.hardness.3}" />
+			</Widget>
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="6 2 18 18" name="image_hardness_1" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.action_green_icon" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 -1 18 18" name="action_notification_text" style="Overlapped">
+				<Property key="Caption" value="#{x2}" />
+				<Property key="TextOutlineColour" value="#3d583d" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="80 2 18 18" name="image_hardness_2" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.action_green_icon" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 -1 18 18" name="action_notification_text" style="Overlapped">
+				<Property key="Caption" value="#{x2}" />
+				<Property key="TextOutlineColour" value="#3d583d" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="154 2 18 18" name="image_hardness_3" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.action_green_icon" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 -1 18 18" name="action_notification_text" style="Overlapped">
+				<Property key="Caption" value="#{x2}" />
+				<Property key="TextOutlineColour" value="#3d583d" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="8 31 252 277" align="Stretch" name="scroll_w">
+			<Property key="ItemSize" value="66" />
+			<Property key="ContentMargins" value="0 2 0 68" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 262 248 46" align="Bottom" name="trophy_container">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="247 258 11 11" name="trophy_notification" align="Left Bottom" style="Overlapped">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Property key="InheritsPick" value="true" />
+	</Widget>
+</MyGUI>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="4 4 472 312" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{recommended_squads.recommended_squads}" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="8 30 456 255" />
+		<Widget type="Widget" skin="PanelEmpty" position="13 40 458 44" name="my_container" />
+		<Widget type="XScrollList" skin="nx_common_v_list" position="13 86 458 190" name="squads_list">
+			<Property key="ItemSize" value="46" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="13 146 446 70" name="empty_message">
+			<Property key="Caption" value="#{recommended_squads.no_data}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="13 146 446 70" name="best_message">
+			<Property key="Caption" value="#{recommended_squads.no_better}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 120 64 64" style="Overlapped" align="Center" name="busy" />
+		<Widget type="Widget" skin="ng_settings_checkbox" position="8 290 21 17" name="available_heroes" />
+		<Widget type="TextWidget" skin="nx_label_h3" position="30 290 432 17" name="available_heroes_lbl">
+			<Property key="Caption" value="#{recommended_squads.available_hero_checked}" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+	</Widget>
+</MyGUI>

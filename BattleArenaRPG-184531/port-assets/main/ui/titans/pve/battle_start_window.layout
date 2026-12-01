@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 376 308" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="75 0 270 30" name="wnd_caption" />
+		<Widget type="Widget" skin="PanelEmpty" position="5 4 70 26" name="resource_panel">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 70 26" name="titan_attack_label">
+				<Widget type="TextBox" skin="nx_label_h2" position="6 4 40 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="48 5 16 20" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="titan_attack" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 70 26" name="titan_trophy_label">
+				<Widget type="TextBox" skin="nx_label_h2" position="6 4 40 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="48 5 16 20" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="titan_trophy" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 36 350 28" name="result_panel">
+			<Widget type="Widget" skin="PanelEmpty" position="100 3 250 22" name="team_auras" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 8 120 12" name="team_auras_lb">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{titans_pve.island_effects}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 69 350 190" name="enemies_panel">
+			<Widget type="Widget" skin="PanelEmpty" position="120 -1 230 30" name="auras">
+				<Widget type="XButton" skin="ng_common_info" position="197 6 27 20" name="info" style="Overlapped">
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 6 120 12" name="enemies_cont_text">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{ENEMIES}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 24 338 166" name="enemies_scroll">
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 338 162" name="enemies_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 184 350 42" name="loot_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 15 50 12" name="loot_caption">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{titans_pve.possible_rewards}" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="56 2 288 40" name="loot_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="6 4 338 34" name="no_replay">
+				<Property key="Caption" value="#{titans_pve.no_replay}" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 270 376 40" name="bottom_cont">
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="284 0 80 40" name="do_battle" style="Overlapped">
+				<Widget type="TextWidget" skin="nx_label_h1" position="0 11 48 18" name="do_battle_lb">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="48 5 30 30" name="attack_icon">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="13 0 267 39" name="lock_info">
+				<Property key="Colour" value="#969696" />
+				<Property key="Visible" value="false" />
+				<Widget type="TextWidget" skin="nx_label_h2_autosize" position="6 2 255 34">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{titans_pve.lock_all_info}" />
+					<Property key="TextColour" value="#ff4c4c" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

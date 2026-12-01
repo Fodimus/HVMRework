@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 468 272" name="buffs_root">
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 456 272" name="bg" />
+		<Widget type="ItemsList" skin="nx_common_v_list" position="-2 0 464 272" name="units_list">
+			<Property key="ContentMargins" value="4 6 0 6" />
+			<Property key="SubItemsCount" value="6" />
+			<Property key="ItemSize" value="80" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="0 125 456 22" name="units_empty_message">
+			<Property key="Caption" value="#{depths_chaos.inventory.empty_units}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

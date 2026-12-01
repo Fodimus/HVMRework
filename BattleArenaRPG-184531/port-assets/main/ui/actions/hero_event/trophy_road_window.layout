@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 280" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 264" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1_gold" position="20 0 440 18">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextColour" value="#ffcd32" />
+				<Property key="TextOutlineColour" value="#382c18" />
+				<Property key="Caption" value="#{titans_pve.trophy_road_title}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" style="Overlapped" position="20 16 50 26" name="stars_panel">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="TextBox" skin="nx_label_h2" position="5 0 40 24" name="start_counter">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="HCenter VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="20 40 440 224">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_offers_shop_stretch_purple_glow" position="-200 -20 740 264" />
+				<Widget type="ScrollList" skin="nx_common_h_list_no_bar" position="6 0 428 224" name="area" align="Stretch">
+					<Property key="CanvasSize" value="2720 224" />
+					<Property key="ScrollBounds" value="0" />
+					<Widget type="Widget" skin="PanelEmpty" position="0 5 2832 216" name="list_cont">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="Widget" skin="PanelEmpty" position="52 0 2700 216" name="list">
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="Widget" skin="nx_progress_bounds" position="22 105 2608 16" align="Top Left" name="progress">
+							<Property key="InheritsPick" value="true" />
+							<Widget type="Widget" skin="nx_common_progress_fg_mask" position="0 0 24 16" name="track">
+								<Property key="InheritsPick" value="true" />
+								<Property key="Colour" value="#e62705" />
+								<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 24 16" align="Stretch">
+									<Property key="InheritsPick" value="true" />
+									<Property key="InheritsColour" value="false" />
+								</Widget>
+							</Widget>
+						</Widget>
+						<Widget type="Widget" skin="nx_hex_counter" position="4 96 37 33" name="first_star">
+							<Property key="InheritsPick" value="false" />
+							<Widget type="ImageWidget" skin="ng_common_icon" name="first_star_icon" position="6 4 24 24">
+								<Property key="InheritsPick" value="true" />
+							</Widget>
+						</Widget>
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

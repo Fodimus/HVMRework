@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="nx_common_highlight_cell" position="0 0 394 38" style="Overlapped" name="cell" align="Top Left">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="MultistateWidget" skin="nx_common_panel_mult" style="Overlapped" position="0 1 394 36" name="self_selected_bg">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h1" position="4 0 24 36" name="index">
+				<Property key="TextAlign" value="Right" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="30 1 35 35" name="player">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_player_cell_35" position="0 0 35 35" name="player_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="75 4 80 14" name="user_name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4_blue" position="75 18 80 12" name="guild_name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="active_color" value="#0fe7ff" />
+				<UserString key="disable_color" value="#BBBBBB" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="176 0 125 36" name="reward_container" />
+			<Widget type="Widget" skin="nx_common_panel" position="300 5 60 26" name="rating_panel">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 0 60 12" name="user_rating_caption">
+					<Property key="Caption" value="#{eq_arena.rating_title}" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="0 12 60 12" name="user_rating">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="ng_common_info" position="364 10 27 20" name="info" style="Overlapped" />
+		</Widget>
+	</Widget>
+</MyGUI>

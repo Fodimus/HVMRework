@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="37 10 426 300" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="PanelEmpty" position="7 7 384 25" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="4 0 192 25" name="goto_daily_rewards" style="Overlapped">
+				<Widget type="TextWidget" skin="nx_label_h3_ol_autosize" position="5 0 182 25" name="header" align="Center">
+					<Property key="Caption" value="#{calendar.daily_reward}" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="194 0 192 25" name="goto_calendar_event" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="2 -2 30 30" name="calendar_event_icon">
+					<OverrideType value="DelayedImageWidget" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_ol_autosize" position="5 0 182 25" name="calendar_event_label" align="Center">
+					<Property key="Caption" value="#{calendar.season_reward}" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="11 35 404 60" style="Overlapped" name="bank_block">
+			<Widget type="Widget" skin="nx_common_panel_light" position="0 0 402 60" name="trophy">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="1 1 401 59" name="trophy_bg" align="Stretch">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text8_autosize" position="75 1 236 25" name="header" align="Top Left">
+					<Property key="NeedMouse" value="false" />
+					<Property key="WordWrap" value="true" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="306 -7 99 76" style="Overlapped" name="reward_container">
+					<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 99 76" style="Overlapped" name="container">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="SceneObjectWidget" skin="ng_common_object" position="7 0 90 90" style="Overlapped" name="reward_animation">
+							<Property key="Depth" value="1" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="21 5 56 56" name="reward" style="Overlapped">
+							<OverrideType value="DelayedImageWidget" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="321 2 72 19" name="title" align="Top Left" style="Overlapped">
+					<Property key="TextAlign" value="Center" />
+					<Property key="WordWrap" value="true" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextColour" value="#f9da0c" />
+					<Property key="Caption" value="#{calendar_event.pass_title}" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="6 27 308 30" name="trophy_rewards">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="319 35 76 24" style="Overlapped" name="pass_bnt">
+					<UserString key="PressSound" value="tap_gui" />
+					<Property key="Caption" value="#{ACTIVATE}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="5 3 66 23" align="Left Top" name="timer_panel" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 2 16 16">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.clock_battle_icon" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3_blue" position="24 0 38 20" name="timer">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="13 38 398 47" style="Overlapped" name="chest_block_btn">
+			<Widget type="Widget" skin="nx_common_blue_panel_push" position="0 0 398 47" name="chest_block_r" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_light" position="0 0 398 47" name="chest_block_w">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#307192" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="6 5 340 12" name="progress_lbl">
+				<Property key="TextAlign" value="Left Bottom" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 20 360 14" align="Top HStretch" name="progress_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="SceneObjectWidget" style="Overlapped" skin="ng_common_object" position="340 14 60 40" name="chest_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h1" position="374 27 20 16" name="chest_x_value" style="Overlapped">
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="6 31 40 12" name="day_lbl_start">
+				<Property key="TextAlign" value="Left Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="322 31 40 12" name="day_lbl_end" style="Overlapped">
+				<Property key="TextAlign" value="Left Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="370 38 40 30" name="tick" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="13 90 413 205" name="list">
+			<Property key="VisibleCount" value="3" />
+			<Property key="SubItemsCount" value="5" />
+			<Property key="ItemSize" value="84" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="11 98 415 192" name="calendar_event_list">
+			<Property key="VisibleCount" value="3" />
+			<Property key="SubItemsCount" value="5" />
+			<Property key="ItemSize" value="95" />
+		</Widget>
+	</Widget>
+</MyGUI>

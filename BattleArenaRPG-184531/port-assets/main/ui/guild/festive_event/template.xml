@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="festive_halloween_background" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch">
+				<Property key="Texture" value="ui/guild/festive_event/halloween_bg_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+			</Widget>
+			<Widget type="Widget" skin="halloween_background_frame" position="0 0 64 64" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="festive_halloween_window" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 60 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="festive_halloween_background" position="0 0 60 60" align="Stretch">
+				<Widget type="TextBox" skin="nx_label_h1" position="6 2 33 26" name="Caption" align="Top HStretch" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="29 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="halloween_bg_panel" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskMultiImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch" name="bg">
+				<Property key="InheritsState" value="true" />
+				<Property key="TextureStateNormal" value="ui/guild/festive_event/halloween_panel_bg_pattern.nxi" />
+				<Property key="TextureStateDisabled" value="ui/guild/festive_event/festive_pattern_passive.nxi" />
+				<Property key="TextureStateSelected" value="ui/guild/festive_event/halloween_panel_bg_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="halloween_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="halloween_dark_panel" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskMultiImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch" name="bg">
+				<Property key="InheritsState" value="true" />
+				<Property key="TextureStateNormal" value="ui/guild/festive_event/halloween_bg_pattern.nxi" />
+				<Property key="TextureStateDisabled" value="ui/guild/festive_event/halloween_bg_pattern.nxi" />
+				<Property key="TextureStateSelected" value="ui/guild/festive_event/halloween_bg_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="halloween_panel_mult" version="3.2.0">
+		<Widget type="MultistateWidget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskMultiImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="TextureStateNormal_0" value="ui/guild/festive_event/halloween_panel_bg_pattern.nxi" />
+				<Property key="TextureStateNormal_1" value="ui/guild/festive_event/halloween_bg_pattern.nxi" />
+				<Property key="TextureStateNormal_2" value="ui/guild/festive_event/halloween_dark_bg_pattern.nxi" />
+				<Property key="TextureStateNormal_3" value="ui/guild/festive_event/halloween_dark_bg_pattern.nxi" />
+				<Property key="TextureStateDisabled_0" value="ui/guild/festive_event/festive_pattern_passive.nxi" />
+				<Property key="TextureStateDisabled_1" value="ui/guild/festive_event/festive_pattern_passive.nxi" />
+				<Property key="TextureStateDisabled_2" value="ui/guild/festive_event/festive_pattern_passive.nxi" />
+				<Property key="TextureStateDisabled_3" value="ui/guild/festive_event/halloween_dark_bg_pattern.nxi" />
+				<Property key="TextureStateSelected_0" value="ui/guild/festive_event/halloween_panel_bg_pattern.nxi" />
+				<Property key="TextureStateSelected_1" value="ui/guild/festive_event/halloween_bg_pattern.nxi" />
+				<Property key="TextureStateSelected_2" value="ui/guild/festive_event/halloween_bg_pattern.nxi" />
+				<Property key="TextureStateSelected_3" value="ui/guild/festive_event/halloween_dark_bg_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="halloween_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_0" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="halloween_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="halloween_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_2" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="halloween_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_3" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

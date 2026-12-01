@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 178 82">
+		<Widget type="Widget" skin="nx_hero_cell_frame" position="0 0 178 82" align="Stretch" name="legend_frame">
+			<Property key="Colour" value="#ffe21d" />
+		</Widget>
+		<Widget type="MaskImageWidget" skin="ng_common_skill_icon" position="6 5 50 44" style="Overlapped" name="icon">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedMaskImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="ng_hero_info_lock" position="15 10 32 32" name="lock" style="Overlapped" />
+		<Widget type="TextWidget" skin="nx_label_h2_autosize" position="58 5 116 12" name="name">
+			<Property key="TextColour" value="#ffe21d" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="58 16 85 12" name="level">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="58 28 82 12" name="cost">
+			<Property key="Caption" value="100500" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="58 22 136 12" name="requirement">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="56 46 34 32" name="connect_1">
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="MultistateWidget" skin="connection_skill_add" position="2 1 30 30" name="free">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="2 1 30 30" name="hero_icon">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_hero_cell_frame" position="2 1 30 30" align="Stretch" name="connect_frame" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="92 46 34 32" name="connect_2">
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="MultistateWidget" skin="connection_skill_add" position="2 1 30 30" name="free">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="2 1 30 30" name="hero_icon">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_hero_cell_frame" position="2 1 30 30" align="Stretch" name="connect_frame" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="128 46 34 32" name="connect_3">
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="MultistateWidget" skin="connection_skill_add" position="2 1 30 30" name="free">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="2 1 30 30" name="hero_icon">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_hero_cell_frame" position="2 1 30 30" align="Stretch" name="connect_frame" />
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="142 15 35 36" style="Overlapped" name="add">
+			<UserString key="PressSound" value="" />
+			<Widget type="Widget" skin="nx_common_green_button_arrow_up" position="5 5 25 26" name="button_arrow_up">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

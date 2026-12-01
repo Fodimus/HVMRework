@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 82 468 202">
+		<Widget type="Widget" skin="nx_common_panel_light" position="0 0 468 202">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="6 6 456 190" name="map_bg">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="ScrollList" skin="nx_common_h_list" position="6 6 456 196" name="area" align="Stretch">
+			<Property key="CanvasSize" value="400 190" />
+			<Property key="ScrollBounds" value="0" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 400 194" name="container" />
+		</Widget>
+	</Widget>
+</MyGUI>

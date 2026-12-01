@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 453 52" name="content">
+		<UserString key="MessageType" value="shared_replay" />
+		<Widget type="Widget" skin="nx_common_panel_fill" position="0 1 453 50" align="Stretch" name="bg">
+			<Property key="Colour" value="#143d5d" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="8 8 28 28" name="icon">
+			<Property key="Image" value="icons.replay" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text8" position="45 14 50 16" align="Stretch" name="message_text">
+			<Property key="Caption" value="#{chat.shared_replay}" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="100 8 50 16" name="user_name_label_2">
+			<UserString key="MaxWidth" value="176" />
+			<Property key="FontName" value="ng_main_8_ol" />
+			<Property key="TextAlign" value="Right VCenter" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h6_blue" position="100 18 50 16" name="user_guild_label_2">
+			<UserString key="MaxWidth" value="176" />
+			<Property key="TextAlign" value="Right VCenter" />
+		</Widget>
+		<Widget type="Widget" skin="nx_player_cell_35" position="153 5 35 35" name="user_icon_2">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text10" position="188 13 20 16" name="message_text">
+			<Property key="Caption" value="#{VS}" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="Widget" skin="nx_player_cell_35" position="208 5 35 35" name="user_icon_1">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="246 8 50 16" name="user_name_label_1">
+			<UserString key="MaxWidth" value="176" />
+			<Property key="FontName" value="ng_main_8_ol" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h6_blue" position="246 18 50 16" name="user_guild_label_1">
+			<UserString key="MaxWidth" value="176" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h6_blue" position="6 36 35 9" align="Center" name="time_label">
+			<Property key="TextAlign" value="Left Bottom" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text8" position="45 38 439 10" align="Stretch" name="message_comment">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" position="299 10 100 28" align="Right Top" name="replay" style="Overlapped">
+			<Property key="Caption" value="#{chat.watch}" />
+		</Widget>
+		<Widget type="XButton" skin="ng_common_info" position="413 15 27 20" name="replay_info" style="Overlapped" />
+	</Widget>
+</MyGUI>

@@ -1,0 +1,2706 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	19
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"ui.notification_popup"
+.constant	k3	"ui.string"
+.constant	k4	"ui.actions"
+.constant	k5	"client.context"
+.constant	k6	"client.utils"
+.constant	k7	"model.defs"
+.constant	k8	"model.constants"
+.constant	k9	"model.commands"
+.constant	k10	"ui.rune_cell"
+.constant	k11	"window.enchantment.modal"
+.constant	k12	"window.enchantment.item_fly_animation"
+.constant	k13	"window.rune.items_helper"
+.constant	k14	"window.rune.level_delegate"
+.constant	k15	"ui.anim.icon"
+.constant	k16	"window.rune.level_progress"
+.constant	k17	"class"
+.constant	k18	"ui.tab_page_base"
+.constant	k19	"countable_item"
+.constant	k20	"show_msg_popup"
+.constant	k21	"_init"
+.constant	k22	"on_show"
+.constant	k23	"set_rune_data"
+.constant	k24	"update_state"
+.constant	k25	"on_rune_fly_end"
+.constant	k26	"clear_rune"
+.constant	k27	"update_buy_button"
+.constant	k28	"reset"
+.constant	k29	"on_hide"
+.constant	k30	"on_show_modal"
+.constant	k31	"create_ui_elements"
+.constant	k32	"get_need_notification"
+.constant	k33	"fill_items"
+.constant	k34	"fill_runes"
+.constant	k35	"update_area"
+.constant	k36	"create_runes_tap_delegate"
+.constant	k37	"check_delegate"
+.constant	k38	"try_use_rune"
+.constant	k39	"start_fly_item_from_progress"
+.constant	k40	"rune_choose_cancel"
+.constant	k41	"create_tap_helper"
+.constant	k42	"get_current_exp"
+.constant	k43	"update_progress"
+.constant	k44	"edit_progress"
+.constant	k45	"start_fly_to_progress"
+.constant	k46	"show_added_points"
+.constant	k47	"update"
+.constant	k48	"on_update_btn_MouseButtonClick"
+.constant	k49	"on_update_max_btn_MouseButtonClick"
+.constant	k50	"on_close"
+.constant	k51	"show_level_limit_popup"
+.constant	k52	"update_current_item"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "ui.notification_popu" (truncated)
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "ui.string"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "ui.actions"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "client.context"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "client.utils"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "model.defs"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "model.constants"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "model.commands"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "ui.rune_cell"
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "window.enchantment.m" (truncated)
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "window.enchantment.i" (truncated)
+.line	12	call         r11     2     2
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "window.rune.items_he" (truncated)
+.line	13	call         r12     2     2
+.line	14	gettabup     r13    u0    k0 ; k0 = "require"
+.line	14	loadk        r14   k14 ; k14 = "window.rune.level_de" (truncated)
+.line	14	call         r13     2     2
+.line	15	gettabup     r14    u0    k0 ; k0 = "require"
+.line	15	loadk        r15   k15 ; k15 = "ui.anim.icon"
+.line	15	call         r14     2     2
+.line	16	gettabup     r15    u0    k0 ; k0 = "require"
+.line	16	loadk        r16   k16 ; k16 = "window.rune.level_pr" (truncated)
+.line	16	call         r15     2     2
+.line	18	gettable     r16    r0   k17 ; k17 = "class"
+.line	18	gettabup     r17    u0    k0 ; k0 = "require"
+.line	18	loadk        r18   k18 ; k18 = "ui.tab_page_base"
+.line	18	call         r17     2     0
+.line	18	call         r16     0     2
+.line	19	gettable     r17   r12   k19 ; k19 = "countable_item"
+.line	20	gettable     r18   r10   k20 ; k20 = "show_msg_popup"
+.line	20	settable     r16   k20   r18 ; k20 = "show_msg_popup"
+.line	28	closure      r18    f0
+.line	22	settable     r16   k21   r18 ; k21 = "_init"
+.line	42	closure      r18    f1
+.line	30	settable     r16   k22   r18 ; k22 = "on_show"
+.line	52	closure      r18    f2
+.line	44	settable     r16   k23   r18 ; k23 = "set_rune_data"
+.line	109	closure      r18    f3
+.line	54	settable     r16   k24   r18 ; k24 = "update_state"
+.line	117	closure      r18    f4
+.line	111	settable     r16   k25   r18 ; k25 = "on_rune_fly_end"
+.line	132	closure      r18    f5
+.line	119	settable     r16   k26   r18 ; k26 = "clear_rune"
+.line	161	closure      r18    f6
+.line	134	settable     r16   k27   r18 ; k27 = "update_buy_button"
+.line	175	closure      r18    f7
+.line	163	settable     r16   k28   r18 ; k28 = "reset"
+.line	184	closure      r18    f8
+.line	177	settable     r16   k29   r18 ; k29 = "on_hide"
+.line	192	closure      r18    f9
+.line	186	settable     r16   k30   r18 ; k30 = "on_show_modal"
+.line	210	closure      r18   f10
+.line	194	settable     r16   k31   r18 ; k31 = "create_ui_elements"
+.line	213	closure      r18   f11
+.line	212	settable     r16   k32   r18 ; k32 = "get_need_notificatio" (truncated)
+.line	243	closure      r18   f12
+.line	215	settable     r16   k33   r18 ; k33 = "fill_items"
+.line	305	closure      r18   f13
+.line	247	settable     r16   k34   r18 ; k34 = "fill_runes"
+.line	348	closure      r18   f14
+.line	307	settable     r16   k35   r18 ; k35 = "update_area"
+.line	352	closure      r18   f15
+.line	350	settable     r16   k36   r18 ; k36 = "create_runes_tap_del" (truncated)
+.line	361	closure      r18   f16
+.line	354	settable     r16   k37   r18 ; k37 = "check_delegate"
+.line	372	closure      r18   f17
+.line	363	settable     r16   k38   r18 ; k38 = "try_use_rune"
+.line	376	closure      r18   f18
+.line	374	settable     r16   k39   r18 ; k39 = "start_fly_item_from_" (truncated)
+.line	383	closure      r18   f19
+.line	378	settable     r16   k40   r18 ; k40 = "rune_choose_cancel"
+.line	389	closure      r18   f20
+.line	387	settable     r16   k41   r18 ; k41 = "create_tap_helper"
+.line	396	closure      r18   f21
+.line	391	settable     r16   k42   r18 ; k42 = "get_current_exp"
+.line	407	closure      r18   f22
+.line	398	settable     r16   k43   r18 ; k43 = "update_progress"
+.line	428	closure      r18   f23
+.line	409	settable     r16   k44   r18 ; k44 = "edit_progress"
+.line	432	closure      r18   f24
+.line	430	settable     r16   k45   r18 ; k45 = "start_fly_to_progres" (truncated)
+.line	436	closure      r18   f25
+.line	434	settable     r16   k39   r18 ; k39 = "start_fly_item_from_" (truncated)
+.line	440	closure      r18   f26
+.line	438	settable     r16   k46   r18 ; k46 = "show_added_points"
+.line	459	closure      r18   f27
+.line	442	settable     r16   k47   r18 ; k47 = "update"
+.line	547	closure      r18   f28
+.line	461	settable     r16   k48   r18 ; k48 = "on_update_btn_MouseB" (truncated)
+.line	612	closure      r18   f29
+.line	549	settable     r16   k49   r18 ; k49 = "on_update_max_btn_Mo" (truncated)
+.line	616	closure      r18   f30
+.line	614	settable     r16   k50   r18 ; k50 = "on_close"
+.line	627	closure      r18   f31
+.line	618	settable     r16   k51   r18 ; k51 = "show_level_limit_pop" (truncated)
+.line	676	closure      r18   f32
+.line	629	settable     r16   k52   r18 ; k52 = "update_current_item"
+.line	678	return       r16     2
+.line	678	return        r0     1
+
+.function	main/f0
+
+.linedefined	22
+.lastlinedefined	28
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	16	true
+.upvalue	null	11	true
+.upvalue	null	12	true
+.upvalue	null	15	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"ui/rune/level_tab.layout"
+.constant	k3	"item_fly_data"
+.constant	k4	"items_progress"
+.constant	k5	"rune_spark_class"
+.constant	k6	"progress"
+.constant	k7	"set_rune_data"
+
+.line	23	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	23	gettable      r2    r2    k1 ; k1 = "_init"
+.line	23	move          r3    r0
+.line	23	move          r4    r1
+.line	23	loadk         r5    k2 ; k2 = "ui/rune/level_tab.la" (truncated)
+.line	23	call          r2     4     1
+.line	24	getupval      r2    u1
+.line	24	move          r3    r0
+.line	24	call          r2     2     2
+.line	24	settable      r0    k3    r2 ; k3 = "item_fly_data"
+.line	25	gettabup      r2    u2    k5 ; k5 = "rune_spark_class"
+.line	25	settable      r0    k4    r2 ; k4 = "items_progress"
+.line	26	getupval      r2    u3
+.line	26	move          r3    r0
+.line	26	call          r2     2     2
+.line	26	settable      r0    k6    r2 ; k6 = "progress"
+.line	27	self          r2    r0    k7 ; k7 = "set_rune_data"
+.line	27	loadbool      r4     1     0
+.line	27	call          r2     3     1
+.line	28	return        r0     1
+
+.function	main/f1
+
+.linedefined	30
+.lastlinedefined	42
+.numparams	1
+.is_vararg	1
+.maxstacksize	6
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	16	true
+.upvalue	null	0	false
+
+.constant	k0	"container"
+.constant	k1	"window"
+.constant	k2	"root"
+.constant	k3	"findWidget"
+.constant	k4	"page"
+.constant	k5	"thread"
+.constant	k6	"baseclass"
+.constant	k7	"on_show"
+.constant	k8	"runes"
+.constant	k9	"next"
+.constant	k10	"fill_runes"
+.constant	k11	"items"
+.constant	k12	"fill_items"
+.constant	k13	"progress"
+.constant	k14	"setup"
+.constant	k15	"new_progress"
+.constant	k16	"update_state"
+
+.line	31	gettable      r1    r0    k1 ; k1 = "window"
+.line	31	gettable      r1    r1    k2 ; k2 = "root"
+.line	31	self          r1    r1    k3 ; k3 = "findWidget"
+.line	31	loadk         r3    k4 ; k4 = "page"
+.line	31	call          r1     3     2
+.line	31	settable      r0    k0    r1 ; k0 = "container"
+.line	32	gettable      r1    r0    k1 ; k1 = "window"
+.line	32	gettable      r1    r1    k5 ; k5 = "thread"
+.line	32	settable      r0    k5    r1 ; k5 = "thread"
+.line	33	gettabup      r1    u0    k6 ; k6 = "baseclass"
+.line	33	gettable      r1    r1    k7 ; k7 = "on_show"
+.line	33	move          r2    r0
+.line	33	vararg        r3     0
+.line	33	call          r1     0     1
+.line	34	gettable      r1    r0    k8 ; k8 = "runes"
+.line	34	test          r1     0
+.line	34	jmp            0   l23
+.line	34	gettabup      r1    u1    k9 ; k9 = "next"
+.line	34	gettable      r2    r0    k8 ; k8 = "runes"
+.line	34	call          r1     2     2
+.line	34	test          r1     1
+.line	34	jmp            0   l25
+.label	l23
+.line	35	self          r1    r0   k10 ; k10 = "fill_runes"
+.line	35	call          r1     2     1
+.label	l25
+.line	37	gettable      r1    r0   k11 ; k11 = "items"
+.line	37	test          r1     0
+.line	37	jmp            0   l33
+.line	37	gettabup      r1    u1    k9 ; k9 = "next"
+.line	37	gettable      r2    r0   k11 ; k11 = "items"
+.line	37	call          r1     2     2
+.line	37	test          r1     1
+.line	37	jmp            0   l35
+.label	l33
+.line	38	self          r1    r0   k12 ; k12 = "fill_items"
+.line	38	call          r1     2     1
+.label	l35
+.line	40	gettable      r1    r0   k13 ; k13 = "progress"
+.line	40	self          r1    r1   k14 ; k14 = "setup"
+.line	40	gettable      r3    r0    k2 ; k2 = "root"
+.line	40	self          r3    r3    k3 ; k3 = "findWidget"
+.line	40	loadk         r5   k15 ; k15 = "new_progress"
+.line	40	call          r3     3     0
+.line	40	call          r1     0     1
+.line	41	self          r1    r0   k16 ; k16 = "update_state"
+.line	41	call          r1     2     1
+.line	42	return        r0     1
+
+.function	main/f2
+
+.linedefined	44
+.lastlinedefined	52
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"window"
+.constant	k1	"get_rune_data"
+.constant	k2	"max_level"
+.constant	k3	"level"
+.constant	k4	"_rune_data"
+.constant	k5	nil
+
+.line	45	gettable      r2    r0    k0 ; k0 = "window"
+.line	45	self          r2    r2    k1 ; k1 = "get_rune_data"
+.line	45	call          r2     2     2
+.line	47	test          r2     0
+.line	47	jmp            0   l14
+.line	47	test          r1     0
+.line	47	jmp            0   l12
+.line	47	gettable      r3    r2    k2 ; k2 = "max_level"
+.line	47	gettable      r4    r2    k3 ; k3 = "level"
+.line	47	lt             0    r4    r3
+.line	47	jmp            0   l14
+.label	l12
+.line	48	settable      r0    k4    r2 ; k4 = "_rune_data"
+.line	48	jmp            0   l15
+.label	l14
+.line	50	settable      r0    k4    k5 ; k5 = nil
+.label	l15
+.line	52	return        r0     1
+
+.function	main/f3
+
+.linedefined	54
+.lastlinedefined	109
+.numparams	1
+.is_vararg	0
+.maxstacksize	24
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	6	true
+.upvalue	null	9	true
+.upvalue	null	5	true
+.upvalue	null	0	false
+
+.constant	k0	"_rune_data"
+.constant	k1	"data"
+.constant	k2	"level"
+.constant	k3	"runes_levelup"
+.constant	k4	"by_id"
+.constant	k5	1
+.constant	k6	"up_price"
+.constant	k7	"price"
+.constant	k8	"items_progress"
+.constant	k9	"setup_progress"
+.constant	k10	"spark"
+.constant	k11	0
+.constant	k12	"root"
+.constant	k13	"findWidget"
+.constant	k14	"active_panel"
+.constant	k15	"load_panel"
+.constant	k16	"visible"
+.constant	k17	true
+.constant	k18	false
+.constant	k19	"rune_item"
+.constant	k20	"findSkinWidget"
+.constant	k21	"rune_cell"
+.constant	k22	"fill_layout"
+.constant	k23	"id"
+.constant	k24	nil
+.constant	k25	"minus"
+.constant	k26	"rune_name"
+.constant	k27	"caption"
+.constant	k28	"get_rune_name"
+.constant	k29	"def"
+.constant	k30	"rune_lv"
+.constant	k31	"rune_descr"
+.constant	k32	"rune_template_def"
+.constant	k33	"levels"
+.constant	k34	""
+.constant	k35	"pairs"
+.constant	k36	"string"
+.constant	k37	"match"
+.constant	k38	"(.*)_INC"
+.constant	k39	"ATTR_"
+.constant	k40	"max_level"
+.constant	k41	"TRSTR"
+.constant	k42	"hero_info.level"
+.constant	k43	" #24D540"
+.constant	k44	"hero_info.maximum"
+.constant	k45	":#24D540 +"
+.constant	k46	"%"
+.constant	k47	" "
+.constant	k48	"#24D540 -> "
+.constant	k49	": "
+.constant	k50	"update_buy_button"
+.constant	k51	"update_progress"
+.constant	k52	"clear_rune"
+
+.line	55	gettable      r1    r0    k0 ; k0 = "_rune_data"
+.line	57	gettable      r2    r0    k0 ; k0 = "_rune_data"
+.line	57	test          r2     0
+.line	57	jmp            0  l159
+.line	58	gettable      r2    r0    k1 ; k1 = "data"
+.line	58	eq             1    r2    r1
+.line	58	jmp            0  l161
+.line	59	settable      r0    k1    r1 ; k1 = "data"
+.line	60	gettable      r2    r0    k0 ; k0 = "_rune_data"
+.line	60	gettable      r2    r2    k2 ; k2 = "level"
+.line	61	gettabup      r3    u0    k3 ; k3 = "runes_levelup"
+.line	61	gettable      r3    r3    k4 ; k4 = "by_id"
+.line	61	add           r4    r2    k5 ; k5 = 1
+.line	61	gettable      r3    r3    r4
+.line	62	testset       r4    r3     0
+.line	62	jmp            0   l18
+.line	62	gettable      r4    r3    k7 ; k7 = "price"
+.label	l18
+.line	62	settable      r0    k6    r4 ; k6 = "up_price"
+.line	63	gettable      r4    r0    k8 ; k8 = "items_progress"
+.line	63	self          r4    r4    k9 ; k9 = "setup_progress"
+.line	63	test          r3     0
+.line	63	jmp            0   l26
+.line	63	gettable      r6    r3   k10 ; k10 = "spark"
+.line	63	test          r6     1
+.line	63	jmp            0   l27
+.label	l26
+.line	63	loadk         r6   k11 ; k11 = 0
+.label	l27
+.line	63	loadk         r7   k11 ; k11 = 0
+.line	63	call          r4     4     1
+.line	65	gettable      r4    r0   k12 ; k12 = "root"
+.line	65	self          r4    r4   k13 ; k13 = "findWidget"
+.line	65	loadk         r6   k14 ; k14 = "active_panel"
+.line	65	call          r4     3     2
+.line	66	gettable      r5    r0   k12 ; k12 = "root"
+.line	66	self          r5    r5   k13 ; k13 = "findWidget"
+.line	66	loadk         r7   k15 ; k15 = "load_panel"
+.line	66	call          r5     3     2
+.line	67	settable      r4   k16   k17 ; k17 = true
+.line	68	settable      r5   k16   k18 ; k18 = false
+.line	70	gettable      r6    r0   k12 ; k12 = "root"
+.line	70	self          r6    r6   k13 ; k13 = "findWidget"
+.line	70	loadk         r8   k19 ; k19 = "rune_item"
+.line	70	call          r6     3     2
+.line	71	self          r7    r6   k20 ; k20 = "findSkinWidget"
+.line	71	loadk         r9   k21 ; k21 = "rune_cell"
+.line	71	call          r7     3     2
+.line	72	settable      r7   k16   k17 ; k17 = true
+.line	73	gettabup      r8    u1   k22 ; k22 = "fill_layout"
+.line	73	move          r9    r7
+.line	73	newtable     r10     0     2
+.line	73	gettable     r11    r0    k0 ; k0 = "_rune_data"
+.line	73	gettable     r11   r11   k23 ; k23 = "id"
+.line	73	settable     r10   k23   r11 ; k23 = "id"
+.line	73	settable     r10    k2   k24 ; k24 = nil
+.line	73	newtable     r11     0     0
+.line	73	call          r8     4     1
+.line	74	self          r8    r6   k20 ; k20 = "findSkinWidget"
+.line	74	loadk        r10   k25 ; k25 = "minus"
+.line	74	call          r8     3     2
+.line	74	settable      r8   k16   k17 ; k17 = true
+.line	76	self          r8    r4   k13 ; k13 = "findWidget"
+.line	76	loadk        r10   k26 ; k26 = "rune_name"
+.line	76	call          r8     3     2
+.line	77	gettabup      r9    u2   k28 ; k28 = "get_rune_name"
+.line	77	gettable     r10    r0    k1 ; k1 = "data"
+.line	77	gettable     r10   r10   k29 ; k29 = "def"
+.line	77	gettable     r10   r10   k23 ; k23 = "id"
+.line	77	call          r9     2     2
+.line	77	settable      r8   k27    r9 ; k27 = "caption"
+.line	78	self          r9    r4   k13 ; k13 = "findWidget"
+.line	78	loadk        r11   k30 ; k30 = "rune_lv"
+.line	78	call          r9     3     2
+.line	79	self         r10    r4   k13 ; k13 = "findWidget"
+.line	79	loadk        r12   k31 ; k31 = "rune_descr"
+.line	79	call         r10     3     2
+.line	81	gettable     r11    r0    k1 ; k1 = "data"
+.line	81	gettable     r11   r11   k29 ; k29 = "def"
+.line	81	gettable     r11   r11   k32 ; k32 = "rune_template_def"
+.line	81	gettable     r11   r11   k33 ; k33 = "levels"
+.line	81	gettable     r11   r11    r2
+.line	82	gettable     r12    r0    k1 ; k1 = "data"
+.line	82	gettable     r12   r12   k29 ; k29 = "def"
+.line	82	gettable     r12   r12   k32 ; k32 = "rune_template_def"
+.line	82	gettable     r12   r12   k33 ; k33 = "levels"
+.line	82	add          r13    r2    k5 ; k5 = 1
+.line	82	gettable     r12   r12   r13
+.line	82	test         r12     1
+.line	82	jmp            0   l89
+.line	82	newtable     r12     0     0
+.label	l89
+.line	83	loadk        r13   k34 ; k34 = ""
+.line	83	loadk        r14   k34 ; k34 = ""
+.line	84	loadk        r15   k11 ; k11 = 0
+.line	85	gettabup     r16    u3   k35 ; k35 = "pairs"
+.line	85	move         r17   r11
+.line	85	call         r16     2     4
+.line	85	jmp            0  l111
+.label	l96
+.line	86	gettabup     r21    u3   k36 ; k36 = "string"
+.line	86	gettable     r21   r21   k37 ; k37 = "match"
+.line	86	move         r22   r19
+.line	86	loadk        r23   k38 ; k38 = "(.*)_INC"
+.line	86	call         r21     3     2
+.line	87	lt             0   k11   r20 ; k11 = 0
+.line	87	jmp            0  l111
+.line	87	test         r21     0
+.line	87	jmp            0  l111
+.line	88	move         r14   r19
+.line	89	loadk        r22   k39 ; k39 = "ATTR_"
+.line	89	move         r23   r21
+.line	89	concat       r13   r22   r23
+.line	90	move         r15   r20
+.line	90	jmp            0  l113
+.label	l111
+.line	85	tforcall     r16     2
+.line	85	tforloop     r18   l96
+.label	l113
+.line	94	gettable     r16   r12   r14
+.line	94	test         r16     1
+.line	94	jmp            0  l117
+.line	94	loadk        r16   k11 ; k11 = 0
+.label	l117
+.line	95	gettable     r17    r1   k40 ; k40 = "max_level"
+.line	95	gettable     r18    r1    k2 ; k2 = "level"
+.line	95	le             0   r17   r18
+.line	95	jmp            0  l136
+.line	96	gettabup     r17    u3   k41 ; k41 = "TRSTR"
+.line	96	gettable     r17   r17   k42 ; k42 = "hero_info.level"
+.line	96	loadk        r18   k43 ; k43 = " #24D540"
+.line	96	gettabup     r19    u3   k41 ; k41 = "TRSTR"
+.line	96	gettable     r19   r19   k44 ; k44 = "hero_info.maximum"
+.line	96	concat       r17   r17   r19
+.line	96	settable      r9   k27   r17 ; k27 = "caption"
+.line	97	gettabup     r17    u3   k41 ; k41 = "TRSTR"
+.line	97	gettable     r17   r17   r13
+.line	97	loadk        r18   k45 ; k45 = ":#24D540 +"
+.line	97	move         r19   r15
+.line	97	loadk        r20   k46 ; k46 = "%"
+.line	97	concat       r17   r17   r20
+.line	97	settable     r10   k27   r17 ; k27 = "caption"
+.line	97	jmp            0  l154
+.label	l136
+.line	99	gettabup     r17    u3   k41 ; k41 = "TRSTR"
+.line	99	gettable     r17   r17   k42 ; k42 = "hero_info.level"
+.line	99	loadk        r18   k47 ; k47 = " "
+.line	99	move         r19    r2
+.line	99	loadk        r20   k48 ; k48 = "#24D540 -> "
+.line	99	add          r21    r2    k5 ; k5 = 1
+.line	99	concat       r17   r17   r21
+.line	99	settable      r9   k27   r17 ; k27 = "caption"
+.line	100	gettabup     r17    u3   k41 ; k41 = "TRSTR"
+.line	100	gettable     r17   r17   r13
+.line	100	loadk        r18   k49 ; k49 = ": "
+.line	100	move         r19   r15
+.line	100	loadk        r20   k46 ; k46 = "%"
+.line	100	loadk        r21   k48 ; k48 = "#24D540 -> "
+.line	100	move         r22   r16
+.line	100	loadk        r23   k46 ; k46 = "%"
+.line	100	concat       r17   r17   r23
+.line	100	settable     r10   k27   r17 ; k27 = "caption"
+.label	l154
+.line	103	self         r17    r0   k50 ; k50 = "update_buy_button"
+.line	103	call         r17     2     1
+.line	104	self         r17    r0   k51 ; k51 = "update_progress"
+.line	104	call         r17     2     1
+.line	105	jmp            0  l161
+.label	l159
+.line	107	self          r2    r0   k52 ; k52 = "clear_rune"
+.line	107	call          r2     2     1
+.label	l161
+.line	109	return        r0     1
+
+.function	main/f4
+
+.linedefined	111
+.lastlinedefined	117
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"window"
+.constant	k1	"update_rune_data"
+.constant	k2	"id"
+.constant	k3	"level"
+.constant	k4	"set_changes"
+.constant	k5	"set_rune_data"
+.constant	k6	"update_state"
+
+.line	112	gettable      r2    r0    k0 ; k0 = "window"
+.line	112	self          r2    r2    k1 ; k1 = "update_rune_data"
+.line	112	gettable      r4    r1    k2 ; k2 = "id"
+.line	112	gettable      r5    r1    k3 ; k3 = "level"
+.line	112	call          r2     4     1
+.line	113	gettable      r2    r0    k0 ; k0 = "window"
+.line	113	self          r2    r2    k4 ; k4 = "set_changes"
+.line	113	call          r2     2     1
+.line	114	self          r2    r0    k5 ; k5 = "set_rune_data"
+.line	114	call          r2     2     1
+.line	116	self          r2    r0    k6 ; k6 = "update_state"
+.line	116	call          r2     2     1
+.line	117	return        r0     1
+
+.function	main/f5
+
+.linedefined	119
+.lastlinedefined	132
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"active_panel"
+.constant	k3	"load_panel"
+.constant	k4	"visible"
+.constant	k5	false
+.constant	k6	true
+.constant	k7	"rune_item"
+.constant	k8	"findSkinWidget"
+.constant	k9	"rune_cell"
+.constant	k10	"minus"
+.constant	k11	"update_buy_button"
+.constant	k12	"_tap_helper"
+.constant	k13	"clear_selections"
+
+.line	120	gettable      r1    r0    k0 ; k0 = "root"
+.line	120	self          r1    r1    k1 ; k1 = "findWidget"
+.line	120	loadk         r3    k2 ; k2 = "active_panel"
+.line	120	call          r1     3     2
+.line	121	gettable      r2    r0    k0 ; k0 = "root"
+.line	121	self          r2    r2    k1 ; k1 = "findWidget"
+.line	121	loadk         r4    k3 ; k3 = "load_panel"
+.line	121	call          r2     3     2
+.line	122	settable      r1    k4    k5 ; k5 = false
+.line	123	settable      r2    k4    k6 ; k6 = true
+.line	124	gettable      r3    r0    k0 ; k0 = "root"
+.line	124	self          r3    r3    k1 ; k1 = "findWidget"
+.line	124	loadk         r5    k7 ; k7 = "rune_item"
+.line	124	call          r3     3     2
+.line	125	self          r4    r3    k8 ; k8 = "findSkinWidget"
+.line	125	loadk         r6    k9 ; k9 = "rune_cell"
+.line	125	call          r4     3     2
+.line	125	settable      r4    k4    k5 ; k5 = false
+.line	126	self          r4    r3    k8 ; k8 = "findSkinWidget"
+.line	126	loadk         r6   k10 ; k10 = "minus"
+.line	126	call          r4     3     2
+.line	126	settable      r4    k4    k5 ; k5 = false
+.line	128	self          r4    r0   k11 ; k11 = "update_buy_button"
+.line	128	call          r4     2     1
+.line	129	gettable      r4    r0   k12 ; k12 = "_tap_helper"
+.line	129	test          r4     0
+.line	129	jmp            0   l31
+.line	130	gettable      r4    r0   k12 ; k12 = "_tap_helper"
+.line	130	self          r4    r4   k13 ; k13 = "clear_selections"
+.line	130	call          r4     2     1
+.label	l31
+.line	132	return        r0     1
+
+.function	main/f6
+
+.linedefined	134
+.lastlinedefined	161
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	5	true
+.upvalue	null	7	true
+.upvalue	null	0	false
+.upvalue	null	8	true
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"update_btn"
+.constant	k3	"update_max_btn"
+.constant	k4	"stateSelected"
+.constant	k5	false
+.constant	k6	"data"
+.constant	k7	"_rune_data"
+.constant	k8	"configure_purchase_button"
+.constant	k9	0
+.constant	k10	"currency"
+.constant	k11	"gold"
+.constant	k12	"TRSTR"
+.constant	k13	"rune.upgrade_by"
+.constant	k14	"gems"
+.constant	k15	"rune.max_upgrade_by"
+.constant	k16	"def"
+.constant	k17	"max_level"
+.constant	k18	"level"
+.constant	k19	"caption"
+.constant	k20	"inventory.MAXIMUM"
+.constant	k21	"up_price"
+.constant	k22	"rune_level_up_max"
+.constant	k23	"calc_price"
+.constant	k24	"quality"
+
+.line	135	gettable      r1    r0    k0 ; k0 = "root"
+.line	135	self          r1    r1    k1 ; k1 = "findWidget"
+.line	135	loadk         r3    k2 ; k2 = "update_btn"
+.line	135	call          r1     3     2
+.line	136	gettable      r2    r0    k0 ; k0 = "root"
+.line	136	self          r2    r2    k1 ; k1 = "findWidget"
+.line	136	loadk         r4    k3 ; k3 = "update_max_btn"
+.line	136	call          r2     3     2
+.line	137	settable      r1    k4    k5 ; k5 = false
+.line	138	settable      r2    k4    k5 ; k5 = false
+.line	139	gettable      r3    r0    k6 ; k6 = "data"
+.line	139	test          r3     0
+.line	139	jmp            0   l17
+.line	139	gettable      r3    r0    k7 ; k7 = "_rune_data"
+.line	139	test          r3     1
+.line	139	jmp            0   l34
+.label	l17
+.line	140	gettabup      r3    u0    k8 ; k8 = "configure_purchase_b" (truncated)
+.line	140	move          r4    r1
+.line	140	loadk         r5    k9 ; k9 = 0
+.line	140	gettabup      r6    u1   k10 ; k10 = "currency"
+.line	140	gettable      r6    r6   k11 ; k11 = "gold"
+.line	140	gettabup      r7    u2   k12 ; k12 = "TRSTR"
+.line	140	gettable      r7    r7   k13 ; k13 = "rune.upgrade_by"
+.line	140	call          r3     5     1
+.line	141	gettabup      r3    u0    k8 ; k8 = "configure_purchase_b" (truncated)
+.line	141	move          r4    r2
+.line	141	loadk         r5    k9 ; k9 = 0
+.line	141	gettabup      r6    u1   k10 ; k10 = "currency"
+.line	141	gettable      r6    r6   k14 ; k14 = "gems"
+.line	141	gettabup      r7    u2   k12 ; k12 = "TRSTR"
+.line	141	gettable      r7    r7   k15 ; k15 = "rune.max_upgrade_by"
+.line	141	call          r3     5     1
+.line	142	return        r0     1
+.label	l34
+.line	144	gettable      r3    r0    k6 ; k6 = "data"
+.line	144	gettable      r3    r3   k16 ; k16 = "def"
+.line	145	gettable      r4    r0    k7 ; k7 = "_rune_data"
+.line	145	gettable      r4    r4   k17 ; k17 = "max_level"
+.line	146	gettable      r5    r0    k7 ; k7 = "_rune_data"
+.line	146	gettable      r5    r5   k18 ; k18 = "level"
+.line	147	le             1    r4    r5
+.line	147	jmp            0   l43
+.line	147	loadbool      r6     0     1
+.label	l43
+.line	147	loadbool      r6     1     0
+.line	148	test          r6     0
+.line	148	jmp            0   l53
+.line	149	gettabup      r7    u2   k12 ; k12 = "TRSTR"
+.line	149	gettable      r7    r7   k20 ; k20 = "inventory.MAXIMUM"
+.line	149	settable      r2   k19    r7 ; k19 = "caption"
+.line	150	gettabup      r7    u2   k12 ; k12 = "TRSTR"
+.line	150	gettable      r7    r7   k20 ; k20 = "inventory.MAXIMUM"
+.line	150	settable      r1   k19    r7 ; k19 = "caption"
+.line	151	return        r0     1
+.label	l53
+.line	153	gettable      r7    r0   k21 ; k21 = "up_price"
+.line	154	gettabup      r8    u0    k8 ; k8 = "configure_purchase_b" (truncated)
+.line	154	move          r9    r1
+.line	154	move         r10    r7
+.line	154	gettabup     r11    u1   k10 ; k10 = "currency"
+.line	154	gettable     r11   r11   k11 ; k11 = "gold"
+.line	154	gettabup     r12    u2   k12 ; k12 = "TRSTR"
+.line	154	gettable     r12   r12   k13 ; k13 = "rune.upgrade_by"
+.line	154	call          r8     5     1
+.line	155	settable      r1    k4    k5 ; k5 = false
+.line	157	gettabup      r8    u3   k22 ; k22 = "rune_level_up_max"
+.line	158	gettable      r9    r8   k23 ; k23 = "calc_price"
+.line	158	gettable     r10    r3   k24 ; k24 = "quality"
+.line	158	move         r11    r5
+.line	158	loadnil      r12     0
+.line	158	call          r9     4     2
+.line	159	gettabup     r10    u0    k8 ; k8 = "configure_purchase_b" (truncated)
+.line	159	move         r11    r2
+.line	159	move         r12    r9
+.line	159	gettabup     r13    u1   k10 ; k10 = "currency"
+.line	159	gettable     r13   r13   k14 ; k14 = "gems"
+.line	159	gettabup     r14    u2   k12 ; k12 = "TRSTR"
+.line	159	gettable     r14   r14   k15 ; k15 = "rune.max_upgrade_by"
+.line	159	call         r10     5     1
+.line	160	not          r10    r6
+.line	160	settable      r2    k4   r10 ; k4 = "stateSelected"
+.line	161	return        r0     1
+
+.function	main/f7
+
+.linedefined	163
+.lastlinedefined	175
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"data"
+.constant	k1	nil
+.constant	k2	"_tap_helper"
+.constant	k3	"reset"
+.constant	k4	"_runes_tap_delegate"
+.constant	k5	"_runes_max_delegate"
+.constant	k6	"error_msg_popup"
+.constant	k7	"hide"
+
+.line	164	settable      r0    k0    k1 ; k1 = nil
+.line	165	gettable      r1    r0    k2 ; k2 = "_tap_helper"
+.line	165	test          r1     0
+.line	165	jmp            0    l8
+.line	166	gettable      r1    r0    k2 ; k2 = "_tap_helper"
+.line	166	self          r1    r1    k3 ; k3 = "reset"
+.line	166	call          r1     2     1
+.label	l8
+.line	168	gettable      r1    r0    k4 ; k4 = "_runes_tap_delegate"
+.line	168	test          r1     0
+.line	168	jmp            0   l14
+.line	169	gettable      r1    r0    k4 ; k4 = "_runes_tap_delegate"
+.line	169	self          r1    r1    k3 ; k3 = "reset"
+.line	169	call          r1     2     1
+.label	l14
+.line	171	gettable      r1    r0    k5 ; k5 = "_runes_max_delegate"
+.line	171	test          r1     0
+.line	171	jmp            0   l20
+.line	172	gettable      r1    r0    k5 ; k5 = "_runes_max_delegate"
+.line	172	self          r1    r1    k3 ; k3 = "reset"
+.line	172	call          r1     2     1
+.label	l20
+.line	174	gettable      r1    r0    k6 ; k6 = "error_msg_popup"
+.line	174	self          r1    r1    k7 ; k7 = "hide"
+.line	174	call          r1     2     1
+.line	175	return        r0     1
+
+.function	main/f8
+
+.linedefined	177
+.lastlinedefined	184
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	16	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_hide"
+.constant	k2	"item_fly_data"
+.constant	k3	"cancel"
+.constant	k4	"reset"
+.constant	k5	"items"
+.constant	k6	"runes"
+.constant	k7	"progress"
+
+.line	178	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	178	gettable      r1    r1    k1 ; k1 = "on_hide"
+.line	178	move          r2    r0
+.line	178	call          r1     2     1
+.line	179	gettable      r1    r0    k2 ; k2 = "item_fly_data"
+.line	179	self          r1    r1    k3 ; k3 = "cancel"
+.line	179	call          r1     2     1
+.line	180	self          r1    r0    k4 ; k4 = "reset"
+.line	180	call          r1     2     1
+.line	181	newtable      r1     0     0
+.line	181	settable      r0    k5    r1 ; k5 = "items"
+.line	182	newtable      r1     0     0
+.line	182	settable      r0    k6    r1 ; k6 = "runes"
+.line	183	gettable      r1    r0    k7 ; k7 = "progress"
+.line	183	self          r1    r1    k4 ; k4 = "reset"
+.line	183	call          r1     2     1
+.line	184	return        r0     1
+
+.function	main/f9
+
+.linedefined	186
+.lastlinedefined	192
+.numparams	1
+.is_vararg	1
+.maxstacksize	3
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	16	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show_modal"
+.constant	k2	"reset"
+.constant	k3	"fill_items"
+.constant	k4	"fill_runes"
+.constant	k5	"update_state"
+
+.line	187	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	187	gettable      r1    r1    k1 ; k1 = "on_show_modal"
+.line	187	move          r2    r0
+.line	187	call          r1     2     1
+.line	188	self          r1    r0    k2 ; k2 = "reset"
+.line	188	call          r1     2     1
+.line	189	self          r1    r0    k3 ; k3 = "fill_items"
+.line	189	call          r1     2     1
+.line	190	self          r1    r0    k4 ; k4 = "fill_runes"
+.line	190	call          r1     2     1
+.line	191	self          r1    r0    k5 ; k5 = "update_state"
+.line	191	call          r1     2     1
+.line	192	return        r0     1
+
+.function	main/f10
+
+.linedefined	194
+.lastlinedefined	210
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"error_msg_popup"
+.constant	k1	"MyGUI"
+.constant	k2	"LayoutManager"
+.constant	k3	"getInstancePtr"
+.constant	k4	"loadLayout"
+.constant	k5	"ui/common/notification_popup.layout"
+.constant	k6	""
+.constant	k7	"root"
+.constant	k8	1
+.constant	k9	"item_popup"
+.constant	k10	"ui/common/baloon_title.layout"
+.constant	k11	"findWidget"
+.constant	k12	"rune_item"
+.constant	k13	"findSkinWidget"
+.constant	k14	"minus_button"
+.constant	k15	"eventMouseButtonClick"
+
+.line	196	getupval      r1    u0
+.line	197	gettabup      r2    u1    k1 ; k1 = "MyGUI"
+.line	197	gettable      r2    r2    k2 ; k2 = "LayoutManager"
+.line	197	gettable      r2    r2    k3 ; k3 = "getInstancePtr"
+.line	197	call          r2     1     2
+.line	197	self          r2    r2    k4 ; k4 = "loadLayout"
+.line	197	loadk         r4    k5 ; k5 = "ui/common/notificati" (truncated)
+.line	197	loadk         r5    k6 ; k6 = ""
+.line	197	gettable      r6    r0    k7 ; k7 = "root"
+.line	197	call          r2     5     2
+.line	197	gettable      r2    r2    k8 ; k8 = 1
+.line	196	call          r1     2     2
+.line	197	settable      r0    k0    r1 ; k0 = "error_msg_popup"
+.line	199	gettable      r1    r0    k7 ; k7 = "root"
+.line	199	test          r1     0
+.line	199	jmp            0   l33
+.line	199	gettable      r1    r0    k9 ; k9 = "item_popup"
+.line	199	test          r1     1
+.line	199	jmp            0   l33
+.line	200	getupval      r1    u0
+.line	200	gettabup      r2    u1    k1 ; k1 = "MyGUI"
+.line	200	gettable      r2    r2    k2 ; k2 = "LayoutManager"
+.line	200	gettable      r2    r2    k3 ; k3 = "getInstancePtr"
+.line	200	call          r2     1     2
+.line	200	self          r2    r2    k4 ; k4 = "loadLayout"
+.line	200	loadk         r4   k10 ; k10 = "ui/common/baloon_tit" (truncated)
+.line	200	loadk         r5    k6 ; k6 = ""
+.line	200	gettable      r6    r0    k7 ; k7 = "root"
+.line	200	call          r2     5     2
+.line	200	gettable      r2    r2    k8 ; k8 = 1
+.line	200	call          r1     2     2
+.line	200	settable      r0    k9    r1 ; k9 = "item_popup"
+.label	l33
+.line	203	gettable      r1    r0    k7 ; k7 = "root"
+.line	203	self          r1    r1   k11 ; k11 = "findWidget"
+.line	203	loadk         r3   k12 ; k12 = "rune_item"
+.line	203	call          r1     3     2
+.line	204	self          r2    r1   k13 ; k13 = "findSkinWidget"
+.line	204	loadk         r4   k14 ; k14 = "minus_button"
+.line	204	call          r2     3     2
+.line	205	self          r3    r2   k15 ; k15 = "eventMouseButtonClic" (truncated)
+.line	209	closure       r5    f0
+.line	205	call          r3     3     1
+.line	210	return        r0     1
+
+.function	main/f10/f0
+
+.linedefined	205
+.lastlinedefined	209
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"_runes_tap_delegate"
+.constant	k1	"reset"
+
+.line	206	gettabup      r1    u0    k0 ; k0 = "_runes_tap_delegate"
+.line	206	test          r1     0
+.line	206	jmp            0    l7
+.line	207	gettabup      r1    u0    k0 ; k0 = "_runes_tap_delegate"
+.line	207	self          r1    r1    k1 ; k1 = "reset"
+.line	207	call          r1     2     1
+.label	l7
+.line	209	return        r0     1
+
+.function	main/f11
+
+.linedefined	212
+.lastlinedefined	213
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.line	213	return        r0     1
+
+.function	main/f12
+
+.linedefined	215
+.lastlinedefined	243
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	4	true
+.upvalue	null	6	true
+.upvalue	null	7	true
+.upvalue	null	0	false
+.upvalue	null	17	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"inventory"
+.constant	k3	"runes_rank_up"
+.constant	k4	"by_id_sorted"
+.constant	k5	"get_items_by_category"
+.constant	k6	"item_category_types"
+.constant	k7	"rune_spark"
+.constant	k8	"items"
+.constant	k9	"ipairs"
+.constant	k10	"quality"
+.constant	k11	"id"
+.constant	k12	"get_items_count"
+.constant	k13	"table"
+.constant	k14	"insert"
+.constant	k15	"idx"
+.constant	k16	"_tap_helper"
+.constant	k17	"update_data"
+.constant	k18	"apply_old_data"
+.constant	k19	"update_progress"
+.constant	k20	"root"
+.constant	k21	"findWidget"
+.constant	k22	"loot_list"
+.constant	k23	"create_tap_helper"
+.constant	k24	"delegate"
+
+.line	216	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	216	gettable      r1    r1    k1 ; k1 = "model"
+.line	216	gettable      r1    r1    k2 ; k2 = "inventory"
+.line	217	gettabup      r2    u1    k3 ; k3 = "runes_rank_up"
+.line	217	gettable      r2    r2    k4 ; k4 = "by_id_sorted"
+.line	217	len           r2    r2
+.line	218	getupval      r3    u1
+.line	218	self          r3    r3    k5 ; k5 = "get_items_by_categor" (truncated)
+.line	218	gettabup      r5    u2    k6 ; k6 = "item_category_types"
+.line	218	gettable      r5    r5    k7 ; k7 = "rune_spark"
+.line	218	call          r3     3     2
+.line	219	newtable      r4     0     0
+.line	219	settable      r0    k8    r4 ; k8 = "items"
+.line	220	gettabup      r4    u3    k9 ; k9 = "ipairs"
+.line	220	move          r5    r3
+.line	220	call          r4     2     4
+.line	220	jmp            0   l33
+.label	l18
+.line	221	gettable      r9    r8   k10 ; k10 = "quality"
+.line	221	le             0    r9    r2
+.line	221	jmp            0   l33
+.line	222	getupval      r9    u4
+.line	222	gettable     r10    r8   k11 ; k11 = "id"
+.line	222	move         r11    r8
+.line	222	self         r12    r1   k12 ; k12 = "get_items_count"
+.line	222	gettable     r14    r8   k11 ; k11 = "id"
+.line	222	call         r12     3     0
+.line	222	call          r9     0     2
+.line	223	gettabup     r10    u3   k13 ; k13 = "table"
+.line	223	gettable     r10   r10   k14 ; k14 = "insert"
+.line	223	gettable     r11    r0    k8 ; k8 = "items"
+.line	223	move         r12    r9
+.line	223	call         r10     3     1
+.label	l33
+.line	220	tforcall      r4     2
+.line	220	tforloop      r6   l18
+.line	227	gettabup      r4    u3    k9 ; k9 = "ipairs"
+.line	227	gettable      r5    r0    k8 ; k8 = "items"
+.line	227	call          r4     2     4
+.line	227	jmp            0   l41
+.label	l39
+.line	228	move          r9    r8
+.line	229	settable      r9   k15    r7 ; k15 = "idx"
+.label	l41
+.line	227	tforcall      r4     2
+.line	227	tforloop      r6   l39
+.line	232	gettable      r4    r0   k16 ; k16 = "_tap_helper"
+.line	232	test          r4     0
+.line	232	jmp            0   l56
+.line	233	gettable      r4    r0   k16 ; k16 = "_tap_helper"
+.line	233	self          r4    r4   k17 ; k17 = "update_data"
+.line	233	gettable      r6    r0    k8 ; k8 = "items"
+.line	233	call          r4     3     1
+.line	234	gettable      r4    r0   k16 ; k16 = "_tap_helper"
+.line	234	self          r4    r4   k18 ; k18 = "apply_old_data"
+.line	234	call          r4     2     1
+.line	235	self          r4    r0   k19 ; k19 = "update_progress"
+.line	235	call          r4     2     1
+.line	236	return        r0     1
+.label	l56
+.line	239	gettable      r4    r0   k20 ; k20 = "root"
+.line	239	self          r4    r4   k21 ; k21 = "findWidget"
+.line	239	loadk         r6   k22 ; k22 = "loot_list"
+.line	239	call          r4     3     2
+.line	240	self          r5    r0   k23 ; k23 = "create_tap_helper"
+.line	240	move          r7    r4
+.line	240	gettable      r8    r0    k8 ; k8 = "items"
+.line	240	call          r5     4     2
+.line	240	settable      r0   k16    r5 ; k16 = "_tap_helper"
+.line	242	gettable      r5    r0   k16 ; k16 = "_tap_helper"
+.line	242	settable      r4   k24    r5 ; k24 = "delegate"
+.line	243	return        r0     1
+
+.function	main/f13
+
+.linedefined	247
+.lastlinedefined	305
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	4	true
+.upvalue	null	0	false
+.upvalue	null	6	true
+.upvalue	null	5	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"inventory"
+.constant	k3	"get_runes"
+.constant	k4	"pairs"
+.constant	k5	"def"
+.constant	k6	"quality"
+.constant	k7	"max_level"
+.constant	k8	"runes_rank_up"
+.constant	k9	"by_id"
+.constant	k10	"level"
+.constant	k11	"table"
+.constant	k12	"insert"
+.constant	k13	"sort"
+.constant	k14	"common_rune_comp"
+.constant	k15	"runes"
+.constant	k16	"runes_max"
+.constant	k17	"_rune_data"
+.constant	k18	"ipairs"
+.constant	k19	"idx"
+.constant	k20	"id"
+.constant	k21	"is_chosen"
+.constant	k22	true
+.constant	k23	"update_area"
+.constant	k24	"_runes_tap_delegate"
+.constant	k25	"_runes_max_delegate"
+.constant	k26	"update_data"
+.constant	k27	"root"
+.constant	k28	"findWidget"
+.constant	k29	"runes_list"
+.constant	k30	"findSkinWidget"
+.constant	k31	"list"
+.constant	k32	"runes_max_list"
+.constant	k33	"create_runes_tap_delegate"
+.constant	k34	"delegate"
+.constant	k35	"update_current_item"
+
+.line	248	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	248	gettable      r1    r1    k1 ; k1 = "model"
+.line	248	gettable      r1    r1    k2 ; k2 = "inventory"
+.line	249	self          r2    r1    k3 ; k3 = "get_runes"
+.line	249	call          r2     2     2
+.line	250	newtable      r3     0     0
+.line	250	newtable      r4     0     0
+.line	251	gettabup      r5    u1    k4 ; k4 = "pairs"
+.line	251	move          r6    r2
+.line	251	call          r5     2     4
+.line	251	jmp            0   l34
+.label	l12
+.line	252	gettable     r10    r9    k5 ; k5 = "def"
+.line	252	gettable     r10   r10    k6 ; k6 = "quality"
+.line	253	gettabup     r11    u2    k8 ; k8 = "runes_rank_up"
+.line	253	gettable     r11   r11    k9 ; k9 = "by_id"
+.line	253	gettable     r11   r11   r10
+.line	253	gettable     r11   r11    k7 ; k7 = "max_level"
+.line	253	settable      r9    k7   r11 ; k7 = "max_level"
+.line	254	gettable     r11    r9    k7 ; k7 = "max_level"
+.line	254	gettable     r12    r9   k10 ; k10 = "level"
+.line	254	lt             0   r12   r11
+.line	254	jmp            0   l29
+.line	255	gettabup     r11    u1   k11 ; k11 = "table"
+.line	255	gettable     r11   r11   k12 ; k12 = "insert"
+.line	255	move         r12    r3
+.line	255	move         r13    r9
+.line	255	call         r11     3     1
+.line	255	jmp            0   l34
+.label	l29
+.line	257	gettabup     r11    u1   k11 ; k11 = "table"
+.line	257	gettable     r11   r11   k12 ; k12 = "insert"
+.line	257	move         r12    r4
+.line	257	move         r13    r9
+.line	257	call         r11     3     1
+.label	l34
+.line	251	tforcall      r5     2
+.line	251	tforloop      r7   l12
+.line	260	gettabup      r5    u1   k11 ; k11 = "table"
+.line	260	gettable      r5    r5   k13 ; k13 = "sort"
+.line	260	move          r6    r3
+.line	260	gettabup      r7    u3   k14 ; k14 = "common_rune_comp"
+.line	260	call          r5     3     1
+.line	261	gettabup      r5    u1   k11 ; k11 = "table"
+.line	261	gettable      r5    r5   k13 ; k13 = "sort"
+.line	261	move          r6    r4
+.line	261	gettabup      r7    u3   k14 ; k14 = "common_rune_comp"
+.line	261	call          r5     3     1
+.line	262	settable      r0   k15    r3 ; k15 = "runes"
+.line	263	settable      r0   k16    r4 ; k16 = "runes_max"
+.line	265	gettable      r5    r0   k17 ; k17 = "_rune_data"
+.line	266	loadnil       r6     0
+.line	268	gettabup      r7    u1   k18 ; k18 = "ipairs"
+.line	268	gettable      r8    r0   k15 ; k15 = "runes"
+.line	268	call          r7     2     4
+.line	268	jmp            0   l68
+.label	l54
+.line	269	move         r12   r11
+.line	270	settable     r12   k19   r10 ; k19 = "idx"
+.line	271	test          r5     0
+.line	271	jmp            0   l68
+.line	271	gettable     r13    r5   k20 ; k20 = "id"
+.line	271	gettable     r14   r12   k20 ; k20 = "id"
+.line	271	eq             0   r13   r14
+.line	271	jmp            0   l68
+.line	271	gettable     r13    r5   k10 ; k10 = "level"
+.line	271	gettable     r14   r12   k10 ; k10 = "level"
+.line	271	eq             0   r13   r14
+.line	271	jmp            0   l68
+.line	272	settable     r12   k21   k22 ; k22 = true
+.line	273	move          r6   r10
+.label	l68
+.line	268	tforcall      r7     2
+.line	268	tforloop      r9   l54
+.line	277	gettabup      r7    u1   k18 ; k18 = "ipairs"
+.line	277	gettable      r8    r0   k16 ; k16 = "runes_max"
+.line	277	call          r7     2     4
+.line	277	jmp            0   l76
+.label	l74
+.line	278	move         r12   r11
+.line	279	settable     r12   k19   r10 ; k19 = "idx"
+.label	l76
+.line	277	tforcall      r7     2
+.line	277	tforloop      r9   l74
+.line	282	self          r7    r0   k23 ; k23 = "update_area"
+.line	282	call          r7     2     1
+.line	284	gettable      r7    r0   k24 ; k24 = "_runes_tap_delegate"
+.line	284	test          r7     0
+.line	284	jmp            0   l95
+.line	284	gettable      r7    r0   k25 ; k25 = "_runes_max_delegate"
+.line	284	test          r7     0
+.line	284	jmp            0   l95
+.line	285	gettable      r7    r0   k24 ; k24 = "_runes_tap_delegate"
+.line	285	self          r7    r7   k26 ; k26 = "update_data"
+.line	285	gettable      r9    r0   k15 ; k15 = "runes"
+.line	285	call          r7     3     1
+.line	286	gettable      r7    r0   k25 ; k25 = "_runes_max_delegate"
+.line	286	self          r7    r7   k26 ; k26 = "update_data"
+.line	286	gettable      r9    r0   k16 ; k16 = "runes_max"
+.line	286	call          r7     3     1
+.line	287	return        r0     1
+.label	l95
+.line	290	gettable      r7    r0   k27 ; k27 = "root"
+.line	290	self          r7    r7   k28 ; k28 = "findWidget"
+.line	290	loadk         r9   k29 ; k29 = "runes_list"
+.line	290	call          r7     3     2
+.line	291	self          r8    r7   k30 ; k30 = "findSkinWidget"
+.line	291	loadk        r10   k31 ; k31 = "list"
+.line	291	call          r8     3     2
+.line	293	gettable      r9    r0   k27 ; k27 = "root"
+.line	293	self          r9    r9   k28 ; k28 = "findWidget"
+.line	293	loadk        r11   k32 ; k32 = "runes_max_list"
+.line	293	call          r9     3     2
+.line	294	self         r10    r9   k30 ; k30 = "findSkinWidget"
+.line	294	loadk        r12   k31 ; k31 = "list"
+.line	294	call         r10     3     2
+.line	296	self         r11    r0   k33 ; k33 = "create_runes_tap_del" (truncated)
+.line	296	move         r13    r8
+.line	296	gettable     r14    r0   k15 ; k15 = "runes"
+.line	296	call         r11     4     2
+.line	296	settable      r0   k24   r11 ; k24 = "_runes_tap_delegate"
+.line	297	gettable     r11    r0   k24 ; k24 = "_runes_tap_delegate"
+.line	297	settable      r8   k34   r11 ; k34 = "delegate"
+.line	299	self         r11    r0   k33 ; k33 = "create_runes_tap_del" (truncated)
+.line	299	move         r13   r10
+.line	299	gettable     r14    r0   k16 ; k16 = "runes_max"
+.line	299	call         r11     4     2
+.line	299	settable      r0   k25   r11 ; k25 = "_runes_max_delegate"
+.line	300	gettable     r11    r0   k25 ; k25 = "_runes_max_delegate"
+.line	300	settable     r10   k34   r11 ; k34 = "delegate"
+.line	302	test          r6     0
+.line	302	jmp            0  l128
+.line	303	self         r11    r0   k35 ; k35 = "update_current_item"
+.line	303	move         r13    r6
+.line	303	call         r11     3     1
+.label	l128
+.line	305	return        r0     1
+
+.function	main/f14
+
+.linedefined	307
+.lastlinedefined	348
+.numparams	1
+.is_vararg	0
+.maxstacksize	18
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	2
+.constant	k1	"root"
+.constant	k2	"findWidget"
+.constant	k3	"area"
+.constant	k4	"runes_list"
+.constant	k5	"findSkinWidget"
+.constant	k6	"list"
+.constant	k7	"runes_max_list"
+.constant	k8	"separator"
+.constant	k9	"choose_lb"
+.constant	k10	"visible"
+.constant	k11	false
+.constant	k12	true
+.constant	k13	"top"
+.constant	k14	"next"
+.constant	k15	"runes"
+.constant	k16	"tonumber"
+.constant	k17	"getUserString"
+.constant	k18	"SubItemsCount"
+.constant	k19	"math"
+.constant	k20	"ceil"
+.constant	k21	"itemSize"
+.constant	k22	"size"
+.constant	k23	"MyGUI"
+.constant	k24	"IntSize"
+.constant	k25	"width"
+.constant	k26	"canvasSize"
+.constant	k27	"height"
+.constant	k28	"runes_max"
+.constant	k29	"position"
+.constant	k30	"IntPoint"
+.constant	k31	"left"
+.constant	k32	"max"
+.constant	k33	70
+
+.line	308	loadk         r1    k0 ; k0 = 2
+.line	309	gettable      r2    r0    k1 ; k1 = "root"
+.line	309	self          r2    r2    k2 ; k2 = "findWidget"
+.line	309	loadk         r4    k3 ; k3 = "area"
+.line	309	call          r2     3     2
+.line	310	gettable      r3    r0    k1 ; k1 = "root"
+.line	310	self          r3    r3    k2 ; k2 = "findWidget"
+.line	310	loadk         r5    k4 ; k4 = "runes_list"
+.line	310	call          r3     3     2
+.line	311	self          r4    r3    k5 ; k5 = "findSkinWidget"
+.line	311	loadk         r6    k6 ; k6 = "list"
+.line	311	call          r4     3     2
+.line	312	gettable      r5    r0    k1 ; k1 = "root"
+.line	312	self          r5    r5    k2 ; k2 = "findWidget"
+.line	312	loadk         r7    k7 ; k7 = "runes_max_list"
+.line	312	call          r5     3     2
+.line	313	self          r6    r5    k5 ; k5 = "findSkinWidget"
+.line	313	loadk         r8    k6 ; k6 = "list"
+.line	313	call          r6     3     2
+.line	314	gettable      r7    r0    k1 ; k1 = "root"
+.line	314	self          r7    r7    k2 ; k2 = "findWidget"
+.line	314	loadk         r9    k8 ; k8 = "separator"
+.line	314	call          r7     3     2
+.line	315	gettable      r8    r0    k1 ; k1 = "root"
+.line	315	self          r8    r8    k2 ; k2 = "findWidget"
+.line	315	loadk        r10    k9 ; k9 = "choose_lb"
+.line	315	call          r8     3     2
+.line	316	settable      r5   k10   k11 ; k11 = false
+.line	317	settable      r7   k10   k11 ; k11 = false
+.line	318	settable      r8   k10   k12 ; k12 = true
+.line	320	gettable      r9    r3   k13 ; k13 = "top"
+.line	321	gettabup     r10    u0   k14 ; k14 = "next"
+.line	321	gettable     r11    r0   k15 ; k15 = "runes"
+.line	321	call         r10     2     2
+.line	321	test         r10     1
+.line	321	jmp            0   l39
+.line	322	unm           r9    r1
+.line	323	settable      r8   k10   k11 ; k11 = false
+.label	l39
+.line	325	gettabup     r10    u0   k16 ; k16 = "tonumber"
+.line	325	self         r11    r4   k17 ; k17 = "getUserString"
+.line	325	loadk        r13   k18 ; k18 = "SubItemsCount"
+.line	325	call         r11     3     0
+.line	325	call         r10     0     2
+.line	326	gettabup     r11    u0   k19 ; k19 = "math"
+.line	326	gettable     r11   r11   k20 ; k20 = "ceil"
+.line	326	gettable     r12    r0   k15 ; k15 = "runes"
+.line	326	len          r12   r12
+.line	326	div          r12   r12   r10
+.line	326	call         r11     2     2
+.line	327	gettable     r12    r4   k21 ; k21 = "itemSize"
+.line	328	gettabup     r13    u0   k23 ; k23 = "MyGUI"
+.line	328	gettable     r13   r13   k24 ; k24 = "IntSize"
+.line	328	gettable     r14    r4   k22 ; k22 = "size"
+.line	328	gettable     r14   r14   k25 ; k25 = "width"
+.line	328	mul          r15   r11   r12
+.line	328	add          r15   r15    r1
+.line	328	call         r13     3     2
+.line	328	settable      r4   k22   r13 ; k22 = "size"
+.line	329	gettabup     r13    u0   k23 ; k23 = "MyGUI"
+.line	329	gettable     r13   r13   k24 ; k24 = "IntSize"
+.line	329	gettable     r14    r4   k22 ; k22 = "size"
+.line	329	gettable     r14   r14   k25 ; k25 = "width"
+.line	329	mul          r15   r11   r12
+.line	329	add          r15   r15    r1
+.line	329	call         r13     3     2
+.line	329	settable      r4   k26   r13 ; k26 = "canvasSize"
+.line	330	gettabup     r13    u0   k23 ; k23 = "MyGUI"
+.line	330	gettable     r13   r13   k24 ; k24 = "IntSize"
+.line	330	gettable     r14    r3   k22 ; k22 = "size"
+.line	330	gettable     r14   r14   k25 ; k25 = "width"
+.line	330	mul          r15   r11   r12
+.line	330	add          r15   r15    r1
+.line	330	call         r13     3     2
+.line	330	settable      r3   k22   r13 ; k22 = "size"
+.line	331	gettable     r13    r4   k27 ; k27 = "height"
+.line	331	add          r13    r9   r13
+.line	331	add           r9   r13    r1
+.line	333	gettabup     r13    u0   k14 ; k14 = "next"
+.line	333	gettable     r14    r0   k28 ; k28 = "runes_max"
+.line	333	call         r13     2     2
+.line	333	test         r13     0
+.line	333	jmp            0  l133
+.line	334	settable      r7   k10   k12 ; k12 = true
+.line	335	settable      r5   k10   k12 ; k12 = true
+.line	336	gettabup     r13    u0   k23 ; k23 = "MyGUI"
+.line	336	gettable     r13   r13   k30 ; k30 = "IntPoint"
+.line	336	gettable     r14    r7   k31 ; k31 = "left"
+.line	336	move         r15    r9
+.line	336	call         r13     3     2
+.line	336	settable      r7   k29   r13 ; k29 = "position"
+.line	337	gettable     r13    r7   k27 ; k27 = "height"
+.line	337	add          r13    r9   r13
+.line	337	add           r9   r13    r1
+.line	339	gettabup     r13    u0   k19 ; k19 = "math"
+.line	339	gettable     r13   r13   k20 ; k20 = "ceil"
+.line	339	gettable     r14    r0   k28 ; k28 = "runes_max"
+.line	339	len          r14   r14
+.line	339	div          r14   r14   r10
+.line	339	call         r13     2     2
+.line	340	gettabup     r14    u0   k23 ; k23 = "MyGUI"
+.line	340	gettable     r14   r14   k24 ; k24 = "IntSize"
+.line	340	gettable     r15    r5   k22 ; k22 = "size"
+.line	340	gettable     r15   r15   k25 ; k25 = "width"
+.line	340	mul          r16   r13   r12
+.line	340	add          r16   r16    r1
+.line	340	call         r14     3     2
+.line	340	settable      r5   k22   r14 ; k22 = "size"
+.line	341	gettabup     r14    u0   k23 ; k23 = "MyGUI"
+.line	341	gettable     r14   r14   k30 ; k30 = "IntPoint"
+.line	341	gettable     r15    r5   k31 ; k31 = "left"
+.line	341	move         r16    r9
+.line	341	call         r14     3     2
+.line	341	settable      r5   k29   r14 ; k29 = "position"
+.line	342	gettabup     r14    u0   k23 ; k23 = "MyGUI"
+.line	342	gettable     r14   r14   k24 ; k24 = "IntSize"
+.line	342	gettable     r15    r6   k22 ; k22 = "size"
+.line	342	gettable     r15   r15   k25 ; k25 = "width"
+.line	342	mul          r16   r13   r12
+.line	342	add          r16   r16    r1
+.line	342	call         r14     3     2
+.line	342	settable      r6   k22   r14 ; k22 = "size"
+.line	343	gettabup     r14    u0   k23 ; k23 = "MyGUI"
+.line	343	gettable     r14   r14   k24 ; k24 = "IntSize"
+.line	343	gettable     r15    r6   k22 ; k22 = "size"
+.line	343	gettable     r15   r15   k25 ; k25 = "width"
+.line	343	mul          r16   r13   r12
+.line	343	add          r16   r16    r1
+.line	343	call         r14     3     2
+.line	343	settable      r6   k26   r14 ; k26 = "canvasSize"
+.line	344	gettable     r14    r6   k27 ; k27 = "height"
+.line	344	add          r14    r9   r14
+.line	344	add           r9   r14    r1
+.label	l133
+.line	347	gettabup     r13    u0   k23 ; k23 = "MyGUI"
+.line	347	gettable     r13   r13   k24 ; k24 = "IntSize"
+.line	347	gettable     r14    r2   k26 ; k26 = "canvasSize"
+.line	347	gettable     r14   r14   k25 ; k25 = "width"
+.line	347	gettabup     r15    u0   k19 ; k19 = "math"
+.line	347	gettable     r15   r15   k32 ; k32 = "max"
+.line	347	loadk        r16   k33 ; k33 = 70
+.line	347	move         r17    r9
+.line	347	call         r15     3     0
+.line	347	call         r13     0     2
+.line	347	settable      r2   k26   r13 ; k26 = "canvasSize"
+.line	348	return        r0     1
+
+.function	main/f15
+
+.linedefined	350
+.lastlinedefined	352
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	13	true
+
+.line	351	getupval      r3    u0
+.line	351	move          r4    r1
+.line	351	move          r5    r2
+.line	351	move          r6    r0
+.line	351	tailcall      r3     4
+.line	351	return        r3     0
+.line	352	return        r0     1
+
+.function	main/f16
+
+.linedefined	354
+.lastlinedefined	361
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"active_delegate"
+.constant	k1	"clear_selections"
+
+.line	355	gettable      r2    r0    k0 ; k0 = "active_delegate"
+.line	355	test          r2     1
+.line	355	jmp            0    l6
+.line	356	settable      r0    k0    r1 ; k0 = "active_delegate"
+.line	356	jmp            0   l13
+.label	l6
+.line	357	gettable      r2    r0    k0 ; k0 = "active_delegate"
+.line	357	eq             1    r2    r1
+.line	357	jmp            0   l13
+.line	358	gettable      r2    r0    k0 ; k0 = "active_delegate"
+.line	358	self          r2    r2    k1 ; k1 = "clear_selections"
+.line	358	call          r2     2     1
+.line	359	settable      r0    k0    r1 ; k0 = "active_delegate"
+.label	l13
+.line	361	return        r0     1
+
+.function	main/f17
+
+.linedefined	363
+.lastlinedefined	372
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"max_level"
+.constant	k1	"level"
+.constant	k2	"show_level_limit_popup"
+.constant	k3	"_runes_max_delegate"
+.constant	k4	"current_item"
+.constant	k5	"reset"
+
+.line	364	gettable      r3    r2    k0 ; k0 = "max_level"
+.line	364	gettable      r4    r2    k1 ; k1 = "level"
+.line	364	le             0    r3    r4
+.line	364	jmp            0   l18
+.line	365	self          r3    r0    k2 ; k2 = "show_level_limit_pop" (truncated)
+.line	365	move          r5    r1
+.line	365	move          r6    r2
+.line	365	call          r3     4     1
+.line	366	gettable      r3    r0    k3 ; k3 = "_runes_max_delegate"
+.line	366	gettable      r3    r3    k4 ; k4 = "current_item"
+.line	366	eq             0    r3    r2
+.line	366	jmp            0   l16
+.line	367	gettable      r3    r0    k3 ; k3 = "_runes_max_delegate"
+.line	367	self          r3    r3    k5 ; k5 = "reset"
+.line	367	call          r3     2     1
+.label	l16
+.line	369	loadbool      r3     0     0
+.line	369	return        r3     2
+.label	l18
+.line	371	loadbool      r3     1     0
+.line	371	return        r3     2
+.line	372	return        r0     1
+
+.function	main/f18
+
+.linedefined	374
+.lastlinedefined	376
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"item_fly_data"
+.constant	k1	"start_fly_item_from_progress"
+
+.line	375	gettable      r2    r0    k0 ; k0 = "item_fly_data"
+.line	375	self          r2    r2    k1 ; k1 = "start_fly_item_from_" (truncated)
+.line	375	move          r4    r1
+.line	375	call          r2     3     1
+.line	376	return        r0     1
+
+.function	main/f19
+
+.linedefined	378
+.lastlinedefined	383
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"item_fly_data"
+.constant	k1	"cancel"
+.constant	k2	"_rune_data"
+.constant	k3	nil
+.constant	k4	"data"
+.constant	k5	"update_state"
+
+.line	379	gettable      r1    r0    k0 ; k0 = "item_fly_data"
+.line	379	self          r1    r1    k1 ; k1 = "cancel"
+.line	379	call          r1     2     1
+.line	380	settable      r0    k2    k3 ; k3 = nil
+.line	381	settable      r0    k4    k3 ; k3 = nil
+.line	382	self          r1    r0    k5 ; k5 = "update_state"
+.line	382	call          r1     2     1
+.line	383	return        r0     1
+
+.function	main/f20
+
+.linedefined	387
+.lastlinedefined	389
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	12	true
+
+.line	388	getupval      r3    u0
+.line	388	move          r4    r1
+.line	388	move          r5    r2
+.line	388	move          r6    r0
+.line	388	tailcall      r3     4
+.line	388	return        r3     0
+.line	389	return        r0     1
+
+.function	main/f21
+
+.linedefined	391
+.lastlinedefined	396
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"_tap_helper"
+.constant	k1	"get_current_exp"
+.constant	k2	0
+
+.line	392	gettable      r1    r0    k0 ; k0 = "_tap_helper"
+.line	392	test          r1     0
+.line	392	jmp            0    l8
+.line	393	gettable      r1    r0    k0 ; k0 = "_tap_helper"
+.line	393	self          r1    r1    k1 ; k1 = "get_current_exp"
+.line	393	tailcall      r1     2
+.line	393	return        r1     0
+.label	l8
+.line	395	loadk         r1    k2 ; k2 = 0
+.line	395	return        r1     2
+.line	396	return        r0     1
+
+.function	main/f22
+
+.linedefined	398
+.lastlinedefined	407
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"data"
+.constant	k1	"get_current_exp"
+.constant	k2	"items_progress"
+.constant	k3	"get_max"
+.constant	k4	"math"
+.constant	k5	"min"
+.constant	k6	"edit_progress"
+
+.line	399	gettable      r1    r0    k0 ; k0 = "data"
+.line	399	test          r1     1
+.line	399	jmp            0    l5
+.line	400	return        r0     1
+.label	l5
+.line	402	self          r1    r0    k1 ; k1 = "get_current_exp"
+.line	402	call          r1     2     2
+.line	403	gettable      r2    r0    k2 ; k2 = "items_progress"
+.line	403	self          r2    r2    k3 ; k3 = "get_max"
+.line	403	call          r2     2     2
+.line	404	gettabup      r3    u0    k4 ; k4 = "math"
+.line	404	gettable      r3    r3    k5 ; k5 = "min"
+.line	404	move          r4    r1
+.line	404	move          r5    r2
+.line	404	call          r3     3     2
+.line	406	self          r4    r0    k6 ; k6 = "edit_progress"
+.line	406	move          r6    r2
+.line	406	move          r7    r3
+.line	406	call          r4     4     1
+.line	407	return        r0     1
+
+.function	main/f23
+
+.linedefined	409
+.lastlinedefined	428
+.numparams	3
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"data"
+.constant	k1	"max_level"
+.constant	k2	"level"
+.constant	k3	"progress"
+.constant	k4	"update_data"
+.constant	k5	"root"
+.constant	k6	"findWidget"
+.constant	k7	"active_panel"
+.constant	k8	"new_progress"
+.constant	k9	"progress_label"
+.constant	k10	"caption"
+.constant	k11	"TRSTR"
+.constant	k12	"inventory.MAXIMUM"
+.constant	k13	"update_btn"
+.constant	k14	"stateSelected"
+.constant	k15	0
+.constant	k16	1
+.constant	k17	"int_to_string"
+.constant	k18	"/"
+.constant	k19	false
+.constant	k20	"used"
+
+.line	410	gettable      r3    r0    k0 ; k0 = "data"
+.line	410	gettable      r3    r3    k1 ; k1 = "max_level"
+.line	411	gettable      r4    r0    k0 ; k0 = "data"
+.line	411	gettable      r4    r4    k2 ; k2 = "level"
+.line	412	le             1    r3    r4
+.line	412	jmp            0    l8
+.line	412	loadbool      r5     0     1
+.label	l8
+.line	412	loadbool      r5     1     0
+.line	413	gettable      r6    r0    k3 ; k3 = "progress"
+.line	413	self          r6    r6    k4 ; k4 = "update_data"
+.line	413	move          r8    r1
+.line	413	move          r9    r2
+.line	413	move         r10    r5
+.line	413	call          r6     5     1
+.line	414	gettable      r6    r0    k5 ; k5 = "root"
+.line	414	self          r6    r6    k6 ; k6 = "findWidget"
+.line	414	loadk         r8    k7 ; k7 = "active_panel"
+.line	414	call          r6     3     2
+.line	415	self          r7    r6    k6 ; k6 = "findWidget"
+.line	415	loadk         r9    k8 ; k8 = "new_progress"
+.line	415	call          r7     3     2
+.line	416	le             1    r1    r2
+.line	416	jmp            0   l26
+.line	416	test          r5     0
+.line	416	jmp            0   l48
+.label	l26
+.line	417	self          r8    r7    k6 ; k6 = "findWidget"
+.line	417	loadk        r10    k9 ; k9 = "progress_label"
+.line	417	call          r8     3     2
+.line	417	gettabup      r9    u0   k11 ; k11 = "TRSTR"
+.line	417	gettable      r9    r9   k12 ; k12 = "inventory.MAXIMUM"
+.line	417	settable      r8   k10    r9 ; k10 = "caption"
+.line	418	gettable      r8    r0    k5 ; k5 = "root"
+.line	418	self          r8    r8    k6 ; k6 = "findWidget"
+.line	418	loadk        r10   k13 ; k13 = "update_btn"
+.line	418	call          r8     3     2
+.line	418	not           r9    r5
+.line	418	settable      r8   k14    r9 ; k14 = "stateSelected"
+.line	419	eq             0    r1   k15 ; k15 = 0
+.line	419	jmp            0   l41
+.line	420	loadk         r1   k16 ; k16 = 1
+.label	l41
+.line	422	gettable      r8    r0    k3 ; k3 = "progress"
+.line	422	self          r8    r8    k4 ; k4 = "update_data"
+.line	422	move         r10    r1
+.line	422	move         r11    r1
+.line	422	move         r12    r5
+.line	422	call          r8     5     1
+.line	422	jmp            0   l65
+.label	l48
+.line	424	self          r8    r7    k6 ; k6 = "findWidget"
+.line	424	loadk        r10    k9 ; k9 = "progress_label"
+.line	424	call          r8     3     2
+.line	424	gettabup      r9    u1   k17 ; k17 = "int_to_string"
+.line	424	move         r10    r2
+.line	424	call          r9     2     2
+.line	424	loadk        r10   k18 ; k18 = "/"
+.line	424	gettabup     r11    u1   k17 ; k17 = "int_to_string"
+.line	424	move         r12    r1
+.line	424	call         r11     2     2
+.line	424	concat        r9    r9   r11
+.line	424	settable      r8   k10    r9 ; k10 = "caption"
+.line	425	gettable      r8    r0    k5 ; k5 = "root"
+.line	425	self          r8    r8    k6 ; k6 = "findWidget"
+.line	425	loadk        r10   k13 ; k13 = "update_btn"
+.line	425	call          r8     3     2
+.line	425	settable      r8   k14   k19 ; k19 = false
+.label	l65
+.line	427	gettable      r8    r0    k3 ; k3 = "progress"
+.line	427	self          r8    r8   k20 ; k20 = "used"
+.line	427	call          r8     2     1
+.line	428	return        r0     1
+
+.function	main/f24
+
+.linedefined	430
+.lastlinedefined	432
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"item_fly_data"
+.constant	k1	"start_fly_to_progress"
+
+.line	431	gettable      r2    r0    k0 ; k0 = "item_fly_data"
+.line	431	self          r2    r2    k1 ; k1 = "start_fly_to_progres" (truncated)
+.line	431	move          r4    r1
+.line	431	call          r2     3     1
+.line	432	return        r0     1
+
+.function	main/f25
+
+.linedefined	434
+.lastlinedefined	436
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"item_fly_data"
+.constant	k1	"start_fly_item_from_progress"
+
+.line	435	gettable      r2    r0    k0 ; k0 = "item_fly_data"
+.line	435	self          r2    r2    k1 ; k1 = "start_fly_item_from_" (truncated)
+.line	435	move          r4    r1
+.line	435	call          r2     3     1
+.line	436	return        r0     1
+
+.function	main/f26
+
+.linedefined	438
+.lastlinedefined	440
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"item_fly_data"
+.constant	k1	"show_added_points"
+
+.line	439	gettable      r2    r0    k0 ; k0 = "item_fly_data"
+.line	439	self          r2    r2    k1 ; k1 = "show_added_points"
+.line	439	move          r4    r1
+.line	439	call          r2     3     1
+.line	440	return        r0     1
+
+.function	main/f27
+
+.linedefined	442
+.lastlinedefined	459
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	16	true
+
+.constant	k0	"baseclass"
+.constant	k1	"update"
+.constant	k2	"upgrade_data"
+.constant	k3	"is_complete"
+.constant	k4	nil
+.constant	k5	"_tap_helper"
+.constant	k6	"update_progress"
+.constant	k7	"progress"
+
+.line	443	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	443	gettable      r2    r2    k1 ; k1 = "update"
+.line	443	move          r3    r0
+.line	443	move          r4    r1
+.line	443	call          r2     3     1
+.line	444	loadnil       r2     0
+.line	445	gettable      r3    r0    k2 ; k2 = "upgrade_data"
+.line	445	test          r3     0
+.line	445	jmp            0   l21
+.line	446	gettable      r3    r0    k2 ; k2 = "upgrade_data"
+.line	446	self          r3    r3    k1 ; k1 = "update"
+.line	446	move          r5    r1
+.line	446	call          r3     3     2
+.line	446	move          r2    r3
+.line	447	gettable      r3    r0    k2 ; k2 = "upgrade_data"
+.line	447	self          r3    r3    k3 ; k3 = "is_complete"
+.line	447	call          r3     2     2
+.line	447	test          r3     0
+.line	447	jmp            0   l21
+.line	448	settable      r0    k2    k4 ; k4 = nil
+.label	l21
+.line	452	gettable      r3    r0    k5 ; k5 = "_tap_helper"
+.line	452	self          r3    r3    k1 ; k1 = "update"
+.line	452	move          r5    r1
+.line	452	call          r3     3     2
+.line	452	testset       r2    r3     1
+.line	452	jmp            0   l27
+.label	l27
+.line	454	test          r2     0
+.line	454	jmp            0   l31
+.line	455	self          r3    r0    k6 ; k6 = "update_progress"
+.line	455	call          r3     2     1
+.label	l31
+.line	458	gettable      r3    r0    k7 ; k7 = "progress"
+.line	458	self          r3    r3    k1 ; k1 = "update"
+.line	458	move          r5    r1
+.line	458	call          r3     3     1
+.line	459	return        r0     1
+
+.function	main/f28
+
+.linedefined	461
+.lastlinedefined	547
+.numparams	2
+.is_vararg	0
+.maxstacksize	18
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	0	false
+.upvalue	null	4	true
+.upvalue	null	7	true
+.upvalue	null	3	true
+.upvalue	null	8	true
+.upvalue	null	14	true
+.upvalue	null	5	true
+.upvalue	null	0	true
+
+.constant	k0	"data"
+.constant	k1	"show_msg_popup"
+.constant	k2	"TRSTR"
+.constant	k3	"rune.update.choose_rune"
+.constant	k4	"level"
+.constant	k5	"max_level"
+.constant	k6	"show_level_limit_popup"
+.constant	k7	"stateSelected"
+.constant	k8	"rune.add_craft_items_text"
+.constant	k9	"instance"
+.constant	k10	"ipairs"
+.constant	k11	"items"
+.constant	k12	"chosen_count"
+.constant	k13	0
+.constant	k14	"id"
+.constant	k15	"c"
+.constant	k16	"amount"
+.constant	k17	"table"
+.constant	k18	"insert"
+.constant	k19	"up_price"
+.constant	k20	"model"
+.constant	k21	"user"
+.constant	k22	"get_resource"
+.constant	k23	"currency"
+.constant	k24	"gold"
+.constant	k25	"need_more_gold"
+.constant	k26	"cost"
+.constant	k27	"rune_level_up"
+.constant	k28	"_rune_data"
+.constant	k29	"used"
+.constant	k30	"execute"
+.constant	k31	"new_rune_level"
+.constant	k32	"def"
+.constant	k33	"quality"
+.constant	k34	"window"
+.constant	k35	"update_rune_data"
+.constant	k36	"set_changes"
+.constant	k37	"set_rune_data"
+.constant	k38	"animate_widget"
+.constant	k39	"root"
+.constant	k40	"findWidget"
+.constant	k41	"rune_item"
+.constant	k42	1.2
+.constant	k43	"application"
+.constant	k44	"stat"
+.constant	k45	"spent"
+.constant	k46	"_tostring"
+.constant	k47	"spent_currency"
+.constant	k48	"mechanics"
+.constant	k49	"value"
+.constant	k50	"resources"
+.constant	k51	"spent_items_stat"
+.constant	k52	"rune"
+.constant	k53	"send_event"
+.constant	k54	"rune_upgrade"
+.constant	k55	"merge"
+.constant	k56	"type"
+.constant	k57	"sub_type"
+.constant	k58	"item"
+.constant	k59	"count"
+.constant	k60	"_tap_helper"
+.constant	k61	"reset"
+.constant	k62	"progress"
+.constant	k63	"full_anim"
+.constant	k64	"fill_items"
+.constant	k65	"fill_runes"
+.constant	k66	"update_state"
+.constant	k67	"update_current_item"
+
+.line	462	gettable      r2    r0    k0 ; k0 = "data"
+.line	462	test          r2     1
+.line	462	jmp            0   l10
+.line	463	self          r2    r0    k1 ; k1 = "show_msg_popup"
+.line	463	move          r4    r1
+.line	463	gettabup      r5    u0    k2 ; k2 = "TRSTR"
+.line	463	gettable      r5    r5    k3 ; k3 = "rune.update.choose_r" (truncated)
+.line	463	call          r2     4     1
+.line	464	return        r0     1
+.label	l10
+.line	466	gettable      r2    r0    k0 ; k0 = "data"
+.line	466	gettable      r2    r2    k4 ; k4 = "level"
+.line	466	gettable      r3    r0    k0 ; k0 = "data"
+.line	466	gettable      r3    r3    k5 ; k5 = "max_level"
+.line	466	le             0    r3    r2
+.line	466	jmp            0   l21
+.line	467	self          r2    r0    k6 ; k6 = "show_level_limit_pop" (truncated)
+.line	467	move          r4    r1
+.line	467	gettable      r5    r0    k0 ; k0 = "data"
+.line	467	call          r2     4     1
+.line	468	return        r0     1
+.label	l21
+.line	470	gettable      r2    r1    k7 ; k7 = "stateSelected"
+.line	470	test          r2     1
+.line	470	jmp            0   l30
+.line	471	self          r2    r0    k1 ; k1 = "show_msg_popup"
+.line	471	move          r4    r1
+.line	471	gettabup      r5    u0    k2 ; k2 = "TRSTR"
+.line	471	gettable      r5    r5    k8 ; k8 = "rune.add_craft_items" (truncated)
+.line	471	call          r2     4     1
+.line	472	return        r0     1
+.label	l30
+.line	474	gettabup      r2    u1    k9 ; k9 = "instance"
+.line	476	newtable      r3     0     0
+.line	476	newtable      r4     0     0
+.line	477	gettabup      r5    u0   k10 ; k10 = "ipairs"
+.line	477	gettable      r6    r0   k11 ; k11 = "items"
+.line	477	call          r5     2     4
+.line	477	jmp            0   l60
+.label	l37
+.line	478	gettable     r10    r9   k12 ; k12 = "chosen_count"
+.line	478	lt             0   k13   r10 ; k13 = 0
+.line	478	jmp            0   l60
+.line	479	newtable     r10     0     2
+.line	480	gettable     r11    r9   k14 ; k14 = "id"
+.line	480	settable     r10   k14   r11 ; k14 = "id"
+.line	481	gettable     r11    r9   k12 ; k12 = "chosen_count"
+.line	481	settable     r10   k15   r11 ; k15 = "c"
+.line	483	newtable     r11     0     2
+.line	484	gettable     r12    r9   k14 ; k14 = "id"
+.line	484	settable     r11   k14   r12 ; k14 = "id"
+.line	485	gettable     r12    r9   k12 ; k12 = "chosen_count"
+.line	485	settable     r11   k16   r12 ; k16 = "amount"
+.line	487	gettabup     r12    u0   k17 ; k17 = "table"
+.line	487	gettable     r12   r12   k18 ; k18 = "insert"
+.line	487	move         r13    r3
+.line	487	move         r14   r10
+.line	487	call         r12     3     1
+.line	488	gettabup     r12    u0   k17 ; k17 = "table"
+.line	488	gettable     r12   r12   k18 ; k18 = "insert"
+.line	488	move         r13    r4
+.line	488	move         r14   r11
+.line	488	call         r12     3     1
+.label	l60
+.line	477	tforcall      r5     2
+.line	477	tforloop      r7   l37
+.line	492	gettable      r5    r0   k19 ; k19 = "up_price"
+.line	493	gettable      r6    r2   k20 ; k20 = "model"
+.line	493	gettable      r6    r6   k21 ; k21 = "user"
+.line	493	self          r6    r6   k22 ; k22 = "get_resource"
+.line	493	gettabup      r8    u2   k23 ; k23 = "currency"
+.line	493	gettable      r8    r8   k24 ; k24 = "gold"
+.line	493	call          r6     3     2
+.line	495	lt             0    r6    r5
+.line	495	jmp            0   l76
+.line	496	gettabup      r7    u3   k25 ; k25 = "need_more_gold"
+.line	496	newtable      r8     0     1
+.line	497	settable      r8   k26    r5 ; k26 = "cost"
+.line	496	call          r7     2     1
+.line	499	return        r0     1
+.label	l76
+.line	502	gettabup      r7    u4   k27 ; k27 = "rune_level_up"
+.line	502	newtable      r8     0     3
+.line	503	gettable      r9    r0   k28 ; k28 = "_rune_data"
+.line	503	gettable      r9    r9   k14 ; k14 = "id"
+.line	503	settable      r8   k14    r9 ; k14 = "id"
+.line	504	gettable      r9    r0   k28 ; k28 = "_rune_data"
+.line	504	gettable      r9    r9    k4 ; k4 = "level"
+.line	504	settable      r8    k4    r9 ; k4 = "level"
+.line	505	settable      r8   k29    r3 ; k29 = "used"
+.line	502	call          r7     2     2
+.line	508	self          r8    r2   k30 ; k30 = "execute"
+.line	508	move         r10    r7
+.line	508	call          r8     3     2
+.line	508	test          r8     0
+.line	508	jmp            0  l186
+.line	509	gettable      r8    r0   k28 ; k28 = "_rune_data"
+.line	509	gettable      r8    r8   k14 ; k14 = "id"
+.line	510	gettable      r9    r7   k31 ; k31 = "new_rune_level"
+.line	511	gettable     r10    r0    k0 ; k0 = "data"
+.line	511	gettable     r10   r10   k32 ; k32 = "def"
+.line	511	gettable     r10   r10   k33 ; k33 = "quality"
+.line	512	gettable     r11    r0   k34 ; k34 = "window"
+.line	512	self         r11   r11   k35 ; k35 = "update_rune_data"
+.line	512	gettable     r13    r0   k28 ; k28 = "_rune_data"
+.line	512	gettable     r13   r13   k14 ; k14 = "id"
+.line	512	gettable     r14    r7   k31 ; k31 = "new_rune_level"
+.line	512	call         r11     4     1
+.line	513	gettable     r11    r0   k34 ; k34 = "window"
+.line	513	self         r11   r11   k36 ; k36 = "set_changes"
+.line	513	call         r11     2     1
+.line	514	self         r11    r0   k37 ; k37 = "set_rune_data"
+.line	514	call         r11     2     1
+.line	516	gettabup     r11    u5   k38 ; k38 = "animate_widget"
+.line	516	gettable     r12    r0   k39 ; k39 = "root"
+.line	516	self         r12   r12   k40 ; k40 = "findWidget"
+.line	516	loadk        r14   k41 ; k41 = "rune_item"
+.line	516	call         r12     3     2
+.line	516	loadnil      r13     0
+.line	516	loadk        r14   k42 ; k42 = 1.2
+.line	516	call         r11     4     1
+.line	518	newtable     r11     1     0
+.line	518	loadk        r12   k27 ; k27 = "rune_level_up"
+.line	518	setlist      r11     1     1
+.line	519	gettabup     r12    u0   k43 ; k43 = "application"
+.line	519	gettable     r12   r12   k44 ; k44 = "stat"
+.line	519	self         r12   r12   k45 ; k45 = "spent"
+.line	519	newtable     r14     0     4
+.line	520	gettabup     r15    u2   k23 ; k23 = "currency"
+.line	520	gettable     r15   r15   k46 ; k46 = "_tostring"
+.line	520	gettable     r16    r7   k23 ; k23 = "currency"
+.line	520	gettable     r15   r15   r16
+.line	520	settable     r14   k23   r15 ; k23 = "currency"
+.line	521	gettable     r15    r7   k47 ; k47 = "spent_currency"
+.line	521	settable     r14   k16   r15 ; k16 = "amount"
+.line	522	settable     r14   k48   r11 ; k48 = "mechanics"
+.line	523	gettabup     r15    u1    k9 ; k9 = "instance"
+.line	523	gettable     r15   r15   k20 ; k20 = "model"
+.line	523	gettable     r15   r15   k21 ; k21 = "user"
+.line	523	gettable     r15   r15   k50 ; k50 = "resources"
+.line	523	gettabup     r16    u2   k23 ; k23 = "currency"
+.line	523	gettable     r16   r16   k46 ; k46 = "_tostring"
+.line	523	gettable     r17    r7   k23 ; k23 = "currency"
+.line	523	gettable     r16   r16   r17
+.line	523	gettable     r15   r15   r16
+.line	523	settable     r14   k49   r15 ; k49 = "value"
+.line	519	call         r12     3     1
+.line	526	gettabup     r12    u6   k51 ; k51 = "spent_items_stat"
+.line	526	move         r13    r4
+.line	526	newtable     r14     1     0
+.line	526	loadk        r15   k52 ; k52 = "rune"
+.line	526	setlist      r14     1     1
+.line	526	call         r12     3     1
+.line	528	gettabup     r12    u0   k43 ; k43 = "application"
+.line	528	gettable     r12   r12   k44 ; k44 = "stat"
+.line	528	self         r12   r12   k53 ; k53 = "send_event"
+.line	528	loadk        r14   k54 ; k54 = "rune_upgrade"
+.line	528	gettabup     r15    u7   k55 ; k55 = "merge"
+.line	528	move         r16   r11
+.line	528	newtable     r17     0     5
+.line	529	settable     r17   k56   k11 ; k11 = "items"
+.line	530	settable     r17   k57   k52 ; k52 = "rune"
+.line	531	settable     r17   k58    r8 ; k58 = "item"
+.line	532	settable     r17   k49   r10 ; k49 = "value"
+.line	533	settable     r17   k59    r9 ; k59 = "count"
+.line	528	call         r15     3     0
+.line	528	call         r12     0     1
+.line	535	gettable     r12    r0   k28 ; k28 = "_rune_data"
+.line	535	gettable     r12   r12    k4 ; k4 = "level"
+.line	535	gettable     r13    r0   k28 ; k28 = "_rune_data"
+.line	535	gettable     r13   r13    k5 ; k5 = "max_level"
+.line	535	eq             0   r12   r13
+.line	535	jmp            0  l175
+.line	536	gettable     r12    r0   k60 ; k60 = "_tap_helper"
+.line	536	test         r12     0
+.line	536	jmp            0  l178
+.line	537	gettable     r12    r0   k60 ; k60 = "_tap_helper"
+.line	537	self         r12   r12   k61 ; k61 = "reset"
+.line	537	call         r12     2     1
+.line	538	jmp            0  l178
+.label	l175
+.line	540	gettable     r12    r0   k62 ; k62 = "progress"
+.line	540	self         r12   r12   k63 ; k63 = "full_anim"
+.line	540	call         r12     2     1
+.label	l178
+.line	542	self         r12    r0   k64 ; k64 = "fill_items"
+.line	542	call         r12     2     1
+.line	543	self         r12    r0   k65 ; k65 = "fill_runes"
+.line	543	call         r12     2     1
+.line	544	self         r12    r0   k66 ; k66 = "update_state"
+.line	544	call         r12     2     1
+.line	545	self         r12    r0   k67 ; k67 = "update_current_item"
+.line	545	call         r12     2     1
+.label	l186
+.line	547	return        r0     1
+
+.function	main/f29
+
+.linedefined	549
+.lastlinedefined	612
+.numparams	2
+.is_vararg	0
+.maxstacksize	18
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	0	false
+.upvalue	null	4	true
+.upvalue	null	8	true
+.upvalue	null	3	true
+.upvalue	null	14	true
+.upvalue	null	7	true
+.upvalue	null	0	true
+
+.constant	k0	"data"
+.constant	k1	"show_msg_popup"
+.constant	k2	"TRSTR"
+.constant	k3	"rune.update.choose_rune"
+.constant	k4	"level"
+.constant	k5	"max_level"
+.constant	k6	"show_level_limit_popup"
+.constant	k7	"stateSelected"
+.constant	k8	"instance"
+.constant	k9	"_rune_data"
+.constant	k10	"rune_level_up_max"
+.constant	k11	"calc_price"
+.constant	k12	"def"
+.constant	k13	"quality"
+.constant	k14	"model"
+.constant	k15	"user"
+.constant	k16	"resources"
+.constant	k17	"gems"
+.constant	k18	"need_more_gems"
+.constant	k19	"cost"
+.constant	k20	"id"
+.constant	k21	"execute"
+.constant	k22	"new_rune_level"
+.constant	k23	"window"
+.constant	k24	"update_rune_data"
+.constant	k25	"set_changes"
+.constant	k26	"set_rune_data"
+.constant	k27	"animate_widget"
+.constant	k28	"root"
+.constant	k29	"findWidget"
+.constant	k30	"rune_item"
+.constant	k31	1.2
+.constant	k32	"rune_level_up"
+.constant	k33	"application"
+.constant	k34	"stat"
+.constant	k35	"spent"
+.constant	k36	"currency"
+.constant	k37	"_tostring"
+.constant	k38	"amount"
+.constant	k39	"spent_currency"
+.constant	k40	"mechanics"
+.constant	k41	"value"
+.constant	k42	"send_event"
+.constant	k43	"rune_upgrade"
+.constant	k44	"merge"
+.constant	k45	"type"
+.constant	k46	"items"
+.constant	k47	"sub_type"
+.constant	k48	"rune"
+.constant	k49	"item"
+.constant	k50	"count"
+.constant	k51	"_tap_helper"
+.constant	k52	"reset"
+.constant	k53	"fill_items"
+.constant	k54	"fill_runes"
+.constant	k55	"update_state"
+.constant	k56	"update_current_item"
+
+.line	550	gettable      r2    r0    k0 ; k0 = "data"
+.line	550	test          r2     1
+.line	550	jmp            0   l10
+.line	551	self          r2    r0    k1 ; k1 = "show_msg_popup"
+.line	551	move          r4    r1
+.line	551	gettabup      r5    u0    k2 ; k2 = "TRSTR"
+.line	551	gettable      r5    r5    k3 ; k3 = "rune.update.choose_r" (truncated)
+.line	551	call          r2     4     1
+.line	552	return        r0     1
+.label	l10
+.line	554	gettable      r2    r0    k0 ; k0 = "data"
+.line	554	gettable      r2    r2    k4 ; k4 = "level"
+.line	554	gettable      r3    r0    k0 ; k0 = "data"
+.line	554	gettable      r3    r3    k5 ; k5 = "max_level"
+.line	554	le             0    r3    r2
+.line	554	jmp            0   l21
+.line	555	self          r2    r0    k6 ; k6 = "show_level_limit_pop" (truncated)
+.line	555	move          r4    r1
+.line	555	gettable      r5    r0    k0 ; k0 = "data"
+.line	555	call          r2     4     1
+.line	556	return        r0     1
+.label	l21
+.line	558	gettable      r2    r1    k7 ; k7 = "stateSelected"
+.line	558	test          r2     1
+.line	558	jmp            0   l25
+.line	559	return        r0     1
+.label	l25
+.line	561	gettabup      r2    u1    k8 ; k8 = "instance"
+.line	563	gettable      r3    r0    k9 ; k9 = "_rune_data"
+.line	563	gettable      r3    r3    k4 ; k4 = "level"
+.line	564	gettabup      r4    u2   k10 ; k10 = "rune_level_up_max"
+.line	565	gettable      r5    r4   k11 ; k11 = "calc_price"
+.line	565	gettable      r6    r0    k0 ; k0 = "data"
+.line	565	gettable      r6    r6   k12 ; k12 = "def"
+.line	565	gettable      r6    r6   k13 ; k13 = "quality"
+.line	565	move          r7    r3
+.line	565	loadnil       r8     0
+.line	565	call          r5     4     2
+.line	566	gettabup      r6    u1    k8 ; k8 = "instance"
+.line	566	gettable      r6    r6   k14 ; k14 = "model"
+.line	566	gettable      r6    r6   k15 ; k15 = "user"
+.line	566	gettable      r6    r6   k16 ; k16 = "resources"
+.line	566	gettable      r6    r6   k17 ; k17 = "gems"
+.line	568	lt             0    r6    r5
+.line	568	jmp            0   l48
+.line	569	gettabup      r7    u3   k18 ; k18 = "need_more_gems"
+.line	569	newtable      r8     0     1
+.line	570	settable      r8   k19    r5 ; k19 = "cost"
+.line	569	call          r7     2     1
+.line	572	return        r0     1
+.label	l48
+.line	575	gettabup      r7    u2   k10 ; k10 = "rune_level_up_max"
+.line	575	newtable      r8     0     2
+.line	576	gettable      r9    r0    k9 ; k9 = "_rune_data"
+.line	576	gettable      r9    r9   k20 ; k20 = "id"
+.line	576	settable      r8   k20    r9 ; k20 = "id"
+.line	577	gettable      r9    r0    k9 ; k9 = "_rune_data"
+.line	577	gettable      r9    r9    k4 ; k4 = "level"
+.line	577	settable      r8    k4    r9 ; k4 = "level"
+.line	575	call          r7     2     2
+.line	580	self          r8    r2   k21 ; k21 = "execute"
+.line	580	move         r10    r7
+.line	580	call          r8     3     2
+.line	580	test          r8     0
+.line	580	jmp            0  l141
+.line	581	gettable      r8    r0    k9 ; k9 = "_rune_data"
+.line	581	gettable      r8    r8   k20 ; k20 = "id"
+.line	582	gettable      r9    r7   k22 ; k22 = "new_rune_level"
+.line	583	gettable     r10    r0    k0 ; k0 = "data"
+.line	583	gettable     r10   r10   k12 ; k12 = "def"
+.line	583	gettable     r10   r10   k13 ; k13 = "quality"
+.line	584	gettable     r11    r0   k23 ; k23 = "window"
+.line	584	self         r11   r11   k24 ; k24 = "update_rune_data"
+.line	584	gettable     r13    r0    k9 ; k9 = "_rune_data"
+.line	584	gettable     r13   r13   k20 ; k20 = "id"
+.line	584	gettable     r14    r7   k22 ; k22 = "new_rune_level"
+.line	584	call         r11     4     1
+.line	585	gettable     r11    r0   k23 ; k23 = "window"
+.line	585	self         r11   r11   k25 ; k25 = "set_changes"
+.line	585	call         r11     2     1
+.line	586	self         r11    r0   k26 ; k26 = "set_rune_data"
+.line	586	call         r11     2     1
+.line	587	gettabup     r11    u4   k27 ; k27 = "animate_widget"
+.line	587	gettable     r12    r0   k28 ; k28 = "root"
+.line	587	self         r12   r12   k29 ; k29 = "findWidget"
+.line	587	loadk        r14   k30 ; k30 = "rune_item"
+.line	587	call         r12     3     2
+.line	587	loadnil      r13     0
+.line	587	loadk        r14   k31 ; k31 = 1.2
+.line	587	call         r11     4     1
+.line	589	newtable     r11     1     0
+.line	589	loadk        r12   k32 ; k32 = "rune_level_up"
+.line	589	setlist      r11     1     1
+.line	590	gettabup     r12    u0   k33 ; k33 = "application"
+.line	590	gettable     r12   r12   k34 ; k34 = "stat"
+.line	590	self         r12   r12   k35 ; k35 = "spent"
+.line	590	newtable     r14     0     4
+.line	591	gettabup     r15    u5   k36 ; k36 = "currency"
+.line	591	gettable     r15   r15   k37 ; k37 = "_tostring"
+.line	591	gettable     r16    r7   k36 ; k36 = "currency"
+.line	591	gettable     r15   r15   r16
+.line	591	settable     r14   k36   r15 ; k36 = "currency"
+.line	592	gettable     r15    r7   k39 ; k39 = "spent_currency"
+.line	592	settable     r14   k38   r15 ; k38 = "amount"
+.line	593	settable     r14   k40   r11 ; k40 = "mechanics"
+.line	594	gettabup     r15    u1    k8 ; k8 = "instance"
+.line	594	gettable     r15   r15   k14 ; k14 = "model"
+.line	594	gettable     r15   r15   k15 ; k15 = "user"
+.line	594	gettable     r15   r15   k16 ; k16 = "resources"
+.line	594	gettabup     r16    u5   k36 ; k36 = "currency"
+.line	594	gettable     r16   r16   k37 ; k37 = "_tostring"
+.line	594	gettable     r17    r7   k36 ; k36 = "currency"
+.line	594	gettable     r16   r16   r17
+.line	594	gettable     r15   r15   r16
+.line	594	settable     r14   k41   r15 ; k41 = "value"
+.line	590	call         r12     3     1
+.line	597	gettabup     r12    u0   k33 ; k33 = "application"
+.line	597	gettable     r12   r12   k34 ; k34 = "stat"
+.line	597	self         r12   r12   k42 ; k42 = "send_event"
+.line	597	loadk        r14   k43 ; k43 = "rune_upgrade"
+.line	597	gettabup     r15    u6   k44 ; k44 = "merge"
+.line	597	move         r16   r11
+.line	597	newtable     r17     0     5
+.line	598	settable     r17   k45   k46 ; k46 = "items"
+.line	599	settable     r17   k47   k48 ; k48 = "rune"
+.line	600	settable     r17   k49    r8 ; k49 = "item"
+.line	601	settable     r17   k41   r10 ; k41 = "value"
+.line	602	settable     r17   k50    r9 ; k50 = "count"
+.line	597	call         r15     3     0
+.line	597	call         r12     0     1
+.line	604	gettable     r12    r0   k51 ; k51 = "_tap_helper"
+.line	604	test         r12     0
+.line	604	jmp            0  l133
+.line	605	gettable     r12    r0   k51 ; k51 = "_tap_helper"
+.line	605	self         r12   r12   k52 ; k52 = "reset"
+.line	605	call         r12     2     1
+.label	l133
+.line	607	self         r12    r0   k53 ; k53 = "fill_items"
+.line	607	call         r12     2     1
+.line	608	self         r12    r0   k54 ; k54 = "fill_runes"
+.line	608	call         r12     2     1
+.line	609	self         r12    r0   k55 ; k55 = "update_state"
+.line	609	call         r12     2     1
+.line	610	self         r12    r0   k56 ; k56 = "update_current_item"
+.line	610	call         r12     2     1
+.label	l141
+.line	612	return        r0     1
+
+.function	main/f30
+
+.linedefined	614
+.lastlinedefined	616
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.constant	k0	"error_msg_popup"
+.constant	k1	"close"
+
+.line	615	gettable      r1    r0    k0 ; k0 = "error_msg_popup"
+.line	615	self          r1    r1    k1 ; k1 = "close"
+.line	615	call          r1     2     1
+.line	616	return        r0     1
+
+.function	main/f31
+
+.linedefined	618
+.lastlinedefined	627
+.numparams	3
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	6	true
+.upvalue	null	5	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"runes_rank_up"
+.constant	k1	"by_id_sorted"
+.constant	k2	"rune.update_lv.is_max"
+.constant	k3	"def"
+.constant	k4	"quality"
+.constant	k5	"rune.update_lv.is_max_limit"
+.constant	k6	"quality_to_color"
+.constant	k7	"quality_to_name"
+.constant	k8	"#ffffff"
+.constant	k9	"format"
+.constant	k10	"TRSTR"
+.constant	k11	"error_msg_popup"
+.constant	k12	"show_on_widget"
+
+.line	619	gettabup      r3    u0    k0 ; k0 = "runes_rank_up"
+.line	619	gettable      r3    r3    k1 ; k1 = "by_id_sorted"
+.line	619	len           r3    r3
+.line	620	loadk         r4    k2 ; k2 = "rune.update_lv.is_ma" (truncated)
+.line	621	gettable      r5    r2    k3 ; k3 = "def"
+.line	621	gettable      r5    r5    k4 ; k4 = "quality"
+.line	621	le             0    r3    r5
+.line	621	jmp            0   l10
+.line	622	loadk         r4    k5 ; k5 = "rune.update_lv.is_ma" (truncated)
+.label	l10
+.line	624	gettabup      r5    u1    k6 ; k6 = "quality_to_color"
+.line	624	gettable      r6    r2    k3 ; k3 = "def"
+.line	624	gettable      r6    r6    k4 ; k4 = "quality"
+.line	624	call          r5     2     2
+.line	624	gettabup      r6    u1    k7 ; k7 = "quality_to_name"
+.line	624	gettable      r7    r2    k3 ; k3 = "def"
+.line	624	gettable      r7    r7    k4 ; k4 = "quality"
+.line	624	call          r6     2     2
+.line	624	loadk         r7    k8 ; k8 = "#ffffff"
+.line	624	concat        r5    r5    r7
+.line	625	gettabup      r6    u2    k9 ; k9 = "format"
+.line	625	newtable      r7     1     1
+.line	625	gettabup      r8    u3   k10 ; k10 = "TRSTR"
+.line	625	gettable      r8    r8    r4
+.line	625	settable      r7    k4    r5 ; k4 = "quality"
+.line	625	setlist       r7     1     1
+.line	625	call          r6     2     2
+.line	626	gettable      r7    r0   k11 ; k11 = "error_msg_popup"
+.line	626	self          r7    r7   k12 ; k12 = "show_on_widget"
+.line	626	move          r9    r1
+.line	626	move         r10    r6
+.line	626	call          r7     4     1
+.line	627	return        r0     1
+
+.function	main/f32
+
+.linedefined	629
+.lastlinedefined	676
+.numparams	2
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/rune/up_level_tab.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"area"
+.constant	k3	"height"
+.constant	k4	16
+.constant	k5	"_runes_tap_delegate"
+.constant	k6	"show_used_item"
+.constant	k7	"check_delegate"
+.constant	k8	"current_item"
+.constant	k9	"clear_selections"
+.constant	k10	"_runes_max_delegate"
+.constant	k11	"_rune_data"
+.constant	k12	"ipairs"
+.constant	k13	"runes"
+.constant	k14	"id"
+.constant	k15	"level"
+.constant	k16	"is_chosen"
+.constant	k17	true
+.constant	k18	"runes_max"
+.constant	k19	"scrollPos"
+
+.line	630	gettable      r2    r0    k0 ; k0 = "root"
+.line	630	self          r2    r2    k1 ; k1 = "findWidget"
+.line	630	loadk         r4    k2 ; k2 = "area"
+.line	630	call          r2     3     2
+.line	631	gettable      r3    r2    k3 ; k3 = "height"
+.line	632	sub           r4    r3    k4 ; k4 = 16
+.line	633	loadnil       r5     0
+.line	634	test          r1     0
+.line	634	jmp            0   l23
+.line	634	gettable      r6    r0    k5 ; k5 = "_runes_tap_delegate"
+.line	634	test          r6     0
+.line	634	jmp            0   l23
+.line	635	gettable      r6    r0    k5 ; k5 = "_runes_tap_delegate"
+.line	635	self          r6    r6    k6 ; k6 = "show_used_item"
+.line	635	move          r8    r1
+.line	635	move          r9    r4
+.line	635	call          r6     4     2
+.line	635	move          r5    r6
+.line	636	self          r6    r0    k7 ; k7 = "check_delegate"
+.line	636	gettable      r8    r0    k5 ; k5 = "_runes_tap_delegate"
+.line	636	call          r6     3     1
+.line	636	jmp            0  l109
+.label	l23
+.line	638	gettable      r6    r0    k5 ; k5 = "_runes_tap_delegate"
+.line	638	test          r6     0
+.line	638	jmp            0   l34
+.line	638	gettable      r6    r0    k5 ; k5 = "_runes_tap_delegate"
+.line	638	gettable      r6    r6    k8 ; k8 = "current_item"
+.line	638	test          r6     0
+.line	638	jmp            0   l34
+.line	639	gettable      r6    r0    k5 ; k5 = "_runes_tap_delegate"
+.line	639	self          r6    r6    k9 ; k9 = "clear_selections"
+.line	639	call          r6     2     1
+.line	639	jmp            0   l44
+.label	l34
+.line	640	gettable      r6    r0   k10 ; k10 = "_runes_max_delegate"
+.line	640	test          r6     0
+.line	640	jmp            0   l44
+.line	640	gettable      r6    r0   k10 ; k10 = "_runes_max_delegate"
+.line	640	gettable      r6    r6    k8 ; k8 = "current_item"
+.line	640	test          r6     0
+.line	640	jmp            0   l44
+.line	641	gettable      r6    r0   k10 ; k10 = "_runes_max_delegate"
+.line	641	self          r6    r6    k9 ; k9 = "clear_selections"
+.line	641	call          r6     2     1
+.label	l44
+.line	643	gettable      r6    r0   k11 ; k11 = "_rune_data"
+.line	644	gettabup      r7    u0   k12 ; k12 = "ipairs"
+.line	644	gettable      r8    r0   k13 ; k13 = "runes"
+.line	644	call          r7     2     4
+.line	644	jmp            0   l63
+.label	l49
+.line	645	move         r12   r11
+.line	646	test          r6     0
+.line	646	jmp            0   l63
+.line	646	gettable     r13    r6   k14 ; k14 = "id"
+.line	646	gettable     r14   r12   k14 ; k14 = "id"
+.line	646	eq             0   r13   r14
+.line	646	jmp            0   l63
+.line	646	gettable     r13    r6   k15 ; k15 = "level"
+.line	646	gettable     r14   r12   k15 ; k15 = "level"
+.line	646	eq             0   r13   r14
+.line	646	jmp            0   l63
+.line	647	settable     r12   k16   k17 ; k17 = true
+.line	648	move          r1   r10
+.line	648	jmp            0   l65
+.label	l63
+.line	644	tforcall      r7     2
+.line	644	tforloop      r9   l49
+.label	l65
+.line	653	test          r1     0
+.line	653	jmp            0   l76
+.line	654	self          r7    r0    k7 ; k7 = "check_delegate"
+.line	654	gettable      r9    r0    k5 ; k5 = "_runes_tap_delegate"
+.line	654	call          r7     3     1
+.line	655	gettable      r7    r0    k5 ; k5 = "_runes_tap_delegate"
+.line	655	self          r7    r7    k6 ; k6 = "show_used_item"
+.line	655	move          r9    r1
+.line	655	move         r10    r4
+.line	655	call          r7     4     2
+.line	655	move          r5    r7
+.label	l76
+.line	658	test          r1     1
+.line	658	jmp            0  l109
+.line	659	gettabup      r7    u0   k12 ; k12 = "ipairs"
+.line	659	gettable      r8    r0   k18 ; k18 = "runes_max"
+.line	659	call          r7     2     4
+.line	659	jmp            0   l96
+.label	l82
+.line	660	move         r12   r11
+.line	661	test          r6     0
+.line	661	jmp            0   l96
+.line	661	gettable     r13    r6   k14 ; k14 = "id"
+.line	661	gettable     r14   r12   k14 ; k14 = "id"
+.line	661	eq             0   r13   r14
+.line	661	jmp            0   l96
+.line	661	gettable     r13    r6   k15 ; k15 = "level"
+.line	661	gettable     r14   r12   k15 ; k15 = "level"
+.line	661	eq             0   r13   r14
+.line	661	jmp            0   l96
+.line	662	settable     r12   k16   k17 ; k17 = true
+.line	663	move          r1   r10
+.line	663	jmp            0   l98
+.label	l96
+.line	659	tforcall      r7     2
+.line	659	tforloop      r9   l82
+.label	l98
+.line	667	test          r1     0
+.line	667	jmp            0  l109
+.line	668	self          r7    r0    k7 ; k7 = "check_delegate"
+.line	668	gettable      r9    r0   k10 ; k10 = "_runes_max_delegate"
+.line	668	call          r7     3     1
+.line	669	gettable      r7    r0   k10 ; k10 = "_runes_max_delegate"
+.line	669	self          r7    r7    k6 ; k6 = "show_used_item"
+.line	669	move          r9    r1
+.line	669	move         r10    r4
+.line	669	call          r7     4     2
+.line	669	move          r5    r7
+.label	l109
+.line	673	test          r5     0
+.line	673	jmp            0  l112
+.line	674	settable      r2   k19    r5 ; k19 = "scrollPos"
+.label	l112
+.line	676	return        r0     1
+

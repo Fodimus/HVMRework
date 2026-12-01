@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextBox" skin="nx_label_h1" position="0 2 480 26" name="header">
+			<Property key="Caption" value="#{top.recruitment}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="17 41 446 220" name="advertise_w">
+			<Widget type="Widget" skin="nx_common_panel" position="0 0 446 44" name="in_guild_panel">
+				<Widget type="Widget" skin="ng_guild_icon_mini" position="11 2 33 40" name="own_guild_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="45 8 90 14" name="own_guild_name">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="140 11 32 12">
+					<Property key="Caption" value="#{guild.preferred_language}" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="175 11 67 12" name="region_caption">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="140 23 32 12">
+					<Property key="Caption" value="#{guild.type}" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="175 23 67 12" name="type_val">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="249 11 50 12">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{guild.min_rating}" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="303 11 33 12" name="min_rating">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="249 23 50 12">
+					<Property key="Caption" value="#{guild.members_count}" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="303 23 33 12" name="member_count">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="343 10 94 26" name="guild_labels">
+					<Property key="Colour" value="#969696" />
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="10 4 18 18" name="guild_label_1">
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="38 4 18 18" name="guild_label_2">
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="66 4 18 18" name="guild_label_3">
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="8 3 430 38" name="not_in_guild_panel">
+				<Property key="Caption" value="#{top.you_not_in_guild}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="0 44 446 24" name="adv_labels_bg">
+				<Widget type="TextBox" skin="nx_label_h4" position="0 0 446 24" name="adv_caption">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{advertisement.choose_activities}" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 24 446 152" name="adv_labels">
+					<Property key="Caption" value="#{advertisement.choose_activities}" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_button" position="186 270 110 28" name="send" style="Overlapped">
+			<Property key="Caption" value="#{commander_message.send}" />
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

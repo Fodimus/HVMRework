@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 292 218" name="_Main" align="Center" layer="Modal">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextWidget" skin="nx_label_h1" position="14 5 252 20">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{depths_chaos_event.loot_title}" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2_autosize" position="12 32 268 30" name="loot_description">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="WordWrap" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="10 66 272 66" name="current">
+			<Widget type="TextWidget" skin="nx_label_h2" position="4 3 264 17" name="title">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 23 260 40" name="rewards" />
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="6 30 260 22" name="empty">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="10 137 272 66" name="next">
+			<Widget type="TextWidget" skin="nx_label_h2" position="4 3 264 17" name="title">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 23 260 40" name="rewards" />
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="6 30 260 22" name="empty">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2_autosize" position="12 207 268 26" name="alert">
+			<Property key="InheritsPick" value="true" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextColour" value="#0fe7ff" />
+			<Property key="TextShadowColour" value="#0d3042" />
+			<Property key="TextAlign" value="Top HCenter" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

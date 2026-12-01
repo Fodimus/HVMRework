@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 468 280">
+		<Widget type="Widget" skin="nx_common_panel" position="5 107 458 168">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="20 3 418 14" name="info_lb">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="Widget" skin="ng_background_pattern" position="5 21 448 93">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 448 93">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="XScrollList" skin="nx_common_h_list" position="0 2 448 93" name="scroll_area" style="Overlapped">
+						<Property key="VisibleHScroll" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 448 90" name="list" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" style="Overlapped" position="0 0 224 93" name="bg_shadow_left">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" style="Overlapped" position="224 0 224 93" name="bg_shadow_right">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_fortune_border" style="Overlapped" position="5 21 448 93">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" style="Overlapped" position="187 13 86 32" name="arrow_top">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" style="Overlapped" position="187 89 86 32" name="arrow_buttom">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" style="Overlapped" position="423 3 36 31" name="pass_badge">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="130 119 96 45" style="Overlapped" name="roll_gems">
+				<Property key="StateSelected" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="232 119 96 45" style="Overlapped" name="roll_coins">
+				<Property key="StateSelected" value="true" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="373 119 80 22" name="resource_panel" align="Left Top">
+				<Widget type="TextBox" skin="nx_label_h2" position="8 3 42 22" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Top Right" />
+					<Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="#131618" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 1 25 26" name="add_currency" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="52 1 18 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="fortune_coins" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="373 141 80 23" style="Overlapped" name="video">
+				<Property key="FontName" value="ng_main_12_ol" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 121 100 41" align="Top HStretch" name="legend_panel">
+				<Widget type="Widget" skin="ng_background_pattern" position="0 0 79 41">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextWidget" skin="ng_label_autosize" position="6 1 58 26">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Caption" value="#{fortune.progress}" />
+						<Property key="TextAlign" value="Left VCenter" />
+						<Property key="WordWrap" value="true" />
+						<Property key="FontName" value="ng_main_10" />
+					</Widget>
+					<Widget type="ProgressBar" skin="nx_common_progress" position="6 27 70 12" name="progress_bar">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Colour" value="#e49313" />
+						<Widget type="TextBox" skin="nx_label_h4" position="4 0 66 10" name="progress_label">
+							<Property key="InheritsPick" value="true" />
+							<Property key="TextAlign" value="Center" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="64 18 30 30" style="Overlapped" name="progress_chest_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

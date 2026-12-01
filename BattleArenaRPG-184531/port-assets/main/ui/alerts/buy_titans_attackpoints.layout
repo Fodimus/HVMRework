@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Property key="InheritsPick" value="false" />
+		<Property key="NeedMouse" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="4 96 112 320" name="packs" align="Left VCenter" />
+			<Widget type="Widget" skin="nx_common_background_window" position="120 96 240 128" align="Center">
+				<Widget type="TextBox" skin="nx_label_h1_autosize" position="35 4 170 22" name="wnd_caption" />
+				<Widget type="Widget" skin="nx_common_panel_light" position="6 30 228 92" name="client_bg" />
+				<Widget type="XButton" skin="nx_common_button_close" position="205 4 25 26" name="button_close" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="10 34 220 53">
+					<Widget type="TextWidget" skin="nx_label_h4" position="2 4 216 15" name="more">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="2 18 216 15" name="full">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="2 32 216 15" name="get_info">
+						<Property key="TextAlign" value="Center" />
+						<Property key="Caption" value="#{boss_attackpoints.get_info}" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="80 90 80 28" style="Overlapped" align="Left Bottom" name="buy_button" />
+				<Widget type="XButton" skin="nx_common_gold_button" position="165 90 65 28" style="Overlapped" align="Left Bottom" name="ad_view_ad">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<Property key="Visible" value="false" />
+					<UserString key="dnt_destroy" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

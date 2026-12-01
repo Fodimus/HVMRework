@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 370 129" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{how_get_hero.get_herostone}" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="10 30 350 92" name="client_bg_right">
+			<Widget type="Widget" skin="nx_common_panel" position="5 5 340 44">
+				<Widget type="Widget" skin="nx_small_hero_cell_with_level" position="0 1 46 44" align="Top Left" name="hero_cell">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="63 13 117 16" align="Top HStretch" name="evo_progress">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h3" position="0 0 117 16" align="Top HCenter" name="evo_progress_label" />
+					<Property key="Colour" value="#fe7100" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="50 11 20 20" name="sphere_icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.loot.icon_unic_sphere" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="185 2 150 39" name="get_info">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="5 50 340 38" name="advice_bg" />
+			<Widget type="Widget" skin="PanelEmpty" position="5 50 340 38" name="advice_panel">
+				<Widget type="Widget" skin="PanelEmpty" position="7 6 300 26" name="no_drop_block">
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="0 0 300 26" name="lable">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Caption" value="#{how_to_get_unic_quantum.no_drop}" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

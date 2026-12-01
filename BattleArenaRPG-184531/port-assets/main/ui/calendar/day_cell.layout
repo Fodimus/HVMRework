@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="PanelEmpty" position="0 0 74 78" style="Overlapped" name="item_bg">
+		<Widget type="Widget" skin="nx_common_blue_panel_push" position="0 0 74 78" name="item_bg_unavailable" align="Top Left">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_gold_button" position="0 0 74 80" name="item_bg_open">
+			<Property key="InheritsPick" value="true" />
+			<Property key="InheritsState" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="0 0 74 78" name="item_bg_opened">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="5 2 64 16" name="item_name">
+			<Property key="FontName" value="ng_main_8" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="Top Center" />
+		</Widget>
+		<Widget type="ItemWidget" skin="nx_item_51x46" position="12 20 50 46" name="item_container">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_small_hero_cell_with_level" position="12 17 50 48" name="hero_container">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 74 80" name="chest_container">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="3 51 68 22" name="vip">
+			<Property key="TextAlign" value="VCenter Right" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="30 25 33 25" name="tick" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

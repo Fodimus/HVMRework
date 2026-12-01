@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="4 4 472 312" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{replays.replays}" />
+		<Widget type="XScrollList" skin="nx_common_v_list" position="13 40 459 263" name="replays_list">
+			<Property key="ItemSize" value="63" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="13 120 459 50" name="empty_list">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="Visible" value="false" />
+			<Property key="Caption" value="#{pvp_arena.repeats.empty_list}" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 120 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

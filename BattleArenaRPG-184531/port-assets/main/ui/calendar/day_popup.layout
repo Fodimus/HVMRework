@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="ClickCatchWidget" skin="nx_nocaption_window" position="180 20 240 80" name="day_popup" style="Popup" layer="ToolTip">
+		<UserString key="ShowSound" value="tap_gui" />
+		<UserString key="OriginSize" value="240 80" />
+		<Widget type="Widget" skin="PanelEmpty" position="10 20 220 40" align="Stretch" name="content">
+			<Widget type="TextBox" skin="ng_label" position="0 10 220 12" name="name">
+				<Property key="FontName" value="ng_main_12" />
+				<Property key="TextColour" value="#F2DB22" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label" position="0 30 220 45" name="descr">
+				<UserString key="MaxHeight" value="70" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextAlign" value="HCenter Top" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label" position="0 80 220 45" name="gift_descr">
+				<UserString key="MaxHeight" value="45" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextColour" value="#F2DB22" />
+				<Property key="TextAlign" value="HCenter Top" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="1 0 453 15" align="HCenter" name="content">
+		<UserString key="MessageType" value="new_msg_header" />
+		<Widget type="Widget" skin="nx_common_fade_mask" position="0 7 0 1" name="bg_left">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#185b7d" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_fade_mask" position="0 7 0 1" name="bg_right">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#185b7d" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="0 0 453 13" name="text">
+			<UserString key="AdditionWidth" value="10" />
+			<Property key="Caption" value="#{chat.new_messages}" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextOutlineColour" value="#000000" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 96 223" align="Top Left" name="element_cell">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 96 223">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="8 4 90 20" name="caption" align="Center">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" style="Overlapped" position="0 20 30 30" name="card_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 96 223" name="rewards_container">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_common_panel_line" name="rewards_panel" position="6 26 84 160">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="12 138 72 40" style="Overlapped" name="get_reward" />
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="10 140 76 20" name="rewards_left" align="Center">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 140 96 223" name="progress_container">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextWidget" skin="nx_label_text10_autosize" position="13 4 70 20" align="Center" name="text">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+					<Widget type="ProgressBar" skin="nx_common_progress" position="11 20 74 16" align="Top HStretch" name="progress" align="Stretch">
+						<Property key="Colour" value="#e49313" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextBox" skin="nx_label_h4" position="0 0 74 16" align="HStretch" name="label">
+							<Property key="TextAlign" value="Center" />
+						</Widget>
+					</Widget>
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="10 190 76 20" name="description" align="Center">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 96 223" name="buy_container">
+				<Widget type="Widget" skin="nx_common_panel_line" name="buy_rewards_panel" position="6 26 84 160">
+					<Widget type="TextWidget" skin="nx_label_h3_ol" style="Overlapped" position="12 3 72 12" name="gems_all_tb">
+						<Property key="WordWrap" value="true" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 8 84 30" name="vip_points">
+						<Property key="TextColour" value="#ffea70" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h1" position="32 24 20 20" align="Center">
+						<Property key="Caption" value="+" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="ItemWidget" style="Overlapped" skin="nx_item_51x46" position="19 44 51 46" name="hero_container">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="17 89 50 10" name="stars_container">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="Widget" skin="nx_common_hero_star" position="0 0 10 10" name="star_1" />
+						<Widget type="Widget" skin="nx_common_hero_star" position="10 0 10 10" name="star_2" />
+						<Widget type="Widget" skin="nx_common_hero_star" position="20 0 10 10" name="star_3" />
+						<Widget type="Widget" skin="nx_common_hero_star" position="30 0 10 10" name="star_4" />
+						<Widget type="Widget" skin="nx_common_hero_star" position="40 0 10 10" name="star_5" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h1" position="32 95 20 20" align="Center">
+						<Property key="Caption" value="+" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="XButton" skin="nx_common_gold_button" position="6 188 84 30" style="Overlapped" name="buy_btn" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 220 58" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 220 58">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#969696" />
+			<Widget type="TextBox" skin="nx_label_h2" position="4 0 212 20" name="caption">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 20 218 36" name="user_team">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 6 218 22" align="Right Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="2 1 210 35" name="units_container">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 218 58" name="boss">
+				<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="2 9 40 40" name="boss_frame">
+					<Property key="Multistate" value="2" />
+					<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="2 2 36 36" name="boss_icon">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedMaskImageWidget" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="50 2 140 12" name="boss_title">
+					<Property key="TextAlign" value="Left Top" />
+					<Property key="Caption" value="#{clanwar.boss_name}" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_autosize" position="50 18 162 34" name="boss_descr">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

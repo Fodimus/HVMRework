@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Stretch" style="Overlapped" name="info_root">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextWidget" skin="ng_label_autosize" position="6 180 82 32" name="info_title">
+			<Property key="FontName" value="ng_main_8" />
+			<Property key="TextAlign" value="HCenter Bottom" />
+			<Property key="WordWrap" value="true" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Caption" value="#{eq_arena.hero_choose.info}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" position="6 214 82 22" style="Overlapped" name="info_btn" align="Bottom Left">
+			<Property key="Caption" value="#{eq_arena.hero_choose.details}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,945 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_item_51x46" version="3.2.0">
+		<Widget type="ItemWidget" skin="PanelEmpty" position="0 0 51 46" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_51x46" position="0 0 51 46" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_sphere_mask_51x46" position="7 3 33 38" name="stone_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_51x46" position="0 0 51 46" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_sphere_frame_51x46" position="5 0 41 46" name="stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_legend_sphere_frame_51x46" position="5 0 41 46" name="legend_stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="35 1 11 11" name="notification">
+				<Property key="InheritsAlpha" value="false" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="2 27 49 19" name="x_value">
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="3 4 18 18" align="Top Left" name="type" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="12 32 30 10" name="item_stars">
+				<UserString key="StarsSkin" value="nx_common_item_star" />
+				<UserString key="StarsSize" value="10 10" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_square" version="3.2.0">
+		<Widget type="ItemWidget" skin="PanelEmpty" position="0 0 46 46" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_mask" position="0 0 46 46" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_mask" position="0 0 46 46" name="stone_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_hero_cell_frame_small_build" position="0 0 46 46" name="normal_frame" align="Stretch">
+				<Property key="Colour" value="#969696" />
+			</Widget>
+			<Widget type="Widget" skin="nx_hero_cell_frame_small_build" position="0 0 46 46" name="stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_hero_cell_frame_small_build" position="0 0 46 46" name="legend_stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="32 1 11 11" name="notification">
+				<Property key="InheritsAlpha" value="false" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="2 27 44 19" name="x_value">
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="3 4 18 18" align="Top Left" name="type" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="11 32 28 10" name="item_stars">
+				<UserString key="StarsSkin" value="nx_common_item_star" />
+				<UserString key="StarsSize" value="10 10" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_selectable_item_51x46" version="3.2.0">
+		<Widget type="ItemWidget" skin="PanelEmpty" position="0 0 51 46" align="Center" name="Root">
+			<UserString key="ShowSound" value="get_item" />
+			<Widget type="SelectionWidget" skin="nx_item_mask_51x46" position="0 0 51 46" name="normal_selection" align="Stretch" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Origin" value="26 22" />
+				<Property key="Colour" value="#00eadc" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="SelectionWidget" skin="nx_sphere_select_51x46" position="7 3 34 38" name="stone_selection" align="Stretch" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Origin" value="17 19" />
+				<Property key="Colour" value="#00eadc" />
+				<Property key="Visible" value="false" />
+				<Property key="ShowScale" value="1.4" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 51 46" align="Stretch" style="Overlapped">
+				<Widget type="MaskImageWidget" skin="nx_item_mask_51x46" position="0 0 51 46" name="normal_icon" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+					<Property key="InheritsState" value="true" />
+					<OverrideType value="DelayedMaskImageWidget" />
+				</Widget>
+				<Widget type="MaskImageWidget" skin="nx_sphere_mask_51x46" position="7 3 33 38" name="stone_icon" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+					<Property key="InheritsState" value="true" />
+					<OverrideType value="DelayedMaskImageWidget" />
+				</Widget>
+				<Widget type="Widget" skin="nx_item_frame_51x46" position="0 0 51 46" name="normal_frame" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+					<Property key="InheritsState" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_sphere_frame_51x46" position="5 0 41 46" name="stone_frame" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+					<Property key="InheritsState" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_legend_sphere_frame_51x46" position="5 0 41 46" name="legend_stone_frame" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+					<Property key="InheritsState" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="35 1 11 11" name="notification" style="Overlapped">
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="2 27 49 19" name="x_value">
+					<Property key="FontName" value="ng_main_14_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Right Bottom" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="3 4 18 18" align="Top Left" name="type" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="12 32 30 10" name="item_stars">
+					<UserString key="StarsSkin" value="nx_common_item_star" />
+					<UserString key="StarsSize" value="10 10" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_micro_text" version="3.2.0">
+		<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 0 54 46" align="Center" name="Root">
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_7_ol" />
+			<Property key="TextColour" value="#FFFFF3" />
+			<Property key="TextOutlineColour" value="#38270a" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_small_text" version="3.2.0">
+		<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 0 54 46" align="Center" name="Root">
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextColour" value="#FFFFF3" />
+			<Property key="TextOutlineColour" value="#38270a" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_icon_action" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 54 46" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_51x46" position="1 -1 51 46" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_51x46" position="1 0 51 46" name="frame">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="22 32 30 15" align="Top Left" name="add_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_icon_action_square" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 46 46" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_mask" position="0 0 46 46" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_mask" position="0 0 46 46" name="icon_background">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_mask" position="0 0 46 46" name="front_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="6 6 34 34" name="icon_round" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_hero_cell_frame_small_build" position="0 0 46 46" name="frame" align="Stretch">
+				<Property key="Colour" value="#969696" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="18 32 30 15" align="Top Left" name="add_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_icon_action_40_35" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 40 35" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_40x35" position="0 0 40 35" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_40x35" position="0 0 40 35" name="frame">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_icon_action_36_31" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 40 35" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_38x33" position="0 0 40 35" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_36x31" position="0 0 40 35" name="frame">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_icon_sq_action" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 50 50" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_mask" position="4 4 46 46" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_hero_cell_frame_small_build" position="4 4 46 46" name="frame" align="Stretch">
+				<Property key="Colour" value="#969696" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 20 20" align="Top Left" name="add_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_icon_special_action" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 51 51" align="Stretch" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_special_action_mask" position="0 0 51 51" align="Stretch" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_special_action_frame" position="0 0 51 51" align="Stretch" name="frame">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_23x21" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 23 21" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_23x21" position="0 0 23 21" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_sphere_mask_23x21" position="5 3 12 15" name="stone_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_23x21" position="0 0 23 21" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_sphere_frame_23x21" position="3 0 16 21" name="stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_legend_sphere_frame_23x21" position="3 0 16 21" name="legend_stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="0 0 9 9" align="Top Left" name="type" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_29x27" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 29 27" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_29x27" position="0 0 29 27" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_29x27" position="0 0 29 27" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="0 0 14 14" align="Top Left" name="type">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_38x33" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 38 33" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_38x33" position="1 1 36 30" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_sphere_mask_38x33" position="7 3 22 27" name="stone_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_36x31" position="1 1 36 31" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_sphere_frame_38x33" position="5 0 26 33" name="stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_legend_sphere_frame_38x33" position="5 0 26 33" name="legend_stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="2 1 12 12" align="Top Left" name="type" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 22 38 10" name="x_value" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_38x33_text" version="3.2.0">
+		<Widget type="ItemWidget" skin="PanelEmpty" position="0 0 38 33" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_38x33" position="1 1 36 30" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_sphere_mask_38x33" position="7 3 22 27" name="stone_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_36x31" position="1 1 36 31" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_sphere_frame_38x33" position="5 0 26 33" name="stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_legend_sphere_frame_38x33" position="5 0 26 33" name="legend_stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="2 1 12 12" align="Top Left" name="type">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 22 38 10" name="x_value" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_40x35" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 40 35" align="Center" name="Root">
+			<UserString key="frame_size" value="40x35" />
+			<Widget type="SelectionWidget" skin="nx_item_mask_40x35" position="0 0 40 35" name="normal_selection" align="Stretch" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="Origin" value="20 20" />
+				<Property key="Colour" value="#00eadc" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 40 35" align="Stretch" style="Overlapped">
+				<Widget type="MaskImageWidget" skin="nx_item_mask_40x35" position="0 0 40 35" name="normal_icon" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+					<Property key="InheritsState" value="true" />
+					<OverrideType value="DelayedMaskImageWidget" />
+				</Widget>
+				<Widget type="Widget" skin="nx_item_frame_40x35" position="0 0 40 35" name="normal_frame" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+					<Property key="InheritsState" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="2 1 18 18" align="Top Left" name="type">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="9 21 22 10" name="item_stars">
+					<UserString key="StarsSkin" value="nx_common_item_star" />
+					<UserString key="StarsSize" value="10 10" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_40x35_text" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 40 35" align="Center" name="Root">
+			<UserString key="frame_size" value="40x35" />
+			<Widget type="SelectionWidget" skin="nx_item_mask_40x35" position="0 0 40 35" name="normal_selection" align="Stretch" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="Origin" value="20 20" />
+				<Property key="Colour" value="#00eadc" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 40 35" align="Stretch" style="Overlapped">
+				<Widget type="MaskImageWidget" skin="nx_item_mask_40x35" position="0 0 40 35" name="normal_icon" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+					<Property key="InheritsState" value="true" />
+					<OverrideType value="DelayedMaskImageWidget" />
+				</Widget>
+				<Widget type="Widget" skin="nx_item_frame_40x35" position="0 0 40 35" name="normal_frame" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+					<Property key="InheritsState" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="ng_label" position="2 20 36 15" name="x_value">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Right Bottom" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="2 1 18 18" align="Top Left" name="type">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="9 21 22 10" name="item_stars">
+					<UserString key="StarsSkin" value="nx_common_item_star" />
+					<UserString key="StarsSize" value="10 10" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_40x35_text_no_select" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 40 35" align="Center" name="Root">
+			<UserString key="frame_size" value="40x35" />
+			<Widget type="MaskImageWidget" skin="nx_item_mask_40x35" position="0 0 40 35" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_40x35" position="0 0 40 35" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="ng_label" position="2 20 36 15" name="x_value">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="2 1 18 18" align="Top Left" name="type">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="9 21 22 10" name="item_stars">
+				<UserString key="StarsSkin" value="nx_common_item_star" />
+				<UserString key="StarsSize" value="10 10" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_79x69" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 79 69" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_79x69" position="0 0 79 69" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_sphere_mask_79x69" position="14 3 51 63" name="stone_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_79x69" position="0 0 79 69" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_sphere_frame_79x69" position="12 0 55 69" name="stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_legend_sphere_frame_79x69" position="12 0 55 69" name="legend_stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="ng_label" position="0 49 72 20" name="x_value">
+				<Property key="FontName" value="ng_main_17_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="5 5 20 20" align="Top Left" name="type">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_29x27_text" version="3.2.0">
+		<Widget type="ItemWidget" skin="PanelEmpty" position="0 0 29 27" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_29x27" position="0 0 29 27" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_29x27" position="0 0 29 27" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_sphere_frame_29x27" position="3 0 21 28" name="stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_legend_sphere_frame_29x27" position="3 0 21 28" name="legend_stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_sphere_mask_29x27" position="5 2 17 22" name="stone_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="0 0 14 14" align="Top Left" name="type">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="15 -1 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 17 29 10" name="x_value" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_51x46_no_icon" version="3.2.0">
+		<Widget type="ItemWidget" skin="PanelEmpty" position="0 0 51 46" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_51x46" position="0 0 51 46" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_sphere_mask_51x46" position="7 3 33 38" name="stone_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_51x46" position="0 0 51 46" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_sphere_frame_51x46" position="5 0 41 46" name="stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_legend_sphere_frame_51x46" position="5 0 41 46" name="legend_stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="35 1 11 11" name="notification">
+				<Property key="InheritsAlpha" value="false" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="2 27 49 19" name="x_value">
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="12 32 30 10" name="item_stars">
+				<UserString key="StarsSkin" value="nx_common_item_star" />
+				<UserString key="StarsSize" value="10 10" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_sphere_item_79x69" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 79 69" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_sphere_mask_79x69" position="22 17 36 36" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_sphere_mask_79x69" position="12 0 55 69" name="bg" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_sphere_frame_79x69" position="12 0 55 69" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_legend_sphere_frame_79x69" position="12 0 55 69" name="legend_stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="ng_label" position="0 49 72 20" name="x_value">
+				<Property key="FontName" value="ng_main_17_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_drop_24x24" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 24 24" align="Center" name="Root">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 24 24" name="icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 19 24 10" name="x_value" align="Bottom Stretch">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Center Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_drop_36x36" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 36 36" align="Center" name="Root">
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="0 0 36 36" name="icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 26 36 10" name="x_value" align="Bottom Stretch">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_drop_46x46" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 46 46" align="Center" name="Root">
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="0 0 46 46" name="icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 30 46 14" name="x_value" align="Bottom Stretch">
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_44x39" version="3.2.0">
+		<Widget type="ItemWidget" skin="PanelEmpty" position="0 0 44 39" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_51x46" position="0 0 44 39" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_sphere_mask_51x46" position="7 3 33 38" name="stone_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_51x46" position="0 0 44 39" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_sphere_frame_51x46" position="4 0 35 39" name="stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_legend_sphere_frame_51x46" position="4 0 25 39" name="legend_stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="29 1 11 11" name="notification">
+				<Property key="InheritsAlpha" value="false" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="2 23 42 16" name="x_value">
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="3 4 18 18" align="Top Left" name="type" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="12 32 30 10" name="item_stars">
+				<UserString key="StarsSkin" value="nx_common_item_star" />
+				<UserString key="StarsSize" value="10 10" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="item_23x21" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 23 21" align="Center" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_item_mask_15x14" position="2 2 18 17" name="normal_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_sphere_mask_23x21" position="5 3 12 15" name="stone_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_21x19" position="1 1 21 19" name="normal_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_sphere_frame_23x21" position="3 0 16 21" name="stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_legend_sphere_frame_23x21" position="3 0 16 21" name="legend_stone_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="0 0 9 9" align="Top Left" name="type" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+</MyGUI>

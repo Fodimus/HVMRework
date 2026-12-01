@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="images/scenes/hero_info/back_hero" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="4 4 70 26" name="timer_panel">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.clock_battle_icon" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3_blue" position="22 0 38 24" name="timer">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h1" position="80 6 320 20" name="action_name">
+				<Property key="Caption" value="#{start_offer.title}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="40 40 400 230" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 120 230" name="pack_1" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Origin" value="60 115" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="135 0 120 230" name="pack_2" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Origin" value="60 115" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="270 0 120 230" name="pack_3" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Origin" value="60 115" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="50 278 380 20" name="next_descr">
+				<Property key="Caption" value="#{start_offer.next_descr}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

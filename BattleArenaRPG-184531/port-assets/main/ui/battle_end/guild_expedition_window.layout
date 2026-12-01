@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_nocaption_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="ng_battle_end_header_gold" position="42 -40 395 160" name="header_font">
+			<Widget type="MaskTextWidget" skin="ng_header_gold_label" position="0 50 395 60" name="header_label">
+				<Property key="Caption" value="#{VICTORY}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 90 220 100" name="player_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="18 8 184 20" name="name">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 30 208 55" name="units_block">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 8 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 0 200 55" name="hero_container" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="247 90 220 100" name="opponent_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="18 8 184 20" name="name">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 30 208 55" name="units_block">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 8 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 0 200 55" name="hero_container" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_blades" position="228 130 24 20" name="versus">
+			<Property key="InheritsState" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 204 454 60" name="rewards_panel">
+			<Widget type="Widget" skin="nx_common_panel_line" position="37 8 380 30">
+				<Widget type="Widget" skin="nx_common_progress_bg" position="10 4 360 20" name="progress_bg">
+					<Widget type="Widget" skin="nx_common_progress_fg_mask" position="0 0 360 20" name="full_progress">
+						<Property key="Colour" value="#50FF47" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_progress_fg_mask_right" position="100 0 206 20" name="additional_progress">
+						<Property key="Colour" value="#F8F477" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 360 20" name="boss_progress_overlay" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 0 360 20" name="progress_label">
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="47 38 360 18" name="empty_coins_label">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{guild_expedition.empty_coins.text}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="120 40 180 18" name="coins_panel">
+				<Widget type="TextWidget" skin="nx_label_h3" position="0 0 50 18" name="got_label">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="50 0 50 18" name="coins_label">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="100 0 80 18" name="max_label">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 279 454 28">
+			<Widget type="XButton" skin="nx_common_blue_button" position="0 0 118 28" style="Overlapped" name="stats_button">
+				<Property key="Caption" value="#{STATS}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="334 0 118 28" style="Overlapped" name="next">
+				<Property key="Caption" value="#{NEXT}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

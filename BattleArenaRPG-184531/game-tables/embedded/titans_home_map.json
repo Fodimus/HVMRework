@@ -1,0 +1,155 @@
+[
+    {
+        "id": 1,
+        "name": "titans_info",
+        "class": "model.map.city_game_building",
+        "visual": "map.titans.info_building",
+        "animation": "titans",
+        "on_click": "(require'window.titans.info.titans_info_modal')():show()",
+        "unlock": [],
+        "position": {
+            "x": 900,
+            "y": 360
+        },
+        "origin": {
+            "x": 160,
+            "y": 300
+        },
+        "delay_position": {
+            "x": 160,
+            "y": 200
+        }
+    },
+    {
+        "id": 2,
+        "name": "titans_chests",
+        "class": "model.map.city_game_building",
+        "visual": "map.titans.chests",
+        "animation": "inventory",
+        "dynamic": true,
+        "on_click": "(require'window.titans.chests_modal')():show()",
+        "unlock": [],
+        "position": {
+            "x": 900,
+            "y": 360
+        },
+        "origin": {
+            "x": -200,
+            "y": 250
+        },
+        "order": 2,
+        "delay_position": {
+            "x": -200,
+            "y": 150
+        }
+    },
+    {
+        "id": 3,
+        "name": "titans_pve",
+        "class": "model.map.city_game_building",
+        "visual": "map.titans.pve_building",
+        "animation": "pve",
+        "on_click": "(require 'ui.scene_manager'):present('TitansPveScene')",
+        "unlock": [],
+        "position": {
+            "x": 1050,
+            "y": 360
+        },
+        "origin": {
+            "x": 20,
+            "y": -50
+        },
+        "delay_position": {
+            "x": 20,
+            "y": -150
+        },
+        "ol_on_mask": true,
+        "mask": "pve_mask",
+        "mask_offset": {"x": -140, "y": -280}
+    },
+    {
+        "id": 4,
+        "name": "titans_items",
+        "class": "model.map.city_game_building",
+        "visual": "map.titans.items",
+        "animation": "chests_building",
+        "on_click": "(require'window.titans.inventory.modal')():show()",
+        "unlock": [],
+        "position": {
+            "x": 900,
+            "y": 360
+        },
+        "origin": {
+            "x": -440,
+            "y": 50
+        },
+        "delay_position": {
+            "x": -440,
+            "y": -50
+        },
+        "ol_on_mask": true,
+        "mask": "chests_mask",
+        "mask_offset": {"x": -518, "y": -198}
+    },
+    {
+        "id": 5,
+        "name": "titans_market",
+        "class": "model.map.city_game_building",
+        "visual": "map.titans.market",
+        "animation": "market",
+        "on_click": "(require'window.shop.shop_titans_modal')():show()",
+        "unlock": [],
+        "position": {
+            "x": 900,
+            "y": 360
+        },
+        "origin": {
+            "x": 480,
+            "y": 100
+        },
+        "delay_position": {
+            "x": 480,
+            "y": 0
+        }
+    },
+    {
+        "id": 6,
+        "name": "bg",
+        "visual": "map.shared_environment_building",
+        "animation": "river",
+        "on_click": "",
+        "unlock": [
+            "never"
+        ],
+        "position": {
+            "x": 900,
+            "y": 360
+        },
+        "origin": {
+            "x": 0,
+            "y": 0
+        },
+        "order": -1
+    },
+    {
+        "id": 7,
+        "name": "titans_arena",
+        "class": "model.map.city_game_building",
+        "visual": "map.titans.arena",
+        "animation": "arena",
+        "on_click": "(require 'ui.scene_manager'):present('TitansArenaScene')",
+        "unlock": [],
+        "position": {
+            "x": 710,
+            "y": 280
+        },
+        "origin": {
+            "x": 0,
+            "y": 24
+        },
+        "delay_position": {
+            "x": -200,
+            "y": -150
+        }
+    }
+]

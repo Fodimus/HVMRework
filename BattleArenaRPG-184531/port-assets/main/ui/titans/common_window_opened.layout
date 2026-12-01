@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="70 5 145 24" name="name_space" />
+	<Widget type="TextWidget" skin="nx_label_h1_autosize" position="70 5 145 24" name="titan_name" />
+	<Widget type="Widget" skin="PanelEmpty" position="290 5 160 27" name="tabs_panel" align="HStretch Top">
+		<Widget type="XButton" skin="nx_common_tab_button" position="-1 0 40 27" name="goto_skills" style="Overlapped">
+			<Property key="NormalColour" value="#203F56" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_skill_tab" position="9 5 22 20" name="skills_icon" style="Overlapped" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button" position="37 0 40 27" name="goto_skins" style="Overlapped">
+			<Property key="NormalColour" value="#203F56" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_skin_tab" position="9 5 22 20" name="skins_icon" style="Overlapped" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="24 2 11 11" name="red_dot" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="75 0 40 27" name="goto_info" style="Overlapped">
+			<Property key="NormalColour" value="#203F56" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_params_tab" position="9 5 22 20" name="params_icon" style="Overlapped" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="113 0 40 27" name="goto_rune" style="Overlapped">
+			<Property key="NormalColour" value="#203F56" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_runes_tab" position="9 3 22 20" name="runes_icon" style="Overlapped" />
+		</Widget>
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="5 4 65 26" name="power_line">
+		<Widget type="TextBox" skin="nx_label_h4_autosize" position="21 13 35 10" name="power_percent">
+			<Property key="TextAlign" value="Left" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3_autosize" position="21 2 35 12" name="power">
+			<Property key="TextAlign" value="Left" />
+		</Widget>
+		<Widget type="Widget" skin="ng_common_power_icon" position="2 3 16 20" name="power_icon">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

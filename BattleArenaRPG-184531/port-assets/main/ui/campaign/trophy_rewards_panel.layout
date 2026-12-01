@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 248 46" align="Bottom" name="reward_panel">
+		<UserString key="item_size" value="50" />
+		<Property key="InheritsPick" value="false" />
+		<UserString key="dnt_destroy" value="true" />
+		<Widget type="TextWidget" skin="nx_label_h4" position="9 8 40 30" name="stars_label">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextOutlineColour" value="#000000" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="53 2 250 40" align="Bottom">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 200 40">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 150 40" name="small_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="150 0 50 40" name="big_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="0 20 175 12" name="progress">
+				<Property key="Colour" value="#ffb733" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

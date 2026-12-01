@@ -1,0 +1,140 @@
+Dates JSON Config - Описание полей
+====================================
+
+Файл конфигурации свиданий — массив объектов. Каждый объект = один шаг диалога.
+
+Поля
+----
+
+date_id              int        ID свидания. Все шаги одного свидания имеют одинаковый date_id.
+step                 int        Номер шага (с 0). Должен идти последовательно: 0, 1, 2, 3...
+character_data       int        ID персонажа, который говорит на этом шаге.
+characters_visible   int[,]     Кто видим на экране. Массив пар [characterID, viewID].
+                                  viewID = позиция: 0 = слева, 1 = справа.
+characters_view      int[]      Список characterID для загрузки визуалов на этом шаге.
+background           string     ID фона (должен совпадать с DateBackgroundData.ID).
+flash                bool       Эффект вспышки. Ставьте true при смене фона.
+choice_count         int        Количество вариантов ответа (по умолчанию 0 = без выбора).
+                                  Если > 0, после завершения текста фразы появятся кнопки выбора.
+                                  Текст вариантов берётся из локализации:
+                                  date.{date_id}.phrase.{step}.choice.{index}
+                                  Пример: date_id=1, step=3, choice_count=2 ->
+                                    "date.1.phrase.3.choice.0" и "date.1.phrase.3.choice.1"
+                                  Выбор не влияет на ветвление — после любого ответа
+                                  диалог продолжается к следующему шагу.
+
+Текст фраз НЕ указывается в JSON. Он берётся из локализации по ключу:
+  date.{date_id}.phrase.{step}
+Пример: date_id=1, step=0 -> ключ "date.1.phrase.0"
+
+
+Примеры
+-------
+
+Простое свидание (1 персонаж, 3 шага):
+
+[
+  {
+    "date_id": 1,
+    "step": 0,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "cafe_interior",
+    "flash": false
+  },
+  {
+    "date_id": 1,
+    "step": 1,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "cafe_interior",
+    "flash": false
+  },
+  {
+    "date_id": 1,
+    "step": 2,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "cafe_interior",
+    "flash": false
+  }
+]
+
+
+Два персонажа + смена фона:
+
+[
+  {
+    "date_id": 2,
+    "step": 0,
+    "characters_visible": [[1, 0], [2, 1]],
+    "characters_view": [1, 2],
+    "character_data": 1,
+    "background": "park_day",
+    "flash": false
+  },
+  {
+    "date_id": 2,
+    "step": 1,
+    "characters_visible": [[1, 0], [2, 1]],
+    "characters_view": [1, 2],
+    "character_data": 2,
+    "background": "park_day",
+    "flash": false
+  },
+  {
+    "date_id": 2,
+    "step": 2,
+    "characters_visible": [[1, 0], [2, 1]],
+    "characters_view": [1, 2],
+    "character_data": 1,
+    "background": "park_evening",
+    "flash": true
+  }
+]
+
+Персонаж 1 слева, 2 справа. Говорят по очереди: 1 -> 2 -> 1.
+На шаге 2 фон меняется на park_evening, flash: true даёт вспышку при смене.
+
+
+Свидание с выбором ответа:
+
+[
+  {
+    "date_id": 3,
+    "step": 0,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "cafe_interior",
+    "flash": false,
+    "choice_count": 0
+  },
+  {
+    "date_id": 3,
+    "step": 1,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "cafe_interior",
+    "flash": false,
+    "choice_count": 2
+  },
+  {
+    "date_id": 3,
+    "step": 2,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "cafe_interior",
+    "flash": false,
+    "choice_count": 0
+  }
+]
+
+На шаге 1 после завершения текста фразы появятся 2 кнопки выбора.
+Текст кнопок из локализации: date.3.phrase.1.choice.0 и date.3.phrase.1.choice.1
+После выбора диалог продолжится на шаг 2.

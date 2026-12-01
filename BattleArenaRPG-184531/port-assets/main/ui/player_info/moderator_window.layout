@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 102 390 244" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="5 30 380 209" name="back">
+			<Widget type="Widget" skin="PanelEmpty" position="5 5 370 168" name="reasons" />
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="5 178 120 26" name="notice_btn" style="Overlapped">
+				<Property key="Caption" value="#{chat.notice_text}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="130 178 120 26" name="short_btn" style="Overlapped" />
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="255 178 120 26" name="long_btn" style="Overlapped" />
+		</Widget>
+	</Widget>
+</MyGUI>

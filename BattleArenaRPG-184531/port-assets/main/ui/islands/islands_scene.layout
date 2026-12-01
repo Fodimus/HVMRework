@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Overlapped" name="_Main" align="HCenter Top">
+		<UserString key="Fullscreen" value="true" />
+		<Property key="InheritsPick" value="false" />
+		<Widget type="XButton" skin="nx_common_blue_button" position="35 4 80 28" style="Overlapped" name="rules">
+			<Property key="Caption" value="#{islands.rules}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="120 4 80 28" name="shop" style="Overlapped">
+			<Property key="Caption" value="#{dungeon.shop}" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="67 1 11 11" name="notification" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="140 5 308 28" align="Right Top" name="resource_panel" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 100 26" name="add_gold_label_button">
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 49 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_gold" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="75 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="gold" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="103 0 100 26" name="add_relic_label_button">
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 49 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_relic" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="75 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="relic_coins" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="206 0 101 26" name="add_elixir_label_button">
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 49 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_elixir" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="75 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="elixir" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_main_gui_button" position="429 100 46 46" name="history" align="Top Right" style="Overlapped">
+			<Property key="Caption" value="#{islands.history}" />
+			<Widget type="Widget" skin="nx_main_icon_replay" position="-2 -6 50 50">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="32 0 11 11" name="red_dot">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="371 239 105 26" name="add_attackpoints_label_button" align="Bottom Right">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Widget type="TextBox" skin="nx_label_h2" position="26 2 54 20" name="label">
+				<UserString key="skin" value="nx_common_panel_line" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_attackpoints_button" style="Overlapped">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="80 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="attackpoints" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="371 269 105 45" align="Bottom Right" name="find_enemy" style="Overlapped">
+			<Property key="StateSelected" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

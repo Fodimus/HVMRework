@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 111 230" align="Stretch" name="scene" style="Overlapped">
+		<Property key="InheritsPick" value="true" />
+	</Widget>
+	<Widget type="TextBox" skin="nx_label_h4" position="2 0 107 14" name="free_caption">
+		<Property key="Caption" value="#{chests.free}" />
+	</Widget>
+	<Widget type="TextBox" skin="nx_label_h4_blue" position="2 14 107 14" name="free_count">
+		<Property key="Caption" value="4/4" />
+	</Widget>
+	<Widget type="TextBox" skin="nx_label_h4_blue" position="2 120 107 14" name="level" />
+	<Widget type="TextWidget" skin="nx_label_h3" position="2 146 107 14" name="buy_caption">
+		<Property key="Caption" value="#{chests.buy}" />
+	</Widget>
+	<Widget type="TextWidget" skin="nx_label_h4" position="6 158 47 12" name="buy_x1">
+		<Property key="Caption" value="x1" />
+	</Widget>
+	<Widget type="TextWidget" skin="nx_label_h4" position="58 158 47 12" name="buy_x10">
+		<Property key="Caption" value="x10" />
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="0 173 105 50" align="Top Left" name="advanced_panel">
+		<Property key="Visible" value="false" />
+		<Widget type="TextWidget" skin="nx_label_h3_autosize" position="6 0 99 22" name="buy_descr">
+			<Property key="WordWrap" value="true" />
+			<Property key="Caption" value="#{chest.titans_advanced.descr}" />
+		</Widget>
+		<Widget type="ProgressBar" skin="nx_common_progress" position="6 27 99 20" align="Top HStretch" name="progress">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="ng_label_autosize" position="9 0 81 20" align="Center" name="progress_label">
+				<Property key="FontName" value="ng_main_12" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Property key="Colour" value="#fe7100" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="4 26 24 24">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.icon_chest_titans_advanced" />
+		</Widget>
+	</Widget>
+	<Widget type="XButton" skin="nx_common_green_button" position="6 170 99 26" name="buy_coins" style="Overlapped">
+		<Property key="Caption" value="#{chests.buy}" />
+	</Widget>
+	<Widget type="XButton" skin="nx_common_green_button" position="58 170 47 26" name="buy_coins_multi" style="Overlapped">
+		<Property key="Caption" value="#{chests.buy}" />
+	</Widget>
+	<Widget type="XButton" skin="nx_common_green_button" position="6 197 99 26" name="buy_curr" style="Overlapped">
+		<Property key="Caption" value="#{chests.buy}" />
+	</Widget>
+	<Widget type="XButton" skin="nx_common_green_button" position="58 197 47 26" name="buy_curr_multi" style="Overlapped">
+		<Property key="Caption" value="#{chests.buy}" />
+	</Widget>
+	<Widget type="XButton" skin="nx_common_gold_button" position="6 197 99 26" name="open_free" style="Overlapped">
+		<Property key="Caption" value="#{chests.open}" />
+	</Widget>
+	<Widget type="XButton" skin="nx_common_gray_gold_button" position="6 197 99 26" name="open_advanced" style="Overlapped">
+		<Property key="Caption" value="#{chests.open}" />
+	</Widget>
+</MyGUI>

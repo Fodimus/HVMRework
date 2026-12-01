@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="3 0 473 298" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 461 220" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 4 70 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="26 0 40 24" name="timer_label">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="78 4 70 26">
+			<Widget type="Widget" skin="nx_common_panel_line" style="Overlapped" position="0 0 70 26" name="resource_panel">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Widget type="TextBox" skin="nx_label_h2" position="2 2 40 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="46 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.currency.cinema_tickets" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1" position="150 2 173 26">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{cinema.name}" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" name="items_list" position="12 36 461 210">
+			<Property key="CanvasSize" value="447 252" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 254 461 38">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="27 4 324 32" name="info_lb">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="376 7 80 26" style="Overlapped" name="video">
+				<Property key="FontName" value="ng_main_12_ol" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

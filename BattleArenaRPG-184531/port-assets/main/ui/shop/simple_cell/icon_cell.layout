@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 144 98">
+		<Widget type="XButton" skin="nx_common_blue_panel_push_btn" style="Overlapped" position="4 4 140 94" align="Stretch" name="button">
+			<Property key="CancelScroll" value="false" />
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="40 30 60 50" style="Overlapped" name="item_container">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="4 3 132 22" name="name">
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="18 70 120 22" name="price">
+				<UserString key="MaxWidth" value="120" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="4 70 80 22" name="reamans_count">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_gold" position="10 70 120 22" name="problem_label" style="Overlapped">
+				<Property key="Caption" value="#{shop.sold}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 144 98" name="item_fade">
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

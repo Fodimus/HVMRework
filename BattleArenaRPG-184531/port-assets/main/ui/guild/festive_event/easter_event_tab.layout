@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 290">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="6 0 468 284" name="back_image">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 464 68" name="top_panel" style="Overlapped">
+			<Widget type="Widget" skin="festive_cyberd_back" position="0 0 464 68" name="top_panel_skin" />
+			<Widget type="Widget" skin="PanelEmpty" position="6 6 452 54" align="Top Left" name="pass_panel">
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 350 54" name="benefit_container" align="HCenter Top">
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="8 7 40 40" name="icon">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h2_autosize" position="58 0 292 54" name="lable">
+						<Property key="WordWrap" value="true" />
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="354 12 92 30" name="purchase_battle_pass" style="Overlapped" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="5 70 470 210">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ImageWidget" skin="easter_element_bg" position="100 124 47 47" name="el_1" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="easter_element_bg" position="53 77 47 47" name="el_2" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="easter_element_bg" position="100 30 47 47" name="el_3" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="easter_element_bg" position="320 30 47 47" name="el_4" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="easter_element_bg" position="367 77 47 47" name="el_5" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="easter_element_bg" position="320 124 47 47" name="el_6" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="185 50 100 100" name="object_scene" style="Overlapped" />
+			<Widget type="Widget" skin="PanelEmpty" position="185 20 100 100" name="exp_drop" />
+			<Widget type="XButton" skin="ng_common_info" position="280 50 27 20" name="object_info" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_label_h1_autosize" position="180 140 110 14" name="guild_progress_title" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="160 158 150 15" name="guild_progress" style="Overlapped">
+				<Property key="Colour" value="#eb9d0e" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h4" position="0 0 150 14" name="guild_progress_lb">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_busy" position="203 120 64 64" style="Overlapped" name="busy" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="195 252 90 26" style="Overlapped" name="apply_bnt">
+			<UserString key="PressSound" value="tap_gui" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3_ol_autosize" position="40 252 400 26" name="reason_lable">
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{festive_event.cant_join.no_guild}" />
+		</Widget>
+	</Widget>
+</MyGUI>

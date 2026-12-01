@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 72 90" style="Overlapped" align="Top Left">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 3 72 82" name="base" style="Overlapped" align="Top Left">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="XButton" skin="PanelEmpty" position="0 0 72 82" name="reward" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="CancelScroll" value="false" />
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 72 82" name="base_container" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="ng_fortune_bg_popup" position="0 0 72 82" name="reward_bg" style="Overlapped" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 72 82" name="ready_anim" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="AnimatedWidget" skin="PanelEmpty" position="11 19 50 50" name="reward_container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="11 19 50 50" name="fortune_chest_container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="11 43 50 50" name="anim_container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="TextBox" skin="TextBoxAutoWidthSkin" position="40 50 19 16" name="bonus_value" align="Bottom HStretch" style="Overlapped">
+						<Property key="FontName" value="ng_main_14_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+						<Property key="TextAlign" value="Right Bottom" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

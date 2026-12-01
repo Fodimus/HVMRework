@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="13 32 440 61" name="champion_main">
+		<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="0 2 439 59">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_offers_shop_panel_gold_mask" position="0 0 439 58" name="champion_bg" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 5 62 22" name="champion_timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 12 12">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="19 1 40 20" name="champion_timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2_autosize" position="73 2 288 22" name="champion_title">
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_gray" position="5 26 430 31">
+			<Property key="Alpha" value="0.5" />
+			<Property key="Colour" value="#000000" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 26 430 31" name="levels_container">
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="ng_common_info_small" position="409 5 22 18" name="champion_info" style="Overlapped" />
+		<Widget type="XButton" skin="nx_common_gold_button" position="368 29 63 28" style="Overlapped" name="champion_upgrade">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="50 1 10 10" name="notification" style="Overlapped">
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

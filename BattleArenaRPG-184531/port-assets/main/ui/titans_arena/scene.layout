@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Back" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="XButton" skin="nx_common_button_back" position="5 5 25 26" name="back" align="Top Left" style="Overlapped" />
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="38 3 100 18" align="Top Left">
+			<Property key="TextAlign" value="Left Top" />
+			<Property key="Caption" value="#{action.titans_arena.title}" />
+			<Property key="TextOutlineColour" value="#191919" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="38 21 100 10" align="Top Left" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 10 10">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4_ol" position="12 0 86 10" name="timer">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="TextOutlineColour" value="#191919" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="100 0 160 60" align="Top HCenter" name="league_panel">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="64 18 32 32" name="league_icon" style="Overlapped">
+				<OverrideType value="DelayedImageWidget" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h1_autosize" position="0 3 160 18" name="league_name" style="Overlapped">
+				<Property key="TextOutlineColour" value="#191919" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 46 160 12" style="Overlapped" name="rating_container">
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="0 0 160 12" name="rating_lb" style="Overlapped">
+					<Property key="TextOutlineColour" value="#191919" />
+					<Property key="TextColour" value="#e8c24a" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" position="330 5 86 26" name="attacks_panel" align="Right Top">
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_attack_button" style="Overlapped">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="26 2 38 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="64 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="titans_arena_attack" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" position="421 5 25 26" name="rules" align="Right Top" style="Overlapped">
+			<Widget type="Widget" skin="icon_help" position="4 3 17 17">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+		<Widget type="XButton" skin="PanelEmpty" position="5 49 46 46" align="Left Top" name="season_action_root" style="Overlapped">
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 46 46" name="season_action_scene" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="0 99 55 80" align="Left Top" name="pass_root" style="Overlapped" />
+		<Widget type="XButton" skin="nx_common_main_gui_button" position="429 49 46 46" name="rating" align="Top Right" style="Overlapped">
+			<Property key="Caption" value="#{main.rating}" />
+			<Widget type="Widget" skin="nx_main_icon_rating" position="-2 -6 50 50">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="429 100 50 50" name="leagues_info" align="Top Right" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_main_gui_button" position="0 4 46 46">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="7 4 32 32" name="league_img" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4_ol" position="0 28 46 16" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{titans_arena.league.title}" />
+					<Property key="TextOutlineColour" value="#191919" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="38 1 11 11" name="notification">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="360 268 114 48" name="do_fight" align="Bottom Right" style="Overlapped">
+			<Widget type="TextWidget" skin="nx_label_h1_autosize" position="2 12 110 20" name="label">
+				<Property key="TextOutlineColour" value="#191919" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

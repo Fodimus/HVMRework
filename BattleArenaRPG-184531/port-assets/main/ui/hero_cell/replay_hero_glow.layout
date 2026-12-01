@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 67 68" align="HCenter VStretch">
+		<Widget type="Widget" skin="PanelEmpty" position="10 10 47 48" name="hero_cell">
+			<Property key="InheritsState" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="8 0 39 39" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="MultistateWidget" skin="nx_hero_cell_frame_build" position="0 0 39 39" name="hero_frame" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="2 28 16 16" name="level_icon" align="Bottom Left">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="13 32 33 15" name="hero_stars" align="Bottom HStretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<UserString key="StarsSkin" value="nx_common_hero_star" />
+				<UserString key="StarsSize" value="11 11" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

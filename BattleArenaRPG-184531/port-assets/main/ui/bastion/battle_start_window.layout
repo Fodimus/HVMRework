@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 300" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{bastion.battle_start.title}" />
+		<Widget type="Widget" skin="nx_common_panel" position="6 30 228 232" />
+		<Widget type="Widget" skin="nx_common_panel" position="246 30 228 232" />
+		<Widget type="Widget" skin="PanelEmpty" position="6 30 224 228" name="player_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="66 38 120 14" name="rating">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="rating" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 60 220 168" name="defenders">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="Step" value="56" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="245 30 224 228" name="opponent_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="35 38 120 14" name="rating">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="Caption" value="rating" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 60 220 168" name="defenders">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="Step" value="56" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_busy" position="82 112 64 64" style="Overlapped" align="Center" name="busy" />
+		</Widget>
+		<Widget type="Widget" skin="nx_vs_text" position="214 30 51 54" />
+		<Widget type="XButton" skin="nx_common_gray_gold_button" position="180 267 120 28" style="Overlapped" name="do_attack">
+			<Property key="StateSelected" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

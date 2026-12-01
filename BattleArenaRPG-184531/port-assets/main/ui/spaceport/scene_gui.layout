@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Back" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Property key="InheritsPick" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 420 32" name="topgui_buttons_place" align="HCenter Top">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 5 105 26" name="shop_panel">
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_coins_button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 54 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="80 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="spaceport_coins" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="105 4 80 28" name="shop" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_red_dot" position="67 1 11 11" name="notification" />
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Caption" value="#{spaceport.shop}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="195 4 100 28" name="reload" style="Overlapped" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="295 5 105 26" name="tries_panel">
+				<Widget type="TextBox" skin="nx_label_h2" position="2 0 101 22" name="tries_label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="392 1 16 16" name="notification_icon">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" style="Overlapped" position="0 0 16 16" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="icon" value="icons.action_green_icon" />
+				</Widget>
+				<Widget type="TextBox" style="Overlapped" skin="nx_label_h2" position="0 -1 16 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="300 253 175 62" style="Overlapped" name="chest_button" align="Bottom Right">
+			<Widget type="SelectableWidget" skin="nx_common_blue_panel_push" position="0 0 175 62" name="chest_cell">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h2" position="8 5 100 12" name="chest_name">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="20 0 100 62" name="get_label">
+					<Property key="Caption" value="#{take}" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text8" position="9 19 100 21" align="HStretch" name="text" style="Overlapped" />
+				<Widget type="SceneObjectWidget" style="Overlapped" skin="ng_common_object" position="110 7 58 48" align="Right VStretch" name="chest">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="9 40 100 16" align="Top HStretch" name="progress" align="Stretch" style="Overlapped">
+					<Property key="Colour" value="#e49313" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 1 100 14" align="HStretch" name="label" style="Overlapped">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

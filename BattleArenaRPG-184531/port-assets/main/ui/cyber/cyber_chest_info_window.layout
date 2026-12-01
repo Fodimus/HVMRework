@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 338 298" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 66 326 196" align="Stretch" name="client_bg" />
+		<Widget type="Widget" skin="PanelEmpty" position="265 50 0 0" name="chest_pos" />
+		<Widget type="TextWidget" skin="nx_label_h1" position="6 7 209 56" name="chest_title">
+			<Property key="TextAlign" value="Right VCenter" />
+			<Property key="WordWrap" value="true" />
+			<Property key="Caption" value="#{cyber.chest_info.title}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="11 71 316 60" align="Stretch">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 3 316 14" name="text" align="Center">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="TextColour" value="#f9da0c" />
+				<Property key="Caption" value="#{cyber.chest_info.donate_rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 15 316 45" name="donate_rewards">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="11 134 316 60" align="Stretch">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 3 316 14" name="text" align="Center">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="TextColour" value="#ffffff" />
+				<Property key="Caption" value="#{cyber.chest_info.unique_rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 15 316 45" name="unique_rewards">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="11 197 316 60" align="Stretch">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 3 316 14" name="text" align="Center">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{collection.chest_info.random_rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 15 316 45" name="common_rewards">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="132 265 75 28" style="Overlapped" name="ok_btn">
+			<UserString key="PressSound" value="" />
+			<UserString key="ClickSound" value="" />
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

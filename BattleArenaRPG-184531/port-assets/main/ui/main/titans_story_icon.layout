@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" style="Overlapped" skin="PanelEmpty" position="0 0 44 42" align="Right Top" name="action_icon_root">
+		<UserString key="Cursor" value="HAND" />
+		<UserString key="ShowWidth" value="36" />
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="8 6 36 36" style="Overlapped" align="Bottom Left" name="drop_target_titans_story">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_icon_special_action" position="0 0 36 36" name="image">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedMouse" value="false" />
+				<Widget type="TextBox" skin="nx_label_h2" position="4 18 28 15" name="timer_caption">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Bottom HCenter" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="23 2 11 11" name="notification" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

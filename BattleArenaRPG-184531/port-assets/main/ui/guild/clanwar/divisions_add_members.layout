@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 344 212" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextBox" skin="nx_label_h1" position="90 2 164 26">
+			<Property key="Caption" value="#{clanwar.wnd.new_divisions.name}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 332 155">
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="8 32 336 147" name="list">
+			<Property key="ItemSize" value="36" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="22 188 150 14" name="division_1">
+			<Property key="TextAlign" value="Center" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="172 188 150 14" name="division_2">
+			<Property key="TextAlign" value="Center" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

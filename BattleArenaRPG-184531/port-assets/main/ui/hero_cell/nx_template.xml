@@ -1,0 +1,342 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_hero_cell_frame_build" version="3.2.0">
+		<Widget type="MultistateWidget" position="0 0 31 31" name="Root" align="Stretch">
+			<Widget type="Widget" skin="nx_hero_cell_frame" position="0 0 31 31" align="Stretch" />
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_1" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_1 disabled_1" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_2" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_2 disabled_2" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_3" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_3 disabled_3 normal_4 disabled_4" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_4" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_3 disabled_3" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_5" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_5 disabled_5" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_6" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_6 disabled_6" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_cell_icon" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="nx_hero_cell_mask" position="0 0 31 31" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="nx_hero_cell_frame_build" position="0 0 31 31" name="hero_frame" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_cell_frame_small_build" version="3.2.0">
+		<Widget type="MultistateWidget" position="0 0 31 31" name="Root" align="Stretch">
+			<Widget type="Widget" skin="nx_hero_cell_frame" position="0 0 31 31" align="Stretch" />
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_small_1" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_1 disabled_1" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_small_2" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_2 disabled_2" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_small_3" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_3 disabled_3 normal_4 disabled_4" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_small_4" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_3 disabled_3" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_small_5" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_5 disabled_5" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_cell_corners_small_6" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_6 disabled_6" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_cell_icon_small" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="nx_hero_cell_mask" position="0 0 31 31" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="nx_hero_cell_frame_small_build" position="0 0 31 31" name="hero_frame" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_rank_frame" version="3.2.0">
+		<Widget type="MultistateWidget" position="0 0 31 31" name="Root" align="Stretch">
+			<Widget type="Widget" skin="nx_hero_cell_frame" position="0 0 31 31" align="Stretch" />
+			<Widget type="StateVisibleWidget" skin="nx_hero_frame_corners_1" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_1 disabled_1" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_frame_corners_2" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_2 disabled_2" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_frame_corners_3" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_3 disabled_3 normal_4 disabled_4" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="StateVisibleWidget" skin="nx_hero_frame_corners_4" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_3 disabled_3" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_frame_corners_5" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_5 disabled_5" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_hero_frame_corners_6" position="0 0 31 31" align="Stretch">
+				<Property key="VisibleStates" value="normal_6 disabled_6" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_cell_with_level" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 73 73" name="Root">
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="8 6 62 62" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" position="54 5 18 18" name="mercenary_icon" align="Right Top">
+				<UserString key="icon" value="icons.currency.gold" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 52 20 20" name="level_icon" align="Bottom Left">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="12 55 56 17" name="hero_stars" align="Bottom HStretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="StarsSkin" value="nx_common_hero_star" />
+				<UserString key="StarsSize" value="15 15" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_mini_hero_cell_with_level" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 39 39" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon_small" position="5 0 34 34" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 25 14 13" name="level_icon" align="Bottom Left">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="12 26 25 8" name="hero_stars" align="Bottom HStretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="StarsSkin" value="nx_common_hero_star" />
+				<UserString key="StarsSize" value="7 7" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h3_gold" position="7 0 32 34" name="died">
+				<Property key="Caption" value="#{dead}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_mini_hero_cell_with_level_over" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 39 39" name="Root" style="Overlapped">
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon_small" position="5 0 34 34" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 25 14 13" name="level_icon" align="Bottom Left">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="12 26 25 8" name="hero_stars" align="Bottom HStretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="StarsSkin" value="nx_common_hero_star" />
+				<UserString key="StarsSize" value="7 7" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h3_gold" position="7 0 32 34" name="died">
+				<Property key="Caption" value="#{dead}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_small_hero_cell_with_level" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 51 49" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="6 0 44 44" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" position="34 -1 18 18" name="mercenary_icon" align="Right Top">
+				<UserString key="icon" value="icons.currency.gold" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 32 15 15" name="level_icon" align="Bottom Left">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="10 36 38 11" name="hero_stars" align="Bottom HStretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="StarsSkin" value="nx_common_hero_star" />
+				<UserString key="StarsSize" value="10 10" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_gold" position="6 0 44 44" name="died">
+				<Property key="Caption" value="#{dead}" />
+				<Property key="Visible" value="false" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_plate" version="3.2.0">
+		<Widget type="ClientWidget" skin="PanelEmpty" position="0 0 214 76" align="Top Left" name="Root">
+			<Widget type="TextBox" skin="nx_label_h3_ol" position="70 4 143 12" name="hero_name" />
+			<Widget type="SelectableWidget" skin="nx_common_panel" position="8 9 206 64" align="Stretch" name="hero_bg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ProgressBar" skin="nx_common_progress" position="90 49 75 12" name="progress_bar">
+					<Property key="Colour" value="#fe7100" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 1 75 10" name="progress_bar_lable">
+						<Property key="FontName" value="ng_main_7_ol" />
+						<Property key="TextColour" value="#FFFFFF" />
+						<Property key="TextOutlineColour" value="0 0 0 .5" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="88 49 12 12" name="progress_bar_icon">
+					<Property key="Visible" value="false" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.loot.icon_stone" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="65 10 150 42" name="Client" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_hero_cell_with_level" position="0 4 73 73" name="hero_cell" align="Left Top" name="icon_bg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="195 12 16 16" name="red_dot" align="Right Top">
+				<Property key="Visible" value="false" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_green_array_up" position="197 13 12 12" name="array_up" align="Stretch">
+				<Property key="Visible" value="false" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="52 8 22 22" name="soulstone_sale">
+				<Property key="Image" value="icons.soulstone_sale" />
+				<Property key="Visible" value="false" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="NeedMouse" value="true" />
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_skill_icon_small" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="nx_hero_skill_mask_15x14" position="0 0 15 14" name="Root" align="Center">
+			<Widget type="Widget" skin="nx_hero_skill_frame_15x14" position="0 0 15 14">
+				<Property key="NeedMouse" value="false" name="frame" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#F9F10B" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_hp_progress_track" version="3.2.0">
+		<Widget type="Widget" skin="nx_hero_hp_progress_fg_mask" position="0 0 100 7" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_hero_hp_progress_fg_overlay" position="0 0 100 7" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_hp_progress" version="3.2.0">
+		<Widget type="Widget" skin="nx_hero_hp_progress_bg" position="0 0 100 7" name="Root">
+			<Property key="FlowDirection" value="LeftToRight" />
+			<Property key="Range" value="100" />
+			<Property key="RangePosition" value="50" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="8" />
+			<UserString key="TrackSkin" value="nx_hero_hp_progress_track" />
+		</Widget>
+	</Resource>
+</MyGUI>

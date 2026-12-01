@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 282 182" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="39 4 24 24" name="battle_pass_icon">
+			<Property key="Image" value="guild_battle_pass.golden_pass" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h1" position="71 0 140 30" name="name">
+			<Property key="Caption" value="#{guild_bp.name}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="11 35 260 100" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1" position="8 10 244 28" align="Top Left">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{season_battle_end.title}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="8 50 244 28" align="Top Left" name="rewards_lable">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{season_battle_end.rewards.text}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" style="Overlapped" position="80 142 120 28" name="finish" align="Left Bottom">
+			<Property key="Caption" value="#{alert.reward_accept}" />
+		</Widget>
+	</Widget>
+</MyGUI>

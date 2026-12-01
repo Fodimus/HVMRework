@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 167 64" align="Top Left">
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="2 2 159 60" align="Top Left" name="cell_area" style="Overlapped">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="Widget" skin="nx_common_blue_panel_push" position="0 0 159 60" align="Top Left" name="common_bg">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="50 0 104 16" align="Center" name="title">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 10 50 50" align="Top HCenter" name="reward_container" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 10 32 24" align="Top Left" name="pass" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.season_battle.golden_pass" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="20 16 134 40" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_text7_autosize" position="35 1 96 38" name="reward_descr_lbl">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 458 95" align="Top Left" name="main_hex">
+		<UserString key="MinHeight" value="58" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="0 0 345 90" align="Stretch" name="bg">
+			<Property key="Colour" value="#307192" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="348 0 110 90" align="Stretch" name="bg_right">
+			<Property key="Colour" value="#307192" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 80 85" align="Stretch">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" style="Overlapped" position="15 7 50 50" name="tournament_icon">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="XButton" skin="ng_common_info_small" position="58 2 19 15" name="descr_info" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="3 55 75 30" name="header">
+				<Property key="WordWrap" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="85 0 260 85" align="Stretch">
+			<Widget type="Widget" skin="nx_common_panel" position="0 3 257 80" align="Stretch" name="info_panel">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+				<Widget type="Widget" skin="PanelEmpty" position="5 5 253 70" align="Stretch" name="rewards_info_panel" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="348 0 110 85" align="Stretch">
+			<Widget type="Widget" skin="nx_common_panel" position="3 3 104 80" align="Stretch" name="come_in_panel">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+				<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="3 4 97 26" name="resource_panel" align="Left Top">
+					<Widget type="TextBox" skin="nx_label_h2" position="26 2 47 20" name="label" align="Stretch">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="VCenter Right" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_currency" style="Overlapped" align="Stretch">
+						<UserString key="PressSound" value="" />
+						<UserString key="ClickSound" value="" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="75 4 22 18" name="icon" align="Stretch">
+						<Property key="InheritsPick" value="true" />
+						<UserString key="resource" value="tournament_tickets" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_green_button" position="3 31 97 22" style="Overlapped" align="Left Bottom" name="on_bnt">
+					<Property key="StateSelected" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_green_button" position="3 54 97 22" style="Overlapped" align="Left Bottom" name="on_bnt_mult">
+					<Property key="StateSelected" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

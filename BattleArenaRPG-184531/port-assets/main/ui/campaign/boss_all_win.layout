@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window_no_close" position="0 0 250 182" align="Center" layer="Info" name="Root">
+		<Widget type="TextBox" skin="nx_label_h3" position="25 10 200 12">
+			<Property key="Caption" value="#{pve_boss.all_win}" />
+		</Widget>
+		<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="99 30 52 52" name="boss_frame">
+			<Property key="Multistate" value="2" />
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="4 4 44 44" name="boss_icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="10 85 230 60">
+			<Property key="WordWrap" value="true" />
+			<Property key="Caption" value="#{pve_boss.all_win.descr}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="75 148 100 28" name="ok">
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

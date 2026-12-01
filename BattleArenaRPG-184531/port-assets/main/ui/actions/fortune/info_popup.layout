@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="ClickCatchWidget" skin="nx_nocaption_window" position="250 102 200 110" name="notification_popup" style="Popup" layer="ToolTip">
+		<UserString key="ShowSound" value="tap_gui" />
+		<Property key="Visible" value="false" />
+		<Property key="NeedMouse" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="20 20 160 70" align="Top HCenter" name="content">
+			<Property key="NeedMouse" value="false" />
+			<Widget type="TextWidget" skin="ng_label" position="0 0 160 70" name="descr" align="Top HCenter">
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#FFFFF3" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="60 80 60 22" align="Bottom HCenter" style="Overlapped" name="go_to">
+			<UserString key="PressSound" value="" />
+			<Property key="NeedMouse" value="true" />
+			<Property key="Caption" value="#{fortune.go_to.bnt_caption}" />
+		</Widget>
+	</Widget>
+</MyGUI>

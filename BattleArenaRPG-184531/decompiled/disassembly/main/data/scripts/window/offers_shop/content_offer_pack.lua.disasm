@@ -1,0 +1,1536 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	13
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"client.context"
+.constant	k3	"model.defs"
+.constant	k4	"model.constants"
+.constant	k5	"model.commands"
+.constant	k6	"ui.rewards_fill"
+.constant	k7	"ui.utils"
+.constant	k8	"client.iap"
+.constant	k9	"ui.string"
+.constant	k10	"client.utils"
+.constant	k11	"class"
+.constant	k12	"window.offers_shop.content_list"
+.constant	k13	"_init"
+.constant	k14	"process"
+.constant	k15	"update_donate"
+.constant	k16	"process_update"
+.constant	k17	"get_name"
+.constant	k18	"is_new"
+.constant	k19	"fill_items"
+.constant	k20	"fill_data"
+.constant	k21	"update_notification_state"
+.constant	k22	"is_item_usable"
+.constant	k23	"update_item_widget"
+.constant	k24	"fill_big_rewards"
+.constant	k25	"set_bg_art"
+.constant	k26	"set_hot"
+.constant	k27	"on_purchase_click"
+.constant	k28	"get_buy_info_container"
+.constant	k29	"add_converter_stones"
+.constant	k30	"check_converter"
+.constant	k31	"get_products"
+.constant	k32	"get_element_layout"
+.constant	k33	"get_sub_items_count"
+.constant	k34	"check_avalible"
+.constant	k35	"get_sub_items_size"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "client.context"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.constants"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.commands"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "ui.rewards_fill"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "ui.utils"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "client.iap"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "ui.string"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "client.utils"
+.line	10	call          r9     2     2
+.line	12	gettable     r10    r0   k11 ; k11 = "class"
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "window.offers_shop.c" (truncated)
+.line	12	call         r11     2     0
+.line	12	call         r10     0     2
+.line	19	closure      r11    f0
+.line	14	settable     r10   k13   r11 ; k13 = "_init"
+.line	32	closure      r11    f1
+.line	21	settable     r10   k14   r11 ; k14 = "process"
+.line	52	closure      r11    f2
+.line	34	settable     r10   k15   r11 ; k15 = "update_donate"
+.line	63	closure      r11    f3
+.line	54	settable     r10   k16   r11 ; k16 = "process_update"
+.line	67	closure      r11    f4
+.line	65	settable     r10   k17   r11 ; k17 = "get_name"
+.line	71	closure      r11    f5
+.line	69	settable     r10   k18   r11 ; k18 = "is_new"
+.line	95	closure      r11    f6
+.line	73	settable     r10   k19   r11 ; k19 = "fill_items"
+.line	99	closure      r11    f7
+.line	97	settable     r10   k20   r11 ; k20 = "fill_data"
+.line	110	closure      r11    f8
+.line	101	settable     r10   k21   r11 ; k21 = "update_notification_" (truncated)
+.line	114	closure      r11    f9
+.line	112	settable     r10   k22   r11 ; k22 = "is_item_usable"
+.line	229	closure      r11   f10
+.line	116	settable     r10   k23   r11 ; k23 = "update_item_widget"
+.line	237	closure      r11   f11
+.line	231	settable     r10   k24   r11 ; k24 = "fill_big_rewards"
+.line	251	closure      r11   f12
+.line	239	settable     r10   k25   r11 ; k25 = "set_bg_art"
+.line	263	closure      r11   f13
+.line	253	settable     r10   k26   r11 ; k26 = "set_hot"
+.line	267	closure      r11   f14
+.line	265	settable     r10   k27   r11 ; k27 = "on_purchase_click"
+.line	282	closure      r11   f15
+.line	269	settable     r10   k28   r11 ; k28 = "get_buy_info_contain" (truncated)
+.line	299	closure      r11   f16
+.line	284	settable     r10   k29   r11 ; k29 = "add_converter_stones"
+.line	314	closure      r11   f17
+.line	301	settable     r10   k30   r11 ; k30 = "check_converter"
+.line	328	closure      r11   f18
+.line	316	settable     r10   k31   r11 ; k31 = "get_products"
+.line	332	closure      r11   f19
+.line	330	settable     r10   k32   r11 ; k32 = "get_element_layout"
+.line	336	closure      r11   f20
+.line	334	settable     r10   k33   r11 ; k33 = "get_sub_items_count"
+.line	344	closure      r11   f21
+.line	338	settable     r10   k34   r11 ; k34 = "check_avalible"
+.line	349	closure      r11   f22
+.line	346	settable     r10   k35   r11 ; k35 = "get_sub_items_size"
+.line	351	return       r10     2
+.line	351	return        r0     1
+
+.function	main/f0
+
+.linedefined	14
+.lastlinedefined	19
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	10	true
+.upvalue	null	0	false
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"_pack_def"
+.constant	k3	"short_name"
+.constant	k4	"string"
+.constant	k5	"match"
+.constant	k6	"name"
+.constant	k7	"^offer_shop_([%w_]+)"
+
+.line	15	gettabup      r3    u0    k0 ; k0 = "baseclass"
+.line	15	gettable      r3    r3    k1 ; k1 = "_init"
+.line	15	move          r4    r0
+.line	15	move          r5    r1
+.line	15	call          r3     3     1
+.line	16	settable      r0    k2    r2 ; k2 = "_pack_def"
+.line	17	gettabup      r3    u1    k4 ; k4 = "string"
+.line	17	gettable      r3    r3    k5 ; k5 = "match"
+.line	17	gettable      r4    r2    k6 ; k6 = "name"
+.line	17	loadk         r5    k7 ; k7 = "^offer_shop_([%w_]+)"
+.line	17	call          r3     3     2
+.line	17	settable      r0    k3    r3 ; k3 = "short_name"
+.line	18	gettable      r3    r0    k3 ; k3 = "short_name"
+.line	18	settable      r0    k6    r3 ; k6 = "name"
+.line	19	return        r0     1
+
+.function	main/f1
+
+.linedefined	21
+.lastlinedefined	32
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.constant	k0	"model"
+.constant	k1	"offer_shop"
+.constant	k2	"get_pack_time_left"
+.constant	k3	"_pack_def"
+.constant	k4	"user"
+.constant	k5	"team"
+.constant	k6	"level"
+.constant	k7	"def"
+.constant	k8	0
+.constant	k9	"get_pack_last_started_at"
+.constant	k10	"time_left"
+.constant	k11	"time_last_view"
+.constant	k12	"get_user_profile_data"
+.constant	k13	"last_view_time_"
+.constant	k14	"short_name"
+.constant	k15	"last_started_at"
+.constant	k16	"visible"
+.constant	k17	true
+.constant	k18	false
+
+.line	22	gettable      r3    r1    k0 ; k0 = "model"
+.line	22	gettable      r3    r3    k1 ; k1 = "offer_shop"
+.line	22	self          r3    r3    k2 ; k2 = "get_pack_time_left"
+.line	22	gettable      r5    r0    k3 ; k3 = "_pack_def"
+.line	22	move          r6    r2
+.line	22	call          r3     4     2
+.line	23	gettable      r4    r1    k0 ; k0 = "model"
+.line	23	gettable      r4    r4    k4 ; k4 = "user"
+.line	23	gettable      r4    r4    k5 ; k5 = "team"
+.line	23	gettable      r4    r4    k6 ; k6 = "level"
+.line	23	gettable      r5    r0    k3 ; k3 = "_pack_def"
+.line	23	gettable      r5    r5    k7 ; k7 = "def"
+.line	23	gettable      r5    r5    k6 ; k6 = "level"
+.line	23	le             0    r5    r4
+.line	23	jmp            0   l40
+.line	23	le             0    k8    r3 ; k8 = 0
+.line	23	jmp            0   l40
+.line	24	gettable      r4    r1    k0 ; k0 = "model"
+.line	24	gettable      r4    r4    k1 ; k1 = "offer_shop"
+.line	24	self          r4    r4    k9 ; k9 = "get_pack_last_starte" (truncated)
+.line	24	gettable      r6    r0    k3 ; k3 = "_pack_def"
+.line	24	move          r7    r2
+.line	24	call          r4     4     2
+.line	25	settable      r0   k10    r3 ; k10 = "time_left"
+.line	26	self          r5    r1   k12 ; k12 = "get_user_profile_dat" (truncated)
+.line	26	loadk         r7   k13 ; k13 = "last_view_time_"
+.line	26	gettable      r8    r0   k14 ; k14 = "short_name"
+.line	26	concat        r7    r7    r8
+.line	26	call          r5     3     2
+.line	26	test          r5     1
+.line	26	jmp            0   l33
+.line	26	loadk         r5    k8 ; k8 = 0
+.label	l33
+.line	26	settable      r0   k11    r5 ; k11 = "time_last_view"
+.line	27	testset       r5    r4     1
+.line	27	jmp            0   l37
+.line	27	loadk         r5    k8 ; k8 = 0
+.label	l37
+.line	27	settable      r0   k15    r5 ; k15 = "last_started_at"
+.line	28	settable      r0   k16   k17 ; k17 = true
+.line	28	jmp            0   l41
+.label	l40
+.line	30	settable      r0   k16   k18 ; k18 = false
+.label	l41
+.line	32	return        r0     1
+
+.function	main/f2
+
+.linedefined	34
+.lastlinedefined	52
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"items"
+.constant	k1	"visible"
+.constant	k2	"ipairs"
+.constant	k3	"donate_def"
+.constant	k4	"get_localized_price"
+.constant	k5	"localized_price"
+.constant	k6	"log"
+.constant	k7	"info"
+.constant	k8	"update price"
+.constant	k9	"_root"
+.constant	k10	"redrawAllItems"
+
+.line	35	gettable      r1    r0    k0 ; k0 = "items"
+.line	35	test          r1     0
+.line	35	jmp            0    l7
+.line	35	gettable      r1    r0    k1 ; k1 = "visible"
+.line	35	test          r1     1
+.line	35	jmp            0    l8
+.label	l7
+.line	36	return        r0     1
+.label	l8
+.line	38	loadbool      r1     0     0
+.line	39	gettabup      r2    u0    k2 ; k2 = "ipairs"
+.line	39	gettable      r3    r0    k0 ; k0 = "items"
+.line	39	call          r2     2     4
+.line	39	jmp            0   l30
+.label	l13
+.line	40	gettable      r7    r6    k3 ; k3 = "donate_def"
+.line	40	test          r7     0
+.line	40	jmp            0   l30
+.line	41	getupval      r7    u1
+.line	41	self          r7    r7    k4 ; k4 = "get_localized_price"
+.line	41	gettable      r9    r6    k3 ; k3 = "donate_def"
+.line	41	call          r7     3     2
+.line	42	gettable      r8    r6    k5 ; k5 = "localized_price"
+.line	42	eq             1    r8    r7
+.line	42	jmp            0   l30
+.line	43	settable      r6    k5    r7 ; k5 = "localized_price"
+.line	44	gettabup      r8    u0    k6 ; k6 = "log"
+.line	44	gettable      r8    r8    k7 ; k7 = "info"
+.line	44	loadk         r9    k8 ; k8 = "update price"
+.line	44	gettable     r10    r6    k5 ; k5 = "localized_price"
+.line	44	call          r8     3     1
+.line	45	loadbool      r1     1     0
+.label	l30
+.line	39	tforcall      r2     2
+.line	39	tforloop      r4   l13
+.line	49	test          r1     0
+.line	49	jmp            0   l37
+.line	50	gettable      r2    r0    k9 ; k9 = "_root"
+.line	50	self          r2    r2   k10 ; k10 = "redrawAllItems"
+.line	50	call          r2     2     1
+.label	l37
+.line	52	return        r0     1
+
+.function	main/f3
+
+.linedefined	54
+.lastlinedefined	63
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.constant	k0	"_select_widget"
+.constant	k1	"model"
+.constant	k2	"offer_shop"
+.constant	k3	"get_pack_time_left"
+.constant	k4	"_pack_def"
+.constant	k5	"_root"
+.constant	k6	"redrawAllItems"
+.constant	k7	"update_timer"
+.constant	k8	"update_donate"
+
+.line	55	gettable      r3    r0    k0 ; k0 = "_select_widget"
+.line	55	test          r3     0
+.line	55	jmp            0   l15
+.line	56	gettable      r3    r1    k1 ; k1 = "model"
+.line	56	gettable      r3    r3    k2 ; k2 = "offer_shop"
+.line	56	self          r3    r3    k3 ; k3 = "get_pack_time_left"
+.line	56	gettable      r5    r0    k4 ; k4 = "_pack_def"
+.line	56	move          r6    r2
+.line	56	call          r3     4     3
+.line	57	test          r4     0
+.line	57	jmp            0   l15
+.line	58	gettable      r5    r0    k5 ; k5 = "_root"
+.line	58	self          r5    r5    k6 ; k6 = "redrawAllItems"
+.line	58	call          r5     2     1
+.label	l15
+.line	61	self          r3    r0    k7 ; k7 = "update_timer"
+.line	61	move          r5    r1
+.line	61	move          r6    r2
+.line	61	call          r3     4     1
+.line	62	self          r3    r0    k8 ; k8 = "update_donate"
+.line	62	call          r3     2     1
+.line	63	return        r0     1
+
+.function	main/f4
+
+.linedefined	65
+.lastlinedefined	67
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"TRSTR"
+.constant	k1	"special_offers."
+.constant	k2	"short_name"
+
+.line	66	gettabup      r1    u0    k0 ; k0 = "TRSTR"
+.line	66	loadk         r2    k1 ; k1 = "special_offers."
+.line	66	gettable      r3    r0    k2 ; k2 = "short_name"
+.line	66	concat        r2    r2    r3
+.line	66	gettable      r1    r1    r2
+.line	66	return        r1     2
+.line	67	return        r0     1
+
+.function	main/f5
+
+.linedefined	69
+.lastlinedefined	71
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.constant	k0	"visible"
+.constant	k1	"time_last_view"
+.constant	k2	"last_started_at"
+
+.line	70	gettable      r1    r0    k0 ; k0 = "visible"
+.line	70	test          r1     0
+.line	70	jmp            0   l10
+.line	70	gettable      r1    r0    k1 ; k1 = "time_last_view"
+.line	70	gettable      r2    r0    k2 ; k2 = "last_started_at"
+.line	70	lt             1    r1    r2
+.line	70	jmp            0    l9
+.line	70	loadbool      r1     0     1
+.label	l9
+.line	70	loadbool      r1     1     0
+.label	l10
+.line	70	return        r1     2
+.line	71	return        r0     1
+
+.function	main/f6
+
+.linedefined	73
+.lastlinedefined	95
+.numparams	1
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	7	true
+.upvalue	null	1	true
+.upvalue	null	4	true
+
+.constant	k0	"items"
+.constant	k1	"_pack_def"
+.constant	k2	"name"
+.constant	k3	"pairs"
+.constant	k4	"offer_pack_items"
+.constant	k5	"by_action_name_sorted"
+.constant	k6	"ipairs"
+.constant	k7	"_num"
+.constant	k8	"_def"
+.constant	k9	"id"
+.constant	k10	"donate"
+.constant	k11	"by_id"
+.constant	k12	"donate_def"
+.constant	k13	"localized_price"
+.constant	k14	"get_localized_price"
+.constant	k15	"table"
+.constant	k16	"insert"
+.constant	k17	"instance"
+.constant	k18	"model"
+.constant	k19	"offer_shop"
+.constant	k20	"need_generate_pack"
+.constant	k21	"server_time"
+.constant	k22	"execute"
+.constant	k23	"generate_offer_pack"
+.constant	k24	"action_name"
+
+.line	74	newtable      r1     0     0
+.line	74	settable      r0    k0    r1 ; k0 = "items"
+.line	75	gettable      r1    r0    k1 ; k1 = "_pack_def"
+.line	75	gettable      r1    r1    k2 ; k2 = "name"
+.line	77	gettabup      r2    u0    k3 ; k3 = "pairs"
+.line	77	gettabup      r3    u1    k4 ; k4 = "offer_pack_items"
+.line	77	gettable      r3    r3    k5 ; k5 = "by_action_name_sorte" (truncated)
+.line	77	call          r2     2     4
+.line	77	jmp            0   l40
+.label	l10
+.line	78	test          r1     0
+.line	78	jmp            0   l40
+.line	78	eq             0    r5    r1
+.line	78	jmp            0   l40
+.line	79	gettabup      r7    u0    k6 ; k6 = "ipairs"
+.line	79	move          r8    r6
+.line	79	call          r7     2     4
+.line	79	jmp            0   l38
+.label	l18
+.line	80	newtable     r12     0     0
+.line	81	settable     r12    k7   r10 ; k7 = "_num"
+.line	82	settable     r12    k8   r11 ; k8 = "_def"
+.line	83	gettable     r13   r11    k9 ; k9 = "id"
+.line	83	settable     r12    k9   r13 ; k9 = "id"
+.line	84	gettabup     r13    u1   k10 ; k10 = "donate"
+.line	84	gettable     r13   r13   k11 ; k11 = "by_id"
+.line	84	gettable     r14   r12    k9 ; k9 = "id"
+.line	84	gettable     r13   r13   r14
+.line	85	settable     r12   k12   r13 ; k12 = "donate_def"
+.line	86	getupval     r14    u2
+.line	86	self         r14   r14   k14 ; k14 = "get_localized_price"
+.line	86	move         r16   r13
+.line	86	call         r14     3     2
+.line	86	settable     r12   k13   r14 ; k13 = "localized_price"
+.line	87	gettabup     r14    u0   k15 ; k15 = "table"
+.line	87	gettable     r14   r14   k16 ; k16 = "insert"
+.line	87	gettable     r15    r0    k0 ; k0 = "items"
+.line	87	move         r16   r12
+.line	87	call         r14     3     1
+.label	l38
+.line	79	tforcall      r7     2
+.line	79	tforloop      r9   l18
+.label	l40
+.line	77	tforcall      r2     2
+.line	77	tforloop      r4   l10
+.line	91	gettabup      r2    u3   k17 ; k17 = "instance"
+.line	92	gettable      r3    r2   k18 ; k18 = "model"
+.line	92	gettable      r3    r3   k19 ; k19 = "offer_shop"
+.line	92	self          r3    r3   k20 ; k20 = "need_generate_pack"
+.line	92	move          r5    r1
+.line	92	self          r6    r2   k21 ; k21 = "server_time"
+.line	92	call          r6     2     0
+.line	92	call          r3     0     2
+.line	92	test          r3     0
+.line	92	jmp            0   l58
+.line	93	self          r3    r2   k22 ; k22 = "execute"
+.line	93	gettabup      r5    u4   k23 ; k23 = "generate_offer_pack"
+.line	93	newtable      r6     0     1
+.line	93	settable      r6   k24    r1 ; k24 = "action_name"
+.line	93	call          r5     2     0
+.line	93	call          r3     0     1
+.label	l58
+.line	95	return        r0     1
+
+.function	main/f7
+
+.linedefined	97
+.lastlinedefined	99
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.constant	k0	"fill_items"
+
+.line	98	self          r1    r0    k0 ; k0 = "fill_items"
+.line	98	call          r1     2     1
+.line	99	return        r0     1
+
+.function	main/f8
+
+.linedefined	101
+.lastlinedefined	110
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"is_new"
+.constant	k1	"instance"
+.constant	k2	"server_time"
+.constant	k3	"set_user_profile_data"
+.constant	k4	"last_view_time_"
+.constant	k5	"short_name"
+.constant	k6	"time_last_view"
+.constant	k7	"_select_widget"
+.constant	k8	"findWidget"
+.constant	k9	"notification"
+.constant	k10	"visible"
+
+.line	102	self          r1    r0    k0 ; k0 = "is_new"
+.line	102	call          r1     2     2
+.line	102	test          r1     0
+.line	102	jmp            0   l26
+.line	103	gettabup      r1    u0    k1 ; k1 = "instance"
+.line	103	self          r1    r1    k2 ; k2 = "server_time"
+.line	103	call          r1     2     2
+.line	104	gettabup      r2    u0    k1 ; k1 = "instance"
+.line	104	self          r2    r2    k3 ; k3 = "set_user_profile_dat" (truncated)
+.line	104	loadk         r4    k4 ; k4 = "last_view_time_"
+.line	104	gettable      r5    r0    k5 ; k5 = "short_name"
+.line	104	concat        r4    r4    r5
+.line	104	move          r5    r1
+.line	104	call          r2     4     1
+.line	105	settable      r0    k6    r1 ; k6 = "time_last_view"
+.line	106	gettable      r2    r0    k7 ; k7 = "_select_widget"
+.line	106	test          r2     0
+.line	106	jmp            0   l26
+.line	107	gettable      r2    r0    k7 ; k7 = "_select_widget"
+.line	107	self          r2    r2    k8 ; k8 = "findWidget"
+.line	107	loadk         r4    k9 ; k9 = "notification"
+.line	107	call          r2     3     2
+.line	107	self          r3    r0    k0 ; k0 = "is_new"
+.line	107	call          r3     2     2
+.line	107	settable      r2   k10    r3 ; k10 = "visible"
+.label	l26
+.line	110	return        r0     1
+
+.function	main/f9
+
+.linedefined	112
+.lastlinedefined	114
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"instance"
+.constant	k1	"available"
+.constant	k2	"is_reward_will_usable"
+.constant	k3	"id"
+.constant	k4	"amount"
+
+.line	113	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	113	gettable      r3    r3    k1 ; k1 = "available"
+.line	113	self          r3    r3    k2 ; k2 = "is_reward_will_usabl" (truncated)
+.line	113	newtable      r5     0     2
+.line	113	settable      r5    k3    r1 ; k3 = "id"
+.line	113	settable      r5    k4    r2 ; k4 = "amount"
+.line	113	tailcall      r3     3
+.line	113	return        r3     0
+.line	114	return        r0     1
+
+.function	main/f10
+
+.linedefined	116
+.lastlinedefined	229
+.numparams	3
+.is_vararg	0
+.maxstacksize	21
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	5	true
+.upvalue	null	8	true
+.upvalue	null	0	true
+
+.constant	k0	"set_bg_art"
+.constant	k1	"set_hot"
+.constant	k2	"instance"
+.constant	k3	"server_time"
+.constant	k4	"model"
+.constant	k5	"offer_shop"
+.constant	k6	"id"
+.constant	k7	"get_curr_taken"
+.constant	k8	"_def"
+.constant	k9	"available_purchase_count"
+.constant	k10	"ipairs"
+.constant	k11	"rewards"
+.constant	k12	"type"
+.constant	k13	"extra_reward_type"
+.constant	k14	"energy"
+.constant	k15	"tournament_tickets"
+.constant	k16	"table"
+.constant	k17	"insert"
+.constant	k18	"special_rewards"
+.constant	k19	"offer_pack_reward_type"
+.constant	k20	"pair_chest"
+.constant	k21	"amount"
+.constant	k22	"offset"
+.constant	k23	"x"
+.constant	k24	4
+.constant	k25	"y"
+.constant	k26	0
+.constant	k27	"skin_silver_shop"
+.constant	k28	"skin_gold_shop"
+.constant	k29	"skin_royal_shop"
+.constant	k30	nil
+.constant	k31	"skin_chest"
+.constant	k32	"chest_type"
+.constant	k33	1
+.constant	k34	"item_quality"
+.constant	k35	"get_item_in_hero_pack"
+.constant	k36	"reward_type"
+.constant	k37	"item"
+.constant	k38	"notification"
+.constant	k39	"is_item_usable"
+.constant	k40	"donate_def"
+.constant	k41	"gems"
+.constant	k42	"donate"
+.constant	k43	"gems_all"
+.constant	k44	"findWidget"
+.constant	k45	"rewards_container"
+.constant	k46	"size"
+.constant	k47	86
+.constant	k48	40
+.constant	k49	"position"
+.constant	k50	15
+.constant	k51	62
+.constant	k52	"destroyAllChilds"
+.constant	k53	"fill_mixed"
+.constant	k54	20
+.constant	k55	"scale"
+.constant	k56	1.25
+.constant	k57	"step"
+.constant	k58	43
+.constant	k59	"pair_chest_scale"
+.constant	k60	1.16
+.constant	k61	"popup"
+.constant	k62	"_window"
+.constant	k63	"item_popup"
+.constant	k64	"big_reward_container"
+.constant	k65	"fill_big_rewards"
+.constant	k66	"get_buy_info_container"
+.constant	k67	"log"
+.constant	k68	"info"
+.constant	k69	"action_name"
+.constant	k70	"not found container"
+.constant	k71	"localized_price"
+.constant	k72	"buy"
+.constant	k73	"findSkinWidget"
+.constant	k74	"purchase_bnt_lb"
+.constant	k75	"caption"
+.constant	k76	"int_to_string"
+.constant	k77	"vip_points"
+.constant	k78	"vip_points_tb"
+.constant	k79	"format"
+.constant	k80	"TRSTR"
+.constant	k81	"vip_shop.base_gems_format"
+.constant	k82	"points"
+.constant	k83	"eventMouseButtonClick"
+.constant	k84	"visible"
+.constant	k85	true
+.constant	k86	"bought_caption"
+.constant	k87	false
+.constant	k88	"add_converter_stones"
+
+.line	117	self          r3    r0    k0 ; k0 = "set_bg_art"
+.line	117	move          r5    r1
+.line	117	call          r3     3     1
+.line	118	self          r3    r0    k1 ; k1 = "set_hot"
+.line	118	move          r5    r1
+.line	118	move          r6    r2
+.line	118	call          r3     4     1
+.line	119	newtable      r3     0     0
+.line	120	gettabup      r4    u0    k2 ; k2 = "instance"
+.line	121	self          r5    r4    k3 ; k3 = "server_time"
+.line	121	call          r5     2     2
+.line	123	gettable      r6    r4    k4 ; k4 = "model"
+.line	123	gettable      r6    r6    k5 ; k5 = "offer_shop"
+.line	123	gettable      r7    r2    k6 ; k6 = "id"
+.line	123	gettable      r6    r6    r7
+.line	123	self          r6    r6    k7 ; k7 = "get_curr_taken"
+.line	123	move          r8    r5
+.line	123	call          r6     3     2
+.line	124	gettable      r7    r2    k8 ; k8 = "_def"
+.line	124	gettable      r7    r7    k9 ; k9 = "available_purchase_c" (truncated)
+.line	124	sub           r7    r7    r6
+.line	125	loadnil       r8     0
+.line	127	gettabup      r9    u1   k10 ; k10 = "ipairs"
+.line	127	gettable     r10    r2    k8 ; k8 = "_def"
+.line	127	gettable     r10   r10   k11 ; k11 = "rewards"
+.line	127	call          r9     2     4
+.line	127	jmp            0   l48
+.label	l28
+.line	128	gettable     r14   r13   k12 ; k12 = "type"
+.line	128	gettabup     r15    u2   k13 ; k13 = "extra_reward_type"
+.line	128	gettable     r15   r15   k14 ; k14 = "energy"
+.line	128	eq             1   r14   r15
+.line	128	jmp            0   l38
+.line	128	gettable     r14   r13   k12 ; k12 = "type"
+.line	128	gettabup     r15    u2   k13 ; k13 = "extra_reward_type"
+.line	128	gettable     r15   r15   k15 ; k15 = "tournament_tickets"
+.line	128	eq             0   r14   r15
+.line	128	jmp            0   l43
+.label	l38
+.line	129	newtable     r14     1     0
+.line	129	move         r15   r13
+.line	129	setlist      r14     1     1
+.line	129	move          r8   r14
+.line	129	jmp            0   l48
+.label	l43
+.line	131	gettabup     r14    u1   k16 ; k16 = "table"
+.line	131	gettable     r14   r14   k17 ; k17 = "insert"
+.line	131	move         r15    r3
+.line	131	move         r16   r13
+.line	131	call         r14     3     1
+.label	l48
+.line	127	tforcall      r9     2
+.line	127	tforloop     r11   l28
+.line	135	gettabup      r9    u1   k10 ; k10 = "ipairs"
+.line	135	gettable     r10    r2    k8 ; k8 = "_def"
+.line	135	gettable     r10   r10   k18 ; k18 = "special_rewards"
+.line	135	call          r9     2     4
+.line	135	jmp            0  l159
+.label	l55
+.line	136	gettable     r14   r13   k12 ; k12 = "type"
+.line	136	gettabup     r15    u2   k19 ; k19 = "offer_pack_reward_ty" (truncated)
+.line	136	gettable     r15   r15   k20 ; k20 = "pair_chest"
+.line	136	eq             0   r14   r15
+.line	136	jmp            0   l85
+.line	137	newtable     r14     0     4
+.line	138	gettabup     r15    u2   k13 ; k13 = "extra_reward_type"
+.line	138	gettable     r15   r15   k20 ; k20 = "pair_chest"
+.line	138	settable     r14   k12   r15 ; k12 = "type"
+.line	139	gettable     r15   r13    k6 ; k6 = "id"
+.line	139	settable     r14    k6   r15 ; k6 = "id"
+.line	140	gettable     r15   r13   k21 ; k21 = "amount"
+.line	140	settable     r14   k21   r15 ; k21 = "amount"
+.line	141	newtable     r15     0     2
+.line	142	settable     r15   k23   k24 ; k24 = 4
+.line	143	settable     r15   k25   k26 ; k26 = 0
+.line	144	settable     r14   k22   r15 ; k22 = "offset"
+.line	146	test          r8     1
+.line	146	jmp            0   l79
+.line	147	newtable     r15     1     0
+.line	147	move         r16   r14
+.line	147	setlist      r15     1     1
+.line	147	move          r8   r15
+.line	147	jmp            0  l159
+.label	l79
+.line	149	gettabup     r15    u1   k16 ; k16 = "table"
+.line	149	gettable     r15   r15   k17 ; k17 = "insert"
+.line	149	move         r16    r3
+.line	149	move         r17   r14
+.line	149	call         r15     3     1
+.line	150	jmp            0  l159
+.label	l85
+.line	151	gettable     r14   r13   k12 ; k12 = "type"
+.line	151	gettabup     r15    u2   k19 ; k19 = "offer_pack_reward_ty" (truncated)
+.line	151	gettable     r15   r15   k27 ; k27 = "skin_silver_shop"
+.line	151	eq             1   r14   r15
+.line	151	jmp            0  l100
+.line	152	gettable     r14   r13   k12 ; k12 = "type"
+.line	152	gettabup     r15    u2   k19 ; k19 = "offer_pack_reward_ty" (truncated)
+.line	152	gettable     r15   r15   k28 ; k28 = "skin_gold_shop"
+.line	152	eq             1   r14   r15
+.line	152	jmp            0  l100
+.line	153	gettable     r14   r13   k12 ; k12 = "type"
+.line	153	gettabup     r15    u2   k19 ; k19 = "offer_pack_reward_ty" (truncated)
+.line	153	gettable     r15   r15   k29 ; k29 = "skin_royal_shop"
+.line	153	eq             0   r14   r15
+.line	153	jmp            0  l125
+.label	l100
+.line	154	newtable     r14     0     5
+.line	155	settable     r14    k6   k30 ; k30 = nil
+.line	156	settable     r14   k12   k31 ; k31 = "skin_chest"
+.line	157	gettabup     r15    u2   k19 ; k19 = "offer_pack_reward_ty" (truncated)
+.line	157	gettable     r16   r13   k12 ; k12 = "type"
+.line	157	gettable     r15   r15   r16
+.line	157	settable     r14   k32   r15 ; k32 = "chest_type"
+.line	158	settable     r14   k21   k33 ; k33 = 1
+.line	159	newtable     r15     0     2
+.line	160	settable     r15   k23   k24 ; k24 = 4
+.line	161	settable     r15   k25   k26 ; k26 = 0
+.line	162	settable     r14   k22   r15 ; k22 = "offset"
+.line	164	test          r8     1
+.line	164	jmp            0  l119
+.line	165	newtable     r15     1     0
+.line	165	move         r16   r14
+.line	165	setlist      r15     1     1
+.line	165	move          r8   r15
+.line	165	jmp            0  l159
+.label	l119
+.line	167	gettabup     r15    u1   k16 ; k16 = "table"
+.line	167	gettable     r15   r15   k17 ; k17 = "insert"
+.line	167	move         r16    r3
+.line	167	move         r17   r14
+.line	167	call         r15     3     1
+.line	168	jmp            0  l159
+.label	l125
+.line	169	gettable     r14   r13   k12 ; k12 = "type"
+.line	169	gettabup     r15    u2   k19 ; k19 = "offer_pack_reward_ty" (truncated)
+.line	169	gettable     r15   r15   k34 ; k34 = "item_quality"
+.line	169	eq             0   r14   r15
+.line	169	jmp            0  l159
+.line	170	gettable     r14    r4    k4 ; k4 = "model"
+.line	170	gettable     r14   r14    k5 ; k5 = "offer_shop"
+.line	170	gettable     r15    r2    k6 ; k6 = "id"
+.line	170	gettable     r14   r14   r15
+.line	171	self         r15   r14   k35 ; k35 = "get_item_in_hero_pac" (truncated)
+.line	171	move         r17    r5
+.line	171	call         r15     3     2
+.line	172	newtable     r16     0     4
+.line	173	gettabup     r17    u2   k36 ; k36 = "reward_type"
+.line	173	gettable     r17   r17   k37 ; k37 = "item"
+.line	173	settable     r16   k12   r17 ; k12 = "type"
+.line	174	settable     r16    k6   r15 ; k6 = "id"
+.line	175	gettable     r17   r13   k21 ; k21 = "amount"
+.line	175	settable     r16   k21   r17 ; k21 = "amount"
+.line	176	lt             0   k26    r7 ; k26 = 0
+.line	176	jmp            0  l151
+.line	176	self         r17    r0   k39 ; k39 = "is_item_usable"
+.line	176	move         r19   r15
+.line	176	gettable     r20   r13   k21 ; k21 = "amount"
+.line	176	call         r17     4     2
+.line	176	jmp            0  l153
+.label	l151
+.line	176	loadbool     r17     0     1
+.line	176	loadbool     r17     1     0
+.label	l153
+.line	176	settable     r16   k38   r17 ; k38 = "notification"
+.line	178	gettabup     r17    u1   k16 ; k16 = "table"
+.line	178	gettable     r17   r17   k17 ; k17 = "insert"
+.line	178	move         r18    r3
+.line	178	move         r19   r16
+.line	178	call         r17     3     1
+.label	l159
+.line	135	tforcall      r9     2
+.line	135	tforloop     r11   l55
+.line	182	gettable      r9    r2   k40 ; k40 = "donate_def"
+.line	184	gettabup     r10    u1   k16 ; k16 = "table"
+.line	184	gettable     r10   r10   k17 ; k17 = "insert"
+.line	184	move         r11    r3
+.line	184	newtable     r12     0     2
+.line	185	gettabup     r13    u2   k36 ; k36 = "reward_type"
+.line	185	gettable     r13   r13   k41 ; k41 = "gems"
+.line	185	settable     r12   k12   r13 ; k12 = "type"
+.line	186	gettabup     r13    u0    k2 ; k2 = "instance"
+.line	186	gettable     r13   r13    k4 ; k4 = "model"
+.line	186	gettable     r13   r13   k42 ; k42 = "donate"
+.line	186	gettable     r14    r9    k6 ; k6 = "id"
+.line	186	gettable     r13   r13   r14
+.line	186	self         r13   r13   k43 ; k43 = "gems_all"
+.line	186	call         r13     2     2
+.line	186	settable     r12   k21   r13 ; k21 = "amount"
+.line	184	call         r10     3     1
+.line	188	self         r10    r1   k44 ; k44 = "findWidget"
+.line	188	loadk        r12   k45 ; k45 = "rewards_container"
+.line	188	call         r10     3     2
+.line	189	newtable     r11     2     0
+.line	189	loadk        r12   k47 ; k47 = 86
+.line	189	loadk        r13   k48 ; k48 = 40
+.line	189	setlist      r11     2     1
+.line	189	settable     r10   k46   r11 ; k46 = "size"
+.line	190	newtable     r11     2     0
+.line	190	loadk        r12   k50 ; k50 = 15
+.line	190	loadk        r13   k51 ; k51 = 62
+.line	190	setlist      r11     2     1
+.line	190	settable     r10   k49   r11 ; k49 = "position"
+.line	191	self         r11   r10   k52 ; k52 = "destroyAllChilds"
+.line	191	call         r11     2     1
+.line	192	gettabup     r11    u3   k53 ; k53 = "fill_mixed"
+.line	192	move         r12   r10
+.line	192	move         r13    r3
+.line	192	newtable     r14     0     6
+.line	193	len          r15    r3
+.line	193	eq             0   r15   k33 ; k33 = 1
+.line	193	jmp            0  l203
+.line	193	loadk        r15   k54 ; k54 = 20
+.line	193	test         r15     1
+.line	193	jmp            0  l204
+.label	l203
+.line	193	loadk        r15   k26 ; k26 = 0
+.label	l204
+.line	193	settable     r14   k23   r15 ; k23 = "x"
+.line	194	settable     r14   k25   k26 ; k26 = 0
+.line	195	settable     r14   k55   k56 ; k56 = 1.25
+.line	196	settable     r14   k57   k58 ; k58 = 43
+.line	197	settable     r14   k59   k60 ; k60 = 1.16
+.line	198	gettable     r15    r0   k62 ; k62 = "_window"
+.line	198	gettable     r15   r15   k63 ; k63 = "item_popup"
+.line	198	settable     r14   k61   r15 ; k61 = "popup"
+.line	192	call         r11     4     1
+.line	201	self         r11    r1   k44 ; k44 = "findWidget"
+.line	201	loadk        r13   k64 ; k64 = "big_reward_container"
+.line	201	call         r11     3     2
+.line	202	test         r11     0
+.line	202	jmp            0  l224
+.line	202	test          r8     0
+.line	202	jmp            0  l224
+.line	203	self         r12    r0   k65 ; k65 = "fill_big_rewards"
+.line	203	move         r14   r11
+.line	203	move         r15    r8
+.line	203	call         r12     4     1
+.label	l224
+.line	206	self         r12    r0   k66 ; k66 = "get_buy_info_contain" (truncated)
+.line	206	move         r14    r1
+.line	206	move         r15    r2
+.line	206	lt             1   k26    r7 ; k26 = 0
+.line	206	jmp            0  l230
+.line	206	loadbool     r16     0     1
+.label	l230
+.line	206	loadbool     r16     1     0
+.line	206	call         r12     5     2
+.line	207	test         r12     1
+.line	207	jmp            0  l242
+.line	208	gettabup     r13    u1   k67 ; k67 = "log"
+.line	208	gettable     r13   r13   k68 ; k68 = "info"
+.line	208	gettable     r14    r2    k8 ; k8 = "_def"
+.line	208	gettable     r14   r14   k69 ; k69 = "action_name"
+.line	208	loadk        r15   k70 ; k70 = "not found container"
+.line	208	concat       r14   r14   r15
+.line	208	call         r13     2     1
+.line	209	return        r0     1
+.label	l242
+.line	212	gettable     r13    r2   k71 ; k71 = "localized_price"
+.line	213	self         r14   r12   k44 ; k44 = "findWidget"
+.line	213	loadk        r16   k72 ; k72 = "buy"
+.line	213	call         r14     3     2
+.line	213	self         r14   r14   k73 ; k73 = "findSkinWidget"
+.line	213	loadk        r16   k74 ; k74 = "purchase_bnt_lb"
+.line	213	call         r14     3     2
+.line	213	settable     r14   k75   r13 ; k75 = "caption"
+.line	214	gettabup     r14    u4   k76 ; k76 = "int_to_string"
+.line	214	gettable     r15    r9   k77 ; k77 = "vip_points"
+.line	214	test         r15     1
+.line	214	jmp            0  l255
+.line	214	gettable     r15    r9   k41 ; k41 = "gems"
+.label	l255
+.line	214	call         r14     2     2
+.line	215	self         r15   r12   k44 ; k44 = "findWidget"
+.line	215	loadk        r17   k78 ; k78 = "vip_points_tb"
+.line	215	call         r15     3     2
+.line	215	gettabup     r16    u5   k79 ; k79 = "format"
+.line	215	newtable     r17     1     1
+.line	215	gettabup     r18    u1   k80 ; k80 = "TRSTR"
+.line	215	gettable     r18   r18   k81 ; k81 = "vip_shop.base_gems_f" (truncated)
+.line	215	settable     r17   k82   r14 ; k82 = "points"
+.line	215	setlist      r17     1     1
+.line	215	call         r16     2     2
+.line	215	settable     r15   k75   r16 ; k75 = "caption"
+.line	216	lt             0   k26    r7 ; k26 = 0
+.line	216	jmp            0  l284
+.line	217	self         r15   r12   k44 ; k44 = "findWidget"
+.line	217	loadk        r17   k72 ; k72 = "buy"
+.line	217	call         r15     3     2
+.line	217	self         r15   r15   k83 ; k83 = "eventMouseButtonClic" (truncated)
+.line	219	closure      r17    f0
+.line	217	call         r15     3     1
+.line	220	self         r15   r12   k44 ; k44 = "findWidget"
+.line	220	loadk        r17   k72 ; k72 = "buy"
+.line	220	call         r15     3     2
+.line	220	settable     r15   k84   k85 ; k85 = true
+.line	221	self         r15   r12   k44 ; k44 = "findWidget"
+.line	221	loadk        r17   k86 ; k86 = "bought_caption"
+.line	221	call         r15     3     2
+.line	221	settable     r15   k84   k87 ; k87 = false
+.line	221	jmp            0  l292
+.label	l284
+.line	223	self         r15   r12   k44 ; k44 = "findWidget"
+.line	223	loadk        r17   k72 ; k72 = "buy"
+.line	223	call         r15     3     2
+.line	223	settable     r15   k84   k87 ; k87 = false
+.line	224	self         r15   r12   k44 ; k44 = "findWidget"
+.line	224	loadk        r17   k86 ; k86 = "bought_caption"
+.line	224	call         r15     3     2
+.line	224	settable     r15   k84   k85 ; k85 = true
+.label	l292
+.line	228	self         r15    r0   k88 ; k88 = "add_converter_stones"
+.line	228	move         r17    r1
+.line	228	gettable     r18    r2    k8 ; k8 = "_def"
+.line	228	call         r15     4     1
+.line	229	return        r0     1
+
+.function	main/f10/f0
+
+.linedefined	217
+.lastlinedefined	219
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	0	true
+.upvalue	null	2	true
+.upvalue	null	1	true
+
+.constant	k0	"on_purchase_click"
+
+.line	218	getupval      r0    u0
+.line	218	self          r0    r0    k0 ; k0 = "on_purchase_click"
+.line	218	getupval      r2    u1
+.line	218	getupval      r3    u2
+.line	218	call          r0     4     1
+.line	219	return        r0     1
+
+.function	main/f11
+
+.linedefined	231
+.lastlinedefined	237
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"destroyAllChilds"
+.constant	k1	"fill_mixed"
+.constant	k2	"scale"
+.constant	k3	1.7
+.constant	k4	"popup"
+.constant	k5	"_window"
+.constant	k6	"item_popup"
+
+.line	232	self          r3    r1    k0 ; k0 = "destroyAllChilds"
+.line	232	call          r3     2     1
+.line	233	gettabup      r3    u0    k1 ; k1 = "fill_mixed"
+.line	233	move          r4    r1
+.line	233	move          r5    r2
+.line	233	newtable      r6     0     2
+.line	234	settable      r6    k2    k3 ; k3 = 1.7
+.line	235	gettable      r7    r0    k5 ; k5 = "_window"
+.line	235	gettable      r7    r7    k6 ; k6 = "item_popup"
+.line	235	settable      r6    k4    r7 ; k4 = "popup"
+.line	233	call          r3     4     1
+.line	237	return        r0     1
+
+.function	main/f12
+
+.linedefined	239
+.lastlinedefined	251
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"findWidget"
+.constant	k1	"bg_glow"
+.constant	k2	"application"
+.constant	k3	"resources"
+.constant	k4	"GetDelayedImage"
+.constant	k5	"gamedata/art/offer_packs/bg_glow.nxi"
+.constant	k6	"image"
+.constant	k7	"alpha"
+.constant	k8	0.75
+.constant	k9	"bg_art"
+.constant	k10	"gamedata/art/offer_packs/glow.nxi"
+
+.line	240	self          r2    r1    k0 ; k0 = "findWidget"
+.line	240	loadk         r4    k1 ; k1 = "bg_glow"
+.line	240	call          r2     3     2
+.line	241	gettabup      r3    u0    k2 ; k2 = "application"
+.line	241	gettable      r3    r3    k3 ; k3 = "resources"
+.line	241	self          r3    r3    k4 ; k4 = "GetDelayedImage"
+.line	241	loadk         r5    k5 ; k5 = "gamedata/art/offer_p" (truncated)
+.line	241	call          r3     3     2
+.line	242	test          r3     0
+.line	242	jmp            0   l15
+.line	242	test          r2     0
+.line	242	jmp            0   l15
+.line	243	settable      r2    k6    r3 ; k6 = "image"
+.line	244	settable      r2    k7    k8 ; k8 = 0.75
+.label	l15
+.line	246	self          r4    r1    k0 ; k0 = "findWidget"
+.line	246	loadk         r6    k9 ; k9 = "bg_art"
+.line	246	call          r4     3     2
+.line	247	gettabup      r5    u0    k2 ; k2 = "application"
+.line	247	gettable      r5    r5    k3 ; k3 = "resources"
+.line	247	self          r5    r5    k4 ; k4 = "GetDelayedImage"
+.line	247	loadk         r7   k10 ; k10 = "gamedata/art/offer_p" (truncated)
+.line	247	call          r5     3     2
+.line	248	test          r5     0
+.line	248	jmp            0   l28
+.line	248	test          r4     0
+.line	248	jmp            0   l28
+.line	249	settable      r4    k6    r5 ; k6 = "image"
+.label	l28
+.line	251	return        r0     1
+
+.function	main/f13
+
+.linedefined	253
+.lastlinedefined	263
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.constant	k0	"findWidget"
+.constant	k1	"hot"
+.constant	k2	"donate_def"
+.constant	k3	"sale"
+.constant	k4	"visible"
+.constant	k5	"hot_count"
+.constant	k6	"caption"
+.constant	k7	"x"
+
+.line	254	self          r3    r1    k0 ; k0 = "findWidget"
+.line	254	loadk         r5    k1 ; k1 = "hot"
+.line	254	call          r3     3     2
+.line	255	test          r3     0
+.line	255	jmp            0   l20
+.line	256	gettable      r4    r2    k2 ; k2 = "donate_def"
+.line	257	testset       r5    r4     0
+.line	257	jmp            0   l10
+.line	257	gettable      r5    r4    k3 ; k3 = "sale"
+.label	l10
+.line	258	settable      r3    k4    r5 ; k4 = "visible"
+.line	259	test          r5     0
+.line	259	jmp            0   l20
+.line	260	self          r6    r1    k0 ; k0 = "findWidget"
+.line	260	loadk         r8    k5 ; k5 = "hot_count"
+.line	260	call          r6     3     2
+.line	260	loadk         r7    k7 ; k7 = "x"
+.line	260	move          r8    r5
+.line	260	concat        r7    r7    r8
+.line	260	settable      r6    k6    r7 ; k6 = "caption"
+.label	l20
+.line	263	return        r0     1
+
+.function	main/f14
+
+.linedefined	265
+.lastlinedefined	267
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.constant	k0	"_window"
+.constant	k1	"on_purchase_item"
+.constant	k2	"donate_def"
+
+.line	266	gettable      r3    r0    k0 ; k0 = "_window"
+.line	266	self          r3    r3    k1 ; k1 = "on_purchase_item"
+.line	266	move          r5    r0
+.line	266	gettable      r6    r1    k2 ; k2 = "donate_def"
+.line	266	move          r7    r2
+.line	266	call          r3     5     1
+.line	267	return        r0     1
+
+.function	main/f15
+
+.linedefined	269
+.lastlinedefined	282
+.numparams	4
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.constant	k0	"findWidget"
+.constant	k1	"old_price_tb"
+.constant	k2	"visible"
+.constant	k3	false
+.constant	k4	"base_container"
+.constant	k5	"old_price_container"
+.constant	k6	true
+
+.line	270	test          r3     0
+.line	270	jmp            0   l22
+.line	271	self          r4    r1    k0 ; k0 = "findWidget"
+.line	271	loadk         r6    k1 ; k1 = "old_price_tb"
+.line	271	call          r4     3     2
+.line	272	settable      r4    k2    k3 ; k3 = false
+.line	273	gettable      r5    r4    k2 ; k2 = "visible"
+.line	273	test          r5     0
+.line	273	jmp            0   l22
+.line	274	self          r5    r1    k0 ; k0 = "findWidget"
+.line	274	loadk         r7    k4 ; k4 = "base_container"
+.line	274	call          r5     3     2
+.line	274	settable      r5    k2    k3 ; k3 = false
+.line	275	self          r5    r1    k0 ; k0 = "findWidget"
+.line	275	loadk         r7    k5 ; k5 = "old_price_container"
+.line	275	call          r5     3     2
+.line	275	settable      r5    k2    k6 ; k6 = true
+.line	276	self          r5    r1    k0 ; k0 = "findWidget"
+.line	276	loadk         r7    k5 ; k5 = "old_price_container"
+.line	276	tailcall      r5     3
+.line	276	return        r5     0
+.label	l22
+.line	279	self          r4    r1    k0 ; k0 = "findWidget"
+.line	279	loadk         r6    k5 ; k5 = "old_price_container"
+.line	279	call          r4     3     2
+.line	279	settable      r4    k2    k3 ; k3 = false
+.line	280	self          r4    r1    k0 ; k0 = "findWidget"
+.line	280	loadk         r6    k4 ; k4 = "base_container"
+.line	280	call          r4     3     2
+.line	280	settable      r4    k2    k6 ; k6 = true
+.line	281	self          r4    r1    k0 ; k0 = "findWidget"
+.line	281	loadk         r6    k4 ; k4 = "base_container"
+.line	281	tailcall      r4     3
+.line	281	return        r4     0
+.line	282	return        r0     1
+
+.function	main/f16
+
+.linedefined	284
+.lastlinedefined	299
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"converter_stones"
+.constant	k1	0
+.constant	k2	"findWidget"
+.constant	k3	"quantum_converter"
+.constant	k4	"instance"
+.constant	k5	"model"
+.constant	k6	"actions"
+.constant	k7	"get"
+.constant	k8	"server_time"
+.constant	k9	"active"
+.constant	k10	"visible"
+.constant	k11	true
+.constant	k12	"#ffffff+"
+.constant	k13	"tostring"
+.constant	k14	"TRSTR"
+.constant	k15	"icon_converter_stone"
+.constant	k16	"stone_count"
+.constant	k17	"caption"
+.constant	k18	false
+
+.line	285	gettable      r3    r2    k0 ; k0 = "converter_stones"
+.line	285	test          r3     0
+.line	285	jmp            0   l37
+.line	285	gettable      r3    r2    k0 ; k0 = "converter_stones"
+.line	285	lt             0    k1    r3 ; k1 = 0
+.line	285	jmp            0   l37
+.line	286	self          r3    r1    k2 ; k2 = "findWidget"
+.line	286	loadk         r5    k3 ; k3 = "quantum_converter"
+.line	286	call          r3     3     2
+.line	287	test          r3     0
+.line	287	jmp            0   l37
+.line	288	gettabup      r4    u0    k4 ; k4 = "instance"
+.line	289	gettable      r5    r4    k5 ; k5 = "model"
+.line	289	gettable      r5    r5    k6 ; k6 = "actions"
+.line	289	self          r5    r5    k7 ; k7 = "get"
+.line	289	loadk         r7    k3 ; k3 = "quantum_converter"
+.line	289	self          r8    r4    k8 ; k8 = "server_time"
+.line	289	call          r8     2     0
+.line	289	call          r5     0     2
+.line	290	gettable      r6    r5    k9 ; k9 = "active"
+.line	290	test          r6     0
+.line	290	jmp            0   l36
+.line	291	settable      r3   k10   k11 ; k11 = true
+.line	292	loadk         r6   k12 ; k12 = "#ffffff+"
+.line	292	gettabup      r7    u1   k13 ; k13 = "tostring"
+.line	292	gettable      r8    r2    k0 ; k0 = "converter_stones"
+.line	292	call          r7     2     2
+.line	292	gettabup      r8    u1   k14 ; k14 = "TRSTR"
+.line	292	gettable      r8    r8   k15 ; k15 = "icon_converter_stone"
+.line	292	concat        r6    r6    r8
+.line	293	self          r7    r3    k2 ; k2 = "findWidget"
+.line	293	loadk         r9   k16 ; k16 = "stone_count"
+.line	293	call          r7     3     2
+.line	293	settable      r7   k17    r6 ; k17 = "caption"
+.line	293	jmp            0   l37
+.label	l36
+.line	295	settable      r3   k10   k18 ; k18 = false
+.label	l37
+.line	299	return        r0     1
+
+.function	main/f17
+
+.linedefined	301
+.lastlinedefined	314
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"_pack_def"
+.constant	k1	"name"
+.constant	k2	"offer_pack_items"
+.constant	k3	"by_action_name_sorted"
+.constant	k4	"ipairs"
+.constant	k5	"converter_stones"
+.constant	k6	""
+.constant	k7	0
+
+.line	302	gettable      r1    r0    k0 ; k0 = "_pack_def"
+.line	302	gettable      r1    r1    k1 ; k1 = "name"
+.line	303	test          r1     1
+.line	303	jmp            0    l6
+.line	304	return        r0     1
+.label	l6
+.line	306	gettabup      r2    u0    k2 ; k2 = "offer_pack_items"
+.line	306	gettable      r2    r2    k3 ; k3 = "by_action_name_sorte" (truncated)
+.line	306	gettable      r2    r2    r1
+.line	307	gettabup      r3    u1    k4 ; k4 = "ipairs"
+.line	307	move          r4    r2
+.line	307	call          r3     2     4
+.line	307	jmp            0   l22
+.label	l13
+.line	308	gettable      r8    r7    k5 ; k5 = "converter_stones"
+.line	309	test          r8     0
+.line	309	jmp            0   l22
+.line	309	eq             1    r8    k6 ; k6 = ""
+.line	309	jmp            0   l22
+.line	309	eq             1    r8    k7 ; k7 = 0
+.line	309	jmp            0   l22
+.line	310	loadbool      r9     1     0
+.line	310	return        r9     2
+.label	l22
+.line	307	tforcall      r3     2
+.line	307	tforloop      r5   l13
+.line	313	loadbool      r3     0     0
+.line	313	return        r3     2
+.line	314	return        r0     1
+
+.function	main/f18
+
+.linedefined	316
+.lastlinedefined	328
+.numparams	1
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"_pack_def"
+.constant	k1	"name"
+.constant	k2	"pairs"
+.constant	k3	"offer_pack_items"
+.constant	k4	"by_action_name_sorted"
+.constant	k5	"ipairs"
+.constant	k6	"donate"
+.constant	k7	"by_id"
+.constant	k8	"id"
+.constant	k9	"table"
+.constant	k10	"insert"
+
+.line	317	gettable      r1    r0    k0 ; k0 = "_pack_def"
+.line	317	gettable      r1    r1    k1 ; k1 = "name"
+.line	318	newtable      r2     0     0
+.line	319	gettabup      r3    u0    k2 ; k2 = "pairs"
+.line	319	gettabup      r4    u1    k3 ; k3 = "offer_pack_items"
+.line	319	gettable      r4    r4    k4 ; k4 = "by_action_name_sorte" (truncated)
+.line	319	call          r3     2     4
+.line	319	jmp            0   l28
+.label	l9
+.line	320	test          r1     0
+.line	320	jmp            0   l28
+.line	320	eq             0    r6    r1
+.line	320	jmp            0   l28
+.line	321	gettabup      r8    u0    k5 ; k5 = "ipairs"
+.line	321	move          r9    r7
+.line	321	call          r8     2     4
+.line	321	jmp            0   l26
+.label	l17
+.line	322	gettabup     r13    u1    k6 ; k6 = "donate"
+.line	322	gettable     r13   r13    k7 ; k7 = "by_id"
+.line	322	gettable     r14   r12    k8 ; k8 = "id"
+.line	322	gettable     r13   r13   r14
+.line	323	gettabup     r14    u0    k9 ; k9 = "table"
+.line	323	gettable     r14   r14   k10 ; k10 = "insert"
+.line	323	move         r15    r2
+.line	323	move         r16   r13
+.line	323	call         r14     3     1
+.label	l26
+.line	321	tforcall      r8     2
+.line	321	tforloop     r10   l17
+.label	l28
+.line	319	tforcall      r3     2
+.line	319	tforloop      r5    l9
+.line	327	return        r2     2
+.line	328	return        r0     1
+
+.function	main/f19
+
+.linedefined	330
+.lastlinedefined	332
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.constant	k0	"ui/offers_shop/item_cell.layout"
+
+.line	331	loadk         r1    k0 ; k0 = "ui/offers_shop/item_" (truncated)
+.line	331	return        r1     2
+.line	332	return        r0     1
+
+.function	main/f20
+
+.linedefined	334
+.lastlinedefined	336
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.constant	k0	3
+
+.line	335	loadk         r1    k0 ; k0 = 3
+.line	335	return        r1     2
+.line	336	return        r0     1
+
+.function	main/f21
+
+.linedefined	338
+.lastlinedefined	344
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"offer_shop"
+.constant	k4	"id"
+.constant	k5	"get_curr_taken"
+.constant	k6	"_def"
+.constant	k7	"available_purchase_count"
+.constant	k8	0
+
+.line	339	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	340	self          r3    r2    k1 ; k1 = "server_time"
+.line	340	call          r3     2     2
+.line	341	gettable      r4    r2    k2 ; k2 = "model"
+.line	341	gettable      r4    r4    k3 ; k3 = "offer_shop"
+.line	341	gettable      r5    r1    k4 ; k4 = "id"
+.line	341	gettable      r4    r4    r5
+.line	341	self          r4    r4    k5 ; k5 = "get_curr_taken"
+.line	341	move          r6    r3
+.line	341	call          r4     3     2
+.line	342	gettable      r5    r1    k6 ; k6 = "_def"
+.line	342	gettable      r5    r5    k7 ; k7 = "available_purchase_c" (truncated)
+.line	342	sub           r5    r5    r4
+.line	343	lt             1    k8    r5 ; k8 = 0
+.line	343	jmp            0   l17
+.line	343	loadbool      r6     0     1
+.label	l17
+.line	343	loadbool      r6     1     0
+.line	343	return        r6     2
+.line	344	return        r0     1
+
+.function	main/f22
+
+.linedefined	346
+.lastlinedefined	349
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/offers_shop/content_offer_pack.lua"
+
+.constant	k0	"_container"
+.constant	k1	"findSkinWidget"
+.constant	k2	"list"
+.constant	k3	"itemSize"
+.constant	k4	5
+
+.line	347	gettable      r1    r0    k0 ; k0 = "_container"
+.line	347	self          r1    r1    k1 ; k1 = "findSkinWidget"
+.line	347	loadk         r3    k2 ; k2 = "list"
+.line	347	call          r1     3     2
+.line	348	gettable      r2    r1    k3 ; k3 = "itemSize"
+.line	348	sub           r2    r2    k4 ; k4 = 5
+.line	348	return        r2     2
+.line	349	return        r0     1
+

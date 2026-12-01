@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 455 44" align="Stretch" name="content">
+		<UserString key="MessageType" value="join_request" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel_fill" position="0 1 455 42" align="Stretch" name="bg">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_player_cell_35" position="4 5 35 35" name="user_icon">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="45 7 116 9" align="Left Top" name="name_role_container">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 0 79 9" align="Left Top" name="user_name_label">
+				<UserString key="MaxWidth" value="176" />
+				<Property key="FontName" value="ng_main_8_ol" />
+				<Property key="TextAlign" value="Left Bottom" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h6_blue" position="81 0 35 9" align="Right Top" name="role_label">
+				<Property key="TextAlign" value="Left Bottom" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text10" position="45 17 125 11" align="Left VStretch" name="message_text" />
+		<Widget type="TextWidget" skin="nx_label_h6_blue" position="45 29 100 9" align="Left Bottom" name="time_label">
+			<Property key="TextAlign" value="Left Bottom" />
+		</Widget>
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="198 9 201 28" align="Right Top" name="buttons">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="XButton" skin="nx_common_red_button" position="0 0 100 28" name="reject" style="Overlapped">
+			<Property key="Caption" value="#{guild.reject}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="101 0 100 28" name="accept" style="Overlapped">
+			<Property key="Caption" value="#{guild.accept}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 103 205" align="Top Left" name="element_cell">
+		<Widget type="SelectableWidget" skin="PanelEmpty" position="0 0 103 205" name="elements">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="purple_fill_background" position="0 0 103 205" name="elements_background">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="purple_frame_active" position="0 0 103 205" name="elements_frame">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="14 1 87 20" name="caption" align="Center">
+				<Property key="TextOutlineColour" value="#0A0A0A" />
+				<Property key="TextColour" value="#ffffff" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" style="Overlapped" position="4 4 16 16" name="card_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 103 205" name="rewards_container">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="panel_line_active_purple" position="1 22 101 136" style="Overlapped" name="rewards_panel">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="PanelEmpty" position="0 0 101 136" name="reward_glow_layer">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="11 18 78 78" name="reward_hero_glow" style="Overlapped">
+							<Property key="Visible" value="false" />
+							<Property key="NeedMouse" value="false" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="11 70 78 78" name="reward_chest_glow" style="Overlapped">
+							<Property key="Visible" value="false" />
+							<Property key="NeedMouse" value="false" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3" position="1 2 99 13" name="rewards_daily_text" align="Top HStretch">
+						<Property key="TextAlign" value="Center" />
+						<Property key="NeedMouse" value="false" />
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextOutlineColour" value="#0A0A0A" />
+						<Property key="TextColour" value="#ffffff" />
+					</Widget>
+					<Widget type="ItemWidget" style="Overlapped" skin="nx_item_51x46" position="29 32 51 46" name="reward_hero_item">
+						<Property key="Visible" value="false" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="60 62 15 15" style="Overlapped" name="reward_hero_amount">
+						<Property key="Visible" value="false" />
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_choose_tick" position="60 35 20 16" name="reward_hero_check_green_icon" style="Overlapped">
+						<Property key="Visible" value="false" />
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Colour" value="#67e600" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="31 84 51 46" name="reward_chest_item" style="Overlapped">
+						<Property key="Visible" value="false" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="62 114 15 15" name="reward_chest_amount" style="Overlapped">
+						<Property key="Visible" value="false" />
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_choose_tick" position="60 87 20 16" name="reward_chest_check_green_icon" style="Overlapped">
+						<Property key="Visible" value="false" />
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Colour" value="#67e600" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="11 160 80 28" style="Overlapped" name="get_reward" />
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="3 160 97 28" name="rewards_left" align="Center">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="16 189 71 13" name="rewards_left_progress" align="Center">
+					<Property key="TextAlign" value="Center" />
+					<Property key="TextColour" value="#ffffff" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="16 189 71 13" name="description_timer" style="Overlapped">
+					<Property key="Visible" value="false" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="9 0 12 12" name="description_timer_icon" style="Overlapped">
+						<Property key="Image" value="icons.clock_battle_icon" />
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_text10_autosize" position="11 0 60 13" name="description_timer_text" align="Center">
+						<Property key="TextColour" value="#AFD3FC" />
+						<Property key="TextOutlineColor" value="" />
+						<Property key="TextAlign" value="Center" />
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="16 189 71 13" name="description" align="Center">
+					<Property key="TextColour" value="#ffffff" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_choose_tick" position="77 5 20 16" name="caption_check_green_icon" style="Overlapped">
+					<Property key="Visible" value="false" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#67e600" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 103 205" name="buy_container">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="panel_line_active_purple" name="buy_rewards_panel" position="1 22 101 136" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextWidget" skin="nx_label_h3" position="1 2 99 13" name="buy_daily_text" align="Top HStretch">
+						<Property key="TextAlign" value="Center" />
+						<Property key="NeedMouse" value="false" />
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextOutlineColour" value="#0A0A0A" />
+						<Property key="TextColour" value="#ffffff" />
+					</Widget>
+					<Widget type="ItemWidget" style="Overlapped" skin="nx_item_51x46" position="30 32 51 46" name="hero_container">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="23 20 60 12" name="stars_container">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="Widget" skin="nx_common_hero_star" position="0 0 12 12" name="star_1" />
+						<Widget type="Widget" skin="nx_common_hero_star" position="12 0 12 12" name="star_2" />
+						<Widget type="Widget" skin="nx_common_hero_star" position="24 0 12 12" name="star_3" />
+						<Widget type="Widget" skin="nx_common_hero_star" position="36 0 12 12" name="star_4" />
+						<Widget type="Widget" skin="nx_common_hero_star" position="48 0 12 12" name="star_5" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="32 84 51 46" name="buy_reward_chest_item" style="Overlapped">
+						<Property key="Visible" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Colour" value="#ffffff" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="63 114 15 15" name="buy_reward_chest_amount" style="Overlapped">
+						<Property key="Visible" value="false" />
+						<Property key="TextOutlineColour" value="#000000" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="11 189 80 12" name="buy_description" align="Center">
+					<Property key="TextColour" value="#ffd23d" />
+					<Property key="TextOutlineColour" value="#573018" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="11 160 80 28" style="Overlapped" name="buy_btn" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="nx_player_cell_frame_76" size="76 76" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 76 76" align="Stretch">
+			<State name="normal_0" offset="1 1 76 76" />
+			<State name="normal_1" offset="77 1 76 76" />
+			<State name="normal_5" offset="153 1 76 76" />
+			<State name="normal_4" offset="229 1 76 76" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_player_cell_mask_44" size="44 44" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 44 44" align="Stretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="219 164 44 44" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 0 44 44" align="Stretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="219 164 44 44" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 44 44" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_player_cell_mask_44_sq" size="44 44" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 44 44" align="Stretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="265 164 44 44" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 0 44 44" align="Stretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="265 164 44 44" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 44 44" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_player_cell_frame_35" size="35 35" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 35 35" align="Stretch">
+			<State name="normal_0" offset="52 79 35 35" />
+			<State name="normal_1" offset="98 79 35 35" />
+			<State name="normal_5" offset="144 79 35 35" />
+			<State name="normal_4" offset="190 79 35 35" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_player_cell_mask_24" size="24 25" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 24 25" align="Stretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="12 83 24 25" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 0 24 25" align="Stretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="12 83 24 25" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 24 25" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_player_level_star" size="29 31" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 29 31" align="Stretch">
+			<State name="normal" offset="436 349 29 31" />
+			<State name="disabled" offset="467 349 29 31" texture="ui/atlas.nxi" variant="true" />
+		</BasisSkin>
+		<BasisSkin type="AutoWidthText" offset="2 8 25 14" align="Stretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="FontName" value="ng_main_11_ol" />
+		<Property key="TextColour" value="#FFFFF3" />
+		<Property key="TextOutlineColour" value="#38270a" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_player_level_star_micro" size="29 31" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 29 31" align="Stretch">
+			<State name="normal" offset="436 349 29 31" />
+		</BasisSkin>
+		<BasisSkin type="AutoWidthText" offset="0 1 29 29" align="Stretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="FontName" value="ng_main_7_ol" />
+		<Property key="TextColour" value="#FFFFF3" />
+		<Property key="TextOutlineColour" value="#38270a" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_player_level_star_nano" size="14 12" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 13 12" align="Stretch">
+			<State name="normal" offset="436 349 29 31" />
+		</BasisSkin>
+		<BasisSkin type="AutoWidthText" offset="0 2 13 8" align="Stretch" />
+		<Property key="TextAlign" value="HCenter" />
+		<Property key="FontName" value="ng_main_7_ol" />
+		<Property key="TextColour" value="#FFFFF3" />
+		<Property key="TextOutlineColour" value="#38270a" />
+	</Resource>
+</MyGUI>

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="270 20 126 48" name="exp_coins_panel">
+		<Widget type="AnimatedWidget" skin="nx_player_level_star" position="10 1 29 31" style="Overlapped" name="exp_container">
+			<Property key="Visible" value="false" />
+			<Widget type="TextBox" skin="nx_label_h2" position="0 0 29 31" name="exp_label" />
+		</Widget>
+		<Widget type="ItemWidget" skin="nx_item_38x33" position="50 0 38 33" style="Overlapped" name="coins_container">
+			<Property key="Visible" value="false" />
+			<Widget type="TextBox" skin="nx_label_h2" position="0 20 38 13" name="coins_label">
+				<Property key="TextAlign" value="Right Bottom" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2_blue" position="0 35 126 12" name="exp_coins_unavailable">
+			<Property key="Caption" value="#{pvp_arena.exp_coins_unavailable}" />
+			<Property key="Enabled" value="false" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

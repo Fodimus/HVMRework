@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 359 312" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="BOSS NAME" />
+		<Widget type="Widget" skin="PanelEmpty" position="5 4 70 26" name="resource_panel">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 70 26" name="common_energy_label">
+				<Widget type="TextBox" skin="nx_label_h2" position="6 4 40 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="48 3 16 20" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="energy" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 333 57">
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="12 6 260 30" name="boss_info">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="12 36 100 15" name="level_label">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="126 36 100 15" name="energy_label">
+				<Property key="Caption" value="#{battlestart.energy}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="270 20 60 28" name="squads_button" style="Overlapped">
+				<Property key="Caption" value="#{recommended_squads_islands.best_squads}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 106 333 69" name="enemies_cont">
+			<Widget type="Widget" skin="nx_common_panel_line" position="12 28 309 28">
+				<Widget type="TextBox" skin="nx_label_h4" position="70 0 40 28" name="boss_health_label">
+					<Property key="FontName" value="ng_main_8_ol" />
+					<Property key="TextOutlineColour" value="#38270a" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="120 4 185 20" name="progress">
+					<Property key="Colour" value="#50FF47" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 0 185 20" name="progress_label">
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="15 9 52 52" name="boss_frame">
+				<Property key="Multistate" value="2" />
+				<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="4 4 44 44" name="boss_icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedMaskImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="82 9 130 22" name="try_label">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 181 163 72" name="loot_cont">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 4 151 12" name="chest_name" />
+			<Widget type="TextWidget" skin="nx_label_text10" position="12 24 80 30" name="chest_descr">
+				<Property key="Caption" value="#{pve_boss.chest_descr}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="105 20 46 46" name="scene" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="183 181 163 72" name="loot_cont">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 4 151 12">
+				<Property key="Caption" value="#{gold}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text10" position="12 24 80 30" name="gold_descr">
+				<Property key="Caption" value="#{pve_boss.gold_descr}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="ItemWidget" skin="nx_item_40x35" position="100 24 40 35" style="Overlapped" name="item_container" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 259 359 41" align="Bottom Left" name="bottom_cont">
+			<Widget type="XButton" skin="nx_common_gold_button" position="266 0 80 41" name="next" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_blades" position="30 9 24 20">
+					<Property key="InheritsState" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

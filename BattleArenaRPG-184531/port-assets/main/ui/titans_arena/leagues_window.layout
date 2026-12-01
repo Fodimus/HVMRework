@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 294" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{titans_arena.league.title}" />
+		<Widget type="TextBox" skin="nx_label_h4_ol" position="8 16 160 10" name="timer">
+			<Property key="TextAlign" value="Left Bottom" />
+			<Property key="TextOutlineColour" value="#191919" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 468 258">
+			<Widget type="Widget" skin="nx_common_panel_light" position="2 2 464 240">
+				<Property key="Colour" value="#172732" />
+				<Widget type="ScrollList" skin="nx_common_h_list_no_bar" position="2 3 460 232" name="area" align="Stretch">
+					<Property key="CanvasSize" value="400 228" />
+					<Property key="ScrollBounds" value="0" />
+					<Widget type="Widget" skin="PanelEmpty" position="0 0 400 214" name="container" />
+					<Widget type="Widget" skin="PanelEmpty" position="2 196 400 30" name="progress_container" style="Overlapped">
+						<Widget type="Widget" skin="nx_common_progress_bg" position="0 15 400 16" name="progress_bg" align="Stretch">
+							<Property key="InheritsPick" value="true" />
+							<Widget type="Widget" skin="nx_common_progress_fg_mask" position="0 0 400 16" name="full_progress">
+								<Property key="InheritsPick" value="true" />
+								<Property key="Colour" value="#e49313" />
+							</Widget>
+							<Widget type="Widget" skin="nx_common_progress_fg_mask_right" position="0 0 400 16" name="additional_progress">
+								<Property key="InheritsPick" value="true" />
+								<Property key="Colour" value="#905d0c" />
+							</Widget>
+							<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 400 16" name="progress_overlay">
+								<Property key="InheritsPick" value="true" />
+							</Widget>
+						</Widget>
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="background_panel_light_sq" position="2 232 464 24" name="daily_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h4_ol" position="6 4 452 16">
+					<Property key="TextOutlineColour" value="#191919" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{titans_arena.league.daily_reward}" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 298 40" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextBox" skin="nx_label_h1" position="0 2 14 36" name="index">
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="14 0 284 40">
+			<Property key="Colour" value="#969696" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_yellow_panel_active_frame" position="14 0 284 40" name="active_frame">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="halloween_active_frame" position="14 0 284 40" name="titans_frame">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_gold_button" position="246 8 46 22" name="setup" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_gear_wheel" position="14 2 18 18" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="20 2 220 36">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 6 220 22" align="Right Top">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 1 210 35" name="empty_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedMouse" value="false" />
+				<UserString key="UnitSize" value="35" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 1 210 35" name="units_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

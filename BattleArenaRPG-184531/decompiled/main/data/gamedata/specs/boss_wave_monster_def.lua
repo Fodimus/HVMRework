@@ -1,0 +1,5 @@
+base("battle_unit_def")
+field({name = "money", type = "number"})
+field({name = "size_mod", type = "number"})
+field({name = "hp_mod", type = "number"})
+field({name = "pd_mod", type = "number"})

@@ -1,0 +1,658 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	15
+.source	"@shared/gamedata/scripts/SkillThunderLance.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.battle.area"
+.constant	k2	3001
+.constant	k3	"model.battle.buffs.retract"
+.constant	k4	"relic"
+.constant	k5	"preload_resources"
+.constant	k6	"override_method"
+.constant	k7	"apply_start_change"
+.constant	k8	"stages"
+.constant	k9	"time"
+.constant	k10	0.5
+.constant	k11	"name"
+.constant	k12	"wait"
+.constant	k13	0
+.constant	k14	"apply"
+.constant	k15	"on_start"
+
+.line	8	gettabup      r0    u0    k0 ; k0 = "require"
+.line	8	loadk         r1    k1 ; k1 = "model.battle.area"
+.line	8	call          r0     2     2
+.line	35	closure       r1    f0
+.line	37	loadk         r2    k2 ; k2 = 3001
+.line	38	gettabup      r3    u0    k0 ; k0 = "require"
+.line	38	loadk         r4    k3 ; k3 = "model.battle.buffs.r" (truncated)
+.line	38	call          r3     2     2
+.line	45	closure       r4    f1
+.line	66	closure       r5    f2
+.line	112	closure       r6    f3
+.line	129	closure       r7    f4
+.line	137	closure       r8    f5
+.line	141	closure       r9    f6
+.line	147	closure      r10    f7
+.line	149	gettabup     r11    u0    k4 ; k4 = "relic"
+.line	149	gettabup     r12    u0    k6 ; k6 = "override_method"
+.line	149	gettabup     r13    u0    k4 ; k4 = "relic"
+.line	149	gettable     r13   r13    k5 ; k5 = "preload_resources"
+.line	149	move         r14   r10
+.line	149	call         r12     3     2
+.line	149	settable     r11    k5   r12 ; k5 = "preload_resources"
+.line	150	gettabup     r11    u0    k4 ; k4 = "relic"
+.line	150	gettabup     r12    u0    k6 ; k6 = "override_method"
+.line	150	gettabup     r13    u0    k4 ; k4 = "relic"
+.line	150	gettable     r13   r13    k7 ; k7 = "apply_start_change"
+.line	150	move         r14    r8
+.line	150	call         r12     3     2
+.line	150	settable     r11    k7   r12 ; k7 = "apply_start_change"
+.line	152	gettabup     r11    u0    k4 ; k4 = "relic"
+.line	152	newtable     r12     2     0
+.line	152	newtable     r13     0     2
+.line	153	settable     r13    k9   k10 ; k10 = 0.5
+.line	153	settable     r13   k11   k12 ; k12 = "wait"
+.line	153	newtable     r14     0     3
+.line	154	settable     r14    k9   k13 ; k13 = 0
+.line	154	settable     r14   k11   k14 ; k14 = "apply"
+.line	154	settable     r14   k15    r9 ; k15 = "on_start"
+.line	155	setlist      r12     2     1
+.line	155	settable     r11    k8   r12 ; k8 = "stages"
+.line	155	return        r0     1
+
+.function	main/f0
+
+.linedefined	10
+.lastlinedefined	35
+.numparams	3
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/gamedata/scripts/SkillThunderLance.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"common"
+.constant	k1	"is_element_in_table"
+.constant	k2	"relic513_affected_units"
+.constant	k3	"take_damage"
+.constant	k4	"damage"
+.constant	k5	"is_alive"
+.constant	k6	"Buff"
+.constant	k7	"create"
+.constant	k8	"buff"
+.constant	k9	"caster"
+.constant	k10	"add_buff"
+.constant	k11	"mp"
+.constant	k12	0
+.constant	k13	"amount"
+.constant	k14	"attribs"
+.constant	k15	"MP"
+.constant	k16	"mp_dmg_mod"
+.constant	k17	"damage_type"
+.constant	k18	"Constants"
+.constant	k19	"holy"
+.constant	k20	"field"
+.constant	k21	"source"
+.constant	k22	"add_effect"
+.constant	k23	"def"
+.constant	k24	"Defs"
+.constant	k25	"effects"
+.constant	k26	"by_name"
+.constant	k27	"HeroOdin_sp3_goal"
+.constant	k28	"table"
+.constant	k29	"insert"
+
+.line	11	move          r3    r0
+.line	11	move          r4    r1
+.line	11	move          r5    r2
+.line	11	call          r3     3     2
+.line	12	test          r3     0
+.line	12	jmp            0   l64
+.line	13	gettabup      r4    u0    k0 ; k0 = "common"
+.line	13	gettable      r4    r4    k1 ; k1 = "is_element_in_table"
+.line	13	gettable      r5    r1    k2 ; k2 = "relic513_affected_un" (truncated)
+.line	13	move          r6    r2
+.line	13	call          r4     3     2
+.line	14	test          r4     1
+.line	14	jmp            0   l64
+.line	15	self          r5    r2    k3 ; k3 = "take_damage"
+.line	15	gettable      r7    r1    k4 ; k4 = "damage"
+.line	15	call          r5     3     2
+.line	16	test          r5     0
+.line	16	jmp            0   l64
+.line	16	self          r6    r2    k5 ; k5 = "is_alive"
+.line	16	call          r6     2     2
+.line	16	test          r6     0
+.line	16	jmp            0   l64
+.line	17	gettabup      r6    u0    k6 ; k6 = "Buff"
+.line	17	gettable      r6    r6    k7 ; k7 = "create"
+.line	17	gettable      r7    r1    k8 ; k8 = "buff"
+.line	17	move          r8    r2
+.line	17	gettable      r9    r1    k9 ; k9 = "caster"
+.line	17	call          r6     4     2
+.line	18	self          r7    r2   k10 ; k10 = "add_buff"
+.line	18	move          r9    r6
+.line	18	gettable     r10    r1    k9 ; k9 = "caster"
+.line	18	call          r7     4     1
+.line	20	gettable      r7    r2   k11 ; k11 = "mp"
+.line	20	lt             0   k12    r7 ; k12 = 0
+.line	20	jmp            0   l51
+.line	21	self          r7    r2    k3 ; k3 = "take_damage"
+.line	21	newtable      r9     0     4
+.line	22	gettable     r10    r2   k14 ; k14 = "attribs"
+.line	22	gettable     r10   r10   k15 ; k15 = "MP"
+.line	22	gettable     r11    r1   k16 ; k16 = "mp_dmg_mod"
+.line	22	mul          r10   r10   r11
+.line	22	settable      r9   k13   r10 ; k13 = "amount"
+.line	23	gettabup     r10    u0   k18 ; k18 = "Constants"
+.line	23	gettable     r10   r10   k17 ; k17 = "damage_type"
+.line	23	gettable     r10   r10   k19 ; k19 = "holy"
+.line	23	settable      r9   k17   r10 ; k17 = "damage_type"
+.line	24	settable      r9   k20   k11 ; k11 = "mp"
+.line	25	gettable     r10    r1    k9 ; k9 = "caster"
+.line	25	settable      r9   k21   r10 ; k21 = "source"
+.line	21	call          r7     3     1
+.label	l51
+.line	29	self          r7    r2   k22 ; k22 = "add_effect"
+.line	29	newtable      r9     0     1
+.line	29	gettabup     r10    u0   k24 ; k24 = "Defs"
+.line	29	gettable     r10   r10   k25 ; k25 = "effects"
+.line	29	gettable     r10   r10   k26 ; k26 = "by_name"
+.line	29	gettable     r10   r10   k27 ; k27 = "HeroOdin_sp3_goal"
+.line	29	settable      r9   k23   r10 ; k23 = "def"
+.line	29	call          r7     3     1
+.line	30	gettabup      r7    u0   k28 ; k28 = "table"
+.line	30	gettable      r7    r7   k29 ; k29 = "insert"
+.line	30	gettable      r8    r1    k2 ; k2 = "relic513_affected_un" (truncated)
+.line	30	move          r9    r2
+.line	30	call          r7     3     1
+.label	l64
+.line	34	return        r3     2
+.line	35	return        r0     1
+
+.function	main/f1
+
+.linedefined	40
+.lastlinedefined	45
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/gamedata/scripts/SkillThunderLance.lua"
+
+.constant	k0	"unit"
+.constant	k1	"walk_velocity"
+.constant	k2	1
+.constant	k3	"force_velocity"
+.constant	k4	"speed_mod"
+.constant	k5	2
+.constant	k6	0
+.constant	k7	"update_velocity"
+
+.line	41	gettable      r3    r1    k0 ; k0 = "unit"
+.line	42	gettable      r4    r3    k1 ; k1 = "walk_velocity"
+.line	42	gettable      r5    r1    k3 ; k3 = "force_velocity"
+.line	42	gettable      r6    r1    k4 ; k4 = "speed_mod"
+.line	42	mul           r5    r5    r6
+.line	42	settable      r4    k2    r5 ; k2 = 1
+.line	43	gettable      r4    r3    k1 ; k1 = "walk_velocity"
+.line	43	settable      r4    k5    k6 ; k6 = 0
+.line	44	self          r4    r3    k7 ; k7 = "update_velocity"
+.line	44	call          r4     2     1
+.line	45	return        r0     1
+
+.function	main/f2
+
+.linedefined	47
+.lastlinedefined	66
+.numparams	3
+.is_vararg	0
+.maxstacksize	19
+.source	"@shared/gamedata/scripts/SkillThunderLance.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	4	true
+
+.constant	k0	"ipairs"
+.constant	k1	"relic513_affected_units"
+.constant	k2	"is_stable"
+.constant	k3	"def"
+.constant	k4	"no_retraction"
+.constant	k5	"buff_effects"
+.constant	k6	"immoblilize"
+.constant	k7	"unit"
+.constant	k8	"Defs"
+.constant	k9	"buffs"
+.constant	k10	"by_id"
+.constant	k11	"end_x"
+.constant	k12	"position"
+.constant	k13	2
+.constant	k14	"create"
+.constant	k15	100
+.constant	k16	1.1
+.constant	k17	"do_retraction"
+.constant	k18	"override_method"
+.constant	k19	"force_velocity"
+.constant	k20	"velocity"
+.constant	k21	1
+.constant	k22	"add_buff"
+.constant	k23	"reflection"
+.constant	k24	"terminate"
+
+.line	48	gettabup      r3    u0    k0 ; k0 = "ipairs"
+.line	48	gettable      r4    r1    k1 ; k1 = "relic513_affected_un" (truncated)
+.line	48	call          r3     2     4
+.line	48	jmp            0   l49
+.label	l5
+.line	49	self          r8    r7    k2 ; k2 = "is_stable"
+.line	49	call          r8     2     2
+.line	49	test          r8     1
+.line	49	jmp            0   l49
+.line	49	gettable      r8    r7    k3 ; k3 = "def"
+.line	49	gettable      r8    r8    k4 ; k4 = "no_retraction"
+.line	49	test          r8     1
+.line	49	jmp            0   l49
+.line	49	gettable      r8    r7    k5 ; k5 = "buff_effects"
+.line	49	gettable      r8    r8    k6 ; k6 = "immoblilize"
+.line	49	test          r8     1
+.line	49	jmp            0   l49
+.line	50	gettable      r8    r1    k7 ; k7 = "unit"
+.line	51	gettabup      r9    u0    k8 ; k8 = "Defs"
+.line	51	gettable      r9    r9    k9 ; k9 = "buffs"
+.line	51	gettable      r9    r9   k10 ; k10 = "by_id"
+.line	51	getupval     r10    u1
+.line	51	gettable      r9    r9   r10
+.line	52	newtable     r10     2     0
+.line	52	gettable     r11    r1   k11 ; k11 = "end_x"
+.line	52	gettable     r12    r7   k12 ; k12 = "position"
+.line	52	gettable     r12   r12   k13 ; k13 = 2
+.line	52	setlist      r10     2     1
+.line	53	gettabup     r11    u2   k14 ; k14 = "create"
+.line	53	move         r12    r9
+.line	53	move         r13    r7
+.line	53	move         r14    r8
+.line	53	loadk        r15   k15 ; k15 = 100
+.line	53	loadnil      r16     0
+.line	53	loadk        r17   k16 ; k16 = 1.1
+.line	53	move         r18   r10
+.line	53	call         r11     8     2
+.line	54	gettabup     r12    u0   k18 ; k18 = "override_method"
+.line	54	gettable     r13   r11   k17 ; k17 = "do_retraction"
+.line	54	getupval     r14    u3
+.line	54	call         r12     3     2
+.line	54	settable     r11   k17   r12 ; k17 = "do_retraction"
+.line	55	gettable     r12    r1   k20 ; k20 = "velocity"
+.line	55	gettable     r12   r12   k21 ; k21 = 1
+.line	55	settable     r11   k19   r12 ; k19 = "force_velocity"
+.line	56	self         r12    r7   k22 ; k22 = "add_buff"
+.line	56	move         r14   r11
+.line	56	move         r15    r8
+.line	56	call         r12     4     1
+.label	l49
+.line	48	tforcall      r3     2
+.line	48	tforloop      r5    l5
+.line	60	move          r3    r0
+.line	60	move          r4    r1
+.line	60	move          r5    r2
+.line	60	call          r3     3     1
+.line	62	gettable      r3    r1   k23 ; k23 = "reflection"
+.line	62	test          r3     1
+.line	62	jmp            0   l63
+.line	62	gettable      r3    r1   k12 ; k12 = "position"
+.line	62	gettable      r3    r3   k21 ; k21 = 1
+.line	62	gettable      r4    r1   k11 ; k11 = "end_x"
+.line	62	lt             1    r4    r3
+.line	62	jmp            0   l71
+.label	l63
+.line	62	gettable      r3    r1   k23 ; k23 = "reflection"
+.line	62	test          r3     0
+.line	62	jmp            0   l74
+.line	62	gettable      r3    r1   k12 ; k12 = "position"
+.line	62	gettable      r3    r3   k21 ; k21 = 1
+.line	62	gettable      r4    r1   k11 ; k11 = "end_x"
+.line	62	lt             0    r3    r4
+.line	62	jmp            0   l74
+.label	l71
+.line	63	self          r3    r1   k24 ; k24 = "terminate"
+.line	63	call          r3     2     1
+.line	64	return        r0     1
+.label	l74
+.line	66	return        r0     1
+
+.function	main/f3
+
+.linedefined	68
+.lastlinedefined	112
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/gamedata/scripts/SkillThunderLance.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	5	true
+.upvalue	null	1	true
+
+.constant	k0	"unit"
+.constant	k1	"is_alive"
+.constant	k2	"position"
+.constant	k3	1
+.constant	k4	2
+.constant	k5	"damage_type"
+.constant	k6	"Constants"
+.constant	k7	"phisical"
+.constant	k8	"field"
+.constant	k9	"hp"
+.constant	k10	"amount"
+.constant	k11	"get_arg0"
+.constant	k12	"source"
+.constant	k13	"affected_camp"
+.constant	k14	"opp_camp"
+.constant	k15	"effect_scale"
+.constant	k16	0.14
+.constant	k17	"effect"
+.constant	k18	"HeroOdin_epic_2#animation_HeroOdin_epic_2_sp3_spear"
+.constant	k19	"interval"
+.constant	k20	0.1
+.constant	k21	"time"
+.constant	k22	10
+.constant	k23	"z"
+.constant	k24	"reflection"
+.constant	k25	"direction"
+.constant	k26	-1
+.constant	k27	-100
+.constant	k28	"battle"
+.constant	k29	"stage_rect"
+.constant	k30	"maxX"
+.constant	k31	100
+.constant	k32	"caster"
+.constant	k33	"velocity"
+.constant	k34	400
+.constant	k35	0
+.constant	k36	"end_x"
+.constant	k37	"aoe"
+.constant	k38	"damage"
+.constant	k39	"step"
+.constant	k40	"relic513_affected_units"
+.constant	k41	"buff"
+.constant	k42	"def"
+.constant	k43	"skill"
+.constant	k44	"mp_dmg_mod"
+.constant	k45	"script_args"
+.constant	k46	"create"
+.constant	k47	"update"
+.constant	k48	"override_method"
+.constant	k49	"take_effect_on"
+.constant	k50	"add_area"
+
+.line	69	gettable      r1    r0    k0 ; k0 = "unit"
+.line	70	self          r2    r1    k1 ; k1 = "is_alive"
+.line	70	call          r2     2     2
+.line	70	test          r2     1
+.line	70	jmp            0    l7
+.line	71	return        r0     1
+.label	l7
+.line	74	newtable      r2     2     0
+.line	74	gettable      r3    r1    k2 ; k2 = "position"
+.line	74	gettable      r3    r3    k3 ; k3 = 1
+.line	74	gettable      r4    r1    k2 ; k2 = "position"
+.line	74	gettable      r4    r4    k4 ; k4 = 2
+.line	74	setlist       r2     2     1
+.line	76	newtable      r3     0     4
+.line	77	gettabup      r4    u0    k6 ; k6 = "Constants"
+.line	77	gettable      r4    r4    k5 ; k5 = "damage_type"
+.line	77	gettable      r4    r4    k7 ; k7 = "phisical"
+.line	77	settable      r3    k5    r4 ; k5 = "damage_type"
+.line	78	settable      r3    k8    k9 ; k9 = "hp"
+.line	79	self          r4    r0   k11 ; k11 = "get_arg0"
+.line	79	call          r4     2     2
+.line	79	settable      r3   k10    r4 ; k10 = "amount"
+.line	80	settable      r3   k12    r1 ; k12 = "source"
+.line	83	newtable      r4     0     0
+.line	84	gettable      r5    r1   k14 ; k14 = "opp_camp"
+.line	84	settable      r4   k13    r5 ; k13 = "affected_camp"
+.line	85	settable      r4    k2    r2 ; k2 = "position"
+.line	86	settable      r4   k15   k16 ; k16 = 0.14
+.line	87	settable      r4   k17   k18 ; k18 = "HeroOdin_epic_2#anim" (truncated)
+.line	88	settable      r4   k19   k20 ; k20 = 0.1
+.line	89	settable      r4   k21   k22 ; k22 = 10
+.line	90	settable      r4   k23    k3 ; k3 = 1
+.line	92	gettable      r5    r1   k25 ; k25 = "direction"
+.line	92	eq             1    r5   k26 ; k26 = -1
+.line	92	jmp            0   l36
+.line	92	loadbool      r5     0     1
+.label	l36
+.line	92	loadbool      r5     1     0
+.line	92	settable      r4   k24    r5 ; k24 = "reflection"
+.line	93	gettable      r5    r4   k24 ; k24 = "reflection"
+.line	93	test          r5     0
+.line	93	jmp            0   l44
+.line	93	loadk         r5   k27 ; k27 = -100
+.line	93	test          r5     1
+.line	93	jmp            0   l48
+.label	l44
+.line	93	gettable      r5    r1   k28 ; k28 = "battle"
+.line	93	gettable      r5    r5   k29 ; k29 = "stage_rect"
+.line	93	gettable      r5    r5   k30 ; k30 = "maxX"
+.line	93	add           r5    r5   k31 ; k31 = 100
+.label	l48
+.line	95	newtable      r6     0    10
+.line	96	settable      r6   k32    r1 ; k32 = "caster"
+.line	97	gettable      r7    r1   k25 ; k25 = "direction"
+.line	97	settable      r6   k25    r7 ; k25 = "direction"
+.line	98	newtable      r7     2     0
+.line	98	gettable      r8    r1   k25 ; k25 = "direction"
+.line	98	mul           r8    r8   k34 ; k34 = 400
+.line	98	loadk         r9   k35 ; k35 = 0
+.line	98	setlist       r7     2     1
+.line	98	settable      r6   k33    r7 ; k33 = "velocity"
+.line	99	settable      r6   k36    r5 ; k36 = "end_x"
+.line	100	settable      r6   k37   k31 ; k31 = 100
+.line	101	settable      r6   k38    r3 ; k38 = "damage"
+.line	102	settable      r6   k39   k35 ; k35 = 0
+.line	103	newtable      r7     0     0
+.line	103	settable      r6   k40    r7 ; k40 = "relic513_affected_un" (truncated)
+.line	104	gettable      r7    r0   k42 ; k42 = "def"
+.line	104	gettable      r7    r7   k43 ; k43 = "skill"
+.line	104	gettable      r7    r7   k41 ; k41 = "buff"
+.line	104	settable      r6   k41    r7 ; k41 = "buff"
+.line	105	gettable      r7    r0   k42 ; k42 = "def"
+.line	105	gettable      r7    r7   k43 ; k43 = "skill"
+.line	105	gettable      r7    r7   k45 ; k45 = "script_args"
+.line	105	gettable      r7    r7    k4 ; k4 = 2
+.line	105	settable      r6   k44    r7 ; k44 = "mp_dmg_mod"
+.line	108	gettabup      r7    u1   k46 ; k46 = "create"
+.line	108	move          r8    r1
+.line	108	move          r9    r4
+.line	108	move         r10    r6
+.line	108	call          r7     4     2
+.line	109	gettabup      r8    u0   k48 ; k48 = "override_method"
+.line	109	gettable      r9    r7   k47 ; k47 = "update"
+.line	109	getupval     r10    u2
+.line	109	call          r8     3     2
+.line	109	settable      r7   k47    r8 ; k47 = "update"
+.line	110	gettabup      r8    u0   k48 ; k48 = "override_method"
+.line	110	gettable      r9    r7   k49 ; k49 = "take_effect_on"
+.line	110	getupval     r10    u3
+.line	110	call          r8     3     2
+.line	110	settable      r7   k49    r8 ; k49 = "take_effect_on"
+.line	111	gettable      r8    r1   k28 ; k28 = "battle"
+.line	111	self          r8    r8   k50 ; k50 = "add_area"
+.line	111	move         r10    r7
+.line	111	call          r8     3     1
+.line	112	return        r0     1
+
+.function	main/f4
+
+.linedefined	114
+.lastlinedefined	129
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/gamedata/scripts/SkillThunderLance.lua"
+
+.upvalue	null	0	false
+.upvalue	null	6	true
+
+.constant	k0	"relic"
+.constant	k1	"active_in_battle"
+.constant	k2	"activate"
+.constant	k3	"trigger_counter"
+.constant	k4	1
+.constant	k5	"def"
+.constant	k6	"skill"
+.constant	k7	"script_args"
+.constant	k8	"unit"
+.constant	k9	"is_alive"
+
+.line	115	move          r2    r0
+.line	115	move          r3    r1
+.line	115	call          r2     2     1
+.line	117	gettabup      r2    u0    k0 ; k0 = "relic"
+.line	117	test          r2     0
+.line	117	jmp            0   l17
+.line	117	gettabup      r2    u0    k0 ; k0 = "relic"
+.line	117	gettable      r2    r2    k1 ; k1 = "active_in_battle"
+.line	117	test          r2     1
+.line	117	jmp            0   l17
+.line	118	gettabup      r2    u0    k0 ; k0 = "relic"
+.line	118	self          r2    r2    k2 ; k2 = "activate"
+.line	118	call          r2     2     1
+.line	119	gettabup      r2    u0    k0 ; k0 = "relic"
+.line	119	settable      r2    k3    k4 ; k4 = 1
+.line	120	return        r0     1
+.label	l17
+.line	123	gettabup      r2    u0    k0 ; k0 = "relic"
+.line	123	gettable      r2    r2    k5 ; k5 = "def"
+.line	123	gettable      r2    r2    k6 ; k6 = "skill"
+.line	123	gettable      r2    r2    k7 ; k7 = "script_args"
+.line	123	gettable      r2    r2    k4 ; k4 = 1
+.line	124	gettabup      r3    u0    k0 ; k0 = "relic"
+.line	124	gettable      r3    r3    k3 ; k3 = "trigger_counter"
+.line	124	le             1    r2    r3
+.line	124	jmp            0   l32
+.line	124	gettabup      r3    u0    k0 ; k0 = "relic"
+.line	124	gettable      r3    r3    k8 ; k8 = "unit"
+.line	124	self          r3    r3    k9 ; k9 = "is_alive"
+.line	124	call          r3     2     2
+.line	124	test          r3     1
+.line	124	jmp            0   l33
+.label	l32
+.line	125	return        r0     1
+.label	l33
+.line	127	getupval      r3    u1
+.line	127	gettabup      r4    u0    k0 ; k0 = "relic"
+.line	127	call          r3     2     1
+.line	128	gettabup      r3    u0    k0 ; k0 = "relic"
+.line	128	gettabup      r4    u0    k0 ; k0 = "relic"
+.line	128	gettable      r4    r4    k3 ; k3 = "trigger_counter"
+.line	128	add           r4    r4    k4 ; k4 = 1
+.line	128	settable      r3    k3    r4 ; k3 = "trigger_counter"
+.line	129	return        r0     1
+
+.function	main/f5
+
+.linedefined	131
+.lastlinedefined	137
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/gamedata/scripts/SkillThunderLance.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"unit"
+.constant	k1	"manual_skill"
+.constant	k2	"finish"
+.constant	k3	"override_method"
+
+.line	132	move          r2    r0
+.line	132	move          r3    r1
+.line	132	call          r2     2     1
+.line	133	gettable      r2    r1    k0 ; k0 = "unit"
+.line	134	test          r2     0
+.line	134	jmp            0   l14
+.line	135	gettable      r3    r2    k1 ; k1 = "manual_skill"
+.line	135	gettabup      r4    u0    k3 ; k3 = "override_method"
+.line	135	gettable      r5    r2    k1 ; k1 = "manual_skill"
+.line	135	gettable      r5    r5    k2 ; k2 = "finish"
+.line	135	getupval      r6    u1
+.line	135	call          r4     3     2
+.line	135	settable      r3    k2    r4 ; k2 = "finish"
+.label	l14
+.line	137	return        r0     1
+
+.function	main/f6
+
+.linedefined	139
+.lastlinedefined	141
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/gamedata/scripts/SkillThunderLance.lua"
+
+.upvalue	null	6	true
+
+.line	140	getupval      r2    u0
+.line	140	move          r3    r0
+.line	140	call          r2     2     1
+.line	141	return        r0     1
+
+.function	main/f7
+
+.linedefined	143
+.lastlinedefined	147
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/SkillThunderLance.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"unit"
+.constant	k1	"register_additional_effect"
+.constant	k2	"Defs"
+.constant	k3	"effects"
+.constant	k4	"by_name"
+.constant	k5	"HeroOdin_epic_2_sp3_spear"
+.constant	k6	"HeroOdin_sp3_goal"
+
+.line	144	move          r3    r0
+.line	144	move          r4    r1
+.line	144	move          r5    r2
+.line	144	call          r3     3     1
+.line	145	gettable      r3    r1    k0 ; k0 = "unit"
+.line	145	self          r3    r3    k1 ; k1 = "register_additional_" (truncated)
+.line	145	gettabup      r5    u0    k2 ; k2 = "Defs"
+.line	145	gettable      r5    r5    k3 ; k3 = "effects"
+.line	145	gettable      r5    r5    k4 ; k4 = "by_name"
+.line	145	gettable      r5    r5    k5 ; k5 = "HeroOdin_epic_2_sp3_" (truncated)
+.line	145	call          r3     3     1
+.line	146	gettable      r3    r1    k0 ; k0 = "unit"
+.line	146	self          r3    r3    k1 ; k1 = "register_additional_" (truncated)
+.line	146	gettabup      r5    u0    k2 ; k2 = "Defs"
+.line	146	gettable      r5    r5    k3 ; k3 = "effects"
+.line	146	gettable      r5    r5    k4 ; k4 = "by_name"
+.line	146	gettable      r5    r5    k6 ; k6 = "HeroOdin_sp3_goal"
+.line	146	call          r3     3     1
+.line	147	return        r0     1
+

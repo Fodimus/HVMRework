@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 318 304" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextBox" skin="nx_label_h1" position="30 2 258 26">
+			<Property key="Caption" value="#{clanwar.wnd.user_defends.name}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 306 240">
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="6 30 312 240" name="area">
+			<Property key="CanvasSize" value="300 432" />
+			<Widget type="Widget" skin="PanelEmpty" position="2 6 298 420" name="commands_panel">
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 298 420" name="defenders">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="Step" value="42" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_gold_button" position="109 272 100 28" name="setup_squad" style="Overlapped">
+			<Property key="Caption" value="#{clanwar.wnd.set_defenders}" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

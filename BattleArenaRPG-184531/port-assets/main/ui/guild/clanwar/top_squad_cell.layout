@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="nx_common_highlight_cell" position="0 0 458 38" style="Overlapped" name="cell" align="Top Left">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="MultistateWidget" skin="nx_common_panel_mult" style="Overlapped" position="0 0 458 38" align="Stretch" name="self_selected_bg">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h1" position="4 1 12 36" name="index">
+				<Property key="TextAlign" value="Right" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="ng_guild_icon_mini" position="20 1 28 34" name="icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="52 10 118 14" name="name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="240 1 60 36" name="reward_container" />
+			<Widget type="Widget" skin="nx_common_panel" position="300 6 60 26" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 7 40 12" name="points">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="40 5 18 18">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.currency.tournament_points" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_blue_button" position="364 5 44 28" name="do_preview" style="Overlapped">
+				<Property key="Caption" value="#{clanwar.preview_btn}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="410 5 44 28" name="do_attack" style="Overlapped">
+				<Property key="Caption" value="#{clanwar.choose_for_attack}" />
+				<Property key="StateSelected" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

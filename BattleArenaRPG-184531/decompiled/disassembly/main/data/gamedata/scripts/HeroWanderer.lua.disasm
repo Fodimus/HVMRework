@@ -1,0 +1,1236 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	36
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.battle.area"
+.constant	k2	"model.battle.buffs.defend"
+.constant	k3	5019
+.constant	k4	1536
+.constant	k5	165
+.constant	k6	"HeroWanderer"
+.constant	k7	"atk_goal"
+.constant	k8	"HeroWanderer_atk_goal"
+.constant	k9	"atk_bullet"
+.constant	k10	"animation_HeroWanderer_atk_bullet"
+.constant	k11	"sp3_area"
+.constant	k12	"HeroWanderer#animation_HeroWanderer_sp3_tornado"
+.constant	k13	"sp3_area_effect"
+.constant	k14	"HeroWanderer_sp3_tornado"
+.constant	k15	"pasv_holo_skelet"
+.constant	k16	"HeroWanderer_pasv_holo"
+.constant	k17	"pasv_fire"
+.constant	k18	"HeroPunisher_flame"
+.constant	k19	"HeroWanderer_rare_1"
+.constant	k20	"HeroWanderer_pasv_holo_rare_1"
+.constant	k21	"HeroWanderer_epic_1"
+.constant	k22	"HeroWanderer_epic_1_atk_goal"
+.constant	k23	"animation_HeroWanderer_epic_1_atk_bullet"
+.constant	k24	"HeroWanderer_epic_1#animation_HeroWanderer_epic_1_sp3_tornado"
+.constant	k25	"HeroWanderer_epic_1_sp3_tornado"
+.constant	k26	"HeroWanderer_pasv_holo_epic_1"
+.constant	k27	"HeroWanderer_epic_2"
+.constant	k28	"HeroWanderer_pasv_holo_epic_2"
+.constant	k29	"HeroWanderer_epic_3"
+.constant	k30	"HeroWanderer_pasv_holo_epic_3"
+.constant	k31	"HeroWanderer_epic_4"
+.constant	k32	"HeroWanderer_pasv_holo_epic_4"
+.constant	k33	"HeroWanderer_epic_5"
+.constant	k34	"HeroWanderer_epic_5_atk_goal"
+.constant	k35	"animation_HeroWanderer_epic_5_atk_bullet"
+.constant	k36	"HeroWanderer_epic_5#animation_HeroWanderer_epic_5_sp3_tornado"
+.constant	k37	"HeroWanderer_epic_5_sp3_tornado"
+.constant	k38	"HeroWanderer_pasv_holo_epic_5"
+.constant	k39	"HeroPunisher_flame_skin_206"
+.constant	k40	"HeroWanderer_epic_6"
+.constant	k41	"HeroWanderer_pasv_holo_epic_6"
+.constant	k42	"HeroWanderer_epic_7"
+.constant	k43	"HeroWanderer_pasv_holo_epic_7"
+.constant	k44	"HeroWanderer_epic_8"
+.constant	k45	"HeroWanderer_pasv_holo_epic_8"
+.constant	k46	"HeroWanderer_epic_9"
+.constant	k47	"HeroWanderer_epic_9_atk_goal"
+.constant	k48	"animation_HeroWanderer_epic_9_atk_bullet"
+.constant	k49	"HeroWanderer_pasv_holo_epic_9"
+.constant	k50	"hero"
+.constant	k51	"reset"
+.constant	k52	"override_method"
+.constant	k53	"skills"
+.constant	k54	"HeroWanderer_atk"
+.constant	k55	"register_additional_effect"
+.constant	k56	"Defs"
+.constant	k57	"effects"
+.constant	k58	"by_name"
+.constant	k59	"def"
+.constant	k60	"skelet"
+.constant	k61	"preload_resources"
+.constant	k62	"HeroWanderer_ult"
+.constant	k63	"register_additional_buff"
+.constant	k64	"start"
+.constant	k65	"finish"
+.constant	k66	"HeroWanderer_atk3"
+.constant	k67	"take_effect_at"
+.constant	k68	"take_effect_on"
+.constant	k69	"HeroWanderer_pasv"
+.constant	k70	"register_additional_unit"
+.constant	k71	"Death"
+.constant	k72	"Damaged"
+.constant	k73	"Birth"
+.constant	k74	"atk"
+.constant	k75	"register_additional_skelet"
+.constant	k76	"Appear"
+.constant	k77	"End"
+.constant	k78	"Idle"
+.constant	k79	"set_death_action"
+.constant	k80	"update"
+.constant	k81	"HeroWanderer_pasv2"
+.constant	k82	"power"
+
+.line	10	gettabup      r0    u0    k0 ; k0 = "require"
+.line	10	loadk         r1    k1 ; k1 = "model.battle.area"
+.line	10	call          r0     2     2
+.line	11	gettabup      r1    u0    k0 ; k0 = "require"
+.line	11	loadk         r2    k2 ; k2 = "model.battle.buffs.d" (truncated)
+.line	11	call          r1     2     2
+.line	12	loadk         r2    k3 ; k3 = 5019
+.line	13	loadk         r3    k4 ; k4 = 1536
+.line	14	loadk         r4    k5 ; k5 = 165
+.line	16	newtable      r5     0    11
+.line	17	newtable      r6     0     6
+.line	18	settable      r6    k7    k8 ; k8 = "HeroWanderer_atk_goa" (truncated)
+.line	19	settable      r6    k9   k10 ; k10 = "animation_HeroWander" (truncated)
+.line	20	settable      r6   k11   k12 ; k12 = "HeroWanderer#animati" (truncated)
+.line	21	settable      r6   k13   k14 ; k14 = "HeroWanderer_sp3_tor" (truncated)
+.line	22	settable      r6   k15   k16 ; k16 = "HeroWanderer_pasv_ho" (truncated)
+.line	23	settable      r6   k17   k18 ; k18 = "HeroPunisher_flame"
+.line	24	settable      r5    k6    r6 ; k6 = "HeroWanderer"
+.line	25	newtable      r6     0     6
+.line	26	settable      r6    k7    k8 ; k8 = "HeroWanderer_atk_goa" (truncated)
+.line	27	settable      r6    k9   k10 ; k10 = "animation_HeroWander" (truncated)
+.line	28	settable      r6   k11   k12 ; k12 = "HeroWanderer#animati" (truncated)
+.line	29	settable      r6   k13   k14 ; k14 = "HeroWanderer_sp3_tor" (truncated)
+.line	30	settable      r6   k15   k20 ; k20 = "HeroWanderer_pasv_ho" (truncated)
+.line	31	settable      r6   k17   k18 ; k18 = "HeroPunisher_flame"
+.line	32	settable      r5   k19    r6 ; k19 = "HeroWanderer_rare_1"
+.line	33	newtable      r6     0     6
+.line	34	settable      r6    k7   k22 ; k22 = "HeroWanderer_epic_1_" (truncated)
+.line	35	settable      r6    k9   k23 ; k23 = "animation_HeroWander" (truncated)
+.line	36	settable      r6   k11   k24 ; k24 = "HeroWanderer_epic_1#" (truncated)
+.line	37	settable      r6   k13   k25 ; k25 = "HeroWanderer_epic_1_" (truncated)
+.line	38	settable      r6   k15   k26 ; k26 = "HeroWanderer_pasv_ho" (truncated)
+.line	39	settable      r6   k17   k18 ; k18 = "HeroPunisher_flame"
+.line	40	settable      r5   k21    r6 ; k21 = "HeroWanderer_epic_1"
+.line	41	newtable      r6     0     6
+.line	42	settable      r6    k7    k8 ; k8 = "HeroWanderer_atk_goa" (truncated)
+.line	43	settable      r6    k9   k10 ; k10 = "animation_HeroWander" (truncated)
+.line	44	settable      r6   k11   k12 ; k12 = "HeroWanderer#animati" (truncated)
+.line	45	settable      r6   k13   k14 ; k14 = "HeroWanderer_sp3_tor" (truncated)
+.line	46	settable      r6   k15   k28 ; k28 = "HeroWanderer_pasv_ho" (truncated)
+.line	47	settable      r6   k17   k18 ; k18 = "HeroPunisher_flame"
+.line	48	settable      r5   k27    r6 ; k27 = "HeroWanderer_epic_2"
+.line	49	newtable      r6     0     6
+.line	50	settable      r6    k7   k22 ; k22 = "HeroWanderer_epic_1_" (truncated)
+.line	51	settable      r6    k9   k23 ; k23 = "animation_HeroWander" (truncated)
+.line	52	settable      r6   k11   k24 ; k24 = "HeroWanderer_epic_1#" (truncated)
+.line	53	settable      r6   k13   k25 ; k25 = "HeroWanderer_epic_1_" (truncated)
+.line	54	settable      r6   k15   k30 ; k30 = "HeroWanderer_pasv_ho" (truncated)
+.line	55	settable      r6   k17   k18 ; k18 = "HeroPunisher_flame"
+.line	56	settable      r5   k29    r6 ; k29 = "HeroWanderer_epic_3"
+.line	57	newtable      r6     0     6
+.line	58	settable      r6    k7    k8 ; k8 = "HeroWanderer_atk_goa" (truncated)
+.line	59	settable      r6    k9   k10 ; k10 = "animation_HeroWander" (truncated)
+.line	60	settable      r6   k11   k12 ; k12 = "HeroWanderer#animati" (truncated)
+.line	61	settable      r6   k13   k14 ; k14 = "HeroWanderer_sp3_tor" (truncated)
+.line	62	settable      r6   k15   k32 ; k32 = "HeroWanderer_pasv_ho" (truncated)
+.line	63	settable      r6   k17   k18 ; k18 = "HeroPunisher_flame"
+.line	64	settable      r5   k31    r6 ; k31 = "HeroWanderer_epic_4"
+.line	65	newtable      r6     0     6
+.line	66	settable      r6    k7   k34 ; k34 = "HeroWanderer_epic_5_" (truncated)
+.line	67	settable      r6    k9   k35 ; k35 = "animation_HeroWander" (truncated)
+.line	68	settable      r6   k11   k36 ; k36 = "HeroWanderer_epic_5#" (truncated)
+.line	69	settable      r6   k13   k37 ; k37 = "HeroWanderer_epic_5_" (truncated)
+.line	70	settable      r6   k15   k38 ; k38 = "HeroWanderer_pasv_ho" (truncated)
+.line	71	settable      r6   k17   k39 ; k39 = "HeroPunisher_flame_s" (truncated)
+.line	72	settable      r5   k33    r6 ; k33 = "HeroWanderer_epic_5"
+.line	73	newtable      r6     0     6
+.line	74	settable      r6    k7   k22 ; k22 = "HeroWanderer_epic_1_" (truncated)
+.line	75	settable      r6    k9   k23 ; k23 = "animation_HeroWander" (truncated)
+.line	76	settable      r6   k11   k24 ; k24 = "HeroWanderer_epic_1#" (truncated)
+.line	77	settable      r6   k13   k25 ; k25 = "HeroWanderer_epic_1_" (truncated)
+.line	78	settable      r6   k15   k41 ; k41 = "HeroWanderer_pasv_ho" (truncated)
+.line	79	settable      r6   k17   k18 ; k18 = "HeroPunisher_flame"
+.line	80	settable      r5   k40    r6 ; k40 = "HeroWanderer_epic_6"
+.line	81	newtable      r6     0     6
+.line	82	settable      r6    k7    k8 ; k8 = "HeroWanderer_atk_goa" (truncated)
+.line	83	settable      r6    k9   k10 ; k10 = "animation_HeroWander" (truncated)
+.line	84	settable      r6   k11   k12 ; k12 = "HeroWanderer#animati" (truncated)
+.line	85	settable      r6   k13   k14 ; k14 = "HeroWanderer_sp3_tor" (truncated)
+.line	86	settable      r6   k15   k43 ; k43 = "HeroWanderer_pasv_ho" (truncated)
+.line	87	settable      r6   k17   k18 ; k18 = "HeroPunisher_flame"
+.line	88	settable      r5   k42    r6 ; k42 = "HeroWanderer_epic_7"
+.line	89	newtable      r6     0     6
+.line	90	settable      r6    k7   k22 ; k22 = "HeroWanderer_epic_1_" (truncated)
+.line	91	settable      r6    k9   k23 ; k23 = "animation_HeroWander" (truncated)
+.line	92	settable      r6   k11   k24 ; k24 = "HeroWanderer_epic_1#" (truncated)
+.line	93	settable      r6   k13   k25 ; k25 = "HeroWanderer_epic_1_" (truncated)
+.line	94	settable      r6   k15   k45 ; k45 = "HeroWanderer_pasv_ho" (truncated)
+.line	95	settable      r6   k17   k18 ; k18 = "HeroPunisher_flame"
+.line	96	settable      r5   k44    r6 ; k44 = "HeroWanderer_epic_8"
+.line	97	newtable      r6     0     6
+.line	98	settable      r6    k7   k47 ; k47 = "HeroWanderer_epic_9_" (truncated)
+.line	99	settable      r6    k9   k48 ; k48 = "animation_HeroWander" (truncated)
+.line	100	settable      r6   k11   k12 ; k12 = "HeroWanderer#animati" (truncated)
+.line	101	settable      r6   k13   k14 ; k14 = "HeroWanderer_sp3_tor" (truncated)
+.line	102	settable      r6   k15   k49 ; k49 = "HeroWanderer_pasv_ho" (truncated)
+.line	103	settable      r6   k17   k18 ; k18 = "HeroPunisher_flame"
+.line	104	settable      r5   k46    r6 ; k46 = "HeroWanderer_epic_9"
+.line	128	closure       r6    f0
+.line	139	closure       r7    f1
+.line	147	closure       r8    f2
+.line	155	closure       r9    f3
+.line	160	closure      r10    f4
+.line	175	closure      r11    f5
+.line	186	closure      r12    f6
+.line	220	closure      r13    f7
+.line	228	closure      r14    f8
+.line	232	closure      r15    f9
+.line	236	closure      r16   f10
+.line	251	closure      r17   f11
+.line	257	closure      r18   f12
+.line	261	closure      r19   f13
+.line	312	closure      r20   f14
+.line	329	closure      r21   f15
+.line	334	closure      r22   f16
+.line	340	closure      r23   f17
+.line	342	gettabup     r24    u0   k50 ; k50 = "hero"
+.line	342	gettabup     r25    u0   k52 ; k52 = "override_method"
+.line	342	gettabup     r26    u0   k50 ; k50 = "hero"
+.line	342	gettable     r26   r26   k51 ; k51 = "reset"
+.line	342	move         r27    r6
+.line	342	call         r25     3     2
+.line	342	settable     r24   k51   r25 ; k51 = "reset"
+.line	344	gettabup     r24    u0   k50 ; k50 = "hero"
+.line	344	gettable     r24   r24   k53 ; k53 = "skills"
+.line	344	gettable     r24   r24   k54 ; k54 = "HeroWanderer_atk"
+.line	345	test         r24     0
+.line	345	jmp            0  l145
+.line	346	self         r25   r24   k55 ; k55 = "register_additional_" (truncated)
+.line	346	gettabup     r27    u0   k56 ; k56 = "Defs"
+.line	346	gettable     r27   r27   k57 ; k57 = "effects"
+.line	346	gettable     r27   r27   k58 ; k58 = "by_name"
+.line	346	gettabup     r28    u0   k50 ; k50 = "hero"
+.line	346	gettable     r28   r28   k59 ; k59 = "def"
+.line	346	gettable     r28   r28   k60 ; k60 = "skelet"
+.line	346	gettable     r28    r5   r28
+.line	346	gettable     r28   r28    k7 ; k7 = "atk_goal"
+.line	346	gettable     r27   r27   r28
+.line	346	call         r25     3     1
+.line	347	gettabup     r25    u0   k52 ; k52 = "override_method"
+.line	347	gettable     r26   r24   k61 ; k61 = "preload_resources"
+.line	347	move         r27   r23
+.line	347	call         r25     3     2
+.line	347	settable     r24   k61   r25 ; k61 = "preload_resources"
+.label	l145
+.line	350	gettabup     r25    u0   k50 ; k50 = "hero"
+.line	350	gettable     r25   r25   k53 ; k53 = "skills"
+.line	350	gettable     r25   r25   k62 ; k62 = "HeroWanderer_ult"
+.line	351	test         r25     0
+.line	351	jmp            0  l163
+.line	352	self         r26   r25   k63 ; k63 = "register_additional_" (truncated)
+.line	352	move         r28    r2
+.line	352	call         r26     3     1
+.line	353	gettabup     r26    u0   k52 ; k52 = "override_method"
+.line	353	gettable     r27   r25   k64 ; k64 = "start"
+.line	353	move         r28    r9
+.line	353	call         r26     3     2
+.line	353	settable     r25   k64   r26 ; k64 = "start"
+.line	354	gettabup     r26    u0   k52 ; k52 = "override_method"
+.line	354	gettable     r27   r25   k65 ; k65 = "finish"
+.line	354	move         r28   r10
+.line	354	call         r26     3     2
+.line	354	settable     r25   k65   r26 ; k65 = "finish"
+.label	l163
+.line	357	gettabup     r26    u0   k50 ; k50 = "hero"
+.line	357	gettable     r26   r26   k53 ; k53 = "skills"
+.line	357	gettable     r26   r26   k66 ; k66 = "HeroWanderer_atk3"
+.line	358	test         r26     0
+.line	358	jmp            0  l184
+.line	359	self         r27   r26   k55 ; k55 = "register_additional_" (truncated)
+.line	359	gettabup     r29    u0   k56 ; k56 = "Defs"
+.line	359	gettable     r29   r29   k57 ; k57 = "effects"
+.line	359	gettable     r29   r29   k58 ; k58 = "by_name"
+.line	359	gettabup     r30    u0   k50 ; k50 = "hero"
+.line	359	gettable     r30   r30   k59 ; k59 = "def"
+.line	359	gettable     r30   r30   k60 ; k60 = "skelet"
+.line	359	gettable     r30    r5   r30
+.line	359	gettable     r30   r30   k13 ; k13 = "sp3_area_effect"
+.line	359	gettable     r29   r29   r30
+.line	359	call         r27     3     1
+.line	360	gettabup     r27    u0   k52 ; k52 = "override_method"
+.line	360	gettable     r28   r26   k68 ; k68 = "take_effect_on"
+.line	360	move         r29   r13
+.line	360	call         r27     3     2
+.line	360	settable     r26   k67   r27 ; k67 = "take_effect_at"
+.label	l184
+.line	363	gettabup     r27    u0   k50 ; k50 = "hero"
+.line	363	gettable     r27   r27   k53 ; k53 = "skills"
+.line	363	gettable     r27   r27   k69 ; k69 = "HeroWanderer_pasv"
+.line	364	test         r27     0
+.line	364	jmp            0  l226
+.line	365	gettabup     r28    u0   k50 ; k50 = "hero"
+.line	365	self         r28   r28   k70 ; k70 = "register_additional_" (truncated)
+.line	365	move         r30    r3
+.line	365	newtable     r31     4     0
+.line	365	loadk        r32   k71 ; k71 = "Death"
+.line	365	loadk        r33   k72 ; k72 = "Damaged"
+.line	365	loadk        r34   k73 ; k73 = "Birth"
+.line	365	loadk        r35   k74 ; k74 = "atk"
+.line	365	setlist      r31     4     1
+.line	365	call         r28     4     1
+.line	366	gettabup     r28    u0   k50 ; k50 = "hero"
+.line	366	self         r28   r28   k75 ; k75 = "register_additional_" (truncated)
+.line	366	gettabup     r30    u0   k50 ; k50 = "hero"
+.line	366	gettable     r30   r30   k59 ; k59 = "def"
+.line	366	gettable     r30   r30   k60 ; k60 = "skelet"
+.line	366	gettable     r30    r5   r30
+.line	366	gettable     r30   r30   k15 ; k15 = "pasv_holo_skelet"
+.line	366	newtable     r31     3     0
+.line	366	loadk        r32   k76 ; k76 = "Appear"
+.line	366	loadk        r33   k77 ; k77 = "End"
+.line	366	loadk        r34   k78 ; k78 = "Idle"
+.line	366	setlist      r31     3     1
+.line	366	call         r28     4     1
+.line	367	gettabup     r28    u0   k50 ; k50 = "hero"
+.line	367	gettabup     r29    u0   k52 ; k52 = "override_method"
+.line	367	gettabup     r30    u0   k50 ; k50 = "hero"
+.line	367	gettable     r30   r30   k79 ; k79 = "set_death_action"
+.line	367	move         r31   r22
+.line	367	call         r29     3     2
+.line	367	settable     r28   k79   r29 ; k79 = "set_death_action"
+.line	368	gettabup     r28    u0   k50 ; k50 = "hero"
+.line	368	gettabup     r29    u0   k52 ; k52 = "override_method"
+.line	368	gettabup     r30    u0   k50 ; k50 = "hero"
+.line	368	gettable     r30   r30   k80 ; k80 = "update"
+.line	368	move         r31   r21
+.line	368	call         r29     3     2
+.line	368	settable     r28   k80   r29 ; k80 = "update"
+.label	l226
+.line	371	gettabup     r28    u0   k50 ; k50 = "hero"
+.line	371	gettable     r28   r28   k53 ; k53 = "skills"
+.line	371	gettable     r28   r28   k81 ; k81 = "HeroWanderer_pasv2"
+.line	372	test         r28     0
+.line	372	jmp            0  l252
+.line	373	self         r29   r28   k55 ; k55 = "register_additional_" (truncated)
+.line	373	gettabup     r31    u0   k56 ; k56 = "Defs"
+.line	373	gettable     r31   r31   k57 ; k57 = "effects"
+.line	373	gettable     r31   r31   k58 ; k58 = "by_name"
+.line	373	gettabup     r32    u0   k50 ; k50 = "hero"
+.line	373	gettable     r32   r32   k59 ; k59 = "def"
+.line	373	gettable     r32   r32   k60 ; k60 = "skelet"
+.line	373	gettable     r32    r5   r32
+.line	373	gettable     r32   r32   k17 ; k17 = "pasv_fire"
+.line	373	gettable     r31   r31   r32
+.line	373	call         r29     3     1
+.line	374	gettabup     r29    u0   k52 ; k52 = "override_method"
+.line	374	gettable     r30   r25   k68 ; k68 = "take_effect_on"
+.line	374	move         r31    r8
+.line	374	call         r29     3     2
+.line	374	settable     r25   k68   r29 ; k68 = "take_effect_on"
+.line	375	gettabup     r29    u0   k52 ; k52 = "override_method"
+.line	375	gettable     r30   r25   k82 ; k82 = "power"
+.line	375	move         r31    r7
+.line	375	call         r29     3     2
+.line	375	settable     r25   k82   r29 ; k82 = "power"
+.label	l252
+.line	376	return        r0     1
+
+.function	main/f0
+
+.linedefined	107
+.lastlinedefined	128
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.upvalue	null	0	false
+.upvalue	null	5	true
+
+.constant	k0	"def"
+.constant	k1	"skelet"
+.constant	k2	"skills"
+.constant	k3	"HeroWanderer_atk"
+.constant	k4	"HeroWanderer_pasv2"
+.constant	k5	"common"
+.constant	k6	"wraptable"
+.constant	k7	"tile_art"
+.constant	k8	"atk_bullet"
+.constant	k9	"impact_effect"
+.constant	k10	"Defs"
+.constant	k11	"effects"
+.constant	k12	"by_name"
+.constant	k13	"atk_goal"
+.constant	k14	"impact_effect_name"
+.constant	k15	"buff_def"
+.constant	k16	"effect_name"
+.constant	k17	"pasv_fire"
+.constant	k18	"effect"
+
+.line	108	move          r2    r0
+.line	108	move          r3    r1
+.line	108	call          r2     2     1
+.line	110	gettable      r2    r1    k0 ; k0 = "def"
+.line	110	gettable      r2    r2    k1 ; k1 = "skelet"
+.line	111	gettable      r3    r1    k2 ; k2 = "skills"
+.line	111	gettable      r3    r3    k3 ; k3 = "HeroWanderer_atk"
+.line	112	gettable      r4    r1    k2 ; k2 = "skills"
+.line	112	gettable      r4    r4    k4 ; k4 = "HeroWanderer_pasv2"
+.line	114	test          r3     0
+.line	114	jmp            0   l31
+.line	115	gettabup      r5    u0    k5 ; k5 = "common"
+.line	115	gettable      r5    r5    k6 ; k6 = "wraptable"
+.line	115	gettable      r6    r3    k0 ; k0 = "def"
+.line	115	newtable      r7     0     3
+.line	116	gettabup      r8    u1    r2
+.line	116	gettable      r8    r8    k8 ; k8 = "atk_bullet"
+.line	116	settable      r7    k7    r8 ; k7 = "tile_art"
+.line	117	gettabup      r8    u0   k10 ; k10 = "Defs"
+.line	117	gettable      r8    r8   k11 ; k11 = "effects"
+.line	117	gettable      r8    r8   k12 ; k12 = "by_name"
+.line	117	gettabup      r9    u1    r2
+.line	117	gettable      r9    r9   k13 ; k13 = "atk_goal"
+.line	117	gettable      r8    r8    r9
+.line	117	settable      r7    k9    r8 ; k9 = "impact_effect"
+.line	118	gettabup      r8    u1    r2
+.line	118	gettable      r8    r8   k13 ; k13 = "atk_goal"
+.line	118	settable      r7   k14    r8 ; k14 = "impact_effect_name"
+.line	115	call          r5     3     2
+.line	119	settable      r3    k0    r5 ; k0 = "def"
+.label	l31
+.line	122	test          r4     0
+.line	122	jmp            0   l49
+.line	123	gettabup      r5    u0    k5 ; k5 = "common"
+.line	123	gettable      r5    r5    k6 ; k6 = "wraptable"
+.line	123	gettable      r6    r4   k15 ; k15 = "buff_def"
+.line	123	newtable      r7     0     2
+.line	124	gettabup      r8    u1    r2
+.line	124	gettable      r8    r8   k17 ; k17 = "pasv_fire"
+.line	124	settable      r7   k16    r8 ; k16 = "effect_name"
+.line	125	gettabup      r8    u0   k10 ; k10 = "Defs"
+.line	125	gettable      r8    r8   k11 ; k11 = "effects"
+.line	125	gettable      r8    r8   k12 ; k12 = "by_name"
+.line	125	gettabup      r9    u1    r2
+.line	125	gettable      r9    r9   k17 ; k17 = "pasv_fire"
+.line	125	gettable      r8    r8    r9
+.line	125	settable      r7   k18    r8 ; k18 = "effect"
+.line	123	call          r5     3     2
+.line	126	settable      r4   k15    r5 ; k15 = "buff_def"
+.label	l49
+.line	128	return        r0     1
+
+.function	main/f1
+
+.linedefined	132
+.lastlinedefined	139
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.constant	k0	"unit"
+.constant	k1	"skills"
+.constant	k2	"HeroWanderer_pasv2"
+.constant	k3	"def"
+.constant	k4	"base_value"
+
+.line	133	move          r4    r0
+.line	133	move          r5    r1
+.line	133	move          r6    r2
+.line	133	move          r7    r3
+.line	133	call          r4     4     3
+.line	134	gettable      r6    r1    k0 ; k0 = "unit"
+.line	134	gettable      r6    r6    k1 ; k1 = "skills"
+.line	134	gettable      r6    r6    k2 ; k2 = "HeroWanderer_pasv2"
+.line	135	test          r6     0
+.line	135	jmp            0   l14
+.line	136	gettable      r7    r6    k3 ; k3 = "def"
+.line	136	gettable      r7    r7    k4 ; k4 = "base_value"
+.line	136	add           r4    r4    r7
+.label	l14
+.line	138	move          r7    r4
+.line	138	move          r8    r5
+.line	138	return        r7     3
+.line	139	return        r0     1
+
+.function	main/f2
+
+.linedefined	141
+.lastlinedefined	147
+.numparams	4
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.constant	k0	"unit"
+.constant	k1	"skills"
+.constant	k2	"HeroWanderer_pasv2"
+.constant	k3	"take_effect_on"
+
+.line	142	move          r4    r0
+.line	142	move          r5    r1
+.line	142	move          r6    r2
+.line	142	move          r7    r3
+.line	142	call          r4     4     2
+.line	143	test          r4     0
+.line	143	jmp            0   l15
+.line	144	gettable      r5    r1    k0 ; k0 = "unit"
+.line	144	gettable      r5    r5    k1 ; k1 = "skills"
+.line	144	gettable      r5    r5    k2 ; k2 = "HeroWanderer_pasv2"
+.line	145	self          r6    r5    k3 ; k3 = "take_effect_on"
+.line	145	move          r8    r2
+.line	145	gettable      r9    r1    k0 ; k0 = "unit"
+.line	145	call          r6     4     1
+.label	l15
+.line	147	return        r0     1
+
+.function	main/f3
+
+.linedefined	149
+.lastlinedefined	155
+.numparams	4
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	1	true
+
+.constant	k0	"unit"
+.constant	k1	"Defs"
+.constant	k2	"buffs"
+.constant	k3	"by_id"
+.constant	k4	"create"
+.constant	k5	"add_buff"
+
+.line	150	move          r4    r0
+.line	150	move          r5    r1
+.line	150	move          r6    r2
+.line	150	move          r7    r3
+.line	150	call          r4     4     1
+.line	151	gettable      r4    r1    k0 ; k0 = "unit"
+.line	152	gettabup      r5    u0    k1 ; k1 = "Defs"
+.line	152	gettable      r5    r5    k2 ; k2 = "buffs"
+.line	152	gettable      r5    r5    k3 ; k3 = "by_id"
+.line	152	getupval      r6    u1
+.line	152	gettable      r5    r5    r6
+.line	153	gettabup      r6    u2    k4 ; k4 = "create"
+.line	153	move          r7    r5
+.line	153	move          r8    r4
+.line	153	move          r9    r4
+.line	153	call          r6     4     2
+.line	154	self          r7    r4    k5 ; k5 = "add_buff"
+.line	154	move          r9    r6
+.line	154	move         r10    r4
+.line	154	call          r7     4     1
+.line	155	return        r0     1
+
+.function	main/f4
+
+.linedefined	157
+.lastlinedefined	160
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"unit"
+.constant	k1	"remove_buff_by_id"
+
+.line	158	gettable      r2    r1    k0 ; k0 = "unit"
+.line	158	self          r2    r2    k1 ; k1 = "remove_buff_by_id"
+.line	158	getupval      r4    u0
+.line	158	call          r2     3     1
+.line	159	move          r2    r0
+.line	159	move          r3    r1
+.line	159	call          r2     2     1
+.line	160	return        r0     1
+
+.function	main/f5
+
+.linedefined	164
+.lastlinedefined	175
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.constant	k0	"skill_atk3_affected_units"
+.constant	k1	"caster"
+.constant	k2	"skills"
+.constant	k3	"HeroWanderer_atk3"
+.constant	k4	"take_effect_on"
+.constant	k5	true
+
+.line	165	move          r3    r0
+.line	165	move          r4    r1
+.line	165	move          r5    r2
+.line	165	call          r3     3     2
+.line	166	test          r3     0
+.line	166	jmp            0   l20
+.line	167	gettable      r4    r1    k0 ; k0 = "skill_atk3_affected_" (truncated)
+.line	167	gettable      r4    r4    r2
+.line	168	test          r4     1
+.line	168	jmp            0   l20
+.line	169	gettable      r5    r1    k1 ; k1 = "caster"
+.line	169	gettable      r5    r5    k2 ; k2 = "skills"
+.line	169	gettable      r5    r5    k3 ; k3 = "HeroWanderer_atk3"
+.line	170	self          r6    r5    k4 ; k4 = "take_effect_on"
+.line	170	move          r8    r2
+.line	170	gettable      r9    r1    k1 ; k1 = "caster"
+.line	170	call          r6     4     1
+.line	171	gettable      r6    r1    k0 ; k0 = "skill_atk3_affected_" (truncated)
+.line	171	settable      r6    r2    k5 ; k5 = true
+.label	l20
+.line	174	return        r3     2
+.line	175	return        r0     1
+
+.function	main/f6
+
+.linedefined	177
+.lastlinedefined	186
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.constant	k0	"reflection"
+.constant	k1	"position"
+.constant	k2	1
+.constant	k3	"end_x"
+.constant	k4	"terminate"
+
+.line	178	move          r3    r0
+.line	178	move          r4    r1
+.line	178	move          r5    r2
+.line	178	call          r3     3     1
+.line	180	gettable      r3    r1    k0 ; k0 = "reflection"
+.line	180	test          r3     1
+.line	180	jmp            0   l13
+.line	180	gettable      r3    r1    k1 ; k1 = "position"
+.line	180	gettable      r3    r3    k2 ; k2 = 1
+.line	180	gettable      r4    r1    k3 ; k3 = "end_x"
+.line	180	lt             1    r4    r3
+.line	180	jmp            0   l21
+.label	l13
+.line	181	gettable      r3    r1    k0 ; k0 = "reflection"
+.line	181	test          r3     0
+.line	181	jmp            0   l24
+.line	181	gettable      r3    r1    k1 ; k1 = "position"
+.line	181	gettable      r3    r3    k2 ; k2 = 1
+.line	181	gettable      r4    r1    k3 ; k3 = "end_x"
+.line	181	lt             0    r3    r4
+.line	181	jmp            0   l24
+.label	l21
+.line	182	self          r3    r1    k4 ; k4 = "terminate"
+.line	182	call          r3     2     1
+.line	183	return        r0     1
+.label	l24
+.line	186	return        r0     1
+
+.function	main/f7
+
+.linedefined	188
+.lastlinedefined	220
+.numparams	4
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.upvalue	null	0	false
+.upvalue	null	5	true
+.upvalue	null	0	true
+.upvalue	null	12	true
+.upvalue	null	11	true
+
+.constant	k0	"unit"
+.constant	k1	"def"
+.constant	k2	"script_args"
+.constant	k3	1
+.constant	k4	"common"
+.constant	k5	"copy"
+.constant	k6	"position"
+.constant	k7	"direction"
+.constant	k8	"affected_camp"
+.constant	k9	"opp_camp"
+.constant	k10	"effect_scale"
+.constant	k11	0.14
+.constant	k12	"effect"
+.constant	k13	"skelet"
+.constant	k14	"sp3_area"
+.constant	k15	"interval"
+.constant	k16	0.1
+.constant	k17	"time"
+.constant	k18	10
+.constant	k19	"z"
+.constant	k20	"reflection"
+.constant	k21	-1
+.constant	k22	"caster"
+.constant	k23	"velocity"
+.constant	k24	400
+.constant	k25	0
+.constant	k26	"end_x"
+.constant	k27	"aoe"
+.constant	k28	80
+.constant	k29	"step"
+.constant	k30	"skill_atk3_affected_units"
+.constant	k31	"create"
+.constant	k32	"update"
+.constant	k33	"override_method"
+.constant	k34	"take_effect_on"
+.constant	k35	"battle"
+.constant	k36	"add_area"
+
+.line	189	gettable      r4    r1    k0 ; k0 = "unit"
+.line	190	gettable      r5    r1    k1 ; k1 = "def"
+.line	190	gettable      r5    r5    k2 ; k2 = "script_args"
+.line	190	gettable      r5    r5    k3 ; k3 = 1
+.line	192	gettabup      r6    u0    k4 ; k4 = "common"
+.line	192	gettable      r6    r6    k5 ; k5 = "copy"
+.line	192	gettable      r7    r4    k6 ; k6 = "position"
+.line	192	call          r6     2     2
+.line	193	gettable      r7    r4    k7 ; k7 = "direction"
+.line	193	mul           r7    r7    r5
+.line	193	gettable      r8    r6    k3 ; k3 = 1
+.line	193	add           r7    r7    r8
+.line	195	newtable      r8     0     0
+.line	196	gettable      r9    r4    k9 ; k9 = "opp_camp"
+.line	196	settable      r8    k8    r9 ; k8 = "affected_camp"
+.line	197	settable      r8    k6    r6 ; k6 = "position"
+.line	198	settable      r8   k10   k11 ; k11 = 0.14
+.line	199	gettable      r9    r1    k0 ; k0 = "unit"
+.line	199	gettable      r9    r9    k1 ; k1 = "def"
+.line	199	gettable      r9    r9   k13 ; k13 = "skelet"
+.line	199	gettabup      r9    u1    r9
+.line	199	gettable      r9    r9   k14 ; k14 = "sp3_area"
+.line	199	settable      r8   k12    r9 ; k12 = "effect"
+.line	200	settable      r8   k15   k16 ; k16 = 0.1
+.line	201	settable      r8   k17   k18 ; k18 = 10
+.line	202	settable      r8   k19    k3 ; k3 = 1
+.line	204	gettable      r9    r4    k7 ; k7 = "direction"
+.line	204	eq             1    r9   k21 ; k21 = -1
+.line	204	jmp            0   l31
+.line	204	loadbool      r9     0     1
+.label	l31
+.line	204	loadbool      r9     1     0
+.line	204	settable      r8   k20    r9 ; k20 = "reflection"
+.line	206	newtable      r9     0     7
+.line	207	settable      r9   k22    r4 ; k22 = "caster"
+.line	208	gettable     r10    r1    k0 ; k0 = "unit"
+.line	208	gettable     r10   r10    k7 ; k7 = "direction"
+.line	208	settable      r9    k7   r10 ; k7 = "direction"
+.line	209	newtable     r10     2     0
+.line	209	gettable     r11    r1    k0 ; k0 = "unit"
+.line	209	gettable     r11   r11    k7 ; k7 = "direction"
+.line	209	mul          r11   r11   k24 ; k24 = 400
+.line	209	loadk        r12   k25 ; k25 = 0
+.line	209	setlist      r10     2     1
+.line	209	settable      r9   k23   r10 ; k23 = "velocity"
+.line	210	settable      r9   k26    r7 ; k26 = "end_x"
+.line	211	settable      r9   k27   k28 ; k28 = 80
+.line	212	settable      r9   k29   k25 ; k25 = 0
+.line	213	newtable     r10     0     0
+.line	213	settable      r9   k30   r10 ; k30 = "skill_atk3_affected_" (truncated)
+.line	216	gettabup     r10    u2   k31 ; k31 = "create"
+.line	216	move         r11    r4
+.line	216	move         r12    r8
+.line	216	move         r13    r9
+.line	216	call         r10     4     2
+.line	217	gettabup     r11    u0   k33 ; k33 = "override_method"
+.line	217	gettable     r12   r10   k32 ; k32 = "update"
+.line	217	getupval     r13    u3
+.line	217	call         r11     3     2
+.line	217	settable     r10   k32   r11 ; k32 = "update"
+.line	218	gettabup     r11    u0   k33 ; k33 = "override_method"
+.line	218	gettable     r12   r10   k34 ; k34 = "take_effect_on"
+.line	218	getupval     r13    u4
+.line	218	call         r11     3     2
+.line	218	settable     r10   k34   r11 ; k34 = "take_effect_on"
+.line	219	gettable     r11    r4   k35 ; k35 = "battle"
+.line	219	self         r11   r11   k36 ; k36 = "add_area"
+.line	219	move         r13   r10
+.line	219	call         r11     3     1
+.line	220	return        r0     1
+
+.function	main/f8
+
+.linedefined	226
+.lastlinedefined	228
+.numparams	3
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.constant	k0	"do_die"
+
+.line	227	self          r3    r1    k0 ; k0 = "do_die"
+.line	227	call          r3     2     1
+.line	228	return        r0     1
+
+.function	main/f9
+
+.linedefined	230
+.lastlinedefined	232
+.numparams	3
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.constant	k0	"do_idle"
+
+.line	231	self          r3    r1    k0 ; k0 = "do_idle"
+.line	231	call          r3     2     1
+.line	232	return        r0     1
+
+.function	main/f10
+
+.linedefined	234
+.lastlinedefined	236
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.line	235	loadbool      r1     0     0
+.line	235	return        r1     2
+.line	236	return        r0     1
+
+.function	main/f11
+
+.linedefined	238
+.lastlinedefined	251
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.constant	k0	"mDuration"
+.constant	k1	"check_alive_ally"
+.constant	k2	"last_cast"
+.constant	k3	true
+.constant	k4	"do_die"
+.constant	k5	0
+.constant	k6	"skills"
+.constant	k7	"HeroWanderer_pasv_holo_atk"
+.constant	k8	"take_effect_at"
+.constant	k9	"target_position"
+
+.line	239	gettable      r3    r1    k0 ; k0 = "mDuration"
+.line	239	sub           r3    r3    r2
+.line	239	settable      r1    k0    r3 ; k0 = "mDuration"
+.line	240	self          r3    r1    k1 ; k1 = "check_alive_ally"
+.line	240	call          r3     2     2
+.line	240	test          r3     1
+.line	240	jmp            0   l12
+.line	241	settable      r1    k2    k3 ; k3 = true
+.line	242	self          r3    r1    k4 ; k4 = "do_die"
+.line	242	call          r3     2     1
+.line	242	jmp            0   l31
+.label	l12
+.line	243	gettable      r3    r1    k0 ; k0 = "mDuration"
+.line	243	le             0    r3    k5 ; k5 = 0
+.line	243	jmp            0   l27
+.line	243	gettable      r3    r1    k2 ; k2 = "last_cast"
+.line	243	test          r3     1
+.line	243	jmp            0   l27
+.line	244	gettable      r3    r1    k6 ; k6 = "skills"
+.line	244	gettable      r3    r3    k7 ; k7 = "HeroWanderer_pasv_ho" (truncated)
+.line	245	self          r4    r3    k8 ; k8 = "take_effect_at"
+.line	245	gettable      r6    r1    k9 ; k9 = "target_position"
+.line	245	call          r4     3     1
+.line	246	settable      r1    k2    k3 ; k3 = true
+.line	247	self          r4    r1    k4 ; k4 = "do_die"
+.line	247	call          r4     2     1
+.line	247	jmp            0   l31
+.label	l27
+.line	249	move          r3    r0
+.line	249	move          r4    r1
+.line	249	move          r5    r2
+.line	249	call          r3     3     1
+.label	l31
+.line	251	return        r0     1
+
+.function	main/f12
+
+.linedefined	253
+.lastlinedefined	257
+.numparams	4
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.constant	k0	"unit"
+.constant	k1	"config"
+.constant	k2	"summoner"
+.constant	k3	"skills"
+.constant	k4	"HeroWanderer_pasv"
+.constant	k5	"power"
+
+.line	254	gettable      r4    r1    k0 ; k0 = "unit"
+.line	254	gettable      r4    r4    k1 ; k1 = "config"
+.line	254	gettable      r4    r4    k2 ; k2 = "summoner"
+.line	255	gettable      r5    r4    k3 ; k3 = "skills"
+.line	255	gettable      r5    r5    k4 ; k4 = "HeroWanderer_pasv"
+.line	256	self          r6    r5    k5 ; k5 = "power"
+.line	256	move          r8    r4
+.line	256	move          r9    r3
+.line	256	tailcall      r6     4
+.line	256	return        r6     0
+.line	257	return        r0     1
+
+.function	main/f13
+
+.linedefined	259
+.lastlinedefined	261
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.line	260	loadbool      r2     1     0
+.line	260	return        r2     2
+.line	261	return        r0     1
+
+.function	main/f14
+
+.linedefined	263
+.lastlinedefined	312
+.numparams	2
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.upvalue	null	5	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	18	true
+.upvalue	null	4	true
+.upvalue	null	16	true
+.upvalue	null	15	true
+.upvalue	null	17	true
+.upvalue	null	14	true
+.upvalue	null	19	true
+
+.constant	k0	"skills"
+.constant	k1	"HeroWanderer_pasv"
+.constant	k2	"def"
+.constant	k3	"skelet"
+.constant	k4	"pasv_holo_skelet"
+.constant	k5	"id"
+.constant	k6	"level"
+.constant	k7	1
+.constant	k8	"stars"
+.constant	k9	"rank"
+.constant	k10	"selected_at"
+.constant	k11	"proto"
+.constant	k12	"relic_untargetable"
+.constant	k13	true
+.constant	k14	"is_monster"
+.constant	k15	"estimate_rank"
+.constant	k16	"hp_mod"
+.constant	k17	"config"
+.constant	k18	"dps_mod"
+.constant	k19	"Unit"
+.constant	k20	"create"
+.constant	k21	"self_camp"
+.constant	k22	"passive_skill_list"
+.constant	k23	"aura_skill_list"
+.constant	k24	"negative_aura_skill_list"
+.constant	k25	"mDuration"
+.constant	k26	2
+.constant	k27	"HeroWanderer_pasv_holo_atk"
+.constant	k28	"power"
+.constant	k29	"override_method"
+.constant	k30	"common"
+.constant	k31	"wraptable"
+.constant	k32	"change_unit_skeleton"
+.constant	k33	"Defs"
+.constant	k34	"buffs"
+.constant	k35	"by_id"
+.constant	k36	"add_buff"
+.constant	k37	"direction"
+.constant	k38	"battle"
+.constant	k39	"summon_unit"
+.constant	k40	"Birth"
+.constant	k41	"hide_hp_at_start"
+.constant	k42	"get_hp_bar_visible"
+.constant	k43	"add_hide_hp"
+.constant	k44	"process_ai"
+.constant	k45	"update"
+.constant	k46	"on_end_battle"
+.constant	k47	"is_invulnerable"
+
+.line	264	gettable      r2    r0    k0 ; k0 = "skills"
+.line	264	gettable      r2    r2    k1 ; k1 = "HeroWanderer_pasv"
+.line	265	gettable      r3    r0    k2 ; k2 = "def"
+.line	265	gettable      r3    r3    k3 ; k3 = "skelet"
+.line	265	gettabup      r3    u0    r3
+.line	265	gettable      r3    r3    k4 ; k4 = "pasv_holo_skelet"
+.line	267	newtable      r4     0     5
+.line	268	getupval      r5    u1
+.line	268	settable      r4    k5    r5 ; k5 = "id"
+.line	269	gettable      r5    r2    k6 ; k6 = "level"
+.line	269	test          r5     1
+.line	269	jmp            0   l14
+.line	269	loadk         r5    k7 ; k7 = 1
+.label	l14
+.line	269	settable      r4    k6    r5 ; k6 = "level"
+.line	270	gettable      r5    r0    k8 ; k8 = "stars"
+.line	270	settable      r4    k8    r5 ; k8 = "stars"
+.line	271	gettable      r5    r0    k9 ; k9 = "rank"
+.line	271	settable      r4    k9    r5 ; k9 = "rank"
+.line	272	gettable      r5    r0   k11 ; k11 = "proto"
+.line	272	gettable      r5    r5   k10 ; k10 = "selected_at"
+.line	272	settable      r4   k10    r5 ; k10 = "selected_at"
+.line	274	newtable      r5     0     5
+.line	275	settable      r5   k12   k13 ; k13 = true
+.line	276	settable      r5   k14   k13 ; k13 = true
+.line	277	settable      r5   k15   k13 ; k13 = true
+.line	278	gettable      r6    r0   k17 ; k17 = "config"
+.line	278	gettable      r6    r6   k16 ; k16 = "hp_mod"
+.line	278	test          r6     1
+.line	278	jmp            0   l31
+.line	278	loadk         r6    k7 ; k7 = 1
+.label	l31
+.line	278	settable      r5   k16    r6 ; k16 = "hp_mod"
+.line	279	gettable      r6    r0   k17 ; k17 = "config"
+.line	279	gettable      r6    r6   k18 ; k18 = "dps_mod"
+.line	279	test          r6     1
+.line	279	jmp            0   l37
+.line	279	loadk         r6    k7 ; k7 = 1
+.label	l37
+.line	279	settable      r5   k18    r6 ; k18 = "dps_mod"
+.line	281	gettabup      r6    u2   k19 ; k19 = "Unit"
+.line	281	gettable      r6    r6   k20 ; k20 = "create"
+.line	281	move          r7    r4
+.line	281	gettable      r8    r0   k21 ; k21 = "self_camp"
+.line	281	move          r9    r5
+.line	281	call          r6     4     2
+.line	282	newtable      r7     0     0
+.line	282	settable      r6   k22    r7 ; k22 = "passive_skill_list"
+.line	283	newtable      r7     0     0
+.line	283	settable      r6   k23    r7 ; k23 = "aura_skill_list"
+.line	284	newtable      r7     0     0
+.line	284	settable      r6   k24    r7 ; k24 = "negative_aura_skill_" (truncated)
+.line	285	settable      r6   k25   k26 ; k26 = 2
+.line	287	gettable      r7    r6    k0 ; k0 = "skills"
+.line	287	gettable      r7    r7   k27 ; k27 = "HeroWanderer_pasv_ho" (truncated)
+.line	288	test          r7     0
+.line	288	jmp            0   l60
+.line	289	gettabup      r8    u2   k29 ; k29 = "override_method"
+.line	289	gettable      r9    r7   k28 ; k28 = "power"
+.line	289	getupval     r10    u3
+.line	289	call          r8     3     2
+.line	289	settable      r7   k28    r8 ; k28 = "power"
+.label	l60
+.line	292	gettabup      r8    u2   k30 ; k30 = "common"
+.line	292	gettable      r8    r8   k31 ; k31 = "wraptable"
+.line	292	gettable      r9    r6    k2 ; k2 = "def"
+.line	292	newtable     r10     0     1
+.line	293	settable     r10    k3    r3 ; k3 = "skelet"
+.line	292	call          r8     3     2
+.line	294	settable      r6    k2    r8 ; k2 = "def"
+.line	295	self          r8    r6   k32 ; k32 = "change_unit_skeleton"
+.line	295	loadk        r10    k7 ; k7 = 1
+.line	295	move         r11    r3
+.line	295	call          r8     4     1
+.line	298	gettabup      r8    u2   k33 ; k33 = "Defs"
+.line	298	gettable      r8    r8   k34 ; k34 = "buffs"
+.line	298	gettable      r8    r8   k35 ; k35 = "by_id"
+.line	298	getupval      r9    u4
+.line	298	gettable      r8    r8    r9
+.line	299	self          r9    r6   k36 ; k36 = "add_buff"
+.line	299	move         r11    r8
+.line	299	move         r12    r0
+.line	299	call          r9     4     1
+.line	300	gettable      r9    r0   k37 ; k37 = "direction"
+.line	300	settable      r6   k37    r9 ; k37 = "direction"
+.line	302	gettable      r9    r0   k38 ; k38 = "battle"
+.line	302	self          r9    r9   k39 ; k39 = "summon_unit"
+.line	302	move         r11    r6
+.line	302	move         r12    r1
+.line	302	move         r13    r0
+.line	302	loadk        r14   k40 ; k40 = "Birth"
+.line	302	call          r9     6     1
+.line	303	self          r9    r6   k41 ; k41 = "hide_hp_at_start"
+.line	303	call          r9     2     1
+.line	304	gettabup      r9    u2   k29 ; k29 = "override_method"
+.line	304	gettable     r10    r6   k42 ; k42 = "get_hp_bar_visible"
+.line	304	getupval     r11    u5
+.line	304	call          r9     3     2
+.line	304	settable      r6   k42    r9 ; k42 = "get_hp_bar_visible"
+.line	305	self          r9    r6   k43 ; k43 = "add_hide_hp"
+.line	305	call          r9     2     1
+.line	306	gettabup      r9    u2   k29 ; k29 = "override_method"
+.line	306	gettable     r10    r6   k44 ; k44 = "process_ai"
+.line	306	getupval     r11    u6
+.line	306	call          r9     3     2
+.line	306	settable      r6   k44    r9 ; k44 = "process_ai"
+.line	307	gettabup      r9    u2   k29 ; k29 = "override_method"
+.line	307	gettable     r10    r6   k45 ; k45 = "update"
+.line	307	getupval     r11    u7
+.line	307	call          r9     3     2
+.line	307	settable      r6   k45    r9 ; k45 = "update"
+.line	308	gettabup      r9    u2   k29 ; k29 = "override_method"
+.line	308	gettable     r10    r6   k46 ; k46 = "on_end_battle"
+.line	308	getupval     r11    u8
+.line	308	call          r9     3     2
+.line	308	settable      r6   k46    r9 ; k46 = "on_end_battle"
+.line	309	gettabup      r9    u2   k29 ; k29 = "override_method"
+.line	309	gettable     r10    r6   k47 ; k47 = "is_invulnerable"
+.line	309	getupval     r11    u9
+.line	309	call          r9     3     2
+.line	309	settable      r6   k47    r9 ; k47 = "is_invulnerable"
+.line	311	return        r6     2
+.line	312	return        r0     1
+
+.function	main/f15
+
+.linedefined	314
+.lastlinedefined	329
+.numparams	3
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.upvalue	null	0	false
+.upvalue	null	20	true
+
+.constant	k0	"state"
+.constant	k1	"Constants"
+.constant	k2	"unit_state"
+.constant	k3	"dying"
+.constant	k4	"need_cast_pasv"
+.constant	k5	"battle"
+.constant	k6	"rand"
+.constant	k7	"stage_rect"
+.constant	k8	"maxX"
+.constant	k9	1
+.constant	k10	3
+.constant	k11	"random"
+.constant	k12	100
+.constant	k13	"position"
+.constant	k14	2
+.constant	k15	nil
+
+.line	315	gettable      r3    r1    k0 ; k0 = "state"
+.line	315	gettabup      r4    u0    k1 ; k1 = "Constants"
+.line	315	gettable      r4    r4    k2 ; k2 = "unit_state"
+.line	315	gettable      r4    r4    k3 ; k3 = "dying"
+.line	315	eq             0    r3    r4
+.line	315	jmp            0   l35
+.line	316	gettable      r3    r1    k4 ; k4 = "need_cast_pasv"
+.line	316	test          r3     0
+.line	316	jmp            0   l35
+.line	317	gettable      r3    r1    k5 ; k5 = "battle"
+.line	317	gettable      r3    r3    k6 ; k6 = "rand"
+.line	318	loadnil       r4     0
+.line	319	gettable      r5    r1    k5 ; k5 = "battle"
+.line	319	gettable      r5    r5    k7 ; k7 = "stage_rect"
+.line	319	gettable      r5    r5    k8 ; k8 = "maxX"
+.line	321	loadk         r6    k9 ; k9 = 1
+.line	321	loadk         r7   k10 ; k10 = 3
+.line	321	loadk         r8    k9 ; k9 = 1
+.line	321	forprep       r6   l33
+.label	l20
+.line	322	newtable     r10     2     0
+.line	322	self         r11    r3   k11 ; k11 = "random"
+.line	322	loadk        r13   k12 ; k12 = 100
+.line	322	sub          r14    r5   k12 ; k12 = 100
+.line	322	call         r11     4     2
+.line	322	gettable     r12    r1   k13 ; k13 = "position"
+.line	322	gettable     r12   r12   k14 ; k14 = 2
+.line	322	setlist      r10     2     1
+.line	322	move          r4   r10
+.line	323	getupval     r10    u1
+.line	323	move         r11    r1
+.line	323	move         r12    r4
+.line	323	call         r10     3     1
+.label	l33
+.line	321	forloop       r6   l20
+.line	325	settable      r1    k4   k15 ; k15 = nil
+.label	l35
+.line	328	move          r3    r0
+.line	328	move          r4    r1
+.line	328	move          r5    r2
+.line	328	call          r3     3     1
+.line	329	return        r0     1
+
+.function	main/f16
+
+.linedefined	331
+.lastlinedefined	334
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.constant	k0	"need_cast_pasv"
+.constant	k1	"check_alive_ally"
+
+.line	332	self          r2    r1    k1 ; k1 = "check_alive_ally"
+.line	332	call          r2     2     2
+.line	332	settable      r1    k0    r2 ; k0 = "need_cast_pasv"
+.line	333	move          r2    r0
+.line	333	move          r3    r1
+.line	333	call          r2     2     1
+.line	334	return        r0     1
+
+.function	main/f17
+
+.linedefined	336
+.lastlinedefined	340
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/gamedata/scripts/HeroWanderer.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"unit"
+.constant	k1	"def"
+.constant	k2	"skelet"
+.constant	k3	"load_art"
+.constant	k4	"atk_bullet"
+
+.line	337	move          r3    r0
+.line	337	move          r4    r1
+.line	337	move          r5    r2
+.line	337	call          r3     3     1
+.line	338	gettable      r3    r1    k0 ; k0 = "unit"
+.line	338	gettable      r3    r3    k1 ; k1 = "def"
+.line	338	gettable      r3    r3    k2 ; k2 = "skelet"
+.line	339	self          r4    r2    k3 ; k3 = "load_art"
+.line	339	gettabup      r6    u0    r3
+.line	339	gettable      r6    r6    k4 ; k4 = "atk_bullet"
+.line	339	call          r4     3     1
+.line	340	return        r0     1
+

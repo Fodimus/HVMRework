@@ -1,0 +1,1591 @@
+{
+  "status": "Staging for v27. Tested offline; no Unity import.",
+  "sourceArchive": "D:\\Ripoff\\HVMRework\\BattleArenaRPG-184531",
+  "sourceEvidence": "прямые-снаряды-ранней-игры-v26.tsv",
+  "flightTransform": "Identical rig axes and pivot in every frame, no data-dependent rotation, flipping, or per-frame trimming. Unity mirrors the whole sprite once for right-to-left flights.",
+  "scale": "size is a presentation choice, as a fraction of the caster's displayed height. It is not a published gameplay stat.",
+  "blend": "Base texture is a single straight-alpha fallback. For faithful colours on different backgrounds, draw only blendLayers, in listed order, with GPU blend modes in BlendMaterials.md. Source enum values correspond to the published Spine binary format (https://esotericsoftware.com/spine-binary-format). RGB references use an LDR surface in the same numeric colour space as the original RGBA atlas. A native Unity image comparison remains pending.",
+  "uvOrigin": "Top-left index in the PNG. Unity UV y=(rows-1-index/columns)/rows. All animated cells have the authored rig origin at their centre.",
+  "clips": [
+    {
+      "skillId": 21,
+      "tile_art": "AttackArrow",
+      "speedXY": 850,
+      "minimumTravel": 100,
+      "sourceAction": "static PNG",
+      "sourceFiles": [
+        {
+          "path": "port-assets/main/gamedata/art/effect/AttackArrow.png",
+          "sha256": "bba9dae1bcde104ae2fb9d87665fd990b43ddb8c45ab8154850ce323378f2ac6"
+        }
+      ],
+      "texture": "Projectile21.png",
+      "sha256": "bba9dae1bcde104ae2fb9d87665fd990b43ddb8c45ab8154850ce323378f2ac6",
+      "imagePixels": [
+        236,
+        24
+      ],
+      "framePixels": [
+        236,
+        24
+      ],
+      "nonemptyFrames": 1,
+      "differentRasters": 1,
+      "native30HzDisplayedFrames": [
+        0
+      ],
+      "alphaMaxPerFrame": [
+        255
+      ],
+      "maxEdgeAlpha": 2,
+      "rgbaBoundsPerFrame": [
+        [
+          3,
+          0,
+          236,
+          24
+        ]
+      ],
+      "previewFrame": 0
+    },
+    {
+      "skillId": 22,
+      "tile_art": "animation_Arrow_arrow",
+      "speedXY": 600,
+      "minimumTravel": 100,
+      "sourceAction": "loop",
+      "sourceFiles": [
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroArrow/animation_Arrow_arrow.bin",
+          "sha256": "87c6352af8be25228151a93d53048ec4c08cde296f631cd3d890e3265cca06a9"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroArrow/animation_Arrow_arrow.atlas",
+          "sha256": "ec6baaa918fb18549ba7ec9f02a0866c5ac46f1b585a38e1c002f784aed7a458"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroArrow/skeleton.png",
+          "sha256": "dedd5ae4e679ab1fb9852c98c5f1756ab5330c15459e1af990f5c28f8889a4d2"
+        },
+        {
+          "path": "port-assets/main/gamedata/anim/common_sprites.png",
+          "sha256": "073432eb2d6a6eab0658b470bf5f51478fcef3a6db76f3040fab9338dc32a0ba"
+        }
+      ],
+      "texture": "Projectile22.png",
+      "sha256": "26e3f4678dfc62c98646d1b91ec82d73918e2c4556b8256afb5ff02bfd3cffab",
+      "imagePixels": [
+        640,
+        640
+      ],
+      "framePixels": [
+        160,
+        160
+      ],
+      "nonemptyFrames": 16,
+      "differentRasters": 16,
+      "native30HzDisplayedFrames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "alphaMaxPerFrame": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "maxEdgeAlpha": 0,
+      "rgbaBoundsPerFrame": [
+        [
+          38,
+          75,
+          83,
+          84
+        ],
+        [
+          33,
+          75,
+          84,
+          85
+        ],
+        [
+          27,
+          75,
+          84,
+          85
+        ],
+        [
+          22,
+          75,
+          84,
+          85
+        ],
+        [
+          22,
+          75,
+          84,
+          85
+        ],
+        [
+          27,
+          75,
+          83,
+          85
+        ],
+        [
+          33,
+          75,
+          83,
+          85
+        ],
+        [
+          38,
+          75,
+          83,
+          84
+        ],
+        [
+          38,
+          75,
+          83,
+          84
+        ],
+        [
+          33,
+          75,
+          84,
+          85
+        ],
+        [
+          27,
+          75,
+          84,
+          85
+        ],
+        [
+          22,
+          75,
+          84,
+          85
+        ],
+        [
+          22,
+          75,
+          84,
+          85
+        ],
+        [
+          27,
+          75,
+          83,
+          85
+        ],
+        [
+          33,
+          75,
+          83,
+          85
+        ],
+        [
+          38,
+          75,
+          83,
+          84
+        ]
+      ],
+      "previewFrame": 11,
+      "sourceSlotModes": [
+        [
+          "PNG/_0052_arrow",
+          "normal"
+        ],
+        [
+          "PNG/Ice_arrow",
+          "screen"
+        ],
+        [
+          "PNG/Ray_01",
+          "additive"
+        ],
+        [
+          "PNG/light_effect",
+          "additive"
+        ]
+      ],
+      "maxChannelErrorLayeredOf255": 1,
+      "maxChannelErrorFallbackOf255": 142,
+      "fallbackMeanAbsoluteChannelErrorActivePixels": 20.692,
+      "testBackgroundsRGB": [
+        [
+          24,
+          29,
+          39
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          235,
+          237,
+          244
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "frameGutterPixels": 2
+    },
+    {
+      "skillId": 31,
+      "tile_art": "animation_harpy_bullet",
+      "speedXY": 500,
+      "minimumTravel": 120,
+      "sourceAction": "loop",
+      "sourceFiles": [
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroHarpy/animation_harpy_bullet.bin",
+          "sha256": "03fa903b2f209975529c50e3671294273df026bcff8e630ac78af8ee8efe4489"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroHarpy/animation_harpy_bullet.atlas",
+          "sha256": "c756227a3987f2d9895681a364ec68a6c5c1a64520d3481e109479eda01d6043"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroHarpy/skeleton.png",
+          "sha256": "ed01f46b1585b2acb580c649908c499cf0f8c3ca6a70d9548c228aab3612383a"
+        },
+        {
+          "path": "port-assets/main/gamedata/anim/common_sprites.png",
+          "sha256": "073432eb2d6a6eab0658b470bf5f51478fcef3a6db76f3040fab9338dc32a0ba"
+        }
+      ],
+      "texture": "Projectile31.png",
+      "sha256": "6ff366d57f2047b3974d621bca79618f84f41ccfd84cccd3330f1080d419e6c8",
+      "imagePixels": [
+        640,
+        640
+      ],
+      "framePixels": [
+        160,
+        160
+      ],
+      "nonemptyFrames": 16,
+      "differentRasters": 16,
+      "native30HzDisplayedFrames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "alphaMaxPerFrame": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "maxEdgeAlpha": 0,
+      "rgbaBoundsPerFrame": [
+        [
+          22,
+          50,
+          110,
+          108
+        ],
+        [
+          5,
+          50,
+          110,
+          108
+        ],
+        [
+          3,
+          50,
+          110,
+          108
+        ],
+        [
+          4,
+          50,
+          110,
+          108
+        ],
+        [
+          4,
+          50,
+          110,
+          108
+        ],
+        [
+          6,
+          50,
+          110,
+          108
+        ],
+        [
+          2,
+          50,
+          110,
+          108
+        ],
+        [
+          2,
+          50,
+          110,
+          108
+        ],
+        [
+          22,
+          50,
+          110,
+          108
+        ],
+        [
+          5,
+          50,
+          110,
+          108
+        ],
+        [
+          3,
+          50,
+          110,
+          108
+        ],
+        [
+          4,
+          50,
+          110,
+          108
+        ],
+        [
+          4,
+          50,
+          110,
+          108
+        ],
+        [
+          6,
+          50,
+          110,
+          108
+        ],
+        [
+          2,
+          50,
+          110,
+          108
+        ],
+        [
+          2,
+          50,
+          110,
+          108
+        ]
+      ],
+      "previewFrame": 13,
+      "sourceSlotModes": [
+        [
+          "GodRays",
+          "additive"
+        ],
+        [
+          "FireBall001",
+          "normal"
+        ],
+        [
+          "FireBall1",
+          "additive"
+        ],
+        [
+          "Flame_0000_01",
+          "additive"
+        ],
+        [
+          "Flame_0001_02",
+          "normal"
+        ],
+        [
+          "Flame_0002_03",
+          "normal"
+        ],
+        [
+          "Flame_0003_04",
+          "normal"
+        ],
+        [
+          "Flame_0004_05",
+          "normal"
+        ],
+        [
+          "Flame_0005_06",
+          "normal"
+        ],
+        [
+          "Flame_0006_07",
+          "normal"
+        ],
+        [
+          "Flame_0007_08",
+          "normal"
+        ]
+      ],
+      "maxChannelErrorLayeredOf255": 2,
+      "maxChannelErrorFallbackOf255": 254,
+      "fallbackMeanAbsoluteChannelErrorActivePixels": 27.72,
+      "testBackgroundsRGB": [
+        [
+          24,
+          29,
+          39
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          235,
+          237,
+          244
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "frameGutterPixels": 2
+    },
+    {
+      "skillId": 100,
+      "tile_art": "animation_AccFang_sp1_spear",
+      "speedXY": 700,
+      "minimumTravel": 300,
+      "sourceAction": "loop",
+      "sourceFiles": [
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroAccFang/animation_AccFang_sp1_spear.bin",
+          "sha256": "6031cf40a8a46d9a3f72df0844631ecc971482915fcf29948725c4dbf6746f59"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroAccFang/animation_AccFang_sp1_spear.atlas",
+          "sha256": "a034b9b7c66c7eb62b9f4534baa7f1dfdba8942c865cf99a874761434bc29a68"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroAccFang/skeleton.png",
+          "sha256": "1b5818508167bfb1b2b554df1611c0368d82a11fe3c6da7deddd4b9a25b621c9"
+        }
+      ],
+      "texture": "Projectile100.png",
+      "sha256": "9abdba7c47de1367be1653f8db277a50b82a8649dfb23932b2c2f7b3e5ea2d0f",
+      "imagePixels": [
+        640,
+        640
+      ],
+      "framePixels": [
+        160,
+        160
+      ],
+      "nonemptyFrames": 16,
+      "differentRasters": 8,
+      "native30HzDisplayedFrames": [
+        0,
+        2,
+        5,
+        8,
+        10,
+        13
+      ],
+      "alphaMaxPerFrame": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "maxEdgeAlpha": 0,
+      "rgbaBoundsPerFrame": [
+        [
+          27,
+          68,
+          153,
+          92
+        ],
+        [
+          27,
+          68,
+          153,
+          92
+        ],
+        [
+          27,
+          68,
+          153,
+          92
+        ],
+        [
+          27,
+          68,
+          152,
+          92
+        ],
+        [
+          28,
+          68,
+          152,
+          92
+        ],
+        [
+          28,
+          68,
+          152,
+          92
+        ],
+        [
+          28,
+          68,
+          151,
+          92
+        ],
+        [
+          29,
+          68,
+          151,
+          92
+        ],
+        [
+          29,
+          68,
+          151,
+          92
+        ],
+        [
+          28,
+          68,
+          151,
+          92
+        ],
+        [
+          28,
+          68,
+          152,
+          92
+        ],
+        [
+          28,
+          68,
+          152,
+          92
+        ],
+        [
+          27,
+          68,
+          152,
+          92
+        ],
+        [
+          27,
+          68,
+          153,
+          92
+        ],
+        [
+          27,
+          68,
+          153,
+          92
+        ],
+        [
+          27,
+          68,
+          153,
+          92
+        ]
+      ],
+      "previewFrame": 0,
+      "sourceSlotModes": [
+        [
+          "glow14",
+          "normal"
+        ],
+        [
+          "Weapons",
+          "normal"
+        ],
+        [
+          "glow0",
+          "additive"
+        ],
+        [
+          "Weapons6",
+          "additive"
+        ]
+      ],
+      "maxChannelErrorLayeredOf255": 1,
+      "maxChannelErrorFallbackOf255": 57,
+      "fallbackMeanAbsoluteChannelErrorActivePixels": 0.261,
+      "testBackgroundsRGB": [
+        [
+          24,
+          29,
+          39
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          235,
+          237,
+          244
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "frameGutterPixels": 2
+    },
+    {
+      "skillId": 103,
+      "tile_art": "animation_AccFang_sp3_spear",
+      "speedXY": 700,
+      "minimumTravel": 300,
+      "sourceAction": "loop",
+      "sourceFiles": [
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroAccFang/animation_AccFang_sp3_spear.bin",
+          "sha256": "3dae58f7309101f1c1418ab5ea4b0b626f0941e2a4ce59ef4cad0e26a44978ad"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroAccFang/animation_AccFang_sp3_spear.atlas",
+          "sha256": "f89aa644a754f63dde77bf9fc8bfd557a860ec5c8d3d6d280a75d0775095e76f"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroAccFang/skeleton.png",
+          "sha256": "1b5818508167bfb1b2b554df1611c0368d82a11fe3c6da7deddd4b9a25b621c9"
+        },
+        {
+          "path": "port-assets/main/gamedata/anim/common_sprites.png",
+          "sha256": "073432eb2d6a6eab0658b470bf5f51478fcef3a6db76f3040fab9338dc32a0ba"
+        }
+      ],
+      "texture": "Projectile103.png",
+      "sha256": "afe9767b213dd786c35a5751cdeccd71d9793484fe234a85493f86e9b06cbaed",
+      "imagePixels": [
+        640,
+        640
+      ],
+      "framePixels": [
+        160,
+        160
+      ],
+      "nonemptyFrames": 16,
+      "differentRasters": 16,
+      "native30HzDisplayedFrames": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "alphaMaxPerFrame": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "maxEdgeAlpha": 0,
+      "rgbaBoundsPerFrame": [
+        [
+          4,
+          72,
+          138,
+          88
+        ],
+        [
+          7,
+          72,
+          138,
+          88
+        ],
+        [
+          11,
+          72,
+          138,
+          88
+        ],
+        [
+          14,
+          72,
+          138,
+          88
+        ],
+        [
+          14,
+          72,
+          138,
+          88
+        ],
+        [
+          14,
+          72,
+          138,
+          89
+        ],
+        [
+          14,
+          72,
+          138,
+          89
+        ],
+        [
+          14,
+          72,
+          138,
+          89
+        ],
+        [
+          14,
+          72,
+          138,
+          89
+        ],
+        [
+          14,
+          72,
+          138,
+          89
+        ],
+        [
+          14,
+          72,
+          138,
+          89
+        ],
+        [
+          14,
+          72,
+          138,
+          88
+        ],
+        [
+          14,
+          72,
+          138,
+          88
+        ],
+        [
+          11,
+          72,
+          138,
+          88
+        ],
+        [
+          7,
+          72,
+          138,
+          88
+        ],
+        [
+          4,
+          72,
+          138,
+          88
+        ]
+      ],
+      "previewFrame": 0,
+      "sourceSlotModes": [
+        [
+          "HalfGodRays",
+          "normal"
+        ],
+        [
+          "Weapons",
+          "normal"
+        ],
+        [
+          "glow0_1",
+          "normal"
+        ],
+        [
+          "glow0",
+          "additive"
+        ]
+      ],
+      "maxChannelErrorLayeredOf255": 2,
+      "maxChannelErrorFallbackOf255": 10,
+      "fallbackMeanAbsoluteChannelErrorActivePixels": 0.15,
+      "testBackgroundsRGB": [
+        [
+          24,
+          29,
+          39
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          235,
+          237,
+          244
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "frameGutterPixels": 2
+    },
+    {
+      "skillId": 121,
+      "tile_art": "animation_Karma_bullet",
+      "speedXY": 700,
+      "minimumTravel": 100,
+      "sourceAction": "loop",
+      "sourceFiles": [
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroKarma/animation_Karma_bullet.bin",
+          "sha256": "1d9909b09fd4b8b70bfecc1cb4df131cb2a31ce1bb5ab47ac9acf4d17b3de5f9"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroKarma/animation_Karma_bullet.atlas",
+          "sha256": "03d343d65bc8c8b4aad84827f23325bfbd4a68be817c2c0a96f876bf612b4fe5"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroKarma/skeleton.png",
+          "sha256": "940f6f5c659e0a29c8e7d42ec2191c503eaf7af1f6fe827ee4ceae764610d07c"
+        },
+        {
+          "path": "port-assets/main/gamedata/anim/common_sprites.png",
+          "sha256": "073432eb2d6a6eab0658b470bf5f51478fcef3a6db76f3040fab9338dc32a0ba"
+        }
+      ],
+      "texture": "Projectile121.png",
+      "sha256": "c926d72a396c74204e43e18338759764515083a12fd65f3173d13dc3f709faad",
+      "imagePixels": [
+        640,
+        640
+      ],
+      "framePixels": [
+        160,
+        160
+      ],
+      "nonemptyFrames": 16,
+      "differentRasters": 16,
+      "native30HzDisplayedFrames": [
+        0,
+        2,
+        5,
+        8,
+        10,
+        13
+      ],
+      "alphaMaxPerFrame": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "maxEdgeAlpha": 0,
+      "rgbaBoundsPerFrame": [
+        [
+          35,
+          72,
+          83,
+          89
+        ],
+        [
+          32,
+          72,
+          83,
+          89
+        ],
+        [
+          29,
+          72,
+          83,
+          89
+        ],
+        [
+          25,
+          72,
+          84,
+          89
+        ],
+        [
+          21,
+          72,
+          86,
+          89
+        ],
+        [
+          17,
+          72,
+          87,
+          89
+        ],
+        [
+          11,
+          72,
+          89,
+          89
+        ],
+        [
+          8,
+          72,
+          90,
+          89
+        ],
+        [
+          8,
+          72,
+          91,
+          89
+        ],
+        [
+          13,
+          72,
+          90,
+          89
+        ],
+        [
+          19,
+          72,
+          90,
+          89
+        ],
+        [
+          24,
+          72,
+          89,
+          89
+        ],
+        [
+          29,
+          72,
+          88,
+          89
+        ],
+        [
+          33,
+          72,
+          88,
+          89
+        ],
+        [
+          37,
+          72,
+          88,
+          89
+        ],
+        [
+          40,
+          72,
+          88,
+          89
+        ]
+      ],
+      "previewFrame": 8,
+      "sourceSlotModes": [
+        [
+          "PNG/Ball_Back",
+          "normal"
+        ],
+        [
+          "PNG/SexyMagic_Ring",
+          "additive"
+        ],
+        [
+          "PNG/Ball_Front",
+          "screen"
+        ],
+        [
+          "PNG/Ring",
+          "screen"
+        ],
+        [
+          "PNG/Ring2",
+          "screen"
+        ],
+        [
+          "PNG/Ring3",
+          "additive"
+        ],
+        [
+          "PNG/RayTrace2",
+          "screen"
+        ],
+        [
+          "PNG/RayTrace",
+          "normal"
+        ],
+        [
+          "PNG/gradient",
+          "additive"
+        ]
+      ],
+      "maxChannelErrorLayeredOf255": 2,
+      "maxChannelErrorFallbackOf255": 167,
+      "fallbackMeanAbsoluteChannelErrorActivePixels": 24.964,
+      "testBackgroundsRGB": [
+        [
+          24,
+          29,
+          39
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          235,
+          237,
+          244
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "frameGutterPixels": 2
+    },
+    {
+      "skillId": 451,
+      "tile_art": "animation_ForestPriestess_bullet_atk",
+      "speedXY": 550,
+      "minimumTravel": 110,
+      "sourceAction": "loop",
+      "sourceFiles": [
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroForestPriestess/animation_ForestPriestess_bullet_atk.bin",
+          "sha256": "de67f5b027d1ed3ea5b83454e8f3b03793139ebc7362911e7e52fd1d0540edd7"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroForestPriestess/animation_ForestPriestess_bullet_atk.atlas",
+          "sha256": "182490a9a6aed533e9487c0824b83255c5e502fda6e59441520e999bfcbcffa7"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroForestPriestess/skeleton.png",
+          "sha256": "2d26b7a75982fce5b1cd5337089d40d99480230a34f181fe7fce2de63e1c4231"
+        },
+        {
+          "path": "port-assets/main/gamedata/anim/common_sprites.png",
+          "sha256": "073432eb2d6a6eab0658b470bf5f51478fcef3a6db76f3040fab9338dc32a0ba"
+        }
+      ],
+      "texture": "Projectile451.png",
+      "sha256": "9122b6a928011e52483fa92d906c00d52d50a6bfa9562976d5ee8c79d8264393",
+      "imagePixels": [
+        640,
+        640
+      ],
+      "framePixels": [
+        160,
+        160
+      ],
+      "nonemptyFrames": 16,
+      "differentRasters": 13,
+      "native30HzDisplayedFrames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "alphaMaxPerFrame": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "maxEdgeAlpha": 0,
+      "rgbaBoundsPerFrame": [
+        [
+          24,
+          55,
+          105,
+          105
+        ],
+        [
+          17,
+          54,
+          106,
+          106
+        ],
+        [
+          9,
+          53,
+          107,
+          107
+        ],
+        [
+          2,
+          52,
+          108,
+          109
+        ],
+        [
+          4,
+          52,
+          108,
+          108
+        ],
+        [
+          10,
+          53,
+          107,
+          107
+        ],
+        [
+          16,
+          54,
+          106,
+          106
+        ],
+        [
+          22,
+          55,
+          105,
+          105
+        ],
+        [
+          24,
+          55,
+          105,
+          105
+        ],
+        [
+          17,
+          54,
+          106,
+          106
+        ],
+        [
+          9,
+          53,
+          107,
+          107
+        ],
+        [
+          2,
+          52,
+          108,
+          109
+        ],
+        [
+          4,
+          52,
+          108,
+          108
+        ],
+        [
+          10,
+          53,
+          107,
+          107
+        ],
+        [
+          16,
+          54,
+          106,
+          106
+        ],
+        [
+          22,
+          55,
+          105,
+          105
+        ]
+      ],
+      "previewFrame": 3,
+      "sourceSlotModes": [
+        [
+          "PNG/GodRays",
+          "additive"
+        ],
+        [
+          "PNG/FireFly_0000_Layer-10",
+          "additive"
+        ],
+        [
+          "PNG/BlueSphere",
+          "normal"
+        ]
+      ],
+      "maxChannelErrorLayeredOf255": 1,
+      "maxChannelErrorFallbackOf255": 197,
+      "fallbackMeanAbsoluteChannelErrorActivePixels": 28.027,
+      "testBackgroundsRGB": [
+        [
+          24,
+          29,
+          39
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          235,
+          237,
+          244
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "frameGutterPixels": 2
+    },
+    {
+      "skillId": 452,
+      "tile_art": "animation_ForestPriestess_bullet_atk2",
+      "speedXY": 550,
+      "minimumTravel": 110,
+      "sourceAction": "loop",
+      "sourceFiles": [
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroForestPriestess/animation_ForestPriestess_bullet_atk2.bin",
+          "sha256": "9509335ba6af9bee2cb650a12bdffc5116039d01dd7cf08c46e914aa769a103c"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroForestPriestess/animation_ForestPriestess_bullet_atk2.atlas",
+          "sha256": "dffd6c12696159776aaa4f0e6bc5b50a355e2869f40fc1a4227fe372846164aa"
+        },
+        {
+          "path": "port-assets/additional/gamedata/anim/HeroForestPriestess/skeleton.png",
+          "sha256": "2d26b7a75982fce5b1cd5337089d40d99480230a34f181fe7fce2de63e1c4231"
+        },
+        {
+          "path": "port-assets/main/gamedata/anim/common_sprites.png",
+          "sha256": "073432eb2d6a6eab0658b470bf5f51478fcef3a6db76f3040fab9338dc32a0ba"
+        }
+      ],
+      "texture": "Projectile452.png",
+      "sha256": "17a5250aa6665e273ddab8e79f68aa2cd125b97eeae0ced6c717e2c946e71772",
+      "imagePixels": [
+        640,
+        640
+      ],
+      "framePixels": [
+        160,
+        160
+      ],
+      "nonemptyFrames": 16,
+      "differentRasters": 16,
+      "native30HzDisplayedFrames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "alphaMaxPerFrame": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "maxEdgeAlpha": 0,
+      "rgbaBoundsPerFrame": [
+        [
+          22,
+          60,
+          99,
+          100
+        ],
+        [
+          16,
+          59,
+          99,
+          100
+        ],
+        [
+          8,
+          57,
+          99,
+          100
+        ],
+        [
+          3,
+          56,
+          101,
+          101
+        ],
+        [
+          3,
+          56,
+          101,
+          100
+        ],
+        [
+          9,
+          57,
+          99,
+          100
+        ],
+        [
+          16,
+          59,
+          99,
+          100
+        ],
+        [
+          22,
+          60,
+          99,
+          100
+        ],
+        [
+          22,
+          60,
+          99,
+          100
+        ],
+        [
+          16,
+          59,
+          99,
+          100
+        ],
+        [
+          8,
+          57,
+          99,
+          100
+        ],
+        [
+          3,
+          56,
+          101,
+          101
+        ],
+        [
+          3,
+          56,
+          101,
+          100
+        ],
+        [
+          9,
+          57,
+          99,
+          100
+        ],
+        [
+          16,
+          59,
+          99,
+          100
+        ],
+        [
+          22,
+          60,
+          99,
+          100
+        ]
+      ],
+      "previewFrame": 4,
+      "sourceSlotModes": [
+        [
+          "PNG/Half_Ring",
+          "additive"
+        ],
+        [
+          "PNG/GodRays",
+          "multiply"
+        ],
+        [
+          "PNG/Ray_01",
+          "additive"
+        ],
+        [
+          "PNG/FireFly_0000_Layer-11",
+          "normal"
+        ],
+        [
+          "PNG/FireFly_0000_Layer-10",
+          "additive"
+        ],
+        [
+          "PNG/FireFly_0000_Layer-12",
+          "additive"
+        ],
+        [
+          "PNG/Flare",
+          "additive"
+        ]
+      ],
+      "maxChannelErrorLayeredOf255": 2,
+      "maxChannelErrorFallbackOf255": 220,
+      "fallbackMeanAbsoluteChannelErrorActivePixels": 17.837,
+      "testBackgroundsRGB": [
+        [
+          24,
+          29,
+          39
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          235,
+          237,
+          244
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "frameGutterPixels": 2
+    }
+  ]
+}

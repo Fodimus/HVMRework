@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 74 80" align="Top Left">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 74 80">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="AnimatedWidget" skin="add_perk_cell_with_minus" position="11 4 51 51" align="Left Top" name="item" style="Overlapped" />
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 34 21 19" align="Bottom Left" name="used_value" style="Overlapped">
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="4 55 66 22" name="descr">
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_10_ns" />
+				<Property key="TextColour" value="#0fe7ff" />
+				<Property key="WordWrap" value="true" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

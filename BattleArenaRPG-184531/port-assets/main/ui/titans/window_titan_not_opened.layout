@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="closed_hero_info_window_dark_blue" position="-29 6 538 310" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="64 5 158 24" name="titan_name">
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 6 58 26" name="elements_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="MaskImageWidget" skin="nx_common_background_mask" position="6 30 274 215" name="client_bg_left_top" style="Overlapped">
+			<OverrideType value="BattleBackgroundWidget" />
+			<Widget type="Widget" skin="nx_big_gradient_hero_bg" position="0 -1 274 90" style="Overlapped" name="bg_gradient" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="86 131 102 46" style="Overlapped" name="hero_stand">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 248 274 55" name="client_bg_left_bottom">
+			<Property key="Colour" value="#b0aeae" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 274 26" name="stars_panel">
+				<Widget type="TextWidget" skin="ng_label_autosize" position="12 0 250 26" name="stars_info">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 16 274 30" name="evolution_panel" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="284 30 190 274" name="client_bg_right">
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="290 5 160 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button" position="-1 0 40 27" name="goto_skills" style="Overlapped">
+				<Property key="NormalColour" value="#203F56" />
+				<Property key="CheckedColour" value="#307192" />
+				<Property key="HighlightedColour" value="#25769f" />
+				<Widget type="Widget" skin="ng_hero_info_skill_tab" position="9 5 22 20" name="skills_icon" style="Overlapped" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button" position="37 0 40 27" name="goto_skins" style="Overlapped">
+				<Property key="NormalColour" value="#203F56" />
+				<Property key="CheckedColour" value="#307192" />
+				<Property key="HighlightedColour" value="#25769f" />
+				<Widget type="Widget" skin="ng_hero_info_skin_tab" position="9 5 22 20" name="skins_icon" style="Overlapped" />
+				<Widget type="Widget" skin="nx_common_red_dot" position="24 2 11 11" name="red_dot" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="75 0 40 27" name="goto_info" style="Overlapped">
+				<Property key="NormalColour" value="#203F56" />
+				<Property key="CheckedColour" value="#307192" />
+				<Property key="HighlightedColour" value="#25769f" />
+				<Widget type="Widget" skin="ng_hero_info_params_tab" position="9 5 22 20" name="params_icon" style="Overlapped" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="113 0 40 27" name="goto_rune" style="Overlapped">
+				<Property key="NormalColour" value="#203F56" />
+				<Property key="CheckedColour" value="#307192" />
+				<Property key="HighlightedColour" value="#25769f" />
+				<Widget type="Widget" skin="ng_hero_info_runes_tab" position="9 3 22 20" name="runes_icon" style="Overlapped" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="290 36 190 266" name="panel_skills" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="284 33 196 274" name="panel_info" />
+		<Widget type="Widget" skin="PanelEmpty" position="289 35 190 265" name="panel_rune" />
+		<Widget type="Widget" skin="PanelEmpty" position="290 35 190 265" name="panel_skins" />
+	</Widget>
+</MyGUI>

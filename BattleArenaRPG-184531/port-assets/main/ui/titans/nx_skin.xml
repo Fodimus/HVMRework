@@ -1,0 +1,460 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="connection_skill_add" size="31 31" texture="ui/titans/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 31 31" align="HStretch VStretch">
+			<State name="normal" offset="438 1 31 31" texture="ui/titans/atlas.nxi" variant="true" />
+			<State name="normal_1" offset="438 1 31 31" texture="ui/titans/atlas.nxi" variant="true" />
+			<State name="normal_2" offset="405 1 31 31" texture="ui/titans/atlas.nxi" variant="true" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="connection_skill_add_big" size="62 62" texture="ui/titans/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 62 62" align="HStretch VStretch">
+			<State name="normal" offset="65 1 62 62" texture="ui/titans/atlas.nxi" variant="true" />
+			<State name="normal_1" offset="65 1 62 62" texture="ui/titans/atlas.nxi" variant="true" />
+			<State name="normal_2" offset="1 1 62 62" texture="ui/titans/atlas.nxi" variant="true" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="titan_cell_mask_62" size="62 62" texture="ui/titans/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="MaskSubSkin" offset="0 0 9 9" align="Left Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="193 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 0 44 9" align="HStretch Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="202 1 44 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="53 0 9 9" align="Right Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="246 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 9 9 44" align="Left VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="193 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 9 44 44" align="HStretch VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="202 10 44 44" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="53 9 9 44" align="Right VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="246 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 53 9 9" align="Left Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="193 54 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 53 44 9" align="HStretch Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="202 54 44 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="53 53 9 9" align="Right Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="246 54 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 0 9 9" align="Left Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="193 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 0 44 9" align="HStretch Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="202 1 44 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="53 0 9 9" align="Right Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="246 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 9 9 44" align="Left VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="193 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 9 44 44" align="HStretch VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="202 10 44 44" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="53 9 9 44" align="Right VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="246 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 53 9 9" align="Left Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="193 54 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 53 44 9" align="HStretch Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="202 54 44 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="53 53 9 9" align="Right Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="246 54 9 9" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 62 62" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="titan_cell_mask_35" size="35 35" texture="ui/titans/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="MaskSubSkin" offset="0 0 9 9" align="Left Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="331 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 0 17 9" align="HStretch Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="340 1 17 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="26 0 9 9" align="Right Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="357 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 9 9 17" align="Left VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="331 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 9 17 17" align="HStretch VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="340 10 17 17" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="26 9 9 17" align="Right VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="357 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 26 9 9" align="Left Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="331 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 26 17 9" align="HStretch Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="340 27 17 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="26 26 9 9" align="Right Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="357 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 0 9 9" align="Left Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="331 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 0 17 9" align="HStretch Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="340 1 17 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="26 0 9 9" align="Right Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="357 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 9 9 17" align="Left VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="331 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 9 17 17" align="HStretch VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="340 10 17 17" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="26 9 9 17" align="Right VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="357 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 26 9 9" align="Left Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="331 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 26 17 9" align="HStretch Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="340 27 17 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="26 26 9 9" align="Right Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="357 27 9 9" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 35 35" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="titan_cell_mask_35_b" size="35 35" texture="ui/titans/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="MaskSubSkin" offset="0 0 9 9" align="Left Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="368 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 0 17 9" align="HStretch Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="377 1 17 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="26 0 9 9" align="Right Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="394 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 9 9 17" align="Left VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="368 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 9 17 17" align="HStretch VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="377 10 17 17" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="26 9 9 17" align="Right VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="394 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 26 9 9" align="Left Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="368 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 26 17 9" align="HStretch Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="377 27 17 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="26 26 9 9" align="Right Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="394 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 0 9 9" align="Left Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="368 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 0 17 9" align="HStretch Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="377 1 17 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="26 0 9 9" align="Right Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="394 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 9 9 17" align="Left VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="368 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 9 17 17" align="HStretch VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="377 10 17 17" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="26 9 9 17" align="Right VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="394 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 26 9 9" align="Left Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="368 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 26 17 9" align="HStretch Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="377 27 17 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="26 26 9 9" align="Right Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="394 27 9 9" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 35 35" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="titan_cell_mask_30_b" size="30 30" texture="ui/titans/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="MaskSubSkin" offset="0 0 5 5" align="Left Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="471 33 5 5" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="5 0 20 5" align="HStretch Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="476 33 20 5" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="25 0 5 5" align="Right Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="496 33 5 5" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 5 5 20" align="Left VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="471 38 5 20" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="5 5 20 20" align="HStretch VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="476 38 20 20" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="25 5 5 20" align="Right VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="496 38 5 20" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 25 5 5" align="Left Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="471 58 5 5" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="5 25 20 5" align="HStretch Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="476 58 20 5" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="25 25 5 5" align="Right Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="496 58 5 5" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 0 5 5" align="Left Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="471 33 5 5" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="5 0 20 5" align="HStretch Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="476 33 20 5" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="25 0 5 5" align="Right Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="496 33 5 5" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 5 5 20" align="Left VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="471 38 5 20" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="5 5 20 20" align="HStretch VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="476 38 20 20" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="25 5 5 20" align="Right VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="496 38 5 20" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 25 5 5" align="Left Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="471 58 5 5" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="5 25 20 5" align="HStretch Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="476 58 20 5" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="25 25 5 5" align="Right Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="496 58 5 5" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 30 30" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="titan_cell_mask_24_b" size="24 24" texture="ui/titans/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="MaskSubSkin" offset="0 0 8 8" align="Left Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="438 34 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 0 8 8" align="HStretch Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="446 34 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="16 0 8 8" align="Right Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="454 34 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 8 8 8" align="Left VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="438 42 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 8 8 8" align="HStretch VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="446 42 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="16 8 8 8" align="Right VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="454 42 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 16 8 8" align="Left Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="438 50 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 16 8 8" align="HStretch Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="446 50 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="16 16 8 8" align="Right Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="454 50 8 8" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 0 8 8" align="Left Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="438 34 8 8" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="8 0 8 8" align="HStretch Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="446 34 8 8" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="16 0 8 8" align="Right Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="454 34 8 8" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 8 8 8" align="Left VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="438 42 8 8" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="8 8 8 8" align="HStretch VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="446 42 8 8" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="16 8 8 8" align="Right VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="454 42 8 8" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 16 8 8" align="Left Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="438 50 8 8" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="8 16 8 8" align="HStretch Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="446 50 8 8" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="16 16 8 8" align="Right Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="454 50 8 8" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 24 24" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="titan_cell_frame_62" size="62 62" texture="ui/titans/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 9 9" align="Left Top">
+			<State name="normal" offset="129 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 44 9" align="HStretch Top">
+			<State name="normal" offset="138 1 44 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="53 0 9 9" align="Right Top">
+			<State name="normal" offset="182 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 9 9 44" align="Left VStretch">
+			<State name="normal" offset="129 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 9 44 44" align="HStretch VStretch">
+			<State name="normal" offset="138 10 44 44" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="53 9 9 44" align="Right VStretch">
+			<State name="normal" offset="182 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 53 9 9" align="Left Bottom">
+			<State name="normal" offset="129 54 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 53 44 9" align="HStretch Bottom">
+			<State name="normal" offset="138 54 44 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="53 53 9 9" align="Right Bottom">
+			<State name="normal" offset="182 54 9 9" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="titan_cell_frame_35" size="35 35" texture="ui/titans/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 9 9" align="Left Top">
+			<State name="normal" offset="257 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 17 9" align="HStretch Top">
+			<State name="normal" offset="266 1 17 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="26 0 9 9" align="Right Top">
+			<State name="normal" offset="283 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 9 9 17" align="Left VStretch">
+			<State name="normal" offset="257 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 9 17 17" align="HStretch VStretch">
+			<State name="normal" offset="266 10 17 17" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="26 9 9 17" align="Right VStretch">
+			<State name="normal" offset="283 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 26 9 9" align="Left Bottom">
+			<State name="normal" offset="257 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 26 17 9" align="HStretch Bottom">
+			<State name="normal" offset="266 27 17 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="26 26 9 9" align="Right Bottom">
+			<State name="normal" offset="283 27 9 9" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="titan_cell_frame_35_b" size="35 35" texture="ui/titans/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 9 9" align="Left Top">
+			<State name="normal" offset="294 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 17 9" align="HStretch Top">
+			<State name="normal" offset="303 1 17 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="26 0 9 9" align="Right Top">
+			<State name="normal" offset="320 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 9 9 17" align="Left VStretch">
+			<State name="normal" offset="294 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 9 17 17" align="HStretch VStretch">
+			<State name="normal" offset="303 10 17 17" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="26 9 9 17" align="Right VStretch">
+			<State name="normal" offset="320 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 26 9 9" align="Left Bottom">
+			<State name="normal" offset="294 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 26 17 9" align="HStretch Bottom">
+			<State name="normal" offset="303 27 17 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="26 26 9 9" align="Right Bottom">
+			<State name="normal" offset="320 27 9 9" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="titan_cell_frame_30_b" size="30 30" texture="ui/titans/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 8 8" align="Left Top">
+			<State name="normal" offset="471 1 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 8 14" align="Left VStretch">
+			<State name="normal" offset="471 9 8 14" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 22 8 8" align="Left Bottom">
+			<State name="normal" offset="471 23 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 14 8" align="HStretch Top">
+			<State name="normal" offset="479 1 14 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 8 14 14" align="HStretch VStretch">
+			<State name="normal" offset="479 9 14 14" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 22 14 8" align="HStretch Bottom">
+			<State name="normal" offset="479 23 14 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="22 0 8 8" align="Right Top">
+			<State name="normal" offset="493 1 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="22 8 8 14" align="Right VStretch">
+			<State name="normal" offset="493 9 8 14" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="22 22 8 8" align="Right Bottom">
+			<State name="normal" offset="493 23 8 8" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="titan_cell_frame_24_b" size="24 24" texture="ui/titans/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 8 8" align="Left Top">
+			<State name="normal" offset="405 34 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 8 8" align="Left VStretch">
+			<State name="normal" offset="405 42 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 16 8 8" align="Left Bottom">
+			<State name="normal" offset="405 50 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 8 8" align="HStretch Top">
+			<State name="normal" offset="413 34 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 8 8 8" align="HStretch VStretch">
+			<State name="normal" offset="413 42 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 16 8 8" align="HStretch Bottom">
+			<State name="normal" offset="413 50 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 8 8" align="Right Top">
+			<State name="normal" offset="421 34 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 8 8 8" align="Right VStretch">
+			<State name="normal" offset="421 42 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 16 8 8" align="Right Bottom">
+			<State name="normal" offset="421 50 8 8" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_titans_icon_quests" size="50 50" texture="ui/titans/icon_book.nxi" atlas="skip" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 50 50" align="Center">
+			<State name="normal" offset="0 0 50 50" />
+		</BasisSkin>
+	</Resource>
+</MyGUI>

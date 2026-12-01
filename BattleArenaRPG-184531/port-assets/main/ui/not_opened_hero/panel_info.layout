@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 190 27" name="tabs_panel" align="HStretch Top">
+		<Widget type="XButton" skin="nx_common_tab_button" position="4 0 60 27" name="goto_info">
+			<Property key="NormalColour" value="#1d5978" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_params_tab" position="19 5 22 20" name="params_icon" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="62 0 60 27" name="goto_skins">
+			<Property key="NormalColour" value="#1d5978" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_skin_tab" position="19 5 22 20" name="skins_icon" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="120 0 60 27" name="goto_rune">
+			<Property key="NormalColour" value="#1d5978" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_runes_tab" position="19 3 22 20" name="runes_icon" />
+		</Widget>
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="0 25 194 219" name="panel_info">
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="2 3 192 214" name="info_scroll_area">
+			<Property key="CanvasSize" value="178 118" />
+			<Widget type="Widget" skin="nx_common_panel" position="0 0 182 65" name="info_back">
+				<Widget type="TextBox" skin="nx_label_h2" position="8 4 170 20">
+					<Property key="Caption" value="#{hero_info.common_info}" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text10" position="8 26 170 14" name="hero_descr_text" />
+				<Widget type="TextBox" skin="nx_label_h2" position="8 50 170 20" name="hero_descr_equip_caption">
+					<Property key="Caption" value="#{hero_info.hero_equip_caption}" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="8 70 178 0" name="hero_descr_equip" />
+			</Widget>
+		</Widget>
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="0 25 194 219" name="panel_skins">
+		<Widget type="ScrollList" skin="nx_common_v_list" position="4 0 186 215" name="skin_list">
+			<Property key="ItemSize" value="55" />
+		</Widget>
+	</Widget>
+	<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="3 29 192 210" name="cont_runes">
+		<Property key="CanvasSize" value="180 270" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 190 265" name="panel_runes">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

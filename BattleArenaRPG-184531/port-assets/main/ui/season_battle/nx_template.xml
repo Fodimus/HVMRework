@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_season_battle_progress_track" version="3.2.0">
+		<Widget type="Widget" skin="nx_battle_progress_fg" position="0 0 100 12" name="Root">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_season_battle_progress" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 100 12" name="Root">
+			<Widget type="Widget" skin="nx_battle_progress_bg" position="0 0 100 12" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+			<Property key="FlowDirection" value="LeftToRight" />
+			<Property key="Range" value="50" />
+			<Property key="RangePosition" value="25" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="8" />
+			<UserString key="TrackSkin" value="nx_season_battle_progress_track" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_small_icon_action" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 40 35" align="Center" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_item_mask_40x35" position="0 0 40 35" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_item_frame_40x35" position="0 0 40 35" name="frame">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_blue_panel_flat" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="StateVisibleWidget" skin="PanelEmpty" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal disabled_selected disabled" />
+				<Widget type="MaskImageWidget" skin="nx_common_blue_panel_mask" position="0 0 64 64" align="Stretch">
+					<Property key="Texture" value="ui/common/nx_pattern_active.nxi" />
+					<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_panel_hot" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="selected" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

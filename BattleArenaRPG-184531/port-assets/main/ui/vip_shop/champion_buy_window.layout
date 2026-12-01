@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="none" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/offer_packs/back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1" position="20 5 440 20" name="header" align="Top Left">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="TextColour" value="#ffea70" />
+			</Widget>
+			<Widget type="Widget" skin="nx_pass_common_back" position="95 55 125 220" name="common_pass">
+				<Widget type="Widget" skin="nx_pass_light_back" position="0 -28 125 220" align="Stretch" name="pass_back" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="2 7 121 33" name="title" align="Top Center">
+					<Property key="TextAlign" value="Center Top" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="22 41 80 65" name="pass_icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h1" position="54 61 16 16" name="level_text" align="Center">
+					<Property key="TextColour" value="#ffffff" />
+					<Property key="TextOutlineColour" value="#8b4b00" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="90 30 36 36" name="sale_icon" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+					<Property key="Image" value="icons.offer_sale" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="2 113 121 20" name="descr" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{champion_privilege.moment_reward}" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="2 138 121 20" name="rewards_text" align="Center">
+					<Property key="FontName" value="ng_main_12" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="2 165 121 12" name="vip_text" align="Center">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="10 180 105 35" style="Overlapped" name="activate">
+					<UserString key="PressSound" value="tap_gui" />
+					<Widget type="Widget" skin="red_line_h" position="28 8 50 1" style="Overlapped" name="red_line">
+						<Property key="NeedMouse" value="false" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_pass_advance_back" position="260 55 125 220" align="Stretch" name="advance_pass">
+				<Widget type="Widget" skin="nx_pass_bubble_back" position="0 -28 125 220" align="Stretch" name="pass_back" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="2 7 121 33" name="title" align="Top Center">
+					<Property key="TextAlign" value="Center Top" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+					<Property key="TextColour" value="#ffea70" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="23 42 80 65" name="pass_icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h1" position="54 61 16 16" name="level_text" align="Center">
+					<Property key="TextColour" value="#ffffff" />
+					<Property key="TextOutlineColour" value="#8b4b00" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="2 113 121 20" name="descr" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{champion_privilege.moment_reward}" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="2 138 121 20" name="rewards_text" align="Center">
+					<Property key="FontName" value="ng_main_12" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="2 165 121 13" name="vip_text" align="Center">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="10 180 105 35" style="Overlapped" name="activate">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h1" position="225 155 30 20" align="Center" name="vs_text">
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{advance_pass.or_text}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

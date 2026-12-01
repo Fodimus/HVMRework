@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="nx_common_camp_highlight_cell" position="5 0 235 62" style="Overlapped" name="cell" align="Top Left">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 235 62" style="Overlapped" align="Stretch">
+			<Widget type="TextBox" skin="nx_label_h4" position="7 7 177 12" name="battle_name">
+				<Property key="TextAlign" value="VCenter Left" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_star" position="185 5 16 15" name="star_1">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_star" position="200 5 16 15" name="star_2">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_star" position="215 5 16 15" name="star_3">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_green_dot" position="222 2 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="7 24 177 31" name="loot_list">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="135 10 60 50" name="boss_panel" style="Overlapped">
+				<Property key="Visible" value="false" />
+				<UserString key="mirror" value="false" />
+				<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="12 0 35 35" name="boss_frame">
+					<Property key="Multistate" value="2" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="2 2 31 31" name="boss_icon">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedMaskImageWidget" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="ng_campaign_boss_panel" position="5 30 49 14">
+					<Widget type="TextBox" skin="nx_label_h4" position="2 1 45 12" name="boss_name">
+						<Property key="Caption" value="#{boss_lb}" />
+						<Property key="TextAlign" value="Center" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_choose_tick" position="7 18 18 15" name="is_complete">
+					<Property key="NeedMouse" value="false" />
+					<Property key="Visible" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="190 25 37 31" name="next" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_blades" position="6 4 24 20">
+					<Property key="InheritsState" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Property key="InheritsPick" value="true" />
+	</Widget>
+</MyGUI>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 460 280" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="13 41 434 26">
+			<Widget type="TextWidget" skin="nx_label_h3" position="40 0 424 26" name="header">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 33 38 38" name="item_tap" style="Overlapped">
+			<Widget type="ItemWidget" skin="nx_relic_38" position="0 0 38 38" name="item_container" style="Overlapped" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="8 68 452 205" name="heroes_list">
+			<Property key="ItemSize" value="76" />
+			<Property key="SubItemsCount" value="2" />
+			<Widget type="TextBox" skin="nx_label_h2" position="10 110 437 33" align="Left VCenter" name="empty_message">
+				<Property key="Caption" value="#{use_relic.tags.no_hero}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

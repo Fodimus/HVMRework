@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 100 100">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 100 100" name="joystick">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 20 20" align="Stretch" name="pad">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+	</Widget>
+</MyGUI>

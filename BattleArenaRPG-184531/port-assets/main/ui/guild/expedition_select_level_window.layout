@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{guild_expedition.raids}" />
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="5 4 100 26" name="activity_points">
+			<Widget type="TextBox" skin="nx_label_h2" position="6 4 70 16" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" position="78 3 16 20" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="guild_activity_points" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" position="110 3 80 28" style="Overlapped" name="rules">
+			<Property key="Caption" value="#{info.expedition_header}" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_h_scroll_area" position="6 32 468 288" name="scroll">
+			<Property key="CanvasSize" value="1000 1000" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="8 288 464 24" name="reset_timer_panel" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 0 464 26">
+				<Widget type="TextBox" skin="nx_label_h4" position="6 4 452 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

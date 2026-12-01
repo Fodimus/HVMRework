@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 454 54">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 454 54" name="bg" align="HStretch Top">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 454 54" name="guild_chest_panel" align="HStretch Top">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 355 50" name="text_block" align="HStretch Top">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="13 5 40 40" name="scene_1" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="13 10 32 32" name="soul_icon" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.soul" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="60 4 76 12" name="label_1">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="60 18 290 16" name="label_2">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="60 37 200 12" name="label_3">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="315 2 40 40" name="scene_3" align="Top Right">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 355 60" name="progress_block" align="HStretch Top">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h2" position="10 4 315 12" name="header" align="Top HStretch">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="12 21 327 15" align="Top HStretch" name="souls_progress">
+					<Property key="Colour" value="#e49313" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 1 327 13" align="HStretch VCenter" name="souls_progress_label">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="6 18 20 20" name="soul_icon" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.soul" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="10 37 200 12" name="finish_time_label">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="285 37 80 12" name="stage_label">
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="10 37 200 12" name="have_all_label">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{guild_chest.you_are_not_in_current_game}" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="325 0 40 40" name="scene_4" align="Top Right">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="368 13 80 28" style="Overlapped" name="members" align="Right">
+				<Property key="Caption" value="#{guild_expedition.members}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="368 13 80 28" name="get" style="Overlapped">
+				<Property key="Caption" value="#{take}" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="13 5 40 40" name="scene_2" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="60 8 76 12" name="label_4">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{guild_chest.name}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="60 37 76 12" name="right_label" align="Top Right" />
+		</Widget>
+	</Widget>
+</MyGUI>

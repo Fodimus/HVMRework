@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Overlapped" name="_Main" align="HCenter Top">
+		<UserString key="Fullscreen" value="true" />
+		<Property key="InheritsPick" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="32 5 415 26" align="HCenter Top" name="resource_panel" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 90 26" name="add_dungeon_coins_label_button">
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 40 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_dungeon_coins" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="66 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="dungeon_coins" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="95 0 90 26" align="HCenter Top" name="shop" style="Overlapped">
+				<Property key="Caption" value="#{dungeon.shop}" />
+				<Widget type="Widget" skin="nx_common_red_dot" position="77 1 11 11" name="notification" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" style="Overlapped" position="230 0 90 26" name="level_button">
+				<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 90 26" name="level_panel">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h2" position="5 2 80 22" name="level_label">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="325 0 90 26" align="HCenter Top" name="top" style="Overlapped">
+				<Property key="Caption" value="#{dungeon.top}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="140 80 170 130" name="heroes_info_panel">
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h4" position="5 4 160 10" name="heroes_info_title">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="10 20 150 70" name="heroes_info_label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_10" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="40 98 90 26" align="HCenter Top" name="bnt_battle" style="Overlapped">
+				<Property key="Caption" value="#{dungeon.info.to_battle}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="40 98 90 26" align="HCenter Top" name="bnt_update" style="Overlapped">
+				<Property key="Visible" value="false" />
+				<Property key="StateSelected" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

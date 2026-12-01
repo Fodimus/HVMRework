@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 359 276" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 333 78">
+			<Widget type="Widget" position="6 6 76 76" skin="nx_player_cell_76" name="user_widget" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="75 6 190 15" name="hero_name">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="75 21 190 15" name="guild_name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<UserString key="active_color" value="#0fe7ff" />
+				<UserString key="disable_color" value="#BBBBBB" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 127 333 89" name="enemies_cont">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 6 120 12">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{ENEMIES}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="6 38 321 26" />
+			<Widget type="Widget" skin="PanelEmpty" position="6 23 321 65" name="enemies_list" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 222 359 41" align="Bottom Left" name="bottom_cont">
+			<Widget type="XButton" skin="nx_common_gold_button" position="266 0 80 41" name="fight" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_blades" position="30 9 24 20">
+					<Property key="InheritsState" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

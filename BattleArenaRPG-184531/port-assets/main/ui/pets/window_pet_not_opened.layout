@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="closed_hero_info_window_dark_blue" position="-29 6 538 310" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="70 5 145 24" name="pet_name" />
+		<Widget type="MaskImageWidget" skin="nx_common_background_mask" position="6 30 274 215" name="client_bg_left_top" style="Overlapped">
+			<OverrideType value="BattleBackgroundWidget" />
+			<Widget type="Widget" skin="nx_big_gradient_hero_bg" position="0 -1 274 90" style="Overlapped" name="bg_gradient" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="86 131 102 46" style="Overlapped" name="hero_stand">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 248 274 55" name="client_bg_left_bottom">
+			<Property key="Colour" value="#b0aeae" />
+			<Widget type="Widget" skin="PanelEmpty" position="45 5 184 15" name="stars_panel">
+				<Widget type="TextWidget" skin="ng_label_autosize" position="12 0 160 15" name="stars_info">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="45 13 184 40" name="evolution_panel" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="284 30 190 274" name="client_bg_right">
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="284 5 196 294" name="right_panel" />
+		<Widget type="Widget" skin="PanelEmpty" position="6 6 58 26" name="tag_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

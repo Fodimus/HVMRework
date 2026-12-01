@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="root" style="Popup" align="Stretch" layer="Overlapped">
+		<Property key="InheritsPick" value="true" />
+		<Property key="NeedMouse" value="false" />
+		<Widget type="Widget" skin="nx_action_dark_bg" position="0 0 480 66" align="Top HStretch" name="top_panel" />
+		<Widget type="Widget" skin="nx_action_dark_bg" position="0 234 480 66" align="Bottom HStretch" name="content">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1" position="170 10 150 16" align="Top HStretch" name="name">
+				<Property key="TextAlign" value="Top Left" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="170 30 150 28" align="Top HStretch" name="descr">
+				<Property key="FontName" value="ng_main_14" />
+				<Property key="TextAlign" value="Left Top" />
+				<Property key="WordWrap" value="true" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="170 60 150 10" align="Top HStretch" name="continue">
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextAlign" value="Left Top" />
+				<Property key="TextColour" value="#a6b2ca" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 120 86" name="hero_art" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="330 0 150 86" name="enemy_art" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

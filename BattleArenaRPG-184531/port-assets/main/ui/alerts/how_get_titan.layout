@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 370 234" layer="Modal" name="_Main" align="Center">
+		<UserString key="OriginHeight" value="234" />
+		<Property key="Caption" value="#{how_get_hero.get_herostone}" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="10 30 350 197" name="client_bg_right">
+			<UserString key="OriginHeight" value="197" />
+			<Widget type="Widget" skin="nx_common_panel" position="5 5 340 43">
+				<Widget type="Widget" skin="nx_titan_cell_with_level_49" position="0 1 46 44" align="Top Left" name="hero_cell">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="63 13 117 16" align="Top HStretch" name="evo_progress">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h3" position="0 0 117 16" align="Top HCenter" name="evo_progress_label" />
+					<Property key="Colour" value="#fe7100" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="50 11 20 20" name="sphere_icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.loot.icon_titan_sphere" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="185 2 150 39" name="get_info">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="5 50 340 143" name="advice_panel">
+				<UserString key="OriginHeight" value="143" />
+				<Widget type="Widget" skin="PanelEmpty" position="5 0 300 26" name="button_action_block">
+					<Property key="Visible" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="0 0 300 26" name="action_lock" />
+					<Widget type="Widget" skin="PanelEmpty" position="0 0 300 26" name="content">
+						<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 300 26">
+							<Property key="TextAlign" value="VCenter Left" />
+							<Property key="Caption" value="#{how_to_get_quantum.hero_pack}" />
+							<Property key="TextColour" value="#ffea70" />
+						</Widget>
+						<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_action" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="5 0 300 26" name="button_pve_block">
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 300 26">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Caption" value="#{how_to_get_quantum.titans_pve}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_pve" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="5 0 300 26" name="button_shop_block">
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 300 26">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Caption" value="#{how_to_get_quantum.titans_shop}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_shop" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="5 0 300 26" name="button_chests_block">
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 300 26">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Caption" value="#{how_to_get_quantum.titans_chests}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_chests" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="5 0 300 26" name="titans_arena_block">
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 300 26">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Caption" value="#{how_to_get_quantum.titans_arena}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_titans_arena" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

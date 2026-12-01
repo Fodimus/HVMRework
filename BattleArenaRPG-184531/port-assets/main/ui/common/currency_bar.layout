@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 288 480 32" name="_currency_bar" align="Bottom HStretch">
+		<Widget type="Widget" skin="nx_common_panel_line" position="344 0 120 26">
+			<Property key="Depth" value="2" />
+			<Widget type="Widget" skin="ng_common_icon_plus" position="0 0 32 26" />
+			<Widget type="TextBox" skin="ng_label_autosize" position="30 2 60 24" name="ind_currency">
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_13_ns" />
+				<Property key="Caption" value="0" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="95 3 18 18" name="icon" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 357 110" name="Root">
+		<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="0 0 357 110" name="bg">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 357 130" name="bg_art" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="15 33 295 16" name="progress" style="Overlapped">
+				<Property key="Colour" value="#fe7100" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="250 -20 130 130" name="bg_glow" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="290 8 60 60" name="chest" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_common_button_label" position="293 42 50 22" name="vip" style="Overlapped">
+				<Property key="TextAlign" value="Center" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="10 25 283 34" name="rewards_container" style="Overlapped" />
+			<Widget type="Widget" skin="PanelEmpty" position="10 59 290 14" name="captions_container" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="78 80 200 30" name="timer_w">
+				<Property key="Visible" value="false" />
+				<Widget type="TextWidget" skin="nx_label_h3" style="Overlapped" align="HCenter Bottom" position="5 1 190 28" name="dnt_available">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{video_offer.not_available}" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_offer_purchase_bnt" style="Overlapped" align="HCenter Bottom" position="128 78 100 25" name="ad_view_ad">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

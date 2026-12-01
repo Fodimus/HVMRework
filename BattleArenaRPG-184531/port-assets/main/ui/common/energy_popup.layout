@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="ClickCatchWidget" skin="PanelEmpty" position="0 0 180 100" name="energy_popup" style="Popup" layer="ToolTip">
+		<UserString key="ShowSound" value="tap_gui" />
+		<Widget type="TextBox" skin="ng_label" position="20 20 140 12" name="name">
+			<Property key="Caption" value="#{energy}" />
+			<Property key="FontName" value="ng_main_12" />
+			<Property key="TextColour" value="#F2DB22" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="TextWidget" skin="ng_label" position="15 35 150 45" name="descr">
+			<Property key="WordWrap" value="true" />
+			<Property key="FontName" value="ng_main_10" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+	</Widget>
+</MyGUI>

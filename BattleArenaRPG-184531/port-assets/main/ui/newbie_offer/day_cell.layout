@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="PanelEmpty" position="0 0 98 88" style="Overlapped" name="item_bg">
+		<Widget type="Widget" skin="nx_common_blue_panel_push" position="0 0 98 86" name="item_bg_unavailable" align="Top Left">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_gold_button" position="0 0 98 86" name="item_bg_open">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="0 0 98 86" name="item_bg_opened">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="10 6 78 12" name="item_name">
+			<Property key="WordWrap" value="true" />
+		</Widget>
+		<Widget type="ItemWidget" skin="nx_item_51x46" position="24 22 51 46" style="Overlapped" name="item_container">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="24 18 50 50" align="Stretch" name="scene">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="50 40 33 25" style="Overlapped" name="tick">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3_ol" position="5 68 88 12" name="day_label">
+			<Property key="WordWrap" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

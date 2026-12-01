@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="nx_common_highlight_cell" position="5 0 446 38" style="Overlapped" name="cell" align="Top Left">
+		<Widget type="MultistateWidget" skin="nx_common_panel_mult" style="Overlapped" position="0 1 446 36" align="Stretch" name="self_selected_bg">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h1" position="4 0 24 36" name="index">
+				<Property key="TextAlign" value="Right" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_top_arrow_up" position="30 8 15 10" name="arrow">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="30 17 15 9" name="rating_diff">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="0 0 0 0.55" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="ng_guild_icon_mini" position="53 1 28 34" name="icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="87 10 103 14" name="name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="250 5 50 12">
+				<Property key="Caption" value="#{top.members_count}" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4_blue" position="250 17 50 12" name="member_count">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="310 5 105 26" align="Top Left">
+				<Property key="Colour" value="#969696" />
+				<Widget type="TextBox" skin="nx_label_h4" position="12 7 45 12">
+					<Property key="TextAlign" value="Right VCenter" />
+					<Property key="Caption" value="#{top.rating}" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="60 7 40 12" name="rating">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="210 4 30 28" align="Top Right" name="challenge_cups">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="ng_common_info" position="417 8 27 20" name="info" style="Overlapped" />
+		</Widget>
+	</Widget>
+</MyGUI>

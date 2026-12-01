@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="Root" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<UserString key="OnBackPressed" value="accept" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/offer_packs/back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="77 0 326 310" align="Center" name="content">
+			<Widget type="Widget" skin="ng_team_level_up_panel" style="Overlapped" position="22 0 282 101" name="header_font">
+				<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="119 36 42 40" name="new_level_label">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_20_ol_sh" />
+					<Property key="TextColour" value="#FFFFF3" />
+					<Property key="TextOutlineColour" value="#38270a" />
+					<Property key="TextShadowColour" value="#38270a" />
+					<Widget type="Widget" skin="PanelEmpty" position="0 0 56 50" name="star_rect" />
+				</Widget>
+				<Widget type="MaskTextWidget" skin="ng_header_gold_label" position="76 68 130 36" name="header_label">
+					<Property key="Caption" value="#{alert.team_level_up_caption}" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="23 112 280 14" name="max_hero">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="23 130 280 14" name="max_energy">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="23 157 280 24" name="available">
+				<Property key="Caption" value="#{alert.new_available}" />
+				<Property key="TextAlign" value="HCenter VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="53 192 220 14" name="rewards_title">
+				<Property key="Caption" value="#{level_up.rewards}" />
+				<Property key="TextAlign" value="HCenter VCenter" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="43 208 240 44" style="Overlapped" name="rewards_back">
+				<Property key="Colour" value="#D3D3D3" />
+				<OverrideType value="DelayedImageWidget" />
+				<Widget type="Widget" skin="PanelEmpty" position="60 0 120 44" name="container" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="114 274 100 28" name="accept">
+				<Property key="Caption" value="#{alert.reward_accept}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" style="Overlapped" position="28 274 70 28" name="video">
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="218 262 52 52" style="Overlapped" name="login_animation">
+				<Property key="NeedMouse" value="false" />
+				<Property key="Depth" value="2" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="230 274 28 28" style="Overlapped" name="login_pulse">
+				<Widget type="XButton" skin="nx_common_blue_button" style="Overlapped" position="0 0 28 28" name="login">
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" style="Overlapped" position="5 5 18 15" name="icon">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Image" value="icons.login_mail_icon" />
+					</Widget>
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label" position="263 274 68 26" name="login_text" align="Left Top">
+				<Property key="Caption" value="#{level_up.save_progress}" />
+				<Property key="TextAlign" value="Left" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextColour" value="#0fe7ff" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="Visible" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

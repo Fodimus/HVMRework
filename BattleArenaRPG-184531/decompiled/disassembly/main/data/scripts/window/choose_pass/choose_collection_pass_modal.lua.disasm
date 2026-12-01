@@ -1,0 +1,1970 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	15
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"window.choose_pass.choose_three_pass_modal"
+.constant	k3	"client.context"
+.constant	k4	"model.constants"
+.constant	k5	"model.defs"
+.constant	k6	"ui.rewards_fill"
+.constant	k7	"ui.utils"
+.constant	k8	"window.season_battle.reward_popup"
+.constant	k9	"ui.notification_popup"
+.constant	k10	"ui.string"
+.constant	k11	"utils.unit_utils"
+.constant	k12	"class"
+.constant	k13	"name"
+.constant	k14	"choose_collection_pass_modal"
+.constant	k15	"skin_coins"
+.constant	k16	1
+.constant	k17	"pets_chest"
+.constant	k18	2
+.constant	k19	"collection_item"
+.constant	k20	3
+.constant	k21	"pet_coins"
+.constant	k22	4
+.constant	k23	"rune_spark"
+.constant	k24	"rune_rnd"
+.constant	k25	5
+.constant	k26	"season_battle_progress"
+.constant	k27	6
+.constant	k28	"legend_soul_stone"
+.constant	k29	7
+.constant	k30	"legend_soul_stone_rnd"
+.constant	k31	"relic"
+.constant	k32	8
+.constant	k33	"gems"
+.constant	k34	9
+.constant	k35	"rune_rnd_high"
+.constant	k36	10
+.constant	k37	"skin"
+.constant	k38	11
+.constant	k39	"legend_hero_skin"
+.constant	k40	12
+.constant	k41	"unic_hero_skin"
+.constant	k42	13
+.constant	k43	"get_model"
+.constant	k44	"_init"
+.constant	k45	"on_show"
+.constant	k46	"set_action_time"
+.constant	k47	"fill_pass"
+.constant	k48	"pass_donate_id"
+.constant	k49	"advance_pass_donate_id"
+.constant	k50	"legend_pass_donate_id"
+.constant	k51	"all_pass_donate_id_full"
+.constant	k52	"all_pass_donate_id_mid"
+.constant	k53	"all_pass_donate_id_cheap"
+.constant	k54	"pass_rewards"
+.constant	k55	"pass_icon"
+.constant	k56	"get_reward_icon"
+.constant	k57	"is_buy_available"
+.constant	k58	"fill_pass_rewards"
+.constant	k59	"drop_rewards"
+.constant	k60	"get_pass_reward_info"
+.constant	k61	"on_reward_click"
+.constant	k62	"reward_header_text"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "window.choose_pass.c" (truncated)
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "client.context"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.constants"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.defs"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "ui.rewards_fill"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "ui.utils"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "window.season_battle" (truncated)
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "ui.notification_popu" (truncated)
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "ui.string"
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "utils.unit_utils"
+.line	11	call         r10     2     2
+.line	13	gettable     r11    r0   k12 ; k12 = "class"
+.line	13	move         r12    r1
+.line	13	call         r11     2     2
+.line	14	settable     r11   k13   k14 ; k14 = "choose_collection_pa" (truncated)
+.line	16	newtable     r12     0    15
+.line	17	settable     r12   k15   k16 ; k16 = 1
+.line	18	settable     r12   k17   k18 ; k18 = 2
+.line	19	settable     r12   k19   k20 ; k20 = 3
+.line	20	settable     r12   k21   k22 ; k22 = 4
+.line	21	settable     r12   k23   k22 ; k22 = 4
+.line	22	settable     r12   k24   k25 ; k25 = 5
+.line	23	settable     r12   k26   k27 ; k27 = 6
+.line	24	settable     r12   k28   k29 ; k29 = 7
+.line	25	settable     r12   k30   k29 ; k29 = 7
+.line	26	settable     r12   k31   k32 ; k32 = 8
+.line	27	settable     r12   k33   k34 ; k34 = 9
+.line	28	settable     r12   k35   k36 ; k36 = 10
+.line	29	settable     r12   k37   k38 ; k38 = 11
+.line	30	settable     r12   k39   k40 ; k40 = 12
+.line	31	settable     r12   k41   k42 ; k42 = 13
+.line	36	closure      r13    f0
+.line	34	settable     r11   k43   r13 ; k43 = "get_model"
+.line	55	closure      r13    f1
+.line	61	closure      r14    f2
+.line	57	settable     r11   k44   r14 ; k44 = "_init"
+.line	77	closure      r14    f3
+.line	63	settable     r11   k45   r14 ; k45 = "on_show"
+.line	85	closure      r14    f4
+.line	79	settable     r11   k46   r14 ; k46 = "set_action_time"
+.line	204	closure      r14    f5
+.line	87	settable     r11   k47   r14 ; k47 = "fill_pass"
+.line	208	closure      r14    f6
+.line	206	settable     r11   k48   r14 ; k48 = "pass_donate_id"
+.line	212	closure      r14    f7
+.line	210	settable     r11   k49   r14 ; k49 = "advance_pass_donate_" (truncated)
+.line	216	closure      r14    f8
+.line	214	settable     r11   k50   r14 ; k50 = "legend_pass_donate_i" (truncated)
+.line	220	closure      r14    f9
+.line	218	settable     r11   k51   r14 ; k51 = "all_pass_donate_id_f" (truncated)
+.line	224	closure      r14   f10
+.line	222	settable     r11   k52   r14 ; k52 = "all_pass_donate_id_m" (truncated)
+.line	228	closure      r14   f11
+.line	226	settable     r11   k53   r14 ; k53 = "all_pass_donate_id_c" (truncated)
+.line	246	closure      r14   f12
+.line	230	settable     r11   k54   r14 ; k54 = "pass_rewards"
+.line	252	closure      r14   f13
+.line	248	settable     r11   k55   r14 ; k55 = "pass_icon"
+.line	259	closure      r14   f14
+.line	254	settable     r11   k56   r14 ; k56 = "get_reward_icon"
+.line	268	closure      r14   f15
+.line	261	settable     r11   k57   r14 ; k57 = "is_buy_available"
+.line	386	closure      r14   f16
+.line	270	settable     r11   k58   r14 ; k58 = "fill_pass_rewards"
+.line	418	closure      r14   f17
+.line	388	settable     r11   k59   r14 ; k59 = "drop_rewards"
+.line	422	closure      r14   f18
+.line	420	settable     r11   k60   r14 ; k60 = "get_pass_reward_info"
+.line	430	closure      r14   f19
+.line	424	settable     r11   k61   r14 ; k61 = "on_reward_click"
+.line	434	closure      r14   f20
+.line	432	settable     r11   k62   r14 ; k62 = "reward_header_text"
+.line	436	return       r11     2
+.line	436	return        r0     1
+
+.function	main/f0
+
+.linedefined	34
+.lastlinedefined	36
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"collection"
+
+.line	35	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	35	gettable      r1    r1    k1 ; k1 = "model"
+.line	35	gettable      r1    r1    k2 ; k2 = "collection"
+.line	35	return        r1     2
+.line	36	return        r0     1
+
+.function	main/f1
+
+.linedefined	38
+.lastlinedefined	55
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	4	true
+.upvalue	null	10	true
+
+.constant	k0	"reward_type"
+.constant	k1	"extra_reward_type"
+.constant	k2	"rune_rnd"
+.constant	k3	"reward_tag"
+.constant	k4	"tonumber"
+.constant	k5	5
+.constant	k6	"_high"
+.constant	k7	"skin"
+.constant	k8	"skins"
+.constant	k9	"by_id"
+.constant	k10	"reward_id"
+.constant	k11	"units"
+.constant	k12	"hero_id"
+.constant	k13	"is_legend"
+.constant	k14	"id"
+.constant	k15	"legend_hero_skin"
+.constant	k16	"is_unic"
+.constant	k17	"unic_hero_skin"
+
+.line	39	gettable      r2    r0    k0 ; k0 = "reward_type"
+.line	39	gettabup      r3    u0    k1 ; k1 = "extra_reward_type"
+.line	39	gettable      r3    r3    k2 ; k2 = "rune_rnd"
+.line	39	eq             0    r2    r3
+.line	39	jmp            0   l18
+.line	40	gettable      r2    r0    k3 ; k3 = "reward_tag"
+.line	40	test          r2     0
+.line	40	jmp            0   l44
+.line	41	gettabup      r2    u1    k4 ; k4 = "tonumber"
+.line	41	gettable      r3    r0    k3 ; k3 = "reward_tag"
+.line	41	call          r2     2     2
+.line	41	le             0    k5    r2 ; k5 = 5
+.line	41	jmp            0   l44
+.line	42	move          r2    r1
+.line	42	loadk         r3    k6 ; k6 = "_high"
+.line	42	concat        r1    r2    r3
+.line	44	jmp            0   l44
+.label	l18
+.line	45	gettable      r2    r0    k0 ; k0 = "reward_type"
+.line	45	gettabup      r3    u0    k1 ; k1 = "extra_reward_type"
+.line	45	gettable      r3    r3    k7 ; k7 = "skin"
+.line	45	eq             0    r2    r3
+.line	45	jmp            0   l44
+.line	46	gettabup      r2    u2    k8 ; k8 = "skins"
+.line	46	gettable      r2    r2    k9 ; k9 = "by_id"
+.line	46	gettable      r3    r0   k10 ; k10 = "reward_id"
+.line	46	gettable      r2    r2    r3
+.line	47	gettabup      r3    u2   k11 ; k11 = "units"
+.line	47	gettable      r3    r3    k9 ; k9 = "by_id"
+.line	47	gettable      r4    r2   k12 ; k12 = "hero_id"
+.line	47	gettable      r3    r3    r4
+.line	48	gettabup      r4    u3   k13 ; k13 = "is_legend"
+.line	48	gettable      r5    r3   k14 ; k14 = "id"
+.line	48	call          r4     2     2
+.line	48	test          r4     0
+.line	48	jmp            0   l38
+.line	49	loadk         r1   k15 ; k15 = "legend_hero_skin"
+.line	49	jmp            0   l44
+.label	l38
+.line	50	gettabup      r4    u3   k16 ; k16 = "is_unic"
+.line	50	gettable      r5    r3   k14 ; k14 = "id"
+.line	50	call          r4     2     2
+.line	50	test          r4     0
+.line	50	jmp            0   l44
+.line	51	loadk         r1   k17 ; k17 = "unic_hero_skin"
+.label	l44
+.line	54	return        r1     2
+.line	55	return        r0     1
+
+.function	main/f2
+
+.linedefined	57
+.lastlinedefined	61
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	11	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"layout"
+.constant	k3	"ui/choose_pass/choose_pass_window_collection.layout"
+.constant	k4	"rune_source_widgets"
+
+.line	58	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	58	gettable      r1    r1    k1 ; k1 = "_init"
+.line	58	move          r2    r0
+.line	58	call          r1     2     1
+.line	59	settable      r0    k2    k3 ; k3 = "ui/choose_pass/choos" (truncated)
+.line	60	newtable      r1     0     0
+.line	60	settable      r0    k4    r1 ; k4 = "rune_source_widgets"
+.line	61	return        r0     1
+
+.function	main/f3
+
+.linedefined	63
+.lastlinedefined	77
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	4	true
+.upvalue	null	11	true
+.upvalue	null	8	true
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"get_collection_season"
+.constant	k3	"season"
+.constant	k4	"collection_seasons"
+.constant	k5	"by_id"
+.constant	k6	"baseclass"
+.constant	k7	"on_show"
+.constant	k8	"sale_popup"
+.constant	k9	"MyGUI"
+.constant	k10	"LayoutManager"
+.constant	k11	"getInstancePtr"
+.constant	k12	"loadLayout"
+.constant	k13	"ui/common/baloon_title.layout"
+.constant	k14	""
+.constant	k15	"root"
+.constant	k16	1
+.constant	k17	"reward_popup"
+.constant	k18	"collection"
+
+.line	64	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	65	self          r2    r1    k1 ; k1 = "server_time"
+.line	65	call          r2     2     2
+.line	66	getupval      r3    u1
+.line	66	self          r3    r3    k2 ; k2 = "get_collection_seaso" (truncated)
+.line	66	move          r5    r2
+.line	66	call          r3     3     2
+.line	67	test          r3     0
+.line	67	jmp            0   l14
+.line	68	gettabup      r4    u1    k4 ; k4 = "collection_seasons"
+.line	68	gettable      r4    r4    k5 ; k5 = "by_id"
+.line	68	gettable      r4    r4    r3
+.line	68	settable      r0    k3    r4 ; k3 = "season"
+.label	l14
+.line	71	gettabup      r4    u2    k6 ; k6 = "baseclass"
+.line	71	gettable      r4    r4    k7 ; k7 = "on_show"
+.line	71	move          r5    r0
+.line	71	call          r4     2     1
+.line	73	getupval      r4    u3
+.line	74	gettabup      r5    u4    k9 ; k9 = "MyGUI"
+.line	74	gettable      r5    r5   k10 ; k10 = "LayoutManager"
+.line	74	gettable      r5    r5   k11 ; k11 = "getInstancePtr"
+.line	74	call          r5     1     2
+.line	74	self          r5    r5   k12 ; k12 = "loadLayout"
+.line	74	loadk         r7   k13 ; k13 = "ui/common/baloon_tit" (truncated)
+.line	74	loadk         r8   k14 ; k14 = ""
+.line	74	gettable      r9    r0   k15 ; k15 = "root"
+.line	74	call          r5     5     2
+.line	75	gettable      r5    r5   k16 ; k16 = 1
+.line	73	call          r4     2     2
+.line	75	settable      r0    k8    r4 ; k8 = "sale_popup"
+.line	76	getupval      r4    u5
+.line	76	gettable      r5    r0   k15 ; k15 = "root"
+.line	76	loadk         r6   k18 ; k18 = "collection"
+.line	76	call          r4     3     2
+.line	76	settable      r0   k17    r4 ; k17 = "reward_popup"
+.line	77	return        r0     1
+
+.function	main/f4
+
+.linedefined	79
+.lastlinedefined	85
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"actions"
+.constant	k4	"collection"
+.constant	k5	"get_info"
+.constant	k6	"active"
+.constant	k7	"_action_end_time"
+.constant	k8	"end_at"
+.constant	k9	0
+
+.line	80	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	80	self          r1    r1    k1 ; k1 = "server_time"
+.line	80	call          r1     2     2
+.line	81	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	81	gettable      r2    r2    k2 ; k2 = "model"
+.line	81	gettable      r2    r2    k3 ; k3 = "actions"
+.line	81	gettable      r2    r2    k4 ; k4 = "collection"
+.line	81	self          r2    r2    k5 ; k5 = "get_info"
+.line	81	move          r4    r1
+.line	81	call          r2     3     2
+.line	82	gettable      r3    r2    k6 ; k6 = "active"
+.line	82	test          r3     0
+.line	82	jmp            0   l19
+.line	83	gettable      r3    r2    k8 ; k8 = "end_at"
+.line	83	test          r3     1
+.line	83	jmp            0   l18
+.line	83	loadk         r3    k9 ; k9 = 0
+.label	l18
+.line	83	settable      r0    k7    r3 ; k7 = "_action_end_time"
+.label	l19
+.line	85	return        r0     1
+
+.function	main/f5
+
+.linedefined	87
+.lastlinedefined	204
+.numparams	5
+.is_vararg	0
+.maxstacksize	24
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	4	true
+.upvalue	null	5	true
+.upvalue	null	6	true
+.upvalue	null	9	true
+
+.constant	k0	"pass_icon"
+.constant	k1	"findWidget"
+.constant	k2	"delayed_pass_icon"
+.constant	k3	"image"
+.constant	k4	"get_pass_rewards"
+.constant	k5	"rune"
+.constant	k6	"w"
+.constant	k7	"rune_cell"
+.constant	k8	"text_w"
+.constant	k9	"x_value_rune"
+.constant	k10	"order"
+.constant	k11	1
+.constant	k12	"item"
+.constant	k13	"item_cell"
+.constant	k14	"x_value_item"
+.constant	k15	4
+.constant	k16	"skin"
+.constant	k17	"skin_cell"
+.constant	k18	2
+.constant	k19	"chest"
+.constant	k20	"chest_icon"
+.constant	k21	3
+.constant	k22	"pairs"
+.constant	k23	"visible"
+.constant	k24	false
+.constant	k25	""
+.constant	k26	"ipairs"
+.constant	k27	"type"
+.constant	k28	"reward_type"
+.constant	k29	"skins"
+.constant	k30	"by_id"
+.constant	k31	"id"
+.constant	k32	"destroyAllChilds"
+.constant	k33	"create_skin_item"
+.constant	k34	"ui/player_cell/skin_small_reward.layout"
+.constant	k35	"setup_button_click"
+.constant	k36	true
+.constant	k37	"table"
+.constant	k38	"insert"
+.constant	k39	"extra_reward_type"
+.constant	k40	"_tostring"
+.constant	k41	"string_type"
+.constant	k42	"fill_event_reward"
+.constant	k43	"is_small"
+.constant	k44	"caption"
+.constant	k45	"x"
+.constant	k46	"int_to_string"
+.constant	k47	"amount"
+.constant	k48	"titans_rune_rnd"
+.constant	k49	"rune_rnd"
+.constant	k50	"rune_source_widgets"
+.constant	k51	"tag"
+.constant	k52	"is_mini"
+.constant	k53	"none"
+.constant	k54	"chest_type"
+.constant	k55	"create_chest_item"
+.constant	k56	"reward_chest"
+.constant	k57	"amount_mult"
+.constant	k58	"scale"
+.constant	k59	1.3
+.constant	k60	"position"
+.constant	k61	"y"
+.constant	k62	"offset"
+.constant	k63	"  +"
+.constant	k64	"perk"
+.constant	k65	"TRSTR"
+.constant	k66	"guild_bp.pass.descr_3"
+.constant	k67	"#ffffff"
+.constant	k68	"get_reward_icon"
+.constant	k69	"layout_active_cells"
+.constant	k70	"rewards_text"
+.constant	k71	"setup_rewards_text_click"
+.constant	k72	"setup_buy_button"
+
+.line	88	self          r5    r0    k0 ; k0 = "pass_icon"
+.line	88	call          r5     2     3
+.line	89	test          r5     0
+.line	89	jmp            0   l18
+.line	90	self          r7    r1    k1 ; k1 = "findWidget"
+.line	90	loadk         r9    k2 ; k2 = "delayed_pass_icon"
+.line	90	call          r7     3     2
+.line	91	self          r8    r1    k1 ; k1 = "findWidget"
+.line	91	loadk        r10    k0 ; k0 = "pass_icon"
+.line	91	call          r8     3     2
+.line	92	test          r6     0
+.line	92	jmp            0   l17
+.line	92	test          r7     0
+.line	92	jmp            0   l17
+.line	93	settable      r7    k3    r5 ; k3 = "image"
+.line	93	jmp            0   l18
+.label	l17
+.line	95	settable      r8    k3    r5 ; k3 = "image"
+.label	l18
+.line	98	self          r7    r0    k4 ; k4 = "get_pass_rewards"
+.line	98	move          r9    r2
+.line	98	call          r7     3     2
+.line	100	newtable      r8     0     4
+.line	101	newtable      r9     0     3
+.line	101	self         r10    r1    k1 ; k1 = "findWidget"
+.line	101	loadk        r12    k7 ; k7 = "rune_cell"
+.line	101	call         r10     3     2
+.line	101	settable      r9    k6   r10 ; k6 = "w"
+.line	101	self         r10    r1    k1 ; k1 = "findWidget"
+.line	101	loadk        r12    k9 ; k9 = "x_value_rune"
+.line	101	call         r10     3     2
+.line	101	settable      r9    k8   r10 ; k8 = "text_w"
+.line	101	settable      r9   k10   k11 ; k11 = 1
+.line	101	settable      r8    k5    r9 ; k5 = "rune"
+.line	102	newtable      r9     0     3
+.line	102	self         r10    r1    k1 ; k1 = "findWidget"
+.line	102	loadk        r12   k13 ; k13 = "item_cell"
+.line	102	call         r10     3     2
+.line	102	settable      r9    k6   r10 ; k6 = "w"
+.line	102	self         r10    r1    k1 ; k1 = "findWidget"
+.line	102	loadk        r12   k14 ; k14 = "x_value_item"
+.line	102	call         r10     3     2
+.line	102	settable      r9    k8   r10 ; k8 = "text_w"
+.line	102	settable      r9   k10   k15 ; k15 = 4
+.line	102	settable      r8   k12    r9 ; k12 = "item"
+.line	103	newtable      r9     0     2
+.line	103	self         r10    r1    k1 ; k1 = "findWidget"
+.line	103	loadk        r12   k17 ; k17 = "skin_cell"
+.line	103	call         r10     3     2
+.line	103	settable      r9    k6   r10 ; k6 = "w"
+.line	103	settable      r9   k10   k18 ; k18 = 2
+.line	103	settable      r8   k16    r9 ; k16 = "skin"
+.line	104	newtable      r9     0     2
+.line	104	self         r10    r1    k1 ; k1 = "findWidget"
+.line	104	loadk        r12   k20 ; k20 = "chest_icon"
+.line	104	call         r10     3     2
+.line	104	settable      r9    k6   r10 ; k6 = "w"
+.line	104	settable      r9   k10   k21 ; k21 = 3
+.line	104	settable      r8   k19    r9 ; k19 = "chest"
+.line	107	gettabup      r9    u0   k22 ; k22 = "pairs"
+.line	107	move         r10    r8
+.line	107	call          r9     2     4
+.line	107	jmp            0   l72
+.label	l62
+.line	108	gettable     r14   r13    k6 ; k6 = "w"
+.line	108	test         r14     0
+.line	108	jmp            0   l67
+.line	108	gettable     r14   r13    k6 ; k6 = "w"
+.line	108	settable     r14   k23   k24 ; k24 = false
+.label	l67
+.line	109	gettable     r14   r13    k8 ; k8 = "text_w"
+.line	109	test         r14     0
+.line	109	jmp            0   l72
+.line	109	gettable     r14   r13    k8 ; k8 = "text_w"
+.line	109	settable     r14   k23   k24 ; k24 = false
+.label	l72
+.line	107	tforcall      r9     2
+.line	107	tforloop     r11   l62
+.line	112	newtable      r9     0     0
+.line	113	loadk        r10   k25 ; k25 = ""
+.line	114	newtable     r11     0     0
+.line	115	gettabup     r12    u0   k26 ; k26 = "ipairs"
+.line	115	move         r13    r7
+.line	115	call         r12     2     4
+.line	115	jmp            0  l364
+.label	l81
+.line	116	gettable     r17   r16   k27 ; k27 = "type"
+.line	116	gettabup     r18    u1   k28 ; k28 = "reward_type"
+.line	116	gettable     r18   r18   k16 ; k16 = "skin"
+.line	116	eq             0   r17   r18
+.line	116	jmp            0  l115
+.line	117	gettable     r17    r8   k16 ; k16 = "skin"
+.line	118	gettable     r18   r17    k6 ; k6 = "w"
+.line	118	test         r18     0
+.line	118	jmp           16  l364
+.line	119	gettabup     r18    u2   k29 ; k29 = "skins"
+.line	119	gettable     r18   r18   k30 ; k30 = "by_id"
+.line	119	gettable     r19   r16   k31 ; k31 = "id"
+.line	119	gettable     r18   r18   r19
+.line	120	gettable     r19   r17    k6 ; k6 = "w"
+.line	120	self         r19   r19   k32 ; k32 = "destroyAllChilds"
+.line	120	call         r19     2     1
+.line	121	gettabup     r19    u3   k33 ; k33 = "create_skin_item"
+.line	121	gettable     r20   r17    k6 ; k6 = "w"
+.line	121	gettable     r21   r18   k31 ; k31 = "id"
+.line	121	loadk        r22   k34 ; k34 = "ui/player_cell/skin_" (truncated)
+.line	121	call         r19     4     1
+.line	122	gettabup     r19    u4   k35 ; k35 = "setup_button_click"
+.line	122	gettable     r20   r17    k6 ; k6 = "w"
+.line	125	closure      r21    f0
+.line	122	call         r19     3     1
+.line	126	gettable     r19   r17    k6 ; k6 = "w"
+.line	126	settable     r19   k23   k36 ; k36 = true
+.line	127	gettabup     r19    u0   k37 ; k37 = "table"
+.line	127	gettable     r19   r19   k38 ; k38 = "insert"
+.line	127	move         r20    r9
+.line	127	move         r21   r17
+.line	127	call         r19     3     1
+.line	128	jmp           16  l364
+.line	128	jmp           16  l364
+.label	l115
+.line	129	gettable     r17   r16   k27 ; k27 = "type"
+.line	129	gettabup     r18    u1   k28 ; k28 = "reward_type"
+.line	129	gettable     r18   r18   k12 ; k12 = "item"
+.line	129	eq             0   r17   r18
+.line	129	jmp            0  l169
+.line	130	gettable     r17    r8   k12 ; k12 = "item"
+.line	131	gettable     r18   r17    k6 ; k6 = "w"
+.line	131	test         r18     0
+.line	131	jmp           16  l364
+.line	132	newtable     r18     0     3
+.line	132	gettable     r19   r16   k31 ; k31 = "id"
+.line	132	settable     r18   k31   r19 ; k31 = "id"
+.line	132	gettabup     r19    u1   k39 ; k39 = "extra_reward_type"
+.line	132	gettable     r19   r19   k40 ; k40 = "_tostring"
+.line	132	gettable     r20   r16   k27 ; k27 = "type"
+.line	132	gettable     r19   r19   r20
+.line	132	settable     r18   k27   r19 ; k27 = "type"
+.line	132	gettabup     r19    u1   k39 ; k39 = "extra_reward_type"
+.line	132	gettable     r19   r19   k40 ; k40 = "_tostring"
+.line	132	gettable     r20   r16   k27 ; k27 = "type"
+.line	132	gettable     r19   r19   r20
+.line	132	settable     r18   k41   r19 ; k41 = "string_type"
+.line	133	gettabup     r19    u3   k42 ; k42 = "fill_event_reward"
+.line	133	gettable     r20   r17    k6 ; k6 = "w"
+.line	133	move         r21   r18
+.line	133	newtable     r22     0     1
+.line	133	settable     r22   k43   k36 ; k36 = true
+.line	133	call         r19     4     1
+.line	134	gettable     r19   r17    k8 ; k8 = "text_w"
+.line	134	test         r19     0
+.line	134	jmp            0  l155
+.line	135	gettable     r19   r17    k8 ; k8 = "text_w"
+.line	135	loadk        r20   k45 ; k45 = "x"
+.line	135	gettabup     r21    u5   k46 ; k46 = "int_to_string"
+.line	135	gettable     r22   r16   k47 ; k47 = "amount"
+.line	135	call         r21     2     2
+.line	135	concat       r20   r20   r21
+.line	135	settable     r19   k44   r20 ; k44 = "caption"
+.line	136	gettable     r19   r17    k8 ; k8 = "text_w"
+.line	136	settable     r19   k23   k36 ; k36 = true
+.label	l155
+.line	138	gettabup     r19    u4   k35 ; k35 = "setup_button_click"
+.line	138	gettable     r20   r17    k6 ; k6 = "w"
+.line	140	closure      r21    f1
+.line	138	call         r19     3     1
+.line	141	gettable     r19   r17    k6 ; k6 = "w"
+.line	141	settable     r19   k23   k36 ; k36 = true
+.line	142	gettabup     r19    u0   k37 ; k37 = "table"
+.line	142	gettable     r19   r19   k38 ; k38 = "insert"
+.line	142	move         r20    r9
+.line	142	move         r21   r17
+.line	142	call         r19     3     1
+.line	142	jmp           16  l364
+.line	143	jmp           16  l364
+.line	143	jmp           16  l364
+.label	l169
+.line	144	gettable     r17   r16   k27 ; k27 = "type"
+.line	144	gettabup     r18    u1   k39 ; k39 = "extra_reward_type"
+.line	144	gettable     r18   r18   k48 ; k48 = "titans_rune_rnd"
+.line	144	eq             1   r17   r18
+.line	144	jmp            0  l179
+.line	144	gettable     r17   r16   k27 ; k27 = "type"
+.line	144	gettabup     r18    u1   k39 ; k39 = "extra_reward_type"
+.line	144	gettable     r18   r18   k49 ; k49 = "rune_rnd"
+.line	144	eq             0   r17   r18
+.line	144	jmp            0  l250
+.label	l179
+.line	145	gettable     r17    r8    k5 ; k5 = "rune"
+.line	146	gettable     r18   r17    k6 ; k6 = "w"
+.line	146	test         r18     0
+.line	146	jmp           16  l364
+.line	147	gettable     r18   r17    k6 ; k6 = "w"
+.line	147	self         r18   r18   k32 ; k32 = "destroyAllChilds"
+.line	147	call         r18     2     1
+.line	148	gettabup     r18    u0   k37 ; k37 = "table"
+.line	148	gettable     r18   r18   k38 ; k38 = "insert"
+.line	148	gettable     r19    r0   k50 ; k50 = "rune_source_widgets"
+.line	148	gettable     r20   r17    k6 ; k6 = "w"
+.line	148	call         r18     3     1
+.line	149	newtable     r18     0     4
+.line	149	gettable     r19   r16   k31 ; k31 = "id"
+.line	149	settable     r18   k31   r19 ; k31 = "id"
+.line	149	gettabup     r19    u1   k39 ; k39 = "extra_reward_type"
+.line	149	gettable     r19   r19   k40 ; k40 = "_tostring"
+.line	149	gettable     r20   r16   k27 ; k27 = "type"
+.line	149	gettable     r19   r19   r20
+.line	149	settable     r18   k27   r19 ; k27 = "type"
+.line	149	gettabup     r19    u1   k39 ; k39 = "extra_reward_type"
+.line	149	gettable     r19   r19   k40 ; k40 = "_tostring"
+.line	149	gettable     r20   r16   k27 ; k27 = "type"
+.line	149	gettable     r19   r19   r20
+.line	149	settable     r18   k41   r19 ; k41 = "string_type"
+.line	149	gettable     r19   r16   k51 ; k51 = "tag"
+.line	149	settable     r18   k51   r19 ; k51 = "tag"
+.line	151	gettable     r19   r16   k27 ; k27 = "type"
+.line	151	gettabup     r20    u1   k39 ; k39 = "extra_reward_type"
+.line	151	gettable     r20   r20   k48 ; k48 = "titans_rune_rnd"
+.line	151	eq             0   r19   r20
+.line	151	jmp            0  l218
+.line	152	gettabup     r19    u3   k42 ; k42 = "fill_event_reward"
+.line	152	gettable     r20   r17    k6 ; k6 = "w"
+.line	152	move         r21   r18
+.line	152	newtable     r22     0     1
+.line	152	settable     r22   k52   k36 ; k36 = true
+.line	152	call         r19     4     1
+.line	152	jmp            0  l224
+.label	l218
+.line	154	gettabup     r19    u3   k42 ; k42 = "fill_event_reward"
+.line	154	gettable     r20   r17    k6 ; k6 = "w"
+.line	154	move         r21   r18
+.line	154	newtable     r22     0     1
+.line	154	settable     r22   k43   k36 ; k36 = true
+.line	154	call         r19     4     1
+.label	l224
+.line	157	gettable     r19   r17    k8 ; k8 = "text_w"
+.line	157	test         r19     0
+.line	157	jmp            0  l236
+.line	158	gettable     r19   r17    k8 ; k8 = "text_w"
+.line	158	loadk        r20   k45 ; k45 = "x"
+.line	158	gettabup     r21    u5   k46 ; k46 = "int_to_string"
+.line	158	gettable     r22   r16   k47 ; k47 = "amount"
+.line	158	call         r21     2     2
+.line	158	concat       r20   r20   r21
+.line	158	settable     r19   k44   r20 ; k44 = "caption"
+.line	159	gettable     r19   r17    k8 ; k8 = "text_w"
+.line	159	settable     r19   k23   k36 ; k36 = true
+.label	l236
+.line	161	gettabup     r19    u4   k35 ; k35 = "setup_button_click"
+.line	161	gettable     r20   r17    k6 ; k6 = "w"
+.line	163	closure      r21    f2
+.line	161	call         r19     3     1
+.line	164	gettable     r19   r17    k6 ; k6 = "w"
+.line	164	settable     r19   k23   k36 ; k36 = true
+.line	165	gettabup     r19    u0   k37 ; k37 = "table"
+.line	165	gettable     r19   r19   k38 ; k38 = "insert"
+.line	165	move         r20    r9
+.line	165	move         r21   r17
+.line	165	call         r19     3     1
+.line	165	jmp           16  l364
+.line	166	jmp           16  l364
+.line	166	jmp           16  l364
+.label	l250
+.line	167	gettable     r17   r16   k27 ; k27 = "type"
+.line	167	gettabup     r18    u1   k39 ; k39 = "extra_reward_type"
+.line	167	gettable     r18   r18   k53 ; k53 = "none"
+.line	167	eq             0   r17   r18
+.line	167	jmp            0  l316
+.line	167	gettable     r17   r16   k19 ; k19 = "chest"
+.line	167	test         r17     0
+.line	167	jmp            0  l316
+.line	167	gettable     r17   r16   k19 ; k19 = "chest"
+.line	167	eq             1   r17   k25 ; k25 = ""
+.line	167	jmp            0  l316
+.line	168	gettable     r17    r8   k19 ; k19 = "chest"
+.line	169	gettable     r18   r17    k6 ; k6 = "w"
+.line	169	test         r18     0
+.line	169	jmp           16  l364
+.line	170	newtable     r18     0     5
+.line	170	gettabup     r19    u1   k39 ; k39 = "extra_reward_type"
+.line	170	gettable     r19   r19   k40 ; k40 = "_tostring"
+.line	170	gettable     r20   r16   k27 ; k27 = "type"
+.line	170	gettable     r19   r19   r20
+.line	170	settable     r18   k27   r19 ; k27 = "type"
+.line	170	gettabup     r19    u1   k39 ; k39 = "extra_reward_type"
+.line	170	gettable     r19   r19   k40 ; k40 = "_tostring"
+.line	170	gettable     r20   r16   k27 ; k27 = "type"
+.line	170	gettable     r19   r19   r20
+.line	170	settable     r18   k41   r19 ; k41 = "string_type"
+.line	170	gettable     r19   r16   k47 ; k47 = "amount"
+.line	170	settable     r18   k47   r19 ; k47 = "amount"
+.line	170	gettable     r19   r16   k19 ; k19 = "chest"
+.line	170	settable     r18   k51   r19 ; k51 = "tag"
+.line	170	gettable     r19   r16   k19 ; k19 = "chest"
+.line	170	settable     r18   k54   r19 ; k54 = "chest_type"
+.line	171	gettable     r19   r17    k6 ; k6 = "w"
+.line	171	self         r19   r19   k32 ; k32 = "destroyAllChilds"
+.line	171	call         r19     2     1
+.line	172	gettabup     r19    u3   k55 ; k55 = "create_chest_item"
+.line	172	gettable     r20   r17    k6 ; k6 = "w"
+.line	172	newtable     r21     0     2
+.line	172	gettable     r22   r16   k19 ; k19 = "chest"
+.line	172	settable     r21   k56   r22 ; k56 = "reward_chest"
+.line	172	gettable     r22   r16   k47 ; k47 = "amount"
+.line	172	settable     r21   k57   r22 ; k57 = "amount_mult"
+.line	172	newtable     r22     0     3
+.line	173	settable     r22   k58   k59 ; k59 = 1.3
+.line	174	newtable     r23     0     2
+.line	174	settable     r23   k45   k11 ; k11 = 1
+.line	174	settable     r23   k61   k21 ; k21 = 3
+.line	174	settable     r22   k60   r23 ; k60 = "position"
+.line	175	newtable     r23     0     1
+.line	175	settable     r23   k61   k59 ; k59 = 1.3
+.line	175	settable     r22   k62   r23 ; k62 = "offset"
+.line	172	call         r19     4     1
+.line	177	gettabup     r19    u4   k35 ; k35 = "setup_button_click"
+.line	177	gettable     r20   r17    k6 ; k6 = "w"
+.line	179	closure      r21    f3
+.line	177	call         r19     3     1
+.line	180	gettable     r19   r17    k6 ; k6 = "w"
+.line	180	settable     r19   k23   k36 ; k36 = true
+.line	181	gettabup     r19    u0   k37 ; k37 = "table"
+.line	181	gettable     r19   r19   k38 ; k38 = "insert"
+.line	181	move         r20    r9
+.line	181	move         r21   r17
+.line	181	call         r19     3     1
+.line	181	jmp           16  l364
+.line	182	jmp           16  l364
+.line	182	jmp           16  l364
+.label	l316
+.line	184	newtable     r17     0     4
+.line	184	gettable     r18   r16   k31 ; k31 = "id"
+.line	184	settable     r17   k31   r18 ; k31 = "id"
+.line	184	gettabup     r18    u1   k39 ; k39 = "extra_reward_type"
+.line	184	gettable     r18   r18   k40 ; k40 = "_tostring"
+.line	184	gettable     r19   r16   k27 ; k27 = "type"
+.line	184	gettable     r18   r18   r19
+.line	184	settable     r17   k27   r18 ; k27 = "type"
+.line	184	gettable     r18   r16   k47 ; k47 = "amount"
+.line	184	settable     r17   k47   r18 ; k47 = "amount"
+.line	184	gettable     r18   r16   k51 ; k51 = "tag"
+.line	184	test         r18     1
+.line	184	jmp            0  l330
+.line	184	loadk        r18   k25 ; k25 = ""
+.label	l330
+.line	184	settable     r17   k51   r18 ; k51 = "tag"
+.line	185	gettable     r18   r16   k47 ; k47 = "amount"
+.line	185	test         r18     0
+.line	185	jmp            0  l341
+.line	186	move         r18   r10
+.line	186	move         r19    r3
+.line	186	loadk        r20   k63 ; k63 = "  +"
+.line	186	gettabup     r21    u5   k46 ; k46 = "int_to_string"
+.line	186	gettable     r22   r16   k47 ; k47 = "amount"
+.line	186	call         r21     2     2
+.line	186	concat       r10   r18   r21
+.label	l341
+.line	188	gettable     r18   r16   k27 ; k27 = "type"
+.line	188	gettabup     r19    u1   k39 ; k39 = "extra_reward_type"
+.line	188	gettable     r19   r19   k53 ; k53 = "none"
+.line	188	eq             0   r18   r19
+.line	188	jmp            0  l352
+.line	188	gettable     r18   r16   k51 ; k51 = "tag"
+.line	188	eq             0   r18   k64 ; k64 = "perk"
+.line	188	jmp            0  l352
+.line	189	gettabup     r18    u0   k65 ; k65 = "TRSTR"
+.line	189	gettable     r10   r18   k66 ; k66 = "guild_bp.pass.descr_" (truncated)
+.line	189	jmp            0  l358
+.label	l352
+.line	191	move         r18   r10
+.line	191	loadk        r19   k67 ; k67 = "#ffffff"
+.line	191	self         r20    r0   k68 ; k68 = "get_reward_icon"
+.line	191	gettable     r22   r16   k27 ; k27 = "type"
+.line	191	call         r20     3     2
+.line	191	concat       r10   r18   r20
+.label	l358
+.line	193	gettabup     r18    u0   k37 ; k37 = "table"
+.line	193	gettable     r18   r18   k38 ; k38 = "insert"
+.line	193	move         r19   r11
+.line	193	move         r20   r17
+.line	193	call         r18     3     1
+.line	194	jmp           16  l364
+.label	l364
+.line	115	tforcall     r12     2
+.line	115	tforloop     r14   l81
+.line	197	self         r12    r0   k69 ; k69 = "layout_active_cells"
+.line	197	move         r14    r1
+.line	197	move         r15    r9
+.line	197	call         r12     4     1
+.line	199	self         r12    r1    k1 ; k1 = "findWidget"
+.line	199	loadk        r14   k70 ; k70 = "rewards_text"
+.line	199	call         r12     3     2
+.line	200	settable     r12   k44   r10 ; k44 = "caption"
+.line	201	self         r13    r0   k71 ; k71 = "setup_rewards_text_c" (truncated)
+.line	201	move         r15   r12
+.line	201	move         r16   r11
+.line	201	call         r13     4     1
+.line	203	self         r13    r0   k72 ; k72 = "setup_buy_button"
+.line	203	move         r15    r1
+.line	203	move         r16    r2
+.line	203	call         r13     4     1
+.line	204	return        r0     1
+
+.function	main/f5/f0
+
+.linedefined	122
+.lastlinedefined	125
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	16	true
+.upvalue	null	1	false
+.upvalue	null	0	true
+.upvalue	null	17	true
+
+.constant	k0	"id"
+.constant	k1	"type"
+.constant	k2	"extra_reward_type"
+.constant	k3	"_tostring"
+.constant	k4	"amount"
+.constant	k5	"on_reward_click"
+.constant	k6	"w"
+
+.line	123	newtable      r0     0     3
+.line	123	gettabup      r1    u0    k0 ; k0 = "id"
+.line	123	settable      r0    k0    r1 ; k0 = "id"
+.line	123	gettabup      r1    u1    k2 ; k2 = "extra_reward_type"
+.line	123	gettable      r1    r1    k3 ; k3 = "_tostring"
+.line	123	gettabup      r2    u0    k1 ; k1 = "type"
+.line	123	gettable      r1    r1    r2
+.line	123	settable      r0    k1    r1 ; k1 = "type"
+.line	123	gettabup      r1    u0    k4 ; k4 = "amount"
+.line	123	settable      r0    k4    r1 ; k4 = "amount"
+.line	124	getupval      r1    u2
+.line	124	self          r1    r1    k5 ; k5 = "on_reward_click"
+.line	124	gettabup      r3    u3    k6 ; k6 = "w"
+.line	124	move          r4    r0
+.line	124	call          r1     4     1
+.line	125	return        r0     1
+
+.function	main/f5/f1
+
+.linedefined	138
+.lastlinedefined	140
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	17	true
+.upvalue	null	18	true
+
+.constant	k0	"on_reward_click"
+.constant	k1	"w"
+
+.line	139	getupval      r0    u0
+.line	139	self          r0    r0    k0 ; k0 = "on_reward_click"
+.line	139	gettabup      r2    u1    k1 ; k1 = "w"
+.line	139	getupval      r3    u2
+.line	139	call          r0     4     1
+.line	140	return        r0     1
+
+.function	main/f5/f2
+
+.linedefined	161
+.lastlinedefined	163
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	17	true
+.upvalue	null	18	true
+
+.constant	k0	"on_reward_click"
+.constant	k1	"w"
+
+.line	162	getupval      r0    u0
+.line	162	self          r0    r0    k0 ; k0 = "on_reward_click"
+.line	162	gettabup      r2    u1    k1 ; k1 = "w"
+.line	162	getupval      r3    u2
+.line	162	call          r0     4     1
+.line	163	return        r0     1
+
+.function	main/f5/f3
+
+.linedefined	177
+.lastlinedefined	179
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	17	true
+.upvalue	null	18	true
+
+.constant	k0	"on_reward_click"
+.constant	k1	"w"
+
+.line	178	getupval      r0    u0
+.line	178	self          r0    r0    k0 ; k0 = "on_reward_click"
+.line	178	gettabup      r2    u1    k1 ; k1 = "w"
+.line	178	getupval      r3    u2
+.line	178	call          r0     4     1
+.line	179	return        r0     1
+
+.function	main/f6
+
+.linedefined	206
+.lastlinedefined	208
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"collection_settings"
+.constant	k1	"pass_donate_id"
+
+.line	207	gettabup      r1    u0    k0 ; k0 = "collection_settings"
+.line	207	gettable      r1    r1    k1 ; k1 = "pass_donate_id"
+.line	207	return        r1     2
+.line	208	return        r0     1
+
+.function	main/f7
+
+.linedefined	210
+.lastlinedefined	212
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"collection_settings"
+.constant	k1	"advanced_pass_donate_id"
+
+.line	211	gettabup      r1    u0    k0 ; k0 = "collection_settings"
+.line	211	gettable      r1    r1    k1 ; k1 = "advanced_pass_donate" (truncated)
+.line	211	return        r1     2
+.line	212	return        r0     1
+
+.function	main/f8
+
+.linedefined	214
+.lastlinedefined	216
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"collection_settings"
+.constant	k1	"legend_pass_donate_id"
+
+.line	215	gettabup      r1    u0    k0 ; k0 = "collection_settings"
+.line	215	gettable      r1    r1    k1 ; k1 = "legend_pass_donate_i" (truncated)
+.line	215	return        r1     2
+.line	216	return        r0     1
+
+.function	main/f9
+
+.linedefined	218
+.lastlinedefined	220
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"collection_settings"
+.constant	k1	"all_pass_donate_id_full"
+
+.line	219	gettabup      r1    u0    k0 ; k0 = "collection_settings"
+.line	219	gettable      r1    r1    k1 ; k1 = "all_pass_donate_id_f" (truncated)
+.line	219	return        r1     2
+.line	220	return        r0     1
+
+.function	main/f10
+
+.linedefined	222
+.lastlinedefined	224
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"collection_settings"
+.constant	k1	"all_pass_donate_id_mid"
+
+.line	223	gettabup      r1    u0    k0 ; k0 = "collection_settings"
+.line	223	gettable      r1    r1    k1 ; k1 = "all_pass_donate_id_m" (truncated)
+.line	223	return        r1     2
+.line	224	return        r0     1
+
+.function	main/f11
+
+.linedefined	226
+.lastlinedefined	228
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"collection_settings"
+.constant	k1	"all_pass_donate_id_cheap"
+
+.line	227	gettabup      r1    u0    k0 ; k0 = "collection_settings"
+.line	227	gettable      r1    r1    k1 ; k1 = "all_pass_donate_id_c" (truncated)
+.line	227	return        r1     2
+.line	228	return        r0     1
+
+.function	main/f12
+
+.linedefined	230
+.lastlinedefined	246
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	"rewards"
+.constant	k1	"instance"
+.constant	k2	"server_time"
+.constant	k3	"model"
+.constant	k4	"collection"
+.constant	k5	"get_pass_rewards"
+.constant	k6	"ipairs"
+.constant	k7	"type"
+.constant	k8	"extra_reward_type"
+.constant	k9	"gems"
+.constant	k10	"amount"
+.constant	k11	0
+.constant	k12	"get_vip_bonus_gems"
+.constant	k13	"table"
+.constant	k14	"insert"
+
+.line	231	newtable      r2     0     1
+.line	231	newtable      r3     0     0
+.line	231	settable      r2    k0    r3 ; k0 = "rewards"
+.line	232	gettabup      r3    u0    k1 ; k1 = "instance"
+.line	232	self          r3    r3    k2 ; k2 = "server_time"
+.line	232	call          r3     2     2
+.line	233	gettabup      r4    u0    k1 ; k1 = "instance"
+.line	233	gettable      r4    r4    k3 ; k3 = "model"
+.line	233	gettable      r4    r4    k4 ; k4 = "collection"
+.line	234	self          r5    r4    k5 ; k5 = "get_pass_rewards"
+.line	234	move          r7    r3
+.line	234	move          r8    r1
+.line	234	call          r5     4     2
+.line	235	test          r5     0
+.line	235	jmp            0   l54
+.line	235	gettable      r6    r5    k0 ; k0 = "rewards"
+.line	235	test          r6     0
+.line	235	jmp            0   l54
+.line	236	gettabup      r6    u1    k6 ; k6 = "ipairs"
+.line	236	gettable      r7    r5    k0 ; k0 = "rewards"
+.line	236	test          r7     1
+.line	236	jmp            0   l24
+.line	236	newtable      r7     0     0
+.label	l24
+.line	236	call          r6     2     4
+.line	236	jmp            0   l52
+.label	l26
+.line	237	gettable     r11   r10    k7 ; k7 = "type"
+.line	237	gettabup     r12    u2    k8 ; k8 = "extra_reward_type"
+.line	237	gettable     r12   r12    k9 ; k9 = "gems"
+.line	237	eq             0   r11   r12
+.line	237	jmp            0   l47
+.line	237	gettable     r11   r10   k10 ; k10 = "amount"
+.line	237	lt             0   k11   r11 ; k11 = 0
+.line	237	jmp            0   l47
+.line	238	self         r11    r4   k12 ; k12 = "get_vip_bonus_gems"
+.line	238	gettable     r13   r10   k10 ; k10 = "amount"
+.line	238	call         r11     3     2
+.line	239	gettabup     r12    u1   k13 ; k13 = "table"
+.line	239	gettable     r12   r12   k14 ; k14 = "insert"
+.line	239	gettable     r13    r2    k0 ; k0 = "rewards"
+.line	239	newtable     r14     0     2
+.line	239	gettabup     r15    u2    k8 ; k8 = "extra_reward_type"
+.line	239	gettable     r15   r15    k9 ; k9 = "gems"
+.line	239	settable     r14    k7   r15 ; k7 = "type"
+.line	239	settable     r14   k10   r11 ; k10 = "amount"
+.line	239	call         r12     3     1
+.line	239	jmp            0   l52
+.label	l47
+.line	241	gettabup     r11    u1   k13 ; k13 = "table"
+.line	241	gettable     r11   r11   k14 ; k14 = "insert"
+.line	241	gettable     r12    r2    k0 ; k0 = "rewards"
+.line	241	move         r13   r10
+.line	241	call         r11     3     1
+.label	l52
+.line	236	tforcall      r6     2
+.line	236	tforloop      r8   l26
+.label	l54
+.line	245	return        r2     2
+.line	246	return        r0     1
+
+.function	main/f13
+
+.linedefined	248
+.lastlinedefined	252
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"season"
+.constant	k1	"application"
+.constant	k2	"resources"
+.constant	k3	"GetDelayedImage"
+.constant	k4	"gamedata/art/collection/icon_collection_pass_"
+.constant	k5	"pass_reskin"
+.constant	k6	".nxi"
+
+.line	249	gettable      r1    r0    k0 ; k0 = "season"
+.line	249	test          r1     0
+.line	249	jmp            0   l15
+.line	250	gettabup      r1    u0    k1 ; k1 = "application"
+.line	250	gettable      r1    r1    k2 ; k2 = "resources"
+.line	250	self          r1    r1    k3 ; k3 = "GetDelayedImage"
+.line	250	loadk         r3    k4 ; k4 = "gamedata/art/collect" (truncated)
+.line	250	gettable      r4    r0    k0 ; k0 = "season"
+.line	250	gettable      r4    r4    k5 ; k5 = "pass_reskin"
+.line	250	loadk         r5    k6 ; k6 = ".nxi"
+.line	250	concat        r3    r3    r5
+.line	250	call          r1     3     2
+.line	250	loadbool      r2     1     0
+.line	250	return        r1     3
+.label	l15
+.line	252	return        r0     1
+
+.function	main/f14
+
+.linedefined	254
+.lastlinedefined	259
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	11	true
+
+.constant	k0	"extra_reward_type"
+.constant	k1	"collection_item"
+.constant	k2	"TRSTR"
+.constant	k3	"icon_"
+.constant	k4	"_tostring"
+.constant	k5	"_"
+.constant	k6	"season"
+.constant	k7	"card_reskin"
+.constant	k8	"baseclass"
+.constant	k9	"get_reward_icon"
+
+.line	255	gettabup      r2    u0    k0 ; k0 = "extra_reward_type"
+.line	255	gettable      r2    r2    k1 ; k1 = "collection_item"
+.line	255	eq             0    r1    r2
+.line	255	jmp            0   l16
+.line	256	gettabup      r2    u1    k2 ; k2 = "TRSTR"
+.line	256	loadk         r3    k3 ; k3 = "icon_"
+.line	256	gettabup      r4    u0    k0 ; k0 = "extra_reward_type"
+.line	256	gettable      r4    r4    k4 ; k4 = "_tostring"
+.line	256	gettable      r4    r4    r1
+.line	256	loadk         r5    k5 ; k5 = "_"
+.line	256	gettable      r6    r0    k6 ; k6 = "season"
+.line	256	gettable      r6    r6    k7 ; k7 = "card_reskin"
+.line	256	concat        r3    r3    r6
+.line	256	gettable      r2    r2    r3
+.line	256	return        r2     2
+.label	l16
+.line	258	gettabup      r2    u2    k8 ; k8 = "baseclass"
+.line	258	gettable      r2    r2    k9 ; k9 = "get_reward_icon"
+.line	258	move          r3    r0
+.line	258	move          r4    r1
+.line	258	tailcall      r2     3
+.line	258	return        r2     0
+.line	259	return        r0     1
+
+.function	main/f15
+
+.linedefined	261
+.lastlinedefined	268
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"actions"
+.constant	k4	"collection"
+.constant	k5	"get_info"
+.constant	k6	"active"
+.constant	k7	"is_single_pass_available"
+.constant	k8	"start_at"
+
+.line	262	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	262	self          r2    r2    k1 ; k1 = "server_time"
+.line	262	call          r2     2     2
+.line	263	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	263	gettable      r3    r3    k2 ; k2 = "model"
+.line	263	gettable      r3    r3    k3 ; k3 = "actions"
+.line	263	gettable      r3    r3    k4 ; k4 = "collection"
+.line	263	self          r3    r3    k5 ; k5 = "get_info"
+.line	263	move          r5    r2
+.line	263	call          r3     3     2
+.line	264	gettable      r4    r3    k6 ; k6 = "active"
+.line	264	test          r4     0
+.line	264	jmp            0   l25
+.line	264	gettabup      r4    u0    k0 ; k0 = "instance"
+.line	264	gettable      r4    r4    k2 ; k2 = "model"
+.line	264	gettable      r4    r4    k4 ; k4 = "collection"
+.line	264	self          r4    r4    k7 ; k7 = "is_single_pass_avail" (truncated)
+.line	264	move          r6    r1
+.line	264	gettable      r7    r3    k8 ; k8 = "start_at"
+.line	264	call          r4     4     2
+.line	264	test          r4     0
+.line	264	jmp            0   l25
+.line	265	loadbool      r4     1     0
+.line	265	return        r4     2
+.label	l25
+.line	267	loadbool      r4     0     0
+.line	267	return        r4     2
+.line	268	return        r0     1
+
+.function	main/f16
+
+.linedefined	270
+.lastlinedefined	386
+.numparams	1
+.is_vararg	0
+.maxstacksize	20
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	4	true
+.upvalue	null	13	true
+.upvalue	null	12	true
+.upvalue	null	5	true
+.upvalue	null	6	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"actions"
+.constant	k4	"collection"
+.constant	k5	"get_info"
+.constant	k6	"active"
+.constant	k7	"current_season"
+.constant	k8	"complete_rewards"
+.constant	k9	"ipairs"
+.constant	k10	"list"
+.constant	k11	"drop_type"
+.constant	k12	"_tostring"
+.constant	k13	"item"
+.constant	k14	"items"
+.constant	k15	"by_id"
+.constant	k16	"reward_id"
+.constant	k17	"category"
+.constant	k18	"item_category_types"
+.constant	k19	"rune_spark"
+.constant	k20	0
+.constant	k21	"legend_soul_stone"
+.constant	k22	"type"
+.constant	k23	"priority"
+.constant	k24	"amount"
+.constant	k25	"reward_amount"
+.constant	k26	"reward_variants"
+.constant	k27	1
+.constant	k28	"id"
+.constant	k29	"variants"
+.constant	k30	"tag"
+.constant	k31	"reward_tag"
+.constant	k32	"table"
+.constant	k33	"insert"
+.constant	k34	"road"
+.constant	k35	"pairs"
+.constant	k36	"is_donate"
+.constant	k37	"extra_reward_type"
+.constant	k38	"reward_type"
+.constant	k39	"none"
+.constant	k40	"legend_soul_stone_rnd"
+.constant	k41	"root"
+.constant	k42	"findWidget"
+.constant	k43	"pass_rewards_container"
+.constant	k44	"visible"
+.constant	k45	true
+.constant	k46	"sort"
+.constant	k47	"sort_items"
+.constant	k48	40
+.constant	k49	"math"
+.constant	k50	"min"
+.constant	k51	10
+.constant	k52	"width"
+.constant	k53	2
+.constant	k54	11
+.constant	k55	"fill_collection_reward"
+.constant	k56	"reskin"
+.constant	k57	"card_reskin"
+.constant	k58	"chest_reskin"
+.constant	k59	"is_small"
+.constant	k60	"no_text"
+.constant	k61	"position"
+.constant	k62	"setup_button_click"
+.constant	k63	"reward"
+
+.line	271	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	271	self          r1    r1    k1 ; k1 = "server_time"
+.line	271	call          r1     2     2
+.line	272	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	272	gettable      r2    r2    k2 ; k2 = "model"
+.line	272	gettable      r2    r2    k3 ; k3 = "actions"
+.line	272	gettable      r2    r2    k4 ; k4 = "collection"
+.line	272	self          r2    r2    k5 ; k5 = "get_info"
+.line	272	move          r4    r1
+.line	272	call          r2     3     2
+.line	273	gettable      r3    r2    k6 ; k6 = "active"
+.line	273	test          r3     0
+.line	273	jmp            0  l257
+.line	273	gettable      r3    r2    k7 ; k7 = "current_season"
+.line	273	test          r3     0
+.line	273	jmp            0  l257
+.line	274	gettable      r3    r2    k7 ; k7 = "current_season"
+.line	275	newtable      r4     0     0
+.line	276	loadnil       r5     0
+.line	277	gettable      r6    r3    k8 ; k8 = "complete_rewards"
+.line	277	test          r6     0
+.line	277	jmp            0   l98
+.line	278	gettabup      r6    u1    k9 ; k9 = "ipairs"
+.line	278	gettable      r7    r3    k8 ; k8 = "complete_rewards"
+.line	278	gettable      r7    r7   k10 ; k10 = "list"
+.line	278	call          r6     2     4
+.line	278	jmp            0   l96
+.label	l28
+.line	279	gettabup     r11    u2   k11 ; k11 = "drop_type"
+.line	279	gettable     r11   r11   k12 ; k12 = "_tostring"
+.line	279	gettable     r12   r10   k11 ; k11 = "drop_type"
+.line	279	gettable     r11   r11   r12
+.line	280	move         r12   r11
+.line	281	eq             0   r11   k13 ; k13 = "item"
+.line	281	jmp            0   l48
+.line	282	gettabup     r13    u3   k14 ; k14 = "items"
+.line	282	gettable     r13   r13   k15 ; k15 = "by_id"
+.line	282	gettable     r14   r10   k16 ; k16 = "reward_id"
+.line	282	gettable     r13   r13   r14
+.line	283	gettable     r14   r13   k17 ; k17 = "category"
+.line	283	gettabup     r15    u2   k18 ; k18 = "item_category_types"
+.line	283	gettable     r15   r15   k19 ; k19 = "rune_spark"
+.line	283	eq             0   r14   r15
+.line	283	jmp            0   l48
+.line	284	gettabup     r14    u2   k18 ; k18 = "item_category_types"
+.line	284	gettable     r14   r14   k12 ; k12 = "_tostring"
+.line	284	gettable     r15   r13   k17 ; k17 = "category"
+.line	284	gettable     r12   r14   r15
+.label	l48
+.line	287	getupval     r13    u4
+.line	287	move         r14   r10
+.line	287	move         r15   r11
+.line	287	call         r13     3     2
+.line	287	move         r12   r13
+.line	288	gettabup     r13    u5   r12
+.line	288	test         r13     1
+.line	288	jmp            0   l57
+.line	288	loadk        r13   k20 ; k20 = 0
+.label	l57
+.line	289	eq             0   r11   k21 ; k21 = "legend_soul_stone"
+.line	289	jmp            0   l78
+.line	290	test          r5     1
+.line	290	jmp            0   l65
+.line	290	newtable     r14     0     2
+.line	291	settable     r14   k22   r11 ; k22 = "type"
+.line	292	settable     r14   k23   r13 ; k23 = "priority"
+.line	293	move          r5   r14
+.label	l65
+.line	294	gettable     r14    r5   k24 ; k24 = "amount"
+.line	294	test         r14     1
+.line	294	jmp            0   l69
+.line	294	loadk        r14   k20 ; k20 = 0
+.label	l69
+.line	294	gettable     r15   r10   k25 ; k25 = "reward_amount"
+.line	294	gettable     r16   r10   k26 ; k26 = "reward_variants"
+.line	294	test         r16     1
+.line	294	jmp            0   l74
+.line	294	loadk        r16   k27 ; k27 = 1
+.label	l74
+.line	294	mul          r15   r15   r16
+.line	294	add          r14   r14   r15
+.line	294	settable      r5   k24   r14 ; k24 = "amount"
+.line	294	jmp            0   l96
+.label	l78
+.line	296	newtable     r14     0     7
+.line	297	settable     r14   k22   r11 ; k22 = "type"
+.line	298	gettable     r15   r10   k11 ; k11 = "drop_type"
+.line	298	settable     r14   k11   r15 ; k11 = "drop_type"
+.line	299	gettable     r15   r10   k16 ; k16 = "reward_id"
+.line	299	settable     r14   k28   r15 ; k28 = "id"
+.line	300	settable     r14   k23   r13 ; k23 = "priority"
+.line	301	gettable     r15   r10   k25 ; k25 = "reward_amount"
+.line	301	settable     r14   k24   r15 ; k24 = "amount"
+.line	302	gettable     r15   r10   k26 ; k26 = "reward_variants"
+.line	302	settable     r14   k29   r15 ; k29 = "variants"
+.line	303	gettable     r15   r10   k31 ; k31 = "reward_tag"
+.line	303	settable     r14   k30   r15 ; k30 = "tag"
+.line	305	gettabup     r15    u1   k32 ; k32 = "table"
+.line	305	gettable     r15   r15   k33 ; k33 = "insert"
+.line	305	move         r16    r4
+.line	305	move         r17   r14
+.line	305	call         r15     3     1
+.label	l96
+.line	278	tforcall      r6     2
+.line	278	tforloop      r8   l28
+.label	l98
+.line	309	gettable      r6    r3   k34 ; k34 = "road"
+.line	309	test          r6     0
+.line	309	jmp            0  l188
+.line	310	gettabup      r6    u1   k35 ; k35 = "pairs"
+.line	310	gettable      r7    r3   k34 ; k34 = "road"
+.line	310	gettable      r7    r7   k10 ; k10 = "list"
+.line	310	gettable      r7    r7   k15 ; k15 = "by_id"
+.line	310	call          r6     2     4
+.line	310	jmp            0  l186
+.label	l107
+.line	311	gettable     r11   r10   k36 ; k36 = "is_donate"
+.line	311	test         r11     0
+.line	311	jmp            0  l186
+.line	312	gettabup     r11    u2   k37 ; k37 = "extra_reward_type"
+.line	312	gettable     r11   r11   k12 ; k12 = "_tostring"
+.line	312	gettable     r12   r10   k38 ; k38 = "reward_type"
+.line	312	gettable     r11   r11   r12
+.line	313	move         r12   r11
+.line	314	gettable     r13   r10   k31 ; k31 = "reward_tag"
+.line	314	test         r13     0
+.line	314	jmp            0  l125
+.line	314	gettable     r13   r10   k38 ; k38 = "reward_type"
+.line	314	gettabup     r14    u2   k37 ; k37 = "extra_reward_type"
+.line	314	gettable     r14   r14   k39 ; k39 = "none"
+.line	314	eq             0   r13   r14
+.line	314	jmp            0  l125
+.line	315	gettable     r12   r10   k31 ; k31 = "reward_tag"
+.line	315	jmp            0  l140
+.label	l125
+.line	316	eq             0   r11   k13 ; k13 = "item"
+.line	316	jmp            0  l140
+.line	317	gettabup     r13    u3   k14 ; k14 = "items"
+.line	317	gettable     r13   r13   k15 ; k15 = "by_id"
+.line	317	gettable     r14   r10   k16 ; k16 = "reward_id"
+.line	317	gettable     r13   r13   r14
+.line	318	gettable     r14   r13   k17 ; k17 = "category"
+.line	318	gettabup     r15    u2   k18 ; k18 = "item_category_types"
+.line	318	gettable     r15   r15   k19 ; k19 = "rune_spark"
+.line	318	eq             0   r14   r15
+.line	318	jmp            0  l140
+.line	319	gettabup     r14    u2   k18 ; k18 = "item_category_types"
+.line	319	gettable     r14   r14   k12 ; k12 = "_tostring"
+.line	319	gettable     r15   r13   k17 ; k17 = "category"
+.line	319	gettable     r12   r14   r15
+.label	l140
+.line	322	getupval     r13    u4
+.line	322	move         r14   r10
+.line	322	move         r15   r11
+.line	322	call         r13     3     2
+.line	322	move         r12   r13
+.line	323	gettabup     r13    u5   r12
+.line	323	test         r13     1
+.line	323	jmp            0  l149
+.line	323	loadk        r13   k20 ; k20 = 0
+.label	l149
+.line	324	eq             0   r11   k40 ; k40 = "legend_soul_stone_rn" (truncated)
+.line	324	jmp            0  l170
+.line	325	test          r5     1
+.line	325	jmp            0  l157
+.line	325	newtable     r14     0     2
+.line	326	settable     r14   k22   r11 ; k22 = "type"
+.line	327	settable     r14   k23   r13 ; k23 = "priority"
+.line	328	move          r5   r14
+.label	l157
+.line	329	gettable     r14    r5   k24 ; k24 = "amount"
+.line	329	test         r14     1
+.line	329	jmp            0  l161
+.line	329	loadk        r14   k20 ; k20 = 0
+.label	l161
+.line	329	gettable     r15   r10   k25 ; k25 = "reward_amount"
+.line	329	gettable     r16   r10   k26 ; k26 = "reward_variants"
+.line	329	test         r16     1
+.line	329	jmp            0  l166
+.line	329	loadk        r16   k27 ; k27 = 1
+.label	l166
+.line	329	mul          r15   r15   r16
+.line	329	add          r14   r14   r15
+.line	329	settable      r5   k24   r14 ; k24 = "amount"
+.line	329	jmp            0  l186
+.label	l170
+.line	331	newtable     r14     0     6
+.line	332	settable     r14   k22   r11 ; k22 = "type"
+.line	333	gettable     r15   r10   k38 ; k38 = "reward_type"
+.line	333	settable     r14   k38   r15 ; k38 = "reward_type"
+.line	334	gettable     r15   r10   k16 ; k16 = "reward_id"
+.line	334	settable     r14   k28   r15 ; k28 = "id"
+.line	335	gettable     r15   r10   k25 ; k25 = "reward_amount"
+.line	335	settable     r14   k24   r15 ; k24 = "amount"
+.line	336	gettable     r15   r10   k31 ; k31 = "reward_tag"
+.line	336	settable     r14   k30   r15 ; k30 = "tag"
+.line	337	settable     r14   k23   r13 ; k23 = "priority"
+.line	339	gettabup     r15    u1   k32 ; k32 = "table"
+.line	339	gettable     r15   r15   k33 ; k33 = "insert"
+.line	339	move         r16    r4
+.line	339	move         r17   r14
+.line	339	call         r15     3     1
+.label	l186
+.line	310	tforcall      r6     2
+.line	310	tforloop      r8  l107
+.label	l188
+.line	345	test          r5     0
+.line	345	jmp            0  l195
+.line	346	gettabup      r6    u1   k32 ; k32 = "table"
+.line	346	gettable      r6    r6   k33 ; k33 = "insert"
+.line	346	move          r7    r4
+.line	346	move          r8    r5
+.line	346	call          r6     3     1
+.label	l195
+.line	349	len           r6    r4
+.line	349	lt             0   k20    r6 ; k20 = 0
+.line	349	jmp            0  l257
+.line	350	gettable      r6    r0   k41 ; k41 = "root"
+.line	350	self          r6    r6   k42 ; k42 = "findWidget"
+.line	350	loadk         r8   k43 ; k43 = "pass_rewards_contain" (truncated)
+.line	350	call          r6     3     2
+.line	351	settable      r6   k44   k45 ; k45 = true
+.line	352	gettabup      r7    u1   k32 ; k32 = "table"
+.line	352	gettable      r7    r7   k46 ; k46 = "sort"
+.line	352	move          r8    r4
+.line	352	gettable      r9    r0   k47 ; k47 = "sort_items"
+.line	352	call          r7     3     1
+.line	353	loadk         r7   k48 ; k48 = 40
+.line	354	gettabup      r8    u1   k49 ; k49 = "math"
+.line	354	gettable      r8    r8   k50 ; k50 = "min"
+.line	354	len           r9    r4
+.line	354	loadk        r10   k51 ; k51 = 10
+.line	354	call          r8     3     2
+.line	355	gettable      r9    r6   k52 ; k52 = "width"
+.line	355	mul          r10    r8    r7
+.line	355	sub           r9    r9   r10
+.line	355	div           r9    r9   k53 ; k53 = 2
+.line	356	gettabup     r10    u1    k9 ; k9 = "ipairs"
+.line	356	move         r11    r4
+.line	356	call         r10     2     4
+.line	356	jmp            0  l255
+.label	l222
+.line	357	lt             0   r13   k54 ; k54 = 11
+.line	357	jmp           14  l257
+.line	359	gettabup     r15    u6   k55 ; k55 = "fill_collection_rewa" (truncated)
+.line	360	move         r16    r6
+.line	361	move         r17   r14
+.line	361	newtable     r18     0     5
+.line	363	gettable     r19    r3   k56 ; k56 = "reskin"
+.line	363	settable     r18   k56   r19 ; k56 = "reskin"
+.line	364	gettable     r19    r3   k57 ; k57 = "card_reskin"
+.line	364	settable     r18   k57   r19 ; k57 = "card_reskin"
+.line	365	gettable     r19    r3   k58 ; k58 = "chest_reskin"
+.line	365	settable     r18   k58   r19 ; k58 = "chest_reskin"
+.line	366	settable     r18   k59   k45 ; k45 = true
+.line	367	settable     r18   k60   k45 ; k45 = true
+.line	359	call         r15     4     2
+.line	370	test         r15     0
+.line	370	jmp            0  l250
+.line	371	newtable     r16     2     0
+.line	371	move         r17    r9
+.line	371	loadk        r18   k20 ; k20 = 0
+.line	371	setlist      r16     2     1
+.line	371	settable     r15   k61   r16 ; k61 = "position"
+.line	372	gettabup     r16    u7   k62 ; k62 = "setup_button_click"
+.line	373	self         r17   r15   k42 ; k42 = "findWidget"
+.line	373	loadk        r19   k63 ; k63 = "reward"
+.line	373	call         r17     3     2
+.line	376	closure      r18    f0
+.line	372	call         r16     3     1
+.label	l250
+.line	379	add           r9    r9    r7
+.line	379	jmp           14  l255
+.line	379	jmp           14  l255
+.line	380	jmp           14  l257
+.line	382	jmp           14  l255
+.label	l255
+.line	356	tforcall     r10     2
+.line	356	tforloop     r12  l222
+.label	l257
+.line	386	return        r0     1
+
+.function	main/f16/f0
+
+.linedefined	374
+.lastlinedefined	376
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	15	true
+.upvalue	null	14	true
+
+.constant	k0	"on_reward_click"
+.constant	k1	"findWidget"
+.constant	k2	"reward"
+
+.line	375	getupval      r0    u0
+.line	375	self          r0    r0    k0 ; k0 = "on_reward_click"
+.line	375	getupval      r2    u1
+.line	375	self          r2    r2    k1 ; k1 = "findWidget"
+.line	375	loadk         r4    k2 ; k2 = "reward"
+.line	375	call          r2     3     2
+.line	375	getupval      r3    u2
+.line	375	call          r0     4     1
+.line	376	return        r0     1
+
+.function	main/f17
+
+.linedefined	388
+.lastlinedefined	418
+.numparams	6
+.is_vararg	0
+.maxstacksize	20
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	11	true
+
+.constant	k0	"args"
+.constant	k1	"product_id"
+.constant	k2	"all_pass_donate_id_mid"
+.constant	k3	"all_pass_donate_id_cheap"
+.constant	k4	"all_pass_donate_id_full"
+.constant	k5	"get_model"
+.constant	k6	"instance"
+.constant	k7	"model"
+.constant	k8	"actions"
+.constant	k9	"collection"
+.constant	k10	"get_info"
+.constant	k11	"server_time"
+.constant	k12	"start_at"
+.constant	k13	"has_certain_donate_pass"
+.constant	k14	"pass_donate_id"
+.constant	k15	"advance_pass_donate_id"
+.constant	k16	"legend_pass_donate_id"
+.constant	k17	"drop_for_one_pass"
+.constant	k18	"root"
+.constant	k19	"findWidget"
+.constant	k20	"common_pass"
+.constant	k21	"advance_pass"
+.constant	k22	"legend_pass"
+.constant	k23	"baseclass"
+.constant	k24	"drop_rewards"
+
+.line	389	gettable      r6    r5    k0 ; k0 = "args"
+.line	389	gettable      r6    r6    k1 ; k1 = "product_id"
+.line	390	self          r7    r0    k2 ; k2 = "all_pass_donate_id_m" (truncated)
+.line	390	call          r7     2     2
+.line	390	eq             1    r6    r7
+.line	390	jmp            0   l15
+.line	391	self          r7    r0    k3 ; k3 = "all_pass_donate_id_c" (truncated)
+.line	391	call          r7     2     2
+.line	391	eq             1    r6    r7
+.line	391	jmp            0   l15
+.line	392	self          r7    r0    k4 ; k4 = "all_pass_donate_id_f" (truncated)
+.line	392	call          r7     2     2
+.line	392	eq             0    r6    r7
+.line	392	jmp            0   l81
+.label	l15
+.line	394	self          r7    r0    k5 ; k5 = "get_model"
+.line	394	call          r7     2     2
+.line	395	gettabup      r8    u0    k6 ; k6 = "instance"
+.line	395	gettable      r8    r8    k7 ; k7 = "model"
+.line	395	gettable      r8    r8    k8 ; k8 = "actions"
+.line	395	gettable      r8    r8    k9 ; k9 = "collection"
+.line	395	self          r8    r8   k10 ; k10 = "get_info"
+.line	395	gettabup     r10    u0    k6 ; k6 = "instance"
+.line	395	self         r10   r10   k11 ; k11 = "server_time"
+.line	395	call         r10     2     0
+.line	395	call          r8     0     2
+.line	396	gettable      r9    r8   k12 ; k12 = "start_at"
+.line	397	test          r9     0
+.line	397	jmp            0   l88
+.line	398	self         r10    r7   k13 ; k13 = "has_certain_donate_p" (truncated)
+.line	398	self         r12    r0   k14 ; k14 = "pass_donate_id"
+.line	398	call         r12     2     2
+.line	398	move         r13    r9
+.line	398	call         r10     4     2
+.line	399	self         r11    r7   k13 ; k13 = "has_certain_donate_p" (truncated)
+.line	399	self         r13    r0   k15 ; k15 = "advance_pass_donate_" (truncated)
+.line	399	call         r13     2     2
+.line	399	move         r14    r9
+.line	399	call         r11     4     2
+.line	400	self         r12    r7   k13 ; k13 = "has_certain_donate_p" (truncated)
+.line	400	self         r14    r0   k16 ; k16 = "legend_pass_donate_i" (truncated)
+.line	400	call         r14     2     2
+.line	400	move         r15    r9
+.line	400	call         r12     4     2
+.line	402	test         r10     1
+.line	402	jmp            0   l56
+.line	403	self         r13    r0   k17 ; k17 = "drop_for_one_pass"
+.line	403	gettable     r15    r0   k18 ; k18 = "root"
+.line	403	self         r15   r15   k19 ; k19 = "findWidget"
+.line	403	loadk        r17   k20 ; k20 = "common_pass"
+.line	403	call         r15     3     2
+.line	403	move         r16    r2
+.line	403	move         r17    r3
+.line	403	move         r18    r4
+.line	403	move         r19    r5
+.line	403	call         r13     7     1
+.label	l56
+.line	406	test         r11     1
+.line	406	jmp            0   l68
+.line	407	self         r13    r0   k17 ; k17 = "drop_for_one_pass"
+.line	407	gettable     r15    r0   k18 ; k18 = "root"
+.line	407	self         r15   r15   k19 ; k19 = "findWidget"
+.line	407	loadk        r17   k21 ; k21 = "advance_pass"
+.line	407	call         r15     3     2
+.line	407	move         r16    r2
+.line	407	move         r17    r3
+.line	407	move         r18    r4
+.line	407	move         r19    r5
+.line	407	call         r13     7     1
+.label	l68
+.line	410	test         r12     1
+.line	410	jmp            0   l88
+.line	411	self         r13    r0   k17 ; k17 = "drop_for_one_pass"
+.line	411	gettable     r15    r0   k18 ; k18 = "root"
+.line	411	self         r15   r15   k19 ; k19 = "findWidget"
+.line	411	loadk        r17   k22 ; k22 = "legend_pass"
+.line	411	call         r15     3     2
+.line	411	move         r16    r2
+.line	411	move         r17    r3
+.line	411	move         r18    r4
+.line	411	move         r19    r5
+.line	411	call         r13     7     1
+.line	413	jmp            0   l88
+.label	l81
+.line	415	self          r7    r0   k17 ; k17 = "drop_for_one_pass"
+.line	415	move          r9    r1
+.line	415	move         r10    r2
+.line	415	move         r11    r3
+.line	415	move         r12    r4
+.line	415	move         r13    r5
+.line	415	call          r7     7     1
+.label	l88
+.line	417	gettabup      r7    u1   k23 ; k23 = "baseclass"
+.line	417	self          r7    r7   k24 ; k24 = "drop_rewards"
+.line	417	move          r9    r5
+.line	417	move         r10    r2
+.line	417	call          r7     4     1
+.line	418	return        r0     1
+
+.function	main/f18
+
+.linedefined	420
+.lastlinedefined	422
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"get_collection_reward_info"
+
+.line	421	gettabup      r2    u0    k0 ; k0 = "get_collection_rewar" (truncated)
+.line	421	move          r3    r1
+.line	421	tailcall      r2     2
+.line	421	return        r2     0
+.line	422	return        r0     1
+
+.function	main/f19
+
+.linedefined	424
+.lastlinedefined	430
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.constant	k0	"get_pass_reward_info"
+.constant	k1	"title"
+.constant	k2	"reward_popup"
+.constant	k3	"update_info"
+.constant	k4	"root"
+.constant	k5	"show_on_widget"
+
+.line	425	self          r3    r0    k0 ; k0 = "get_pass_reward_info"
+.line	425	move          r5    r2
+.line	425	call          r3     3     2
+.line	426	test          r3     0
+.line	426	jmp            0   l18
+.line	426	gettable      r4    r3    k1 ; k1 = "title"
+.line	426	test          r4     0
+.line	426	jmp            0   l18
+.line	427	gettable      r4    r0    k2 ; k2 = "reward_popup"
+.line	427	self          r4    r4    k3 ; k3 = "update_info"
+.line	427	move          r6    r3
+.line	427	call          r4     3     1
+.line	428	gettable      r4    r0    k2 ; k2 = "reward_popup"
+.line	428	gettable      r4    r4    k4 ; k4 = "root"
+.line	428	self          r4    r4    k5 ; k5 = "show_on_widget"
+.line	428	move          r6    r1
+.line	428	call          r4     3     1
+.label	l18
+.line	430	return        r0     1
+
+.function	main/f20
+
+.linedefined	432
+.lastlinedefined	434
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/choose_pass/choose_collection_pass_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"TRSTR"
+.constant	k1	"collection.rewards_window_text"
+
+.line	433	gettabup      r1    u0    k0 ; k0 = "TRSTR"
+.line	433	gettable      r1    r1    k1 ; k1 = "collection.rewards_w" (truncated)
+.line	433	return        r1     2
+.line	434	return        r0     1
+

@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="Набор команды" />
+		<Widget type="Widget" skin="PanelEmpty" position="5 5 471 211" align="Top Left" name="window">
+			<Widget type="Widget" skin="nx_common_panel" position="15 35 438 171" name="hero_bg">
+				<Property key="Depth" value="10" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ScrollList" skin="ng_hero_choose_hero_list" position="15 35 438 171" name="hero_choose_heroes">
+				<Property key="ItemSize" value="68" />
+				<Property key="SubItemsCount" value="8" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 210 400 56" align="Bottom HStretch" name="bottom_area_1">
+			<Widget type="Widget" skin="nx_common_panel_line" position="10 19 252 26" />
+			<Widget type="Widget" skin="PanelEmpty" position="10 2 272 52" name="selected_heroes_1" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="262 6 82 46" name="command_power_1">
+				<Widget type="Widget" skin="nx_common_power_progress" position="3 6 56 14" name="power_progress">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="60 1 19 24" name="power_percent" />
+				<Widget type="TextBox" skin="nx_label_h3" position="6 21 28 24">
+					<Property key="Caption" value="#{hero_info.power}" />
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3_blue" position="36 21 20 24" name="label_power">
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_power_icon" position="58 23 16 20" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 266 110 24" name="no_bot_panel">
+			<Widget type="Widget" skin="ng_settings_checkbox" position="11 0 21 17" name="no_bot">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="40 0 80 24">
+				<Property key="Caption" value="Вторая команда" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 210 400 56" align="Bottom HStretch" name="bottom_area_2">
+			<Property key="Visible" value="false" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="10 19 252 26" />
+			<Widget type="Widget" skin="PanelEmpty" position="10 2 272 52" name="selected_heroes_2" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="262 6 82 46" name="command_power_2">
+				<Widget type="Widget" skin="nx_common_power_progress" position="3 6 56 14" name="power_progress">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="60 1 19 24" name="power_percent" />
+				<Widget type="TextBox" skin="nx_label_h3" position="6 21 28 24">
+					<Property key="Caption" value="#{hero_info.power}" />
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3_blue" position="36 21 20 24" name="label_power">
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_power_icon" position="58 23 16 20" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="250 266 110 24" align="Top Left" name="bot_save">
+			<Widget type="TextBox" skin="nx_label_h3" position="6 1 48 24">
+				<Property key="Caption" value="Save bot" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="60 1 40 26">
+				<Widget type="TextEdit" skin="ng_settings_name_edit" position="5 1 30 24" name="bot_save_edit">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="Caption" value="2" />
+					<Property key="MaxTextLength" value="20" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="360 220 108 60" align="Bottom HStretch" name="params">
+			<Widget type="Widget" skin="PanelEmpty" position="0 2 120 30" align="Top Left">
+				<Widget type="TextBox" skin="nx_label_h3" position="6 1 48 24">
+					<Property key="Caption" value="Рейтинг" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" position="60 1 40 26">
+					<Widget type="TextEdit" skin="ng_settings_name_edit" position="5 1 30 24" name="rait_edit">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Caption" value="1" />
+						<Property key="MaxTextLength" value="20" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 30 120 30" align="Top Left">
+				<Widget type="TextBox" skin="nx_label_h3" position="6 1 48 24">
+					<Property key="Caption" value="Число боев" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" position="60 1 40 26">
+					<Widget type="TextEdit" skin="ng_settings_name_edit" position="5 1 30 24" name="battle_count_edit">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Caption" value="1" />
+						<Property key="MaxTextLength" value="20" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_gold_button" position="389 282 80 28" name="on_battle" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_blades" position="28 3 24 20">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="StateSelected" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="347 286 30 18" name="no_hp_mod_panel">
+			<Widget type="Widget" skin="ng_settings_checkbox" position="11 0 21 17" name="no_hp_mod">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

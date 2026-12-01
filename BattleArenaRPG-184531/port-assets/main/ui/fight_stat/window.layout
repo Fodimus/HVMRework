@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{stat.detailed_statistics}" />
+		<Widget type="Widget" skin="nx_common_blades" position="228 41 24 20">
+			<Property key="InheritsState" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="20 39 200 26" name="player_label_panel">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 0 200 24">
+				<Property key="Caption" value="#{guild_expedition.my_squad}" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="260 39 200 26" name="opponent_label_panel">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 0 200 24">
+				<Property key="Caption" value="#{guild_expedition.opponent_squad}" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="13 75 220 200" name="player_panel" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="246 75 220 200" name="opponent_panel" />
+		<Widget type="TextBox" skin="ng_label_autosize" position="67 38 57 12" name="player_power">
+			<Property key="FontName" value="ng_main_12" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="TextBox" skin="ng_label_autosize" position="354 38 57 12" name="opponent_power">
+			<Property key="FontName" value="ng_main_12" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="17 77 220 196" name="hero_container">
+			<Property key="VisibleVScroll" value="false" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="254 77 220 196" name="opponent_container">
+			<Property key="VisibleVScroll" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="140 280 200 26">
+			<Widget type="TextBox" skin="nx_label_h4" position="0 0 200 26">
+				<Property key="Caption" value="#{stat.damage_descr}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="13 279 120 28" style="Overlapped" name="replay">
+			<Property key="Caption" value="#{stat.replay}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="347 279 120 28" style="Overlapped" name="share">
+			<Property key="Caption" value="#{CONTINUE_BUTTON}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="16 28 200 70" name="players_place">
+			<Widget type="TextWidget" skin="nx_label_h3_gold" position="60 30 90 14" name="player_win">
+				<Property key="Caption" value="#{common.winner}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="264 28 200 70" name="opponent_place">
+			<Widget type="TextWidget" skin="nx_label_h3_gold" position="0 30 90 14" name="opponent_win">
+				<Property key="Caption" value="#{common.winner}" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

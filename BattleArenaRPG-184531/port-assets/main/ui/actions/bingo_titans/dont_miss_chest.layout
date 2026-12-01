@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window_no_close" position="0 0 350 272" layer="Modal" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="86 4 170 22" name="wnd_caption">
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="10 34 330 224" name="info_panel">
+			<Widget type="TextWidget" skin="nx_label_h4" position="57 2 216 18" name="dont_miss_caption">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="162 68 60 60" name="anim_scene_w">
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Depth" value="2" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="128 20 80 80" name="chest_icon">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="20 99 291 35" name="dont_miss_rewards">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{bingo_titans.congratulate}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="54 190 100 30" align="HCenter Bottom" name="refresh_button">
+				<Property key="Caption" value="#{bingo_titans.refuse}" />
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="115 190 100 30" align="HCenter Bottom" name="open_button">
+				<Property key="Caption" value="#{chest_info.open}" />
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="178 190 100 30" align="HCenter Bottom" name="pass_button">
+				<Property key="Caption" value="#{chat.unblock}" />
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="262 182 20 20" style="Overlapped" name="pass_icon">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 136 328 46" style="Overlapped" name="rewards_back">
+				<Property key="Colour" value="#D3D3D3" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 136 328 46" style="Overlapped" name="rewards_back">
+				<Property key="Colour" value="#D3D3D3" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="XScrollList" skin="nx_common_h_list" position="14 138 300 40" style="Overlapped" name="scroll_list">
+				<Property key="VisibleHScroll" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 300 40" name="scroll_content" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="320 5 24 24" name="close_button" />
+	</Widget>
+</MyGUI>

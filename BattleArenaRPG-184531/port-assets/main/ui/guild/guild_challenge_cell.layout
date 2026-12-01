@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 454 54" name="cell_root">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 454 54" name="bg" align="HStretch Top">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 454 54" name="guild_challenge_panel" align="HStretch Top">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="60 19 90 17" name="challenge_name">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="60 39 140 12" name="challenge_timer">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="185 38 80 14" name="league_place">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 3 49 49" name="league_icon" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="60 2 90 15" name="league_name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_busy" position="17 10 39 39" style="Overlapped" align="Stretch" name="busy" />
+			<Widget type="XButton" skin="nx_common_green_button" position="368 13 80 28" style="Overlapped" name="goto_btn" align="Right Top">
+				<Property key="Caption" value="#{GO_TO}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="438 2 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

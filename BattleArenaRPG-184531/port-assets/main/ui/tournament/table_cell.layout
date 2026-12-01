@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 112 65" align="Stretch" name="animate_root">
+		<Property key="Origin" value="56 32" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="XButton" skin="PanelEmpty" style="Overlapped" position="0 0 112 65" align="Stretch" name="root">
+			<Widget type="MultistateWidget" skin="nx_tournament_panel" position="0 0 112 65" align="Stretch" name="background">
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_blue_panel_active_frame" position="0 0 112 65" align="Stretch" name="active_frame">
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="-3 1 53 53" name="player_icon">
+				<Property key="NeedMouse" value="false" />
+				<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="11 8 31 31" align="Stretch" name="_icon">
+					<Property key="InheritsState" value="false" />
+					<OverrideType value="DelayedMaskImageWidget" />
+				</Widget>
+				<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44_sq" position="11 8 31 31" align="Stretch" name="_icon_sq">
+					<Property key="InheritsState" value="false" />
+					<Property key="Visible" value="false" />
+					<OverrideType value="DelayedMaskImageWidget" />
+				</Widget>
+				<Widget type="MultistateWidget" skin="nx_player_cell_frame_76" position="0 0 54 54" name="_frame" align="Top Left" />
+				<Widget type="TextWidget" skin="nx_player_level_star" position="30 26 18 18" name="_level" align="Right Top" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="ng_tournament_place_icon" position="5 5 13 13" name="place_icon_bg">
+				<Property key="NeedMouse" value="false" />
+				<Widget type="TextBox" skin="ng_label_autosize" position="-2 -1 17 14" name="place_icon_label">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_11_ol" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_choose_tick" position="30 8 16 12" name="check_mark" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="47 9 45 16" name="player_name">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="46 23 45 16" name="player_score">
+				<Property key="Colour" value="#5a5a5a" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 0 45 16" name="player_score_label">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="94 4 17 17" name="chest_icon" />
+			<Widget type="TextBox" skin="nx_label_h4" position="4 46 104 19" name="reward_label">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

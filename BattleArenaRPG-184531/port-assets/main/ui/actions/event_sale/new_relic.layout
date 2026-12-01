@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="images/scenes/hero_info/back_hero" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MaskTextWidget" skin="nx_label_h1" position="120 5 240 20" name="header" align="Top Left">
+				<Property key="Caption" value="#{hero_skin.event_sale_reward_header}" />
+				<Property key="TextColour" value="#ffea70" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="202 25 75 75" name="relic_container" />
+			<Widget type="TextBox" skin="nx_label_h2" position="120 100 240 22" name="title" align="Stretch">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="TextColour" value="#f9da0c" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="120 125 240 120" name="descr" align="Top Left">
+				<Property key="TextAlign" value="Center Top" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="200 252 80 25" style="Overlapped" name="green_btn">
+				<Property key="Caption" value="#{hero_skin.unlocked_button}" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h4" position="120 285 240 20" name="status" align="Top Left">
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

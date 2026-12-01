@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 258 182" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 246 146" align="Stretch" name="client_bg" />
+		<Widget type="Widget" skin="nx_common_panel" position="12 46 234 77" align="Stretch" name="item_panel">
+			<Widget type="ItemWidget" skin="nx_item_79x69" position="8 4 79 69" name="item_container">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_with_skin_ava" position="8 4 69 69" name="skin_container">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="ItemWidget" skin="nx_item_51x46" position="18 15 51 46" name="res_container">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="90 10 140 57" name="description">
+				<Property key="FontName" value="ng_main_12" />
+				<Property key="TextAlign" value="Left Top" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" align="Bottom HStretch" position="10 131 238 34" name="default_bottom">
+			<Widget type="Widget" skin="nx_common_panel_line" align="Left Top" position="3 6 140 26" name="price_item">
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 4 122 14" name="lable" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" style="Overlapped" align="Left Top" position="145 5 90 28" name="accept">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Caption" value="#{GET}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

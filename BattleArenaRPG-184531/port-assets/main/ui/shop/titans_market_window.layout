@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="3 0 473 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="PanelEmpty" position="11 37 219 27" name="resource_panel">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="4 0 105 26" name="add_coins_label_button">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 54 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_coins" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="80 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="titans_coins" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="115 0 105 26" name="add_gems_label_button">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 54 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_gems" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="80 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="gems" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="92 0 11 11" name="notification">
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="237 37 140 28" name="refresh_panel">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 0 140 26">
+				<Widget type="TextBox" skin="nx_label_h3" position="8 1 124 24" name="refresh_label">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" style="Overlapped" position="382 36 75 28" name="refresh">
+			<Property key="Caption" value="#{shop.refresh_for}" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" name="items_list" position="11 64 462 248">
+			<Property key="CanvasSize" value="447 248" />
+		</Widget>
+	</Widget>
+</MyGUI>

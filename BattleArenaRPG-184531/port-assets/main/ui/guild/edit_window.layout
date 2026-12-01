@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 301" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{guild.edit}" />
+		<Widget type="Widget" skin="PanelEmpty" position="13 28 454 260" name="create_tab_content">
+			<Widget type="TextWidget" skin="nx_label_h3" position="0 12 134 28">
+				<Property key="Caption" value="#{guild.name}" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="140 13 300 26" name="guild_name_field">
+				<Widget type="TextEdit" skin="ng_settings_name_edit" position="4 7 292 11" name="guild_name">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="Placeholder" value="#{guild.name_placeholder}" />
+					<Property key="WordWrap" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="0 48 134 28">
+				<Property key="Caption" value="#{guild.badge}" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="ng_guild_icon_mini" position="140 45 28 34" name="icon" />
+			<Widget type="XButton" skin="nx_common_green_button" position="190 48 98 28" style="Overlapped" name="change_badge">
+				<Property key="Caption" value="#{guild.change}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="0 83 134 28">
+				<Property key="Caption" value="#{guild.description}" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="0 112 134 40" name="change_name_warn">
+				<Property key="Caption" value="#{settings.change_name.support}" />
+				<Property key="TextAlign" value="Right Top" />
+				<Property key="TextColour" value="#ff1111" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="140 84 300 68">
+				<Widget type="TextEdit" skin="ng_settings_name_edit" position="4 7 292 60" name="guild_description">
+					<Property key="Placeholder" value="#{guild.description_placeholder}" />
+					<Property key="WordWrap" value="true" />
+					<Property key="MultiLine" value="true" />
+					<Property key="TextAlign" value="Left Top" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 160 454 28" name="region_panel">
+				<Widget type="TextWidget" skin="nx_label_h3" position="0 0 134 28">
+					<Property key="Caption" value="#{guild.region}" />
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_prev" position="140 0 28 28" style="Overlapped" name="region_prev" />
+				<Widget type="Widget" skin="nx_common_panel_line" position="170 1 140 26">
+					<Widget type="TextBox" skin="nx_label_h3_blue" position="0 6 140 11" name="guild_region">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_next" position="311 0 28 28" style="Overlapped" name="region_next" />
+				<Widget type="XButton" skin="nx_common_blue_button" position="342 0 98 28" style="Overlapped" name="change_region">
+					<Property key="Caption" value="#{guild.change}" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="0 196 134 28">
+				<Property key="Caption" value="#{guild.type}" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_left" position="140 196 28 28" style="Overlapped" name="type_prev" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="170 197 140 26">
+				<Widget type="TextBox" skin="nx_label_h3_blue" position="0 5 140 11" name="guild_type" TextAlign="Center" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_right" position="311 196 28 28" style="Overlapped" name="type_next" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="0 232 134 28">
+				<Property key="Caption" value="#{guild.minimum_rating}" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_minus" position="140 232 28 28" style="Overlapped" name="fame_minus" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="170 233 140 26">
+				<Widget type="TextBox" skin="nx_label_h3_blue" position="0 5 140 11" name="guild_min_fame" TextAlign="Center" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_plus" position="311 232 28 28" style="Overlapped" name="fame_plus" />
+			<Widget type="XButton" skin="nx_common_green_button" position="341 232 113 28" style="Overlapped" name="save_changes">
+				<Property key="Caption" value="#{guild.save_changes}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

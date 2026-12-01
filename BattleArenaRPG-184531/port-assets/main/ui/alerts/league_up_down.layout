@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 360 269" layer="Modal" name="_Main">
+		<Property key="Caption" value="#{alerts.arena_change_caption}" />
+		<Widget type="Widget" skin="nx_common_panel" position="6 30 348 233" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="120 45 120 120" align="Left VCenter" name="icon">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1" position="30 160 300 16" name="name" />
+		<Widget type="TextWidget" skin="nx_label_h2_blue" position="30 180 300 20" name="level" />
+		<Widget type="Widget" skin="PanelEmpty" position="30 200 300 20" align="Top Left" name="open_rewards">
+			<Widget type="TextBox" skin="nx_label_h2_blue" position="4 1 50 20" name="rewards_label">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{arena_info.open_rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="55 1 240 20" name="rewards">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" style="Overlapped" position="80 228 98 28" name="details">
+			<Property key="Caption" value="#{arena_info.details_cation}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="180 228 98 28" name="ok">
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

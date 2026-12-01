@@ -1,0 +1,2204 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	21
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"ui.modal_base"
+.constant	k3	"model.defs"
+.constant	k4	"model.constants"
+.constant	k5	"ui.titan_cell"
+.constant	k6	"ui.utils"
+.constant	k7	"ui.message_box"
+.constant	k8	"client.context"
+.constant	k9	"ui.popup"
+.constant	k10	"model.pvp_arena"
+.constant	k11	"client.utils"
+.constant	k12	"battle.eq_arena_battle"
+.constant	k13	"model.battle.titans_pve_battle"
+.constant	k14	"model.random"
+.constant	k15	"utils.unit_utils"
+.constant	k16	"class"
+.constant	k17	"name"
+.constant	k18	"titans_editor"
+.constant	k19	5
+.constant	k20	90
+.constant	k21	"_init"
+.constant	k22	"create"
+.constant	k23	"set_hero"
+.constant	k24	"hide"
+.constant	k25	"show"
+.constant	k26	"fill_data"
+.constant	k27	"fill_units_list"
+.constant	k28	"open_param_wnd"
+.constant	k29	"on_titan_list_click"
+.constant	k30	"on_back_MouseButtonClick"
+.constant	k31	"fill_titan_cell"
+.constant	k32	"on_show"
+.constant	k33	"update_battle_bnt"
+.constant	k34	"update_chosen_list"
+.constant	k35	"get_hero_layout"
+.constant	k36	"create_chosen_items"
+.constant	k37	"on_selected_hero_click"
+.constant	k38	"battle_start"
+.constant	k39	"battle_process"
+.constant	k40	"show_modal_result"
+.constant	k41	"on_on_battle_MouseButtonClick"
+.constant	k42	"on_no_bot_panel_MouseButtonClick"
+.constant	k43	"resize"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "ui.modal_base"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.constants"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "ui.titan_cell"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "ui.utils"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "ui.message_box"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "client.context"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "ui.popup"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "model.pvp_arena"
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "client.utils"
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "battle.eq_arena_batt" (truncated)
+.line	12	call         r11     2     2
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "model.battle.titans_" (truncated)
+.line	13	call         r12     2     2
+.line	14	gettabup     r13    u0    k0 ; k0 = "require"
+.line	14	loadk        r14   k14 ; k14 = "model.random"
+.line	14	call         r13     2     2
+.line	15	gettabup     r14    u0    k0 ; k0 = "require"
+.line	15	loadk        r15   k15 ; k15 = "utils.unit_utils"
+.line	15	call         r14     2     2
+.line	17	gettable     r15    r0   k16 ; k16 = "class"
+.line	17	move         r16    r1
+.line	17	call         r15     2     2
+.line	18	settable     r15   k17   k18 ; k18 = "titans_editor"
+.line	20	loadk        r16   k19 ; k19 = 5
+.line	21	loadk        r17   k20 ; k20 = 90
+.line	23	gettable     r18    r0   k16 ; k16 = "class"
+.line	23	move         r19   r12
+.line	23	call         r18     2     2
+.line	40	closure      r19    f0
+.line	25	settable     r18   k21   r19 ; k21 = "_init"
+.line	57	closure      r19    f1
+.line	42	settable     r18   k22   r19 ; k22 = "create"
+.line	59	gettable     r19    r0   k16 ; k16 = "class"
+.line	59	call         r19     1     2
+.line	65	closure      r20    f2
+.line	60	settable     r19   k21   r20 ; k21 = "_init"
+.line	71	closure      r20    f3
+.line	67	settable     r19   k23   r20 ; k23 = "set_hero"
+.line	80	closure      r20    f4
+.line	73	settable     r19   k24   r20 ; k24 = "hide"
+.line	87	closure      r20    f5
+.line	82	settable     r19   k25   r20 ; k25 = "show"
+.line	99	closure      r20    f6
+.line	89	settable     r15   k21   r20 ; k21 = "_init"
+.line	127	closure      r20    f7
+.line	101	settable     r15   k26   r20 ; k26 = "fill_data"
+.line	168	closure      r20    f8
+.line	129	settable     r15   k27   r20 ; k27 = "fill_units_list"
+.line	196	closure      r20    f9
+.line	170	settable     r15   k28   r20 ; k28 = "open_param_wnd"
+.line	211	closure      r20   f10
+.line	198	settable     r15   k29   r20 ; k29 = "on_titan_list_click"
+.line	215	closure      r20   f11
+.line	213	settable     r15   k30   r20 ; k30 = "on_back_MouseButtonC" (truncated)
+.line	239	closure      r20   f12
+.line	217	settable     r15   k31   r20 ; k31 = "fill_titan_cell"
+.line	332	closure      r20   f13
+.line	319	settable     r15   k32   r20 ; k32 = "on_show"
+.line	341	closure      r20   f14
+.line	334	settable     r15   k33   r20 ; k33 = "update_battle_bnt"
+.line	372	closure      r20   f15
+.line	343	settable     r15   k34   r20 ; k34 = "update_chosen_list"
+.line	376	closure      r20   f16
+.line	374	settable     r15   k35   r20 ; k35 = "get_hero_layout"
+.line	417	closure      r20   f17
+.line	378	settable     r15   k36   r20 ; k36 = "create_chosen_items"
+.line	423	closure      r20   f18
+.line	419	settable     r15   k37   r20 ; k37 = "on_selected_hero_cli" (truncated)
+.line	503	closure      r20   f19
+.line	425	settable     r15   k38   r20 ; k38 = "battle_start"
+.line	548	closure      r20   f20
+.line	505	settable     r15   k39   r20 ; k39 = "battle_process"
+.line	578	closure      r20   f21
+.line	550	settable     r15   k40   r20 ; k40 = "show_modal_result"
+.line	586	closure      r20   f22
+.line	580	settable     r15   k41   r20 ; k41 = "on_on_battle_MouseBu" (truncated)
+.line	592	closure      r20   f23
+.line	588	settable     r15   k42   r20 ; k42 = "on_no_bot_panel_Mous" (truncated)
+.line	609	closure      r20   f24
+.line	594	settable     r15   k43   r20 ; k43 = "resize"
+.line	611	return       r15     2
+.line	611	return        r0     1
+
+.function	main/f0
+
+.linedefined	25
+.lastlinedefined	40
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	18	true
+.upvalue	null	17	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"battle_def"
+.constant	k3	"load_opponent_waves"
+.constant	k4	"enemies"
+.constant	k5	"battle_id"
+.constant	k6	"waves_count"
+.constant	k7	"waves"
+.constant	k8	"log"
+.constant	k9	"time"
+.constant	k10	"all_battle_time"
+.constant	k11	"unit_create_config"
+
+.line	26	gettabup      r3    u0    k0 ; k0 = "baseclass"
+.line	26	gettable      r3    r3    k0 ; k0 = "baseclass"
+.line	26	gettable      r3    r3    k1 ; k1 = "_init"
+.line	26	move          r4    r0
+.line	26	move          r5    r2
+.line	26	call          r3     3     1
+.line	27	gettable      r3    r0    k2 ; k2 = "battle_def"
+.line	27	test          r3     1
+.line	27	jmp            0   l15
+.line	28	self          r3    r0    k3 ; k3 = "load_opponent_waves"
+.line	28	newtable      r5     1     0
+.line	28	gettable      r6    r1    k4 ; k4 = "enemies"
+.line	28	setlist       r5     1     1
+.line	28	call          r3     3     1
+.label	l15
+.line	30	gettable      r3    r1    k5 ; k5 = "battle_id"
+.line	30	settable      r0    k5    r3 ; k5 = "battle_id"
+.line	35	gettable      r3    r0    k2 ; k2 = "battle_def"
+.line	35	gettable      r3    r3    k7 ; k7 = "waves"
+.line	35	len           r3    r3
+.line	35	settable      r0    k6    r3 ; k6 = "waves_count"
+.line	36	gettable      r3    r0    k8 ; k8 = "log"
+.line	36	newtable      r4     0     0
+.line	36	settable      r3    k7    r4 ; k7 = "waves"
+.line	37	getupval      r3    u1
+.line	37	settable      r0    k9    r3 ; k9 = "time"
+.line	38	getupval      r3    u1
+.line	38	settable      r0   k10    r3 ; k10 = "all_battle_time"
+.line	39	newtable      r3     0     0
+.line	39	settable      r0   k11    r3 ; k11 = "unit_create_config"
+.line	40	return        r0     1
+
+.function	main/f1
+
+.linedefined	42
+.lastlinedefined	57
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	13	true
+.upvalue	null	18	true
+
+.constant	k0	"battle_id"
+.constant	k1	"load_battle_options"
+.constant	k2	"load_user_battle_options"
+.constant	k3	"random_seed"
+.constant	k4	"setup_battle"
+.constant	k5	1
+.constant	k6	"collect_all_opponents"
+.constant	k7	"battle_def"
+.constant	k8	"waves"
+.constant	k9	"start_time"
+
+.line	43	gettable      r2    r0    k0 ; k0 = "battle_id"
+.line	44	getupval      r3    u0
+.line	44	move          r4    r2
+.line	44	call          r3     2     2
+.line	45	getupval      r4    u1
+.line	45	move          r5    r0
+.line	45	move          r6    r3
+.line	45	call          r4     3     2
+.line	46	self          r5    r4    k1 ; k1 = "load_battle_options"
+.line	46	self          r7    r4    k2 ; k2 = "load_user_battle_opt" (truncated)
+.line	46	move          r9    r1
+.line	46	call          r7     3     2
+.line	46	loadnil       r8     0
+.line	46	call          r5     4     1
+.line	47	settable      r4    k3    r2 ; k3 = "random_seed"
+.line	48	self          r5    r4    k4 ; k4 = "setup_battle"
+.line	48	loadk         r7    k5 ; k5 = 1
+.line	48	call          r5     3     1
+.line	49	self          r5    r4    k6 ; k6 = "collect_all_opponent" (truncated)
+.line	49	gettable      r7    r4    k7 ; k7 = "battle_def"
+.line	49	gettable      r7    r7    k8 ; k8 = "waves"
+.line	49	call          r5     3     1
+.line	50	settable      r4    k9    r2 ; k9 = "start_time"
+.line	56	return        r4     2
+.line	57	return        r0     1
+
+.function	main/f2
+
+.linedefined	60
+.lastlinedefined	65
+.numparams	4
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"window"
+.constant	k1	"layout"
+.constant	k2	"placeholder"
+.constant	k3	"available"
+.constant	k4	false
+
+.line	61	settable      r0    k0    r1 ; k0 = "window"
+.line	62	settable      r0    k1    r2 ; k1 = "layout"
+.line	63	settable      r0    k2    r3 ; k2 = "placeholder"
+.line	64	settable      r0    k3    k4 ; k4 = false
+.line	65	return        r0     1
+
+.function	main/f3
+
+.linedefined	67
+.lastlinedefined	71
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"hero"
+.constant	k1	"show"
+.constant	k2	"choosen_container"
+
+.line	68	settable      r0    k0    r1 ; k0 = "hero"
+.line	69	self          r2    r0    k1 ; k1 = "show"
+.line	69	call          r2     2     1
+.line	70	settable      r1    k2    r0 ; k2 = "choosen_container"
+.line	71	return        r0     1
+
+.function	main/f4
+
+.linedefined	73
+.lastlinedefined	80
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"hero"
+.constant	k1	"choosen_container"
+.constant	k2	nil
+.constant	k3	"layout"
+.constant	k4	"visible"
+.constant	k5	false
+.constant	k6	"placeholder"
+.constant	k7	"available"
+
+.line	74	gettable      r1    r0    k0 ; k0 = "hero"
+.line	74	test          r1     0
+.line	74	jmp            0    l7
+.line	75	gettable      r1    r0    k0 ; k0 = "hero"
+.line	75	settable      r1    k1    k2 ; k2 = nil
+.line	76	settable      r0    k0    k2 ; k2 = nil
+.label	l7
+.line	78	gettable      r1    r0    k3 ; k3 = "layout"
+.line	78	settable      r1    k4    k5 ; k5 = false
+.line	79	gettable      r1    r0    k6 ; k6 = "placeholder"
+.line	79	gettable      r2    r0    k7 ; k7 = "available"
+.line	79	settable      r1    k4    r2 ; k4 = "visible"
+.line	80	return        r0     1
+
+.function	main/f5
+
+.linedefined	82
+.lastlinedefined	87
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"assert"
+.constant	k1	"hero"
+.constant	k2	"window"
+.constant	k3	"fill_titan_cell"
+.constant	k4	"layout"
+.constant	k5	"visible"
+.constant	k6	true
+.constant	k7	"placeholder"
+.constant	k8	false
+
+.line	83	gettabup      r1    u0    k0 ; k0 = "assert"
+.line	83	gettable      r2    r0    k1 ; k1 = "hero"
+.line	83	call          r1     2     1
+.line	84	gettable      r1    r0    k2 ; k2 = "window"
+.line	84	self          r1    r1    k3 ; k3 = "fill_titan_cell"
+.line	84	gettable      r3    r0    k4 ; k4 = "layout"
+.line	84	gettable      r4    r0    k1 ; k1 = "hero"
+.line	84	call          r1     4     1
+.line	85	gettable      r1    r0    k4 ; k4 = "layout"
+.line	85	settable      r1    k5    k6 ; k6 = true
+.line	86	gettable      r1    r0    k7 ; k7 = "placeholder"
+.line	86	settable      r1    k5    k8 ; k8 = false
+.line	87	return        r0     1
+
+.function	main/f6
+
+.linedefined	89
+.lastlinedefined	99
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	15	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"layout"
+.constant	k3	"ui/titans/editor/window.layout"
+.constant	k4	"titans"
+.constant	k5	"titans_by_id"
+.constant	k6	"chosen_titans_items"
+.constant	k7	"chosen_titans"
+.constant	k8	1
+.constant	k9	2
+.constant	k10	"second_comand"
+.constant	k11	nil
+
+.line	90	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	90	gettable      r1    r1    k1 ; k1 = "_init"
+.line	90	move          r2    r0
+.line	90	call          r1     2     1
+.line	91	settable      r0    k2    k3 ; k3 = "ui/titans/editor/win" (truncated)
+.line	92	newtable      r1     0     0
+.line	92	settable      r0    k4    r1 ; k4 = "titans"
+.line	93	newtable      r1     0     0
+.line	93	settable      r0    k5    r1 ; k5 = "titans_by_id"
+.line	94	newtable      r1     0     0
+.line	94	settable      r0    k6    r1 ; k6 = "chosen_titans_items"
+.line	95	newtable      r1     0     0
+.line	95	settable      r0    k7    r1 ; k7 = "chosen_titans"
+.line	96	gettable      r1    r0    k7 ; k7 = "chosen_titans"
+.line	96	newtable      r2     0     0
+.line	96	settable      r1    k8    r2 ; k8 = 1
+.line	97	gettable      r1    r0    k7 ; k7 = "chosen_titans"
+.line	97	newtable      r2     0     0
+.line	97	settable      r1    k9    r2 ; k9 = 2
+.line	98	settable      r0   k10   k11 ; k11 = nil
+.line	99	return        r0     1
+
+.function	main/f7
+
+.linedefined	101
+.lastlinedefined	127
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	14	true
+
+.constant	k0	"titans"
+.constant	k1	"titans_by_id"
+.constant	k2	"pairs"
+.constant	k3	"units"
+.constant	k4	"by_id"
+.constant	k5	"unit_type"
+.constant	k6	"titan"
+.constant	k7	"level"
+.constant	k8	1
+.constant	k9	"stars"
+.constant	k10	"rank"
+.constant	k11	"id"
+.constant	k12	"tonumber"
+.constant	k13	"def"
+.constant	k14	"table"
+.constant	k15	"insert"
+.constant	k16	"sort"
+.constant	k17	"ipairs"
+
+.line	102	newtable      r1     0     0
+.line	102	settable      r0    k0    r1 ; k0 = "titans"
+.line	103	newtable      r1     0     0
+.line	103	settable      r0    k1    r1 ; k1 = "titans_by_id"
+.line	105	gettabup      r1    u0    k2 ; k2 = "pairs"
+.line	105	gettabup      r2    u1    k3 ; k3 = "units"
+.line	105	gettable      r2    r2    k4 ; k4 = "by_id"
+.line	105	call          r1     2     4
+.line	105	jmp            0   l32
+.label	l10
+.line	106	gettable      r6    r5    k5 ; k5 = "unit_type"
+.line	106	gettabup      r7    u2    k5 ; k5 = "unit_type"
+.line	106	gettable      r7    r7    k6 ; k6 = "titan"
+.line	106	eq             0    r6    r7
+.line	106	jmp            0   l32
+.line	107	newtable      r6     0     3
+.line	107	settable      r6    k7    k8 ; k8 = 1
+.line	107	settable      r6    k9    k8 ; k8 = 1
+.line	107	settable      r6   k10    k8 ; k8 = 1
+.line	108	gettabup      r7    u0   k12 ; k12 = "tonumber"
+.line	108	move          r8    r4
+.line	108	call          r7     2     2
+.line	108	settable      r6   k11    r7 ; k11 = "id"
+.line	109	gettabup      r7    u1    k3 ; k3 = "units"
+.line	109	gettable      r7    r7    k4 ; k4 = "by_id"
+.line	109	gettable      r7    r7    r4
+.line	109	settable      r6   k13    r7 ; k13 = "def"
+.line	110	gettabup      r7    u0   k14 ; k14 = "table"
+.line	110	gettable      r7    r7   k15 ; k15 = "insert"
+.line	110	gettable      r8    r0    k0 ; k0 = "titans"
+.line	110	move          r9    r6
+.line	110	call          r7     3     1
+.label	l32
+.line	105	tforcall      r1     2
+.line	105	tforloop      r3   l10
+.line	114	gettabup      r1    u0   k14 ; k14 = "table"
+.line	114	gettable      r1    r1   k16 ; k16 = "sort"
+.line	114	gettable      r2    r0    k0 ; k0 = "titans"
+.line	122	closure       r3    f0
+.line	114	call          r1     3     1
+.line	124	gettabup      r1    u0   k17 ; k17 = "ipairs"
+.line	124	gettable      r2    r0    k0 ; k0 = "titans"
+.line	124	call          r1     2     4
+.line	124	jmp            0   l46
+.label	l43
+.line	125	gettable      r6    r0    k1 ; k1 = "titans_by_id"
+.line	125	gettable      r7    r5   k11 ; k11 = "id"
+.line	125	settable      r6    r7    r5
+.label	l46
+.line	124	tforcall      r1     2
+.line	124	tforloop      r3   l43
+.line	127	return        r0     1
+
+.function	main/f7/f0
+
+.linedefined	114
+.lastlinedefined	122
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	3	false
+
+.constant	k0	"is_premium"
+.constant	k1	"def"
+.constant	k2	"id"
+
+.line	115	gettabup      r2    u0    k0 ; k0 = "is_premium"
+.line	115	gettable      r3    r0    k1 ; k1 = "def"
+.line	115	gettable      r3    r3    k2 ; k2 = "id"
+.line	115	call          r2     2     2
+.line	116	gettabup      r3    u0    k0 ; k0 = "is_premium"
+.line	116	gettable      r4    r1    k1 ; k1 = "def"
+.line	116	gettable      r4    r4    k2 ; k2 = "id"
+.line	116	call          r3     2     2
+.line	117	eq             0    r2    r3
+.line	117	jmp            0   l19
+.line	118	gettable      r4    r0    k2 ; k2 = "id"
+.line	118	gettable      r5    r1    k2 ; k2 = "id"
+.line	118	lt             1    r4    r5
+.line	118	jmp            0   l16
+.line	118	loadbool      r4     0     1
+.label	l16
+.line	118	loadbool      r4     1     0
+.line	118	return        r4     2
+.line	118	jmp            0   l20
+.label	l19
+.line	120	return        r2     2
+.label	l20
+.line	122	return        r0     1
+
+.function	main/f8
+
+.linedefined	129
+.lastlinedefined	168
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"hero_choose_heroes"
+.constant	k3	"titans_list"
+.constant	k4	"titans"
+.constant	k5	"window"
+.constant	k6	"ipairs"
+.constant	k7	"idx"
+.constant	k8	"getItemsCount"
+.constant	k9	"getItemData"
+.constant	k10	"createWidget"
+.constant	k11	"updateWidget"
+.constant	k12	"onItemClick"
+.constant	k13	"delegate"
+
+.line	130	gettable      r1    r0    k0 ; k0 = "root"
+.line	130	self          r1    r1    k1 ; k1 = "findWidget"
+.line	130	loadk         r3    k2 ; k2 = "hero_choose_heroes"
+.line	130	call          r1     3     2
+.line	131	newtable      r2     0     0
+.line	131	settable      r0    k3    r2 ; k3 = "titans_list"
+.line	132	newtable      r2     0     0
+.line	133	gettable      r3    r0    k4 ; k4 = "titans"
+.line	133	settable      r2    k3    r3 ; k3 = "titans_list"
+.line	134	settable      r2    k5    r0 ; k5 = "window"
+.line	136	gettabup      r3    u0    k6 ; k6 = "ipairs"
+.line	136	gettable      r4    r2    k3 ; k3 = "titans_list"
+.line	136	call          r3     2     4
+.line	136	jmp            0   l16
+.label	l15
+.line	137	settable      r7    k7    r6 ; k7 = "idx"
+.label	l16
+.line	136	tforcall      r3     2
+.line	136	tforloop      r5   l15
+.line	142	closure       r3    f0
+.line	140	settable      r2    k8    r3 ; k8 = "getItemsCount"
+.line	146	closure       r3    f1
+.line	144	settable      r2    k9    r3 ; k9 = "getItemData"
+.line	155	closure       r3    f2
+.line	148	settable      r2   k10    r3 ; k10 = "createWidget"
+.line	161	closure       r3    f3
+.line	157	settable      r2   k11    r3 ; k11 = "updateWidget"
+.line	165	closure       r3    f4
+.line	163	settable      r2   k12    r3 ; k12 = "onItemClick"
+.line	167	settable      r1   k13    r2 ; k13 = "delegate"
+.line	168	return        r0     1
+
+.function	main/f8/f0
+
+.linedefined	140
+.lastlinedefined	142
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"titans_list"
+
+.line	141	gettable      r1    r0    k0 ; k0 = "titans_list"
+.line	141	len           r1    r1
+.line	141	return        r1     2
+.line	142	return        r0     1
+
+.function	main/f8/f1
+
+.linedefined	144
+.lastlinedefined	146
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"titans_list"
+.constant	k1	1
+
+.line	145	gettable      r2    r0    k0 ; k0 = "titans_list"
+.line	145	add           r3    r1    k1 ; k1 = 1
+.line	145	gettable      r2    r2    r3
+.line	145	return        r2     2
+.line	146	return        r0     1
+
+.function	main/f8/f2
+
+.linedefined	148
+.lastlinedefined	155
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"MyGUI"
+.constant	k1	"LayoutManager"
+.constant	k2	"getInstancePtr"
+.constant	k3	"loadLayout"
+.constant	k4	"ui/titans/editor/hero_cell.layout"
+.constant	k5	""
+.constant	k6	1
+
+.line	149	gettabup      r2    u0    k0 ; k0 = "MyGUI"
+.line	149	gettable      r2    r2    k1 ; k1 = "LayoutManager"
+.line	149	gettable      r2    r2    k2 ; k2 = "getInstancePtr"
+.line	149	call          r2     1     2
+.line	149	self          r2    r2    k3 ; k3 = "loadLayout"
+.line	149	loadk         r4    k4 ; k4 = "ui/titans/editor/her" (truncated)
+.line	149	loadk         r5    k5 ; k5 = ""
+.line	149	move          r6    r1
+.line	149	call          r2     5     2
+.line	150	test          r2     1
+.line	150	jmp            0   l14
+.line	151	loadnil       r3     0
+.line	151	return        r3     2
+.label	l14
+.line	153	gettable      r3    r2    k6 ; k6 = 1
+.line	154	return        r3     2
+.line	155	return        r0     1
+
+.function	main/f8/f3
+
+.linedefined	157
+.lastlinedefined	161
+.numparams	4
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"update"
+.constant	k1	"window"
+.constant	k2	"fill_titan_cell"
+.constant	k3	"is_chosen"
+
+.line	158	gettable      r4    r3    k0 ; k0 = "update"
+.line	158	test          r4     0
+.line	158	jmp            0   l11
+.line	159	gettable      r4    r0    k1 ; k1 = "window"
+.line	159	self          r4    r4    k2 ; k2 = "fill_titan_cell"
+.line	159	move          r6    r1
+.line	159	move          r7    r2
+.line	159	gettable      r8    r2    k3 ; k3 = "is_chosen"
+.line	159	loadbool      r9     1     0
+.line	159	call          r4     6     1
+.label	l11
+.line	161	return        r0     1
+
+.function	main/f8/f4
+
+.linedefined	163
+.lastlinedefined	165
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"window"
+.constant	k1	"on_titan_list_click"
+
+.line	164	gettable      r3    r0    k0 ; k0 = "window"
+.line	164	self          r3    r3    k1 ; k1 = "on_titan_list_click"
+.line	164	move          r5    r1
+.line	164	call          r3     3     1
+.line	165	return        r0     1
+
+.function	main/f9
+
+.linedefined	170
+.lastlinedefined	196
+.numparams	5
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	1
+.constant	k1	"start_thread"
+
+.line	171	testset       r5    r4     1
+.line	171	jmp            0    l4
+.line	171	loadk         r5    k0 ; k0 = 1
+.label	l4
+.line	172	self          r6    r0    k1 ; k1 = "start_thread"
+.line	195	closure       r8    f0
+.line	172	call          r6     3     1
+.line	196	return        r0     1
+
+.function	main/f9/f0
+
+.linedefined	172
+.lastlinedefined	195
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	0	true
+.upvalue	null	5	true
+.upvalue	null	1	false
+
+.constant	k0	"require"
+.constant	k1	"titans_editor.param_editor"
+.constant	k2	"show"
+.constant	k3	"wait_close"
+.constant	k4	"unit_info"
+.constant	k5	"next"
+.constant	k6	"is_old_unit"
+.constant	k7	"table"
+.constant	k8	"insert"
+.constant	k9	"chosen_titans"
+.constant	k10	"is_chosen"
+.constant	k11	1
+.constant	k12	"is_chosen_2"
+.constant	k13	"update_chosen_list"
+.constant	k14	"remove"
+.constant	k15	"delete_unit"
+.constant	k16	"titans_by_id"
+.constant	k17	"id"
+.constant	k18	2
+.constant	k19	"root"
+.constant	k20	"findWidget"
+.constant	k21	"hero_choose_heroes"
+.constant	k22	"redrawItemAt"
+.constant	k23	"idx"
+
+.line	173	gettabup      r0    u0    k0 ; k0 = "require"
+.line	173	loadk         r1    k1 ; k1 = "titans_editor.param_" (truncated)
+.line	173	call          r0     2     2
+.line	173	getupval      r1    u1
+.line	173	getupval      r2    u2
+.line	173	getupval      r3    u3
+.line	173	call          r0     4     2
+.line	174	self          r1    r0    k2 ; k2 = "show"
+.line	174	call          r1     2     1
+.line	175	self          r1    r0    k3 ; k3 = "wait_close"
+.line	175	call          r1     2     1
+.line	176	gettable      r1    r0    k4 ; k4 = "unit_info"
+.line	176	test          r1     0
+.line	176	jmp            0   l66
+.line	176	gettabup      r1    u0    k5 ; k5 = "next"
+.line	176	gettable      r2    r0    k4 ; k4 = "unit_info"
+.line	176	call          r1     2     2
+.line	176	test          r1     0
+.line	176	jmp            0   l66
+.line	177	gettable      r1    r0    k6 ; k6 = "is_old_unit"
+.line	177	test          r1     1
+.line	177	jmp            0   l47
+.line	178	gettabup      r1    u0    k7 ; k7 = "table"
+.line	178	gettable      r1    r1    k8 ; k8 = "insert"
+.line	178	gettabup      r2    u4    k9 ; k9 = "chosen_titans"
+.line	178	getupval      r3    u5
+.line	178	gettable      r2    r2    r3
+.line	178	gettable      r3    r0    k4 ; k4 = "unit_info"
+.line	178	call          r1     3     1
+.line	179	getupval      r1    u5
+.line	179	eq             0    r1   k11 ; k11 = 1
+.line	179	jmp            0   l36
+.line	179	loadbool      r1     1     0
+.line	179	test          r1     1
+.line	179	jmp            0   l37
+.label	l36
+.line	179	gettabup      r1    u1   k10 ; k10 = "is_chosen"
+.label	l37
+.line	179	settabup      u1   k10    r1 ; k10 = "is_chosen"
+.line	180	gettabup      r1    u1   k10 ; k10 = "is_chosen"
+.line	180	not           r1    r1
+.line	180	settabup      u1   k12    r1 ; k12 = "is_chosen_2"
+.line	181	getupval      r1    u4
+.line	181	self          r1    r1   k13 ; k13 = "update_chosen_list"
+.line	181	loadbool      r3     0     0
+.line	181	getupval      r4    u5
+.line	181	call          r1     4     1
+.line	181	jmp            0  l102
+.label	l47
+.line	183	gettabup      r1    u6   k14 ; k14 = "remove"
+.line	183	gettabup      r2    u4    k9 ; k9 = "chosen_titans"
+.line	183	getupval      r3    u5
+.line	183	gettable      r2    r2    r3
+.line	183	getupval      r3    u1
+.line	183	call          r1     3     1
+.line	184	gettabup      r1    u0    k7 ; k7 = "table"
+.line	184	gettable      r1    r1    k8 ; k8 = "insert"
+.line	184	gettabup      r2    u4    k9 ; k9 = "chosen_titans"
+.line	184	getupval      r3    u5
+.line	184	gettable      r2    r2    r3
+.line	184	gettable      r3    r0    k4 ; k4 = "unit_info"
+.line	184	call          r1     3     1
+.line	185	getupval      r1    u4
+.line	185	self          r1    r1   k13 ; k13 = "update_chosen_list"
+.line	185	loadbool      r3     0     0
+.line	185	getupval      r4    u5
+.line	185	call          r1     4     1
+.line	186	jmp            0  l102
+.label	l66
+.line	187	gettable      r1    r0   k15 ; k15 = "delete_unit"
+.line	187	test          r1     0
+.line	187	jmp            0  l102
+.line	188	gettabup      r1    u4   k16 ; k16 = "titans_by_id"
+.line	188	gettabup      r2    u1   k17 ; k17 = "id"
+.line	188	gettable      r1    r1    r2
+.line	188	getupval      r2    u5
+.line	188	eq             0    r2   k11 ; k11 = 1
+.line	188	jmp            0   l77
+.line	188	loadbool      r2     0     0
+.line	188	jmp            0   l79
+.label	l77
+.line	188	loadbool      r2     0     1
+.line	188	loadbool      r2     1     0
+.label	l79
+.line	188	settable      r1   k10    r2 ; k10 = "is_chosen"
+.line	189	gettabup      r1    u4   k16 ; k16 = "titans_by_id"
+.line	189	gettabup      r2    u1   k17 ; k17 = "id"
+.line	189	gettable      r1    r1    r2
+.line	189	getupval      r2    u5
+.line	189	eq             0    r2   k18 ; k18 = 2
+.line	189	jmp            0   l88
+.line	189	loadbool      r2     0     0
+.line	189	jmp            0   l90
+.label	l88
+.line	189	loadbool      r2     0     1
+.line	189	loadbool      r2     1     0
+.label	l90
+.line	189	settable      r1   k12    r2 ; k12 = "is_chosen_2"
+.line	190	gettabup      r1    u6   k14 ; k14 = "remove"
+.line	190	gettabup      r2    u4    k9 ; k9 = "chosen_titans"
+.line	190	getupval      r3    u5
+.line	190	gettable      r2    r2    r3
+.line	190	getupval      r3    u1
+.line	190	call          r1     3     1
+.line	191	getupval      r1    u4
+.line	191	self          r1    r1   k13 ; k13 = "update_chosen_list"
+.line	191	loadbool      r3     1     0
+.line	191	getupval      r4    u5
+.line	191	call          r1     4     1
+.label	l102
+.line	193	gettabup      r1    u4   k19 ; k19 = "root"
+.line	193	self          r1    r1   k20 ; k20 = "findWidget"
+.line	193	loadk         r3   k21 ; k21 = "hero_choose_heroes"
+.line	193	call          r1     3     2
+.line	194	self          r2    r1   k22 ; k22 = "redrawItemAt"
+.line	194	gettabup      r4    u1   k23 ; k23 = "idx"
+.line	194	sub           r4    r4   k11 ; k11 = 1
+.line	194	call          r2     3     1
+.line	195	return        r0     1
+
+.function	main/f10
+
+.linedefined	198
+.lastlinedefined	211
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	16	true
+
+.constant	k0	"second_comand"
+.constant	k1	2
+.constant	k2	1
+.constant	k3	"chosen_titans"
+.constant	k4	"is_chosen"
+.constant	k5	"is_chosen_2"
+.constant	k6	0
+.constant	k7	"open_param_wnd"
+
+.line	199	gettable      r2    r0    k0 ; k0 = "second_comand"
+.line	199	test          r2     0
+.line	199	jmp            0    l7
+.line	199	loadk         r2    k1 ; k1 = 2
+.line	199	test          r2     1
+.line	199	jmp            0    l8
+.label	l7
+.line	199	loadk         r2    k2 ; k2 = 1
+.label	l8
+.line	200	eq             0    r2    k2 ; k2 = 1
+.line	200	jmp            0   l21
+.line	200	gettable      r3    r0    k3 ; k3 = "chosen_titans"
+.line	200	gettable      r3    r3    r2
+.line	200	len           r3    r3
+.line	200	getupval      r4    u0
+.line	200	le             1    r4    r3
+.line	200	jmp            0   l19
+.line	200	gettable      r3    r1    k4 ; k4 = "is_chosen"
+.line	200	test          r3     0
+.line	200	jmp            0   l21
+.label	l19
+.line	201	return        r0     1
+.line	201	jmp            0   l33
+.label	l21
+.line	202	eq             0    r2    k1 ; k1 = 2
+.line	202	jmp            0   l33
+.line	202	gettable      r3    r0    k3 ; k3 = "chosen_titans"
+.line	202	gettable      r3    r3    r2
+.line	202	len           r3    r3
+.line	202	getupval      r4    u0
+.line	202	le             1    r4    r3
+.line	202	jmp            0   l32
+.line	202	gettable      r3    r1    k5 ; k5 = "is_chosen_2"
+.line	202	test          r3     0
+.line	202	jmp            0   l33
+.label	l32
+.line	203	return        r0     1
+.label	l33
+.line	205	loadnil       r3     0
+.line	206	gettable      r4    r0    k3 ; k3 = "chosen_titans"
+.line	206	gettable      r4    r4    r2
+.line	206	len           r4    r4
+.line	206	lt             0    k6    r4 ; k6 = 0
+.line	206	jmp            0   l45
+.line	207	gettable      r4    r0    k3 ; k3 = "chosen_titans"
+.line	207	gettable      r4    r4    r2
+.line	207	len           r4    r4
+.line	208	gettable      r5    r0    k3 ; k3 = "chosen_titans"
+.line	208	gettable      r5    r5    r2
+.line	208	gettable      r3    r5    r4
+.label	l45
+.line	210	self          r4    r0    k7 ; k7 = "open_param_wnd"
+.line	210	move          r6    r1
+.line	210	loadnil       r7     0
+.line	210	move          r8    r3
+.line	210	move          r9    r2
+.line	210	call          r4     6     1
+.line	211	return        r0     1
+
+.function	main/f11
+
+.linedefined	213
+.lastlinedefined	215
+.numparams	1
+.is_vararg	1
+.maxstacksize	3
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"close"
+
+.line	214	self          r1    r0    k0 ; k0 = "close"
+.line	214	call          r1     2     1
+.line	215	return        r0     1
+
+.function	main/f12
+
+.linedefined	217
+.lastlinedefined	239
+.numparams	5
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	4	true
+.upvalue	null	10	true
+
+.constant	k0	"fill_layout"
+.constant	k1	"findWidget"
+.constant	k2	"hero_cell"
+.constant	k3	"disabled"
+.constant	k4	"is_chosen"
+.constant	k5	"hero_choose_tick"
+.constant	k6	"visible"
+.constant	k7	false
+.constant	k8	"name"
+.constant	k9	"caption"
+.constant	k10	"get_unit_name"
+.constant	k11	"id"
+.constant	k12	"findSkinWidget"
+.constant	k13	"level_icon"
+.constant	k14	"hero_stars"
+.constant	k15	"updateChilds"
+
+.line	218	gettabup      r5    u0    k0 ; k0 = "fill_layout"
+.line	218	self          r6    r1    k1 ; k1 = "findWidget"
+.line	218	loadk         r8    k2 ; k2 = "hero_cell"
+.line	218	call          r6     3     2
+.line	218	test          r6     1
+.line	218	jmp            0    l8
+.line	218	move          r6    r1
+.label	l8
+.line	218	move          r7    r2
+.line	218	newtable      r8     0     1
+.line	219	settable      r8    k3    r3 ; k3 = "disabled"
+.line	218	call          r5     4     1
+.line	222	gettable      r5    r2    k4 ; k4 = "is_chosen"
+.line	222	test          r5     0
+.line	222	jmp            0   l20
+.line	223	self          r5    r1    k1 ; k1 = "findWidget"
+.line	223	loadk         r7    k5 ; k5 = "hero_choose_tick"
+.line	223	call          r5     3     2
+.line	223	settable      r5    k6    r3 ; k6 = "visible"
+.line	223	jmp            0   l24
+.label	l20
+.line	225	self          r5    r1    k1 ; k1 = "findWidget"
+.line	225	loadk         r7    k5 ; k5 = "hero_choose_tick"
+.line	225	call          r5     3     2
+.line	225	settable      r5    k6    k7 ; k7 = false
+.label	l24
+.line	228	self          r5    r1    k1 ; k1 = "findWidget"
+.line	228	loadk         r7    k8 ; k8 = "name"
+.line	228	call          r5     3     2
+.line	229	test          r5     0
+.line	229	jmp            0   l36
+.line	230	self          r6    r1    k1 ; k1 = "findWidget"
+.line	230	loadk         r8    k8 ; k8 = "name"
+.line	230	call          r6     3     2
+.line	230	gettabup      r7    u1   k10 ; k10 = "get_unit_name"
+.line	230	gettable      r8    r2   k11 ; k11 = "id"
+.line	230	call          r7     2     2
+.line	230	settable      r6    k9    r7 ; k9 = "caption"
+.label	l36
+.line	233	test          r4     0
+.line	233	jmp            0   l46
+.line	234	self          r6    r1   k12 ; k12 = "findSkinWidget"
+.line	234	loadk         r8   k13 ; k13 = "level_icon"
+.line	234	call          r6     3     2
+.line	234	settable      r6    k6    k7 ; k7 = false
+.line	235	self          r6    r1   k12 ; k12 = "findSkinWidget"
+.line	235	loadk         r8   k14 ; k14 = "hero_stars"
+.line	235	call          r6     3     2
+.line	235	settable      r6    k6    k7 ; k7 = false
+.label	l46
+.line	238	self          r6    r1   k15 ; k15 = "updateChilds"
+.line	238	call          r6     2     1
+.line	239	return        r0     1
+
+.function	main/f13
+
+.linedefined	319
+.lastlinedefined	332
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	15	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show"
+.constant	k2	"root"
+.constant	k3	"findWidget"
+.constant	k4	"bot_save"
+.constant	k5	"visible"
+.constant	k6	false
+.constant	k7	"params"
+.constant	k8	"fill_data"
+.constant	k9	"fill_units_list"
+.constant	k10	"create_chosen_items"
+.constant	k11	1
+.constant	k12	2
+.constant	k13	"update_chosen_list"
+.constant	k14	"no_bot"
+.constant	k15	"findSkinWidget"
+.constant	k16	"selector"
+.constant	k17	"no_hp_mod_panel"
+.constant	k18	"resize"
+.constant	k19	30
+
+.line	320	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	320	gettable      r1    r1    k1 ; k1 = "on_show"
+.line	320	move          r2    r0
+.line	320	call          r1     2     1
+.line	321	gettable      r1    r0    k2 ; k2 = "root"
+.line	321	self          r1    r1    k3 ; k3 = "findWidget"
+.line	321	loadk         r3    k4 ; k4 = "bot_save"
+.line	321	call          r1     3     2
+.line	321	settable      r1    k5    k6 ; k6 = false
+.line	322	gettable      r1    r0    k2 ; k2 = "root"
+.line	322	self          r1    r1    k3 ; k3 = "findWidget"
+.line	322	loadk         r3    k7 ; k7 = "params"
+.line	322	call          r1     3     2
+.line	322	settable      r1    k5    k6 ; k6 = false
+.line	323	self          r1    r0    k8 ; k8 = "fill_data"
+.line	323	call          r1     2     1
+.line	324	self          r1    r0    k9 ; k9 = "fill_units_list"
+.line	324	call          r1     2     1
+.line	325	self          r1    r0   k10 ; k10 = "create_chosen_items"
+.line	325	loadk         r3   k11 ; k11 = 1
+.line	325	call          r1     3     1
+.line	326	self          r1    r0   k10 ; k10 = "create_chosen_items"
+.line	326	loadk         r3   k12 ; k12 = 2
+.line	326	call          r1     3     1
+.line	327	self          r1    r0   k13 ; k13 = "update_chosen_list"
+.line	327	loadbool      r3     0     0
+.line	327	loadk         r4   k11 ; k11 = 1
+.line	327	call          r1     4     1
+.line	328	gettable      r1    r0    k2 ; k2 = "root"
+.line	328	self          r1    r1    k3 ; k3 = "findWidget"
+.line	328	loadk         r3   k14 ; k14 = "no_bot"
+.line	328	call          r1     3     2
+.line	329	self          r2    r1   k15 ; k15 = "findSkinWidget"
+.line	329	loadk         r4   k16 ; k16 = "selector"
+.line	329	call          r2     3     2
+.line	329	settable      r2    k5    k6 ; k6 = false
+.line	330	gettable      r2    r0    k2 ; k2 = "root"
+.line	330	self          r2    r2    k3 ; k3 = "findWidget"
+.line	330	loadk         r4   k17 ; k17 = "no_hp_mod_panel"
+.line	330	call          r2     3     2
+.line	330	settable      r2    k5    k6 ; k6 = false
+.line	331	self          r2    r0   k18 ; k18 = "resize"
+.line	331	loadk         r4   k19 ; k19 = 30
+.line	331	call          r2     3     1
+.line	332	return        r0     1
+
+.function	main/f14
+
+.linedefined	334
+.lastlinedefined	341
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"on_battle"
+.constant	k3	"chosen_titans"
+.constant	k4	1
+.constant	k5	0
+.constant	k6	2
+.constant	k7	"stateSelected"
+.constant	k8	true
+.constant	k9	false
+
+.line	335	gettable      r1    r0    k0 ; k0 = "root"
+.line	335	self          r1    r1    k1 ; k1 = "findWidget"
+.line	335	loadk         r3    k2 ; k2 = "on_battle"
+.line	335	call          r1     3     2
+.line	336	gettable      r2    r0    k3 ; k3 = "chosen_titans"
+.line	336	gettable      r2    r2    k4 ; k4 = 1
+.line	336	len           r2    r2
+.line	336	lt             0    k5    r2 ; k5 = 0
+.line	336	jmp            0   l17
+.line	336	gettable      r2    r0    k3 ; k3 = "chosen_titans"
+.line	336	gettable      r2    r2    k6 ; k6 = 2
+.line	336	len           r2    r2
+.line	336	lt             0    k5    r2 ; k5 = 0
+.line	336	jmp            0   l17
+.line	337	settable      r1    k7    k8 ; k8 = true
+.line	337	jmp            0   l18
+.label	l17
+.line	339	settable      r1    k7    k9 ; k9 = false
+.label	l18
+.line	341	return        r0     1
+
+.function	main/f15
+
+.linedefined	343
+.lastlinedefined	372
+.numparams	3
+.is_vararg	0
+.maxstacksize	16
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	0	false
+.upvalue	null	5	true
+
+.constant	k0	"ipairs"
+.constant	k1	"chosen_titans_items"
+.constant	k2	"hide"
+.constant	k3	"root"
+.constant	k4	"findWidget"
+.constant	k5	"bottom_area_"
+.constant	k6	"chosen_titans"
+.constant	k7	0
+.constant	k8	"visible"
+.constant	k9	true
+.constant	k10	"gs"
+.constant	k11	"max_gs"
+.constant	k12	"set_hero"
+.constant	k13	"command_power_"
+.constant	k14	"setup_power_percent"
+.constant	k15	"label"
+.constant	k16	"power_percent"
+.constant	k17	"progress_w"
+.constant	k18	"power_progress"
+.constant	k19	"label_power"
+.constant	k20	"caption"
+.constant	k21	"math"
+.constant	k22	"floor"
+.constant	k23	false
+.constant	k24	"update_battle_bnt"
+
+.line	344	gettabup      r3    u0    k0 ; k0 = "ipairs"
+.line	344	gettable      r4    r0    k1 ; k1 = "chosen_titans_items"
+.line	344	gettable      r4    r4    r2
+.line	344	test          r4     1
+.line	344	jmp            0    l7
+.line	344	newtable      r4     0     0
+.label	l7
+.line	344	call          r3     2     4
+.line	344	jmp            0   l11
+.label	l9
+.line	345	self          r8    r7    k2 ; k2 = "hide"
+.line	345	call          r8     2     1
+.label	l11
+.line	344	tforcall      r3     2
+.line	344	tforloop      r5    l9
+.line	348	gettable      r3    r0    k3 ; k3 = "root"
+.line	348	self          r3    r3    k4 ; k4 = "findWidget"
+.line	348	loadk         r5    k5 ; k5 = "bottom_area_"
+.line	348	move          r6    r2
+.line	348	concat        r5    r5    r6
+.line	348	call          r3     3     2
+.line	350	gettable      r4    r0    k6 ; k6 = "chosen_titans"
+.line	350	gettable      r4    r4    r2
+.line	350	len           r4    r4
+.line	350	lt             0    k7    r4 ; k7 = 0
+.line	350	jmp            0   l73
+.line	351	loadk         r4    k7 ; k7 = 0
+.line	352	loadk         r5    k7 ; k7 = 0
+.line	353	settable      r3    k8    k9 ; k9 = true
+.line	354	gettabup      r6    u0    k0 ; k0 = "ipairs"
+.line	354	gettable      r7    r0    k6 ; k6 = "chosen_titans"
+.line	354	gettable      r7    r7    r2
+.line	354	call          r6     2     4
+.line	354	jmp            0   l43
+.label	l32
+.line	355	gettable     r11   r10   k10 ; k10 = "gs"
+.line	355	add           r4    r4   r11
+.line	356	gettable     r11   r10   k11 ; k11 = "max_gs"
+.line	356	add           r5    r5   r11
+.line	357	gettable     r11    r0    k1 ; k1 = "chosen_titans_items"
+.line	357	gettable     r11   r11    r2
+.line	357	gettable     r11   r11    r9
+.line	358	self         r12   r11   k12 ; k12 = "set_hero"
+.line	358	move         r14   r10
+.line	358	move         r15    r1
+.line	358	call         r12     4     1
+.label	l43
+.line	354	tforcall      r6     2
+.line	354	tforloop      r8   l32
+.line	360	gettable      r6    r0    k3 ; k3 = "root"
+.line	360	self          r6    r6    k4 ; k4 = "findWidget"
+.line	360	loadk         r8   k13 ; k13 = "command_power_"
+.line	360	move          r9    r2
+.line	360	concat        r8    r8    r9
+.line	360	call          r6     3     2
+.line	361	gettabup      r7    u1   k14 ; k14 = "setup_power_percent"
+.line	361	newtable      r8     0     4
+.line	362	settable      r8   k10    r4 ; k10 = "gs"
+.line	363	settable      r8   k11    r5 ; k11 = "max_gs"
+.line	364	self          r9    r6    k4 ; k4 = "findWidget"
+.line	364	loadk        r11   k16 ; k16 = "power_percent"
+.line	364	call          r9     3     2
+.line	364	settable      r8   k15    r9 ; k15 = "label"
+.line	365	self          r9    r6    k4 ; k4 = "findWidget"
+.line	365	loadk        r11   k18 ; k18 = "power_progress"
+.line	365	call          r9     3     2
+.line	365	settable      r8   k17    r9 ; k17 = "progress_w"
+.line	361	call          r7     2     1
+.line	367	self          r7    r6    k4 ; k4 = "findWidget"
+.line	367	loadk         r9   k19 ; k19 = "label_power"
+.line	367	call          r7     3     2
+.line	367	gettabup      r8    u0   k21 ; k21 = "math"
+.line	367	gettable      r8    r8   k22 ; k22 = "floor"
+.line	367	move          r9    r4
+.line	367	call          r8     2     2
+.line	367	settable      r7   k20    r8 ; k20 = "caption"
+.line	367	jmp            0   l74
+.label	l73
+.line	369	settable      r3    k8   k23 ; k23 = false
+.label	l74
+.line	371	self          r4    r0   k24 ; k24 = "update_battle_bnt"
+.line	371	call          r4     2     1
+.line	372	return        r0     1
+
+.function	main/f16
+
+.linedefined	374
+.lastlinedefined	376
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"ui/hero_choose/hero_cell.layout"
+
+.line	375	loadk         r1    k0 ; k0 = "ui/hero_choose/hero_" (truncated)
+.line	375	return        r1     2
+.line	376	return        r0     1
+
+.function	main/f17
+
+.linedefined	378
+.lastlinedefined	417
+.numparams	2
+.is_vararg	0
+.maxstacksize	22
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	16	true
+.upvalue	null	0	false
+.upvalue	null	19	true
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"selected_heroes_"
+.constant	k3	1
+.constant	k4	"MyGUI"
+.constant	k5	"LayoutManager"
+.constant	k6	"getInstancePtr"
+.constant	k7	"loadLayout"
+.constant	k8	"get_hero_layout"
+.constant	k9	""
+.constant	k10	"hero_choose_tick"
+.constant	k11	"visible"
+.constant	k12	false
+.constant	k13	"inheritsPick"
+.constant	k14	"needMouse"
+.constant	k15	true
+.constant	k16	"isUserString"
+.constant	k17	"ContentSize"
+.constant	k18	"size"
+.constant	k19	"IntSize"
+.constant	k20	"parse"
+.constant	k21	"getUserString"
+.constant	k22	"position"
+.constant	k23	"left"
+.constant	k24	"width"
+.constant	k25	4
+.constant	k26	"hero"
+.constant	k27	"hero_icon"
+.constant	k28	"findSkinWidget"
+.constant	k29	"absoluteLeft"
+.constant	k30	"absoluteTop"
+.constant	k31	"createWidget"
+.constant	k32	"Widget"
+.constant	k33	"nx_hero_cell_placeholder"
+.constant	k34	"IntCoord"
+.constant	k35	"height"
+.constant	k36	"Align"
+.constant	k37	"hide"
+.constant	k38	"idx"
+.constant	k39	"eventMouseButtonClick"
+.constant	k40	"chosen_titans_items"
+.constant	k41	"table"
+.constant	k42	"insert"
+
+.line	379	gettable      r2    r0    k0 ; k0 = "root"
+.line	379	self          r2    r2    k1 ; k1 = "findWidget"
+.line	379	loadk         r4    k2 ; k2 = "selected_heroes_"
+.line	379	move          r5    r1
+.line	379	concat        r4    r4    r5
+.line	379	call          r2     3     2
+.line	380	loadk         r3    k3 ; k3 = 1
+.line	380	getupval      r4    u0
+.line	380	loadk         r5    k3 ; k3 = 1
+.line	380	forprep       r3  l106
+.label	l11
+.line	381	gettabup      r7    u1    k4 ; k4 = "MyGUI"
+.line	381	gettable      r7    r7    k5 ; k5 = "LayoutManager"
+.line	381	gettable      r7    r7    k6 ; k6 = "getInstancePtr"
+.line	381	call          r7     1     2
+.line	381	self          r7    r7    k7 ; k7 = "loadLayout"
+.line	381	self          r9    r0    k8 ; k8 = "get_hero_layout"
+.line	381	call          r9     2     2
+.line	381	loadk        r10    k9 ; k9 = ""
+.line	381	move         r11    r2
+.line	381	call          r7     5     2
+.line	381	gettable      r7    r7    k3 ; k3 = 1
+.line	382	self          r8    r7    k1 ; k1 = "findWidget"
+.line	382	loadk        r10   k10 ; k10 = "hero_choose_tick"
+.line	382	call          r8     3     2
+.line	382	settable      r8   k11   k12 ; k12 = false
+.line	383	settable      r7   k13   k12 ; k12 = false
+.line	384	settable      r7   k14   k15 ; k15 = true
+.line	386	self          r8    r7   k16 ; k16 = "isUserString"
+.line	386	loadk        r10   k17 ; k17 = "ContentSize"
+.line	386	call          r8     3     2
+.line	386	test          r8     0
+.line	386	jmp            0   l41
+.line	387	gettabup      r8    u1    k4 ; k4 = "MyGUI"
+.line	387	gettable      r8    r8   k19 ; k19 = "IntSize"
+.line	387	gettable      r8    r8   k20 ; k20 = "parse"
+.line	387	self          r9    r7   k21 ; k21 = "getUserString"
+.line	387	loadk        r11   k17 ; k17 = "ContentSize"
+.line	387	call          r9     3     0
+.line	387	call          r8     0     2
+.line	387	settable      r7   k18    r8 ; k18 = "size"
+.label	l41
+.line	390	gettable      r8    r7   k22 ; k22 = "position"
+.line	391	sub           r9    r6    k3 ; k3 = 1
+.line	391	gettable     r10    r7   k18 ; k18 = "size"
+.line	391	gettable     r10   r10   k24 ; k24 = "width"
+.line	391	sub          r10   r10   k25 ; k25 = 4
+.line	391	mul           r9    r9   r10
+.line	391	settable      r8   k23    r9 ; k23 = "left"
+.line	392	settable      r7   k22    r8 ; k22 = "position"
+.line	393	self          r9    r7    k1 ; k1 = "findWidget"
+.line	393	loadk        r11   k26 ; k26 = "hero"
+.line	393	call          r9     3     2
+.line	395	self         r10    r7    k1 ; k1 = "findWidget"
+.line	395	loadk        r12   k27 ; k27 = "hero_icon"
+.line	395	call         r10     3     2
+.line	395	test         r10     1
+.line	395	jmp            0   l60
+.line	395	self         r10    r7   k28 ; k28 = "findSkinWidget"
+.line	395	loadk        r12   k27 ; k27 = "hero_icon"
+.line	395	call         r10     3     2
+.label	l60
+.line	396	gettable     r11   r10   k29 ; k29 = "absoluteLeft"
+.line	396	gettable     r12    r2   k29 ; k29 = "absoluteLeft"
+.line	396	sub          r11   r11   r12
+.line	397	gettable     r12   r10   k30 ; k30 = "absoluteTop"
+.line	397	gettable     r13    r2   k30 ; k30 = "absoluteTop"
+.line	397	sub          r12   r12   r13
+.line	398	self         r13    r2   k31 ; k31 = "createWidget"
+.line	399	loadk        r15   k32 ; k32 = "Widget"
+.line	399	loadk        r16   k33 ; k33 = "nx_hero_cell_placeho" (truncated)
+.line	400	gettabup     r17    u1    k4 ; k4 = "MyGUI"
+.line	400	gettable     r17   r17   k34 ; k34 = "IntCoord"
+.line	400	move         r18   r11
+.line	400	move         r19   r12
+.line	400	gettable     r20   r10   k24 ; k24 = "width"
+.line	400	gettable     r21   r10   k35 ; k35 = "height"
+.line	400	call         r17     5     2
+.line	401	gettabup     r18    u1    k4 ; k4 = "MyGUI"
+.line	401	gettable     r18   r18   k36 ; k36 = "Align"
+.line	401	call         r18     1     2
+.line	402	loadk        r19    k9 ; k9 = ""
+.line	398	call         r13     7     2
+.line	404	getupval     r14    u2
+.line	404	move         r15    r0
+.line	404	move         r16    r7
+.line	404	move         r17   r13
+.line	404	call         r14     4     2
+.line	405	self         r15   r14   k37 ; k37 = "hide"
+.line	405	call         r15     2     1
+.line	406	settable     r14   k38    r6 ; k38 = "idx"
+.line	407	self         r15    r9   k39 ; k39 = "eventMouseButtonClic" (truncated)
+.line	409	closure      r17    f0
+.line	407	call         r15     3     1
+.line	411	gettable     r15    r0   k40 ; k40 = "chosen_titans_items"
+.line	411	gettable     r15   r15    r1
+.line	411	test         r15     1
+.line	411	jmp            0   l99
+.line	412	gettable     r15    r0   k40 ; k40 = "chosen_titans_items"
+.line	412	newtable     r16     0     0
+.line	412	settable     r15    r1   r16
+.label	l99
+.line	415	gettabup     r15    u1   k41 ; k41 = "table"
+.line	415	gettable     r15   r15   k42 ; k42 = "insert"
+.line	415	gettable     r16    r0   k40 ; k40 = "chosen_titans_items"
+.line	415	gettable     r16   r16    r1
+.line	415	move         r17   r14
+.line	415	call         r15     3     1
+.line	415	jmp            8  l106
+.label	l106
+.line	380	forloop       r3   l11
+.line	417	return        r0     1
+
+.function	main/f17/f0
+
+.linedefined	407
+.lastlinedefined	409
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	0	true
+.upvalue	null	14	true
+
+.constant	k0	"on_selected_hero_click"
+
+.line	408	getupval      r0    u0
+.line	408	self          r0    r0    k0 ; k0 = "on_selected_hero_cli" (truncated)
+.line	408	getupval      r2    u1
+.line	408	call          r0     3     1
+.line	409	return        r0     1
+
+.function	main/f18
+
+.linedefined	419
+.lastlinedefined	423
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"hero"
+.constant	k1	"open_param_wnd"
+
+.line	420	gettable      r2    r1    k0 ; k0 = "hero"
+.line	420	test          r2     0
+.line	420	jmp            0    l9
+.line	421	self          r2    r0    k1 ; k1 = "open_param_wnd"
+.line	421	gettable      r4    r1    k0 ; k0 = "hero"
+.line	421	loadbool      r5     1     0
+.line	421	loadnil       r6     0
+.line	421	call          r2     5     1
+.label	l9
+.line	423	return        r0     1
+
+.function	main/f19
+
+.linedefined	425
+.lastlinedefined	503
+.numparams	1
+.is_vararg	0
+.maxstacksize	24
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	8	true
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	1
+.constant	k1	"\xd0\x90\xd0\xb2\xd1\x82\xd0\xbe\xd0\xb1\xd0\xbe\xd1\x82\xd1\x8b, \xd0\xb2\xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xb4!"
+.constant	k2	"chosen_titans"
+.constant	k3	"show"
+.constant	k4	"text"
+.constant	k5	"layout"
+.constant	k6	"ui/spaceport/auto_battle_popup.layout"
+.constant	k7	"root"
+.constant	k8	"findWidget"
+.constant	k9	"progress"
+.constant	k10	"progressPosition"
+.constant	k11	0
+.constant	k12	"progressRange"
+.constant	k13	100
+.constant	k14	"ipairs"
+.constant	k15	"pairs"
+.constant	k16	"def"
+.constant	k17	"skill_level"
+.constant	k18	"choosen_container"
+.constant	k19	"table"
+.constant	k20	"insert"
+.constant	k21	"level"
+.constant	k22	2
+.constant	k23	"battles"
+.constant	k24	"win"
+.constant	k25	"lose"
+.constant	k26	"time"
+.constant	k27	"caption"
+.constant	k28	" ("
+.constant	k29	")"
+.constant	k30	"battle_process"
+.constant	k31	"opponent_level"
+.constant	k32	"result"
+.constant	k33	"code"
+.constant	k34	"battle_result_code"
+.constant	k35	"close"
+.constant	k36	"state"
+.constant	k37	"show_modal_result"
+
+.line	426	loadk         r1    k0 ; k0 = 1
+.line	427	loadk         r2    k0 ; k0 = 1
+.line	428	loadk         r3    k1 ; k1 = "\xd0\x90\xd0\xb2\xd1\x82\xd0\xbe\xd0\xb1\xd0\xbe\xd1\x82\xd1\x8b, \xd0\xb2" (truncated)
+.line	429	gettable      r4    r0    k2 ; k2 = "chosen_titans"
+.line	429	gettable      r4    r4    k0 ; k0 = 1
+.line	429	test          r4     1
+.line	429	jmp            0    l9
+.line	429	newtable      r4     0     0
+.label	l9
+.line	430	gettabup      r5    u0    k3 ; k3 = "show"
+.line	430	newtable      r6     0     2
+.line	431	settable      r6    k4    r3 ; k4 = "text"
+.line	432	settable      r6    k5    k6 ; k6 = "ui/spaceport/auto_ba" (truncated)
+.line	430	call          r5     2     2
+.line	434	gettable      r6    r5    k7 ; k7 = "root"
+.line	434	self          r6    r6    k8 ; k8 = "findWidget"
+.line	434	loadk         r8    k9 ; k9 = "progress"
+.line	434	call          r6     3     2
+.line	435	gettable      r7    r5    k7 ; k7 = "root"
+.line	435	self          r7    r7    k8 ; k8 = "findWidget"
+.line	435	loadk         r9    k4 ; k4 = "text"
+.line	435	call          r7     3     2
+.line	437	settable      r6   k10   k11 ; k11 = 0
+.line	438	settable      r6   k12   k13 ; k13 = 100
+.line	440	newtable      r8     0     0
+.line	441	gettabup      r9    u1   k14 ; k14 = "ipairs"
+.line	441	move         r10    r4
+.line	441	call          r9     2     4
+.line	441	jmp            0   l52
+.label	l29
+.line	442	newtable     r14     0     0
+.line	443	gettabup     r15    u1   k15 ; k15 = "pairs"
+.line	443	move         r16   r13
+.line	443	call         r15     2     4
+.line	443	jmp            0   l41
+.label	l34
+.line	444	eq             1   r18   k16 ; k16 = "def"
+.line	444	jmp            0   l41
+.line	444	eq             1   r18   k17 ; k17 = "skill_level"
+.line	444	jmp            0   l41
+.line	444	eq             1   r18   k18 ; k18 = "choosen_container"
+.line	444	jmp            0   l41
+.line	445	settable     r14   r18   r19
+.label	l41
+.line	443	tforcall     r15     2
+.line	443	tforloop     r17   l34
+.line	448	gettabup     r15    u1   k19 ; k19 = "table"
+.line	448	gettable     r15   r15   k20 ; k20 = "insert"
+.line	448	move         r16    r8
+.line	448	move         r17   r14
+.line	448	call         r15     3     1
+.line	449	gettable     r15   r14   k21 ; k21 = "level"
+.line	449	lt             0    r1   r15
+.line	449	jmp            0   l52
+.line	450	gettable      r1   r14   k21 ; k21 = "level"
+.label	l52
+.line	441	tforcall      r9     2
+.line	441	tforloop     r11   l29
+.line	454	gettable      r9    r0    k2 ; k2 = "chosen_titans"
+.line	454	gettable      r9    r9   k22 ; k22 = 2
+.line	454	test          r9     1
+.line	454	jmp            0   l59
+.line	454	newtable      r9     0     0
+.label	l59
+.line	455	newtable     r10     0     0
+.line	456	loadk        r11    k0 ; k0 = 1
+.line	457	gettabup     r12    u1   k14 ; k14 = "ipairs"
+.line	457	move         r13    r9
+.line	457	call         r12     2     4
+.line	457	jmp            0   l88
+.label	l65
+.line	458	newtable     r17     0     0
+.line	459	gettabup     r18    u1   k15 ; k15 = "pairs"
+.line	459	move         r19   r16
+.line	459	call         r18     2     4
+.line	459	jmp            0   l77
+.label	l70
+.line	460	eq             1   r21   k16 ; k16 = "def"
+.line	460	jmp            0   l77
+.line	460	eq             1   r21   k17 ; k17 = "skill_level"
+.line	460	jmp            0   l77
+.line	460	eq             1   r21   k18 ; k18 = "choosen_container"
+.line	460	jmp            0   l77
+.line	461	settable     r17   r21   r22
+.label	l77
+.line	459	tforcall     r18     2
+.line	459	tforloop     r20   l70
+.line	464	gettable     r18   r16   k21 ; k21 = "level"
+.line	464	lt             0   r11   r18
+.line	464	jmp            0   l83
+.line	465	gettable     r11   r16   k21 ; k21 = "level"
+.label	l83
+.line	467	gettabup     r18    u1   k19 ; k19 = "table"
+.line	467	gettable     r18   r18   k20 ; k20 = "insert"
+.line	467	move         r19   r10
+.line	467	move         r20   r17
+.line	467	call         r18     3     1
+.label	l88
+.line	457	tforcall     r12     2
+.line	457	tforloop     r14   l65
+.line	470	gettable     r12    r8    k0 ; k0 = 1
+.line	470	test         r12     0
+.line	470	jmp            0   l96
+.line	470	gettable     r12   r10    k0 ; k0 = 1
+.line	470	test         r12     1
+.line	470	jmp            0   l97
+.label	l96
+.line	470	return        r0     1
+.label	l97
+.line	472	newtable     r12     0     0
+.line	473	newtable     r13     0     0
+.line	473	settable     r12   k23   r13 ; k23 = "battles"
+.line	476	newtable     r13     0     3
+.line	477	settable     r13   k24   k11 ; k11 = 0
+.line	478	settable     r13   k25   k11 ; k11 = 0
+.line	479	settable     r13   k26   k11 ; k11 = 0
+.line	482	loadk        r14    k0 ; k0 = 1
+.line	482	move         r15    r2
+.line	482	loadk        r16    k0 ; k0 = 1
+.line	482	forprep      r14  l152
+.label	l108
+.line	483	settable      r6   k10   k11 ; k11 = 0
+.line	484	move         r18    r3
+.line	484	loadk        r19   k28 ; k28 = " ("
+.line	484	move         r20   r17
+.line	484	loadk        r21   k29 ; k29 = ")"
+.line	484	concat       r18   r18   r21
+.line	484	settable      r7   k27   r18 ; k27 = "caption"
+.line	485	self         r18    r0   k30 ; k30 = "battle_process"
+.line	485	move         r20    r8
+.line	485	move         r21   r10
+.line	485	move         r22    r6
+.line	485	call         r18     5     2
+.line	486	settable     r18   k31   r11 ; k31 = "opponent_level"
+.line	487	gettabup     r19    u1   k19 ; k19 = "table"
+.line	487	gettable     r19   r19   k20 ; k20 = "insert"
+.line	487	gettable     r20   r12   k23 ; k23 = "battles"
+.line	487	move         r21   r18
+.line	487	call         r19     3     1
+.line	489	gettable     r19   r18   k32 ; k32 = "result"
+.line	489	gettable     r19   r19   k33 ; k33 = "code"
+.line	489	gettabup     r20    u2   k34 ; k34 = "battle_result_code"
+.line	489	gettable     r20   r20   k24 ; k24 = "win"
+.line	489	eq             0   r19   r20
+.line	489	jmp            0  l136
+.line	490	gettable     r19   r13   k24 ; k24 = "win"
+.line	490	add          r19   r19    k0 ; k0 = 1
+.line	490	settable     r13   k24   r19 ; k24 = "win"
+.line	490	jmp            0  l149
+.label	l136
+.line	491	gettable     r19   r18   k32 ; k32 = "result"
+.line	491	gettable     r19   r19   k33 ; k33 = "code"
+.line	491	gettabup     r20    u2   k34 ; k34 = "battle_result_code"
+.line	491	gettable     r20   r20   k25 ; k25 = "lose"
+.line	491	eq             0   r19   r20
+.line	491	jmp            0  l146
+.line	492	gettable     r19   r13   k25 ; k25 = "lose"
+.line	492	add          r19   r19    k0 ; k0 = 1
+.line	492	settable     r13   k25   r19 ; k25 = "lose"
+.line	492	jmp            0  l149
+.label	l146
+.line	494	gettable     r19   r13   k26 ; k26 = "time"
+.line	494	add          r19   r19    k0 ; k0 = 1
+.line	494	settable     r13   k26   r19 ; k26 = "time"
+.label	l149
+.line	497	div          r19   r17    r2
+.line	497	mul          r19   r19   k13 ; k13 = 100
+.line	497	settable      r6   k10   r19 ; k10 = "progressPosition"
+.label	l152
+.line	482	forloop      r14  l108
+.line	500	self         r14    r5   k35 ; k35 = "close"
+.line	500	call         r14     2     1
+.line	501	settable     r12   k36   r13 ; k36 = "state"
+.line	502	self         r14    r0   k37 ; k37 = "show_modal_result"
+.line	502	move         r16   r12
+.line	502	call         r14     3     1
+.line	503	return        r0     1
+
+.function	main/f20
+
+.linedefined	505
+.lastlinedefined	548
+.numparams	4
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	7	true
+.upvalue	null	18	true
+.upvalue	null	11	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	17	true
+
+.constant	k0	"instance"
+.constant	k1	"\xd0\x92\xd0\xbe\xd1\x82\xd0\xbe\xd1\x80\xd0\xb0\xd1\x8f \xd0\xba\xd0\xbe\xd0\xbc\xd0\xb0\xd0\xbd\xd0\xb4\xd0\xb0"
+.constant	k2	"create"
+.constant	k3	"enemies"
+.constant	k4	"battle_id"
+.constant	k5	"server_time"
+.constant	k6	"init_left_camp"
+.constant	k7	"model"
+.constant	k8	"active"
+.constant	k9	true
+.constant	k10	"autoplay"
+.constant	k11	"start"
+.constant	k12	"process_autoplay"
+.constant	k13	"time"
+.constant	k14	"os"
+.constant	k15	"timems"
+.constant	k16	"is_playing"
+.constant	k17	"do_tick"
+.constant	k18	1000
+.constant	k19	"progressPosition"
+.constant	k20	100
+.constant	k21	"coroutine"
+.constant	k22	"yield"
+.constant	k23	"get_log"
+.constant	k24	"log"
+.constant	k25	"start_heroes"
+.constant	k26	"start_enemies"
+.constant	k27	"result"
+.constant	k28	"heroes"
+.constant	k29	"copy"
+.constant	k30	"code"
+.constant	k31	"opponent"
+.constant	k32	"type"
+.constant	k33	"titans_bot"
+
+.line	506	gettabup      r4    u0    k0 ; k0 = "instance"
+.line	507	loadk         r5    k1 ; k1 = "\xd0\x92\xd0\xbe\xd1\x82\xd0\xbe\xd1\x80\xd0\xb0\xd1\x8f \xd0\xba\xd0\xbe\xd0" (truncated)
+.line	508	gettabup      r6    u1    k2 ; k2 = "create"
+.line	508	newtable      r7     0     2
+.line	509	settable      r7    k3    r2 ; k3 = "enemies"
+.line	510	self          r8    r4    k5 ; k5 = "server_time"
+.line	510	call          r8     2     2
+.line	510	settable      r7    k4    r8 ; k4 = "battle_id"
+.line	511	move          r8    r4
+.line	508	call          r6     3     2
+.line	512	self          r7    r6    k6 ; k6 = "init_left_camp"
+.line	512	move          r9    r1
+.line	512	call          r7     3     1
+.line	513	newtable      r7     0     3
+.line	513	settable      r7    k7    r6 ; k7 = "model"
+.line	513	settable      r7    k8    k9 ; k9 = true
+.line	513	settable      r7   k10    k9 ; k9 = true
+.line	514	self          r8    r6   k11 ; k11 = "start"
+.line	514	call          r8     2     1
+.line	515	gettabup      r8    u2   k12 ; k12 = "process_autoplay"
+.line	515	settable      r7   k12    r8 ; k12 = "process_autoplay"
+.line	516	gettable      r8    r6   k13 ; k13 = "time"
+.line	518	gettabup      r9    u3   k14 ; k14 = "os"
+.line	518	gettable      r9    r9   k15 ; k15 = "timems"
+.line	518	call          r9     1     2
+.label	l26
+.line	519	self         r10    r6   k16 ; k16 = "is_playing"
+.line	519	call         r10     2     2
+.line	519	test         r10     0
+.line	519	jmp            0   l53
+.line	520	self         r10    r6   k17 ; k17 = "do_tick"
+.line	520	call         r10     2     1
+.line	521	gettabup     r10    u3   k14 ; k14 = "os"
+.line	521	gettable     r10   r10   k15 ; k15 = "timems"
+.line	521	call         r10     1     2
+.line	521	sub          r10   r10    r9
+.line	522	lt             0   k18   r10 ; k18 = 1000
+.line	522	jmp            0   l50
+.line	523	gettable     r11    r6   k13 ; k13 = "time"
+.line	523	sub          r11    r8   r11
+.line	523	div          r11   r11    r8
+.line	523	mul          r11   r11   k20 ; k20 = 100
+.line	523	settable      r3   k19   r11 ; k19 = "progressPosition"
+.line	524	gettabup     r11    u3   k21 ; k21 = "coroutine"
+.line	524	gettable     r11   r11   k22 ; k22 = "yield"
+.line	524	call         r11     1     1
+.line	526	gettabup     r11    u3   k14 ; k14 = "os"
+.line	526	gettable     r11   r11   k15 ; k15 = "timems"
+.line	526	call         r11     1     2
+.line	526	move          r9   r11
+.label	l50
+.line	528	self         r11    r7   k12 ; k12 = "process_autoplay"
+.line	528	call         r11     2     1
+.line	528	jmp            0   l26
+.label	l53
+.line	531	self         r10    r6   k23 ; k23 = "get_log"
+.line	531	call         r10     2     2
+.line	534	newtable     r11     0     0
+.line	535	settable     r11   k24   r10 ; k24 = "log"
+.line	536	gettable     r12   r11   k24 ; k24 = "log"
+.line	536	settable     r12   k25    r1 ; k25 = "start_heroes"
+.line	537	gettable     r12   r11   k24 ; k24 = "log"
+.line	537	settable     r12   k26    r2 ; k26 = "start_enemies"
+.line	538	newtable     r12     0     0
+.line	538	settable     r11   k27   r12 ; k27 = "result"
+.line	539	gettabup     r12    u4   k29 ; k29 = "copy"
+.line	539	gettable     r13   r10   k28 ; k28 = "heroes"
+.line	539	call         r12     2     2
+.line	539	settable     r11   k28   r12 ; k28 = "heroes"
+.line	540	gettabup     r12    u4   k29 ; k29 = "copy"
+.line	540	gettable     r13   r10    k3 ; k3 = "enemies"
+.line	540	call         r12     2     2
+.line	540	settable     r11    k3   r12 ; k3 = "enemies"
+.line	541	gettable     r12   r11   k27 ; k27 = "result"
+.line	541	gettable     r13   r10   k27 ; k27 = "result"
+.line	541	settable     r12   k30   r13 ; k30 = "code"
+.line	543	settable     r11   k31    r5 ; k31 = "opponent"
+.line	544	settable     r11   k32   k33 ; k33 = "titans_bot"
+.line	545	getupval     r12    u5
+.line	545	gettable     r13    r6   k13 ; k13 = "time"
+.line	545	sub          r12   r12   r13
+.line	545	settable     r11   k13   r12 ; k13 = "time"
+.line	547	return       r11     2
+.line	548	return        r0     1
+
+.function	main/f21
+
+.linedefined	550
+.lastlinedefined	578
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"start_thread"
+
+.line	551	self          r2    r0    k0 ; k0 = "start_thread"
+.line	577	closure       r4    f0
+.line	551	call          r2     3     1
+.line	578	return        r0     1
+
+.function	main/f21/f0
+
+.linedefined	551
+.lastlinedefined	577
+.numparams	0
+.is_vararg	0
+.maxstacksize	18
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	1	false
+
+.constant	k0	"battles"
+.constant	k1	1
+.constant	k2	"log"
+.constant	k3	"heroes"
+.constant	k4	"ipairs"
+.constant	k5	"waves"
+.constant	k6	"enemies"
+.constant	k7	"copy"
+.constant	k8	"wave_id"
+.constant	k9	"table"
+.constant	k10	"insert"
+.constant	k11	"hero_info"
+.constant	k12	"enemy_info"
+.constant	k13	"type"
+.constant	k14	"titans_bot"
+.constant	k15	"my_log"
+.constant	k16	true
+.constant	k17	"require"
+.constant	k18	"window.fight_stat.new_fight_stat_modal"
+.constant	k19	"show"
+
+.line	556	newtable      r0     0     0
+.line	557	gettabup      r1    u0    k0 ; k0 = "battles"
+.line	557	gettable      r1    r1    k1 ; k1 = 1
+.line	558	gettable      r2    r1    k2 ; k2 = "log"
+.line	559	gettable      r3    r2    k3 ; k3 = "heroes"
+.line	559	settable      r0    k3    r3 ; k3 = "heroes"
+.line	560	newtable      r3     0     0
+.line	561	gettabup      r4    u1    k4 ; k4 = "ipairs"
+.line	561	gettable      r5    r2    k5 ; k5 = "waves"
+.line	561	call          r4     2     4
+.line	561	jmp            0   l28
+.label	l12
+.line	562	gettabup      r9    u1    k4 ; k4 = "ipairs"
+.line	562	gettable     r10    r8    k6 ; k6 = "enemies"
+.line	562	call          r9     2     4
+.line	562	jmp            0   l26
+.label	l16
+.line	563	gettabup     r14    u2    k7 ; k7 = "copy"
+.line	563	move         r15   r13
+.line	563	call         r14     2     2
+.line	564	gettable     r15    r8    k8 ; k8 = "wave_id"
+.line	564	settable     r14    k8   r15 ; k8 = "wave_id"
+.line	565	gettabup     r15    u1    k9 ; k9 = "table"
+.line	565	gettable     r15   r15   k10 ; k10 = "insert"
+.line	565	move         r16    r3
+.line	565	move         r17   r14
+.line	565	call         r15     3     1
+.label	l26
+.line	562	tforcall      r9     2
+.line	562	tforloop     r11   l16
+.label	l28
+.line	561	tforcall      r4     2
+.line	561	tforloop      r6   l12
+.line	568	settable      r0    k6    r3 ; k6 = "enemies"
+.line	569	settable      r0    k2    r2 ; k2 = "log"
+.line	570	newtable      r4     0     0
+.line	570	settable      r0   k11    r4 ; k11 = "hero_info"
+.line	571	newtable      r4     0     0
+.line	571	settable      r0   k12    r4 ; k12 = "enemy_info"
+.line	572	settable      r0   k13   k14 ; k14 = "titans_bot"
+.line	573	settable      r0   k15   k16 ; k16 = true
+.line	575	gettabup      r4    u1   k17 ; k17 = "require"
+.line	575	loadk         r5   k18 ; k18 = "window.fight_stat.ne" (truncated)
+.line	575	call          r4     2     2
+.line	576	move          r5    r4
+.line	576	move          r6    r0
+.line	576	call          r5     2     2
+.line	576	self          r5    r5   k19 ; k19 = "show"
+.line	576	call          r5     2     1
+.line	577	return        r0     1
+
+.function	main/f22
+
+.linedefined	580
+.lastlinedefined	586
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"stateSelected"
+.constant	k1	"start_thread"
+
+.line	581	gettable      r2    r1    k0 ; k0 = "stateSelected"
+.line	581	test          r2     0
+.line	581	jmp            0    l7
+.line	582	self          r2    r0    k1 ; k1 = "start_thread"
+.line	584	closure       r4    f0
+.line	582	call          r2     3     1
+.label	l7
+.line	586	return        r0     1
+
+.function	main/f22/f0
+
+.linedefined	582
+.lastlinedefined	584
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"battle_start"
+
+.line	583	getupval      r0    u0
+.line	583	self          r0    r0    k0 ; k0 = "battle_start"
+.line	583	call          r0     2     1
+.line	584	return        r0     1
+
+.function	main/f23
+
+.linedefined	588
+.lastlinedefined	592
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.constant	k0	"findWidget"
+.constant	k1	"no_bot"
+.constant	k2	"second_comand"
+.constant	k3	"findSkinWidget"
+.constant	k4	"selector"
+.constant	k5	"visible"
+
+.line	589	self          r2    r1    k0 ; k0 = "findWidget"
+.line	589	loadk         r4    k1 ; k1 = "no_bot"
+.line	589	call          r2     3     2
+.line	590	gettable      r3    r0    k2 ; k2 = "second_comand"
+.line	590	not           r3    r3
+.line	590	settable      r0    k2    r3 ; k2 = "second_comand"
+.line	591	self          r3    r2    k3 ; k3 = "findSkinWidget"
+.line	591	loadk         r5    k4 ; k4 = "selector"
+.line	591	call          r3     3     2
+.line	591	gettable      r4    r0    k2 ; k2 = "second_comand"
+.line	591	settable      r3    k5    r4 ; k5 = "visible"
+.line	592	return        r0     1
+
+.function	main/f24
+
+.linedefined	594
+.lastlinedefined	609
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/titans_editor/editor_wnd.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"bottom_area_1"
+.constant	k3	"bottom_area_2"
+.constant	k4	"visible"
+.constant	k5	"second_comand"
+.constant	k6	"hero_bg"
+.constant	k7	"hero_choose_heroes"
+.constant	k8	"no_bot_panel"
+.constant	k9	"size"
+.constant	k10	"MyGUI"
+.constant	k11	"IntSize"
+.constant	k12	"width"
+.constant	k13	171
+.constant	k14	"position"
+.constant	k15	"IntPoint"
+.constant	k16	"left"
+.constant	k17	210
+.constant	k18	266
+.constant	k19	256
+.constant	k20	"bot_save"
+.constant	k21	260
+
+.line	595	gettable      r2    r0    k0 ; k0 = "root"
+.line	595	self          r2    r2    k1 ; k1 = "findWidget"
+.line	595	loadk         r4    k2 ; k2 = "bottom_area_1"
+.line	595	call          r2     3     2
+.line	596	gettable      r3    r0    k0 ; k0 = "root"
+.line	596	self          r3    r3    k1 ; k1 = "findWidget"
+.line	596	loadk         r5    k3 ; k3 = "bottom_area_2"
+.line	596	call          r3     3     2
+.line	597	gettable      r4    r0    k5 ; k5 = "second_comand"
+.line	597	settable      r3    k4    r4 ; k4 = "visible"
+.line	598	gettable      r4    r0    k0 ; k0 = "root"
+.line	598	self          r4    r4    k1 ; k1 = "findWidget"
+.line	598	loadk         r6    k6 ; k6 = "hero_bg"
+.line	598	call          r4     3     2
+.line	599	gettable      r5    r0    k0 ; k0 = "root"
+.line	599	self          r5    r5    k1 ; k1 = "findWidget"
+.line	599	loadk         r7    k7 ; k7 = "hero_choose_heroes"
+.line	599	call          r5     3     2
+.line	600	gettable      r6    r0    k0 ; k0 = "root"
+.line	600	self          r6    r6    k1 ; k1 = "findWidget"
+.line	600	loadk         r8    k8 ; k8 = "no_bot_panel"
+.line	600	call          r6     3     2
+.line	601	gettabup      r7    u0   k10 ; k10 = "MyGUI"
+.line	601	gettable      r7    r7   k11 ; k11 = "IntSize"
+.line	601	gettable      r8    r4   k12 ; k12 = "width"
+.line	601	sub           r9   k13    r1 ; k13 = 171
+.line	601	call          r7     3     2
+.line	601	settable      r4    k9    r7 ; k9 = "size"
+.line	602	gettabup      r7    u0   k10 ; k10 = "MyGUI"
+.line	602	gettable      r7    r7   k11 ; k11 = "IntSize"
+.line	602	gettable      r8    r5   k12 ; k12 = "width"
+.line	602	sub           r9   k13    r1 ; k13 = 171
+.line	602	call          r7     3     2
+.line	602	settable      r5    k9    r7 ; k9 = "size"
+.line	603	gettabup      r7    u0   k10 ; k10 = "MyGUI"
+.line	603	gettable      r7    r7   k15 ; k15 = "IntPoint"
+.line	603	gettable      r8    r2   k14 ; k14 = "position"
+.line	603	gettable      r8    r8   k16 ; k16 = "left"
+.line	603	sub           r9   k17    r1 ; k17 = 210
+.line	603	call          r7     3     2
+.line	603	settable      r2   k14    r7 ; k14 = "position"
+.line	604	gettabup      r7    u0   k10 ; k10 = "MyGUI"
+.line	604	gettable      r7    r7   k15 ; k15 = "IntPoint"
+.line	604	gettable      r8    r6   k14 ; k14 = "position"
+.line	604	gettable      r8    r8   k16 ; k16 = "left"
+.line	604	sub           r9   k18    r1 ; k18 = 266
+.line	604	call          r7     3     2
+.line	604	settable      r6   k14    r7 ; k14 = "position"
+.line	605	gettabup      r7    u0   k10 ; k10 = "MyGUI"
+.line	605	gettable      r7    r7   k15 ; k15 = "IntPoint"
+.line	605	gettable      r8    r3   k14 ; k14 = "position"
+.line	605	gettable      r8    r8   k16 ; k16 = "left"
+.line	605	loadk         r9   k19 ; k19 = 256
+.line	605	call          r7     3     2
+.line	605	settable      r3   k14    r7 ; k14 = "position"
+.line	607	gettable      r7    r0    k0 ; k0 = "root"
+.line	607	self          r7    r7    k1 ; k1 = "findWidget"
+.line	607	loadk         r9   k20 ; k20 = "bot_save"
+.line	607	call          r7     3     2
+.line	608	gettabup      r8    u0   k10 ; k10 = "MyGUI"
+.line	608	gettable      r8    r8   k15 ; k15 = "IntPoint"
+.line	608	gettable      r9    r7   k14 ; k14 = "position"
+.line	608	gettable      r9    r9   k16 ; k16 = "left"
+.line	608	sub          r10   k21    r1 ; k21 = 260
+.line	608	call          r8     3     2
+.line	608	settable      r7   k14    r8 ; k14 = "position"
+.line	609	return        r0     1
+

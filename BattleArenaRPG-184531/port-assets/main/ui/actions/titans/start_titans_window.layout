@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/actions/bg/back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center" name="content">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1" position="120 4 240 20" align="Top Left">
+				<Property key="Caption" value="#{action.start_titans.title}" />
+				<Property key="TextColour" value="#ffe21d" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 36 468 16">
+				<Property key="TextAlign" value="HCenter Top" />
+				<Property key="Caption" value="#{action.start_titans.text}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="100 55 280 150" name="container" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_blue" position="0 220 420 28" name="items_text">
+				<Property key="TextOutlinexColour" value="#011b2d" />
+				<Property key="Caption" value="#{action.start_titans.items_text}" />
+				<Property key="InheritsPick" value="false" />
+				<Property key="TextAlign" value="Top HCenter" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="ng_common_info" position="376 210 27 20" name="info" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="180 250 120 20" name="gems_lb" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="282 270 200 28" name="vip_points_tb">
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="200 270 80 28" style="Overlapped" name="buy_bnt">
+				<Property key="TextOutlineColour" value="#8b4b00" />
+				<Property key="StateSelected" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

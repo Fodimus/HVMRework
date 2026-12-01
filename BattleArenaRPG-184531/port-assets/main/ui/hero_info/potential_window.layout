@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_hero_info_window" position="-29 0 538 238" layer="Modal" name="_Main" align="Center">
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="6 6 72 24" name="resource_panel">
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 23 24" name="add_essence" style="Overlapped">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="2 1 48 18" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="51 2 18 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="essence" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1" position="80 4 320 24" name="hero_name" />
+		<Widget type="Widget" skin="nx_common_panel" position="6 32 468 20" name="bonus_damage">
+			<Widget type="TextWidget" skin="nx_label_h3" position="6 0 456 20" name="lable">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 56 468 174">
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="6 2 274 14">
+				<Property key="Caption" value="#{hero_info.potential_wnd.descr_1}" />
+				<Property key="WordWrap" value="false" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="Widget" skin="nx_hero_cell_with_level" position="2 13 73 77" align="Top Left" name="hero_cell">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="80 18 200 36" name="paragon">
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 200 36" name="bg_1">
+					<Property key="Colour" value="#969696" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 200 36" name="bg_2">
+					<Property key="Colour" value="#4d4d4d" />
+				</Widget>
+				<Widget type="Widget" skin="common_paragon_icon" position="164 2 32 32" />
+				<Widget type="TextWidget" skin="nx_label_h2" position="164 1 32 32" name="lb">
+					<Property key="TextColour" value="#ffe21d" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="4 2 160 32" name="caption">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="80 56 200 36" name="rank">
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 200 36" name="bg_1">
+					<Property key="Colour" value="#969696" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 200 36" name="bg_2">
+					<Property key="Colour" value="#4d4d4d" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" position="106 5 90 26" name="upgrade_panel">
+					<Widget type="MultistateWidget" skin="nx_hero_rank_frame" position="0 0 90 26" name="upgrade_frame">
+						<Widget type="TextBox" skin="nx_label_h3" position="0 0 90 26" name="upgrade_label" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="4 2 160 32" name="caption">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="80 94 200 36" name="stars">
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 200 36" name="bg_1">
+					<Property key="Colour" value="#969696" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 200 36" name="bg_2">
+					<Property key="Colour" value="#4d4d4d" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="56 8 140 20" name="hero_stars">
+					<UserString key="StarsSize" value="20 19" />
+					<UserString key="StarsStep" value="21" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="4 2 160 32" name="caption">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="80 132 200 36" name="skills">
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 200 36" name="bg_1">
+					<Property key="Colour" value="#969696" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 200 36" name="bg_2">
+					<Property key="Colour" value="#4d4d4d" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="181 8 15 20">
+					<Property key="Image" value="icons.arrow_up_new" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="140 2 40 32" name="lb">
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="4 2 130 32" name="caption">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="#382c18" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="286 2 176 14">
+				<Property key="Caption" value="#{hero_info.potential_wnd.descr_2}" />
+				<Property key="TextColour" value="#ffe21d" />
+				<Property key="WordWrap" value="false" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="286 18 176 150">
+				<Property key="Colour" value="#969696" />
+				<Widget type="TextWidget" skin="nx_label_h1" position="4 2 168 30" name="potential_lb" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 34 168 60">
+					<Property key="Caption" value="#{hero_info.potential_wnd.descr}" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 100 168 16">
+					<Property key="Caption" value="#{hero_info.potential_wnd.upgrade}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_green_button" style="Overlapped" position="43 120 90 26" name="update_bnt">
+					<Property key="StateSelected" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

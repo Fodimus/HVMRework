@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="5 0 412 304" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{settings.SETTINGS}" />
+		<Widget type="Widget" skin="PanelEmpty" position="19 23 76 86" style="Overlapped">
+			<Widget type="Widget" skin="nx_main_vip_frame" position="20 46 36 33" name="vip_frame">
+				<Widget type="MaskTextWidget" skin="ng_common_gold_label" position="9 14 18 9" name="vip_level_icon">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_player_cell_76" position="0 0 76 76" name="user_icon" />
+			<Widget type="TextWidget" skin="nx_player_level_star_micro" position="48 40 22 22" name="level" align="Top Right">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="ng_common_info_small" position="48 9 22 18" name="change_avatar" style="Overlapped">
+				<Property key="Caption" value="" />
+				<Widget type="Widget" skin="ng_common_edit_pen" position="5 2 14 13">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 30 400 71">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="100 6 320 60">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 1 170 26">
+					<Widget type="TextEdit" skin="ng_settings_name_edit" position="10 0 153 24" name="name_edit">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Placeholder" value="#{settings.player_name}" />
+						<Property key="MaxTextLength" value="20" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="170 1 120 26" style="Overlapped" name="change_name">
+					<Property key="Caption" value="#{settings.change_name}" />
+					<Property key="NeedKey" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_blue_button" position="0 41 100 20" style="Overlapped" name="delete_account">
+					<Property key="Caption" value="#{settings.delete_account}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="1 28 200 16" name="team_level">
+					<Property key="Caption" value="#{settings.team_level}" />
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="1 42 200 16" name="max_unit_level">
+					<Property key="Caption" value="#{settings.max_unit_level}" />
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 103 400 30">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h4" position="13 4 250 16" name="id">
+				<Property key="Caption" value="#{settings.id}" />
+				<Property key="TextAlign" value="Bottom Left" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_underline_text_button" position="1 4 250 16" name="copy">
+				<Property key="TextAlign" value="Bottom Left" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_red_button" position="270 3 120 26" style="Overlapped" name="feedback">
+				<Property key="Caption" value="#{settings.send_feedback}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 135 400 35" name="social_panel">
+			<UserString key="CollapsedHeight" value="35" />
+			<UserString key="MaximizedHeight" value="41" />
+			<UserString key="HideHeight" value="38" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="3 3 73 26" align="Left Bottom">
+				<Property key="Caption" value="#{settings.social}:" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="83 2 307 30" align="Left VStretch" name="social_container">
+				<UserString key="ItemSpace" value="4" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 172 400 75" name="settings_panel">
+			<Widget type="Widget" skin="PanelEmpty" position="0 4 400 75">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" position="200 0 200 75" align="Top HStretch" name="language_panel">
+					<Widget type="ImageWidget" skin="ng_common_image_skin" position="18 5 26 26">
+						<Property key="Image" value="icons.settings.language" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button" position="50 6 140 26" name="change_language" style="Overlapped">
+						<Property key="Caption" value="#{settings.change}" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="16 36 25 29">
+					<Property key="Image" value="icons.settings.music" />
+				</Widget>
+				<Widget type="ScrollBar" skin="ng_settings_scroll_bar" position="50 38 150 26" name="music">
+					<Property key="Range" value="101" />
+					<Property key="RangePosition" value="50" />
+					<Property key="MoveToClick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="16 2 25 29">
+					<Property key="Image" value="icons.settings.sound" />
+				</Widget>
+				<Widget type="ScrollBar" skin="ng_settings_scroll_bar" position="50 6 150 26" name="sound">
+					<Property key="Range" value="101" />
+					<Property key="RangePosition" value="50" />
+					<Property key="MoveToClick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="218 34 25 29">
+					<Property key="Image" value="icons.settings.notification" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="250 38 140 26" name="setup_notification" style="Overlapped">
+					<Property key="Caption" value="#{settings.mail}" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_underline_text_button" position="6 285 106 14" name="privacy" align="Bottom Right">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_underline_text_button" position="116 285 96 14" name="terms" align="Bottom Right">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_underline_text_button" position="216 285 148 14" name="consent_btn" align="Bottom Right">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h6" position="365 286 40 16" name="version" align="Bottom Right">
+			<Property key="TextAlign" value="Right VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="275 3 100 28" name="change_server" style="Overlapped">
+			<Property key="Caption" value="#{settings.change}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 250 400 40" align="Bottom HStretch" name="baha_social" />
+	</Widget>
+</MyGUI>

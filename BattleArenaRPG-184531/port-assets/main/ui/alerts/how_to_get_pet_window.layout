@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 370 156" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{how_get_hero.get_herostone}" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 358 119" name="client_bg_right">
+			<Widget type="Widget" skin="nx_common_panel" position="5 5 348 43">
+				<Widget type="Widget" skin="nx_pet_cell_with_level_49" position="0 2 42 42" align="Top Left" name="hero_cell">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="63 13 117 16" align="Top HStretch" name="evo_progress">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h3" position="0 0 117 16" align="Top HCenter" name="evo_progress_label" />
+					<Property key="Colour" value="#fe7100" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="50 11 20 20" name="sphere_icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.loot.icon_pet_sphere" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="185 2 158 39" name="get_info">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="5 51 348 63" name="advice_panel">
+				<Widget type="Widget" skin="PanelEmpty" position="5 4 308 26" align="Right Top" name="button_assignments_block">
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 308 26" name="advice_assignments">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Enabled" value="true" />
+						<Property key="Caption" value="#{how_get_pet.advice.assignments}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_assignments">
+						<Property key="Enabled" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="5 33 308 26" align="Right Top" name="button_action_block">
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 308 26" name="advice_action">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Visible" value="false" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_action">
+						<Property key="Visible" value="false" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

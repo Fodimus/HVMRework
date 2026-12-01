@@ -1,0 +1,587 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	15
+.source	"@shared/gamedata/scripts/SkillHolyTrident.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.battle.area"
+.constant	k2	3001
+.constant	k3	"model.battle.buffs.retract"
+.constant	k4	"relic"
+.constant	k5	"preload_resources"
+.constant	k6	"override_method"
+.constant	k7	"apply_start_change"
+.constant	k8	"stages"
+.constant	k9	"time"
+.constant	k10	0.5
+.constant	k11	"name"
+.constant	k12	"wait"
+.constant	k13	0
+.constant	k14	"activate"
+.constant	k15	"on_start"
+
+.line	7	gettabup      r0    u0    k0 ; k0 = "require"
+.line	7	loadk         r1    k1 ; k1 = "model.battle.area"
+.line	7	call          r0     2     2
+.line	19	closure       r1    f0
+.line	21	loadk         r2    k2 ; k2 = 3001
+.line	22	gettabup      r3    u0    k0 ; k0 = "require"
+.line	22	loadk         r4    k3 ; k3 = "model.battle.buffs.r" (truncated)
+.line	22	call          r3     2     2
+.line	29	closure       r4    f1
+.line	55	closure       r5    f2
+.line	101	closure       r6    f3
+.line	110	closure       r7    f4
+.line	118	closure       r8    f5
+.line	122	closure       r9    f6
+.line	127	closure      r10    f7
+.line	129	gettabup     r11    u0    k4 ; k4 = "relic"
+.line	129	gettabup     r12    u0    k6 ; k6 = "override_method"
+.line	129	gettabup     r13    u0    k4 ; k4 = "relic"
+.line	129	gettable     r13   r13    k5 ; k5 = "preload_resources"
+.line	129	move         r14   r10
+.line	129	call         r12     3     2
+.line	129	settable     r11    k5   r12 ; k5 = "preload_resources"
+.line	130	gettabup     r11    u0    k4 ; k4 = "relic"
+.line	130	gettabup     r12    u0    k6 ; k6 = "override_method"
+.line	130	gettabup     r13    u0    k4 ; k4 = "relic"
+.line	130	gettable     r13   r13    k7 ; k7 = "apply_start_change"
+.line	130	move         r14    r8
+.line	130	call         r12     3     2
+.line	130	settable     r11    k7   r12 ; k7 = "apply_start_change"
+.line	132	gettabup     r11    u0    k4 ; k4 = "relic"
+.line	132	newtable     r12     2     0
+.line	132	newtable     r13     0     2
+.line	133	settable     r13    k9   k10 ; k10 = 0.5
+.line	133	settable     r13   k11   k12 ; k12 = "wait"
+.line	133	newtable     r14     0     3
+.line	134	settable     r14    k9   k13 ; k13 = 0
+.line	134	settable     r14   k11   k14 ; k14 = "activate"
+.line	134	settable     r14   k15    r9 ; k15 = "on_start"
+.line	135	setlist      r12     2     1
+.line	135	settable     r11    k8   r12 ; k8 = "stages"
+.line	135	return        r0     1
+
+.function	main/f0
+
+.linedefined	9
+.lastlinedefined	19
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/gamedata/scripts/SkillHolyTrident.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"common"
+.constant	k1	"is_element_in_table"
+.constant	k2	"affected_units"
+.constant	k3	"add_effect"
+.constant	k4	"def"
+.constant	k5	"Defs"
+.constant	k6	"effects"
+.constant	k7	"by_name"
+.constant	k8	"hit"
+.constant	k9	"table"
+.constant	k10	"insert"
+
+.line	10	move          r3    r0
+.line	10	move          r4    r1
+.line	10	move          r5    r2
+.line	10	call          r3     3     2
+.line	11	test          r3     0
+.line	11	jmp            0   l27
+.line	12	gettabup      r4    u0    k0 ; k0 = "common"
+.line	12	gettable      r4    r4    k1 ; k1 = "is_element_in_table"
+.line	12	gettable      r5    r1    k2 ; k2 = "affected_units"
+.line	12	move          r6    r2
+.line	12	call          r4     3     2
+.line	13	test          r4     1
+.line	13	jmp            0   l27
+.line	14	self          r5    r2    k3 ; k3 = "add_effect"
+.line	14	newtable      r7     0     1
+.line	14	gettabup      r8    u0    k5 ; k5 = "Defs"
+.line	14	gettable      r8    r8    k6 ; k6 = "effects"
+.line	14	gettable      r8    r8    k7 ; k7 = "by_name"
+.line	14	gettable      r8    r8    k8 ; k8 = "hit"
+.line	14	settable      r7    k4    r8 ; k4 = "def"
+.line	14	call          r5     3     1
+.line	15	gettabup      r5    u0    k9 ; k9 = "table"
+.line	15	gettable      r5    r5   k10 ; k10 = "insert"
+.line	15	gettable      r6    r1    k2 ; k2 = "affected_units"
+.line	15	move          r7    r2
+.line	15	call          r5     3     1
+.label	l27
+.line	18	return        r3     2
+.line	19	return        r0     1
+
+.function	main/f1
+
+.linedefined	24
+.lastlinedefined	29
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/gamedata/scripts/SkillHolyTrident.lua"
+
+.constant	k0	"unit"
+.constant	k1	"walk_velocity"
+.constant	k2	1
+.constant	k3	"force_velocity"
+.constant	k4	"speed_mod"
+.constant	k5	2
+.constant	k6	0
+.constant	k7	"update_velocity"
+
+.line	25	gettable      r3    r1    k0 ; k0 = "unit"
+.line	26	gettable      r4    r3    k1 ; k1 = "walk_velocity"
+.line	26	gettable      r5    r1    k3 ; k3 = "force_velocity"
+.line	26	gettable      r6    r1    k4 ; k4 = "speed_mod"
+.line	26	mul           r5    r5    r6
+.line	26	settable      r4    k2    r5 ; k2 = 1
+.line	27	gettable      r4    r3    k1 ; k1 = "walk_velocity"
+.line	27	settable      r4    k5    k6 ; k6 = 0
+.line	28	self          r4    r3    k7 ; k7 = "update_velocity"
+.line	28	call          r4     2     1
+.line	29	return        r0     1
+
+.function	main/f2
+
+.linedefined	31
+.lastlinedefined	55
+.numparams	3
+.is_vararg	0
+.maxstacksize	19
+.source	"@shared/gamedata/scripts/SkillHolyTrident.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	4	true
+
+.constant	k0	"ipairs"
+.constant	k1	"affected_units"
+.constant	k2	"is_stable"
+.constant	k3	"def"
+.constant	k4	"no_retraction"
+.constant	k5	"buff_effects"
+.constant	k6	"immoblilize"
+.constant	k7	"unit"
+.constant	k8	"Defs"
+.constant	k9	"buffs"
+.constant	k10	"by_id"
+.constant	k11	"end_x"
+.constant	k12	"position"
+.constant	k13	2
+.constant	k14	"create"
+.constant	k15	100
+.constant	k16	1.1
+.constant	k17	"do_retraction"
+.constant	k18	"override_method"
+.constant	k19	"force_velocity"
+.constant	k20	"velocity"
+.constant	k21	1
+.constant	k22	"add_buff"
+.constant	k23	"reflection"
+.constant	k24	"Buff"
+.constant	k25	"buff_def"
+.constant	k26	"terminate"
+
+.line	32	gettabup      r3    u0    k0 ; k0 = "ipairs"
+.line	32	gettable      r4    r1    k1 ; k1 = "affected_units"
+.line	32	call          r3     2     4
+.line	32	jmp            0   l49
+.label	l5
+.line	33	self          r8    r7    k2 ; k2 = "is_stable"
+.line	33	call          r8     2     2
+.line	33	test          r8     1
+.line	33	jmp            0   l49
+.line	33	gettable      r8    r7    k3 ; k3 = "def"
+.line	33	gettable      r8    r8    k4 ; k4 = "no_retraction"
+.line	33	test          r8     1
+.line	33	jmp            0   l49
+.line	33	gettable      r8    r7    k5 ; k5 = "buff_effects"
+.line	33	gettable      r8    r8    k6 ; k6 = "immoblilize"
+.line	33	test          r8     1
+.line	33	jmp            0   l49
+.line	34	gettable      r8    r1    k7 ; k7 = "unit"
+.line	35	gettabup      r9    u0    k8 ; k8 = "Defs"
+.line	35	gettable      r9    r9    k9 ; k9 = "buffs"
+.line	35	gettable      r9    r9   k10 ; k10 = "by_id"
+.line	35	getupval     r10    u1
+.line	35	gettable      r9    r9   r10
+.line	36	newtable     r10     2     0
+.line	36	gettable     r11    r1   k11 ; k11 = "end_x"
+.line	36	gettable     r12    r7   k12 ; k12 = "position"
+.line	36	gettable     r12   r12   k13 ; k13 = 2
+.line	36	setlist      r10     2     1
+.line	37	gettabup     r11    u2   k14 ; k14 = "create"
+.line	37	move         r12    r9
+.line	37	move         r13    r7
+.line	37	move         r14    r8
+.line	37	loadk        r15   k15 ; k15 = 100
+.line	37	loadnil      r16     0
+.line	37	loadk        r17   k16 ; k16 = 1.1
+.line	37	move         r18   r10
+.line	37	call         r11     8     2
+.line	38	gettabup     r12    u0   k18 ; k18 = "override_method"
+.line	38	gettable     r13   r11   k17 ; k17 = "do_retraction"
+.line	38	getupval     r14    u3
+.line	38	call         r12     3     2
+.line	38	settable     r11   k17   r12 ; k17 = "do_retraction"
+.line	39	gettable     r12    r1   k20 ; k20 = "velocity"
+.line	39	gettable     r12   r12   k21 ; k21 = 1
+.line	39	settable     r11   k19   r12 ; k19 = "force_velocity"
+.line	40	self         r12    r7   k22 ; k22 = "add_buff"
+.line	40	move         r14   r11
+.line	40	move         r15    r8
+.line	40	call         r12     4     1
+.label	l49
+.line	32	tforcall      r3     2
+.line	32	tforloop      r5    l5
+.line	44	move          r3    r0
+.line	44	move          r4    r1
+.line	44	move          r5    r2
+.line	44	call          r3     3     1
+.line	46	gettable      r3    r1   k23 ; k23 = "reflection"
+.line	46	test          r3     1
+.line	46	jmp            0   l63
+.line	46	gettable      r3    r1   k12 ; k12 = "position"
+.line	46	gettable      r3    r3   k21 ; k21 = 1
+.line	46	gettable      r4    r1   k11 ; k11 = "end_x"
+.line	46	lt             1    r4    r3
+.line	46	jmp            0   l71
+.label	l63
+.line	47	gettable      r3    r1   k23 ; k23 = "reflection"
+.line	47	test          r3     0
+.line	47	jmp            0   l90
+.line	47	gettable      r3    r1   k12 ; k12 = "position"
+.line	47	gettable      r3    r3   k21 ; k21 = 1
+.line	47	gettable      r4    r1   k11 ; k11 = "end_x"
+.line	47	lt             0    r3    r4
+.line	47	jmp            0   l90
+.label	l71
+.line	48	gettabup      r3    u0    k0 ; k0 = "ipairs"
+.line	48	gettable      r4    r1    k1 ; k1 = "affected_units"
+.line	48	call          r3     2     4
+.line	48	jmp            0   l85
+.label	l75
+.line	49	gettabup      r8    u0   k24 ; k24 = "Buff"
+.line	49	gettable      r8    r8   k14 ; k14 = "create"
+.line	49	gettable      r9    r1   k25 ; k25 = "buff_def"
+.line	49	move         r10    r7
+.line	49	gettable     r11    r1    k7 ; k7 = "unit"
+.line	49	call          r8     4     2
+.line	50	self          r9    r7   k22 ; k22 = "add_buff"
+.line	50	move         r11    r8
+.line	50	gettable     r12    r1    k7 ; k7 = "unit"
+.line	50	call          r9     4     1
+.label	l85
+.line	48	tforcall      r3     2
+.line	48	tforloop      r5   l75
+.line	52	self          r3    r1   k26 ; k26 = "terminate"
+.line	52	call          r3     2     1
+.line	53	return        r0     1
+.label	l90
+.line	55	return        r0     1
+
+.function	main/f3
+
+.linedefined	57
+.lastlinedefined	101
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/gamedata/scripts/SkillHolyTrident.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	5	true
+.upvalue	null	1	true
+
+.constant	k0	"unit"
+.constant	k1	"is_alive"
+.constant	k2	"def"
+.constant	k3	"skill"
+.constant	k4	"script_args"
+.constant	k5	1
+.constant	k6	"common"
+.constant	k7	"copy"
+.constant	k8	"position"
+.constant	k9	"direction"
+.constant	k10	"wraptable"
+.constant	k11	"assert"
+.constant	k12	"buff"
+.constant	k13	"time"
+.constant	k14	"get_arg0"
+.constant	k15	"affected_camp"
+.constant	k16	"opp_camp"
+.constant	k17	"effect_scale"
+.constant	k18	0.14
+.constant	k19	"effect"
+.constant	k20	"HeroOdin_epic_5#animation_HeroOdin_epic_5_sp3_spear"
+.constant	k21	"interval"
+.constant	k22	0.1
+.constant	k23	10
+.constant	k24	"z"
+.constant	k25	"reflection"
+.constant	k26	-1
+.constant	k27	"math"
+.constant	k28	"max"
+.constant	k29	-50
+.constant	k30	"min"
+.constant	k31	"battle"
+.constant	k32	"stage_rect"
+.constant	k33	"maxX"
+.constant	k34	50
+.constant	k35	"caster"
+.constant	k36	"velocity"
+.constant	k37	400
+.constant	k38	0
+.constant	k39	"end_x"
+.constant	k40	"aoe"
+.constant	k41	100
+.constant	k42	"step"
+.constant	k43	"affected_units"
+.constant	k44	"buff_def"
+.constant	k45	"create"
+.constant	k46	"update"
+.constant	k47	"override_method"
+.constant	k48	"take_effect_on"
+.constant	k49	"add_area"
+
+.line	58	gettable      r1    r0    k0 ; k0 = "unit"
+.line	60	self          r2    r1    k1 ; k1 = "is_alive"
+.line	60	call          r2     2     2
+.line	60	test          r2     1
+.line	60	jmp            0    l7
+.line	61	return        r0     1
+.label	l7
+.line	64	gettable      r2    r0    k2 ; k2 = "def"
+.line	64	gettable      r2    r2    k3 ; k3 = "skill"
+.line	64	gettable      r2    r2    k4 ; k4 = "script_args"
+.line	64	gettable      r2    r2    k5 ; k5 = 1
+.line	66	gettabup      r3    u0    k6 ; k6 = "common"
+.line	66	gettable      r3    r3    k7 ; k7 = "copy"
+.line	66	gettable      r4    r1    k8 ; k8 = "position"
+.line	66	call          r3     2     2
+.line	67	gettable      r4    r1    k9 ; k9 = "direction"
+.line	67	mul           r4    r4    r2
+.line	67	gettable      r5    r3    k5 ; k5 = 1
+.line	67	add           r4    r4    r5
+.line	70	gettabup      r5    u0    k6 ; k6 = "common"
+.line	70	gettable      r5    r5   k10 ; k10 = "wraptable"
+.line	70	gettabup      r6    u0   k11 ; k11 = "assert"
+.line	70	gettable      r7    r0    k2 ; k2 = "def"
+.line	70	gettable      r7    r7    k3 ; k3 = "skill"
+.line	70	gettable      r7    r7   k12 ; k12 = "buff"
+.line	70	call          r6     2     2
+.line	70	newtable      r7     0     1
+.line	71	self          r8    r0   k14 ; k14 = "get_arg0"
+.line	71	call          r8     2     2
+.line	71	settable      r7   k13    r8 ; k13 = "time"
+.line	70	call          r5     3     2
+.line	74	newtable      r6     0     0
+.line	75	gettable      r7    r1   k16 ; k16 = "opp_camp"
+.line	75	settable      r6   k15    r7 ; k15 = "affected_camp"
+.line	76	settable      r6    k8    r3 ; k8 = "position"
+.line	77	settable      r6   k17   k18 ; k18 = 0.14
+.line	78	settable      r6   k19   k20 ; k20 = "HeroOdin_epic_5#anim" (truncated)
+.line	79	settable      r6   k21   k22 ; k22 = 0.1
+.line	80	settable      r6   k13   k23 ; k23 = 10
+.line	81	settable      r6   k24    k5 ; k5 = 1
+.line	83	gettable      r7    r1    k9 ; k9 = "direction"
+.line	83	eq             1    r7   k26 ; k26 = -1
+.line	83	jmp            0   l44
+.line	83	loadbool      r7     0     1
+.label	l44
+.line	83	loadbool      r7     1     0
+.line	83	settable      r6   k25    r7 ; k25 = "reflection"
+.line	84	gettable      r7    r6   k25 ; k25 = "reflection"
+.line	84	test          r7     0
+.line	84	jmp            0   l56
+.line	84	gettabup      r7    u0   k27 ; k27 = "math"
+.line	84	gettable      r7    r7   k28 ; k28 = "max"
+.line	84	move          r8    r4
+.line	84	loadk         r9   k29 ; k29 = -50
+.line	84	call          r7     3     2
+.line	84	testset       r4    r7     1
+.line	84	jmp            0   l65
+.label	l56
+.line	84	gettabup      r7    u0   k27 ; k27 = "math"
+.line	84	gettable      r7    r7   k30 ; k30 = "min"
+.line	84	move          r8    r4
+.line	84	gettable      r9    r1   k31 ; k31 = "battle"
+.line	84	gettable      r9    r9   k32 ; k32 = "stage_rect"
+.line	84	gettable      r9    r9   k33 ; k33 = "maxX"
+.line	84	add           r9    r9   k34 ; k34 = 50
+.line	84	call          r7     3     2
+.line	84	move          r4    r7
+.label	l65
+.line	86	newtable      r7     0     8
+.line	87	settable      r7   k35    r1 ; k35 = "caster"
+.line	88	gettabup      r8    u0    k6 ; k6 = "common"
+.line	88	gettable      r8    r8    k7 ; k7 = "copy"
+.line	88	gettable      r9    r1    k9 ; k9 = "direction"
+.line	88	call          r8     2     2
+.line	88	settable      r7    k9    r8 ; k9 = "direction"
+.line	89	newtable      r8     2     0
+.line	89	gettable      r9    r1    k9 ; k9 = "direction"
+.line	89	mul           r9    r9   k37 ; k37 = 400
+.line	89	loadk        r10   k38 ; k38 = 0
+.line	89	setlist       r8     2     1
+.line	89	settable      r7   k36    r8 ; k36 = "velocity"
+.line	90	settable      r7   k39    r4 ; k39 = "end_x"
+.line	91	settable      r7   k40   k41 ; k41 = 100
+.line	92	settable      r7   k42   k38 ; k38 = 0
+.line	93	newtable      r8     0     0
+.line	93	settable      r7   k43    r8 ; k43 = "affected_units"
+.line	94	settable      r7   k44    r5 ; k44 = "buff_def"
+.line	97	gettabup      r8    u1   k45 ; k45 = "create"
+.line	97	move          r9    r1
+.line	97	move         r10    r6
+.line	97	move         r11    r7
+.line	97	call          r8     4     2
+.line	98	gettabup      r9    u0   k47 ; k47 = "override_method"
+.line	98	gettable     r10    r8   k46 ; k46 = "update"
+.line	98	getupval     r11    u2
+.line	98	call          r9     3     2
+.line	98	settable      r8   k46    r9 ; k46 = "update"
+.line	99	gettabup      r9    u0   k47 ; k47 = "override_method"
+.line	99	gettable     r10    r8   k48 ; k48 = "take_effect_on"
+.line	99	getupval     r11    u3
+.line	99	call          r9     3     2
+.line	99	settable      r8   k48    r9 ; k48 = "take_effect_on"
+.line	100	gettable      r9    r1   k31 ; k31 = "battle"
+.line	100	self          r9    r9   k49 ; k49 = "add_area"
+.line	100	move         r11    r8
+.line	100	call          r9     3     1
+.line	101	return        r0     1
+
+.function	main/f4
+
+.linedefined	103
+.lastlinedefined	110
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/gamedata/scripts/SkillHolyTrident.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"relic"
+.constant	k1	"active_in_battle"
+.constant	k2	"activate"
+
+.line	104	move          r2    r0
+.line	104	move          r3    r1
+.line	104	call          r2     2     1
+.line	106	gettabup      r2    u0    k0 ; k0 = "relic"
+.line	106	test          r2     0
+.line	106	jmp            0   l15
+.line	106	gettabup      r2    u0    k0 ; k0 = "relic"
+.line	106	gettable      r2    r2    k1 ; k1 = "active_in_battle"
+.line	106	test          r2     1
+.line	106	jmp            0   l15
+.line	107	gettabup      r2    u0    k0 ; k0 = "relic"
+.line	107	self          r2    r2    k2 ; k2 = "activate"
+.line	107	call          r2     2     1
+.line	108	return        r0     1
+.label	l15
+.line	110	return        r0     1
+
+.function	main/f5
+
+.linedefined	112
+.lastlinedefined	118
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/gamedata/scripts/SkillHolyTrident.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"unit"
+.constant	k1	"manual_skill"
+.constant	k2	"finish"
+.constant	k3	"override_method"
+
+.line	113	move          r2    r0
+.line	113	move          r3    r1
+.line	113	call          r2     2     1
+.line	114	gettable      r2    r1    k0 ; k0 = "unit"
+.line	115	test          r2     0
+.line	115	jmp            0   l14
+.line	116	gettable      r3    r2    k1 ; k1 = "manual_skill"
+.line	116	gettabup      r4    u0    k3 ; k3 = "override_method"
+.line	116	gettable      r5    r2    k1 ; k1 = "manual_skill"
+.line	116	gettable      r5    r5    k2 ; k2 = "finish"
+.line	116	getupval      r6    u1
+.line	116	call          r4     3     2
+.line	116	settable      r3    k2    r4 ; k2 = "finish"
+.label	l14
+.line	118	return        r0     1
+
+.function	main/f6
+
+.linedefined	120
+.lastlinedefined	122
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/gamedata/scripts/SkillHolyTrident.lua"
+
+.upvalue	null	6	true
+
+.line	121	getupval      r2    u0
+.line	121	move          r3    r0
+.line	121	call          r2     2     1
+.line	122	return        r0     1
+
+.function	main/f7
+
+.linedefined	124
+.lastlinedefined	127
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/SkillHolyTrident.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"unit"
+.constant	k1	"register_additional_effect"
+.constant	k2	"Defs"
+.constant	k3	"effects"
+.constant	k4	"by_name"
+.constant	k5	"HeroOdin_epic_5_sp3_spear"
+
+.line	125	move          r3    r0
+.line	125	move          r4    r1
+.line	125	move          r5    r2
+.line	125	call          r3     3     1
+.line	126	gettable      r3    r1    k0 ; k0 = "unit"
+.line	126	self          r3    r3    k1 ; k1 = "register_additional_" (truncated)
+.line	126	gettabup      r5    u0    k2 ; k2 = "Defs"
+.line	126	gettable      r5    r5    k3 ; k3 = "effects"
+.line	126	gettable      r5    r5    k4 ; k4 = "by_name"
+.line	126	gettable      r5    r5    k5 ; k5 = "HeroOdin_epic_5_sp3_" (truncated)
+.line	126	call          r3     3     1
+.line	127	return        r0     1
+

@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/actions/bg/back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="4 4 70 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="22 0 38 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1_gold" position="40 5 400 18" name="wnd_title">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="TextOutlineColour" value="#38270a" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="40 23 400 15">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{hero_deal.wnd.descr}" />
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#38270a" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="55 50 150 240" name="main_hero">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="10 80 130 100" name="main_anim_scene" style="Overlapped" />
+				<Widget type="Widget" skin="PanelEmpty" position="5 18 26 60" name="tag_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="10 4 130 16" name="main_hero_name" />
+				<Widget type="TextWidget" skin="nx_label_h4_autosize" position="10 18 130 12" name="main_hero_role" style="Overlapped">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#191919" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="34 154 82 21" align="Top Right" name="benefit_panel" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="0 0 20 21" name="x_label_place">
+						<Widget type="TextWidget" skin="nx_label_h3" position="0 0 20 21" name="x_label">
+							<Property key="TextOutlineColour" value="#710d30" />
+						</Widget>
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="22 0 59 21" name="benefit">
+						<Property key="TextOutlinexColour" value="#011b2d" />
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4_autosize" position="10 174 130 12">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextOutlineColour" value="#191919" />
+					<Property key="Caption" value="#{hero_deal.wnd.sale_descr}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_green_button" position="30 190 90 28" name="buy" style="Overlapped" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="30 216 90 16" name="vip_points">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="345 50 130 240" name="pack_1" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="210 50 130 240" name="pack_2" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list_scroll_right" position="10 30 65 270" name="units_list" align="Left VCenter" style="Overlapped">
+			<Property key="CanvasSize" value="55 270" />
+			<Property key="ItemSize" value="55" />
+			<Property key="VisibleVScroll" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

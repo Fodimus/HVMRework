@@ -1,0 +1,1467 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	13
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.constants"
+.constant	k3	"model.defs"
+.constant	k4	"model.commands"
+.constant	k5	"utils.unit_utils"
+.constant	k6	"class"
+.constant	k7	60
+.constant	k8	"_init"
+.constant	k9	"get_model"
+.constant	k10	"have_active"
+.constant	k11	"get_active_offers"
+.constant	k12	"can_start"
+.constant	k13	"on_app_deactivated"
+.constant	k14	"check_show_on_start"
+.constant	k15	"try_start"
+.constant	k16	"start_offer"
+.constant	k17	"get_triggered"
+.constant	k18	"process"
+.constant	k19	"process_cmd_result"
+.constant	k20	"trigger"
+.constant	k21	"check_offer_trigger"
+.constant	k22	"update_buy_points_offer"
+.constant	k23	"update_ask_item_offer"
+.constant	k24	"update_spend_currency_offer"
+.constant	k25	"update_add_attackpoints_offer"
+.constant	k26	"update_donate_offer"
+.constant	k27	"update_arsenal_chest_open_offer"
+.constant	k28	"update_spend_converter_stone_offer"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.constants"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.commands"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "utils.unit_utils"
+.line	5	call          r4     2     2
+.line	7	gettable      r5    r0    k6 ; k6 = "class"
+.line	7	call          r5     1     2
+.line	15	loadk         r6    k7 ; k7 = 60
+.line	21	closure       r7    f0
+.line	17	settable      r5    k8    r7 ; k8 = "_init"
+.line	25	closure       r7    f1
+.line	23	settable      r5    k9    r7 ; k9 = "get_model"
+.line	29	closure       r7    f2
+.line	27	settable      r5   k10    r7 ; k10 = "have_active"
+.line	33	closure       r7    f3
+.line	31	settable      r5   k11    r7 ; k11 = "get_active_offers"
+.line	42	closure       r7    f4
+.line	35	settable      r5   k12    r7 ; k12 = "can_start"
+.line	47	closure       r7    f5
+.line	44	settable      r5   k13    r7 ; k13 = "on_app_deactivated"
+.line	66	closure       r7    f6
+.line	49	settable      r5   k14    r7 ; k14 = "check_show_on_start"
+.line	95	closure       r7    f7
+.line	68	settable      r5   k15    r7 ; k15 = "try_start"
+.line	101	closure       r7    f8
+.line	97	settable      r5   k16    r7 ; k16 = "start_offer"
+.line	120	closure       r7    f9
+.line	103	settable      r5   k17    r7 ; k17 = "get_triggered"
+.line	127	closure       r7   f10
+.line	122	settable      r5   k18    r7 ; k18 = "process"
+.line	134	closure       r7   f11
+.line	130	settable      r5   k19    r7 ; k19 = "process_cmd_result"
+.line	143	closure       r7   f12
+.line	136	settable      r5   k20    r7 ; k20 = "trigger"
+.line	152	closure       r7   f13
+.line	145	settable      r5   k21    r7 ; k21 = "check_offer_trigger"
+.line	173	closure       r7   f14
+.line	181	closure       r8   f15
+.line	175	settable      r5   k22    r8 ; k22 = "update_buy_points_of" (truncated)
+.line	217	closure       r8   f16
+.line	186	settable      r5   k23    r8 ; k23 = "update_ask_item_offe" (truncated)
+.line	239	closure       r8   f17
+.line	258	closure       r9   f18
+.line	266	closure      r10   f19
+.line	260	settable      r5   k24   r10 ; k24 = "update_spend_currenc" (truncated)
+.line	277	closure      r10   f20
+.line	283	closure      r11   f21
+.line	279	settable      r5   k25   r11 ; k25 = "update_add_attackpoi" (truncated)
+.line	315	closure      r11   f22
+.line	289	settable      r5   k26   r11 ; k26 = "update_donate_offer"
+.line	324	closure      r11   f23
+.line	320	settable      r5   k27   r11 ; k27 = "update_arsenal_chest" (truncated)
+.line	347	closure      r11   f24
+.line	356	closure      r12   f25
+.line	349	settable      r5   k28   r12 ; k28 = "update_spend_convert" (truncated)
+.line	358	return        r5     2
+.line	358	return        r0     1
+
+.function	main/f0
+
+.linedefined	17
+.lastlinedefined	21
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/client/short_offers.lua"
+
+.constant	k0	"_ctx"
+.constant	k1	"offers"
+.constant	k2	"_next_tick"
+.constant	k3	nil
+
+.line	18	settable      r0    k0    r1 ; k0 = "_ctx"
+.line	19	newtable      r2     0     0
+.line	19	settable      r0    k1    r2 ; k1 = "offers"
+.line	20	settable      r0    k2    k3 ; k3 = nil
+.line	21	return        r0     1
+
+.function	main/f1
+
+.linedefined	23
+.lastlinedefined	25
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/client/short_offers.lua"
+
+.constant	k0	"_ctx"
+.constant	k1	"model"
+.constant	k2	"short_offers"
+
+.line	24	gettable      r1    r0    k0 ; k0 = "_ctx"
+.line	24	gettable      r1    r1    k1 ; k1 = "model"
+.line	24	gettable      r1    r1    k2 ; k2 = "short_offers"
+.line	24	return        r1     2
+.line	25	return        r0     1
+
+.function	main/f2
+
+.linedefined	27
+.lastlinedefined	29
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/client/short_offers.lua"
+
+.constant	k0	"get_model"
+.constant	k1	"have_active"
+
+.line	28	self          r2    r0    k0 ; k0 = "get_model"
+.line	28	call          r2     2     2
+.line	28	self          r2    r2    k1 ; k1 = "have_active"
+.line	28	move          r4    r1
+.line	28	tailcall      r2     3
+.line	28	return        r2     0
+.line	29	return        r0     1
+
+.function	main/f3
+
+.linedefined	31
+.lastlinedefined	33
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/client/short_offers.lua"
+
+.constant	k0	"get_model"
+.constant	k1	"get_active"
+
+.line	32	self          r2    r0    k0 ; k0 = "get_model"
+.line	32	call          r2     2     2
+.line	32	self          r2    r2    k1 ; k1 = "get_active"
+.line	32	move          r4    r1
+.line	32	tailcall      r2     3
+.line	32	return        r2     0
+.line	33	return        r0     1
+
+.function	main/f4
+
+.linedefined	35
+.lastlinedefined	42
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"_next_tick"
+.constant	k1	"settings"
+.constant	k2	"short_offer_start_cd"
+.constant	k3	"check_show_on_start"
+
+.line	37	gettable      r2    r0    k0 ; k0 = "_next_tick"
+.line	37	test          r2     1
+.line	37	jmp            0   l10
+.line	38	gettabup      r2    u0    k1 ; k1 = "settings"
+.line	38	gettable      r2    r2    k2 ; k2 = "short_offer_start_cd"
+.line	38	add           r2    r1    r2
+.line	38	settable      r0    k0    r2 ; k0 = "_next_tick"
+.line	39	self          r2    r0    k3 ; k3 = "check_show_on_start"
+.line	39	call          r2     2     1
+.label	l10
+.line	41	gettable      r2    r0    k0 ; k0 = "_next_tick"
+.line	41	le             1    r2    r1
+.line	41	jmp            0   l14
+.line	41	loadbool      r2     0     1
+.label	l14
+.line	41	loadbool      r2     1     0
+.line	41	return        r2     2
+.line	42	return        r0     1
+
+.function	main/f5
+
+.linedefined	44
+.lastlinedefined	47
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"_ctx"
+.constant	k1	"server_time"
+.constant	k2	"application"
+.constant	k3	"profile"
+.constant	k4	"app_deactivated_time"
+
+.line	45	gettable      r1    r0    k0 ; k0 = "_ctx"
+.line	45	self          r1    r1    k1 ; k1 = "server_time"
+.line	45	call          r1     2     2
+.line	46	gettabup      r2    u0    k2 ; k2 = "application"
+.line	46	gettable      r2    r2    k3 ; k3 = "profile"
+.line	46	settable      r2    k4    r1 ; k4 = "app_deactivated_time"
+.line	47	return        r0     1
+
+.function	main/f6
+
+.linedefined	49
+.lastlinedefined	66
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"get_model"
+.constant	k1	"_ctx"
+.constant	k2	"server_time"
+.constant	k3	"settings"
+.constant	k4	"short_offer_show_cd"
+.constant	k5	"application"
+.constant	k6	"profile"
+.constant	k7	"app_deactivated_time"
+.constant	k8	0
+.constant	k9	"log"
+.constant	k10	"debug"
+.constant	k11	"[short_offers] skip show on start reason CD: last_time = "
+.constant	k12	"get_active"
+.constant	k13	"next"
+.constant	k14	"table"
+.constant	k15	"sort"
+.constant	k16	1
+.constant	k17	"name"
+.constant	k18	"checkers_queue"
+.constant	k19	"get_checker"
+.constant	k20	"short_offer"
+.constant	k21	"force_start"
+
+.line	50	self          r1    r0    k0 ; k0 = "get_model"
+.line	50	call          r1     2     2
+.line	51	gettable      r2    r0    k1 ; k1 = "_ctx"
+.line	51	self          r2    r2    k2 ; k2 = "server_time"
+.line	51	call          r2     2     2
+.line	52	gettabup      r3    u0    k3 ; k3 = "settings"
+.line	52	gettable      r3    r3    k4 ; k4 = "short_offer_show_cd"
+.line	53	gettabup      r4    u1    k5 ; k5 = "application"
+.line	53	gettable      r4    r4    k6 ; k6 = "profile"
+.line	53	gettable      r4    r4    k7 ; k7 = "app_deactivated_time"
+.line	53	test          r4     1
+.line	53	jmp            0   l14
+.line	53	loadk         r4    k8 ; k8 = 0
+.label	l14
+.line	54	sub           r5    r2    r4
+.line	54	le             0    r5    r3
+.line	54	jmp            0   l23
+.line	55	gettabup      r5    u1    k9 ; k9 = "log"
+.line	55	gettable      r5    r5   k10 ; k10 = "debug"
+.line	55	loadk         r6   k11 ; k11 = "[short_offers] skip " (truncated)
+.line	55	move          r7    r4
+.line	55	call          r5     3     1
+.line	56	return        r0     1
+.label	l23
+.line	58	self          r5    r1   k12 ; k12 = "get_active"
+.line	58	move          r7    r2
+.line	58	call          r5     3     2
+.line	59	gettabup      r6    u1   k13 ; k13 = "next"
+.line	59	move          r7    r5
+.line	59	call          r6     2     2
+.line	59	test          r6     0
+.line	59	jmp            0   l46
+.line	60	gettabup      r6    u1   k14 ; k14 = "table"
+.line	60	gettable      r6    r6   k15 ; k15 = "sort"
+.line	60	move          r7    r5
+.line	62	closure       r8    f0
+.line	60	call          r6     3     1
+.line	63	gettable      r6    r5   k16 ; k16 = 1
+.line	63	gettable      r6    r6   k17 ; k17 = "name"
+.line	64	gettable      r7    r0    k1 ; k1 = "_ctx"
+.line	64	gettable      r7    r7   k18 ; k18 = "checkers_queue"
+.line	64	self          r7    r7   k19 ; k19 = "get_checker"
+.line	64	loadk         r9   k20 ; k20 = "short_offer"
+.line	64	call          r7     3     2
+.line	64	self          r7    r7   k21 ; k21 = "force_start"
+.line	64	move          r9    r6
+.line	64	call          r7     3     1
+.label	l46
+.line	66	return        r0     1
+
+.function	main/f6/f0
+
+.linedefined	60
+.lastlinedefined	62
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/client/short_offers.lua"
+
+.constant	k0	"end_at"
+
+.line	61	gettable      r2    r0    k0 ; k0 = "end_at"
+.line	61	gettable      r3    r1    k0 ; k0 = "end_at"
+.line	61	lt             1    r2    r3
+.line	61	jmp            0    l6
+.line	61	loadbool      r2     0     1
+.label	l6
+.line	61	loadbool      r2     1     0
+.line	61	return        r2     2
+.line	62	return        r0     1
+
+.function	main/f7
+
+.linedefined	68
+.lastlinedefined	95
+.numparams	2
+.is_vararg	0
+.maxstacksize	18
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	0	false
+.upvalue	null	6	true
+.upvalue	null	2	true
+
+.constant	k0	"get_model"
+.constant	k1	"can_start"
+.constant	k2	"_ctx"
+.constant	k3	"_next_tick"
+.constant	k4	"math"
+.constant	k5	"max"
+.constant	k6	0
+.constant	k7	"get_triggered"
+.constant	k8	"ipairs"
+.constant	k9	"get"
+.constant	k10	"name"
+.constant	k11	"parameter"
+.constant	k12	"log"
+.constant	k13	"info"
+.constant	k14	"[short_offers] try start offer "
+.constant	k15	"with parameter "
+.constant	k16	"start_offer"
+.constant	k17	"settings"
+.constant	k18	"short_offer_start_cd"
+
+.line	69	self          r2    r0    k0 ; k0 = "get_model"
+.line	69	call          r2     2     2
+.line	70	self          r3    r2    k1 ; k1 = "can_start"
+.line	70	gettable      r5    r0    k2 ; k2 = "_ctx"
+.line	70	call          r3     3     3
+.line	71	test          r3     1
+.line	71	jmp            0   l17
+.line	73	gettabup      r5    u0    k4 ; k4 = "math"
+.line	73	gettable      r5    r5    k5 ; k5 = "max"
+.line	73	testset       r6    r4     1
+.line	73	jmp            0   l13
+.line	73	loadk         r6    k6 ; k6 = 0
+.label	l13
+.line	73	gettable      r7    r0    k3 ; k3 = "_next_tick"
+.line	73	call          r5     3     2
+.line	73	settable      r0    k3    r5 ; k3 = "_next_tick"
+.line	74	return        r0     1
+.label	l17
+.line	77	loadnil       r5     1
+.line	78	self          r7    r0    k7 ; k7 = "get_triggered"
+.line	78	call          r7     2     2
+.line	79	gettabup      r8    u0    k8 ; k8 = "ipairs"
+.line	79	move          r9    r7
+.line	79	call          r8     2     4
+.line	79	jmp            0   l36
+.label	l24
+.line	80	self         r13    r2    k9 ; k9 = "get"
+.line	80	gettable     r15   r12   k10 ; k10 = "name"
+.line	80	call         r13     3     2
+.line	81	self         r14   r13    k1 ; k1 = "can_start"
+.line	81	gettable     r16    r0    k2 ; k2 = "_ctx"
+.line	81	move         r17    r1
+.line	81	call         r14     4     2
+.line	81	test         r14     0
+.line	81	jmp            0   l36
+.line	82	gettable      r5   r12   k10 ; k10 = "name"
+.line	83	gettable      r6   r12   k11 ; k11 = "parameter"
+.line	83	jmp            0   l38
+.label	l36
+.line	79	tforcall      r8     2
+.line	79	tforloop     r10   l24
+.label	l38
+.line	88	gettabup      r8    u0   k12 ; k12 = "log"
+.line	88	gettable      r8    r8   k13 ; k13 = "info"
+.line	88	loadk         r9   k14 ; k14 = "[short_offers] try s" (truncated)
+.line	88	move         r10    r5
+.line	88	loadk        r11   k15 ; k15 = "with parameter "
+.line	88	move         r12    r6
+.line	88	call          r8     5     1
+.line	89	self          r8    r0   k16 ; k16 = "start_offer"
+.line	89	move         r10    r5
+.line	89	move         r11    r6
+.line	89	call          r8     4     2
+.line	90	test          r8     1
+.line	90	jmp            0   l56
+.line	91	gettable      r9    r0    k3 ; k3 = "_next_tick"
+.line	91	getupval     r10    u1
+.line	91	add           r9    r9   r10
+.line	91	settable      r0    k3    r9 ; k3 = "_next_tick"
+.line	91	jmp            0   l61
+.label	l56
+.line	93	gettable      r9    r0    k3 ; k3 = "_next_tick"
+.line	93	gettabup     r10    u2   k17 ; k17 = "settings"
+.line	93	gettable     r10   r10   k18 ; k18 = "short_offer_start_cd"
+.line	93	add           r9    r9   r10
+.line	93	settable      r0    k3    r9 ; k3 = "_next_tick"
+.label	l61
+.line	95	return        r0     1
+
+.function	main/f8
+
+.linedefined	97
+.lastlinedefined	101
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"start_short_offer"
+.constant	k1	"offer_name"
+.constant	k2	"item_id"
+.constant	k3	"_ctx"
+.constant	k4	"execute"
+
+.line	98	gettabup      r3    u0    k0 ; k0 = "start_short_offer"
+.line	98	newtable      r4     0     2
+.line	98	settable      r4    k1    r1 ; k1 = "offer_name"
+.line	98	settable      r4    k2    r2 ; k2 = "item_id"
+.line	98	call          r3     2     2
+.line	99	gettable      r4    r0    k3 ; k3 = "_ctx"
+.line	99	self          r4    r4    k4 ; k4 = "execute"
+.line	99	move          r6    r3
+.line	99	call          r4     3     2
+.line	100	return        r4     2
+.line	101	return        r0     1
+
+.function	main/f9
+
+.linedefined	103
+.lastlinedefined	120
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"offers"
+.constant	k2	"triggered"
+.constant	k3	"func"
+.constant	k4	"_ctx"
+.constant	k5	"table"
+.constant	k6	"insert"
+.constant	k7	"name"
+.constant	k8	"parameter"
+
+.line	104	newtable      r1     0     0
+.line	105	gettabup      r2    u0    k0 ; k0 = "pairs"
+.line	105	gettable      r3    r0    k1 ; k1 = "offers"
+.line	105	call          r2     2     4
+.line	105	jmp            0   l28
+.label	l6
+.line	106	gettable      r7    r6    k2 ; k2 = "triggered"
+.line	106	test          r7     0
+.line	106	jmp            0   l28
+.line	107	loadbool      r7     1     0
+.line	108	gettable      r8    r6    k3 ; k3 = "func"
+.line	108	test          r8     0
+.line	108	jmp            0   l18
+.line	109	gettable      r8    r6    k3 ; k3 = "func"
+.line	109	gettable      r9    r0    k4 ; k4 = "_ctx"
+.line	109	move         r10    r6
+.line	109	call          r8     3     2
+.line	109	move          r7    r8
+.label	l18
+.line	111	test          r7     0
+.line	111	jmp            0   l28
+.line	112	gettabup      r8    u0    k5 ; k5 = "table"
+.line	112	gettable      r8    r8    k6 ; k6 = "insert"
+.line	112	move          r9    r1
+.line	112	newtable     r10     0     2
+.line	113	settable     r10    k7    r5 ; k7 = "name"
+.line	114	gettable     r11    r6    k8 ; k8 = "parameter"
+.line	114	settable     r10    k8   r11 ; k8 = "parameter"
+.line	112	call          r8     3     1
+.label	l28
+.line	105	tforcall      r2     2
+.line	105	tforloop      r4    l6
+.line	119	return        r1     2
+.line	120	return        r0     1
+
+.function	main/f10
+
+.linedefined	122
+.lastlinedefined	127
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/client/short_offers.lua"
+
+.constant	k0	"_ctx"
+.constant	k1	"server_time"
+.constant	k2	"can_start"
+.constant	k3	"try_start"
+
+.line	123	gettable      r1    r0    k0 ; k0 = "_ctx"
+.line	123	self          r1    r1    k1 ; k1 = "server_time"
+.line	123	call          r1     2     2
+.line	124	self          r2    r0    k2 ; k2 = "can_start"
+.line	124	move          r4    r1
+.line	124	call          r2     3     2
+.line	124	test          r2     0
+.line	124	jmp            0   l12
+.line	125	self          r2    r0    k3 ; k3 = "try_start"
+.line	125	move          r4    r1
+.line	125	call          r2     3     1
+.label	l12
+.line	127	return        r0     1
+
+.function	main/f11
+
+.linedefined	130
+.lastlinedefined	134
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"check_offer_trigger"
+
+.line	131	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	131	testset       r3    r1     1
+.line	131	jmp            0    l5
+.line	131	newtable      r3     0     0
+.label	l5
+.line	131	call          r2     2     4
+.line	131	jmp            0   l10
+.label	l7
+.line	132	self          r7    r0    k1 ; k1 = "check_offer_trigger"
+.line	132	move          r9    r6
+.line	132	call          r7     3     1
+.label	l10
+.line	131	tforcall      r2     2
+.line	131	tforloop      r4    l7
+.line	134	return        r0     1
+
+.function	main/f12
+
+.linedefined	136
+.lastlinedefined	143
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"log"
+.constant	k1	"debug"
+.constant	k2	"[short_offers] triggered "
+.constant	k3	"offers"
+.constant	k4	"triggered"
+.constant	k5	true
+.constant	k6	"func"
+
+.line	137	gettabup      r3    u0    k0 ; k0 = "log"
+.line	137	gettable      r3    r3    k1 ; k1 = "debug"
+.line	137	loadk         r4    k2 ; k2 = "[short_offers] trigg" (truncated)
+.line	137	move          r5    r1
+.line	137	call          r3     3     1
+.line	138	gettable      r3    r0    k3 ; k3 = "offers"
+.line	138	gettable      r3    r3    r1
+.line	138	test          r3     1
+.line	138	jmp            0   l13
+.line	139	gettable      r3    r0    k3 ; k3 = "offers"
+.line	139	newtable      r4     0     0
+.line	139	settable      r3    r1    r4
+.label	l13
+.line	141	gettable      r3    r0    k3 ; k3 = "offers"
+.line	141	gettable      r3    r3    r1
+.line	141	settable      r3    k4    k5 ; k5 = true
+.line	142	gettable      r3    r0    k3 ; k3 = "offers"
+.line	142	gettable      r3    r3    r1
+.line	142	settable      r3    k6    r2 ; k6 = "func"
+.line	143	return        r0     1
+
+.function	main/f13
+
+.linedefined	145
+.lastlinedefined	152
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/client/short_offers.lua"
+
+.constant	k0	"name"
+.constant	k1	"update_"
+.constant	k2	"_offer"
+
+.line	146	gettable      r2    r1    k0 ; k0 = "name"
+.line	146	test          r2     0
+.line	146	jmp            0   l15
+.line	147	loadk         r2    k1 ; k1 = "update_"
+.line	147	gettable      r3    r1    k0 ; k0 = "name"
+.line	147	loadk         r4    k2 ; k2 = "_offer"
+.line	147	concat        r2    r2    r4
+.line	148	gettable      r3    r0    r2
+.line	148	test          r3     0
+.line	148	jmp            0   l15
+.line	149	gettable      r3    r0    r2
+.line	149	move          r4    r0
+.line	149	move          r5    r1
+.line	149	call          r3     3     1
+.label	l15
+.line	152	return        r0     1
+
+.function	main/f14
+
+.linedefined	158
+.lastlinedefined	173
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"log"
+.constant	k1	"debug"
+.constant	k2	"[short_offers] check tournament_pack"
+.constant	k3	"short_offers"
+.constant	k4	"by_offer_name"
+.constant	k5	"short_offer_tournament_pack"
+.constant	k6	"related_action_time"
+.constant	k7	0
+.constant	k8	"server_time"
+.constant	k9	"model"
+.constant	k10	"actions"
+.constant	k11	"tournament"
+.constant	k12	"get_info"
+.constant	k13	"active"
+.constant	k14	"end_at"
+
+.line	161	gettabup      r1    u0    k0 ; k0 = "log"
+.line	161	gettable      r1    r1    k1 ; k1 = "debug"
+.line	161	loadk         r2    k2 ; k2 = "[short_offers] check" (truncated)
+.line	161	call          r1     2     1
+.line	162	gettabup      r1    u1    k3 ; k3 = "short_offers"
+.line	162	gettable      r1    r1    k4 ; k4 = "by_offer_name"
+.line	162	gettable      r1    r1    k5 ; k5 = "short_offer_tourname" (truncated)
+.line	163	test          r1     1
+.line	163	jmp            0   l12
+.line	164	loadbool      r2     0     0
+.line	164	return        r2     2
+.label	l12
+.line	166	gettable      r2    r1    k6 ; k6 = "related_action_time"
+.line	166	test          r2     1
+.line	166	jmp            0   l16
+.line	166	loadk         r2    k7 ; k7 = 0
+.label	l16
+.line	167	self          r3    r0    k8 ; k8 = "server_time"
+.line	167	call          r3     2     2
+.line	168	gettable      r4    r0    k9 ; k9 = "model"
+.line	168	gettable      r4    r4   k10 ; k10 = "actions"
+.line	168	gettable      r4    r4   k11 ; k11 = "tournament"
+.line	168	self          r4    r4   k12 ; k12 = "get_info"
+.line	168	move          r6    r3
+.line	168	call          r4     3     2
+.line	169	gettable      r5    r4   k13 ; k13 = "active"
+.line	169	test          r5     0
+.line	169	jmp            0   l34
+.line	170	gettable      r5    r4   k14 ; k14 = "end_at"
+.line	170	sub           r5    r5    r3
+.line	170	lt             1    r2    r5
+.line	170	jmp            0   l32
+.line	170	loadbool      r5     0     1
+.label	l32
+.line	170	loadbool      r5     1     0
+.line	170	return        r5     2
+.label	l34
+.line	172	loadbool      r5     0     0
+.line	172	return        r5     2
+.line	173	return        r0     1
+
+.function	main/f15
+
+.linedefined	175
+.lastlinedefined	181
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	7	true
+
+.constant	k0	"type"
+.constant	k1	"skillpoints"
+.constant	k2	"trigger"
+.constant	k3	"short_offer_bargain_pack"
+.constant	k4	"tournament_tickets"
+.constant	k5	"short_offer_tournament_pack"
+
+.line	176	gettable      r2    r1    k0 ; k0 = "type"
+.line	176	test          r2     0
+.line	176	jmp            0   l11
+.line	176	gettable      r2    r1    k0 ; k0 = "type"
+.line	176	eq             0    r2    k1 ; k1 = "skillpoints"
+.line	176	jmp            0   l11
+.line	177	self          r2    r0    k2 ; k2 = "trigger"
+.line	177	loadk         r4    k3 ; k3 = "short_offer_bargain_" (truncated)
+.line	177	call          r2     3     1
+.line	177	jmp            0   l18
+.label	l11
+.line	178	gettable      r2    r1    k0 ; k0 = "type"
+.line	178	eq             0    r2    k4 ; k4 = "tournament_tickets"
+.line	178	jmp            0   l18
+.line	179	self          r2    r0    k2 ; k2 = "trigger"
+.line	179	loadk         r4    k5 ; k5 = "short_offer_tourname" (truncated)
+.line	179	getupval      r5    u0
+.line	179	call          r2     4     1
+.label	l18
+.line	181	return        r0     1
+
+.function	main/f16
+
+.linedefined	186
+.lastlinedefined	217
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	2	true
+.upvalue	null	4	true
+.upvalue	null	0	false
+
+.constant	k0	"item_id"
+.constant	k1	"short_offer_fighter_pack"
+.constant	k2	"get_hero_with_stone"
+.constant	k3	"is_premium"
+.constant	k4	"id"
+.constant	k5	"log"
+.constant	k6	"debug"
+.constant	k7	"[short_offers] ask_item: hero is legend"
+.constant	k8	"_ctx"
+.constant	k9	"model"
+.constant	k10	"squad"
+.constant	k11	"pvp_arena"
+.constant	k12	"dump"
+.constant	k13	"pairs"
+.constant	k14	"[short_offers] ask_item: hero dont use in pvp"
+.constant	k15	"exec_time"
+.constant	k16	"server_time"
+.constant	k17	"short_offers"
+.constant	k18	"was_hero_used_recently"
+.constant	k19	"[short_offers] ask_item: hero used in action"
+.constant	k20	"trigger"
+.constant	k21	"offers"
+.constant	k22	"parameter"
+
+.line	187	gettable      r2    r1    k0 ; k0 = "item_id"
+.line	187	test          r2     0
+.line	187	jmp            0   l74
+.line	188	loadk         r2    k1 ; k1 = "short_offer_fighter_" (truncated)
+.line	189	getupval      r3    u0
+.line	189	self          r3    r3    k2 ; k2 = "get_hero_with_stone"
+.line	189	gettable      r5    r1    k0 ; k0 = "item_id"
+.line	189	call          r3     3     2
+.line	190	test          r3     0
+.line	190	jmp            0   l16
+.line	190	gettabup      r4    u1    k3 ; k3 = "is_premium"
+.line	190	gettable      r5    r3    k4 ; k4 = "id"
+.line	190	call          r4     2     2
+.line	190	test          r4     0
+.line	190	jmp            0   l21
+.label	l16
+.line	192	gettabup      r4    u2    k5 ; k5 = "log"
+.line	192	gettable      r4    r4    k6 ; k6 = "debug"
+.line	192	loadk         r5    k7 ; k7 = "[short_offers] ask_i" (truncated)
+.line	192	call          r4     2     1
+.line	193	return        r0     1
+.label	l21
+.line	195	gettable      r4    r0    k8 ; k8 = "_ctx"
+.line	195	gettable      r4    r4    k9 ; k9 = "model"
+.line	195	gettable      r4    r4   k10 ; k10 = "squad"
+.line	195	gettable      r4    r4   k11 ; k11 = "pvp_arena"
+.line	195	self          r4    r4   k12 ; k12 = "dump"
+.line	195	call          r4     2     2
+.line	196	loadbool      r5     0     0
+.line	197	gettabup      r6    u2   k13 ; k13 = "pairs"
+.line	197	move          r7    r4
+.line	197	call          r6     2     4
+.line	197	jmp            0   l37
+.label	l32
+.line	198	gettable     r11    r3    k4 ; k4 = "id"
+.line	198	eq             0   r10   r11
+.line	198	jmp            0   l37
+.line	199	loadbool      r5     1     0
+.line	199	jmp            0   l39
+.label	l37
+.line	197	tforcall      r6     2
+.line	197	tforloop      r8   l32
+.label	l39
+.line	203	test          r5     1
+.line	203	jmp            0   l46
+.line	205	gettabup      r6    u2    k5 ; k5 = "log"
+.line	205	gettable      r6    r6    k6 ; k6 = "debug"
+.line	205	loadk         r7   k14 ; k14 = "[short_offers] ask_i" (truncated)
+.line	205	call          r6     2     1
+.line	206	return        r0     1
+.label	l46
+.line	208	gettable      r6    r0    k8 ; k8 = "_ctx"
+.line	208	gettable      r6    r6   k15 ; k15 = "exec_time"
+.line	208	test          r6     1
+.line	208	jmp            0   l53
+.line	208	gettable      r6    r0    k8 ; k8 = "_ctx"
+.line	208	self          r6    r6   k16 ; k16 = "server_time"
+.line	208	call          r6     2     2
+.label	l53
+.line	209	gettable      r7    r0    k8 ; k8 = "_ctx"
+.line	209	gettable      r7    r7    k9 ; k9 = "model"
+.line	209	gettable      r7    r7   k17 ; k17 = "short_offers"
+.line	209	self          r7    r7   k18 ; k18 = "was_hero_used_recent" (truncated)
+.line	209	gettable      r9    r3    k4 ; k4 = "id"
+.line	209	move         r10    r6
+.line	209	call          r7     4     2
+.line	209	test          r7     0
+.line	209	jmp            0   l67
+.line	211	gettabup      r7    u2    k5 ; k5 = "log"
+.line	211	gettable      r7    r7    k6 ; k6 = "debug"
+.line	211	loadk         r8   k19 ; k19 = "[short_offers] ask_i" (truncated)
+.line	211	call          r7     2     1
+.line	212	return        r0     1
+.label	l67
+.line	214	self          r7    r0   k20 ; k20 = "trigger"
+.line	214	move          r9    r2
+.line	214	call          r7     3     1
+.line	215	gettable      r7    r0   k21 ; k21 = "offers"
+.line	215	gettable      r7    r7    r2
+.line	215	gettable      r8    r1    k0 ; k0 = "item_id"
+.line	215	settable      r7   k22    r8 ; k22 = "parameter"
+.label	l74
+.line	217	return        r0     1
+
+.function	main/f17
+
+.linedefined	223
+.lastlinedefined	239
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"log"
+.constant	k1	"debug"
+.constant	k2	"[short_offers] check generous_pack"
+.constant	k3	10000000
+.constant	k4	500
+.constant	k5	"model"
+.constant	k6	"user"
+.constant	k7	"resources"
+.constant	k8	"gold"
+.constant	k9	0
+.constant	k10	"ipairs"
+.constant	k11	"skin_currency"
+
+.line	226	gettabup      r1    u0    k0 ; k0 = "log"
+.line	226	gettable      r1    r1    k1 ; k1 = "debug"
+.line	226	loadk         r2    k2 ; k2 = "[short_offers] check" (truncated)
+.line	226	call          r1     2     1
+.line	227	loadk         r1    k3 ; k3 = 10000000
+.line	228	loadk         r2    k4 ; k4 = 500
+.line	229	gettable      r3    r0    k5 ; k5 = "model"
+.line	229	gettable      r3    r3    k6 ; k6 = "user"
+.line	229	gettable      r3    r3    k7 ; k7 = "resources"
+.line	229	gettable      r3    r3    k8 ; k8 = "gold"
+.line	229	lt             0    r3    r1
+.line	229	jmp            0   l29
+.line	230	loadk         r3    k9 ; k9 = 0
+.line	231	gettabup      r4    u0   k10 ; k10 = "ipairs"
+.line	231	gettabup      r5    u1   k11 ; k11 = "skin_currency"
+.line	231	call          r4     2     4
+.line	231	jmp            0   l23
+.label	l18
+.line	232	gettable      r9    r0    k5 ; k5 = "model"
+.line	232	gettable      r9    r9    k6 ; k6 = "user"
+.line	232	gettable      r9    r9    k7 ; k7 = "resources"
+.line	232	gettable      r9    r9    r8
+.line	232	add           r3    r3    r9
+.label	l23
+.line	231	tforcall      r4     2
+.line	231	tforloop      r6   l18
+.line	234	lt             0    r3    r2
+.line	234	jmp            0   l29
+.line	235	loadbool      r4     1     0
+.line	235	return        r4     2
+.label	l29
+.line	238	loadbool      r3     0     0
+.line	238	return        r3     2
+.line	239	return        r0     1
+
+.function	main/f18
+
+.linedefined	241
+.lastlinedefined	258
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"log"
+.constant	k1	"debug"
+.constant	k2	"[short_offers] check bonus_skin_pack"
+.constant	k3	1000
+.constant	k4	500
+.constant	k5	"server_time"
+.constant	k6	"model"
+.constant	k7	"user"
+.constant	k8	"get_energy"
+.constant	k9	0
+.constant	k10	"ipairs"
+.constant	k11	"skin_currency"
+.constant	k12	"resources"
+
+.line	244	gettabup      r1    u0    k0 ; k0 = "log"
+.line	244	gettable      r1    r1    k1 ; k1 = "debug"
+.line	244	loadk         r2    k2 ; k2 = "[short_offers] check" (truncated)
+.line	244	call          r1     2     1
+.line	245	loadk         r1    k3 ; k3 = 1000
+.line	246	loadk         r2    k4 ; k4 = 500
+.line	247	self          r3    r0    k5 ; k5 = "server_time"
+.line	247	call          r3     2     2
+.line	248	gettable      r4    r0    k6 ; k6 = "model"
+.line	248	gettable      r4    r4    k7 ; k7 = "user"
+.line	248	self          r4    r4    k8 ; k8 = "get_energy"
+.line	248	move          r6    r3
+.line	248	call          r4     3     2
+.line	248	lt             0    r4    r1
+.line	248	jmp            0   l32
+.line	249	loadk         r4    k9 ; k9 = 0
+.line	250	gettabup      r5    u0   k10 ; k10 = "ipairs"
+.line	250	gettabup      r6    u1   k11 ; k11 = "skin_currency"
+.line	250	call          r5     2     4
+.line	250	jmp            0   l26
+.label	l21
+.line	251	gettable     r10    r0    k6 ; k6 = "model"
+.line	251	gettable     r10   r10    k7 ; k7 = "user"
+.line	251	gettable     r10   r10   k12 ; k12 = "resources"
+.line	251	gettable     r10   r10    r9
+.line	251	add           r4    r4   r10
+.label	l26
+.line	250	tforcall      r5     2
+.line	250	tforloop      r7   l21
+.line	253	lt             0    r4    r2
+.line	253	jmp            0   l32
+.line	254	loadbool      r5     1     0
+.line	254	return        r5     2
+.label	l32
+.line	257	loadbool      r4     0     0
+.line	257	return        r4     2
+.line	258	return        r0     1
+
+.function	main/f19
+
+.linedefined	260
+.lastlinedefined	266
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	1	true
+.upvalue	null	8	true
+.upvalue	null	9	true
+
+.constant	k0	"currency"
+.constant	k1	"sign_chaos"
+.constant	k2	"sign_order"
+.constant	k3	"sign_nature"
+.constant	k4	"sign_darkness"
+.constant	k5	"sign_soul"
+.constant	k6	"trigger"
+.constant	k7	"short_offer_generous_pack"
+.constant	k8	"short_offer_bonus_skin_pack"
+
+.line	261	gettable      r2    r1    k0 ; k0 = "currency"
+.line	261	test          r2     0
+.line	261	jmp            0   l37
+.line	261	gettable      r2    r1    k0 ; k0 = "currency"
+.line	261	gettabup      r3    u0    k0 ; k0 = "currency"
+.line	261	gettable      r3    r3    k1 ; k1 = "sign_chaos"
+.line	261	eq             1    r2    r3
+.line	261	jmp            0   l29
+.line	261	gettable      r2    r1    k0 ; k0 = "currency"
+.line	261	gettabup      r3    u0    k0 ; k0 = "currency"
+.line	261	gettable      r3    r3    k2 ; k2 = "sign_order"
+.line	261	eq             1    r2    r3
+.line	261	jmp            0   l29
+.line	262	gettable      r2    r1    k0 ; k0 = "currency"
+.line	262	gettabup      r3    u0    k0 ; k0 = "currency"
+.line	262	gettable      r3    r3    k3 ; k3 = "sign_nature"
+.line	262	eq             1    r2    r3
+.line	262	jmp            0   l29
+.line	262	gettable      r2    r1    k0 ; k0 = "currency"
+.line	262	gettabup      r3    u0    k0 ; k0 = "currency"
+.line	262	gettable      r3    r3    k4 ; k4 = "sign_darkness"
+.line	262	eq             1    r2    r3
+.line	262	jmp            0   l29
+.line	262	gettable      r2    r1    k0 ; k0 = "currency"
+.line	262	gettabup      r3    u0    k0 ; k0 = "currency"
+.line	262	gettable      r3    r3    k5 ; k5 = "sign_soul"
+.line	262	eq             0    r2    r3
+.line	262	jmp            0   l37
+.label	l29
+.line	263	self          r2    r0    k6 ; k6 = "trigger"
+.line	263	loadk         r4    k7 ; k7 = "short_offer_generous" (truncated)
+.line	263	getupval      r5    u1
+.line	263	call          r2     4     1
+.line	264	self          r2    r0    k6 ; k6 = "trigger"
+.line	264	loadk         r4    k8 ; k8 = "short_offer_bonus_sk" (truncated)
+.line	264	getupval      r5    u2
+.line	264	call          r2     4     1
+.label	l37
+.line	266	return        r0     1
+
+.function	main/f20
+
+.linedefined	271
+.lastlinedefined	277
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"log"
+.constant	k1	"debug"
+.constant	k2	"[short_offers] check special_pack"
+.constant	k3	5
+.constant	k4	"server_time"
+.constant	k5	"model"
+.constant	k6	"user"
+.constant	k7	"get_attackpoints"
+
+.line	273	gettabup      r1    u0    k0 ; k0 = "log"
+.line	273	gettable      r1    r1    k1 ; k1 = "debug"
+.line	273	loadk         r2    k2 ; k2 = "[short_offers] check" (truncated)
+.line	273	call          r1     2     1
+.line	274	loadk         r1    k3 ; k3 = 5
+.line	275	self          r2    r0    k4 ; k4 = "server_time"
+.line	275	call          r2     2     2
+.line	276	gettable      r3    r0    k5 ; k5 = "model"
+.line	276	gettable      r3    r3    k6 ; k6 = "user"
+.line	276	self          r3    r3    k7 ; k7 = "get_attackpoints"
+.line	276	move          r5    r2
+.line	276	call          r3     3     2
+.line	276	lt             1    r3    r1
+.line	276	jmp            0   l16
+.line	276	loadbool      r3     0     1
+.label	l16
+.line	276	loadbool      r3     1     0
+.line	276	return        r3     2
+.line	277	return        r0     1
+
+.function	main/f21
+
+.linedefined	279
+.lastlinedefined	283
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	10	true
+
+.constant	k0	"amount"
+.constant	k1	0
+.constant	k2	"trigger"
+.constant	k3	"short_offer_special_pack"
+
+.line	280	gettable      r2    r1    k0 ; k0 = "amount"
+.line	280	test          r2     0
+.line	280	jmp            0   l11
+.line	280	gettable      r2    r1    k0 ; k0 = "amount"
+.line	280	lt             0    r2    k1 ; k1 = 0
+.line	280	jmp            0   l11
+.line	281	self          r2    r0    k2 ; k2 = "trigger"
+.line	281	loadk         r4    k3 ; k3 = "short_offer_special_" (truncated)
+.line	281	getupval      r5    u0
+.line	281	call          r2     4     1
+.label	l11
+.line	283	return        r0     1
+
+.function	main/f22
+
+.linedefined	289
+.lastlinedefined	315
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"type"
+.constant	k1	"donate_type"
+.constant	k2	"month"
+.constant	k3	"weekly_hero"
+.constant	k4	"trigger"
+.constant	k5	"short_offer_hero_pack"
+.constant	k6	"event_sale"
+.constant	k7	"id"
+.constant	k8	"at"
+.constant	k9	"_ctx"
+.constant	k10	"model"
+.constant	k11	"actions"
+.constant	k12	"get_def_by_product_id"
+.constant	k13	"ipairs"
+.constant	k14	"rewards"
+.constant	k15	"extra_reward_type"
+.constant	k16	"pair_chest"
+.constant	k17	"offer_shop"
+.constant	k18	"offer_pack_items"
+.constant	k19	"by_id"
+.constant	k20	"action_name"
+.constant	k21	"offer_shop_hero_pack"
+.constant	k22	"short_offer"
+.constant	k23	"server_time"
+.constant	k24	"_next_tick"
+.constant	k25	"settings"
+.constant	k26	"short_offer_start_cd"
+
+.line	290	gettable      r2    r1    k0 ; k0 = "type"
+.line	290	test          r2     0
+.line	290	jmp            0   l18
+.line	290	gettable      r2    r1    k0 ; k0 = "type"
+.line	290	gettabup      r3    u0    k1 ; k1 = "donate_type"
+.line	290	gettable      r3    r3    k2 ; k2 = "month"
+.line	290	eq             1    r2    r3
+.line	290	jmp            0   l14
+.line	290	gettable      r2    r1    k0 ; k0 = "type"
+.line	290	gettabup      r3    u0    k1 ; k1 = "donate_type"
+.line	290	gettable      r3    r3    k3 ; k3 = "weekly_hero"
+.line	290	eq             0    r2    r3
+.line	290	jmp            0   l18
+.label	l14
+.line	291	self          r2    r0    k4 ; k4 = "trigger"
+.line	291	loadk         r4    k5 ; k5 = "short_offer_hero_pac" (truncated)
+.line	291	call          r2     3     1
+.line	291	jmp            0   l95
+.label	l18
+.line	292	gettable      r2    r1    k0 ; k0 = "type"
+.line	292	test          r2     0
+.line	292	jmp            0   l58
+.line	292	gettable      r2    r1    k0 ; k0 = "type"
+.line	292	gettabup      r3    u0    k1 ; k1 = "donate_type"
+.line	292	gettable      r3    r3    k6 ; k6 = "event_sale"
+.line	292	eq             0    r2    r3
+.line	292	jmp            0   l58
+.line	293	gettable      r2    r1    k7 ; k7 = "id"
+.line	293	test          r2     0
+.line	293	jmp            0   l95
+.line	293	gettable      r2    r1    k8 ; k8 = "at"
+.line	293	test          r2     0
+.line	293	jmp            0   l95
+.line	294	gettable      r2    r0    k9 ; k9 = "_ctx"
+.line	294	gettable      r2    r2   k10 ; k10 = "model"
+.line	294	gettable      r2    r2   k11 ; k11 = "actions"
+.line	294	gettable      r2    r2    k6 ; k6 = "event_sale"
+.line	294	self          r2    r2   k12 ; k12 = "get_def_by_product_i" (truncated)
+.line	294	gettable      r4    r1    k7 ; k7 = "id"
+.line	294	gettable      r5    r1    k8 ; k8 = "at"
+.line	294	call          r2     4     2
+.line	295	test          r2     1
+.line	295	jmp            0   l43
+.line	295	return        r0     1
+.label	l43
+.line	296	gettabup      r3    u1   k13 ; k13 = "ipairs"
+.line	296	gettable      r4    r2   k14 ; k14 = "rewards"
+.line	296	call          r3     2     4
+.line	296	jmp            0   l55
+.label	l47
+.line	297	gettable      r8    r7    k0 ; k0 = "type"
+.line	297	gettabup      r9    u0   k15 ; k15 = "extra_reward_type"
+.line	297	gettable      r9    r9   k16 ; k16 = "pair_chest"
+.line	297	eq             0    r8    r9
+.line	297	jmp            0   l55
+.line	298	self          r8    r0    k4 ; k4 = "trigger"
+.line	298	loadk        r10    k5 ; k5 = "short_offer_hero_pac" (truncated)
+.line	298	call          r8     3     1
+.label	l55
+.line	296	tforcall      r3     2
+.line	296	tforloop      r5   l47
+.line	301	jmp            0   l95
+.label	l58
+.line	302	gettable      r2    r1    k0 ; k0 = "type"
+.line	302	gettabup      r3    u0    k1 ; k1 = "donate_type"
+.line	302	gettable      r3    r3   k17 ; k17 = "offer_shop"
+.line	302	eq             0    r2    r3
+.line	302	jmp            0   l80
+.line	303	gettable      r2    r1    k7 ; k7 = "id"
+.line	303	test          r2     0
+.line	303	jmp            0   l95
+.line	304	gettabup      r2    u2   k18 ; k18 = "offer_pack_items"
+.line	304	gettable      r2    r2   k19 ; k19 = "by_id"
+.line	304	gettable      r3    r1    k7 ; k7 = "id"
+.line	304	gettable      r2    r2    r3
+.line	305	test          r2     1
+.line	305	jmp            0   l73
+.line	305	return        r0     1
+.label	l73
+.line	306	gettable      r3    r2   k20 ; k20 = "action_name"
+.line	306	eq             0    r3   k21 ; k21 = "offer_shop_hero_pack"
+.line	306	jmp            0   l95
+.line	307	self          r3    r0    k4 ; k4 = "trigger"
+.line	307	loadk         r5    k5 ; k5 = "short_offer_hero_pac" (truncated)
+.line	307	call          r3     3     1
+.line	309	jmp            0   l95
+.label	l80
+.line	310	gettable      r2    r1    k0 ; k0 = "type"
+.line	310	test          r2     0
+.line	310	jmp            0   l95
+.line	310	gettable      r2    r1    k0 ; k0 = "type"
+.line	310	gettabup      r3    u0    k1 ; k1 = "donate_type"
+.line	310	gettable      r3    r3   k22 ; k22 = "short_offer"
+.line	310	eq             0    r2    r3
+.line	310	jmp            0   l95
+.line	312	gettable      r2    r0    k9 ; k9 = "_ctx"
+.line	312	self          r2    r2   k23 ; k23 = "server_time"
+.line	312	call          r2     2     2
+.line	313	gettabup      r3    u2   k25 ; k25 = "settings"
+.line	313	gettable      r3    r3   k26 ; k26 = "short_offer_start_cd"
+.line	313	add           r3    r2    r3
+.line	313	settable      r0   k24    r3 ; k24 = "_next_tick"
+.label	l95
+.line	315	return        r0     1
+
+.function	main/f23
+
+.linedefined	320
+.lastlinedefined	324
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/client/short_offers.lua"
+
+.constant	k0	"type"
+.constant	k1	"price"
+.constant	k2	"legend"
+.constant	k3	0
+.constant	k4	"trigger"
+.constant	k5	"short_offer_legendary_pack"
+
+.line	321	gettable      r2    r1    k0 ; k0 = "type"
+.line	321	test          r2     0
+.line	321	jmp            0   l16
+.line	321	gettable      r2    r1    k1 ; k1 = "price"
+.line	321	test          r2     0
+.line	321	jmp            0   l16
+.line	321	gettable      r2    r1    k0 ; k0 = "type"
+.line	321	eq             0    r2    k2 ; k2 = "legend"
+.line	321	jmp            0   l16
+.line	321	gettable      r2    r1    k1 ; k1 = "price"
+.line	321	lt             0    k3    r2 ; k3 = 0
+.line	321	jmp            0   l16
+.line	322	self          r2    r0    k4 ; k4 = "trigger"
+.line	322	loadk         r4    k5 ; k5 = "short_offer_legendar" (truncated)
+.line	322	call          r2     3     1
+.label	l16
+.line	324	return        r0     1
+
+.function	main/f24
+
+.linedefined	329
+.lastlinedefined	347
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"log"
+.constant	k1	"debug"
+.constant	k2	"[short_offers] check conversion_pack"
+.constant	k3	"short_offers"
+.constant	k4	"by_offer_name"
+.constant	k5	"short_offer_conversion_pack"
+.constant	k6	"related_action_time"
+.constant	k7	0
+.constant	k8	5
+.constant	k9	"server_time"
+.constant	k10	"model"
+.constant	k11	"actions"
+.constant	k12	"quantum_converter"
+.constant	k13	"get_info"
+.constant	k14	"active"
+.constant	k15	"counter"
+.constant	k16	"end_at"
+
+.line	333	gettabup      r2    u0    k0 ; k0 = "log"
+.line	333	gettable      r2    r2    k1 ; k1 = "debug"
+.line	333	loadk         r3    k2 ; k2 = "[short_offers] check" (truncated)
+.line	333	call          r2     2     1
+.line	334	gettabup      r2    u1    k3 ; k3 = "short_offers"
+.line	334	gettable      r2    r2    k4 ; k4 = "by_offer_name"
+.line	334	gettable      r2    r2    k5 ; k5 = "short_offer_conversi" (truncated)
+.line	335	test          r2     1
+.line	335	jmp            0   l12
+.line	336	loadbool      r3     0     0
+.line	336	return        r3     2
+.label	l12
+.line	338	gettable      r3    r2    k6 ; k6 = "related_action_time"
+.line	338	test          r3     1
+.line	338	jmp            0   l16
+.line	338	loadk         r3    k7 ; k7 = 0
+.label	l16
+.line	339	loadk         r4    k8 ; k8 = 5
+.line	340	self          r5    r0    k9 ; k9 = "server_time"
+.line	340	call          r5     2     2
+.line	341	gettable      r6    r0   k10 ; k10 = "model"
+.line	341	gettable      r6    r6   k11 ; k11 = "actions"
+.line	341	gettable      r6    r6   k12 ; k12 = "quantum_converter"
+.line	341	self          r6    r6   k13 ; k13 = "get_info"
+.line	341	move          r8    r5
+.line	341	call          r6     3     2
+.line	342	gettable      r7    r6   k14 ; k14 = "active"
+.line	342	test          r7     0
+.line	342	jmp            0   l41
+.line	343	gettable      r7    r1   k15 ; k15 = "counter"
+.line	343	test          r7     1
+.line	343	jmp            0   l32
+.line	343	loadk         r7    k7 ; k7 = 0
+.label	l32
+.line	344	gettable      r8    r6   k16 ; k16 = "end_at"
+.line	344	sub           r8    r8    r5
+.line	344	lt             0    r3    r8
+.line	344	jmp            0   l38
+.line	344	lt             1    r4    r7
+.line	344	jmp            0   l39
+.label	l38
+.line	344	loadbool      r8     0     1
+.label	l39
+.line	344	loadbool      r8     1     0
+.line	344	return        r8     2
+.label	l41
+.line	346	loadbool      r7     0     0
+.line	346	return        r7     2
+.line	347	return        r0     1
+
+.function	main/f25
+
+.linedefined	349
+.lastlinedefined	356
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/client/short_offers.lua"
+
+.upvalue	null	11	true
+
+.constant	k0	"amount"
+.constant	k1	0
+.constant	k2	"short_offer_conversion_pack"
+.constant	k3	"trigger"
+.constant	k4	"offers"
+.constant	k5	"counter"
+
+.line	350	gettable      r2    r1    k0 ; k0 = "amount"
+.line	350	test          r2     0
+.line	350	jmp            0   l23
+.line	350	gettable      r2    r1    k0 ; k0 = "amount"
+.line	350	lt             0    k1    r2 ; k1 = 0
+.line	350	jmp            0   l23
+.line	351	loadk         r2    k2 ; k2 = "short_offer_conversi" (truncated)
+.line	352	self          r3    r0    k3 ; k3 = "trigger"
+.line	352	move          r5    r2
+.line	352	getupval      r6    u0
+.line	352	call          r3     4     1
+.line	353	gettable      r3    r0    k4 ; k4 = "offers"
+.line	353	gettable      r3    r3    r2
+.line	353	gettable      r3    r3    k5 ; k5 = "counter"
+.line	353	test          r3     1
+.line	353	jmp            0   l18
+.line	353	loadk         r3    k1 ; k1 = 0
+.label	l18
+.line	354	gettable      r4    r0    k4 ; k4 = "offers"
+.line	354	gettable      r4    r4    r2
+.line	354	gettable      r5    r1    k0 ; k0 = "amount"
+.line	354	add           r5    r3    r5
+.line	354	settable      r4    k5    r5 ; k5 = "counter"
+.label	l23
+.line	356	return        r0     1
+

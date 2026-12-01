@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" position="0 0 64 30" name="root" style="Popup" layer="Popup">
+		<UserString key="OriginSize" value="64 30" />
+		<UserString key="MaxSize" value="150 50" />
+		<UserString key="ShowSound" value="tap_gui" />
+		<Widget type="Widget" skin="PanelEmpty" position="9 9 46 12" align="Stretch" name="content">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="ng_label_autosize" position="0 0 46 12" align="Stretch" name="descr">
+				<UserString key="NeedResize" value="true" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextColour" value="#ffe21d" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

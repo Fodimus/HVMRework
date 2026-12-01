@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 120 212" align="Top Left" name="element_cell">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="2 0 116 212" name="element_bg">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="5 5 106 166" name="container">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="1 1 22 22" name="hot">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="2 1 20 21">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="hot_count">
+							<Property key="Caption" value="x5" />
+							<Property key="TextOutlineColour" value="#710d30" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 101 129" name="items_container" />
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="5 137 96 14" name="vip_points_tb">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="15 176 86 26" name="price_btn" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="15 176 86 26" name="completed" TextAlign="Center">
+				<Property key="Caption" value="#{action_skin.bought}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

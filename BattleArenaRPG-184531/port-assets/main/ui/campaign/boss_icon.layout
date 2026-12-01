@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 58 90" style="Overlapped" name="cell" align="Top Left">
+		<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="3 6 52 52" name="frame">
+			<Property key="Multistate" value="2" />
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="4 4 44 44" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="ProgressBar" skin="nx_common_progress" position="6 67 47 12" name="progress">
+			<Property key="Colour" value="#50FF47" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="ng_label_autosize" position="2 1 43 10" name="progress_label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_7_ol" />
+				<Property key="TextOutlineColour" value="#38270a" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="0 0 58 16">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 2 11 11">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 440 296" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 80 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="4 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="22 1 54 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1" position="85 4 270 20" name="title" align="Top Left">
+			<Property key="Caption" value="#{action.rune_pack.title}" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="5 28 430 16" name="descr" align="Top Left">
+			<Property key="Caption" value="#{rune_pack.descr}" />
+			<Property key="TextColour" value="#fbcc0f" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="5 50 140 240" name="pack_1">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="150 50 140 240" name="pack_2">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="295 50 140 240" name="pack_3">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

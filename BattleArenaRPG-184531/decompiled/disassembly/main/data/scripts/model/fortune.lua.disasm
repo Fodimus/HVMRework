@@ -1,0 +1,4035 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	16
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.constants"
+.constant	k2	"utils.common"
+.constant	k3	"model.defs"
+.constant	k4	"model.random"
+.constant	k5	"model.drop"
+.constant	k6	"model.drop_with_arena"
+.constant	k7	"model.chest_drop"
+.constant	k8	"utils.time"
+.constant	k9	"utils.rune_utils"
+.constant	k10	"fortune_action"
+.constant	k11	3
+.constant	k12	86400
+.constant	k13	"process_login"
+.constant	k14	"get_action_info"
+.constant	k15	"get_season_def"
+.constant	k16	"setup_seed"
+.constant	k17	"update_seed"
+.constant	k18	"update_season"
+.constant	k19	"add_coins"
+.constant	k20	"get_coins"
+.constant	k21	"add_progress"
+.constant	k22	"get_progress"
+.constant	k23	"get_need_progress"
+.constant	k24	"get_legend_taken"
+.constant	k25	"get_fortune_chests"
+.constant	k26	"add_attempts"
+.constant	k27	"get_attempts"
+.constant	k28	"get_unique_rewards"
+.constant	k29	"get_simple_rewards"
+.constant	k30	"build_show_reward_list"
+.constant	k31	"mix_rewards"
+.constant	k32	"get_available_indexes"
+.constant	k33	"mix_correction"
+.constant	k34	"get_exceptions"
+.constant	k35	"save_exceptions"
+.constant	k36	"set_next_reward"
+.constant	k37	"have_reward"
+.constant	k38	"take_reward"
+.constant	k39	"get_unique_reward_id"
+.constant	k40	"generate_fortune_chest_reward"
+.constant	k41	"generate_reward"
+.constant	k42	"add_guaranteed_drop"
+.constant	k43	"have_old_reward"
+.constant	k44	"send_reward_mail"
+.constant	k45	"get_reward_coins"
+.constant	k46	"unique_rewards_is_taken"
+.constant	k47	"save_unique_reward"
+.constant	k48	"load_unique_reward"
+.constant	k49	"setup_unique_rewards"
+.constant	k50	"build_drop_list"
+.constant	k51	"have_pass"
+.constant	k52	"day_reset_time"
+.constant	k53	"do_purchase"
+.constant	k54	"need_pass_mail"
+.constant	k55	"send_pass_mail"
+.constant	k56	"sale_available"
+.constant	k57	"buyed_pass_id"
+.constant	k58	"find_skins"
+.constant	k59	"get_skins_exeptions"
+.constant	k60	"do_gems_offer_purchase"
+.constant	k61	"get_gems_buy_count"
+.constant	k62	"get_relic"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "model.constants"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "utils.common"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.random"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.drop"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "model.drop_with_aren" (truncated)
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "model.chest_drop"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "utils.time"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "utils.rune_utils"
+.line	9	call          r8     2     2
+.line	11	newtable      r9     0     0
+.line	12	loadk        r10   k10 ; k10 = "fortune_action"
+.line	13	loadk        r11   k11 ; k11 = 3
+.line	14	loadk        r12   k12 ; k12 = 86400
+.line	23	closure      r13    f0
+.line	16	settable      r9   k13   r13 ; k13 = "process_login"
+.line	28	closure      r13    f1
+.line	25	settable      r9   k14   r13 ; k14 = "get_action_info"
+.line	34	closure      r13    f2
+.line	30	settable      r9   k15   r13 ; k15 = "get_season_def"
+.line	41	closure      r13    f3
+.line	36	settable      r9   k16   r13 ; k16 = "setup_seed"
+.line	48	closure      r13    f4
+.line	43	settable      r9   k17   r13 ; k17 = "update_seed"
+.line	63	closure      r13    f5
+.line	52	settable      r9   k18   r13 ; k18 = "update_season"
+.line	73	closure      r13    f6
+.line	65	settable      r9   k19   r13 ; k19 = "add_coins"
+.line	77	closure      r13    f7
+.line	75	settable      r9   k20   r13 ; k20 = "get_coins"
+.line	83	closure      r13    f8
+.line	79	settable      r9   k21   r13 ; k21 = "add_progress"
+.line	93	closure      r13    f9
+.line	85	settable      r9   k22   r13 ; k22 = "get_progress"
+.line	102	closure      r13   f10
+.line	95	settable      r9   k23   r13 ; k23 = "get_need_progress"
+.line	112	closure      r13   f11
+.line	104	settable      r9   k24   r13 ; k24 = "get_legend_taken"
+.line	122	closure      r13   f12
+.line	114	settable      r9   k25   r13 ; k25 = "get_fortune_chests"
+.line	134	closure      r13   f13
+.line	124	settable      r9   k26   r13 ; k26 = "add_attempts"
+.line	144	closure      r13   f14
+.line	136	settable      r9   k27   r13 ; k27 = "get_attempts"
+.line	151	closure      r13   f15
+.line	148	settable      r9   k28   r13 ; k28 = "get_unique_rewards"
+.line	186	closure      r13   f16
+.line	153	settable      r9   k29   r13 ; k29 = "get_simple_rewards"
+.line	202	closure      r13   f17
+.line	188	settable      r9   k30   r13 ; k30 = "build_show_reward_li" (truncated)
+.line	206	closure      r13   f18
+.line	257	closure      r14   f19
+.line	208	settable      r9   k31   r14 ; k31 = "mix_rewards"
+.line	282	closure      r14   f20
+.line	259	settable      r9   k32   r14 ; k32 = "get_available_indexe" (truncated)
+.line	317	closure      r14   f21
+.line	284	settable      r9   k33   r14 ; k33 = "mix_correction"
+.line	333	closure      r14   f22
+.line	319	settable      r9   k34   r14 ; k34 = "get_exceptions"
+.line	352	closure      r14   f23
+.line	335	settable      r9   k35   r14 ; k35 = "save_exceptions"
+.line	395	closure      r14   f24
+.line	356	settable      r9   k36   r14 ; k36 = "set_next_reward"
+.line	399	closure      r14   f25
+.line	397	settable      r9   k37   r14 ; k37 = "have_reward"
+.line	493	closure      r14   f26
+.line	401	settable      r9   k38   r14 ; k38 = "take_reward"
+.line	501	closure      r14   f27
+.line	495	settable      r9   k39   r14 ; k39 = "get_unique_reward_id"
+.line	542	closure      r14   f28
+.line	503	settable      r9   k40   r14 ; k40 = "generate_fortune_che" (truncated)
+.line	561	closure      r14   f29
+.line	544	settable      r9   k41   r14 ; k41 = "generate_reward"
+.line	583	closure      r14   f30
+.line	563	settable      r9   k42   r14 ; k42 = "add_guaranteed_drop"
+.line	599	closure      r14   f31
+.line	587	settable      r9   k43   r14 ; k43 = "have_old_reward"
+.line	631	closure      r14   f32
+.line	601	settable      r9   k44   r14 ; k44 = "send_reward_mail"
+.line	642	closure      r14   f33
+.line	633	settable      r9   k45   r14 ; k45 = "get_reward_coins"
+.line	655	closure      r14   f34
+.line	644	settable      r9   k46   r14 ; k46 = "unique_rewards_is_ta" (truncated)
+.line	663	closure      r14   f35
+.line	657	settable      r9   k47   r14 ; k47 = "save_unique_reward"
+.line	675	closure      r14   f36
+.line	665	settable      r9   k48   r14 ; k48 = "load_unique_reward"
+.line	707	closure      r14   f37
+.line	677	settable      r9   k49   r14 ; k49 = "setup_unique_rewards"
+.line	734	closure      r14   f38
+.line	709	settable      r9   k50   r14 ; k50 = "build_drop_list"
+.line	748	closure      r14   f39
+.line	736	settable      r9   k51   r14 ; k51 = "have_pass"
+.line	752	closure      r14   f40
+.line	750	settable      r9   k52   r14 ; k52 = "day_reset_time"
+.line	816	closure      r14   f41
+.line	754	settable      r9   k53   r14 ; k53 = "do_purchase"
+.line	824	closure      r14   f42
+.line	818	settable      r9   k54   r14 ; k54 = "need_pass_mail"
+.line	851	closure      r14   f43
+.line	826	settable      r9   k55   r14 ; k55 = "send_pass_mail"
+.line	863	closure      r14   f44
+.line	853	settable      r9   k56   r14 ; k56 = "sale_available"
+.line	882	closure      r14   f45
+.line	865	settable      r9   k57   r14 ; k57 = "buyed_pass_id"
+.line	893	closure      r14   f46
+.line	884	settable      r9   k58   r14 ; k58 = "find_skins"
+.line	914	closure      r14   f47
+.line	895	settable      r9   k59   r14 ; k59 = "get_skins_exeptions"
+.line	950	closure      r14   f48
+.line	916	settable      r9   k60   r14 ; k60 = "do_gems_offer_purcha" (truncated)
+.line	959	closure      r14   f49
+.line	952	settable      r9   k61   r14 ; k61 = "get_gems_buy_count"
+.line	967	closure      r14   f50
+.line	989	closure      r15   f51
+.line	969	settable      r9   k62   r15 ; k62 = "get_relic"
+.line	991	return        r9     2
+.line	991	return        r0     1
+
+.function	main/f0
+
+.linedefined	16
+.lastlinedefined	23
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"have_old_reward"
+.constant	k1	"send_reward_mail"
+.constant	k2	"need_pass_mail"
+.constant	k3	"send_pass_mail"
+
+.line	17	self          r2    r0    k0 ; k0 = "have_old_reward"
+.line	17	move          r4    r1
+.line	17	call          r2     3     2
+.line	17	test          r2     0
+.line	17	jmp            0    l9
+.line	18	self          r2    r0    k1 ; k1 = "send_reward_mail"
+.line	18	move          r4    r1
+.line	18	call          r2     3     1
+.label	l9
+.line	20	self          r2    r0    k2 ; k2 = "need_pass_mail"
+.line	20	move          r4    r1
+.line	20	call          r2     3     2
+.line	20	test          r2     0
+.line	20	jmp            0   l17
+.line	21	self          r2    r0    k3 ; k3 = "send_pass_mail"
+.line	21	move          r4    r1
+.line	21	call          r2     3     1
+.label	l17
+.line	23	return        r0     1
+
+.function	main/f1
+
+.linedefined	25
+.lastlinedefined	28
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	10	true
+
+.constant	k0	"root"
+.constant	k1	"actions"
+.constant	k2	"get"
+
+.line	26	gettable      r2    r0    k0 ; k0 = "root"
+.line	26	gettable      r2    r2    k1 ; k1 = "actions"
+.line	26	self          r2    r2    k2 ; k2 = "get"
+.line	26	getupval      r4    u0
+.line	26	move          r5    r1
+.line	26	call          r2     4     2
+.line	27	return        r2     2
+.line	28	return        r0     1
+
+.function	main/f2
+
+.linedefined	30
+.lastlinedefined	34
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"get_action_info"
+.constant	k1	"exec_time"
+.constant	k2	"def"
+.constant	k3	"season_def"
+
+.line	31	self          r2    r0    k0 ; k0 = "get_action_info"
+.line	31	gettable      r4    r1    k1 ; k1 = "exec_time"
+.line	31	call          r2     3     2
+.line	32	gettable      r3    r2    k2 ; k2 = "def"
+.line	32	gettable      r3    r3    k3 ; k3 = "season_def"
+.line	33	return        r3     2
+.line	34	return        r0     1
+
+.function	main/f3
+
+.linedefined	36
+.lastlinedefined	41
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"info"
+.constant	k1	"seed"
+.constant	k2	0
+.constant	k3	"rand"
+.constant	k4	"rand32"
+
+.line	37	gettable      r2    r0    k0 ; k0 = "info"
+.line	37	gettable      r2    r2    k1 ; k1 = "seed"
+.line	37	eq             0    r2    k2 ; k2 = 0
+.line	37	jmp            0   l10
+.line	38	gettable      r2    r1    k3 ; k3 = "rand"
+.line	38	self          r2    r2    k4 ; k4 = "rand32"
+.line	38	call          r2     2     2
+.line	39	gettable      r3    r0    k0 ; k0 = "info"
+.line	39	settable      r3    k1    r2 ; k1 = "seed"
+.label	l10
+.line	41	return        r0     1
+
+.function	main/f4
+
+.linedefined	43
+.lastlinedefined	48
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"info"
+.constant	k1	"seed"
+.constant	k2	"rand32"
+
+.line	44	gettable      r1    r0    k0 ; k0 = "info"
+.line	44	gettable      r1    r1    k1 ; k1 = "seed"
+.line	45	getupval      r2    u0
+.line	45	move          r3    r1
+.line	45	call          r2     2     2
+.line	46	self          r3    r2    k2 ; k2 = "rand32"
+.line	46	call          r3     2     2
+.line	47	gettable      r4    r0    k0 ; k0 = "info"
+.line	47	settable      r4    k1    r3 ; k1 = "seed"
+.line	48	return        r0     1
+
+.function	main/f5
+
+.linedefined	52
+.lastlinedefined	63
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"get_action_info"
+.constant	k1	"info"
+.constant	k2	"last_season"
+.constant	k3	"def"
+.constant	k4	"id"
+.constant	k5	"legend_taken"
+.constant	k6	0
+.constant	k7	"rewards"
+.constant	k8	"fortune_chests"
+.constant	k9	"rewards_list"
+.constant	k10	"next_reward"
+.constant	k11	"unique_rewards"
+.constant	k12	"legend_progress"
+
+.line	53	self          r2    r0    k0 ; k0 = "get_action_info"
+.line	53	move          r4    r1
+.line	53	call          r2     3     2
+.line	54	gettable      r3    r0    k1 ; k1 = "info"
+.line	54	gettable      r3    r3    k2 ; k2 = "last_season"
+.line	54	gettable      r4    r2    k3 ; k3 = "def"
+.line	54	gettable      r4    r4    k4 ; k4 = "id"
+.line	54	eq             1    r3    r4
+.line	54	jmp            0   l22
+.line	55	gettable      r3    r0    k1 ; k1 = "info"
+.line	55	settable      r3    k5    k6 ; k6 = 0
+.line	56	gettable      r3    r0    k7 ; k7 = "rewards"
+.line	56	settable      r3    k8    k6 ; k6 = 0
+.line	57	gettable      r3    r0    k7 ; k7 = "rewards"
+.line	57	settable      r3    k9    k6 ; k6 = 0
+.line	58	gettable      r3    r0    k7 ; k7 = "rewards"
+.line	58	settable      r3   k10    k6 ; k6 = 0
+.line	59	gettable      r3    r0    k7 ; k7 = "rewards"
+.line	59	settable      r3   k11    k6 ; k6 = 0
+.line	60	gettable      r3    r0    k1 ; k1 = "info"
+.line	60	settable      r3   k12    k6 ; k6 = 0
+.label	l22
+.line	62	gettable      r3    r0    k1 ; k1 = "info"
+.line	62	gettable      r4    r2    k3 ; k3 = "def"
+.line	62	gettable      r4    r4    k4 ; k4 = "id"
+.line	62	settable      r3    k2    r4 ; k2 = "last_season"
+.line	63	return        r0     1
+
+.function	main/f6
+
+.linedefined	65
+.lastlinedefined	73
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"get_coins"
+.constant	k1	0
+.constant	k2	"info"
+.constant	k3	"coins"
+.constant	k4	"update_season"
+
+.line	66	self          r3    r0    k0 ; k0 = "get_coins"
+.line	66	call          r3     2     2
+.line	67	add           r4    r3    r1
+.line	68	lt             0    r4    k1 ; k1 = 0
+.line	68	jmp            0    l7
+.line	69	loadk         r4    k1 ; k1 = 0
+.label	l7
+.line	71	gettable      r5    r0    k2 ; k2 = "info"
+.line	71	settable      r5    k3    r4 ; k3 = "coins"
+.line	72	self          r5    r0    k4 ; k4 = "update_season"
+.line	72	move          r7    r2
+.line	72	call          r5     3     1
+.line	73	return        r0     1
+
+.function	main/f7
+
+.linedefined	75
+.lastlinedefined	77
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"info"
+.constant	k1	"coins"
+
+.line	76	gettable      r1    r0    k0 ; k0 = "info"
+.line	76	gettable      r1    r1    k1 ; k1 = "coins"
+.line	76	return        r1     2
+.line	77	return        r0     1
+
+.function	main/f8
+
+.linedefined	79
+.lastlinedefined	83
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"get_progress"
+.constant	k1	1
+.constant	k2	"info"
+.constant	k3	"legend_progress"
+
+.line	80	self          r2    r0    k0 ; k0 = "get_progress"
+.line	80	move          r4    r1
+.line	80	call          r2     3     2
+.line	81	add           r3    r2    k1 ; k1 = 1
+.line	82	gettable      r4    r0    k2 ; k2 = "info"
+.line	82	settable      r4    k3    r3 ; k3 = "legend_progress"
+.line	83	return        r0     1
+
+.function	main/f9
+
+.linedefined	85
+.lastlinedefined	93
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"info"
+.constant	k1	"last_season"
+.constant	k2	"get_action_info"
+.constant	k3	"active"
+.constant	k4	"def"
+.constant	k5	"id"
+.constant	k6	0
+.constant	k7	"legend_progress"
+
+.line	86	gettable      r2    r0    k0 ; k0 = "info"
+.line	86	gettable      r2    r2    k1 ; k1 = "last_season"
+.line	87	self          r3    r0    k2 ; k2 = "get_action_info"
+.line	87	move          r5    r1
+.line	87	call          r3     3     2
+.line	88	gettable      r4    r3    k3 ; k3 = "active"
+.line	88	test          r4     0
+.line	88	jmp            0   l16
+.line	88	gettable      r4    r3    k4 ; k4 = "def"
+.line	88	gettable      r4    r4    k5 ; k5 = "id"
+.line	88	eq             1    r4    r2
+.line	88	jmp            0   l16
+.line	89	loadk         r4    k6 ; k6 = 0
+.line	89	return        r4     2
+.line	89	jmp            0   l19
+.label	l16
+.line	91	gettable      r4    r0    k0 ; k0 = "info"
+.line	91	gettable      r4    r4    k7 ; k7 = "legend_progress"
+.line	91	return        r4     2
+.label	l19
+.line	93	return        r0     1
+
+.function	main/f10
+
+.linedefined	95
+.lastlinedefined	102
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"get_legend_taken"
+.constant	k1	1
+.constant	k2	"fortune_legend_progress"
+.constant	k3	"by_number"
+.constant	k4	"by_number_sorted"
+.constant	k5	"rolls"
+
+.line	96	self          r2    r0    k0 ; k0 = "get_legend_taken"
+.line	96	move          r4    r1
+.line	96	call          r2     3     2
+.line	96	add           r2    r2    k1 ; k1 = 1
+.line	97	gettabup      r3    u0    k2 ; k2 = "fortune_legend_progr" (truncated)
+.line	97	gettable      r3    r3    k3 ; k3 = "by_number"
+.line	97	gettable      r3    r3    r2
+.line	98	test          r3     1
+.line	98	jmp            0   l16
+.line	99	gettabup      r4    u0    k2 ; k2 = "fortune_legend_progr" (truncated)
+.line	99	gettable      r4    r4    k3 ; k3 = "by_number"
+.line	99	gettabup      r5    u0    k2 ; k2 = "fortune_legend_progr" (truncated)
+.line	99	gettable      r5    r5    k4 ; k4 = "by_number_sorted"
+.line	99	len           r5    r5
+.line	99	gettable      r3    r4    r5
+.label	l16
+.line	101	gettable      r4    r3    k5 ; k5 = "rolls"
+.line	101	return        r4     2
+.line	102	return        r0     1
+
+.function	main/f11
+
+.linedefined	104
+.lastlinedefined	112
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"info"
+.constant	k1	"last_season"
+.constant	k2	"get_action_info"
+.constant	k3	"active"
+.constant	k4	"def"
+.constant	k5	"id"
+.constant	k6	0
+.constant	k7	"legend_taken"
+
+.line	105	gettable      r2    r0    k0 ; k0 = "info"
+.line	105	gettable      r2    r2    k1 ; k1 = "last_season"
+.line	106	self          r3    r0    k2 ; k2 = "get_action_info"
+.line	106	move          r5    r1
+.line	106	call          r3     3     2
+.line	107	gettable      r4    r3    k3 ; k3 = "active"
+.line	107	test          r4     0
+.line	107	jmp            0   l16
+.line	107	gettable      r4    r3    k4 ; k4 = "def"
+.line	107	gettable      r4    r4    k5 ; k5 = "id"
+.line	107	eq             1    r4    r2
+.line	107	jmp            0   l16
+.line	108	loadk         r4    k6 ; k6 = 0
+.line	108	return        r4     2
+.line	108	jmp            0   l19
+.label	l16
+.line	110	gettable      r4    r0    k0 ; k0 = "info"
+.line	110	gettable      r4    r4    k7 ; k7 = "legend_taken"
+.line	110	return        r4     2
+.label	l19
+.line	112	return        r0     1
+
+.function	main/f12
+
+.linedefined	114
+.lastlinedefined	122
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"info"
+.constant	k1	"last_season"
+.constant	k2	"get_action_info"
+.constant	k3	"active"
+.constant	k4	"def"
+.constant	k5	"id"
+.constant	k6	0
+.constant	k7	"rewards"
+.constant	k8	"fortune_chests"
+
+.line	115	gettable      r2    r0    k0 ; k0 = "info"
+.line	115	gettable      r2    r2    k1 ; k1 = "last_season"
+.line	116	self          r3    r0    k2 ; k2 = "get_action_info"
+.line	116	move          r5    r1
+.line	116	call          r3     3     2
+.line	117	gettable      r4    r3    k3 ; k3 = "active"
+.line	117	test          r4     0
+.line	117	jmp            0   l16
+.line	117	gettable      r4    r3    k4 ; k4 = "def"
+.line	117	gettable      r4    r4    k5 ; k5 = "id"
+.line	117	eq             1    r4    r2
+.line	117	jmp            0   l16
+.line	118	loadk         r4    k6 ; k6 = 0
+.line	118	return        r4     2
+.line	118	jmp            0   l19
+.label	l16
+.line	120	gettable      r4    r0    k7 ; k7 = "rewards"
+.line	120	gettable      r4    r4    k8 ; k8 = "fortune_chests"
+.line	120	return        r4     2
+.label	l19
+.line	122	return        r0     1
+
+.function	main/f13
+
+.linedefined	124
+.lastlinedefined	134
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"get_attempts"
+.constant	k1	1
+.constant	k2	"fortune_settings"
+.constant	k3	"series_length"
+.constant	k4	"rewards"
+.constant	k5	"rewards_list"
+.constant	k6	0
+.constant	k7	"update_seed"
+.constant	k8	"info"
+.constant	k9	"attempts"
+.constant	k10	"update_season"
+
+.line	125	self          r2    r0    k0 ; k0 = "get_attempts"
+.line	125	move          r4    r1
+.line	125	call          r2     3     2
+.line	126	add           r3    r2    k1 ; k1 = 1
+.line	127	gettabup      r4    u0    k2 ; k2 = "fortune_settings"
+.line	127	gettable      r4    r4    k3 ; k3 = "series_length"
+.line	127	lt             0    r4    r3
+.line	127	jmp            0   l14
+.line	128	loadk         r3    k1 ; k1 = 1
+.line	129	gettable      r4    r0    k4 ; k4 = "rewards"
+.line	129	settable      r4    k5    k6 ; k6 = 0
+.line	130	self          r4    r0    k7 ; k7 = "update_seed"
+.line	130	call          r4     2     1
+.label	l14
+.line	132	gettable      r4    r0    k8 ; k8 = "info"
+.line	132	settable      r4    k9    r3 ; k9 = "attempts"
+.line	133	self          r4    r0   k10 ; k10 = "update_season"
+.line	133	move          r6    r1
+.line	133	call          r4     3     1
+.line	134	return        r0     1
+
+.function	main/f14
+
+.linedefined	136
+.lastlinedefined	144
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"info"
+.constant	k1	"last_season"
+.constant	k2	"get_action_info"
+.constant	k3	"active"
+.constant	k4	"def"
+.constant	k5	"id"
+.constant	k6	0
+.constant	k7	"attempts"
+
+.line	137	gettable      r2    r0    k0 ; k0 = "info"
+.line	137	gettable      r2    r2    k1 ; k1 = "last_season"
+.line	138	self          r3    r0    k2 ; k2 = "get_action_info"
+.line	138	move          r5    r1
+.line	138	call          r3     3     2
+.line	139	gettable      r4    r3    k3 ; k3 = "active"
+.line	139	test          r4     0
+.line	139	jmp            0   l16
+.line	139	gettable      r4    r3    k4 ; k4 = "def"
+.line	139	gettable      r4    r4    k5 ; k5 = "id"
+.line	139	eq             1    r4    r2
+.line	139	jmp            0   l16
+.line	140	loadk         r4    k6 ; k6 = 0
+.line	140	return        r4     2
+.line	140	jmp            0   l19
+.label	l16
+.line	142	gettable      r4    r0    k0 ; k0 = "info"
+.line	142	gettable      r4    r4    k7 ; k7 = "attempts"
+.line	142	return        r4     2
+.label	l19
+.line	144	return        r0     1
+
+.function	main/f15
+
+.linedefined	148
+.lastlinedefined	151
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"get_season_def"
+.constant	k1	"unique_rewards"
+
+.line	149	self          r2    r0    k0 ; k0 = "get_season_def"
+.line	149	move          r4    r1
+.line	149	call          r2     3     2
+.line	150	gettable      r3    r2    k1 ; k1 = "unique_rewards"
+.line	150	return        r3     2
+.line	151	return        r0     1
+
+.function	main/f16
+
+.linedefined	153
+.lastlinedefined	186
+.numparams	3
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	4	true
+
+.constant	k0	"get_season_def"
+.constant	k1	1
+.constant	k2	"ipairs"
+.constant	k3	"rewards"
+.constant	k4	"by_variant_sorted"
+.constant	k5	"id"
+.constant	k6	"type"
+.constant	k7	"amount"
+.constant	k8	"variant"
+.constant	k9	"drop_type"
+.constant	k10	"unknown"
+.constant	k11	"drop_type_to_reward_type"
+.constant	k12	"drop_def"
+.constant	k13	"quality"
+.constant	k14	"count"
+.constant	k15	"table"
+.constant	k16	"insert"
+.constant	k17	"sort"
+
+.line	155	self          r3    r0    k0 ; k0 = "get_season_def"
+.line	155	move          r5    r1
+.line	155	call          r3     3     2
+.line	156	testset       r4    r2     1
+.line	156	jmp            0    l7
+.line	156	loadk         r4    k1 ; k1 = 1
+.label	l7
+.line	157	newtable      r5     0     0
+.line	158	gettabup      r6    u0    k2 ; k2 = "ipairs"
+.line	158	gettable      r7    r3    k3 ; k3 = "rewards"
+.line	158	gettable      r7    r7    k4 ; k4 = "by_variant_sorted"
+.line	158	call          r6     2     4
+.line	158	jmp            0   l51
+.label	l13
+.line	159	newtable     r11     0     4
+.line	160	gettable     r12   r10    k5 ; k5 = "id"
+.line	160	settable     r11    k5   r12 ; k5 = "id"
+.line	161	gettable     r12   r10    k6 ; k6 = "type"
+.line	161	settable     r11    k6   r12 ; k6 = "type"
+.line	162	gettable     r12   r10    k7 ; k7 = "amount"
+.line	162	mul          r12   r12    r4
+.line	162	settable     r11    k7   r12 ; k7 = "amount"
+.line	163	gettable     r12   r10    k8 ; k8 = "variant"
+.line	163	settable     r11    k8   r12 ; k8 = "variant"
+.line	165	gettable     r12   r10    k9 ; k9 = "drop_type"
+.line	165	test         r12     0
+.line	165	jmp            0   l46
+.line	165	gettable     r12   r10    k9 ; k9 = "drop_type"
+.line	165	gettabup     r13    u1    k9 ; k9 = "drop_type"
+.line	165	gettable     r13   r13   k10 ; k10 = "unknown"
+.line	165	eq             1   r12   r13
+.line	165	jmp            0   l46
+.line	166	gettabup     r12    u2   k11 ; k11 = "drop_type_to_reward_" (truncated)
+.line	166	gettable     r13   r10    k9 ; k9 = "drop_type"
+.line	166	call         r12     2     2
+.line	166	settable     r11    k6   r12 ; k6 = "type"
+.line	167	gettable     r12   r10    k9 ; k9 = "drop_type"
+.line	167	settable     r11    k9   r12 ; k9 = "drop_type"
+.line	168	newtable     r12     0     3
+.line	169	gettable     r13   r10    k9 ; k9 = "drop_type"
+.line	169	settable     r12    k9   r13 ; k9 = "drop_type"
+.line	170	gettable     r13   r10   k13 ; k13 = "quality"
+.line	170	settable     r12   k13   r13 ; k13 = "quality"
+.line	171	gettable     r13   r10    k7 ; k7 = "amount"
+.line	171	mul          r13   r13    r4
+.line	171	settable     r12   k14   r13 ; k14 = "count"
+.line	172	settable     r11   k12   r12 ; k12 = "drop_def"
+.label	l46
+.line	174	gettabup     r12    u0   k15 ; k15 = "table"
+.line	174	gettable     r12   r12   k16 ; k16 = "insert"
+.line	174	move         r13    r5
+.line	174	move         r14   r11
+.line	174	call         r12     3     1
+.label	l51
+.line	158	tforcall      r6     2
+.line	158	tforloop      r8   l13
+.line	176	gettabup      r6    u0   k15 ; k15 = "table"
+.line	176	gettable      r6    r6   k17 ; k17 = "sort"
+.line	176	move          r7    r5
+.line	184	closure       r8    f0
+.line	176	call          r6     3     1
+.line	185	return        r5     2
+.line	186	return        r0     1
+
+.function	main/f16/f0
+
+.linedefined	176
+.lastlinedefined	184
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"type"
+.constant	k1	"drop_type"
+.constant	k2	0
+
+.line	177	gettable      r2    r0    k0 ; k0 = "type"
+.line	177	gettable      r3    r1    k0 ; k0 = "type"
+.line	177	eq             0    r2    r3
+.line	177	jmp            0   l25
+.line	177	gettable      r2    r0    k1 ; k1 = "drop_type"
+.line	177	test          r2     1
+.line	177	jmp            0   l11
+.line	177	gettable      r2    r1    k1 ; k1 = "drop_type"
+.line	177	test          r2     0
+.line	177	jmp            0   l25
+.label	l11
+.line	178	gettable      r2    r0    k1 ; k1 = "drop_type"
+.line	178	test          r2     1
+.line	178	jmp            0   l15
+.line	178	loadk         r2    k2 ; k2 = 0
+.label	l15
+.line	179	gettable      r3    r1    k1 ; k1 = "drop_type"
+.line	179	test          r3     1
+.line	179	jmp            0   l19
+.line	179	loadk         r3    k2 ; k2 = 0
+.label	l19
+.line	180	lt             1    r2    r3
+.line	180	jmp            0   l22
+.line	180	loadbool      r4     0     1
+.label	l22
+.line	180	loadbool      r4     1     0
+.line	180	return        r4     2
+.line	180	jmp            0   l32
+.label	l25
+.line	182	gettable      r2    r0    k0 ; k0 = "type"
+.line	182	gettable      r3    r1    k0 ; k0 = "type"
+.line	182	lt             1    r2    r3
+.line	182	jmp            0   l30
+.line	182	loadbool      r2     0     1
+.label	l30
+.line	182	loadbool      r2     1     0
+.line	182	return        r2     2
+.label	l32
+.line	184	return        r0     1
+
+.function	main/f17
+
+.linedefined	188
+.lastlinedefined	202
+.numparams	2
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"have_pass"
+.constant	k1	"server_time"
+.constant	k2	2
+.constant	k3	1
+.constant	k4	"get_simple_rewards"
+.constant	k5	"mix_rewards"
+.constant	k6	100500
+.constant	k7	"random"
+.constant	k8	"table"
+.constant	k9	"insert"
+.constant	k10	"type"
+.constant	k11	"reward_type"
+.constant	k12	"none"
+.constant	k13	"tag"
+.constant	k14	"fortune_chest"
+.constant	k15	"amount"
+
+.line	189	self          r2    r0    k0 ; k0 = "have_pass"
+.line	189	self          r4    r1    k1 ; k1 = "server_time"
+.line	189	call          r4     2     0
+.line	189	call          r2     0     2
+.line	190	test          r2     0
+.line	190	jmp            0   l10
+.line	190	loadk         r3    k2 ; k2 = 2
+.line	190	test          r3     1
+.line	190	jmp            0   l11
+.label	l10
+.line	190	loadk         r3    k3 ; k3 = 1
+.label	l11
+.line	191	self          r4    r0    k4 ; k4 = "get_simple_rewards"
+.line	191	move          r6    r1
+.line	191	move          r7    r3
+.line	191	call          r4     4     2
+.line	192	self          r5    r0    k5 ; k5 = "mix_rewards"
+.line	192	move          r7    r4
+.line	192	loadk         r8    k6 ; k6 = 100500
+.line	192	call          r5     4     2
+.line	193	loadk         r6    k6 ; k6 = 100500
+.line	194	getupval      r7    u0
+.line	194	move          r8    r6
+.line	194	call          r7     2     2
+.line	195	self          r8    r7    k7 ; k7 = "random"
+.line	195	loadk        r10    k3 ; k3 = 1
+.line	195	len          r11    r5
+.line	195	call          r8     4     2
+.line	196	gettabup      r9    u1    k8 ; k8 = "table"
+.line	196	gettable      r9    r9    k9 ; k9 = "insert"
+.line	196	move         r10    r5
+.line	196	move         r11    r8
+.line	196	newtable     r12     0     3
+.line	197	gettabup     r13    u2   k11 ; k11 = "reward_type"
+.line	197	gettable     r13   r13   k12 ; k12 = "none"
+.line	197	settable     r12   k10   r13 ; k10 = "type"
+.line	198	settable     r12   k13   k14 ; k14 = "fortune_chest"
+.line	199	settable     r12   k15    k3 ; k3 = 1
+.line	196	call          r9     4     1
+.line	201	return        r5     2
+.line	202	return        r0     1
+
+.function	main/f18
+
+.linedefined	204
+.lastlinedefined	206
+.numparams	3
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/fortune.lua"
+
+.line	205	gettable      r3    r0    r2
+.line	205	gettable      r4    r0    r1
+.line	205	settable      r0    r2    r4
+.line	205	settable      r0    r1    r3
+.line	206	return        r0     1
+
+.function	main/f19
+
+.linedefined	208
+.lastlinedefined	257
+.numparams	3
+.is_vararg	0
+.maxstacksize	24
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	13	true
+
+.constant	k0	1
+.constant	k1	"table"
+.constant	k2	"insert"
+.constant	k3	""
+.constant	k4	"ipairs"
+.constant	k5	"drop_type"
+.constant	k6	"d_"
+.constant	k7	"r_"
+.constant	k8	"type"
+.constant	k9	"random"
+.constant	k10	"remove"
+.constant	k11	"get_available_indexes"
+.constant	k12	0
+.constant	k13	"index"
+.constant	k14	"place"
+.constant	k15	"mix_correction"
+.constant	k16	"avail_indexes"
+.constant	k17	"last"
+.constant	k18	"log"
+.constant	k19	"info"
+.constant	k20	"[fortune] can't mix revards"
+
+.line	210	newtable      r3     0     0
+.line	211	len           r4    r1
+.line	212	newtable      r5     0     0
+.line	212	newtable      r6     0     0
+.line	213	loadk         r7    k0 ; k0 = 1
+.line	213	move          r8    r4
+.line	213	loadk         r9    k0 ; k0 = 1
+.line	213	forprep       r7   l14
+.label	l9
+.line	214	gettabup     r11    u0    k1 ; k1 = "table"
+.line	214	gettable     r11   r11    k2 ; k2 = "insert"
+.line	214	move         r12    r5
+.line	214	move         r13   r10
+.line	214	call         r11     3     1
+.label	l14
+.line	213	forloop       r7    l9
+.line	216	getupval      r7    u1
+.line	216	move          r8    r2
+.line	216	call          r7     2     2
+.line	217	loadk         r8    k3 ; k3 = ""
+.line	218	gettabup      r9    u0    k4 ; k4 = "ipairs"
+.line	218	move         r10    r1
+.line	218	call          r9     2     4
+.line	218	jmp            0  l140
+.label	l23
+.line	219	gettable     r14   r13    k5 ; k5 = "drop_type"
+.line	219	test         r14     0
+.line	219	jmp            0   l31
+.line	219	loadk        r14    k6 ; k6 = "d_"
+.line	219	gettable     r15   r13    k5 ; k5 = "drop_type"
+.line	219	concat       r14   r14   r15
+.line	219	test         r14     1
+.line	219	jmp            0   l34
+.label	l31
+.line	219	loadk        r14    k7 ; k7 = "r_"
+.line	219	gettable     r15   r13    k8 ; k8 = "type"
+.line	219	concat       r14   r14   r15
+.label	l34
+.line	220	eq             1   r14    r8
+.line	220	jmp            0   l56
+.line	221	self         r15    r7    k9 ; k9 = "random"
+.line	221	loadk        r17    k0 ; k0 = 1
+.line	221	len          r18    r5
+.line	221	call         r15     4     2
+.line	222	gettable     r16    r5   r15
+.line	222	settable      r3   r16   r13
+.line	223	move          r8   r14
+.line	224	newtable     r16     0     0
+.line	224	settable      r6   r14   r16
+.line	225	gettabup     r16    u0    k1 ; k1 = "table"
+.line	225	gettable     r16   r16    k2 ; k2 = "insert"
+.line	225	gettable     r17    r6   r14
+.line	225	gettable     r18    r5   r15
+.line	225	call         r16     3     1
+.line	226	gettabup     r16    u0    k1 ; k1 = "table"
+.line	226	gettable     r16   r16   k10 ; k10 = "remove"
+.line	226	move         r17    r5
+.line	226	move         r18   r15
+.line	226	call         r16     3     1
+.line	226	jmp            0  l140
+.label	l56
+.line	228	self         r15    r0   k11 ; k11 = "get_available_indexe" (truncated)
+.line	228	move         r17    r5
+.line	228	gettable     r18    r6   r14
+.line	228	move         r19    r4
+.line	228	call         r15     5     2
+.line	229	len          r16   r15
+.line	229	lt             0   k12   r16 ; k12 = 0
+.line	229	jmp            0   l84
+.line	230	self         r16    r7    k9 ; k9 = "random"
+.line	230	loadk        r18    k0 ; k0 = 1
+.line	230	len          r19   r15
+.line	230	call         r16     4     2
+.line	231	gettable     r17   r15   r16
+.line	231	gettable     r17   r17   k13 ; k13 = "index"
+.line	231	settable      r3   r17   r13
+.line	232	gettabup     r17    u0    k1 ; k1 = "table"
+.line	232	gettable     r17   r17   k10 ; k10 = "remove"
+.line	232	move         r18    r5
+.line	232	gettable     r19   r15   r16
+.line	232	gettable     r19   r19   k14 ; k14 = "place"
+.line	232	call         r17     3     1
+.line	233	gettabup     r17    u0    k1 ; k1 = "table"
+.line	233	gettable     r17   r17    k2 ; k2 = "insert"
+.line	233	gettable     r18    r6   r14
+.line	233	gettable     r19   r15   r16
+.line	233	gettable     r19   r19   k13 ; k13 = "index"
+.line	233	call         r17     3     1
+.line	233	jmp            0  l140
+.label	l84
+.line	236	self         r16    r0   k15 ; k15 = "mix_correction"
+.line	236	move         r18   r14
+.line	236	move         r19    r6
+.line	236	move         r20    r1
+.line	236	move         r21    r5
+.line	236	call         r16     6     3
+.line	237	test         r16     0
+.line	237	jmp            0  l120
+.line	238	gettable     r18   r17   k16 ; k16 = "avail_indexes"
+.line	238	gettable     r18   r18    k0 ; k0 = 1
+.line	238	gettable     r18   r18   k13 ; k13 = "index"
+.line	239	gettable     r19   r17   k17 ; k17 = "last"
+.line	239	gettable     r19    r6   r19
+.line	239	gettable     r19   r19    k0 ; k0 = 1
+.line	240	gettable     r20   r17   k17 ; k17 = "last"
+.line	240	gettable     r20    r6   r20
+.line	240	settable     r20    k0   r18 ; k0 = 1
+.line	241	gettabup     r20    u0    k1 ; k1 = "table"
+.line	241	gettable     r20   r20    k2 ; k2 = "insert"
+.line	241	gettable     r21    r6   r14
+.line	241	move         r22   r19
+.line	241	call         r20     3     1
+.line	242	settable      r3   r18   r13
+.line	243	getupval     r20    u2
+.line	243	move         r21    r3
+.line	243	move         r22   r19
+.line	243	move         r23   r18
+.line	243	call         r20     4     1
+.line	244	gettabup     r20    u0    k1 ; k1 = "table"
+.line	244	gettable     r20   r20   k10 ; k10 = "remove"
+.line	244	move         r21    r5
+.line	244	gettable     r22   r17   k16 ; k16 = "avail_indexes"
+.line	244	gettable     r22   r22    k0 ; k0 = 1
+.line	244	gettable     r22   r22   k14 ; k14 = "place"
+.line	244	call         r20     3     1
+.line	244	jmp            0  l140
+.label	l120
+.line	247	gettabup     r18    u0   k18 ; k18 = "log"
+.line	247	gettable     r18   r18   k19 ; k19 = "info"
+.line	247	loadk        r19   k20 ; k20 = "[fortune] can't mix " (truncated)
+.line	247	call         r18     2     1
+.line	248	self         r18    r7    k9 ; k9 = "random"
+.line	248	loadk        r20    k0 ; k0 = 1
+.line	248	len          r21    r5
+.line	248	call         r18     4     2
+.line	249	gettable     r19    r5   r18
+.line	249	settable      r3   r19   r13
+.line	250	gettabup     r19    u0    k1 ; k1 = "table"
+.line	250	gettable     r19   r19    k2 ; k2 = "insert"
+.line	250	gettable     r20    r6   r14
+.line	250	gettable     r21    r5   r18
+.line	250	call         r19     3     1
+.line	251	gettabup     r19    u0    k1 ; k1 = "table"
+.line	251	gettable     r19   r19   k10 ; k10 = "remove"
+.line	251	move         r20    r5
+.line	251	move         r21   r18
+.line	251	call         r19     3     1
+.label	l140
+.line	218	tforcall      r9     2
+.line	218	tforloop     r11   l23
+.line	256	return        r3     2
+.line	257	return        r0     1
+
+.function	main/f20
+
+.linedefined	259
+.lastlinedefined	282
+.numparams	4
+.is_vararg	0
+.maxstacksize	16
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	false
+.upvalue	null	11	true
+
+.constant	k0	"ipairs"
+.constant	k1	1
+.constant	k2	0
+.constant	k3	true
+.constant	k4	"pairs"
+.constant	k5	"table"
+.constant	k6	"insert"
+.constant	k7	"index"
+.constant	k8	"place"
+
+.line	260	newtable      r4     0     0
+.line	261	newtable      r5     0     0
+.line	262	gettabup      r6    u0    k0 ; k0 = "ipairs"
+.line	262	move          r7    r2
+.line	262	call          r6     2     4
+.line	262	jmp            0   l25
+.label	l7
+.line	263	getupval     r11    u1
+.line	263	unm          r11   r11
+.line	263	getupval     r12    u1
+.line	263	loadk        r13    k1 ; k1 = 1
+.line	263	forprep      r11   l24
+.label	l12
+.line	264	add          r15   r10   r14
+.line	264	lt             0    k2   r15 ; k2 = 0
+.line	264	jmp            0   l24
+.line	265	add          r15   r10   r14
+.line	265	lt             0    r3   r15
+.line	265	jmp            0   l22
+.line	266	add          r15   r10   r14
+.line	266	sub          r15   r15    r3
+.line	266	settable      r5   r15    k3 ; k3 = true
+.line	266	jmp            0   l24
+.label	l22
+.line	268	add          r15   r10   r14
+.line	268	settable      r5   r15    k3 ; k3 = true
+.label	l24
+.line	263	forloop      r11   l12
+.label	l25
+.line	262	tforcall      r6     2
+.line	262	tforloop      r8    l7
+.line	273	gettabup      r6    u0    k4 ; k4 = "pairs"
+.line	273	move          r7    r1
+.line	273	call          r6     2     4
+.line	273	jmp            0   l41
+.label	l31
+.line	274	gettable     r11    r5   r10
+.line	274	test         r11     1
+.line	274	jmp            0   l41
+.line	275	gettabup     r11    u0    k5 ; k5 = "table"
+.line	275	gettable     r11   r11    k6 ; k6 = "insert"
+.line	275	move         r12    r4
+.line	275	newtable     r13     0     2
+.line	276	settable     r13    k7   r10 ; k7 = "index"
+.line	277	settable     r13    k8    r9 ; k8 = "place"
+.line	275	call         r11     3     1
+.label	l41
+.line	273	tforcall      r6     2
+.line	273	tforloop      r8   l31
+.line	281	return        r4     2
+.line	282	return        r0     1
+
+.function	main/f21
+
+.linedefined	284
+.lastlinedefined	317
+.numparams	5
+.is_vararg	0
+.maxstacksize	21
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	false
+.upvalue	null	11	true
+
+.constant	k0	"ipairs"
+.constant	k1	1
+.constant	k2	0
+.constant	k3	true
+.constant	k4	""
+.constant	k5	"drop_type"
+.constant	k6	"d_"
+.constant	k7	"r_"
+.constant	k8	"type"
+.constant	k9	"get_available_indexes"
+.constant	k10	"last"
+.constant	k11	"avail_indexes"
+
+.line	285	newtable      r5     0     0
+.line	287	gettabup      r6    u0    k0 ; k0 = "ipairs"
+.line	287	gettable      r7    r2    r1
+.line	287	call          r6     2     4
+.line	287	jmp            0   l17
+.label	l6
+.line	288	getupval     r11    u1
+.line	288	unm          r11   r11
+.line	288	getupval     r12    u1
+.line	288	loadk        r13    k1 ; k1 = 1
+.line	288	forprep      r11   l16
+.label	l11
+.line	289	add          r15   r10   r14
+.line	289	lt             0    k2   r15 ; k2 = 0
+.line	289	jmp            0   l16
+.line	290	add          r15   r10   r14
+.line	290	settable      r5   r15    k3 ; k3 = true
+.label	l16
+.line	288	forloop      r11   l11
+.label	l17
+.line	287	tforcall      r6     2
+.line	287	tforloop      r8    l6
+.line	295	loadk         r6    k4 ; k4 = ""
+.line	296	gettabup      r7    u0    k0 ; k0 = "ipairs"
+.line	296	move          r8    r3
+.line	296	call          r7     2     4
+.line	296	jmp            0   l71
+.label	l24
+.line	297	gettable     r12   r11    k5 ; k5 = "drop_type"
+.line	297	test         r12     0
+.line	297	jmp            0   l32
+.line	297	loadk        r12    k6 ; k6 = "d_"
+.line	297	gettable     r13   r11    k5 ; k5 = "drop_type"
+.line	297	concat       r12   r12   r13
+.line	297	test         r12     1
+.line	297	jmp            0   l35
+.label	l32
+.line	297	loadk        r12    k7 ; k7 = "r_"
+.line	297	gettable     r13   r11    k8 ; k8 = "type"
+.line	297	concat       r12   r12   r13
+.label	l35
+.line	298	eq             1   r12    r6
+.line	298	jmp            0   l71
+.line	299	gettable     r13    r2   r12
+.line	299	test         r13     1
+.line	299	jmp            0   l41
+.line	299	newtable     r13     0     0
+.label	l41
+.line	300	len          r14   r13
+.line	300	lt             1    k2   r14 ; k2 = 0
+.line	300	jmp            0   l45
+.line	300	loadbool     r14     0     1
+.label	l45
+.line	300	loadbool     r14     1     0
+.line	301	gettabup     r15    u0    k0 ; k0 = "ipairs"
+.line	301	move         r16   r13
+.line	301	call         r15     2     4
+.line	301	jmp            0   l54
+.label	l50
+.line	302	gettable     r20    r5   r19
+.line	302	test         r20     0
+.line	302	jmp            0   l54
+.line	303	loadbool     r14     0     0
+.label	l54
+.line	301	tforcall     r15     2
+.line	301	tforloop     r17   l50
+.line	306	test         r14     0
+.line	306	jmp            0   l71
+.line	307	self         r15    r0    k9 ; k9 = "get_available_indexe" (truncated)
+.line	307	move         r17    r4
+.line	307	move         r18   r13
+.line	307	len          r19    r3
+.line	307	call         r15     5     2
+.line	308	len          r16   r15
+.line	308	lt             0    k2   r16 ; k2 = 0
+.line	308	jmp            0   l71
+.line	309	loadbool     r16     1     0
+.line	309	newtable     r17     0     2
+.line	310	settable     r17   k10   r12 ; k10 = "last"
+.line	311	settable     r17   k11   r15 ; k11 = "avail_indexes"
+.line	312	return       r16     3
+.label	l71
+.line	296	tforcall      r7     2
+.line	296	tforloop      r9   l24
+.line	317	return        r0     1
+
+.function	main/f22
+
+.linedefined	319
+.lastlinedefined	333
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	false
+.upvalue	null	11	true
+
+.constant	k0	"rewards"
+.constant	k1	"rewards_list"
+.constant	k2	0
+.constant	k3	1
+.constant	k4	"string"
+.constant	k5	"gmatch"
+.constant	k6	"tostring"
+.constant	k7	"([^;]+)"
+.constant	k8	"table"
+.constant	k9	"insert"
+.constant	k10	"tonumber"
+
+.line	320	gettable      r1    r0    k0 ; k0 = "rewards"
+.line	320	gettable      r1    r1    k1 ; k1 = "rewards_list"
+.line	320	eq             0    r1    k2 ; k2 = 0
+.line	320	jmp            0    l7
+.line	321	loadnil       r1     1
+.line	321	return        r1     3
+.label	l7
+.line	323	newtable      r1     0     0
+.line	323	newtable      r2     0     0
+.line	324	loadk         r3    k3 ; k3 = 1
+.line	325	gettabup      r4    u0    k4 ; k4 = "string"
+.line	325	gettable      r4    r4    k5 ; k5 = "gmatch"
+.line	325	gettabup      r5    u0    k6 ; k6 = "tostring"
+.line	325	gettable      r6    r0    k0 ; k0 = "rewards"
+.line	325	gettable      r6    r6    k1 ; k1 = "rewards_list"
+.line	325	call          r5     2     2
+.line	325	loadk         r6    k7 ; k7 = "([^;]+)"
+.line	325	call          r4     3     4
+.line	325	jmp            0   l37
+.label	l19
+.line	326	gettabup      r8    u0    k8 ; k8 = "table"
+.line	326	gettable      r8    r8    k9 ; k9 = "insert"
+.line	326	move          r9    r1
+.line	326	gettabup     r10    u0   k10 ; k10 = "tonumber"
+.line	326	move         r11    r7
+.line	326	call         r10     2     0
+.line	326	call          r8     0     1
+.line	327	getupval      r8    u1
+.line	327	le             0    r3    r8
+.line	327	jmp            0   l36
+.line	328	gettabup      r8    u0    k8 ; k8 = "table"
+.line	328	gettable      r8    r8    k9 ; k9 = "insert"
+.line	328	move          r9    r2
+.line	328	gettabup     r10    u0   k10 ; k10 = "tonumber"
+.line	328	move         r11    r7
+.line	328	call         r10     2     0
+.line	328	call          r8     0     1
+.label	l36
+.line	330	add           r3    r3    k3 ; k3 = 1
+.label	l37
+.line	325	tforcall      r4     1
+.line	325	tforloop      r6   l19
+.line	332	move          r4    r1
+.line	332	move          r5    r2
+.line	332	return        r4     3
+.line	333	return        r0     1
+
+.function	main/f23
+
+.linedefined	335
+.lastlinedefined	352
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"rewards"
+.constant	k1	"next_reward"
+.constant	k2	"rewards_list"
+.constant	k3	0
+.constant	k4	1
+.constant	k5	"tostring"
+.constant	k6	"string"
+.constant	k7	"gmatch"
+.constant	k8	"([^;]+)"
+.constant	k9	"fortune_settings"
+.constant	k10	"series_length"
+.constant	k11	";"
+
+.line	336	gettable      r1    r0    k0 ; k0 = "rewards"
+.line	336	gettable      r1    r1    k1 ; k1 = "next_reward"
+.line	337	gettable      r2    r0    k0 ; k0 = "rewards"
+.line	337	gettable      r2    r2    k2 ; k2 = "rewards_list"
+.line	337	eq             0    r2    k3 ; k3 = 0
+.line	337	jmp            0   l10
+.line	338	gettable      r2    r0    k0 ; k0 = "rewards"
+.line	338	settable      r2    k2    r1 ; k2 = "rewards_list"
+.line	338	jmp            0   l36
+.label	l10
+.line	340	loadk         r2    k4 ; k4 = 1
+.line	341	gettabup      r3    u0    k5 ; k5 = "tostring"
+.line	341	move          r4    r1
+.line	341	call          r3     2     2
+.line	342	gettabup      r4    u0    k6 ; k6 = "string"
+.line	342	gettable      r4    r4    k7 ; k7 = "gmatch"
+.line	342	gettabup      r5    u0    k5 ; k5 = "tostring"
+.line	342	gettable      r6    r0    k0 ; k0 = "rewards"
+.line	342	gettable      r6    r6    k2 ; k2 = "rewards_list"
+.line	342	call          r5     2     2
+.line	342	loadk         r6    k8 ; k8 = "([^;]+)"
+.line	342	call          r4     3     4
+.line	342	jmp            0   l32
+.label	l23
+.line	343	gettabup      r8    u1    k9 ; k9 = "fortune_settings"
+.line	343	gettable      r8    r8   k10 ; k10 = "series_length"
+.line	343	le             1    r8    r2
+.line	343	jmp            0   l34
+.line	346	move          r8    r3
+.line	346	loadk         r9   k11 ; k11 = ";"
+.line	346	move         r10    r7
+.line	346	concat        r3    r8   r10
+.line	347	add           r2    r2    k4 ; k4 = 1
+.label	l32
+.line	342	tforcall      r4     1
+.line	342	tforloop      r6   l23
+.label	l34
+.line	349	gettable      r4    r0    k0 ; k0 = "rewards"
+.line	349	settable      r4    k2    r3 ; k2 = "rewards_list"
+.label	l36
+.line	351	gettable      r2    r0    k0 ; k0 = "rewards"
+.line	351	settable      r2    k1    k3 ; k3 = 0
+.line	352	return        r0     1
+
+.function	main/f24
+
+.linedefined	356
+.lastlinedefined	395
+.numparams	2
+.is_vararg	0
+.maxstacksize	18
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	3	true
+.upvalue	null	2	true
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"get_attempts"
+.constant	k1	"exec_time"
+.constant	k2	"info"
+.constant	k3	"seed"
+.constant	k4	"random"
+.constant	k5	1
+.constant	k6	"fortune_settings"
+.constant	k7	"series_length"
+.constant	k8	"rewards"
+.constant	k9	"next_reward"
+.constant	k10	"fortune_chest"
+.constant	k11	"get_simple_rewards"
+.constant	k12	"get_exceptions"
+.constant	k13	0
+.constant	k14	-1
+.constant	k15	"is_element_in_table"
+.constant	k16	"variant"
+.constant	k17	"table"
+.constant	k18	"insert"
+.constant	k19	"remove"
+.constant	k20	"pairs"
+.constant	k21	"filter"
+
+.line	357	self          r2    r0    k0 ; k0 = "get_attempts"
+.line	357	gettable      r4    r1    k1 ; k1 = "exec_time"
+.line	357	call          r2     3     2
+.line	358	gettable      r3    r0    k2 ; k2 = "info"
+.line	358	gettable      r3    r3    k3 ; k3 = "seed"
+.line	359	getupval      r4    u0
+.line	359	move          r5    r3
+.line	359	call          r4     2     2
+.line	360	self          r5    r4    k4 ; k4 = "random"
+.line	360	loadk         r7    k5 ; k5 = 1
+.line	360	gettabup      r8    u1    k6 ; k6 = "fortune_settings"
+.line	360	gettable      r8    r8    k7 ; k7 = "series_length"
+.line	360	call          r5     4     2
+.line	361	eq             0    r2    r5
+.line	361	jmp            0   l19
+.line	362	gettable      r6    r0    k8 ; k8 = "rewards"
+.line	362	settable      r6    k9   k10 ; k10 = "fortune_chest"
+.line	363	return        r0     1
+.label	l19
+.line	365	self          r6    r0   k11 ; k11 = "get_simple_rewards"
+.line	365	move          r8    r1
+.line	365	call          r6     3     2
+.line	366	newtable      r7     0     0
+.line	367	self          r8    r0   k12 ; k12 = "get_exceptions"
+.line	367	call          r8     2     3
+.line	368	test          r8     0
+.line	368	jmp            0   l64
+.line	368	len          r10    r8
+.line	368	lt             0   k13   r10 ; k13 = 0
+.line	368	jmp            0   l64
+.line	370	len          r10    r6
+.line	370	loadk        r11    k5 ; k5 = 1
+.line	370	loadk        r12   k14 ; k14 = -1
+.line	370	forprep      r10   l63
+.label	l34
+.line	371	gettable     r14    r6   r13
+.line	372	gettabup     r15    u2   k15 ; k15 = "is_element_in_table"
+.line	372	move         r16    r9
+.line	372	gettable     r17   r14   k16 ; k16 = "variant"
+.line	372	call         r15     3     2
+.line	372	test         r15     0
+.line	372	jmp            0   l52
+.line	373	gettabup     r15    u3   k17 ; k17 = "table"
+.line	373	gettable     r15   r15   k18 ; k18 = "insert"
+.line	373	move         r16    r7
+.line	373	move         r17   r14
+.line	373	call         r15     3     1
+.line	374	gettabup     r15    u3   k17 ; k17 = "table"
+.line	374	gettable     r15   r15   k19 ; k19 = "remove"
+.line	374	move         r16    r6
+.line	374	move         r17   r13
+.line	374	call         r15     3     1
+.line	374	jmp            0   l63
+.label	l52
+.line	375	gettabup     r15    u2   k15 ; k15 = "is_element_in_table"
+.line	375	move         r16    r8
+.line	375	gettable     r17   r14   k16 ; k16 = "variant"
+.line	375	call         r15     3     2
+.line	375	test         r15     0
+.line	375	jmp            0   l63
+.line	376	gettabup     r15    u3   k17 ; k17 = "table"
+.line	376	gettable     r15   r15   k19 ; k19 = "remove"
+.line	376	move         r16    r6
+.line	376	move         r17   r13
+.line	376	call         r15     3     1
+.label	l63
+.line	370	forloop      r10   l34
+.label	l64
+.line	380	gettabup     r10    u3   k20 ; k20 = "pairs"
+.line	380	move         r11    r7
+.line	380	call         r10     2     4
+.line	380	jmp            0   l73
+.label	l68
+.line	382	gettabup     r15    u2   k21 ; k21 = "filter"
+.line	382	move         r16    r6
+.line	390	closure      r17    f0
+.line	382	call         r15     3     1
+.line	390	jmp           14   l73
+.label	l73
+.line	380	tforcall     r10     2
+.line	380	tforloop     r12   l68
+.line	393	self         r10    r4    k4 ; k4 = "random"
+.line	393	loadk        r12    k5 ; k5 = 1
+.line	393	len          r13    r6
+.line	393	call         r10     4     2
+.line	394	gettable     r11    r0    k8 ; k8 = "rewards"
+.line	394	gettable     r12    r6   r10
+.line	394	gettable     r12   r12   k16 ; k16 = "variant"
+.line	394	settable     r11    k9   r12 ; k9 = "next_reward"
+.line	395	return        r0     1
+
+.function	main/f24/f0
+
+.linedefined	382
+.lastlinedefined	390
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	14	true
+
+.constant	k0	"drop_type"
+.constant	k1	0
+.constant	k2	"type"
+
+.line	383	gettabup      r1    u0    k0 ; k0 = "drop_type"
+.line	383	test          r1     1
+.line	383	jmp            0    l7
+.line	383	gettable      r1    r0    k0 ; k0 = "drop_type"
+.line	383	test          r1     0
+.line	383	jmp            0   l21
+.label	l7
+.line	384	gettabup      r1    u0    k0 ; k0 = "drop_type"
+.line	384	test          r1     1
+.line	384	jmp            0   l11
+.line	384	loadk         r1    k1 ; k1 = 0
+.label	l11
+.line	385	gettable      r2    r0    k0 ; k0 = "drop_type"
+.line	385	test          r2     1
+.line	385	jmp            0   l15
+.line	385	loadk         r2    k1 ; k1 = 0
+.label	l15
+.line	386	eq             0    r1    r2
+.line	386	jmp            0   l18
+.line	386	loadbool      r3     0     1
+.label	l18
+.line	386	loadbool      r3     1     0
+.line	386	return        r3     2
+.line	386	jmp            0   l28
+.label	l21
+.line	388	gettabup      r1    u0    k2 ; k2 = "type"
+.line	388	gettable      r2    r0    k2 ; k2 = "type"
+.line	388	eq             0    r1    r2
+.line	388	jmp            0   l26
+.line	388	loadbool      r1     0     1
+.label	l26
+.line	388	loadbool      r1     1     0
+.line	388	return        r1     2
+.label	l28
+.line	390	return        r0     1
+
+.function	main/f25
+
+.linedefined	397
+.lastlinedefined	399
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"rewards"
+.constant	k1	"next_reward"
+.constant	k2	0
+
+.line	398	gettable      r1    r0    k0 ; k0 = "rewards"
+.line	398	gettable      r1    r1    k1 ; k1 = "next_reward"
+.line	398	eq             0    r1    k2 ; k2 = 0
+.line	398	jmp            0    l6
+.line	398	loadbool      r1     0     1
+.label	l6
+.line	398	loadbool      r1     1     0
+.line	398	return        r1     2
+.line	399	return        r0     1
+
+.function	main/f26
+
+.linedefined	401
+.lastlinedefined	493
+.numparams	3
+.is_vararg	0
+.maxstacksize	24
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	8	true
+
+.constant	k0	"rewards"
+.constant	k1	"next_reward"
+.constant	k2	"have_pass"
+.constant	k3	"exec_time"
+.constant	k4	2
+.constant	k5	1
+.constant	k6	"fortune_chest"
+.constant	k7	"setup_unique_rewards"
+.constant	k8	"get_season_def"
+.constant	k9	"get_fortune_chests"
+.constant	k10	"fortune_progress_chest"
+.constant	k11	"by_id"
+.constant	k12	"progress_chest"
+.constant	k13	"get_unique_reward_id"
+.constant	k14	"info"
+.constant	k15	"seed"
+.constant	k16	"generate_fortune_chest_reward"
+.constant	k17	"unique_rewards"
+.constant	k18	"by_variant"
+.constant	k19	"type"
+.constant	k20	"extra_reward_type"
+.constant	k21	"rune_rnd"
+.constant	k22	"tonumber"
+.constant	k23	"tag"
+.constant	k24	"get_rnd_runes"
+.constant	k25	"amount"
+.constant	k26	"ipairs"
+.constant	k27	"table"
+.constant	k28	"insert"
+.constant	k29	"reward_type"
+.constant	k30	"rune"
+.constant	k31	"id"
+.constant	k32	"level"
+.constant	k33	"add_guaranteed_drop"
+.constant	k34	100500
+.constant	k35	"log"
+.constant	k36	"error"
+.constant	k37	"[fortune] not found def fortune_chest for id "
+.constant	k38	"fortune_chests"
+.constant	k39	"throw"
+.constant	k40	"reward not found"
+.constant	k41	"pair_chest"
+.constant	k42	"ds"
+.constant	k43	"pair_chests"
+.constant	k44	"is_available_to_get_now"
+.constant	k45	"chest is not available: "
+.constant	k46	"on_chest_got"
+.constant	k47	"is_play_along"
+.constant	k48	"force_checker"
+.constant	k49	"chest_select"
+.constant	k50	"bonus_id"
+.constant	k51	"drop_type"
+.constant	k52	"unknown"
+.constant	k53	"quality"
+.constant	k54	"count"
+.constant	k55	"generate_reward"
+.constant	k56	"drop_def"
+.constant	k57	"save_exceptions"
+
+.line	402	gettable      r3    r0    k0 ; k0 = "rewards"
+.line	402	gettable      r3    r3    k1 ; k1 = "next_reward"
+.line	403	self          r4    r0    k2 ; k2 = "have_pass"
+.line	403	gettable      r6    r1    k3 ; k3 = "exec_time"
+.line	403	call          r4     3     2
+.line	404	test          r4     0
+.line	404	jmp            0   l11
+.line	404	loadk         r5    k4 ; k4 = 2
+.line	404	test          r5     1
+.line	404	jmp            0   l12
+.label	l11
+.line	404	loadk         r5    k5 ; k5 = 1
+.label	l12
+.line	405	eq             0    r3    k6 ; k6 = "fortune_chest"
+.line	405	jmp            0  l143
+.line	406	newtable      r6     0     0
+.line	406	settable      r2    k6    r6 ; k6 = "fortune_chest"
+.line	407	self          r6    r0    k7 ; k7 = "setup_unique_rewards"
+.line	407	move          r8    r1
+.line	407	call          r6     3     1
+.line	408	self          r6    r0    k8 ; k8 = "get_season_def"
+.line	408	move          r8    r1
+.line	408	call          r6     3     2
+.line	409	self          r7    r0    k9 ; k9 = "get_fortune_chests"
+.line	409	gettable      r9    r1    k3 ; k3 = "exec_time"
+.line	409	call          r7     3     2
+.line	409	add           r7    r7    k5 ; k5 = 1
+.line	410	gettabup      r8    u0   k10 ; k10 = "fortune_progress_che" (truncated)
+.line	410	gettable      r8    r8   k11 ; k11 = "by_id"
+.line	410	gettable      r9    r6   k12 ; k12 = "progress_chest"
+.line	410	gettable      r8    r8    r9
+.line	411	test          r8     0
+.line	411	jmp            0  l135
+.line	412	self          r9    r0   k13 ; k13 = "get_unique_reward_id"
+.line	412	move         r11    r7
+.line	412	call          r9     3     2
+.line	413	gettable     r10    r0   k14 ; k14 = "info"
+.line	413	gettable     r10   r10   k15 ; k15 = "seed"
+.line	414	self         r11    r0   k16 ; k16 = "generate_fortune_che" (truncated)
+.line	414	move         r13    r1
+.line	414	move         r14   r10
+.line	414	call         r11     4     2
+.line	415	test          r9     0
+.line	415	jmp            0   l86
+.line	416	gettable     r12    r6   k17 ; k17 = "unique_rewards"
+.line	416	gettable     r12   r12   k18 ; k18 = "by_variant"
+.line	416	gettable     r12   r12    r9
+.line	417	test         r12     0
+.line	417	jmp            0   l86
+.line	418	gettable     r13   r12   k19 ; k19 = "type"
+.line	418	gettabup     r14    u1   k20 ; k20 = "extra_reward_type"
+.line	418	gettable     r14   r14   k21 ; k21 = "rune_rnd"
+.line	418	eq             0   r13   r14
+.line	418	jmp            0   l81
+.line	419	gettabup     r13    u2   k22 ; k22 = "tonumber"
+.line	419	gettable     r14   r12   k23 ; k23 = "tag"
+.line	419	call         r13     2     2
+.line	420	gettabup     r14    u3   k24 ; k24 = "get_rnd_runes"
+.line	420	move         r15    r1
+.line	420	move         r16   r13
+.line	420	gettable     r17   r12   k25 ; k25 = "amount"
+.line	420	call         r14     4     2
+.line	421	gettabup     r15    u2   k26 ; k26 = "ipairs"
+.line	421	move         r16   r14
+.line	421	call         r15     2     4
+.line	421	jmp            0   l78
+.label	l65
+.line	422	gettabup     r20    u2   k27 ; k27 = "table"
+.line	422	gettable     r20   r20   k28 ; k28 = "insert"
+.line	422	move         r21   r11
+.line	422	newtable     r22     0     4
+.line	423	gettabup     r23    u1   k29 ; k29 = "reward_type"
+.line	423	gettable     r23   r23   k30 ; k30 = "rune"
+.line	423	settable     r22   k19   r23 ; k19 = "type"
+.line	424	gettable     r23   r19   k31 ; k31 = "id"
+.line	424	settable     r22   k31   r23 ; k31 = "id"
+.line	425	settable     r22   k32    k5 ; k5 = 1
+.line	426	gettable     r23   r19   k25 ; k25 = "amount"
+.line	426	settable     r22   k25   r23 ; k25 = "amount"
+.line	422	call         r20     3     1
+.label	l78
+.line	421	tforcall     r15     2
+.line	421	tforloop     r17   l65
+.line	428	jmp            0   l86
+.label	l81
+.line	430	gettabup     r13    u2   k27 ; k27 = "table"
+.line	430	gettable     r13   r13   k28 ; k28 = "insert"
+.line	430	move         r14   r11
+.line	430	move         r15   r12
+.line	430	call         r13     3     1
+.label	l86
+.line	434	self         r12    r0   k33 ; k33 = "add_guaranteed_drop"
+.line	434	move         r14    r1
+.line	434	move         r15   r11
+.line	434	call         r12     4     1
+.line	435	gettabup     r12    u2   k27 ; k27 = "table"
+.line	435	gettable     r12   r12   k28 ; k28 = "insert"
+.line	435	gettable     r13    r2    k6 ; k6 = "fortune_chest"
+.line	435	move         r14   r11
+.line	435	call         r12     3     1
+.line	436	gettabup     r12    u2   k26 ; k26 = "ipairs"
+.line	436	move         r13   r11
+.line	436	call         r12     2     4
+.line	436	jmp            0  l104
+.label	l99
+.line	437	gettabup     r17    u2   k27 ; k27 = "table"
+.line	437	gettable     r17   r17   k28 ; k28 = "insert"
+.line	437	gettable     r18    r2    k0 ; k0 = "rewards"
+.line	437	move         r19   r16
+.line	437	call         r17     3     1
+.label	l104
+.line	436	tforcall     r12     2
+.line	436	tforloop     r14   l99
+.line	439	test          r4     0
+.line	439	jmp            0  l140
+.line	440	add          r10   r10   k34 ; k34 = 100500
+.line	441	self         r12    r0   k16 ; k16 = "generate_fortune_che" (truncated)
+.line	441	move         r14    r1
+.line	441	move         r15   r10
+.line	441	call         r12     4     2
+.line	441	move         r11   r12
+.line	442	self         r12    r0   k33 ; k33 = "add_guaranteed_drop"
+.line	442	move         r14    r1
+.line	442	move         r15   r11
+.line	442	call         r12     4     1
+.line	443	gettabup     r12    u2   k27 ; k27 = "table"
+.line	443	gettable     r12   r12   k28 ; k28 = "insert"
+.line	443	gettable     r13    r2    k6 ; k6 = "fortune_chest"
+.line	443	move         r14   r11
+.line	443	call         r12     3     1
+.line	444	gettabup     r12    u2   k26 ; k26 = "ipairs"
+.line	444	move         r13   r11
+.line	444	call         r12     2     4
+.line	444	jmp            0  l132
+.label	l127
+.line	445	gettabup     r17    u2   k27 ; k27 = "table"
+.line	445	gettable     r17   r17   k28 ; k28 = "insert"
+.line	445	gettable     r18    r2    k0 ; k0 = "rewards"
+.line	445	move         r19   r16
+.line	445	call         r17     3     1
+.label	l132
+.line	444	tforcall     r12     2
+.line	444	tforloop     r14  l127
+.line	447	jmp            0  l140
+.label	l135
+.line	449	gettabup      r9    u2   k35 ; k35 = "log"
+.line	449	gettable      r9    r9   k36 ; k36 = "error"
+.line	449	loadk        r10   k37 ; k37 = "[fortune] not found " (truncated)
+.line	449	gettable     r11    r6   k12 ; k12 = "progress_chest"
+.line	449	call          r9     3     1
+.label	l140
+.line	451	gettable      r9    r0    k0 ; k0 = "rewards"
+.line	451	settable      r9   k38    r7 ; k38 = "fortune_chests"
+.line	451	jmp            0  l248
+.label	l143
+.line	453	self          r6    r0    k8 ; k8 = "get_season_def"
+.line	453	move          r8    r1
+.line	453	call          r6     3     2
+.line	454	gettable      r7    r6    k0 ; k0 = "rewards"
+.line	454	gettable      r7    r7   k18 ; k18 = "by_variant"
+.line	454	gettabup      r8    u2   k22 ; k22 = "tonumber"
+.line	454	move          r9    r3
+.line	454	call          r8     2     2
+.line	454	gettable      r7    r7    r8
+.line	455	test          r7     1
+.line	455	jmp            0  l157
+.line	456	gettable      r8    r2   k39 ; k39 = "throw"
+.line	456	loadk         r9   k40 ; k40 = "reward not found"
+.line	456	call          r8     2     1
+.label	l157
+.line	458	gettable      r8    r7   k19 ; k19 = "type"
+.line	458	gettabup      r9    u1   k20 ; k20 = "extra_reward_type"
+.line	458	gettable      r9    r9   k41 ; k41 = "pair_chest"
+.line	458	eq             0    r8    r9
+.line	458	jmp            0  l206
+.line	459	gettable      r8    r1   k42 ; k42 = "ds"
+.line	459	gettable      r8    r8   k43 ; k43 = "pair_chests"
+.line	459	gettable      r9    r7   k31 ; k31 = "id"
+.line	459	gettable      r8    r8    r9
+.line	460	self          r9    r8   k44 ; k44 = "is_available_to_get_" (truncated)
+.line	460	gettable     r11    r1    k3 ; k3 = "exec_time"
+.line	460	call          r9     3     3
+.line	461	test          r9     1
+.line	461	jmp            0  l176
+.line	462	gettable     r11    r2   k39 ; k39 = "throw"
+.line	462	loadk        r12   k45 ; k45 = "chest is not availab" (truncated)
+.line	462	move         r13   r10
+.line	462	concat       r12   r12   r13
+.line	462	call         r11     2     1
+.label	l176
+.line	464	self         r11    r8   k46 ; k46 = "on_chest_got"
+.line	464	gettable     r13    r1    k3 ; k3 = "exec_time"
+.line	464	self         r14    r8   k47 ; k47 = "is_play_along"
+.line	464	call         r14     2     0
+.line	464	call         r11     0     1
+.line	465	settable      r2   k48   k49 ; k49 = "chest_select"
+.line	466	test          r4     0
+.line	466	jmp            0  l248
+.line	467	gettable     r11    r1   k42 ; k42 = "ds"
+.line	467	gettable     r11   r11   k43 ; k43 = "pair_chests"
+.line	467	gettable     r12    r7   k50 ; k50 = "bonus_id"
+.line	467	gettable      r8   r11   r12
+.line	468	self         r11    r8   k44 ; k44 = "is_available_to_get_" (truncated)
+.line	468	gettable     r13    r1    k3 ; k3 = "exec_time"
+.line	468	call         r11     3     3
+.line	468	move         r10   r12
+.line	468	move          r9   r11
+.line	469	test          r9     1
+.line	469	jmp            0  l200
+.line	470	gettable     r11    r2   k39 ; k39 = "throw"
+.line	470	loadk        r12   k45 ; k45 = "chest is not availab" (truncated)
+.line	470	move         r13   r10
+.line	470	concat       r12   r12   r13
+.line	470	call         r11     2     1
+.label	l200
+.line	472	self         r11    r8   k46 ; k46 = "on_chest_got"
+.line	472	gettable     r13    r1    k3 ; k3 = "exec_time"
+.line	472	self         r14    r8   k47 ; k47 = "is_play_along"
+.line	472	call         r14     2     0
+.line	472	call         r11     0     1
+.line	473	jmp            0  l248
+.label	l206
+.line	474	gettable      r8    r7   k51 ; k51 = "drop_type"
+.line	474	test          r8     0
+.line	474	jmp            0  l233
+.line	474	gettable      r8    r7   k51 ; k51 = "drop_type"
+.line	474	gettabup      r9    u1   k51 ; k51 = "drop_type"
+.line	474	gettable      r9    r9   k52 ; k52 = "unknown"
+.line	474	eq             1    r8    r9
+.line	474	jmp            0  l233
+.line	475	newtable      r8     0     3
+.line	476	gettable      r9    r7   k51 ; k51 = "drop_type"
+.line	476	settable      r8   k51    r9 ; k51 = "drop_type"
+.line	477	gettable      r9    r7   k53 ; k53 = "quality"
+.line	477	settable      r8   k53    r9 ; k53 = "quality"
+.line	478	gettable      r9    r7   k25 ; k25 = "amount"
+.line	478	mul           r9    r9    r5
+.line	478	settable      r8   k54    r9 ; k54 = "count"
+.line	480	self          r9    r0   k55 ; k55 = "generate_reward"
+.line	480	move         r11    r1
+.line	480	newtable     r12     0     1
+.line	480	settable     r12   k56    r8 ; k56 = "drop_def"
+.line	480	call          r9     4     2
+.line	481	gettabup     r10    u2   k27 ; k27 = "table"
+.line	481	gettable     r10   r10   k28 ; k28 = "insert"
+.line	481	gettable     r11    r2    k0 ; k0 = "rewards"
+.line	481	move         r12    r9
+.line	481	call         r10     3     1
+.line	481	jmp            0  l248
+.label	l233
+.line	483	newtable      r8     0     4
+.line	484	gettable      r9    r7   k31 ; k31 = "id"
+.line	484	settable      r8   k31    r9 ; k31 = "id"
+.line	485	gettable      r9    r7   k19 ; k19 = "type"
+.line	485	settable      r8   k19    r9 ; k19 = "type"
+.line	486	gettable      r9    r7   k25 ; k25 = "amount"
+.line	486	mul           r9    r9    r5
+.line	486	settable      r8   k25    r9 ; k25 = "amount"
+.line	487	gettable      r9    r7   k23 ; k23 = "tag"
+.line	487	settable      r8   k23    r9 ; k23 = "tag"
+.line	489	gettabup      r9    u2   k27 ; k27 = "table"
+.line	489	gettable      r9    r9   k28 ; k28 = "insert"
+.line	489	gettable     r10    r2    k0 ; k0 = "rewards"
+.line	489	move         r11    r8
+.line	489	call          r9     3     1
+.label	l248
+.line	492	self          r6    r0   k57 ; k57 = "save_exceptions"
+.line	492	move          r8    r1
+.line	492	call          r6     3     1
+.line	493	return        r0     1
+
+.function	main/f27
+
+.linedefined	495
+.lastlinedefined	501
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"load_unique_reward"
+.constant	k1	"ifind"
+.constant	k2	"r"
+
+.line	496	self          r2    r0    k0 ; k0 = "load_unique_reward"
+.line	496	call          r2     2     2
+.line	497	test          r2     0
+.line	497	jmp            0   l16
+.line	498	gettabup      r3    u0    k1 ; k1 = "ifind"
+.line	498	move          r4    r2
+.line	498	closure       r5    f0
+.line	498	call          r3     3     3
+.line	499	test          r4     0
+.line	499	jmp            0   l14
+.line	499	gettable      r5    r4    k2 ; k2 = "r"
+.line	499	test          r5     1
+.line	499	jmp            0   l15
+.label	l14
+.line	499	loadnil       r5     0
+.label	l15
+.line	499	return        r5     2
+.label	l16
+.line	501	return        r0     1
+
+.function	main/f27/f0
+
+.linedefined	498
+.lastlinedefined	498
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"v"
+
+.line	498	gettable      r1    r0    k0 ; k0 = "v"
+.line	498	getupval      r2    u0
+.line	498	eq             1    r1    r2
+.line	498	jmp            0    l6
+.line	498	loadbool      r1     0     1
+.label	l6
+.line	498	loadbool      r1     1     0
+.line	498	return        r1     2
+.line	498	return        r0     1
+
+.function	main/f28
+
+.linedefined	503
+.lastlinedefined	542
+.numparams	3
+.is_vararg	0
+.maxstacksize	21
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	3	true
+
+.constant	k0	"fortune_settings"
+.constant	k1	"chest_mod"
+.constant	k2	"get_simple_rewards"
+.constant	k3	"ipairs"
+.constant	k4	"type"
+.constant	k5	"extra_reward_type"
+.constant	k6	"pair_chest"
+.constant	k7	"drop_type"
+.constant	k8	"d_"
+.constant	k9	"r_"
+.constant	k10	"table"
+.constant	k11	"insert"
+.constant	k12	1
+.constant	k13	"chest_slots"
+.constant	k14	"random"
+.constant	k15	"remove"
+.constant	k16	"drop_def"
+.constant	k17	"generate_reward"
+.constant	k18	"amount"
+
+.line	504	newtable      r3     0     0
+.line	505	gettabup      r4    u0    k0 ; k0 = "fortune_settings"
+.line	505	gettable      r4    r4    k1 ; k1 = "chest_mod"
+.line	506	self          r5    r0    k2 ; k2 = "get_simple_rewards"
+.line	506	move          r7    r1
+.line	506	call          r5     3     2
+.line	507	newtable      r6     0     0
+.line	508	newtable      r7     0     0
+.line	509	gettabup      r8    u1    k3 ; k3 = "ipairs"
+.line	509	move          r9    r5
+.line	509	call          r8     2     4
+.line	509	jmp            0   l44
+.label	l13
+.line	510	gettable     r13   r12    k4 ; k4 = "type"
+.line	510	gettabup     r14    u2    k5 ; k5 = "extra_reward_type"
+.line	510	gettable     r14   r14    k6 ; k6 = "pair_chest"
+.line	510	eq             1   r13   r14
+.line	510	jmp            0   l44
+.line	511	gettable     r13   r12    k7 ; k7 = "drop_type"
+.line	511	test         r13     0
+.line	511	jmp            0   l26
+.line	511	loadk        r13    k8 ; k8 = "d_"
+.line	511	gettable     r14   r12    k7 ; k7 = "drop_type"
+.line	511	concat       r13   r13   r14
+.line	511	test         r13     1
+.line	511	jmp            0   l29
+.label	l26
+.line	511	loadk        r13    k9 ; k9 = "r_"
+.line	511	gettable     r14   r12    k4 ; k4 = "type"
+.line	511	concat       r13   r13   r14
+.label	l29
+.line	512	gettable     r14    r6   r13
+.line	512	test         r14     1
+.line	512	jmp            0   l39
+.line	513	newtable     r14     0     0
+.line	513	settable      r6   r13   r14
+.line	514	gettabup     r14    u1   k10 ; k10 = "table"
+.line	514	gettable     r14   r14   k11 ; k11 = "insert"
+.line	514	move         r15    r7
+.line	514	move         r16   r13
+.line	514	call         r14     3     1
+.label	l39
+.line	516	gettabup     r14    u1   k10 ; k10 = "table"
+.line	516	gettable     r14   r14   k11 ; k11 = "insert"
+.line	516	gettable     r15    r6   r13
+.line	516	move         r16   r12
+.line	516	call         r14     3     1
+.label	l44
+.line	509	tforcall      r8     2
+.line	509	tforloop     r10   l13
+.line	519	newtable      r8     0     0
+.line	521	getupval      r9    u3
+.line	521	move         r10    r2
+.line	521	call          r9     2     2
+.line	522	loadk        r10   k12 ; k12 = 1
+.line	522	gettabup     r11    u0    k0 ; k0 = "fortune_settings"
+.line	522	gettable     r11   r11   k13 ; k13 = "chest_slots"
+.line	522	loadk        r12   k12 ; k12 = 1
+.line	522	forprep      r10   l75
+.label	l55
+.line	523	self         r14    r9   k14 ; k14 = "random"
+.line	523	loadk        r16   k12 ; k12 = 1
+.line	523	len          r17    r7
+.line	523	call         r14     4     2
+.line	524	gettable     r15    r7   r14
+.line	525	gettabup     r16    u1   k10 ; k10 = "table"
+.line	525	gettable     r16   r16   k15 ; k15 = "remove"
+.line	525	move         r17    r7
+.line	525	move         r18   r14
+.line	525	call         r16     3     1
+.line	526	gettable     r16    r6   r15
+.line	527	self         r17    r9   k14 ; k14 = "random"
+.line	527	loadk        r19   k12 ; k12 = 1
+.line	527	len          r20   r16
+.line	527	call         r17     4     2
+.line	528	gettabup     r18    u1   k10 ; k10 = "table"
+.line	528	gettable     r18   r18   k11 ; k11 = "insert"
+.line	528	move         r19    r8
+.line	528	gettable     r20   r16   r17
+.line	528	call         r18     3     1
+.label	l75
+.line	522	forloop      r10   l55
+.line	531	gettabup     r10    u1    k3 ; k3 = "ipairs"
+.line	531	move         r11    r8
+.line	531	call         r10     2     4
+.line	531	jmp            0  l104
+.label	l80
+.line	532	gettable     r15   r14   k16 ; k16 = "drop_def"
+.line	532	test         r15     0
+.line	532	jmp            0   l96
+.line	533	self         r15    r0   k17 ; k17 = "generate_reward"
+.line	533	move         r17    r1
+.line	533	move         r18   r14
+.line	533	call         r15     4     2
+.line	534	gettable     r16   r15   k18 ; k18 = "amount"
+.line	534	mul          r16    r4   r16
+.line	534	settable     r15   k18   r16 ; k18 = "amount"
+.line	535	gettabup     r16    u1   k10 ; k10 = "table"
+.line	535	gettable     r16   r16   k11 ; k11 = "insert"
+.line	535	move         r17    r3
+.line	535	move         r18   r15
+.line	535	call         r16     3     1
+.line	535	jmp            0  l104
+.label	l96
+.line	537	gettable     r15   r14   k18 ; k18 = "amount"
+.line	537	mul          r15    r4   r15
+.line	537	settable     r14   k18   r15 ; k18 = "amount"
+.line	538	gettabup     r15    u1   k10 ; k10 = "table"
+.line	538	gettable     r15   r15   k11 ; k11 = "insert"
+.line	538	move         r16    r3
+.line	538	move         r17   r14
+.line	538	call         r15     3     1
+.label	l104
+.line	531	tforcall     r10     2
+.line	531	tforloop     r12   l80
+.line	541	return        r3     2
+.line	542	return        r0     1
+
+.function	main/f29
+
+.linedefined	544
+.lastlinedefined	561
+.numparams	3
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	5	true
+
+.constant	k0	"ds"
+.constant	k1	"user"
+.constant	k2	"pvp_arena"
+.constant	k3	"get_current_league"
+.constant	k4	"exec_time"
+.constant	k5	1
+.constant	k6	"pvp_arena_leagues"
+.constant	k7	"by_id"
+.constant	k8	"chest_level"
+.constant	k9	"info"
+.constant	k10	"seed"
+.constant	k11	"rand"
+.constant	k12	"at"
+.constant	k13	"level"
+.constant	k14	0
+.constant	k15	"generate"
+.constant	k16	"drop_def"
+
+.line	545	newtable      r3     0     0
+.line	546	gettable      r4    r1    k0 ; k0 = "ds"
+.line	546	gettable      r4    r4    k1 ; k1 = "user"
+.line	546	gettable      r4    r4    k2 ; k2 = "pvp_arena"
+.line	546	self          r4    r4    k3 ; k3 = "get_current_league"
+.line	546	gettable      r6    r1    k4 ; k4 = "exec_time"
+.line	546	call          r4     3     2
+.line	547	loadk         r5    k5 ; k5 = 1
+.line	548	gettabup      r6    u0    k6 ; k6 = "pvp_arena_leagues"
+.line	548	gettable      r6    r6    k7 ; k7 = "by_id"
+.line	548	gettable      r6    r6    r4
+.line	549	test          r6     0
+.line	549	jmp            0   l17
+.line	550	gettable      r7    r6    k8 ; k8 = "chest_level"
+.line	550	testset       r5    r7     1
+.line	550	jmp            0   l17
+.label	l17
+.line	552	getupval      r7    u1
+.line	552	gettable      r8    r0    k9 ; k9 = "info"
+.line	552	gettable      r8    r8   k10 ; k10 = "seed"
+.line	552	call          r7     2     2
+.line	553	newtable      r8     0     3
+.line	554	settable      r8   k11    r7 ; k11 = "rand"
+.line	555	gettable      r9    r1    k4 ; k4 = "exec_time"
+.line	555	settable      r8   k12    r9 ; k12 = "at"
+.line	556	lt             0   k14    r5 ; k14 = 0
+.line	556	jmp            0   l29
+.line	556	testset       r9    r5     1
+.line	556	jmp            0   l30
+.label	l29
+.line	556	loadk         r9    k5 ; k5 = 1
+.label	l30
+.line	556	settable      r8   k13    r9 ; k13 = "level"
+.line	558	getupval      r9    u2
+.line	558	move         r10    r8
+.line	558	call          r9     2     2
+.line	559	self         r10    r9   k15 ; k15 = "generate"
+.line	559	move         r12    r3
+.line	559	gettable     r13    r2   k16 ; k16 = "drop_def"
+.line	559	call         r10     4     1
+.line	560	gettable     r10    r3    k5 ; k5 = 1
+.line	560	return       r10     2
+.line	561	return        r0     1
+
+.function	main/f30
+
+.linedefined	563
+.lastlinedefined	583
+.numparams	3
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	0	true
+.upvalue	null	5	true
+
+.constant	k0	"ds"
+.constant	k1	"user"
+.constant	k2	"pvp_arena"
+.constant	k3	"get_current_league"
+.constant	k4	"exec_time"
+.constant	k5	1
+.constant	k6	"pvp_arena_leagues"
+.constant	k7	"by_id"
+.constant	k8	"chest_level"
+.constant	k9	"info"
+.constant	k10	"seed"
+.constant	k11	"rand"
+.constant	k12	"at"
+.constant	k13	"level"
+.constant	k14	0
+.constant	k15	"drop_type"
+.constant	k16	"legend_soul_stone"
+.constant	k17	"count"
+.constant	k18	"fortune_settings"
+.constant	k19	"guaranteed_drop_amount"
+.constant	k20	"generate"
+
+.line	564	gettable      r3    r1    k0 ; k0 = "ds"
+.line	564	gettable      r3    r3    k1 ; k1 = "user"
+.line	564	gettable      r3    r3    k2 ; k2 = "pvp_arena"
+.line	564	self          r3    r3    k3 ; k3 = "get_current_league"
+.line	564	gettable      r5    r1    k4 ; k4 = "exec_time"
+.line	564	call          r3     3     2
+.line	565	loadk         r4    k5 ; k5 = 1
+.line	566	gettabup      r5    u0    k6 ; k6 = "pvp_arena_leagues"
+.line	566	gettable      r5    r5    k7 ; k7 = "by_id"
+.line	566	gettable      r5    r5    r3
+.line	567	test          r5     0
+.line	567	jmp            0   l16
+.line	568	gettable      r6    r5    k8 ; k8 = "chest_level"
+.line	568	testset       r4    r6     1
+.line	568	jmp            0   l16
+.label	l16
+.line	570	getupval      r6    u1
+.line	570	gettable      r7    r0    k9 ; k9 = "info"
+.line	570	gettable      r7    r7   k10 ; k10 = "seed"
+.line	570	call          r6     2     2
+.line	571	newtable      r7     0     3
+.line	572	settable      r7   k11    r6 ; k11 = "rand"
+.line	573	gettable      r8    r1    k4 ; k4 = "exec_time"
+.line	573	settable      r7   k12    r8 ; k12 = "at"
+.line	574	lt             0   k14    r4 ; k14 = 0
+.line	574	jmp            0   l28
+.line	574	testset       r8    r4     1
+.line	574	jmp            0   l29
+.label	l28
+.line	574	loadk         r8    k5 ; k5 = 1
+.label	l29
+.line	574	settable      r7   k13    r8 ; k13 = "level"
+.line	576	newtable      r8     0     2
+.line	577	gettabup      r9    u2   k15 ; k15 = "drop_type"
+.line	577	gettable      r9    r9   k16 ; k16 = "legend_soul_stone"
+.line	577	settable      r8   k15    r9 ; k15 = "drop_type"
+.line	578	gettabup      r9    u0   k18 ; k18 = "fortune_settings"
+.line	578	gettable      r9    r9   k19 ; k19 = "guaranteed_drop_amou" (truncated)
+.line	578	settable      r8   k17    r9 ; k17 = "count"
+.line	580	getupval      r9    u3
+.line	580	move         r10    r7
+.line	580	call          r9     2     2
+.line	581	self         r10    r9   k20 ; k20 = "generate"
+.line	581	move         r12    r2
+.line	581	move         r13    r8
+.line	581	call         r10     4     1
+.line	582	return        r2     2
+.line	583	return        r0     1
+
+.function	main/f31
+
+.linedefined	587
+.lastlinedefined	599
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"get_action_info"
+.constant	k1	"exec_time"
+.constant	k2	"info"
+.constant	k3	"last_season"
+.constant	k4	"coins"
+.constant	k5	"active"
+.constant	k6	"def"
+.constant	k7	"id"
+.constant	k8	0
+
+.line	588	self          r2    r0    k0 ; k0 = "get_action_info"
+.line	588	gettable      r4    r1    k1 ; k1 = "exec_time"
+.line	588	call          r2     3     2
+.line	589	gettable      r3    r0    k2 ; k2 = "info"
+.line	589	gettable      r3    r3    k3 ; k3 = "last_season"
+.line	590	gettable      r4    r0    k2 ; k2 = "info"
+.line	590	gettable      r4    r4    k4 ; k4 = "coins"
+.line	591	gettable      r5    r2    k5 ; k5 = "active"
+.line	591	test          r5     0
+.line	591	jmp            0   l20
+.line	592	gettable      r5    r2    k6 ; k6 = "def"
+.line	592	gettable      r5    r5    k7 ; k7 = "id"
+.line	592	eq             1    r5    r3
+.line	592	jmp            0   l24
+.line	592	lt             0    k8    r4 ; k8 = 0
+.line	592	jmp            0   l24
+.line	593	loadbool      r5     1     0
+.line	593	return        r5     2
+.line	594	jmp            0   l24
+.label	l20
+.line	595	lt             0    k8    r4 ; k8 = 0
+.line	595	jmp            0   l24
+.line	596	loadbool      r5     1     0
+.line	596	return        r5     2
+.label	l24
+.line	598	loadbool      r5     0     0
+.line	598	return        r5     2
+.line	599	return        r0     1
+
+.function	main/f32
+
+.linedefined	601
+.lastlinedefined	631
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"info"
+.constant	k1	"last_season"
+.constant	k2	"fortune_action"
+.constant	k3	"by_id"
+.constant	k4	"season_id"
+.constant	k5	"coins"
+.constant	k6	"fortune"
+.constant	k7	"compensation_coef"
+.constant	k8	"type"
+.constant	k9	"mail_type"
+.constant	k10	"default"
+.constant	k11	"text_params"
+.constant	k12	"button"
+.constant	k13	"take"
+.constant	k14	"is_action"
+.constant	k15	"title"
+.constant	k16	"fortune.mail.reward_title"
+.constant	k17	"text"
+.constant	k18	"fortune.mail.reward_text"
+.constant	k19	"accept_action"
+.constant	k20	"get_mail_reward"
+.constant	k21	"remove_at"
+.constant	k22	"exec_time"
+.constant	k23	"fortune_settings"
+.constant	k24	"rewards_letter_time"
+.constant	k25	"rewards"
+.constant	k26	"table"
+.constant	k27	"insert"
+.constant	k28	"compensation_type"
+.constant	k29	"amount"
+.constant	k30	"ds"
+.constant	k31	"inbox"
+.constant	k32	"add_mail"
+.constant	k33	0
+
+.line	602	gettable      r2    r0    k0 ; k0 = "info"
+.line	602	gettable      r2    r2    k1 ; k1 = "last_season"
+.line	603	gettabup      r3    u0    k2 ; k2 = "fortune_action"
+.line	603	gettable      r3    r3    k3 ; k3 = "by_id"
+.line	603	gettable      r3    r3    r2
+.line	604	test          r3     0
+.line	604	jmp            0   l50
+.line	605	gettable      r4    r3    k4 ; k4 = "season_id"
+.line	606	gettable      r5    r0    k0 ; k0 = "info"
+.line	606	gettable      r5    r5    k5 ; k5 = "coins"
+.line	607	gettabup      r6    u0    k6 ; k6 = "fortune"
+.line	607	gettable      r6    r6    k3 ; k3 = "by_id"
+.line	607	gettable      r6    r6    r4
+.line	608	test          r6     0
+.line	608	jmp            0   l50
+.line	609	gettable      r7    r6    k7 ; k7 = "compensation_coef"
+.line	609	mul           r7    r5    r7
+.line	610	newtable      r8     0     7
+.line	611	gettabup      r9    u1    k9 ; k9 = "mail_type"
+.line	611	gettable      r9    r9   k10 ; k10 = "default"
+.line	611	settable      r8    k8    r9 ; k8 = "type"
+.line	612	newtable      r9     0     3
+.line	613	settable      r9   k12   k13 ; k13 = "take"
+.line	614	settable      r9   k14    k6 ; k6 = "fortune"
+.line	615	settable      r9    k4    r2 ; k4 = "season_id"
+.line	616	settable      r8   k11    r9 ; k11 = "text_params"
+.line	617	settable      r8   k15   k16 ; k16 = "fortune.mail.reward_" (truncated)
+.line	618	settable      r8   k17   k18 ; k18 = "fortune.mail.reward_" (truncated)
+.line	619	settable      r8   k19   k20 ; k20 = "get_mail_reward"
+.line	620	gettable      r9    r1   k22 ; k22 = "exec_time"
+.line	620	gettabup     r10    u0   k23 ; k23 = "fortune_settings"
+.line	620	gettable     r10   r10   k24 ; k24 = "rewards_letter_time"
+.line	620	add           r9    r9   r10
+.line	620	settable      r8   k21    r9 ; k21 = "remove_at"
+.line	621	newtable      r9     0     0
+.line	621	settable      r8   k25    r9 ; k25 = "rewards"
+.line	623	gettabup      r9    u2   k26 ; k26 = "table"
+.line	623	gettable      r9    r9   k27 ; k27 = "insert"
+.line	623	gettable     r10    r8   k25 ; k25 = "rewards"
+.line	623	newtable     r11     0     2
+.line	624	gettable     r12    r6   k28 ; k28 = "compensation_type"
+.line	624	settable     r11    k8   r12 ; k8 = "type"
+.line	625	settable     r11   k29    r7 ; k29 = "amount"
+.line	623	call          r9     3     1
+.line	627	gettable      r9    r1   k30 ; k30 = "ds"
+.line	627	gettable      r9    r9   k31 ; k31 = "inbox"
+.line	627	self          r9    r9   k32 ; k32 = "add_mail"
+.line	627	move         r11    r8
+.line	627	call          r9     3     1
+.label	l50
+.line	630	gettable      r4    r0    k0 ; k0 = "info"
+.line	630	settable      r4    k5   k33 ; k33 = 0
+.line	631	return        r0     1
+
+.function	main/f33
+
+.linedefined	633
+.lastlinedefined	642
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"fortune_types"
+.constant	k1	"by_type"
+.constant	k2	"source"
+.constant	k3	"by_name"
+.constant	k4	"param"
+.constant	k5	0
+
+.line	634	gettabup      r3    u0    k0 ; k0 = "fortune_types"
+.line	634	gettable      r3    r3    k1 ; k1 = "by_type"
+.line	634	gettable      r3    r3    r1
+.line	635	test          r3     0
+.line	635	jmp            0   l13
+.line	636	gettable      r4    r3    k2 ; k2 = "source"
+.line	636	gettable      r4    r4    k3 ; k3 = "by_name"
+.line	636	gettable      r4    r4    r2
+.line	637	test          r4     0
+.line	637	jmp            0   l13
+.line	638	gettable      r5    r4    k4 ; k4 = "param"
+.line	638	return        r5     2
+.label	l13
+.line	641	loadk         r4    k5 ; k5 = 0
+.line	641	return        r4     2
+.line	642	return        r0     1
+
+.function	main/f34
+
+.linedefined	644
+.lastlinedefined	655
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"rewards"
+.constant	k1	"unique_rewards"
+.constant	k2	0
+.constant	k3	"load_unique_reward"
+.constant	k4	"get_fortune_chests"
+.constant	k5	"exec_time"
+.constant	k6	"ifind"
+.constant	k7	"v"
+
+.line	645	gettable      r3    r0    k0 ; k0 = "rewards"
+.line	645	gettable      r3    r3    k1 ; k1 = "unique_rewards"
+.line	645	eq             0    r3    k2 ; k2 = 0
+.line	645	jmp            0    l7
+.line	646	loadbool      r3     0     0
+.line	646	return        r3     2
+.label	l7
+.line	648	self          r3    r0    k3 ; k3 = "load_unique_reward"
+.line	648	call          r3     2     2
+.line	649	test          r3     0
+.line	649	jmp            0   l28
+.line	650	self          r4    r0    k4 ; k4 = "get_fortune_chests"
+.line	650	gettable      r6    r1    k5 ; k5 = "exec_time"
+.line	650	call          r4     3     2
+.line	651	gettabup      r5    u0    k6 ; k6 = "ifind"
+.line	651	move          r6    r3
+.line	651	closure       r7    f0
+.line	651	call          r5     3     3
+.line	652	test          r6     0
+.line	652	jmp            0   l23
+.line	652	gettable      r7    r6    k7 ; k7 = "v"
+.line	652	le             1    r7    r4
+.line	652	jmp            0   l26
+.label	l23
+.line	652	loadbool      r7     0     0
+.line	652	jmp            0   l27
+.line	652	loadbool      r7     0     1
+.label	l26
+.line	652	loadbool      r7     1     0
+.label	l27
+.line	652	return        r7     2
+.label	l28
+.line	654	loadbool      r4     0     0
+.line	654	return        r4     2
+.line	655	return        r0     1
+
+.function	main/f34/f0
+
+.linedefined	651
+.lastlinedefined	651
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"r"
+
+.line	651	gettable      r1    r0    k0 ; k0 = "r"
+.line	651	getupval      r2    u0
+.line	651	eq             1    r1    r2
+.line	651	jmp            0    l6
+.line	651	loadbool      r1     0     1
+.label	l6
+.line	651	loadbool      r1     1     0
+.line	651	return        r1     2
+.line	651	return        r0     1
+
+.function	main/f35
+
+.linedefined	657
+.lastlinedefined	663
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"table"
+.constant	k2	"insert"
+.constant	k3	"v"
+.constant	k4	":"
+.constant	k5	"r"
+.constant	k6	"rewards"
+.constant	k7	"unique_rewards"
+.constant	k8	"concat"
+.constant	k9	";"
+
+.line	658	newtable      r2     0     0
+.line	659	gettabup      r3    u0    k0 ; k0 = "ipairs"
+.line	659	move          r4    r1
+.line	659	call          r3     2     4
+.line	659	jmp            0   l14
+.label	l6
+.line	660	gettabup      r8    u0    k1 ; k1 = "table"
+.line	660	gettable      r8    r8    k2 ; k2 = "insert"
+.line	660	move          r9    r2
+.line	660	gettable     r10    r7    k3 ; k3 = "v"
+.line	660	loadk        r11    k4 ; k4 = ":"
+.line	660	gettable     r12    r7    k5 ; k5 = "r"
+.line	660	concat       r10   r10   r12
+.line	660	call          r8     3     1
+.label	l14
+.line	659	tforcall      r3     2
+.line	659	tforloop      r5    l6
+.line	662	gettable      r3    r0    k6 ; k6 = "rewards"
+.line	662	gettabup      r4    u0    k1 ; k1 = "table"
+.line	662	gettable      r4    r4    k8 ; k8 = "concat"
+.line	662	move          r5    r2
+.line	662	loadk         r6    k9 ; k9 = ";"
+.line	662	call          r4     3     2
+.line	662	settable      r3    k7    r4 ; k7 = "unique_rewards"
+.line	663	return        r0     1
+
+.function	main/f36
+
+.linedefined	665
+.lastlinedefined	675
+.numparams	1
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"type"
+.constant	k1	"rewards"
+.constant	k2	"unique_rewards"
+.constant	k3	"number"
+.constant	k4	0
+.constant	k5	"string"
+.constant	k6	"gmatch"
+.constant	k7	"tostring"
+.constant	k8	"([^;]+)"
+.constant	k9	"match"
+.constant	k10	"^([%d_]+):([%d_]+)"
+.constant	k11	"table"
+.constant	k12	"insert"
+.constant	k13	"v"
+.constant	k14	"tonumber"
+.constant	k15	"r"
+
+.line	666	gettabup      r1    u0    k0 ; k0 = "type"
+.line	666	gettable      r2    r0    k1 ; k1 = "rewards"
+.line	666	gettable      r2    r2    k2 ; k2 = "unique_rewards"
+.line	666	call          r1     2     2
+.line	666	eq             0    r1    k3 ; k3 = "number"
+.line	666	jmp            0   l13
+.line	666	gettable      r1    r0    k1 ; k1 = "rewards"
+.line	666	gettable      r1    r1    k2 ; k2 = "unique_rewards"
+.line	666	eq             0    r1    k4 ; k4 = 0
+.line	666	jmp            0   l13
+.line	667	loadnil       r1     0
+.line	667	return        r1     2
+.label	l13
+.line	669	newtable      r1     0     0
+.line	670	gettabup      r2    u0    k5 ; k5 = "string"
+.line	670	gettable      r2    r2    k6 ; k6 = "gmatch"
+.line	670	gettabup      r3    u0    k7 ; k7 = "tostring"
+.line	670	gettable      r4    r0    k1 ; k1 = "rewards"
+.line	670	gettable      r4    r4    k2 ; k2 = "unique_rewards"
+.line	670	call          r3     2     2
+.line	670	loadk         r4    k8 ; k8 = "([^;]+)"
+.line	670	call          r2     3     4
+.line	670	jmp            0   l41
+.label	l23
+.line	671	gettabup      r6    u0    k5 ; k5 = "string"
+.line	671	gettable      r6    r6    k9 ; k9 = "match"
+.line	671	move          r7    r5
+.line	671	loadk         r8   k10 ; k10 = "^([%d_]+):([%d_]+)"
+.line	671	call          r6     3     3
+.line	672	gettabup      r8    u0   k11 ; k11 = "table"
+.line	672	gettable      r8    r8   k12 ; k12 = "insert"
+.line	672	move          r9    r1
+.line	672	newtable     r10     0     2
+.line	672	gettabup     r11    u0   k14 ; k14 = "tonumber"
+.line	672	move         r12    r6
+.line	672	call         r11     2     2
+.line	672	settable     r10   k13   r11 ; k13 = "v"
+.line	672	gettabup     r11    u0   k14 ; k14 = "tonumber"
+.line	672	move         r12    r7
+.line	672	call         r11     2     2
+.line	672	settable     r10   k15   r11 ; k15 = "r"
+.line	672	call          r8     3     1
+.label	l41
+.line	670	tforcall      r2     1
+.line	670	tforloop      r4   l23
+.line	674	return        r1     2
+.line	675	return        r0     1
+
+.function	main/f37
+
+.linedefined	677
+.lastlinedefined	707
+.numparams	2
+.is_vararg	0
+.maxstacksize	18
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"rewards"
+.constant	k1	"unique_rewards"
+.constant	k2	0
+.constant	k3	"get_season_def"
+.constant	k4	"fortune_progress_chest"
+.constant	k5	"by_id"
+.constant	k6	"progress_chest"
+.constant	k7	"ipairs"
+.constant	k8	"variants"
+.constant	k9	"by_id_sorted"
+.constant	k10	"slot_id"
+.constant	k11	"build_drop_list"
+.constant	k12	1
+.constant	k13	"reward"
+.constant	k14	"table"
+.constant	k15	"insert"
+.constant	k16	"v"
+.constant	k17	"id"
+.constant	k18	"r"
+.constant	k19	"save_unique_reward"
+
+.line	678	gettable      r2    r0    k0 ; k0 = "rewards"
+.line	678	gettable      r2    r2    k1 ; k1 = "unique_rewards"
+.line	678	eq             1    r2    k2 ; k2 = 0
+.line	678	jmp            0    l6
+.line	679	return        r0     1
+.label	l6
+.line	681	self          r2    r0    k3 ; k3 = "get_season_def"
+.line	681	move          r4    r1
+.line	681	call          r2     3     2
+.line	682	gettabup      r3    u0    k4 ; k4 = "fortune_progress_che" (truncated)
+.line	682	gettable      r3    r3    k5 ; k5 = "by_id"
+.line	682	gettable      r4    r2    k6 ; k6 = "progress_chest"
+.line	682	gettable      r3    r3    r4
+.line	683	test          r3     0
+.line	683	jmp            0   l65
+.line	684	newtable      r4     0     0
+.line	685	newtable      r5     0     0
+.line	686	newtable      r6     0     0
+.line	687	gettabup      r7    u1    k7 ; k7 = "ipairs"
+.line	687	gettable      r8    r3    k8 ; k8 = "variants"
+.line	687	gettable      r8    r8    k9 ; k9 = "by_id_sorted"
+.line	687	call          r7     2     4
+.line	687	jmp            0   l60
+.label	l23
+.line	688	gettable     r12   r11   k10 ; k10 = "slot_id"
+.line	688	test         r12     0
+.line	688	jmp            0   l60
+.line	689	gettable     r12   r11   k10 ; k10 = "slot_id"
+.line	689	gettable     r12    r5   r12
+.line	690	test         r12     1
+.line	690	jmp            0   l38
+.line	691	self         r13    r0   k11 ; k11 = "build_drop_list"
+.line	691	gettable     r15   r11   k10 ; k10 = "slot_id"
+.line	691	call         r13     3     2
+.line	691	move         r12   r13
+.line	692	gettable     r13   r11   k10 ; k10 = "slot_id"
+.line	692	settable      r5   r13   r12
+.line	693	gettable     r13   r11   k10 ; k10 = "slot_id"
+.line	693	settable      r6   r13    k2 ; k2 = 0
+.label	l38
+.line	695	gettable     r13   r11   k10 ; k10 = "slot_id"
+.line	695	gettable     r14   r11   k10 ; k10 = "slot_id"
+.line	695	gettable     r14    r6   r14
+.line	695	add          r14   r14   k12 ; k12 = 1
+.line	695	settable      r6   r13   r14
+.line	696	gettable     r13   r11   k10 ; k10 = "slot_id"
+.line	696	gettable     r13    r6   r13
+.line	696	gettable     r13   r12   r13
+.line	697	test         r13     0
+.line	697	jmp            0   l60
+.line	697	gettable     r14   r13   k13 ; k13 = "reward"
+.line	697	test         r14     0
+.line	697	jmp            0   l60
+.line	698	gettabup     r14    u1   k14 ; k14 = "table"
+.line	698	gettable     r14   r14   k15 ; k15 = "insert"
+.line	698	move         r15    r4
+.line	698	newtable     r16     0     2
+.line	699	gettable     r17   r11   k17 ; k17 = "id"
+.line	699	settable     r16   k16   r17 ; k16 = "v"
+.line	700	gettable     r17   r13   k13 ; k13 = "reward"
+.line	700	settable     r16   k18   r17 ; k18 = "r"
+.line	698	call         r14     3     1
+.label	l60
+.line	687	tforcall      r7     2
+.line	687	tforloop      r9   l23
+.line	705	self          r7    r0   k19 ; k19 = "save_unique_reward"
+.line	705	move          r9    r4
+.line	705	call          r7     3     1
+.label	l65
+.line	707	return        r0     1
+
+.function	main/f38
+
+.linedefined	709
+.lastlinedefined	734
+.numparams	2
+.is_vararg	0
+.maxstacksize	21
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	"fortune_progress_chest_slots"
+.constant	k1	"by_id"
+.constant	k2	"slots"
+.constant	k3	0
+.constant	k4	"ipairs"
+.constant	k5	"by_id_sorted"
+.constant	k6	"count"
+.constant	k7	"info"
+.constant	k8	"seed"
+.constant	k9	1
+.constant	k10	"table"
+.constant	k11	"insert"
+.constant	k12	"random"
+.constant	k13	"assert"
+.constant	k14	"remove"
+.constant	k15	"expected "
+.constant	k16	" generated "
+
+.line	710	gettabup      r2    u0    k0 ; k0 = "fortune_progress_che" (truncated)
+.line	710	gettable      r2    r2    k1 ; k1 = "by_id"
+.line	710	gettable      r2    r2    r1
+.line	710	gettable      r2    r2    k2 ; k2 = "slots"
+.line	711	loadk         r3    k3 ; k3 = 0
+.line	712	gettabup      r4    u1    k4 ; k4 = "ipairs"
+.line	712	gettable      r5    r2    k5 ; k5 = "by_id_sorted"
+.line	712	call          r4     2     4
+.line	712	jmp            0   l12
+.label	l10
+.line	713	gettable      r9    r8    k6 ; k6 = "count"
+.line	713	add           r3    r3    r9
+.label	l12
+.line	712	tforcall      r4     2
+.line	712	tforloop      r6   l10
+.line	715	gettable      r4    r0    k7 ; k7 = "info"
+.line	715	gettable      r4    r4    k8 ; k8 = "seed"
+.line	716	getupval      r5    u2
+.line	716	move          r6    r4
+.line	716	call          r5     2     2
+.line	717	newtable      r6     0     0
+.line	718	newtable      r7     0     0
+.line	719	loadk         r8    k9 ; k9 = 1
+.line	719	move          r9    r3
+.line	719	loadk        r10    k9 ; k9 = 1
+.line	719	forprep       r8   l30
+.label	l25
+.line	720	gettabup     r12    u1   k10 ; k10 = "table"
+.line	720	gettable     r12   r12   k11 ; k11 = "insert"
+.line	720	move         r13    r7
+.line	720	move         r14   r11
+.line	720	call         r12     3     1
+.label	l30
+.line	719	forloop       r8   l25
+.line	722	gettabup      r8    u1    k4 ; k4 = "ipairs"
+.line	722	move          r9    r2
+.line	722	call          r8     2     4
+.line	722	jmp            0   l53
+.label	l35
+.line	723	loadk        r13    k9 ; k9 = 1
+.line	723	gettable     r14   r12    k6 ; k6 = "count"
+.line	723	loadk        r15    k9 ; k9 = 1
+.line	723	forprep      r13   l52
+.label	l39
+.line	724	self         r17    r5   k12 ; k12 = "random"
+.line	724	loadk        r19    k9 ; k9 = 1
+.line	724	len          r20    r7
+.line	724	call         r17     4     2
+.line	725	gettabup     r18    u1   k13 ; k13 = "assert"
+.line	725	gettable     r19    r7   r17
+.line	725	call         r18     2     2
+.line	725	settable      r6   r18   r12
+.line	726	gettabup     r18    u1   k10 ; k10 = "table"
+.line	726	gettable     r18   r18   k14 ; k14 = "remove"
+.line	726	move         r19    r7
+.line	726	move         r20   r17
+.line	726	call         r18     3     1
+.label	l52
+.line	723	forloop      r13   l39
+.label	l53
+.line	722	tforcall      r8     2
+.line	722	tforloop     r10   l35
+.line	729	gettabup      r8    u1   k13 ; k13 = "assert"
+.line	729	len           r9    r6
+.line	729	eq             1    r9    r3
+.line	729	jmp            0   l60
+.line	729	loadbool      r9     0     1
+.label	l60
+.line	729	loadbool      r9     1     0
+.line	729	loadk        r10   k15 ; k15 = "expected "
+.line	729	move         r11    r3
+.line	729	loadk        r12   k16 ; k16 = " generated "
+.line	729	len          r13    r6
+.line	729	concat       r10   r10   r13
+.line	729	call          r8     3     1
+.line	730	loadk         r8    k9 ; k9 = 1
+.line	730	move          r9    r3
+.line	730	loadk        r10    k9 ; k9 = 1
+.line	730	forprep       r8   l74
+.label	l71
+.line	731	gettabup     r12    u1   k13 ; k13 = "assert"
+.line	731	gettable     r13    r6   r11
+.line	731	call         r12     2     1
+.label	l74
+.line	730	forloop       r8   l71
+.line	733	return        r6     2
+.line	734	return        r0     1
+
+.function	main/f39
+
+.linedefined	736
+.lastlinedefined	748
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"fortune_settings"
+.constant	k1	"pass_donate_id"
+.constant	k2	"root"
+.constant	k3	"get_context"
+.constant	k4	"ds"
+.constant	k5	"donate"
+.constant	k6	"last_purchased_at"
+.constant	k7	"advanced_pass_donate_id"
+.constant	k8	"get_action_info"
+.constant	k9	"active"
+.constant	k10	"start_at"
+.constant	k11	0
+
+.line	737	gettabup      r2    u0    k0 ; k0 = "fortune_settings"
+.line	737	gettable      r2    r2    k1 ; k1 = "pass_donate_id"
+.line	738	gettable      r3    r0    k2 ; k2 = "root"
+.line	738	self          r3    r3    k3 ; k3 = "get_context"
+.line	738	call          r3     2     2
+.line	739	gettable      r4    r3    k4 ; k4 = "ds"
+.line	739	gettable      r4    r4    k5 ; k5 = "donate"
+.line	739	gettabup      r5    u0    k0 ; k0 = "fortune_settings"
+.line	739	gettable      r5    r5    k1 ; k1 = "pass_donate_id"
+.line	739	gettable      r4    r4    r5
+.line	739	gettable      r4    r4    k6 ; k6 = "last_purchased_at"
+.line	740	gettable      r5    r3    k4 ; k4 = "ds"
+.line	740	gettable      r5    r5    k5 ; k5 = "donate"
+.line	740	gettabup      r6    u0    k0 ; k0 = "fortune_settings"
+.line	740	gettable      r6    r6    k7 ; k7 = "advanced_pass_donate" (truncated)
+.line	740	gettable      r5    r5    r6
+.line	740	gettable      r5    r5    k6 ; k6 = "last_purchased_at"
+.line	742	self          r6    r0    k8 ; k8 = "get_action_info"
+.line	742	move          r8    r1
+.line	742	call          r6     3     2
+.line	743	gettable      r7    r6    k9 ; k9 = "active"
+.line	743	test          r7     1
+.line	743	jmp            0   l26
+.line	744	loadbool      r7     0     0
+.line	744	return        r7     2
+.label	l26
+.line	746	gettable      r7    r6   k10 ; k10 = "start_at"
+.line	747	lt             0   k11    r4 ; k11 = 0
+.line	747	jmp            0   l31
+.line	747	le             1    r7    r4
+.line	747	jmp            0   l36
+.label	l31
+.line	747	lt             0   k11    r5 ; k11 = 0
+.line	747	jmp            0   l35
+.line	747	le             1    r7    r5
+.line	747	jmp            0   l36
+.label	l35
+.line	747	loadbool      r8     0     1
+.label	l36
+.line	747	loadbool      r8     1     0
+.line	747	return        r8     2
+.line	748	return        r0     1
+
+.function	main/f40
+
+.linedefined	750
+.lastlinedefined	752
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"fortune_settings"
+.constant	k1	"pass_daily_mail_reset_time"
+
+.line	751	gettabup      r0    u0    k0 ; k0 = "fortune_settings"
+.line	751	gettable      r0    r0    k1 ; k1 = "pass_daily_mail_rese" (truncated)
+.line	751	return        r0     2
+.line	752	return        r0     1
+
+.function	main/f41
+
+.linedefined	754
+.lastlinedefined	816
+.numparams	4
+.is_vararg	0
+.maxstacksize	30
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	0	true
+.upvalue	null	6	true
+.upvalue	null	7	true
+
+.constant	k0	"get_action_info"
+.constant	k1	"active"
+.constant	k2	"log"
+.constant	k3	"error"
+.constant	k4	"[fortune] action not active at: "
+.constant	k5	"have_pass"
+.constant	k6	"[fortune] duplicate donate: "
+.constant	k7	"args"
+.constant	k8	"product_id"
+.constant	k9	"sale_available"
+.constant	k10	"fortune_settings"
+.constant	k11	"advanced_pass_donate_id"
+.constant	k12	"pass_sale"
+.constant	k13	"sale"
+.constant	k14	"info"
+.constant	k15	1
+.constant	k16	0
+.constant	k17	"fortune_pass_rewards"
+.constant	k18	"by_donate_id"
+.constant	k19	"ipairs"
+.constant	k20	"rewards"
+.constant	k21	"type"
+.constant	k22	"extra_reward_type"
+.constant	k23	"gems"
+.constant	k24	"table"
+.constant	k25	"insert"
+.constant	k26	"amount"
+.constant	k27	"ds"
+.constant	k28	"user"
+.constant	k29	"get_vip_bonus_gems"
+.constant	k30	"none"
+.constant	k31	"chest"
+.constant	k32	""
+.constant	k33	"pvp_arena"
+.constant	k34	"get_current_league"
+.constant	k35	"exec_time"
+.constant	k36	"pvp_arena_leagues"
+.constant	k37	"by_id"
+.constant	k38	"chest_level"
+.constant	k39	"chests"
+.constant	k40	"level"
+.constant	k41	"mechanics"
+.constant	k42	"fortune"
+.constant	k43	"generate"
+.constant	k44	"get_begin_of_the_day"
+.constant	k45	"day_reset_time"
+.constant	k46	"is_some_day"
+.constant	k47	"next_mail_generate_at"
+.constant	k48	"send_pass_mail"
+.constant	k49	86400
+
+.line	755	self          r4    r0    k0 ; k0 = "get_action_info"
+.line	755	move          r6    r3
+.line	755	call          r4     3     2
+.line	756	gettable      r5    r4    k1 ; k1 = "active"
+.line	756	test          r5     1
+.line	756	jmp            0   l13
+.line	757	gettabup      r5    u0    k2 ; k2 = "log"
+.line	757	gettable      r5    r5    k3 ; k3 = "error"
+.line	757	loadk         r6    k4 ; k4 = "[fortune] action not" (truncated)
+.line	757	move          r7    r3
+.line	757	concat        r6    r6    r7
+.line	757	call          r5     2     1
+.label	l13
+.line	759	self          r5    r0    k5 ; k5 = "have_pass"
+.line	759	move          r7    r3
+.line	759	call          r5     3     2
+.line	759	test          r5     0
+.line	759	jmp            0   l24
+.line	760	gettabup      r5    u0    k2 ; k2 = "log"
+.line	760	gettable      r5    r5    k3 ; k3 = "error"
+.line	760	loadk         r6    k6 ; k6 = "[fortune] duplicate " (truncated)
+.line	760	move          r7    r3
+.line	760	concat        r6    r6    r7
+.line	760	call          r5     2     1
+.label	l24
+.line	763	gettable      r5    r2    k7 ; k7 = "args"
+.line	763	gettable      r5    r5    k8 ; k8 = "product_id"
+.line	764	self          r6    r0    k9 ; k9 = "sale_available"
+.line	764	move          r8    r3
+.line	764	call          r6     3     2
+.line	765	test          r6     0
+.line	765	jmp            0   l36
+.line	767	gettabup      r7    u1   k10 ; k10 = "fortune_settings"
+.line	767	gettable      r7    r7   k11 ; k11 = "advanced_pass_donate" (truncated)
+.line	767	testset       r5    r7     1
+.line	767	jmp            0   l35
+.label	l35
+.line	768	settable      r2   k12   k13 ; k13 = "sale"
+.label	l36
+.line	770	gettable      r7    r0   k14 ; k14 = "info"
+.line	770	test          r6     0
+.line	770	jmp            0   l42
+.line	770	loadk         r8   k15 ; k15 = 1
+.line	770	test          r8     1
+.line	770	jmp            0   l43
+.label	l42
+.line	770	loadk         r8   k16 ; k16 = 0
+.label	l43
+.line	770	settable      r7   k13    r8 ; k13 = "sale"
+.line	772	gettabup      r7    u1   k17 ; k17 = "fortune_pass_rewards"
+.line	772	gettable      r7    r7   k18 ; k18 = "by_donate_id"
+.line	772	gettable      r7    r7    r5
+.line	772	test          r7     1
+.line	772	jmp            0   l50
+.line	772	newtable      r7     0     0
+.label	l50
+.line	773	gettabup      r8    u0   k19 ; k19 = "ipairs"
+.line	773	gettable      r9    r7   k20 ; k20 = "rewards"
+.line	773	test          r9     1
+.line	773	jmp            0   l55
+.line	773	newtable      r9     0     0
+.label	l55
+.line	773	call          r8     2     4
+.line	773	jmp            0  l147
+.label	l57
+.line	774	gettable     r13   r12   k21 ; k21 = "type"
+.line	774	gettabup     r14    u2   k22 ; k22 = "extra_reward_type"
+.line	774	gettable     r14   r14   k23 ; k23 = "gems"
+.line	774	eq             0   r13   r14
+.line	774	jmp            0   l77
+.line	775	gettabup     r13    u0   k24 ; k24 = "table"
+.line	775	gettable     r13   r13   k25 ; k25 = "insert"
+.line	775	gettable     r14    r2   k20 ; k20 = "rewards"
+.line	775	newtable     r15     0     2
+.line	775	gettabup     r16    u2   k22 ; k22 = "extra_reward_type"
+.line	775	gettable     r16   r16   k23 ; k23 = "gems"
+.line	775	settable     r15   k21   r16 ; k21 = "type"
+.line	775	gettable     r16    r1   k27 ; k27 = "ds"
+.line	775	gettable     r16   r16   k28 ; k28 = "user"
+.line	775	self         r16   r16   k29 ; k29 = "get_vip_bonus_gems"
+.line	775	gettable     r18   r12   k26 ; k26 = "amount"
+.line	775	call         r16     3     2
+.line	775	settable     r15   k26   r16 ; k26 = "amount"
+.line	775	call         r13     3     1
+.line	775	jmp            0  l147
+.label	l77
+.line	776	gettable     r13   r12   k21 ; k21 = "type"
+.line	776	gettabup     r14    u2   k22 ; k22 = "extra_reward_type"
+.line	776	gettable     r14   r14   k30 ; k30 = "none"
+.line	776	eq             0   r13   r14
+.line	776	jmp            0  l142
+.line	776	gettable     r13   r12   k31 ; k31 = "chest"
+.line	776	eq             1   r13   k32 ; k32 = ""
+.line	776	jmp            0  l142
+.line	777	gettable     r13    r1   k27 ; k27 = "ds"
+.line	777	gettable     r13   r13   k28 ; k28 = "user"
+.line	777	gettable     r13   r13   k33 ; k33 = "pvp_arena"
+.line	777	self         r13   r13   k34 ; k34 = "get_current_league"
+.line	777	gettable     r15    r1   k35 ; k35 = "exec_time"
+.line	777	call         r13     3     2
+.line	778	loadk        r14   k15 ; k15 = 1
+.line	779	gettabup     r15    u1   k36 ; k36 = "pvp_arena_leagues"
+.line	779	gettable     r15   r15   k37 ; k37 = "by_id"
+.line	779	gettable     r15   r15   r13
+.line	780	test         r15     0
+.line	780	jmp            0  l100
+.line	781	gettable     r16   r15   k38 ; k38 = "chest_level"
+.line	781	testset      r14   r16     1
+.line	781	jmp            0  l100
+.label	l100
+.line	783	gettable     r16    r2   k39 ; k39 = "chests"
+.line	783	test         r16     1
+.line	783	jmp            0  l105
+.line	784	newtable     r16     0     0
+.line	784	settable      r2   k39   r16 ; k39 = "chests"
+.label	l105
+.line	787	loadk        r16   k15 ; k15 = 1
+.line	787	gettable     r17   r12   k26 ; k26 = "amount"
+.line	787	loadk        r18   k15 ; k15 = 1
+.line	787	forprep      r16  l140
+.label	l109
+.line	788	newtable     r20     0     3
+.line	789	gettable     r21   r12   k31 ; k31 = "chest"
+.line	789	settable     r20   k21   r21 ; k21 = "type"
+.line	790	settable     r20   k40   r14 ; k40 = "level"
+.line	791	settable     r20   k41   k42 ; k42 = "fortune"
+.line	793	gettabup     r21    u3   k43 ; k43 = "generate"
+.line	793	move         r22    r1
+.line	793	move         r23   r20
+.line	793	move         r24    r2
+.line	793	call         r21     4     2
+.line	794	gettabup     r22    u0   k19 ; k19 = "ipairs"
+.line	794	move         r23   r21
+.line	794	call         r22     2     4
+.line	794	jmp            0  l128
+.label	l123
+.line	795	gettabup     r27    u0   k24 ; k24 = "table"
+.line	795	gettable     r27   r27   k25 ; k25 = "insert"
+.line	795	gettable     r28    r2   k20 ; k20 = "rewards"
+.line	795	move         r29   r26
+.line	795	call         r27     3     1
+.label	l128
+.line	794	tforcall     r22     2
+.line	794	tforloop     r24  l123
+.line	797	newtable     r22     0     3
+.line	798	gettable     r23   r12   k31 ; k31 = "chest"
+.line	798	settable     r22   k21   r23 ; k21 = "type"
+.line	799	settable     r22   k40   r14 ; k40 = "level"
+.line	800	settable     r22   k20   r21 ; k20 = "rewards"
+.line	802	gettabup     r23    u0   k24 ; k24 = "table"
+.line	802	gettable     r23   r23   k25 ; k25 = "insert"
+.line	802	gettable     r24    r2   k39 ; k39 = "chests"
+.line	802	move         r25   r22
+.line	802	call         r23     3     1
+.label	l140
+.line	787	forloop      r16  l109
+.line	803	jmp            0  l147
+.label	l142
+.line	805	gettabup     r13    u0   k24 ; k24 = "table"
+.line	805	gettable     r13   r13   k25 ; k25 = "insert"
+.line	805	gettable     r14    r2   k20 ; k20 = "rewards"
+.line	805	move         r15   r12
+.line	805	call         r13     3     1
+.label	l147
+.line	773	tforcall      r8     2
+.line	773	tforloop     r10   l57
+.line	809	self          r8    r1   k44 ; k44 = "get_begin_of_the_day"
+.line	809	gettable     r10    r0   k45 ; k45 = "day_reset_time"
+.line	809	call         r10     1     2
+.line	809	move         r11    r3
+.line	809	call          r8     4     2
+.line	810	gettabup      r9    u4   k46 ; k46 = "is_some_day"
+.line	810	move         r10    r8
+.line	810	move         r11    r3
+.line	810	call          r9     3     2
+.line	810	test          r9     0
+.line	810	jmp            0  l166
+.line	811	gettable      r9    r0   k14 ; k14 = "info"
+.line	811	settable      r9   k47    r8 ; k47 = "next_mail_generate_a" (truncated)
+.line	812	self          r9    r0   k48 ; k48 = "send_pass_mail"
+.line	812	move         r11    r1
+.line	812	call          r9     3     1
+.line	812	jmp            0  l169
+.label	l166
+.line	814	gettable      r9    r0   k14 ; k14 = "info"
+.line	814	add          r10    r8   k49 ; k49 = 86400
+.line	814	settable      r9   k47   r10 ; k47 = "next_mail_generate_a" (truncated)
+.label	l169
+.line	816	return        r0     1
+
+.function	main/f42
+
+.linedefined	818
+.lastlinedefined	824
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"have_pass"
+.constant	k1	"exec_time"
+.constant	k2	"info"
+.constant	k3	"next_mail_generate_at"
+
+.line	819	self          r2    r0    k0 ; k0 = "have_pass"
+.line	819	gettable      r4    r1    k1 ; k1 = "exec_time"
+.line	819	call          r2     3     2
+.line	819	test          r2     1
+.line	819	jmp            0    l8
+.line	820	loadbool      r2     0     0
+.line	820	return        r2     2
+.label	l8
+.line	823	gettable      r2    r1    k1 ; k1 = "exec_time"
+.line	823	gettable      r3    r0    k2 ; k2 = "info"
+.line	823	gettable      r3    r3    k3 ; k3 = "next_mail_generate_a" (truncated)
+.line	823	le             1    r3    r2
+.line	823	jmp            0   l14
+.line	823	loadbool      r2     0     1
+.label	l14
+.line	823	loadbool      r2     1     0
+.line	823	return        r2     2
+.line	824	return        r0     1
+
+.function	main/f43
+
+.linedefined	826
+.lastlinedefined	851
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	true
+.upvalue	null	10	true
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"get_begin_of_the_day"
+.constant	k1	"day_reset_time"
+.constant	k2	"exec_time"
+.constant	k3	"info"
+.constant	k4	"next_mail_generate_at"
+.constant	k5	"type"
+.constant	k6	"mail_type"
+.constant	k7	"default"
+.constant	k8	"text_params"
+.constant	k9	"button"
+.constant	k10	"take"
+.constant	k11	"is_action"
+.constant	k12	"season_id"
+.constant	k13	"last_season"
+.constant	k14	"title"
+.constant	k15	"fortune.pass_mail.title"
+.constant	k16	"text"
+.constant	k17	"fortune.pass_mail.text"
+.constant	k18	"accept_action"
+.constant	k19	"get_mail_reward"
+.constant	k20	"remove_at"
+.constant	k21	"fortune_settings"
+.constant	k22	"pass_daily_mail_life_period"
+.constant	k23	"rewards"
+.constant	k24	"table"
+.constant	k25	"insert"
+.constant	k26	"reward_type"
+.constant	k27	"fortune_coins"
+.constant	k28	"amount"
+.constant	k29	"pass_daily_mail_reward_count"
+.constant	k30	"ds"
+.constant	k31	"inbox"
+.constant	k32	"add_mail"
+.constant	k33	86400
+
+.line	827	self          r2    r1    k0 ; k0 = "get_begin_of_the_day"
+.line	827	gettable      r4    r0    k1 ; k1 = "day_reset_time"
+.line	827	call          r4     1     2
+.line	827	gettable      r5    r1    k2 ; k2 = "exec_time"
+.line	827	call          r2     4     2
+.line	828	gettable      r3    r0    k3 ; k3 = "info"
+.line	828	gettable      r3    r3    k4 ; k4 = "next_mail_generate_a" (truncated)
+.line	828	lt             0    r2    r3
+.line	828	jmp            0   l11
+.line	829	return        r0     1
+.label	l11
+.line	832	newtable      r3     0     7
+.line	833	gettabup      r4    u0    k6 ; k6 = "mail_type"
+.line	833	gettable      r4    r4    k7 ; k7 = "default"
+.line	833	settable      r3    k5    r4 ; k5 = "type"
+.line	834	newtable      r4     0     3
+.line	835	settable      r4    k9   k10 ; k10 = "take"
+.line	836	getupval      r5    u1
+.line	836	settable      r4   k11    r5 ; k11 = "is_action"
+.line	837	gettable      r5    r0    k3 ; k3 = "info"
+.line	837	gettable      r5    r5   k13 ; k13 = "last_season"
+.line	837	settable      r4   k12    r5 ; k12 = "season_id"
+.line	838	settable      r3    k8    r4 ; k8 = "text_params"
+.line	839	settable      r3   k14   k15 ; k15 = "fortune.pass_mail.ti" (truncated)
+.line	840	settable      r3   k16   k17 ; k17 = "fortune.pass_mail.te" (truncated)
+.line	841	settable      r3   k18   k19 ; k19 = "get_mail_reward"
+.line	842	gettabup      r4    u2   k21 ; k21 = "fortune_settings"
+.line	842	gettable      r4    r4   k22 ; k22 = "pass_daily_mail_life" (truncated)
+.line	842	add           r4    r2    r4
+.line	842	settable      r3   k20    r4 ; k20 = "remove_at"
+.line	843	newtable      r4     0     0
+.line	843	settable      r3   k23    r4 ; k23 = "rewards"
+.line	845	gettabup      r4    u3   k24 ; k24 = "table"
+.line	845	gettable      r4    r4   k25 ; k25 = "insert"
+.line	845	gettable      r5    r3   k23 ; k23 = "rewards"
+.line	845	newtable      r6     0     2
+.line	846	gettabup      r7    u0   k26 ; k26 = "reward_type"
+.line	846	gettable      r7    r7   k27 ; k27 = "fortune_coins"
+.line	846	settable      r6    k5    r7 ; k5 = "type"
+.line	847	gettabup      r7    u2   k21 ; k21 = "fortune_settings"
+.line	847	gettable      r7    r7   k29 ; k29 = "pass_daily_mail_rewa" (truncated)
+.line	847	settable      r6   k28    r7 ; k28 = "amount"
+.line	845	call          r4     3     1
+.line	849	gettable      r4    r1   k30 ; k30 = "ds"
+.line	849	gettable      r4    r4   k31 ; k31 = "inbox"
+.line	849	self          r4    r4   k32 ; k32 = "add_mail"
+.line	849	move          r6    r3
+.line	849	call          r4     3     1
+.line	850	gettable      r4    r0    k3 ; k3 = "info"
+.line	850	add           r5    r2   k33 ; k33 = 86400
+.line	850	settable      r4    k4    r5 ; k4 = "next_mail_generate_a" (truncated)
+.line	851	return        r0     1
+
+.function	main/f44
+
+.linedefined	853
+.lastlinedefined	863
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	12	true
+
+.constant	k0	"root"
+.constant	k1	"donate"
+.constant	k2	"fortune_settings"
+.constant	k3	"pass_donate_id"
+.constant	k4	"last_purchased_at"
+.constant	k5	0
+.constant	k6	"advanced_pass_donate_id"
+.constant	k7	"get_action_info"
+.constant	k8	"start_at"
+.constant	k9	"math"
+.constant	k10	"floor"
+.constant	k11	"user"
+.constant	k12	"get_init_time"
+.constant	k13	"days_in_game"
+
+.line	854	gettable      r2    r0    k0 ; k0 = "root"
+.line	854	gettable      r2    r2    k1 ; k1 = "donate"
+.line	854	gettabup      r3    u0    k2 ; k2 = "fortune_settings"
+.line	854	gettable      r3    r3    k3 ; k3 = "pass_donate_id"
+.line	854	gettable      r2    r2    r3
+.line	854	gettable      r2    r2    k4 ; k4 = "last_purchased_at"
+.line	854	eq             1    r2    k5 ; k5 = 0
+.line	854	jmp            0   l11
+.line	855	loadbool      r2     0     0
+.line	855	return        r2     2
+.label	l11
+.line	857	gettable      r2    r0    k0 ; k0 = "root"
+.line	857	gettable      r2    r2    k1 ; k1 = "donate"
+.line	857	gettabup      r3    u0    k2 ; k2 = "fortune_settings"
+.line	857	gettable      r3    r3    k6 ; k6 = "advanced_pass_donate" (truncated)
+.line	857	gettable      r2    r2    r3
+.line	857	gettable      r2    r2    k4 ; k4 = "last_purchased_at"
+.line	857	eq             1    r2    k5 ; k5 = 0
+.line	857	jmp            0   l21
+.line	858	loadbool      r2     0     0
+.line	858	return        r2     2
+.label	l21
+.line	860	self          r2    r0    k7 ; k7 = "get_action_info"
+.line	860	move          r4    r1
+.line	860	call          r2     3     2
+.line	860	gettable      r2    r2    k8 ; k8 = "start_at"
+.line	860	test          r2     1
+.line	860	jmp            0   l28
+.line	860	loadk         r2    k5 ; k5 = 0
+.label	l28
+.line	861	gettabup      r3    u1    k9 ; k9 = "math"
+.line	861	gettable      r3    r3   k10 ; k10 = "floor"
+.line	861	gettable      r4    r0    k0 ; k0 = "root"
+.line	861	gettable      r4    r4   k11 ; k11 = "user"
+.line	861	self          r4    r4   k12 ; k12 = "get_init_time"
+.line	861	call          r4     2     2
+.line	861	sub           r4    r2    r4
+.line	861	getupval      r5    u2
+.line	861	div           r4    r4    r5
+.line	861	call          r3     2     2
+.line	862	gettabup      r4    u0    k2 ; k2 = "fortune_settings"
+.line	862	gettable      r4    r4   k13 ; k13 = "days_in_game"
+.line	862	le             1    r4    r3
+.line	862	jmp            0   l43
+.line	862	loadbool      r4     0     1
+.label	l43
+.line	862	loadbool      r4     1     0
+.line	862	return        r4     2
+.line	863	return        r0     1
+
+.function	main/f45
+
+.linedefined	865
+.lastlinedefined	882
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"get_action_info"
+.constant	k1	"active"
+.constant	k2	"root"
+.constant	k3	"donate"
+.constant	k4	"fortune_settings"
+.constant	k5	"pass_donate_id"
+.constant	k6	"last_purchased_at"
+.constant	k7	0
+.constant	k8	"start_at"
+.constant	k9	"info"
+.constant	k10	"sale"
+.constant	k11	1
+.constant	k12	"advanced_pass_donate_id"
+
+.line	866	self          r2    r0    k0 ; k0 = "get_action_info"
+.line	866	move          r4    r1
+.line	866	call          r2     3     2
+.line	867	gettable      r3    r2    k1 ; k1 = "active"
+.line	867	test          r3     0
+.line	867	jmp            0   l46
+.line	868	gettable      r3    r0    k2 ; k2 = "root"
+.line	868	gettable      r3    r3    k3 ; k3 = "donate"
+.line	868	gettabup      r4    u0    k4 ; k4 = "fortune_settings"
+.line	868	gettable      r4    r4    k5 ; k5 = "pass_donate_id"
+.line	868	gettable      r3    r3    r4
+.line	868	gettable      r3    r3    k6 ; k6 = "last_purchased_at"
+.line	869	lt             0    k7    r3 ; k7 = 0
+.line	869	jmp            0   l31
+.line	869	gettable      r4    r2    k8 ; k8 = "start_at"
+.line	869	lt             0    r4    r3
+.line	869	jmp            0   l31
+.line	870	gettable      r4    r0    k9 ; k9 = "info"
+.line	870	gettable      r4    r4   k10 ; k10 = "sale"
+.line	870	eq             0    r4   k11 ; k11 = 1
+.line	870	jmp            0   l27
+.line	871	gettabup      r4    u0    k4 ; k4 = "fortune_settings"
+.line	871	gettable      r4    r4   k12 ; k12 = "advanced_pass_donate" (truncated)
+.line	871	loadbool      r5     1     0
+.line	871	return        r4     3
+.line	871	jmp            0   l31
+.label	l27
+.line	873	gettabup      r4    u0    k4 ; k4 = "fortune_settings"
+.line	873	gettable      r4    r4    k5 ; k5 = "pass_donate_id"
+.line	873	loadnil       r5     0
+.line	873	return        r4     3
+.label	l31
+.line	876	gettable      r4    r0    k2 ; k2 = "root"
+.line	876	gettable      r4    r4    k3 ; k3 = "donate"
+.line	876	gettabup      r5    u0    k4 ; k4 = "fortune_settings"
+.line	876	gettable      r5    r5   k12 ; k12 = "advanced_pass_donate" (truncated)
+.line	876	gettable      r4    r4    r5
+.line	876	gettable      r4    r4    k6 ; k6 = "last_purchased_at"
+.line	877	lt             0    k7    r4 ; k7 = 0
+.line	877	jmp            0   l46
+.line	877	gettable      r5    r2    k8 ; k8 = "start_at"
+.line	877	lt             0    r5    r4
+.line	877	jmp            0   l46
+.line	878	gettabup      r5    u0    k4 ; k4 = "fortune_settings"
+.line	878	gettable      r5    r5   k12 ; k12 = "advanced_pass_donate" (truncated)
+.line	878	loadnil       r6     0
+.line	878	return        r5     3
+.label	l46
+.line	881	loadnil       r3     1
+.line	881	return        r3     3
+.line	882	return        r0     1
+
+.function	main/f46
+
+.linedefined	884
+.lastlinedefined	893
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"ipairs"
+.constant	k1	"unique_rewards"
+.constant	k2	"by_variant_sorted"
+.constant	k3	"type"
+.constant	k4	"extra_reward_type"
+.constant	k5	"skin"
+.constant	k6	"table"
+.constant	k7	"insert"
+.constant	k8	"id"
+
+.line	885	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	885	gettable      r3    r1    k1 ; k1 = "unique_rewards"
+.line	885	gettable      r3    r3    k2 ; k2 = "by_variant_sorted"
+.line	885	call          r2     2     4
+.line	885	jmp            0   l21
+.label	l6
+.line	886	gettable      r7    r6    k3 ; k3 = "type"
+.line	886	gettabup      r8    u1    k4 ; k4 = "extra_reward_type"
+.line	886	gettable      r8    r8    k5 ; k5 = "skin"
+.line	886	eq             0    r7    r8
+.line	886	jmp            0   l21
+.line	887	gettabup      r7    u0    k6 ; k6 = "table"
+.line	887	gettable      r7    r7    k7 ; k7 = "insert"
+.line	887	move          r8    r0
+.line	887	newtable      r9     0     2
+.line	888	gettable     r10    r6    k8 ; k8 = "id"
+.line	888	settable      r9    k8   r10 ; k8 = "id"
+.line	889	gettabup     r10    u1    k4 ; k4 = "extra_reward_type"
+.line	889	gettable     r10   r10    k5 ; k5 = "skin"
+.line	889	settable      r9    k3   r10 ; k3 = "type"
+.line	887	call          r7     3     1
+.label	l21
+.line	885	tforcall      r2     2
+.line	885	tforloop      r4    l6
+.line	893	return        r0     1
+
+.function	main/f47
+
+.linedefined	895
+.lastlinedefined	914
+.numparams	3
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	9	true
+.upvalue	null	2	true
+
+.constant	k0	"get_action_info"
+.constant	k1	0
+.constant	k2	"active"
+.constant	k3	"def"
+.constant	k4	"season_def"
+.constant	k5	"find_skins"
+.constant	k6	"fortune_action"
+.constant	k7	"by_id_sorted"
+.constant	k8	1
+.constant	k9	-1
+.constant	k10	"start_at"
+
+.line	896	newtable      r3     0     0
+.line	897	self          r4    r0    k0 ; k0 = "get_action_info"
+.line	897	move          r6    r1
+.line	897	call          r4     3     2
+.line	898	eq             0    r2    k1 ; k1 = 0
+.line	898	jmp            0   l16
+.line	898	gettable      r5    r4    k2 ; k2 = "active"
+.line	898	test          r5     0
+.line	898	jmp            0   l16
+.line	899	gettable      r5    r4    k3 ; k3 = "def"
+.line	899	gettable      r5    r5    k4 ; k4 = "season_def"
+.line	900	gettabup      r6    u0    k5 ; k5 = "find_skins"
+.line	900	move          r7    r3
+.line	900	move          r8    r5
+.line	900	call          r6     3     1
+.label	l16
+.line	902	lt             0    k1    r2 ; k1 = 0
+.line	902	jmp            0   l43
+.line	903	gettabup      r5    u1    k6 ; k6 = "fortune_action"
+.line	903	gettable      r5    r5    k7 ; k7 = "by_id_sorted"
+.line	903	len           r5    r5
+.line	903	loadk         r6    k8 ; k8 = 1
+.line	903	loadk         r7    k9 ; k9 = -1
+.line	903	forprep       r5   l42
+.label	l24
+.line	904	gettabup      r9    u1    k6 ; k6 = "fortune_action"
+.line	904	gettable      r9    r9    k7 ; k7 = "by_id_sorted"
+.line	904	gettable      r9    r9    r8
+.line	905	gettable     r10    r9   k10 ; k10 = "start_at"
+.line	905	le             0    r1   r10
+.line	905	jmp            0   l39
+.line	905	gettable     r10    r9   k10 ; k10 = "start_at"
+.line	905	add          r11    r1    r2
+.line	905	le             0   r10   r11
+.line	905	jmp            0   l39
+.line	906	gettabup     r10    u0    k5 ; k5 = "find_skins"
+.line	906	move         r11    r3
+.line	906	gettable     r12    r9    k4 ; k4 = "season_def"
+.line	906	call         r10     3     1
+.line	906	jmp            0   l42
+.label	l39
+.line	907	gettable     r10    r9   k10 ; k10 = "start_at"
+.line	907	lt             1   r10    r1
+.line	907	jmp            0   l43
+.label	l42
+.line	903	forloop       r5   l24
+.label	l43
+.line	913	return        r3     2
+.line	914	return        r0     1
+
+.function	main/f48
+
+.linedefined	916
+.lastlinedefined	950
+.numparams	3
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	12	true
+
+.constant	k0	"exec_time"
+.constant	k1	"get_action_info"
+.constant	k2	"active"
+.constant	k3	"throw"
+.constant	k4	"fortune not active"
+.constant	k5	"fortune_settings"
+.constant	k6	"gems_pack_price"
+.constant	k7	"ds"
+.constant	k8	"user"
+.constant	k9	"resources"
+.constant	k10	"gems"
+.constant	k11	"need more gems"
+.constant	k12	"spend_gems"
+.constant	k13	"get_gems_buy_count"
+.constant	k14	"gems_pack_max"
+.constant	k15	"max purchase"
+.constant	k16	"gems_pack_reward"
+.constant	k17	"table"
+.constant	k18	"insert"
+.constant	k19	"rewards"
+.constant	k20	"type"
+.constant	k21	"reward_type"
+.constant	k22	"fortune_coins"
+.constant	k23	"amount"
+.constant	k24	"spent_currency"
+.constant	k25	"info"
+.constant	k26	"buy_by_gems"
+.constant	k27	1
+.constant	k28	"last_by_gems"
+.constant	k29	"get_begin_of_the_day"
+.constant	k30	0
+
+.line	917	gettable      r3    r1    k0 ; k0 = "exec_time"
+.line	918	self          r4    r0    k1 ; k1 = "get_action_info"
+.line	918	move          r6    r3
+.line	918	call          r4     3     2
+.line	919	gettable      r5    r4    k2 ; k2 = "active"
+.line	919	test          r5     1
+.line	919	jmp            0   l11
+.line	920	gettable      r5    r2    k3 ; k3 = "throw"
+.line	920	loadk         r6    k4 ; k4 = "fortune not active"
+.line	920	call          r5     2     1
+.label	l11
+.line	923	gettabup      r5    u0    k5 ; k5 = "fortune_settings"
+.line	923	gettable      r5    r5    k6 ; k6 = "gems_pack_price"
+.line	924	gettable      r6    r1    k7 ; k7 = "ds"
+.line	924	gettable      r6    r6    k8 ; k8 = "user"
+.line	924	gettable      r6    r6    k9 ; k9 = "resources"
+.line	924	gettable      r6    r6   k10 ; k10 = "gems"
+.line	925	lt             0    r6    r5
+.line	925	jmp            0   l22
+.line	926	gettable      r7    r2    k3 ; k3 = "throw"
+.line	926	loadk         r8   k11 ; k11 = "need more gems"
+.line	926	call          r7     2     1
+.label	l22
+.line	929	gettable      r7    r1    k7 ; k7 = "ds"
+.line	929	gettable      r7    r7    k8 ; k8 = "user"
+.line	929	self          r7    r7   k12 ; k12 = "spend_gems"
+.line	929	move          r9    r5
+.line	929	move         r10    r2
+.line	929	call          r7     4     1
+.line	931	self          r7    r0   k13 ; k13 = "get_gems_buy_count"
+.line	931	move          r9    r3
+.line	931	call          r7     3     2
+.line	932	gettabup      r8    u0    k5 ; k5 = "fortune_settings"
+.line	932	gettable      r8    r8   k14 ; k14 = "gems_pack_max"
+.line	932	le             0    r8    r7
+.line	932	jmp            0   l38
+.line	933	gettable      r8    r2    k3 ; k3 = "throw"
+.line	933	loadk         r9   k15 ; k15 = "max purchase"
+.line	933	call          r8     2     1
+.label	l38
+.line	936	gettabup      r8    u0    k5 ; k5 = "fortune_settings"
+.line	936	gettable      r8    r8   k16 ; k16 = "gems_pack_reward"
+.line	937	gettabup      r9    u1   k17 ; k17 = "table"
+.line	937	gettable      r9    r9   k18 ; k18 = "insert"
+.line	937	gettable     r10    r2   k19 ; k19 = "rewards"
+.line	937	newtable     r11     0     2
+.line	938	gettabup     r12    u2   k21 ; k21 = "reward_type"
+.line	938	gettable     r12   r12   k22 ; k22 = "fortune_coins"
+.line	938	settable     r11   k20   r12 ; k20 = "type"
+.line	939	settable     r11   k23    r8 ; k23 = "amount"
+.line	937	call          r9     3     1
+.line	942	settable      r2   k24    r5 ; k24 = "spent_currency"
+.line	943	gettable      r9    r0   k25 ; k25 = "info"
+.line	943	add          r10    r7   k27 ; k27 = 1
+.line	943	settable      r9   k26   r10 ; k26 = "buy_by_gems"
+.line	945	gettable      r9    r0   k25 ; k25 = "info"
+.line	945	gettable      r9    r9   k28 ; k28 = "last_by_gems"
+.line	946	self         r10    r1   k29 ; k29 = "get_begin_of_the_day"
+.line	946	loadk        r12   k30 ; k30 = 0
+.line	946	getupval     r13    u3
+.line	946	add          r13    r3   r13
+.line	946	call         r10     4     2
+.line	947	lt             0    r9   r10
+.line	947	jmp            0   l64
+.line	948	gettable     r11    r0   k25 ; k25 = "info"
+.line	948	settable     r11   k28   r10 ; k28 = "last_by_gems"
+.label	l64
+.line	950	return        r0     1
+
+.function	main/f49
+
+.linedefined	952
+.lastlinedefined	959
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/fortune.lua"
+
+.constant	k0	"info"
+.constant	k1	"last_by_gems"
+.constant	k2	0
+.constant	k3	"buy_by_gems"
+
+.line	953	gettable      r2    r0    k0 ; k0 = "info"
+.line	953	gettable      r2    r2    k1 ; k1 = "last_by_gems"
+.line	954	le             0    r2    r1
+.line	954	jmp            0    l8
+.line	955	loadk         r3    k2 ; k2 = 0
+.line	955	return        r3     2
+.line	955	jmp            0   l11
+.label	l8
+.line	957	gettable      r3    r0    k0 ; k0 = "info"
+.line	957	gettable      r3    r3    k3 ; k3 = "buy_by_gems"
+.line	957	return        r3     2
+.label	l11
+.line	959	return        r0     1
+
+.function	main/f50
+
+.linedefined	961
+.lastlinedefined	967
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"relic_tags"
+.constant	k1	"next"
+.constant	k2	"random_element"
+.constant	k3	"any"
+
+.line	962	loadnil       r2     0
+.line	963	gettable      r3    r1    k0 ; k0 = "relic_tags"
+.line	963	test          r3     0
+.line	963	jmp            0   l14
+.line	963	gettabup      r3    u0    k1 ; k1 = "next"
+.line	963	gettable      r4    r1    k0 ; k0 = "relic_tags"
+.line	963	call          r3     2     2
+.line	963	test          r3     0
+.line	963	jmp            0   l14
+.line	964	self          r3    r0    k2 ; k2 = "random_element"
+.line	964	gettable      r5    r1    k0 ; k0 = "relic_tags"
+.line	964	call          r3     3     2
+.line	964	move          r2    r3
+.label	l14
+.line	966	testset       r3    r2     1
+.line	966	jmp            0   l17
+.line	966	loadk         r3    k3 ; k3 = "any"
+.label	l17
+.line	966	return        r3     2
+.line	967	return        r0     1
+
+.function	main/f51
+
+.linedefined	969
+.lastlinedefined	989
+.numparams	5
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/scripts/model/fortune.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	true
+.upvalue	null	14	true
+.upvalue	null	0	false
+
+.constant	k0	"relic_skill"
+.constant	k1	"top_relic"
+.constant	k2	"leagues"
+.constant	k3	"rewards"
+.constant	k4	"relic_stars"
+.constant	k5	0
+.constant	k6	"relic_quality"
+.constant	k7	"get_relic_def"
+.constant	k8	"type"
+.constant	k9	"reward_type"
+.constant	k10	"relic"
+.constant	k11	"id"
+.constant	k12	"tag"
+.constant	k13	"rand"
+.constant	k14	"amount"
+.constant	k15	1
+.constant	k16	"log"
+.constant	k17	"error"
+.constant	k18	"not found relic"
+
+.line	970	gettable      r5    r2    k0 ; k0 = "relic_skill"
+.line	970	test          r5     0
+.line	970	jmp            0   l54
+.line	971	gettable      r5    r2    k1 ; k1 = "top_relic"
+.line	971	gettable      r5    r5    k2 ; k2 = "leagues"
+.line	971	gettable      r5    r5    r3
+.line	972	test          r5     0
+.line	972	jmp            0   l54
+.line	972	gettable      r6    r5    k3 ; k3 = "rewards"
+.line	972	test          r6     0
+.line	972	jmp            0   l54
+.line	973	gettable      r6    r5    k3 ; k3 = "rewards"
+.line	973	gettable      r6    r6    r4
+.line	974	test          r6     0
+.line	974	jmp            0   l54
+.line	974	gettable      r7    r6    k4 ; k4 = "relic_stars"
+.line	974	test          r7     0
+.line	974	jmp            0   l54
+.line	974	gettable      r7    r6    k4 ; k4 = "relic_stars"
+.line	974	eq             1    r7    k5 ; k5 = 0
+.line	974	jmp            0   l54
+.line	974	gettable      r7    r6    k6 ; k6 = "relic_quality"
+.line	974	test          r7     0
+.line	974	jmp            0   l54
+.line	974	gettable      r7    r6    k6 ; k6 = "relic_quality"
+.line	974	eq             1    r7    k5 ; k5 = 0
+.line	974	jmp            0   l54
+.line	975	getupval      r7    u0
+.line	975	self          r7    r7    k7 ; k7 = "get_relic_def"
+.line	975	gettable      r9    r2    k0 ; k0 = "relic_skill"
+.line	975	gettable     r10    r6    k6 ; k6 = "relic_quality"
+.line	975	gettable     r11    r6    k4 ; k4 = "relic_stars"
+.line	975	call          r7     5     2
+.line	976	test          r7     0
+.line	976	jmp            0   l50
+.line	977	newtable      r8     0     4
+.line	978	gettabup      r9    u1    k9 ; k9 = "reward_type"
+.line	978	gettable      r9    r9   k10 ; k10 = "relic"
+.line	978	settable      r8    k8    r9 ; k8 = "type"
+.line	979	gettable      r9    r7   k11 ; k11 = "id"
+.line	979	settable      r8   k11    r9 ; k11 = "id"
+.line	980	getupval      r9    u2
+.line	980	gettable     r10    r1   k13 ; k13 = "rand"
+.line	980	move         r11    r6
+.line	980	call          r9     3     2
+.line	980	settable      r8   k12    r9 ; k12 = "tag"
+.line	981	settable      r8   k14   k15 ; k15 = 1
+.line	982	return        r8     2
+.line	982	jmp            0   l54
+.label	l50
+.line	984	gettabup      r8    u3   k16 ; k16 = "log"
+.line	984	gettable      r8    r8   k17 ; k17 = "error"
+.line	984	loadk         r9   k18 ; k18 = "not found relic"
+.line	984	call          r8     2     1
+.label	l54
+.line	989	return        r0     1
+

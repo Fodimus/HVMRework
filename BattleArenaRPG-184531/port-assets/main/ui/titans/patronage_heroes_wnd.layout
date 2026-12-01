@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 442 288" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="30 0 382 30" name="wnd_title" />
+		<Widget type="Widget" skin="nx_common_panel" position="6 33 430 119">
+			<Property key="Colour" value="#5a5a5a" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="40 28 350 26" />
+			<Widget type="Widget" skin="titan_patronage_cell" position="70 6 73 73" name="cell_1" />
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="61 85 91 28" name="btn_1" style="Overlapped" />
+			<Widget type="Widget" skin="titan_patronage_cell" position="178 6 73 73" name="cell_2" />
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="169 85 91 28" name="btn_2" style="Overlapped" />
+			<Widget type="Widget" skin="titan_patronage_cell" position="286 6 73 73" name="cell_3" />
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="277 85 91 28" name="btn_3" style="Overlapped" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 156 430 124">
+			<Property key="Colour" value="#5a5a5a" />
+			<Widget type="TextWidget" skin="nx_label_h1_autosize" position="15 6 400 14" name="skill_name">
+				<Property key="TextColour" value="#ffe21d" />
+				<Property key="TextOutlineColour" value="#382c18" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="15 20 400 98" name="skill_descr" />
+		</Widget>
+	</Widget>
+</MyGUI>

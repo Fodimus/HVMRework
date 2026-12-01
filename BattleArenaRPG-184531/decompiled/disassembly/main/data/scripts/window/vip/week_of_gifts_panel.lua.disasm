@@ -1,0 +1,1260 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	11
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"client.context"
+.constant	k3	"client.utils"
+.constant	k4	"model.commands"
+.constant	k5	"model.constants"
+.constant	k6	"ui.utils"
+.constant	k7	"ui.rewards_fill"
+.constant	k8	"window.season_battle.reward_popup"
+.constant	k9	"utils.time"
+.constant	k10	"class"
+.constant	k11	"_init"
+.constant	k12	"refresh"
+.constant	k13	"fill_rewards"
+.constant	k14	"update"
+.constant	k15	"is_visible"
+.constant	k16	"show_action_wnd"
+.constant	k17	"show_reward_popup"
+.constant	k18	"on_action_btn_click"
+.constant	k19	"drop_rewards"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "client.context"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "client.utils"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.commands"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.constants"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "ui.utils"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "ui.rewards_fill"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "window.season_battle" (truncated)
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "utils.time"
+.line	9	call          r8     2     2
+.line	11	gettable      r9    r0   k10 ; k10 = "class"
+.line	11	call          r9     1     2
+.line	40	closure      r10    f0
+.line	13	settable      r9   k11   r10 ; k11 = "_init"
+.line	107	closure      r10    f1
+.line	42	settable      r9   k12   r10 ; k12 = "refresh"
+.line	142	closure      r10    f2
+.line	109	settable      r9   k13   r10 ; k13 = "fill_rewards"
+.line	155	closure      r10    f3
+.line	144	settable      r9   k14   r10 ; k14 = "update"
+.line	159	closure      r10    f4
+.line	157	settable      r9   k15   r10 ; k15 = "is_visible"
+.line	164	closure      r10    f5
+.line	161	settable      r9   k16   r10 ; k16 = "show_action_wnd"
+.line	180	closure      r10    f6
+.line	166	settable      r9   k17   r10 ; k17 = "show_reward_popup"
+.line	214	closure      r10    f7
+.line	182	settable      r9   k18   r10 ; k18 = "on_action_btn_click"
+.line	260	closure      r10    f8
+.line	216	settable      r9   k19   r10 ; k19 = "drop_rewards"
+.line	262	return        r9     2
+.line	262	return        r0     1
+
+.function	main/f0
+
+.linedefined	13
+.lastlinedefined	40
+.numparams	4
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+.upvalue	null	5	true
+
+.constant	k0	"_modal"
+.constant	k1	"vip_gui"
+.constant	k2	"MyGUI"
+.constant	k3	"LayoutManager"
+.constant	k4	"getInstancePtr"
+.constant	k5	"loadLayout"
+.constant	k6	"ui/vip_shop/week_of_gifts_panel.layout"
+.constant	k7	""
+.constant	k8	"findWidget"
+.constant	k9	"_Main"
+.constant	k10	1
+.constant	k11	"_time"
+.constant	k12	0
+.constant	k13	"_rewards"
+.constant	k14	"sb_popup"
+.constant	k15	"week_of_gifts"
+.constant	k16	"setup_button_click"
+.constant	k17	"week_of_gifts_action"
+.constant	k18	3
+.constant	k19	"week_of_gifts_reward_"
+.constant	k20	"refresh"
+
+.line	14	settable      r0    k0    r1 ; k0 = "_modal"
+.line	15	gettabup      r4    u0    k2 ; k2 = "MyGUI"
+.line	15	gettable      r4    r4    k3 ; k3 = "LayoutManager"
+.line	15	gettable      r4    r4    k4 ; k4 = "getInstancePtr"
+.line	15	call          r4     1     2
+.line	15	self          r4    r4    k5 ; k5 = "loadLayout"
+.line	15	loadk         r6    k6 ; k6 = "ui/vip_shop/week_of_" (truncated)
+.line	15	loadk         r7    k7 ; k7 = ""
+.line	15	testset       r8    r3     1
+.line	15	jmp            0   l14
+.line	15	self          r8    r2    k8 ; k8 = "findWidget"
+.line	15	loadk        r10    k9 ; k9 = "_Main"
+.line	15	call          r8     3     2
+.label	l14
+.line	15	call          r4     5     2
+.line	15	gettable      r4    r4   k10 ; k10 = 1
+.line	15	settable      r0    k1    r4 ; k1 = "vip_gui"
+.line	16	settable      r0   k11   k12 ; k12 = 0
+.line	17	newtable      r4     0     0
+.line	17	settable      r0   k13    r4 ; k13 = "_rewards"
+.line	18	getupval      r4    u1
+.line	18	move          r5    r2
+.line	18	loadk         r6   k15 ; k15 = "week_of_gifts"
+.line	18	call          r4     3     2
+.line	18	settable      r0   k14    r4 ; k14 = "sb_popup"
+.line	20	gettabup      r4    u2   k16 ; k16 = "setup_button_click"
+.line	20	gettable      r5    r0    k1 ; k1 = "vip_gui"
+.line	22	closure       r6    f0
+.line	20	call          r4     3     1
+.line	24	gettable      r4    r0    k1 ; k1 = "vip_gui"
+.line	24	self          r4    r4    k8 ; k8 = "findWidget"
+.line	24	loadk         r6   k17 ; k17 = "week_of_gifts_action"
+.line	24	call          r4     3     2
+.line	25	gettabup      r5    u2   k16 ; k16 = "setup_button_click"
+.line	25	move          r6    r4
+.line	27	closure       r7    f1
+.line	25	call          r5     3     1
+.line	29	loadk         r5   k10 ; k10 = 1
+.line	29	loadk         r6   k18 ; k18 = 3
+.line	29	loadk         r7   k10 ; k10 = 1
+.line	29	forprep       r5   l53
+.label	l41
+.line	30	move          r9    r8
+.line	31	gettable     r10    r0    k1 ; k1 = "vip_gui"
+.line	31	self         r10   r10    k8 ; k8 = "findWidget"
+.line	31	loadk        r12   k19 ; k19 = "week_of_gifts_reward" (truncated)
+.line	31	move         r13    r9
+.line	31	concat       r12   r12   r13
+.line	31	call         r10     3     2
+.line	32	gettabup     r11    u2   k16 ; k16 = "setup_button_click"
+.line	32	move         r12   r10
+.line	36	closure      r13    f2
+.line	32	call         r11     3     1
+.line	36	jmp           10   l53
+.label	l53
+.line	29	forloop       r5   l41
+.line	39	self          r5    r0   k20 ; k20 = "refresh"
+.line	39	call          r5     2     1
+.line	40	return        r0     1
+
+.function	main/f0/f0
+
+.linedefined	20
+.lastlinedefined	22
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"show_action_wnd"
+
+.line	21	getupval      r0    u0
+.line	21	self          r0    r0    k0 ; k0 = "show_action_wnd"
+.line	21	call          r0     2     1
+.line	22	return        r0     1
+
+.function	main/f0/f1
+
+.linedefined	25
+.lastlinedefined	27
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"on_action_btn_click"
+
+.line	26	getupval      r0    u0
+.line	26	self          r0    r0    k0 ; k0 = "on_action_btn_click"
+.line	26	call          r0     2     1
+.line	27	return        r0     1
+
+.function	main/f0/f2
+
+.linedefined	32
+.lastlinedefined	36
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	0	true
+.upvalue	null	9	true
+.upvalue	null	10	true
+
+.constant	k0	"_rewards"
+.constant	k1	"show_reward_popup"
+
+.line	33	gettabup      r0    u0    k0 ; k0 = "_rewards"
+.line	33	getupval      r1    u1
+.line	33	gettable      r0    r0    r1
+.line	33	test          r0     0
+.line	33	jmp            0   l13
+.line	34	getupval      r0    u0
+.line	34	self          r0    r0    k1 ; k1 = "show_reward_popup"
+.line	34	gettabup      r2    u0    k0 ; k0 = "_rewards"
+.line	34	getupval      r3    u1
+.line	34	gettable      r2    r2    r3
+.line	34	getupval      r3    u2
+.line	34	call          r0     4     1
+.label	l13
+.line	36	return        r0     1
+
+.function	main/f1
+
+.linedefined	42
+.lastlinedefined	107
+.numparams	1
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	8	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"actions"
+.constant	k4	"week_of_gifts"
+.constant	k5	"get_info"
+.constant	k6	"vip_gui"
+.constant	k7	"visible"
+.constant	k8	"active"
+.constant	k9	"_end_at"
+.constant	k10	"end_at"
+.constant	k11	"_next_open_at"
+.constant	k12	nil
+.constant	k13	"findWidget"
+.constant	k14	"week_of_gifts_bg"
+.constant	k15	"image"
+.constant	k16	"application"
+.constant	k17	"resources"
+.constant	k18	"GetDelayedImage"
+.constant	k19	"gamedata/art/actions/week_of_gifts/"
+.constant	k20	"variant"
+.constant	k21	"/week_of_gifts_back.nxi"
+.constant	k22	"week_of_gifts_title"
+.constant	k23	"caption"
+.constant	k24	"TRSTR"
+.constant	k25	"action.week_of_gifts_"
+.constant	k26	".title"
+.constant	k27	"get_next_reward_id"
+.constant	k28	"get_next_reward_open_at"
+.constant	k29	"reward"
+.constant	k30	0
+.constant	k31	"ipairs"
+.constant	k32	"get_roads"
+.constant	k33	"id"
+.constant	k34	"get_reward_state"
+.constant	k35	"completed"
+.constant	k36	"user"
+.constant	k37	"get_vip_level"
+.constant	k38	"_reward_id"
+.constant	k39	"_reward_completed"
+.constant	k40	"_vip_level"
+.constant	k41	"fill_rewards"
+.constant	k42	"week_of_gifts_rewards_title"
+.constant	k43	"format"
+.constant	k44	"week_of_gifts.day_reward"
+.constant	k45	"day"
+.constant	k46	"week_of_gifts_action"
+.constant	k47	"week_of_gifts_reward_timer_panel"
+.constant	k48	"has_access"
+.constant	k49	"has_rewards"
+.constant	k50	"notification"
+.constant	k51	false
+.constant	k52	"enabled"
+.constant	k53	true
+.constant	k54	"changeWidgetSkin"
+.constant	k55	"nx_common_green_button"
+.constant	k56	"rewards_path.get"
+.constant	k57	"nx_common_gray_button"
+.constant	k58	"week_of_gifts.view"
+.constant	k59	"week_of_gifts_reward_timer"
+.constant	k60	"timediff_tostring"
+.constant	k61	"nx_common_gold_button"
+.constant	k62	"week_of_gifts.rewards"
+
+.line	43	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	44	self          r2    r1    k1 ; k1 = "server_time"
+.line	44	call          r2     2     2
+.line	45	gettable      r3    r1    k2 ; k2 = "model"
+.line	45	gettable      r3    r3    k3 ; k3 = "actions"
+.line	45	gettable      r3    r3    k4 ; k4 = "week_of_gifts"
+.line	46	self          r4    r3    k5 ; k5 = "get_info"
+.line	46	move          r6    r2
+.line	46	call          r4     3     2
+.line	47	gettable      r5    r0    k6 ; k6 = "vip_gui"
+.line	47	gettable      r6    r4    k8 ; k8 = "active"
+.line	47	settable      r5    k7    r6 ; k7 = "visible"
+.line	48	gettable      r5    r4    k8 ; k8 = "active"
+.line	48	test          r5     0
+.line	48	jmp            0   l17
+.line	48	gettable      r5    r4   k10 ; k10 = "end_at"
+.label	l17
+.line	48	settable      r0    k9    r5 ; k9 = "_end_at"
+.line	49	settable      r0   k11   k12 ; k12 = nil
+.line	50	gettable      r5    r4    k8 ; k8 = "active"
+.line	50	test          r5     1
+.line	50	jmp            0   l23
+.line	51	return        r0     1
+.label	l23
+.line	54	gettable      r5    r0    k6 ; k6 = "vip_gui"
+.line	54	self          r5    r5   k13 ; k13 = "findWidget"
+.line	54	loadk         r7   k14 ; k14 = "week_of_gifts_bg"
+.line	54	call          r5     3     2
+.line	54	gettabup      r6    u1   k16 ; k16 = "application"
+.line	54	gettable      r6    r6   k17 ; k17 = "resources"
+.line	54	self          r6    r6   k18 ; k18 = "GetDelayedImage"
+.line	54	loadk         r8   k19 ; k19 = "gamedata/art/actions" (truncated)
+.line	54	gettable      r9    r4   k20 ; k20 = "variant"
+.line	54	loadk        r10   k21 ; k21 = "/week_of_gifts_back." (truncated)
+.line	54	concat        r8    r8   r10
+.line	54	call          r6     3     2
+.line	54	settable      r5   k15    r6 ; k15 = "image"
+.line	55	gettable      r5    r0    k6 ; k6 = "vip_gui"
+.line	55	self          r5    r5   k13 ; k13 = "findWidget"
+.line	55	loadk         r7   k22 ; k22 = "week_of_gifts_title"
+.line	55	call          r5     3     2
+.line	55	gettabup      r6    u1   k24 ; k24 = "TRSTR"
+.line	55	loadk         r7   k25 ; k25 = "action.week_of_gifts" (truncated)
+.line	55	gettable      r8    r4   k20 ; k20 = "variant"
+.line	55	loadk         r9   k26 ; k26 = ".title"
+.line	55	concat        r7    r7    r9
+.line	55	gettable      r6    r6    r7
+.line	55	settable      r5   k23    r6 ; k23 = "caption"
+.line	57	self          r5    r3   k27 ; k27 = "get_next_reward_id"
+.line	57	call          r5     2     2
+.line	58	self          r6    r3   k28 ; k28 = "get_next_reward_open" (truncated)
+.line	58	move          r8    r2
+.line	58	call          r6     3     2
+.line	59	gettable      r7    r3   k29 ; k29 = "reward"
+.line	59	lt             0   k30    r7 ; k30 = 0
+.line	59	jmp            0   l60
+.line	59	test          r6     0
+.line	59	jmp            0   l60
+.line	59	lt             0    r2    r6
+.line	59	jmp            0   l60
+.line	60	gettable      r5    r3   k29 ; k29 = "reward"
+.label	l60
+.line	63	loadnil       r7     0
+.line	64	gettabup      r8    u1   k31 ; k31 = "ipairs"
+.line	64	self          r9    r3   k32 ; k32 = "get_roads"
+.line	64	move         r11    r2
+.line	64	call          r9     3     0
+.line	64	call          r8     0     4
+.line	64	jmp            0   l72
+.label	l67
+.line	65	gettable     r13   r12   k33 ; k33 = "id"
+.line	65	eq             0   r13    r5
+.line	65	jmp            0   l72
+.line	66	move          r7   r12
+.line	66	jmp            0   l74
+.label	l72
+.line	64	tforcall      r8     2
+.line	64	tforloop     r10   l67
+.label	l74
+.line	71	testset       r8    r7     0
+.line	71	jmp            0   l84
+.line	71	self          r8    r3   k34 ; k34 = "get_reward_state"
+.line	71	move         r10    r7
+.line	71	move         r11    r2
+.line	71	call          r8     4     2
+.line	71	eq             1    r8   k35 ; k35 = "completed"
+.line	71	jmp            0   l83
+.line	71	loadbool      r8     0     1
+.label	l83
+.line	71	loadbool      r8     1     0
+.label	l84
+.line	72	gettable      r9    r1    k2 ; k2 = "model"
+.line	72	gettable      r9    r9   k36 ; k36 = "user"
+.line	72	self          r9    r9   k37 ; k37 = "get_vip_level"
+.line	72	call          r9     2     2
+.line	73	test          r7     0
+.line	73	jmp            0  l108
+.line	73	gettable     r10    r0   k38 ; k38 = "_reward_id"
+.line	73	gettable     r11    r7   k33 ; k33 = "id"
+.line	73	eq             0   r10   r11
+.line	73	jmp            0  l100
+.line	73	gettable     r10    r0   k39 ; k39 = "_reward_completed"
+.line	73	eq             0   r10    r8
+.line	73	jmp            0  l100
+.line	73	gettable     r10    r0   k40 ; k40 = "_vip_level"
+.line	73	eq             1   r10    r9
+.line	73	jmp            0  l108
+.label	l100
+.line	74	self         r10    r0   k41 ; k41 = "fill_rewards"
+.line	74	move         r12    r7
+.line	74	move         r13    r8
+.line	74	call         r10     4     1
+.line	75	gettable     r10    r7   k33 ; k33 = "id"
+.line	75	settable      r0   k38   r10 ; k38 = "_reward_id"
+.line	76	settable      r0   k39    r8 ; k39 = "_reward_completed"
+.line	77	settable      r0   k40    r9 ; k40 = "_vip_level"
+.label	l108
+.line	80	gettable     r10    r0    k6 ; k6 = "vip_gui"
+.line	80	self         r10   r10   k13 ; k13 = "findWidget"
+.line	80	loadk        r12   k42 ; k42 = "week_of_gifts_reward" (truncated)
+.line	80	call         r10     3     2
+.line	80	gettabup     r11    u2   k43 ; k43 = "format"
+.line	80	newtable     r12     1     1
+.line	81	gettabup     r13    u1   k24 ; k24 = "TRSTR"
+.line	81	gettable     r13   r13   k44 ; k44 = "week_of_gifts.day_re" (truncated)
+.line	82	gettable     r14    r7   k33 ; k33 = "id"
+.line	82	settable     r12   k45   r14 ; k45 = "day"
+.line	83	setlist      r12     1     1
+.line	80	call         r11     2     2
+.line	83	settable     r10   k23   r11 ; k23 = "caption"
+.line	85	gettable     r10    r0    k6 ; k6 = "vip_gui"
+.line	85	self         r10   r10   k13 ; k13 = "findWidget"
+.line	85	loadk        r12   k46 ; k46 = "week_of_gifts_action"
+.line	85	call         r10     3     2
+.line	86	gettable     r11    r0    k6 ; k6 = "vip_gui"
+.line	86	self         r11   r11   k13 ; k13 = "findWidget"
+.line	86	loadk        r13   k47 ; k47 = "week_of_gifts_reward" (truncated)
+.line	86	call         r11     3     2
+.line	87	self         r12    r3   k48 ; k48 = "has_access"
+.line	87	move         r14    r2
+.line	87	call         r12     3     2
+.line	88	self         r13    r3   k49 ; k49 = "has_rewards"
+.line	88	move         r15    r2
+.line	88	call         r13     3     2
+.line	89	self         r14   r10   k13 ; k13 = "findWidget"
+.line	89	loadk        r16   k50 ; k50 = "notification"
+.line	89	call         r14     3     2
+.line	89	testset      r15   r12     0
+.line	89	jmp            0  l141
+.line	89	move         r15   r13
+.label	l141
+.line	89	settable     r14    k7   r15 ; k7 = "visible"
+.line	90	settable     r11    k7   k51 ; k51 = false
+.line	91	settable     r10   k52   k53 ; k53 = true
+.line	92	test         r12     0
+.line	92	jmp            0  l155
+.line	92	test         r13     0
+.line	92	jmp            0  l155
+.line	93	self         r14   r10   k54 ; k54 = "changeWidgetSkin"
+.line	93	loadk        r16   k55 ; k55 = "nx_common_green_butt" (truncated)
+.line	93	call         r14     3     1
+.line	94	gettabup     r14    u1   k24 ; k24 = "TRSTR"
+.line	94	gettable     r14   r14   k56 ; k56 = "rewards_path.get"
+.line	94	settable     r10   k23   r14 ; k23 = "caption"
+.line	94	jmp            0  l190
+.label	l155
+.line	95	test         r12     0
+.line	95	jmp            0  l184
+.line	96	self         r14   r10   k54 ; k54 = "changeWidgetSkin"
+.line	96	loadk        r16   k57 ; k57 = "nx_common_gray_butto" (truncated)
+.line	96	call         r14     3     1
+.line	97	gettabup     r14    u1   k24 ; k24 = "TRSTR"
+.line	97	gettable     r14   r14   k58 ; k58 = "week_of_gifts.view"
+.line	97	settable     r10   k23   r14 ; k23 = "caption"
+.line	98	test         r13     1
+.line	98	jmp            0  l169
+.line	98	eq             1    r6   k12 ; k12 = nil
+.line	98	jmp            0  l169
+.line	98	lt             1    r2    r6
+.line	98	jmp            0  l170
+.label	l169
+.line	98	loadbool     r14     0     1
+.label	l170
+.line	98	loadbool     r14     1     0
+.line	98	settable     r11    k7   r14 ; k7 = "visible"
+.line	99	gettable     r14   r11    k7 ; k7 = "visible"
+.line	99	test         r14     0
+.line	99	jmp            0  l190
+.line	100	settable      r0   k11    r6 ; k11 = "_next_open_at"
+.line	101	self         r14   r11   k13 ; k13 = "findWidget"
+.line	101	loadk        r16   k59 ; k59 = "week_of_gifts_reward" (truncated)
+.line	101	call         r14     3     2
+.line	101	gettabup     r15    u3   k60 ; k60 = "timediff_tostring"
+.line	101	sub          r16    r6    r2
+.line	101	call         r15     2     2
+.line	101	settable     r14   k23   r15 ; k23 = "caption"
+.line	102	jmp            0  l190
+.label	l184
+.line	104	self         r14   r10   k54 ; k54 = "changeWidgetSkin"
+.line	104	loadk        r16   k61 ; k61 = "nx_common_gold_butto" (truncated)
+.line	104	call         r14     3     1
+.line	105	gettabup     r14    u1   k24 ; k24 = "TRSTR"
+.line	105	gettable     r14   r14   k62 ; k62 = "week_of_gifts.reward" (truncated)
+.line	105	settable     r10   k23   r14 ; k23 = "caption"
+.label	l190
+.line	107	return        r0     1
+
+.function	main/f2
+
+.linedefined	109
+.lastlinedefined	142
+.numparams	3
+.is_vararg	0
+.maxstacksize	19
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	6	true
+.upvalue	null	4	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"week_of_gifts"
+.constant	k4	1
+.constant	k5	3
+.constant	k6	"vip_gui"
+.constant	k7	"findWidget"
+.constant	k8	"week_of_gifts_reward_"
+.constant	k9	"rewards"
+.constant	k10	"destroyAllChilds"
+.constant	k11	"visible"
+.constant	k12	nil
+.constant	k13	"_rewards"
+.constant	k14	"createWidget"
+.constant	k15	"Widget"
+.constant	k16	"PanelEmpty"
+.constant	k17	"MyGUI"
+.constant	k18	"IntCoord"
+.constant	k19	0
+.constant	k20	40
+.constant	k21	"Align"
+.constant	k22	""
+.constant	k23	"inheritsPick"
+.constant	k24	true
+.constant	k25	"get_reward_with_vip_bonus"
+.constant	k26	"prepear_reward_data"
+.constant	k27	"fill_event_reward"
+.constant	k28	"TextAlign"
+.constant	k29	"HCenter Bottom"
+.constant	k30	"hide_tick"
+.constant	k31	"no_drop"
+.constant	k32	"type"
+.constant	k33	"extra_reward_type"
+.constant	k34	"titan_fragment_rnd"
+.constant	k35	"is_small"
+.constant	k36	"rune_rnd"
+.constant	k37	"rune"
+.constant	k38	"reward_rune"
+.constant	k39	"size"
+.constant	k40	"IntSize"
+.constant	k41	"position"
+.constant	k42	"IntPoint"
+.constant	k43	-2
+.constant	k44	"tick"
+.constant	k45	19
+.constant	k46	4
+.constant	k47	"colour"
+.constant	k48	"#67e600"
+
+.line	110	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	110	gettable      r3    r3    k1 ; k1 = "model"
+.line	110	gettable      r3    r3    k2 ; k2 = "actions"
+.line	110	gettable      r3    r3    k3 ; k3 = "week_of_gifts"
+.line	111	loadk         r4    k4 ; k4 = 1
+.line	111	loadk         r5    k5 ; k5 = 3
+.line	111	loadk         r6    k4 ; k4 = 1
+.line	111	forprep       r4  l107
+.label	l9
+.line	112	gettable      r8    r0    k6 ; k6 = "vip_gui"
+.line	112	self          r8    r8    k7 ; k7 = "findWidget"
+.line	112	loadk        r10    k8 ; k8 = "week_of_gifts_reward" (truncated)
+.line	112	move         r11    r7
+.line	112	concat       r10   r10   r11
+.line	112	call          r8     3     2
+.line	113	gettable      r9    r1    k9 ; k9 = "rewards"
+.line	113	gettable      r9    r9    r7
+.line	114	self         r10    r8   k10 ; k10 = "destroyAllChilds"
+.line	114	call         r10     2     1
+.line	115	eq             0    r9   k12 ; k12 = nil
+.line	115	jmp            0   l22
+.line	115	loadbool     r10     0     1
+.label	l22
+.line	115	loadbool     r10     1     0
+.line	115	settable      r8   k11   r10 ; k11 = "visible"
+.line	116	gettable     r10    r0   k13 ; k13 = "_rewards"
+.line	116	settable     r10    r7   k12 ; k12 = nil
+.line	117	test          r9     0
+.line	117	jmp            0  l107
+.line	118	self         r10    r8   k14 ; k14 = "createWidget"
+.line	118	loadk        r12   k15 ; k15 = "Widget"
+.line	118	loadk        r13   k16 ; k16 = "PanelEmpty"
+.line	118	gettabup     r14    u1   k17 ; k17 = "MyGUI"
+.line	118	gettable     r14   r14   k18 ; k18 = "IntCoord"
+.line	118	loadk        r15   k19 ; k19 = 0
+.line	118	loadk        r16   k19 ; k19 = 0
+.line	118	loadk        r17   k20 ; k20 = 40
+.line	118	loadk        r18   k20 ; k20 = 40
+.line	118	call         r14     5     2
+.line	118	gettabup     r15    u1   k17 ; k17 = "MyGUI"
+.line	118	gettable     r15   r15   k21 ; k21 = "Align"
+.line	118	call         r15     1     2
+.line	118	loadk        r16   k22 ; k22 = ""
+.line	118	call         r10     7     2
+.line	119	settable     r10   k23   k24 ; k24 = true
+.line	120	self         r11    r3   k25 ; k25 = "get_reward_with_vip_" (truncated)
+.line	120	move         r13    r9
+.line	120	call         r11     3     2
+.line	120	move          r9   r11
+.line	121	gettable     r11    r0   k13 ; k13 = "_rewards"
+.line	121	settable     r11    r7    r9
+.line	122	gettabup     r11    u2   k26 ; k26 = "prepear_reward_data"
+.line	122	move         r12    r9
+.line	122	call         r11     2     2
+.line	123	gettabup     r12    u2   k27 ; k27 = "fill_event_reward"
+.line	123	move         r13   r10
+.line	123	move         r14   r11
+.line	123	newtable     r15     0     4
+.line	124	settable     r15   k28   k29 ; k29 = "HCenter Bottom"
+.line	125	settable     r15   k30   k24 ; k24 = true
+.line	126	gettable     r16   r11   k32 ; k32 = "type"
+.line	126	gettabup     r17    u3   k33 ; k33 = "extra_reward_type"
+.line	126	gettable     r17   r17   k34 ; k34 = "titan_fragment_rnd"
+.line	126	eq             1   r16   r17
+.line	126	jmp            0   l65
+.line	126	loadbool     r16     0     1
+.label	l65
+.line	126	loadbool     r16     1     0
+.line	126	settable     r15   k31   r16 ; k31 = "no_drop"
+.line	127	settable     r15   k35   k24 ; k24 = true
+.line	123	call         r12     4     2
+.line	129	test         r12     0
+.line	129	jmp            0  l107
+.line	130	gettable     r13   r11   k32 ; k32 = "type"
+.line	130	gettabup     r14    u3   k33 ; k33 = "extra_reward_type"
+.line	130	gettable     r14   r14   k36 ; k36 = "rune_rnd"
+.line	130	eq             1   r13   r14
+.line	130	jmp            0   l81
+.line	130	gettable     r13   r11   k32 ; k32 = "type"
+.line	130	gettabup     r14    u3   k33 ; k33 = "extra_reward_type"
+.line	130	gettable     r14   r14   k37 ; k37 = "rune"
+.line	130	eq             0   r13   r14
+.line	130	jmp            0   l96
+.label	l81
+.line	131	self         r13   r12    k7 ; k7 = "findWidget"
+.line	131	loadk        r15   k38 ; k38 = "reward_rune"
+.line	131	call         r13     3     2
+.line	132	gettabup     r14    u1   k17 ; k17 = "MyGUI"
+.line	132	gettable     r14   r14   k40 ; k40 = "IntSize"
+.line	132	loadk        r15   k20 ; k20 = 40
+.line	132	loadk        r16   k20 ; k20 = 40
+.line	132	call         r14     3     2
+.line	132	settable     r13   k39   r14 ; k39 = "size"
+.line	133	gettabup     r14    u1   k17 ; k17 = "MyGUI"
+.line	133	gettable     r14   r14   k42 ; k42 = "IntPoint"
+.line	133	loadk        r15   k19 ; k19 = 0
+.line	133	loadk        r16   k43 ; k43 = -2
+.line	133	call         r14     3     2
+.line	133	settable     r13   k41   r14 ; k41 = "position"
+.label	l96
+.line	135	self         r13   r12    k7 ; k7 = "findWidget"
+.line	135	loadk        r15   k44 ; k44 = "tick"
+.line	135	call         r13     3     2
+.line	136	gettabup     r14    u1   k17 ; k17 = "MyGUI"
+.line	136	gettable     r14   r14   k42 ; k42 = "IntPoint"
+.line	136	loadk        r15   k45 ; k45 = 19
+.line	136	loadk        r16   k46 ; k46 = 4
+.line	136	call         r14     3     2
+.line	136	settable     r13   k41   r14 ; k41 = "position"
+.line	137	settable     r13   k47   k48 ; k48 = "#67e600"
+.line	138	settable     r13   k11    r2 ; k11 = "visible"
+.label	l107
+.line	111	forloop       r4    l9
+.line	142	return        r0     1
+
+.function	main/f3
+
+.linedefined	144
+.lastlinedefined	155
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	1	true
+.upvalue	null	8	true
+
+.constant	k0	"_time"
+.constant	k1	1
+.constant	k2	"instance"
+.constant	k3	"server_time"
+.constant	k4	"_end_at"
+.constant	k5	"_next_open_at"
+.constant	k6	"refresh"
+.constant	k7	"vip_gui"
+.constant	k8	"findWidget"
+.constant	k9	"week_of_gifts_reward_timer"
+.constant	k10	"caption"
+.constant	k11	"timediff_tostring"
+
+.line	145	gettable      r2    r0    k0 ; k0 = "_time"
+.line	145	add           r2    r2    r1
+.line	145	settable      r0    k0    r2 ; k0 = "_time"
+.line	146	gettable      r2    r0    k0 ; k0 = "_time"
+.line	146	lt             0    k1    r2 ; k1 = 1
+.line	146	jmp            0   l40
+.line	147	gettable      r2    r0    k0 ; k0 = "_time"
+.line	147	sub           r2    r2    k1 ; k1 = 1
+.line	147	settable      r0    k0    r2 ; k0 = "_time"
+.line	148	gettabup      r2    u0    k2 ; k2 = "instance"
+.line	148	self          r2    r2    k3 ; k3 = "server_time"
+.line	148	call          r2     2     2
+.line	149	gettable      r3    r0    k4 ; k4 = "_end_at"
+.line	149	test          r3     0
+.line	149	jmp            0   l19
+.line	149	gettable      r3    r0    k4 ; k4 = "_end_at"
+.line	149	le             1    r3    r2
+.line	149	jmp            0   l25
+.label	l19
+.line	149	gettable      r3    r0    k5 ; k5 = "_next_open_at"
+.line	149	test          r3     0
+.line	149	jmp            0   l28
+.line	149	gettable      r3    r0    k5 ; k5 = "_next_open_at"
+.line	149	le             0    r3    r2
+.line	149	jmp            0   l28
+.label	l25
+.line	150	self          r3    r0    k6 ; k6 = "refresh"
+.line	150	call          r3     2     1
+.line	150	jmp            0   l40
+.label	l28
+.line	151	gettable      r3    r0    k5 ; k5 = "_next_open_at"
+.line	151	test          r3     0
+.line	151	jmp            0   l40
+.line	152	gettable      r3    r0    k7 ; k7 = "vip_gui"
+.line	152	self          r3    r3    k8 ; k8 = "findWidget"
+.line	152	loadk         r5    k9 ; k9 = "week_of_gifts_reward" (truncated)
+.line	152	call          r3     3     2
+.line	152	gettabup      r4    u1   k11 ; k11 = "timediff_tostring"
+.line	152	gettable      r5    r0    k5 ; k5 = "_next_open_at"
+.line	152	sub           r5    r5    r2
+.line	152	call          r4     2     2
+.line	152	settable      r3   k10    r4 ; k10 = "caption"
+.label	l40
+.line	155	return        r0     1
+
+.function	main/f4
+
+.linedefined	157
+.lastlinedefined	159
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.constant	k0	"vip_gui"
+.constant	k1	"visible"
+
+.line	158	gettable      r1    r0    k0 ; k0 = "vip_gui"
+.line	158	gettable      r1    r1    k1 ; k1 = "visible"
+.line	158	return        r1     2
+.line	159	return        r0     1
+
+.function	main/f5
+
+.linedefined	161
+.lastlinedefined	164
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"require"
+.constant	k1	"window.actions.week_of_gifts.week_of_gifts_modal"
+.constant	k2	"show"
+
+.line	162	gettabup      r1    u0    k0 ; k0 = "require"
+.line	162	loadk         r2    k1 ; k1 = "window.actions.week_" (truncated)
+.line	162	call          r1     2     2
+.line	163	move          r2    r1
+.line	163	call          r2     1     2
+.line	163	self          r2    r2    k2 ; k2 = "show"
+.line	163	call          r2     2     1
+.line	164	return        r0     1
+
+.function	main/f6
+
+.linedefined	166
+.lastlinedefined	180
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	4	true
+.upvalue	null	7	true
+.upvalue	null	6	true
+
+.constant	k0	"type"
+.constant	k1	"extra_reward_type"
+.constant	k2	"none"
+.constant	k3	"pair_chest"
+.constant	k4	"reward_type"
+.constant	k5	"amount"
+.constant	k6	"chest_type"
+.constant	k7	"tag"
+.constant	k8	"chest"
+.constant	k9	"reward_tag"
+.constant	k10	"reward_id"
+.constant	k11	"id"
+.constant	k12	"reward_amount"
+.constant	k13	"reward_variants"
+.constant	k14	1
+.constant	k15	"sb_popup"
+.constant	k16	"update_info"
+.constant	k17	"get_reward_info"
+.constant	k18	"get_popup_reward_info"
+.constant	k19	"root"
+.constant	k20	"show_on_widget"
+
+.line	167	gettable      r3    r1    k0 ; k0 = "type"
+.line	167	gettabup      r4    u0    k1 ; k1 = "extra_reward_type"
+.line	167	gettable      r4    r4    k2 ; k2 = "none"
+.line	167	eq             1    r3    r4
+.line	167	jmp            0   l11
+.line	167	gettable      r3    r1    k0 ; k0 = "type"
+.line	167	gettabup      r4    u0    k1 ; k1 = "extra_reward_type"
+.line	167	gettable      r4    r4    k3 ; k3 = "pair_chest"
+.line	167	eq             0    r3    r4
+.line	167	jmp            0   l12
+.label	l11
+.line	167	loadbool      r3     0     1
+.label	l12
+.line	167	loadbool      r3     1     0
+.line	168	newtable      r4     0     8
+.line	169	gettable      r5    r1    k0 ; k0 = "type"
+.line	169	settable      r4    k4    r5 ; k4 = "reward_type"
+.line	170	testset       r5    r3     0
+.line	170	jmp            0   l19
+.line	170	gettable      r5    r1    k5 ; k5 = "amount"
+.label	l19
+.line	170	settable      r4    k5    r5 ; k5 = "amount"
+.line	171	gettable      r5    r1    k7 ; k7 = "tag"
+.line	171	settable      r4    k6    r5 ; k6 = "chest_type"
+.line	172	gettable      r5    r1    k7 ; k7 = "tag"
+.line	172	settable      r4    k8    r5 ; k8 = "chest"
+.line	173	gettable      r5    r1    k7 ; k7 = "tag"
+.line	173	settable      r4    k9    r5 ; k9 = "reward_tag"
+.line	174	gettable      r5    r1   k11 ; k11 = "id"
+.line	174	settable      r4   k10    r5 ; k10 = "reward_id"
+.line	175	gettable      r5    r1    k5 ; k5 = "amount"
+.line	175	settable      r4   k12    r5 ; k12 = "reward_amount"
+.line	176	settable      r4   k13   k14 ; k14 = 1
+.line	178	gettable      r5    r0   k15 ; k15 = "sb_popup"
+.line	178	self          r5    r5   k16 ; k16 = "update_info"
+.line	178	gettabup      r7    u1   k17 ; k17 = "get_reward_info"
+.line	178	move          r8    r4
+.line	178	call          r7     2     2
+.line	178	test          r7     1
+.line	178	jmp            0   l41
+.line	178	gettabup      r7    u2   k18 ; k18 = "get_popup_reward_inf" (truncated)
+.line	178	move          r8    r1
+.line	178	call          r7     2     2
+.label	l41
+.line	178	call          r5     3     1
+.line	179	gettable      r5    r0   k15 ; k15 = "sb_popup"
+.line	179	gettable      r5    r5   k19 ; k19 = "root"
+.line	179	self          r5    r5   k20 ; k20 = "show_on_widget"
+.line	179	move          r7    r2
+.line	179	call          r5     3     1
+.line	180	return        r0     1
+
+.function	main/f7
+
+.linedefined	182
+.lastlinedefined	214
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	1	true
+.upvalue	null	3	true
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"actions"
+.constant	k4	"week_of_gifts"
+.constant	k5	"get_current_reward"
+.constant	k6	"show_action_wnd"
+.constant	k7	"_modal"
+.constant	k8	"start_thread"
+
+.line	183	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	184	self          r2    r1    k1 ; k1 = "server_time"
+.line	184	call          r2     2     2
+.line	185	gettable      r3    r1    k2 ; k2 = "model"
+.line	185	gettable      r3    r3    k3 ; k3 = "actions"
+.line	185	gettable      r3    r3    k4 ; k4 = "week_of_gifts"
+.line	186	self          r4    r3    k5 ; k5 = "get_current_reward"
+.line	186	move          r6    r2
+.line	186	call          r4     3     2
+.line	187	test          r4     1
+.line	187	jmp            0   l15
+.line	188	self          r5    r0    k6 ; k6 = "show_action_wnd"
+.line	188	call          r5     2     1
+.line	189	return        r0     1
+.label	l15
+.line	192	gettable      r5    r0    k7 ; k7 = "_modal"
+.line	192	self          r5    r5    k8 ; k8 = "start_thread"
+.line	213	closure       r7    f0
+.line	192	call          r5     3     1
+.line	214	return        r0     1
+
+.function	main/f7/f0
+
+.linedefined	192
+.lastlinedefined	213
+.numparams	0
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	1	false
+.upvalue	null	1	true
+.upvalue	null	2	false
+.upvalue	null	4	true
+.upvalue	null	0	true
+
+.constant	k0	"accept_action"
+.constant	k1	"action"
+.constant	k2	"week_of_gifts"
+.constant	k3	"execute_drop"
+.constant	k4	"stat_rewards"
+.constant	k5	"rewards"
+.constant	k6	"k1"
+.constant	k7	"id"
+.constant	k8	"k2"
+.constant	k9	"rewards1"
+.constant	k10	"mechanics"
+.constant	k11	"force_checker"
+.constant	k12	"_modal"
+.constant	k13	"start_thread"
+.constant	k14	"drop_rewards"
+.constant	k15	"_reward_id"
+.constant	k16	nil
+.constant	k17	"refresh"
+.constant	k18	"update_week_of_gifts_layout"
+
+.line	193	gettabup      r0    u0    k0 ; k0 = "accept_action"
+.line	193	newtable      r1     0     1
+.line	193	settable      r1    k1    k2 ; k2 = "week_of_gifts"
+.line	193	call          r0     2     2
+.line	194	getupval      r1    u1
+.line	194	self          r1    r1    k3 ; k3 = "execute_drop"
+.line	194	move          r3    r0
+.line	194	call          r1     3     2
+.line	195	test          r1     0
+.line	195	jmp            0   l42
+.line	196	gettabup      r2    u2    k4 ; k4 = "stat_rewards"
+.line	196	gettable      r3    r0    k5 ; k5 = "rewards"
+.line	196	newtable      r4     1     2
+.line	197	loadk         r5    k2 ; k2 = "week_of_gifts"
+.line	198	gettabup      r6    u3    k7 ; k7 = "id"
+.line	198	settable      r4    k6    r6 ; k6 = "k1"
+.line	199	settable      r4    k8    k9 ; k9 = "rewards1"
+.line	200	setlist       r4     1     1
+.line	200	newtable      r5     0     1
+.line	200	settable      r5   k10    k2 ; k2 = "week_of_gifts"
+.line	196	call          r2     4     1
+.line	202	gettable      r2    r0   k11 ; k11 = "force_checker"
+.line	202	test          r2     0
+.line	202	jmp            0   l29
+.line	203	gettabup      r2    u4   k12 ; k12 = "_modal"
+.line	203	self          r2    r2   k13 ; k13 = "start_thread"
+.line	205	closure       r4    f0
+.line	203	call          r2     3     1
+.label	l29
+.line	208	getupval      r2    u4
+.line	208	self          r2    r2   k14 ; k14 = "drop_rewards"
+.line	208	getupval      r4    u3
+.line	208	move          r5    r1
+.line	208	move          r6    r0
+.line	208	call          r2     5     1
+.line	209	settabup      u4   k15   k16 ; k16 = nil
+.line	210	getupval      r2    u4
+.line	210	self          r2    r2   k17 ; k17 = "refresh"
+.line	210	call          r2     2     1
+.line	211	gettabup      r2    u4   k12 ; k12 = "_modal"
+.line	211	self          r2    r2   k18 ; k18 = "update_week_of_gifts" (truncated)
+.line	211	call          r2     2     1
+.label	l42
+.line	213	return        r0     1
+
+.function	main/f7/f0/f0
+
+.linedefined	203
+.lastlinedefined	205
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	true
+
+.constant	k0	"force_checker"
+
+.line	204	getupval      r0    u0
+.line	204	self          r0    r0    k0 ; k0 = "force_checker"
+.line	204	gettabup      r2    u1    k0 ; k0 = "force_checker"
+.line	204	call          r0     3     1
+.line	205	return        r0     1
+
+.function	main/f8
+
+.linedefined	216
+.lastlinedefined	260
+.numparams	4
+.is_vararg	0
+.maxstacksize	19
+.source	"@scripts/window/vip/week_of_gifts_panel.lua"
+
+.upvalue	null	0	false
+.upvalue	null	4	true
+.upvalue	null	5	true
+.upvalue	null	1	true
+
+.constant	k0	"ipairs"
+.constant	k1	"rewards"
+.constant	k2	"type"
+.constant	k3	"extra_reward_type"
+.constant	k4	"titan_soul_stone_rnd"
+.constant	k5	"soul_stone_rnd"
+.constant	k6	"legend_soul_stone_rnd"
+.constant	k7	"legend_titan_soul_stone_rnd"
+.constant	k8	"rune_rnd"
+.constant	k9	"titans_rune_rnd"
+.constant	k10	"chests"
+.constant	k11	0
+.constant	k12	"vip_gui"
+.constant	k13	"findWidget"
+.constant	k14	"week_of_gifts_rewards_panel"
+.constant	k15	"table"
+.constant	k16	"insert"
+.constant	k17	"scale"
+.constant	k18	0.18
+.constant	k19	"chest_pos"
+.constant	k20	"absolute_center"
+.constant	k21	"league"
+.constant	k22	"level"
+.constant	k23	"instance"
+.constant	k24	"checkers_queue"
+.constant	k25	"lock"
+.constant	k26	"require"
+.constant	k27	"window.offers_shop.multy_chest_opening_modal"
+.constant	k28	"show"
+.constant	k29	"wait_close"
+.constant	k30	"unlock"
+.constant	k31	"drop_rune_rnd"
+.constant	k32	"window.rune.random_rune_modal"
+.constant	k33	1
+.constant	k34	3
+.constant	k35	"drop_rewards"
+.constant	k36	"week_of_gifts_reward_"
+.constant	k37	"free"
+
+.line	217	loadbool      r4     0     0
+.line	218	loadbool      r5     0     0
+.line	219	gettabup      r6    u0    k0 ; k0 = "ipairs"
+.line	219	gettable      r7    r1    k1 ; k1 = "rewards"
+.line	219	call          r6     2     4
+.line	219	jmp            0   l40
+.label	l7
+.line	220	gettable     r11   r10    k2 ; k2 = "type"
+.line	220	gettabup     r12    u1    k3 ; k3 = "extra_reward_type"
+.line	220	gettable     r12   r12    k4 ; k4 = "titan_soul_stone_rnd"
+.line	220	eq             1   r11   r12
+.line	220	jmp            0   l27
+.line	221	gettable     r11   r10    k2 ; k2 = "type"
+.line	221	gettabup     r12    u1    k3 ; k3 = "extra_reward_type"
+.line	221	gettable     r12   r12    k5 ; k5 = "soul_stone_rnd"
+.line	221	eq             1   r11   r12
+.line	221	jmp            0   l27
+.line	222	gettable     r11   r10    k2 ; k2 = "type"
+.line	222	gettabup     r12    u1    k3 ; k3 = "extra_reward_type"
+.line	222	gettable     r12   r12    k6 ; k6 = "legend_soul_stone_rn" (truncated)
+.line	222	eq             1   r11   r12
+.line	222	jmp            0   l27
+.line	223	gettable     r11   r10    k2 ; k2 = "type"
+.line	223	gettabup     r12    u1    k3 ; k3 = "extra_reward_type"
+.line	223	gettable     r12   r12    k7 ; k7 = "legend_titan_soul_st" (truncated)
+.line	223	eq             0   r11   r12
+.line	223	jmp            0   l29
+.label	l27
+.line	224	loadbool      r4     1     0
+.line	224	jmp            0   l40
+.label	l29
+.line	225	gettable     r11   r10    k2 ; k2 = "type"
+.line	225	gettabup     r12    u1    k3 ; k3 = "extra_reward_type"
+.line	225	gettable     r12   r12    k8 ; k8 = "rune_rnd"
+.line	225	eq             1   r11   r12
+.line	225	jmp            0   l39
+.line	225	gettable     r11   r10    k2 ; k2 = "type"
+.line	225	gettabup     r12    u1    k3 ; k3 = "extra_reward_type"
+.line	225	gettable     r12   r12    k9 ; k9 = "titans_rune_rnd"
+.line	225	eq             0   r11   r12
+.line	225	jmp            0   l40
+.label	l39
+.line	226	loadbool      r5     1     0
+.label	l40
+.line	219	tforcall      r6     2
+.line	219	tforloop      r8    l7
+.line	230	test          r4     0
+.line	230	jmp            0  l102
+.line	230	gettable      r6    r3   k10 ; k10 = "chests"
+.line	230	test          r6     0
+.line	230	jmp            0  l102
+.line	230	gettable      r6    r3   k10 ; k10 = "chests"
+.line	230	len           r6    r6
+.line	230	lt             0   k11    r6 ; k11 = 0
+.line	230	jmp            0  l102
+.line	231	newtable      r6     0     0
+.line	232	newtable      r7     0     0
+.line	233	gettable      r8    r0   k12 ; k12 = "vip_gui"
+.line	233	self          r8    r8   k13 ; k13 = "findWidget"
+.line	233	loadk        r10   k14 ; k14 = "week_of_gifts_reward" (truncated)
+.line	233	call          r8     3     2
+.line	234	gettabup      r9    u0    k0 ; k0 = "ipairs"
+.line	234	gettable     r10    r3   k10 ; k10 = "chests"
+.line	234	call          r9     2     4
+.line	234	jmp            0   l80
+.label	l61
+.line	235	gettabup     r14    u0   k15 ; k15 = "table"
+.line	235	gettable     r14   r14   k16 ; k16 = "insert"
+.line	235	move         r15    r6
+.line	235	newtable     r16     0     4
+.line	236	settable     r16   k17   k18 ; k18 = 0.18
+.line	237	gettabup     r17    u2   k20 ; k20 = "absolute_center"
+.line	237	move         r18    r8
+.line	237	call         r17     2     2
+.line	237	settable     r16   k19   r17 ; k19 = "chest_pos"
+.line	238	gettable     r17   r13    k2 ; k2 = "type"
+.line	238	settable     r16    k2   r17 ; k2 = "type"
+.line	239	gettable     r17   r13   k22 ; k22 = "level"
+.line	239	settable     r16   k21   r17 ; k21 = "league"
+.line	235	call         r14     3     1
+.line	241	gettabup     r14    u0   k15 ; k15 = "table"
+.line	241	gettable     r14   r14   k16 ; k16 = "insert"
+.line	241	move         r15    r7
+.line	241	gettable     r16   r13    k1 ; k1 = "rewards"
+.line	241	call         r14     3     1
+.label	l80
+.line	234	tforcall      r9     2
+.line	234	tforloop     r11   l61
+.line	243	gettabup      r9    u3   k23 ; k23 = "instance"
+.line	243	gettable      r9    r9   k24 ; k24 = "checkers_queue"
+.line	243	self          r9    r9   k25 ; k25 = "lock"
+.line	243	call          r9     2     1
+.line	244	gettabup      r9    u0   k26 ; k26 = "require"
+.line	244	loadk        r10   k27 ; k27 = "window.offers_shop.m" (truncated)
+.line	244	call          r9     2     2
+.line	245	move         r10    r9
+.line	245	move         r11    r6
+.line	245	move         r12    r7
+.line	245	move         r13    r2
+.line	245	call         r10     4     2
+.line	246	self         r11   r10   k28 ; k28 = "show"
+.line	246	call         r11     2     1
+.line	247	self         r11   r10   k29 ; k29 = "wait_close"
+.line	247	call         r11     2     1
+.line	248	gettabup     r11    u3   k23 ; k23 = "instance"
+.line	248	gettable     r11   r11   k24 ; k24 = "checkers_queue"
+.line	248	self         r11   r11   k30 ; k30 = "unlock"
+.line	248	call         r11     2     1
+.label	l102
+.line	250	test          r5     0
+.line	250	jmp            0  l120
+.line	250	gettable      r6    r3   k31 ; k31 = "drop_rune_rnd"
+.line	250	test          r6     0
+.line	250	jmp            0  l120
+.line	250	gettable      r6    r3   k31 ; k31 = "drop_rune_rnd"
+.line	250	len           r6    r6
+.line	250	lt             0   k11    r6 ; k11 = 0
+.line	250	jmp            0  l120
+.line	251	gettabup      r6    u0   k26 ; k26 = "require"
+.line	251	loadk         r7   k32 ; k32 = "window.rune.random_r" (truncated)
+.line	251	call          r6     2     2
+.line	252	move          r7    r6
+.line	252	gettable      r8    r3   k31 ; k31 = "drop_rune_rnd"
+.line	252	move          r9    r2
+.line	252	call          r7     3     2
+.line	253	self          r8    r7   k28 ; k28 = "show"
+.line	253	call          r8     2     1
+.label	l120
+.line	256	loadk         r6   k33 ; k33 = 1
+.line	256	loadk         r7   k34 ; k34 = 3
+.line	256	loadk         r8   k33 ; k33 = 1
+.line	256	forprep       r6  l133
+.label	l124
+.line	257	gettabup     r10    u2   k35 ; k35 = "drop_rewards"
+.line	257	gettable     r11    r0   k12 ; k12 = "vip_gui"
+.line	257	self         r11   r11   k13 ; k13 = "findWidget"
+.line	257	loadk        r13   k36 ; k36 = "week_of_gifts_reward" (truncated)
+.line	257	move         r14    r9
+.line	257	concat       r13   r13   r14
+.line	257	call         r11     3     2
+.line	257	move         r12    r2
+.line	257	call         r10     3     1
+.label	l133
+.line	256	forloop       r6  l124
+.line	259	self          r6    r2   k37 ; k37 = "free"
+.line	259	call          r6     2     1
+.line	260	return        r0     1
+

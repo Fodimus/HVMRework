@@ -1,0 +1,1792 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	15
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.random"
+.constant	k3	"ui.rewards_fill"
+.constant	k4	"client.context"
+.constant	k5	"ui.utils"
+.constant	k6	"utils.animation"
+.constant	k7	"client.utils"
+.constant	k8	"model.defs"
+.constant	k9	"ui.string"
+.constant	k10	"class"
+.constant	k11	"_init"
+.constant	k12	"init_click"
+.constant	k13	"create_cards"
+.constant	k14	"setup"
+.constant	k15	"attach_rewards"
+.constant	k16	"update_state"
+.constant	k17	"fill_state"
+.constant	k18	"fill_card_widget"
+.constant	k19	"add_shadow"
+.constant	k20	"delete_shadow"
+.constant	k21	"show_color"
+.constant	k22	"get_reward_def"
+.constant	k23	"on_card_click"
+.constant	k24	"on_success_click"
+.constant	k25	"on_failed_click"
+.constant	k26	"reset_attachment"
+.constant	k27	"on_catch_widget_click"
+.constant	k28	"wait_catch"
+.constant	k29	"get_drop_data"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.random"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "ui.rewards_fill"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "client.context"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "ui.utils"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "utils.animation"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "client.utils"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "model.defs"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "ui.string"
+.line	9	call          r8     2     2
+.line	11	gettable      r9    r0   k10 ; k10 = "class"
+.line	11	call          r9     1     2
+.line	28	closure      r10    f0
+.line	13	settable      r9   k11   r10 ; k11 = "_init"
+.line	42	closure      r10    f1
+.line	30	settable      r9   k12   r10 ; k12 = "init_click"
+.line	53	closure      r10    f2
+.line	96	closure      r11    f3
+.line	55	settable      r9   k13   r11 ; k13 = "create_cards"
+.line	108	closure      r11    f4
+.line	98	settable      r9   k14   r11 ; k14 = "setup"
+.line	126	closure      r11    f5
+.line	179	closure      r12    f6
+.line	128	settable      r9   k15   r12 ; k15 = "attach_rewards"
+.line	192	closure      r12    f7
+.line	181	settable      r9   k16   r12 ; k16 = "update_state"
+.line	204	closure      r12    f8
+.line	194	settable      r9   k17   r12 ; k17 = "fill_state"
+.line	272	closure      r12    f9
+.line	206	settable      r9   k18   r12 ; k18 = "fill_card_widget"
+.line	283	closure      r12   f10
+.line	274	settable      r9   k19   r12 ; k19 = "add_shadow"
+.line	294	closure      r12   f11
+.line	285	settable      r9   k20   r12 ; k20 = "delete_shadow"
+.line	303	closure      r12   f12
+.line	296	settable      r9   k21   r12 ; k21 = "show_color"
+.line	307	closure      r12   f13
+.line	318	closure      r13   f14
+.line	361	closure      r14   f15
+.line	320	settable      r9   k22   r14 ; k22 = "get_reward_def"
+.line	372	closure      r14   f16
+.line	363	settable      r9   k23   r14 ; k23 = "on_card_click"
+.line	379	closure      r14   f17
+.line	374	settable      r9   k24   r14 ; k24 = "on_success_click"
+.line	383	closure      r14   f18
+.line	381	settable      r9   k25   r14 ; k25 = "on_failed_click"
+.line	398	closure      r14   f19
+.line	385	settable      r9   k26   r14 ; k26 = "reset_attachment"
+.line	402	closure      r14   f20
+.line	400	settable      r9   k27   r14 ; k27 = "on_catch_widget_clic" (truncated)
+.line	419	closure      r14   f21
+.line	404	settable      r9   k28   r14 ; k28 = "wait_catch"
+.line	429	closure      r14   f22
+.line	421	settable      r9   k29   r14 ; k29 = "get_drop_data"
+.line	431	return        r9     2
+.line	431	return        r0     1
+
+.function	main/f0
+
+.linedefined	13
+.lastlinedefined	28
+.numparams	5
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.constant	k0	"_container"
+.constant	k1	"_tab"
+.constant	k2	"_catch_widget"
+.constant	k3	"_window"
+.constant	k4	"window"
+.constant	k5	"_reskin"
+.constant	k6	"_reskin_icon"
+.constant	k7	"_model"
+.constant	k8	"state"
+.constant	k9	"none"
+.constant	k10	"choose"
+.constant	k11	nil
+.constant	k12	"hidden"
+.constant	k13	"init_click"
+.constant	k14	"_catch"
+.constant	k15	"_anim_timer"
+.constant	k16	"_black_spot_skelet"
+.constant	k17	"black_spot_skelet"
+
+.line	14	settable      r0    k0    r2 ; k0 = "_container"
+.line	15	settable      r0    k1    r1 ; k1 = "_tab"
+.line	16	settable      r0    k2    r3 ; k2 = "_catch_widget"
+.line	17	gettable      r5    r1    k4 ; k4 = "window"
+.line	17	settable      r0    k3    r5 ; k3 = "_window"
+.line	18	gettable      r5    r1    k5 ; k5 = "_reskin"
+.line	18	settable      r0    k5    r5 ; k5 = "_reskin"
+.line	19	gettable      r5    r1    k6 ; k6 = "_reskin_icon"
+.line	19	settable      r0    k6    r5 ; k6 = "_reskin_icon"
+.line	20	gettable      r5    r1    k7 ; k7 = "_model"
+.line	20	settable      r0    k7    r5 ; k7 = "_model"
+.line	21	settable      r0    k8    k9 ; k9 = "none"
+.line	22	settable      r0   k10   k11 ; k11 = nil
+.line	23	settable      r0   k12   k11 ; k11 = nil
+.line	24	self          r5    r0   k13 ; k13 = "init_click"
+.line	24	call          r5     2     1
+.line	25	settable      r0   k14   k11 ; k11 = nil
+.line	26	settable      r0   k15   k11 ; k11 = nil
+.line	27	gettable      r5    r4   k17 ; k17 = "black_spot_skelet"
+.line	27	settable      r0   k16    r5 ; k16 = "_black_spot_skelet"
+.line	28	return        r0     1
+
+.function	main/f1
+
+.linedefined	30
+.lastlinedefined	42
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.constant	k0	1
+.constant	k1	4
+.constant	k2	"_container"
+.constant	k3	"findWidget"
+.constant	k4	"card_"
+.constant	k5	"eventMouseButtonPressed"
+.constant	k6	"_catch_widget"
+
+.line	31	loadk         r1    k0 ; k0 = 1
+.line	31	loadk         r2    k1 ; k1 = 4
+.line	31	loadk         r3    k0 ; k0 = 1
+.line	31	forprep       r1   l15
+.label	l5
+.line	32	gettable      r5    r0    k2 ; k2 = "_container"
+.line	32	self          r5    r5    k3 ; k3 = "findWidget"
+.line	32	loadk         r7    k4 ; k4 = "card_"
+.line	32	move          r8    r4
+.line	32	concat        r7    r7    r8
+.line	32	call          r5     3     2
+.line	33	self          r6    r5    k5 ; k5 = "eventMouseButtonPres" (truncated)
+.line	37	closure       r8    f0
+.line	33	call          r6     3     1
+.line	37	jmp            5   l15
+.label	l15
+.line	31	forloop       r1    l5
+.line	39	gettable      r1    r0    k6 ; k6 = "_catch_widget"
+.line	39	self          r1    r1    k5 ; k5 = "eventMouseButtonPres" (truncated)
+.line	41	closure       r3    f1
+.line	39	call          r1     3     1
+.line	42	return        r0     1
+
+.function	main/f1/f0
+
+.linedefined	33
+.lastlinedefined	37
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	0	true
+.upvalue	null	4	true
+
+.constant	k0	"_model"
+.constant	k1	"battle_is_started"
+.constant	k2	"is_ready"
+.constant	k3	"on_card_click"
+
+.line	34	gettabup      r1    u0    k0 ; k0 = "_model"
+.line	34	self          r1    r1    k1 ; k1 = "battle_is_started"
+.line	34	call          r1     2     2
+.line	34	test          r1     0
+.line	34	jmp            0   l16
+.line	34	gettabup      r1    u0    k0 ; k0 = "_model"
+.line	34	self          r1    r1    k2 ; k2 = "is_ready"
+.line	34	call          r1     2     2
+.line	34	test          r1     1
+.line	34	jmp            0   l16
+.line	35	getupval      r1    u0
+.line	35	self          r1    r1    k3 ; k3 = "on_card_click"
+.line	35	move          r3    r0
+.line	35	getupval      r4    u1
+.line	35	call          r1     4     1
+.label	l16
+.line	37	return        r0     1
+
+.function	main/f1/f1
+
+.linedefined	39
+.lastlinedefined	41
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"on_catch_widget_click"
+
+.line	40	getupval      r1    u0
+.line	40	self          r1    r1    k0 ; k0 = "on_catch_widget_clic" (truncated)
+.line	40	move          r3    r0
+.line	40	call          r1     3     1
+.line	41	return        r0     1
+
+.function	main/f2
+
+.linedefined	44
+.lastlinedefined	53
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	4	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"create_delayed_container"
+.constant	k1	"pos"
+.constant	k2	0
+.constant	k3	"new"
+.constant	k4	"Sandbox"
+.constant	k5	"Sprite"
+.constant	k6	"Image"
+.constant	k7	"AddObject"
+.constant	k8	"GetTransformModificator"
+.constant	k9	"Translate"
+.constant	k10	"Vector2f"
+.constant	k11	-46
+.constant	k12	-60
+.constant	k13	"Scale"
+.constant	k14	0.5
+.constant	k15	"object"
+.constant	k16	"SetAttachement"
+
+.line	45	gettabup      r3    u0    k0 ; k0 = "create_delayed_conta" (truncated)
+.line	45	newtable      r4     0     1
+.line	45	newtable      r5     2     0
+.line	45	loadk         r6    k2 ; k2 = 0
+.line	45	loadk         r7    k2 ; k2 = 0
+.line	45	setlist       r5     2     1
+.line	45	settable      r4    k1    r5 ; k1 = "pos"
+.line	45	call          r3     2     2
+.line	46	gettabup      r4    u1    k3 ; k3 = "new"
+.line	46	newtable      r5     1     1
+.line	46	gettabup      r6    u2    k4 ; k4 = "Sandbox"
+.line	46	gettable      r6    r6    k5 ; k5 = "Sprite"
+.line	46	call          r6     1     2
+.line	46	settable      r5    k6    r2 ; k6 = "Image"
+.line	46	setlist       r5     1     1
+.line	46	call          r4     2     2
+.line	47	self          r5    r3    k7 ; k7 = "AddObject"
+.line	47	move          r7    r4
+.line	47	call          r5     3     1
+.line	48	self          r5    r3    k8 ; k8 = "GetTransformModifica" (truncated)
+.line	48	call          r5     2     2
+.line	49	gettabup      r6    u2    k4 ; k4 = "Sandbox"
+.line	49	gettable      r6    r6   k10 ; k10 = "Vector2f"
+.line	49	loadk         r7   k11 ; k11 = -46
+.line	49	loadk         r8   k12 ; k12 = -60
+.line	49	call          r6     3     2
+.line	49	settable      r5    k9    r6 ; k9 = "Translate"
+.line	50	settable      r5   k13   k14 ; k14 = 0.5
+.line	52	gettable      r6    r0   k15 ; k15 = "object"
+.line	52	self          r6    r6   k16 ; k16 = "SetAttachement"
+.line	52	move          r8    r1
+.line	52	move          r9    r3
+.line	52	call          r6     4     1
+.line	53	return        r0     1
+
+.function	main/f3
+
+.linedefined	55
+.lastlinedefined	96
+.numparams	1
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	0	false
+.upvalue	null	5	true
+.upvalue	null	4	true
+.upvalue	null	10	true
+
+.constant	k0	"cards"
+.constant	k1	1
+.constant	k2	4
+.constant	k3	"_container"
+.constant	k4	"findWidget"
+.constant	k5	"card_"
+.constant	k6	"Sandbox"
+.constant	k7	"Container"
+.constant	k8	"load_skeleton_animation"
+.constant	k9	"scale"
+.constant	k10	"skelet"
+.constant	k11	"/images/animations/treasure_card.nxa"
+.constant	k12	"AddObject"
+.constant	k13	"container"
+.constant	k14	"GetTransformModificator"
+.constant	k15	"Translate"
+.constant	k16	"Vector2f"
+.constant	k17	2
+.constant	k18	-2
+.constant	k19	"object"
+.constant	k20	"get_treasure_image"
+.constant	k21	"card_frame"
+.constant	k22	"_reskin"
+.constant	k23	"card_face"
+.constant	k24	"card_back"
+.constant	k25	"card_back2"
+.constant	k26	"PNG/back"
+.constant	k27	"Frame"
+.constant	k28	"Frame2"
+.constant	k29	"Frame3"
+.constant	k30	"anim"
+.constant	k31	"widget"
+.constant	k32	"_tab"
+.constant	k33	"thread"
+.constant	k34	"AddThread"
+.constant	k35	"controller"
+.constant	k36	"StartAnimation"
+.constant	k37	"static_back"
+.constant	k38	0
+
+.line	56	newtable      r1     0     0
+.line	56	settable      r0    k0    r1 ; k0 = "cards"
+.line	57	loadk         r1    k1 ; k1 = 1
+.line	57	loadk         r2    k2 ; k2 = 4
+.line	57	loadk         r3    k1 ; k1 = 1
+.line	57	forprep       r1   l85
+.label	l7
+.line	58	gettable      r5    r0    k3 ; k3 = "_container"
+.line	58	self          r5    r5    k4 ; k4 = "findWidget"
+.line	58	loadk         r7    k5 ; k5 = "card_"
+.line	58	move          r8    r4
+.line	58	concat        r7    r7    r8
+.line	58	call          r5     3     2
+.line	59	gettabup      r6    u0    k6 ; k6 = "Sandbox"
+.line	59	gettable      r6    r6    k7 ; k7 = "Container"
+.line	59	call          r6     1     2
+.line	60	gettabup      r7    u1    k8 ; k8 = "load_skeleton_animat" (truncated)
+.line	60	newtable      r8     0     2
+.line	61	settable      r8    k9    k1 ; k1 = 1
+.line	62	settable      r8   k10   k11 ; k11 = "/images/animations/t" (truncated)
+.line	60	call          r7     2     2
+.line	64	self          r8    r6   k12 ; k12 = "AddObject"
+.line	64	gettable     r10    r7   k13 ; k13 = "container"
+.line	64	call          r8     3     1
+.line	65	self          r8    r6   k14 ; k14 = "GetTransformModifica" (truncated)
+.line	65	call          r8     2     2
+.line	66	gettabup      r9    u0    k6 ; k6 = "Sandbox"
+.line	66	gettable      r9    r9   k16 ; k16 = "Vector2f"
+.line	66	loadk        r10   k17 ; k17 = 2
+.line	66	loadk        r11   k18 ; k18 = -2
+.line	66	call          r9     3     2
+.line	66	settable      r8   k15    r9 ; k15 = "Translate"
+.line	67	settable      r5   k19    r6 ; k19 = "object"
+.line	69	gettabup      r9    u2   k20 ; k20 = "get_treasure_image"
+.line	69	loadk        r10   k21 ; k21 = "card_frame"
+.line	69	gettable     r11    r0   k22 ; k22 = "_reskin"
+.line	69	call          r9     3     2
+.line	70	gettabup     r10    u2   k20 ; k20 = "get_treasure_image"
+.line	70	loadk        r11   k23 ; k23 = "card_face"
+.line	70	gettable     r12    r0   k22 ; k22 = "_reskin"
+.line	70	call         r10     3     2
+.line	71	gettabup     r11    u2   k20 ; k20 = "get_treasure_image"
+.line	71	loadk        r12   k24 ; k24 = "card_back"
+.line	71	gettable     r13    r0   k22 ; k22 = "_reskin"
+.line	71	call         r11     3     2
+.line	72	gettabup     r12    u2   k20 ; k20 = "get_treasure_image"
+.line	72	loadk        r13   k25 ; k25 = "card_back2"
+.line	72	gettable     r14    r0   k22 ; k22 = "_reskin"
+.line	72	call         r12     3     2
+.line	73	getupval     r13    u3
+.line	73	move         r14    r7
+.line	73	loadk        r15   k26 ; k26 = "PNG/back"
+.line	73	move         r16   r10
+.line	73	call         r13     4     1
+.line	74	getupval     r13    u3
+.line	74	move         r14    r7
+.line	74	loadk        r15   k27 ; k27 = "Frame"
+.line	74	move         r16   r11
+.line	74	call         r13     4     1
+.line	75	getupval     r13    u3
+.line	75	move         r14    r7
+.line	75	loadk        r15   k28 ; k28 = "Frame2"
+.line	75	move         r16    r9
+.line	75	call         r13     4     1
+.line	76	getupval     r13    u3
+.line	76	move         r14    r7
+.line	76	loadk        r15   k29 ; k29 = "Frame3"
+.line	76	move         r16   r12
+.line	76	call         r13     4     1
+.line	88	gettable     r13    r0    k0 ; k0 = "cards"
+.line	88	newtable     r14     0     3
+.line	89	settable     r14   k30    r7 ; k30 = "anim"
+.line	90	settable     r14   k13    r6 ; k13 = "container"
+.line	91	settable     r14   k31    r5 ; k31 = "widget"
+.line	92	settable     r13    r4   r14
+.line	93	gettable     r13    r0   k32 ; k32 = "_tab"
+.line	93	gettable     r13   r13   k33 ; k33 = "thread"
+.line	93	self         r13   r13   k34 ; k34 = "AddThread"
+.line	93	gettable     r15    r7   k35 ; k35 = "controller"
+.line	93	call         r13     3     1
+.line	94	gettable     r13    r7   k35 ; k35 = "controller"
+.line	94	self         r13   r13   k36 ; k36 = "StartAnimation"
+.line	94	loadk        r15   k37 ; k37 = "static_back"
+.line	94	loadk        r16   k38 ; k38 = 0
+.line	94	call         r13     4     1
+.label	l85
+.line	57	forloop       r1    l7
+.line	96	return        r0     1
+
+.function	main/f4
+
+.linedefined	98
+.lastlinedefined	108
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.constant	k0	"level"
+.constant	k1	"_model"
+.constant	k2	"state"
+.constant	k3	"get_level_rewards"
+.constant	k4	"data"
+.constant	k5	"real_rewards"
+.constant	k6	"add_rewards"
+.constant	k7	"reset_attachment"
+.constant	k8	"choose"
+.constant	k9	nil
+.constant	k10	"hidden"
+
+.line	99	gettable      r1    r0    k1 ; k1 = "_model"
+.line	99	gettable      r1    r1    k2 ; k2 = "state"
+.line	99	gettable      r1    r1    k0 ; k0 = "level"
+.line	99	settable      r0    k0    r1 ; k0 = "level"
+.line	100	gettable      r1    r0    k1 ; k1 = "_model"
+.line	100	self          r1    r1    k3 ; k3 = "get_level_rewards"
+.line	100	gettable      r3    r0    k0 ; k0 = "level"
+.line	100	loadnil       r4     0
+.line	100	call          r1     4     3
+.line	101	newtable      r3     0     2
+.line	102	settable      r3    k5    r1 ; k5 = "real_rewards"
+.line	103	settable      r3    k6    r2 ; k6 = "add_rewards"
+.line	104	settable      r0    k4    r3 ; k4 = "data"
+.line	105	self          r3    r0    k7 ; k7 = "reset_attachment"
+.line	105	call          r3     2     1
+.line	106	settable      r0    k8    k9 ; k9 = nil
+.line	107	settable      r0   k10    k9 ; k9 = nil
+.line	108	return        r0     1
+
+.function	main/f5
+
+.linedefined	110
+.lastlinedefined	126
+.numparams	3
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	7	true
+.upvalue	null	6	true
+.upvalue	null	0	false
+.upvalue	null	5	true
+
+.constant	k0	"get_animations_info"
+.constant	k1	"get_skelet_fly_tr"
+.constant	k2	90
+.constant	k3	"GetTransformModificator"
+.constant	k4	"Translate"
+.constant	k5	"Sandbox"
+.constant	k6	"Vector2f"
+.constant	k7	0
+.constant	k8	30
+.constant	k9	"load_skeleton_animation"
+.constant	k10	"skelet"
+.constant	k11	"shared"
+.constant	k12	true
+.constant	k13	"scale"
+.constant	k14	0.6
+.constant	k15	"AddObject"
+.constant	k16	"container"
+.constant	k17	"_tab"
+.constant	k18	"thread"
+.constant	k19	"AddThread"
+.constant	k20	"controller"
+.constant	k21	"StartAnimation"
+.constant	k22	"Idle"
+
+.line	111	test          r0     0
+.line	111	jmp            0    l9
+.line	111	getupval      r3    u0
+.line	111	self          r3    r3    k0 ; k0 = "get_animations_info"
+.line	111	move          r5    r0
+.line	111	call          r3     3     2
+.line	111	test          r3     1
+.line	111	jmp            0   l10
+.label	l9
+.line	111	loadnil       r3     0
+.label	l10
+.line	112	test          r3     0
+.line	112	jmp            0   l45
+.line	113	gettabup      r4    u1    k1 ; k1 = "get_skelet_fly_tr"
+.line	113	move          r5    r0
+.line	113	call          r4     2     2
+.line	114	mul           r5    r4    k2 ; k2 = 90
+.line	115	self          r6    r2    k3 ; k3 = "GetTransformModifica" (truncated)
+.line	115	call          r6     2     2
+.line	116	gettabup      r7    u2    k5 ; k5 = "Sandbox"
+.line	116	gettable      r7    r7    k6 ; k6 = "Vector2f"
+.line	116	loadk         r8    k7 ; k7 = 0
+.line	116	add           r9    k8    r5 ; k8 = 30
+.line	116	call          r7     3     2
+.line	116	settable      r6    k4    r7 ; k4 = "Translate"
+.line	117	gettabup      r7    u3    k9 ; k9 = "load_skeleton_animat" (truncated)
+.line	117	newtable      r8     0     3
+.line	118	settable      r8   k10    r0 ; k10 = "skelet"
+.line	119	settable      r8   k11   k12 ; k12 = true
+.line	120	gettable      r9    r3   k13 ; k13 = "scale"
+.line	120	mul           r9    r9   k14 ; k14 = 0.6
+.line	120	settable      r8   k13    r9 ; k13 = "scale"
+.line	117	call          r7     2     2
+.line	122	self          r8    r2   k15 ; k15 = "AddObject"
+.line	122	gettable     r10    r7   k16 ; k16 = "container"
+.line	122	call          r8     3     1
+.line	123	gettable      r8    r1   k17 ; k17 = "_tab"
+.line	123	gettable      r8    r8   k18 ; k18 = "thread"
+.line	123	self          r8    r8   k19 ; k19 = "AddThread"
+.line	123	gettable     r10    r7   k20 ; k20 = "controller"
+.line	123	call          r8     3     1
+.line	124	gettable      r8    r7   k20 ; k20 = "controller"
+.line	124	self          r8    r8   k21 ; k21 = "StartAnimation"
+.line	124	loadk        r10   k22 ; k22 = "Idle"
+.line	124	loadk        r11    k7 ; k7 = 0
+.line	124	call          r8     4     1
+.label	l45
+.line	126	return        r0     1
+
+.function	main/f6
+
+.linedefined	128
+.lastlinedefined	179
+.numparams	1
+.is_vararg	0
+.maxstacksize	24
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	3	true
+.upvalue	null	7	true
+.upvalue	null	4	true
+.upvalue	null	11	true
+.upvalue	null	2	true
+.upvalue	null	8	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"treasure"
+.constant	k4	"have_pass"
+.constant	k5	""
+.constant	k6	1
+.constant	k7	"treasure_settings"
+.constant	k8	"pass_multiplicator"
+.constant	k9	"#67EF54"
+.constant	k10	4
+.constant	k11	"cards"
+.constant	k12	"anim"
+.constant	k13	"get_reward_def"
+.constant	k14	"create_delayed_container"
+.constant	k15	"pos"
+.constant	k16	0
+.constant	k17	-50
+.constant	k18	"tag"
+.constant	k19	"black_spot"
+.constant	k20	"_black_spot_skelet"
+.constant	k21	true
+.constant	k22	"_model"
+.constant	k23	"convert_drop_reward"
+.constant	k24	"level"
+.constant	k25	"widget"
+.constant	k26	"findWidget"
+.constant	k27	"reward"
+.constant	k28	"fill_event_reward"
+.constant	k29	"is_small"
+.constant	k30	false
+.constant	k31	"reskin"
+.constant	k32	"_reskin_icon"
+.constant	k33	"x_value"
+.constant	k34	"caption"
+.constant	k35	"x"
+.constant	k36	"int_to_string"
+.constant	k37	"count"
+.constant	k38	"widget_to_sprite"
+.constant	k39	"Sandbox"
+.constant	k40	"Sprite"
+.constant	k41	"AddObject"
+.constant	k42	"Image"
+.constant	k43	"Pos"
+.constant	k44	"destroyAllChilds"
+.constant	k45	"string_type"
+.constant	k46	"id"
+.constant	k47	"_"
+.constant	k48	"drop_reward"
+.constant	k49	"anim_drop_to"
+.constant	k50	nil
+.constant	k51	"object"
+.constant	k52	"RemoveAttachement"
+.constant	k53	"PNG/Hero"
+.constant	k54	"SetAttachement"
+
+.line	129	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	130	self          r2    r1    k1 ; k1 = "server_time"
+.line	130	call          r2     2     2
+.line	131	gettable      r3    r1    k2 ; k2 = "model"
+.line	131	gettable      r3    r3    k3 ; k3 = "treasure"
+.line	131	self          r3    r3    k4 ; k4 = "have_pass"
+.line	131	move          r5    r2
+.line	131	call          r3     3     2
+.line	132	loadk         r4    k5 ; k5 = ""
+.line	133	loadk         r5    k6 ; k6 = 1
+.line	134	test          r3     0
+.line	134	jmp            0   l16
+.line	135	gettabup      r6    u1    k7 ; k7 = "treasure_settings"
+.line	135	gettable      r5    r6    k8 ; k8 = "pass_multiplicator"
+.line	136	loadk         r4    k9 ; k9 = "#67EF54"
+.label	l16
+.line	138	loadk         r6    k6 ; k6 = 1
+.line	138	loadk         r7   k10 ; k10 = 4
+.line	138	loadk         r8    k6 ; k6 = 1
+.line	138	forprep       r6  l112
+.label	l20
+.line	139	gettable     r10    r0   k11 ; k11 = "cards"
+.line	139	gettable     r10   r10    r9
+.line	140	gettable     r11   r10   k12 ; k12 = "anim"
+.line	141	self         r12    r0   k13 ; k13 = "get_reward_def"
+.line	141	move         r14    r9
+.line	141	call         r12     3     2
+.line	142	gettabup     r13    u2   k14 ; k14 = "create_delayed_conta" (truncated)
+.line	142	newtable     r14     0     1
+.line	143	newtable     r15     2     0
+.line	143	loadk        r16   k16 ; k16 = 0
+.line	143	loadk        r17   k17 ; k17 = -50
+.line	143	setlist      r15     2     1
+.line	143	settable     r14   k15   r15 ; k15 = "pos"
+.line	142	call         r13     2     2
+.line	145	gettable     r14   r12   k18 ; k18 = "tag"
+.line	145	eq             0   r14   k19 ; k19 = "black_spot"
+.line	145	jmp            0   l44
+.line	146	getupval     r14    u3
+.line	146	gettable     r15    r0   k20 ; k20 = "_black_spot_skelet"
+.line	146	move         r16    r0
+.line	146	move         r17   r13
+.line	146	call         r14     4     1
+.line	147	settable     r10   k19   k21 ; k21 = true
+.line	147	jmp            0  l103
+.label	l44
+.line	149	gettable     r14    r0   k22 ; k22 = "_model"
+.line	149	self         r14   r14   k23 ; k23 = "convert_drop_reward"
+.line	149	gettabup     r16    u0    k0 ; k0 = "instance"
+.line	149	move         r17   r12
+.line	149	gettable     r18    r0   k24 ; k24 = "level"
+.line	149	call         r14     5     2
+.line	150	gettable     r15   r10   k25 ; k25 = "widget"
+.line	150	self         r15   r15   k26 ; k26 = "findWidget"
+.line	150	loadk        r17   k27 ; k27 = "reward"
+.line	150	call         r15     3     2
+.line	151	gettabup     r16    u4   k28 ; k28 = "fill_event_reward"
+.line	151	move         r17   r15
+.line	151	move         r18   r14
+.line	151	newtable     r19     0     2
+.line	152	settable     r19   k29   k30 ; k30 = false
+.line	153	gettable     r20    r0   k32 ; k32 = "_reskin_icon"
+.line	153	settable     r19   k31   r20 ; k31 = "reskin"
+.line	151	call         r16     4     3
+.line	155	test         r16     0
+.line	155	jmp            0   l75
+.line	156	self         r18   r16   k26 ; k26 = "findWidget"
+.line	156	loadk        r20   k33 ; k33 = "x_value"
+.line	156	call         r18     3     2
+.line	157	move         r19    r4
+.line	157	loadk        r20   k35 ; k35 = "x"
+.line	157	gettabup     r21    u5   k36 ; k36 = "int_to_string"
+.line	157	gettable     r22   r12   k37 ; k37 = "count"
+.line	157	mul          r22   r22    r5
+.line	157	call         r21     2     2
+.line	157	concat       r19   r19   r21
+.line	157	settable     r18   k34   r19 ; k34 = "caption"
+.label	l75
+.line	159	gettabup     r18    u2   k38 ; k38 = "widget_to_sprite"
+.line	159	move         r19   r15
+.line	159	call         r18     2     2
+.line	160	gettabup     r19    u6   k39 ; k39 = "Sandbox"
+.line	160	gettable     r19   r19   k40 ; k40 = "Sprite"
+.line	160	call         r19     1     2
+.line	161	self         r20   r13   k41 ; k41 = "AddObject"
+.line	161	move         r22   r19
+.line	161	call         r20     3     1
+.line	162	settable     r19   k42   r18 ; k42 = "Image"
+.line	163	newtable     r20     2     0
+.line	163	loadk        r21   k16 ; k16 = 0
+.line	163	loadk        r22   k16 ; k16 = 0
+.line	163	setlist      r20     2     1
+.line	163	settable     r19   k43   r20 ; k43 = "Pos"
+.line	165	self         r20   r15   k44 ; k44 = "destroyAllChilds"
+.line	165	call         r20     2     1
+.line	167	gettable     r20   r14   k45 ; k45 = "string_type"
+.line	168	gettable     r21   r14   k46 ; k46 = "id"
+.line	168	test         r21     0
+.line	168	jmp            0  l100
+.line	169	move         r21   r20
+.line	169	loadk        r22   k47 ; k47 = "_"
+.line	169	gettable     r23   r14   k46 ; k46 = "id"
+.line	169	concat       r20   r21   r23
+.label	l100
+.line	171	settable     r10   k48   r18 ; k48 = "drop_reward"
+.line	172	settable     r10   k49   r20 ; k49 = "anim_drop_to"
+.line	173	settable     r10   k19   k50 ; k50 = nil
+.label	l103
+.line	176	gettable     r14   r11   k51 ; k51 = "object"
+.line	176	self         r14   r14   k52 ; k52 = "RemoveAttachement"
+.line	176	loadk        r16   k53 ; k53 = "PNG/Hero"
+.line	176	call         r14     3     1
+.line	177	gettable     r14   r11   k51 ; k51 = "object"
+.line	177	self         r14   r14   k54 ; k54 = "SetAttachement"
+.line	177	loadk        r16   k53 ; k53 = "PNG/Hero"
+.line	177	move         r17   r13
+.line	177	call         r14     4     1
+.label	l112
+.line	138	forloop       r6   l20
+.line	179	return        r0     1
+
+.function	main/f7
+
+.linedefined	181
+.lastlinedefined	192
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.constant	k0	"last_state"
+.constant	k1	"state"
+.constant	k2	"_model"
+.constant	k3	"have_black_spot"
+.constant	k4	"black_spot"
+.constant	k5	"repeat_level"
+.constant	k6	1
+.constant	k7	"choose"
+.constant	k8	"play"
+.constant	k9	"none"
+
+.line	182	gettable      r1    r0    k1 ; k1 = "state"
+.line	182	settable      r0    k0    r1 ; k0 = "last_state"
+.line	183	gettable      r1    r0    k2 ; k2 = "_model"
+.line	183	self          r1    r1    k3 ; k3 = "have_black_spot"
+.line	183	call          r1     2     2
+.line	183	test          r1     0
+.line	183	jmp            0   l10
+.line	184	settable      r0    k1    k4 ; k4 = "black_spot"
+.line	184	jmp            0   l23
+.label	l10
+.line	185	gettable      r1    r0    k2 ; k2 = "_model"
+.line	185	gettable      r1    r1    k1 ; k1 = "state"
+.line	185	gettable      r1    r1    k5 ; k5 = "repeat_level"
+.line	185	eq             0    r1    k6 ; k6 = 1
+.line	185	jmp            0   l17
+.line	186	settable      r0    k1    k5 ; k5 = "repeat_level"
+.line	186	jmp            0   l23
+.label	l17
+.line	187	gettable      r1    r0    k7 ; k7 = "choose"
+.line	187	test          r1     0
+.line	187	jmp            0   l22
+.line	188	settable      r0    k1    k8 ; k8 = "play"
+.line	188	jmp            0   l23
+.label	l22
+.line	190	settable      r0    k1    k9 ; k9 = "none"
+.label	l23
+.line	192	return        r0     1
+
+.function	main/f8
+
+.linedefined	194
+.lastlinedefined	204
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"state"
+.constant	k1	"repeat_level"
+.constant	k2	"hidden"
+.constant	k3	"instance"
+.constant	k4	"get_user_profile_data"
+.constant	k5	"treasure_card_choose"
+.constant	k6	4
+.constant	k7	"black_spot"
+.constant	k8	"choose"
+.constant	k9	1
+.constant	k10	"fill_card_widget"
+
+.line	195	gettable      r1    r0    k0 ; k0 = "state"
+.line	195	eq             0    r1    k1 ; k1 = "repeat_level"
+.line	195	jmp            0   l12
+.line	196	gettabup      r1    u0    k3 ; k3 = "instance"
+.line	196	self          r1    r1    k4 ; k4 = "get_user_profile_dat" (truncated)
+.line	196	loadk         r3    k5 ; k5 = "treasure_card_choose"
+.line	196	call          r1     3     2
+.line	196	test          r1     1
+.line	196	jmp            0   l11
+.line	196	loadk         r1    k6 ; k6 = 4
+.label	l11
+.line	196	settable      r0    k2    r1 ; k2 = "hidden"
+.label	l12
+.line	198	gettable      r1    r0    k0 ; k0 = "state"
+.line	198	eq             0    r1    k7 ; k7 = "black_spot"
+.line	198	jmp            0   l26
+.line	198	gettable      r1    r0    k8 ; k8 = "choose"
+.line	198	test          r1     1
+.line	198	jmp            0   l26
+.line	199	gettabup      r1    u0    k3 ; k3 = "instance"
+.line	199	self          r1    r1    k4 ; k4 = "get_user_profile_dat" (truncated)
+.line	199	loadk         r3    k5 ; k5 = "treasure_card_choose"
+.line	199	call          r1     3     2
+.line	199	test          r1     1
+.line	199	jmp            0   l25
+.line	199	loadk         r1    k6 ; k6 = 4
+.label	l25
+.line	199	settable      r0    k8    r1 ; k8 = "choose"
+.label	l26
+.line	201	loadk         r1    k9 ; k9 = 1
+.line	201	loadk         r2    k6 ; k6 = 4
+.line	201	loadk         r3    k9 ; k9 = 1
+.line	201	forprep       r1   l33
+.label	l30
+.line	202	self          r5    r0   k10 ; k10 = "fill_card_widget"
+.line	202	move          r7    r4
+.line	202	call          r5     3     1
+.label	l33
+.line	201	forloop       r1   l30
+.line	204	return        r0     1
+
+.function	main/f9
+
+.linedefined	206
+.lastlinedefined	272
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"cards"
+.constant	k1	"container"
+.constant	k2	"widget"
+.constant	k3	"hidden"
+.constant	k4	"visible"
+.constant	k5	false
+.constant	k6	"black_spot"
+.constant	k7	"choose"
+.constant	k8	true
+.constant	k9	"state"
+.constant	k10	"delete_shadow"
+.constant	k11	"last_state"
+.constant	k12	"none"
+.constant	k13	"ui_event_sound"
+.constant	k14	"ash_poof_01"
+.constant	k15	"anim"
+.constant	k16	"controller"
+.constant	k17	"StartAnimation"
+.constant	k18	"card_flip_common"
+.constant	k19	1
+.constant	k20	"AddAnimation"
+.constant	k21	"static_face_common"
+.constant	k22	0
+.constant	k23	"static_back"
+.constant	k24	"repeat_level"
+.constant	k25	"_model"
+.constant	k26	"battle_is_started"
+.constant	k27	"_animation"
+.constant	k28	""
+.constant	k29	"play"
+.constant	k30	"static_transition"
+.constant	k31	"static_disappear_common"
+.constant	k32	"static_disappear"
+.constant	k33	"card_appearance"
+.constant	k34	"card_flip"
+.constant	k35	"static_face"
+.constant	k36	"add_shadow"
+
+.line	207	gettable      r2    r0    k0 ; k0 = "cards"
+.line	207	gettable      r2    r2    r1
+.line	208	gettable      r3    r2    k1 ; k1 = "container"
+.line	209	gettable      r4    r2    k2 ; k2 = "widget"
+.line	210	gettable      r5    r0    k3 ; k3 = "hidden"
+.line	210	test          r5     0
+.line	210	jmp            0   l13
+.line	210	gettable      r5    r0    k3 ; k3 = "hidden"
+.line	210	eq             0    r1    r5
+.line	210	jmp            0   l13
+.line	211	settable      r4    k4    k5 ; k5 = false
+.line	211	jmp            0  l225
+.label	l13
+.line	213	gettable      r5    r2    k6 ; k6 = "black_spot"
+.line	214	gettable      r6    r0    k7 ; k7 = "choose"
+.line	214	eq             1    r1    r6
+.line	214	jmp            0   l18
+.line	214	loadbool      r6     0     1
+.label	l18
+.line	214	loadbool      r6     1     0
+.line	215	gettable      r7    r4    k4 ; k4 = "visible"
+.line	215	not           r7    r7
+.line	216	settable      r4    k4    k8 ; k8 = true
+.line	217	gettable      r8    r0    k9 ; k9 = "state"
+.line	217	eq             0    r8    k6 ; k6 = "black_spot"
+.line	217	jmp            0   l66
+.line	218	self          r8    r0   k10 ; k10 = "delete_shadow"
+.line	218	move         r10    r3
+.line	218	move         r11    r2
+.line	218	loadbool     r12     0     0
+.line	218	call          r8     5     1
+.line	219	gettable      r8    r0    k7 ; k7 = "choose"
+.line	219	eq             0    r1    r8
+.line	219	jmp            0   l59
+.line	220	gettable      r8    r0   k11 ; k11 = "last_state"
+.line	220	eq             0    r8   k12 ; k12 = "none"
+.line	220	jmp            0   l52
+.line	221	gettabup      r8    u0   k13 ; k13 = "ui_event_sound"
+.line	221	loadk         r9   k14 ; k14 = "ash_poof_01"
+.line	221	call          r8     2     1
+.line	222	gettable      r8    r2   k15 ; k15 = "anim"
+.line	222	gettable      r8    r8   k16 ; k16 = "controller"
+.line	222	self          r8    r8   k17 ; k17 = "StartAnimation"
+.line	222	loadk        r10   k18 ; k18 = "card_flip_common"
+.line	222	loadk        r11   k19 ; k19 = 1
+.line	222	call          r8     4     1
+.line	223	gettable      r8    r2   k15 ; k15 = "anim"
+.line	223	gettable      r8    r8   k16 ; k16 = "controller"
+.line	223	self          r8    r8   k20 ; k20 = "AddAnimation"
+.line	223	loadk        r10   k21 ; k21 = "static_face_common"
+.line	223	loadk        r11   k22 ; k22 = 0
+.line	223	call          r8     4     1
+.line	223	jmp            0  l215
+.label	l52
+.line	225	gettable      r8    r2   k15 ; k15 = "anim"
+.line	225	gettable      r8    r8   k16 ; k16 = "controller"
+.line	225	self          r8    r8   k17 ; k17 = "StartAnimation"
+.line	225	loadk        r10   k21 ; k21 = "static_face_common"
+.line	225	loadk        r11   k22 ; k22 = 0
+.line	225	call          r8     4     1
+.line	226	jmp            0  l215
+.label	l59
+.line	228	gettable      r8    r2   k15 ; k15 = "anim"
+.line	228	gettable      r8    r8   k16 ; k16 = "controller"
+.line	228	self          r8    r8   k17 ; k17 = "StartAnimation"
+.line	228	loadk        r10   k23 ; k23 = "static_back"
+.line	228	loadk        r11   k22 ; k22 = 0
+.line	228	call          r8     4     1
+.line	229	jmp            0  l215
+.label	l66
+.line	230	gettable      r8    r0    k9 ; k9 = "state"
+.line	230	eq             1    r8   k12 ; k12 = "none"
+.line	230	jmp            0   l72
+.line	230	gettable      r8    r0    k9 ; k9 = "state"
+.line	230	eq             0    r8   k24 ; k24 = "repeat_level"
+.line	230	jmp            0  l146
+.label	l72
+.line	231	gettable      r8    r0   k25 ; k25 = "_model"
+.line	231	self          r8    r8   k26 ; k26 = "battle_is_started"
+.line	231	call          r8     2     2
+.line	231	test          r8     0
+.line	231	jmp            0   l82
+.line	232	self          r8    r0   k10 ; k10 = "delete_shadow"
+.line	232	move         r10    r3
+.line	232	move         r11    r2
+.line	232	loadbool     r12     0     0
+.line	232	call          r8     5     1
+.label	l82
+.line	234	gettable      r8    r0   k25 ; k25 = "_model"
+.line	234	self          r8    r8   k26 ; k26 = "battle_is_started"
+.line	234	call          r8     2     2
+.line	234	test          r8     0
+.line	234	jmp            0   l90
+.line	234	loadk         r8   k27 ; k27 = "_animation"
+.line	234	test          r8     1
+.line	234	jmp            0   l91
+.label	l90
+.line	234	loadk         r8   k28 ; k28 = ""
+.label	l91
+.line	235	gettable      r9    r0   k11 ; k11 = "last_state"
+.line	235	eq             0    r9   k29 ; k29 = "play"
+.line	235	jmp            0  l137
+.line	236	test          r7     0
+.line	236	jmp            0  l111
+.line	237	gettable      r9    r2   k15 ; k15 = "anim"
+.line	237	gettable      r9    r9   k16 ; k16 = "controller"
+.line	237	self          r9    r9   k17 ; k17 = "StartAnimation"
+.line	237	loadk        r11   k30 ; k30 = "static_transition"
+.line	237	loadk        r12   k19 ; k19 = 1
+.line	237	call          r9     4     1
+.line	238	gettable      r9    r2   k15 ; k15 = "anim"
+.line	238	gettable      r9    r9   k16 ; k16 = "controller"
+.line	238	self          r9    r9   k20 ; k20 = "AddAnimation"
+.line	238	loadk        r11   k23 ; k23 = "static_back"
+.line	238	move         r12    r8
+.line	238	concat       r11   r11   r12
+.line	238	loadk        r12   k22 ; k22 = 0
+.line	238	call          r9     4     1
+.line	238	jmp            0  l215
+.label	l111
+.line	240	gettable      r9    r2   k15 ; k15 = "anim"
+.line	240	gettable      r9    r9   k16 ; k16 = "controller"
+.line	240	self          r9    r9   k17 ; k17 = "StartAnimation"
+.line	240	test          r5     0
+.line	240	jmp            0  l119
+.line	240	loadk        r11   k31 ; k31 = "static_disappear_com" (truncated)
+.line	240	test         r11     1
+.line	240	jmp            0  l120
+.label	l119
+.line	240	loadk        r11   k32 ; k32 = "static_disappear"
+.label	l120
+.line	240	loadk        r12   k19 ; k19 = 1
+.line	240	call          r9     4     1
+.line	241	gettable      r9    r2   k15 ; k15 = "anim"
+.line	241	gettable      r9    r9   k16 ; k16 = "controller"
+.line	241	self          r9    r9   k20 ; k20 = "AddAnimation"
+.line	241	loadk        r11   k33 ; k33 = "card_appearance"
+.line	241	loadk        r12   k19 ; k19 = 1
+.line	241	call          r9     4     1
+.line	242	gettable      r9    r2   k15 ; k15 = "anim"
+.line	242	gettable      r9    r9   k16 ; k16 = "controller"
+.line	242	self          r9    r9   k20 ; k20 = "AddAnimation"
+.line	242	loadk        r11   k23 ; k23 = "static_back"
+.line	242	move         r12    r8
+.line	242	concat       r11   r11   r12
+.line	242	loadk        r12   k22 ; k22 = 0
+.line	242	call          r9     4     1
+.line	243	jmp            0  l215
+.label	l137
+.line	245	gettable      r9    r2   k15 ; k15 = "anim"
+.line	245	gettable      r9    r9   k16 ; k16 = "controller"
+.line	245	self          r9    r9   k17 ; k17 = "StartAnimation"
+.line	245	loadk        r11   k23 ; k23 = "static_back"
+.line	245	move         r12    r8
+.line	245	concat       r11   r11   r12
+.line	245	loadk        r12   k22 ; k22 = 0
+.line	245	call          r9     4     1
+.line	246	jmp            0  l215
+.label	l146
+.line	248	gettable      r8    r0   k11 ; k11 = "last_state"
+.line	248	eq             1    r8   k12 ; k12 = "none"
+.line	248	jmp            0  l152
+.line	248	gettable      r8    r0   k11 ; k11 = "last_state"
+.line	248	eq             0    r8   k24 ; k24 = "repeat_level"
+.line	248	jmp            0  l191
+.label	l152
+.line	249	gettabup      r8    u0   k13 ; k13 = "ui_event_sound"
+.line	249	loadk         r9   k14 ; k14 = "ash_poof_01"
+.line	249	call          r8     2     1
+.line	250	gettable      r8    r2   k15 ; k15 = "anim"
+.line	250	gettable      r8    r8   k16 ; k16 = "controller"
+.line	250	self          r8    r8   k17 ; k17 = "StartAnimation"
+.line	250	test          r5     0
+.line	250	jmp            0  l163
+.line	250	loadk        r10   k18 ; k18 = "card_flip_common"
+.line	250	test         r10     1
+.line	250	jmp            0  l164
+.label	l163
+.line	250	loadk        r10   k34 ; k34 = "card_flip"
+.label	l164
+.line	250	loadk        r11   k19 ; k19 = 1
+.line	250	call          r8     4     1
+.line	251	gettable      r8    r2   k15 ; k15 = "anim"
+.line	251	gettable      r8    r8   k16 ; k16 = "controller"
+.line	251	self          r8    r8   k20 ; k20 = "AddAnimation"
+.line	251	test          r5     0
+.line	251	jmp            0  l174
+.line	251	loadk        r10   k21 ; k21 = "static_face_common"
+.line	251	test         r10     1
+.line	251	jmp            0  l175
+.label	l174
+.line	251	loadk        r10   k35 ; k35 = "static_face"
+.label	l175
+.line	251	loadk        r11   k22 ; k22 = 0
+.line	251	call          r8     4     1
+.line	252	test          r6     1
+.line	252	jmp            0  l185
+.line	253	self          r8    r0   k36 ; k36 = "add_shadow"
+.line	253	move         r10    r3
+.line	253	move         r11    r2
+.line	253	loadbool     r12     0     0
+.line	253	call          r8     5     1
+.line	253	jmp            0  l215
+.label	l185
+.line	255	self          r8    r0   k10 ; k10 = "delete_shadow"
+.line	255	move         r10    r3
+.line	255	move         r11    r2
+.line	255	loadbool     r12     1     0
+.line	255	call          r8     5     1
+.line	256	jmp            0  l215
+.label	l191
+.line	258	gettable      r8    r2   k15 ; k15 = "anim"
+.line	258	gettable      r8    r8   k16 ; k16 = "controller"
+.line	258	self          r8    r8   k17 ; k17 = "StartAnimation"
+.line	258	test          r5     0
+.line	258	jmp            0  l199
+.line	258	loadk        r10   k21 ; k21 = "static_face_common"
+.line	258	test         r10     1
+.line	258	jmp            0  l200
+.label	l199
+.line	258	loadk        r10   k35 ; k35 = "static_face"
+.label	l200
+.line	258	loadk        r11   k22 ; k22 = 0
+.line	258	call          r8     4     1
+.line	259	test          r6     1
+.line	259	jmp            0  l210
+.line	260	self          r8    r0   k36 ; k36 = "add_shadow"
+.line	260	move         r10    r3
+.line	260	move         r11    r2
+.line	260	loadbool     r12     1     0
+.line	260	call          r8     5     1
+.line	260	jmp            0  l215
+.label	l210
+.line	262	self          r8    r0   k10 ; k10 = "delete_shadow"
+.line	262	move         r10    r3
+.line	262	move         r11    r2
+.line	262	loadbool     r12     1     0
+.line	262	call          r8     5     1
+.label	l215
+.line	266	gettable      r8    r0   k25 ; k25 = "_model"
+.line	266	self          r8    r8   k26 ; k26 = "battle_is_started"
+.line	266	call          r8     2     2
+.line	266	test          r8     1
+.line	266	jmp            0  l225
+.line	267	self          r8    r0   k36 ; k36 = "add_shadow"
+.line	267	move         r10    r3
+.line	267	move         r11    r2
+.line	267	loadbool     r12     1     0
+.line	267	call          r8     5     1
+.label	l225
+.line	272	return        r0     1
+
+.function	main/f10
+
+.linedefined	274
+.lastlinedefined	283
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"color"
+.constant	k1	"#BCBCBC"
+.constant	k2	"Color"
+.constant	k3	"Sandbox"
+.constant	k4	"show_color"
+
+.line	275	gettable      r4    r2    k0 ; k0 = "color"
+.line	275	eq             1    r4    k1 ; k1 = "#BCBCBC"
+.line	275	jmp            0   l18
+.line	276	test          r3     0
+.line	276	jmp            0   l13
+.line	277	gettabup      r4    u0    k3 ; k3 = "Sandbox"
+.line	277	gettable      r4    r4    k2 ; k2 = "Color"
+.line	277	loadk         r5    k1 ; k1 = "#BCBCBC"
+.line	277	call          r4     2     2
+.line	277	settable      r1    k2    r4 ; k2 = "Color"
+.line	278	settable      r2    k0    k1 ; k1 = "#BCBCBC"
+.line	278	jmp            0   l18
+.label	l13
+.line	280	self          r4    r0    k4 ; k4 = "show_color"
+.line	280	move          r6    r1
+.line	280	loadk         r7    k1 ; k1 = "#BCBCBC"
+.line	280	move          r8    r2
+.line	280	call          r4     5     1
+.label	l18
+.line	283	return        r0     1
+
+.function	main/f11
+
+.linedefined	285
+.lastlinedefined	294
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"color"
+.constant	k1	"#ffffff"
+.constant	k2	"Color"
+.constant	k3	"Sandbox"
+.constant	k4	"show_color"
+
+.line	286	gettable      r4    r2    k0 ; k0 = "color"
+.line	286	eq             1    r4    k1 ; k1 = "#ffffff"
+.line	286	jmp            0   l18
+.line	287	test          r3     0
+.line	287	jmp            0   l13
+.line	288	gettabup      r4    u0    k3 ; k3 = "Sandbox"
+.line	288	gettable      r4    r4    k2 ; k2 = "Color"
+.line	288	loadk         r5    k1 ; k1 = "#ffffff"
+.line	288	call          r4     2     2
+.line	288	settable      r1    k2    r4 ; k2 = "Color"
+.line	289	settable      r2    k0    k1 ; k1 = "#ffffff"
+.line	289	jmp            0   l18
+.label	l13
+.line	291	self          r4    r0    k4 ; k4 = "show_color"
+.line	291	move          r6    r1
+.line	291	loadk         r7    k1 ; k1 = "#ffffff"
+.line	291	move          r8    r2
+.line	291	call          r4     5     1
+.label	l18
+.line	294	return        r0     1
+
+.function	main/f12
+
+.linedefined	296
+.lastlinedefined	303
+.numparams	4
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"color"
+.constant	k1	"GetColorModificator"
+.constant	k2	"new"
+.constant	k3	"Sandbox"
+.constant	k4	"ControllerColor"
+.constant	k5	"Begin"
+.constant	k6	"Color"
+.constant	k7	"End"
+.constant	k8	"Processor"
+.constant	k9	"Time"
+.constant	k10	0.5
+.constant	k11	"Controller"
+.constant	k12	"_window"
+.constant	k13	"thread"
+.constant	k14	"AddThread"
+.constant	k15	"Start"
+
+.line	297	settable      r3    k0    r2 ; k0 = "color"
+.line	298	self          r4    r1    k1 ; k1 = "GetColorModificator"
+.line	298	call          r4     2     2
+.line	299	gettabup      r5    u0    k2 ; k2 = "new"
+.line	299	newtable      r6     1     2
+.line	299	gettabup      r7    u1    k3 ; k3 = "Sandbox"
+.line	299	gettable      r7    r7    k4 ; k4 = "ControllerColor"
+.line	299	move          r8    r4
+.line	299	call          r7     2     2
+.line	299	gettable      r8    r4    k6 ; k6 = "Color"
+.line	299	settable      r6    k5    r8 ; k5 = "Begin"
+.line	299	settable      r6    k7    r2 ; k7 = "End"
+.line	299	setlist       r6     1     1
+.line	299	call          r5     2     2
+.line	300	gettabup      r6    u0    k2 ; k2 = "new"
+.line	300	newtable      r7     1     2
+.line	300	gettabup      r8    u1    k3 ; k3 = "Sandbox"
+.line	300	gettable      r8    r8    k8 ; k8 = "Processor"
+.line	300	call          r8     1     2
+.line	300	settable      r7    k9   k10 ; k10 = 0.5
+.line	300	settable      r7   k11    r5 ; k11 = "Controller"
+.line	300	setlist       r7     1     1
+.line	300	call          r6     2     2
+.line	301	gettable      r7    r0   k12 ; k12 = "_window"
+.line	301	gettable      r7    r7   k13 ; k13 = "thread"
+.line	301	self          r7    r7   k14 ; k14 = "AddThread"
+.line	301	move          r9    r6
+.line	301	call          r7     3     1
+.line	302	self          r7    r6   k15 ; k15 = "Start"
+.line	302	call          r7     2     1
+.line	303	return        r0     1
+
+.function	main/f13
+
+.linedefined	305
+.lastlinedefined	307
+.numparams	3
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.line	306	gettable      r3    r0    r2
+.line	306	gettable      r4    r0    r1
+.line	306	settable      r0    r2    r4
+.line	306	settable      r0    r1    r3
+.line	307	return        r0     1
+
+.function	main/f14
+
+.linedefined	309
+.lastlinedefined	318
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	1	true
+.upvalue	null	12	true
+
+.constant	k0	0
+.constant	k1	"random"
+.constant	k2	1
+
+.line	310	getupval      r2    u0
+.line	310	move          r3    r1
+.line	310	call          r2     2     2
+.line	311	len           r3    r0
+.label	l5
+.line	312	lt             0    k0    r3 ; k0 = 0
+.line	312	jmp            0   l18
+.line	313	self          r4    r2    k1 ; k1 = "random"
+.line	313	loadk         r6    k2 ; k2 = 1
+.line	313	len           r7    r0
+.line	313	call          r4     4     2
+.line	314	getupval      r5    u1
+.line	314	move          r6    r0
+.line	314	move          r7    r4
+.line	314	move          r8    r3
+.line	314	call          r5     4     1
+.line	315	sub           r3    r3    k2 ; k2 = 1
+.line	315	jmp            0    l5
+.label	l18
+.line	317	return        r0     2
+.line	318	return        r0     1
+
+.function	main/f15
+
+.linedefined	320
+.lastlinedefined	361
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	0	false
+.upvalue	null	13	true
+
+.constant	k0	"hidden"
+.constant	k1	"level"
+.constant	k2	100500
+.constant	k3	"ipairs"
+.constant	k4	"data"
+.constant	k5	"add_rewards"
+.constant	k6	"table"
+.constant	k7	"insert"
+.constant	k8	1
+.constant	k9	4
+.constant	k10	"choose"
+.constant	k11	"real_rewards"
+.constant	k12	2
+
+.line	321	gettable      r2    r0    k0 ; k0 = "hidden"
+.line	321	test          r2     0
+.line	321	jmp            0   l52
+.line	322	gettable      r2    r0    k1 ; k1 = "level"
+.line	322	mul           r2    k2    r2 ; k2 = 100500
+.line	323	newtable      r3     0     0
+.line	324	newtable      r4     0     0
+.line	325	gettabup      r5    u0    k3 ; k3 = "ipairs"
+.line	325	gettable      r6    r0    k4 ; k4 = "data"
+.line	325	gettable      r6    r6    k5 ; k5 = "add_rewards"
+.line	325	call          r5     2     4
+.line	325	jmp            0   l18
+.label	l13
+.line	326	gettabup     r10    u0    k6 ; k6 = "table"
+.line	326	gettable     r10   r10    k7 ; k7 = "insert"
+.line	326	move         r11    r4
+.line	326	move         r12    r9
+.line	326	call         r10     3     1
+.label	l18
+.line	325	tforcall      r5     2
+.line	325	tforloop      r7   l13
+.line	328	getupval      r5    u1
+.line	328	move          r6    r4
+.line	328	move          r7    r2
+.line	328	call          r5     3     1
+.line	329	loadk         r5    k8 ; k8 = 1
+.line	330	loadk         r6    k8 ; k8 = 1
+.line	330	loadk         r7    k9 ; k9 = 4
+.line	330	loadk         r8    k8 ; k8 = 1
+.line	330	forprep       r6   l48
+.label	l29
+.line	331	gettable     r10    r0   k10 ; k10 = "choose"
+.line	331	eq             0    r9   r10
+.line	331	jmp            0   l37
+.line	332	gettable     r10    r0    k4 ; k4 = "data"
+.line	332	gettable     r10   r10   k11 ; k11 = "real_rewards"
+.line	332	gettable     r10   r10   k12 ; k12 = 2
+.line	332	settable      r3    r9   r10
+.line	332	jmp            0   l48
+.label	l37
+.line	333	gettable     r10    r0    k0 ; k0 = "hidden"
+.line	333	eq             0    r9   r10
+.line	333	jmp            0   l45
+.line	334	gettable     r10    r0    k4 ; k4 = "data"
+.line	334	gettable     r10   r10   k11 ; k11 = "real_rewards"
+.line	334	gettable     r10   r10    k8 ; k8 = 1
+.line	334	settable      r3    r9   r10
+.line	334	jmp            0   l48
+.label	l45
+.line	336	gettable     r10    r4    r5
+.line	336	settable      r3    r9   r10
+.line	337	add           r5    r5    k8 ; k8 = 1
+.label	l48
+.line	330	forloop       r6   l29
+.line	340	gettable      r6    r3    r1
+.line	340	return        r6     2
+.line	340	jmp            0   l97
+.label	l52
+.line	342	gettable      r2    r0   k10 ; k10 = "choose"
+.line	342	eq             0    r1    r2
+.line	342	jmp            0   l60
+.line	343	gettable      r2    r0    k4 ; k4 = "data"
+.line	343	gettable      r2    r2   k11 ; k11 = "real_rewards"
+.line	343	gettable      r2    r2    k8 ; k8 = 1
+.line	343	return        r2     2
+.line	343	jmp            0   l97
+.label	l60
+.line	345	gettable      r2    r0    k1 ; k1 = "level"
+.line	345	mul           r2    k2    r2 ; k2 = 100500
+.line	346	newtable      r3     0     0
+.line	347	gettable      r4    r0    k4 ; k4 = "data"
+.line	347	gettable      r4    r4   k11 ; k11 = "real_rewards"
+.line	347	gettable      r4    r4   k12 ; k12 = 2
+.line	347	test          r4     0
+.line	347	jmp            0   l72
+.line	348	gettable      r4    r0    k4 ; k4 = "data"
+.line	348	gettable      r4    r4   k11 ; k11 = "real_rewards"
+.line	348	gettable      r4    r4   k12 ; k12 = 2
+.line	348	settable      r3    k8    r4 ; k8 = 1
+.label	l72
+.line	350	gettabup      r4    u0    k3 ; k3 = "ipairs"
+.line	350	gettable      r5    r0    k4 ; k4 = "data"
+.line	350	gettable      r5    r5    k5 ; k5 = "add_rewards"
+.line	350	call          r4     2     4
+.line	350	jmp            0   l82
+.label	l77
+.line	351	gettabup      r9    u0    k6 ; k6 = "table"
+.line	351	gettable      r9    r9    k7 ; k7 = "insert"
+.line	351	move         r10    r3
+.line	351	move         r11    r8
+.line	351	call          r9     3     1
+.label	l82
+.line	350	tforcall      r4     2
+.line	350	tforloop      r6   l77
+.line	353	getupval      r4    u1
+.line	353	move          r5    r3
+.line	353	move          r6    r2
+.line	353	call          r4     3     1
+.line	354	gettable      r4    r0   k10 ; k10 = "choose"
+.line	354	lt             0    r1    r4
+.line	354	jmp            0   l94
+.line	355	gettable      r4    r3    r1
+.line	355	return        r4     2
+.line	355	jmp            0   l97
+.label	l94
+.line	357	sub           r4    r1    k8 ; k8 = 1
+.line	357	gettable      r4    r3    r4
+.line	357	return        r4     2
+.label	l97
+.line	361	return        r0     1
+
+.function	main/f16
+
+.linedefined	363
+.lastlinedefined	372
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"_window"
+.constant	k1	"check_click"
+.constant	k2	"choose"
+.constant	k3	"instance"
+.constant	k4	"set_user_profile_data"
+.constant	k5	"treasure_card_choose"
+.constant	k6	"attach_rewards"
+.constant	k7	"try_card_click"
+
+.line	364	gettable      r3    r0    k0 ; k0 = "_window"
+.line	364	self          r3    r3    k1 ; k1 = "check_click"
+.line	364	move          r5    r1
+.line	364	call          r3     3     2
+.line	364	test          r3     1
+.line	364	jmp            0    l8
+.line	365	return        r0     1
+.label	l8
+.line	367	settable      r0    k2    r2 ; k2 = "choose"
+.line	368	gettabup      r3    u0    k3 ; k3 = "instance"
+.line	368	self          r3    r3    k4 ; k4 = "set_user_profile_dat" (truncated)
+.line	368	loadk         r5    k5 ; k5 = "treasure_card_choose"
+.line	368	gettable      r6    r0    k2 ; k2 = "choose"
+.line	368	call          r3     4     1
+.line	369	self          r3    r0    k6 ; k6 = "attach_rewards"
+.line	369	call          r3     2     1
+.line	371	gettable      r3    r0    k0 ; k0 = "_window"
+.line	371	self          r3    r3    k7 ; k7 = "try_card_click"
+.line	371	move          r5    r0
+.line	371	move          r6    r1
+.line	371	call          r3     4     1
+.line	372	return        r0     1
+
+.function	main/f17
+
+.linedefined	374
+.lastlinedefined	379
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.constant	k0	"update_state"
+.constant	k1	"fill_state"
+.constant	k2	"wait_catch"
+.constant	k3	"_tab"
+.constant	k4	"drop_reward"
+
+.line	375	self          r1    r0    k0 ; k0 = "update_state"
+.line	375	call          r1     2     1
+.line	376	self          r1    r0    k1 ; k1 = "fill_state"
+.line	376	call          r1     2     1
+.line	377	self          r1    r0    k2 ; k2 = "wait_catch"
+.line	377	call          r1     2     1
+.line	378	gettable      r1    r0    k3 ; k3 = "_tab"
+.line	378	self          r1    r1    k4 ; k4 = "drop_reward"
+.line	378	call          r1     2     1
+.line	379	return        r0     1
+
+.function	main/f18
+
+.linedefined	381
+.lastlinedefined	383
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.constant	k0	"reset_attachment"
+
+.line	382	self          r1    r0    k0 ; k0 = "reset_attachment"
+.line	382	call          r1     2     1
+.line	383	return        r0     1
+
+.function	main/f19
+
+.linedefined	385
+.lastlinedefined	398
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.constant	k0	1
+.constant	k1	4
+.constant	k2	"state"
+.constant	k3	"black_spot"
+.constant	k4	"choose"
+.constant	k5	"cards"
+.constant	k6	"drop_reward"
+.constant	k7	nil
+.constant	k8	"anim_drop_to"
+.constant	k9	"anim"
+.constant	k10	"object"
+.constant	k11	"RemoveAttachement"
+.constant	k12	"PNG/Hero"
+
+.line	386	loadk         r1    k0 ; k0 = 1
+.line	386	loadk         r2    k1 ; k1 = 4
+.line	386	loadk         r3    k0 ; k0 = 1
+.line	386	forprep       r1   l25
+.label	l5
+.line	387	gettable      r5    r0    k2 ; k2 = "state"
+.line	387	eq             0    r5    k3 ; k3 = "black_spot"
+.line	387	jmp            0   l16
+.line	387	gettable      r5    r0    k4 ; k4 = "choose"
+.line	387	eq             0    r4    r5
+.line	387	jmp            0   l16
+.line	388	gettable      r5    r0    k5 ; k5 = "cards"
+.line	388	gettable      r5    r5    r4
+.line	389	settable      r5    k6    k7 ; k7 = nil
+.line	390	settable      r5    k8    k7 ; k7 = nil
+.line	390	jmp            0   l25
+.label	l16
+.line	392	gettable      r5    r0    k5 ; k5 = "cards"
+.line	392	gettable      r5    r5    r4
+.line	393	gettable      r6    r5    k9 ; k9 = "anim"
+.line	393	gettable      r6    r6   k10 ; k10 = "object"
+.line	393	self          r6    r6   k11 ; k11 = "RemoveAttachement"
+.line	393	loadk         r8   k12 ; k12 = "PNG/Hero"
+.line	393	call          r6     3     1
+.line	394	settable      r5    k6    k7 ; k7 = nil
+.line	395	settable      r5    k8    k7 ; k7 = nil
+.label	l25
+.line	386	forloop       r1    l5
+.line	398	return        r0     1
+
+.function	main/f20
+
+.linedefined	400
+.lastlinedefined	402
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.constant	k0	"_catch"
+.constant	k1	true
+
+.line	401	settable      r0    k0    k1 ; k1 = true
+.line	402	return        r0     1
+
+.function	main/f21
+
+.linedefined	404
+.lastlinedefined	419
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"_anim_timer"
+.constant	k1	0
+.constant	k2	0.5
+.constant	k3	"coroutine"
+.constant	k4	"yield"
+.constant	k5	"_catch_widget"
+.constant	k6	"visible"
+.constant	k7	true
+.constant	k8	"_catch"
+.constant	k9	5
+.constant	k10	false
+.constant	k11	nil
+
+.line	405	gettable      r1    r0    k0 ; k0 = "_anim_timer"
+.line	405	test          r1     1
+.line	405	jmp            0    l5
+.line	406	settable      r0    k0    k1 ; k1 = 0
+.label	l5
+.line	408	gettable      r1    r0    k0 ; k0 = "_anim_timer"
+.line	408	lt             0    r1    k2 ; k2 = 0.5
+.line	408	jmp            0   l15
+.line	409	gettable      r1    r0    k0 ; k0 = "_anim_timer"
+.line	409	gettabup      r2    u0    k3 ; k3 = "coroutine"
+.line	409	gettable      r2    r2    k4 ; k4 = "yield"
+.line	409	call          r2     1     2
+.line	409	add           r1    r1    r2
+.line	409	settable      r0    k0    r1 ; k0 = "_anim_timer"
+.line	409	jmp            0    l5
+.label	l15
+.line	411	settable      r0    k0    k1 ; k1 = 0
+.line	412	gettable      r1    r0    k5 ; k5 = "_catch_widget"
+.line	412	settable      r1    k6    k7 ; k7 = true
+.label	l18
+.line	413	gettable      r1    r0    k8 ; k8 = "_catch"
+.line	413	test          r1     1
+.line	413	jmp            0   l31
+.line	413	gettable      r1    r0    k0 ; k0 = "_anim_timer"
+.line	413	lt             0    r1    k9 ; k9 = 5
+.line	413	jmp            0   l31
+.line	414	gettable      r1    r0    k0 ; k0 = "_anim_timer"
+.line	414	gettabup      r2    u0    k3 ; k3 = "coroutine"
+.line	414	gettable      r2    r2    k4 ; k4 = "yield"
+.line	414	call          r2     1     2
+.line	414	add           r1    r1    r2
+.line	414	settable      r0    k0    r1 ; k0 = "_anim_timer"
+.line	414	jmp            0   l18
+.label	l31
+.line	416	gettable      r1    r0    k5 ; k5 = "_catch_widget"
+.line	416	settable      r1    k6   k10 ; k10 = false
+.line	417	settable      r0    k0   k11 ; k11 = nil
+.line	418	settable      r0    k8   k11 ; k11 = nil
+.line	419	return        r0     1
+
+.function	main/f22
+
+.linedefined	421
+.lastlinedefined	429
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/treasure/cards_controller.lua"
+
+.constant	k0	"choose"
+.constant	k1	"_container"
+.constant	k2	"findWidget"
+.constant	k3	"card_"
+.constant	k4	"reward"
+.constant	k5	"cards"
+
+.line	422	gettable      r1    r0    k0 ; k0 = "choose"
+.line	422	test          r1     1
+.line	422	jmp            0    l5
+.line	423	return        r0     1
+.label	l5
+.line	426	gettable      r1    r0    k1 ; k1 = "_container"
+.line	426	self          r1    r1    k2 ; k2 = "findWidget"
+.line	426	loadk         r3    k3 ; k3 = "card_"
+.line	426	gettable      r4    r0    k0 ; k0 = "choose"
+.line	426	concat        r3    r3    r4
+.line	426	call          r1     3     2
+.line	427	self          r2    r1    k2 ; k2 = "findWidget"
+.line	427	loadk         r4    k4 ; k4 = "reward"
+.line	427	call          r2     3     2
+.line	428	gettable      r3    r0    k5 ; k5 = "cards"
+.line	428	gettable      r4    r0    k0 ; k0 = "choose"
+.line	428	gettable      r3    r3    r4
+.line	428	move          r4    r2
+.line	428	return        r3     3
+.line	429	return        r0     1
+

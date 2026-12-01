@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{challenge_guild.members_window_caption}" />
+		<Widget type="TextBox" skin="nx_label_h2" position="0 0 480 302" name="empty_message">
+			<Property key="Caption" value="#{guild_challenge.top.not_in_squad}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="MultistateWidget" skin="nx_common_panel_mult" position="13 36 455 44" name="user_panel">
+			<Property key="Visible" value="false" />
+			<Widget type="Widget" skin="nx_player_cell_35" position="6 4 35 35" name="user_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="52 9 100 14" name="user_name" align="HStretch Top">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4_blue" position="52 21 100 14" name="user_role">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="active_color" value="#0fe7ff" />
+				<UserString key="disable_color" value="#BBBBBB" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="200 9 105 26" align="Top Left">
+				<Property key="Colour" value="#969696" />
+				<Widget type="TextBox" skin="nx_label_h3" position="5 7 60 12" name="points">
+					<Property key="TextAlign" value="Right VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="75 5 15 15" name="task_icon">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="314 8 136 28" name="find" style="Overlapped">
+				<Property key="Caption" value="#{top.find_yourself}" />
+			</Widget>
+		</Widget>
+		<Widget type="ScrollList" skin="nx_common_v_list" position="8 36 472 274" name="member_list">
+			<Property key="ItemSize" value="36" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 150 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

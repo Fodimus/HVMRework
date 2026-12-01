@@ -1,0 +1,246 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="none" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="ScrollArea" skin="nx_common_h_scroll_area" position="-6 0 492 320" name="area" align="Stretch">
+			<Property key="CanvasSize" value="960 320" />
+			<Property key="VisibleHScroll" value="false" />
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 480 320" name="background_obj" align="Top HCenter">
+				<Property key="Depth" value="1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 480 320" name="scene_anim" align="Top Left">
+				<Property key="Depth" value="1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="window_points">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="ng_common_popup_down_center" position="18 154 54 36" name="rewards_1" style="Overlapped">
+					<Property key="Visible" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="2 2 50 32" align="Left Top" name="content">
+						<Property key="NeedMouse" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 50 32" name="rewards_container" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="11 160 64 64" style="Overlapped" name="assignment_1_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="PanelEmpty" position="11 195 64 39" name="assignment_1">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_popup_down_center" position="87 194 54 36" name="rewards_2" style="Overlapped">
+					<Property key="Visible" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="2 2 50 32" align="Left Top" name="content">
+						<Property key="NeedMouse" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 50 32" name="rewards_container" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="78 200 64 64" style="Overlapped" name="assignment_2_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="PanelEmpty" position="78 237 62 74" name="assignment_2">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_popup_down_center" position="51 46 54 36" name="rewards_3" style="Overlapped">
+					<Property key="Visible" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="2 2 50 32" align="Left Top" name="content">
+						<Property key="NeedMouse" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 50 32" name="rewards_container" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="53 52 64 64" style="Overlapped" name="assignment_3_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="PanelEmpty" position="53 74 50 88" name="assignment_3">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_popup_down_center" position="399 186 54 36" name="rewards_4" style="Overlapped">
+					<Property key="Visible" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="2 2 50 32" align="Left Top" name="content">
+						<Property key="NeedMouse" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 50 32" name="rewards_container" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="386 182 64 64" style="Overlapped" name="assignment_4_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="PanelEmpty" position="386 214 75 60" name="assignment_4">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_popup_down_center" position="193 54 54 36" name="rewards_5" style="Overlapped">
+					<Property key="Visible" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="2 2 50 32" align="Left Top" name="content">
+						<Property key="NeedMouse" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 50 32" name="rewards_container" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="187 58 64 64" style="Overlapped" name="assignment_5_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="PanelEmpty" position="187 89 46 56" name="assignment_5">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_popup_down_center" position="138 128 54 36" name="rewards_6" style="Overlapped">
+					<Property key="Visible" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="2 2 50 32" align="Left Top" name="content">
+						<Property key="NeedMouse" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 50 32" name="rewards_container" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="125 134 64 64" style="Overlapped" name="assignment_6_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="PanelEmpty" position="125 162 80 72" name="assignment_6">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_popup_down_center" position="303 83 54 36" name="rewards_7" style="Overlapped">
+					<Property key="Visible" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="2 2 50 32" align="Left Top" name="content">
+						<Property key="NeedMouse" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 50 32" name="rewards_container" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="318 89 64 64" style="Overlapped" name="assignment_7_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="PanelEmpty" position="318 122 28 48" name="assignment_7">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_popup_down_center" position="253 146 54 36" name="rewards_8" style="Overlapped">
+					<Property key="Visible" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="2 2 50 32" align="Left Top" name="content">
+						<Property key="NeedMouse" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 50 32" name="rewards_container" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="248 152 64 64" style="Overlapped" name="assignment_8_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="PanelEmpty" position="248 188 62 114" name="assignment_8">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_popup_down_center" position="396 47 54 36" name="rewards_9" style="Overlapped">
+					<Property key="Visible" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="2 2 50 32" align="Left Top" name="content">
+						<Property key="NeedMouse" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 50 32" name="rewards_container" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="381 53 64 64" style="Overlapped" name="assignment_9_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="PanelEmpty" position="381 70 75 91" name="assignment_9">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="window_content">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="5 5 68 25" name="tickets_label">
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 25" style="Overlapped" name="add_currency">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<Property key="Visible" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="25 2 22 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="48 3 17 17" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="hike_tickets" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="94 4 292 50" style="Overlapped" align="Center Top">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 0 170 48" align="Top Left" name="trophy_road_panel" style="Overlapped">
+					<Property key="InheritsPick" value="false" />
+					<Property key="Visible" value="false" />
+					<Widget type="TextBox" skin="ng_label_autosize" position="6 0 100 14" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="Left VCenter" />
+						<Property key="Caption" value="#{titans_pve.rewards_road.name}" />
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_panel_line" position="4 16 116 27" name="progress_container">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="Widget" skin="nx_common_progress_bg" position="9 5 88 16" name="progress_bg">
+							<Property key="InheritsPick" value="true" />
+							<Widget type="ProgressBar" skin="nx_common_progress" position="0 0 88 16" name="full_progress">
+								<Property key="InheritsPick" value="true" />
+								<Property key="Colour" value="#e62705" />
+							</Widget>
+							<Widget type="TextBox" skin="nx_label_h4" position="0 0 88 16" name="progress_label">
+								<Property key="FontName" value="ng_main_10_ol" />
+								<Property key="TextOutlineColour" value="#000000" />
+								<Property key="InheritsPick" value="true" />
+							</Widget>
+						</Widget>
+						<Widget type="TextBox" skin="nx_label_h4" position="0 0 0 0" name="label">
+							<Property key="Visible" value="false" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="0 0 25 25" name="icon">
+							<Property key="InheritsPick" value="true" />
+							<UserString key="resource" value="hike_points" />
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="90 2 40 40" name="reward_container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="126 2 40 40" name="reward_container_2" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_red_dot" position="157 1 11 11" name="red_dot" style="Overlapped">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Visible" value="false" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="171 0 121 46" align="Stretch" name="pass_panel" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="ng_label_autosize" position="6 0 68 14" name="header" align="Top Left">
+						<Property key="TextAlign" value="Center VCenter" />
+						<Property key="Caption" value="#{fortune.pass_mail.title}" />
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextColour" value="#ffea70" />
+						<Property key="TextOutlineColour" value="#000000" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_gold_button" position="6 20 67 21" style="Overlapped" name="activate">
+						<UserString key="PressSound" value="tap_gui" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3" position="6 2 67 40" name="pass_active">
+						<Property key="FontName" value="ng_main_10_ns" />
+						<Property key="Visible" value="true" />
+						<Property key="TextAlign" value="Center VCenter" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="WordWrap" value="true" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="76 2 40 40" name="pass_icon" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+			<Widget type="XButton" skin="nx_common_blue_button" position="422 5 25 26" name="rules" align="Right Top" style="Overlapped">
+				<Widget type="Widget" skin="icon_help" position="4 3 17 17">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 480 320" name="h_scroll_bar" align="Top Left" style="Overlapped">
+			<Property key="Depth" value="1" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 50 49" align="Top Left" style="Overlapped" name="root">
+		<Property key="Origin" value="30 29" />
+		<Widget type="TextWidget" skin="nx_label_h3_autosize" position="4 50 72 22" name="reward_container">
+			<Property key="InheritsPick" value="true" />
+			<UserString key="dnt_destroy" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="0 0 50 49" name="cell_area" style="Overlapped">
+			<Property key="InheritsPick" value="false" />
+			<Property key="CancelScroll" value="false" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 0 50 49" name="bg_root">
+				<OverrideType value="DelayedImageWidget" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ItemWidget" skin="nx_item_38x33" position="6 3 38 33" name="item_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="2 35 45 12" name="progress" align="Stretch">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#2DBFE4" />
+					<Widget type="TextBox" skin="ng_label_autosize" position="2 1 41 9" name="progress_label" align="Stretch">
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+						<Property key="TextAlign" value="HCenter VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="5 35 40 12" name="status" align="Stretch">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="Caption" value="#{quest.taken}" />
+					<Property key="TextColour" value="#67e600" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_item_star" position="7 2 12 12" name="star_1" style="Overlapped">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_item_star" position="14 2 12 12" name="star_1f" style="Overlapped">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_item_star" position="19 2 12 12" name="star_2" style="Overlapped">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_item_star" position="26 2 12 12" name="star_2f" style="Overlapped">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_item_star" position="31 2 12 12" name="star_3" style="Overlapped">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="37 2 11 11" name="red_dot" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_choose_tick" position="30 3 20 16" name="tick" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<Property key="Colour" value="#67e600" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

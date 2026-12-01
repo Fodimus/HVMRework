@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 326 255" layer="Info" name="Root">
+		<Property key="Caption" value="#{social.select_account_header}" />
+		<Widget type="TextWidget" skin="nx_label_h2" align="Top HStretch" position="13 41 300 30" name="description">
+			<Property key="Caption" value="#{social.description_text}" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="13 74 308 135" name="list">
+			<Property key="ItemSize" value="60" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="103 214 120 28" align="HCenter Bottom" style="Overlapped" name="switch">
+			<Property key="Caption" value="#{social.switch}" />
+		</Widget>
+	</Widget>
+</MyGUI>

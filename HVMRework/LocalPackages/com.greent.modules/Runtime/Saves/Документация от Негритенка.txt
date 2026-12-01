@@ -1,0 +1,1127 @@
+# Save System - Быстрая интеграция
+
+## 🚀 Интеграция за 5 минут
+
+### Вариант 1: Пустой проект
+
+**Шаг 1: Установи Zenject и UniRx** (если нет)
+- Zenject - DI контейнер
+- UniRx - Reactive Extensions
+
+**Шаг 2: Создай Installer для SaveSystem**
+
+Создай файл `SaveSystemInstaller.cs`:
+```csharp
+using GreenT.Modules.Saves;
+using GreenT.Modules.Saves.Serialization;
+using Zenject;
+
+public class SaveSystemInstaller : MonoInstaller
+{
+    public override void InstallBindings()
+    {
+        Container.BindInterfacesAndSelfTo<Saver>().AsSingle();
+        Container.Bind<FileSerializer>().AsSingle().WithArguments("save.scc");
+        Container.BindInterfacesAndSelfTo<SaveController>().AsSingle();
+    }
+}
+```
+
+**Шаг 3: Добавь Installer на сцену**
+- Создай пустой GameObject → назови "SceneContext"
+- Добавь компонент SceneContext (Zenject)
+- Добавь компонент SaveSystemInstaller
+- Перетащи SaveSystemInstaller в список Installers на SceneContext
+
+**Готово!** Теперь можешь создавать сохраняемые объекты.
+
+---
+
+### Вариант 2: Существующий проект с Zenject
+
+**Шаг 1: Добавь в свой существующий Installer**
+
+Найди свой Installer (например, `GameInstaller.cs`) и добавь эти строки в `InstallBindings()`:
+```csharp
+// В твой существующий InstallBindings() метод:
+Container.BindInterfacesAndSelfTo<Saver>().AsSingle();
+Container.Bind<FileSerializer>().AsSingle().WithArguments("save.scc");
+Container.BindInterfacesAndSelfTo<SaveController>().AsSingle();
+```
+
+**Готово!** Система инициализирована.
+
+---
+
+## 📦 Как сохранять свои данные (3 шага)
+
+### Шаг 1: Создай Memento класс (снимок данных)
+
+```csharp
+using System;
+using GreenT.Modules.Saves.Serialization;
+
+[Serializable]
+public class ИмяТвоихДанныхMemento : Memento
+{
+    public string UniqueKey => "ИмяТвоихДанных";
+
+    // Твои поля для сохранения
+    public int Level;
+    public int Gold;
+}
+```
+
+### Шаг 2: Реализуй ISavableState в своем классе
+
+```csharp
+using GreenT.Modules.Saves.Serialization;
+using UnityEngine;
+using Zenject;
+
+public class ТвойКласс : MonoBehaviour, ISavableState
+{
+    [Inject] private ISaver saver;
+
+    public int Level = 1;
+    public int Gold = 0;
+
+    void Start()
+    {
+        saver.Add(this); // Регистрируем в системе
+    }
+
+    // ISavableState методы:
+    public string UniqueKey() => "ИмяТвоихДанных";
+
+    public Memento SaveState()
+    {
+        return new ИмяТвоихДанныхMemento { Level = Level, Gold = Gold };
+    }
+
+    public void LoadState(Memento memento)
+    {
+        if (memento is ИмяТвоихДанныхMemento data)
+        {
+            Level = data.Level;
+            Gold = data.Gold;
+        }
+    }
+
+    void OnDestroy()
+    {
+        saver?.Remove(this);
+    }
+}
+```
+
+### Шаг 3: Создай триггер сохранения (когда сохранять)
+
+**Вариант А: По таймеру (авто-сохранение каждые N секунд)**
+```csharp
+using GreenT.Modules.Saves;
+using UniRx;
+using UnityEngine;
+
+public class AutoSaveEvent : SaveEvent
+{
+    [SerializeField] private float intervalSeconds = 60f;
+
+    public override void Track()
+    {
+        Observable.Interval(System.TimeSpan.FromSeconds(intervalSeconds))
+            .Subscribe(_ => Save())
+            .AddTo(saveStreams);
+    }
+}
+```
+
+Добавь этот компонент на любой GameObject на сцене и вызови `Track()` в Start.
+
+**Вариант Б: При выходе из игры**
+```csharp
+using GreenT.Modules.Saves;
+using UnityEngine;
+
+public class OnQuitSaveEvent : SaveEvent
+{
+    public override void Track() { }
+
+    void OnApplicationQuit()
+    {
+        Save();
+    }
+}
+```
+
+**Вариант В: Вручную (кнопка "Сохранить")**
+```csharp
+using GreenT.Modules.Saves;
+using UnityEngine;
+using Zenject;
+
+public class SaveButton : MonoBehaviour
+{
+    [Inject] private SaveController saveController;
+
+    public void OnClick()
+    {
+        saveController.SaveToLocal();
+    }
+}
+```
+
+---
+
+## 📂 Как загружать данные
+
+В своем Bootstrap/Стартовом скрипте:
+
+```csharp
+using GreenT.Modules.Saves;
+using UniRx;
+using UnityEngine;
+using Zenject;
+
+public class GameBootstrap : MonoBehaviour
+{
+    [Inject] private SaveController saveController;
+    [Inject] private ISaver saver;
+
+    void Start()
+    {
+        // 1. Сначала зарегистрируй все ISavableState объекты
+        var myData = FindObjectOfType<ТвойКласс>();
+        saver.Add(myData);
+
+        // 2. Загрузи сейв
+        saveController.LoadSave()
+            .Subscribe(savedData =>
+            {
+                if (savedData != null)
+                {
+                    saveController.LoadState(savedData);
+                    Debug.Log("Сохранение загружено!");
+                }
+                else
+                {
+                    Debug.Log("Сохранения нет, новая игра");
+                }
+            });
+    }
+}
+```
+
+---
+
+## ⚠️ Важные правила
+
+1. **UniqueKey должен быть уникальным** для каждого класса
+2. **UniqueKey в Memento и ISavableState должны совпадать**
+3. **Memento обязательно помечать [Serializable]**
+4. **Регистрировать через saver.Add(this)** в Start()
+5. **Файл сохранения** = `Application.persistentDataPath/save.scc`
+
+---
+
+## 🎯 Что происходит под капотом
+
+```
+Сохранение:
+SaveEvent триггер → SaveController.SaveToLocal() →
+→ Saver собирает все Memento → FileSerializer → файл save.scc
+
+Загрузка:
+FileSerializer → SavedData → SaveController.LoadState() →
+→ Saver раздает каждому ISavableState его Memento
+```
+
+---
+
+## 🐛 Отладка (горячие клавиши)
+
+```csharp
+public class SaveDebugger : MonoBehaviour
+{
+    [Inject] private SaveController saveController;
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F5))
+        {
+            saveController.SaveToLocal();
+            Debug.Log("Сохранено (F5)");
+        }
+
+        if (Input.GetKeyDown(KeyCode.F9))
+        {
+            saveController.LoadSave()
+                .Subscribe(data => {
+                    saveController.LoadState(data);
+                    Debug.Log("Загружено (F9)");
+                });
+        }
+    }
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════════
+
+# ПОДРОБНЫЕ ПРИМЕРЫ КОДА
+
+═══════════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════════
+
+## Пример 1: Данные игрока (Player Data)
+
+### Полный код
+
+```csharp
+using System;
+using GreenT.Modules.Saves.Serialization;
+using UniRx;
+using UnityEngine;
+using Zenject;
+
+// ============ MEMENTO ============
+[Serializable]
+public class PlayerDataMemento : Memento
+{
+    public string UniqueKey => "PlayerData";
+
+    public int Level;
+    public int Gold;
+    public int Gems;
+    public string PlayerName;
+    public float[] Position; // x, y, z
+
+    public PlayerDataMemento() { }
+
+    public PlayerDataMemento(int level, int gold, int gems, string name, Vector3 pos)
+    {
+        Level = level;
+        Gold = gold;
+        Gems = gems;
+        PlayerName = name;
+        Position = new float[] { pos.x, pos.y, pos.z };
+    }
+}
+
+// ============ ОСНОВНОЙ КЛАСС ============
+public class PlayerData : MonoBehaviour, ISavableState
+{
+    [Inject] private ISaver saver;
+
+    // Текущие данные
+    public int Level = 1;
+    public int Gold = 0;
+    public int Gems = 0;
+    public string PlayerName = "Player";
+
+    // Reactive свойства для триггера сохранения
+    public Subject<int> OnLevelChanged = new Subject<int>();
+    public Subject<int> OnGoldChanged = new Subject<int>();
+
+    void Start()
+    {
+        saver.Add(this);
+    }
+
+    // Изменение данных с уведомлениями
+    public void AddGold(int amount)
+    {
+        Gold += amount;
+        OnGoldChanged.OnNext(Gold);
+    }
+
+    public void LevelUp()
+    {
+        Level++;
+        OnLevelChanged.OnNext(Level);
+    }
+
+    // ISavableState реализация
+    public string UniqueKey() => "PlayerData";
+
+    public Memento SaveState()
+    {
+        Debug.Log($"Saving PlayerData: Level={Level}, Gold={Gold}, Gems={Gems}");
+        return new PlayerDataMemento(Level, Gold, Gems, PlayerName, transform.position);
+    }
+
+    public void LoadState(Memento memento)
+    {
+        if (memento is PlayerDataMemento data)
+        {
+            Level = data.Level;
+            Gold = data.Gold;
+            Gems = data.Gems;
+            PlayerName = data.PlayerName;
+
+            if (data.Position != null && data.Position.Length == 3)
+            {
+                transform.position = new Vector3(
+                    data.Position[0],
+                    data.Position[1],
+                    data.Position[2]
+                );
+            }
+
+            Debug.Log($"Loaded PlayerData: Level={Level}, Gold={Gold}, Position={transform.position}");
+        }
+    }
+
+    void OnDestroy()
+    {
+        saver?.Remove(this);
+        OnLevelChanged?.Dispose();
+        OnGoldChanged?.Dispose();
+    }
+}
+```
+
+---
+
+## Пример 2: Система инвентаря (Inventory System)
+
+### Полный код
+
+```csharp
+using System;
+using System.Collections.Generic;
+using GreenT.Modules.Saves.Serialization;
+using UniRx;
+using UnityEngine;
+using Zenject;
+
+// ============ MEMENTO ============
+[Serializable]
+public class InventoryMemento : Memento
+{
+    public string UniqueKey => "Inventory";
+
+    public List<string> ItemIds = new List<string>();
+    public List<int> ItemCounts = new List<int>();
+}
+
+// ============ ОСНОВНОЙ КЛАСС ============
+public class Inventory : MonoBehaviour, ISavableState
+{
+    [Inject] private ISaver saver;
+
+    private Dictionary<string, int> items = new Dictionary<string, int>();
+
+    // Событие для триггера сохранения
+    public Subject<Unit> OnInventoryChanged = new Subject<Unit>();
+
+    void Start()
+    {
+        saver.Add(this);
+    }
+
+    // API инвентаря
+    public void AddItem(string itemId, int count = 1)
+    {
+        if (items.ContainsKey(itemId))
+            items[itemId] += count;
+        else
+            items[itemId] = count;
+
+        OnInventoryChanged.OnNext(Unit.Default);
+        Debug.Log($"Added {count}x {itemId}. Total: {items[itemId]}");
+    }
+
+    public bool RemoveItem(string itemId, int count = 1)
+    {
+        if (!items.ContainsKey(itemId) || items[itemId] < count)
+        {
+            Debug.LogWarning($"Cannot remove {count}x {itemId}. Not enough items.");
+            return false;
+        }
+
+        items[itemId] -= count;
+        if (items[itemId] <= 0)
+            items.Remove(itemId);
+
+        OnInventoryChanged.OnNext(Unit.Default);
+        return true;
+    }
+
+    public int GetItemCount(string itemId)
+    {
+        return items.ContainsKey(itemId) ? items[itemId] : 0;
+    }
+
+    public bool HasItem(string itemId)
+    {
+        return items.ContainsKey(itemId) && items[itemId] > 0;
+    }
+
+    // ISavableState реализация
+    public string UniqueKey() => "Inventory";
+
+    public Memento SaveState()
+    {
+        var memento = new InventoryMemento();
+
+        foreach (var kvp in items)
+        {
+            memento.ItemIds.Add(kvp.Key);
+            memento.ItemCounts.Add(kvp.Value);
+        }
+
+        Debug.Log($"Saved {items.Count} item types");
+        return memento;
+    }
+
+    public void LoadState(Memento memento)
+    {
+        if (memento is InventoryMemento data)
+        {
+            items.Clear();
+
+            for (int i = 0; i < data.ItemIds.Count; i++)
+            {
+                items[data.ItemIds[i]] = data.ItemCounts[i];
+            }
+
+            Debug.Log($"Loaded {items.Count} item types");
+        }
+    }
+
+    void OnDestroy()
+    {
+        saver?.Remove(this);
+        OnInventoryChanged?.Dispose();
+    }
+}
+```
+
+---
+
+## Пример 3: Триггеры сохранения (Save Events)
+
+### 3.1 Авто-сохранение по таймеру
+
+```csharp
+using GreenT.Modules.Saves;
+using UniRx;
+using UnityEngine;
+
+public class AutoSaveEvent : SaveEvent
+{
+    [SerializeField] private float intervalSeconds = 60f;
+
+    public override void Track()
+    {
+        Debug.Log($"Auto-save enabled: every {intervalSeconds} seconds");
+
+        Observable.Interval(System.TimeSpan.FromSeconds(intervalSeconds))
+            .Subscribe(_ =>
+            {
+                Debug.Log("Auto-save triggered");
+                Save();
+            })
+            .AddTo(saveStreams);
+    }
+}
+```
+
+### 3.2 Сохранение при изменении данных игрока
+
+```csharp
+using GreenT.Modules.Saves;
+using UniRx;
+using UnityEngine;
+using Zenject;
+
+public class PlayerChangedSaveEvent : SaveEvent
+{
+    [Inject] private PlayerData playerData;
+
+    public override void Track()
+    {
+        // Сохранять при изменении уровня
+        playerData.OnLevelChanged
+            .Subscribe(_ =>
+            {
+                Debug.Log("Player level changed, saving...");
+                Save();
+            })
+            .AddTo(saveStreams);
+
+        // Сохранять при изменении золота (с задержкой)
+        playerData.OnGoldChanged
+            .Throttle(System.TimeSpan.FromSeconds(2)) // Не чаще раза в 2 секунды
+            .Subscribe(_ =>
+            {
+                Debug.Log("Player gold changed, saving...");
+                Save();
+            })
+            .AddTo(saveStreams);
+    }
+}
+```
+
+### 3.3 Сохранение при изменении инвентаря
+
+```csharp
+using GreenT.Modules.Saves;
+using System;
+using UniRx;
+using UnityEngine;
+using Zenject;
+
+public class InventorySaveEvent : SaveEvent
+{
+    [Inject] private Inventory inventory;
+
+    public override void Track()
+    {
+        // Сохранять при изменении инвентаря, но не чаще раза в секунду
+        inventory.OnInventoryChanged
+            .Throttle(TimeSpan.FromSeconds(1))
+            .Subscribe(_ =>
+            {
+                Debug.Log("Inventory changed, saving...");
+                Save();
+            })
+            .AddTo(saveStreams);
+    }
+}
+```
+
+### 3.4 Сохранение при выходе из игры
+
+```csharp
+using GreenT.Modules.Saves;
+using UnityEngine;
+
+public class OnQuitSaveEvent : SaveEvent
+{
+    public override void Track()
+    {
+        // Не требуется Track(), работает через Unity callbacks
+    }
+
+    void OnApplicationQuit()
+    {
+        Debug.Log("Application quit, saving...");
+        Save();
+    }
+
+    void OnApplicationPause(bool pauseStatus)
+    {
+        if (pauseStatus)
+        {
+            Debug.Log("Application paused (mobile), saving...");
+            Save();
+        }
+    }
+
+    void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus)
+        {
+            Debug.Log("Application lost focus, saving...");
+            Save();
+        }
+    }
+}
+```
+
+### 3.5 Ручное сохранение (кнопка)
+
+```csharp
+using GreenT.Modules.Saves;
+using UnityEngine;
+using UnityEngine.UI;
+using Zenject;
+
+public class ManualSaveButton : MonoBehaviour
+{
+    [Inject] private SaveController saveController;
+    [SerializeField] private Button saveButton;
+    [SerializeField] private Text feedbackText;
+
+    void Start()
+    {
+        saveButton.onClick.AddListener(OnSaveButtonClicked);
+    }
+
+    void OnSaveButtonClicked()
+    {
+        Debug.Log("Manual save triggered by button");
+        saveController.SaveToLocal();
+
+        // Показываем feedback
+        if (feedbackText != null)
+        {
+            feedbackText.text = "Игра сохранена!";
+            StartCoroutine(HideFeedback());
+        }
+    }
+
+    System.Collections.IEnumerator HideFeedback()
+    {
+        yield return new WaitForSeconds(2f);
+        feedbackText.text = "";
+    }
+}
+```
+
+---
+
+## Пример 4: Загрузка при старте игры (Game Bootstrap)
+
+### Полный код с проверкой наличия сохранения
+
+```csharp
+using GreenT.Modules.Saves;
+using System.IO;
+using UniRx;
+using UnityEngine;
+using Zenject;
+
+public class GameBootstrap : MonoBehaviour
+{
+    [Inject] private SaveController saveController;
+    [Inject] private ISaver saver;
+
+    void Start()
+    {
+        // 1. Регистрируем все ISavableState объекты
+        RegisterAllSavableObjects();
+
+        // 2. Проверяем наличие сохранения
+        if (HasSaveFile())
+        {
+            Debug.Log("Save file found, loading...");
+            LoadGame();
+        }
+        else
+        {
+            Debug.Log("No save file found, starting new game...");
+            StartNewGame();
+        }
+
+        // 3. Активируем триггеры сохранения
+        ActivateSaveTriggers();
+    }
+
+    void RegisterAllSavableObjects()
+    {
+        // Находим и регистрируем все ISavableState объекты
+        var playerData = FindObjectOfType<PlayerData>();
+        if (playerData != null)
+            saver.Add(playerData);
+
+        var inventory = FindObjectOfType<Inventory>();
+        if (inventory != null)
+            saver.Add(inventory);
+
+        Debug.Log("All savable objects registered");
+    }
+
+    bool HasSaveFile()
+    {
+        string path = Application.persistentDataPath + "/save.scc";
+        return File.Exists(path);
+    }
+
+    void LoadGame()
+    {
+        saveController.LoadSave()
+            .Subscribe(
+                savedData =>
+                {
+                    if (savedData != null)
+                    {
+                        saveController.LoadState(savedData);
+                        Debug.Log($"Game loaded! Timestamp: {savedData.UpdatedAt}");
+                        OnGameLoaded();
+                    }
+                    else
+                    {
+                        Debug.LogWarning("Save file exists but is corrupted. Starting new game.");
+                        StartNewGame();
+                    }
+                },
+                error =>
+                {
+                    Debug.LogError($"Failed to load save: {error.Message}");
+                    StartNewGame();
+                }
+            );
+    }
+
+    void StartNewGame()
+    {
+        Debug.Log("Initializing new game...");
+        // Тут твоя логика инициализации новой игры
+        OnGameLoaded();
+    }
+
+    void OnGameLoaded()
+    {
+        Debug.Log("Game is ready!");
+        // Тут можно показать главное меню, загрузить уровень и т.д.
+    }
+
+    void ActivateSaveTriggers()
+    {
+        // Активируем все SaveEvent триггеры на сцене
+        var triggers = FindObjectsOfType<SaveEvent>();
+        foreach (var trigger in triggers)
+        {
+            trigger.Track();
+            Debug.Log($"Activated save trigger: {trigger.GetType().Name}");
+        }
+    }
+}
+```
+
+---
+
+## Пример 5: Система настроек (Settings System)
+
+```csharp
+using System;
+using GreenT.Modules.Saves.Serialization;
+using UnityEngine;
+using Zenject;
+
+// ============ MEMENTO ============
+[Serializable]
+public class SettingsMemento : Memento
+{
+    public string UniqueKey => "Settings";
+
+    public float MasterVolume = 1f;
+    public float MusicVolume = 1f;
+    public float SfxVolume = 1f;
+    public int QualityLevel = 2; // 0=Low, 1=Medium, 2=High
+    public bool FullScreen = true;
+    public int ResolutionWidth = 1920;
+    public int ResolutionHeight = 1080;
+    public string Language = "en";
+}
+
+// ============ ОСНОВНОЙ КЛАСС ============
+public class GameSettings : MonoBehaviour, ISavableState
+{
+    [Inject] private ISaver saver;
+
+    public float MasterVolume { get; private set; } = 1f;
+    public float MusicVolume { get; private set; } = 1f;
+    public float SfxVolume { get; private set; } = 1f;
+    public int QualityLevel { get; private set; } = 2;
+    public bool FullScreen { get; private set; } = true;
+    public string Language { get; private set; } = "en";
+
+    void Start()
+    {
+        saver.Add(this);
+    }
+
+    // API для изменения настроек
+    public void SetMasterVolume(float volume)
+    {
+        MasterVolume = Mathf.Clamp01(volume);
+        AudioListener.volume = MasterVolume;
+    }
+
+    public void SetMusicVolume(float volume)
+    {
+        MusicVolume = Mathf.Clamp01(volume);
+        // Тут твоя логика применения громкости музыки
+    }
+
+    public void SetSfxVolume(float volume)
+    {
+        SfxVolume = Mathf.Clamp01(volume);
+        // Тут твоя логика применения громкости SFX
+    }
+
+    public void SetQualityLevel(int level)
+    {
+        QualityLevel = Mathf.Clamp(level, 0, QualitySettings.names.Length - 1);
+        QualitySettings.SetQualityLevel(QualityLevel);
+    }
+
+    public void SetFullScreen(bool fullscreen)
+    {
+        FullScreen = fullscreen;
+        Screen.fullScreen = FullScreen;
+    }
+
+    public void SetResolution(int width, int height)
+    {
+        Screen.SetResolution(width, height, FullScreen);
+    }
+
+    public void SetLanguage(string lang)
+    {
+        Language = lang;
+        // Тут твоя логика смены языка
+    }
+
+    // ISavableState реализация
+    public string UniqueKey() => "Settings";
+
+    public Memento SaveState()
+    {
+        return new SettingsMemento
+        {
+            MasterVolume = MasterVolume,
+            MusicVolume = MusicVolume,
+            SfxVolume = SfxVolume,
+            QualityLevel = QualityLevel,
+            FullScreen = FullScreen,
+            ResolutionWidth = Screen.width,
+            ResolutionHeight = Screen.height,
+            Language = Language
+        };
+    }
+
+    public void LoadState(Memento memento)
+    {
+        if (memento is SettingsMemento data)
+        {
+            SetMasterVolume(data.MasterVolume);
+            SetMusicVolume(data.MusicVolume);
+            SetSfxVolume(data.SfxVolume);
+            SetQualityLevel(data.QualityLevel);
+            SetFullScreen(data.FullScreen);
+            SetResolution(data.ResolutionWidth, data.ResolutionHeight);
+            SetLanguage(data.Language);
+
+            Debug.Log("Settings loaded");
+        }
+    }
+
+    void OnDestroy()
+    {
+        saver?.Remove(this);
+    }
+}
+```
+
+---
+
+## Пример 6: Отладка и тестирование
+
+### Debug Helper с горячими клавишами
+
+```csharp
+using GreenT.Modules.Saves;
+using GreenT.Modules.Saves.Serialization;
+using System.IO;
+using UniRx;
+using UnityEngine;
+using Zenject;
+
+public class SaveSystemDebugger : MonoBehaviour
+{
+    [Inject] private SaveController saveController;
+    [Inject] private ISaver saver;
+
+    void Update()
+    {
+        // F5 - Сохранить
+        if (Input.GetKeyDown(KeyCode.F5))
+        {
+            saveController.SaveToLocal();
+            Debug.Log("=== MANUAL SAVE (F5) ===");
+        }
+
+        // F9 - Загрузить
+        if (Input.GetKeyDown(KeyCode.F9))
+        {
+            saveController.LoadSave()
+                .Subscribe(data =>
+                {
+                    if (data != null)
+                    {
+                        saveController.LoadState(data);
+                        Debug.Log("=== MANUAL LOAD (F9) ===");
+                    }
+                    else
+                    {
+                        Debug.LogWarning("No save file to load");
+                    }
+                });
+        }
+
+        // F10 - Удалить сохранение
+        if (Input.GetKeyDown(KeyCode.F10))
+        {
+            DeleteSaveFile();
+        }
+
+        // F12 - Показать содержимое сейва
+        if (Input.GetKeyDown(KeyCode.F12))
+        {
+            ShowSaveContents();
+        }
+    }
+
+    void DeleteSaveFile()
+    {
+        string path = Application.persistentDataPath + "/save.scc";
+        if (File.Exists(path))
+        {
+            File.Delete(path);
+            Debug.Log($"=== SAVE FILE DELETED (F10) === Path: {path}");
+        }
+        else
+        {
+            Debug.LogWarning("No save file to delete");
+        }
+    }
+
+    void ShowSaveContents()
+    {
+        var state = ((Saver)saver).GetState();
+        Debug.Log($"=== SAVE CONTENTS (F12) === {state.Count} Mementos:");
+
+        foreach (var memento in state)
+        {
+            Debug.Log($"  - {memento.UniqueKey} ({memento.GetType().Name})");
+        }
+
+        string path = Application.persistentDataPath + "/save.scc";
+        if (File.Exists(path))
+        {
+            var fileInfo = new FileInfo(path);
+            Debug.Log($"Save file size: {fileInfo.Length} bytes");
+            Debug.Log($"Save file path: {path}");
+        }
+    }
+}
+```
+
+---
+
+## Частые ошибки и их решения
+
+### Ошибка 1: "UniqueKey не найден при загрузке"
+```
+Проблема: Ты изменил UniqueKey или удалил класс из проекта
+Решение: UniqueKey должен быть постоянным! Если меняешь - старые сейвы не загрузятся
+```
+
+### Ошибка 2: "Memento is not marked as Serializable"
+```csharp
+// ❌ НЕПРАВИЛЬНО:
+public class MyMemento : Memento { }
+
+// ✅ ПРАВИЛЬНО:
+[Serializable]
+public class MyMemento : Memento { }
+```
+
+### Ошибка 3: "Объект не сохраняется"
+```csharp
+// ❌ НЕПРАВИЛЬНО - забыли зарегистрировать:
+public class MyData : ISavableState { }
+
+// ✅ ПРАВИЛЬНО:
+public class MyData : ISavableState
+{
+    [Inject] ISaver saver;
+    void Start() { saver.Add(this); }
+}
+```
+
+### Ошибка 4: "UniqueKey в Memento и классе не совпадают"
+```csharp
+// ❌ НЕПРАВИЛЬНО:
+public class MyData : ISavableState
+{
+    public string UniqueKey() => "MyData";
+}
+
+[Serializable]
+public class MyMemento : Memento
+{
+    public string UniqueKey => "SomethingElse"; // НЕ СОВПАДАЕТ!
+}
+
+// ✅ ПРАВИЛЬНО - одинаковые ключи:
+public class MyData : ISavableState
+{
+    public string UniqueKey() => "MyData";
+}
+
+[Serializable]
+public class MyMemento : Memento
+{
+    public string UniqueKey => "MyData"; // СОВПАДАЕТ!
+}
+```
+
+---
+
+## Продвинутые темы
+
+### Множественные слоты сохранений
+
+```csharp
+using GreenT.Modules.Saves;
+using UnityEngine;
+using Zenject;
+
+public class SaveSlotManager : MonoBehaviour
+{
+    [Inject] private DiContainer container;
+
+    public void SaveToSlot(int slotNumber)
+    {
+        string filename = $"save_slot_{slotNumber}.scc";
+        var fileSerializer = new FileSerializer(filename);
+        var saveController = new SaveController(
+            container.Resolve<ISaver>(),
+            fileSerializer
+        );
+
+        saveController.SaveToLocal();
+        Debug.Log($"Saved to slot {slotNumber}");
+    }
+
+    public void LoadFromSlot(int slotNumber)
+    {
+        string filename = $"save_slot_{slotNumber}.scc";
+        var fileSerializer = new FileSerializer(filename);
+        var saveController = new SaveController(
+            container.Resolve<ISaver>(),
+            fileSerializer
+        );
+
+        saveController.LoadSave()
+            .Subscribe(data =>
+            {
+                saveController.LoadState(data);
+                Debug.Log($"Loaded from slot {slotNumber}");
+            });
+    }
+}
+```
+
+### Где лежит файл сохранения
+
+```
+Windows:   C:/Users/<username>/AppData/LocalLow/<company>/<product>/save.scc
+macOS:     ~/Library/Application Support/<company>/<product>/save.scc
+Android:   /storage/emulated/0/Android/data/<package>/files/save.scc
+iOS:       /var/mobile/Containers/Data/Application/<guid>/Documents/save.scc
+WebGL:     IndexedDB через браузер
+```
+
+Чтобы узнать точный путь в рантайме:
+```csharp
+Debug.Log(Application.persistentDataPath + "/save.scc");
+```

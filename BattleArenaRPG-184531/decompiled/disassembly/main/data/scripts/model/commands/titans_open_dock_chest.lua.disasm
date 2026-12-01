@@ -1,0 +1,535 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	9
+.source	"@shared/scripts/model/commands/titans_open_dock_chest.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.commands.base"
+.constant	k3	"model.defs"
+.constant	k4	"model.constants"
+.constant	k5	"model.chest_drop"
+.constant	k6	"model.random"
+.constant	k7	"class"
+.constant	k8	"_init"
+.constant	k9	"arguments_def"
+.constant	k10	"chest_id"
+.constant	k11	"type"
+.constant	k12	"number"
+.constant	k13	"currency"
+.constant	k14	"optional"
+.constant	k15	true
+.constant	k16	"multi"
+.constant	k17	"boolean"
+.constant	k18	"execute_impl"
+.constant	k19	"open_chest"
+.constant	k20	"merge_rewards"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.commands.base"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.constants"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.chest_drop"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "model.random"
+.line	6	call          r5     2     2
+.line	8	gettable      r6    r0    k7 ; k7 = "class"
+.line	8	move          r7    r1
+.line	8	call          r6     2     2
+.line	12	closure       r7    f0
+.line	10	settable      r6    k8    r7 ; k8 = "_init"
+.line	14	newtable      r7     0     3
+.line	15	newtable      r8     0     1
+.line	15	settable      r8   k11   k12 ; k12 = "number"
+.line	15	settable      r7   k10    r8 ; k10 = "chest_id"
+.line	16	newtable      r8     0     2
+.line	16	settable      r8   k11   k12 ; k12 = "number"
+.line	16	settable      r8   k14   k15 ; k15 = true
+.line	16	settable      r7   k13    r8 ; k13 = "currency"
+.line	17	newtable      r8     0     2
+.line	17	settable      r8   k11   k17 ; k17 = "boolean"
+.line	17	settable      r8   k14   k15 ; k15 = true
+.line	17	settable      r7   k16    r8 ; k16 = "multi"
+.line	18	settable      r6    k9    r7 ; k9 = "arguments_def"
+.line	81	closure       r7    f1
+.line	20	settable      r6   k18    r7 ; k18 = "execute_impl"
+.line	114	closure       r7    f2
+.line	83	settable      r6   k19    r7 ; k19 = "open_chest"
+.line	141	closure       r7    f3
+.line	116	settable      r6   k20    r7 ; k20 = "merge_rewards"
+.line	143	return        r6     2
+.line	143	return        r0     1
+
+.function	main/f0
+
+.linedefined	10
+.lastlinedefined	12
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/commands/titans_open_dock_chest.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"titans_open_dock_chest"
+
+.line	11	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	11	gettable      r2    r2    k1 ; k1 = "_init"
+.line	11	move          r3    r0
+.line	11	loadk         r4    k2 ; k2 = "titans_open_dock_che" (truncated)
+.line	11	move          r5    r1
+.line	11	call          r2     4     1
+.line	12	return        r0     1
+
+.function	main/f1
+
+.linedefined	20
+.lastlinedefined	81
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+.source	"@shared/scripts/model/commands/titans_open_dock_chest.lua"
+
+.upvalue	null	2	true
+.upvalue	null	3	true
+
+.constant	k0	"rewards"
+.constant	k1	"titans_dock_chests"
+.constant	k2	"by_id"
+.constant	k3	"args"
+.constant	k4	"chest_id"
+.constant	k5	"throw"
+.constant	k6	"wrong chest_id"
+.constant	k7	"ds"
+.constant	k8	"user"
+.constant	k9	"get_chest_level"
+.constant	k10	1
+.constant	k11	"free_available"
+.constant	k12	"exec_time"
+.constant	k13	"on_free_opened"
+.constant	k14	"open_chest"
+.constant	k15	"get_price"
+.constant	k16	"coins"
+.constant	k17	"currency"
+.constant	k18	"titans_coins"
+.constant	k19	"spent_currency"
+.constant	k20	"need currency"
+.constant	k21	"multi"
+.constant	k22	"get_price_by_currency"
+.constant	k23	"_tostring"
+.constant	k24	"none"
+.constant	k25	"get_chest_stat"
+.constant	k26	"advanced"
+.constant	k27	"data_storage"
+.constant	k28	"get"
+.constant	k29	"resources"
+.constant	k30	"wrong currency"
+.constant	k31	"not enough currency"
+.constant	k32	"no pack available"
+.constant	k33	"on_opened"
+.constant	k34	"spend_chest_stat"
+.constant	k35	"stats"
+.constant	k36	"titans_chest_open"
+.constant	k37	"spend_"
+
+.line	21	newtable      r2     0     0
+.line	21	settable      r0    k0    r2 ; k0 = "rewards"
+.line	23	gettabup      r2    u0    k1 ; k1 = "titans_dock_chests"
+.line	23	gettable      r2    r2    k2 ; k2 = "by_id"
+.line	23	gettable      r3    r0    k3 ; k3 = "args"
+.line	23	gettable      r3    r3    k4 ; k4 = "chest_id"
+.line	23	gettable      r2    r2    r3
+.line	23	test          r2     1
+.line	23	jmp            0   l13
+.line	24	gettable      r2    r0    k5 ; k5 = "throw"
+.line	24	loadk         r3    k6 ; k6 = "wrong chest_id"
+.line	24	call          r2     2     1
+.label	l13
+.line	27	gettable      r2    r1    k7 ; k7 = "ds"
+.line	27	gettable      r2    r2    k1 ; k1 = "titans_dock_chests"
+.line	27	gettable      r3    r0    k3 ; k3 = "args"
+.line	27	gettable      r3    r3    k4 ; k4 = "chest_id"
+.line	27	gettable      r2    r2    r3
+.line	28	gettable      r3    r1    k7 ; k7 = "ds"
+.line	28	gettable      r3    r3    k8 ; k8 = "user"
+.line	28	self          r3    r3    k9 ; k9 = "get_chest_level"
+.line	28	move          r5    r1
+.line	28	call          r3     3     2
+.line	29	lt             0    r3   k10 ; k10 = 1
+.line	29	jmp            0   l26
+.line	30	loadk         r3   k10 ; k10 = 1
+.label	l26
+.line	33	self          r4    r2   k11 ; k11 = "free_available"
+.line	33	gettable      r6    r1   k12 ; k12 = "exec_time"
+.line	33	call          r4     3     2
+.line	34	test          r4     0
+.line	34	jmp            0   l53
+.line	35	self          r5    r2   k13 ; k13 = "on_free_opened"
+.line	35	move          r7    r1
+.line	35	move          r8    r0
+.line	35	call          r5     4     1
+.line	36	self          r5    r0   k14 ; k14 = "open_chest"
+.line	36	move          r7    r1
+.line	36	move          r8    r3
+.line	36	loadk         r9   k10 ; k10 = 1
+.line	36	call          r5     5     1
+.line	37	self          r5    r2   k15 ; k15 = "get_price"
+.line	37	gettable      r7    r1   k12 ; k12 = "exec_time"
+.line	37	move          r8    r3
+.line	37	call          r5     4     2
+.line	38	gettable      r6    r5   k16 ; k16 = "coins"
+.line	38	test          r6     0
+.line	38	jmp            0  l148
+.line	39	gettabup      r6    u1   k17 ; k17 = "currency"
+.line	39	gettable      r6    r6   k18 ; k18 = "titans_coins"
+.line	39	settable      r0   k17    r6 ; k17 = "currency"
+.line	40	gettable      r6    r5   k16 ; k16 = "coins"
+.line	40	settable      r0   k19    r6 ; k19 = "spent_currency"
+.line	41	jmp            0  l148
+.label	l53
+.line	43	gettable      r5    r0    k3 ; k3 = "args"
+.line	43	gettable      r5    r5   k17 ; k17 = "currency"
+.line	44	test          r5     1
+.line	44	jmp            0   l60
+.line	45	gettable      r6    r0    k5 ; k5 = "throw"
+.line	45	loadk         r7   k20 ; k20 = "need currency"
+.line	45	call          r6     2     1
+.label	l60
+.line	47	gettable      r6    r0    k3 ; k3 = "args"
+.line	47	gettable      r6    r6   k21 ; k21 = "multi"
+.line	49	self          r7    r2   k22 ; k22 = "get_price_by_currenc" (truncated)
+.line	49	gettable      r9    r1   k12 ; k12 = "exec_time"
+.line	49	move         r10    r3
+.line	49	move         r11    r5
+.line	49	move         r12    r6
+.line	49	call          r7     6     3
+.line	50	loadnil       r9     0
+.line	51	gettabup     r10    u1   k17 ; k17 = "currency"
+.line	51	gettable     r10   r10   k23 ; k23 = "_tostring"
+.line	51	gettable     r10   r10    r5
+.line	52	gettabup     r11    u1   k17 ; k17 = "currency"
+.line	52	gettable     r11   r11   k24 ; k24 = "none"
+.line	52	eq             0    r5   r11
+.line	52	jmp            0   l81
+.line	53	self         r11    r2   k25 ; k25 = "get_chest_stat"
+.line	53	loadk        r13   k26 ; k26 = "advanced"
+.line	53	call         r11     3     2
+.line	53	move          r9   r11
+.line	53	jmp            0   l88
+.label	l81
+.line	55	gettable     r11    r1   k27 ; k27 = "data_storage"
+.line	55	self         r11   r11   k28 ; k28 = "get"
+.line	55	loadk        r13    k8 ; k8 = "user"
+.line	55	loadk        r14   k29 ; k29 = "resources"
+.line	55	move         r15   r10
+.line	55	call         r11     5     2
+.line	55	move          r9   r11
+.label	l88
+.line	57	test          r7     1
+.line	57	jmp            0   l93
+.line	58	gettable     r11    r0    k5 ; k5 = "throw"
+.line	58	loadk        r12   k30 ; k30 = "wrong currency"
+.line	58	call         r11     2     1
+.label	l93
+.line	60	lt             0    r9    r7
+.line	60	jmp            0   l98
+.line	61	gettable     r11    r0    k5 ; k5 = "throw"
+.line	61	loadk        r12   k31 ; k31 = "not enough currency"
+.line	61	call         r11     2     1
+.label	l98
+.line	63	test          r6     0
+.line	63	jmp            0  l105
+.line	64	test          r8     1
+.line	64	jmp            0  l105
+.line	65	gettable     r11    r0    k5 ; k5 = "throw"
+.line	65	loadk        r12   k32 ; k32 = "no pack available"
+.line	65	call         r11     2     1
+.label	l105
+.line	68	test          r8     1
+.line	68	jmp            0  l108
+.line	68	loadk         r8   k10 ; k10 = 1
+.label	l108
+.line	69	self         r11    r2   k33 ; k33 = "on_opened"
+.line	69	move         r13    r1
+.line	69	move         r14    r8
+.line	69	move         r15    r0
+.line	69	call         r11     5     1
+.line	70	self         r11    r0   k14 ; k14 = "open_chest"
+.line	70	move         r13    r1
+.line	70	move         r14    r3
+.line	70	move         r15    r8
+.line	70	call         r11     5     1
+.line	71	settable      r0   k17    r5 ; k17 = "currency"
+.line	72	settable      r0   k19    r7 ; k19 = "spent_currency"
+.line	73	gettabup     r11    u1   k17 ; k17 = "currency"
+.line	73	gettable     r11   r11   k24 ; k24 = "none"
+.line	73	eq             0    r5   r11
+.line	73	jmp            0  l138
+.line	74	self         r11    r2   k34 ; k34 = "spend_chest_stat"
+.line	74	move         r13    r7
+.line	74	loadk        r14   k26 ; k26 = "advanced"
+.line	74	call         r11     4     1
+.line	75	gettable     r11    r1    k7 ; k7 = "ds"
+.line	75	gettable     r11   r11    k8 ; k8 = "user"
+.line	75	gettable     r11   r11   k35 ; k35 = "stats"
+.line	75	gettable     r12    r1    k7 ; k7 = "ds"
+.line	75	gettable     r12   r12    k8 ; k8 = "user"
+.line	75	gettable     r12   r12   k35 ; k35 = "stats"
+.line	75	gettable     r12   r12   k36 ; k36 = "titans_chest_open"
+.line	75	add          r12   r12   k10 ; k10 = 1
+.line	75	settable     r11   k36   r12 ; k36 = "titans_chest_open"
+.line	75	jmp            0  l148
+.label	l138
+.line	77	gettable     r11    r1    k7 ; k7 = "ds"
+.line	77	gettable     r11   r11    k8 ; k8 = "user"
+.line	78	loadk        r12   k37 ; k37 = "spend_"
+.line	78	move         r13   r10
+.line	78	concat       r12   r12   r13
+.line	78	gettable     r12   r11   r12
+.line	78	move         r13   r11
+.line	78	move         r14    r7
+.line	78	move         r15    r0
+.line	78	call         r12     4     1
+.label	l148
+.line	81	return        r0     1
+
+.function	main/f2
+
+.linedefined	83
+.lastlinedefined	114
+.numparams	4
+.is_vararg	0
+.maxstacksize	26
+.source	"@shared/scripts/model/commands/titans_open_dock_chest.lua"
+
+.upvalue	null	5	true
+.upvalue	null	4	true
+.upvalue	null	0	false
+.upvalue	null	6	true
+
+.constant	k0	"ds"
+.constant	k1	"titans_dock_chests"
+.constant	k2	"args"
+.constant	k3	"chest_id"
+.constant	k4	"def"
+.constant	k5	"chest_type_name"
+.constant	k6	"get_seed"
+.constant	k7	"type"
+.constant	k8	"level"
+.constant	k9	"mechanics"
+.constant	k10	"titans_chest"
+.constant	k11	"drop_rand"
+.constant	k12	"count"
+.constant	k13	1
+.constant	k14	"generate"
+.constant	k15	"ipairs"
+.constant	k16	"add_item"
+.constant	k17	"table"
+.constant	k18	"insert"
+.constant	k19	"merge_rewards"
+.constant	k20	"rewards"
+.constant	k21	"chest"
+.constant	k22	"chest_amount"
+.constant	k23	"set_seed"
+.constant	k24	"seed"
+
+.line	84	gettable      r4    r1    k0 ; k0 = "ds"
+.line	84	gettable      r4    r4    k1 ; k1 = "titans_dock_chests"
+.line	84	gettable      r5    r0    k2 ; k2 = "args"
+.line	84	gettable      r5    r5    k3 ; k3 = "chest_id"
+.line	84	gettable      r4    r4    r5
+.line	85	gettable      r5    r4    k4 ; k4 = "def"
+.line	86	gettable      r6    r5    k5 ; k5 = "chest_type_name"
+.line	87	self          r7    r4    k6 ; k6 = "get_seed"
+.line	87	move          r9    r1
+.line	87	gettable     r10    r0    k2 ; k2 = "args"
+.line	87	gettable     r10   r10    k3 ; k3 = "chest_id"
+.line	87	call          r7     4     2
+.line	88	getupval      r8    u0
+.line	88	move          r9    r7
+.line	88	call          r8     2     2
+.line	90	newtable      r9     0     5
+.line	91	settable      r9    k7    r6 ; k7 = "type"
+.line	92	settable      r9    k8    r2 ; k8 = "level"
+.line	93	settable      r9    k9   k10 ; k10 = "titans_chest"
+.line	94	settable      r9   k11    r8 ; k11 = "drop_rand"
+.line	95	settable      r9   k12    r3 ; k12 = "count"
+.line	98	newtable     r10     0     0
+.line	99	loadk        r11   k13 ; k13 = 1
+.line	99	move         r12    r3
+.line	99	loadk        r13   k13 ; k13 = 1
+.line	99	forprep      r11   l48
+.label	l27
+.line	100	gettabup     r15    u1   k14 ; k14 = "generate"
+.line	100	move         r16    r1
+.line	100	move         r17    r9
+.line	100	move         r18    r0
+.line	100	call         r15     4     2
+.line	101	gettabup     r16    u2   k15 ; k15 = "ipairs"
+.line	101	move         r17   r15
+.line	101	call         r16     2     4
+.line	101	jmp            0   l46
+.label	l36
+.line	102	self         r21    r0   k16 ; k16 = "add_item"
+.line	102	move         r23    r1
+.line	102	move         r24   r20
+.line	102	newtable     r25     0     0
+.line	102	call         r21     5     1
+.line	103	gettabup     r21    u2   k17 ; k17 = "table"
+.line	103	gettable     r21   r21   k18 ; k18 = "insert"
+.line	103	move         r22   r10
+.line	103	move         r23   r20
+.line	103	call         r21     3     1
+.label	l46
+.line	101	tforcall     r16     2
+.line	101	tforloop     r18   l36
+.label	l48
+.line	99	forloop      r11   l27
+.line	106	gettabup     r11    u3   k19 ; k19 = "merge_rewards"
+.line	106	move         r12   r10
+.line	106	call         r11     2     2
+.line	108	gettabup     r12    u2   k17 ; k17 = "table"
+.line	108	gettable     r12   r12   k18 ; k18 = "insert"
+.line	108	gettable     r13    r0   k20 ; k20 = "rewards"
+.line	108	move         r14   r11
+.line	108	call         r12     3     1
+.line	110	settable      r0   k21    r9 ; k21 = "chest"
+.line	111	settable      r0   k22    r3 ; k22 = "chest_amount"
+.line	113	self         r12    r4   k23 ; k23 = "set_seed"
+.line	113	gettable     r14    r8   k24 ; k24 = "seed"
+.line	113	call         r12     3     1
+.line	114	return        r0     1
+
+.function	main/f3
+
+.linedefined	116
+.lastlinedefined	141
+.numparams	1
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/scripts/model/commands/titans_open_dock_chest.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	0	true
+
+.constant	k0	"ipairs"
+.constant	k1	"type"
+.constant	k2	"reward_type"
+.constant	k3	"item"
+.constant	k4	"titan_item"
+.constant	k5	"id"
+.constant	k6	"amount"
+.constant	k7	"copy_table"
+.constant	k8	"table"
+.constant	k9	"insert"
+
+.line	117	newtable      r1     0     0
+.line	117	newtable      r2     0     0
+.line	118	gettabup      r3    u0    k0 ; k0 = "ipairs"
+.line	118	move          r4    r0
+.line	118	call          r3     2     4
+.line	118	jmp            0   l71
+.label	l7
+.line	119	gettable      r8    r7    k1 ; k1 = "type"
+.line	119	gettabup      r9    u1    k2 ; k2 = "reward_type"
+.line	119	gettable      r9    r9    k3 ; k3 = "item"
+.line	119	eq             1    r8    r9
+.line	119	jmp            0   l17
+.line	119	gettable      r8    r7    k1 ; k1 = "type"
+.line	119	gettabup      r9    u1    k2 ; k2 = "reward_type"
+.line	119	gettable      r9    r9    k4 ; k4 = "titan_item"
+.line	119	eq             0    r8    r9
+.line	119	jmp            0   l51
+.label	l17
+.line	120	gettable      r8    r7    k1 ; k1 = "type"
+.line	120	gettable      r8    r2    r8
+.line	120	test          r8     1
+.line	120	jmp            0   l24
+.line	121	gettable      r8    r7    k1 ; k1 = "type"
+.line	121	newtable      r9     0     0
+.line	121	settable      r2    r8    r9
+.label	l24
+.line	123	gettable      r8    r7    k1 ; k1 = "type"
+.line	123	gettable      r8    r2    r8
+.line	123	gettable      r9    r7    k5 ; k5 = "id"
+.line	123	gettable      r8    r8    r9
+.line	124	test          r8     0
+.line	124	jmp            0   l35
+.line	125	gettable      r9    r8    k6 ; k6 = "amount"
+.line	125	gettable     r10    r7    k6 ; k6 = "amount"
+.line	125	add           r9    r9   r10
+.line	125	settable      r8    k6    r9 ; k6 = "amount"
+.line	125	jmp            0   l71
+.label	l35
+.line	127	gettable      r9    r7    k1 ; k1 = "type"
+.line	127	gettable      r9    r2    r9
+.line	127	gettable     r10    r7    k5 ; k5 = "id"
+.line	127	gettabup     r11    u2    k7 ; k7 = "copy_table"
+.line	127	move         r12    r7
+.line	127	call         r11     2     2
+.line	127	settable      r9   r10   r11
+.line	128	gettabup      r9    u0    k8 ; k8 = "table"
+.line	128	gettable      r9    r9    k9 ; k9 = "insert"
+.line	128	move         r10    r1
+.line	128	gettable     r11    r7    k1 ; k1 = "type"
+.line	128	gettable     r11    r2   r11
+.line	128	gettable     r12    r7    k5 ; k5 = "id"
+.line	128	gettable     r11   r11   r12
+.line	128	call          r9     3     1
+.line	129	jmp            0   l71
+.label	l51
+.line	131	gettable      r8    r7    k1 ; k1 = "type"
+.line	131	gettable      r8    r2    r8
+.line	132	test          r8     0
+.line	132	jmp            0   l60
+.line	133	gettable      r9    r8    k6 ; k6 = "amount"
+.line	133	gettable     r10    r7    k6 ; k6 = "amount"
+.line	133	add           r9    r9   r10
+.line	133	settable      r8    k6    r9 ; k6 = "amount"
+.line	133	jmp            0   l71
+.label	l60
+.line	135	gettable      r9    r7    k1 ; k1 = "type"
+.line	135	gettabup     r10    u2    k7 ; k7 = "copy_table"
+.line	135	move         r11    r7
+.line	135	call         r10     2     2
+.line	135	settable      r2    r9   r10
+.line	136	gettabup      r9    u0    k8 ; k8 = "table"
+.line	136	gettable      r9    r9    k9 ; k9 = "insert"
+.line	136	move         r10    r1
+.line	136	gettable     r11    r7    k1 ; k1 = "type"
+.line	136	gettable     r11    r2   r11
+.line	136	call          r9     3     1
+.label	l71
+.line	118	tforcall      r3     2
+.line	118	tforloop      r5    l7
+.line	140	return        r1     2
+.line	141	return        r0     1
+

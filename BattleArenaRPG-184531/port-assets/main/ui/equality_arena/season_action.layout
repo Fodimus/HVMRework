@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" style="Overlapped" skin="PanelEmpty" position="0 0 112 50" align="Left Top" name="action_icon_root">
+		<Widget type="Widget" skin="nx_common_panel_line" position="0 0 112 50" name="action_panel">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="6 6 36 36" name="scene" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="50 4 52 18" name="title">
+				<Property key="FontName" value="ng_main_8" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Caption" value="#{eq_arena_pack.name}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="46 24 60 20" style="Overlapped" name="pack_bnt" align="Top Right">
+				<UserString key="PressSound" value="tap_gui" />
+				<Property key="Caption" value="#{eq_arena_pack.bnt_name}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 282 182" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Property key="Caption" value="#{islands.rewards.name}" />
+		<Widget type="Widget" skin="nx_common_panel" position="11 35 260 100" align="Stretch" name="loot_no_chest">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<Widget type="TextBox" skin="nx_label_h2" position="8 30 244 14" align="Top Left">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Caption" value="#{islands.rewards.descr}" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="69 52 120 26">
+				<Widget type="TextBox" skin="nx_label_h2" position="0 0 120 26" name="loot" align="Top Left">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="11 35 260 100" align="Stretch" name="loot_with_chest">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<Widget type="TextBox" skin="nx_label_h2" position="8 5 244 14" align="Top Left">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Caption" value="#{islands.rewards.descr}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="100 19 50 50" style="Overlapped" name="chests_container">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="SceneObjectWidget" style="Overlapped" skin="ng_common_object" position="0 0 50 50" name="chest">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="69 69 120 26">
+				<Widget type="TextBox" skin="nx_label_h2" position="0 0 120 26" name="loot" align="Top Left">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" style="Overlapped" position="80 142 120 28" name="take">
+			<Property key="Caption" value="#{alert.reward_accept}" />
+		</Widget>
+	</Widget>
+</MyGUI>

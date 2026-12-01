@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_nocaption_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="ng_battle_end_header_gold" position="42 -54 395 160" name="header_font">
+			<Widget type="MaskTextWidget" skin="ng_header_gold_label" position="0 50 395 60" name="header_label">
+				<Property key="Caption" value="#{VICTORY}" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_big_star" position="173 39 40 40" style="Overlapped" name="star_1">
+			<UserString key="ShowSound" value="snd_hit_punch_2" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_big_star" position="219 37 40 40" style="Overlapped" name="star_2">
+			<UserString key="ShowSound" value="snd_hit_punch_2" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_big_star" position="265 39 40 40" style="Overlapped" name="star_3">
+			<UserString key="ShowSound" value="snd_hit_punch_2" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 76 220 176" name="player_panel">
+			<Widget type="Widget" skin="PanelEmpty" position="0 -4 220 180" name="user_info" />
+			<Widget type="Widget" skin="PanelEmpty" position="6 56 208 45" name="units_block_1">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 8 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 0 200 45" name="hero_container" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="247 76 220 176" name="opponent_panel">
+			<Widget type="Widget" skin="PanelEmpty" position="0 -4 220 180" name="user_info" />
+			<Widget type="Widget" skin="PanelEmpty" position="6 56 208 45" name="units_block_1">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 8 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 0 200 45" name="hero_container" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 96 208 45" name="units_block_2">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 8 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 0 200 45" name="hero_container" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 136 208 45" name="units_block_3">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 8 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 0 200 45" name="hero_container" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_blades" position="228 142 24 20">
+			<Property key="InheritsState" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="13 252 454 35" name="reward_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="107 2 240 30" name="drop_container">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 60 30" style="Overlapped" name="points_container">
+					<Property key="Visible" value="false" />
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="40 4 18 18" name="icon" style="Overlapped">
+						<Property key="Image" value="icons.currency.he_points" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h2" position="0 2 40 20" name="label">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 50 30" name="exp_panel">
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="nx_label_h3" position="0 4 30 18" name="label">
+						<Property key="TextAlign" value="Right VCenter" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="30 4 18 18" name="icon" style="Overlapped">
+						<Property key="Image" value="icons.currency.exp" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 50 30" name="coins_panel">
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="nx_label_h3" position="0 4 30 18" name="label">
+						<Property key="TextAlign" value="Right VCenter" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="30 4 18 18" name="icon" style="Overlapped">
+						<Property key="Image" value="icons.currency.he_coins" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 0 30" name="boss_coins_panel">
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="nx_label_h3" position="0 4 30 18" name="label">
+						<Property key="TextAlign" value="Right VCenter" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="30 4 18 18" name="icon" style="Overlapped">
+						<Property key="Image" value="icons.currency.he_coins" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 286 454 28">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="XButton" skin="nx_common_blue_button" position="0 0 118 28" style="Overlapped" name="statistic">
+				<Property key="Caption" value="#{STATS}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="334 0 118 28" style="Overlapped" name="next">
+				<Property key="Caption" value="#{NEXT}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

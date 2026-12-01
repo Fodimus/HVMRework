@@ -1,0 +1,1015 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	7
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.battle.entity"
+.constant	k3	"model.battle.engine"
+.constant	k4	"model.constants"
+.constant	k5	"class"
+.constant	k6	"_init"
+.constant	k7	"name"
+.constant	k8	"enable_jumps"
+.constant	k9	"enable_track"
+.constant	k10	"on_skill_interrupted"
+.constant	k11	"calc_z_speed"
+.constant	k12	"update"
+.constant	k13	"take_effect_at_position"
+.constant	k14	"collide_check"
+.constant	k15	"hit"
+.constant	k16	"terminate"
+.constant	k17	70
+.constant	k18	"find_next_target"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.battle.entity"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.battle.engine"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.constants"
+.line	4	call          r3     2     2
+.line	6	gettable      r4    r0    k5 ; k5 = "class"
+.line	6	move          r5    r1
+.line	6	call          r4     2     2
+.line	62	closure       r5    f0
+.line	8	settable      r4    k6    r5 ; k6 = "_init"
+.line	66	closure       r5    f1
+.line	64	settable      r4    k7    r5 ; k7 = "name"
+.line	71	closure       r5    f2
+.line	68	settable      r4    k8    r5 ; k8 = "enable_jumps"
+.line	78	closure       r5    f3
+.line	73	settable      r4    k9    r5 ; k9 = "enable_track"
+.line	81	closure       r5    f4
+.line	80	settable      r4   k10    r5 ; k10 = "on_skill_interrupted"
+.line	98	closure       r5    f5
+.line	83	settable      r4   k11    r5 ; k11 = "calc_z_speed"
+.line	159	closure       r5    f6
+.line	100	settable      r4   k12    r5 ; k12 = "update"
+.line	163	closure       r5    f7
+.line	161	settable      r4   k13    r5 ; k13 = "take_effect_at_posit" (truncated)
+.line	191	closure       r5    f8
+.line	165	settable      r4   k14    r5 ; k14 = "collide_check"
+.line	201	closure       r5    f9
+.line	193	settable      r4   k15    r5 ; k15 = "hit"
+.line	224	closure       r5   f10
+.line	203	settable      r4   k16    r5 ; k16 = "terminate"
+.line	226	loadk         r5   k17 ; k17 = 70
+.line	253	closure       r6   f11
+.line	228	settable      r4   k18    r6 ; k18 = "find_next_target"
+.line	256	return        r4     2
+.line	256	return        r0     1
+
+.function	main/f0
+
+.linedefined	8
+.lastlinedefined	62
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.upvalue	null	4	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	2	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"skill"
+.constant	k3	"self_camp"
+.constant	k4	"unit"
+.constant	k5	"affect_camp"
+.constant	k6	"affected_camp"
+.constant	k7	"affect_times"
+.constant	k8	"jumps"
+.constant	k9	0
+.constant	k10	"distance"
+.constant	k11	"duration"
+.constant	k12	"def"
+.constant	k13	"max_distance"
+.constant	k14	"iif"
+.constant	k15	"tile_distance"
+.constant	k16	"math"
+.constant	k17	"huge"
+.constant	k18	"position"
+.constant	k19	"height"
+.constant	k20	"get_launch_point"
+.constant	k21	"tile_gravity"
+.constant	k22	"tile_speed_xy"
+.constant	k23	"tile_speed_z"
+.constant	k24	"get_manual_skill_select_type"
+.constant	k25	"is_manual_now"
+.constant	k26	"skill_target_select_type"
+.constant	k27	"direction"
+.constant	k28	"aoe_area"
+.constant	k29	"velocity"
+.constant	k30	1
+.constant	k31	"target"
+.constant	k32	"vec_sub"
+.constant	k33	"aim_target"
+.constant	k34	2
+.constant	k35	"vec_mult"
+.constant	k36	"vec_normalize"
+.constant	k37	"calc_z_speed"
+.constant	k38	"prev_position"
+.constant	k39	"is_force_target"
+.constant	k40	"enable_track"
+
+.line	9	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	9	gettable      r2    r2    k1 ; k1 = "_init"
+.line	9	move          r3    r0
+.line	9	call          r2     2     1
+.line	10	settable      r0    k2    r1 ; k2 = "skill"
+.line	11	gettable      r2    r1    k4 ; k4 = "unit"
+.line	11	gettable      r2    r2    k3 ; k3 = "self_camp"
+.line	11	settable      r0    k3    r2 ; k3 = "self_camp"
+.line	12	self          r2    r1    k6 ; k6 = "affected_camp"
+.line	12	call          r2     2     2
+.line	12	settable      r0    k5    r2 ; k5 = "affect_camp"
+.line	13	newtable      r2     0     0
+.line	13	settable      r0    k7    r2 ; k7 = "affect_times"
+.line	14	settable      r0    k8    k9 ; k9 = 0
+.line	15	settable      r0   k10    k9 ; k9 = 0
+.line	16	settable      r0   k11    k9 ; k9 = 0
+.line	17	gettable      r2    r1   k12 ; k12 = "def"
+.line	18	gettable      r3    r1    k4 ; k4 = "unit"
+.line	19	gettabup      r4    u1   k14 ; k14 = "iif"
+.line	19	gettable      r5    r2   k15 ; k15 = "tile_distance"
+.line	19	eq             1    r5    k9 ; k9 = 0
+.line	19	jmp            0   l24
+.line	19	loadbool      r5     0     1
+.label	l24
+.line	19	loadbool      r5     1     0
+.line	19	gettabup      r6    u2   k16 ; k16 = "math"
+.line	19	gettable      r6    r6   k17 ; k17 = "huge"
+.line	19	gettable      r7    r2   k15 ; k15 = "tile_distance"
+.line	19	call          r4     4     2
+.line	19	settable      r0   k13    r4 ; k13 = "max_distance"
+.line	20	self          r4    r1   k20 ; k20 = "get_launch_point"
+.line	20	call          r4     2     3
+.line	20	settable      r0   k19    r5 ; k19 = "height"
+.line	20	settable      r0   k18    r4 ; k18 = "position"
+.line	21	gettable      r4    r2   k21 ; k21 = "tile_gravity"
+.line	21	settable      r0   k21    r4 ; k21 = "tile_gravity"
+.line	23	newtable      r4     2     0
+.line	24	gettable      r5    r2   k22 ; k22 = "tile_speed_xy"
+.line	26	gettable      r6    r2   k23 ; k23 = "tile_speed_z"
+.line	26	setlist       r4     2     1
+.line	27	gettable      r5    r1    k4 ; k4 = "unit"
+.line	27	self          r5    r5   k24 ; k24 = "get_manual_skill_sel" (truncated)
+.line	27	call          r5     2     2
+.line	28	self          r6    r1   k25 ; k25 = "is_manual_now"
+.line	28	call          r6     2     2
+.line	28	test          r6     0
+.line	28	jmp            0   l64
+.line	28	gettabup      r6    u3   k26 ; k26 = "skill_target_select_" (truncated)
+.line	28	gettable      r6    r6   k27 ; k27 = "direction"
+.line	28	eq             1    r5    r6
+.line	28	jmp            0   l55
+.line	28	gettabup      r6    u3   k26 ; k26 = "skill_target_select_" (truncated)
+.line	28	gettable      r6    r6   k28 ; k28 = "aoe_area"
+.line	28	eq             0    r5    r6
+.line	28	jmp            0   l64
+.label	l55
+.line	29	newtable      r6     2     0
+.line	29	gettable      r7    r4   k30 ; k30 = 1
+.line	29	gettable      r8    r1    k4 ; k4 = "unit"
+.line	29	gettable      r8    r8   k27 ; k27 = "direction"
+.line	29	mul           r7    r7    r8
+.line	29	loadk         r8    k9 ; k9 = 0
+.line	29	setlist       r6     2     1
+.line	29	settable      r0   k29    r6 ; k29 = "velocity"
+.line	29	jmp            0  l115
+.label	l64
+.line	30	gettable      r6    r1   k31 ; k31 = "target"
+.line	30	test          r6     0
+.line	30	jmp            0  l115
+.line	31	gettabup      r6    u4   k32 ; k32 = "vec_sub"
+.line	31	gettable      r7    r1   k31 ; k31 = "target"
+.line	31	gettable      r7    r7   k18 ; k18 = "position"
+.line	31	gettable      r8    r0   k18 ; k18 = "position"
+.line	31	call          r6     3     2
+.line	32	gettable      r7    r2   k33 ; k33 = "aim_target"
+.line	32	test          r7     0
+.line	32	jmp            0   l95
+.line	33	gettable      r7    r6   k30 ; k30 = 1
+.line	33	eq             0    r7    k9 ; k9 = 0
+.line	33	jmp            0   l87
+.line	33	gettable      r7    r6   k34 ; k34 = 2
+.line	33	eq             0    r7    k9 ; k9 = 0
+.line	33	jmp            0   l87
+.line	34	newtable      r7     2     0
+.line	35	gettable      r8    r3   k27 ; k27 = "direction"
+.line	37	loadk         r9    k9 ; k9 = 0
+.line	37	setlist       r7     2     1
+.line	37	settable      r0   k29    r7 ; k29 = "velocity"
+.line	37	jmp            0  l115
+.label	l87
+.line	39	gettabup      r7    u4   k35 ; k35 = "vec_mult"
+.line	39	gettabup      r8    u4   k36 ; k36 = "vec_normalize"
+.line	39	move          r9    r6
+.line	39	call          r8     2     2
+.line	39	gettable      r9    r4   k30 ; k30 = 1
+.line	39	call          r7     3     2
+.line	39	settable      r0   k29    r7 ; k29 = "velocity"
+.line	40	jmp            0  l115
+.label	l95
+.line	42	settable      r6   k34    k9 ; k9 = 0
+.line	43	gettable      r7    r6   k30 ; k30 = 1
+.line	43	eq             0    r7    k9 ; k9 = 0
+.line	43	jmp            0  l108
+.line	43	gettable      r7    r6   k34 ; k34 = 2
+.line	43	eq             0    r7    k9 ; k9 = 0
+.line	43	jmp            0  l108
+.line	44	newtable      r7     2     0
+.line	45	gettable      r8    r3   k27 ; k27 = "direction"
+.line	47	loadk         r9    k9 ; k9 = 0
+.line	47	setlist       r7     2     1
+.line	47	settable      r0   k29    r7 ; k29 = "velocity"
+.line	47	jmp            0  l115
+.label	l108
+.line	49	gettabup      r7    u4   k35 ; k35 = "vec_mult"
+.line	49	gettabup      r8    u4   k36 ; k36 = "vec_normalize"
+.line	49	move          r9    r6
+.line	49	call          r8     2     2
+.line	49	gettable      r9    r4   k30 ; k30 = 1
+.line	49	call          r7     3     2
+.line	49	settable      r0   k29    r7 ; k29 = "velocity"
+.label	l115
+.line	53	self          r6    r0   k37 ; k37 = "calc_z_speed"
+.line	53	move          r8    r1
+.line	53	gettable      r9    r1   k31 ; k31 = "target"
+.line	53	call          r6     4     1
+.line	54	newtable      r6     2     0
+.line	55	gettable      r7    r0   k18 ; k18 = "position"
+.line	55	gettable      r7    r7   k30 ; k30 = 1
+.line	56	gettable      r8    r0   k18 ; k18 = "position"
+.line	57	gettable      r8    r8   k34 ; k34 = 2
+.line	57	setlist       r6     2     1
+.line	57	settable      r0   k38    r6 ; k38 = "prev_position"
+.line	58	gettabup      r6    u3   k26 ; k26 = "skill_target_select_" (truncated)
+.line	58	gettable      r6    r6   k27 ; k27 = "direction"
+.line	58	eq             1    r5    r6
+.line	58	jmp            0  l135
+.line	58	gettabup      r6    u3   k26 ; k26 = "skill_target_select_" (truncated)
+.line	58	gettable      r6    r6   k28 ; k28 = "aoe_area"
+.line	58	eq             1    r5    r6
+.line	58	jmp            0  l135
+.line	58	loadbool      r6     0     1
+.label	l135
+.line	58	loadbool      r6     1     0
+.line	59	gettable      r7    r1   k31 ; k31 = "target"
+.line	59	test          r7     0
+.line	59	jmp            0  l150
+.line	59	gettable      r7    r1   k31 ; k31 = "target"
+.line	59	self          r7    r7   k39 ; k39 = "is_force_target"
+.line	59	gettable      r9    r3   k18 ; k18 = "position"
+.line	59	call          r7     3     2
+.line	59	test          r7     0
+.line	59	jmp            0  l150
+.line	59	test          r6     1
+.line	59	jmp            0  l150
+.line	60	self          r7    r0   k40 ; k40 = "enable_track"
+.line	60	gettable      r9    r1   k31 ; k31 = "target"
+.line	60	call          r7     3     1
+.label	l150
+.line	62	return        r0     1
+
+.function	main/f1
+
+.linedefined	64
+.lastlinedefined	66
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.constant	k0	"projectile "
+.constant	k1	"skill"
+.constant	k2	"def"
+.constant	k3	"name"
+
+.line	65	loadk         r1    k0 ; k0 = "projectile "
+.line	65	gettable      r2    r0    k1 ; k1 = "skill"
+.line	65	gettable      r2    r2    k2 ; k2 = "def"
+.line	65	gettable      r2    r2    k3 ; k3 = "name"
+.line	65	concat        r1    r1    r2
+.line	65	return        r1     2
+.line	66	return        r0     1
+
+.function	main/f2
+
+.linedefined	68
+.lastlinedefined	71
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.constant	k0	"jumps"
+.constant	k1	"source"
+.constant	k2	"skill"
+.constant	k3	"target"
+
+.line	69	settable      r0    k0    r1 ; k0 = "jumps"
+.line	70	gettable      r2    r0    k2 ; k2 = "skill"
+.line	70	gettable      r2    r2    k3 ; k3 = "target"
+.line	70	settable      r0    k1    r2 ; k1 = "source"
+.line	71	return        r0     1
+
+.function	main/f3
+
+.linedefined	73
+.lastlinedefined	78
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"track"
+.constant	k1	true
+.constant	k2	"track_target"
+.constant	k3	"vec_normalize"
+.constant	k4	"vec_sub"
+.constant	k5	"position"
+.constant	k6	"velocity"
+.constant	k7	"vec_mult"
+.constant	k8	"skill"
+.constant	k9	"def"
+.constant	k10	"tile_speed_xy"
+
+.line	74	settable      r0    k0    k1 ; k1 = true
+.line	75	settable      r0    k2    r1 ; k2 = "track_target"
+.line	76	gettabup      r2    u0    k3 ; k3 = "vec_normalize"
+.line	76	gettabup      r3    u0    k4 ; k4 = "vec_sub"
+.line	76	gettable      r4    r1    k5 ; k5 = "position"
+.line	76	gettable      r5    r0    k5 ; k5 = "position"
+.line	76	call          r3     3     0
+.line	76	call          r2     0     2
+.line	77	gettabup      r3    u0    k7 ; k7 = "vec_mult"
+.line	77	move          r4    r2
+.line	77	gettable      r5    r0    k8 ; k8 = "skill"
+.line	77	gettable      r5    r5    k9 ; k9 = "def"
+.line	77	gettable      r5    r5   k10 ; k10 = "tile_speed_xy"
+.line	77	call          r3     3     2
+.line	77	settable      r0    k6    r3 ; k6 = "velocity"
+.line	78	return        r0     1
+
+.function	main/f4
+
+.linedefined	80
+.lastlinedefined	81
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.line	81	return        r0     1
+
+.function	main/f5
+
+.linedefined	83
+.lastlinedefined	98
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.upvalue	null	3	true
+.upvalue	null	2	true
+
+.constant	k0	"def"
+.constant	k1	"tile_speed_xy"
+.constant	k2	"tile_speed_z"
+.constant	k3	"aim_target"
+.constant	k4	0
+.constant	k5	"tile_gravity"
+.constant	k6	"reference_unit_hight"
+.constant	k7	"height"
+.constant	k8	1
+.constant	k9	0.6
+.constant	k10	"calc_distance_sq"
+.constant	k11	"position"
+.constant	k12	0.5
+.constant	k13	"z_speed"
+.constant	k14	2
+
+.line	84	gettable      r3    r1    k0 ; k0 = "def"
+.line	85	newtable      r4     2     0
+.line	86	gettable      r5    r3    k1 ; k1 = "tile_speed_xy"
+.line	88	gettable      r6    r3    k2 ; k2 = "tile_speed_z"
+.line	88	setlist       r4     2     1
+.line	90	test          r2     0
+.line	90	jmp            0   l37
+.line	90	gettable      r5    r3    k3 ; k3 = "aim_target"
+.line	90	test          r5     0
+.line	90	jmp            0   l37
+.line	90	gettable      r5    r3    k2 ; k2 = "tile_speed_z"
+.line	90	eq             0    r5    k4 ; k4 = 0
+.line	90	jmp            0   l37
+.line	90	gettable      r5    r3    k5 ; k5 = "tile_gravity"
+.line	90	eq             0    r5    k4 ; k4 = 0
+.line	90	jmp            0   l37
+.line	91	gettabup      r5    u0    k6 ; k6 = "reference_unit_hight"
+.line	91	gettable      r6    r2    k0 ; k0 = "def"
+.line	91	gettable      r6    r6    k7 ; k7 = "height"
+.line	91	test          r6     1
+.line	91	jmp            0   l23
+.line	91	loadk         r6    k8 ; k8 = 1
+.label	l23
+.line	91	mul           r5    r5    r6
+.line	91	mul           r5    r5    k9 ; k9 = 0.6
+.line	92	gettable      r6    r0    k7 ; k7 = "height"
+.line	92	sub           r6    r5    r6
+.line	93	gettabup      r7    u1   k10 ; k10 = "calc_distance_sq"
+.line	93	gettable      r8    r0   k11 ; k11 = "position"
+.line	93	gettable      r9    r2   k11 ; k11 = "position"
+.line	93	call          r7     3     2
+.line	93	pow           r7    r7   k12 ; k12 = 0.5
+.line	94	gettable      r8    r4    k8 ; k8 = 1
+.line	94	mul           r8    r8    r6
+.line	94	div           r8    r8    r7
+.line	94	settable      r0   k13    r8 ; k13 = "z_speed"
+.line	94	jmp            0   l39
+.label	l37
+.line	96	gettable      r5    r4   k14 ; k14 = 2
+.line	96	settable      r0   k13    r5 ; k13 = "z_speed"
+.label	l39
+.line	98	return        r0     1
+
+.function	main/f6
+
+.linedefined	100
+.lastlinedefined	159
+.numparams	2
+.is_vararg	0
+.maxstacksize	20
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"track_target"
+.constant	k1	"is_alive"
+.constant	k2	nil
+.constant	k3	"buff_effects"
+.constant	k4	"untargetable"
+.constant	k5	"prev_position"
+.constant	k6	"position"
+.constant	k7	1
+.constant	k8	2
+.constant	k9	"baseclass"
+.constant	k10	"update"
+.constant	k11	"skill"
+.constant	k12	"def"
+.constant	k13	"height"
+.constant	k14	"z_speed"
+.constant	k15	"tile_gravity"
+.constant	k16	"distance"
+.constant	k17	"tile_speed_xy"
+.constant	k18	"tile_height"
+.constant	k19	"unit"
+.constant	k20	"battle"
+.constant	k21	0
+.constant	k22	1.1
+.constant	k23	"tile_piercing"
+.constant	k24	"enchanted"
+.constant	k25	"foreach_alive_unit"
+.constant	k26	"affect_camp"
+.constant	k27	"affect_times"
+.constant	k28	"collide_check"
+.constant	k29	"direction"
+.constant	k30	"hit"
+.constant	k31	"terminate"
+.constant	k32	"aoe_origin"
+.constant	k33	"terminated"
+.constant	k34	""
+.constant	k35	"take_effect_at_position"
+.constant	k36	"is_out_of_stage_dir"
+.constant	k37	"stage_rect"
+.constant	k38	"max_distance"
+
+.line	101	gettable      r2    r0    k0 ; k0 = "track_target"
+.line	102	test          r2     0
+.line	102	jmp            0   l14
+.line	103	self          r3    r2    k1 ; k1 = "is_alive"
+.line	103	call          r3     2     2
+.line	103	test          r3     1
+.line	103	jmp            0    l9
+.line	104	settable      r0    k0    k2 ; k2 = nil
+.label	l9
+.line	106	gettable      r3    r2    k3 ; k3 = "buff_effects"
+.line	106	gettable      r3    r3    k4 ; k4 = "untargetable"
+.line	106	test          r3     0
+.line	106	jmp            0   l14
+.line	107	settable      r0    k0    k2 ; k2 = nil
+.label	l14
+.line	111	newtable      r3     2     0
+.line	112	gettable      r4    r0    k6 ; k6 = "position"
+.line	112	gettable      r4    r4    k7 ; k7 = 1
+.line	113	gettable      r5    r0    k6 ; k6 = "position"
+.line	114	gettable      r5    r5    k8 ; k8 = 2
+.line	114	setlist       r3     2     1
+.line	114	settable      r0    k5    r3 ; k5 = "prev_position"
+.line	115	gettabup      r3    u0    k9 ; k9 = "baseclass"
+.line	115	gettable      r3    r3   k10 ; k10 = "update"
+.line	115	move          r4    r0
+.line	115	move          r5    r1
+.line	115	call          r3     3     1
+.line	116	gettable      r3    r0   k11 ; k11 = "skill"
+.line	116	gettable      r3    r3   k12 ; k12 = "def"
+.line	117	gettable      r4    r0   k13 ; k13 = "height"
+.line	117	gettable      r5    r0   k14 ; k14 = "z_speed"
+.line	117	mul           r5    r5    r1
+.line	117	add           r4    r4    r5
+.line	117	gettable      r5    r0   k15 ; k15 = "tile_gravity"
+.line	117	mul           r5    r5    r1
+.line	117	mul           r5    r5    r1
+.line	117	div           r5    r5    k8 ; k8 = 2
+.line	117	add           r4    r4    r5
+.line	117	settable      r0   k13    r4 ; k13 = "height"
+.line	118	gettable      r4    r0   k14 ; k14 = "z_speed"
+.line	118	gettable      r5    r0   k15 ; k15 = "tile_gravity"
+.line	118	mul           r5    r5    r1
+.line	118	add           r4    r4    r5
+.line	118	settable      r0   k14    r4 ; k14 = "z_speed"
+.line	119	gettable      r4    r0   k16 ; k16 = "distance"
+.line	119	gettable      r5    r3   k17 ; k17 = "tile_speed_xy"
+.line	119	mul           r5    r5    r1
+.line	119	add           r4    r4    r5
+.line	119	settable      r0   k16    r4 ; k16 = "distance"
+.line	120	gettable      r4    r0   k13 ; k13 = "height"
+.line	122	gettable      r5    r3   k18 ; k18 = "tile_height"
+.line	124	gettable      r6    r0   k11 ; k11 = "skill"
+.line	124	gettable      r6    r6   k19 ; k19 = "unit"
+.line	124	gettable      r6    r6   k20 ; k20 = "battle"
+.line	125	eq             1    r5   k21 ; k21 = 0
+.line	125	jmp            0   l57
+.line	125	lt             0    r4    r5
+.line	125	jmp            0  l111
+.label	l57
+.line	126	loadk         r7   k22 ; k22 = 1.1
+.line	127	loadnil       r8     0
+.line	128	gettable      r9    r3   k23 ; k23 = "tile_piercing"
+.line	129	gettable     r10    r0   k11 ; k11 = "skill"
+.line	129	gettable     r10   r10   k19 ; k19 = "unit"
+.line	130	gettable     r11   r10    k3 ; k3 = "buff_effects"
+.line	130	gettable     r11   r11   k24 ; k24 = "enchanted"
+.line	131	self         r12    r6   k25 ; k25 = "foreach_alive_unit"
+.line	131	gettable     r14    r0   k26 ; k26 = "affect_camp"
+.line	131	call         r12     3     4
+.line	131	jmp            0  l102
+.label	l68
+.line	132	test          r9     0
+.line	132	jmp            0   l75
+.line	132	gettable     r16    r0   k27 ; k27 = "affect_times"
+.line	132	gettable     r16   r16   r15
+.line	132	test         r16     0
+.line	132	jmp            0   l75
+.line	132	jmp            0  l102
+.label	l75
+.line	133	test         r11     0
+.line	133	jmp            0   l80
+.line	133	eq             0   r10   r15
+.line	133	jmp            0   l80
+.line	133	jmp            0  l102
+.label	l80
+.line	135	self         r16    r0   k28 ; k28 = "collide_check"
+.line	135	move         r18   r15
+.line	135	call         r16     3     2
+.line	136	test         r16     1
+.line	136	jmp            0   l86
+.line	136	jmp            0  l102
+.label	l86
+.line	137	test          r9     0
+.line	137	jmp            0   l98
+.line	137	gettable     r17    r0   k11 ; k11 = "skill"
+.line	137	gettable     r17   r17   k19 ; k19 = "unit"
+.line	137	gettable     r17   r17   k29 ; k29 = "direction"
+.line	137	gettable     r18    r0   k29 ; k29 = "direction"
+.line	137	eq             0   r17   r18
+.line	137	jmp            0   l98
+.line	138	self         r17    r0   k30 ; k30 = "hit"
+.line	138	move         r19   r15
+.line	138	call         r17     3     1
+.line	138	jmp            0  l102
+.label	l98
+.line	139	lt             0   r16    r7
+.line	139	jmp            0  l102
+.line	140	move          r7   r16
+.line	141	move          r8   r15
+.label	l102
+.line	131	tforcall     r12     1
+.line	131	tforloop     r14   l68
+.line	145	test          r8     0
+.line	145	jmp            0  l111
+.line	146	self         r12    r0   k30 ; k30 = "hit"
+.line	146	move         r14    r8
+.line	146	call         r12     3     1
+.line	147	self         r12    r0   k31 ; k31 = "terminate"
+.line	147	call         r12     2     1
+.label	l111
+.line	151	gettable      r7    r0   k11 ; k11 = "skill"
+.line	151	gettable      r7    r7   k12 ; k12 = "def"
+.line	151	gettable      r7    r7   k32 ; k32 = "aoe_origin"
+.line	152	gettable      r8    r0   k33 ; k33 = "terminated"
+.line	152	test          r8     1
+.line	152	jmp            0  l127
+.line	152	le             0    r4   k21 ; k21 = 0
+.line	152	jmp            0  l127
+.line	152	test          r7     0
+.line	152	jmp            0  l127
+.line	152	eq             1    r7   k34 ; k34 = ""
+.line	152	jmp            0  l127
+.line	153	self          r8    r0   k35 ; k35 = "take_effect_at_posit" (truncated)
+.line	153	call          r8     2     1
+.line	154	self          r8    r0   k31 ; k31 = "terminate"
+.line	154	call          r8     2     1
+.label	l127
+.line	156	gettable      r8    r0   k33 ; k33 = "terminated"
+.line	156	test          r8     1
+.line	156	jmp            0  l143
+.line	156	self          r8    r0   k36 ; k36 = "is_out_of_stage_dir"
+.line	156	gettable     r10    r6   k37 ; k37 = "stage_rect"
+.line	156	call          r8     3     2
+.line	156	test          r8     1
+.line	156	jmp            0  l141
+.line	156	lt             1    r4   k21 ; k21 = 0
+.line	156	jmp            0  l141
+.line	156	gettable      r8    r0   k16 ; k16 = "distance"
+.line	156	gettable      r9    r0   k38 ; k38 = "max_distance"
+.line	156	lt             0    r9    r8
+.line	156	jmp            0  l143
+.label	l141
+.line	157	self          r8    r0   k31 ; k31 = "terminate"
+.line	157	call          r8     2     1
+.label	l143
+.line	159	return        r0     1
+
+.function	main/f7
+
+.linedefined	161
+.lastlinedefined	163
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.constant	k0	"skill"
+.constant	k1	"take_effect_at"
+.constant	k2	"position"
+
+.line	162	gettable      r1    r0    k0 ; k0 = "skill"
+.line	162	self          r1    r1    k1 ; k1 = "take_effect_at"
+.line	162	gettable      r3    r0    k2 ; k2 = "position"
+.line	162	move          r4    r0
+.line	162	call          r1     4     1
+.line	163	return        r0     1
+
+.function	main/f8
+
+.linedefined	165
+.lastlinedefined	191
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.constant	k0	"track_target"
+.constant	k1	"buff_effects"
+.constant	k2	"untargetable"
+.constant	k3	"radius"
+.constant	k4	"position"
+.constant	k5	1
+.constant	k6	"prev_position"
+.constant	k7	0
+
+.line	166	gettable      r2    r0    k0 ; k0 = "track_target"
+.line	166	test          r2     0
+.line	166	jmp            0    l9
+.line	166	gettable      r2    r0    k0 ; k0 = "track_target"
+.line	166	eq             1    r1    r2
+.line	166	jmp            0    l9
+.line	167	loadbool      r2     0     0
+.line	167	return        r2     2
+.label	l9
+.line	169	gettable      r2    r1    k1 ; k1 = "buff_effects"
+.line	169	gettable      r2    r2    k2 ; k2 = "untargetable"
+.line	169	test          r2     0
+.line	169	jmp            0   l15
+.line	170	loadbool      r2     0     0
+.line	170	return        r2     2
+.label	l15
+.line	173	gettable      r2    r1    k3 ; k3 = "radius"
+.line	175	gettable      r3    r1    k4 ; k4 = "position"
+.line	175	gettable      r3    r3    k5 ; k5 = 1
+.line	176	gettable      r4    r1    k6 ; k6 = "prev_position"
+.line	176	gettable      r4    r4    k5 ; k5 = 1
+.line	177	gettable      r5    r0    k4 ; k4 = "position"
+.line	177	gettable      r5    r5    k5 ; k5 = 1
+.line	177	sub           r5    r5    r3
+.line	178	gettable      r6    r0    k6 ; k6 = "prev_position"
+.line	178	gettable      r6    r6    k5 ; k5 = 1
+.line	178	sub           r6    r6    r4
+.line	179	lt             0    k7    r5 ; k7 = 0
+.line	179	jmp            0   l33
+.line	179	lt             0    k7    r6 ; k7 = 0
+.line	179	jmp            0   l33
+.line	180	sub           r5    r5    r2
+.line	181	sub           r6    r6    r2
+.line	181	jmp            0   l39
+.label	l33
+.line	182	lt             0    r5    k7 ; k7 = 0
+.line	182	jmp            0   l39
+.line	182	lt             0    r6    k7 ; k7 = 0
+.line	182	jmp            0   l39
+.line	183	add           r5    r5    r2
+.line	184	add           r6    r6    r2
+.label	l39
+.line	186	unm           r7    r6
+.line	186	sub           r8    r5    r6
+.line	186	div           r7    r7    r8
+.line	187	lt             1    r7    k7 ; k7 = 0
+.line	187	jmp            0   l46
+.line	187	lt             0    k5    r7 ; k5 = 1
+.line	187	jmp            0   l48
+.label	l46
+.line	188	loadbool      r8     0     0
+.line	188	return        r8     2
+.label	l48
+.line	190	return        r7     2
+.line	191	return        r0     1
+
+.function	main/f9
+
+.linedefined	193
+.lastlinedefined	201
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.constant	k0	"skill"
+.constant	k1	"def"
+.constant	k2	"aoe_origin"
+.constant	k3	""
+.constant	k4	"take_effect_at"
+.constant	k5	"position"
+.constant	k6	"take_effect_on"
+.constant	k7	"affect_times"
+.constant	k8	0
+.constant	k9	1
+
+.line	194	gettable      r2    r0    k0 ; k0 = "skill"
+.line	194	gettable      r2    r2    k1 ; k1 = "def"
+.line	194	gettable      r2    r2    k2 ; k2 = "aoe_origin"
+.line	195	eq             1    r2    k3 ; k3 = ""
+.line	195	jmp            0   l12
+.line	196	gettable      r3    r0    k0 ; k0 = "skill"
+.line	196	self          r3    r3    k4 ; k4 = "take_effect_at"
+.line	196	gettable      r5    r1    k5 ; k5 = "position"
+.line	196	move          r6    r0
+.line	196	call          r3     4     1
+.line	196	jmp            0   l17
+.label	l12
+.line	198	gettable      r3    r0    k0 ; k0 = "skill"
+.line	198	self          r3    r3    k6 ; k6 = "take_effect_on"
+.line	198	move          r5    r1
+.line	198	move          r6    r0
+.line	198	call          r3     4     1
+.label	l17
+.line	200	gettable      r3    r0    k7 ; k7 = "affect_times"
+.line	200	gettable      r4    r0    k7 ; k7 = "affect_times"
+.line	200	gettable      r4    r4    r1
+.line	200	test          r4     1
+.line	200	jmp            0   l23
+.line	200	loadk         r4    k8 ; k8 = 0
+.label	l23
+.line	200	add           r4    r4    k9 ; k9 = 1
+.line	200	settable      r3    r1    r4
+.line	201	return        r0     1
+
+.function	main/f10
+
+.linedefined	203
+.lastlinedefined	224
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.upvalue	null	4	true
+.upvalue	null	2	true
+
+.constant	k0	"baseclass"
+.constant	k1	"terminate"
+.constant	k2	"jumps"
+.constant	k3	1
+.constant	k4	0
+.constant	k5	"is_out_of_stage_dir"
+.constant	k6	"skill"
+.constant	k7	"unit"
+.constant	k8	"battle"
+.constant	k9	"stage_rect"
+.constant	k10	"find_next_target"
+.constant	k11	"calc_z_speed"
+.constant	k12	"vec_sub"
+.constant	k13	"position"
+.constant	k14	"def"
+.constant	k15	"tile_speed_xy"
+.constant	k16	"velocity"
+.constant	k17	"vec_mult"
+.constant	k18	"vec_normalize"
+.constant	k19	"track"
+.constant	k20	"track_target"
+.constant	k21	"source"
+
+.line	204	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	204	gettable      r1    r1    k1 ; k1 = "terminate"
+.line	205	gettable      r2    r0    k2 ; k2 = "jumps"
+.line	205	sub           r2    r2    k3 ; k3 = 1
+.line	205	settable      r0    k2    r2 ; k2 = "jumps"
+.line	206	gettable      r2    r0    k2 ; k2 = "jumps"
+.line	206	le             1    r2    k4 ; k4 = 0
+.line	206	jmp            0   l17
+.line	206	self          r2    r0    k5 ; k5 = "is_out_of_stage_dir"
+.line	206	gettable      r4    r0    k6 ; k6 = "skill"
+.line	206	gettable      r4    r4    k7 ; k7 = "unit"
+.line	206	gettable      r4    r4    k8 ; k8 = "battle"
+.line	206	gettable      r4    r4    k9 ; k9 = "stage_rect"
+.line	206	call          r2     3     2
+.line	206	test          r2     0
+.line	206	jmp            0   l21
+.label	l17
+.line	207	move          r2    r1
+.line	207	move          r3    r0
+.line	207	call          r2     2     1
+.line	207	jmp            0   l52
+.label	l21
+.line	209	gettable      r2    r0    k6 ; k6 = "skill"
+.line	210	self          r3    r0   k10 ; k10 = "find_next_target"
+.line	210	call          r3     2     2
+.line	211	test          r3     0
+.line	211	jmp            0   l49
+.line	212	self          r4    r0   k11 ; k11 = "calc_z_speed"
+.line	212	move          r6    r2
+.line	212	move          r7    r3
+.line	212	call          r4     4     1
+.line	213	gettabup      r4    u1   k12 ; k12 = "vec_sub"
+.line	213	gettable      r5    r3   k13 ; k13 = "position"
+.line	213	gettable      r6    r0   k13 ; k13 = "position"
+.line	213	call          r4     3     2
+.line	214	gettable      r5    r2   k14 ; k14 = "def"
+.line	214	gettable      r5    r5   k15 ; k15 = "tile_speed_xy"
+.line	215	gettabup      r6    u1   k17 ; k17 = "vec_mult"
+.line	215	gettabup      r7    u1   k18 ; k18 = "vec_normalize"
+.line	215	move          r8    r4
+.line	215	call          r7     2     2
+.line	215	move          r8    r5
+.line	215	call          r6     3     2
+.line	215	settable      r0   k16    r6 ; k16 = "velocity"
+.line	216	gettable      r6    r0   k19 ; k19 = "track"
+.line	216	test          r6     0
+.line	216	jmp            0   l47
+.line	217	settable      r0   k20    r3 ; k20 = "track_target"
+.label	l47
+.line	219	settable      r0   k21    r3 ; k21 = "source"
+.line	219	jmp            0   l52
+.label	l49
+.line	221	move          r4    r1
+.line	221	move          r5    r0
+.line	221	call          r4     2     1
+.label	l52
+.line	224	return        r0     1
+
+.function	main/f11
+
+.linedefined	228
+.lastlinedefined	253
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/scripts/model/battle/projectile.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	5	true
+
+.constant	k0	"math"
+.constant	k1	"huge"
+.constant	k2	"skill"
+.constant	k3	"unit"
+.constant	k4	"battle"
+.constant	k5	"get_heroes_list"
+.constant	k6	"target_camp"
+.constant	k7	"ipairs"
+.constant	k8	"source"
+.constant	k9	"buff_effects"
+.constant	k10	"untargetable"
+.constant	k11	"affect_times"
+.constant	k12	0
+.constant	k13	1
+.constant	k14	"calc_distance_linear"
+.constant	k15	"position"
+.constant	k16	2
+.constant	k17	"min_range"
+.constant	k18	"max_range"
+
+.line	229	newtable      r1     2     0
+.line	230	gettabup      r2    u0    k0 ; k0 = "math"
+.line	230	gettable      r2    r2    k1 ; k1 = "huge"
+.line	231	gettabup      r3    u0    k0 ; k0 = "math"
+.line	232	gettable      r3    r3    k1 ; k1 = "huge"
+.line	232	setlist       r1     2     1
+.line	233	loadnil       r2     0
+.line	235	gettable      r3    r0    k2 ; k2 = "skill"
+.line	235	gettable      r3    r3    k3 ; k3 = "unit"
+.line	235	gettable      r3    r3    k4 ; k4 = "battle"
+.line	235	self          r3    r3    k5 ; k5 = "get_heroes_list"
+.line	235	gettable      r5    r0    k2 ; k2 = "skill"
+.line	235	self          r5    r5    k6 ; k6 = "target_camp"
+.line	235	call          r5     2     0
+.line	235	call          r3     0     2
+.line	236	gettabup      r4    u0    k7 ; k7 = "ipairs"
+.line	236	move          r5    r3
+.line	236	call          r4     2     4
+.line	236	jmp            0   l63
+.label	l20
+.line	237	gettable      r9    r0    k8 ; k8 = "source"
+.line	237	eq             0    r8    r9
+.line	237	jmp            0   l24
+.line	237	jmp            0   l63
+.label	l24
+.line	238	gettable      r9    r8    k9 ; k9 = "buff_effects"
+.line	238	gettable      r9    r9   k10 ; k10 = "untargetable"
+.line	238	test          r9     0
+.line	238	jmp            0   l29
+.line	238	jmp            0   l63
+.label	l29
+.line	240	gettable      r9    r0   k11 ; k11 = "affect_times"
+.line	240	gettable      r9    r9    r8
+.line	240	test          r9     1
+.line	240	jmp            0   l34
+.line	240	loadk         r9   k12 ; k12 = 0
+.label	l34
+.line	241	gettable     r10    r1   k13 ; k13 = 1
+.line	241	lt             0   r10    r9
+.line	241	jmp            0   l38
+.line	241	jmp            0   l63
+.label	l38
+.line	243	gettabup     r10    u1   k14 ; k14 = "calc_distance_linear"
+.line	243	gettable     r11    r8   k15 ; k15 = "position"
+.line	243	gettable     r12    r0    k8 ; k8 = "source"
+.line	243	gettable     r12   r12   k15 ; k15 = "position"
+.line	243	call         r10     3     2
+.line	243	getupval     r11    u2
+.line	243	sub          r10   r10   r11
+.line	244	gettable     r11    r1   k16 ; k16 = 2
+.line	244	lt             0   r11   r10
+.line	244	jmp            0   l49
+.line	244	jmp            0   l63
+.label	l49
+.line	245	gettable     r11    r0    k2 ; k2 = "skill"
+.line	245	gettable     r11   r11   k17 ; k17 = "min_range"
+.line	245	lt             0   r11   r10
+.line	245	jmp            0   l63
+.line	245	gettable     r11    r0    k2 ; k2 = "skill"
+.line	245	gettable     r11   r11   k18 ; k18 = "max_range"
+.line	245	lt             0   r10   r11
+.line	245	jmp            0   l63
+.line	246	move          r2    r8
+.line	247	newtable     r11     2     0
+.line	247	move         r12    r9
+.line	247	move         r13   r10
+.line	247	setlist      r11     2     1
+.line	247	move          r1   r11
+.label	l63
+.line	236	tforcall      r4     2
+.line	236	tforloop      r6   l20
+.line	252	return        r2     2
+.line	253	return        r0     1
+

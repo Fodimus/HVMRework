@@ -1,0 +1,224 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_circle_reward" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 68 68" align="Stretch" name="Root">
+			<Widget type="Widget" skin="nx_vip_circle_blue_glow" position="2 2 63 63" name="glow" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_vip_circle_mask" position="9 9 50 50" name="bg_icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_vip_circle_mask" position="9 9 50 50" name="icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_vip_circle_white_frame" position="9 9 50 50" name="white_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_vip_circle_gold_frame" position="9 9 50 50" name="gold_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_vip_circle_relic_frame" position="9 9 50 50" name="main_gold_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_hero_skin_ava_icon" position="2 15 19 19" name="skin_ava" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_choose_tick" position="41 13 26 22" name="tick" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 68 68" align="Top HCenter">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_vip_text_bg" position="16 2 35 15" name="price">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 1 22 12" name="price_value">
+						<Property key="FontName" value="ng_main_10_ns" />
+						<Property key="TextAlign" value="Right VCenter" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image" position="40 1 17 17" name="price_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="4 45 59 16" name="x_value" align="Stretch">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_poly_reward" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 68 68" align="Center" name="Root">
+			<Widget type="Widget" skin="nx_vip_poly_blue_glow" position="6 0 58 68" name="glow" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_vip_poly_mask" position="13 8 42 52" name="icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_vip_poly_white_frame" position="13 7 43 53" name="white_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_vip_poly_gold_frame" position="13 7 43 53" name="gold_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="6 16 17 17" name="sphere" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_choose_tick" position="42 13 26 22" name="tick" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 68 68" align="Top HCenter">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_vip_text_bg" position="16 2 35 15" name="price">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 1 22 12" name="price_value">
+						<Property key="FontName" value="ng_main_10_ns" />
+						<Property key="TextAlign" value="Right VCenter" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image" position="40 1 17 17" name="price_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="4 45 59 16" name="x_value" align="Stretch">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_square_reward" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 68 68" align="Stretch" name="Root">
+			<Widget type="Widget" skin="nx_vip_square_blue_glow" position="2 2 63 63" name="glow" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_mask" position="9 9 50 50" name="icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_vip_square_white_frame" position="9 9 50 50" name="white_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_vip_square_gold_frame" position="9 9 50 50" name="gold_frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_hero_skin_ava_icon" position="2 15 19 19" name="skin_ava" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_choose_tick" position="41 13 26 22" name="tick" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 68 68" align="Top HCenter">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_vip_text_bg" position="16 2 35 15" name="price">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 1 22 12" name="price_value">
+						<Property key="FontName" value="ng_main_10_ns" />
+						<Property key="TextAlign" value="Right VCenter" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image" position="40 1 17 17" name="price_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="4 45 59 16" name="x_value" align="Stretch">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_relic_reward" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 75 75" align="Stretch" name="Root">
+			<Widget type="Widget" skin="nx_vip_circle_relic_glow" position="-1 1 75 73" name="glow" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_vip_circle_mask" position="12 11 50 50" name="icon" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_vip_circle_relic_frame" position="4 6 66 63" name="frame" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_choose_tick" position="43 15 25 21" name="tick" align="Top Right">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_vip_text_bg" position="19 5 35 15" name="price" align="Top Center">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 1 20 12" name="price_value" align="Left">
+					<Property key="FontName" value="ng_main_10_ns" />
+					<Property key="TextAlign" value="Right VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image" position="38 4 17 17" name="price_icon" align="Top Right">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="7 48 59 16" name="x_value" align="Center">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

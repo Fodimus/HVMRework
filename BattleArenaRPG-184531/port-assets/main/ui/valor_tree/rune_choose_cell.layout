@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="cell_gold_frame_w_sh_mask" position="0 0 80 80" name="bg">
+		<Property key="Colour" value="#544a80" />
+		<Widget type="TextWidget" skin="ng_label_autosize" position="5 2 70 23" name="rune_name">
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="Top Center" />
+		</Widget>
+		<Widget type="Widget" skin="cell_gold_frame_w_sh" position="0 0 80 80" name="select">
+			<Property key="Visible" value="false" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_rune_51" position="15 26 51 51" align="Left Top" name="rune_container" style="Overlapped">
+			<UserString key="drop_to" value="items" />
+			<UserString key="dnt_destroy" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="choose_tick_mini" position="46 51 26 22" name="tick" align="Stretch" style="Overlapped">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

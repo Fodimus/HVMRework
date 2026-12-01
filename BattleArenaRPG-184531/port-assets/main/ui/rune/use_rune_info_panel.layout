@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="8 8 199 252" name="item_description_panel">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 199 58">
+			<Widget type="Widget" skin="nx_rune_51" position="0 0 51 51" name="rune" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_label_h1" position="60 0 136 20" name="item_name">
+				<Property key="TextAlign" value="VCenter Left" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="60 22 80 20" name="item_count_text">
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="Caption" value="#{inventory.available}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="142 22 54 20" name="item_count">
+				<Property key="TextAlign" value="VCenter Left" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="60 38 80 20" name="item_level_text">
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="Caption" value="#{hero_info.level}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="142 38 54 20" name="item_level">
+				<Property key="TextAlign" value="VCenter Left" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text10_autosize" position="5 60 185 70" name="description_label" />
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="0 190 199 28" style="Overlapped" name="item_update">
+			<Property key="Caption" value="#{rune.update}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="0 226 199 28" style="Overlapped" name="item_use">
+			<Property key="Caption" value="#{rune.use}" />
+		</Widget>
+	</Widget>
+</MyGUI>

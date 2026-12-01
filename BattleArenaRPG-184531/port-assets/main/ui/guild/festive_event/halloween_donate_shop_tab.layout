@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 290" name="outer">
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 0 468 284" name="bg_panel">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="cell_gold_frame_active" position="8 5 464 68" name="top_panel" style="Overlapped">
+			<Widget type="Widget" skin="PanelEmpty" position="6 6 452 54" align="Top Left" name="pass_panel">
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 350 54" name="benefit_container" align="HCenter Top">
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="8 7 40 40" name="icon">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h2_autosize" position="58 0 292 54" name="lable">
+						<Property key="WordWrap" value="true" />
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="354 12 92 30" name="purchase_battle_pass" style="Overlapped" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 80 112 195" name="pass">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 112 195" name="pass_bg">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="2 2 108 30" name="title">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextColour" value="#f9da0c" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 34 104 127" name="pass_bg_skin">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 34 104 127">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="7 2 90 88" name="pass_icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedMouse" value="false" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="3 90 98 22">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{collection.pass_text}" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="18 165 76 24" style="Overlapped" name="activate">
+				<UserString key="PressSound" value="tap_gui" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 80 112 195" name="video_ad">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 112 195" name="video_bg">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="2 2 108 30" name="video_card_lb">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{cyber.video_card.title}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 34 104 127" name="video_bg_skin">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 34 104 127">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="28 20 47 47" name="video_element_icon">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="3 85 98 12" name="video_info_top_1">
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4_autosize" position="3 85 80 12" name="video_info_top_2">
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="3 84 14 14" name="video_info_top_img">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="10 102 84 15" name="progress" style="Overlapped">
+					<Property key="Colour" value="#eb9d0e" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h3" position="0 0 84 15" align="Center" name="progress_label" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="18 165 76 24" style="Overlapped" align="Left Bottom" name="open_video">
+				<Property key="Caption" value="#{collection.open}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="18 165 76 24" style="Overlapped" name="ad_view_ad">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="126 80 112 195" name="gems_block">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 112 195" name="gems_bg">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="2 2 108 30" name="item_name">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 34 104 127" name="gems_bg_skin">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 34 104 127" name="gems_block_bg">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" style="Overlapped" position="13 4 77 77" name="gems_pack_icon">
+					<OverrideType value="DelayedImageWidget" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_action_dark_bg" position="1 77 102 48" name="gems_black_bg">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Alpha" value="0.7" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="35 80 33 33" style="Overlapped" name="rewards_container">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="dnt_destroy" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="18 165 76 24" style="Overlapped" name="buy_by_gems" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="242 80 112 195" name="pack_1" />
+		<Widget type="Widget" skin="PanelEmpty" position="358 80 112 195" name="pack_2" />
+	</Widget>
+</MyGUI>

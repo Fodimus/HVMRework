@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="6 4 85 26">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect_centered" position="5 5 16 16" name="timer_icon">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4_blue" position="0 0 85 24" name="time_left">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" position="95 3 80 28" style="Overlapped" name="rules">
+			<Property key="Caption" value="#{info.expedition_header}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" name="league_panel" position="10 34 460 44">
+			<Widget type="Widget" skin="PanelEmpty" position="1 0 120 44">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="7 5 34 34" name="league_icon" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.challenge.league_2" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="45 10 85 24" name="league_name">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_progress_bg" position="150 16 201 14">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_common_progress_tile" position="0 0 26 14" name="league8">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_tile" position="25 0 26 14" name="league7">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_tile" position="50 0 26 14" name="league6">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_tile" position="75 0 26 14" name="league5">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_tile" position="100 0 26 14" name="league4">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_tile" position="125 0 26 14" name="league3">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_tile" position="150 0 26 14" name="league2">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_tile" position="175 0 26 14" name="league1">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="150 9 26 28" name="league_icon8" style="Overlapped">
+				<Property key="Image" value="icons.challenge.league_small_8" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="175 9 26 28" name="league_icon7" style="Overlapped">
+				<Property key="Image" value="icons.challenge.league_small_7" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="200 9 26 28" name="league_icon6" style="Overlapped">
+				<Property key="Image" value="icons.challenge.league_small_6" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="225 9 26 28" name="league_icon5" style="Overlapped">
+				<Property key="Image" value="icons.challenge.league_small_5" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="250 9 26 28" name="league_icon4" style="Overlapped">
+				<Property key="Image" value="icons.challenge.league_small_4" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="275 9 26 28" name="league_icon3" style="Overlapped">
+				<Property key="Image" value="icons.challenge.league_small_3" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="300 9 26 28" name="league_icon2" style="Overlapped">
+				<Property key="Image" value="icons.challenge.league_small_2" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="325 9 26 28" name="league_icon1" style="Overlapped">
+				<Property key="Image" value="icons.challenge.league_small_1" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="370 9 85 28" name="find" style="Overlapped">
+				<Property key="Caption" value="#{top.find_yourself}" />
+				<Property key="Visible" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="364 9 90 28" name="members" style="Overlapped">
+				<Property key="Caption" value="#{challenge_guild.members}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" name="challenge_panel" position="10 80 460 36">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="15 5 20 20" name="icon_description">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ItemWidget" skin="nx_item_38x33" position="10 2 38 33" name="item_container" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text10" position="46 1 200 31" name="description">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="240 80 230 36" name="goal_panel" style="Overlapped">
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel" position="5 5 219 26" name="goal_subpanel" align="Top Left">
+				<Property key="Colour" value="#969696" />
+				<Widget type="TextWidget" skin="ng_label_autosize" position="40 2 85 22" name="goal_label">
+					<Property key="TextAlign" value="Center" />
+					<Property key="WordWrap" value="true" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="134 2 85 22" name="goal_complete_label">
+					<Property key="TextAlign" value="Center" />
+					<Property key="WordWrap" value="true" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{challenge_goal.complete}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="7 2 38 33" name="reward_cell" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="140 4 85 28" style="Overlapped" name="goal_btn" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="5 115 475 198" name="list">
+			<Property key="ItemSize" value="38" />
+			<Widget type="TextWidget" skin="nx_label_text10" position="0 0 475 20" name="gathered_info">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Caption" value="#{challenge.gathered_text}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 150 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

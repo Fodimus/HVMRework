@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_fight_stat_hero_cell" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 39 39" name="Root">
+			<Widget type="Widget" skin="nx_mini_hero_cell_with_level" position="0 0 39 39" name="hero" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="30 0 10 10" name="soul">
+				<Property key="Image" value="icons.soul" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_fight_stat_hero_cell_with_level" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 38 35" name="Root" align="Stretch">
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon_small" position="3 0 35 35" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 20 16 16" name="level_icon" align="Bottom Left">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h3_gold" position="5 0 30 34" name="died">
+				<Property key="Caption" value="#{dead}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_new_fight_stat_hero_cell" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 38 35" name="Root" align="Stretch">
+			<Widget type="Widget" skin="nx_fight_stat_hero_cell_with_level" position="0 0 38 35" name="hero" align="Stretch" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="27 0 12 14" name="soul" align="Top Left">
+				<Property key="Image" value="icons.soul" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_new_fight_stat_pet_cell" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 38 35" name="Root">
+			<Widget type="Widget" skin="nx_fight_stat_pet_cell_with_level" position="0 0 38 35" name="hero" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="27 0 12 14" name="soul">
+				<Property key="Image" value="icons.soul" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_fight_stat_pet_cell_with_level" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 38 35" name="Root">
+			<Widget type="MaskImageWidget" skin="pet_shot_icon_35" position="3 0 35 35" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 20 16 16" name="level_icon" align="Bottom Left">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h3_gold" position="5 0 30 34" name="died">
+				<Property key="Caption" value="#{dead}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_new_fight_stat_titan_cell" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 38 35" name="Root">
+			<Widget type="Widget" skin="nx_fight_stat_titan_cell_with_level" position="0 0 38 35" name="hero" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="27 0 12 14" name="soul">
+				<Property key="Image" value="icons.soul" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_fight_stat_titan_cell_with_level" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 38 35" name="Root">
+			<Widget type="MaskImageWidget" skin="titan_shot_icon_35" position="3 0 35 35" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 20 16 16" name="level_icon" align="Bottom Left">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h3_gold" position="5 0 30 34" name="died">
+				<Property key="Caption" value="#{dead}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

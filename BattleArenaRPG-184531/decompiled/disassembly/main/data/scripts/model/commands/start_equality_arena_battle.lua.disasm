@@ -1,0 +1,344 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	9
+.source	"@shared/scripts/model/commands/start_equality_arena_battle.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.commands.base"
+.constant	k3	"model.hero"
+.constant	k4	"model.pet"
+.constant	k5	"model.defs"
+.constant	k6	"utils.unit_utils"
+.constant	k7	"class"
+.constant	k8	"arguments_def"
+.constant	k9	"heroes"
+.constant	k10	"type"
+.constant	k11	"table"
+.constant	k12	"opponent_rating"
+.constant	k13	"number"
+.constant	k14	"opponent_uid"
+.constant	k15	"string"
+.constant	k16	"_init"
+.constant	k17	"execute_impl"
+.constant	k18	"verify_start_units"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.commands.base"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.hero"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.pet"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.defs"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "utils.unit_utils"
+.line	6	call          r5     2     2
+.line	8	gettable      r6    r0    k7 ; k7 = "class"
+.line	8	move          r7    r1
+.line	8	call          r6     2     2
+.line	10	newtable      r7     0     3
+.line	11	newtable      r8     0     1
+.line	11	settable      r8   k10   k11 ; k11 = "table"
+.line	11	settable      r7    k9    r8 ; k9 = "heroes"
+.line	12	newtable      r8     0     1
+.line	12	settable      r8   k10   k13 ; k13 = "number"
+.line	12	settable      r7   k12    r8 ; k12 = "opponent_rating"
+.line	13	newtable      r8     0     1
+.line	13	settable      r8   k10   k15 ; k15 = "string"
+.line	13	settable      r7   k14    r8 ; k14 = "opponent_uid"
+.line	14	settable      r6    k8    r7 ; k8 = "arguments_def"
+.line	20	closure       r7    f0
+.line	18	settable      r6   k16    r7 ; k16 = "_init"
+.line	58	closure       r7    f1
+.line	22	settable      r6   k17    r7 ; k17 = "execute_impl"
+.line	80	closure       r7    f2
+.line	60	settable      r6   k18    r7 ; k18 = "verify_start_units"
+.line	82	return        r6     2
+.line	82	return        r0     1
+
+.function	main/f0
+
+.linedefined	18
+.lastlinedefined	20
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/commands/start_equality_arena_battle.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"start_equality_arena_battle"
+
+.line	19	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	19	gettable      r2    r2    k1 ; k1 = "_init"
+.line	19	move          r3    r0
+.line	19	loadk         r4    k2 ; k2 = "start_equality_arena" (truncated)
+.line	19	move          r5    r1
+.line	19	call          r2     4     1
+.line	20	return        r0     1
+
+.function	main/f1
+
+.linedefined	22
+.lastlinedefined	58
+.numparams	2
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/scripts/model/commands/start_equality_arena_battle.lua"
+
+.constant	k0	"ds"
+.constant	k1	"actions"
+.constant	k2	"equality_arena"
+.constant	k3	"get_info"
+.constant	k4	"exec_time"
+.constant	k5	"active"
+.constant	k6	"throw"
+.constant	k7	"event not active"
+.constant	k8	"user"
+.constant	k9	"get_arena_attack"
+.constant	k10	1
+.constant	k11	"zero attacks"
+.constant	k12	"divide_units"
+.constant	k13	"args"
+.constant	k14	"heroes"
+.constant	k15	"need more heroes"
+.constant	k16	5
+.constant	k17	"too many heroes"
+.constant	k18	"too many pets"
+.constant	k19	"verify_start_units"
+.constant	k20	"spend_arena_attack"
+.constant	k21	"rand"
+.constant	k22	"rand32"
+.constant	k23	"on_battle_start"
+.constant	k24	"opponent_rating"
+.constant	k25	"opponent_uid"
+.constant	k26	"battle_start_at"
+.constant	k27	"battle_id"
+.constant	k28	"dnt_show_spent"
+.constant	k29	"arena_attack"
+.constant	k30	true
+
+.line	23	gettable      r2    r1    k0 ; k0 = "ds"
+.line	23	gettable      r2    r2    k1 ; k1 = "actions"
+.line	23	gettable      r2    r2    k2 ; k2 = "equality_arena"
+.line	24	self          r3    r2    k3 ; k3 = "get_info"
+.line	24	gettable      r5    r1    k4 ; k4 = "exec_time"
+.line	24	call          r3     3     2
+.line	25	gettable      r4    r3    k5 ; k5 = "active"
+.line	25	test          r4     1
+.line	25	jmp            0   l13
+.line	26	gettable      r4    r0    k6 ; k6 = "throw"
+.line	26	loadk         r5    k7 ; k7 = "event not active"
+.line	26	call          r4     2     1
+.label	l13
+.line	29	gettable      r4    r1    k0 ; k0 = "ds"
+.line	29	gettable      r4    r4    k8 ; k8 = "user"
+.line	29	self          r4    r4    k9 ; k9 = "get_arena_attack"
+.line	29	gettable      r6    r1    k4 ; k4 = "exec_time"
+.line	29	call          r4     3     2
+.line	30	lt             0    r4   k10 ; k10 = 1
+.line	30	jmp            0   l23
+.line	31	gettable      r5    r0    k6 ; k6 = "throw"
+.line	31	loadk         r6   k11 ; k11 = "zero attacks"
+.line	31	call          r5     2     1
+.label	l23
+.line	34	self          r5    r0   k12 ; k12 = "divide_units"
+.line	34	gettable      r7    r0   k13 ; k13 = "args"
+.line	34	gettable      r7    r7   k14 ; k14 = "heroes"
+.line	34	call          r5     3     3
+.line	35	len           r7    r5
+.line	37	lt             0    r7   k10 ; k10 = 1
+.line	37	jmp            0   l33
+.line	38	gettable      r8    r0    k6 ; k6 = "throw"
+.line	38	loadk         r9   k15 ; k15 = "need more heroes"
+.line	38	call          r8     2     1
+.label	l33
+.line	40	lt             0   k16    r7 ; k16 = 5
+.line	40	jmp            0   l38
+.line	41	gettable      r8    r0    k6 ; k6 = "throw"
+.line	41	loadk         r9   k17 ; k17 = "too many heroes"
+.line	41	call          r8     2     1
+.label	l38
+.line	43	len           r8    r6
+.line	43	lt             0   k10    r8 ; k10 = 1
+.line	43	jmp            0   l44
+.line	44	gettable      r8    r0    k6 ; k6 = "throw"
+.line	44	loadk         r9   k18 ; k18 = "too many pets"
+.line	44	call          r8     2     1
+.label	l44
+.line	47	self          r8    r0   k19 ; k19 = "verify_start_units"
+.line	47	move         r10    r1
+.line	47	move         r11    r5
+.line	47	move         r12    r6
+.line	47	call          r8     5     1
+.line	49	gettable      r8    r1    k0 ; k0 = "ds"
+.line	49	gettable      r8    r8    k8 ; k8 = "user"
+.line	49	self          r8    r8   k20 ; k20 = "spend_arena_attack"
+.line	49	loadk        r10   k10 ; k10 = 1
+.line	49	gettable     r11    r1    k4 ; k4 = "exec_time"
+.line	49	move         r12    r0
+.line	49	call          r8     5     1
+.line	51	gettable      r8    r1   k21 ; k21 = "rand"
+.line	51	self          r8    r8   k22 ; k22 = "rand32"
+.line	51	call          r8     2     2
+.line	52	gettable      r9    r1    k0 ; k0 = "ds"
+.line	52	gettable      r9    r9    k2 ; k2 = "equality_arena"
+.line	52	self          r9    r9   k23 ; k23 = "on_battle_start"
+.line	52	move         r11    r8
+.line	52	gettable     r12    r1    k4 ; k4 = "exec_time"
+.line	52	gettable     r13    r0   k13 ; k13 = "args"
+.line	52	gettable     r13   r13   k24 ; k24 = "opponent_rating"
+.line	52	gettable     r14    r0   k13 ; k13 = "args"
+.line	52	gettable     r14   r14   k25 ; k25 = "opponent_uid"
+.line	52	call          r9     6     1
+.line	54	gettable      r9    r1    k4 ; k4 = "exec_time"
+.line	54	settable      r0   k26    r9 ; k26 = "battle_start_at"
+.line	55	settable      r0   k27    r8 ; k27 = "battle_id"
+.line	56	newtable      r9     0     0
+.line	56	settable      r0   k28    r9 ; k28 = "dnt_show_spent"
+.line	57	gettable      r9    r0   k28 ; k28 = "dnt_show_spent"
+.line	57	settable      r9   k29   k30 ; k30 = true
+.line	58	return        r0     1
+
+.function	main/f2
+
+.linedefined	60
+.lastlinedefined	80
+.numparams	4
+.is_vararg	0
+.maxstacksize	16
+.source	"@shared/scripts/model/commands/start_equality_arena_battle.lua"
+
+.upvalue	null	4	true
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	2	true
+.upvalue	null	5	true
+.upvalue	null	0	true
+
+.constant	k0	"ds"
+.constant	k1	"equality_arena"
+.constant	k2	"get_current_league"
+.constant	k3	"eq_arena_leagues"
+.constant	k4	"by_id"
+.constant	k5	"ipairs"
+.constant	k6	"check_pet_exist"
+.constant	k7	"id"
+.constant	k8	"units"
+.constant	k9	"max_h_arena"
+.constant	k10	"get_level"
+.constant	k11	"throw"
+.constant	k12	"pet is locked in league"
+.constant	k13	"get_season_heroes"
+.constant	k14	"check_hero_exist"
+.constant	k15	"legend_avail"
+.constant	k16	"is_premium"
+.constant	k17	"is_element_in_table"
+.constant	k18	"hero is locked in league"
+
+.line	61	gettable      r4    r1    k0 ; k0 = "ds"
+.line	61	gettable      r4    r4    k1 ; k1 = "equality_arena"
+.line	61	self          r4    r4    k2 ; k2 = "get_current_league"
+.line	61	call          r4     2     2
+.line	62	gettabup      r5    u0    k3 ; k3 = "eq_arena_leagues"
+.line	62	gettable      r5    r5    k4 ; k4 = "by_id"
+.line	62	gettable      r5    r5    r4
+.line	63	gettabup      r6    u1    k5 ; k5 = "ipairs"
+.line	63	move          r7    r3
+.line	63	call          r6     2     4
+.line	63	jmp            0   l30
+.label	l12
+.line	64	gettabup     r11    u2    k6 ; k6 = "check_pet_exist"
+.line	64	move         r12    r1
+.line	64	gettable     r13   r10    k7 ; k7 = "id"
+.line	64	call         r11     3     1
+.line	65	gettabup     r11    u0    k8 ; k8 = "units"
+.line	65	gettable     r11   r11    k4 ; k4 = "by_id"
+.line	65	gettable     r12   r10    k7 ; k7 = "id"
+.line	65	gettable     r11   r11   r12
+.line	66	gettable     r12    r5    k9 ; k9 = "max_h_arena"
+.line	66	test         r12     0
+.line	66	jmp            0   l30
+.line	66	gettable     r12   r11   k10 ; k10 = "get_level"
+.line	66	gettable     r13    r5    k9 ; k9 = "max_h_arena"
+.line	66	lt             0   r13   r12
+.line	66	jmp            0   l30
+.line	67	gettable     r12    r0   k11 ; k11 = "throw"
+.line	67	loadk        r13   k12 ; k12 = "pet is locked in lea" (truncated)
+.line	67	call         r12     2     1
+.label	l30
+.line	63	tforcall      r6     2
+.line	63	tforloop      r8   l12
+.line	70	gettable      r6    r1    k0 ; k0 = "ds"
+.line	70	gettable      r6    r6    k1 ; k1 = "equality_arena"
+.line	70	self          r6    r6   k13 ; k13 = "get_season_heroes"
+.line	70	call          r6     2     2
+.line	71	gettabup      r7    u1    k5 ; k5 = "ipairs"
+.line	71	move          r8    r2
+.line	71	call          r7     2     4
+.line	71	jmp            0   l72
+.label	l40
+.line	72	gettabup     r12    u3   k14 ; k14 = "check_hero_exist"
+.line	72	move         r13    r1
+.line	72	gettable     r14   r11    k7 ; k7 = "id"
+.line	72	call         r12     3     1
+.line	73	gettabup     r12    u0    k8 ; k8 = "units"
+.line	73	gettable     r12   r12    k4 ; k4 = "by_id"
+.line	73	gettable     r13   r11    k7 ; k7 = "id"
+.line	73	gettable     r12   r12   r13
+.line	74	gettable     r13    r5    k9 ; k9 = "max_h_arena"
+.line	74	test         r13     0
+.line	74	jmp            0   l55
+.line	74	gettable     r13   r12   k10 ; k10 = "get_level"
+.line	74	gettable     r14    r5    k9 ; k9 = "max_h_arena"
+.line	74	lt             1   r14   r13
+.line	74	jmp            0   l63
+.label	l55
+.line	74	gettable     r13    r5   k15 ; k15 = "legend_avail"
+.line	74	test         r13     1
+.line	74	jmp            0   l72
+.line	74	gettabup     r13    u4   k16 ; k16 = "is_premium"
+.line	74	gettable     r14   r12    k7 ; k7 = "id"
+.line	74	call         r13     2     2
+.line	74	test         r13     0
+.line	74	jmp            0   l72
+.label	l63
+.line	75	gettabup     r13    u5   k17 ; k17 = "is_element_in_table"
+.line	75	move         r14    r6
+.line	75	gettable     r15   r11    k7 ; k7 = "id"
+.line	75	call         r13     3     2
+.line	75	test         r13     1
+.line	75	jmp            0   l72
+.line	76	gettable     r13    r0   k11 ; k11 = "throw"
+.line	76	loadk        r14   k18 ; k18 = "hero is locked in le" (truncated)
+.line	76	call         r13     2     1
+.label	l72
+.line	71	tforcall      r7     2
+.line	71	tforloop      r9   l40
+.line	80	return        r0     1
+

@@ -1,0 +1,527 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="pet_cell_frame_62" size="62 62" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 9 9" align="Left Top">
+			<State name="normal" offset="1 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 44 9" align="HStretch Top">
+			<State name="normal" offset="10 1 44 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="53 0 9 9" align="Right Top">
+			<State name="normal" offset="54 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 9 9 44" align="Left VStretch">
+			<State name="normal" offset="1 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 9 44 44" align="HStretch VStretch">
+			<State name="normal" offset="10 10 44 44" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="53 9 9 44" align="Right VStretch">
+			<State name="normal" offset="54 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 53 9 9" align="Left Bottom">
+			<State name="normal" offset="1 54 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 53 44 9" align="HStretch Bottom">
+			<State name="normal" offset="10 54 44 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="53 53 9 9" align="Right Bottom">
+			<State name="normal" offset="54 54 9 9" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_cell_mask_62" size="62 62" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="MaskSubSkin" offset="0 0 9 9" align="Left Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="65 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 0 44 9" align="HStretch Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="74 1 44 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="53 0 9 9" align="Right Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="118 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 9 9 44" align="Left VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="65 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 9 44 44" align="HStretch VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="74 10 44 44" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="53 9 9 44" align="Right VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="118 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 53 9 9" align="Left Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="65 54 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 53 44 9" align="HStretch Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="74 54 44 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="53 53 9 9" align="Right Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="118 54 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 0 9 9" align="Left Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="65 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 0 44 9" align="HStretch Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="74 1 44 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="53 0 9 9" align="Right Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="118 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 9 9 44" align="Left VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="65 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 9 44 44" align="HStretch VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="74 10 44 44" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="53 9 9 44" align="Right VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="118 10 9 44" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 53 9 9" align="Left Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="65 54 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 53 44 9" align="HStretch Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="74 54 44 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="53 53 9 9" align="Right Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="118 54 9 9" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 62 62" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_cell_frame_35" size="35 35" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 9 9" align="Left Top">
+			<State name="normal" offset="129 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 17 9" align="HStretch Top">
+			<State name="normal" offset="138 1 17 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="26 0 9 9" align="Right Top">
+			<State name="normal" offset="155 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 9 9 17" align="Left VStretch">
+			<State name="normal" offset="129 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 9 17 17" align="HStretch VStretch">
+			<State name="normal" offset="138 10 17 17" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="26 9 9 17" align="Right VStretch">
+			<State name="normal" offset="155 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 26 9 9" align="Left Bottom">
+			<State name="normal" offset="129 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 26 17 9" align="HStretch Bottom">
+			<State name="normal" offset="138 27 17 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="26 26 9 9" align="Right Bottom">
+			<State name="normal" offset="155 27 9 9" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_cell_mask_35" size="35 35" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="MaskSubSkin" offset="0 0 9 9" align="Left Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="166 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 0 17 9" align="HStretch Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="175 1 17 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="26 0 9 9" align="Right Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="192 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 9 9 17" align="Left VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="166 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 9 17 17" align="HStretch VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="175 10 17 17" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="26 9 9 17" align="Right VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="192 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 26 9 9" align="Left Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="166 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="9 26 17 9" align="HStretch Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="175 27 17 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="26 26 9 9" align="Right Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="192 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 0 9 9" align="Left Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="166 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 0 17 9" align="HStretch Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="175 1 17 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="26 0 9 9" align="Right Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="192 1 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 9 9 17" align="Left VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="166 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 9 17 17" align="HStretch VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="175 10 17 17" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="26 9 9 17" align="Right VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="192 10 9 17" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="0 26 9 9" align="Left Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="166 27 9 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="9 26 17 9" align="HStretch Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="175 27 17 9" />
+		</BasisSkin>
+		<BasisSkin type="DelayedOverrideMaskSubSkin" offset="26 26 9 9" align="Right Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="192 27 9 9" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 35 35" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_cell_corners_1" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_1" offset="237 16 16 16" color="#ffffff" />
+			<State name="disabled_1" offset="237 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_1" offset="252 1 16 16" color="#ffffff" />
+			<State name="disabled_1" offset="252 1 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_1" offset="237 1 15 15" color="#ffffff" />
+			<State name="disabled_1" offset="237 1 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 15 16 16" align="Right Bottom">
+			<State name="normal_1" offset="252 16 16 16" color="#ffffff" />
+			<State name="disabled_1" offset="252 16 16 16" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_cell_corners_2" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_2" offset="270 16 16 16" color="#ffffff" />
+			<State name="disabled_2" offset="270 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_2" offset="285 1 16 16" color="#ffffff" />
+			<State name="disabled_2" offset="285 1 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_2" offset="270 1 15 15" color="#ffffff" />
+			<State name="disabled_2" offset="270 1 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 15 16 16" align="Right Bottom">
+			<State name="normal_2" offset="285 16 16 16" color="#ffffff" />
+			<State name="disabled_2" offset="285 16 16 16" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_cell_corners_3" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_3" offset="303 16 16 16" color="#ffffff" />
+			<State name="disabled_3" offset="303 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_3" offset="318 1 16 16" color="#ffffff" />
+			<State name="disabled_3" offset="318 1 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_4" offset="303 16 16 16" color="#ffffff" />
+			<State name="disabled_4" offset="303 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_4" offset="318 1 16 16" color="#ffffff" />
+			<State name="disabled_4" offset="318 1 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_3" offset="303 1 15 15" color="#ffffff" />
+			<State name="disabled_3" offset="303 1 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 15 16 16" align="Right Bottom">
+			<State name="normal_3" offset="318 16 16 16" color="#ffffff" />
+			<State name="disabled_3" offset="318 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_4" offset="303 1 15 15" color="#ffffff" />
+			<State name="disabled_4" offset="303 1 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 15 16 16" align="Right Bottom">
+			<State name="normal_4" offset="318 16 16 16" color="#ffffff" />
+			<State name="disabled_4" offset="318 16 16 16" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_cell_corners_4" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_4" offset="336 16 16 16" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_4" offset="351 1 16 16" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 0 16 16" align="Left Top">
+			<State name="normal_4" offset="336 1 16 16" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 15 16 16" align="Right Bottom">
+			<State name="normal_4" offset="351 16 16 16" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_cell_corners_5" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_5" offset="369 16 16 16" color="#ffffff" />
+			<State name="disabled_5" offset="369 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_5" offset="384 1 16 16" color="#ffffff" />
+			<State name="disabled_5" offset="384 1 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_5" offset="369 1 15 15" color="#ffffff" />
+			<State name="disabled_5" offset="369 1 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 15 16 16" align="Right Bottom">
+			<State name="normal_5" offset="384 16 16 16" color="#ffffff" />
+			<State name="disabled_5" offset="384 16 16 16" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_cell_corners_6" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_6" offset="402 16 16 16" color="#ffffff" />
+			<State name="disabled_6" offset="402 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_6" offset="417 1 16 16" color="#ffffff" />
+			<State name="disabled_6" offset="417 1 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_6" offset="402 1 15 15" color="#ffffff" />
+			<State name="disabled_6" offset="402 1 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 15 16 16" align="Right Bottom">
+			<State name="normal_6" offset="417 16 16 16" color="#ffffff" />
+			<State name="disabled_6" offset="417 16 16 16" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_panel_line" size="18 24" texture="ui/pets/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 7 8" align="Left Top">
+			<State name="normal" offset="237 34 7 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 7 8" align="Left VStretch">
+			<State name="normal" offset="237 42 7 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 16 7 8" align="Left Bottom">
+			<State name="normal" offset="237 50 7 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 0 4 8" align="HStretch Top">
+			<State name="normal" offset="244 34 4 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 8 4 8" align="HStretch VStretch">
+			<State name="normal" offset="244 42 4 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 16 4 8" align="HStretch Bottom">
+			<State name="normal" offset="244 50 4 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 0 7 8" align="Right Top">
+			<State name="normal" offset="248 34 7 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 8 7 8" align="Right VStretch">
+			<State name="normal" offset="248 42 7 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 16 7 8" align="Right Bottom">
+			<State name="normal" offset="248 50 7 8" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_panel_corners_1" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_1" offset="237 16 16 16" color="#ffffff" />
+			<State name="disabled_1" offset="237 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_1" offset="252 1 16 16" color="#ffffff" />
+			<State name="disabled_1" offset="252 1 16 16" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_panel_corners_2" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_2" offset="270 16 16 16" color="#ffffff" />
+			<State name="disabled_2" offset="270 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_2" offset="285 1 16 16" color="#ffffff" />
+			<State name="disabled_2" offset="285 1 16 16" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_panel_corners_3" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_3" offset="303 16 16 16" color="#ffffff" />
+			<State name="disabled_3" offset="303 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_3" offset="318 1 16 16" color="#ffffff" />
+			<State name="disabled_3" offset="318 1 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_4" offset="303 16 16 16" color="#ffffff" />
+			<State name="disabled_4" offset="303 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_4" offset="318 1 16 16" color="#ffffff" />
+			<State name="disabled_4" offset="318 1 16 16" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_panel_corners_4" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_4" offset="336 16 16 16" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_4" offset="351 1 16 16" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_panel_corners_5" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_5" offset="369 16 16 16" color="#ffffff" />
+			<State name="disabled_5" offset="369 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_5" offset="384 1 16 16" color="#ffffff" />
+			<State name="disabled_5" offset="384 1 16 16" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_panel_corners_6" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 15 16 16" align="Left Bottom">
+			<State name="normal_6" offset="402 16 16 16" color="#ffffff" />
+			<State name="disabled_6" offset="402 16 16 16" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="15 0 16 16" align="Right Top">
+			<State name="normal_6" offset="417 1 16 16" color="#ffffff" />
+			<State name="disabled_6" offset="417 1 16 16" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_corner_corners_1" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_1" offset="237 1 15 15" color="#ffffff" />
+			<State name="disabled_1" offset="237 1 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_corner_corners_2" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_2" offset="270 1 15 15" color="#ffffff" />
+			<State name="disabled_2" offset="270 1 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_corner_corners_3" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_3" offset="303 1 15 15" color="#ffffff" />
+			<State name="disabled_3" offset="303 1 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_4" offset="303 1 15 15" color="#ffffff" />
+			<State name="disabled_4" offset="303 1 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_corner_corners_4" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 16 16" align="Left Top">
+			<State name="normal_4" offset="336 1 16 16" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_corner_corners_5" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_5" offset="369 1 15 15" color="#ffffff" />
+			<State name="disabled_5" offset="369 1 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="pet_corner_corners_6" size="31 31" texture="ui/pets/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_6" offset="402 1 15 15" color="#ffffff" />
+			<State name="disabled_6" offset="402 1 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gold_frame_bg" size="32 32" texture="ui/pets/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal" offset="203 1 15 15" />
+			<State name="disabled" offset="203 1 15 15" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="15 0 2 15" align="HStretch Top">
+			<State name="normal" offset="218 1 2 15" />
+			<State name="disabled" offset="218 1 2 15" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="17 0 15 15" align="Right Top">
+			<State name="normal" offset="220 1 15 15" />
+			<State name="disabled" offset="220 1 15 15" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 15 15 2" align="Left VStretch">
+			<State name="normal" offset="203 16 15 2" />
+			<State name="disabled" offset="203 16 15 2" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="15 15 2 2" align="Stretch">
+			<State name="normal" offset="218 16 2 2" />
+			<State name="disabled" offset="218 16 2 2" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="17 15 15 2" align="Right VStretch">
+			<State name="normal" offset="220 16 15 2" />
+			<State name="disabled" offset="220 16 15 2" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 17 15 15" align="Left Bottom">
+			<State name="normal" offset="203 18 15 15" />
+			<State name="disabled" offset="203 18 15 15" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="15 17 2 15" align="HStretch Bottom">
+			<State name="normal" offset="218 18 2 15" />
+			<State name="disabled" offset="218 18 2 15" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="17 17 15 15" align="Right Bottom">
+			<State name="normal" offset="220 18 15 15" />
+			<State name="disabled" offset="220 18 15 15" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_dark_bg" size="7 7" texture="ui/pets/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 3 3" align="Left Top">
+			<State name="normal" offset="257 34 3 3" />
+			<State name="disabled" offset="257 34 3 3" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="3 0 1 3" align="HStretch Top">
+			<State name="normal" offset="260 34 1 3" />
+			<State name="disabled" offset="260 34 1 3" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="4 0 3 3" align="Right Top">
+			<State name="normal" offset="261 34 3 3" />
+			<State name="disabled" offset="261 34 3 3" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 3 3 1" align="Left VStretch">
+			<State name="normal" offset="257 37 3 1" />
+			<State name="disabled" offset="257 37 3 1" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="3 3 1 1" align="Stretch">
+			<State name="normal" offset="260 37 1 1" />
+			<State name="disabled" offset="260 37 1 1" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="4 3 3 1" align="Right VStretch">
+			<State name="normal" offset="261 37 3 1" />
+			<State name="disabled" offset="261 37 3 1" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 4 3 3" align="Left Bottom">
+			<State name="normal" offset="257 38 3 3" />
+			<State name="disabled" offset="257 38 3 3" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="3 4 2 3" align="HStretch Bottom">
+			<State name="normal" offset="260 38 2 3" />
+			<State name="disabled" offset="260 38 2 3" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="4 4 3 3" align="Right Bottom">
+			<State name="normal" offset="261 38 3 3" />
+			<State name="disabled" offset="261 38 3 3" />
+		</BasisSkin>
+	</Resource>
+</MyGUI>

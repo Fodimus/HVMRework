@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 470 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="6 5 80 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 4 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="22 1 66 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="87 5 340 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 113 27" name="goto_season_shop">
+				<Property key="Caption" value="#{depths_chaos.season_shop_tab}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="113 0 113 27" name="goto_shop">
+				<Property key="Caption" value="#{depths_chaos.shop_tab}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="226 0 114 27" name="goto_souls_shop">
+				<Property key="Caption" value="#{depths_chaos.souls_tab}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="12 37 232 27" name="resource_panel">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 70 26" name="add_coins_panel">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Widget type="TextBox" skin="nx_label_h2" position="4 2 42 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_coins" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="48 3 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="depths_chaos_coins" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 70 26" name="add_souls_panel">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Widget type="TextBox" skin="nx_label_h2" position="4 2 42 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_souls" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="48 3 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="depths_chaos_souls" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="76 0 70 26" name="add_coins2_panel">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Widget type="TextBox" skin="nx_label_h2" position="4 2 42 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_coins" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="48 3 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="depths_chaos_coins2" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="152 0 80 26" name="add_gems_label_button">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 33 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_gems" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="58 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="gems" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="92 0 11 11" name="notification">
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="250 37 122 28" name="refresh_panel">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 0 122 26">
+				<Widget type="TextBox" skin="nx_label_h3" position="6 1 110 24" name="refresh_label">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" style="Overlapped" position="378 36 80 28" name="refresh">
+			<Property key="Caption" value="#{shop.refresh_for}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 60 464 254" name="window_content" />
+	</Widget>
+</MyGUI>

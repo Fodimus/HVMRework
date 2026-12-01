@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 279 70" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextBox" skin="nx_label_h2" position="7 4 200 14" name="name" align="Top Left">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="100 4 125 20" name="power_line">
+			<Widget type="Widget" skin="nx_common_power_progress_mini" position="5 3 48 12" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="53 2 29 12" name="power_percent">
+				<Property key="TextAlign" value="HCenter VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="82 2 28 12" name="power">
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="ng_common_power_icon" position="111 2 12 14">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 30 270 26" align="Right Top">
+			<Widget type="TextBox" skin="nx_label_h2" position="10 5 240 14" name="heroes_empty" align="Top Left">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Caption" value="#{islands.mine_production.heroes_empty}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="9 25 260 50" name="units_container" align="Stretch" />
+		<Widget type="XButton" skin="nx_common_gold_button" position="226 3 48 20" name="setup" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_gear" position="15 1 18 18">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

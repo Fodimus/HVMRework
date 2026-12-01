@@ -1,0 +1,557 @@
+═══════════════════════════════════════════════════════════════════════════════
+                          STEAM MODULES - USAGE GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+СОДЕРЖАНИЕ:
+  1. Обзор модулей
+  2. Установка и базовая настройка
+  3. Steam Achievements (Достижения)
+  4. Steam Monetization (Монетизация)
+  4.5 Regional Pricing (Региональные цены)
+  5. Steam DLC (Downloadable Content)
+  6. Примеры кода
+
+═══════════════════════════════════════════════════════════════════════════════
+1. ОБЗОР МОДУЛЕЙ
+═══════════════════════════════════════════════════════════════════════════════
+
+Модуль состоит из нескольких частей:
+
+  Core/               - Базовые компоненты Steam SDK
+  Bridge/             - Абстракция Steam API (ISteamBridge)
+  Achievements/       - Система достижений Steam
+  Monetization/       - Система покупок через Steam (опционально)
+    RegionalPricing/  - Региональные цены (опционально, внутри Monetization)
+
+Namespace: GreenT.Modules.Steam.*
+
+Зависимости:
+  - Steamworks.NET (обязательно)
+  - Zenject (обязательно)
+  - UniRx (обязательно)
+  - GreenT.Modules.Saves (опционально, для Monetization)
+
+═══════════════════════════════════════════════════════════════════════════════
+2. УСТАНОВКА И БАЗОВАЯ НАСТРОЙКА
+═══════════════════════════════════════════════════════════════════════════════
+
+ШАГ 1: Установить Steamworks.NET
+  - Скачать с https://github.com/rlabrecque/Steamworks.NET
+  - Добавить в проект Unity
+  - Создать файл steam_appid.txt в корне проекта с AppID вашего приложения
+
+ШАГ 2: Реализовать обязательные интерфейсы
+
+  A) IExceptionHandler (Core/IExceptionHandler.cs)
+     Обрабатывает ошибки Steam SDK
+
+     Что реализовать:
+     - void Handle(Exception exception) - логирование/обработка ошибок
+
+  B) IGameStarter (Core/IGameStarter.cs)
+     Уведомляет модуль о старте игры для начала отслеживания достижений
+
+     Что реализовать:
+     - IObservable<bool> IsGameActive { get; } - состояние игры
+     - void StartGame() - вызвать когда игра готова
+
+  См. Examples/Core/ для базовых имплементаций!
+
+ШАГ 3: Установить модуль через Zenject
+
+  Создайте MonoInstaller в своем проекте:
+  - Забинжить IExceptionHandler → своя реализация
+  - Забинжить IGameStarter → своя реализация
+  - Вызвать SteamBridgeInstaller.Install(Container)
+
+  См. Examples/ExampleSteamInstaller.cs для полного примера!
+
+ШАГ 4: Инициализировать Steam
+
+  В MonoBehaviour или точке входа:
+  - Inject ISteamBridge
+  - Вызвать _steamBridge.InitAuth(callback) при старте
+  - В callback получить User с данными Steam
+
+  После успешной авторизации Steam модуль готов к работе.
+
+═══════════════════════════════════════════════════════════════════════════════
+3. STEAM ACHIEVEMENTS (Достижения)
+═══════════════════════════════════════════════════════════════════════════════
+
+3.1 БАЗОВАЯ УСТАНОВКА
+  Модуль достижений устанавливается автоматически через SteamBridgeInstaller.
+
+  Включает:
+    - AchievementService       (работа с Steam API)
+    - AchievementProvider      (список достижений)
+    - AchievementStats         (отслеживание статистики)
+    - AchievementEntryPoint    (автозапуск трекеров)
+
+3.2 НАСТРОЙКА ДОСТИЖЕНИЙ В STEAM
+
+  1. Зайти в Steamworks Partner (partner.steamgames.com)
+  2. Stats & Achievements → Achievements
+  3. Создать достижения с API Names
+  4. Опубликовать изменения
+
+3.3 ДОБАВЛЕНИЕ ДОСТИЖЕНИЙ В КОД
+
+  1. Добавить enum в AchievementIdType.cs:
+
+     public enum AchievementIdType
+     {
+         ACH_COMPLETE_LEVEL_5 = 0,
+         ACH_COLLECT_100_COINS = 1,
+         // ... ваши достижения
+     }
+
+  2. Создать DTO для достижения:
+
+     var achievement = new AchievementDTO(
+         AchievementIdType.ACH_COMPLETE_LEVEL_5,
+         "Level Master",
+         "Complete level 5");
+
+3.4 СОЗДАНИЕ ТРЕКЕРОВ ДОСТИЖЕНИЙ
+
+  Трекеры автоматически отслеживают игровые события и разблокируют достижения.
+
+  Шаг 1: Реализовать IAchievementTrackerFactory
+     - Create(AchievementIdType) → возвращает ITrackService или null
+
+  Шаг 2: Создать свои трекеры
+     - Реализовать ITrackService
+     - В Track() подписаться на игровые события
+     - При выполнении условия вызвать _achievementService.UnlockAchievement()
+
+  Шаг 3: Зарегистрировать фабрику в Zenject
+     - Container.Bind<IAchievementTrackerFactory>().To<YourFactory>()
+
+  См. Examples/Achievements/ для примеров трекеров!
+
+3.5 РУЧНАЯ РАЗБЛОКИРОВКА ДОСТИЖЕНИЙ
+
+  Можно разблокировать достижения без трекеров:
+
+  [Inject] private AchievementService _achievementService;
+
+  // Разблокировать достижение
+  var achievement = new AchievementDTO(...);
+  _achievementService.UnlockAchievement(achievement);
+
+  // Проверить статус
+  bool isUnlocked = _achievementService.IsComplete(achievement);
+
+  // Обновить статистику
+  _achievementService.SetStat("STAT_LEVELS_COMPLETED", 5);
+  _achievementService.UpdateStats();
+
+═══════════════════════════════════════════════════════════════════════════════
+4. STEAM MONETIZATION (Монетизация)
+═══════════════════════════════════════════════════════════════════════════════
+
+ВНИМАНИЕ: Модуль монетизации требует дополнительные зависимости!
+
+4.1 ТРЕБОВАНИЯ
+  - GreenT.Modules.Saves (ISaveNotifier)
+  - HTTP слой для запросов к вашему серверу (GreenT.Net или аналог)
+
+4.2 БАЗОВАЯ УСТАНОВКА
+
+  1. Установить модуль:
+     SteamMonetizationInstaller.Install(Container);
+
+  2. Забинжить ISaveNotifier:
+     Container.Bind<ISaveNotifier>()
+         .FromInstance(Container.Resolve<SaveNotifier>())
+         .AsSingle();
+
+  3. Настроить HTTP запросы к вашему серверу (см. Examples/Monetization/Requests/)
+
+4.3 СЕРВЕРНАЯ ЧАСТЬ
+
+  Steam монетизация требует серверную часть для:
+  - Создания заказов (checkout)
+  - Подтверждения платежей (confirm)
+  - Выдачи покупок игроку (received)
+
+  API endpoints (примеры):
+  - POST /steam/checkout - создать заказ
+  - POST /steam/confirm - подтвердить оплату
+  - POST /steam/received - отметить покупку как выданную
+
+  См. Steamworks документацию: Microtransactions (In-Game Purchases)
+
+4.4 ОБРАБОТКА ПОКУПОК
+
+  [Inject] private MonetizationRecorder _recorder;
+
+  // Записать покупку (после получения callback от Steam)
+  var purchaseData = new SteamPaymentData { order_id = ..., item_id = ... };
+  _recorder.Record(purchaseData);
+
+  // Подтвердить на сервере (после сохранения в игре)
+  _recorder.Approve(purchaseData).Subscribe(_ => Debug.Log("Purchase confirmed"));
+
+═══════════════════════════════════════════════════════════════════════════════
+4.5 REGIONAL PRICING (Региональные цены)
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️  ВАЖНО: ПОЛЕ "id" В LocalizedPrice
+──────────────────────────────────────
+  Каждая цена идентифицируется строковым полем id (paymentId), например:
+  "id": "cwcvaw1p1393098"
+
+  ВОЗМОЖНО, в вашем проекте от таких строковых id уже отошли. Если это так
+  и JSON с сервера больше не содержит поля id — нужна доработка:
+
+  Что менять:
+    - BasePriceResolver.GetPrices() — заменить x.id на другой ключ
+    - LocalizedPriceService.GetByPaymentId() — заменить на новый метод поиска
+
+  Если id нет совсем — можно хранить цены упорядоченным списком и обращаться
+  по индексу, соответствующему порядку продуктов. Тогда поле id можно
+  удалить из LocalizedPrice.
+
+  Пока неизвестно — ПРОВЕРИТЬ формат JSON который отдаёт ваш сервер.
+
+4.5.1 ЧТО ДЕЛАЕТ ЭТОТ ПОДМОДУЛЬ
+
+  Подтягивает с сервера таблицу цен для 23 регионов и предоставляет нужную
+  цену по региону Steam-аккаунта пользователя.
+
+  Поддерживаемые регионы:
+    US, RU, ES, PT, DE, FR, IT, PL, BR, IN, MX, HK, TW, CA, UA, AU,
+    VN, TH, JP, KZ, LT, nutaku, erolabs
+
+4.5.2 ВЫБОР РЕЗОЛВЕРА
+
+  Есть два резолвера на выбор:
+
+  A) RegionPriceResolver — для Steam
+     Определяет регион автоматически: после InitAuth делает POST на
+     steam_auth/shop и получает country от сервера.
+
+  B) DefaultRegionPriceResolver — для фиксированного региона
+     Регион передаётся строкой в конструктор. Подходит для Nutaku, Erolabs,
+     тестирования или платформ без геолокации.
+
+4.5.3 УСТАНОВКА ЧЕРЕЗ ZENJECT
+
+  // --- Вариант A: Steam (регион с сервера) ---
+  Container.BindInterfacesAndSelfTo<RegionPriceResolver>().AsSingle();
+  Container.Bind<SteamRegionRequest>()
+      .AsSingle()
+      .WithArguments("https://greent-s.com/steam_auth/shop");
+
+  // --- Вариант B: Фиксированный регион ---
+  Container.BindInterfacesAndSelfTo<DefaultRegionPriceResolver>().AsSingle()
+      .WithArguments("US");
+
+  // Общее для обоих вариантов:
+  Container.BindInterfacesAndSelfTo<LocalizedPriceManager>().AsSingle();
+  Container.Bind<LocalizedPriceInitializer>().AsSingle();
+  Container.Bind<LocalizedPriceService>().AsSingle();
+
+4.5.4 ПОРЯДОК ВЫЗОВОВ (для Steam)
+
+  ВАЖНО: OnAuth() должен вызваться ДО Initialize(), иначе регион будет null.
+
+  steamBridge.InitAuth(user =>
+  {
+      regionPriceResolver.OnAuth();   // 1. Запрашивает регион с сервера
+      // ...
+      // 2. Позже, когда JSON с ценами загружен:
+      localizedPriceInitializer.Initialize(parsedProducts).Subscribe(...);
+  });
+
+4.5.5 ФОРМАТ JSON С ЦЕНАМИ
+
+  Ожидается массив объектов:
+
+  [
+    { "id": "cwcvaw1p1393098", "US": 9.99, "RU": 299, "DE": 8.99, "FR": 8.99, ... },
+    { "id": "another_id",      "US": 4.99, "RU": 149, ... }
+  ]
+
+  Дополнительные поля:
+    "is_giving_points": true   — покупка даёт поинты
+    "points_qty": 100          — количество поинтов
+
+4.5.6 ИСПОЛЬЗОВАНИЕ ЦЕН В ПРОЕКТЕ
+
+  // Получить цену лота (после Initialize):
+  decimal price = regionPriceResolver.Prices["cwcvaw1p1393098"];
+
+  // Цена в USD для аналитики:
+  decimal usdPrice = regionPriceResolver.GetPriceConvertedToUS("cwcvaw1p1393098");
+
+  // Поинты за покупку:
+  var info = localizedPriceService.GetByPaymentId("cwcvaw1p1393098");
+  if (info != null && info.IsGivingPoints)
+      GivePoints(info.PointsQty);
+
+  // Для передачи цены при checkout:
+  string priceStr = price.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+
+  // Текущий регион:
+  string region = regionPriceResolver.CurrentRegion;  // "DE", "US", ...
+
+4.5.7 ФАЙЛЫ ПОДМОДУЛЯ
+
+  Monetization/RegionalPricing/
+    IRegionPriceResolver.cs       - интерфейс резолвера
+    LocalizedPrice.cs             - модель данных (id + цены по регионам)
+    LocalizedPriceManager.cs      - хранилище цен
+    LocalizedPriceInitializer.cs  - инициализация из JSON
+    BasePriceResolver.cs          - абстрактный базовый резолвер
+    DefaultRegionPriceResolver.cs - резолвер с фиксированным регионом
+    RegionPriceResolver.cs        - резолвер для Steam (через HTTP)
+    SteamRegionRequest.cs         - POST steam_auth/shop
+    LocalizedPriceService.cs      - lookup цены по paymentId
+    README.txt                    - детальная документация
+
+═══════════════════════════════════════════════════════════════════════════════
+5. STEAM DLC (Downloadable Content)
+═══════════════════════════════════════════════════════════════════════════════
+
+5.1 ЧТО ТАКОЕ DLC В STEAM
+
+  DLC (Downloadable Content) - дополнительный контент для игры, который:
+  - Продается отдельно от основной игры
+  - Имеет свой AppID в Steam
+  - Проверяется через Steam API на наличие у пользователя
+  - Может быть бесплатным или платным
+
+5.2 НАСТРОЙКА DLC В STEAMWORKS
+
+  1. Зайти в Steamworks Partner → Your Application → DLC
+  2. Создать новый DLC:
+     - Указать название, описание, цену
+     - Получить уникальный AppID для DLC
+  3. Опубликовать DLC
+  4. Связать DLC с основной игрой
+
+5.3 ПРОВЕРКА ВЛАДЕНИЯ DLC В КОДЕ
+
+  Steamworks.NET предоставляет API для проверки DLC:
+
+  using Steamworks;
+
+  // Проверить владеет ли пользователь DLC
+  uint dlcAppId = 12345; // AppID вашего DLC
+  bool isDlcOwned = SteamApps.BIsDlcInstalled(new AppId_t(dlcAppId));
+
+  if (isDlcOwned)
+  {
+      // Пользователь владеет DLC - разрешить доступ к контенту
+      UnlockDlcContent();
+  }
+
+5.4 ПОЛУЧЕНИЕ СПИСКА ВСЕХ DLC
+
+  // Количество DLC для текущей игры
+  int dlcCount = SteamApps.GetDLCCount();
+
+  for (int i = 0; i < dlcCount; i++)
+  {
+      AppId_t appID;
+      bool available;
+      string name;
+
+      bool success = SteamApps.BGetDLCDataByIndex(i, out appID, out available, out name, 128);
+
+      if (success)
+      {
+          Debug.Log($"DLC: {name}, AppID: {appID}, Available: {available}");
+
+          // Проверить установлен ли
+          bool isInstalled = SteamApps.BIsDlcInstalled(appID);
+      }
+  }
+
+5.5 ПОДПИСКА НА СОБЫТИЯ DLC
+
+  Используйте Steam callbacks для отслеживания установки/удаления DLC:
+
+  using Steamworks;
+  using UniRx;
+
+  public class DlcManager
+  {
+      private Callback<DlcInstalled_t> _dlcInstalledCallback;
+
+      public void Initialize()
+      {
+          // Подписка на событие установки DLC
+          _dlcInstalledCallback = Callback<DlcInstalled_t>.Create(OnDlcInstalled);
+      }
+
+      private void OnDlcInstalled(DlcInstalled_t callback)
+      {
+          Debug.Log($"DLC Installed: AppID = {callback.m_nAppID}");
+
+          // Разблокировать контент DLC
+          UnlockDlcContent(callback.m_nAppID);
+      }
+
+      private void UnlockDlcContent(AppId_t dlcAppId)
+      {
+          // Ваша логика разблокировки контента
+      }
+  }
+
+5.6 ИНТЕГРАЦИЯ С МОДУЛЕМ STEAM
+
+  ⭐ См. Examples/DLC/ для готовых к использованию классов:
+  - ExampleDlcService.cs - основной сервис
+  - ExampleContentUnlocker.cs - система разблокировки
+  - ExampleDlcInstaller.cs - Zenject инсталлер
+  - ExampleDlcChecker.cs - компонент для отладки
+  - README_DLC.txt - подробная документация
+
+  Рекомендуемый подход - создать DlcService в вашем проекте (или использовать ExampleDlcService):
+
+  public class DlcService
+  {
+      private readonly ISteamBridge _steamBridge;
+      private Callback<DlcInstalled_t> _dlcCallback;
+
+      [Inject]
+      public DlcService(ISteamBridge steamBridge)
+      {
+          _steamBridge = steamBridge;
+      }
+
+      public void Initialize()
+      {
+          _dlcCallback = Callback<DlcInstalled_t>.Create(OnDlcInstalled);
+          CheckAllDlc();
+      }
+
+      private void CheckAllDlc()
+      {
+          int count = SteamApps.GetDLCCount();
+          for (int i = 0; i < count; i++)
+          {
+              if (SteamApps.BGetDLCDataByIndex(i, out var appId, out _, out var name, 128))
+              {
+                  if (SteamApps.BIsDlcInstalled(appId))
+                  {
+                      OnDlcAvailable(appId, name);
+                  }
+              }
+          }
+      }
+
+      private void OnDlcInstalled(DlcInstalled_t callback)
+      {
+          OnDlcAvailable(callback.m_nAppID, "DLC");
+      }
+
+      private void OnDlcAvailable(AppId_t appId, string name)
+      {
+          Debug.Log($"[DlcService] DLC available: {name} (AppID: {appId})");
+          // Ваша логика разблокировки
+      }
+  }
+
+  Зарегистрируйте в Zenject:
+  Container.Bind<DlcService>().AsSingle().NonLazy();
+
+5.7 ПРИМЕР: СИСТЕМА РАЗБЛОКИРОВКИ КОНТЕНТА
+
+  public class ContentUnlocker
+  {
+      private Dictionary<uint, Action> _dlcContentMap = new Dictionary<uint, Action>
+      {
+          { 12345, UnlockBonusLevels },      // DLC #1
+          { 12346, UnlockSpecialCharacter }, // DLC #2
+          { 12347, UnlockWeaponPack },       // DLC #3
+      };
+
+      public void CheckAndUnlock(AppId_t dlcAppId)
+      {
+          if (_dlcContentMap.TryGetValue(dlcAppId.m_AppId, out var unlockAction))
+          {
+              unlockAction.Invoke();
+          }
+      }
+
+      private void UnlockBonusLevels()
+      {
+          // Разблокировать бонусные уровни
+      }
+
+      private void UnlockSpecialCharacter()
+      {
+          // Разблокировать персонажа
+      }
+
+      private void UnlockWeaponPack()
+      {
+          // Разблокировать оружие
+      }
+  }
+
+5.8 ВАЖНЫЕ ЗАМЕЧАНИЯ
+
+  - DLC проверяется КЛИЕНТОМ через Steam API, серверная валидация не требуется
+  - Пользователь должен владеть основной игрой для покупки DLC
+  - DLC может быть установлен/удален в любой момент
+  - Проверяйте владение DLC при каждом запуске игры
+  - Используйте callbacks для обработки установки DLC во время игры
+  - DLC != Microtransactions (внутриигровые покупки)
+
+  Документация Steam:
+  - https://partner.steamgames.com/doc/features/dlc
+  - https://partner.steamgames.com/doc/api/ISteamApps
+
+═══════════════════════════════════════════════════════════════════════════════
+6. ПРИМЕРЫ КОДА
+═══════════════════════════════════════════════════════════════════════════════
+
+Все примеры кода находятся в папке Examples/:
+
+  Examples/
+    Core/
+      ExampleExceptionHandler.cs        - Базовая обработка ошибок
+      ExampleGameStarter.cs             - Базовый GameStarter
+
+    Achievements/
+      ExampleAchievementTrackerFactory.cs   - Фабрика трекеров
+      ExampleLevelTracker.cs                - Пример трекера достижения
+
+    DLC/                                - Примеры работы с DLC ✅
+      ExampleDlcService.cs              - Основной сервис DLC
+      ExampleContentUnlocker.cs         - Система разблокировки контента
+      ExampleDlcInstaller.cs            - Zenject инсталлер
+      ExampleDlcChecker.cs              - Компонент для отладки
+      README_DLC.txt                    - Подробная документация
+
+    ExampleSteamInstaller.cs            - Полный пример Zenject инсталлера
+
+    Monetization/                       - Примеры монетизации (требуют GreenT.Net)
+      MonetizationSystem.cs
+      Requests/                         - HTTP запросы
+      UI/                               - UI компоненты
+
+ВАЖНО: Примеры требуют адаптации под ваш проект!
+       Файлы в Monetization/ НЕ компилируются без проектных зависимостей.
+
+См. Examples/README.txt для подробностей.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+ВАЖНЫЕ ЗАМЕЧАНИЯ:
+
+  1. Steamworks.NET требует steam_appid.txt в корне проекта для тестирования
+  2. Все Steam callbacks обрабатываются автоматически через SteamCallbackRunner
+  3. Модуль не содержит проектной логики - только интерфейсы
+  4. Для работы требуется активная Steam сессия
+  5. DLC проверяется клиентом, серверная валидация не нужна
+
+═══════════════════════════════════════════════════════════════════════════════
+                                    КОНЕЦ
+═══════════════════════════════════════════════════════════════════════════════

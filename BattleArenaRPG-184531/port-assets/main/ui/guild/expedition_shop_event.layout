@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 454 54" align="Top Left" name="background">
+		<Widget type="ItemWidget" skin="nx_item_51x46" position="4 5 51 46" name="item_icon">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="60 4 296 12" name="header">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Caption" value="#{guild_expedition.shop_event.header}" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text10" position="60 18 226 16" name="content_text" align="HStretch Top">
+			<Property key="InheritsPick" value="true" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="Caption" value="#{guild_expedition.shop_event.text}" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="60 37 296 12" name="timeout">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="280 15 80 28" align="Bottom Right" style="Overlapped" name="button">
+			<Property key="Caption" value="#{GO_TO}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="366 15 80 28" align="Bottom Right" style="Overlapped" name="shop">
+			<Widget type="Widget" skin="nx_common_red_dot" position="67 1 11 11" name="notification" />
+			<Property key="Caption" value="#{spaceport.shop}" />
+		</Widget>
+	</Widget>
+</MyGUI>

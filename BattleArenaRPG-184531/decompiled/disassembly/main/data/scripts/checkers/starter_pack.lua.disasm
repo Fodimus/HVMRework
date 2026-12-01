@@ -1,0 +1,419 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	9
+.source	"@scripts/checkers/starter_pack.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"checkers.base"
+.constant	k2	"utils.common"
+.constant	k3	"model.defs"
+.constant	k4	"ui.scene_manager"
+.constant	k5	"client.context"
+.constant	k6	"client.iap"
+.constant	k7	"model.constants"
+.constant	k8	"class"
+.constant	k9	"name"
+.constant	k10	"newbie_offer"
+.constant	k11	"_init"
+.constant	k12	"process"
+.constant	k13	"present"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "checkers.base"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "utils.common"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "ui.scene_manager"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "client.context"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "client.iap"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "model.constants"
+.line	7	call          r6     2     2
+.line	9	gettable      r7    r1    k8 ; k8 = "class"
+.line	9	move          r8    r0
+.line	9	call          r7     2     2
+.line	10	settable      r7    k9   k10 ; k10 = "newbie_offer"
+.line	14	closure       r8    f0
+.line	12	settable      r7   k11    r8 ; k11 = "_init"
+.line	45	closure       r8    f1
+.line	17	settable      r7   k12    r8 ; k12 = "process"
+.line	91	closure       r8    f2
+.line	48	settable      r7   k13    r8 ; k13 = "present"
+.line	94	return        r7     2
+.line	94	return        r0     1
+
+.function	main/f0
+
+.linedefined	12
+.lastlinedefined	14
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/checkers/starter_pack.lua"
+
+.upvalue	null	7	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+
+.line	13	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	13	gettable      r1    r1    k1 ; k1 = "_init"
+.line	13	move          r2    r0
+.line	13	call          r1     2     1
+.line	14	return        r0     1
+
+.function	main/f1
+
+.linedefined	17
+.lastlinedefined	45
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/checkers/starter_pack.lua"
+
+.upvalue	null	7	true
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"baseclass"
+.constant	k1	"process"
+.constant	k2	"instance"
+.constant	k3	"is_payments_available"
+.constant	k4	"server_time"
+.constant	k5	"model"
+.constant	k6	"actions"
+.constant	k7	"get"
+.constant	k8	"newbie_offer"
+.constant	k9	"newbie_offer_alternate"
+.constant	k10	"get_user_profile_data"
+.constant	k11	"actions_preview"
+.constant	k12	"name"
+.constant	k13	"show_anoncement_level"
+.constant	k14	"settings"
+.constant	k15	"starter_pack_anoncement_level"
+.constant	k16	5
+.constant	k17	"user"
+.constant	k18	"team"
+.constant	k19	"level"
+.constant	k20	"active"
+.constant	k21	"log"
+.constant	k22	"debug"
+.constant	k23	"[newbie_offer]"
+.constant	k24	"checker schedule modal"
+.constant	k25	"triggered"
+.constant	k26	true
+
+.line	18	gettabup      r3    u0    k0 ; k0 = "baseclass"
+.line	18	gettable      r3    r3    k1 ; k1 = "process"
+.line	18	move          r4    r0
+.line	18	move          r5    r1
+.line	18	move          r6    r2
+.line	18	call          r3     4     1
+.line	20	gettable      r3    r1    k2 ; k2 = "instance"
+.line	20	self          r3    r3    k3 ; k3 = "is_payments_availabl" (truncated)
+.line	20	call          r3     2     2
+.line	20	test          r3     1
+.line	20	jmp            0   l13
+.line	21	return        r0     1
+.label	l13
+.line	24	self          r3    r1    k4 ; k4 = "server_time"
+.line	24	call          r3     2     2
+.line	25	gettable      r4    r1    k5 ; k5 = "model"
+.line	25	gettable      r4    r4    k6 ; k6 = "actions"
+.line	25	self          r4    r4    k7 ; k7 = "get"
+.line	25	loadk         r6    k8 ; k8 = "newbie_offer"
+.line	25	move          r7    r3
+.line	25	call          r4     4     2
+.line	26	gettable      r5    r1    k5 ; k5 = "model"
+.line	26	gettable      r5    r5    k6 ; k6 = "actions"
+.line	26	self          r5    r5    k7 ; k7 = "get"
+.line	26	loadk         r7    k9 ; k9 = "newbie_offer_alterna" (truncated)
+.line	26	move          r8    r3
+.line	26	call          r5     4     2
+.line	27	self          r6    r1   k10 ; k10 = "get_user_profile_dat" (truncated)
+.line	27	loadk         r8   k11 ; k11 = "actions_preview"
+.line	27	call          r6     3     2
+.line	27	test          r6     1
+.line	27	jmp            0   l33
+.line	27	newtable      r6     0     0
+.label	l33
+.line	29	gettable      r7    r0   k12 ; k12 = "name"
+.line	29	gettable      r7    r6    r7
+.line	29	test          r7     0
+.line	29	jmp            0   l38
+.line	30	return        r0     1
+.label	l38
+.line	33	gettable      r7    r0   k13 ; k13 = "show_anoncement_leve" (truncated)
+.line	33	test          r7     1
+.line	33	jmp            0   l47
+.line	34	gettabup      r7    u1   k14 ; k14 = "settings"
+.line	34	gettable      r7    r7   k15 ; k15 = "starter_pack_anoncem" (truncated)
+.line	34	test          r7     1
+.line	34	jmp            0   l46
+.line	34	loadk         r7   k16 ; k16 = 5
+.label	l46
+.line	34	settable      r0   k13    r7 ; k13 = "show_anoncement_leve" (truncated)
+.label	l47
+.line	37	gettable      r7    r1    k5 ; k5 = "model"
+.line	37	gettable      r7    r7   k17 ; k17 = "user"
+.line	37	gettable      r7    r7   k18 ; k18 = "team"
+.line	37	gettable      r7    r7   k19 ; k19 = "level"
+.line	37	gettable      r8    r0   k13 ; k13 = "show_anoncement_leve" (truncated)
+.line	37	lt             0    r7    r8
+.line	37	jmp            0   l55
+.line	38	return        r0     1
+.label	l55
+.line	41	test          r4     0
+.line	41	jmp            0   l60
+.line	41	gettable      r7    r4   k20 ; k20 = "active"
+.line	41	test          r7     1
+.line	41	jmp            0   l65
+.label	l60
+.line	41	test          r5     0
+.line	41	jmp            0   l71
+.line	41	gettable      r7    r5   k20 ; k20 = "active"
+.line	41	test          r7     0
+.line	41	jmp            0   l71
+.label	l65
+.line	42	gettabup      r7    u2   k21 ; k21 = "log"
+.line	42	gettable      r7    r7   k22 ; k22 = "debug"
+.line	42	loadk         r8   k23 ; k23 = "[newbie_offer]"
+.line	42	loadk         r9   k24 ; k24 = "checker schedule mod" (truncated)
+.line	42	call          r7     3     1
+.line	43	settable      r0   k25   k26 ; k26 = true
+.label	l71
+.line	45	return        r0     1
+
+.function	main/f2
+
+.linedefined	48
+.lastlinedefined	91
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/checkers/starter_pack.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	2	true
+.upvalue	null	6	true
+.upvalue	null	5	true
+.upvalue	null	7	true
+.upvalue	null	4	true
+
+.constant	k0	"MyGUI"
+.constant	k1	"InputManager"
+.constant	k2	"getInstancePtr"
+.constant	k3	"getTopModalWidget"
+.constant	k4	"current_scene"
+.constant	k5	"name"
+.constant	k6	"MainScene"
+.constant	k7	"ipairs"
+.constant	k8	"donate"
+.constant	k9	"by_type"
+.constant	k10	"donate_type"
+.constant	k11	"newbie"
+.constant	k12	"get_product_id"
+.constant	k13	""
+.constant	k14	"table"
+.constant	k15	"insert"
+.constant	k16	"newbie_alternate"
+.constant	k17	"is_localized_price_loaded"
+.constant	k18	"baseclass"
+.constant	k19	"present"
+.constant	k20	"log"
+.constant	k21	"debug"
+.constant	k22	"[newbie_offer]"
+.constant	k23	"checker show modal"
+.constant	k24	"instance"
+.constant	k25	"server_time"
+.constant	k26	"get_user_profile_data"
+.constant	k27	"actions_preview"
+.constant	k28	"set_user_profile_data"
+.constant	k29	"model"
+.constant	k30	"actions"
+.constant	k31	"get"
+.constant	k32	"newbie_offer"
+.constant	k33	"newbie_offer_alternate"
+.constant	k34	"active"
+.constant	k35	"require"
+.constant	k36	"window.newbie_offer.subscriptions_window"
+.constant	k37	"show"
+.constant	k38	"window.newbie_offer.newbie_offer_alternate_modal"
+
+.line	49	gettabup      r1    u0    k0 ; k0 = "MyGUI"
+.line	49	gettable      r1    r1    k1 ; k1 = "InputManager"
+.line	49	gettable      r1    r1    k2 ; k2 = "getInstancePtr"
+.line	49	call          r1     1     2
+.line	49	self          r1    r1    k3 ; k3 = "getTopModalWidget"
+.line	49	call          r1     2     2
+.line	49	test          r1     0
+.line	49	jmp            0   l10
+.line	50	return        r0     1
+.label	l10
+.line	52	gettabup      r1    u1    k4 ; k4 = "current_scene"
+.line	52	test          r1     0
+.line	52	jmp            0   l17
+.line	52	gettabup      r1    u1    k4 ; k4 = "current_scene"
+.line	52	gettable      r1    r1    k5 ; k5 = "name"
+.line	52	eq             1    r1    k6 ; k6 = "MainScene"
+.line	52	jmp            0   l18
+.label	l17
+.line	53	return        r0     1
+.label	l18
+.line	56	newtable      r1     0     0
+.line	57	gettabup      r2    u0    k7 ; k7 = "ipairs"
+.line	57	gettabup      r3    u2    k8 ; k8 = "donate"
+.line	57	gettable      r3    r3    k9 ; k9 = "by_type"
+.line	57	gettabup      r4    u3   k10 ; k10 = "donate_type"
+.line	57	gettable      r4    r4   k11 ; k11 = "newbie"
+.line	57	gettable      r3    r3    r4
+.line	57	test          r3     1
+.line	57	jmp            0   l28
+.line	57	newtable      r3     0     0
+.label	l28
+.line	57	call          r2     2     4
+.line	57	jmp            0   l43
+.label	l30
+.line	58	getupval      r7    u4
+.line	58	self          r7    r7   k12 ; k12 = "get_product_id"
+.line	58	move          r9    r6
+.line	58	call          r7     3     2
+.line	59	test          r7     0
+.line	59	jmp            0   l43
+.line	59	eq             1    r7   k13 ; k13 = ""
+.line	59	jmp            0   l43
+.line	60	gettabup      r8    u0   k14 ; k14 = "table"
+.line	60	gettable      r8    r8   k15 ; k15 = "insert"
+.line	60	move          r9    r1
+.line	60	move         r10    r6
+.line	60	call          r8     3     1
+.label	l43
+.line	57	tforcall      r2     2
+.line	57	tforloop      r4   l30
+.line	63	gettabup      r2    u0    k7 ; k7 = "ipairs"
+.line	63	gettabup      r3    u2    k8 ; k8 = "donate"
+.line	63	gettable      r3    r3    k9 ; k9 = "by_type"
+.line	63	gettabup      r4    u3   k10 ; k10 = "donate_type"
+.line	63	gettable      r4    r4   k16 ; k16 = "newbie_alternate"
+.line	63	gettable      r3    r3    r4
+.line	63	test          r3     1
+.line	63	jmp            0   l54
+.line	63	newtable      r3     0     0
+.label	l54
+.line	63	call          r2     2     4
+.line	63	jmp            0   l69
+.label	l56
+.line	64	getupval      r7    u4
+.line	64	self          r7    r7   k12 ; k12 = "get_product_id"
+.line	64	move          r9    r6
+.line	64	call          r7     3     2
+.line	65	test          r7     0
+.line	65	jmp            0   l69
+.line	65	eq             1    r7   k13 ; k13 = ""
+.line	65	jmp            0   l69
+.line	66	gettabup      r8    u0   k14 ; k14 = "table"
+.line	66	gettable      r8    r8   k15 ; k15 = "insert"
+.line	66	move          r9    r1
+.line	66	move         r10    r6
+.line	66	call          r8     3     1
+.label	l69
+.line	63	tforcall      r2     2
+.line	63	tforloop      r4   l56
+.line	70	getupval      r2    u4
+.line	70	self          r2    r2   k17 ; k17 = "is_localized_price_l" (truncated)
+.line	70	move          r4    r1
+.line	70	call          r2     3     2
+.line	70	test          r2     1
+.line	70	jmp            0   l78
+.line	71	return        r0     1
+.label	l78
+.line	74	gettabup      r2    u5   k18 ; k18 = "baseclass"
+.line	74	gettable      r2    r2   k19 ; k19 = "present"
+.line	74	move          r3    r0
+.line	74	call          r2     2     1
+.line	76	gettabup      r2    u0   k20 ; k20 = "log"
+.line	76	gettable      r2    r2   k21 ; k21 = "debug"
+.line	76	loadk         r3   k22 ; k22 = "[newbie_offer]"
+.line	76	loadk         r4   k23 ; k23 = "checker show modal"
+.line	76	call          r2     3     1
+.line	78	gettabup      r2    u6   k24 ; k24 = "instance"
+.line	79	self          r3    r2   k25 ; k25 = "server_time"
+.line	79	call          r3     2     2
+.line	80	self          r4    r2   k26 ; k26 = "get_user_profile_dat" (truncated)
+.line	80	loadk         r6   k27 ; k27 = "actions_preview"
+.line	80	call          r4     3     2
+.line	80	test          r4     1
+.line	80	jmp            0   l96
+.line	80	newtable      r4     0     0
+.label	l96
+.line	81	gettable      r5    r0    k5 ; k5 = "name"
+.line	81	settable      r4    r5    r3
+.line	82	self          r5    r2   k28 ; k28 = "set_user_profile_dat" (truncated)
+.line	82	loadk         r7   k27 ; k27 = "actions_preview"
+.line	82	move          r8    r4
+.line	82	call          r5     4     1
+.line	84	gettable      r5    r2   k29 ; k29 = "model"
+.line	84	gettable      r5    r5   k30 ; k30 = "actions"
+.line	84	self          r5    r5   k31 ; k31 = "get"
+.line	84	loadk         r7   k32 ; k32 = "newbie_offer"
+.line	84	move          r8    r3
+.line	84	call          r5     4     2
+.line	85	gettable      r6    r2   k29 ; k29 = "model"
+.line	85	gettable      r6    r6   k30 ; k30 = "actions"
+.line	85	self          r6    r6   k31 ; k31 = "get"
+.line	85	loadk         r8   k33 ; k33 = "newbie_offer_alterna" (truncated)
+.line	85	move          r9    r3
+.line	85	call          r6     4     2
+.line	86	test          r5     0
+.line	86	jmp            0  l126
+.line	86	gettable      r7    r5   k34 ; k34 = "active"
+.line	86	test          r7     0
+.line	86	jmp            0  l126
+.line	87	gettabup      r7    u0   k35 ; k35 = "require"
+.line	87	loadk         r8   k36 ; k36 = "window.newbie_offer." (truncated)
+.line	87	call          r7     2     2
+.line	87	call          r7     1     2
+.line	87	self          r7    r7   k37 ; k37 = "show"
+.line	87	call          r7     2     1
+.line	87	jmp            0  l137
+.label	l126
+.line	88	test          r6     0
+.line	88	jmp            0  l137
+.line	88	gettable      r7    r6   k34 ; k34 = "active"
+.line	88	test          r7     0
+.line	88	jmp            0  l137
+.line	89	gettabup      r7    u0   k35 ; k35 = "require"
+.line	89	loadk         r8   k38 ; k38 = "window.newbie_offer." (truncated)
+.line	89	call          r7     2     2
+.line	89	call          r7     1     2
+.line	89	self          r7    r7   k37 ; k37 = "show"
+.line	89	call          r7     2     1
+.label	l137
+.line	91	return        r0     1
+

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="39 0 353 150" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 327 91" name="item_panel">
+			<Widget type="ItemWidget" skin="nx_item_79x69" position="8 10 79 69" name="item_container" />
+			<Widget type="TextWidget" skin="nx_label_text10" position="90 10 205 36" name="description" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="90 60 115 26">
+				<Widget type="ProgressBar" skin="nx_common_progress" position="4 3 108 18" name="required_progress">
+					<Property key="Colour" value="#fe7100" />
+					<Widget type="TextWidget" skin="nx_label_h4" position="0 1 108 16" name="need" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="207 59 114 28" style="Overlapped" name="purchase_one" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="0 0 160 30" align="Top Left" name="hero">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextWidget" skin="nx_label_text10" position="0 0 70 30" name="name">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Left" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="70 2 50 26">
+			<Widget type="TextEdit" skin="ng_settings_name_edit" position="10 1 30 24" name="level_edit">
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="Caption" value="0" />
+				<Property key="MaxTextLength" value="20" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="120 0 20 30" name="max" style="Overlapped">
+			<Property key="Caption" value="max" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="140 0 20 30" name="ok" style="Overlapped">
+			<Property key="Caption" value="✔" />
+		</Widget>
+	</Widget>
+</MyGUI>

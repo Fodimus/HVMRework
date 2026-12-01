@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 6 90 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="32 0 38 24" name="timer_label">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="96 8 360 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 87 27" name="goto_fortune">
+				<Property key="Caption" value="#{fortune.name}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="87 0 87 27" name="goto_top">
+				<Property key="Caption" value="#{bastion.top_tab}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="174 0 87 27" name="goto_shop">
+				<Property key="Caption" value="#{bastion.donate_shop_tab}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 33 468 280">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 468 280" name="window_content" />
+			<Widget type="Widget" skin="nx_common_panel" position="5 5 458 98" name="unic_rewards_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="6 6 446 86" name="bg">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="40 8 338 14" name="unic_rewards_lb">
+					<Property key="TextAlign" value="Center" />
+					<Property key="TextColour" value="#ffe21d" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="20 60 30 30" style="Overlapped" name="fortune_chest_animation">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 24 60 60" name="fortune_chest_tap" />
+				<Widget type="Widget" skin="ng_common_popup_bg_left_center" style="Overlapped" position="60 28 281 56">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="PanelEmpty" position="15 10 251 50" name="unique_rewards_container" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="330 66 30 30" style="Overlapped" name="skin_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="374 9 80 80" name="pass_tap">
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 72 72" style="Overlapped" name="pass_animation">
+						<Property key="Depth" value="1" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h3_ol" position="0 0 72 16" name="pass_text" style="Overlapped">
+						<Property key="TextAlign" value="Center" />
+						<Property key="Caption" value="#{fortune.more_rewards}" />
+						<Property key="TextColour" value="#f9da0c" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_gold_button" position="0 54 72 20" style="Overlapped" name="pass_wnd" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="check_click">
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

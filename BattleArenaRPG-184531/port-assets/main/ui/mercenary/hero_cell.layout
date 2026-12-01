@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="SelectableWidget" skin="PanelEmpty" position="0 0 240 60" align="Top Left" name="root">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="XButton" skin="ng_common_info_small" position="5 0 16 12" name="hero_info_btn" style="Overlapped" />
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="61 0 165 56" align="Top Left" name="hero_bg">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 165 56">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h1" position="6 2 100 15" name="hero_name">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="110 4 34 14" name="hero_power">
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_power_icon" position="146 3 16 20" />
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="6 22 60 14">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{hero_info.mercenary_owner}" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="78 22 84 14" name="hero_owner">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="6 37 60 14">
+					<Property key="Caption" value="#{hero_info.hire_cost}" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="78 37 75 14" name="hero_price">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="125 25 29 29" name="relic_cell">
+					<Widget type="ItemWidget" skin="nx_relic_29" position="0 0 29 29" name="item_container" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_small_hero_cell_with_level" position="0 1 61 59" name="hero_cell" align="Left Top" name="icon_bg">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="53 6 181 56" style="Overlapped" name="reason_panel">
+			<Property key="Visible" value="false" />
+			<Widget type="Widget" skin="ng_common_glow_strong" position="0 0 181 56">
+				<Property key="Colour" value="#000000" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label" position="10 8 161 40" name="reason">
+				<Property key="FontName" value="ng_main_13_ol" />
+				<Property key="TextColour" value="#f5f8aa" />
+				<Property key="TextOutlineColour" value="#562801" />
+				<Property key="WordWrap" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

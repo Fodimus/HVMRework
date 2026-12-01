@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="235 95 217 44">
+		<Widget type="TextBox" skin="nx_label_h4" position="5 0 197 14" name="s_panel_text">
+			<Property key="Caption" value="#{vip_info.subscriptions_status.activate}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="205 1 11 11" name="red_dot" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="6 14 142 26" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="12 11 32 32" name="card_icon_1">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="44 11 32 32" name="card_icon_2">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="76 11 32 32" name="card_icon_3">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="108 11 32 32" name="card_icon_4">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 217 44" style="Overlapped" name="chest_button" />
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="152 15 30 21" name="scene">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<UserString key="Scale" value="0.19" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="186 14 12 12">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.loot.icon_pair" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h5" position="198 14 25 13" name="pairs_count">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="186 28 12 12">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.loot.icon_stone" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h5" position="198 28 25 13" name="stones_count">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+	</Widget>
+</MyGUI>

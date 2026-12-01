@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_nocaption_window" position="0 0 480 280" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="background" />
+		<Widget type="Widget" skin="ng_battle_end_header_gold" position="42 -54 395 160" name="header_font">
+			<Widget type="MaskTextWidget" skin="ng_header_gold_label" position="0 50 395 60" name="header_label">
+				<Property key="Caption" value="#{VICTORY}" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_big_star" position="175 39 40 40" style="Overlapped" name="star_1">
+			<UserString key="ShowSound" value="snd_hit_punch_2" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_big_star" position="220 37 40 40" style="Overlapped" name="star_2">
+			<UserString key="ShowSound" value="snd_hit_punch_2" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_big_star" position="265 39 40 40" style="Overlapped" name="star_3">
+			<UserString key="ShowSound" value="snd_hit_punch_2" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 70 454 100">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="11 0 426 100" name="heroes_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="170 148 140 26" align="HCenter Top" name="level_block">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ProgressBar" skin="nx_common_progress" position="20 6 120 14" name="exp_progress">
+				<Property key="Colour" value="#1a8bc8ff" />
+				<Widget type="TextBox" skin="ng_label_autosize" position="0 1 120 12" name="label">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_7_ol" />
+					<Property key="TextOutlineColour" value="#38270a" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 0 24 26" name="level_label" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 180 454 60">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 2 454 14">
+				<Property key="Caption" value="#{trophies}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 18 442 40" name="loot_containter" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="6 16 442 40" name="no_loot_label">
+				<Property key="Visible" value="false" />
+				<Property key="Caption" value="#{depths_chaos.win_without_loot}" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 246 454 28">
+			<Widget type="XButton" skin="nx_common_blue_button" position="0 0 118 28" style="Overlapped" name="stats_button">
+				<Property key="Caption" value="#{STATS}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="334 0 118 28" style="Overlapped" name="next">
+				<Property key="Caption" value="#{NEXT}" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

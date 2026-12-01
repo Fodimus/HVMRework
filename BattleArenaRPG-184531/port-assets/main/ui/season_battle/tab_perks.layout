@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 428 234" align="Top Left">
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 6 140 196" align="Top Left" name="bank_panel" style="Overlapped">
+			<Property key="InheritsPick" value="false" />
+			<Property key="Colour" value="#307192" />
+			<Widget type="Widget" skin="nx_blue_panel_flat" position="6 6 128 184" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="MaskImageWidget" skin="nx_common_background_mask_top" position="0 0 128 64" name="bank_banner">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="season_battle.bank" />
+					<Widget type="Widget" skin="nx_top_push_frame" position="0 0 128 64">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_bottom_push_frame" position="0 64 128 120" align="Stretch">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="nx_common_red_dot" position="115 1 11 11" name="bank_notification" style="Overlapped">
+						<Property key="Visible" value="false" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h2" position="6 0 116 24" align="Stretch">
+						<Property key="TextAlign" value="HCenter VCenter" />
+						<Property key="Caption" value="#{season_battle.bank}" />
+					</Widget>
+					<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="6 28 116 26" name="gold">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="ProgressBar" skin="nx_common_progress" position="15 4 95 16" name="progress" align="Stretch">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Colour" value="#FEB700" />
+							<Widget type="TextBox" skin="nx_label_h3" position="0 0 95 15" name="label" align="Stretch">
+								<Property key="InheritsPick" value="true" />
+								<Property key="FontName" value="ng_main_10_ol" />
+								<Property key="TextAlign" value="Center" />
+								<Property key="TextOutlineColour" value="0 0 0 0.75" />
+							</Widget>
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_icon" position="4 3 18 18" name="icon">
+							<Property key="InheritsPick" value="true" />
+							<UserString key="resource" value="gold" />
+						</Widget>
+					</Widget>
+					<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="6 58 116 26" name="relic_coins">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="ProgressBar" skin="nx_common_progress" position="15 4 95 16" name="progress" align="Stretch">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Colour" value="#FE4501" />
+							<Widget type="TextBox" skin="nx_label_h3" position="0 0 95 15" name="label" align="Stretch">
+								<Property key="InheritsPick" value="true" />
+								<Property key="FontName" value="ng_main_10_ol" />
+								<Property key="TextAlign" value="Center" />
+								<Property key="TextOutlineColour" value="0 0 0 0.75" />
+							</Widget>
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_icon" position="4 3 18 18" name="icon">
+							<Property key="InheritsPick" value="true" />
+							<UserString key="resource" value="relic_coins" />
+						</Widget>
+					</Widget>
+					<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="6 88 116 26" name="elixir">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="ProgressBar" skin="nx_common_progress" position="15 4 95 16" name="progress" align="Stretch">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Colour" value="#FE00C0" />
+							<Widget type="TextBox" skin="nx_label_h3" position="0 0 95 15" name="label" align="Stretch">
+								<Property key="InheritsPick" value="true" />
+								<Property key="FontName" value="ng_main_10_ol" />
+								<Property key="TextAlign" value="Center" />
+								<Property key="TextOutlineColour" value="0 0 0 0.75" />
+							</Widget>
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_icon" position="4 3 18 18" name="icon">
+							<Property key="InheritsPick" value="true" />
+							<UserString key="resource" value="elixir" />
+						</Widget>
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="ScrollList" skin="nx_common_v_list" position="148 4 284 198" name="list" align="Stretch">
+			<Property key="ItemSize" value="90" />
+			<Property key="SubItemsCount" value="2" />
+			<Property key="SmallScrollEnabled" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 204 416 24" align="Top Left">
+			<Widget type="TextWidget" skin="nx_label_h5" position="0 0 416 24" name="label" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Caption" value="#{season_battle.perks_description}" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_8_ol" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextOutlineColour" value="0 0 0 0.5" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

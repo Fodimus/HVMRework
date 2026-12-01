@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 303 256" layer="Modal" name="_Main" align="Center">
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="4 3 80 28" name="resource_panel" align="Left Top">
+			<Widget type="TextBox" skin="nx_label_h2" position="6 2 46 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 1 25 26" name="add_currency" style="Overlapped">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="56 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="hike_tickets" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h1" position="88 0 185 30" name="title">
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="12 36 279 48" name="info_cont">
+			<Widget type="Widget" skin="PanelEmpty" position="6 4 267 40" name="info_block">
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 0 267 20" name="cost">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 20 267 20" name="need_time">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 4 267 40" name="time_block">
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 0 267 20">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{assignments.time_left}" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="93 22 81 15" name="progress" style="Overlapped">
+					<Property key="Colour" value="#fe7100" />
+					<Widget type="TextBox" skin="nx_label_h5" position="5 1 71 12" name="progress_label">
+						<Property key="FontName" value="ng_main_7_ol" />
+						<Property key="TextColour" value="#FFFFFF" />
+						<Property key="TextOutlineColour" value="#38270a" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_gold_button" position="186 12 80 26" name="speed" style="Overlapped">
+					<Property key="StateSelected" value="true" />
+					<Property key="Caption" value="#{assignments.take_speedup}" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="67 0 16 16" name="pass_icon" style="Overlapped">
+						<Property key="NeedMouse" value="false" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="12 88 279 78" name="rewards_cont">
+			<Widget type="Widget" skin="PanelEmpty" position="6 4 267 70">
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 0 267 20">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{assignment.rewards}" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 20 267 50" name="rewards_container" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="12 170 279 70" name="defenders" />
+	</Widget>
+</MyGUI>

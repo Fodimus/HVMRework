@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 343 223" layer="Info" name="Root" align="Center">
+		<Property key="Caption" value="#{alert.ss_announce.new_shop}" />
+		<Widget type="Widget" skin="nx_common_panel" position="6 30 331 188" align="Left VStretch" />
+		<Widget type="TextBox" skin="nx_label_h2" position="13 41 317 20" name="subtitle" />
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="148 68 48 48" align="Left VCenter" name="scene" />
+		<Widget type="TextBox" skin="nx_label_h2_blue" position="13 120 317 56" name="description" />
+		<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="111 182 120 28" name="goto">
+			<Property key="Caption" value="#{alert.mechanics_unlock.show}" />
+		</Widget>
+	</Widget>
+</MyGUI>

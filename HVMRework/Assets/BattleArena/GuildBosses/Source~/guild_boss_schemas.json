@@ -1,0 +1,165 @@
+{
+  "guild_boss_league_rewards_def": [
+    {
+      "declaration": {
+        "iskey": true,
+        "name": "league",
+        "type": "integer"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "name": "places",
+        "spec": "guild_boss_place_rewards_def",
+        "type": "list"
+      },
+      "kind": "field"
+    }
+  ],
+  "guild_boss_place_rewards_def": [
+    {
+      "declaration": {
+        "iskey": true,
+        "name": "place",
+        "type": "integer"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "name": "drop_id",
+        "type": "integer"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "name": "drop_amount",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "enum": "drop_type",
+        "name": "drop_type",
+        "type": "enum"
+      },
+      "kind": "field"
+    }
+  ],
+  "guild_boss_rewards_def": [
+    {
+      "declaration": {
+        "iskey": true,
+        "name": "name",
+        "type": "string"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "name": "leagues",
+        "spec": "guild_boss_league_rewards_def",
+        "type": "list"
+      },
+      "kind": "field"
+    }
+  ],
+  "guild_boss_settings_def": [
+    {
+      "declaration": {
+        "name": "boss_max_level",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "name": "reset_time",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "name": "battle_join_price",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "name": "battle_length",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "name": "hero_hp_mod",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "default": 50,
+        "name": "positive_tags_value",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "default": 50,
+        "name": "negative_tags_value",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "default": 3600,
+        "meta": "time.interval",
+        "name": "attackpoints_add_cd",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "default": 10,
+        "name": "max_attackpoints",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "default": 15,
+        "name": "attackpoints_purchase_count",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "default": 345600,
+        "meta": "time.interval",
+        "name": "boss_chest_active_time",
+        "type": "number"
+      },
+      "kind": "field"
+    },
+    {
+      "declaration": {
+        "meta": "time.interval",
+        "name": "result_calculate_timeout",
+        "type": "number"
+      },
+      "kind": "field"
+    }
+  ]
+}

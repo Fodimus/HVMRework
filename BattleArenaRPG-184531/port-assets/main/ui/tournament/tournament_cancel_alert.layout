@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 235 135" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_text11" position="20 15 195 45">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{tournament_canceled.alert.caption}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="20 64 195 30">
+			<Widget type="TextBox" skin="ng_label_autosize" position="5 3 185 24" name="reward_label">
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_11" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="20 98 95 28" name="close_button" style="Overlapped">
+			<Property key="Caption" value="#{NO}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_red_button" position="120 98 95 28" name="cancel_button" style="Overlapped">
+			<Property key="Caption" value="#{tournament_canceled.alert.ok}" />
+		</Widget>
+	</Widget>
+</MyGUI>

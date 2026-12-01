@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 270 70">
+			<Widget type="Widget" skin="PanelEmpty" position="3 6 62 81" name="hero">
+				<Widget type="Widget" skin="nx_small_hero_cell_with_level" position="1 2 61 59" name="hero_cell" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+			<Widget type="SelectionWidget" skin="nx_item_mask_40x35" position="70 29 40 35" style="Overlapped" name="select_bg_1">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Origin" value="20 20" />
+				<Property key="Colour" value="#00eadc" />
+			</Widget>
+			<Widget type="SelectionWidget" skin="nx_item_mask_40x35" position="100 9 40 35" style="Overlapped" name="select_bg_2">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Origin" value="20 20" />
+				<Property key="Colour" value="#00eadc" />
+			</Widget>
+			<Widget type="SelectionWidget" skin="nx_item_mask_40x35" position="130 29 40 35" style="Overlapped" name="select_bg_3">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Origin" value="20 20" />
+				<Property key="Colour" value="#00eadc" />
+			</Widget>
+			<Widget type="SelectionWidget" skin="nx_item_mask_40x35" position="160 9 40 35" style="Overlapped" name="select_bg_4">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Origin" value="20 20" />
+				<Property key="Colour" value="#00eadc" />
+			</Widget>
+			<Widget type="SelectionWidget" skin="nx_item_mask_40x35" position="190 29 40 35" style="Overlapped" name="select_bg_5">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Origin" value="20 20" />
+				<Property key="Colour" value="#00eadc" />
+			</Widget>
+			<Widget type="SelectionWidget" skin="nx_item_mask_40x35" position="220 9 40 35" style="Overlapped" name="select_bg_6">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Origin" value="20 20" />
+				<Property key="Colour" value="#00eadc" />
+			</Widget>
+			<Widget type="ItemWidget" skin="nx_item_40x35" style="Overlapped" position="70 29 40 35" name="container_1">
+				<UserString key="ClickSound" value="tap_gui" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+			<Widget type="ItemWidget" skin="nx_item_40x35" style="Overlapped" position="100 9 40 35" name="container_2">
+				<UserString key="ClickSound" value="tap_gui" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+			<Widget type="ItemWidget" skin="nx_item_40x35" style="Overlapped" position="130 29 40 35" name="container_3">
+				<UserString key="ClickSound" value="tap_gui" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+			<Widget type="ItemWidget" skin="nx_item_40x35" style="Overlapped" position="160 9 40 35" name="container_4">
+				<UserString key="ClickSound" value="tap_gui" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+			<Widget type="ItemWidget" skin="nx_item_40x35" style="Overlapped" position="190 29 40 35" name="container_5">
+				<UserString key="ClickSound" value="tap_gui" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+			<Widget type="ItemWidget" skin="nx_item_40x35" style="Overlapped" position="220 9 40 35" name="container_6">
+				<UserString key="ClickSound" value="tap_gui" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="289 41 178 70">
+			<Widget type="Widget" skin="PanelEmpty" position="6 2 178 66" name="improve_list_container" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 117 454 61">
+			<Widget type="ItemWidget" skin="nx_item_51x46" position="6 8 51 46" name="item_cell" />
+			<Widget type="TextBox" skin="nx_label_h2" position="60 8 130 14" name="item_name">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 8 75 15" name="star_container">
+				<Widget type="Widget" skin="nx_common_star" position="0 0 15 15" name="star_1" />
+				<Widget type="Widget" skin="nx_common_star" position="15 0 15 15" name="star_2" />
+				<Widget type="Widget" skin="nx_common_star" position="30 0 15 15" name="star_3" />
+				<Widget type="Widget" skin="nx_common_star" position="45 0 15 15" name="star_4" />
+				<Widget type="Widget" skin="nx_common_star" position="60 0 15 15" name="star_5" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="60 28 198 26">
+				<Widget type="TextBox" skin="nx_label_h3" position="0 0 32 26" name="enchanting_stars" />
+				<Widget type="ProgressBar" skin="nx_common_progress" position="34 2 160 20" name="new_progress">
+					<Property key="Colour" value="#ffb733" />
+					<Widget type="TextBox" skin="nx_label_h3" position="0 1 160 18" name="progress_label" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="34 0 160 18" align="Stretch" name="progress_button" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="260 0 88 55">
+				<Widget type="TextBox" skin="nx_label_h3" position="0 5 88 28" name="enchant_label">
+					<Property key="Caption" value="#{ENCHANT}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="0 27 88 28" name="enchant">
+					<Property key="Caption" value="#{ENCHANT}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="360 0 88 55">
+				<Widget type="TextBox" skin="nx_label_h3" position="0 5 88 28" name="enchant_max_label">
+					<Property key="Caption" value="#{ENCHANT_MAX}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="0 27 88 28" name="enchant_max">
+					<Property key="Caption" value="#{ENCHANT_MAX}" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 184 467 123">
+			<Widget type="Widget" skin="nx_common_panel" position="0 0 454 123" />
+			<Widget type="XScrollList" skin="nx_common_v_list" position="6 17 461 104" name="loot_list">
+				<UserString key="ClickAddSound" value="tap_gui" />
+				<UserString key="ClickRemoveSound" value="tap_gui" />
+				<Property key="SubItemsCount" value="8" />
+				<Property key="ItemSize" value="50" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_common_background_mask" position="0 0 454 163" name="shade">
+				<Property key="Colour" value="#222222" />
+				<Property key="Alpha" value="0.5" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="6 4 432 13" name="items_label">
+				<Property key="Caption" value="#{ENCHANTING.INVEST_STUFF_FOR_ENCHANTING}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

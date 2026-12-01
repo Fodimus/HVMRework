@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="nx_common_big_gold_button" position="6 199 46 48" name="quests" align="Bottom Left" style="Overlapped">
+		<Widget type="Widget" skin="nx_main_icon_quests" position="-2 -6 50 50">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="34 1 11 11" name="notification">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Property key="Caption" value="#{main.quests}" />
+	</Widget>
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="6 256 58 60" style="Overlapped" align="Bottom Left" name="drop_target_heroes">
+		<Widget type="XButton" skin="nx_common_big_gold_button" position="0 0 58 60" name="heroes" align="Bottom Left" style="Overlapped">
+			<Widget type="Widget" skin="nx_main_icon_heroes" position="4 0 50 50">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="46 1 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Property key="Caption" value="#{main.heroes}" />
+		</Widget>
+	</Widget>
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="74 268 46 48" style="Overlapped" align="Bottom Left" name="drop_target_items">
+		<UserString key="EndDropSound" value="ash_poof_01" />
+		<Widget type="XButton" skin="nx_common_big_gold_button" position="0 0 46 48" name="items" align="Bottom Left" style="Overlapped">
+			<Widget type="Widget" skin="nx_main_icon_items" position="-2 -6 50 50">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="34 1 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Property key="Caption" value="#{main.items}" />
+		</Widget>
+	</Widget>
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="6 40 46 48" style="Overlapped" align="Top Left" name="drop_target_actions">
+		<UserString key="EndDropSound" value="ash_poof_01" />
+		<Property key="Visible" value="false" />
+	</Widget>
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="6 165 36 36" style="Overlapped" align="VCenter Left" name="drop_target_chat">
+		<UserString key="drop_offset" value="27 0" />
+		<Widget type="XButton" skin="nx_common_big_gold_button" position="0 0 36 36" name="chat" align="VCenter Left" style="Overlapped">
+			<Property key="PressOrigin" value="0.22 0.5" />
+			<Property key="CropChilds" value="false" />
+			<Widget type="Widget" skin="nx_common_icon_chat" position="7 7 21 21">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="24 1 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

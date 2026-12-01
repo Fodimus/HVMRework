@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="ClickCatchWidget" skin="nx_nocaption_window" position="250 102 184 40" name="notification_popup" style="Popup" layer="ToolTip">
+		<UserString key="ShowSound" value="tap_gui" />
+		<UserString key="TextOffsets" value="12 12 12 12" />
+		<UserString key="OriginSize" value="184 40" />
+		<Property key="Visible" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="12 12 160 16" align="Stretch" name="content">
+			<Widget type="TextWidget" skin="nx_label_h1" position="0 0 160 16" name="title" align="Top HStretch">
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#FFFFF3" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="0 16 160 0" name="description" align="Stretch">
+				<UserString key="NeedResize" value="true" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#FFFFF3" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

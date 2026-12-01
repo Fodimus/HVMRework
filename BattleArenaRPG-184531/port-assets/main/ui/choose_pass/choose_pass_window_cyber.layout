@@ -1,0 +1,141 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="none" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/offer_packs/back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1" position="0 20 230 20" name="reward_header" align="Top Left">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{collection.rewards_title}" />
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="FontName" value="ng_main_14_ol" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="25 43 180 20" name="reward_subheader" align="Top Left">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h1" position="235 20 240 20" name="header" align="Top Left">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{advance_pass.title}" />
+				<Property key="TextColour" value="#ffea70" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 65 231 228" name="pass_rewards" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="0 236 231 20" name="reward_other" align="Top Center">
+				<Property key="TextAlign" value="Top HCenter" />
+				<Property key="Visible" value="false" />
+				<Property key="Caption" value="#{season_battle.pass.reward_other}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 253 231 50" name="pass_rewards_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_pass_common_back" position="235 65 115 228" name="common_pass">
+				<Widget type="Widget" skin="nx_pass_light_back" position="0 0 115 228" align="Stretch" name="pass_back" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="2 7 111 33" name="title" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{cyber.pass_name}" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="17 42 80 80" name="pass_icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="2 109 111 30" name="rewards_text" align="Center">
+					<Property key="FontName" value="ng_main_14" />
+					<Property key="TextAlign" value="VCenter" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="2 140 26 26" name="chest_icon">
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="2 136 30 30" name="chip" />
+				<Widget type="Widget" skin="PanelEmpty" position="2 131 111 40" name="rewards_container" />
+				<Widget type="TextWidget" skin="ng_label_autosize" position="2 136 30 30" name="chip_text" align="Center">
+					<Property key="FontName" value="ng_main_14" />
+					<Property key="TextAlign" value="VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="2 170 111 12" name="vip_text" align="Center">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="10 185 95 35" style="Overlapped" name="activate">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="10 185 95 35" name="activate_text" align="Center">
+					<Property key="WordWrap" value="true" />
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="Caption" value="#{vip_tree_pass.active}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_pass_advance_back" position="358 65 115 228" align="Stretch" name="advance_pass">
+				<Widget type="Widget" skin="nx_pass_light_back1" position="0 0 115 228" align="Stretch" name="pass_back" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="2 7 111 33" name="title" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="Caption" value="#{cyber.pass_name_advanced}" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="17 42 80 80" name="pass_icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="2 109 111 30" name="rewards_text" align="Center">
+					<Property key="FontName" value="ng_main_12" />
+					<Property key="TextAlign" value="VCenter" />
+					<Property key="WordWrap" value="true" />
+					<Property key="InheritsPick" value="false" />
+					<Property key="NeedMouse" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="2 140 26 26" name="chest_icon">
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="2 136 30 30" name="chip" />
+				<Widget type="Widget" skin="PanelEmpty" position="2 131 111 40" name="rewards_container" />
+				<Widget type="TextWidget" skin="ng_label_autosize" position="2 136 30 30" name="chip_text" align="Center">
+					<Property key="FontName" value="ng_main_14" />
+					<Property key="TextAlign" value="VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="2 170 111 13" name="vip_text" align="Center">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="10 185 95 35" style="Overlapped" name="activate">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="10 185 95 35" name="activate_text" align="Center">
+					<Property key="WordWrap" value="true" />
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="Caption" value="#{vip_tree_pass.active}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_gray" position="234 64 117 230" name="common_pass_shadow" style="Overlapped">
+				<Property key="Alpha" value="0.5" />
+				<Property key="Colour" value="#000000" />
+				<Property key="NeedMouse" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_gray" position="357 64 117 230" name="advance_pass_shadow" style="Overlapped">
+				<Property key="Alpha" value="0.5" />
+				<Property key="Colour" value="#000000" />
+				<Property key="NeedMouse" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h1" position="334 148 40 14" align="Center" name="vs_text" style="Overlapped">
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{advance_pass.or_text}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

@@ -1,0 +1,2220 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="nx_common_fade_mask" size="3 7" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 3 7" align="Stretch">
+			<State name="normal" offset="367 487 3 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_empty_button" size="2 2" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 1 1" align="Left Top">
+			<State name="normal" offset="277 147 1 1" />
+			<State name="disabled" offset="277 147 1 1" />
+			<State name="pushed" offset="277 147 1 1" />
+			<State name="highlighted" offset="277 147 1 1" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_list_v_fade" size="64 64">
+		<BasisSkin type="CopySubSkin" offset="0 0 64 4" align="HStretch Top" />
+		<BasisSkin type="CopySubSkin" offset="0 60 64 4" align="HStretch Bottom" />
+		<BasisSkin type="CopySubSkin" offset="0 4 64 56" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_list_h_fade" size="64 64">
+		<BasisSkin type="CopySubSkin" offset="0 0 4 64" align="VStretch Left" />
+		<BasisSkin type="CopySubSkin" offset="60 0 4 64" align="VStretch Right" />
+		<BasisSkin type="CopySubSkin" offset="4 0 56 64" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_copy" size="64 64">
+		<BasisSkin type="CopySubSkin" offset="0 0 64 64" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_text_skin_white_blue" size="16 16">
+		<BasisSkin type="AutoWidthText" offset="0 0 16 16" align="Stretch">
+			<State name="normal" colour="#ffffff" />
+			<State name="disabled" colour="#4184a6" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_text_autosize" size="16 16">
+		<BasisSkin type="AutoSizeText" offset="0 0 16 16" align="Stretch">
+			<State name="normal" colour="#ffffff" />
+			<State name="disabled" colour="#4184a6" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="text_autosize" size="16 16">
+		<BasisSkin type="AutoSizeText" offset="0 0 16 16" align="Stretch">
+			<State name="normal" colour="#ffffff" />
+			<State name="disabled" colour="#969696" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_background_mask" size="19 31" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 8 11" align="Left Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="359 476 8 11" />
+			<State name="disabled" offset="359 476 8 11" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 0 3 11" align="HStretch Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="367 476 3 11" />
+			<State name="disabled" offset="367 476 3 11" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="11 0 8 11" align="Right Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="370 476 8 11" />
+			<State name="disabled" offset="370 476 8 11" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 11 8 7" align="Left VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="359 487 8 7" />
+			<State name="disabled" offset="359 487 8 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 11 3 7" align="Stretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="367 487 3 7" />
+			<State name="disabled" offset="367 487 3 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="11 11 8 7" align="Right VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="370 487 8 7" />
+			<State name="disabled" offset="370 487 8 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 18 8 13" align="Left Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="359 494 8 13" />
+			<State name="disabled" offset="359 494 8 13" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 18 3 13" align="HStretch Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="367 494 3 13" />
+			<State name="disabled" offset="367 494 3 13" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="11 18 8 13" align="Right Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="370 494 8 13" />
+			<State name="disabled" offset="370 494 8 13" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 0 8 11" align="Left Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="359 476 8 11" />
+			<State name="disabled" offset="359 476 8 11" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="8 0 3 11" align="HStretch Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="367 476 3 11" />
+			<State name="disabled" offset="367 476 3 11" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="11 0 8 11" align="Right Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="370 476 8 11" />
+			<State name="disabled" offset="370 476 8 11" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 11 8 7" align="Left VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="359 487 8 7" />
+			<State name="disabled" offset="359 487 8 7" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="8 11 3 7" align="Stretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="367 487 3 7" />
+			<State name="disabled" offset="367 487 3 7" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="11 11 8 7" align="Right VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="370 487 8 7" />
+			<State name="disabled" offset="370 487 8 7" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 18 8 13" align="Left Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="359 494 8 13" />
+			<State name="disabled" offset="359 494 8 13" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="8 18 3 13" align="HStretch Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="367 494 3 13" />
+			<State name="disabled" offset="367 494 3 13" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="11 18 8 13" align="Right Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="370 494 8 13" />
+			<State name="disabled" offset="370 494 8 13" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 19 31" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_background_mask_top" size="19 18" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 8 11" align="Left Top">
+			<State name="normal" offset="359 476 8 11" />
+			<State name="disabled" offset="359 476 8 11" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 0 3 11" align="HStretch Top">
+			<State name="normal" offset="367 476 3 11" />
+			<State name="disabled" offset="367 476 3 11" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="11 0 8 11" align="Right Top">
+			<State name="normal" offset="370 476 8 11" />
+			<State name="disabled" offset="370 476 8 11" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 11 8 7" align="Left VStretch">
+			<State name="normal" offset="359 487 8 7" />
+			<State name="disabled" offset="359 487 8 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 11 3 7" align="Stretch">
+			<State name="normal" offset="367 487 3 7" />
+			<State name="disabled" offset="367 487 3 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="11 11 8 7" align="Right VStretch">
+			<State name="normal" offset="370 487 8 7" />
+			<State name="disabled" offset="370 487 8 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_background_mask_window" size="19 75" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 8 11" align="Left Top">
+			<State name="normal" offset="359 476 8 11" />
+			<State name="disabled" offset="359 476 8 11" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 0 3 11" align="HStretch Top">
+			<State name="normal" offset="367 476 3 11" />
+			<State name="disabled" offset="367 476 3 11" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="11 0 8 11" align="Right Top">
+			<State name="normal" offset="370 476 8 11" />
+			<State name="disabled" offset="370 476 8 11" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 11 8 23" align="Left Top">
+			<State name="normal" offset="359 487 8 7" />
+			<State name="disabled" offset="359 487 8 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 11 3 23" align="HStretch Top">
+			<State name="normal" offset="367 487 3 7" />
+			<State name="disabled" offset="367 487 3 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="11 11 8 23" align="Right Top">
+			<State name="normal" offset="370 487 8 7" />
+			<State name="disabled" offset="370 487 8 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 34 8 28" align="Left VStretch">
+			<State name="normal" offset="359 487 8 7" />
+			<State name="disabled" offset="359 487 8 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="11 34 8 28" align="Right VStretch">
+			<State name="normal" offset="370 487 8 7" />
+			<State name="disabled" offset="370 487 8 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 62 8 13" align="Left Bottom">
+			<State name="normal" offset="359 494 8 13" />
+			<State name="disabled" offset="359 494 8 13" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 62 3 13" align="HStretch Bottom">
+			<State name="normal" offset="367 494 3 13" />
+			<State name="disabled" offset="367 494 3 13" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="11 62 8 13" align="Right Bottom">
+			<State name="normal" offset="370 494 8 13" />
+			<State name="disabled" offset="370 494 8 13" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_background_frame" size="19 31" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 8 11" align="Left Top">
+			<State name="normal" offset="488 313 8 11" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 3 11" align="HStretch Top">
+			<State name="normal" offset="496 313 3 11" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 0 8 11" align="Right Top">
+			<State name="normal" offset="499 313 8 11" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 11 8 7" align="Left VStretch">
+			<State name="normal" offset="488 324 8 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 11 8 7" align="Right VStretch">
+			<State name="normal" offset="499 324 8 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 18 8 13" align="Left Bottom">
+			<State name="normal" offset="488 331 8 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 18 3 13" align="HStretch Bottom">
+			<State name="normal" offset="496 331 3 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 18 8 13" align="Right Bottom">
+			<State name="normal" offset="499 331 8 13" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_panel_fill" size="19 31" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="1 1 7 4" align="Left Top">
+			<State name="normal" offset="360 477 7 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 1 3 4" align="HStretch Top">
+			<State name="normal" offset="367 477 3 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 1 7 4" align="Right Top">
+			<State name="normal" offset="370 477 7 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="1 5 7 21" align="Left VStretch">
+			<State name="normal" offset="360 481 7 21" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 5 3 21" align="Stretch">
+			<State name="normal" offset="367 481 3 21" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 5 7 21" align="Right VStretch">
+			<State name="normal" offset="370 481 7 21" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="1 26 7 21" align="Left Bottom">
+			<State name="normal" offset="360 502 7 21" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 26 3 5" align="HStretch Bottom">
+			<State name="normal" offset="367 502 3 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 26 7 5" align="Right Bottom">
+			<State name="normal" offset="370 502 7 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_panel_fill_sq" size="19 31" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="1 1 7 4" align="Left Top">
+			<State name="normal" offset="390 443 7 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 1 3 4" align="HStretch Top">
+			<State name="normal" offset="397 443 3 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 1 7 4" align="Right Top">
+			<State name="normal" offset="400 443 7 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="1 5 7 21" align="Left VStretch">
+			<State name="normal" offset="390 447 7 21" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 5 3 21" align="Stretch">
+			<State name="normal" offset="397 447 3 21" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 5 7 21" align="Right VStretch">
+			<State name="normal" offset="400 447 7 21" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="1 26 7 21" align="Left Bottom">
+			<State name="normal" offset="390 468 7 21" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 26 3 5" align="HStretch Bottom">
+			<State name="normal" offset="397 468 3 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 26 7 5" align="Right Bottom">
+			<State name="normal" offset="400 468 7 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_panel_active_frame" size="19 19" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 8 8" align="Left Top">
+			<State name="normal" offset="422 492 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 3 8" align="HStretch Top">
+			<State name="normal" offset="430 492 3 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 0 8 8" align="Right Top">
+			<State name="normal" offset="433 492 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 8 3" align="Left VStretch">
+			<State name="normal" offset="422 500 8 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 8 8 3" align="Right VStretch">
+			<State name="normal" offset="433 500 8 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 11 8 8" align="Left Bottom">
+			<State name="normal" offset="422 503 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 11 3 8" align="HStretch Bottom">
+			<State name="normal" offset="430 503 3 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 11 8 8" align="Right Bottom">
+			<State name="normal" offset="433 503 8 8" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_yellow_panel_active_frame" size="19 19" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 8 8" align="Left Top">
+			<State name="normal" offset="460 116 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 3 8" align="HStretch Top">
+			<State name="normal" offset="468 116 3 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 0 8 8" align="Right Top">
+			<State name="normal" offset="471 116 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 8 3" align="Left VStretch">
+			<State name="normal" offset="460 124 8 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 8 8 3" align="Right VStretch">
+			<State name="normal" offset="471 124 8 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 11 8 8" align="Left Bottom">
+			<State name="normal" offset="460 127 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 11 3 8" align="HStretch Bottom">
+			<State name="normal" offset="468 127 3 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 11 8 8" align="Right Bottom">
+			<State name="normal" offset="471 127 8 8" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_panel_active_frame_top" size="19 11" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 8 8" align="Left Top">
+			<State name="normal" offset="422 492 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 3 8" align="HStretch Top">
+			<State name="normal" offset="430 492 3 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 0 8 8" align="Right Top">
+			<State name="normal" offset="433 492 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 8 3" align="Left VStretch">
+			<State name="normal" offset="422 500 8 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 8 8 3" align="Right VStretch">
+			<State name="normal" offset="433 500 8 3" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_panel_line" size="18 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="1 0 5 5" align="Left Top">
+			<State name="normal" offset="386 116 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="1 5 5 14" align="Left VStretch">
+			<State name="normal" offset="386 121 5 14" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="1 19 5 5" align="Left Bottom">
+			<State name="normal" offset="386 135 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 0 6 5" align="HStretch Top">
+			<State name="normal" offset="391 116 6 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 5 6 14" align="HStretch VStretch">
+			<State name="normal" offset="391 121 6 14" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 19 6 5" align="HStretch Bottom">
+			<State name="normal" offset="391 135 6 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="12 0 5 5" align="Right Top">
+			<State name="normal" offset="397 116 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="12 5 5 14" align="Right VStretch">
+			<State name="normal" offset="397 121 5 14" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="12 19 5 5" align="Right Bottom">
+			<State name="normal" offset="397 135 5 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_panel_mask" size="19 19" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 5 5" align="Left Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="492 290 5 5" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="5 0 9 5" align="HStretch Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="497 290 9 5" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="14 0 5 5" align="Right Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="506 290 5 5" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 5 5 9" align="Left VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="492 295 5 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="5 5 9 9" align="Stretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="497 295 9 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="14 5 5 9" align="Right VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="506 295 5 9" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 14 5 5" align="Left Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="492 304 5 5" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="5 14 9 5" align="HStretch Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="497 304 9 5" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="14 14 5 5" align="Right Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="506 304 5 5" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 0 5 5" align="Left Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="492 290 5 5" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="5 0 9 5" align="HStretch Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="497 290 9 5" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="14 0 5 5" align="Right Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="506 290 5 5" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 5 5 9" align="Left VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="492 295 5 9" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="5 5 9 9" align="Stretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="497 295 9 9" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="14 5 5 9" align="Right VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="506 295 5 9" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 14 5 5" align="Left Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="492 304 5 5" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="5 14 9 5" align="HStretch Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="497 304 9 5" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="14 14 5 5" align="Right Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="506 304 5 5" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 19 19" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_panel_frame_pushed" size="21 21" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 6 6" align="Left Top">
+			<State name="normal" offset="270 140 6 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 0 9 6" align="HStretch Top">
+			<State name="normal" offset="276 140 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 0 6 6" align="Right Top">
+			<State name="normal" offset="285 140 6 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 6 6 9" align="Left VStretch">
+			<State name="normal" offset="270 146 6 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 6 9 9" align="HStretch VStretch">
+			<State name="normal" offset="276 146 9 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 6 6 9" align="Right VStretch">
+			<State name="normal" offset="285 146 6 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 15 6 6" align="Left Bottom">
+			<State name="normal" offset="270 155 6 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 15 9 6" align="HStretch Bottom">
+			<State name="normal" offset="276 155 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 15 6 6" align="Right Bottom">
+			<State name="normal" offset="285 155 6 6" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_panel_hot" size="21 21" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 7 7" align="Left Top">
+			<State name="normal" offset="292 290 7 7" />
+			<State name="highlighted" offset="314 290 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 0 7 7" align="HStretch Top">
+			<State name="normal" offset="299 290 7 7" />
+			<State name="highlighted" offset="321 290 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="14 0 7 7" align="Right Top">
+			<State name="normal" offset="306 290 7 7" />
+			<State name="highlighted" offset="328 290 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 7 7 7" align="Left VStretch">
+			<State name="normal" offset="292 297 7 7" />
+			<State name="highlighted" offset="314 297 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 7 7 7" align="HStretch VStretch">
+			<State name="normal" offset="299 297 7 7" />
+			<State name="highlighted" offset="321 297 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="14 7 7 7" align="Right VStretch">
+			<State name="normal" offset="306 297 7 7" />
+			<State name="highlighted" offset="328 297 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 14 7 7" align="Left Bottom">
+			<State name="normal" offset="292 304 7 7" />
+			<State name="highlighted" offset="314 304 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 14 7 7" align="HStretch Bottom">
+			<State name="normal" offset="299 304 7 7" />
+			<State name="highlighted" offset="321 304 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="14 14 7 7" align="Right Bottom">
+			<State name="normal" offset="306 304 7 7" />
+			<State name="highlighted" offset="328 304 7 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gray_panel_mask" size="22 22" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 7 7" align="Left Top">
+			<State name="normal" offset="469 448 7 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="7 0 8 7" align="HStretch Top">
+			<State name="normal" offset="476 448 8 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="15 0 7 7" align="Right Top">
+			<State name="normal" offset="484 448 7 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 7 7 8" align="Left VStretch">
+			<State name="normal" offset="469 455 7 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="7 7 8 8" align="HStretch VStretch">
+			<State name="normal" offset="476 455 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="15 7 7 8" align="Right VStretch">
+			<State name="normal" offset="484 455 7 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 15 7 7" align="Left Bottom">
+			<State name="normal" offset="469 463 7 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="7 15 8 7" align="HStretch Bottom">
+			<State name="normal" offset="476 463 8 7" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="15 15 7 7" align="Right Bottom">
+			<State name="normal" offset="484 463 7 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gray_panel_frame_flat_active" size="22 22" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 7 7" align="Left Top">
+			<State name="normal" offset="175 380 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 0 8 7" align="HStretch Top">
+			<State name="normal" offset="182 380 8 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 0 7 7" align="Right Top">
+			<State name="normal" offset="190 380 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 7 7 8" align="Left VStretch">
+			<State name="normal" offset="175 387 7 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 7 8 8" align="HStretch VStretch">
+			<State name="normal" offset="182 387 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 7 7 8" align="Right VStretch">
+			<State name="normal" offset="190 387 7 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 15 7 7" align="Left Bottom">
+			<State name="normal" offset="175 395 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 15 8 7" align="HStretch Bottom">
+			<State name="normal" offset="182 395 8 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 15 7 7" align="Right Bottom">
+			<State name="normal" offset="190 395 7 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gray_panel_frame" size="22 22" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 7 7" align="Left Top">
+			<State name="normal" offset="469 472 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 0 8 7" align="HStretch Top">
+			<State name="normal" offset="476 472 8 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 0 7 7" align="Right Top">
+			<State name="normal" offset="484 472 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 7 7 8" align="Left VStretch">
+			<State name="normal" offset="469 479 7 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 7 8 8" align="HStretch VStretch">
+			<State name="normal" offset="476 479 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 7 7 8" align="Right VStretch">
+			<State name="normal" offset="484 479 7 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 15 7 7" align="Left Bottom">
+			<State name="normal" offset="469 487 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 15 8 7" align="HStretch Bottom">
+			<State name="normal" offset="476 487 8 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 15 7 7" align="Right Bottom">
+			<State name="normal" offset="484 487 7 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gray_panel_frame_active" size="22 22" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 7 7" align="Left Top">
+			<State name="normal" offset="246 116 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 0 8 7" align="HStretch Top">
+			<State name="normal" offset="253 116 8 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 0 7 7" align="Right Top">
+			<State name="normal" offset="261 116 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 7 7 8" align="Left VStretch">
+			<State name="normal" offset="246 123 7 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 7 8 8" align="HStretch VStretch">
+			<State name="normal" offset="253 123 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 7 7 8" align="Right VStretch">
+			<State name="normal" offset="261 123 7 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 15 7 7" align="Left Bottom">
+			<State name="normal" offset="246 131 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 15 8 7" align="HStretch Bottom">
+			<State name="normal" offset="253 131 8 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 15 7 7" align="Right Bottom">
+			<State name="normal" offset="261 131 7 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_red_button" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 26" align="Left VStretch">
+			<State name="normal" offset="307 1 9 26" />
+			<State name="highlighted" offset="307 28 9 26" />
+			<State name="disabled" offset="411 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 26" align="HStretch VStretch">
+			<State name="normal" offset="316 1 7 26" />
+			<State name="highlighted" offset="316 28 7 26" />
+			<State name="disabled" offset="420 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 9 26" align="Right VStretch">
+			<State name="normal" offset="323 1 9 26" />
+			<State name="highlighted" offset="323 28 9 26" />
+			<State name="disabled" offset="427 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VCenter" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gold_button" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 6" align="Left Top">
+			<State name="normal" offset="333 1 9 6" />
+			<State name="highlighted" offset="333 28 9 6" />
+			<State name="disabled" offset="411 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 6 9 13" align="Left VStretch">
+			<State name="normal" offset="333 7 9 13" />
+			<State name="highlighted" offset="333 34 9 13" />
+			<State name="disabled" offset="411 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 19 9 7" align="Left Bottom">
+			<State name="normal" offset="333 20 9 7" />
+			<State name="highlighted" offset="333 47 9 7" />
+			<State name="disabled" offset="411 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 6" align="HStretch Top">
+			<State name="normal" offset="342 1 7 6" />
+			<State name="highlighted" offset="342 28 7 6" />
+			<State name="disabled" offset="420 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 6 7 13" align="HStretch VStretch">
+			<State name="normal" offset="342 7 7 13" />
+			<State name="highlighted" offset="342 34 7 13" />
+			<State name="disabled" offset="420 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 19 7 7" align="HStretch Bottom">
+			<State name="normal" offset="342 20 7 7" />
+			<State name="highlighted" offset="342 47 7 7" />
+			<State name="disabled" offset="420 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 9 6" align="Right Top">
+			<State name="normal" offset="349 1 9 6" />
+			<State name="highlighted" offset="349 28 9 6" />
+			<State name="disabled" offset="427 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 6 9 13" align="Right VStretch">
+			<State name="normal" offset="349 7 9 13" />
+			<State name="highlighted" offset="349 34 9 13" />
+			<State name="disabled" offset="427 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 19 9 7" align="Right Bottom">
+			<State name="normal" offset="349 20 9 7" />
+			<State name="highlighted" offset="349 47 9 7" />
+			<State name="disabled" offset="427 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gear_wheel" size="10 10" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 10 10" align="Stretch">
+			<State name="normal" offset="421 191 10 10" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gray_gold_button" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 6" align="Left Top">
+			<State name="normal" offset="411 1 9 6" />
+			<State name="highlighted" offset="411 28 9 6" />
+			<State name="disabled" offset="411 1 9 6" />
+			<State name="pushed" offset="411 1 9 6" />
+			<State name="normal_checked" offset="333 1 9 6" />
+			<State name="highlighted_checked" offset="333 28 9 6" />
+			<State name="pushed_checked" offset="333 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 6 9 13" align="Left VStretch">
+			<State name="normal" offset="411 7 9 13" />
+			<State name="highlighted" offset="411 34 9 13" />
+			<State name="disabled" offset="411 7 9 13" />
+			<State name="pushed" offset="411 7 9 13" />
+			<State name="normal_checked" offset="333 7 9 13" />
+			<State name="highlighted_checked" offset="333 34 9 13" />
+			<State name="pushed_checked" offset="333 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 19 9 7" align="Left Bottom">
+			<State name="normal" offset="411 20 9 7" />
+			<State name="highlighted" offset="411 47 9 7" />
+			<State name="disabled" offset="411 20 9 7" />
+			<State name="pushed" offset="411 20 9 7" />
+			<State name="normal_checked" offset="333 20 9 7" />
+			<State name="highlighted_checked" offset="333 47 9 7" />
+			<State name="pushed_checked" offset="333 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 6" align="HStretch Top">
+			<State name="normal" offset="420 1 9 6" />
+			<State name="highlighted" offset="420 28 9 6" />
+			<State name="disabled" offset="420 1 9 6" />
+			<State name="pushed" offset="420 1 9 6" />
+			<State name="normal_checked" offset="342 1 7 6" />
+			<State name="highlighted_checked" offset="342 28 7 6" />
+			<State name="pushed_checked" offset="342 1 7 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 6 7 13" align="HStretch VStretch">
+			<State name="normal" offset="420 7 9 13" />
+			<State name="highlighted" offset="420 34 9 13" />
+			<State name="disabled" offset="420 7 9 13" />
+			<State name="pushed" offset="420 7 9 13" />
+			<State name="normal_checked" offset="342 7 7 13" />
+			<State name="highlighted_checked" offset="342 34 7 13" />
+			<State name="pushed_checked" offset="342 7 7 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 19 7 7" align="HStretch Bottom">
+			<State name="normal" offset="420 20 9 7" />
+			<State name="highlighted" offset="420 47 9 7" />
+			<State name="disabled" offset="420 20 9 7" />
+			<State name="pushed" offset="420 20 9 7" />
+			<State name="normal_checked" offset="342 20 7 7" />
+			<State name="highlighted_checked" offset="342 47 7 7" />
+			<State name="pushed_checked" offset="342 20 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 9 6" align="Right Top">
+			<State name="normal" offset="427 1 9 6" />
+			<State name="highlighted" offset="427 28 9 6" />
+			<State name="disabled" offset="427 1 9 6" />
+			<State name="pushed" offset="427 1 9 6" />
+			<State name="normal_checked" offset="349 1 9 6" />
+			<State name="highlighted_checked" offset="349 28 9 6" />
+			<State name="pushed_checked" offset="349 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 6 9 13" align="Right VStretch">
+			<State name="normal" offset="427 7 9 13" />
+			<State name="highlighted" offset="427 34 9 13" />
+			<State name="disabled" offset="427 7 9 13" />
+			<State name="pushed" offset="427 7 9 13" />
+			<State name="normal_checked" offset="349 7 9 13" />
+			<State name="highlighted_checked" offset="349 34 9 13" />
+			<State name="pushed_checked" offset="349 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 19 9 7" align="Right Bottom">
+			<State name="normal" offset="427 20 9 7" />
+			<State name="highlighted" offset="427 47 9 7" />
+			<State name="disabled" offset="427 20 9 7" />
+			<State name="pushed" offset="427 20 9 7" />
+			<State name="normal_checked" offset="349 20 9 7" />
+			<State name="highlighted_checked" offset="349 47 9 7" />
+			<State name="pushed_checked" offset="349 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gray_red_button" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 26" align="Left VStretch">
+			<State name="normal" offset="411 1 9 26" />
+			<State name="highlighted" offset="411 28 9 26" />
+			<State name="disabled" offset="411 1 9 26" />
+			<State name="pushed" offset="411 1 9 26" />
+			<State name="normal_checked" offset="307 1 9 26" />
+			<State name="highlighted_checked" offset="307 28 9 26" />
+			<State name="pushed_checked" offset="307 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 26" align="HStretch VStretch">
+			<State name="normal" offset="420 1 9 26" />
+			<State name="highlighted" offset="420 28 9 26" />
+			<State name="disabled" offset="420 1 9 26" />
+			<State name="pushed" offset="420 1 9 26" />
+			<State name="normal_checked" offset="316 1 7 26" />
+			<State name="highlighted_checked" offset="316 28 7 26" />
+			<State name="pushed_checked" offset="316 1 7 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 9 26" align="Right VStretch">
+			<State name="normal" offset="427 1 9 26" />
+			<State name="highlighted" offset="427 28 9 26" />
+			<State name="disabled" offset="427 1 9 26" />
+			<State name="pushed" offset="427 1 9 26" />
+			<State name="normal_checked" offset="323 1 9 26" />
+			<State name="highlighted_checked" offset="323 28 9 26" />
+			<State name="pushed_checked" offset="323 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VCenter" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gray_green_button" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 6" align="Left Top">
+			<State name="normal" offset="411 1 9 6" />
+			<State name="highlighted" offset="411 28 9 6" />
+			<State name="disabled" offset="411 1 9 6" />
+			<State name="pushed" offset="411 1 9 6" />
+			<State name="normal_checked" offset="359 1 9 6" />
+			<State name="highlighted_checked" offset="359 28 9 6" />
+			<State name="pushed_checked" offset="359 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 6 9 13" align="Left VStretch">
+			<State name="normal" offset="411 7 9 13" />
+			<State name="highlighted" offset="411 34 9 13" />
+			<State name="disabled" offset="411 7 9 13" />
+			<State name="pushed" offset="411 7 9 13" />
+			<State name="normal_checked" offset="359 7 9 13" />
+			<State name="highlighted_checked" offset="359 34 9 13" />
+			<State name="pushed_checked" offset="359 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 19 9 7" align="Left Bottom">
+			<State name="normal" offset="411 20 9 7" />
+			<State name="highlighted" offset="411 47 9 7" />
+			<State name="disabled" offset="411 20 9 7" />
+			<State name="pushed" offset="411 20 9 7" />
+			<State name="normal_checked" offset="359 20 9 7" />
+			<State name="highlighted_checked" offset="359 47 9 7" />
+			<State name="pushed_checked" offset="359 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 6" align="HStretch Top">
+			<State name="normal" offset="420 1 9 6" />
+			<State name="highlighted" offset="420 28 9 6" />
+			<State name="disabled" offset="420 1 9 6" />
+			<State name="pushed" offset="420 1 9 6" />
+			<State name="normal_checked" offset="368 1 7 6" />
+			<State name="highlighted_checked" offset="368 28 7 6" />
+			<State name="pushed_checked" offset="368 1 7 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 6 7 13" align="HStretch VStretch">
+			<State name="normal" offset="420 7 9 13" />
+			<State name="highlighted" offset="420 34 9 13" />
+			<State name="disabled" offset="420 7 9 13" />
+			<State name="pushed" offset="420 7 9 13" />
+			<State name="normal_checked" offset="368 7 7 13" />
+			<State name="highlighted_checked" offset="368 34 7 13" />
+			<State name="pushed_checked" offset="368 7 7 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 19 7 7" align="HStretch Bottom">
+			<State name="normal" offset="420 20 9 7" />
+			<State name="highlighted" offset="420 47 9 7" />
+			<State name="disabled" offset="420 20 9 7" />
+			<State name="pushed" offset="420 20 9 7" />
+			<State name="normal_checked" offset="368 20 7 7" />
+			<State name="highlighted_checked" offset="368 47 7 7" />
+			<State name="pushed_checked" offset="368 20 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 9 6" align="Right Top">
+			<State name="normal" offset="427 1 9 6" />
+			<State name="highlighted" offset="427 28 9 6" />
+			<State name="disabled" offset="427 1 9 6" />
+			<State name="pushed" offset="427 1 9 6" />
+			<State name="normal_checked" offset="375 1 9 6" />
+			<State name="highlighted_checked" offset="375 28 9 6" />
+			<State name="pushed_checked" offset="375 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 6 9 13" align="Right VStretch">
+			<State name="normal" offset="427 7 9 13" />
+			<State name="highlighted" offset="427 34 9 13" />
+			<State name="disabled" offset="427 7 9 13" />
+			<State name="pushed" offset="427 7 9 13" />
+			<State name="normal_checked" offset="375 7 9 13" />
+			<State name="highlighted_checked" offset="375 34 9 13" />
+			<State name="pushed_checked" offset="375 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 19 9 7" align="Right Bottom">
+			<State name="normal" offset="427 20 9 7" />
+			<State name="highlighted" offset="427 47 9 7" />
+			<State name="disabled" offset="427 20 9 7" />
+			<State name="pushed" offset="427 20 9 7" />
+			<State name="normal_checked" offset="375 20 9 7" />
+			<State name="highlighted_checked" offset="375 47 9 7" />
+			<State name="pushed_checked" offset="375 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gray_blue_button" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 6" align="Left Top">
+			<State name="normal" offset="411 1 9 6" />
+			<State name="highlighted" offset="411 28 9 6" />
+			<State name="disabled" offset="411 1 9 6" />
+			<State name="pushed" offset="411 1 9 6" />
+			<State name="normal_checked" offset="385 1 9 6" />
+			<State name="highlighted_checked" offset="385 28 9 6" />
+			<State name="pushed_checked" offset="385 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 6 9 13" align="Left VStretch">
+			<State name="normal" offset="411 7 9 13" />
+			<State name="highlighted" offset="411 34 9 13" />
+			<State name="disabled" offset="411 7 9 13" />
+			<State name="pushed" offset="411 7 9 13" />
+			<State name="normal_checked" offset="385 7 9 13" />
+			<State name="highlighted_checked" offset="385 34 9 13" />
+			<State name="pushed_checked" offset="385 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 19 9 7" align="Left Bottom">
+			<State name="normal" offset="411 20 9 7" />
+			<State name="highlighted" offset="411 47 9 7" />
+			<State name="disabled" offset="411 20 9 7" />
+			<State name="pushed" offset="411 20 9 7" />
+			<State name="normal_checked" offset="385 20 9 7" />
+			<State name="highlighted_checked" offset="385 47 9 7" />
+			<State name="pushed_checked" offset="385 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 6" align="HStretch Top">
+			<State name="normal" offset="420 1 9 6" />
+			<State name="highlighted" offset="420 28 9 6" />
+			<State name="disabled" offset="420 1 9 6" />
+			<State name="pushed" offset="420 1 9 6" />
+			<State name="normal_checked" offset="394 1 7 6" />
+			<State name="highlighted_checked" offset="394 28 7 6" />
+			<State name="pushed_checked" offset="394 1 7 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 6 7 13" align="HStretch VStretch">
+			<State name="normal" offset="420 7 9 13" />
+			<State name="highlighted" offset="420 34 9 13" />
+			<State name="disabled" offset="420 7 9 13" />
+			<State name="pushed" offset="420 7 9 13" />
+			<State name="normal_checked" offset="394 7 7 13" />
+			<State name="highlighted_checked" offset="394 34 7 13" />
+			<State name="pushed_checked" offset="394 7 7 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 19 7 7" align="HStretch Bottom">
+			<State name="normal" offset="420 20 9 7" />
+			<State name="highlighted" offset="420 47 9 7" />
+			<State name="disabled" offset="420 20 9 7" />
+			<State name="pushed" offset="420 20 9 7" />
+			<State name="normal_checked" offset="394 20 7 7" />
+			<State name="highlighted_checked" offset="394 47 7 7" />
+			<State name="pushed_checked" offset="394 20 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 9 6" align="Right Top">
+			<State name="normal" offset="427 1 9 6" />
+			<State name="highlighted" offset="427 28 9 6" />
+			<State name="disabled" offset="427 1 9 6" />
+			<State name="pushed" offset="427 1 9 6" />
+			<State name="normal_checked" offset="401 1 9 6" />
+			<State name="highlighted_checked" offset="401 28 9 6" />
+			<State name="pushed_checked" offset="401 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 6 9 13" align="Right VStretch">
+			<State name="normal" offset="427 7 9 13" />
+			<State name="highlighted" offset="427 34 9 13" />
+			<State name="disabled" offset="427 7 9 13" />
+			<State name="pushed" offset="427 7 9 13" />
+			<State name="normal_checked" offset="401 7 9 13" />
+			<State name="highlighted_checked" offset="401 34 9 13" />
+			<State name="pushed_checked" offset="401 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 19 9 7" align="Right Bottom">
+			<State name="normal" offset="427 20 9 7" />
+			<State name="highlighted" offset="427 47 9 7" />
+			<State name="disabled" offset="427 20 9 7" />
+			<State name="pushed" offset="427 20 9 7" />
+			<State name="normal_checked" offset="401 20 9 7" />
+			<State name="highlighted_checked" offset="401 47 9 7" />
+			<State name="pushed_checked" offset="401 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_button_label" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_green_button" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 6" align="Left Top">
+			<State name="normal" offset="359 1 9 6" />
+			<State name="highlighted" offset="359 28 9 6" />
+			<State name="pushed" offset="359 28 9 6" />
+			<State name="disabled" offset="411 1 9 6" />
+			<State name="normal_checked" offset="359 1 9 6" />
+			<State name="highlighted_checked" offset="359 28 9 6" />
+			<State name="pushed_checked" offset="359 28 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 6 9 13" align="Left VStretch">
+			<State name="normal" offset="359 7 9 13" />
+			<State name="highlighted" offset="359 34 9 13" />
+			<State name="pushed" offset="359 34 9 13" />
+			<State name="disabled" offset="411 7 9 13" />
+			<State name="normal_checked" offset="359 7 9 13" />
+			<State name="highlighted_checked" offset="359 34 9 13" />
+			<State name="pushed_checked" offset="359 34 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 19 9 7" align="Left Bottom">
+			<State name="normal" offset="359 20 9 7" />
+			<State name="highlighted" offset="359 47 9 7" />
+			<State name="pushed" offset="359 47 9 7" />
+			<State name="disabled" offset="411 20 9 7" />
+			<State name="normal_checked" offset="359 20 9 7" />
+			<State name="highlighted_checked" offset="359 47 9 7" />
+			<State name="pushed_checked" offset="359 47 9 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 6" align="HStretch Top">
+			<State name="normal" offset="368 1 7 6" />
+			<State name="highlighted" offset="368 28 7 6" />
+			<State name="pushed" offset="368 28 7 6" />
+			<State name="disabled" offset="420 1 9 6" />
+			<State name="normal_checked" offset="368 1 7 6" />
+			<State name="highlighted_checked" offset="368 28 7 6" />
+			<State name="pushed_checked" offset="368 28 7 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 6 7 13" align="HStretch VStretch">
+			<State name="normal" offset="368 7 7 13" />
+			<State name="highlighted" offset="368 34 7 13" />
+			<State name="pushed" offset="368 34 7 13" />
+			<State name="disabled" offset="420 7 9 13" />
+			<State name="normal_checked" offset="368 7 7 13" />
+			<State name="highlighted_checked" offset="368 34 7 13" />
+			<State name="pushed_checked" offset="368 34 7 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 19 7 7" align="HStretch Bottom">
+			<State name="normal" offset="368 20 7 7" />
+			<State name="highlighted" offset="368 47 7 7" />
+			<State name="pushed" offset="368 47 7 7" />
+			<State name="disabled" offset="420 20 9 7" />
+			<State name="normal_checked" offset="368 20 7 7" />
+			<State name="highlighted_checked" offset="368 47 7 7" />
+			<State name="pushed_checked" offset="368 47 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 9 6" align="Right Top">
+			<State name="normal" offset="375 1 9 6" />
+			<State name="highlighted" offset="375 28 9 6" />
+			<State name="pushed" offset="375 28 9 6" />
+			<State name="disabled" offset="427 1 9 6" />
+			<State name="normal_checked" offset="375 1 9 6" />
+			<State name="highlighted_checked" offset="375 28 9 6" />
+			<State name="pushed_checked" offset="375 28 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 6 9 13" align="Right VStretch">
+			<State name="normal" offset="375 7 9 13" />
+			<State name="highlighted" offset="375 34 9 13" />
+			<State name="pushed" offset="375 34 9 13" />
+			<State name="disabled" offset="427 7 9 13" />
+			<State name="normal_checked" offset="375 7 9 13" />
+			<State name="highlighted_checked" offset="375 34 9 13" />
+			<State name="pushed_checked" offset="375 34 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 19 9 7" align="Right Bottom">
+			<State name="normal" offset="375 20 9 7" />
+			<State name="highlighted" offset="375 47 9 7" />
+			<State name="pushed" offset="375 47 9 7" />
+			<State name="disabled" offset="427 20 9 7" />
+			<State name="normal_checked" offset="375 20 9 7" />
+			<State name="highlighted_checked" offset="375 47 9 7" />
+			<State name="pushed_checked" offset="375 47 9 7" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_green_button_icon" size="35 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 26" align="Left VStretch">
+			<State name="normal" offset="359 1 9 26" />
+			<State name="highlighted" offset="359 28 9 26" />
+			<State name="disabled" offset="411 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 17 26" align="HStretch VStretch">
+			<State name="normal" offset="368 1 7 26" />
+			<State name="highlighted" offset="368 28 7 26" />
+			<State name="disabled" offset="420 1 7 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="26 0 9 26" align="Right VStretch">
+			<State name="normal" offset="375 1 9 26" />
+			<State name="highlighted" offset="375 28 9 26" />
+			<State name="disabled" offset="427 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="25 3 7 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_checkbox_selector" size="21 17" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 21 17" align="Stretch">
+			<State name="normal" offset="84 209 21 17" />
+			<State name="disabled" offset="84 226 21 17" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_checkbox_selector_auto" size="21 17" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 21 17" align="Stretch">
+			<State name="normal" offset="84 209 0 0" />
+			<State name="normal_checked" offset="84 209 21 17" />
+			<State name="highlighted" offset="84 209 0 0" />
+			<State name="highlighted_checked" offset="84 209 21 17" />
+			<State name="disabled" offset="84 209 0 0" />
+			<State name="disabled_checked" offset="84 226 21 17" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_checkbox_auto_label" size="25 17">
+		<BasisSkin type="AutoSizeText" offset="22 0 3 17" align="HStretch Top">
+			<State name="normal" />
+			<State name="normal_checked" />
+			<State name="disabled" />
+			<State name="disabled_checked" />
+			<State name="highlighted" />
+			<State name="highlighted_checked" />
+		</BasisSkin>
+		<Property key="TextAlign" value="Left" />
+		<Property key="FontName" value="ng_main_12_ol_new" />
+		<Property key="TextOutlineColour" value="#E49300" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_green_button_cb" size="50 35" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 8 10" align="Left Top">
+			<State name="normal" offset="201 403 8 10" />
+			<State name="normal_checked" offset="433 163 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="highlighted_checked" offset="433 163 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="pushed_checked" offset="433 163 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="disabled" offset="201 440 8 10" texture="ui/atlas.nxi" variant="true" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 34 10" align="HStretch Top">
+			<State name="normal" offset="209 403 34 10" />
+			<State name="normal_checked" offset="441 163 34 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="highlighted_checked" offset="441 163 34 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="pushed_checked" offset="441 163 34 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="disabled" offset="209 440 34 10" texture="ui/atlas.nxi" variant="true" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="42 0 8 10" align="Right Top">
+			<State name="normal" offset="243 403 8 10" />
+			<State name="normal_checked" offset="475 163 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="highlighted_checked" offset="475 163 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="pushed_checked" offset="475 163 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="disabled" offset="243 440 8 10" texture="ui/atlas.nxi" variant="true" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 10 8 15" align="Left VStretch">
+			<State name="normal" offset="201 413 8 15" />
+			<State name="normal_checked" offset="433 173 8 15" texture="ui/atlas.nxi" variant="true" />
+			<State name="highlighted_checked" offset="433 173 8 15" texture="ui/atlas.nxi" variant="true" />
+			<State name="pushed_checked" offset="433 173 8 15" texture="ui/atlas.nxi" variant="true" />
+			<State name="disabled" offset="201 450 8 15" texture="ui/atlas.nxi" variant="true" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 10 34 15" align="HStretch VStretch">
+			<State name="normal" offset="209 413 34 15" />
+			<State name="normal_checked" offset="441 173 34 15" texture="ui/atlas.nxi" variant="true" />
+			<State name="highlighted_checked" offset="441 173 34 15" texture="ui/atlas.nxi" variant="true" />
+			<State name="pushed_checked" offset="441 173 34 15" texture="ui/atlas.nxi" variant="true" />
+			<State name="disabled" offset="209 450 34 15" texture="ui/atlas.nxi" variant="true" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="42 10 8 15" align="Right VStretch">
+			<State name="normal" offset="243 413 8 15" />
+			<State name="normal_checked" offset="475 173 8 15" texture="ui/atlas.nxi" variant="true" />
+			<State name="highlighted_checked" offset="475 173 8 15" texture="ui/atlas.nxi" variant="true" />
+			<State name="pushed_checked" offset="475 173 8 15" texture="ui/atlas.nxi" variant="true" />
+			<State name="disabled" offset="243 450 8 15" texture="ui/atlas.nxi" variant="true" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 25 8 10" align="Left Bottom">
+			<State name="normal" offset="201 428 8 10" />
+			<State name="normal_checked" offset="433 188 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="highlighted_checked" offset="433 188 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="pushed_checked" offset="433 188 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="disabled" offset="201 465 8 10" texture="ui/atlas.nxi" variant="true" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 25 34 10" align="HStretch Bottom">
+			<State name="normal" offset="209 428 34 10" />
+			<State name="normal_checked" offset="441 188 34 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="highlighted_checked" offset="441 188 34 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="pushed_checked" offset="441 188 34 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="disabled" offset="209 465 34 10" texture="ui/atlas.nxi" variant="true" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="42 25 8 10" align="Right Bottom">
+			<State name="normal" offset="243 428 8 10" />
+			<State name="normal_checked" offset="475 188 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="highlighted_checked" offset="475 188 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="pushed_checked" offset="475 188 8 10" texture="ui/atlas.nxi" variant="true" />
+			<State name="disabled" offset="243 465 8 10" texture="ui/atlas.nxi" variant="true" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="5 8 40 19" align="HStretch VStretch">
+			<State name="normal" colour="#FFFFFF" />
+			<State name="normal_checked" colour="#00FFFF" />
+			<State name="highlighted_checked" colour="#00FFFF" />
+			<State name="pushed_checked" colour="#00FFFF" />
+			<State name="disabled" colour="#FFFFFF" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_button" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 26" align="Left VStretch">
+			<State name="normal" offset="385 1 9 26" />
+			<State name="highlighted" offset="385 28 9 26" />
+			<State name="disabled" offset="411 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 26" align="HStretch VStretch">
+			<State name="normal" offset="394 1 7 26" />
+			<State name="highlighted" offset="394 28 7 26" />
+			<State name="disabled" offset="420 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 9 26" align="Right VStretch">
+			<State name="normal" offset="401 1 9 26" />
+			<State name="highlighted" offset="401 28 9 26" />
+			<State name="disabled" offset="427 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_button_icon" size="35 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 26" align="Left VStretch">
+			<State name="normal" offset="385 1 9 26" />
+			<State name="highlighted" offset="385 28 9 26" />
+			<State name="disabled" offset="411 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 17 26" align="HStretch VStretch">
+			<State name="normal" offset="394 1 7 26" />
+			<State name="highlighted" offset="394 28 7 26" />
+			<State name="disabled" offset="420 1 7 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="26 0 9 26" align="Right VStretch">
+			<State name="normal" offset="401 1 9 26" />
+			<State name="highlighted" offset="401 28 9 26" />
+			<State name="disabled" offset="427 1 9 26" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="25 3 7 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gray_button" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 26" align="Left VStretch">
+			<State name="normal" offset="411 1 9 26" />
+			<State name="highlighted" offset="411 28 9 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 26" align="HStretch VStretch">
+			<State name="normal" offset="420 1 9 26" />
+			<State name="highlighted" offset="420 28 9 26" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 9 26" align="Right VStretch">
+			<State name="normal" offset="427 1 9 26" />
+			<State name="highlighted" offset="427 28 9 26" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_big_gold_button" size="19 48" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 8 48" align="Left VStretch">
+			<State name="normal" offset="134 404 8 48" />
+			<State name="highlighted" offset="174 404 8 48" />
+			<State name="disabled" offset="154 404 8 48" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 3 48" align="HStretch VStretch">
+			<State name="normal" offset="142 404 3 48" />
+			<State name="highlighted" offset="182 404 3 48" />
+			<State name="disabled" offset="162 404 3 48" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 0 8 48" align="Right VStretch">
+			<State name="normal" offset="145 404 8 48" />
+			<State name="highlighted" offset="185 404 8 48" />
+			<State name="disabled" offset="165 404 8 48" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 29 13 13" align="HStretch Bottom" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_chat_button" size="21 36" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 6 36" align="Left VStretch">
+			<State name="normal" offset="1 466 6 36" />
+			<State name="highlighted" offset="47 466 6 36" />
+			<State name="disabled" offset="24 466 6 36" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 0 5 36" align="HStretch VStretch">
+			<State name="normal" offset="7 466 5 36" />
+			<State name="highlighted" offset="53 466 5 36" />
+			<State name="disabled" offset="30 466 5 36" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 0 10 36" align="Right VStretch">
+			<State name="normal" offset="12 466 10 36" />
+			<State name="highlighted" offset="58 466 10 36" />
+			<State name="disabled" offset="35 466 10 36" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_main_gui_button" size="23 19" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 10 8" align="Left Top">
+			<State name="normal" offset="360 56 10 8" />
+			<State name="highlighted" offset="384 56 10 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="10 0 3 8" align="HStretch Top">
+			<State name="normal" offset="370 56 3 8" />
+			<State name="highlighted" offset="394 56 3 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="13 0 10 8" align="Right Top">
+			<State name="normal" offset="373 56 10 8" />
+			<State name="highlighted" offset="397 56 10 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 10 3" align="Left VStretch">
+			<State name="normal" offset="360 64 10 3" />
+			<State name="highlighted" offset="384 64 10 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="10 8 3 3" align="Stretch">
+			<State name="normal" offset="370 64 3 3" />
+			<State name="highlighted" offset="394 64 10 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="13 8 10 3" align="Right VStretch">
+			<State name="normal" offset="373 64 10 3" />
+			<State name="highlighted" offset="397 64 10 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 11 10 8" align="Left Bottom">
+			<State name="normal" offset="360 67 10 8" />
+			<State name="highlighted" offset="384 67 10 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="10 11 3 8" align="HStretch Bottom">
+			<State name="normal" offset="370 67 3 8" />
+			<State name="highlighted" offset="394 67 3 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="13 11 10 8" align="Right Bottom">
+			<State name="normal" offset="373 67 10 8" />
+			<State name="highlighted" offset="397 67 10 8" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 17 12" align="Stretch" />
+		<Property key="TextAlign" value="HCenter Bottom" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_tab_button_skin" size="19 13" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 8 5" align="Left Top">
+			<State name="normal" offset="448 462 8 5" />
+			<State name="highlighted" offset="448 462 8 5" />
+			<State name="normal_checked" offset="448 448 8 5" />
+			<State name="pushed_checked" offset="448 448 8 5" />
+			<State name="highlighted_checked" offset="448 448 8 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 3 5" align="HStretch Top">
+			<State name="normal" offset="456 462 3 5" />
+			<State name="highlighted" offset="456 462 3 5" />
+			<State name="normal_checked" offset="456 448 3 5" />
+			<State name="pushed_checked" offset="456 448 3 5" />
+			<State name="highlighted_checked" offset="456 448 3 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 0 8 5" align="Right Top">
+			<State name="normal" offset="459 462 8 5" />
+			<State name="highlighted" offset="459 462 8 5" />
+			<State name="normal_checked" offset="459 448 8 5" />
+			<State name="pushed_checked" offset="459 448 8 5" />
+			<State name="highlighted_checked" offset="459 448 8 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 8 3" align="Left VStretch">
+			<State name="normal" offset="448 467 8 3" />
+			<State name="highlighted" offset="448 467 8 3" />
+			<State name="normal_checked" offset="448 453 8 3" />
+			<State name="pushed_checked" offset="448 453 8 3" />
+			<State name="highlighted_checked" offset="448 453 8 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 5 3 3" align="Stretch">
+			<State name="normal" offset="456 467 3 3" />
+			<State name="highlighted" offset="456 467 3 3" />
+			<State name="normal_checked" offset="456 453 3 3" />
+			<State name="pushed_checked" offset="456 453 3 3" />
+			<State name="highlighted_checked" offset="456 453 3 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 5 8 3" align="Right VStretch">
+			<State name="normal" offset="459 467 8 3" />
+			<State name="highlighted" offset="459 467 8 3" />
+			<State name="normal_checked" offset="459 453 8 3" />
+			<State name="pushed_checked" offset="459 453 8 3" />
+			<State name="highlighted_checked" offset="459 453 8 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 8 5" align="Left Bottom">
+			<State name="normal" offset="448 470 8 5" />
+			<State name="highlighted" offset="448 470 8 5" />
+			<State name="normal_checked" offset="448 456 8 5" />
+			<State name="pushed_checked" offset="448 456 8 5" />
+			<State name="highlighted_checked" offset="448 456 8 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 8 3 5" align="HStretch Bottom">
+			<State name="normal" offset="456 470 3 5" />
+			<State name="highlighted" offset="456 470 3 5" />
+			<State name="normal_checked" offset="456 456 3 5" />
+			<State name="pushed_checked" offset="456 456 3 5" />
+			<State name="highlighted_checked" offset="456 456 3 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 8 8 5" align="Right Bottom">
+			<State name="normal" offset="459 470 8 5" />
+			<State name="highlighted" offset="459 470 8 5" />
+			<State name="normal_checked" offset="459 456 8 5" />
+			<State name="pushed_checked" offset="459 456 8 5" />
+			<State name="highlighted_checked" offset="459 456 8 5" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 13 12" align="HStretch VCenter" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_tab_button_skin_left_sq" size="19 13" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 8 5" align="Left Top">
+			<State name="normal" offset="448 491 8 5" />
+			<State name="highlighted" offset="448 491 8 5" />
+			<State name="normal_checked" offset="448 477 8 5" />
+			<State name="pushed_checked" offset="448 477 8 5" />
+			<State name="highlighted_checked" offset="448 477 8 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 3 5" align="HStretch Top">
+			<State name="normal" offset="456 491 3 5" />
+			<State name="highlighted" offset="456 491 3 5" />
+			<State name="normal_checked" offset="456 477 3 5" />
+			<State name="pushed_checked" offset="456 477 3 5" />
+			<State name="highlighted_checked" offset="456 477 3 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 0 8 5" align="Right Top">
+			<State name="normal" offset="459 491 8 5" />
+			<State name="highlighted" offset="459 491 8 5" />
+			<State name="normal_checked" offset="459 477 8 5" />
+			<State name="pushed_checked" offset="459 477 8 5" />
+			<State name="highlighted_checked" offset="459 477 8 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 8 3" align="Left VStretch">
+			<State name="normal" offset="448 496 8 3" />
+			<State name="highlighted" offset="448 496 8 3" />
+			<State name="normal_checked" offset="448 482 8 3" />
+			<State name="pushed_checked" offset="448 482 8 3" />
+			<State name="highlighted_checked" offset="448 482 8 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 5 3 3" align="Stretch">
+			<State name="normal" offset="456 496 3 3" />
+			<State name="highlighted" offset="456 496 3 3" />
+			<State name="normal_checked" offset="456 482 3 3" />
+			<State name="pushed_checked" offset="456 482 3 3" />
+			<State name="highlighted_checked" offset="456 482 3 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 5 8 3" align="Right VStretch">
+			<State name="normal" offset="459 496 8 3" />
+			<State name="highlighted" offset="459 496 8 3" />
+			<State name="normal_checked" offset="459 482 8 3" />
+			<State name="pushed_checked" offset="459 482 8 3" />
+			<State name="highlighted_checked" offset="459 482 8 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 8 5" align="Left Bottom">
+			<State name="normal" offset="448 499 8 5" />
+			<State name="highlighted" offset="448 499 8 5" />
+			<State name="normal_checked" offset="448 485 8 5" />
+			<State name="pushed_checked" offset="448 485 8 5" />
+			<State name="highlighted_checked" offset="448 485 8 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 8 3 5" align="HStretch Bottom">
+			<State name="normal" offset="456 499 3 5" />
+			<State name="highlighted" offset="456 499 3 5" />
+			<State name="normal_checked" offset="456 485 3 5" />
+			<State name="pushed_checked" offset="456 485 3 5" />
+			<State name="highlighted_checked" offset="456 485 3 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="11 8 8 5" align="Right Bottom">
+			<State name="normal" offset="459 499 8 5" />
+			<State name="highlighted" offset="459 499 8 5" />
+			<State name="normal_checked" offset="459 485 8 5" />
+			<State name="pushed_checked" offset="459 485 8 5" />
+			<State name="highlighted_checked" offset="459 485 8 5" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 13 12" align="HStretch VCenter" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_skin_left_sq" size="19 10" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="3 14 3 3" align="Left Top">
+			<State name="normal" offset="451 491 3 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="3 17 3 7" align="Left VStretch">
+			<State name="normal" offset="451 494 3 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 14 7 3" align="Top HStretch">
+			<State name="normal" offset="454 491 7 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 17 7 7" align="VStretch HStretch">
+			<State name="normal" offset="454 494 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="13 14 3 3" align="Right Top">
+			<State name="normal" offset="461 491 3 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="13 17 3 7" align="Right VStretch">
+			<State name="normal" offset="461 494 3 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_tab_button_vert_skin" size="14 19" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 5 8" align="Left Top">
+			<State name="normal" offset="423 56 5 8" />
+			<State name="highlighted" offset="423 56 5 8" />
+			<State name="normal_checked" offset="409 56 5 8" />
+			<State name="pushed_checked" offset="409 56 5 8" />
+			<State name="highlighted_checked" offset="409 56 5 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 3 8" align="HStretch Top">
+			<State name="normal" offset="428 56 3 8" />
+			<State name="highlighted" offset="428 56 3 8" />
+			<State name="normal_checked" offset="414 56 3 8" />
+			<State name="pushed_checked" offset="414 56 3 8" />
+			<State name="highlighted_checked" offset="414 56 3 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 6 8" align="Right Top">
+			<State name="normal" offset="431 56 6 8" />
+			<State name="highlighted" offset="431 56 6 8" />
+			<State name="normal_checked" offset="417 56 6 8" />
+			<State name="pushed_checked" offset="417 56 5 8" />
+			<State name="highlighted_checked" offset="417 56 6 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 5 3" align="Left VStretch">
+			<State name="normal" offset="423 64 5 3" />
+			<State name="highlighted" offset="423 64 5 3" />
+			<State name="normal_checked" offset="409 64 5 3" />
+			<State name="pushed_checked" offset="409 64 5 3" />
+			<State name="highlighted_checked" offset="409 64 5 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 8 3 3" align="Stretch">
+			<State name="normal" offset="428 64 3 3" />
+			<State name="highlighted" offset="428 64 3 3" />
+			<State name="normal_checked" offset="414 64 3 3" />
+			<State name="pushed_checked" offset="414 64 3 3" />
+			<State name="highlighted_checked" offset="414 64 3 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 8 6 3" align="Right VStretch">
+			<State name="normal" offset="431 64 6 3" />
+			<State name="highlighted" offset="431 64 6 3" />
+			<State name="normal_checked" offset="417 64 6 3" />
+			<State name="pushed_checked" offset="417 64 6 3" />
+			<State name="highlighted_checked" offset="417 64 6 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 11 5 8" align="Left Bottom">
+			<State name="normal" offset="423 67 5 8" />
+			<State name="highlighted" offset="423 67 5 8" />
+			<State name="normal_checked" offset="409 67 5 8" />
+			<State name="pushed_checked" offset="409 67 5 8" />
+			<State name="highlighted_checked" offset="409 67 5 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 11 3 8" align="HStretch Bottom">
+			<State name="normal" offset="428 67 3 8" />
+			<State name="highlighted" offset="428 67 3 8" />
+			<State name="normal_checked" offset="414 67 3 8" />
+			<State name="pushed_checked" offset="414 67 3 8" />
+			<State name="highlighted_checked" offset="414 67 3 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 11 6 8" align="Right Bottom">
+			<State name="normal" offset="431 67 6 8" />
+			<State name="highlighted" offset="431 67 6 8" />
+			<State name="normal_checked" offset="417 67 6 8" />
+			<State name="pushed_checked" offset="417 67 6 8" />
+			<State name="highlighted_checked" offset="417 67 6 8" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 13 12" align="HStretch VCenter" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_red_cross" size="15 16" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 15 16" align="Stretch">
+			<State name="normal" offset="443 142 15 16" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_arrow_back" size="17 17" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 17 17" align="Stretch">
+			<State name="normal" offset="481 138 17 17" />
+			<State name="disabled" offset="238 79 17 17" texture="ui/atlas.nxi" variant="true" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_arrow_forward" size="15 16" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 17 17" align="Center">
+			<State name="normal" offset="498 138 -17 17" color="#ffffff" />
+			<State name="disabled" offset="498 138 -17 17" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blades" size="24 20" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 24 20" align="Center">
+			<State name="normal" offset="175 338 24 20" />
+			<State name="disabled" offset="175 358 24 20" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blades_checked" size="24 20" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 24 20" align="Center">
+			<State name="normal" offset="175 358 24 20" />
+			<State name="disabled" offset="175 358 24 20" />
+			<State name="highlighted" offset="175 358 24 20" />
+			<State name="pushed" offset="175 358 24 20" />
+			<State name="normal_checked" offset="175 338 24 20" />
+			<State name="highlighted_checked" offset="175 338 24 20" />
+			<State name="pushed_checked" offset="175 338 24 20" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gear" size="24 22" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 24 20" align="Stretch">
+			<State name="normal" offset="173 261 24 20" />
+			<State name="disabled" offset="173 281 24 20" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gear_checked" size="24 20" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 24 20" align="Stretch">
+			<State name="normal" offset="173 281 24 20" />
+			<State name="disabled" offset="173 281 24 20" />
+			<State name="highlighted" offset="173 281 24 20" />
+			<State name="pushed" offset="173 281 24 20" />
+			<State name="normal_checked" offset="173 261 24 20" />
+			<State name="highlighted_checked" offset="173 261 24 20" />
+			<State name="pushed_checked" offset="173 261 24 20" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_star" size="16 15" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 16 15" align="Center">
+			<State name="normal" offset="337 290 16 15" color="#ffffff" />
+			<State name="disabled" offset="353 290 16 15" color="#ffffff" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_hero_star" size="16 15" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 16 15" align="Stretch">
+			<State name="normal" offset="337 290 16 15" color="#ffffff" />
+			<State name="disabled" offset="337 290 16 15" color="#777777" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_item_star" size="16 15" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 16 15" align="Stretch">
+			<State name="normal" offset="337 290 16 15" />
+			<State name="disabled" offset="369 290 16 15" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_star_outline" size="16 15" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 16 15" align="Center">
+			<State name="normal" offset="337 290 16 15" />
+			<State name="disabled" offset="369 290 16 15" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_upgrade_star" size="21 20" texture="ui/common/nx_upgrade_star.nxi" atlas="skip" variant="true">
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 21 20" align="Stretch">
+			<State name="normal" offset="0 0 21 20" color="#ffffff" />
+			<State name="disabled" offset="21 0 21 20" color="#ffffff" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_item_upgrade_star" size="21 20" texture="ui/common/nx_upgrade_star.nxi" atlas="skip" variant="true">
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 21 20" align="Stretch">
+			<State name="normal" offset="0 0 21 20" color="#ffffff" />
+			<State name="disabled" offset="42 0 21 20" color="#ffffff" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_hero_upgrade_star" size="21 20" texture="ui/common/nx_upgrade_star.nxi" atlas="skip" variant="true">
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 21 20" align="Stretch">
+			<State name="normal" offset="0 0 21 20" color="#ffffff" />
+			<State name="disabled" offset="0 0 21 20" color="#777777" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_up_gold_star" size="21 20" texture="ui/common/nx_up_gold_star.nxi" atlas="skip" variant="true">
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 21 20" align="Stretch">
+			<State name="normal" offset="0 0 21 20" color="#ffffff" />
+			<State name="disabled" offset="21 0 21 20" color="#ffffff" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_item_up_gold_star" size="21 20" texture="ui/common/nx_up_gold_star.nxi" atlas="skip" variant="true">
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 21 20" align="Stretch">
+			<State name="normal" offset="0 0 21 20" color="#ffffff" />
+			<State name="disabled" offset="42 0 21 20" color="#ffffff" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_hero_up_gold_star" size="21 20" texture="ui/common/nx_up_gold_star.nxi" atlas="skip" variant="true">
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 21 20" align="Stretch">
+			<State name="normal" offset="0 0 21 20" color="#ffffff" />
+			<State name="disabled" offset="0 0 21 20" color="#777777" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_big_star" size="40 40" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 40 40" align="Stretch">
+			<State name="disabled" offset="42 209 40 40" />
+			<State name="normal" offset="1 209 40 40" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_selectable_star" size="40 40" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 40 40" align="Stretch">
+			<State name="disabled" offset="42 209 40 40" />
+			<State name="normal" offset="42 209 40 40" />
+			<State name="normal_checked" offset="1 209 40 40" />
+			<State name="highlighted_checked" offset="1 209 40 40" />
+			<State name="pushed_checked" offset="1 209 40 40" />
+			<State name="pushed" offset="1 209 40 40" />
+		</BasisSkin>
+		<Property key="PressedScale" value="1.1" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_big_star_blue" size="40 40" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 40 40" align="Stretch">
+			<State name="disabled" offset="42 249 40 40" />
+			<State name="normal" offset="1 249 40 40" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_plus" size="12 13" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 12 13" align="Stretch">
+			<State name="normal" offset="384 98 12 13" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_arrow_up" size="15 15" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 15 15" align="Center">
+			<State name="normal" offset="367 79 15 15" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_green_array_up" size="15 15" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 2 15 15" align="Stretch">
+			<State name="normal" offset="481 118 15 15" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_red_dot" size="11 11" texture="ui/atlas.nxi" variant="true">
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 11 11" align="Center">
+			<State name="normal" offset="440 92 11 11" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_dot" size="11 11" texture="ui/atlas.nxi" variant="true">
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 11 11" align="Center">
+			<State name="normal" offset="500 414 11 11" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_green_dot" size="11 11" texture="ui/atlas.nxi" variant="true">
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 11 11" align="Center">
+			<State name="normal" offset="440 79 11 11" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_yellow_dot" size="11 11" texture="ui/atlas.nxi" variant="true">
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 11 11" align="Center">
+			<State name="normal" offset="453 103 11 11" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_icon_chat" size="21 21" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 21 21" align="Stretch">
+			<State name="normal" offset="246 140 21 21" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_scroll_bar" size="8 27" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 8 6" align="Top HStretch">
+			<State name="normal" offset="503 1 8 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 6 8 12" align="VStretch HStretch">
+			<State name="normal" offset="503 7 8 12" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 18 8 9" align="Bottom HStretch">
+			<State name="normal" offset="503 19 8 9" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_h_scroll_bar" size="27 8" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 6 8" align="Left VStretch">
+			<State name="normal" offset="481 430 6 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 0 12 8" align="VStretch HStretch">
+			<State name="normal" offset="487 430 12 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="18 0 9 8" align="Right VStretch">
+			<State name="normal" offset="499 430 9 8" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_progress_delimiter" size="3 12" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 3 4" align="Top HCenter">
+			<State name="normal" offset="196 404 3 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 4 3 4" align="VStretch HCenter">
+			<State name="normal" offset="196 408 3 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 3 4" align="Bottom HCenter">
+			<State name="normal" offset="196 412 3 4" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_progress_bg" size="12 12" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 4 5" align="Left Top">
+			<State name="normal" offset="398 93 4 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 0 4 5" align="HStretch Top">
+			<State name="normal" offset="402 93 4 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 4 5" align="Right Top">
+			<State name="normal" offset="406 93 4 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 4 2" align="Left VStretch">
+			<State name="normal" offset="398 98 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 5 4 2" align="HStretch VStretch">
+			<State name="normal" offset="402 98 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 5 4 2" align="Right VStretch">
+			<State name="normal" offset="406 98 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 7 4 5" align="Left Bottom">
+			<State name="normal" offset="398 100 4 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 7 4 5" align="HStretch Bottom">
+			<State name="normal" offset="402 100 4 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 7 4 5" align="Right Bottom">
+			<State name="normal" offset="406 100 4 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_progress_fg_mask" size="12 12" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 1 4 4" align="Left Top">
+			<State name="normal" offset="453 79 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 1 4 4" align="HStretch Top">
+			<State name="normal" offset="457 79 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 1 4 4" align="Right Top">
+			<State name="normal" offset="461 79 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 4 2" align="Left VStretch">
+			<State name="normal" offset="453 83 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 5 4 2" align="HStretch VStretch">
+			<State name="normal" offset="457 83 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 5 4 2" align="Right VStretch">
+			<State name="normal" offset="461 83 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 7 4 4" align="Left Bottom">
+			<State name="normal" offset="453 85 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 7 4 4" align="HStretch Bottom">
+			<State name="normal" offset="457 85 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 7 4 4" align="Right Bottom">
+			<State name="normal" offset="461 85 4 4" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_progress_fg_power" size="16 12" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 1 2 4" align="Left Top">
+			<State name="normal" offset="493 500 2 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="2 1 12 4" align="HStretch Top">
+			<State name="normal" offset="495 500 12 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="14 1 2 4" align="Right Top">
+			<State name="normal" offset="507 500 2 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 2 2" align="Left VStretch">
+			<State name="normal" offset="493 504 2 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="2 5 12 2" align="HStretch VStretch">
+			<State name="normal" offset="495 504 12 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="14 5 2 2" align="Right VStretch">
+			<State name="normal" offset="507 504 2 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 7 2 4" align="Left Bottom">
+			<State name="normal" offset="493 506 2 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="2 7 12 4" align="HStretch Bottom">
+			<State name="normal" offset="495 506 12 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="14 7 2 4" align="Right Bottom">
+			<State name="normal" offset="507 506 2 4" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_progress_fg_mask_right" size="8 12" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 1 4 4" align="HStretch Top">
+			<State name="normal" offset="457 79 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 1 4 4" align="Right Top">
+			<State name="normal" offset="461 79 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 4 2" align="HStretch VStretch">
+			<State name="normal" offset="457 83 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 5 4 2" align="Right VStretch">
+			<State name="normal" offset="461 83 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 7 4 4" align="HStretch Bottom">
+			<State name="normal" offset="457 85 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 7 4 4" align="Right Bottom">
+			<State name="normal" offset="461 85 4 4" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_progress_fg_mask_left" size="8 12" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 1 4 4" align="Left Top">
+			<State name="normal" offset="453 79 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 1 4 4" align="HStretch Top">
+			<State name="normal" offset="457 79 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 4 2" align="Left VStretch">
+			<State name="normal" offset="453 83 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 5 4 2" align="HStretch VStretch">
+			<State name="normal" offset="457 83 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 7 4 4" align="Left Bottom">
+			<State name="normal" offset="453 85 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 7 4 4" align="HStretch Bottom">
+			<State name="normal" offset="457 85 4 4" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_progress_fg_overlay" size="12 12" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 1 4 4" align="Left Top">
+			<State name="normal" offset="453 91 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 1 4 4" align="HStretch Top">
+			<State name="normal" offset="457 91 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 1 4 4" align="Right Top">
+			<State name="normal" offset="461 91 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 4 2" align="Left VStretch">
+			<State name="normal" offset="453 95 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 5 4 2" align="HStretch VStretch">
+			<State name="normal" offset="457 95 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 5 4 2" align="Right VStretch">
+			<State name="normal" offset="461 95 4 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 7 4 4" align="Left Bottom">
+			<State name="normal" offset="453 97 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 7 4 4" align="HStretch Bottom">
+			<State name="normal" offset="457 97 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 7 4 4" align="Right Bottom">
+			<State name="normal" offset="461 97 4 4" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_big_pointer_right" size="29 49" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 29 49" align="Stretch">
+			<State name="normal" offset="77 379 29 49" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_big_pointer_left" size="29 49" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="TurnedSubSkin" offset="0 0 29 49" align="Stretch">
+			<State name="normal" offset="77 379 29 49" flip="h" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_choose_tick" size="33 25" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 33 25" align="Stretch">
+			<State name="normal" offset="452 382 33 25" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_left" size="12 17" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="TurnedSubSkin" offset="0 0 12 17" align="Center">
+			<State name="normal" offset="384 79 12 17" flip="h" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_right" size="12 17" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 12 17" align="Center">
+			<State name="normal" offset="384 79 12 17" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_right_scale" size="12 17" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 12 17" align="Stretch">
+			<State name="normal" offset="384 79 12 17" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_left_scale" size="12 17" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="TurnedSubSkin" offset="0 0 12 17" align="Center">
+			<State name="normal" offset="384 79 12 17" flip="h" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_arrow_left" size="17 17" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 17 17" align="Center">
+			<State name="normal" offset="481 138 17 17" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_arrow_right" size="17 17" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="TurnedSubSkin" offset="0 0 17 17" align="Center">
+			<State name="normal" offset="481 138 17 17" flip="h" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_plus" size="16 16" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 16 16" align="Center">
+			<State name="normal" offset="295 98 16 16" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_blue_minus" size="16 6" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 16 6" align="Center">
+			<State name="normal" offset="173 330 16 6" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_point" size="1 1" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 1 1" align="Stretch">
+			<State name="normal" offset="288 405 1 1" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_arrow_forward_ol" size="17 17" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="6 0 11 17" align="Right VStretch">
+			<State name="normal" offset="263 79 11 17" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 0 2 17" align="HStretch VStretch">
+			<State name="normal" offset="261 79 2 17" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 0 4 17" align="Left VStretch">
+			<State name="normal" offset="257 79 4 17" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_white_separator" size="16 7" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 7 7" align="Left">
+			<State name="normal" offset="485 201 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 0 2 7" align="HStretch">
+			<State name="normal" offset="492 201 2 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 7" align="Right">
+			<State name="normal" offset="494 201 7 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_gray_green_button" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 6" align="Left Top">
+			<State name="normal" offset="411 1 9 6" />
+			<State name="highlighted" offset="411 28 9 6" />
+			<State name="disabled" offset="411 1 9 6" />
+			<State name="pushed" offset="411 1 9 6" />
+			<State name="normal_checked" offset="359 1 9 6" />
+			<State name="highlighted_checked" offset="359 28 9 6" />
+			<State name="pushed_checked" offset="359 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 6 9 13" align="Left VStretch">
+			<State name="normal" offset="411 7 9 13" />
+			<State name="highlighted" offset="411 34 9 13" />
+			<State name="disabled" offset="411 7 9 13" />
+			<State name="pushed" offset="411 7 9 13" />
+			<State name="normal_checked" offset="359 7 9 13" />
+			<State name="highlighted_checked" offset="359 34 9 13" />
+			<State name="pushed_checked" offset="359 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 19 9 7" align="Left Bottom">
+			<State name="normal" offset="411 20 9 7" />
+			<State name="highlighted" offset="411 47 9 7" />
+			<State name="disabled" offset="411 20 9 7" />
+			<State name="pushed" offset="411 20 9 7" />
+			<State name="normal_checked" offset="359 20 9 7" />
+			<State name="highlighted_checked" offset="359 47 9 7" />
+			<State name="pushed_checked" offset="359 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 6" align="HStretch Top">
+			<State name="normal" offset="420 1 9 6" />
+			<State name="highlighted" offset="420 28 9 6" />
+			<State name="disabled" offset="420 1 9 6" />
+			<State name="pushed" offset="420 1 9 6" />
+			<State name="normal_checked" offset="368 1 7 6" />
+			<State name="highlighted_checked" offset="368 28 7 6" />
+			<State name="pushed_checked" offset="368 1 7 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 6 7 13" align="HStretch VStretch">
+			<State name="normal" offset="420 7 9 13" />
+			<State name="highlighted" offset="420 34 9 13" />
+			<State name="disabled" offset="420 7 9 13" />
+			<State name="pushed" offset="420 7 9 13" />
+			<State name="normal_checked" offset="368 7 7 13" />
+			<State name="highlighted_checked" offset="368 34 7 13" />
+			<State name="pushed_checked" offset="368 7 7 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 19 7 7" align="HStretch Bottom">
+			<State name="normal" offset="420 20 9 7" />
+			<State name="highlighted" offset="420 47 9 7" />
+			<State name="disabled" offset="420 20 9 7" />
+			<State name="pushed" offset="420 20 9 7" />
+			<State name="normal_checked" offset="368 20 7 7" />
+			<State name="highlighted_checked" offset="368 47 7 7" />
+			<State name="pushed_checked" offset="368 20 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 9 6" align="Right Top">
+			<State name="normal" offset="427 1 9 6" />
+			<State name="highlighted" offset="427 28 9 6" />
+			<State name="disabled" offset="427 1 9 6" />
+			<State name="pushed" offset="427 1 9 6" />
+			<State name="normal_checked" offset="375 1 9 6" />
+			<State name="highlighted_checked" offset="375 28 9 6" />
+			<State name="pushed_checked" offset="375 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 6 9 13" align="Right VStretch">
+			<State name="normal" offset="427 7 9 13" />
+			<State name="highlighted" offset="427 34 9 13" />
+			<State name="disabled" offset="427 7 9 13" />
+			<State name="pushed" offset="427 7 9 13" />
+			<State name="normal_checked" offset="375 7 9 13" />
+			<State name="highlighted_checked" offset="375 34 9 13" />
+			<State name="pushed_checked" offset="375 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 19 9 7" align="Right Bottom">
+			<State name="normal" offset="427 20 9 7" />
+			<State name="highlighted" offset="427 47 9 7" />
+			<State name="disabled" offset="427 20 9 7" />
+			<State name="pushed" offset="427 20 9 7" />
+			<State name="normal_checked" offset="375 20 9 7" />
+			<State name="highlighted_checked" offset="375 47 9 7" />
+			<State name="pushed_checked" offset="375 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_gold_green_button" size="25 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 9 6" align="Left Top">
+			<State name="normal" offset="333 1 9 6" />
+			<State name="highlighted" offset="333 28 9 6" />
+			<State name="disabled" offset="333 1 9 6" />
+			<State name="pushed" offset="333 1 9 6" />
+			<State name="normal_checked" offset="359 1 9 6" />
+			<State name="highlighted_checked" offset="359 28 9 6" />
+			<State name="pushed_checked" offset="359 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 6 9 13" align="Left VStretch">
+			<State name="normal" offset="333 7 9 13" />
+			<State name="highlighted" offset="333 34 9 13" />
+			<State name="disabled" offset="333 7 9 13" />
+			<State name="pushed" offset="333 7 9 13" />
+			<State name="normal_checked" offset="359 7 9 13" />
+			<State name="highlighted_checked" offset="359 34 9 13" />
+			<State name="pushed_checked" offset="359 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 19 9 7" align="Left Bottom">
+			<State name="normal" offset="333 20 9 7" />
+			<State name="highlighted" offset="333 47 9 7" />
+			<State name="disabled" offset="333 20 9 7" />
+			<State name="pushed" offset="333 20 9 7" />
+			<State name="normal_checked" offset="359 20 9 7" />
+			<State name="highlighted_checked" offset="359 47 9 7" />
+			<State name="pushed_checked" offset="359 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 0 7 6" align="HStretch Top">
+			<State name="normal" offset="342 1 9 6" />
+			<State name="highlighted" offset="342 28 9 6" />
+			<State name="disabled" offset="342 1 9 6" />
+			<State name="pushed" offset="342 1 9 6" />
+			<State name="normal_checked" offset="368 1 7 6" />
+			<State name="highlighted_checked" offset="368 28 7 6" />
+			<State name="pushed_checked" offset="368 1 7 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 6 7 13" align="HStretch VStretch">
+			<State name="normal" offset="342 7 9 13" />
+			<State name="highlighted" offset="342 34 9 13" />
+			<State name="disabled" offset="342 7 9 13" />
+			<State name="pushed" offset="342 7 9 13" />
+			<State name="normal_checked" offset="368 7 7 13" />
+			<State name="highlighted_checked" offset="368 34 7 13" />
+			<State name="pushed_checked" offset="368 7 7 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="9 19 7 7" align="HStretch Bottom">
+			<State name="normal" offset="342 20 9 7" />
+			<State name="highlighted" offset="342 47 9 7" />
+			<State name="disabled" offset="342 20 9 7" />
+			<State name="pushed" offset="342 20 9 7" />
+			<State name="normal_checked" offset="368 20 7 7" />
+			<State name="highlighted_checked" offset="368 47 7 7" />
+			<State name="pushed_checked" offset="368 20 7 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 9 6" align="Right Top">
+			<State name="normal" offset="349 1 9 6" />
+			<State name="highlighted" offset="349 28 9 6" />
+			<State name="disabled" offset="349 1 9 6" />
+			<State name="pushed" offset="349 1 9 6" />
+			<State name="normal_checked" offset="375 1 9 6" />
+			<State name="highlighted_checked" offset="375 28 9 6" />
+			<State name="pushed_checked" offset="375 1 9 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 6 9 13" align="Right VStretch">
+			<State name="normal" offset="349 7 9 13" />
+			<State name="highlighted" offset="349 34 9 13" />
+			<State name="disabled" offset="349 7 9 13" />
+			<State name="pushed" offset="349 7 9 13" />
+			<State name="normal_checked" offset="375 7 9 13" />
+			<State name="highlighted_checked" offset="375 34 9 13" />
+			<State name="pushed_checked" offset="375 7 9 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 19 9 7" align="Right Bottom">
+			<State name="normal" offset="349 20 9 7" />
+			<State name="highlighted" offset="349 47 9 7" />
+			<State name="disabled" offset="349 20 9 7" />
+			<State name="pushed" offset="349 20 9 7" />
+			<State name="normal_checked" offset="375 20 9 7" />
+			<State name="highlighted_checked" offset="375 47 9 7" />
+			<State name="pushed_checked" offset="375 20 9 7" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_ellipse" size="50 16" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 50 16" align="Stretch">
+			<State name="normal" offset="369 191 50 16" />
+		</BasisSkin>
+	</Resource>
+</MyGUI>

@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="none" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/offer_packs/back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MaskTextWidget" skin="nx_label_h1" position="5 22 210 34" name="reward_header" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Caption" value="#{season_battle.pass.reward_header}" />
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="WordWrap" value="true" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="Visible" value="true" />
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#011b2d" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="26 238 166 50" name="pass_rewards_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="true" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h1" position="233 22 240 20" name="header" align="Top Left">
+				<Property key="Caption" value="#{advance_pass.title}" />
+				<Property key="TextColour" value="#ffea70" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 55 210 220" name="hero_container">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="MaskTextWidget" skin="nx_label_h3" position="5 0 200 20" name="hero_name" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="MaskTextWidget" skin="nx_label_h3" position="5 18 200 15" name="skin_type" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="5 40 160 130" name="tap_hero">
+					<Property key="NeedMouse" value="true" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="35 -6 130 160" name="anim_scene_w">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Depth" value="2" />
+					</Widget>
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="35 10 130 160" name="hero_scene" align="Top Left">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Depth" value="1" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 55 210 165" name="relics_container">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="67 0 75 75" name="relic_container" />
+				<Widget type="TextBox" skin="ng_label_autosize" position="0 65 210 20" name="relic_title" align="Stretch">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="TextColour" value="#f9da0c" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="FontName" value="ng_main_14_ns" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="0 85 210 80" name="relic_descr" align="Top Left">
+					<Property key="TextAlign" value="Center Top" />
+					<Property key="WordWrap" value="true" />
+					<Property key="FontName" value="ng_main_14_ns" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_pass_common_back" position="225 60 125 220" align="Stretch" name="common_pass">
+				<Widget type="Widget" skin="nx_pass_light_back" position="0 -28 125 220" align="Stretch" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="7 7 111 33" name="title" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{advance_pass.common_name}" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="33 42 60 60" name="pass_icon">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="2 113 121 20" name="descr" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{advance_pass.descr}" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="7 140 111 20" name="rewards_text" align="Center">
+					<Property key="FontName" value="ng_main_14_ol" />
+					<Property key="TextOutlineColour" value="#131618" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="27 148 18 18" name="personal_progress_icon">
+					<Property key="Image" value="icons.currency.personal_progress" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="47 148 12 18" name="personal_bonus" align="Top Center">
+					<Property key="TextAlign" value="Left Bottom" />
+					<Property key="FontName" value="ng_main_14_ol" />
+					<Property key="TextOutlineColour" value="#131618" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{x2}" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="64 148 18 18" name="guild_progress_icon">
+					<Property key="Image" value="icons.currency.guild_progress" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="84 148 12 18" name="guild_bonus" align="Top Center">
+					<Property key="TextAlign" value="Left Bottom" />
+					<Property key="FontName" value="ng_main_14_ol" />
+					<Property key="TextOutlineColour" value="#131618" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{x2}" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="2 138 20 20" name="chest_icon">
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="2 165 121 12" name="vip_text" align="Center">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="10 180 105 35" style="Overlapped" name="activate">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_pass_advance_back" position="356 60 125 220" align="Stretch" name="advance_pass">
+				<Widget type="Widget" skin="nx_pass_bubble_back" position="0 -28 125 220" align="Stretch" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="5 7 115 33" name="title" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="Caption" value="#{advance_pass.advance_name}" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="33 42 60 60" name="pass_icon">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="2 113 121 20" name="descr" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="Caption" value="#{advance_pass.descr}" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="7 140 111 20" name="rewards_text" align="Center">
+					<Property key="FontName" value="ng_main_14_ol" />
+					<Property key="TextOutlineColour" value="#131618" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="27 148 18 18" name="personal_progress_icon">
+					<Property key="Image" value="icons.currency.personal_progress" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="47 148 12 18" name="personal_bonus" align="Top Center">
+					<Property key="TextAlign" value="Left Bottom" />
+					<Property key="FontName" value="ng_main_14_ol" />
+					<Property key="TextOutlineColour" value="#131618" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{x2}" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="64 148 18 18" name="guild_progress_icon">
+					<Property key="Image" value="icons.currency.guild_progress" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="84 148 12 18" name="guild_bonus" align="Top Center">
+					<Property key="TextAlign" value="Left Bottom" />
+					<Property key="FontName" value="ng_main_14_ol" />
+					<Property key="TextOutlineColour" value="#131618" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{x2}" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="2 138 20 20" name="chest_icon">
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="2 165 121 13" name="vip_text" align="Center">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="10 180 105 35" style="Overlapped" name="activate">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h1" position="322 154 60 20" align="Center" name="vs_text">
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{advance_pass.or_text}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="40 222 142 20" name="reward_other" align="Top Center">
+				<Property key="TextAlign" value="Top HCenter" />
+				<Property key="Visible" value="true" />
+				<Property key="Caption" value="#{season_battle.pass.reward_other}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

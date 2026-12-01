@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 359 262" layer="Modal" name="_Main" align="Center">
+		<UserString key="SearchHeight" value="166" />
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 333 78">
+			<Widget type="TextWidget" skin="nx_label_h2" position="10 10 313 58" name="search_label">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{pvp_arena.opponent_searching}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 127 333 89" align="Stretch" />
+		<Widget type="XButton" skin="nx_common_red_button" position="119 222 120 28" style="Overlapped" name="cancel" align="Bottom HCenter">
+			<Property key="Caption" value="#{CANCEL}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="279 130 70 17" style="Overlapped" align="Top Left" name="auto_panel">
+			<Widget type="TextWidget" skin="nx_label_h3" position="0 0 40 17" name="auto_label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="Caption" value="#{AUTO_PLAY}:" />
+			</Widget>
+			<Widget type="Widget" skin="ng_settings_checkbox" position="45 0 21 17" name="auto_status">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Property key="InheritsPick" value="true" />
+	</Widget>
+</MyGUI>

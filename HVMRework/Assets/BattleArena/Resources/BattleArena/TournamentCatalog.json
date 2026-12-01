@@ -1,0 +1,27 @@
+{
+  "BuildingId": 18,
+  "UnlockKey": "tournament",
+  "RequiredTeamLevel": 37,
+  "OpeningQuest": {
+    "Id": 9001,
+    "LineId": 9,
+    "Title": "Гладиатор",
+    "Description": "Откройте сражения в Турнирах",
+    "RewardType": 18,
+    "RewardKey": "tournament_tickets",
+    "RewardAmount": 5
+  },
+  "TicketWindows": [
+    {
+      "Id": 301,
+      "Title": "Бесплатные билеты Турнира",
+      "Description": "Вы можете бесплатно получить билетов турнира: ${tournament_tickets} с ${time_after} до ${time_before}",
+      "RequiredTeamLevel": 37,
+      "StartSecond": 43200,
+      "EndSecond": 50400,
+      "RequiresAvailableTournament": true,
+      "HasConfirmedRewardAmount": false,
+      "RewardAmount": 0
+    }
+  ]
+}

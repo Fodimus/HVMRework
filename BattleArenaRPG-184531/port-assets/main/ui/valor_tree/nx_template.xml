@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_point_reward" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 72 72" align="Stretch" name="Root">
+			<Widget type="Widget" skin="ng_common_popup_down_center" position="15 15 43 43" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_valor_point" position="25 59 22 11" align="Stretch" name="base">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="24 21 26 26" name="icon" align="Stretch" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+				<UserString key="dnt_destroy" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="choose_tick_mini" position="32 35 26 22" name="tick" align="Stretch" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="44 9 25 25" name="lock" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 53 72 20" align="Top HCenter">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_valor_text_bg" position="20 5 36 13" name="price">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="11 0 21 12" name="price_value">
+						<Property key="FontName" value="ng_main_10_ns" />
+						<Property key="TextAlign" value="Left" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image" position="15 4 15 15" name="price_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 40 55 13" name="x_value" align="Stretch" style="Overlapped">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_11_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_point_reward_big" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 72 72" align="Stretch" name="Root">
+			<Widget type="Widget" skin="ng_common_popup_down_center" position="13 2 46 56" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_valor_point" position="24 58 26 13" align="Stretch" name="base">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="14 6 44 44" name="icon" align="Stretch" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+				<UserString key="dnt_destroy" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="choose_tick_mini" position="32 35 26 22" name="tick" align="Stretch" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="44 0 25 25" name="lock" align="Stretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 53 72 20" align="Top HCenter">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_valor_text_bg" position="20 5 36 13" name="price">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="11 0 21 12" name="price_value">
+						<Property key="FontName" value="ng_main_10_ns" />
+						<Property key="TextAlign" value="Left" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image" position="15 4 15 15" name="price_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 40 55 13" name="x_value" align="Stretch" style="Overlapped">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_11_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

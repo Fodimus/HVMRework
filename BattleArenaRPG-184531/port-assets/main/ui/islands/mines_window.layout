@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="37 10 510 290" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextBox" skin="nx_label_h1" position="0 2 506 26" name="header">
+			<Property key="Caption" value="#{islands.mine_production.name}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 35 210 250" align="Right Bottom">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ItemsList" skin="nx_common_v_list_scroll_right" position="0 0 208 241" name="mines_list">
+				<Property key="ItemSize" value="80" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="218 30 279 250" align="Right Bottom">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel" position="0 5 279 28">
+				<Widget type="TextBox" skin="nx_label_h3" position="10 0 259 24" name="status_info" align="HStretch Top">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{islands.mine_production.information}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 38 279 210" name="defenders">
+				<UserString key="Step" value="70" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

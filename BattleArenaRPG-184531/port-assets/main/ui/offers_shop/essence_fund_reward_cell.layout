@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 357 65" name="df_reward_cell_root" style="Overlapped">
+		<Property key="InheritsPick" value="true" />
+		<Property key="Origin" value="175 33" />
+		<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="0 0 357 65">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 357 65" align="Top Left" name="base_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="8 7 55 50" align="Top Left" name="rewards_container">
+					<Widget type="ItemWidget" skin="nx_offer_gray_reward" position="0 0 55 50" align="Top Left" name="item_container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<UserString key="create_fireworks" value="essence" />
+						<UserString key="dnt_destroy" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h3" position="0 36 55 14" name="x_value">
+							<Property key="TextAlign" value="Right" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="68 15 195 10" name="lvl_caption">
+					<Property key="TextColour" value="#fbcc0f" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" position="88 30 155 20" name="progress">
+					<Widget type="ProgressBar" skin="nx_common_progress" position="4 2 146 14" align="Top HStretch" name="lvl_progress">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Colour" value="#fe7100" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="0 0 145 16" name="lvl_progress_label" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="68 23 195 18" name="lvl_max_label" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="287 10 68 45" name="available_at_level">
+					<Property key="Visible" value="false" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 357 65" align="Top Left" name="up_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="8 7 55 50" align="Top Left" name="rewards_container">
+					<Widget type="ItemWidget" skin="nx_offer_gray_reward" position="0 0 55 50" align="Top Left" name="item_container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<UserString key="create_fireworks" value="essence" />
+						<UserString key="dnt_destroy" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h3" position="0 36 55 14" name="x_value">
+							<Property key="TextAlign" value="Right" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="80 7 95 12" name="add_caption">
+					<Property key="TextColour" value="#fbcc0f" />
+				</Widget>
+				<Widget type="ItemWidget" skin="nx_item_38x33_text" position="100 24 38 33" align="Top Left" name="add_item_container" style="Overlapped">
+					<Property key="InheritsPick" value="false" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="190 15 90 10" name="lvl_caption">
+					<Property key="TextColour" value="#fbcc0f" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" position="190 30 90 20" name="progress">
+					<Widget type="ProgressBar" skin="nx_common_progress" position="4 2 82 14" align="Top HStretch" name="lvl_progress">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Colour" value="#fe7100" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="0 0 90 16" name="lvl_progress_label" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="287 10 68 45" name="lvl_max_label">
+					<Property key="Visible" value="false" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="287 10 68 45" name="available_at_level">
+					<Property key="Visible" value="false" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

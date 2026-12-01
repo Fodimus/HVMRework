@@ -1,0 +1,175 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="ng_hero_info_skill_frame" size="50 44" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 50 44" align="Stretch">
+			<State name="normal" offset="201 263 50 44" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_skill_mask" size="50 44" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 50 44" align="Stretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="201 309 50 44" />
+			<State name="pushed" offset="201 309 50 44" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 0 50 44" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="201 309 50 44" />
+			<State name="pushed" offset="201 309 50 44" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 50 44" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_skill_mask_small" size="25 22" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 25 22" align="Stretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="292 489 25 22" />
+			<State name="pushed" offset="292 489 25 22" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 0 25 22" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="292 489 25 22" />
+			<State name="pushed" offset="292 489 25 22" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 25 22" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_icon_plus_outline" size="12 12" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 12 12" align="Center">
+			<State name="normal" offset="412 79 12 12" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_icon_equal_outline" size="16 16" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 16 16" align="Center">
+			<State name="normal" offset="257 98 16 16" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_icon_stretch_plus_outline" size="16 16" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 12 12" align="Stretch">
+			<State name="normal" offset="412 79 12 12" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_icon_plus" size="12 12" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 12 12" align="Center">
+			<State name="normal" offset="412 93 12 12" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_icon_stretch_plus_gold" size="16 16" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 16 16" align="Stretch">
+			<State name="normal" offset="313 79 16 16" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_icon_stretch_equal_gold" size="16 16" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 16 16" align="Center">
+			<State name="normal" offset="276 98 16 16" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_info_equp_label" size="16 16">
+		<BasisSkin type="AutoWidthText" offset="0 0 16 16" align="Stretch" />
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<Property key="NeedKey" value="false" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="FontName" value="ng_main_10_ol" />
+		<Property key="WordWrap" value="false" />
+		<Property key="TextOutlineColour" value="#131618" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_lock" size="32 32" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 32 32" align="Stretch">
+			<State name="normal" offset="253 472 32 32" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_skill_tab" size="22 20" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 22 20" align="Center">
+			<State name="normal" offset="294 116 22 20" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_skin_tab" size="22 20" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 22 20" align="Center">
+			<State name="normal" offset="294 138 22 20" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_params_tab" size="22 20" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 22 20" align="Center">
+			<State name="normal" offset="468 290 22 20" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_skin_ava_icon" size="16 16" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 16 16" align="Stretch">
+			<State name="normal" offset="238 98 16 16" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_pink_panel" size="20 21" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 5 21" align="Left VStretch">
+			<State name="normal" offset="364 116 5 21" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 10 21" align="Stretch">
+			<State name="normal" offset="369 116 10 21" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 0 5 21" align="Right VStretch">
+			<State name="normal" offset="379 116 5 21" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_equip_search" size="45 45" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 45 45" align="Stretch">
+			<State name="normal" offset="109 116 45 45" />
+			<State name="normal_0" offset="109 116 45 45" />
+			<State name="normal_1" offset="154 116 45 45" />
+			<State name="normal_2" offset="199 116 45 45" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_info_fill_dark_blue" size="12 12" texture="ui/actions/ui_art_v2/Fill_dark_blue.nxi" atlas="skip" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="1 1 3 3" align="Left Top">
+			<State name="normal" offset="1 1 3 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="1 4 3 4" align="Left VStretch">
+			<State name="normal" offset="1 4 3 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="1 8 3 3" align="Left Bottom">
+			<State name="normal" offset="1 8 3 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 1 4 3" align="HStretch Top">
+			<State name="normal" offset="4 1 4 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 4 4 4" align="HStretch VStretch">
+			<State name="normal" offset="4 4 4 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 8 4 3" align="HStretch Bottom">
+			<State name="normal" offset="4 8 4 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 1 3 3" align="Right Top">
+			<State name="normal" offset="8 1 3 3" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 4 3 4" align="Right VStretch">
+			<State name="normal" offset="8 4 3 4" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 8 3 3" align="Right Bottom">
+			<State name="normal" offset="8 8 3 3" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_hero_info_resonance_frame" size="50 44" texture="ui/hero_info/resonance_frame.nxi" atlas="skip" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 50 44" align="Stretch">
+			<State name="normal" offset="0 0 50 44" />
+		</BasisSkin>
+	</Resource>
+</MyGUI>

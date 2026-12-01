@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel_line" position="5 31 170 48" align="Top Left" name="trophy_road_panel">
+		<Property key="InheritsPick" value="false" />
+		<Property key="Visible" value="false" />
+		<Widget type="TextBox" skin="ng_label_autosize" position="6 0 100 14" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="Caption" value="#{titans_pve.rewards_road.name}" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextOutlineColour" value="#000000" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 16 116 27" name="progress_container">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_progress_bg" position="9 5 88 16" name="progress_bg">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ProgressBar" skin="nx_common_progress" position="0 0 88 16" name="full_progress">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#e62705" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="0 0 88 16" name="progress_label">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 25 25" name="titans_progress" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="90 2 40 40" name="reward_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="126 2 40 40" name="reward_container_2" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="157 1 11 11" name="red_dot" style="Overlapped">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

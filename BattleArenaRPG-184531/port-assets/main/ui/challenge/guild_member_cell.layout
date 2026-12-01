@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 470 36" style="Overlapped">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 470 36" name="base_container">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="AnimatedWidget" skin="nx_common_highlight_cell" style="Overlapped" position="5 0 455 36" name="cell">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="MultistateWidget" skin="nx_common_panel_mult" style="Overlapped" align="Stretch" position="0 1 455 35" name="bg">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h1" position="4 0 24 36" name="index">
+						<Property key="TextAlign" value="Right" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="30 1 55 35">
+						<Widget type="Widget" skin="nx_player_cell_35" position="0 0 35 35" name="user_icon">
+							<Property key="NeedMouse" value="false" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="Widget" skin="nx_common_green_dot" position="29 0 16 16" name="user_online">
+							<Property key="NeedMouse" value="false" />
+							<Property key="InheritsPick" value="true" />
+							<Property key="Visible" value="false" />
+						</Widget>
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h2" position="79 4 117 14" name="user_name">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4_blue" position="79 17 94 12" name="user_role">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4" position="220 12 110 12" name="user_donate_label">
+						<Property key="Caption" value="#{guild.donate_rating}" />
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4_blue" position="295 12 40 12" name="user_donate">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4" position="220 18 110 12" name="user_last_activity_label">
+						<Property key="Caption" value="#{guild.last_activity}" />
+						<Property key="TextColour" value="#c9c9c9" />
+						<Property key="TextAlign" value="Left VCenter" />
+						<Property key="Visible" value="false" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4" position="79 17 94 12" name="user_left_label">
+						<Property key="Caption" value="#{challenge_guild.user_left_guild}" />
+						<Property key="TextColour" value="#c9c9c9" />
+						<Property key="TextAlign" value="Left VCenter" />
+						<Property key="Visible" value="false" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="200 -3 112 36" name="reward_container">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_panel" position="314 4 105 26" align="Top Left">
+						<Property key="Colour" value="#969696" />
+						<Widget type="TextBox" skin="nx_label_h3" position="5 7 60 12" name="points">
+							<Property key="TextAlign" value="Right VCenter" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="75 5 15 15" name="task_icon">
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+					</Widget>
+					<Widget type="XButton" skin="ng_common_info" position="423 9 27 20" name="info" style="Overlapped" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 465 36" name="separator_container">
+			<Property key="Visible" value="false" />
+			<Widget type="TextBox" skin="nx_label_h3_ol" position="0 8 465 20" name="separator_text">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

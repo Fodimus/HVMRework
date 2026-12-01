@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="tutorial_popup_bg_down_right" position="0 0 140 30" name="Root" align="HCenter Bottom" layer="TutorialPopups" style="Popup">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<UserString key="OriginSize" value="140 30" />
+		<UserString key="MaxSize" value="180 120" />
+		<Widget type="Widget" skin="PanelEmpty" position="5 5 122 20" align="Stretch" name="content">
+			<Widget type="TextWidget" skin="ng_label_autosize" position="0 0 122 20" align="Stretch" name="descr">
+				<Property key="FontName" value="ng_main_12_ns" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+				<UserString key="NeedResize" value="true" />
+				<Property key="TextColour" value="#000000" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

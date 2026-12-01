@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 362 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{raid_result.caption}" />
+		<Widget type="Widget" skin="PanelEmpty" position="5 4 70 26" name="resource_panel">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 70 26" name="common_energy_label">
+				<Widget type="TextBox" skin="nx_label_h2" position="6 4 40 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="48 3 16 20" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="energy" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 70 26" name="try_amount_label">
+				<Property key="Visible" value="false" />
+				<Widget type="TextBox" skin="nx_label_h2" position="7 3 55 20" name="try_amount">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="6 6 100 20" name="raid_count">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="13 30 349 282" align="Stretch" name="container">
+			<Property key="CanvasSize" value="336 282" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 336 282" name="raid_panel">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" style="Overlapped" position="0 0 90 28" name="continue">
+				<Property key="Caption" value="#{take}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="0 0 90 28" name="raid">
+				<Property key="Caption" value="" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

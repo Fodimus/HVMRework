@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 136 74" name="rewards_base">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="MultistateWidget" skin="panel_blue_glow" position="0 0 136 74" name="multistate_1">
+			<Property key="Multistate" value="1" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="MultistateWidget" skin="panel_pink_glow" position="0 0 136 74" name="multistate_2">
+			<Property key="Multistate" value="1" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="MultistateWidget" skin="panel_yellow_glow" position="0 0 136 74" name="multistate_3">
+			<Property key="Multistate" value="1" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="20 2 96 12" name="day_caption">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#191919" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4_ol" position="5 14 126 12" name="day_state">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextOutlineColour" value="#191919" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="4 29 128 40" name="rewards_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="g_check_glow_av2" position="106 -2 30 30" name="check" style="Overlapped" />
+		<Widget type="Widget" skin="lock_av2" position="106 0 30 30" name="lock" style="Overlapped" />
+	</Widget>
+</MyGUI>

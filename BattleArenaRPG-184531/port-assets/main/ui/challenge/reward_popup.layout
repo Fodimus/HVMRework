@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="ClickCatchWidget" skin="nx_nocaption_window" position="250 102 230 155" name="notification_popup" style="Popup" layer="ToolTip">
+		<Property key="NeedMouse" value="true" />
+		<UserString key="ShowSound" value="tap_gui" />
+		<Property key="Visible" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="10 10 210 145" align="Left Top" name="content">
+			<Property key="NeedMouse" value="false" />
+			<Widget type="TextWidget" skin="ng_label" position="0 0 210 24" name="title" align="Left Top">
+				<Property key="NeedMouse" value="false" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#efd955" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="Caption" value="#{champion_challenge.hint.header}" />
+			</Widget>
+			<Widget type="Widget" skin="ng_guild_icon" position="40 29 47 58" name="guild_icon" />
+			<Widget type="Widget" skin="nx_player_cell_76" position="114 25 76 76" name="user_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label" position="0 95 210 40" name="status" align="Left Top">
+				<Property key="NeedMouse" value="false" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_11_ol" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#4ce3fb" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="Caption" value="#{champion_challenge.hint.text}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

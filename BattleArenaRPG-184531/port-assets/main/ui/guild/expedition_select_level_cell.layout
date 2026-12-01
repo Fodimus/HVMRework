@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 147 40" name="cell">
+		<Widget type="Widget" skin="nx_common_panel" position="0 7 140 33" name="cell_bg">
+			<Widget type="TextBox" skin="nx_common_button_label" position="8 4 84 26" align="Left VStretch" name="lbl">
+				<Property key="Caption" value="#{exercises.closed}" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="8 4 84 26" align="Left VStretch" style="Overlapped" name="btn" />
+			<Widget type="ItemWidget" skin="nx_item_29x27" position="100 3 29 27" align="Top Left" name="item">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="135 5 1 1" align="Top Right" name="check">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_red_button" style="Overlapped" position="127 2 16 16" align="Top Right" name="close">
+			<Widget type="Widget" skin="nx_common_red_cross" position="3 3 10 10" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

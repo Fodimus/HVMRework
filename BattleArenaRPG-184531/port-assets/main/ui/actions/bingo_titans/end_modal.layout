@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 282 117" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="take" />
+		<UserString key="OnOutsidePressed" value="take" />
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="70 0 140 30" name="window_caption">
+			<UserString key="MaxWidth" value="190" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="11 35 260 70" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="8 0 244 28" align="Top Left" name="rewards_lable">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{campaign_bp.reward_mail.text}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" style="Overlapped" position="69 36 120 28" name="take" align="Left Bottom">
+				<Property key="Caption" value="#{alert.reward_accept}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

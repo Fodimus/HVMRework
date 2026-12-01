@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="ClickCatchWidget" skin="nx_nocaption_window" position="250 102 134 54" name="notification_popup" style="Popup" layer="ToolTip">
+		<UserString key="ShowSound" value="tap_gui" />
+		<Property key="Visible" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="10 6 114 40" align="Left Top" name="content_base">
+			<Widget type="Widget" skin="nx_new_fight_stat_hero_cell" position="0 0 38 35" name="hero_cell_left" />
+			<Widget type="Widget" skin="nx_common_blades" position="46 8 24 20">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_new_fight_stat_hero_cell" position="72 0 38 35" name="hero_cell_right" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 6 114 40" align="Left Top" name="content_no_killer">
+			<Property key="Visible" value="false" />
+			<Widget type="Widget" skin="nx_new_fight_stat_hero_cell" position="36 0 38 35" name="hero_cell" />
+		</Widget>
+	</Widget>
+</MyGUI>

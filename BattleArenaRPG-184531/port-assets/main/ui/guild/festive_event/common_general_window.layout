@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 93 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="22 1 66 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="100 5 384 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 87 27" name="goto_event">
+				<Property key="NormalColour" value="#22698d" />
+				<Property key="CheckedColour" value="#7bafc7" />
+				<Property key="HighlightedColour" value="#25769f" />
+				<Widget type="TextWidget" skin="nx_label_h3_ol_autosize" position="4 3 79 22" name="lb_name">
+					<Property key="TextColour" value="#f9da0c" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="87 0 87 27" name="goto_quests">
+				<Property key="Caption" value="#{military_missions.quests}" />
+				<Property key="NormalColour" value="#22698d" />
+				<Property key="CheckedColour" value="#7bafc7" />
+				<Property key="HighlightedColour" value="#25769f" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="174 0 87 27" name="goto_shop">
+				<Property key="Caption" value="#{collection.shop_tab}" />
+				<Property key="NormalColour" value="#22698d" />
+				<Property key="CheckedColour" value="#7bafc7" />
+				<Property key="HighlightedColour" value="#25769f" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="261 0 87 27" name="goto_top">
+				<Property key="Caption" value="#{collection.top_tab}" />
+				<Property key="NormalColour" value="#22698d" />
+				<Property key="CheckedColour" value="#7bafc7" />
+				<Property key="HighlightedColour" value="#25769f" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 30 480 290" name="window_content" align="Stretch" />
+	</Widget>
+</MyGUI>

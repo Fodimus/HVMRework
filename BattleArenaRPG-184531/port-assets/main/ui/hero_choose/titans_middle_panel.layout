@@ -1,0 +1,115 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="6 48 474 206" align="Stretch" name="tabs_panel" style="Overlapped">
+		<Widget type="Widget" skin="PanelEmpty" position="0 6 87 180" name="gotos">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 45 28">
+				<Property key="Colour" value="#307192" />
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tab_button" position="0 28 87 32" style="Overlapped" name="goto_filter_all">
+				<Widget type="Widget" skin="nx_hero_choose_icon_all" position="5 0 32 32">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="40 0 40 32">
+					<Property key="Caption" value="#{team.filter_caption_all}" />
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tab_button" position="0 58 87 32" style="Overlapped" name="goto_filter_tank">
+				<Widget type="Widget" skin="nx_hero_choose_icon_shield" position="5 0 32 32">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="40 0 40 32">
+					<Property key="Caption" value="#{team.filter_caption_tank}" />
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tab_button" position="0 88 87 32" style="Overlapped" name="goto_filter_killer">
+				<Widget type="Widget" skin="nx_hero_choose_icon_dagger" position="5 0 32 32">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="40 0 40 32">
+					<Property key="Caption" value="#{team.filter_caption_killer}" />
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tab_button" position="0 118 87 32" style="Overlapped" name="goto_filter_support">
+				<Widget type="Widget" skin="nx_hero_choose_icon_glove" position="5 0 32 32">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="40 0 40 32">
+					<Property key="Caption" value="#{team.filter_caption_support}" />
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tab_button" position="0 148 87 32" style="Overlapped" name="goto_filter_doctor">
+				<Widget type="Widget" skin="nx_hero_choose_icon_heal" position="5 0 32 32">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="40 0 40 32">
+					<Property key="Caption" value="#{team.filter_caption_doctor}" />
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="83 3 392 26" name="go_to_tag">
+			<Widget type="XButton" skin="nx_hero_choose_tags_tab_button_left_sq" position="0 0 41 26" name="goto_filter_element_all" style="Overlapped">
+				<Property key="Caption" value="#{heroes_info.filter_tag_all}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tags_tab_button" position="47 0 34 26" name="goto_filter_element_time" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 1 24 24" align="Stretch" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tags_tab_button" position="77 0 34 26" name="goto_filter_element_void" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 1 24 24" align="Stretch" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tags_tab_button" position="107 0 34 26" name="goto_filter_element_destiny" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 1 24 24" align="Stretch" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tags_tab_button" position="137 0 34 26" name="goto_filter_element_shadow" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 1 24 24" align="Stretch" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tags_tab_button" position="167 0 34 26" name="goto_filter_element_sun" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 1 24 24" align="Stretch" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="85 27 389 180" style="Overlapped" align="Stretch" name="select_bg_w">
+			<Widget type="Widget" skin="nx_common_panel_light_sq" position="0 0 383 180" align="Stretch" name="select_bg_w_sq">
+				<Property key="Colour" value="#307192" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_light" position="0 0 385 178" align="Stretch" name="select_bg_w_low">
+				<Property key="Colour" value="#307192" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="15 6 374 36" name="info_panel" align="Stretch">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ItemsList" skin="nx_common_v_list" position="15 6 374 170" name="hero_choose_heroes" align="Stretch" />
+			<Property key="ItemSize" value="52" />
+			<Property key="SubItemsCount" value="6" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 0 374 170" name="empty_message">
+				<Property key="Caption" value="#{team.no_hero_in_category}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="0 164 80 22" style="Overlapped" name="mercenary" align="Bottom Left">
+			<Property key="Caption" value="#{hire.hire}" />
+		</Widget>
+	</Widget>
+</MyGUI>

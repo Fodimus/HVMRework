@@ -1,0 +1,1144 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	8
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.defs"
+.constant	k3	"model.drop_with_arena"
+.constant	k4	"model.constants"
+.constant	k5	"class"
+.constant	k6	"model.actions.timetable_base"
+.constant	k7	"name"
+.constant	k8	"stone_box"
+.constant	k9	604800
+.constant	k10	3
+.constant	k11	"get_local_time"
+.constant	k12	"is_active"
+.constant	k13	"is_completed"
+.constant	k14	"need_start"
+.constant	k15	"start"
+.constant	k16	"get_action_level"
+.constant	k17	"can_take_reward"
+.constant	k18	"get_exchange_rate"
+.constant	k19	"get_current_buy_point"
+.constant	k20	"get_next_buy_point"
+.constant	k21	"set_buy_point"
+.constant	k22	"exchange_energy"
+.constant	k23	"get_bonus_stones"
+.constant	k24	"get_level"
+.constant	k25	"get_max_level"
+.constant	k26	"do_purchase"
+.constant	k27	"get_period_price"
+.constant	k28	"set_pack"
+.constant	k29	"drop_stones"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.defs"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.drop_with_aren" (truncated)
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.constants"
+.line	4	call          r3     2     2
+.line	6	gettable      r4    r0    k5 ; k5 = "class"
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "model.actions.timeta" (truncated)
+.line	6	call          r5     2     0
+.line	6	call          r4     0     2
+.line	7	settable      r4    k7    k8 ; k8 = "stone_box"
+.line	9	loadk         r5    k9 ; k9 = 604800
+.line	10	loadk         r6   k10 ; k10 = 3
+.line	16	closure       r7    f0
+.line	12	settable      r4   k11    r7 ; k11 = "get_local_time"
+.line	24	closure       r7    f1
+.line	18	settable      r4   k12    r7 ; k12 = "is_active"
+.line	32	closure       r7    f2
+.line	26	settable      r4   k13    r7 ; k13 = "is_completed"
+.line	41	closure       r7    f3
+.line	34	settable      r4   k14    r7 ; k14 = "need_start"
+.line	54	closure       r7    f4
+.line	43	settable      r4   k15    r7 ; k15 = "start"
+.line	76	closure       r7    f5
+.line	56	settable      r4   k16    r7 ; k16 = "get_action_level"
+.line	80	closure       r7    f6
+.line	78	settable      r4   k17    r7 ; k17 = "can_take_reward"
+.line	85	closure       r7    f7
+.line	82	settable      r4   k18    r7 ; k18 = "get_exchange_rate"
+.line	98	closure       r7    f8
+.line	87	settable      r4   k19    r7 ; k19 = "get_current_buy_poin" (truncated)
+.line	112	closure       r7    f9
+.line	100	settable      r4   k20    r7 ; k20 = "get_next_buy_point"
+.line	120	closure       r7   f10
+.line	114	settable      r4   k21    r7 ; k21 = "set_buy_point"
+.line	133	closure       r7   f11
+.line	122	settable      r4   k22    r7 ; k22 = "exchange_energy"
+.line	148	closure       r7   f12
+.line	135	settable      r4   k23    r7 ; k23 = "get_bonus_stones"
+.line	152	closure       r7   f13
+.line	150	settable      r4   k24    r7 ; k24 = "get_level"
+.line	161	closure       r7   f14
+.line	154	settable      r4   k25    r7 ; k25 = "get_max_level"
+.line	189	closure       r7   f15
+.line	163	settable      r4   k26    r7 ; k26 = "do_purchase"
+.line	215	closure       r7   f16
+.line	191	settable      r4   k27    r7 ; k27 = "get_period_price"
+.line	225	closure       r7   f17
+.line	217	settable      r4   k28    r7 ; k28 = "set_pack"
+.line	265	closure       r7   f18
+.line	227	settable      r4   k29    r7 ; k29 = "drop_stones"
+.line	267	return        r4     2
+.line	267	return        r0     1
+
+.function	main/f0
+
+.linedefined	12
+.lastlinedefined	16
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"action_settings"
+.constant	k1	"money_box_is_global_time"
+.constant	k2	0
+.constant	k3	"root"
+.constant	k4	"user"
+.constant	k5	"stats"
+.constant	k6	"tz"
+
+.line	13	gettabup      r2    u0    k0 ; k0 = "action_settings"
+.line	13	gettable      r2    r2    k1 ; k1 = "money_box_is_global_" (truncated)
+.line	14	test          r2     0
+.line	14	jmp            0    l8
+.line	14	loadk         r3    k2 ; k2 = 0
+.line	14	test          r3     1
+.line	14	jmp            0   l12
+.label	l8
+.line	14	gettable      r3    r0    k3 ; k3 = "root"
+.line	14	gettable      r3    r3    k4 ; k4 = "user"
+.line	14	gettable      r3    r3    k5 ; k5 = "stats"
+.line	14	gettable      r3    r3    k6 ; k6 = "tz"
+.label	l12
+.line	15	add           r4    r1    r3
+.line	15	move          r5    r3
+.line	15	return        r4     3
+.line	16	return        r0     1
+
+.function	main/f1
+
+.linedefined	18
+.lastlinedefined	24
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"baseclass"
+.constant	k1	"get_info"
+.constant	k2	"active"
+.constant	k3	"level"
+.constant	k4	0
+.constant	k5	"started_at"
+.constant	k6	"start_at"
+.constant	k7	"is_completed"
+
+.line	19	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	19	gettable      r2    r2    k1 ; k1 = "get_info"
+.line	19	move          r3    r0
+.line	19	move          r4    r1
+.line	19	call          r2     3     2
+.line	20	gettable      r3    r2    k2 ; k2 = "active"
+.line	20	test          r3     0
+.line	20	jmp            0   l24
+.line	21	gettable      r3    r0    k3 ; k3 = "level"
+.line	21	lt             0    k4    r3 ; k4 = 0
+.line	21	jmp            0   l21
+.line	21	gettable      r3    r0    k5 ; k5 = "started_at"
+.line	21	gettable      r4    r2    k6 ; k6 = "start_at"
+.line	21	eq             0    r3    r4
+.line	21	jmp            0   l21
+.line	21	self          r3    r0    k7 ; k7 = "is_completed"
+.line	21	move          r5    r1
+.line	21	call          r3     3     2
+.line	21	not           r3    r3
+.line	21	jmp            0   l23
+.label	l21
+.line	21	loadbool      r3     0     1
+.line	21	loadbool      r3     1     0
+.label	l23
+.line	21	return        r3     2
+.label	l24
+.line	23	loadbool      r3     0     0
+.line	23	return        r3     2
+.line	24	return        r0     1
+
+.function	main/f2
+
+.linedefined	26
+.lastlinedefined	32
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	6	true
+
+.constant	k0	"stone_box_levels"
+.constant	k1	"by_id"
+.constant	k2	"level"
+.constant	k3	"root"
+.constant	k4	"donate"
+.constant	k5	"donate_id"
+.constant	k6	"last_purchased_at"
+.constant	k7	"started_at"
+.constant	k8	"buys_count"
+
+.line	27	gettabup      r1    u0    k0 ; k0 = "stone_box_levels"
+.line	27	gettable      r1    r1    k1 ; k1 = "by_id"
+.line	27	gettable      r2    r0    k2 ; k2 = "level"
+.line	27	gettable      r1    r1    r2
+.line	28	test          r1     0
+.line	28	jmp            0   l22
+.line	29	gettable      r2    r0    k3 ; k3 = "root"
+.line	29	gettable      r2    r2    k4 ; k4 = "donate"
+.line	29	gettable      r3    r1    k5 ; k5 = "donate_id"
+.line	29	gettable      r2    r2    r3
+.line	29	gettable      r2    r2    k6 ; k6 = "last_purchased_at"
+.line	29	gettable      r3    r0    k7 ; k7 = "started_at"
+.line	29	lt             1    r3    r2
+.line	29	jmp            0   l20
+.line	29	gettable      r2    r0    k8 ; k8 = "buys_count"
+.line	29	getupval      r3    u1
+.line	29	le             1    r3    r2
+.line	29	jmp            0   l20
+.line	29	loadbool      r2     0     1
+.label	l20
+.line	29	loadbool      r2     1     0
+.line	29	return        r2     2
+.label	l22
+.line	31	loadbool      r2     0     0
+.line	31	return        r2     2
+.line	32	return        r0     1
+
+.function	main/f3
+
+.linedefined	34
+.lastlinedefined	41
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"baseclass"
+.constant	k1	"get_info"
+.constant	k2	"active"
+.constant	k3	"started_at"
+.constant	k4	"start_at"
+.constant	k5	"next_start"
+
+.line	35	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	35	gettable      r2    r2    k1 ; k1 = "get_info"
+.line	35	move          r3    r0
+.line	35	move          r4    r1
+.line	35	call          r2     3     2
+.line	36	gettable      r3    r2    k2 ; k2 = "active"
+.line	36	test          r3     0
+.line	36	jmp            0   l18
+.line	37	gettable      r3    r0    k3 ; k3 = "started_at"
+.line	37	gettable      r4    r2    k4 ; k4 = "start_at"
+.line	37	eq             0    r3    r4
+.line	37	jmp            0   l14
+.line	37	loadbool      r3     0     1
+.label	l14
+.line	37	loadbool      r3     1     0
+.line	37	loadnil       r4     0
+.line	37	return        r3     3
+.line	37	jmp            0   l21
+.label	l18
+.line	39	loadbool      r3     0     0
+.line	39	gettable      r4    r2    k5 ; k5 = "next_start"
+.line	39	return        r3     3
+.label	l21
+.line	41	return        r0     1
+
+.function	main/f4
+
+.linedefined	43
+.lastlinedefined	54
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"exec_time"
+.constant	k1	"baseclass"
+.constant	k2	"get_info"
+.constant	k3	"need_start"
+.constant	k4	"throw"
+.constant	k5	"not need start action"
+.constant	k6	"started_at"
+.constant	k7	"start_at"
+.constant	k8	"stones"
+.constant	k9	0
+.constant	k10	"buy_point"
+.constant	k11	"level"
+.constant	k12	"get_action_level"
+.constant	k13	"buys_count"
+
+.line	44	gettable      r3    r1    k0 ; k0 = "exec_time"
+.line	45	gettabup      r4    u0    k1 ; k1 = "baseclass"
+.line	45	gettable      r4    r4    k2 ; k2 = "get_info"
+.line	45	move          r5    r0
+.line	45	move          r6    r3
+.line	45	call          r4     3     2
+.line	46	self          r5    r0    k3 ; k3 = "need_start"
+.line	46	move          r7    r3
+.line	46	call          r5     3     2
+.line	46	test          r5     1
+.line	46	jmp            0   l15
+.line	47	gettable      r5    r2    k4 ; k4 = "throw"
+.line	47	loadk         r6    k5 ; k5 = "not need start actio" (truncated)
+.line	47	call          r5     2     1
+.label	l15
+.line	49	gettable      r5    r4    k7 ; k7 = "start_at"
+.line	49	settable      r0    k6    r5 ; k6 = "started_at"
+.line	50	settable      r0    k8    k9 ; k9 = 0
+.line	51	settable      r0   k10    k9 ; k9 = 0
+.line	52	self          r5    r0   k12 ; k12 = "get_action_level"
+.line	52	move          r7    r1
+.line	52	call          r5     3     2
+.line	52	settable      r0   k11    r5 ; k11 = "level"
+.line	53	settable      r0   k13    k9 ; k9 = 0
+.line	54	return        r0     1
+
+.function	main/f5
+
+.linedefined	56
+.lastlinedefined	76
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"root"
+.constant	k1	"user"
+.constant	k2	"stats"
+.constant	k3	"vip_level"
+.constant	k4	"get_period_price"
+.constant	k5	"ipairs"
+.constant	k6	"stone_box_levels"
+.constant	k7	"by_id_sorted"
+.constant	k8	"price_to"
+.constant	k9	"price_from"
+.constant	k10	"id"
+.constant	k11	"min_vip_level"
+.constant	k12	"max_vip_level"
+.constant	k13	"by_id"
+.constant	k14	1
+
+.line	57	gettable      r2    r0    k0 ; k0 = "root"
+.line	57	gettable      r2    r2    k1 ; k1 = "user"
+.line	57	gettable      r2    r2    k2 ; k2 = "stats"
+.line	57	gettable      r2    r2    k3 ; k3 = "vip_level"
+.line	58	self          r3    r0    k4 ; k4 = "get_period_price"
+.line	58	move          r5    r1
+.line	58	call          r3     3     2
+.line	59	gettabup      r4    u0    k5 ; k5 = "ipairs"
+.line	59	gettabup      r5    u1    k6 ; k6 = "stone_box_levels"
+.line	59	gettable      r5    r5    k7 ; k7 = "by_id_sorted"
+.line	59	call          r4     2     4
+.line	59	jmp            0   l56
+.label	l13
+.line	60	gettable      r9    r8    k8 ; k8 = "price_to"
+.line	60	test          r9     1
+.line	60	jmp            0   l19
+.line	60	gettable      r9    r8    k9 ; k9 = "price_from"
+.line	60	test          r9     0
+.line	60	jmp            0   l42
+.label	l19
+.line	61	test          r3     1
+.line	61	jmp            0   l27
+.line	61	gettable      r9    r8    k9 ; k9 = "price_from"
+.line	61	test          r9     1
+.line	61	jmp            0   l27
+.line	62	gettable      r9    r8   k10 ; k10 = "id"
+.line	62	return        r9     2
+.line	62	jmp            0   l56
+.label	l27
+.line	64	gettable      r9    r8    k9 ; k9 = "price_from"
+.line	64	test          r9     0
+.line	64	jmp            0   l33
+.line	64	gettable      r9    r8    k9 ; k9 = "price_from"
+.line	64	le             0    r9    r3
+.line	64	jmp            0   l56
+.label	l33
+.line	64	gettable      r9    r8    k8 ; k8 = "price_to"
+.line	64	test          r9     0
+.line	64	jmp            0   l39
+.line	64	gettable      r9    r8    k8 ; k8 = "price_to"
+.line	64	lt             0    r3    r9
+.line	64	jmp            0   l56
+.label	l39
+.line	65	gettable      r9    r8   k10 ; k10 = "id"
+.line	65	return        r9     2
+.line	67	jmp            0   l56
+.label	l42
+.line	69	gettable      r9    r8   k11 ; k11 = "min_vip_level"
+.line	69	test          r9     0
+.line	69	jmp            0   l48
+.line	69	gettable      r9    r8   k11 ; k11 = "min_vip_level"
+.line	69	le             0    r9    r2
+.line	69	jmp            0   l56
+.label	l48
+.line	69	gettable      r9    r8   k12 ; k12 = "max_vip_level"
+.line	69	test          r9     0
+.line	69	jmp            0   l54
+.line	69	gettable      r9    r8   k12 ; k12 = "max_vip_level"
+.line	69	le             0    r2    r9
+.line	69	jmp            0   l56
+.label	l54
+.line	70	gettable      r9    r8   k10 ; k10 = "id"
+.line	70	return        r9     2
+.label	l56
+.line	59	tforcall      r4     2
+.line	59	tforloop      r6   l13
+.line	75	gettabup      r4    u1    k6 ; k6 = "stone_box_levels"
+.line	75	gettable      r4    r4   k13 ; k13 = "by_id"
+.line	75	gettable      r4    r4   k14 ; k14 = 1
+.line	75	gettable      r4    r4   k10 ; k10 = "id"
+.line	75	return        r4     2
+.line	76	return        r0     1
+
+.function	main/f6
+
+.linedefined	78
+.lastlinedefined	80
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.constant	k0	"get_current_buy_point"
+.constant	k1	0
+
+.line	79	self          r1    r0    k0 ; k0 = "get_current_buy_poin" (truncated)
+.line	79	call          r1     2     2
+.line	79	eq             0    r1    k1 ; k1 = 0
+.line	79	jmp            0    l6
+.line	79	loadbool      r1     0     1
+.label	l6
+.line	79	loadbool      r1     1     0
+.line	79	return        r1     2
+.line	80	return        r0     1
+
+.function	main/f7
+
+.linedefined	82
+.lastlinedefined	85
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"stone_box_levels"
+.constant	k1	"by_id"
+.constant	k2	"level"
+.constant	k3	"coeff"
+.constant	k4	0
+
+.line	83	gettabup      r1    u0    k0 ; k0 = "stone_box_levels"
+.line	83	gettable      r1    r1    k1 ; k1 = "by_id"
+.line	83	gettable      r2    r0    k2 ; k2 = "level"
+.line	83	gettable      r1    r1    r2
+.line	84	test          r1     0
+.line	84	jmp            0   l10
+.line	84	gettable      r2    r1    k3 ; k3 = "coeff"
+.line	84	test          r2     1
+.line	84	jmp            0   l11
+.label	l10
+.line	84	loadk         r2    k4 ; k4 = 0
+.label	l11
+.line	84	return        r2     2
+.line	85	return        r0     1
+
+.function	main/f8
+
+.linedefined	87
+.lastlinedefined	98
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	0
+.constant	k1	"stone_box_levels"
+.constant	k2	"by_id"
+.constant	k3	"level"
+.constant	k4	"ipairs"
+.constant	k5	"points"
+.constant	k6	"by_num_sorted"
+.constant	k7	"stones"
+.constant	k8	"num"
+
+.line	88	loadk         r1    k0 ; k0 = 0
+.line	89	gettabup      r2    u0    k1 ; k1 = "stone_box_levels"
+.line	89	gettable      r2    r2    k2 ; k2 = "by_id"
+.line	89	gettable      r3    r0    k3 ; k3 = "level"
+.line	89	gettable      r2    r2    r3
+.line	90	test          r2     0
+.line	90	jmp            0   l20
+.line	91	gettabup      r3    u1    k4 ; k4 = "ipairs"
+.line	91	gettable      r4    r2    k5 ; k5 = "points"
+.line	91	gettable      r4    r4    k6 ; k6 = "by_num_sorted"
+.line	91	call          r3     2     4
+.line	91	jmp            0   l18
+.label	l13
+.line	92	gettable      r8    r0    k7 ; k7 = "stones"
+.line	92	gettable      r9    r7    k7 ; k7 = "stones"
+.line	92	le             0    r9    r8
+.line	92	jmp            0   l18
+.line	93	gettable      r1    r7    k8 ; k8 = "num"
+.label	l18
+.line	91	tforcall      r3     2
+.line	91	tforloop      r5   l13
+.label	l20
+.line	97	return        r1     2
+.line	98	return        r0     1
+
+.function	main/f9
+
+.linedefined	100
+.lastlinedefined	112
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	0
+.constant	k1	"stone_box_levels"
+.constant	k2	"by_id"
+.constant	k3	"level"
+.constant	k4	"ipairs"
+.constant	k5	"points"
+.constant	k6	"by_num_sorted"
+.constant	k7	"stones"
+.constant	k8	"num"
+
+.line	101	loadk         r1    k0 ; k0 = 0
+.line	102	gettabup      r2    u0    k1 ; k1 = "stone_box_levels"
+.line	102	gettable      r2    r2    k2 ; k2 = "by_id"
+.line	102	gettable      r3    r0    k3 ; k3 = "level"
+.line	102	gettable      r2    r2    r3
+.line	103	test          r2     0
+.line	103	jmp            0   l21
+.line	104	gettabup      r3    u1    k4 ; k4 = "ipairs"
+.line	104	gettable      r4    r2    k5 ; k5 = "points"
+.line	104	gettable      r4    r4    k6 ; k6 = "by_num_sorted"
+.line	104	call          r3     2     4
+.line	104	jmp            0   l19
+.label	l13
+.line	105	gettable      r8    r0    k7 ; k7 = "stones"
+.line	105	gettable      r9    r7    k7 ; k7 = "stones"
+.line	105	lt             0    r8    r9
+.line	105	jmp            0   l19
+.line	106	gettable      r1    r7    k8 ; k8 = "num"
+.line	106	jmp            0   l21
+.label	l19
+.line	104	tforcall      r3     2
+.line	104	tforloop      r5   l13
+.label	l21
+.line	111	return        r1     2
+.line	112	return        r0     1
+
+.function	main/f10
+
+.linedefined	114
+.lastlinedefined	120
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.constant	k0	"get_current_buy_point"
+.constant	k1	0
+.constant	k2	"throw"
+.constant	k3	"buy point not found"
+.constant	k4	"buy_point"
+
+.line	115	self          r2    r0    k0 ; k0 = "get_current_buy_poin" (truncated)
+.line	115	call          r2     2     2
+.line	116	eq             0    r2    k1 ; k1 = 0
+.line	116	jmp            0    l8
+.line	117	gettable      r3    r1    k2 ; k2 = "throw"
+.line	117	loadk         r4    k3 ; k3 = "buy point not found"
+.line	117	call          r3     2     1
+.label	l8
+.line	119	settable      r0    k4    r2 ; k4 = "buy_point"
+.line	120	return        r0     1
+
+.function	main/f11
+
+.linedefined	122
+.lastlinedefined	133
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"is_active"
+.constant	k1	"stone_box_levels"
+.constant	k2	"by_id"
+.constant	k3	"level"
+.constant	k4	"points"
+.constant	k5	"by_num_sorted"
+.constant	k6	"coeff"
+.constant	k7	0
+.constant	k8	"stones"
+.constant	k9	"math"
+.constant	k10	"min"
+
+.line	123	self          r3    r0    k0 ; k0 = "is_active"
+.line	123	move          r5    r2
+.line	123	call          r3     3     2
+.line	123	test          r3     0
+.line	123	jmp            0   l32
+.line	124	gettabup      r3    u0    k1 ; k1 = "stone_box_levels"
+.line	124	gettable      r3    r3    k2 ; k2 = "by_id"
+.line	124	gettable      r4    r0    k3 ; k3 = "level"
+.line	124	gettable      r3    r3    r4
+.line	125	test          r3     0
+.line	125	jmp            0   l32
+.line	126	gettable      r4    r3    k4 ; k4 = "points"
+.line	126	gettable      r4    r4    k5 ; k5 = "by_num_sorted"
+.line	126	gettable      r5    r3    k4 ; k4 = "points"
+.line	126	gettable      r5    r5    k5 ; k5 = "by_num_sorted"
+.line	126	len           r5    r5
+.line	126	gettable      r4    r4    r5
+.line	127	test          r4     0
+.line	127	jmp            0   l32
+.line	128	gettable      r5    r3    k6 ; k6 = "coeff"
+.line	128	test          r5     1
+.line	128	jmp            0   l24
+.line	128	loadk         r5    k7 ; k7 = 0
+.label	l24
+.line	129	gettabup      r6    u1    k9 ; k9 = "math"
+.line	129	gettable      r6    r6   k10 ; k10 = "min"
+.line	129	gettable      r7    r0    k8 ; k8 = "stones"
+.line	129	mul           r8    r1    r5
+.line	129	add           r7    r7    r8
+.line	129	gettable      r8    r4    k8 ; k8 = "stones"
+.line	129	call          r6     3     2
+.line	129	settable      r0    k8    r6 ; k8 = "stones"
+.label	l32
+.line	133	return        r0     1
+
+.function	main/f12
+
+.linedefined	135
+.lastlinedefined	148
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"stone_box_levels"
+.constant	k1	"by_id"
+.constant	k2	"level"
+.constant	k3	"points"
+.constant	k4	"by_num"
+.constant	k5	"buy_point"
+.constant	k6	"buys_count"
+.constant	k7	1
+.constant	k8	"bonus_stones_1"
+.constant	k9	2
+.constant	k10	"bonus_stones_2"
+
+.line	136	gettabup      r1    u0    k0 ; k0 = "stone_box_levels"
+.line	136	gettable      r1    r1    k1 ; k1 = "by_id"
+.line	136	gettable      r2    r0    k2 ; k2 = "level"
+.line	136	gettable      r1    r1    r2
+.line	137	test          r1     0
+.line	137	jmp            0   l24
+.line	138	gettable      r2    r1    k3 ; k3 = "points"
+.line	138	gettable      r2    r2    k4 ; k4 = "by_num"
+.line	138	gettable      r3    r0    k5 ; k5 = "buy_point"
+.line	138	gettable      r2    r2    r3
+.line	139	test          r2     0
+.line	139	jmp            0   l24
+.line	140	gettable      r3    r0    k6 ; k6 = "buys_count"
+.line	140	eq             0    r3    k7 ; k7 = 1
+.line	140	jmp            0   l19
+.line	141	gettable      r3    r2    k8 ; k8 = "bonus_stones_1"
+.line	141	return        r3     2
+.line	141	jmp            0   l24
+.label	l19
+.line	142	gettable      r3    r0    k6 ; k6 = "buys_count"
+.line	142	eq             0    r3    k9 ; k9 = 2
+.line	142	jmp            0   l24
+.line	143	gettable      r3    r2   k10 ; k10 = "bonus_stones_2"
+.line	143	return        r3     2
+.label	l24
+.line	147	loadnil       r2     0
+.line	147	return        r2     2
+.line	148	return        r0     1
+
+.function	main/f13
+
+.linedefined	150
+.lastlinedefined	152
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	"buys_count"
+.constant	k1	1
+
+.line	151	gettable      r1    r0    k0 ; k0 = "buys_count"
+.line	151	getupval      r2    u0
+.line	151	lt             0    r1    r2
+.line	151	jmp            0    l9
+.line	151	gettable      r1    r0    k0 ; k0 = "buys_count"
+.line	151	add           r1    r1    k1 ; k1 = 1
+.line	151	test          r1     1
+.line	151	jmp            0   l10
+.label	l9
+.line	151	getupval      r1    u0
+.label	l10
+.line	151	return        r1     2
+.line	152	return        r0     1
+
+.function	main/f14
+
+.linedefined	154
+.lastlinedefined	161
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	6	true
+.upvalue	null	1	true
+
+.constant	k0	1
+.constant	k1	"stone_box_levels"
+.constant	k2	"by_id"
+.constant	k3	"level"
+
+.line	155	loadk         r1    k0 ; k0 = 1
+.line	155	getupval      r2    u0
+.line	155	loadk         r3    k0 ; k0 = 1
+.line	155	forprep       r1   l13
+.label	l5
+.line	156	gettabup      r5    u1    k1 ; k1 = "stone_box_levels"
+.line	156	gettable      r5    r5    k2 ; k2 = "by_id"
+.line	156	gettable      r6    r0    k3 ; k3 = "level"
+.line	156	add           r6    r6    k0 ; k0 = 1
+.line	156	gettable      r5    r5    r6
+.line	156	test          r5     1
+.line	156	jmp            0   l13
+.line	157	return        r4     2
+.label	l13
+.line	155	forloop       r1    l5
+.line	160	getupval      r1    u0
+.line	160	return        r1     2
+.line	161	return        r0     1
+
+.function	main/f15
+
+.linedefined	163
+.lastlinedefined	189
+.numparams	4
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	6	true
+
+.constant	k0	"buy_point"
+.constant	k1	0
+.constant	k2	"throw"
+.constant	k3	"not buy point for purchase"
+.constant	k4	"stone_box_levels"
+.constant	k5	"by_id"
+.constant	k6	"level"
+.constant	k7	"points"
+.constant	k8	"by_num"
+.constant	k9	"stones"
+.constant	k10	"get_bonus_stones"
+.constant	k11	"drop_stones"
+.constant	k12	"buys_count"
+.constant	k13	1
+
+.line	164	gettable      r4    r0    k0 ; k0 = "buy_point"
+.line	164	eq             0    r4    k1 ; k1 = 0
+.line	164	jmp            0    l7
+.line	165	gettable      r4    r2    k2 ; k2 = "throw"
+.line	165	loadk         r5    k3 ; k3 = "not buy point for pu" (truncated)
+.line	165	call          r4     2     1
+.label	l7
+.line	167	gettabup      r4    u0    k4 ; k4 = "stone_box_levels"
+.line	167	gettable      r4    r4    k5 ; k5 = "by_id"
+.line	167	gettable      r5    r0    k6 ; k6 = "level"
+.line	167	gettable      r4    r4    r5
+.line	168	test          r4     0
+.line	168	jmp            0   l50
+.line	169	gettable      r5    r4    k7 ; k7 = "points"
+.line	169	gettable      r5    r5    k8 ; k8 = "by_num"
+.line	169	gettable      r6    r0    k0 ; k0 = "buy_point"
+.line	169	gettable      r5    r5    r6
+.line	170	test          r5     0
+.line	170	jmp            0   l50
+.line	171	gettable      r6    r5    k9 ; k9 = "stones"
+.line	172	self          r7    r0   k10 ; k10 = "get_bonus_stones"
+.line	172	call          r7     2     2
+.line	173	test          r7     0
+.line	173	jmp            0   l25
+.line	174	add           r6    r6    r7
+.label	l25
+.line	176	self          r8    r0   k11 ; k11 = "drop_stones"
+.line	176	move         r10    r2
+.line	176	move         r11    r1
+.line	176	move         r12    r6
+.line	176	move         r13    r4
+.line	176	call          r8     6     1
+.line	178	gettable      r8    r0   k12 ; k12 = "buys_count"
+.line	178	getupval      r9    u1
+.line	178	lt             0    r8    r9
+.line	178	jmp            0   l50
+.line	179	gettable      r8    r0   k12 ; k12 = "buys_count"
+.line	179	add           r8    r8   k13 ; k13 = 1
+.line	179	settable      r0   k12    r8 ; k12 = "buys_count"
+.line	180	settable      r0    k9    k1 ; k1 = 0
+.line	181	settable      r0    k0    k1 ; k1 = 0
+.line	183	gettabup      r8    u0    k4 ; k4 = "stone_box_levels"
+.line	183	gettable      r8    r8    k5 ; k5 = "by_id"
+.line	183	gettable      r9    r0    k6 ; k6 = "level"
+.line	183	add           r9    r9   k13 ; k13 = 1
+.line	183	gettable      r8    r8    r9
+.line	183	test          r8     0
+.line	183	jmp            0   l50
+.line	184	gettable      r8    r0    k6 ; k6 = "level"
+.line	184	add           r8    r8   k13 ; k13 = 1
+.line	184	settable      r0    k6    r8 ; k6 = "level"
+.label	l50
+.line	189	return        r0     1
+
+.function	main/f16
+
+.linedefined	191
+.lastlinedefined	215
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	5	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"exec_time"
+.constant	k1	"pairs"
+.constant	k2	"ds"
+.constant	k3	"donate"
+.constant	k4	"last_purchased_at"
+.constant	k5	"by_id"
+.constant	k6	"id"
+.constant	k7	"table"
+.constant	k8	"insert"
+.constant	k9	"price"
+.constant	k10	"sort"
+.constant	k11	1
+
+.line	192	loadnil       r2     0
+.line	195	getupval      r3    u0
+.line	196	gettable      r4    r1    k0 ; k0 = "exec_time"
+.line	197	newtable      r5     0     0
+.line	198	gettabup      r6    u1    k1 ; k1 = "pairs"
+.line	198	gettable      r7    r1    k2 ; k2 = "ds"
+.line	198	gettable      r7    r7    k3 ; k3 = "donate"
+.line	198	call          r6     2     4
+.line	198	jmp            0   l25
+.label	l10
+.line	199	gettable     r11   r10    k4 ; k4 = "last_purchased_at"
+.line	199	sub          r12    r4    r3
+.line	199	lt             0   r12   r11
+.line	199	jmp            0   l25
+.line	200	gettabup     r11    u2    k3 ; k3 = "donate"
+.line	200	gettable     r11   r11    k5 ; k5 = "by_id"
+.line	200	gettable     r12   r10    k6 ; k6 = "id"
+.line	200	gettable     r11   r11   r12
+.line	201	gettabup     r12    u1    k7 ; k7 = "table"
+.line	201	gettable     r12   r12    k8 ; k8 = "insert"
+.line	201	move         r13    r5
+.line	201	newtable     r14     0     1
+.line	202	gettable     r15   r11    k9 ; k9 = "price"
+.line	202	settable     r14    k9   r15 ; k9 = "price"
+.line	201	call         r12     3     1
+.label	l25
+.line	198	tforcall      r6     2
+.line	198	tforloop      r8   l10
+.line	206	gettabup      r6    u1    k7 ; k7 = "table"
+.line	206	gettable      r6    r6   k10 ; k10 = "sort"
+.line	206	move          r7    r5
+.line	208	closure       r8    f0
+.line	206	call          r6     3     1
+.line	210	gettable      r6    r5   k11 ; k11 = 1
+.line	210	test          r6     0
+.line	210	jmp            0   l37
+.line	211	gettable      r6    r5   k11 ; k11 = 1
+.line	211	gettable      r2    r6    k9 ; k9 = "price"
+.label	l37
+.line	214	return        r2     2
+.line	215	return        r0     1
+
+.function	main/f16/f0
+
+.linedefined	206
+.lastlinedefined	208
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.constant	k0	"price"
+
+.line	207	gettable      r2    r0    k0 ; k0 = "price"
+.line	207	gettable      r3    r1    k0 ; k0 = "price"
+.line	207	lt             1    r3    r2
+.line	207	jmp            0    l6
+.line	207	loadbool      r2     0     1
+.label	l6
+.line	207	loadbool      r2     1     0
+.line	207	return        r2     2
+.line	208	return        r0     1
+
+.function	main/f17
+
+.linedefined	217
+.lastlinedefined	225
+.numparams	4
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.constant	k0	"get_info"
+.constant	k1	"active"
+.constant	k2	"throw"
+.constant	k3	"action not active"
+.constant	k4	"set_buy_point"
+
+.line	218	self          r4    r0    k0 ; k0 = "get_info"
+.line	218	move          r6    r3
+.line	218	call          r4     3     2
+.line	219	gettable      r5    r4    k1 ; k1 = "active"
+.line	219	test          r5     1
+.line	219	jmp            0   l10
+.line	220	gettable      r5    r2    k2 ; k2 = "throw"
+.line	220	loadk         r6    k3 ; k3 = "action not active"
+.line	220	call          r5     2     1
+.label	l10
+.line	223	self          r5    r0    k4 ; k4 = "set_buy_point"
+.line	223	move          r7    r2
+.line	223	call          r5     3     1
+.line	224	loadbool      r5     1     0
+.line	224	return        r5     2
+.line	225	return        r0     1
+
+.function	main/f18
+
+.linedefined	227
+.lastlinedefined	265
+.numparams	5
+.is_vararg	0
+.maxstacksize	21
+.source	"@shared/scripts/model/actions/stone_box.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	3	true
+
+.constant	k0	"ds"
+.constant	k1	"user"
+.constant	k2	"pvp_arena"
+.constant	k3	"get_current_league"
+.constant	k4	"exec_time"
+.constant	k5	"quantums"
+.constant	k6	"math"
+.constant	k7	"floor"
+.constant	k8	"fmod"
+.constant	k9	"rand"
+.constant	k10	"level"
+.constant	k11	"at"
+.constant	k12	1
+.constant	k13	"generate"
+.constant	k14	"drop_type"
+.constant	k15	"soul_stone"
+.constant	k16	"count"
+.constant	k17	0
+.constant	k18	"ipairs"
+.constant	k19	"amount"
+.constant	k20	"ceil"
+.constant	k21	"min"
+.constant	k22	"table"
+.constant	k23	"insert"
+.constant	k24	"rewards"
+.constant	k25	"chest_drop"
+
+.line	228	gettable      r5    r2    k0 ; k0 = "ds"
+.line	228	gettable      r5    r5    k1 ; k1 = "user"
+.line	228	gettable      r5    r5    k2 ; k2 = "pvp_arena"
+.line	228	self          r5    r5    k3 ; k3 = "get_current_league"
+.line	228	gettable      r7    r2    k4 ; k4 = "exec_time"
+.line	228	call          r5     3     2
+.line	229	gettable      r6    r4    k5 ; k5 = "quantums"
+.line	230	gettabup      r7    u0    k6 ; k6 = "math"
+.line	230	gettable      r7    r7    k7 ; k7 = "floor"
+.line	230	div           r8    r3    r6
+.line	230	call          r7     2     2
+.line	231	gettabup      r8    u0    k6 ; k6 = "math"
+.line	231	gettable      r8    r8    k8 ; k8 = "fmod"
+.line	231	move          r9    r3
+.line	231	move         r10    r6
+.line	231	call          r8     3     2
+.line	232	getupval      r9    u1
+.line	232	newtable     r10     0     3
+.line	233	gettable     r11    r2    k9 ; k9 = "rand"
+.line	233	settable     r10    k9   r11 ; k9 = "rand"
+.line	234	settable     r10   k10    r5 ; k10 = "level"
+.line	235	gettable     r11    r2    k4 ; k4 = "exec_time"
+.line	235	settable     r10   k11   r11 ; k11 = "at"
+.line	232	call          r9     2     2
+.line	238	newtable     r10     0     0
+.line	239	loadk        r11   k12 ; k12 = 1
+.line	239	move         r12    r7
+.line	239	loadk        r13   k12 ; k12 = 1
+.line	239	forprep      r11   l38
+.label	l30
+.line	240	self         r15    r9   k13 ; k13 = "generate"
+.line	240	move         r17   r10
+.line	240	newtable     r18     0     2
+.line	240	gettabup     r19    u2   k14 ; k14 = "drop_type"
+.line	240	gettable     r19   r19   k15 ; k15 = "soul_stone"
+.line	240	settable     r18   k14   r19 ; k14 = "drop_type"
+.line	240	settable     r18   k16    r6 ; k16 = "count"
+.line	240	call         r15     4     1
+.label	l38
+.line	239	forloop      r11   l30
+.line	242	lt             0   k17    r8 ; k17 = 0
+.line	242	jmp            0   l49
+.line	243	self         r11    r9   k13 ; k13 = "generate"
+.line	243	move         r13   r10
+.line	243	newtable     r14     0     2
+.line	243	gettabup     r15    u2   k14 ; k14 = "drop_type"
+.line	243	gettable     r15   r15   k15 ; k15 = "soul_stone"
+.line	243	settable     r14   k14   r15 ; k14 = "drop_type"
+.line	243	settable     r14   k16    r8 ; k16 = "count"
+.line	243	call         r11     4     1
+.label	l49
+.line	246	move         r11    r3
+.line	247	gettabup     r12    u0   k18 ; k18 = "ipairs"
+.line	247	move         r13   r10
+.line	247	call         r12     2     4
+.line	247	jmp            0   l56
+.label	l54
+.line	248	gettable     r17   r16   k19 ; k19 = "amount"
+.line	248	sub          r11   r11   r17
+.label	l56
+.line	247	tforcall     r12     2
+.line	247	tforloop     r14   l54
+.line	251	lt             0   k17   r11 ; k17 = 0
+.line	251	jmp            0   l85
+.line	251	len          r12   r10
+.line	251	lt             0   k17   r12 ; k17 = 0
+.line	251	jmp            0   l85
+.line	252	gettabup     r12    u0    k6 ; k6 = "math"
+.line	252	gettable     r12   r12   k20 ; k20 = "ceil"
+.line	252	len          r13   r10
+.line	252	div          r13   r11   r13
+.line	252	call         r12     2     2
+.line	253	gettabup     r13    u0   k18 ; k18 = "ipairs"
+.line	253	move         r14   r10
+.line	253	call         r13     2     4
+.line	253	jmp            0   l83
+.label	l72
+.line	254	gettabup     r18    u0    k6 ; k6 = "math"
+.line	254	gettable     r18   r18   k21 ; k21 = "min"
+.line	254	move         r19   r12
+.line	254	move         r20   r11
+.line	254	call         r18     3     2
+.line	255	gettable     r19   r17   k19 ; k19 = "amount"
+.line	255	add          r19   r19   r18
+.line	255	settable     r17   k19   r19 ; k19 = "amount"
+.line	256	sub          r11   r11   r18
+.line	257	le             1   r11   k17 ; k17 = 0
+.line	257	jmp            0   l85
+.label	l83
+.line	253	tforcall     r13     2
+.line	253	tforloop     r15   l72
+.label	l85
+.line	261	gettabup     r12    u0   k18 ; k18 = "ipairs"
+.line	261	move         r13   r10
+.line	261	call         r12     2     4
+.line	261	jmp            0   l94
+.label	l89
+.line	262	gettabup     r17    u0   k22 ; k22 = "table"
+.line	262	gettable     r17   r17   k23 ; k23 = "insert"
+.line	262	gettable     r18    r1   k24 ; k24 = "rewards"
+.line	262	move         r19   r16
+.line	262	call         r17     3     1
+.label	l94
+.line	261	tforcall     r12     2
+.line	261	tforloop     r14   l89
+.line	264	settable      r1   k25   r10 ; k25 = "chest_drop"
+.line	265	return        r0     1
+

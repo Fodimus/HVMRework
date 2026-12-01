@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<UserString key="OnBackPressed" value="close" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="ng_label_autosize" position="0 23 480 15" align="Stretch">
+			<Property key="TextAlign" value="HCenter Top" />
+			<Property key="Caption" value="#{twiste_choose.name_packs}" />
+			<Property key="FontName" value="ng_main_14_ol" />
+			<Property key="TextOutlineColour" value="#38270a" />
+		</Widget>
+		<Widget type="ScrollList" skin="nx_common_h_list_no_bar" position="10 42 470 270" name="list" align="Stretch">
+			<Property key="CanvasSize" value="1060 270" />
+			<Property key="ScrollBounds" value="0" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 4 25 26" name="close" align="Right Top" style="Overlapped" />
+		<Widget type="TextWidget" skin="nx_label_h1_gold" position="80 5 320 18" name="title" align="Top HCenter">
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="Caption" value="#{twiste_choose.title}" />
+			<Property key="TextOutlineColour" value="#38270a" />
+		</Widget>
+	</Widget>
+</MyGUI>

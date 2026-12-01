@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Overlapped" name="_Main" align="Center">
+		<Property key="InheritsPick" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="5 30 230 60" align="Top Left" name="player_auras">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XButton" style="Overlapped" skin="nx_common_gray_button" position="0 0 100 28" name="back" align="Left Top">
+			<Property key="Caption" value="Back" />
+		</Widget>
+		<Widget type="XButton" style="Overlapped" skin="nx_common_gray_button" position="400 24 75 20" name="monsters_count" align="Right Top">
+			<Property key="Caption" value="monsters count:4" />
+		</Widget>
+		<Widget type="XButton" style="Overlapped" skin="nx_common_gray_button" position="400 50 75 20" name="select_level" align="Right Top">
+			<Property key="Caption" value="Select" />
+		</Widget>
+		<Widget type="XButton" style="Overlapped" skin="nx_common_gray_button" position="400 2 75 20" name="Select" align="Right Top">
+			<Property key="Caption" value="Select" />
+		</Widget>
+		<Widget type="XButton" style="Overlapped" skin="nx_common_red_button" position="300 2 75 20" name="Enemy_Select" align="Right Top">
+			<Property key="Caption" value="EnemySelect" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="450 72 230 60" align="Right Top">
+			<Widget type="XButton" style="Overlapped" skin="nx_common_gray_button" position="0 0 20 20" name="plus_one" align="Right Top">
+				<Property key="Caption" value="+1" />
+			</Widget>
+			<Widget type="XButton" style="Overlapped" skin="nx_common_gray_button" position="0 25 20 20" name="plus_ten" align="Right Top">
+				<Property key="Caption" value="+10" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h1" position="0 50 40 20" name="level_label" align="Right Top">
+				<Property key="Caption" value="60" />
+				<Property key="TextOutlineColour" value="#710d30" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="XButton" style="Overlapped" skin="nx_common_gray_button" position="0 75 20 20" name="minus_one" align="Right Top">
+				<Property key="Caption" value="-1" />
+			</Widget>
+			<Widget type="XButton" style="Overlapped" skin="nx_common_gray_button" position="0 100 20 20" name="minus_ten" align="Right Top">
+				<Property key="Caption" value="-10" />
+			</Widget>
+		</Widget>
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel" position="0 235 0 108" align="HStretch Bottom" name="heroes_bg">
+			<UserString key="HorizSpcae" value="12" />
+			<Property key="Alpha" value="0.7" />
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="166 0 92 28" name="timer_container" align="HCenter Top">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 3 68 26">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="4 4 20 16" name="icon_time">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.clock_battle_icon" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="26 0 40 26" name="time">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="60 2 32 28" style="Overlapped" name="pause">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Widget type="Widget" skin="ng_battle_icon_pause" position="1 0 32 26" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="424 222 50 28" align="Right Bottom" name="next_control_type_panel">
+			<Widget type="XButton" style="Overlapped" skin="nx_common_checkbutton" position="0 0 50 28" align="Right Bottom" name="next_control_type">
+				<Property key="Caption" value="CONTROL TYPE" />
+				<Property key="FontName" value="ng_main_10_ol" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

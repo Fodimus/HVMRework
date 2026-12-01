@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 100 40" name="Root">
+		<Property key="InheritsPick" value="false" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="0 8 100 24" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="3 2 18 18" name="icon" align="Left Top">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="25 4 72 12" name="x_value" align="Left Top">
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

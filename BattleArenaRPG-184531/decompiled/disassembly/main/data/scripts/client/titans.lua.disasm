@@ -1,0 +1,3116 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	12
+.source	"@scripts/client/titans.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.constants"
+.constant	k3	"model.defs"
+.constant	k4	"model.hero"
+.constant	k5	"model.pet"
+.constant	k6	"model.titan"
+.constant	k7	"model.random"
+.constant	k8	"loader.protocol"
+.constant	k9	"class"
+.constant	k10	50
+.constant	k11	"_init"
+.constant	k12	"reset_cache"
+.constant	k13	"get_titans_model"
+.constant	k14	"get_pve_model"
+.constant	k15	"get_pve_map"
+.constant	k16	"pve_is_active"
+.constant	k17	"same_season"
+.constant	k18	"check_old_opponent"
+.constant	k19	"get_opponent"
+.constant	k20	"get_defoult_player"
+.constant	k21	"get_max_arena"
+.constant	k22	"get_battle_bg"
+.constant	k23	"generate_common_opponent"
+.constant	k24	"add_relic_to_hero"
+.constant	k25	4951
+.constant	k26	true
+.constant	k27	"add_skins_to_hero"
+.constant	k28	"add_runes_to_hero"
+.constant	k29	"generate_double_boss_opponent"
+.constant	k30	"generate_titans_opponent"
+.constant	k31	"generate_main_boss_opponent"
+.constant	k32	"load_units_hp_mp"
+.constant	k33	"update_units_hp_mp"
+.constant	k34	"get_season_top"
+.constant	k35	"process_cmd_result"
+.constant	k36	"get_complexity_progress"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.constants"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.hero"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.pet"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "model.titan"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "model.random"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "loader.protocol"
+.line	8	call          r7     2     2
+.line	10	gettable      r8    r0    k9 ; k9 = "class"
+.line	10	call          r8     1     2
+.line	11	loadk         r9   k10 ; k10 = 50
+.line	16	closure      r10    f0
+.line	13	settable      r8   k11   r10 ; k11 = "_init"
+.line	22	closure      r10    f1
+.line	18	settable      r8   k12   r10 ; k12 = "reset_cache"
+.line	26	closure      r10    f2
+.line	24	settable      r8   k13   r10 ; k13 = "get_titans_model"
+.line	30	closure      r10    f3
+.line	28	settable      r8   k14   r10 ; k14 = "get_pve_model"
+.line	34	closure      r10    f4
+.line	32	settable      r8   k15   r10 ; k15 = "get_pve_map"
+.line	38	closure      r10    f5
+.line	36	settable      r8   k16   r10 ; k16 = "pve_is_active"
+.line	43	closure      r10    f6
+.line	40	settable      r8   k17   r10 ; k17 = "same_season"
+.line	64	closure      r10    f7
+.line	45	settable      r8   k18   r10 ; k18 = "check_old_opponent"
+.line	111	closure      r10    f8
+.line	66	settable      r8   k19   r10 ; k19 = "get_opponent"
+.line	121	closure      r10    f9
+.line	113	settable      r8   k20   r10 ; k20 = "get_defoult_player"
+.line	127	closure      r10   f10
+.line	123	settable      r8   k21   r10 ; k21 = "get_max_arena"
+.line	134	closure      r10   f11
+.line	129	settable      r8   k22   r10 ; k22 = "get_battle_bg"
+.line	311	closure      r10   f12
+.line	136	settable      r8   k23   r10 ; k23 = "generate_common_oppo" (truncated)
+.line	334	closure      r10   f13
+.line	313	settable      r8   k24   r10 ; k24 = "add_relic_to_hero"
+.line	336	newtable     r10     0     1
+.line	337	settable     r10   k25   k26 ; k26 = true
+.line	370	closure      r11   f14
+.line	340	settable      r8   k27   r11 ; k27 = "add_skins_to_hero"
+.line	403	closure      r11   f15
+.line	372	settable      r8   k28   r11 ; k28 = "add_runes_to_hero"
+.line	480	closure      r11   f16
+.line	405	settable      r8   k29   r11 ; k29 = "generate_double_boss" (truncated)
+.line	585	closure      r11   f17
+.line	482	settable      r8   k30   r11 ; k30 = "generate_titans_oppo" (truncated)
+.line	666	closure      r11   f18
+.line	587	settable      r8   k31   r11 ; k31 = "generate_main_boss_o" (truncated)
+.line	696	closure      r11   f19
+.line	668	settable      r8   k32   r11 ; k32 = "load_units_hp_mp"
+.line	700	closure      r11   f20
+.line	698	settable      r8   k33   r11 ; k33 = "update_units_hp_mp"
+.line	713	closure      r11   f21
+.line	702	settable      r8   k34   r11 ; k34 = "get_season_top"
+.line	734	closure      r11   f22
+.line	715	settable      r8   k35   r11 ; k35 = "process_cmd_result"
+.line	747	closure      r11   f23
+.line	736	settable      r8   k36   r11 ; k36 = "get_complexity_progr" (truncated)
+.line	749	return        r8     2
+.line	749	return        r0     1
+
+.function	main/f0
+
+.linedefined	13
+.lastlinedefined	16
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/client/titans.lua"
+
+.constant	k0	"_ctx"
+.constant	k1	"reset_cache"
+
+.line	14	settable      r0    k0    r1 ; k0 = "_ctx"
+.line	15	self          r2    r0    k1 ; k1 = "reset_cache"
+.line	15	call          r2     2     1
+.line	16	return        r0     1
+
+.function	main/f1
+
+.linedefined	18
+.lastlinedefined	22
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/client/titans.lua"
+
+.constant	k0	"_opponents"
+.constant	k1	"_bosses"
+.constant	k2	"_complexity_progress"
+
+.line	19	newtable      r1     0     0
+.line	19	settable      r0    k0    r1 ; k0 = "_opponents"
+.line	20	newtable      r1     0     0
+.line	20	settable      r0    k1    r1 ; k1 = "_bosses"
+.line	21	newtable      r1     0     0
+.line	21	settable      r0    k2    r1 ; k2 = "_complexity_progress"
+.line	22	return        r0     1
+
+.function	main/f2
+
+.linedefined	24
+.lastlinedefined	26
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/client/titans.lua"
+
+.constant	k0	"_ctx"
+.constant	k1	"model"
+.constant	k2	"titans"
+
+.line	25	gettable      r1    r0    k0 ; k0 = "_ctx"
+.line	25	gettable      r1    r1    k1 ; k1 = "model"
+.line	25	gettable      r1    r1    k2 ; k2 = "titans"
+.line	25	return        r1     2
+.line	26	return        r0     1
+
+.function	main/f3
+
+.linedefined	28
+.lastlinedefined	30
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/client/titans.lua"
+
+.constant	k0	"_ctx"
+.constant	k1	"model"
+.constant	k2	"titans_pve"
+
+.line	29	gettable      r1    r0    k0 ; k0 = "_ctx"
+.line	29	gettable      r1    r1    k1 ; k1 = "model"
+.line	29	gettable      r1    r1    k2 ; k2 = "titans_pve"
+.line	29	return        r1     2
+.line	30	return        r0     1
+
+.function	main/f4
+
+.linedefined	32
+.lastlinedefined	34
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/client/titans.lua"
+
+.constant	k0	"_ctx"
+.constant	k1	"model"
+.constant	k2	"titans_pve_map"
+
+.line	33	gettable      r1    r0    k0 ; k0 = "_ctx"
+.line	33	gettable      r1    r1    k1 ; k1 = "model"
+.line	33	gettable      r1    r1    k2 ; k2 = "titans_pve_map"
+.line	33	return        r1     2
+.line	34	return        r0     1
+
+.function	main/f5
+
+.linedefined	36
+.lastlinedefined	38
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/client/titans.lua"
+
+.constant	k0	"_ctx"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"titans_pve"
+.constant	k4	"is_active"
+
+.line	37	gettable      r2    r0    k0 ; k0 = "_ctx"
+.line	37	gettable      r2    r2    k1 ; k1 = "model"
+.line	37	gettable      r2    r2    k2 ; k2 = "actions"
+.line	37	gettable      r2    r2    k3 ; k3 = "titans_pve"
+.line	37	self          r2    r2    k4 ; k4 = "is_active"
+.line	37	move          r4    r1
+.line	37	tailcall      r2     3
+.line	37	return        r2     0
+.line	38	return        r0     1
+
+.function	main/f6
+
+.linedefined	40
+.lastlinedefined	43
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/client/titans.lua"
+
+.constant	k0	"get_pve_model"
+.constant	k1	"get_active_season"
+
+.line	41	self          r2    r0    k0 ; k0 = "get_pve_model"
+.line	41	call          r2     2     2
+.line	41	self          r2    r2    k1 ; k1 = "get_active_season"
+.line	41	call          r2     2     2
+.line	42	testset       r3    r1     0
+.line	42	jmp            0   l13
+.line	42	testset       r3    r2     0
+.line	42	jmp            0   l13
+.line	42	eq             1    r2    r1
+.line	42	jmp            0   l12
+.line	42	loadbool      r3     0     1
+.label	l12
+.line	42	loadbool      r3     1     0
+.label	l13
+.line	42	return        r3     2
+.line	43	return        r0     1
+
+.function	main/f7
+
+.linedefined	45
+.lastlinedefined	64
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	1	true
+
+.constant	k0	1
+.constant	k1	"waves"
+.constant	k2	"teams"
+.constant	k3	"ipairs"
+.constant	k4	"units"
+.constant	k5	"by_id"
+.constant	k6	"id"
+.constant	k7	"unit_type"
+.constant	k8	"pet"
+
+.line	46	loadk         r2    k0 ; k0 = 1
+.line	46	gettable      r3    r1    k1 ; k1 = "waves"
+.line	46	loadk         r4    k0 ; k0 = 1
+.line	46	forprep       r2   l33
+.label	l5
+.line	47	gettable      r6    r1    k2 ; k2 = "teams"
+.line	47	gettable      r6    r6    r5
+.line	48	test          r6     1
+.line	48	jmp            0   l12
+.line	49	loadbool      r7     0     0
+.line	49	return        r7     2
+.line	49	jmp            0   l33
+.label	l12
+.line	51	loadnil       r7     0
+.line	52	gettabup      r8    u0    k3 ; k3 = "ipairs"
+.line	52	move          r9    r6
+.line	52	call          r8     2     4
+.line	52	jmp            0   l27
+.label	l17
+.line	53	gettabup     r13    u1    k4 ; k4 = "units"
+.line	53	gettable     r13   r13    k5 ; k5 = "by_id"
+.line	53	gettable     r14   r12    k6 ; k6 = "id"
+.line	53	gettable     r13   r13   r14
+.line	54	gettable     r14   r13    k7 ; k7 = "unit_type"
+.line	54	gettabup     r15    u2    k7 ; k7 = "unit_type"
+.line	54	gettable     r15   r15    k8 ; k8 = "pet"
+.line	54	eq             1   r14   r15
+.line	54	jmp            0   l27
+.line	55	loadbool      r7     1     0
+.label	l27
+.line	52	tforcall      r8     2
+.line	52	tforloop     r10   l17
+.line	58	test          r7     1
+.line	58	jmp            0   l33
+.line	59	loadbool      r8     0     0
+.line	59	return        r8     2
+.label	l33
+.line	46	forloop       r2    l5
+.line	63	loadbool      r2     1     0
+.line	63	return        r2     2
+.line	64	return        r0     1
+
+.function	main/f8
+
+.linedefined	66
+.lastlinedefined	111
+.numparams	4
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	6	true
+.upvalue	null	1	true
+
+.constant	k0	"get_pve_model"
+.constant	k1	"get_active_season"
+.constant	k2	"season"
+.constant	k3	"_opponents"
+.constant	k4	"check_old_opponent"
+.constant	k5	"update_units_hp_mp"
+.constant	k6	"log"
+.constant	k7	"info"
+.constant	k8	"[titans_pve] wrong opponent in cache"
+.constant	k9	"titans_map"
+.constant	k10	"by_id"
+.constant	k11	"get_pve_map"
+.constant	k12	"state"
+.constant	k13	"seed"
+.constant	k14	100500
+.constant	k15	"type"
+.constant	k16	"titans_map_point_type"
+.constant	k17	"common"
+.constant	k18	"generate_common_opponent"
+.constant	k19	"security"
+.constant	k20	"guard"
+.constant	k21	"double_boss"
+.constant	k22	"_bosses"
+.constant	k23	"generate_double_boss_opponent"
+.constant	k24	"titans"
+.constant	k25	"generate_titans_opponent"
+.constant	k26	"main_boss"
+.constant	k27	"generate_main_boss_opponent"
+
+.line	67	self          r4    r0    k0 ; k0 = "get_pve_model"
+.line	67	call          r4     2     2
+.line	67	self          r4    r4    k1 ; k1 = "get_active_season"
+.line	67	call          r4     2     2
+.line	68	test          r3     0
+.line	68	jmp            0    l9
+.line	68	eq             1    r3    r4
+.line	68	jmp            0   l11
+.label	l9
+.line	69	loadk         r5    k2 ; k2 = "season"
+.line	69	return        r5     2
+.label	l11
+.line	71	gettable      r5    r0    k3 ; k3 = "_opponents"
+.line	71	gettable      r5    r5    r2
+.line	71	test          r5     0
+.line	71	jmp            0   l37
+.line	71	gettable      r5    r0    k3 ; k3 = "_opponents"
+.line	71	gettable      r5    r5    r2
+.line	71	gettable      r5    r5    r1
+.line	71	test          r5     0
+.line	71	jmp            0   l37
+.line	72	gettable      r5    r0    k3 ; k3 = "_opponents"
+.line	72	gettable      r5    r5    r2
+.line	72	gettable      r5    r5    r1
+.line	73	self          r6    r0    k4 ; k4 = "check_old_opponent"
+.line	73	move          r8    r5
+.line	73	call          r6     3     2
+.line	74	test          r6     0
+.line	74	jmp            0   l33
+.line	75	self          r7    r0    k5 ; k5 = "update_units_hp_mp"
+.line	75	move          r9    r5
+.line	75	call          r7     3     1
+.line	76	return        r5     2
+.line	76	jmp            0   l37
+.label	l33
+.line	78	gettabup      r7    u0    k6 ; k6 = "log"
+.line	78	gettable      r7    r7    k7 ; k7 = "info"
+.line	78	loadk         r8    k8 ; k8 = "[titans_pve] wrong o" (truncated)
+.line	78	call          r7     2     1
+.label	l37
+.line	82	gettabup      r5    u1    k9 ; k9 = "titans_map"
+.line	82	gettable      r5    r5   k10 ; k10 = "by_id"
+.line	82	gettable      r5    r5    r1
+.line	83	test          r5     1
+.line	83	jmp            0   l43
+.line	84	return        r0     1
+.label	l43
+.line	87	gettable      r6    r0    k3 ; k3 = "_opponents"
+.line	87	gettable      r6    r6    r2
+.line	87	test          r6     1
+.line	87	jmp            0   l50
+.line	88	gettable      r6    r0    k3 ; k3 = "_opponents"
+.line	88	newtable      r7     0     0
+.line	88	settable      r6    r2    r7
+.label	l50
+.line	91	self          r6    r0   k11 ; k11 = "get_pve_map"
+.line	91	call          r6     2     2
+.line	91	gettable      r6    r6   k12 ; k12 = "state"
+.line	91	gettable      r6    r6   k13 ; k13 = "seed"
+.line	92	mul           r7   k14    r1 ; k14 = 100500
+.line	92	add           r7    r6    r7
+.line	93	getupval      r8    u2
+.line	93	move          r9    r7
+.line	93	call          r8     2     2
+.line	95	gettable      r9    r5   k15 ; k15 = "type"
+.line	95	gettabup     r10    u3   k16 ; k16 = "titans_map_point_typ" (truncated)
+.line	95	gettable     r10   r10   k17 ; k17 = "common"
+.line	95	eq             0    r9   r10
+.line	95	jmp            0   l71
+.line	96	self          r9    r0   k18 ; k18 = "generate_common_oppo" (truncated)
+.line	96	move         r11    r1
+.line	96	move         r12    r2
+.line	96	move         r13    r8
+.line	96	tailcall      r9     5
+.line	96	return        r9     0
+.line	96	jmp            0  l137
+.label	l71
+.line	97	gettable      r9    r5   k15 ; k15 = "type"
+.line	97	gettabup     r10    u3   k16 ; k16 = "titans_map_point_typ" (truncated)
+.line	97	gettable     r10   r10   k19 ; k19 = "security"
+.line	97	eq             0    r9   r10
+.line	97	jmp            0   l83
+.line	98	self          r9    r0   k18 ; k18 = "generate_common_oppo" (truncated)
+.line	98	move         r11    r1
+.line	98	move         r12    r2
+.line	98	move         r13    r8
+.line	98	tailcall      r9     5
+.line	98	return        r9     0
+.line	98	jmp            0  l137
+.label	l83
+.line	99	gettable      r9    r5   k15 ; k15 = "type"
+.line	99	gettabup     r10    u3   k16 ; k16 = "titans_map_point_typ" (truncated)
+.line	99	gettable     r10   r10   k20 ; k20 = "guard"
+.line	99	eq             0    r9   r10
+.line	99	jmp            0   l95
+.line	100	self          r9    r0   k18 ; k18 = "generate_common_oppo" (truncated)
+.line	100	move         r11    r1
+.line	100	move         r12    r2
+.line	100	move         r13    r8
+.line	100	tailcall      r9     5
+.line	100	return        r9     0
+.line	100	jmp            0  l137
+.label	l95
+.line	101	gettable      r9    r5   k15 ; k15 = "type"
+.line	101	gettabup     r10    u3   k16 ; k16 = "titans_map_point_typ" (truncated)
+.line	101	gettable     r10   r10   k21 ; k21 = "double_boss"
+.line	101	eq             0    r9   r10
+.line	101	jmp            0  l114
+.line	102	gettable      r9    r0   k22 ; k22 = "_bosses"
+.line	102	gettable      r9    r9    r2
+.line	102	test          r9     1
+.line	102	jmp            0  l107
+.line	103	gettable      r9    r0   k22 ; k22 = "_bosses"
+.line	103	newtable     r10     0     0
+.line	103	settable      r9    r2   r10
+.label	l107
+.line	105	self          r9    r0   k23 ; k23 = "generate_double_boss" (truncated)
+.line	105	move         r11    r1
+.line	105	move         r12    r2
+.line	105	move         r13    r8
+.line	105	tailcall      r9     5
+.line	105	return        r9     0
+.line	105	jmp            0  l137
+.label	l114
+.line	106	gettable      r9    r5   k15 ; k15 = "type"
+.line	106	gettabup     r10    u3   k16 ; k16 = "titans_map_point_typ" (truncated)
+.line	106	gettable     r10   r10   k24 ; k24 = "titans"
+.line	106	eq             0    r9   r10
+.line	106	jmp            0  l126
+.line	107	self          r9    r0   k25 ; k25 = "generate_titans_oppo" (truncated)
+.line	107	move         r11    r1
+.line	107	move         r12    r2
+.line	107	move         r13    r8
+.line	107	tailcall      r9     5
+.line	107	return        r9     0
+.line	107	jmp            0  l137
+.label	l126
+.line	108	gettable      r9    r5   k15 ; k15 = "type"
+.line	108	gettabup     r10    u3   k16 ; k16 = "titans_map_point_typ" (truncated)
+.line	108	gettable     r10   r10   k26 ; k26 = "main_boss"
+.line	108	eq             0    r9   r10
+.line	108	jmp            0  l137
+.line	109	self          r9    r0   k27 ; k27 = "generate_main_boss_o" (truncated)
+.line	109	move         r11    r1
+.line	109	move         r12    r2
+.line	109	move         r13    r8
+.line	109	tailcall      r9     5
+.line	109	return        r9     0
+.label	l137
+.line	111	return        r0     1
+
+.function	main/f9
+
+.linedefined	113
+.lastlinedefined	121
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"name"
+.constant	k1	"TRSTR"
+.constant	k2	"OPPONENT"
+.constant	k3	" "
+.constant	k4	"type_name"
+.constant	k5	"level"
+.constant	k6	0
+.constant	k7	"vip_level"
+.constant	k8	"skip_guild_name"
+.constant	k9	true
+
+.line	114	newtable      r1     0     5
+.line	115	gettabup      r2    u0    k1 ; k1 = "TRSTR"
+.line	115	gettable      r2    r2    k2 ; k2 = "OPPONENT"
+.line	115	loadk         r3    k3 ; k3 = " "
+.line	115	move          r4    r0
+.line	115	concat        r2    r2    r4
+.line	115	settable      r1    k0    r2 ; k0 = "name"
+.line	116	settable      r1    k4    r0 ; k4 = "type_name"
+.line	117	settable      r1    k5    k6 ; k6 = 0
+.line	118	settable      r1    k7    k6 ; k6 = 0
+.line	119	settable      r1    k8    k9 ; k9 = true
+.line	120	return        r1     2
+.line	121	return        r0     1
+
+.function	main/f10
+
+.linedefined	123
+.lastlinedefined	127
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"pvp_arena_leagues"
+.constant	k1	"by_id_sorted"
+.constant	k2	"id"
+
+.line	124	gettabup      r0    u0    k0 ; k0 = "pvp_arena_leagues"
+.line	124	gettable      r0    r0    k1 ; k1 = "by_id_sorted"
+.line	125	len           r1    r0
+.line	125	gettable      r1    r0    r1
+.line	125	gettable      r1    r1    k2 ; k2 = "id"
+.line	126	return        r1     2
+.line	127	return        r0     1
+
+.function	main/f11
+
+.linedefined	129
+.lastlinedefined	134
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/client/titans.lua"
+
+.constant	k0	"bg"
+.constant	k1	""
+
+.line	130	gettable      r2    r0    k0 ; k0 = "bg"
+.line	130	test          r2     0
+.line	130	jmp            0    l9
+.line	130	gettable      r2    r0    k0 ; k0 = "bg"
+.line	130	eq             1    r2    k1 ; k1 = ""
+.line	130	jmp            0    l9
+.line	131	gettable      r2    r0    k0 ; k0 = "bg"
+.line	131	return        r2     2
+.label	l9
+.line	133	gettable      r2    r1    k0 ; k0 = "bg"
+.line	133	return        r2     2
+.line	134	return        r0     1
+
+.function	main/f12
+
+.linedefined	136
+.lastlinedefined	311
+.numparams	5
+.is_vararg	0
+.maxstacksize	54
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	8	true
+.upvalue	null	0	true
+.upvalue	null	3	true
+.upvalue	null	4	true
+
+.constant	k0	"get_pve_map"
+.constant	k1	"state"
+.constant	k2	"seed"
+.constant	k3	"require"
+.constant	k4	"utils.unit_utils"
+.constant	k5	"get_pve_model"
+.constant	k6	"get_current_league"
+.constant	k7	"titans_map"
+.constant	k8	"by_id"
+.constant	k9	"generate_info"
+.constant	k10	"complexity"
+.constant	k11	"type"
+.constant	k12	"waves"
+.constant	k13	"battle_time"
+.constant	k14	"time"
+.constant	k15	"bg"
+.constant	k16	"get_battle_bg"
+.constant	k17	"user"
+.constant	k18	"get_defoult_player"
+.constant	k19	"lable"
+.constant	k20	"teams"
+.constant	k21	"id"
+.constant	k22	"arena_from"
+.constant	k23	"arena_to"
+.constant	k24	0
+.constant	k25	"get_max_arena"
+.constant	k26	"team_count"
+.constant	k27	"level_max"
+.constant	k28	"level_min"
+.constant	k29	"random"
+.constant	k30	"_ctx"
+.constant	k31	"server_time"
+.constant	k32	"legend_min"
+.constant	k33	"legend_max"
+.constant	k34	"hp_mod"
+.constant	k35	"dmg_mod"
+.constant	k36	"unic_min"
+.constant	k37	"unic_max"
+.constant	k38	1
+.constant	k39	"ipairs"
+.constant	k40	"_heroes_by_league"
+.constant	k41	"is_unit_active"
+.constant	k42	"is_premium"
+.constant	k43	"table"
+.constant	k44	"insert"
+.constant	k45	"get_legend_list"
+.constant	k46	"copy_list"
+.constant	k47	"_pets_by_league"
+.constant	k48	"get_unic_list"
+.constant	k49	"math"
+.constant	k50	"min"
+.constant	k51	"model"
+.constant	k52	"heroes"
+.constant	k53	"remove"
+.constant	k54	"get_ideal"
+.constant	k55	"stars"
+.constant	k56	"stars_min"
+.constant	k57	"stars_max"
+.constant	k58	"selected_at"
+.constant	k59	"relic"
+.constant	k60	"add_relic_to_hero"
+.constant	k61	"relic_max"
+.constant	k62	"skins"
+.constant	k63	"add_skins_to_hero"
+.constant	k64	"runes"
+.constant	k65	"add_runes_to_hero"
+.constant	k66	"get_unit_icon"
+.constant	k67	"pets"
+.constant	k68	"name"
+.constant	k69	"avatar"
+.constant	k70	"random_element"
+.constant	k71	"level"
+.constant	k72	"load_units_hp_mp"
+.constant	k73	"_opponents"
+
+.line	137	self          r5    r0    k0 ; k0 = "get_pve_map"
+.line	137	call          r5     2     2
+.line	137	gettable      r5    r5    k1 ; k1 = "state"
+.line	137	gettable      r5    r5    k2 ; k2 = "seed"
+.line	138	gettabup      r6    u0    k3 ; k3 = "require"
+.line	138	loadk         r7    k4 ; k4 = "utils.unit_utils"
+.line	138	call          r6     2     2
+.line	139	self          r7    r0    k5 ; k5 = "get_pve_model"
+.line	139	call          r7     2     2
+.line	139	self          r7    r7    k6 ; k6 = "get_current_league"
+.line	139	call          r7     2     2
+.line	141	gettabup      r8    u1    k7 ; k7 = "titans_map"
+.line	141	gettable      r8    r8    k8 ; k8 = "by_id"
+.line	141	gettable      r8    r8    r1
+.line	142	gettable      r9    r8    k9 ; k9 = "generate_info"
+.line	143	gettable     r10    r9   k10 ; k10 = "complexity"
+.line	143	gettable     r10   r10    k8 ; k8 = "by_id"
+.line	143	gettable     r10   r10    r2
+.line	144	newtable     r11     0     0
+.line	144	newtable     r12     0     0
+.line	144	newtable     r13     0     0
+.line	145	gettable     r14    r8   k11 ; k11 = "type"
+.line	145	settable     r11   k11   r14 ; k11 = "type"
+.line	146	gettable     r14    r9   k12 ; k12 = "waves"
+.line	146	settable     r11   k12   r14 ; k12 = "waves"
+.line	147	gettable     r14    r9   k14 ; k14 = "time"
+.line	147	settable     r11   k13   r14 ; k13 = "battle_time"
+.line	148	gettabup     r14    u2   k16 ; k16 = "get_battle_bg"
+.line	148	move         r15    r8
+.line	148	move         r16    r9
+.line	148	call         r14     3     2
+.line	148	settable     r11   k15   r14 ; k15 = "bg"
+.line	149	gettabup     r14    u2   k18 ; k18 = "get_defoult_player"
+.line	149	gettable     r15    r8   k19 ; k19 = "lable"
+.line	149	call         r14     2     2
+.line	149	settable     r11   k17   r14 ; k17 = "user"
+.line	150	newtable     r14     0     0
+.line	150	settable     r11   k20   r14 ; k20 = "teams"
+.line	151	settable     r11   k10    r2 ; k10 = "complexity"
+.line	152	settable     r11   k21    r1 ; k21 = "id"
+.line	153	gettable     r14   r10   k22 ; k22 = "arena_from"
+.line	153	gettable     r14   r14    r7
+.line	153	test         r14     1
+.line	153	jmp            0   l49
+.line	153	gettable     r14   r10   k22 ; k22 = "arena_from"
+.line	153	gettable     r15   r10   k22 ; k22 = "arena_from"
+.line	153	len          r15   r15
+.line	153	gettable     r14   r14   r15
+.label	l49
+.line	154	gettable     r15   r10   k23 ; k23 = "arena_to"
+.line	154	gettable     r15   r15    r7
+.line	154	test         r15     1
+.line	154	jmp            0   l57
+.line	154	gettable     r15   r10   k23 ; k23 = "arena_to"
+.line	154	gettable     r16   r10   k23 ; k23 = "arena_to"
+.line	154	len          r16   r16
+.line	154	gettable     r15   r15   r16
+.label	l57
+.line	155	test         r15     0
+.line	155	jmp            0   l61
+.line	155	le             0   r15   k24 ; k24 = 0
+.line	155	jmp            0   l64
+.label	l61
+.line	156	gettabup     r16    u2   k25 ; k25 = "get_max_arena"
+.line	156	call         r16     1     2
+.line	156	move         r15   r16
+.label	l64
+.line	158	gettable     r16   r10   k26 ; k26 = "team_count"
+.line	159	gettable     r17   r10   k27 ; k27 = "level_max"
+.line	159	gettable     r17   r17    r7
+.line	159	test         r17     1
+.line	159	jmp            0   l73
+.line	159	gettable     r17   r10   k27 ; k27 = "level_max"
+.line	159	gettable     r18   r10   k27 ; k27 = "level_max"
+.line	159	len          r18   r18
+.line	159	gettable     r17   r17   r18
+.label	l73
+.line	160	gettable     r18   r10   k28 ; k28 = "level_min"
+.line	160	gettable     r18   r18    r7
+.line	160	test         r18     1
+.line	160	jmp            0   l81
+.line	160	gettable     r18   r10   k28 ; k28 = "level_min"
+.line	160	gettable     r19   r10   k28 ; k28 = "level_min"
+.line	160	len          r19   r19
+.line	160	gettable     r18   r18   r19
+.label	l81
+.line	161	testset      r19    r4     1
+.line	161	jmp            0   l87
+.line	161	self         r19    r3   k29 ; k29 = "random"
+.line	161	move         r21   r18
+.line	161	move         r22   r17
+.line	161	call         r19     4     2
+.label	l87
+.line	162	gettable     r20    r0   k30 ; k30 = "_ctx"
+.line	162	self         r20   r20   k31 ; k31 = "server_time"
+.line	162	call         r20     2     2
+.line	163	gettable     r21   r10   k32 ; k32 = "legend_min"
+.line	163	gettable     r21   r21    r7
+.line	163	test         r21     1
+.line	163	jmp            0   l98
+.line	163	gettable     r21   r10   k32 ; k32 = "legend_min"
+.line	163	gettable     r22   r10   k32 ; k32 = "legend_min"
+.line	163	len          r22   r22
+.line	163	gettable     r21   r21   r22
+.label	l98
+.line	164	gettable     r22   r10   k33 ; k33 = "legend_max"
+.line	164	gettable     r22   r22    r7
+.line	164	test         r22     1
+.line	164	jmp            0  l106
+.line	164	gettable     r22   r10   k33 ; k33 = "legend_max"
+.line	164	gettable     r23   r10   k33 ; k33 = "legend_max"
+.line	164	len          r23   r23
+.line	164	gettable     r22   r22   r23
+.label	l106
+.line	165	self         r23    r3   k29 ; k29 = "random"
+.line	165	testset      r25   r21     1
+.line	165	jmp            0  l110
+.line	165	loadk        r25   k24 ; k24 = 0
+.label	l110
+.line	165	testset      r26   r22     1
+.line	165	jmp            0  l113
+.line	165	loadk        r26   k24 ; k24 = 0
+.label	l113
+.line	165	call         r23     4     2
+.line	166	gettable     r24   r10   k34 ; k34 = "hp_mod"
+.line	166	gettable     r24   r24    r7
+.line	166	test         r24     1
+.line	166	jmp            0  l122
+.line	166	gettable     r24   r10   k34 ; k34 = "hp_mod"
+.line	166	gettable     r25   r10   k34 ; k34 = "hp_mod"
+.line	166	len          r25   r25
+.line	166	gettable     r24   r24   r25
+.label	l122
+.line	166	settable     r11   k34   r24 ; k34 = "hp_mod"
+.line	167	gettable     r24   r10   k35 ; k35 = "dmg_mod"
+.line	167	gettable     r24   r24    r7
+.line	167	test         r24     1
+.line	167	jmp            0  l131
+.line	167	gettable     r24   r10   k35 ; k35 = "dmg_mod"
+.line	167	gettable     r25   r10   k35 ; k35 = "dmg_mod"
+.line	167	len          r25   r25
+.line	167	gettable     r24   r24   r25
+.label	l131
+.line	167	settable     r11   k35   r24 ; k35 = "dmg_mod"
+.line	169	gettable     r24   r10   k36 ; k36 = "unic_min"
+.line	169	gettable     r24   r24    r7
+.line	169	test         r24     1
+.line	169	jmp            0  l140
+.line	169	gettable     r24   r10   k36 ; k36 = "unic_min"
+.line	169	gettable     r25   r10   k36 ; k36 = "unic_min"
+.line	169	len          r25   r25
+.line	169	gettable     r24   r24   r25
+.label	l140
+.line	170	gettable     r25   r10   k37 ; k37 = "unic_max"
+.line	170	gettable     r25   r25    r7
+.line	170	test         r25     1
+.line	170	jmp            0  l148
+.line	170	gettable     r25   r10   k37 ; k37 = "unic_max"
+.line	170	gettable     r26   r10   k37 ; k37 = "unic_max"
+.line	170	len          r26   r26
+.line	170	gettable     r25   r25   r26
+.label	l148
+.line	171	self         r26    r3   k29 ; k29 = "random"
+.line	171	testset      r28   r24     1
+.line	171	jmp            0  l152
+.line	171	loadk        r28   k24 ; k24 = 0
+.label	l152
+.line	171	testset      r29   r25     1
+.line	171	jmp            0  l155
+.line	171	loadk        r29   k24 ; k24 = 0
+.label	l155
+.line	171	call         r26     4     2
+.line	173	move         r27   r14
+.line	173	move         r28   r15
+.line	173	loadk        r29   k38 ; k38 = 1
+.line	173	forprep      r27  l191
+.label	l160
+.line	174	gettabup     r31    u0   k39 ; k39 = "ipairs"
+.line	174	gettabup     r32    u1   k40 ; k40 = "_heroes_by_league"
+.line	174	gettable     r32   r32   r30
+.line	174	test         r32     1
+.line	174	jmp            0  l166
+.line	174	newtable     r32     0     0
+.label	l166
+.line	174	call         r31     2     4
+.line	174	jmp            0  l189
+.label	l168
+.line	175	gettable     r36    r6   k41 ; k41 = "is_unit_active"
+.line	175	move         r37   r35
+.line	175	move         r38    r5
+.line	175	call         r36     3     2
+.line	175	test         r36     0
+.line	175	jmp            0  l189
+.line	175	gettable     r36    r6   k42 ; k42 = "is_premium"
+.line	175	gettable     r37   r35   k21 ; k21 = "id"
+.line	175	call         r36     2     2
+.line	175	test         r36     1
+.line	175	jmp            0  l189
+.line	176	gettabup     r36    u0   k43 ; k43 = "table"
+.line	176	gettable     r36   r36   k44 ; k44 = "insert"
+.line	176	move         r37   r12
+.line	176	move         r38   r35
+.line	176	call         r36     3     1
+.line	177	gettabup     r36    u0   k43 ; k43 = "table"
+.line	177	gettable     r36   r36   k44 ; k44 = "insert"
+.line	177	move         r37   r13
+.line	177	move         r38   r35
+.line	177	call         r36     3     1
+.label	l189
+.line	174	tforcall     r31     2
+.line	174	tforloop     r33  l168
+.label	l191
+.line	173	forloop      r27  l160
+.line	181	gettable     r27    r6   k45 ; k45 = "get_legend_list"
+.line	181	move         r28    r5
+.line	181	call         r27     2     2
+.line	182	gettabup     r28    u3   k46 ; k46 = "copy_list"
+.line	182	move         r29   r27
+.line	182	call         r28     2     2
+.line	183	newtable     r29     0     0
+.line	183	newtable     r30     0     0
+.line	184	move         r31   r14
+.line	184	move         r32   r15
+.line	184	loadk        r33   k38 ; k38 = 1
+.line	184	forprep      r31  l230
+.label	l204
+.line	185	gettabup     r35    u0   k39 ; k39 = "ipairs"
+.line	185	gettabup     r36    u1   k47 ; k47 = "_pets_by_league"
+.line	185	gettable     r36   r36   r34
+.line	185	test         r36     1
+.line	185	jmp            0  l210
+.line	185	newtable     r36     0     0
+.label	l210
+.line	185	call         r35     2     4
+.line	185	jmp            0  l228
+.label	l212
+.line	186	gettable     r40    r6   k41 ; k41 = "is_unit_active"
+.line	186	move         r41   r39
+.line	186	move         r42    r5
+.line	186	call         r40     3     2
+.line	186	test         r40     0
+.line	186	jmp            0  l228
+.line	187	gettabup     r40    u0   k43 ; k43 = "table"
+.line	187	gettable     r40   r40   k44 ; k44 = "insert"
+.line	187	move         r41   r29
+.line	187	move         r42   r39
+.line	187	call         r40     3     1
+.line	188	gettabup     r40    u0   k43 ; k43 = "table"
+.line	188	gettable     r40   r40   k44 ; k44 = "insert"
+.line	188	move         r41   r30
+.line	188	move         r42   r39
+.line	188	call         r40     3     1
+.label	l228
+.line	185	tforcall     r35     2
+.line	185	tforloop     r37  l212
+.label	l230
+.line	184	forloop      r31  l204
+.line	193	newtable     r31     0     0
+.line	193	newtable     r32     0     0
+.line	194	lt             0   k24   r26 ; k24 = 0
+.line	194	jmp            0  l243
+.line	195	gettable     r33    r6   k48 ; k48 = "get_unic_list"
+.line	195	move         r34    r5
+.line	195	call         r33     2     2
+.line	195	move         r31   r33
+.line	196	gettabup     r33    u3   k46 ; k46 = "copy_list"
+.line	196	move         r34   r31
+.line	196	call         r33     2     2
+.line	196	move         r32   r33
+.label	l243
+.line	199	newtable     r33     0     0
+.line	201	loadk        r34   k38 ; k38 = 1
+.line	201	gettable     r35    r9   k12 ; k12 = "waves"
+.line	201	loadk        r36   k38 ; k38 = 1
+.line	201	forprep      r34  l541
+.label	l248
+.line	202	move         r38   r16
+.line	203	newtable     r39     0     0
+.line	203	newtable     r40     0     0
+.line	205	lt             0   k24   r23 ; k24 = 0
+.line	205	jmp            0  l336
+.line	206	gettabup     r41    u0   k49 ; k49 = "math"
+.line	206	gettable     r41   r41   k50 ; k50 = "min"
+.line	206	move         r42   r23
+.line	206	move         r43   r38
+.line	206	call         r41     3     2
+.line	206	move         r23   r41
+.line	207	len          r41   r27
+.line	207	lt             0   r41   r23
+.line	207	jmp            0  l266
+.line	208	gettabup     r41    u3   k46 ; k46 = "copy_list"
+.line	208	move         r42   r28
+.line	208	call         r41     2     2
+.line	208	move         r27   r41
+.label	l266
+.line	210	loadk        r41   k38 ; k38 = 1
+.line	210	move         r42   r23
+.line	210	loadk        r43   k38 ; k38 = 1
+.line	210	forprep      r41  l334
+.label	l270
+.line	211	self         r45    r3   k29 ; k29 = "random"
+.line	211	loadk        r47   k38 ; k38 = 1
+.line	211	len          r48   r27
+.line	211	call         r45     4     2
+.line	212	gettable     r46   r27   r45
+.line	213	gettable     r47    r0   k30 ; k30 = "_ctx"
+.line	213	gettable     r47   r47   k51 ; k51 = "model"
+.line	213	gettable     r47   r47   k52 ; k52 = "heroes"
+.line	213	gettable     r47   r47   r46
+.line	214	gettabup     r48    u0   k43 ; k43 = "table"
+.line	214	gettable     r48   r48   k53 ; k53 = "remove"
+.line	214	move         r49   r27
+.line	214	move         r50   r45
+.line	214	call         r48     3     1
+.line	215	gettabup     r48    u4   k54 ; k54 = "get_ideal"
+.line	215	gettable     r49   r47   k21 ; k21 = "id"
+.line	215	move         r50   r19
+.line	215	call         r48     3     2
+.line	216	self         r49    r3   k29 ; k29 = "random"
+.line	216	gettable     r51   r10   k56 ; k56 = "stars_min"
+.line	216	gettable     r52   r10   k57 ; k57 = "stars_max"
+.line	216	call         r49     4     2
+.line	216	settable     r48   k55   r49 ; k55 = "stars"
+.line	217	settable     r48   k58   r20 ; k58 = "selected_at"
+.line	218	gettable     r49   r10   k59 ; k59 = "relic"
+.line	218	test         r49     0
+.line	218	jmp            0  l303
+.line	219	gettabup     r49    u2   k60 ; k60 = "add_relic_to_hero"
+.line	219	move         r50   r48
+.line	219	move         r51   r40
+.line	219	move         r52    r3
+.line	219	gettable     r53   r10   k61 ; k61 = "relic_max"
+.line	219	call         r49     5     1
+.label	l303
+.line	221	gettable     r49   r10   k62 ; k62 = "skins"
+.line	221	test         r49     0
+.line	221	jmp            0  l312
+.line	222	gettabup     r49    u2   k63 ; k63 = "add_skins_to_hero"
+.line	222	move         r50   r48
+.line	222	move         r51   r10
+.line	222	move         r52    r3
+.line	222	move         r53   r33
+.line	222	call         r49     5     1
+.label	l312
+.line	224	gettable     r49   r10   k64 ; k64 = "runes"
+.line	224	test         r49     0
+.line	224	jmp            0  l321
+.line	225	gettabup     r49    u2   k65 ; k65 = "add_runes_to_hero"
+.line	225	move         r50   r48
+.line	225	move         r51   r10
+.line	225	move         r52    r3
+.line	225	move         r53    r7
+.line	225	call         r49     5     1
+.label	l321
+.line	227	gettabup     r49    u0   k43 ; k43 = "table"
+.line	227	gettable     r49   r49   k44 ; k44 = "insert"
+.line	227	move         r50   r39
+.line	227	move         r51   r48
+.line	227	call         r49     3     1
+.line	228	gettabup     r49    u0   k43 ; k43 = "table"
+.line	228	gettable     r49   r49   k44 ; k44 = "insert"
+.line	228	move         r50   r33
+.line	228	getupval     r51    u1
+.line	228	self         r51   r51   k66 ; k66 = "get_unit_icon"
+.line	228	gettable     r53   r48   k21 ; k21 = "id"
+.line	228	call         r51     3     0
+.line	228	call         r49     0     1
+.label	l334
+.line	210	forloop      r41  l270
+.line	230	sub          r38   r38   r23
+.label	l336
+.line	233	lt             0   k24   r26 ; k24 = 0
+.line	233	jmp            0  l427
+.line	233	lt             0   k24   r38 ; k24 = 0
+.line	233	jmp            0  l427
+.line	234	gettabup     r41    u0   k49 ; k49 = "math"
+.line	234	gettable     r41   r41   k50 ; k50 = "min"
+.line	234	move         r42   r26
+.line	234	move         r43   r38
+.line	234	call         r41     3     2
+.line	234	move         r26   r41
+.line	235	len          r41   r32
+.line	235	lt             0   r41   r26
+.line	235	jmp            0  l350
+.line	236	len          r26   r32
+.label	l350
+.line	238	len          r41   r31
+.line	238	lt             0   r41   r26
+.line	238	jmp            0  l357
+.line	239	gettabup     r41    u3   k46 ; k46 = "copy_list"
+.line	239	move         r42   r32
+.line	239	call         r41     2     2
+.line	239	move         r31   r41
+.label	l357
+.line	241	loadk        r41   k38 ; k38 = 1
+.line	241	move         r42   r26
+.line	241	loadk        r43   k38 ; k38 = 1
+.line	241	forprep      r41  l425
+.label	l361
+.line	242	self         r45    r3   k29 ; k29 = "random"
+.line	242	loadk        r47   k38 ; k38 = 1
+.line	242	len          r48   r31
+.line	242	call         r45     4     2
+.line	243	gettable     r46   r31   r45
+.line	244	gettable     r47    r0   k30 ; k30 = "_ctx"
+.line	244	gettable     r47   r47   k51 ; k51 = "model"
+.line	244	gettable     r47   r47   k52 ; k52 = "heroes"
+.line	244	gettable     r47   r47   r46
+.line	245	gettabup     r48    u0   k43 ; k43 = "table"
+.line	245	gettable     r48   r48   k53 ; k53 = "remove"
+.line	245	move         r49   r31
+.line	245	move         r50   r45
+.line	245	call         r48     3     1
+.line	246	gettabup     r48    u4   k54 ; k54 = "get_ideal"
+.line	246	gettable     r49   r47   k21 ; k21 = "id"
+.line	246	move         r50   r19
+.line	246	call         r48     3     2
+.line	247	self         r49    r3   k29 ; k29 = "random"
+.line	247	gettable     r51   r10   k56 ; k56 = "stars_min"
+.line	247	gettable     r52   r10   k57 ; k57 = "stars_max"
+.line	247	call         r49     4     2
+.line	247	settable     r48   k55   r49 ; k55 = "stars"
+.line	248	settable     r48   k58   r20 ; k58 = "selected_at"
+.line	249	gettable     r49   r10   k59 ; k59 = "relic"
+.line	249	test         r49     0
+.line	249	jmp            0  l394
+.line	250	gettabup     r49    u2   k60 ; k60 = "add_relic_to_hero"
+.line	250	move         r50   r48
+.line	250	move         r51   r40
+.line	250	move         r52    r3
+.line	250	gettable     r53   r10   k61 ; k61 = "relic_max"
+.line	250	call         r49     5     1
+.label	l394
+.line	252	gettable     r49   r10   k62 ; k62 = "skins"
+.line	252	test         r49     0
+.line	252	jmp            0  l403
+.line	253	gettabup     r49    u2   k63 ; k63 = "add_skins_to_hero"
+.line	253	move         r50   r48
+.line	253	move         r51   r10
+.line	253	move         r52    r3
+.line	253	move         r53   r33
+.line	253	call         r49     5     1
+.label	l403
+.line	255	gettable     r49   r10   k64 ; k64 = "runes"
+.line	255	test         r49     0
+.line	255	jmp            0  l412
+.line	256	gettabup     r49    u2   k65 ; k65 = "add_runes_to_hero"
+.line	256	move         r50   r48
+.line	256	move         r51   r10
+.line	256	move         r52    r3
+.line	256	move         r53    r7
+.line	256	call         r49     5     1
+.label	l412
+.line	258	gettabup     r49    u0   k43 ; k43 = "table"
+.line	258	gettable     r49   r49   k44 ; k44 = "insert"
+.line	258	move         r50   r39
+.line	258	move         r51   r48
+.line	258	call         r49     3     1
+.line	259	gettabup     r49    u0   k43 ; k43 = "table"
+.line	259	gettable     r49   r49   k44 ; k44 = "insert"
+.line	259	move         r50   r33
+.line	259	getupval     r51    u1
+.line	259	self         r51   r51   k66 ; k66 = "get_unit_icon"
+.line	259	gettable     r53   r48   k21 ; k21 = "id"
+.line	259	call         r51     3     0
+.line	259	call         r49     0     1
+.label	l425
+.line	241	forloop      r41  l361
+.line	261	sub          r38   r38   r26
+.label	l427
+.line	264	len          r41   r12
+.line	264	lt             0   r41   r38
+.line	264	jmp            0  l434
+.line	265	gettabup     r41    u3   k46 ; k46 = "copy_list"
+.line	265	move         r42   r13
+.line	265	call         r41     2     2
+.line	265	move         r12   r41
+.label	l434
+.line	268	loadk        r41   k38 ; k38 = 1
+.line	268	move         r42   r38
+.line	268	loadk        r43   k38 ; k38 = 1
+.line	268	forprep      r41  l498
+.label	l438
+.line	269	self         r45    r3   k29 ; k29 = "random"
+.line	269	loadk        r47   k38 ; k38 = 1
+.line	269	len          r48   r12
+.line	269	call         r45     4     2
+.line	270	gettable     r46   r12   r45
+.line	271	gettabup     r47    u0   k43 ; k43 = "table"
+.line	271	gettable     r47   r47   k53 ; k53 = "remove"
+.line	271	move         r48   r12
+.line	271	move         r49   r45
+.line	271	call         r47     3     1
+.line	272	gettabup     r47    u4   k54 ; k54 = "get_ideal"
+.line	272	gettable     r48   r46   k21 ; k21 = "id"
+.line	272	move         r49   r19
+.line	272	call         r47     3     2
+.line	273	self         r48    r3   k29 ; k29 = "random"
+.line	273	gettable     r50   r10   k56 ; k56 = "stars_min"
+.line	273	gettable     r51   r10   k57 ; k57 = "stars_max"
+.line	273	call         r48     4     2
+.line	273	settable     r47   k55   r48 ; k55 = "stars"
+.line	274	settable     r47   k58   r20 ; k58 = "selected_at"
+.line	275	gettable     r48   r10   k59 ; k59 = "relic"
+.line	275	test         r48     0
+.line	275	jmp            0  l467
+.line	276	gettabup     r48    u2   k60 ; k60 = "add_relic_to_hero"
+.line	276	move         r49   r47
+.line	276	move         r50   r40
+.line	276	move         r51    r3
+.line	276	gettable     r52   r10   k61 ; k61 = "relic_max"
+.line	276	call         r48     5     1
+.label	l467
+.line	278	gettable     r48   r10   k62 ; k62 = "skins"
+.line	278	test         r48     0
+.line	278	jmp            0  l476
+.line	279	gettabup     r48    u2   k63 ; k63 = "add_skins_to_hero"
+.line	279	move         r49   r47
+.line	279	move         r50   r10
+.line	279	move         r51    r3
+.line	279	move         r52   r33
+.line	279	call         r48     5     1
+.label	l476
+.line	281	gettable     r48   r10   k64 ; k64 = "runes"
+.line	281	test         r48     0
+.line	281	jmp            0  l485
+.line	282	gettabup     r48    u2   k65 ; k65 = "add_runes_to_hero"
+.line	282	move         r49   r47
+.line	282	move         r50   r10
+.line	282	move         r51    r3
+.line	282	move         r52    r7
+.line	282	call         r48     5     1
+.label	l485
+.line	284	gettabup     r48    u0   k43 ; k43 = "table"
+.line	284	gettable     r48   r48   k44 ; k44 = "insert"
+.line	284	move         r49   r39
+.line	284	move         r50   r47
+.line	284	call         r48     3     1
+.line	285	gettabup     r48    u0   k43 ; k43 = "table"
+.line	285	gettable     r48   r48   k44 ; k44 = "insert"
+.line	285	move         r49   r33
+.line	285	getupval     r50    u1
+.line	285	self         r50   r50   k66 ; k66 = "get_unit_icon"
+.line	285	gettable     r52   r47   k21 ; k21 = "id"
+.line	285	call         r50     3     0
+.line	285	call         r48     0     1
+.label	l498
+.line	268	forloop      r41  l438
+.line	288	gettable     r41   r10   k67 ; k67 = "pets"
+.line	288	test         r41     0
+.line	288	jmp            0  l539
+.line	289	gettable     r41   r29   k38 ; k38 = 1
+.line	289	test         r41     1
+.line	289	jmp            0  l509
+.line	290	gettabup     r41    u3   k46 ; k46 = "copy_list"
+.line	290	move         r42   r30
+.line	290	call         r41     2     2
+.line	290	move         r29   r41
+.label	l509
+.line	292	self         r41    r3   k29 ; k29 = "random"
+.line	292	loadk        r43   k38 ; k38 = 1
+.line	292	len          r44   r29
+.line	292	call         r41     4     2
+.line	293	gettable     r42   r29   r41
+.line	294	gettabup     r43    u0   k43 ; k43 = "table"
+.line	294	gettable     r43   r43   k53 ; k53 = "remove"
+.line	294	move         r44   r29
+.line	294	move         r45   r41
+.line	294	call         r43     3     1
+.line	295	gettabup     r43    u5   k54 ; k54 = "get_ideal"
+.line	295	gettable     r44   r42   k21 ; k21 = "id"
+.line	295	move         r45   r19
+.line	295	call         r43     3     2
+.line	296	self         r44    r3   k29 ; k29 = "random"
+.line	296	gettable     r46   r10   k56 ; k56 = "stars_min"
+.line	296	gettable     r47   r10   k57 ; k57 = "stars_max"
+.line	296	call         r44     4     2
+.line	296	settable     r43   k55   r44 ; k55 = "stars"
+.line	297	settable     r43   k58   r20 ; k58 = "selected_at"
+.line	298	gettabup     r44    u0   k43 ; k43 = "table"
+.line	298	gettable     r44   r44   k44 ; k44 = "insert"
+.line	298	move         r45   r39
+.line	298	move         r46   r43
+.line	298	call         r44     3     1
+.line	299	gettabup     r44    u0   k43 ; k43 = "table"
+.line	299	gettable     r44   r44   k44 ; k44 = "insert"
+.line	299	move         r45   r33
+.line	299	gettable     r46   r42   k68 ; k68 = "name"
+.line	299	call         r44     3     1
+.label	l539
+.line	302	gettable     r41   r11   k20 ; k20 = "teams"
+.line	302	settable     r41   r37   r39
+.label	l541
+.line	201	forloop      r34  l248
+.line	305	gettable     r34   r11   k17 ; k17 = "user"
+.line	305	self         r35    r3   k70 ; k70 = "random_element"
+.line	305	move         r37   r33
+.line	305	call         r35     3     2
+.line	305	settable     r34   k69   r35 ; k69 = "avatar"
+.line	306	gettable     r34   r11   k17 ; k17 = "user"
+.line	306	settable     r34   k71   r19 ; k71 = "level"
+.line	307	self         r34    r0   k72 ; k72 = "load_units_hp_mp"
+.line	307	move         r36   r11
+.line	307	call         r34     3     1
+.line	308	gettable     r34    r0   k73 ; k73 = "_opponents"
+.line	308	gettable     r34   r34    r2
+.line	308	settable     r34    r1   r11
+.line	310	return       r11     2
+.line	311	return        r0     1
+
+.function	main/f13
+
+.linedefined	313
+.lastlinedefined	334
+.numparams	4
+.is_vararg	0
+.maxstacksize	16
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	0	true
+
+.constant	k0	"ipairs"
+.constant	k1	"titans_team_relics"
+.constant	k2	"by_n_sorted"
+.constant	k3	"id"
+.constant	k4	"table"
+.constant	k5	"insert"
+.constant	k6	"random"
+.constant	k7	1
+.constant	k8	"random_element"
+.constant	k9	"slot"
+.constant	k10	"tag"
+.constant	k11	"any"
+.constant	k12	true
+.constant	k13	"filter"
+.constant	k14	"relics_chain"
+
+.line	314	newtable      r4     0     0
+.line	314	newtable      r5     0     0
+.line	315	gettabup      r6    u0    k0 ; k0 = "ipairs"
+.line	315	gettabup      r7    u1    k1 ; k1 = "titans_team_relics"
+.line	315	gettable      r7    r7    k2 ; k2 = "by_n_sorted"
+.line	315	call          r6     2     4
+.line	315	jmp            0   l17
+.label	l8
+.line	316	gettable     r11   r10    k3 ; k3 = "id"
+.line	316	gettable     r11    r1   r11
+.line	316	test         r11     1
+.line	316	jmp            0   l17
+.line	317	gettabup     r11    u0    k4 ; k4 = "table"
+.line	317	gettable     r11   r11    k5 ; k5 = "insert"
+.line	317	move         r12    r4
+.line	317	gettable     r13   r10    k3 ; k3 = "id"
+.line	317	call         r11     3     1
+.label	l17
+.line	315	tforcall      r6     2
+.line	315	tforloop      r8    l8
+.line	321	self          r6    r2    k6 ; k6 = "random"
+.line	321	loadk         r8    k7 ; k7 = 1
+.line	321	testset       r9    r3     1
+.line	321	jmp            0   l24
+.line	321	loadk         r9    k7 ; k7 = 1
+.label	l24
+.line	321	call          r6     4     2
+.line	322	loadk         r7    k7 ; k7 = 1
+.line	322	move          r8    r6
+.line	322	loadk         r9    k7 ; k7 = 1
+.line	322	forprep       r7   l50
+.label	l29
+.line	323	gettable     r11    r4    k7 ; k7 = 1
+.line	323	test         r11     0
+.line	323	jmp            0   l51
+.line	326	self         r11    r2    k8 ; k8 = "random_element"
+.line	326	move         r13    r4
+.line	326	call         r11     3     2
+.line	327	gettabup     r12    u0    k4 ; k4 = "table"
+.line	327	gettable     r12   r12    k5 ; k5 = "insert"
+.line	327	move         r13    r5
+.line	327	newtable     r14     0     3
+.line	327	sub          r15   r10    k7 ; k7 = 1
+.line	327	settable     r14    k9   r15 ; k9 = "slot"
+.line	327	settable     r14    k3   r11 ; k3 = "id"
+.line	327	settable     r14   k10   k11 ; k11 = "any"
+.line	327	call         r12     3     1
+.line	328	settable      r1   r11   k12 ; k12 = true
+.line	329	gettabup     r12    u2   k13 ; k13 = "filter"
+.line	329	move         r13    r4
+.line	331	closure      r14    f0
+.line	329	call         r12     3     1
+.line	331	jmp           12   l50
+.label	l50
+.line	322	forloop       r7   l29
+.label	l51
+.line	333	settable      r0   k14    r5 ; k14 = "relics_chain"
+.line	334	return        r0     1
+
+.function	main/f13/f0
+
+.linedefined	329
+.lastlinedefined	331
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	11	true
+
+.line	330	getupval      r1    u0
+.line	330	eq             0    r0    r1
+.line	330	jmp            0    l5
+.line	330	loadbool      r1     0     1
+.label	l5
+.line	330	loadbool      r1     1     0
+.line	330	return        r1     2
+.line	331	return        r0     1
+
+.function	main/f14
+
+.linedefined	340
+.lastlinedefined	370
+.numparams	4
+.is_vararg	0
+.maxstacksize	19
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	10	true
+.upvalue	null	9	true
+
+.constant	k0	"random"
+.constant	k1	"skins_min"
+.constant	k2	0
+.constant	k3	"skins_max"
+.constant	k4	"skins"
+.constant	k5	"by_hero_id"
+.constant	k6	"id"
+.constant	k7	"ipairs"
+.constant	k8	"is_default"
+.constant	k9	"table"
+.constant	k10	"insert"
+.constant	k11	"level"
+.constant	k12	1
+.constant	k13	"remove"
+.constant	k14	"icon"
+.constant	k15	"random_element"
+.constant	k16	"active_skin"
+
+.line	341	self          r4    r2    k0 ; k0 = "random"
+.line	341	gettable      r6    r1    k1 ; k1 = "skins_min"
+.line	341	test          r6     1
+.line	341	jmp            0    l6
+.line	341	loadk         r6    k2 ; k2 = 0
+.label	l6
+.line	341	gettable      r7    r1    k3 ; k3 = "skins_max"
+.line	341	test          r7     1
+.line	341	jmp            0   l10
+.line	341	loadk         r7    k2 ; k2 = 0
+.label	l10
+.line	341	call          r4     4     2
+.line	343	gettabup      r5    u0    k4 ; k4 = "skins"
+.line	343	gettable      r5    r5    k5 ; k5 = "by_hero_id"
+.line	343	gettable      r6    r0    k6 ; k6 = "id"
+.line	343	gettable      r5    r5    r6
+.line	344	loadnil       r6     0
+.line	344	newtable      r7     0     0
+.line	345	gettabup      r8    u1    k7 ; k7 = "ipairs"
+.line	345	move          r9    r5
+.line	345	call          r8     2     4
+.line	345	jmp            0   l35
+.label	l21
+.line	346	gettable     r13   r12    k8 ; k8 = "is_default"
+.line	346	test         r13     0
+.line	346	jmp            0   l26
+.line	347	move          r6   r12
+.line	347	jmp            0   l35
+.label	l26
+.line	348	gettable     r13   r12    k6 ; k6 = "id"
+.line	348	gettabup     r13    u2   r13
+.line	348	test         r13     1
+.line	348	jmp            0   l35
+.line	349	gettabup     r13    u1    k9 ; k9 = "table"
+.line	349	gettable     r13   r13   k10 ; k10 = "insert"
+.line	349	move         r14    r7
+.line	349	move         r15   r12
+.line	349	call         r13     3     1
+.label	l35
+.line	345	tforcall      r8     2
+.line	345	tforloop     r10   l21
+.line	353	newtable      r8     0     0
+.line	354	gettabup      r9    u1    k9 ; k9 = "table"
+.line	354	gettable      r9    r9   k10 ; k10 = "insert"
+.line	354	move         r10    r8
+.line	354	newtable     r11     0     2
+.line	354	gettable     r12    r6    k6 ; k6 = "id"
+.line	354	settable     r11    k6   r12 ; k6 = "id"
+.line	354	getupval     r12    u3
+.line	354	settable     r11   k11   r12 ; k11 = "level"
+.line	354	call          r9     3     1
+.line	355	loadk         r9   k12 ; k12 = 1
+.line	355	sub          r10    r4   k12 ; k12 = 1
+.line	355	loadk        r11   k12 ; k12 = 1
+.line	355	forprep       r9   l78
+.label	l51
+.line	356	gettable     r13    r7   k12 ; k12 = 1
+.line	356	test         r13     0
+.line	356	jmp            0   l79
+.line	359	self         r13    r2    k0 ; k0 = "random"
+.line	359	loadk        r15   k12 ; k12 = 1
+.line	359	len          r16    r7
+.line	359	call         r13     4     2
+.line	360	gettable     r14    r7   r13
+.line	361	gettabup     r15    u1    k9 ; k9 = "table"
+.line	361	gettable     r15   r15   k13 ; k13 = "remove"
+.line	361	move         r16    r7
+.line	361	move         r17   r13
+.line	361	call         r15     3     1
+.line	362	gettabup     r15    u1    k9 ; k9 = "table"
+.line	362	gettable     r15   r15   k10 ; k10 = "insert"
+.line	362	move         r16    r8
+.line	362	newtable     r17     0     2
+.line	362	gettable     r18   r14    k6 ; k6 = "id"
+.line	362	settable     r17    k6   r18 ; k6 = "id"
+.line	362	getupval     r18    u3
+.line	362	settable     r17   k11   r18 ; k11 = "level"
+.line	362	call         r15     3     1
+.line	363	gettabup     r15    u1    k9 ; k9 = "table"
+.line	363	gettable     r15   r15   k10 ; k10 = "insert"
+.line	363	move         r16    r3
+.line	363	gettable     r17   r14   k14 ; k14 = "icon"
+.line	363	call         r15     3     1
+.label	l78
+.line	355	forloop       r9   l51
+.label	l79
+.line	366	self          r9    r2   k15 ; k15 = "random_element"
+.line	366	move         r11    r8
+.line	366	call          r9     3     2
+.line	368	settable      r0    k4    r8 ; k4 = "skins"
+.line	369	gettable     r10    r9    k6 ; k6 = "id"
+.line	369	settable      r0   k16   r10 ; k16 = "active_skin"
+.line	370	return        r0     1
+
+.function	main/f15
+
+.linedefined	372
+.lastlinedefined	403
+.numparams	5
+.is_vararg	0
+.maxstacksize	23
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"random"
+.constant	k1	"runes_min"
+.constant	k2	0
+.constant	k3	"runes_max"
+.constant	k4	"units"
+.constant	k5	"by_id"
+.constant	k6	"id"
+.constant	k7	"rune_tree_def"
+.constant	k8	"ipairs"
+.constant	k9	"tree"
+.constant	k10	"by_slot_id_sorted"
+.constant	k11	"unit_rank"
+.constant	k12	"rank"
+.constant	k13	"table"
+.constant	k14	"insert"
+.constant	k15	"runes_rank"
+.constant	k16	1
+.constant	k17	"titans_runes_rank_up"
+.constant	k18	"max_level"
+.constant	k19	"runes_rank_up"
+.constant	k20	"remove"
+.constant	k21	"_titans_runes_by_type_quality"
+.constant	k22	"rune_type"
+.constant	k23	"_runes_by_type_quality"
+.constant	k24	"slot_id"
+.constant	k25	"_rune_"
+.constant	k26	"runes"
+
+.line	373	self          r5    r2    k0 ; k0 = "random"
+.line	373	gettable      r7    r1    k1 ; k1 = "runes_min"
+.line	373	test          r7     1
+.line	373	jmp            0    l6
+.line	373	loadk         r7    k2 ; k2 = 0
+.label	l6
+.line	373	gettable      r8    r1    k3 ; k3 = "runes_max"
+.line	373	test          r8     1
+.line	373	jmp            0   l10
+.line	373	loadk         r8    k2 ; k2 = 0
+.label	l10
+.line	373	call          r5     4     2
+.line	375	gettabup      r6    u0    k4 ; k4 = "units"
+.line	375	gettable      r6    r6    k5 ; k5 = "by_id"
+.line	375	gettable      r7    r0    k6 ; k6 = "id"
+.line	375	gettable      r6    r6    r7
+.line	375	gettable      r6    r6    k7 ; k7 = "rune_tree_def"
+.line	376	test          r6     1
+.line	376	jmp            0   l19
+.line	377	return        r0     1
+.label	l19
+.line	380	newtable      r7     0     0
+.line	381	gettabup      r8    u1    k8 ; k8 = "ipairs"
+.line	381	gettable      r9    r6    k9 ; k9 = "tree"
+.line	381	gettable      r9    r9   k10 ; k10 = "by_slot_id_sorted"
+.line	381	call          r8     2     4
+.line	381	jmp            0   l34
+.label	l25
+.line	382	gettable     r13   r12   k11 ; k11 = "unit_rank"
+.line	382	gettable     r14    r0   k12 ; k12 = "rank"
+.line	382	le             0   r13   r14
+.line	382	jmp            0   l34
+.line	383	gettabup     r13    u1   k13 ; k13 = "table"
+.line	383	gettable     r13   r13   k14 ; k14 = "insert"
+.line	383	move         r14    r7
+.line	383	move         r15   r12
+.line	383	call         r13     3     1
+.label	l34
+.line	381	tforcall      r8     2
+.line	381	tforloop     r10   l25
+.line	387	len           r8    r7
+.line	387	lt             0    r8    r5
+.line	387	jmp            0   l40
+.line	387	len           r5    r7
+.label	l40
+.line	388	newtable      r8     0     0
+.line	389	gettable      r9    r1   k15 ; k15 = "runes_rank"
+.line	389	gettable      r9    r9    r3
+.line	389	test          r9     1
+.line	389	jmp            0   l52
+.line	389	gettable      r9    r1   k15 ; k15 = "runes_rank"
+.line	389	gettable     r10    r1   k15 ; k15 = "runes_rank"
+.line	389	len          r10   r10
+.line	389	gettable      r9    r9   r10
+.line	389	test          r9     1
+.line	389	jmp            0   l52
+.line	389	loadk         r9   k16 ; k16 = 1
+.label	l52
+.line	390	test          r4     0
+.line	390	jmp            0   l60
+.line	390	gettabup     r10    u0   k17 ; k17 = "titans_runes_rank_up"
+.line	390	gettable     r10   r10    k5 ; k5 = "by_id"
+.line	390	gettable     r10   r10    r9
+.line	390	gettable     r10   r10   k18 ; k18 = "max_level"
+.line	390	test         r10     1
+.line	390	jmp            0   l64
+.label	l60
+.line	390	gettabup     r10    u0   k19 ; k19 = "runes_rank_up"
+.line	390	gettable     r10   r10    k5 ; k5 = "by_id"
+.line	390	gettable     r10   r10    r9
+.line	390	gettable     r10   r10   k18 ; k18 = "max_level"
+.label	l64
+.line	392	loadk        r11   k16 ; k16 = 1
+.line	392	move         r12    r5
+.line	392	loadk        r13   k16 ; k16 = 1
+.line	392	forprep      r11  l100
+.label	l68
+.line	393	self         r15    r2    k0 ; k0 = "random"
+.line	393	loadk        r17   k16 ; k16 = 1
+.line	393	len          r18    r7
+.line	393	call         r15     4     2
+.line	394	gettable     r16    r7   r15
+.line	395	gettabup     r17    u1   k13 ; k13 = "table"
+.line	395	gettable     r17   r17   k20 ; k20 = "remove"
+.line	395	move         r18    r7
+.line	395	move         r19   r15
+.line	395	call         r17     3     1
+.line	396	test          r4     0
+.line	396	jmp            0   l86
+.line	396	gettabup     r17    u0   k21 ; k21 = "_titans_runes_by_typ" (truncated)
+.line	396	gettable     r18   r16   k22 ; k22 = "rune_type"
+.line	396	gettable     r17   r17   r18
+.line	396	gettable     r17   r17    r9
+.line	396	test         r17     1
+.line	396	jmp            0   l90
+.label	l86
+.line	396	gettabup     r17    u0   k23 ; k23 = "_runes_by_type_quali" (truncated)
+.line	396	gettable     r18   r16   k22 ; k22 = "rune_type"
+.line	396	gettable     r17   r17   r18
+.line	396	gettable     r17   r17    r9
+.label	l90
+.line	397	self         r18    r2    k0 ; k0 = "random"
+.line	397	loadk        r20   k16 ; k16 = 1
+.line	397	len          r21   r17
+.line	397	call         r18     4     2
+.line	398	gettable     r19   r17   r18
+.line	399	gettable     r20   r16   k24 ; k24 = "slot_id"
+.line	399	loadk        r21   k25 ; k25 = "_rune_"
+.line	399	gettable     r22   r19    k6 ; k6 = "id"
+.line	399	concat       r20   r20   r22
+.line	399	settable      r8   r20   r10
+.label	l100
+.line	392	forloop      r11   l68
+.line	402	settable      r0   k26    r8 ; k26 = "runes"
+.line	403	return        r0     1
+
+.function	main/f16
+
+.linedefined	405
+.lastlinedefined	480
+.numparams	4
+.is_vararg	0
+.maxstacksize	28
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	6	true
+.upvalue	null	2	true
+.upvalue	null	8	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	0	true
+
+.constant	k0	"get_pve_map"
+.constant	k1	"state"
+.constant	k2	"seed"
+.constant	k3	"get_pve_model"
+.constant	k4	"get_current_league"
+.constant	k5	"titans_map"
+.constant	k6	"by_id"
+.constant	k7	"generate_info"
+.constant	k8	"id"
+.constant	k9	"type"
+.constant	k10	"waves"
+.constant	k11	1
+.constant	k12	"battle_time"
+.constant	k13	"time"
+.constant	k14	"bg"
+.constant	k15	"get_battle_bg"
+.constant	k16	"teams"
+.constant	k17	"complexity"
+.constant	k18	"config"
+.constant	k19	"estimate_skill"
+.constant	k20	true
+.constant	k21	"is_monster"
+.constant	k22	"is_boss"
+.constant	k23	"size_mod"
+.constant	k24	1.2
+.constant	k25	"level_max"
+.constant	k26	"level_min"
+.constant	k27	"random"
+.constant	k28	"user"
+.constant	k29	"get_defoult_player"
+.constant	k30	"lable"
+.constant	k31	"level"
+.constant	k32	"_bosses"
+.constant	k33	"boss_list"
+.constant	k34	"table"
+.constant	k35	"insert"
+.constant	k36	"ipairs"
+.constant	k37	"by_id_sorted"
+.constant	k38	"titans_map_point_type"
+.constant	k39	"double_boss"
+.constant	k40	"copy"
+.constant	k41	"remove"
+.constant	k42	"hp_mod"
+.constant	k43	"dmg_mod"
+.constant	k44	"generate_common_opponent"
+.constant	k45	"stars"
+.constant	k46	"stars_min"
+.constant	k47	"stars_max"
+.constant	k48	"rank"
+.constant	k49	"math"
+.constant	k50	"min"
+.constant	k51	"floor"
+.constant	k52	9
+.constant	k53	10
+.constant	k54	"max_promote_level"
+.constant	k55	"units"
+.constant	k56	"avatar"
+.constant	k57	"name"
+.constant	k58	"load_units_hp_mp"
+.constant	k59	"_opponents"
+
+.line	406	self          r4    r0    k0 ; k0 = "get_pve_map"
+.line	406	call          r4     2     2
+.line	406	gettable      r4    r4    k1 ; k1 = "state"
+.line	406	gettable      r4    r4    k2 ; k2 = "seed"
+.line	407	getupval      r5    u0
+.line	407	move          r6    r4
+.line	407	call          r5     2     2
+.line	408	self          r6    r0    k3 ; k3 = "get_pve_model"
+.line	408	call          r6     2     2
+.line	408	self          r6    r6    k4 ; k4 = "get_current_league"
+.line	408	call          r6     2     2
+.line	410	gettabup      r7    u1    k5 ; k5 = "titans_map"
+.line	410	gettable      r7    r7    k6 ; k6 = "by_id"
+.line	410	gettable      r7    r7    r1
+.line	411	gettable      r8    r7    k7 ; k7 = "generate_info"
+.line	412	newtable      r9     0     0
+.line	413	settable      r9    k8    r1 ; k8 = "id"
+.line	414	gettable     r10    r7    k9 ; k9 = "type"
+.line	414	settable      r9    k9   r10 ; k9 = "type"
+.line	415	settable      r9   k10   k11 ; k11 = 1
+.line	416	gettable     r10    r8   k13 ; k13 = "time"
+.line	416	settable      r9   k12   r10 ; k12 = "battle_time"
+.line	417	gettabup     r10    u2   k15 ; k15 = "get_battle_bg"
+.line	417	move         r11    r7
+.line	417	move         r12    r8
+.line	417	call         r10     3     2
+.line	417	settable      r9   k14   r10 ; k14 = "bg"
+.line	418	newtable     r10     0     0
+.line	418	settable      r9   k16   r10 ; k16 = "teams"
+.line	419	settable      r9   k17    r2 ; k17 = "complexity"
+.line	420	newtable     r10     0     4
+.line	421	settable     r10   k19   k20 ; k20 = true
+.line	422	settable     r10   k21   k20 ; k20 = true
+.line	423	settable     r10   k22   k20 ; k20 = true
+.line	424	settable     r10   k23   k24 ; k24 = 1.2
+.line	425	settable      r9   k18   r10 ; k18 = "config"
+.line	426	gettable     r10    r8   k17 ; k17 = "complexity"
+.line	426	gettable     r10   r10    k6 ; k6 = "by_id"
+.line	426	gettable     r10   r10    r2
+.line	427	gettable     r11   r10   k25 ; k25 = "level_max"
+.line	427	gettable     r11   r11    r6
+.line	427	test         r11     1
+.line	427	jmp            0   l48
+.line	427	gettable     r11   r10   k25 ; k25 = "level_max"
+.line	427	gettable     r12   r10   k25 ; k25 = "level_max"
+.line	427	len          r12   r12
+.line	427	gettable     r11   r11   r12
+.label	l48
+.line	428	gettable     r12   r10   k26 ; k26 = "level_min"
+.line	428	gettable     r12   r12    r6
+.line	428	test         r12     1
+.line	428	jmp            0   l56
+.line	428	gettable     r12   r10   k26 ; k26 = "level_min"
+.line	428	gettable     r13   r10   k26 ; k26 = "level_min"
+.line	428	len          r13   r13
+.line	428	gettable     r12   r12   r13
+.label	l56
+.line	429	self         r13    r3   k27 ; k27 = "random"
+.line	429	move         r15   r12
+.line	429	move         r16   r11
+.line	429	call         r13     4     2
+.line	430	gettabup     r14    u2   k29 ; k29 = "get_defoult_player"
+.line	430	gettable     r15    r7   k30 ; k30 = "lable"
+.line	430	call         r14     2     2
+.line	430	settable      r9   k28   r14 ; k28 = "user"
+.line	431	gettable     r14    r9   k28 ; k28 = "user"
+.line	431	settable     r14   k31   r13 ; k31 = "level"
+.line	433	gettable     r14    r0   k32 ; k32 = "_bosses"
+.line	433	gettable     r14   r14    r2
+.line	433	gettable     r14   r14    r1
+.line	433	test         r14     1
+.line	433	jmp            0  l134
+.line	434	gettable     r14   r10   k33 ; k33 = "boss_list"
+.line	435	newtable     r15     0     0
+.line	435	newtable     r16     0     0
+.line	436	loadk        r17   k11 ; k11 = 1
+.line	436	len          r18   r14
+.line	436	loadk        r19   k11 ; k11 = 1
+.line	436	forprep      r17   l88
+.label	l78
+.line	437	gettabup     r21    u3   k34 ; k34 = "table"
+.line	437	gettable     r21   r21   k35 ; k35 = "insert"
+.line	437	move         r22   r15
+.line	437	gettable     r23   r14   r20
+.line	437	call         r21     3     1
+.line	438	gettabup     r21    u3   k34 ; k34 = "table"
+.line	438	gettable     r21   r21   k35 ; k35 = "insert"
+.line	438	move         r22   r16
+.line	438	gettable     r23   r14   r20
+.line	438	call         r21     3     1
+.label	l88
+.line	436	forloop      r17   l78
+.line	440	newtable     r17     0     0
+.line	441	gettabup     r18    u3   k36 ; k36 = "ipairs"
+.line	441	gettabup     r19    u1    k5 ; k5 = "titans_map"
+.line	441	gettable     r19   r19   k37 ; k37 = "by_id_sorted"
+.line	441	call         r18     2     4
+.line	441	jmp            0  l105
+.label	l95
+.line	442	gettable     r23   r22    k9 ; k9 = "type"
+.line	442	gettabup     r24    u4   k38 ; k38 = "titans_map_point_typ" (truncated)
+.line	442	gettable     r24   r24   k39 ; k39 = "double_boss"
+.line	442	eq             0   r23   r24
+.line	442	jmp            0  l105
+.line	443	gettabup     r23    u3   k34 ; k34 = "table"
+.line	443	gettable     r23   r23   k35 ; k35 = "insert"
+.line	443	move         r24   r17
+.line	443	move         r25   r22
+.line	443	call         r23     3     1
+.label	l105
+.line	441	tforcall     r18     2
+.line	441	tforloop     r20   l95
+.line	446	gettabup     r18    u3   k36 ; k36 = "ipairs"
+.line	446	move         r19   r17
+.line	446	call         r18     2     4
+.line	446	jmp            0  l132
+.label	l111
+.line	447	gettable     r23   r15   k11 ; k11 = 1
+.line	447	test         r23     1
+.line	447	jmp            0  l118
+.line	448	gettabup     r23    u5   k40 ; k40 = "copy"
+.line	448	move         r24   r16
+.line	448	call         r23     2     2
+.line	448	move         r15   r23
+.label	l118
+.line	450	self         r23    r5   k27 ; k27 = "random"
+.line	450	loadk        r25   k11 ; k11 = 1
+.line	450	len          r26   r15
+.line	450	call         r23     4     2
+.line	451	gettable     r24   r15   r23
+.line	452	gettabup     r25    u3   k34 ; k34 = "table"
+.line	452	gettable     r25   r25   k41 ; k41 = "remove"
+.line	452	move         r26   r15
+.line	452	move         r27   r23
+.line	452	call         r25     3     1
+.line	453	gettable     r25    r0   k32 ; k32 = "_bosses"
+.line	453	gettable     r25   r25    r2
+.line	453	gettable     r26   r22    k8 ; k8 = "id"
+.line	453	settable     r25   r26   r24
+.label	l132
+.line	446	tforcall     r18     2
+.line	446	tforloop     r20  l111
+.label	l134
+.line	456	gettable     r14   r10   k42 ; k42 = "hp_mod"
+.line	456	gettable     r14   r14    r6
+.line	456	test         r14     1
+.line	456	jmp            0  l142
+.line	456	gettable     r14   r10   k42 ; k42 = "hp_mod"
+.line	456	gettable     r15   r10   k42 ; k42 = "hp_mod"
+.line	456	len          r15   r15
+.line	456	gettable     r14   r14   r15
+.label	l142
+.line	456	settable      r9   k42   r14 ; k42 = "hp_mod"
+.line	457	gettable     r14   r10   k43 ; k43 = "dmg_mod"
+.line	457	gettable     r14   r14    r6
+.line	457	test         r14     1
+.line	457	jmp            0  l151
+.line	457	gettable     r14   r10   k43 ; k43 = "dmg_mod"
+.line	457	gettable     r15   r10   k43 ; k43 = "dmg_mod"
+.line	457	len          r15   r15
+.line	457	gettable     r14   r14   r15
+.label	l151
+.line	457	settable      r9   k43   r14 ; k43 = "dmg_mod"
+.line	459	self         r14    r0   k44 ; k44 = "generate_common_oppo" (truncated)
+.line	459	move         r16    r1
+.line	459	move         r17    r2
+.line	459	move         r18    r3
+.line	459	move         r19   r13
+.line	459	call         r14     6     2
+.line	460	newtable     r15     0     5
+.line	461	gettable     r16    r0   k32 ; k32 = "_bosses"
+.line	461	gettable     r16   r16    r2
+.line	461	gettable     r16   r16    r1
+.line	461	settable     r15    k8   r16 ; k8 = "id"
+.line	462	settable     r15   k31   r13 ; k31 = "level"
+.line	463	self         r16    r3   k27 ; k27 = "random"
+.line	463	gettable     r18   r10   k46 ; k46 = "stars_min"
+.line	463	gettable     r19   r10   k47 ; k47 = "stars_max"
+.line	463	call         r16     4     2
+.line	463	settable     r15   k45   r16 ; k45 = "stars"
+.line	464	gettabup     r16    u3   k49 ; k49 = "math"
+.line	464	gettable     r16   r16   k50 ; k50 = "min"
+.line	464	gettabup     r17    u3   k49 ; k49 = "math"
+.line	464	gettable     r17   r17   k51 ; k51 = "floor"
+.line	464	add          r18   r13   k52 ; k52 = 9
+.line	464	div          r18   r18   k53 ; k53 = 10
+.line	464	call         r17     2     2
+.line	464	gettabup     r18    u4   k54 ; k54 = "max_promote_level"
+.line	464	call         r16     3     2
+.line	464	settable     r15   k48   r16 ; k48 = "rank"
+.line	465	settable     r15   k22   k20 ; k20 = true
+.line	467	gettabup     r16    u1   k55 ; k55 = "units"
+.line	467	gettable     r16   r16    k6 ; k6 = "by_id"
+.line	467	gettable     r17   r15    k8 ; k8 = "id"
+.line	467	gettable     r16   r16   r17
+.line	468	gettable     r17    r9   k28 ; k28 = "user"
+.line	468	gettable     r18   r16   k57 ; k57 = "name"
+.line	468	settable     r17   k56   r18 ; k56 = "avatar"
+.line	469	newtable     r17     0     0
+.line	470	gettabup     r18    u3   k34 ; k34 = "table"
+.line	470	gettable     r18   r18   k35 ; k35 = "insert"
+.line	470	move         r19   r17
+.line	470	move         r20   r15
+.line	470	call         r18     3     1
+.line	471	gettabup     r18    u3   k36 ; k36 = "ipairs"
+.line	471	gettable     r19   r14   k16 ; k16 = "teams"
+.line	471	gettable     r19   r19   k11 ; k11 = 1
+.line	471	call         r18     2     4
+.line	471	jmp            0  l203
+.label	l198
+.line	472	gettabup     r23    u3   k34 ; k34 = "table"
+.line	472	gettable     r23   r23   k35 ; k35 = "insert"
+.line	472	move         r24   r17
+.line	472	move         r25   r22
+.line	472	call         r23     3     1
+.label	l203
+.line	471	tforcall     r18     2
+.line	471	tforloop     r20  l198
+.line	474	gettable     r18    r9   k16 ; k16 = "teams"
+.line	474	settable     r18   k11   r17 ; k11 = 1
+.line	476	self         r18    r0   k58 ; k58 = "load_units_hp_mp"
+.line	476	move         r20    r9
+.line	476	call         r18     3     1
+.line	477	gettable     r18    r0   k59 ; k59 = "_opponents"
+.line	477	gettable     r18   r18    r2
+.line	477	settable     r18    r1    r9
+.line	479	return        r9     2
+.line	480	return        r0     1
+
+.function	main/f17
+
+.linedefined	482
+.lastlinedefined	585
+.numparams	4
+.is_vararg	0
+.maxstacksize	46
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	8	true
+.upvalue	null	0	true
+.upvalue	null	5	true
+
+.constant	k0	"get_pve_map"
+.constant	k1	"state"
+.constant	k2	"seed"
+.constant	k3	"require"
+.constant	k4	"utils.unit_utils"
+.constant	k5	"get_pve_model"
+.constant	k6	"get_current_league"
+.constant	k7	"titans_map"
+.constant	k8	"by_id"
+.constant	k9	"generate_info"
+.constant	k10	"complexity"
+.constant	k11	"type"
+.constant	k12	"waves"
+.constant	k13	"battle_time"
+.constant	k14	"time"
+.constant	k15	"bg"
+.constant	k16	"get_battle_bg"
+.constant	k17	"user"
+.constant	k18	"get_defoult_player"
+.constant	k19	"lable"
+.constant	k20	"teams"
+.constant	k21	"id"
+.constant	k22	"arena_from"
+.constant	k23	"arena_to"
+.constant	k24	0
+.constant	k25	"get_max_arena"
+.constant	k26	"team_count"
+.constant	k27	"level_max"
+.constant	k28	"level_min"
+.constant	k29	"random"
+.constant	k30	"_ctx"
+.constant	k31	"server_time"
+.constant	k32	"legend_min"
+.constant	k33	"legend_max"
+.constant	k34	"hp_mod"
+.constant	k35	"dmg_mod"
+.constant	k36	1
+.constant	k37	"ipairs"
+.constant	k38	"_titans_by_league"
+.constant	k39	"is_unit_active"
+.constant	k40	"is_premium"
+.constant	k41	"table"
+.constant	k42	"insert"
+.constant	k43	"get_legend_titans_list"
+.constant	k44	"copy_list"
+.constant	k45	"math"
+.constant	k46	"min"
+.constant	k47	"model"
+.constant	k48	"titans"
+.constant	k49	"remove"
+.constant	k50	"get_ideal"
+.constant	k51	"runes"
+.constant	k52	"stars"
+.constant	k53	"stars_min"
+.constant	k54	"stars_max"
+.constant	k55	"selected_at"
+.constant	k56	"add_runes_to_hero"
+.constant	k57	"units"
+.constant	k58	"name"
+.constant	k59	"avatar"
+.constant	k60	"random_element"
+.constant	k61	"level"
+.constant	k62	"load_units_hp_mp"
+.constant	k63	"_opponents"
+
+.line	483	self          r4    r0    k0 ; k0 = "get_pve_map"
+.line	483	call          r4     2     2
+.line	483	gettable      r4    r4    k1 ; k1 = "state"
+.line	483	gettable      r4    r4    k2 ; k2 = "seed"
+.line	484	gettabup      r5    u0    k3 ; k3 = "require"
+.line	484	loadk         r6    k4 ; k4 = "utils.unit_utils"
+.line	484	call          r5     2     2
+.line	485	self          r6    r0    k5 ; k5 = "get_pve_model"
+.line	485	call          r6     2     2
+.line	485	self          r6    r6    k6 ; k6 = "get_current_league"
+.line	485	call          r6     2     2
+.line	487	gettabup      r7    u1    k7 ; k7 = "titans_map"
+.line	487	gettable      r7    r7    k8 ; k8 = "by_id"
+.line	487	gettable      r7    r7    r1
+.line	488	gettable      r8    r7    k9 ; k9 = "generate_info"
+.line	489	gettable      r9    r8   k10 ; k10 = "complexity"
+.line	489	gettable      r9    r9    k8 ; k8 = "by_id"
+.line	489	gettable      r9    r9    r2
+.line	490	newtable     r10     0     0
+.line	490	newtable     r11     0     0
+.line	490	newtable     r12     0     0
+.line	491	gettable     r13    r7   k11 ; k11 = "type"
+.line	491	settable     r10   k11   r13 ; k11 = "type"
+.line	492	gettable     r13    r8   k12 ; k12 = "waves"
+.line	492	settable     r10   k12   r13 ; k12 = "waves"
+.line	493	gettable     r13    r8   k14 ; k14 = "time"
+.line	493	settable     r10   k13   r13 ; k13 = "battle_time"
+.line	494	gettabup     r13    u2   k16 ; k16 = "get_battle_bg"
+.line	494	move         r14    r7
+.line	494	move         r15    r8
+.line	494	call         r13     3     2
+.line	494	settable     r10   k15   r13 ; k15 = "bg"
+.line	495	gettabup     r13    u2   k18 ; k18 = "get_defoult_player"
+.line	495	gettable     r14    r7   k19 ; k19 = "lable"
+.line	495	call         r13     2     2
+.line	495	settable     r10   k17   r13 ; k17 = "user"
+.line	496	newtable     r13     0     0
+.line	496	settable     r10   k20   r13 ; k20 = "teams"
+.line	497	settable     r10   k10    r2 ; k10 = "complexity"
+.line	498	settable     r10   k21    r1 ; k21 = "id"
+.line	499	gettable     r13    r9   k22 ; k22 = "arena_from"
+.line	499	gettable     r13   r13    r6
+.line	499	test         r13     1
+.line	499	jmp            0   l49
+.line	499	gettable     r13    r9   k22 ; k22 = "arena_from"
+.line	499	gettable     r14    r9   k22 ; k22 = "arena_from"
+.line	499	len          r14   r14
+.line	499	gettable     r13   r13   r14
+.label	l49
+.line	500	gettable     r14    r9   k23 ; k23 = "arena_to"
+.line	500	gettable     r14   r14    r6
+.line	500	test         r14     1
+.line	500	jmp            0   l57
+.line	500	gettable     r14    r9   k23 ; k23 = "arena_to"
+.line	500	gettable     r15    r9   k23 ; k23 = "arena_to"
+.line	500	len          r15   r15
+.line	500	gettable     r14   r14   r15
+.label	l57
+.line	501	test         r14     0
+.line	501	jmp            0   l61
+.line	501	le             0   r14   k24 ; k24 = 0
+.line	501	jmp            0   l64
+.label	l61
+.line	502	gettabup     r15    u2   k25 ; k25 = "get_max_arena"
+.line	502	call         r15     1     2
+.line	502	move         r14   r15
+.label	l64
+.line	504	gettable     r15    r9   k26 ; k26 = "team_count"
+.line	505	gettable     r16    r9   k27 ; k27 = "level_max"
+.line	505	gettable     r16   r16    r6
+.line	505	test         r16     1
+.line	505	jmp            0   l73
+.line	505	gettable     r16    r9   k27 ; k27 = "level_max"
+.line	505	gettable     r17    r9   k27 ; k27 = "level_max"
+.line	505	len          r17   r17
+.line	505	gettable     r16   r16   r17
+.label	l73
+.line	506	gettable     r17    r9   k28 ; k28 = "level_min"
+.line	506	gettable     r17   r17    r6
+.line	506	test         r17     1
+.line	506	jmp            0   l81
+.line	506	gettable     r17    r9   k28 ; k28 = "level_min"
+.line	506	gettable     r18    r9   k28 ; k28 = "level_min"
+.line	506	len          r18   r18
+.line	506	gettable     r17   r17   r18
+.label	l81
+.line	507	self         r18    r3   k29 ; k29 = "random"
+.line	507	move         r20   r17
+.line	507	move         r21   r16
+.line	507	call         r18     4     2
+.line	508	gettable     r19    r0   k30 ; k30 = "_ctx"
+.line	508	self         r19   r19   k31 ; k31 = "server_time"
+.line	508	call         r19     2     2
+.line	509	gettable     r20    r9   k32 ; k32 = "legend_min"
+.line	509	gettable     r20   r20    r6
+.line	509	test         r20     1
+.line	509	jmp            0   l96
+.line	509	gettable     r20    r9   k32 ; k32 = "legend_min"
+.line	509	gettable     r21    r9   k32 ; k32 = "legend_min"
+.line	509	len          r21   r21
+.line	509	gettable     r20   r20   r21
+.label	l96
+.line	510	gettable     r21    r9   k33 ; k33 = "legend_max"
+.line	510	gettable     r21   r21    r6
+.line	510	test         r21     1
+.line	510	jmp            0  l104
+.line	510	gettable     r21    r9   k33 ; k33 = "legend_max"
+.line	510	gettable     r22    r9   k33 ; k33 = "legend_max"
+.line	510	len          r22   r22
+.line	510	gettable     r21   r21   r22
+.label	l104
+.line	511	self         r22    r3   k29 ; k29 = "random"
+.line	511	testset      r24   r20     1
+.line	511	jmp            0  l108
+.line	511	loadk        r24   k24 ; k24 = 0
+.label	l108
+.line	511	testset      r25   r21     1
+.line	511	jmp            0  l111
+.line	511	loadk        r25   k24 ; k24 = 0
+.label	l111
+.line	511	call         r22     4     2
+.line	512	gettable     r23    r9   k34 ; k34 = "hp_mod"
+.line	512	gettable     r23   r23    r6
+.line	512	test         r23     1
+.line	512	jmp            0  l120
+.line	512	gettable     r23    r9   k34 ; k34 = "hp_mod"
+.line	512	gettable     r24    r9   k34 ; k34 = "hp_mod"
+.line	512	len          r24   r24
+.line	512	gettable     r23   r23   r24
+.label	l120
+.line	512	settable     r10   k34   r23 ; k34 = "hp_mod"
+.line	513	gettable     r23    r9   k35 ; k35 = "dmg_mod"
+.line	513	gettable     r23   r23    r6
+.line	513	test         r23     1
+.line	513	jmp            0  l129
+.line	513	gettable     r23    r9   k35 ; k35 = "dmg_mod"
+.line	513	gettable     r24    r9   k35 ; k35 = "dmg_mod"
+.line	513	len          r24   r24
+.line	513	gettable     r23   r23   r24
+.label	l129
+.line	513	settable     r10   k35   r23 ; k35 = "dmg_mod"
+.line	515	move         r23   r13
+.line	515	move         r24   r14
+.line	515	loadk        r25   k36 ; k36 = 1
+.line	515	forprep      r23  l165
+.label	l134
+.line	516	gettabup     r27    u0   k37 ; k37 = "ipairs"
+.line	516	gettabup     r28    u1   k38 ; k38 = "_titans_by_league"
+.line	516	gettable     r28   r28   r26
+.line	516	test         r28     1
+.line	516	jmp            0  l140
+.line	516	newtable     r28     0     0
+.label	l140
+.line	516	call         r27     2     4
+.line	516	jmp            0  l163
+.label	l142
+.line	517	gettable     r32    r5   k39 ; k39 = "is_unit_active"
+.line	517	move         r33   r31
+.line	517	move         r34    r4
+.line	517	call         r32     3     2
+.line	517	test         r32     0
+.line	517	jmp            0  l163
+.line	517	gettable     r32    r5   k40 ; k40 = "is_premium"
+.line	517	gettable     r33   r31   k21 ; k21 = "id"
+.line	517	call         r32     2     2
+.line	517	test         r32     1
+.line	517	jmp            0  l163
+.line	518	gettabup     r32    u0   k41 ; k41 = "table"
+.line	518	gettable     r32   r32   k42 ; k42 = "insert"
+.line	518	move         r33   r11
+.line	518	move         r34   r31
+.line	518	call         r32     3     1
+.line	519	gettabup     r32    u0   k41 ; k41 = "table"
+.line	519	gettable     r32   r32   k42 ; k42 = "insert"
+.line	519	move         r33   r12
+.line	519	move         r34   r31
+.line	519	call         r32     3     1
+.label	l163
+.line	516	tforcall     r27     2
+.line	516	tforloop     r29  l142
+.label	l165
+.line	515	forloop      r23  l134
+.line	523	gettable     r23    r5   k43 ; k43 = "get_legend_titans_li" (truncated)
+.line	523	move         r24    r4
+.line	523	call         r23     2     2
+.line	524	gettabup     r24    u3   k44 ; k44 = "copy_list"
+.line	524	move         r25   r23
+.line	524	call         r24     2     2
+.line	525	newtable     r25     0     0
+.line	527	loadk        r26   k36 ; k36 = 1
+.line	527	gettable     r27    r8   k12 ; k12 = "waves"
+.line	527	loadk        r28   k36 ; k36 = 1
+.line	527	forprep      r26  l326
+.label	l177
+.line	528	move         r30   r15
+.line	529	newtable     r31     0     0
+.line	531	lt             0   k24   r22 ; k24 = 0
+.line	531	jmp            0  l256
+.line	532	gettabup     r32    u0   k45 ; k45 = "math"
+.line	532	gettable     r32   r32   k46 ; k46 = "min"
+.line	532	move         r33   r22
+.line	532	move         r34   r30
+.line	532	call         r32     3     2
+.line	532	move         r22   r32
+.line	533	gettabup     r32    u0   k45 ; k45 = "math"
+.line	533	gettable     r32   r32   k46 ; k46 = "min"
+.line	533	move         r33   r22
+.line	533	len          r34   r23
+.line	533	call         r32     3     2
+.line	533	move         r22   r32
+.line	534	len          r32   r23
+.line	534	lt             0   r32   r22
+.line	534	jmp            0  l200
+.line	535	gettabup     r32    u3   k44 ; k44 = "copy_list"
+.line	535	move         r33   r24
+.line	535	call         r32     2     2
+.line	535	move         r23   r32
+.label	l200
+.line	537	loadk        r32   k36 ; k36 = 1
+.line	537	move         r33   r22
+.line	537	loadk        r34   k36 ; k36 = 1
+.line	537	forprep      r32  l254
+.label	l204
+.line	538	self         r36    r3   k29 ; k29 = "random"
+.line	538	loadk        r38   k36 ; k36 = 1
+.line	538	len          r39   r23
+.line	538	call         r36     4     2
+.line	539	gettable     r37   r23   r36
+.line	540	gettable     r38    r0   k30 ; k30 = "_ctx"
+.line	540	gettable     r38   r38   k47 ; k47 = "model"
+.line	540	gettable     r38   r38   k48 ; k48 = "titans"
+.line	540	gettable     r38   r38   r37
+.line	541	gettabup     r39    u0   k41 ; k41 = "table"
+.line	541	gettable     r39   r39   k49 ; k49 = "remove"
+.line	541	move         r40   r23
+.line	541	move         r41   r36
+.line	541	call         r39     3     1
+.line	542	gettabup     r39    u4   k50 ; k50 = "get_ideal"
+.line	542	gettable     r40   r38   k21 ; k21 = "id"
+.line	542	move         r41   r18
+.line	542	call         r39     3     2
+.line	543	newtable     r40     0     0
+.line	543	settable     r39   k51   r40 ; k51 = "runes"
+.line	544	self         r40    r3   k29 ; k29 = "random"
+.line	544	gettable     r42    r9   k53 ; k53 = "stars_min"
+.line	544	gettable     r43    r9   k54 ; k54 = "stars_max"
+.line	544	call         r40     4     2
+.line	544	settable     r39   k52   r40 ; k52 = "stars"
+.line	545	settable     r39   k55   r19 ; k55 = "selected_at"
+.line	546	gettable     r40    r9   k51 ; k51 = "runes"
+.line	546	test         r40     0
+.line	546	jmp            0  l240
+.line	547	gettabup     r40    u2   k56 ; k56 = "add_runes_to_hero"
+.line	547	move         r41   r39
+.line	547	move         r42    r9
+.line	547	move         r43    r3
+.line	547	move         r44    r6
+.line	547	loadbool     r45     1     0
+.line	547	call         r40     6     1
+.label	l240
+.line	549	gettabup     r40    u0   k41 ; k41 = "table"
+.line	549	gettable     r40   r40   k42 ; k42 = "insert"
+.line	549	move         r41   r31
+.line	549	move         r42   r39
+.line	549	call         r40     3     1
+.line	550	gettabup     r40    u0   k41 ; k41 = "table"
+.line	550	gettable     r40   r40   k42 ; k42 = "insert"
+.line	550	move         r41   r25
+.line	550	gettabup     r42    u1   k57 ; k57 = "units"
+.line	550	gettable     r42   r42    k8 ; k8 = "by_id"
+.line	550	gettable     r43   r39   k21 ; k21 = "id"
+.line	550	gettable     r42   r42   r43
+.line	550	gettable     r42   r42   k58 ; k58 = "name"
+.line	550	call         r40     3     1
+.label	l254
+.line	537	forloop      r32  l204
+.line	552	sub          r30   r30   r22
+.label	l256
+.line	555	len          r32   r11
+.line	555	lt             0   r32   r30
+.line	555	jmp            0  l267
+.line	555	len          r32   r11
+.line	555	len          r33   r12
+.line	555	lt             0   r32   r33
+.line	555	jmp            0  l267
+.line	556	gettabup     r32    u3   k44 ; k44 = "copy_list"
+.line	556	move         r33   r12
+.line	556	call         r32     2     2
+.line	556	move         r11   r32
+.label	l267
+.line	559	gettabup     r32    u0   k45 ; k45 = "math"
+.line	559	gettable     r32   r32   k46 ; k46 = "min"
+.line	559	move         r33   r30
+.line	559	len          r34   r11
+.line	559	call         r32     3     2
+.line	559	move         r30   r32
+.line	561	loadk        r32   k36 ; k36 = 1
+.line	561	move         r33   r30
+.line	561	loadk        r34   k36 ; k36 = 1
+.line	561	forprep      r32  l323
+.label	l277
+.line	562	self         r36    r3   k29 ; k29 = "random"
+.line	562	loadk        r38   k36 ; k36 = 1
+.line	562	len          r39   r11
+.line	562	call         r36     4     2
+.line	563	gettable     r37   r11   r36
+.line	564	gettabup     r38    u0   k41 ; k41 = "table"
+.line	564	gettable     r38   r38   k49 ; k49 = "remove"
+.line	564	move         r39   r11
+.line	564	move         r40   r36
+.line	564	call         r38     3     1
+.line	565	gettabup     r38    u4   k50 ; k50 = "get_ideal"
+.line	565	gettable     r39   r37   k21 ; k21 = "id"
+.line	565	move         r40   r18
+.line	565	call         r38     3     2
+.line	566	newtable     r39     0     0
+.line	566	settable     r38   k51   r39 ; k51 = "runes"
+.line	567	self         r39    r3   k29 ; k29 = "random"
+.line	567	gettable     r41    r9   k53 ; k53 = "stars_min"
+.line	567	gettable     r42    r9   k54 ; k54 = "stars_max"
+.line	567	call         r39     4     2
+.line	567	settable     r38   k52   r39 ; k52 = "stars"
+.line	568	settable     r38   k55   r19 ; k55 = "selected_at"
+.line	569	gettable     r39    r9   k51 ; k51 = "runes"
+.line	569	test         r39     0
+.line	569	jmp            0  l309
+.line	570	gettabup     r39    u2   k56 ; k56 = "add_runes_to_hero"
+.line	570	move         r40   r38
+.line	570	move         r41    r9
+.line	570	move         r42    r3
+.line	570	move         r43    r6
+.line	570	loadbool     r44     1     0
+.line	570	call         r39     6     1
+.label	l309
+.line	572	gettabup     r39    u0   k41 ; k41 = "table"
+.line	572	gettable     r39   r39   k42 ; k42 = "insert"
+.line	572	move         r40   r31
+.line	572	move         r41   r38
+.line	572	call         r39     3     1
+.line	573	gettabup     r39    u0   k41 ; k41 = "table"
+.line	573	gettable     r39   r39   k42 ; k42 = "insert"
+.line	573	move         r40   r25
+.line	573	gettabup     r41    u1   k57 ; k57 = "units"
+.line	573	gettable     r41   r41    k8 ; k8 = "by_id"
+.line	573	gettable     r42   r38   k21 ; k21 = "id"
+.line	573	gettable     r41   r41   r42
+.line	573	gettable     r41   r41   k58 ; k58 = "name"
+.line	573	call         r39     3     1
+.label	l323
+.line	561	forloop      r32  l277
+.line	576	gettable     r32   r10   k20 ; k20 = "teams"
+.line	576	settable     r32   r29   r31
+.label	l326
+.line	527	forloop      r26  l177
+.line	579	gettable     r26   r10   k17 ; k17 = "user"
+.line	579	self         r27    r3   k60 ; k60 = "random_element"
+.line	579	move         r29   r25
+.line	579	call         r27     3     2
+.line	579	settable     r26   k59   r27 ; k59 = "avatar"
+.line	580	gettable     r26   r10   k17 ; k17 = "user"
+.line	580	settable     r26   k61   r18 ; k61 = "level"
+.line	581	self         r26    r0   k62 ; k62 = "load_units_hp_mp"
+.line	581	move         r28   r10
+.line	581	call         r26     3     1
+.line	582	gettable     r26    r0   k63 ; k63 = "_opponents"
+.line	582	gettable     r26   r26    r2
+.line	582	settable     r26    r1   r10
+.line	584	return       r10     2
+.line	585	return        r0     1
+
+.function	main/f18
+
+.linedefined	587
+.lastlinedefined	666
+.numparams	4
+.is_vararg	0
+.maxstacksize	35
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	8	true
+.upvalue	null	5	true
+
+.constant	k0	"get_pve_map"
+.constant	k1	"state"
+.constant	k2	"seed"
+.constant	k3	"require"
+.constant	k4	"utils.unit_utils"
+.constant	k5	"get_pve_model"
+.constant	k6	"get_current_league"
+.constant	k7	"titans_map"
+.constant	k8	"by_id"
+.constant	k9	"generate_info"
+.constant	k10	"complexity"
+.constant	k11	"type"
+.constant	k12	"waves"
+.constant	k13	1
+.constant	k14	"battle_time"
+.constant	k15	"time"
+.constant	k16	"bg"
+.constant	k17	"get_battle_bg"
+.constant	k18	"user"
+.constant	k19	"get_defoult_player"
+.constant	k20	"lable"
+.constant	k21	"teams"
+.constant	k22	"id"
+.constant	k23	"config"
+.constant	k24	"size_mod"
+.constant	k25	1.3
+.constant	k26	"unremovable_buff"
+.constant	k27	3000
+.constant	k28	"arena_from"
+.constant	k29	"arena_to"
+.constant	k30	0
+.constant	k31	"get_max_arena"
+.constant	k32	"level_max"
+.constant	k33	"level_min"
+.constant	k34	"random"
+.constant	k35	"_ctx"
+.constant	k36	"server_time"
+.constant	k37	"hp_mod"
+.constant	k38	"dmg_mod"
+.constant	k39	"ipairs"
+.constant	k40	"titans_settings"
+.constant	k41	"main_titan_ignore"
+.constant	k42	true
+.constant	k43	"get_active_season"
+.constant	k44	"titans_seasons"
+.constant	k45	"boss_id"
+.constant	k46	"units"
+.constant	k47	"get_ideal"
+.constant	k48	"stars"
+.constant	k49	"stars_min"
+.constant	k50	"stars_max"
+.constant	k51	"selected_at"
+.constant	k52	"is_boss"
+.constant	k53	"name"
+.constant	k54	"table"
+.constant	k55	"insert"
+.constant	k56	"_titans_by_league"
+.constant	k57	"is_unit_active"
+.constant	k58	"remove"
+.constant	k59	"avatar"
+.constant	k60	"level"
+.constant	k61	"load_units_hp_mp"
+.constant	k62	"_opponents"
+
+.line	588	self          r4    r0    k0 ; k0 = "get_pve_map"
+.line	588	call          r4     2     2
+.line	588	gettable      r4    r4    k1 ; k1 = "state"
+.line	588	gettable      r4    r4    k2 ; k2 = "seed"
+.line	589	gettabup      r5    u0    k3 ; k3 = "require"
+.line	589	loadk         r6    k4 ; k4 = "utils.unit_utils"
+.line	589	call          r5     2     2
+.line	590	self          r6    r0    k5 ; k5 = "get_pve_model"
+.line	590	call          r6     2     2
+.line	590	self          r6    r6    k6 ; k6 = "get_current_league"
+.line	590	call          r6     2     2
+.line	592	gettabup      r7    u1    k7 ; k7 = "titans_map"
+.line	592	gettable      r7    r7    k8 ; k8 = "by_id"
+.line	592	gettable      r7    r7    r1
+.line	593	gettable      r8    r7    k9 ; k9 = "generate_info"
+.line	594	gettable      r9    r8   k10 ; k10 = "complexity"
+.line	594	gettable      r9    r9    k8 ; k8 = "by_id"
+.line	594	gettable      r9    r9    r2
+.line	595	newtable     r10     0     0
+.line	595	newtable     r11     0     0
+.line	596	gettable     r12    r7   k11 ; k11 = "type"
+.line	596	settable     r10   k11   r12 ; k11 = "type"
+.line	597	settable     r10   k12   k13 ; k13 = 1
+.line	598	gettable     r12    r8   k15 ; k15 = "time"
+.line	598	settable     r10   k14   r12 ; k14 = "battle_time"
+.line	599	gettabup     r12    u2   k17 ; k17 = "get_battle_bg"
+.line	599	move         r13    r7
+.line	599	move         r14    r8
+.line	599	call         r12     3     2
+.line	599	settable     r10   k16   r12 ; k16 = "bg"
+.line	600	gettabup     r12    u2   k19 ; k19 = "get_defoult_player"
+.line	600	gettable     r13    r7   k20 ; k20 = "lable"
+.line	600	call         r12     2     2
+.line	600	settable     r10   k18   r12 ; k18 = "user"
+.line	601	newtable     r12     0     0
+.line	601	settable     r10   k21   r12 ; k21 = "teams"
+.line	602	settable     r10   k10    r2 ; k10 = "complexity"
+.line	603	settable     r10   k22    r1 ; k22 = "id"
+.line	604	newtable     r12     0     2
+.line	605	settable     r12   k24   k25 ; k25 = 1.3
+.line	606	settable     r12   k26   k27 ; k27 = 3000
+.line	607	settable     r10   k23   r12 ; k23 = "config"
+.line	608	gettable     r12    r9   k28 ; k28 = "arena_from"
+.line	608	gettable     r12   r12    r6
+.line	608	test         r12     1
+.line	608	jmp            0   l51
+.line	608	gettable     r12    r9   k28 ; k28 = "arena_from"
+.line	608	gettable     r13    r9   k28 ; k28 = "arena_from"
+.line	608	len          r13   r13
+.line	608	gettable     r12   r12   r13
+.label	l51
+.line	609	gettable     r13    r9   k29 ; k29 = "arena_to"
+.line	609	gettable     r13   r13    r6
+.line	609	test         r13     1
+.line	609	jmp            0   l59
+.line	609	gettable     r13    r9   k29 ; k29 = "arena_to"
+.line	609	gettable     r14    r9   k29 ; k29 = "arena_to"
+.line	609	len          r14   r14
+.line	609	gettable     r13   r13   r14
+.label	l59
+.line	610	test         r13     0
+.line	610	jmp            0   l63
+.line	610	le             0   r13   k30 ; k30 = 0
+.line	610	jmp            0   l66
+.label	l63
+.line	611	gettabup     r14    u2   k31 ; k31 = "get_max_arena"
+.line	611	call         r14     1     2
+.line	611	move         r13   r14
+.label	l66
+.line	613	gettable     r14    r9   k32 ; k32 = "level_max"
+.line	613	gettable     r14   r14    r6
+.line	613	test         r14     1
+.line	613	jmp            0   l74
+.line	613	gettable     r14    r9   k32 ; k32 = "level_max"
+.line	613	gettable     r15    r9   k32 ; k32 = "level_max"
+.line	613	len          r15   r15
+.line	613	gettable     r14   r14   r15
+.label	l74
+.line	614	gettable     r15    r9   k33 ; k33 = "level_min"
+.line	614	gettable     r15   r15    r6
+.line	614	test         r15     1
+.line	614	jmp            0   l82
+.line	614	gettable     r15    r9   k33 ; k33 = "level_min"
+.line	614	gettable     r16    r9   k33 ; k33 = "level_min"
+.line	614	len          r16   r16
+.line	614	gettable     r15   r15   r16
+.label	l82
+.line	615	self         r16    r3   k34 ; k34 = "random"
+.line	615	move         r18   r15
+.line	615	move         r19   r14
+.line	615	call         r16     4     2
+.line	616	gettable     r17    r0   k35 ; k35 = "_ctx"
+.line	616	self         r17   r17   k36 ; k36 = "server_time"
+.line	616	call         r17     2     2
+.line	617	gettable     r18    r9   k37 ; k37 = "hp_mod"
+.line	617	gettable     r18   r18    r6
+.line	617	test         r18     1
+.line	617	jmp            0   l97
+.line	617	gettable     r18    r9   k37 ; k37 = "hp_mod"
+.line	617	gettable     r19    r9   k37 ; k37 = "hp_mod"
+.line	617	len          r19   r19
+.line	617	gettable     r18   r18   r19
+.label	l97
+.line	617	settable     r10   k37   r18 ; k37 = "hp_mod"
+.line	618	gettable     r18    r9   k38 ; k38 = "dmg_mod"
+.line	618	gettable     r18   r18    r6
+.line	618	test         r18     1
+.line	618	jmp            0  l106
+.line	618	gettable     r18    r9   k38 ; k38 = "dmg_mod"
+.line	618	gettable     r19    r9   k38 ; k38 = "dmg_mod"
+.line	618	len          r19   r19
+.line	618	gettable     r18   r18   r19
+.label	l106
+.line	618	settable     r10   k38   r18 ; k38 = "dmg_mod"
+.line	619	newtable     r18     0     0
+.line	620	gettabup     r19    u0   k39 ; k39 = "ipairs"
+.line	620	gettabup     r20    u1   k40 ; k40 = "titans_settings"
+.line	620	gettable     r20   r20   k41 ; k41 = "main_titan_ignore"
+.line	620	test         r20     1
+.line	620	jmp            0  l114
+.line	620	newtable     r20     0     0
+.label	l114
+.line	620	call         r19     2     4
+.line	620	jmp            0  l117
+.label	l116
+.line	621	settable     r18   r23   k42 ; k42 = true
+.label	l117
+.line	620	tforcall     r19     2
+.line	620	tforloop     r21  l116
+.line	624	loadnil      r19     0
+.line	626	self         r20    r0    k5 ; k5 = "get_pve_model"
+.line	626	call         r20     2     2
+.line	626	self         r20   r20   k43 ; k43 = "get_active_season"
+.line	626	call         r20     2     2
+.line	627	gettabup     r21    u1   k44 ; k44 = "titans_seasons"
+.line	627	gettable     r21   r21    k8 ; k8 = "by_id"
+.line	627	gettable     r21   r21   r20
+.line	628	gettable     r22   r21   k45 ; k45 = "boss_id"
+.line	629	test         r22     0
+.line	629	jmp            0  l162
+.line	629	gettabup     r23    u1   k46 ; k46 = "units"
+.line	629	gettable     r23   r23    k8 ; k8 = "by_id"
+.line	629	gettable     r23   r23   r22
+.line	629	test         r23     0
+.line	629	jmp            0  l162
+.line	630	gettabup     r23    u1   k46 ; k46 = "units"
+.line	630	gettable     r23   r23    k8 ; k8 = "by_id"
+.line	630	gettable     r23   r23   r22
+.line	631	gettabup     r24    u3   k47 ; k47 = "get_ideal"
+.line	631	gettable     r25   r23   k22 ; k22 = "id"
+.line	631	move         r26   r16
+.line	631	call         r24     3     2
+.line	632	self         r25    r3   k34 ; k34 = "random"
+.line	632	gettable     r27    r9   k49 ; k49 = "stars_min"
+.line	632	gettable     r28    r9   k50 ; k50 = "stars_max"
+.line	632	call         r25     4     2
+.line	632	settable     r24   k48   r25 ; k48 = "stars"
+.line	633	settable     r24   k51   r17 ; k51 = "selected_at"
+.line	634	settable     r24   k52   k42 ; k42 = true
+.line	635	gettabup     r25    u1   k46 ; k46 = "units"
+.line	635	gettable     r25   r25    k8 ; k8 = "by_id"
+.line	635	gettable     r26   r24   k22 ; k22 = "id"
+.line	635	gettable     r25   r25   r26
+.line	635	gettable     r19   r25   k53 ; k53 = "name"
+.line	636	gettabup     r25    u0   k54 ; k54 = "table"
+.line	636	gettable     r25   r25   k55 ; k55 = "insert"
+.line	636	gettable     r26   r10   k21 ; k21 = "teams"
+.line	636	newtable     r27     1     0
+.line	636	move         r28   r24
+.line	636	setlist      r27     1     1
+.line	636	call         r25     3     1
+.line	636	jmp            0  l229
+.label	l162
+.line	638	move         r23   r12
+.line	638	move         r24   r13
+.line	638	loadk        r25   k13 ; k13 = 1
+.line	638	forprep      r23  l191
+.label	l166
+.line	639	gettabup     r27    u0   k39 ; k39 = "ipairs"
+.line	639	gettabup     r28    u1   k56 ; k56 = "_titans_by_league"
+.line	639	gettable     r28   r28   r26
+.line	639	test         r28     1
+.line	639	jmp            0  l172
+.line	639	newtable     r28     0     0
+.label	l172
+.line	639	call         r27     2     4
+.line	639	jmp            0  l189
+.label	l174
+.line	640	gettable     r32    r5   k57 ; k57 = "is_unit_active"
+.line	640	move         r33   r31
+.line	640	move         r34    r4
+.line	640	call         r32     3     2
+.line	640	test         r32     0
+.line	640	jmp            0  l189
+.line	640	gettable     r32   r31   k22 ; k22 = "id"
+.line	640	gettable     r32   r18   r32
+.line	640	test         r32     1
+.line	640	jmp            0  l189
+.line	641	gettabup     r32    u0   k54 ; k54 = "table"
+.line	641	gettable     r32   r32   k55 ; k55 = "insert"
+.line	641	move         r33   r11
+.line	641	move         r34   r31
+.line	641	call         r32     3     1
+.label	l189
+.line	639	tforcall     r27     2
+.line	639	tforloop     r29  l174
+.label	l191
+.line	638	forloop      r23  l166
+.line	645	newtable     r23     0     0
+.line	647	self         r24    r3   k34 ; k34 = "random"
+.line	647	loadk        r26   k13 ; k13 = 1
+.line	647	len          r27   r11
+.line	647	call         r24     4     2
+.line	648	gettable     r25   r11   r24
+.line	649	gettabup     r26    u0   k54 ; k54 = "table"
+.line	649	gettable     r26   r26   k58 ; k58 = "remove"
+.line	649	move         r27   r11
+.line	649	move         r28   r24
+.line	649	call         r26     3     1
+.line	650	gettabup     r26    u3   k47 ; k47 = "get_ideal"
+.line	650	gettable     r27   r25   k22 ; k22 = "id"
+.line	650	move         r28   r16
+.line	650	call         r26     3     2
+.line	651	self         r27    r3   k34 ; k34 = "random"
+.line	651	gettable     r29    r9   k49 ; k49 = "stars_min"
+.line	651	gettable     r30    r9   k50 ; k50 = "stars_max"
+.line	651	call         r27     4     2
+.line	651	settable     r26   k48   r27 ; k48 = "stars"
+.line	652	settable     r26   k51   r17 ; k51 = "selected_at"
+.line	653	settable     r26   k52   k42 ; k42 = true
+.line	654	gettabup     r27    u0   k54 ; k54 = "table"
+.line	654	gettable     r27   r27   k55 ; k55 = "insert"
+.line	654	move         r28   r23
+.line	654	move         r29   r26
+.line	654	call         r27     3     1
+.line	655	gettabup     r27    u1   k46 ; k46 = "units"
+.line	655	gettable     r27   r27    k8 ; k8 = "by_id"
+.line	655	gettable     r28   r26   k22 ; k22 = "id"
+.line	655	gettable     r27   r27   r28
+.line	655	gettable     r19   r27   k53 ; k53 = "name"
+.line	657	gettabup     r27    u0   k54 ; k54 = "table"
+.line	657	gettable     r27   r27   k55 ; k55 = "insert"
+.line	657	gettable     r28   r10   k21 ; k21 = "teams"
+.line	657	move         r29   r23
+.line	657	call         r27     3     1
+.label	l229
+.line	660	gettable     r23   r10   k18 ; k18 = "user"
+.line	660	settable     r23   k59   r19 ; k59 = "avatar"
+.line	661	gettable     r23   r10   k18 ; k18 = "user"
+.line	661	settable     r23   k60   r16 ; k60 = "level"
+.line	662	self         r23    r0   k61 ; k61 = "load_units_hp_mp"
+.line	662	move         r25   r10
+.line	662	call         r23     3     1
+.line	663	gettable     r23    r0   k62 ; k62 = "_opponents"
+.line	663	gettable     r23   r23    r2
+.line	663	settable     r23    r1   r10
+.line	665	return       r10     2
+.line	666	return        r0     1
+
+.function	main/f19
+
+.linedefined	668
+.lastlinedefined	696
+.numparams	2
+.is_vararg	0
+.maxstacksize	23
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"_ctx"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"titans_pve_enemies"
+.constant	k4	1
+.constant	k5	"teams"
+.constant	k6	"complexity"
+.constant	k7	"_"
+.constant	k8	"id"
+.constant	k9	"ipairs"
+.constant	k10	"dump"
+.constant	k11	"pairs"
+.constant	k12	"is_dead"
+.constant	k13	"log"
+.constant	k14	"info"
+.constant	k15	"[titans_pve] resurrect opponent"
+.constant	k16	false
+.constant	k17	"hp_percent"
+.constant	k18	100
+.constant	k19	"mp_percent"
+.constant	k20	0
+
+.line	669	gettable      r2    r0    k0 ; k0 = "_ctx"
+.line	669	self          r2    r2    k1 ; k1 = "server_time"
+.line	669	call          r2     2     2
+.line	670	gettable      r3    r0    k0 ; k0 = "_ctx"
+.line	670	gettable      r3    r3    k2 ; k2 = "model"
+.line	670	gettable      r3    r3    k3 ; k3 = "titans_pve_enemies"
+.line	671	loadnil       r4     0
+.line	672	loadk         r5    k4 ; k4 = 1
+.line	672	gettable      r6    r1    k5 ; k5 = "teams"
+.line	672	len           r6    r6
+.line	672	loadk         r7    k4 ; k4 = 1
+.line	672	forprep       r5   l44
+.label	l13
+.line	673	gettable      r9    r1    k6 ; k6 = "complexity"
+.line	673	loadk        r10    k7 ; k7 = "_"
+.line	673	gettable     r11    r1    k8 ; k8 = "id"
+.line	673	loadk        r12    k7 ; k7 = "_"
+.line	673	move         r13    r8
+.line	673	concat        r9    r9   r13
+.line	673	gettable      r9    r3    r9
+.line	674	gettable     r10    r1    k5 ; k5 = "teams"
+.line	674	gettable     r10   r10    r8
+.line	675	gettabup     r11    u0    k9 ; k9 = "ipairs"
+.line	675	move         r12   r10
+.line	675	call         r11     2     4
+.line	675	jmp            0   l42
+.label	l26
+.line	676	gettable     r16   r15    k8 ; k8 = "id"
+.line	676	gettable     r16    r9   r16
+.line	676	self         r16   r16   k10 ; k10 = "dump"
+.line	676	move         r18    r2
+.line	676	call         r16     3     2
+.line	677	gettabup     r17    u0   k11 ; k11 = "pairs"
+.line	677	move         r18   r16
+.line	677	call         r17     2     4
+.line	677	jmp            0   l36
+.label	l35
+.line	678	settable     r15   r20   r21
+.label	l36
+.line	677	tforcall     r17     2
+.line	677	tforloop     r19   l35
+.line	680	gettable     r17   r16   k12 ; k12 = "is_dead"
+.line	680	test         r17     1
+.line	680	jmp            0   l42
+.line	681	loadbool      r4     1     0
+.label	l42
+.line	675	tforcall     r11     2
+.line	675	tforloop     r13   l26
+.label	l44
+.line	672	forloop       r5   l13
+.line	685	test          r4     1
+.line	685	jmp            0   l68
+.line	686	gettabup      r5    u0   k13 ; k13 = "log"
+.line	686	gettable      r5    r5   k14 ; k14 = "info"
+.line	686	loadk         r6   k15 ; k15 = "[titans_pve] resurre" (truncated)
+.line	686	call          r5     2     1
+.line	687	loadk         r5    k4 ; k4 = 1
+.line	687	gettable      r6    r1    k5 ; k5 = "teams"
+.line	687	len           r6    r6
+.line	687	loadk         r7    k4 ; k4 = 1
+.line	687	forprep       r5   l67
+.label	l56
+.line	688	gettable      r9    r1    k5 ; k5 = "teams"
+.line	688	gettable      r9    r9    r8
+.line	689	gettabup     r10    u0    k9 ; k9 = "ipairs"
+.line	689	move         r11    r9
+.line	689	call         r10     2     4
+.line	689	jmp            0   l65
+.label	l62
+.line	690	settable     r14   k12   k16 ; k16 = false
+.line	691	settable     r14   k17   k18 ; k18 = 100
+.line	692	settable     r14   k19   k20 ; k20 = 0
+.label	l65
+.line	689	tforcall     r10     2
+.line	689	tforloop     r12   l62
+.label	l67
+.line	687	forloop       r5   l56
+.label	l68
+.line	696	return        r0     1
+
+.function	main/f20
+
+.linedefined	698
+.lastlinedefined	700
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/client/titans.lua"
+
+.constant	k0	"load_units_hp_mp"
+
+.line	699	self          r2    r0    k0 ; k0 = "load_units_hp_mp"
+.line	699	move          r4    r1
+.line	699	call          r2     3     1
+.line	700	return        r0     1
+
+.function	main/f21
+
+.linedefined	702
+.lastlinedefined	713
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	7	true
+.upvalue	null	0	false
+
+.constant	k0	"get"
+.constant	k1	"get_titans_pve_top"
+.constant	k2	"uid"
+.constant	k3	"_ctx"
+.constant	k4	"user_id"
+.constant	k5	"season_id"
+.constant	k6	"league"
+.constant	k7	"json"
+.constant	k8	"decode"
+
+.line	703	getupval      r3    u0
+.line	703	self          r3    r3    k0 ; k0 = "get"
+.line	703	loadk         r5    k1 ; k1 = "get_titans_pve_top"
+.line	703	newtable      r6     0     3
+.line	704	gettable      r7    r0    k3 ; k3 = "_ctx"
+.line	704	gettable      r7    r7    k4 ; k4 = "user_id"
+.line	704	settable      r6    k2    r7 ; k2 = "uid"
+.line	705	settable      r6    k5    r1 ; k5 = "season_id"
+.line	706	settable      r6    k6    r2 ; k6 = "league"
+.line	703	call          r3     4     3
+.line	708	test          r3     0
+.line	708	jmp            0   l20
+.line	709	loadbool      r5     1     0
+.line	709	gettabup      r6    u1    k7 ; k7 = "json"
+.line	709	gettable      r6    r6    k8 ; k8 = "decode"
+.line	709	move          r7    r3
+.line	709	call          r6     2     0
+.line	709	return        r5     0
+.line	709	jmp            0   l23
+.label	l20
+.line	711	loadnil       r5     0
+.line	711	move          r6    r4
+.line	711	return        r5     3
+.label	l23
+.line	713	return        r0     1
+
+.function	main/f22
+
+.linedefined	715
+.lastlinedefined	734
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/client/titans.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"name"
+.constant	k1	"start_action"
+.constant	k2	"complete_action"
+.constant	k3	"args"
+.constant	k4	"action"
+.constant	k5	"titans_pve"
+.constant	k6	"log"
+.constant	k7	"info"
+.constant	k8	"[titans pve] reset cache by cmd"
+.constant	k9	"reset_cache"
+.constant	k10	"require"
+.constant	k11	"ui.scene_manager"
+.constant	k12	"current_scene"
+.constant	k13	"on_titans_pve_reset"
+.constant	k14	"set_titans_pve_battle_result"
+.constant	k15	"battle_result"
+.constant	k16	"complexity"
+.constant	k17	"first_battle"
+.constant	k18	"_complexity_progress"
+.constant	k19	"completed"
+.constant	k20	1
+
+.line	716	gettable      r2    r1    k0 ; k0 = "name"
+.line	716	eq             1    r2    k1 ; k1 = "start_action"
+.line	716	jmp            0    l7
+.line	716	gettable      r2    r1    k0 ; k0 = "name"
+.line	716	eq             0    r2    k2 ; k2 = "complete_action"
+.line	716	jmp            0   l31
+.label	l7
+.line	717	gettable      r2    r1    k3 ; k3 = "args"
+.line	717	gettable      r2    r2    k4 ; k4 = "action"
+.line	717	eq             0    r2    k5 ; k5 = "titans_pve"
+.line	717	jmp            0   l50
+.line	718	gettabup      r2    u0    k6 ; k6 = "log"
+.line	718	gettable      r2    r2    k7 ; k7 = "info"
+.line	718	loadk         r3    k8 ; k8 = "[titans pve] reset c" (truncated)
+.line	718	call          r2     2     1
+.line	719	self          r2    r0    k9 ; k9 = "reset_cache"
+.line	719	call          r2     2     1
+.line	721	gettabup      r2    u0   k10 ; k10 = "require"
+.line	721	loadk         r3   k11 ; k11 = "ui.scene_manager"
+.line	721	call          r2     2     2
+.line	722	gettable      r3    r2   k12 ; k12 = "current_scene"
+.line	722	test          r3     0
+.line	722	jmp            0   l50
+.line	722	gettable      r3    r2   k12 ; k12 = "current_scene"
+.line	722	gettable      r3    r3   k13 ; k13 = "on_titans_pve_reset"
+.line	722	test          r3     0
+.line	722	jmp            0   l50
+.line	723	gettable      r3    r2   k12 ; k12 = "current_scene"
+.line	723	self          r3    r3   k13 ; k13 = "on_titans_pve_reset"
+.line	723	call          r3     2     1
+.line	725	jmp            0   l50
+.label	l31
+.line	726	gettable      r2    r1    k0 ; k0 = "name"
+.line	726	eq             0    r2   k14 ; k14 = "set_titans_pve_battl" (truncated)
+.line	726	jmp            0   l50
+.line	726	gettable      r2    r1   k15 ; k15 = "battle_result"
+.line	726	test          r2     0
+.line	726	jmp            0   l50
+.line	727	gettable      r2    r1    k3 ; k3 = "args"
+.line	727	gettable      r2    r2   k16 ; k16 = "complexity"
+.line	728	gettable      r3    r1   k15 ; k15 = "battle_result"
+.line	728	gettable      r3    r3   k17 ; k17 = "first_battle"
+.line	729	gettable      r4    r0   k18 ; k18 = "_complexity_progress"
+.line	729	gettable      r4    r4    r2
+.line	730	test          r4     0
+.line	730	jmp            0   l50
+.line	730	test          r3     0
+.line	730	jmp            0   l50
+.line	731	gettable      r5    r4   k19 ; k19 = "completed"
+.line	731	add           r5    r5   k20 ; k20 = 1
+.line	731	settable      r4   k19    r5 ; k19 = "completed"
+.label	l50
+.line	734	return        r0     1
+
+.function	main/f23
+
+.linedefined	736
+.lastlinedefined	747
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/client/titans.lua"
+
+.constant	k0	"_complexity_progress"
+.constant	k1	"all"
+.constant	k2	"completed"
+.constant	k3	"get_pve_model"
+.constant	k4	"get_complexity_progress"
+
+.line	737	gettable      r2    r0    k0 ; k0 = "_complexity_progress"
+.line	737	gettable      r2    r2    r1
+.line	738	test          r2     0
+.line	738	jmp            0    l8
+.line	739	gettable      r3    r2    k1 ; k1 = "all"
+.line	739	gettable      r4    r2    k2 ; k2 = "completed"
+.line	739	return        r3     3
+.label	l8
+.line	741	self          r3    r0    k3 ; k3 = "get_pve_model"
+.line	741	call          r3     2     2
+.line	741	self          r3    r3    k4 ; k4 = "get_complexity_progr" (truncated)
+.line	741	move          r5    r1
+.line	741	call          r3     3     3
+.line	742	gettable      r5    r0    k0 ; k0 = "_complexity_progress"
+.line	742	newtable      r6     0     2
+.line	743	settable      r6    k1    r3 ; k1 = "all"
+.line	744	settable      r6    k2    r4 ; k2 = "completed"
+.line	745	settable      r5    r1    r6
+.line	746	move          r5    r3
+.line	746	move          r6    r4
+.line	746	return        r5     3
+.line	747	return        r0     1
+

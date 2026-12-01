@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_hero_plate" position="0 0 214 76" align="Top Left" name="root">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="72 16 142 56" align="Stretch">
+			<Widget type="Widget" skin="PanelEmpty" position="6 8 40 40" name="general_relic">
+				<Widget type="ItemWidget" skin="nx_relic_40" name="relic_cell" position="0 0 40 40" />
+				<Widget type="Widget" skin="ng_hero_info_icon_plus_outline" position="8 8 24 24" name="plus">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#91fe1d" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="51 8 85 40" name="socket_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 40 40" name="slot_1">
+					<Widget type="Widget" skin="relic_socket_36" name="relic_cell" position="2 2 36 36" style="Overlapped" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="45 0 40 40" name="slot_2">
+					<Widget type="Widget" skin="relic_socket_36" name="relic_cell" position="2 2 36 36" style="Overlapped" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="-9 0 210 76" name="reason_panel" style="Overlapped">
+				<Widget type="TextWidget" skin="ng_label" position="14 9 126 34" name="reason">
+					<Property key="FontName" value="ng_main_13_ol" />
+					<Property key="TextColour" value="#f5f8aa" />
+					<Property key="TextOutlineColour" value="#562801" />
+					<Property key="WordWrap" value="true" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="ng_common_glow_strong" position="5 -1 143 55">
+					<Property key="Colour" value="#000000" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 112 168" align="Top Left">
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 112 168">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="4 2 104 20" name="item_name">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_action_dark_bg" position="5 22 102 115" name="block_bg">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="2 2 30 30" name="benefit_panel">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="2 1 20 21" name="x_label_place" style="Overlapped">
+						<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="x_label">
+							<Property key="Caption" value="x5" />
+							<Property key="TextOutlineColour" value="#710d30" />
+						</Widget>
+						<Property key="InheritsPick" value="true" />
+						<Property key="Visible" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="6 6 90 80" name="pack_icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedMouse" value="false" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="Widget" skin="nx_action_dark_bg" position="0 85 102 30">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="PanelEmpty" position="0 0 102 30" name="rewards_container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="50 90 44 20" align="Center" style="Overlapped" name="vip_text">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="18 140 76 24" name="pack_btn" style="Overlapped" />
+		</Widget>
+	</Widget>
+</MyGUI>

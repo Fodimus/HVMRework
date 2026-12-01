@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 434 269" layer="Modal" name="_Main" align="Center">
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="-12 -7 180 281" style="Overlapped" name="vip_girl_spot">
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="ng_label_autosize" position="196 7 164 15" name="title">
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_17" />
+			<Property key="Caption" value="#{vip_offer.title}" />
+		</Widget>
+		<Widget type="TextBox" skin="ng_label_14_autosize" position="127 37 297 12" name="proposal_summary">
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="125 56 301 158">
+			<Property key="NeedMouse" value="false" />
+			<Widget type="Widget" skin="nx_common_panel" position="5 5 95 148">
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="-4 -3 102 111" name="slot1_icon" />
+				<Widget type="TextWidget" skin="ng_label_autosize" position="11 99 73 50" name="slot1_description">
+					<Property key="TextAlign" value="HCenter Top" />
+					<Property key="WordWrap" value="true" />
+					<Property key="FontName" value="ng_main_10" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="103 5 95 148">
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="-4 -3 102 111" name="slot2_icon" />
+				<Widget type="TextWidget" skin="ng_label_autosize" position="11 99 73 50" name="slot2_description">
+					<Property key="TextAlign" value="HCenter Top" />
+					<Property key="WordWrap" value="true" />
+					<Property key="FontName" value="ng_main_10" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="201 5 95 148">
+				<Widget type="ImageWidget" skin="ng_common_image_skin" position="-4 -3 102 111" name="slot3_icon" />
+				<Widget type="TextWidget" skin="ng_label_autosize" position="11 99 73 50" name="slot3_description">
+					<Property key="TextAlign" value="HCenter Top" />
+					<Property key="WordWrap" value="true" />
+					<Property key="FontName" value="ng_main_10" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="ng_label" position="119 232 93 21" name="card_activation_text">
+			<Property key="TextAlign" value="Right" />
+			<Property key="WordWrap" value="true" />
+			<Property key="FontName" value="ng_main_10" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_animated_gold_button" position="218 227 96 32" name="activate_btn" style="Overlapped">
+			<Property key="Caption" value="#{ACTIVATE}" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="Widget" skin="nx_label_bonus" position="313 224 129 42">
+			<Widget type="TextBox" skin="ng_label_14_autosize" position="11 4 48 28" name="bonus_amount">
+				<Property key="Caption" value="+120#{icon_gems}" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextShadowColour" value="0 0 0 0.4" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="61 4 49 28" name="bonus_description">
+				<Property key="Caption" value="#{vip_offer.activation_bonus}" />
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextShadowColour" value="0 0 0 0.4" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

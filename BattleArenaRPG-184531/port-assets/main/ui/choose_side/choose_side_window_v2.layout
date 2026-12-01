@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="none" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="images/choose_side/back_new" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center" name="center_panel" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_vs_new_text" position="222 142 33 29" align="Stretch" style="Overlapped" name="vs_text" />
+			<Widget type="Widget" skin="PanelEmpty" position="171 17 126 260" name="vs_effect_container" align="Stretch">
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 126 260" name="vs_effect" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Depth" value="1" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="29 56 203 230" align="Stretch" name="left_hero">
+				<Widget type="Widget" skin="PanelEmpty" position="5 13 81 161" align="Stretch" name="left_panel">
+					<Widget type="Widget" skin="PanelEmpty" position="3 6 75 28" align="Left Top" name="rewards_title">
+						<Widget type="MaskTextWidget" skin="nx_label_h2" position="7 0 60 13" align="HCenter Top" name="rewards_title_text">
+							<Property key="Caption" value="#{choose_side.rewards}" />
+							<Property key="TextAlign" value="Center" />
+						</Widget>
+						<Widget type="Widget" skin="nx_decor_line" position="7 15 59 1" align="HCenter VCenter" style="Overlapped" name="decor_line" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="19 38 51 46" name="hero_click">
+						<Widget type="ItemWidget" style="Overlapped" skin="nx_item_51x46" position="0 0 51 46" name="hero_container">
+							<Property key="InheritsPick" value="true" />
+							<Property key="NeedMouse" value="false" />
+							<UserString key="dnt_destroy" value="true" />
+							<UserString key="drop_to" value="heroes" />
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="22 86 41 37" name="gems_click">
+						<Widget type="ItemWidget" style="Overlapped" skin="nx_item_51x46" position="0 0 41 37" name="gems_container">
+							<Property key="InheritsPick" value="true" />
+							<Property key="NeedMouse" value="false" />
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="0 139 79 14" TextAlign="Center" name="vip_points">
+						<Property key="TextColour" value="#ffea70" />
+						<Property key="TextAlign" value="Center VCenter" />
+					</Widget>
+					<Widget type="Widget" skin="nx_choose_side_panel_gray_mask" position="0 0 81 161" align="Top Center" style="Overlapped" name="gray_panel_mask">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="blue_bottom_gradient" position="1 0 79 160" align="Center" name="blue_panel">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Alpha" value="0.5" />
+					</Widget>
+					<Widget type="Widget" skin="gray_fill_gradient" position="1 1 79 159" align="Center" name="gray_panel">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Alpha" value="0.5" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_decor" position="36 9 21 10" align="HCenter VCenter" style="Overlapped" name="decor" />
+				<Widget type="TextBox" skin="nx_label_h2" position="83 0 116 16" align="Stretch" name="hero_name">
+					<Property key="TextColour" value="#82D7F4" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="82 16 116 14" align="Stretch" name="descr">
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="83 35 116 130" name="tap_hero">
+					<Property key="NeedMouse" value="true" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 116 130" name="hero_scene" align="Top Left" style="Overlapped">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Depth" value="1" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="108 165 76 25" style="Overlapped" name="buy">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="248 56 203 230" align="Stretch" name="right_hero">
+				<Widget type="Widget" skin="PanelEmpty" position="116 13 81 161" align="Stretch" name="right_panel">
+					<Widget type="Widget" skin="PanelEmpty" position="3 6 75 28" align="Left Top" name="rewards_title">
+						<Widget type="MaskTextWidget" skin="nx_label_h2" position="7 0 60 13" align="HCenter Top" name="rewards_title_text">
+							<Property key="Caption" value="#{choose_side.rewards}" />
+							<Property key="TextAlign" value="Center" />
+						</Widget>
+						<Widget type="Widget" skin="nx_decor_line" position="7 15 59 1" align="HCenter VCenter" style="Overlapped" name="decor_line" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="19 38 51 46" name="hero_click">
+						<Widget type="ItemWidget" style="Overlapped" skin="nx_item_51x46" position="0 0 51 46" name="hero_container">
+							<Property key="InheritsPick" value="true" />
+							<Property key="NeedMouse" value="false" />
+							<UserString key="dnt_destroy" value="true" />
+							<UserString key="drop_to" value="heroes" />
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="22 87 41 37" name="gems_click">
+						<Widget type="ItemWidget" style="Overlapped" skin="nx_item_51x46" position="0 0 41 37" name="gems_container">
+							<Property key="InheritsPick" value="true" />
+							<Property key="NeedMouse" value="false" />
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="0 139 83 14" TextAlign="Center" name="vip_points">
+						<Property key="TextColour" value="#ffea70" />
+						<Property key="TextAlign" value="Center VCenter" />
+					</Widget>
+					<Widget type="Widget" skin="nx_choose_side_panel_gray_mask" position="0 0 81 161" align="Top Center" style="Overlapped" name="gray_panel_mask">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="blue_bottom_gradient" position="1 0 79 160" align="Top Center" name="blue_panel">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Alpha" value="0.5" />
+					</Widget>
+					<Widget type="Widget" skin="gray_fill_gradient" position="1 1 79 159" align="Top Center" name="gray_panel">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Alpha" value="0.5" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_decor" position="146 9 21 10" align="HCenter VCenter" style="Overlapped" name="decor" />
+				<Widget type="TextBox" skin="nx_label_h2" position="0 28 116 16" align="Stretch" name="hero_name">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="TextColour" value="#EE7EBE" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="1 44 116 14" align="Stretch" name="descr">
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 64 116 130" name="tap_hero">
+					<Property key="NeedMouse" value="true" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 116 130" name="hero_scene" align="Top Left" style="Overlapped">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Depth" value="1" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="20 165 76 25" style="Overlapped" name="buy">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_animated_green_button" position="167 278 144 33" name="buy_all_btn" align="Stretch" style="Overlapped">
+				<UserString key="PressSound" value="tap_gui" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="63 2  251 33" align="Top" name="header_panel" style="Overlapped">
+			<Widget type="MaskTextWidget" skin="nx_label_h1" position="0 0 251 33" name="header" align="Top Left">
+				<Property key="Caption" value="#{choose_side.header}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_title_decor" position="0 0 251 33" align="HCenter VCenter" style="Overlapped" name="header_decor" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

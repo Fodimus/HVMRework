@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/actions/bg/back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list_scroll_right" position="5 25 80 270" name="units_list" align="Left VCenter" style="Overlapped">
+			<Property key="CanvasSize" value="65 270" />
+			<Property key="ItemSize" value="55" />
+			<Property key="VisibleVScroll" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="80 0 400 320" align="Center" name="content">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1" position="80 4 240 20" align="Top Left">
+				<Property key="Caption" value="#{bingo_titans.choose_titan}" />
+				<Property key="TextColour" value="#ffe21d" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="100 45 200 165" name="container" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="70 40 60 60" name="empty">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="nx_action_green_plus" position="20 20 20 20">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="10 10 180 120" style="Overlapped" name="item_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 200 165" name="full" style="Overlapped">
+					<Widget type="ItemWidget" skin="nx_item_38x33_text" position="63 67 38 33" name="drop_item">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="20 40 160 100" name="unit_animation" style="Overlapped">
+						<Property key="Depth" value="1" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="46 115 100 50" name="titan_stand">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_autosize" position="160 40 80 14" name="unit_name" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="HCenter" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4_autosize" position="160 54 79 10" name="already_own">
+				<Property key="Caption" value="#{hero_deal.wnd.had_skin}" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#191919" />
+				<Property key="TextColour" value="#cccccc" />
+				<UserString key="MaxWidth" value="90" />
+			</Widget>
+			<Widget type="Widget" style="Overlapped" skin="nx_titan_cell_with_level_39" position="120 35 39 39" name="titan_cell">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="116 202 168 28" align="Top Left" name="list_text">
+				<Property key="Caption" value="#{season_battle.rewards_list}" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#0fe7ff" />
+				<Property key="TextShadowColour" value="#0d3042" />
+				<Property key="TextOutlineColour" value="#382c18" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="46 230 300 28" name="items_text">
+				<Property key="TextOutlinexColour" value="#011b2d" />
+				<Property key="Caption" value="#{bingo_titans.get_titans_reward}" />
+				<Property key="InheritsPick" value="false" />
+				<Property key="TextAlign" value="Top HCenter" />
+				<Property key="NeedMouse" value="true" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="ng_common_info" position="284 208 27 20" name="info" style="Overlapped" />
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="160 270 80 28" style="Overlapped" name="buy_bnt">
+				<Property key="Caption" value="#{inventory.get}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

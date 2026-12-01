@@ -1,0 +1,151 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_guild_bp_p_progress_track" version="3.2.0">
+		<Widget type="Widget" skin="nx_guild_bp_p_progress_fg" position="0 0 100 12" name="Root">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_guild_bp_g_progress_track" version="3.2.0">
+		<Widget type="Widget" skin="nx_guild_bp_g_progress_fg" position="0 0 100 12" name="Root">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_guild_bp_p_progress" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 100 12" name="Root">
+			<Widget type="Widget" skin="nx_battle_progress_bg" position="0 0 100 12" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+			<Property key="FlowDirection" value="LeftToRight" />
+			<Property key="Range" value="50" />
+			<Property key="RangePosition" value="25" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="8" />
+			<UserString key="TrackSkin" value="nx_guild_bp_p_progress_track" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_guild_bp_q_progress" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 100 12" name="Root">
+			<Widget type="Widget" skin="nx_battle_progress_bg" position="0 0 100 12" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+			<Property key="FlowDirection" value="LeftToRight" />
+			<Property key="Range" value="50" />
+			<Property key="RangePosition" value="25" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="8" />
+			<UserString key="TrackSkin" value="nx_guild_bp_g_progress_track" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_tab_button_bp" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_tab_button_skin" position="0 0 60 27" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Property key="PressOrigin" value="0.5 1.0" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#131618" />
+			<Property key="NormalColour" value="#22698d" />
+			<Property key="CheckedColour" value="#132443" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="44 2 11 11" align="Right Top" name="notification">
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_guild_bp_panel_pur" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 100 30" name="Root" align="Stretch">
+			<Widget type="Widget" skin="nx_panel_bg_gold_frame" position="0 0 100 30" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_guild_bp_p_progress_panel" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 54 20" name="Root" align="Stretch">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="Widget" skin="nx_guild_gray_transparent_panel" position="10 5 44 13">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h4" position="10 0 29 12" name="label" align="Stretch">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 20 20">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="guild_battle_pass.personal_progress" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_guild_bp_g_progress_panel" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 54 20" name="Root" align="Stretch">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="Widget" skin="nx_guild_gray_transparent_panel" position="10 5 44 13">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h4" position="10 0 29 12" name="label" align="Stretch">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 20 20">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="guild_battle_pass.guild_progress" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_reward_common_chest" version="3.2.0">
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 26 28" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.icon_pair_chest" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 17 10 10" align="Bottom Left" name="icon_stone">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.loot.icon_stone" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="18 17 10 10" align="Bottom Left" name="icon_coins">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="14 15 12 12" align="Bottom Left" name="icon_sign_coins">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="TextBoxAutoWidthSkin" position="10 17 26 10" name="amount" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Left Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="TextBoxAutoWidthSkin" position="10 17 16 10" name="x_value" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_big_reward_common_chest" version="3.2.0">
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 40 42" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.icon_pair_chest" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 25 14 14" align="Bottom Left" name="icon_stone">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.loot.icon_stone" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="25 24 15 15" align="Bottom Left" name="icon_coins">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="21 22 19 19" align="Bottom Left" name="icon_sign_coins">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="TextBoxAutoWidthSkin" position="14 25 20 14" name="amount" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Left Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="TextBoxAutoWidthSkin" position="18 26 20 14" name="x_value" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

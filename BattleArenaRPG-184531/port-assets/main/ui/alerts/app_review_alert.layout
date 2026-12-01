@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window_no_close" position="0 0 250 152" align="Center" layer="Info" name="Root">
+		<Property key="Caption" value="#{app_review.caption}" />
+		<Widget type="Widget" skin="nx_common_panel" position="6 30 238 80">
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="6 6 40 40" name="star_panel_1">
+				<Property key="Visible" value="false" />
+				<Widget type="XButton" skin="nx_common_selectable_star" position="0 0 40 40" style="Overlapped" name="star_1" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="52 6 40 40" name="star_panel_2">
+				<Property key="Visible" value="false" />
+				<Widget type="XButton" skin="nx_common_selectable_star" position="0 0 40 40" style="Overlapped" name="star_2" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="98 6 40 40" name="star_panel_3">
+				<Property key="Visible" value="false" />
+				<Widget type="XButton" skin="nx_common_selectable_star" position="0 0 40 40" style="Overlapped" name="star_3" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="144 6 40 40" name="star_panel_4">
+				<Property key="Visible" value="false" />
+				<Widget type="XButton" skin="nx_common_selectable_star" position="0 0 40 40" style="Overlapped" name="star_4" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="190 6 40 40" name="star_panel_5">
+				<Property key="Visible" value="false" />
+				<Widget type="XButton" skin="nx_common_selectable_star" position="0 0 40 40" style="Overlapped" name="star_5" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="6 50 226 20" name="description">
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{app_review.text}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="75 116 100 28" name="review">
+			<Property key="Caption" value="#{app_review.review}" />
+			<Property key="Enabled" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_underline_text_button" style="Overlapped" position="6 116 68 28" name="later" />
+	</Widget>
+</MyGUI>

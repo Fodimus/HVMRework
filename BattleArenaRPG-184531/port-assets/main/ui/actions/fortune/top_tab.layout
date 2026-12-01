@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 468 280">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 468 280">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 456 32">
+				<Widget type="Widget" skin="nx_common_panel_line" position="4 4 116 26" name="league">
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 0 30 26" name="league_icon">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4" position="32 1 80 24" name="league_name">
+						<Property key="TextAlign" value="Left VCenter" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="120 3 220 26">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="#382c18" />
+					<Property key="Caption" value="#{fortune.top_tab.info_text}" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_green_button" position="348 3 100 26" name="prev_top" style="Overlapped">
+					<Property key="Caption" value="#{tournament.top_tab.prev_season}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="6 42 456 44">
+				<Widget type="Widget" skin="nx_player_cell_35" position="6 4 35 35" name="user_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="52 9 100 14" name="user_name">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="52 21 100 14" name="user_guild_name">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<UserString key="active_color" value="#0fe7ff" />
+					<UserString key="disable_color" value="#BBBBBB" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="165 6 75 14">
+					<Property key="Caption" value="#{tournament.user_place_lable}" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h1" position="165 22 75 14" name="user_place">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="348 8 100 28" name="find" style="Overlapped">
+					<Property key="Caption" value="#{top.find_yourself}" />
+				</Widget>
+			</Widget>
+			<Widget type="XScrollList" skin="nx_common_v_list" position="6 86 464 188" name="scroll_w">
+				<Property key="ItemSize" value="38" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_busy" position="202 181 64 64" style="Overlapped" name="busy" />
+		</Widget>
+	</Widget>
+</MyGUI>

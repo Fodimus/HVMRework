@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 452 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="4 4 90 26" name="timer_panel">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2_blue" position="32 0 38 24" name="time_left">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="95 4 262 26" name="title">
+			<Property key="Caption" value="#{titans_pve.top_wnd.title}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 440 281" align="Stretch" name="quests_bg" />
+		<Widget type="Widget" skin="PanelEmpty" position="6 30 446 293" name="page" align="HCenter Top">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 428 44" name="user_panel">
+				<Widget type="Widget" skin="nx_player_cell_35" position="6 4 35 35" name="user_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="52 9 100 14" name="user_name" align="HStretch Top">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="52 21 100 14" name="user_guild_name">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<UserString key="active_color" value="#0fe7ff" />
+					<UserString key="disable_color" value="#BBBBBB" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="154 4 80 12" name="user_league">
+					<Property key="TextAlign" value="Left" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="234 0 24 20" name="league_icon">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="154 15 100 12" name="user_place">
+					<Property key="TextAlign" value="Left" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="154 28 100 12" name="user_rating">
+					<Property key="TextAlign" value="Left" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="340 8 80 28" name="find" style="Overlapped">
+					<Property key="Caption" value="#{top.find_yourself}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_green_button" position="256 8 80 28" name="prev_season" style="Overlapped">
+					<Property key="Caption" value="#{tournament.top_tab.prev_season}" />
+					<Property key="StateSelected" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XScrollList" skin="nx_common_v_list" position="6 54 440 221" name="scroll_w" align="Stretch">
+				<Property key="ItemSize" value="38" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="194 128 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

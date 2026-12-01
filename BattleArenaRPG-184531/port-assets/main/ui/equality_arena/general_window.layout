@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 93 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="22 1 66 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="98 5 360 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 117 27" name="goto_map">
+				<Property key="Caption" value="#{guild_bp.rewards}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="117 0 117 27" name="goto_rules">
+				<Property key="Caption" value="#{mercenary.rules}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 468 78" />
+		<Widget type="Widget" skin="PanelEmpty" position="11 30 458 72" name="trophy">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="1 6 456 67" name="trophy_bg">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2_autosize" position="10 6 330 17" name="title">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="362 0 99 76" style="Overlapped" name="reward_container">
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 99 76" style="Overlapped" name="container">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="12 8 80 80" style="Overlapped" name="reward_animation">
+						<Property key="Depth" value="1" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="27 11 49 49" name="reward" style="Overlapped">
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="ng_label_autosize" position="370 4 86 17" name="reward_title" style="Overlapped">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#382c18" />
+				<Property key="TextColour" value="#f9da0c" />
+				<Property key="Caption" value="#{collection.more_rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 30 370 50" name="trophy_rewards">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="4 50 340 15" name="progress" style="Overlapped">
+				<Property key="Colour" value="#eb9d0e" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="375 47 76 24" style="Overlapped" name="pass_bnt">
+				<UserString key="PressSound" value="tap_gui" />
+				<Property key="Caption" value="#{ACTIVATE}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 30 474 284" name="window_content">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

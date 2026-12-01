@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="ng_guild_popup_bg" position="0 0 200 34" name="guild_popup" style="Popup" layer="ToolTip">
+		<UserString key="ShowSound" value="tap_gui" />
+		<UserString key="OriginSize" value="200 34" />
+		<UserString key="MaxSize" value="200 50" />
+		<Property key="NeedMouse" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="3 4 190 30" align="Stretch" name="content">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 0 190 10" align="Center Top" name="name">
+				<Property key="TextColour" value="#0d3042" />
+				<Property key="TextShadowColour" value="0 0 0 0" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text11" position="0 8 190 20" align="Stretch" name="description">
+				<UserString key="NeedResize" value="true" />
+				<Property key="TextColour" value="#000000" />
+				<Property key="TextShadowColour" value="0 0 0 0" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

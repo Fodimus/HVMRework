@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 220 56" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextBox" skin="nx_label_h2" position="2 3 74 14" name="name" align="Top Left">
+			<Property key="TextAlign" value="Left Bottom" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="74 0 105 20" name="power_line">
+			<Widget type="Widget" skin="nx_common_power_progress_40" position="4 3 40 12" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="44 2 20 12" name="power_percent">
+				<Property key="TextAlign" value="HCenter VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="64 2 26 12" name="power">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="ng_common_power_icon" position="90 2 12 14" name="power_icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="180 0 40 20" name="setup" style="Overlapped">
+			<Widget type="Widget" skin="common_bnt_arrows" position="13 2 14 14" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 20 220 36">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 6 220 22" align="Right Top">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 1 210 35" name="empty_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="Visible" value="false" />
+				<UserString key="UnitSize" value="35" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 1 210 35" name="units_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

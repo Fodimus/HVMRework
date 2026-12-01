@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 109 161">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 109 161">
+			<Widget type="Widget" skin="fill_wog_active" position="3 3 103 155" name="background">
+				<Property key="Colour" value="#FFFFFF" />
+			</Widget>
+			<Widget type="Widget" skin="stroke_wog" name="pack_frame" position="3 3 103 155" style="Overlapped">
+				<Property key="Colour" value="#FFFFFF" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 109 161" style="Overlapped" name="glow">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="9 8 91 12" style="Overlapped" name="title">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="7 3 94 158" name="rewards_panel" style="Overlapped">
+				<Widget type="Widget" skin="PanelEmpty" position="21 23 60 60" name="reward_1" style="Overlapped">
+					<Property key="InheritsPick" value="false" />
+					<UserString key="dnt_destroy" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="6 78 39 39" name="small_reward_bg_2" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+					<UserString key="dnt_destroy" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="49 78 39 39" name="small_reward_bg_3" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+					<UserString key="dnt_destroy" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="8 80 35 35" name="reward_2" style="Overlapped">
+					<Property key="InheritsPick" value="false" />
+					<UserString key="dnt_destroy" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="51 80 35 35" name="reward_3" style="Overlapped">
+					<Property key="InheritsPick" value="false" />
+					<UserString key="dnt_destroy" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_choose_tick" position="82 8 17 13" name="completed_tick" style="Overlapped">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#67e600" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="37 128 34 22" style="Overlapped" name="taken_text">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{week_of_gifts.taken}" />
+				<Property key="TextColour" value="#D2D2D2" />
+				<Property key="Visible" value="false" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="30 135 12 12" style="Overlapped" name="timer_icon">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="ng_label_autosize" position="39 128 44 24" style="Overlapped" name="timer_text">
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_green_button" position="14 125 80 27" style="Overlapped" name="action_btn" />
+		</Widget>
+	</Widget>
+</MyGUI>

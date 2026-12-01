@@ -1,0 +1,237 @@
+{
+  "Source": "Штатный игровой интерфейс Battle Arena — РПГ онлайн, гостевая команда уровня 18; первая серия прохождения.",
+  "Mode": "dungeon",
+  "ObservedBattleSeconds": 180,
+  "GateSequence": "left to right: furthest to nearest. The battle result presents the reverse sequence.",
+  "Rolls": "Each observed victory offered exactly three of four categories. No replacement within the three. Original weights, assignment to chest position and rerolling after a fresh run have not been recovered.",
+  "SourceDirectory": "../../../../Docs/Наблюдения/Подземелье",
+  "Floors": [
+    {
+      "Floor": 1,
+      "DamageByAttempt": [
+        1980
+      ],
+      "Pool": [
+        "21x40",
+        "9x7",
+        "hero quantum x1"
+      ],
+      "Actual": [
+        "21x40"
+      ],
+      "Gate": "first-gate.png",
+      "Result": "victory.png",
+      "Chest": "chest-first.png"
+    },
+    {
+      "Floor": 2,
+      "DamageByAttempt": [
+        183,
+        1798
+      ],
+      "Pool": [
+        "21x40",
+        "9x7",
+        "hero quantum x1"
+      ],
+      "Actual": [
+        "1:126x1",
+        "21x40"
+      ],
+      "Gate": "floor2.png",
+      "Result": "floor2-result.png",
+      "Chest": "chest2-price3.png",
+      "Loss": "lost-result.png"
+    },
+    {
+      "Floor": 3,
+      "DamageByAttempt": [
+        1913
+      ],
+      "Pool": [
+        "item x3",
+        "9x7",
+        "hero quantum x1"
+      ],
+      "Actual": [
+        "1:274x3"
+      ],
+      "Gate": "level3-gate.png",
+      "Result": "level3-result.png",
+      "Chest": "pool3.png"
+    },
+    {
+      "Floor": 4,
+      "DamageByAttempt": [
+        2068
+      ],
+      "Pool": [
+        "9x7",
+        "hero quantum x1",
+        "21x40"
+      ],
+      "Actual": [
+        "21x40"
+      ],
+      "Gate": "level4-gate.png",
+      "Result": "level4-result.png",
+      "Chest": "pool4.png"
+    },
+    {
+      "Floor": 5,
+      "DamageByAttempt": [
+        2080
+      ],
+      "Pool": [
+        "9x7",
+        "item x3",
+        "hero quantum x1"
+      ],
+      "Actual": [
+        "9x7"
+      ],
+      "Gate": "level5-gate.png",
+      "Result": "level5-result.png",
+      "Chest": "pool5.png"
+    },
+    {
+      "Floor": 6,
+      "DamageByAttempt": [
+        2109
+      ],
+      "Pool": [
+        "hero quantum x1",
+        "item x3",
+        "9x7"
+      ],
+      "Actual": [
+        "1:508x1"
+      ],
+      "Gate": "level6-gate.png",
+      "Result": "level6-result.png",
+      "Chest": "pool6.png"
+    },
+    {
+      "Floor": 7,
+      "DamageByAttempt": [
+        2147
+      ],
+      "Pool": [
+        "21x40",
+        "item x3",
+        "9x7"
+      ],
+      "Actual": [
+        "1:231x3"
+      ],
+      "Gate": "level7-gate.png",
+      "Result": "level7-result.png",
+      "Chest": "pool7.png"
+    },
+    {
+      "Floor": 8,
+      "DamageByAttempt": [
+        2241
+      ],
+      "Pool": [
+        "21x40",
+        "item x3",
+        "hero quantum x1"
+      ],
+      "Actual": [
+        "21x40"
+      ],
+      "Gate": "level8-gate.png",
+      "Result": "level8-result.png",
+      "Chest": "pool8.png"
+    },
+    {
+      "Floor": 9,
+      "DamageByAttempt": [
+        2296
+      ],
+      "Pool": [
+        "item x3",
+        "9x7",
+        "21x40"
+      ],
+      "Actual": [
+        "9x7"
+      ],
+      "Gate": "level9-gate.png",
+      "Result": "level9-result.png",
+      "Chest": "pool9.png"
+    },
+    {
+      "Floor": 10,
+      "DamageByAttempt": [
+        2219,
+        242
+      ],
+      "CoinsByAttempt": [
+        9,
+        1
+      ],
+      "TeamExperienceByAttempt": [
+        0,
+        5
+      ],
+      "Pool": [
+        "9x7",
+        "item x3",
+        "hero quantum x1"
+      ],
+      "Actual": [
+        "1:126x1",
+        "1:286x3",
+        "9x7"
+      ],
+      "ChestPricesObserved": [
+        0,
+        10,
+        10
+      ],
+      "Gate": "level10-gate.png",
+      "Result": "level10-result.png",
+      "Loss": "level10-loss.png",
+      "Chest": "pool10.png"
+    }
+  ],
+  "FutureMilestones": [
+    {
+      "Floor": 15,
+      "Name": "Золотой сундук подземелья",
+      "Amount": 1,
+      "Proof": "road15-tip.png",
+      "LocalizedCandidateTypes": [
+        "dungeon_gold_shop"
+      ]
+    },
+    {
+      "Floor": 20,
+      "Name": "Золотой сундук сокровищ",
+      "Amount": 1,
+      "Proof": "road20-tip.png",
+      "LocalizedCandidateTypes": [
+        "money_gold",
+        "money_gold_shop",
+        "spaceport_money_gold"
+      ]
+    },
+    {
+      "Floor": 30,
+      "Name": "Знаки хаоса",
+      "Amount": 100,
+      "Proof": "road30-tip.png"
+    },
+    {
+      "Floor": 100,
+      "Name": "Легендарный сундук",
+      "Amount": 1,
+      "Proof": "road100-tip.png",
+      "LocalizedCandidateTypes": [
+        "legend"
+      ]
+    }
+  ]
+}

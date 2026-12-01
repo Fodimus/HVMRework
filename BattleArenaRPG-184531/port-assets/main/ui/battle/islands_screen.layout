@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Stretch">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 1 150 120" align="Left Top" name="hero" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="330 1 150 120" align="Right Top" name="opponent">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="166 0 92 28" name="timer_container" align="HCenter Top">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 3 68 26">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="4 4 20 16" name="icon_time">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.clock_battle_icon" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="26 0 40 26" name="time">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="60 2 32 28" style="Overlapped" name="pause">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Widget type="Widget" skin="ng_battle_icon_pause" position="1 0 32 26" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

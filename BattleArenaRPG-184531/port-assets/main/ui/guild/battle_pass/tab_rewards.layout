@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 4 448 246" align="Top Left">
+		<Widget type="ScrollList" skin="nx_common_h_list" position="0 4 440 232" name="area" align="Stretch">
+			<Property key="CanvasSize" value="1922 227" />
+			<Property key="ScrollBounds" value="0" />
+			<Widget type="Widget" skin="PanelEmpty" position="4 0 1914 236" align="Top Left" name="container">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 2 117 110" name="user_container">
+					<Widget type="ImageWidget" skin="ng_common_image_skin" position="3 3 111 104">
+						<Property key="Image" value="guild_battle_pass.user_bg" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_skin" position="0 0 117 110">
+						<Property key="Image" value="guild_battle_pass.frame_up" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_player_cell_76" position="21 21 76 76" name="user_icon" />
+					<Widget type="TextBox" skin="nx_label_h2" position="10 86 97 14" name="user_name">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+					<Widget type="Widget" skin="nx_guild_bp_p_progress_panel" position="7 7 54 20" name="personal_progress" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 114 117 110" name="guild_container">
+					<Widget type="ImageWidget" skin="ng_common_image_skin" position="3 3 111 104">
+						<Property key="Image" value="guild_battle_pass.guild_bg" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_skin" position="0 0 117 110">
+						<Property key="Image" value="guild_battle_pass.frame_down" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="ng_guild_icon" position="35 28 47 58" name="guild_icon" />
+					<Widget type="TextBox" skin="nx_label_h2" position="10 86 97 14" name="guild_name">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+					<Widget type="Widget" skin="nx_guild_bp_g_progress_panel" position="7 7 54 20" name="guild_progress" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="117 0 1736 220" name="list" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_guild_bp_progress_bounds" position="117 95 1236 36" align="Top Left" name="progress_bounds">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="95 81 54 64" align="Top Left">
+					<Property key="Image" value="guild_battle_pass.progress_bounds_tail" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="595 81 54 64" align="Top Left" style="Overlapped" name="back_tail">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_guild_bp_p_progress_track" position="117 98 300 13" align="Top Left" name="p_progress_line" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_guild_bp_g_progress_track" position="117 114 300 13" align="Top Left" name="g_progress_line" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="110 95 24 35" align="Top Left" style="Overlapped">
+					<Property key="Image" value="guild_battle_pass.progress_bounds_tail_top" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="510 95 24 35" align="Top Left" style="Overlapped" name="back_tile_top">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

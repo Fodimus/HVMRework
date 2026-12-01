@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_hero_info_window_dark_blue" position="-29 6 538 310" layer="Modal" name="_Main" align="Center">
+		<Widget type="MaskImageWidget" skin="nx_common_background_mask" position="6 30 274 215" name="client_bg_left_top" style="Overlapped">
+			<OverrideType value="BattleBackgroundWidget" />
+			<Widget type="Widget" skin="nx_big_gradient_hero_bg" position="0 -1 274 90" style="Overlapped" name="bg_gradient" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="86 131 102 46" style="Overlapped" name="hero_stand">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="284 30 190 274" name="client_bg_right">
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="8 37 270 256" name="main_content" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="-5 0 225 33" name="level_panel" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="65 1 133 26" name="level_line">
+					<Widget type="ProgressBar" skin="nx_common_progress" position="20 5 108 16" align="Top HStretch" name="exp_progress">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextBox" skin="nx_label_h3" position="0 1 108 14" align="Top HCenter" name="exp_progress_label" />
+						<Property key="Colour" value="#33b7ff" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="195 1 27 28" style="Overlapped" name="getexp" />
+				<Widget type="TextWidget" skin="nx_hero_cell_level_star_big" position="65 0 30 30" name="level">
+					<Property key="FontName" value="ng_main_10_ol" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 30 260 185" name="hero_place" />
+			<Widget type="Widget" skin="PanelEmpty" position="5 171 260 28" name="upgrade_panel" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_panel_line" position="140 0 90 26" name="upgrade_panel">
+					<Property key="Colour" value="#737373" />
+					<Widget type="MultistateWidget" skin="nx_hero_rank_frame" position="0 0 90 26" name="upgrade_frame">
+						<Widget type="TextBox" skin="nx_label_h3_ol" position="0 0 90 26" name="upgrade_label">
+							<Property key="TextOutlineColour" value="#000000" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_animated_green_button" position="30 0 90 28" style="Overlapped" name="upgrade">
+					<Property key="Caption" value="#{hero_info.upgrade}" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="11 39 58 26" name="tag_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="290 36 190 266" name="panel_skills" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 2 98 26" name="skill_panel_bg">
+				<Widget type="TextBox" skin="nx_label_h4" position="28 6 70 12" name="skill_points">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 27 28" style="Overlapped" name="get_skill" />
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="102 2 76 26" name="coins_balance">
+				<Widget type="TextBox" skin="nx_label_h4" position="2 6 52 12" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Right Bottom" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="54 4 20 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="gold" />
+				</Widget>
+			</Widget>
+			<Widget type="ItemsList" skin="nx_common_v_list" position="0 28 190 238" name="skill_list" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="290 35 190 265" name="panel_skins">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 180 30" name="skin_descr_caption">
+				<Widget type="TextWidget" skin="nx_label_h4" position="0 0 150 30" name="skin_descr_caption">
+					<Property key="Caption" value="#{hero_skin.info}" />
+					<Property key="WordWrap" value="true" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="XButton" skin="ng_common_info" position="153 5 27 20" name="skin_descr_info" style="Overlapped" />
+			</Widget>
+			<Widget type="ScrollList" skin="nx_common_v_list" position="0 32 190 196" name="skin_list">
+				<Property key="ItemSize" value="83" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 229 180 38" name="currency_panel_bg">
+				<Property key="NeedMouse" value="true" />
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 0 180 38" name="pan">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h4_ol" position="2 0 59 17" name="sign_chaos">
+						<Property key="NeedMouse" value="false" />
+						<Property key="TextAlign" value="Left" />
+						<Property key="Caption" value="100500" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4_ol" position="62 0 59 17" name="sign_order">
+						<Property key="NeedMouse" value="false" />
+						<Property key="TextAlign" value="Left" />
+						<Property key="Caption" value="100500" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4_ol" position="122 0 59 17" name="sign_nature">
+						<Property key="NeedMouse" value="false" />
+						<Property key="TextAlign" value="Left" />
+						<Property key="Caption" value="100500" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4_ol" position="2 17 59 17" name="sign_darkness">
+						<Property key="NeedMouse" value="false" />
+						<Property key="TextAlign" value="Left" />
+						<Property key="Caption" value="100500" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4_ol" position="62 17 59 17" name="sign_soul">
+						<Property key="NeedMouse" value="false" />
+						<Property key="TextAlign" value="Left" />
+						<Property key="Caption" value="100500" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button" position="119 17 59 18" style="Overlapped" name="get_sign">
+						<Property key="Caption" value="#{hero_skin.get_sign}" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="289 35 190 265" name="panel_runes">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="nx_common_animated_green_button" size="25 26">
+		<BasisSkin type="SpineSubSkin" offset="0 0 25 26" align="Stretch" spine="ui/spine_ui/nx_animated_green_button" root_bone="root" tl_bone="corner_tl" tr_bone="corner_tr" br_bone="corner_br" bl_bone="corner_bl">
+			<Bind bone="scale_root" scale="1 1" />
+			<Bind bone="reset-scale" scale="0.2 1" />
+			<State name="normal" animation="active-loop" loop="0">
+				<Attach slot="button" attachment="assets/button/btn-green-normal" />
+			</State>
+			<State name="highlighted" animation="active-loop" loop="0">
+				<Attach slot="button" attachment="assets/button/btn-green-highligt" />
+			</State>
+			<State name="disabled" animation="disabled-loop" loop="0">
+				<Attach slot="button" attachment="assets/button/btn-gray-normal" />
+			</State>
+			<State name="pushed" animation="active-loop" loop="0">
+				<Attach slot="button" attachment="assets/button/btn-green-highligt" />
+			</State>
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_common_animated_gold_button" size="25 26">
+		<BasisSkin type="SpineSubSkin" offset="0 0 25 26" align="Stretch" spine="ui/spine_ui/nx_animated_gold_button" root_bone="root" tl_bone="corner_tl" tr_bone="corner_tr" br_bone="corner_br" bl_bone="corner_bl">
+			<Bind bone="scale_root" scale="1 1" />
+			<Bind bone="reset-scale" scale="0.2 1" />
+			<State name="normal" animation="active-loop" loop="0">
+				<Attach slot="button" attachment="assets/button/btn-gold-normal" />
+			</State>
+			<State name="highlighted" animation="active-loop" loop="0">
+				<Attach slot="button" attachment="assets/button/btn-gold-highligt" />
+			</State>
+			<State name="disabled" animation="disabled-loop" loop="0">
+				<Attach slot="button" attachment="assets/button/btn-gray-normal" />
+			</State>
+			<State name="pushed" animation="active-loop" loop="0">
+				<Attach slot="button" attachment="assets/button/btn-gold-highligt" />
+			</State>
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="3 3 19 18" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="TextOutlineColour" value="#131618" />
+		<Property key="FontName" value="ng_main_10_ol" />
+	</Resource>
+</MyGUI>

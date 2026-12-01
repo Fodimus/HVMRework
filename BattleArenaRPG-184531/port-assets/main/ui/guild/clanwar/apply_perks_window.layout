@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 343 288" layer="Modal" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 4 84 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 4 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="26 0 53 24" name="timer_label">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h1_autosize" position="90 0 220 30" name="title">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{clanwar.apply_perks.caption}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 331 222">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#307192" />
+			<Widget type="TextBox" skin="nx_label_h2" position="15 0 300 16">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{clanwar.perks_descr_1}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_light" position="6 16 319 92">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#0c425d" />
+				<Widget type="Widget" skin="PanelEmpty" position="6 6 310 80" align="Left Top" name="perks_panel" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="15 108 300 16">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{clanwar.perks_descr_2}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_light" position="6 124 319 92">
+				<Property key="Colour" value="#0c425d" />
+			</Widget>
+			<Widget type="XScrollList" skin="nx_common_v_list" position="12 128 319 84" name="perks_list" style="Overlapped">
+				<Property key="CanvasSize" value="320 80" />
+				<UserString key="ClickAddSound" value="tap_gui" />
+				<UserString key="ClickRemoveSound" value="tap_gui" />
+				<Property key="SubItemsCount" value="4" />
+				<Property key="ItemSize" value="80" />
+				<Property key="ManualScroll" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="121 255 100 28" style="Overlapped" name="apply">
+			<Property key="Caption" value="#{Apply}" />
+		</Widget>
+	</Widget>
+</MyGUI>

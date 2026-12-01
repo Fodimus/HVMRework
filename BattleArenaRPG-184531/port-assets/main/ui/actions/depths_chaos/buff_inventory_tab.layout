@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 456 272" name="buffs_root">
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 234 272" name="bg_1" />
+		<Widget type="ItemsList" skin="nx_common_v_list" position="0 0 240 272" name="buffs_list">
+			<Property key="ContentMargins" value="7 6 0 6" />
+			<Property key="SubItemsCount" value="4" />
+			<Property key="ItemSize" value="50" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="0 125 456 22" name="buff_empty_message">
+			<Property key="Caption" value="#{depths_chaos.inventory.empty_buffs}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="240 0 216 272" name="bg_2">
+			<Widget type="Widget" skin="PanelEmpty" position="8 8 200 252" name="item_description_panel">
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 200 58">
+					<Widget type="Widget" skin="selectable_sq_51" position="0 0 51 51" name="buff" style="Overlapped" />
+					<Widget type="TextWidget" skin="nx_label_h1" position="60 0 136 20" name="buff_name">
+						<Property key="TextAlign" value="VCenter Left" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="0 60 200 70" name="description_label" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

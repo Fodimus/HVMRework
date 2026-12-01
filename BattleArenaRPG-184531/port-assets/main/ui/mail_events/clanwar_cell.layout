@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 454 60" align="Top Left" name="main_hex">
+		<UserString key="MinHeight" value="58" />
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 454 60" align="Stretch" name="bg">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_icon_action_square" position="11 6 46 46" name="image">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="70 6 220 12" name="header">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="438 5 11 11" align="Right Top" name="dot">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text10" position="70 20 253 18" name="content_text">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="70 42 253 12" align="Left Bottom" name="date">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="361 3 85 40" align="Left VCenter" name="losttime_panel">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h4_blue" position="0 0 85 12">
+				<Property key="Caption" value="#{actions.before_completion}" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="0 13 85 18" name="progress">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#ffb733" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 1 85 16" name="lost_time">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="361 3 85 40" align="Left VCenter" name="date_excepted">
+			<Property key="Caption" value="#{excepted}" />
+		</Widget>
+	</Widget>
+</MyGUI>

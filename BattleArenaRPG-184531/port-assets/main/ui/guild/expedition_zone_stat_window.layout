@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{guild_expedition.zone_stat.caption}" />
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="XScrollList" skin="nx_common_v_list" position="13 32 472 284" name="list">
+			<Property key="ItemSize" value="46" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 150 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

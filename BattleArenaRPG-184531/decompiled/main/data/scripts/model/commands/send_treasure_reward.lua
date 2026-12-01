@@ -1,0 +1,157 @@
+local L0_1, L1_1, L2_1, L3_1, L4_1, L5_1, L6_1
+L0_1 = require
+L1_1 = "utils.common"
+L0_1 = L0_1(L1_1)
+L1_1 = require
+L2_1 = "model.commands.base"
+L1_1 = L1_1(L2_1)
+L2_1 = require
+L3_1 = "model.constants"
+L2_1 = L2_1(L3_1)
+L3_1 = require
+L4_1 = "model.defs"
+L3_1 = L3_1(L4_1)
+L4_1 = L0_1.class
+L5_1 = L1_1
+L4_1 = L4_1(L5_1)
+L5_1 = {}
+L6_1 = {}
+L6_1.type = "number"
+L5_1.league_id = L6_1
+L6_1 = {}
+L6_1.type = "number"
+L5_1.place = L6_1
+L6_1 = {}
+L6_1.type = "number"
+L5_1.treasure_id = L6_1
+L4_1.arguments_def = L5_1
+
+function L5_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2
+  L2_2 = L4_1.baseclass
+  L2_2 = L2_2._init
+  L3_2 = A0_2
+  L4_2 = "send_treasure_reward"
+  L5_2 = A1_2
+  L2_2(L3_2, L4_2, L5_2)
+end
+
+L4_1._init = L5_1
+
+function L5_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2
+  L2_2 = L3_1.treasure_seasons
+  L2_2 = L2_2.by_id
+  L3_2 = A0_2.args
+  L3_2 = L3_2.treasure_id
+  L2_2 = L2_2[L3_2]
+  if not L2_2 then
+    L3_2 = log
+    L3_2 = L3_2.error
+    L4_2 = "not found treasure"
+    L3_2(L4_2)
+    return
+  end
+  L3_2 = L2_2.top_rewards
+  L3_2 = L3_2.leagues
+  L3_2 = L3_2.by_league
+  L4_2 = A0_2.args
+  L4_2 = L4_2.league_id
+  L3_2 = L3_2[L4_2]
+  if not L3_2 then
+    L4_2 = log
+    L4_2 = L4_2.error
+    L5_2 = "not found league"
+    L4_2(L5_2)
+    return
+  end
+  L4_2 = next
+  L5_2 = L3_2.places
+  L4_2 = L4_2(L5_2)
+  if L4_2 then
+    L4_2 = L3_2.places
+    L5_2 = A0_2.args
+    L5_2 = L5_2.place
+    L4_2 = L4_2[L5_2]
+    if not L4_2 then
+      L5_2 = log
+      L5_2 = L5_2.error
+      L6_2 = "not found place"
+      L5_2(L6_2)
+      return
+    end
+    L5_2 = nil
+    L6_2 = A0_2.args
+    L6_2 = L6_2.place
+    if L6_2 == 1 then
+      L5_2 = "treasure.reward_mail.first"
+    else
+      L6_2 = A0_2.args
+      L6_2 = L6_2.place
+      if L6_2 <= 3 then
+        L5_2 = "treasure.reward_mail.top"
+      else
+        L5_2 = "treasure.reward_mail"
+      end
+    end
+    L6_2 = {}
+    L7_2 = L2_1.mail_type
+    L7_2 = L7_2.default
+    L6_2.type = L7_2
+    L6_2.title = "treasure.reward_mail.title"
+    L6_2.text = L5_2
+    L6_2.accept_action = "get_mail_reward"
+    L7_2 = {}
+    L8_2 = A0_2.args
+    L8_2 = L8_2.place
+    L7_2.place = L8_2
+    L8_2 = A0_2.args
+    L8_2 = L8_2.league_id
+    L7_2.league_id = L8_2
+    L8_2 = A0_2.args
+    L8_2 = L8_2.treasure_id
+    L7_2.action_id = L8_2
+    L7_2.button = "take"
+    L7_2.mechanics = "treasure"
+    L7_2.is_action = "treasure"
+    L6_2.text_params = L7_2
+    L7_2 = L4_2.chest_id
+    if L7_2 then
+      L7_2 = L4_2.chest_id
+      L7_2 = L7_2 ~= 0
+    end
+    if L7_2 then
+      L8_2 = L6_2.text_params
+      L8_2.chest_icon = "pairs"
+    end
+    L8_2 = {}
+    L6_2.rewards = L8_2
+    L8_2 = ipairs
+    L9_2 = L4_2.rewards
+    L8_2, L9_2, L10_2 = L8_2(L9_2)
+    for L11_2, L12_2 in L8_2, L9_2, L10_2 do
+      L13_2 = table
+      L13_2 = L13_2.insert
+      L14_2 = L6_2.rewards
+      L15_2 = L12_2
+      L13_2(L14_2, L15_2)
+    end
+    L8_2 = A1_2.ds
+    L8_2 = L8_2.inbox
+    L9_2 = L8_2
+    L8_2 = L8_2.add_mail
+    L10_2 = L6_2
+    L8_2(L9_2, L10_2)
+  else
+    L4_2 = log
+    L4_2 = L4_2.info
+    L5_2 = "[send_treasure_reward]"
+    L6_2 = "old treasure, have no rewards"
+    L7_2 = A0_2.args
+    L7_2 = L7_2.treasure_id
+    L4_2(L5_2, L6_2, L7_2)
+  end
+end
+
+L4_1.execute_impl = L5_1
+return L4_1

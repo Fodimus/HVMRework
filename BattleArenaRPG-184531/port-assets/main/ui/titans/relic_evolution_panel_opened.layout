@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="6 232 274 72">
+		<Widget type="Widget" skin="nx_common_panel" position="0 16 188 56" name="client_bg_left_bottom">
+			<Property key="Colour" value="#b0aeae" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="7 0 267 72">
+			<Widget type="Widget" skin="PanelEmpty" position="16 19 140 17" name="hero_stars">
+				<UserString key="StarsSize" value="17 16" />
+				<UserString key="StarsStep" value="18" />
+			</Widget>
+			<Widget type="Widget" skin="ng_hero_info_pink_panel" position="28 54 108 14" name="special_label">
+				<Property key="Visible" value="false" />
+				<Widget type="TextWidget" skin="nx_label_h2_autosize" position="4 3 100 9">
+					<Property key="Caption" value="#{hero_info.special}" />
+					<Property key="TextAlign" value="Top" />
+					<Property key="TextOutlineColour" value="#710d30" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 37 186 28" name="evolution_panel">
+				<Widget type="Widget" skin="PanelEmpty" position="5 1 113 26" name="evolution_line">
+					<Widget type="ProgressBar" skin="nx_common_progress" position="3 4 105 16" align="Top HStretch" name="evo_progress">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextBox" skin="nx_label_h3" position="5 1 100 14" align="Top HStretch" name="evo_progress_label">
+							<Property key="TextAlign" value="Center" />
+						</Widget>
+						<Property key="Colour" value="#fe7100" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 0 26 26" name="sphere_icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.loot.icon_sphere" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="110 0 65 28" style="Overlapped" name="evolution">
+					<Property key="Caption" value="#{hero_info.evolution}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="145 0 27 28" style="Overlapped" name="get_herostone" />
+			</Widget>
+			<Widget type="XButton" skin="PanelEmpty" position="26 54 115 14" name="special_label_btn">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_panel" position="183 16 84 56" name="relic_place" style="Overlapped">
+				<Property key="Colour" value="#b0aeae" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

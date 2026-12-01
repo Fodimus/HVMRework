@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_arena_progress_track_right" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_progress_fg_mask_right" position="0 0 100 12" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="-4 0 104 12" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_arena_progress_track_left" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_progress_fg_mask_left" position="0 0 100 12" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 104 12" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_arena_progress_nobg_left" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 100 12" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Property key="FlowDirection" value="RightToLeft" />
+			<Property key="Range" value="50" />
+			<Property key="RangePosition" value="25" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="8" />
+			<UserString key="TrackSkin" value="nx_arena_progress_track_left" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_arena_progress_nobg_right" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 100 12" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Property key="FlowDirection" value="LeftToRight" />
+			<Property key="Range" value="50" />
+			<Property key="RangePosition" value="25" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="8" />
+			<UserString key="TrackSkin" value="nx_arena_progress_track_right" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_arena_rating_progress" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 51 16" name="Root">
+			<Widget type="Widget" skin="nx_common_progress_bg" position="0 2 51 12" align="Stretch" name="progress_bg">
+				<Widget type="ProgressBar" skin="nx_arena_progress_nobg_left" position="0 0 25 12" align="VCenter Left" name="progress_left">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_arena_progress_nobg_right" position="26 0 25 12" align="VCenter Right" name="progress_right">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image" position="0 0 9 16" align="Center">
+				<Property key="Image" value="icons.icon_sword" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

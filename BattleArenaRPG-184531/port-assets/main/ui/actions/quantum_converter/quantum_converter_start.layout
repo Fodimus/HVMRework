@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window_caption" position="0 0 240 220" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{quantum_converter.name}" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 228 184">
+			<Widget type="Widget" skin="nx_common_panel" position="2 2 224 180">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="7 7 210 113" name="bg">
+					<OverrideType value="DelayedImageWidget" />
+					<Widget type="TextWidget" skin="nx_label_h3" position="20 4 170 30">
+						<Property key="TextColour" value="#ffea70" />
+						<Property key="Caption" value="#{quantum_converter_start.caption}" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3" position="15 90 180 18">
+						<Property key="Caption" value="#{quantum_converter_start.text}" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 124 216 18" name="time_left" />
+				<Widget type="XButton" skin="nx_common_gold_button" position="62 147 100 24" name="get_stone" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

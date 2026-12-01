@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 290">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="6 0 468 284" name="back_image">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 464 68" name="trophy" style="Overlapped">
+			<Widget type="Widget" skin="festive_cyberd_back" position="0 0 464 68" name="trophy_panel_skin" />
+			<Widget type="Widget" skin="PanelEmpty" position="10 0 350 20" name="title_cont">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h2_autosize" position="0 3 320 14" name="title" align="Top Left">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 4 14 14" name="scores_icon" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="367 0 99 68" style="Overlapped" name="reward_container">
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 99 68" style="Overlapped" name="container">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="12 -10 80 80" style="Overlapped" name="reward_animation">
+						<Property key="Depth" value="1" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="29 4 44 44" name="reward" style="Overlapped">
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="367 3 99 14" name="reward_title" align="Top Left" style="Overlapped">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextColour" value="#f9da0c" />
+				<Property key="Caption" value="#{collection.more_rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 24 374 40" name="trophy_rewards">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="8 40 352 15" name="progress" style="Overlapped">
+				<Property key="Colour" value="#eb9d0e" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="380 40 76 24" style="Overlapped" name="pass_bnt">
+				<UserString key="PressSound" value="tap_gui" />
+				<Property key="Caption" value="#{ACTIVATE}" />
+			</Widget>
+		</Widget>
+		<Widget type="ScrollList" skin="nx_common_h_list_no_bar" position="6 72 468 224" name="area">
+			<Property key="CanvasSize" value="480 224" />
+			<Property key="ScrollBounds" value="0" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 480 224" name="lists_cont">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 184 224" align="Top Left" name="active_container">
+					<Widget type="TextWidget" skin="nx_label_h3" position="4 1 184 10" name="group_caption">
+						<Property key="TextAlign" value="Top Left" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Caption" value="#{festive_event.active_quests}" />
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="0 0 0 0.75" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_blue" position="4 1 40 10" name="timer_caption">
+						<Property key="TextAlign" value="Top Left" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="ScrollList" skin="nx_common_h_list_no_cache" position="0 12 184 198" name="list" align="Left Top">
+						<Property key="InheritsPick" value="true" />
+						<Property key="SubItemsCount" value="2" />
+						<Property key="ItemSize" value="86" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="6 172 468 24" name="empty_message">
+			<Property key="Visible" value="false" />
+			<Property key="Caption" value="#{festive_event.empty_quests}" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="6 192 468 24" name="empty_timer" />
+	</Widget>
+</MyGUI>

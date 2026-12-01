@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 447 58" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_blue_panel_active_frame" position="0 0 447 58" align="Stretch" name="active_frame">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 190 58" align="Left Top" name="attacker">
+			<Widget type="Widget" skin="ng_guild_icon" position="20 4 40 50" name="icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="64 10 118 14" name="name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="64 30 80 16" name="rating">
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_blades" position="200 19 24 20">
+			<Property key="InheritsState" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1" position="160 28 104 30" name="results">
+			<Property key="TextAlign" value="Top HCenter" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="264 0 190 58" align="Left Top" name="defender">
+			<Widget type="Widget" skin="ng_guild_icon" position="20 4 40 50" name="icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="64 10 118 14" name="name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="70 30 80 16" name="rating">
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

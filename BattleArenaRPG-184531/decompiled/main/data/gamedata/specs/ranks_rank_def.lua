@@ -1,0 +1,31 @@
+local L0_1, L1_1, L2_1, L3_1, L4_1, L5_1, L6_1, L7_1, L8_1, L9_1
+L0_1 = field
+L1_1 = {}
+L1_1.name = "num"
+L1_1.type = "integer"
+L1_1.iskey = true
+L1_1.validate = "list_index"
+L0_1(L1_1)
+L0_1 = require
+L1_1 = "model.attribs"
+L0_1 = L0_1(L1_1)
+L1_1 = ipairs
+L2_1 = L0_1.attrib_names
+L1_1, L2_1, L3_1 = L1_1(L2_1)
+for L4_1, L5_1 in L1_1, L2_1, L3_1 do
+  L6_1 = field
+  L7_1 = {}
+  L8_1 = "E."
+  L9_1 = L5_1
+  L8_1 = L8_1 .. L9_1
+  L7_1.name = L8_1
+  L7_1.type = "number"
+  L7_1.default = 0
+  L6_1(L7_1)
+  L6_1 = field
+  L7_1 = {}
+  L7_1.name = L5_1
+  L7_1.type = "number"
+  L7_1.default = 0
+  L6_1(L7_1)
+end

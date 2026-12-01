@@ -1,0 +1,257 @@
+{
+  "table_counts": {
+    "dungeon_opponents": 138,
+    "dungeon_special_rewards": 214,
+    "dungeon_rewards": 15,
+    "dungeon_levels": 28
+  },
+  "schema_defaults": {
+    "dungeon_setting_def": {
+      "return_energy": 50,
+      "battle_time": 180,
+      "min_hero_level": 15,
+      "rewards_count": 3,
+      "exceptions_count": 3,
+      "skip_diff_level": 30,
+      "battle_hp_mod": 2,
+      "battle_bg_repeate": 3,
+      "max_level": 3000
+    },
+    "dungeon_boss_setting_def": {
+      "boss_hp_mod": 300,
+      "boss_pd_mod": 120,
+      "boss_size": 140,
+      "boss_cost": 2,
+      "boss_coins": 3,
+      "drop_increase": 200
+    }
+  },
+  "team_levels_row": {
+    "level": 11,
+    "exp": 10,
+    "exp2": 10,
+    "exp3": 10,
+    "max_hero_level": 15,
+    "max_pet_level": 15,
+    "max_titan_level": 15,
+    "max_energy": 35,
+    "rewards": [
+      {
+        "type": 9,
+        "amount": 10,
+        "platforms": []
+      },
+      {
+        "type": 3,
+        "amount": 11000,
+        "platforms": []
+      }
+    ],
+    "unlocks": [
+      "dungeon"
+    ],
+    "arena_exp": 118,
+    "video_energy": 18
+  },
+  "dungeon_market_header": {
+    "name": "dungeon",
+    "reset_time": [
+      75600
+    ],
+    "refresh_coins": 2,
+    "refreshes": [
+      {
+        "id": 1
+      },
+      {
+        "id": 2
+      },
+      {
+        "id": 3
+      },
+      {
+        "id": 4
+      },
+      {
+        "id": 5
+      }
+    ],
+    "visible_currency": 13,
+    "mix_slots": false,
+    "unlock": "",
+    "slots": [
+      {
+        "id": 1
+      },
+      {
+        "id": 2
+      },
+      {
+        "id": 3
+      },
+      {
+        "id": 4
+      },
+      {
+        "id": 5
+      }
+    ],
+    "summon_currency": 0
+  },
+  "chest_shops_row": {
+    "type": "dungeon_coins",
+    "chests": [
+      {
+        "num": 1,
+        "chest_type_name": "dungeon_silver_shop",
+        "chest_type": {
+          "id": 42,
+          "type": "dungeon_silver_shop"
+        },
+        "level_price": [
+          40,
+          40,
+          45,
+          45,
+          55,
+          55,
+          60,
+          65,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100,
+          110
+        ],
+        "currency": 2
+      },
+      {
+        "num": 2,
+        "chest_type_name": "dungeon_gold_shop",
+        "chest_type": {
+          "id": 43,
+          "type": "dungeon_gold_shop"
+        },
+        "level_price": [
+          120,
+          120,
+          150,
+          150,
+          170,
+          170,
+          200,
+          220,
+          240,
+          260,
+          280,
+          300,
+          320,
+          340,
+          360,
+          380
+        ],
+        "currency": 2
+      },
+      {
+        "num": 3,
+        "chest_type_name": "dungeon_royal_shop",
+        "chest_type": {
+          "id": 44,
+          "type": "dungeon_royal_shop"
+        },
+        "level_price": [
+          330,
+          330,
+          360,
+          360,
+          400,
+          400,
+          430,
+          450,
+          470,
+          490,
+          510,
+          530,
+          550,
+          570,
+          590,
+          610
+        ],
+        "currency": 2
+      }
+    ]
+  },
+  "chest_type_ids": [
+    42,
+    43,
+    44
+  ],
+  "referenced_chest_slots": [
+    2,
+    4,
+    5,
+    6,
+    9,
+    10,
+    701,
+    702,
+    6011,
+    6028,
+    6035,
+    6051,
+    6052,
+    6053,
+    6054,
+    6055,
+    6056,
+    6061,
+    6062,
+    6064,
+    6065,
+    6066,
+    6067,
+    6068,
+    6070,
+    6071,
+    6073,
+    6075,
+    6077,
+    6078,
+    6080,
+    6081,
+    6083,
+    6084,
+    6085,
+    7003,
+    7004,
+    7005,
+    7006,
+    7011,
+    7012,
+    7014,
+    7015,
+    7016,
+    7017,
+    7018,
+    7020,
+    7021,
+    7023,
+    7025,
+    7027,
+    7028,
+    7030,
+    7031,
+    7033,
+    7034,
+    7035
+  ],
+  "ru": {
+    "chest.dungeon_gold_shop.name": "Золотой сундук подземелья",
+    "chest.dungeon_royal_shop.name": "Королевский сундук подземелья",
+    "chest.dungeon_silver_shop.name": "Серебряный сундук подземелья",
+    "chest_info.label_dungeon_coins": "Монеты подземелья:"
+  }
+}

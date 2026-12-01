@@ -1,0 +1,237 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="ng_guild_icon" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 62 75" name="Root">
+			<Widget type="MaskImageWidget" skin="ng_guild_icon_mask" position="-1 6 64 64" align="Stretch" name="bg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="ng_guild_icon_mask" position="-1 6 64 64" align="Stretch" name="fg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="ng_guild_icon_frame" position="0 0 62 75" name="icon_frame" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_guild_icon_1" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 74 85" name="Root">
+			<Widget type="MaskImageWidget" skin="ng_guild_icon_mask_1" position="7 10 60 62" align="Stretch" name="bg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="ng_guild_icon_mask_1" position="7 10 60 62" align="Stretch" name="fg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="ng_guild_icon_frame_1" position="0 0 74 85" name="icon_frame" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_guild_icon_mini" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 28 34" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<UserString key="is_mini" value="true" />
+			<Widget type="MaskImageWidget" skin="ng_guild_icon_mask_mini" position="0 3 28 28" align="Left Top" name="bg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="ng_guild_icon_mask_mini" position="0 3 28 28" align="Left Top" name="fg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="ng_guild_icon_frame_mini" position="0 0 28 34" name="icon_frame">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_guild_icon_mini_1" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 36 41" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<UserString key="is_mini" value="true" />
+			<Widget type="MaskImageWidget" skin="ng_guild_icon_mask_mini_1" position="4 6 29 30" align="Stretch" name="bg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="ng_guild_icon_mask_mini_1" position="4 6 29 30" align="Stretch" name="fg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="ng_guild_icon_frame_mini_1" position="0 0 36 41" name="icon_frame" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_chat_msg_edit" version="3.2.0">
+		<Widget type="TextInput" skin="PanelEmpty" position="0 0 20 20" name="Root">
+			<Widget type="TextWidget" skin="TextBoxSkin" position="0 0 20 20" align="Stretch" name="Client">
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="FontName" value="ng_main_12" />
+				<Property key="TextColour" value="1 1 1" />
+				<Property key="TextShadowColour" value="0 0 0 0.7" />
+				<UserString key="LE_TargetWidgetType" value="TextBox" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxSkin" position="0 0 20 20" align="Stretch" name="Placeholder">
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="FontName" value="ng_main_12" />
+				<Property key="TextColour" value="0.7 0.7 0.7" />
+				<Property key="TextShadowColour" value="0 0 0 0.7" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="LE_TargetWidgetType" value="TextBox" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_chat_list" version="3.2.0">
+		<Widget type="ScrollArea" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="CachedWidget" skin="nx_common_list_v_fade" position="0 0 56 64" align="Stretch" name="Client" />
+			<Widget type="ScrollBar" skin="nx_common_v_scroll" position="56 6 8 52" align="Right VStretch" name="ScrollBar">
+				<UserString key="Overlapped" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_clanwar_replay_cell" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 190 60" align="Stretch" name="Root">
+			<Widget type="Widget" skin="nx_player_cell_76" position="-6 0 76 76" name="user_icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="6 6 52 52" name="boss_frame">
+				<Property key="Multistate" value="2" />
+				<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="3 4 46 45" name="boss_icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedMaskImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="70 8 120 16" name="user_name">
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h2" position="70 25 80 16" name="win_lose">
+				<Property key="Caption" value="#{YOU_WIN}" />
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="70 40 80 16" name="rating">
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="multi_state_panel" version="3.2.0">
+		<Widget type="MultistateWidget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskMultiImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="TextureStateNormal_1" value="ui/common/nx_pattern_active.nxi" />
+				<Property key="TextureStateNormal_2" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateNormal_3" value="ui/common/nx_pattern_highligt.nxi" />
+				<Property key="TextureStateDisabled_1" value="ui/common/nx_pattern_active.nxi" />
+				<Property key="TextureStateDisabled_2" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateDisabled_3" value="ui/common/nx_pattern_highligt.nxi" />
+				<Property key="TextureStateSelected_1" value="ui/common/nx_pattern_active.nxi" />
+				<Property key="TextureStateSelected_2" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateSelected_3" value="ui/common/nx_pattern_highligt.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_2" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_3" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_clanwar_perk_20" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="PanelEmpty" position="0 0 20 20" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="1 1 18 18" align="Stretch" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 8 20 10" name="x_value">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_clanwar_perk_28" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="PanelEmpty" position="0 0 28 28" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="1 1 26 26" align="Stretch" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 18 28 10" name="x_value">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_clanwar_perk_32" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="PanelEmpty" position="0 0 32 32" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="2 2 28 28" align="Stretch" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 18 30 12" name="x_value">
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_clanwar_perk_51" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="PanelEmpty" position="0 0 51 51" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="4 4 43 43" align="Stretch" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="4 33 43 14" align="Bottom Right" name="x_value">
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="add_perk_cell_with_minus" version="3.2.0">
+		<Widget type="Widget" skin="nx_rune_item_slot" position="0 0 51 51" align="Stretch" name="Root">
+			<Widget type="Widget" skin="nx_clanwar_perk_51" position="0 0 51 51" align="Stretch" name="perk_cell">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="ng_common_item_minus_button" position="25 -1 27 28" align="Stretch" name="minus" style="Overlapped">
+				<Widget type="Widget" skin="PanelEmpty" position="5 0 22 22" name="minus_button" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

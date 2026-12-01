@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="images/scenes/hero_info/back_hero" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1" position="120 4 240 20" name="action_name" align="Top Left">
+				<Property key="Caption" value="#{first_donate_bonus.wnd.name}" />
+				<Property key="TextColour" value="#ffb11b" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h1" position="120 38 240 20" name="name" align="Top Left" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="120 56 240 20" name="hero_arena" align="Top Left">
+				<Property key="TextColour" value="#0fe7ff" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="179 74 122 40" name="league_label" align="Top Left">
+				<Widget type="Widget" skin="nx_common_star" position="0 0 22 22" name="star_1" style="Overlapped">
+					<Property key="Depth" value="1" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="nx_common_star" position="25 0 22 22" name="star_2" style="Overlapped">
+					<Property key="Depth" value="1" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="nx_common_star" position="50 0 22 22" name="star_3" style="Overlapped">
+					<Property key="Depth" value="1" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="nx_common_star" position="75 0 22 22" name="star_4" style="Overlapped">
+					<Property key="Depth" value="1" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="nx_common_star" position="100 0 22 22" name="star_5" style="Overlapped">
+					<Property key="Depth" value="1" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="120 100 240 120" name="hero_scene" align="Top Left">
+				<Property key="Depth" value="9" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="80 68 100 160" align="Top" name="stone_bonus">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 40 85 110" align="Top" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 100 100" name="icon">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="4 42 77 20" name="bonus_lb" align="Top Left" />
+				<Widget type="TextWidget" skin="nx_label_h1" position="4 78 66 30" align="Top Left">
+					<Property key="Caption" value="x2" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_20_ol" />
+					<Property key="TextOutlineColour" value="#683802" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="4 118 77 30" name="bonus_descr" align="Top Left">
+					<Property key="Caption" value="#{arena_chest_soul_drop.title}" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 144 72 20" name="time_lb" align="Top Left" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="320 68 100 160" align="Top" name="exp_bonus">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 40 85 110" align="Top" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 100 100" name="icon">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="4 42 77 20" name="bonus_lb" align="Top Left" />
+				<Widget type="TextWidget" skin="nx_label_h1" position="4 78 66 30" align="Top Left">
+					<Property key="Caption" value="x2" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_20_ol" />
+					<Property key="TextOutlineColour" value="#431f5d" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="4 118 77 30" name="bonus_descr" align="Top Left">
+					<Property key="Caption" value="#{increased_experience.title}" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 144 72 20" name="time_lb" align="Top Left" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_animated_green_button" position="200 280 80 28" style="Overlapped" name="go_to_shop">
+				<Property key="Caption" value="#{first_donate_bonus.go_to_shop}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="168 250 144 28" name="evolution_panel" align="Top HCenter">
+				<Widget type="Widget" skin="PanelEmpty" position="10 1 160 26" name="evolution_line">
+					<Widget type="ProgressBar" skin="nx_common_progress" position="20 2 95 14" align="Top HStretch" name="evo_progress">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextBox" skin="nx_label_h3" position="0 0 85 12" align="Top HCenter" name="evo_progress_label" />
+						<Property key="Colour" value="#fe7100" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="18 1 18 18" name="sphere_icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.loot.icon_sphere" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

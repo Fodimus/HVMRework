@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 468 282" name="root">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="0 0 468 78" />
+		<Widget type="Widget" skin="PanelEmpty" position="5 0 458 72" name="trophy">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="1 6 456 67" name="trophy_bg">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="10 4 330 17" name="title">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="362 0 99 76" style="Overlapped" name="reward_container">
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 99 76" style="Overlapped" name="container">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="12 2 80 80" style="Overlapped" name="reward_animation">
+						<Property key="Depth" value="1" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="32 10 39 39" name="reward" style="Overlapped">
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="ng_label_autosize" position="370 4 86 17" name="reward_title" style="Overlapped">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#382c18" />
+				<Property key="TextColour" value="#f9da0c" />
+				<Property key="Caption" value="#{collection.more_rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 35 370 50" name="trophy_rewards">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="8 50 330 15" name="progress" style="Overlapped">
+				<Property key="Colour" value="#eb9d0e" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="375 47 76 24" style="Overlapped" name="pass_bnt">
+				<UserString key="PressSound" value="tap_gui" />
+				<Property key="Caption" value="#{ACTIVATE}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="0 82 468 200" />
+		<Widget type="Widget" skin="PanelEmpty" position="5 82 458 212">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 5 71 24" name="bastion_tickets_panel">
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 23 24" name="add_tickets_button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="26 1 24 18" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="50 3 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="bastion_tickets" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="120 1 280 24" name="header_label">
+				<Property key="TextAlign" value="Top HCenter" />
+				<Property key="Caption" value="#{bastion.none.header_label}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="0 30 458 138" name="defenders">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="Step" value="46" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="110 171 110 26" style="Overlapped" name="join_btn">
+				<UserString key="PressSound" value="tap_gui" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="238 171 110 26" style="Overlapped" name="multy_join_btn">
+				<UserString key="PressSound" value="tap_gui" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="97 -6 18 18" name="lock_pass_icon" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

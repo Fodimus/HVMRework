@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 58 52" style="Overlapped" name="cell" align="Top Left">
+		<Widget type="XButton" skin="ng_common_popup_right_center" position="0 0 58 52" align="Top Left" style="Overlapped">
+			<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="9 4 34 34" name="frame">
+				<Property key="Multistate" value="2" />
+				<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="2 2 30 30" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedMaskImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="ng_campaign_boss_panel" position="6 32 40 14">
+				<Widget type="TextBox" skin="ng_label_autosize" position="7 1 26 12">
+					<Property key="Caption" value="#{boss_lb}" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="FontName" value="ng_main_10" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

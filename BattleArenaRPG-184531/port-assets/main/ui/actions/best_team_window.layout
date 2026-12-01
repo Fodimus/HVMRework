@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/actions/bg/back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 5 70 26" align="Left Top" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="22 0 38 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1" position="116 4 248 26" name="action_name" />
+			<Widget type="Widget" skin="cyber_back" position="36 30 408 270">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 4 90 24" name="hot">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="2 1 20 21" style="Overlapped">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h2" position="0 -1 20 21" name="hot_count">
+							<Property key="Caption" value="x5" />
+							<Property key="TextOutlineColour" value="#710d30" />
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_blue" position="26 3 64 16" name="hot_descr">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="Left" />
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2_blue" position="94 3 220 22" name="pack_caption">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="Caption" value="#{best_team.pack_title}" />
+					<Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="4 32 400 170" name="units_anim">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 147 400 16">
+					<Property key="Caption" value="#{tournament_canceled.alert.text_reward}" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="14 204 380 26">
+					<Property key="Caption" value="#{best_team.battle_descr}" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_green_button" position="114 234 80 28" name="to_battle" style="Overlapped">
+					<Property key="Caption" value="#{dungeon.info.to_battle}" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="300 234 80 28" name="vip_points">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="214 234 80 28" style="Overlapped" name="buy">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="214 234 80 28" name="buyed">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="Caption" value="#{action_skin.bought}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 304 100 10" name="pointer_panel" />
+			<Widget type="XButton" skin="nx_common_big_pointer_left" position="14 137 29 49" name="prev_button" align="Top Left" style="Overlapped">
+				<UserString key="ClickSound" value="tap_gui" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_big_pointer_right" position="436 137 29 49" name="nex_button" align="Top Left" style="Overlapped">
+				<UserString key="ClickSound" value="tap_gui" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

@@ -1,0 +1,1679 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	12
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"client.context"
+.constant	k3	"model.constants"
+.constant	k4	"map.game_building"
+.constant	k5	"utils.animation"
+.constant	k6	"ui.string"
+.constant	k7	"label"
+.constant	k8	"ui.widgets.label"
+.constant	k9	"popup"
+.constant	k10	"ui.widgets.popup"
+.constant	k11	"class"
+.constant	k12	0.7
+.constant	k13	"_init"
+.constant	k14	"attach_task"
+.constant	k15	"set_visible"
+.constant	k16	"is_active"
+.constant	k17	"on_click"
+.constant	k18	"update_visual"
+.constant	k19	"hide_labels"
+.constant	k20	"update_task_animation"
+.constant	k21	"show_popup"
+.constant	k22	"update_popup_size"
+.constant	k23	"hide"
+.constant	k24	"show"
+.constant	k25	"delete_task"
+.constant	k26	"change_state"
+.constant	k27	"update"
+.constant	k28	"update_animation"
+.constant	k29	"get_start_animations"
+.constant	k30	"get_task_color"
+.constant	k31	"build_outline"
+.constant	k32	"load_animation"
+.constant	k33	"load_visual"
+.constant	k34	"check_touch"
+.constant	k35	"load_point_anim"
+.constant	k36	"show_point_anim"
+.constant	k37	"get_drop_pos"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "client.context"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.constants"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "map.game_building"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "utils.animation"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k5 ; k5 = "utils.animation"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k6 ; k6 = "ui.string"
+.line	7	call          r6     2     2
+.line	9	newtable      r7     0     2
+.line	10	gettabup      r8    u0    k0 ; k0 = "require"
+.line	10	loadk         r9    k8 ; k8 = "ui.widgets.label"
+.line	10	call          r8     2     2
+.line	10	settable      r7    k7    r8 ; k7 = "label"
+.line	11	gettabup      r8    u0    k0 ; k0 = "require"
+.line	11	loadk         r9   k10 ; k10 = "ui.widgets.popup"
+.line	11	call          r8     2     2
+.line	11	settable      r7    k9    r8 ; k9 = "popup"
+.line	14	gettable      r8    r0   k11 ; k11 = "class"
+.line	14	move          r9    r3
+.line	14	call          r8     2     2
+.line	16	loadk         r9   k12 ; k12 = 0.7
+.line	32	closure      r10    f0
+.line	18	settable      r8   k13   r10 ; k13 = "_init"
+.line	44	closure      r10    f1
+.line	34	settable      r8   k14   r10 ; k14 = "attach_task"
+.line	50	closure      r10    f2
+.line	46	settable      r8   k15   r10 ; k15 = "set_visible"
+.line	54	closure      r10    f3
+.line	52	settable      r8   k16   r10 ; k16 = "is_active"
+.line	62	closure      r10    f4
+.line	56	settable      r8   k17   r10 ; k17 = "on_click"
+.line	75	closure      r10    f5
+.line	64	settable      r8   k18   r10 ; k18 = "update_visual"
+.line	81	closure      r10    f6
+.line	77	settable      r8   k19   r10 ; k19 = "hide_labels"
+.line	102	closure      r10    f7
+.line	83	settable      r8   k20   r10 ; k20 = "update_task_animatio" (truncated)
+.line	118	closure      r10    f8
+.line	135	closure      r11    f9
+.line	120	settable      r8   k21   r11 ; k21 = "show_popup"
+.line	146	closure      r11   f10
+.line	137	settable      r8   k22   r11 ; k22 = "update_popup_size"
+.line	182	closure      r11   f11
+.line	148	settable      r8   k23   r11 ; k23 = "hide"
+.line	188	closure      r11   f12
+.line	184	settable      r8   k24   r11 ; k24 = "show"
+.line	196	closure      r11   f13
+.line	190	settable      r8   k25   r11 ; k25 = "delete_task"
+.line	200	closure      r11   f14
+.line	198	settable      r8   k26   r11 ; k26 = "change_state"
+.line	216	closure      r11   f15
+.line	202	settable      r8   k27   r11 ; k27 = "update"
+.line	223	closure      r11   f16
+.line	218	settable      r8   k28   r11 ; k28 = "update_animation"
+.line	228	closure      r11   f17
+.line	225	settable      r8   k29   r11 ; k29 = "get_start_animations"
+.line	243	closure      r11   f18
+.line	230	settable      r8   k30   r11 ; k30 = "get_task_color"
+.line	251	closure      r11   f19
+.line	245	settable      r8   k31   r11 ; k31 = "build_outline"
+.line	263	closure      r11   f20
+.line	253	settable      r8   k32   r11 ; k32 = "load_animation"
+.line	303	closure      r11   f21
+.line	265	settable      r8   k33   r11 ; k33 = "load_visual"
+.line	329	closure      r11   f22
+.line	305	settable      r8   k34   r11 ; k34 = "check_touch"
+.line	340	closure      r11   f23
+.line	331	settable      r8   k35   r11 ; k35 = "load_point_anim"
+.line	346	closure      r11   f24
+.line	342	settable      r8   k36   r11 ; k36 = "show_point_anim"
+.line	353	closure      r11   f25
+.line	348	settable      r8   k37   r11 ; k37 = "get_drop_pos"
+.line	355	return        r8     2
+.line	355	return        r0     1
+
+.function	main/f0
+
+.linedefined	18
+.lastlinedefined	32
+.numparams	1
+.is_vararg	1
+.maxstacksize	4
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	8	true
+.upvalue	null	0	false
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"_image_container"
+.constant	k3	"Sandbox"
+.constant	k4	"ContainerBlend"
+.constant	k5	"_anim_container"
+.constant	k6	"Container"
+.constant	k7	"_labels_container"
+.constant	k8	"_add_anim_container"
+.constant	k9	"_point_container"
+.constant	k10	"_container"
+.constant	k11	"AddObject"
+.constant	k12	"_original_def"
+.constant	k13	"_def"
+.constant	k14	"_timer"
+.constant	k15	0
+.constant	k16	"_image_color"
+.constant	k17	"Color"
+
+.line	19	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	19	gettable      r1    r1    k1 ; k1 = "_init"
+.line	19	move          r2    r0
+.line	19	vararg        r3     0
+.line	19	call          r1     0     1
+.line	20	gettabup      r1    u1    k3 ; k3 = "Sandbox"
+.line	20	gettable      r1    r1    k4 ; k4 = "ContainerBlend"
+.line	20	call          r1     1     2
+.line	20	settable      r0    k2    r1 ; k2 = "_image_container"
+.line	21	gettabup      r1    u1    k3 ; k3 = "Sandbox"
+.line	21	gettable      r1    r1    k6 ; k6 = "Container"
+.line	21	call          r1     1     2
+.line	21	settable      r0    k5    r1 ; k5 = "_anim_container"
+.line	22	gettabup      r1    u1    k3 ; k3 = "Sandbox"
+.line	22	gettable      r1    r1    k6 ; k6 = "Container"
+.line	22	call          r1     1     2
+.line	22	settable      r0    k7    r1 ; k7 = "_labels_container"
+.line	23	gettabup      r1    u1    k3 ; k3 = "Sandbox"
+.line	23	gettable      r1    r1    k6 ; k6 = "Container"
+.line	23	call          r1     1     2
+.line	23	settable      r0    k8    r1 ; k8 = "_add_anim_container"
+.line	24	gettabup      r1    u1    k3 ; k3 = "Sandbox"
+.line	24	gettable      r1    r1    k6 ; k6 = "Container"
+.line	24	call          r1     1     2
+.line	24	settable      r0    k9    r1 ; k9 = "_point_container"
+.line	25	gettable      r1    r0   k10 ; k10 = "_container"
+.line	25	self          r1    r1   k11 ; k11 = "AddObject"
+.line	25	gettable      r3    r0    k2 ; k2 = "_image_container"
+.line	25	call          r1     3     1
+.line	26	gettable      r1    r0   k10 ; k10 = "_container"
+.line	26	self          r1    r1   k11 ; k11 = "AddObject"
+.line	26	gettable      r3    r0    k5 ; k5 = "_anim_container"
+.line	26	call          r1     3     1
+.line	27	gettable      r1    r0   k10 ; k10 = "_container"
+.line	27	self          r1    r1   k11 ; k11 = "AddObject"
+.line	27	gettable      r3    r0    k7 ; k7 = "_labels_container"
+.line	27	call          r1     3     1
+.line	28	gettable      r1    r0   k13 ; k13 = "_def"
+.line	28	settable      r0   k12    r1 ; k12 = "_original_def"
+.line	29	settable      r0   k14   k15 ; k15 = 0
+.line	31	gettable      r1    r0    k2 ; k2 = "_image_container"
+.line	31	gettable      r1    r1   k17 ; k17 = "Color"
+.line	31	settable      r0   k16    r1 ; k16 = "_image_color"
+.line	32	return        r0     1
+
+.function	main/f1
+
+.linedefined	34
+.lastlinedefined	44
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"ipairs"
+.constant	k2	"place"
+.constant	k3	"_def"
+.constant	k4	"place_id"
+.constant	k5	"task"
+.constant	k6	"model"
+.constant	k7	"assignments"
+.constant	k8	"get_task"
+.constant	k9	"task_id"
+.constant	k10	"set_visible"
+.constant	k11	"is_active"
+
+.line	35	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	36	gettabup      r3    u1    k1 ; k1 = "ipairs"
+.line	36	move          r4    r1
+.line	36	call          r3     2     4
+.line	36	jmp            0   l18
+.label	l6
+.line	37	gettable      r8    r7    k2 ; k2 = "place"
+.line	37	gettable      r9    r0    k3 ; k3 = "_def"
+.line	37	gettable      r9    r9    k4 ; k4 = "place_id"
+.line	37	eq             0    r8    r9
+.line	37	jmp            0   l18
+.line	38	gettable      r8    r2    k6 ; k6 = "model"
+.line	38	gettable      r8    r8    k7 ; k7 = "assignments"
+.line	38	self          r8    r8    k8 ; k8 = "get_task"
+.line	38	gettable     r10    r7    k9 ; k9 = "task_id"
+.line	38	call          r8     3     2
+.line	38	settable      r0    k5    r8 ; k5 = "task"
+.line	38	jmp            0   l20
+.label	l18
+.line	36	tforcall      r3     2
+.line	36	tforloop      r5    l6
+.label	l20
+.line	43	self          r3    r0   k10 ; k10 = "set_visible"
+.line	43	self          r5    r0   k11 ; k11 = "is_active"
+.line	43	call          r5     2     0
+.line	43	call          r3     0     1
+.line	44	return        r0     1
+
+.function	main/f2
+
+.linedefined	46
+.lastlinedefined	50
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"_anim_container"
+.constant	k1	"Visible"
+.constant	k2	"_labels_container"
+.constant	k3	"_image_container"
+.constant	k4	"Color"
+.constant	k5	"Sandbox"
+.constant	k6	"#BCBCBC"
+
+.line	47	gettable      r2    r0    k0 ; k0 = "_anim_container"
+.line	47	settable      r2    k1    r1 ; k1 = "Visible"
+.line	48	gettable      r2    r0    k2 ; k2 = "_labels_container"
+.line	48	settable      r2    k1    r1 ; k1 = "Visible"
+.line	49	gettable      r2    r0    k3 ; k3 = "_image_container"
+.line	49	gettabup      r3    u0    k5 ; k5 = "Sandbox"
+.line	49	gettable      r3    r3    k4 ; k4 = "Color"
+.line	49	loadk         r4    k6 ; k6 = "#BCBCBC"
+.line	49	call          r3     2     2
+.line	49	settable      r2    k4    r3 ; k4 = "Color"
+.line	50	return        r0     1
+
+.function	main/f3
+
+.linedefined	52
+.lastlinedefined	54
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/map/task_building.lua"
+
+.constant	k0	"task"
+
+.line	53	gettable      r1    r0    k0 ; k0 = "task"
+.line	53	not           r1    r1
+.line	53	not           r1    r1
+.line	53	return        r1     2
+.line	54	return        r0     1
+
+.function	main/f4
+
+.linedefined	56
+.lastlinedefined	62
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/map/task_building.lua"
+
+.constant	k0	"task"
+.constant	k1	"map"
+.constant	k2	"delegate"
+.constant	k3	"on_task_clicked"
+
+.line	57	gettable      r1    r0    k0 ; k0 = "task"
+.line	57	test          r1     1
+.line	57	jmp            0    l6
+.line	58	return        r0     1
+.line	58	jmp            0   l12
+.label	l6
+.line	60	gettable      r1    r0    k1 ; k1 = "map"
+.line	60	gettable      r1    r1    k2 ; k2 = "delegate"
+.line	60	self          r1    r1    k3 ; k3 = "on_task_clicked"
+.line	60	gettable      r3    r0    k0 ; k0 = "task"
+.line	60	move          r4    r0
+.line	60	call          r1     4     1
+.label	l12
+.line	62	return        r0     1
+
+.function	main/f5
+
+.linedefined	64
+.lastlinedefined	75
+.numparams	1
+.is_vararg	1
+.maxstacksize	4
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	8	true
+.upvalue	null	0	false
+
+.constant	k0	"baseclass"
+.constant	k1	"update_visual"
+.constant	k2	"hide_labels"
+.constant	k3	"task"
+.constant	k4	"_image_container"
+.constant	k5	"Color"
+.constant	k6	"Sandbox"
+.constant	k7	"#ffffff"
+.constant	k8	"update_task_animation"
+.constant	k9	"#BCBCBC"
+
+.line	65	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	65	gettable      r1    r1    k1 ; k1 = "update_visual"
+.line	65	move          r2    r0
+.line	65	call          r1     2     1
+.line	67	self          r1    r0    k2 ; k2 = "hide_labels"
+.line	67	call          r1     2     1
+.line	69	gettable      r1    r0    k3 ; k3 = "task"
+.line	69	test          r1     0
+.line	69	jmp            0   l19
+.line	70	gettable      r1    r0    k4 ; k4 = "_image_container"
+.line	70	gettabup      r2    u1    k6 ; k6 = "Sandbox"
+.line	70	gettable      r2    r2    k5 ; k5 = "Color"
+.line	70	loadk         r3    k7 ; k7 = "#ffffff"
+.line	70	call          r2     2     2
+.line	70	settable      r1    k5    r2 ; k5 = "Color"
+.line	71	self          r1    r0    k8 ; k8 = "update_task_animatio" (truncated)
+.line	71	call          r1     2     1
+.line	71	jmp            0   l25
+.label	l19
+.line	73	gettable      r1    r0    k4 ; k4 = "_image_container"
+.line	73	gettabup      r2    u1    k6 ; k6 = "Sandbox"
+.line	73	gettable      r2    r2    k5 ; k5 = "Color"
+.line	73	loadk         r3    k9 ; k9 = "#BCBCBC"
+.line	73	call          r2     2     2
+.line	73	settable      r1    k5    r2 ; k5 = "Color"
+.label	l25
+.line	75	return        r0     1
+
+.function	main/f6
+
+.linedefined	77
+.lastlinedefined	81
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/map/task_building.lua"
+
+.constant	k0	"lbl_bg"
+.constant	k1	"Visible"
+.constant	k2	false
+.constant	k3	"lbl"
+.constant	k4	"hide_sublabels"
+
+.line	78	gettable      r1    r0    k0 ; k0 = "lbl_bg"
+.line	78	settable      r1    k1    k2 ; k2 = false
+.line	79	gettable      r1    r0    k3 ; k3 = "lbl"
+.line	79	settable      r1    k1    k2 ; k2 = false
+.line	80	self          r1    r0    k4 ; k4 = "hide_sublabels"
+.line	80	call          r1     2     1
+.line	81	return        r0     1
+
+.function	main/f7
+
+.linedefined	83
+.lastlinedefined	102
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	1	true
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"task"
+.constant	k3	"get_state"
+.constant	k4	"_task_state"
+.constant	k5	"get_task_color"
+.constant	k6	"assignments_state"
+.constant	k7	"generated"
+.constant	k8	"rotten"
+.constant	k9	"_skeleton"
+.constant	k10	"controller"
+.constant	k11	"StartAnimation"
+.constant	k12	"Idle"
+.constant	k13	0
+.constant	k14	"accepted"
+.constant	k15	"Clock"
+.constant	k16	"_next_update"
+.constant	k17	"finish_at"
+.constant	k18	"completed"
+.constant	k19	"_anim_container"
+.constant	k20	"Visible"
+.constant	k21	false
+.constant	k22	"show_popup"
+.constant	k23	"set_visible"
+
+.line	84	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	84	self          r1    r1    k1 ; k1 = "server_time"
+.line	84	call          r1     2     2
+.line	85	gettable      r2    r0    k2 ; k2 = "task"
+.line	85	self          r2    r2    k3 ; k3 = "get_state"
+.line	85	move          r4    r1
+.line	85	call          r2     3     2
+.line	86	gettable      r3    r0    k4 ; k4 = "_task_state"
+.line	87	test          r3     0
+.line	87	jmp            0   l13
+.line	87	eq             1    r3    r2
+.line	87	jmp            0   l60
+.label	l13
+.line	88	settable      r0    k4    r2 ; k4 = "_task_state"
+.line	89	self          r4    r0    k5 ; k5 = "get_task_color"
+.line	89	call          r4     2     2
+.line	90	gettabup      r5    u1    k6 ; k6 = "assignments_state"
+.line	90	gettable      r5    r5    k7 ; k7 = "generated"
+.line	90	eq             1    r2    r5
+.line	90	jmp            0   l24
+.line	90	gettabup      r5    u1    k6 ; k6 = "assignments_state"
+.line	90	gettable      r5    r5    k8 ; k8 = "rotten"
+.line	90	eq             0    r2    r5
+.line	90	jmp            0   l33
+.label	l24
+.line	91	gettable      r5    r0    k9 ; k9 = "_skeleton"
+.line	91	gettable      r5    r5   k10 ; k10 = "controller"
+.line	91	self          r5    r5   k11 ; k11 = "StartAnimation"
+.line	91	move          r7    r4
+.line	91	loadk         r8   k12 ; k12 = "Idle"
+.line	91	concat        r7    r7    r8
+.line	91	loadk         r8   k13 ; k13 = 0
+.line	91	call          r5     4     1
+.line	91	jmp            0   l60
+.label	l33
+.line	92	gettabup      r5    u1    k6 ; k6 = "assignments_state"
+.line	92	gettable      r5    r5   k14 ; k14 = "accepted"
+.line	92	eq             0    r2    r5
+.line	92	jmp            0   l47
+.line	93	gettable      r5    r0    k9 ; k9 = "_skeleton"
+.line	93	gettable      r5    r5   k10 ; k10 = "controller"
+.line	93	self          r5    r5   k11 ; k11 = "StartAnimation"
+.line	93	loadk         r7   k15 ; k15 = "Clock"
+.line	93	loadk         r8   k13 ; k13 = 0
+.line	93	call          r5     4     1
+.line	94	gettable      r5    r0    k2 ; k2 = "task"
+.line	94	gettable      r5    r5   k17 ; k17 = "finish_at"
+.line	94	settable      r0   k16    r5 ; k16 = "_next_update"
+.line	94	jmp            0   l60
+.label	l47
+.line	95	gettabup      r5    u1    k6 ; k6 = "assignments_state"
+.line	95	gettable      r5    r5   k18 ; k18 = "completed"
+.line	95	eq             0    r2    r5
+.line	95	jmp            0   l57
+.line	96	gettable      r5    r0   k19 ; k19 = "_anim_container"
+.line	96	settable      r5   k20   k21 ; k21 = false
+.line	97	self          r5    r0   k22 ; k22 = "show_popup"
+.line	97	move          r7    r3
+.line	97	call          r5     3     1
+.line	97	jmp            0   l60
+.label	l57
+.line	99	self          r5    r0   k23 ; k23 = "set_visible"
+.line	99	loadbool      r7     0     0
+.line	99	call          r5     3     1
+.label	l60
+.line	102	return        r0     1
+
+.function	main/f8
+
+.linedefined	104
+.lastlinedefined	118
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	6	true
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"get_rewards"
+.constant	k3	""
+.constant	k4	"ipairs"
+.constant	k5	"int_to_string"
+.constant	k6	"amount"
+.constant	k7	"TRSTR"
+.constant	k8	"icon_"
+.constant	k9	"reward_type"
+.constant	k10	"_tostring"
+.constant	k11	"type"
+.constant	k12	1
+.constant	k13	"\n"
+
+.line	105	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	106	self          r2    r1    k1 ; k1 = "server_time"
+.line	106	call          r2     2     2
+.line	107	self          r3    r0    k2 ; k2 = "get_rewards"
+.line	107	move          r5    r2
+.line	107	call          r3     3     2
+.line	108	loadk         r4    k3 ; k3 = ""
+.line	109	gettabup      r5    u1    k4 ; k4 = "ipairs"
+.line	109	move          r6    r3
+.line	109	call          r5     2     4
+.line	109	jmp            0   l32
+.label	l12
+.line	110	gettabup     r10    u2    k5 ; k5 = "int_to_string"
+.line	110	gettable     r11    r9    k6 ; k6 = "amount"
+.line	110	call         r10     2     2
+.line	110	gettabup     r11    u1    k7 ; k7 = "TRSTR"
+.line	110	loadk        r12    k8 ; k8 = "icon_"
+.line	110	gettabup     r13    u3    k9 ; k9 = "reward_type"
+.line	110	gettable     r13   r13   k10 ; k10 = "_tostring"
+.line	110	gettable     r14    r9   k11 ; k11 = "type"
+.line	110	gettable     r13   r13   r14
+.line	110	concat       r12   r12   r13
+.line	110	gettable     r11   r11   r12
+.line	110	concat       r10   r10   r11
+.line	111	eq             0    r8   k12 ; k12 = 1
+.line	111	jmp            0   l28
+.line	112	move          r4   r10
+.line	112	jmp            0   l32
+.label	l28
+.line	114	move         r11    r4
+.line	114	loadk        r12   k13 ; k13 = "\n"
+.line	114	move         r13   r10
+.line	114	concat        r4   r11   r13
+.label	l32
+.line	109	tforcall      r5     2
+.line	109	tforloop      r7   l12
+.line	117	return        r4     2
+.line	118	return        r0     1
+
+.function	main/f9
+
+.linedefined	120
+.lastlinedefined	135
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	7	true
+.upvalue	null	0	false
+.upvalue	null	10	true
+
+.constant	k0	"_popup"
+.constant	k1	"_root"
+.constant	k2	"GetColorModificator"
+.constant	k3	"Alpha"
+.constant	k4	1
+.constant	k5	"_def"
+.constant	k6	"origin"
+.constant	k7	"popup"
+.constant	k8	"pos"
+.constant	k9	"x"
+.constant	k10	"y"
+.constant	k11	"size"
+.constant	k12	65
+.constant	k13	40
+.constant	k14	"scale"
+.constant	k15	"_label"
+.constant	k16	"Scale"
+.constant	k17	"font"
+.constant	k18	"fonts"
+.constant	k19	"main_10_ol"
+.constant	k20	"set_text"
+.constant	k21	"task"
+.constant	k22	"update_popup_size"
+.constant	k23	"_labels_container"
+.constant	k24	"AddObject"
+
+.line	121	gettable      r2    r0    k0 ; k0 = "_popup"
+.line	121	test          r2     0
+.line	121	jmp            0   l10
+.line	122	gettable      r2    r0    k0 ; k0 = "_popup"
+.line	122	gettable      r2    r2    k1 ; k1 = "_root"
+.line	122	self          r2    r2    k2 ; k2 = "GetColorModificator"
+.line	122	call          r2     2     2
+.line	122	settable      r2    k3    k4 ; k4 = 1
+.line	123	return        r0     1
+.label	l10
+.line	125	gettable      r2    r0    k5 ; k5 = "_def"
+.line	125	gettable      r2    r2    k6 ; k6 = "origin"
+.line	126	gettabup      r3    u0    k7 ; k7 = "popup"
+.line	126	newtable      r4     0     4
+.line	127	newtable      r5     2     0
+.line	127	gettable      r6    r2    k9 ; k9 = "x"
+.line	127	gettable      r7    r2   k10 ; k10 = "y"
+.line	127	setlist       r5     2     1
+.line	127	settable      r4    k8    r5 ; k8 = "pos"
+.line	128	newtable      r5     2     0
+.line	128	loadk         r6   k12 ; k12 = 65
+.line	128	loadk         r7   k13 ; k13 = 40
+.line	128	setlist       r5     2     1
+.line	128	settable      r4   k11    r5 ; k11 = "size"
+.line	129	gettable      r5    r0   k15 ; k15 = "_label"
+.line	129	gettable      r5    r5   k16 ; k16 = "Scale"
+.line	129	settable      r4   k14    r5 ; k14 = "scale"
+.line	130	gettabup      r5    u1   k18 ; k18 = "fonts"
+.line	130	gettable      r5    r5   k19 ; k19 = "main_10_ol"
+.line	130	settable      r4   k17    r5 ; k17 = "font"
+.line	126	call          r3     2     2
+.line	131	settable      r0    k0    r3 ; k0 = "_popup"
+.line	132	gettable      r3    r0    k0 ; k0 = "_popup"
+.line	132	self          r3    r3   k20 ; k20 = "set_text"
+.line	132	getupval      r5    u2
+.line	132	gettable      r6    r0   k21 ; k21 = "task"
+.line	132	call          r5     2     0
+.line	132	call          r3     0     1
+.line	133	self          r3    r0   k22 ; k22 = "update_popup_size"
+.line	133	call          r3     2     1
+.line	134	gettable      r3    r0   k23 ; k23 = "_labels_container"
+.line	134	self          r3    r3   k24 ; k24 = "AddObject"
+.line	134	gettable      r5    r0    k0 ; k0 = "_popup"
+.line	134	gettable      r5    r5    k1 ; k1 = "_root"
+.line	134	call          r3     3     1
+.line	135	return        r0     1
+
+.function	main/f10
+
+.linedefined	137
+.lastlinedefined	146
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/map/task_building.lua"
+
+.constant	k0	"_popup"
+.constant	k1	"_lbl"
+.constant	k2	"get_text_size"
+.constant	k3	"set_size"
+.constant	k4	"_width"
+.constant	k5	"h"
+.constant	k6	17
+.constant	k7	"_root"
+.constant	k8	"Translate"
+.constant	k9	"y"
+.constant	k10	20
+.constant	k11	2
+.constant	k12	"set_pos"
+.constant	k13	"x"
+
+.line	138	gettable      r1    r0    k0 ; k0 = "_popup"
+.line	138	test          r1     1
+.line	138	jmp            0    l5
+.line	139	return        r0     1
+.label	l5
+.line	141	gettable      r1    r0    k0 ; k0 = "_popup"
+.line	141	gettable      r1    r1    k1 ; k1 = "_lbl"
+.line	141	self          r1    r1    k2 ; k2 = "get_text_size"
+.line	141	call          r1     2     2
+.line	142	gettable      r2    r0    k0 ; k0 = "_popup"
+.line	142	self          r2    r2    k3 ; k3 = "set_size"
+.line	142	newtable      r4     2     0
+.line	142	gettable      r5    r0    k0 ; k0 = "_popup"
+.line	142	gettable      r5    r5    k4 ; k4 = "_width"
+.line	142	gettable      r6    r1    k5 ; k5 = "h"
+.line	142	add           r6    r6    k6 ; k6 = 17
+.line	142	setlist       r4     2     1
+.line	142	call          r2     3     1
+.line	143	gettable      r2    r0    k0 ; k0 = "_popup"
+.line	143	gettable      r2    r2    k1 ; k1 = "_lbl"
+.line	143	gettable      r2    r2    k7 ; k7 = "_root"
+.line	143	gettable      r2    r2    k8 ; k8 = "Translate"
+.line	144	gettable      r3    r2    k9 ; k9 = "y"
+.line	144	add           r3    r3   k10 ; k10 = 20
+.line	144	div           r3    r3   k11 ; k11 = 2
+.line	145	gettable      r4    r0    k0 ; k0 = "_popup"
+.line	145	gettable      r4    r4    k1 ; k1 = "_lbl"
+.line	145	self          r4    r4   k12 ; k12 = "set_pos"
+.line	145	newtable      r6     2     0
+.line	145	gettable      r7    r2   k13 ; k13 = "x"
+.line	145	gettable      r8    r2    k9 ; k9 = "y"
+.line	145	add           r8    r8    r3
+.line	145	setlist       r6     2     1
+.line	145	call          r4     3     1
+.line	146	return        r0     1
+
+.function	main/f11
+
+.linedefined	148
+.lastlinedefined	182
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	2	true
+.upvalue	null	4	true
+.upvalue	null	0	false
+.upvalue	null	9	true
+
+.constant	k0	"is_active"
+.constant	k1	"map"
+.constant	k2	"lock_update"
+.constant	k3	"hide_building"
+.constant	k4	"_task_state"
+.constant	k5	"assignments_state"
+.constant	k6	"rewarded"
+.constant	k7	"none"
+.constant	k8	"set_visible"
+.constant	k9	"unlock_update"
+.constant	k10	"get_task_color"
+.constant	k11	"_skeleton"
+.constant	k12	"controller"
+.constant	k13	"StartAnimation"
+.constant	k14	"Disappear"
+.constant	k15	1
+.constant	k16	"_anim_container"
+.constant	k17	"GetColorModificator"
+.constant	k18	"build_sequency"
+.constant	k19	"processor"
+.constant	k20	nil
+.constant	k21	"Sandbox"
+.constant	k22	"ControllerAlpha"
+.constant	k23	"Begin"
+.constant	k24	"Alpha"
+.constant	k25	"End"
+.constant	k26	0.01
+.constant	k27	"time"
+.constant	k28	"on_end"
+.constant	k29	"thread"
+.constant	k30	"AddThread"
+.constant	k31	"Start"
+
+.line	149	self          r1    r0    k0 ; k0 = "is_active"
+.line	149	call          r1     2     2
+.line	149	test          r1     1
+.line	149	jmp            0    l6
+.line	150	return        r0     1
+.label	l6
+.line	152	gettable      r1    r0    k1 ; k1 = "map"
+.line	152	self          r1    r1    k2 ; k2 = "lock_update"
+.line	152	move          r3    r0
+.line	152	call          r1     3     1
+.line	153	gettable      r1    r0    k1 ; k1 = "map"
+.line	153	self          r1    r1    k3 ; k3 = "hide_building"
+.line	153	move          r3    r0
+.line	153	call          r1     3     1
+.line	154	gettable      r1    r0    k4 ; k4 = "_task_state"
+.line	154	test          r1     0
+.line	154	jmp            0   l35
+.line	154	gettable      r1    r0    k4 ; k4 = "_task_state"
+.line	154	gettabup      r2    u0    k5 ; k5 = "assignments_state"
+.line	154	gettable      r2    r2    k6 ; k6 = "rewarded"
+.line	154	eq             1    r1    r2
+.line	154	jmp            0   l27
+.line	154	gettable      r1    r0    k4 ; k4 = "_task_state"
+.line	154	gettabup      r2    u0    k5 ; k5 = "assignments_state"
+.line	154	gettable      r2    r2    k7 ; k7 = "none"
+.line	154	eq             0    r1    r2
+.line	154	jmp            0   l35
+.label	l27
+.line	155	self          r1    r0    k8 ; k8 = "set_visible"
+.line	155	loadbool      r3     0     0
+.line	155	call          r1     3     1
+.line	156	gettable      r1    r0    k1 ; k1 = "map"
+.line	156	self          r1    r1    k9 ; k9 = "unlock_update"
+.line	156	move          r3    r0
+.line	156	call          r1     3     1
+.line	156	jmp            0   l78
+.label	l35
+.line	158	self          r1    r0   k10 ; k10 = "get_task_color"
+.line	158	call          r1     2     2
+.line	159	gettable      r2    r0   k11 ; k11 = "_skeleton"
+.line	159	gettable      r2    r2   k12 ; k12 = "controller"
+.line	159	self          r2    r2   k13 ; k13 = "StartAnimation"
+.line	159	move          r4    r1
+.line	159	loadk         r5   k14 ; k14 = "Disappear"
+.line	159	concat        r4    r4    r5
+.line	159	loadk         r5   k15 ; k15 = 1
+.line	159	call          r2     4     1
+.line	160	gettable      r2    r0   k16 ; k16 = "_anim_container"
+.line	160	self          r2    r2   k17 ; k17 = "GetColorModificator"
+.line	160	call          r2     2     2
+.line	161	gettabup      r3    u1   k18 ; k18 = "build_sequency"
+.line	161	newtable      r4     1     1
+.line	162	settable      r4   k19   k20 ; k20 = nil
+.line	162	newtable      r5     1     2
+.line	163	newtable      r6     1     0
+.line	164	newtable      r7     1     2
+.line	166	gettabup      r8    u2   k21 ; k21 = "Sandbox"
+.line	166	gettable      r8    r8   k22 ; k22 = "ControllerAlpha"
+.line	166	move          r9    r2
+.line	166	call          r8     2     2
+.line	167	gettable      r9    r2   k24 ; k24 = "Alpha"
+.line	167	settable      r7   k23    r9 ; k23 = "Begin"
+.line	168	settable      r7   k25   k26 ; k26 = 0.01
+.line	169	setlist       r7     1     1
+.line	170	setlist       r6     1     1
+.line	171	getupval      r7    u3
+.line	171	settable      r5   k27    r7 ; k27 = "time"
+.line	176	closure       r7    f0
+.line	176	settable      r5   k28    r7 ; k28 = "on_end"
+.line	177	setlist       r5     1     1
+.line	178	setlist       r4     1     1
+.line	161	call          r3     2     2
+.line	179	gettable      r4    r0    k1 ; k1 = "map"
+.line	179	gettable      r4    r4   k29 ; k29 = "thread"
+.line	179	self          r4    r4   k30 ; k30 = "AddThread"
+.line	179	move          r6    r3
+.line	179	call          r4     3     1
+.line	180	self          r4    r3   k31 ; k31 = "Start"
+.line	180	call          r4     2     1
+.line	180	jmp            2   l78
+.label	l78
+.line	182	return        r0     1
+
+.function	main/f11/f0
+
+.linedefined	172
+.lastlinedefined	176
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	0	true
+.upvalue	null	2	true
+
+.constant	k0	"set_visible"
+.constant	k1	"Alpha"
+.constant	k2	1
+.constant	k3	"map"
+.constant	k4	"unlock_update"
+
+.line	173	getupval      r0    u0
+.line	173	self          r0    r0    k0 ; k0 = "set_visible"
+.line	173	loadbool      r2     0     0
+.line	173	call          r0     3     1
+.line	174	settabup      u1    k1    k2 ; k2 = 1
+.line	175	gettabup      r0    u0    k3 ; k3 = "map"
+.line	175	self          r0    r0    k4 ; k4 = "unlock_update"
+.line	175	getupval      r2    u0
+.line	175	call          r0     3     1
+.line	176	return        r0     1
+
+.function	main/f12
+
+.linedefined	184
+.lastlinedefined	188
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/map/task_building.lua"
+
+.constant	k0	"get_task_color"
+.constant	k1	"_skeleton"
+.constant	k2	"controller"
+.constant	k3	"StartAnimation"
+.constant	k4	"Appear"
+.constant	k5	1
+.constant	k6	"AddAnimation"
+.constant	k7	"Idle"
+.constant	k8	0
+
+.line	185	self          r1    r0    k0 ; k0 = "get_task_color"
+.line	185	call          r1     2     2
+.line	186	gettable      r2    r0    k1 ; k1 = "_skeleton"
+.line	186	gettable      r2    r2    k2 ; k2 = "controller"
+.line	186	self          r2    r2    k3 ; k3 = "StartAnimation"
+.line	186	move          r4    r1
+.line	186	loadk         r5    k4 ; k4 = "Appear"
+.line	186	concat        r4    r4    r5
+.line	186	loadk         r5    k5 ; k5 = 1
+.line	186	call          r2     4     1
+.line	187	gettable      r2    r0    k1 ; k1 = "_skeleton"
+.line	187	gettable      r2    r2    k2 ; k2 = "controller"
+.line	187	self          r2    r2    k6 ; k6 = "AddAnimation"
+.line	187	move          r4    r1
+.line	187	loadk         r5    k7 ; k7 = "Idle"
+.line	187	concat        r4    r4    r5
+.line	187	loadk         r5    k8 ; k8 = 0
+.line	187	call          r2     4     1
+.line	188	return        r0     1
+
+.function	main/f13
+
+.linedefined	190
+.lastlinedefined	196
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/map/task_building.lua"
+
+.constant	k0	"task"
+.constant	k1	nil
+.constant	k2	"_next_update"
+.constant	k3	"_popup"
+.constant	k4	"_root"
+.constant	k5	"GetColorModificator"
+.constant	k6	"Alpha"
+.constant	k7	0
+
+.line	191	settable      r0    k0    k1 ; k1 = nil
+.line	192	settable      r0    k2    k1 ; k1 = nil
+.line	193	gettable      r1    r0    k3 ; k3 = "_popup"
+.line	193	test          r1     0
+.line	193	jmp            0   l11
+.line	194	gettable      r1    r0    k3 ; k3 = "_popup"
+.line	194	gettable      r1    r1    k4 ; k4 = "_root"
+.line	194	self          r1    r1    k5 ; k5 = "GetColorModificator"
+.line	194	call          r1     2     2
+.line	194	settable      r1    k6    k7 ; k7 = 0
+.label	l11
+.line	196	return        r0     1
+
+.function	main/f14
+
+.linedefined	198
+.lastlinedefined	200
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/map/task_building.lua"
+
+.constant	k0	"set_notification"
+
+.line	199	self          r2    r0    k0 ; k0 = "set_notification"
+.line	199	move          r4    r1
+.line	199	call          r2     3     1
+.line	200	return        r0     1
+
+.function	main/f15
+
+.linedefined	202
+.lastlinedefined	216
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	8	true
+.upvalue	null	1	true
+
+.constant	k0	"baseclass"
+.constant	k1	"update"
+.constant	k2	"_timer"
+.constant	k3	0
+.constant	k4	1
+.constant	k5	"_next_update"
+.constant	k6	"instance"
+.constant	k7	"server_time"
+.constant	k8	nil
+.constant	k9	"update_visual"
+
+.line	203	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	203	gettable      r2    r2    k1 ; k1 = "update"
+.line	203	move          r3    r0
+.line	203	move          r4    r1
+.line	203	call          r2     3     1
+.line	204	gettable      r2    r0    k2 ; k2 = "_timer"
+.line	204	sub           r2    r2    r1
+.line	204	settable      r0    k2    r2 ; k2 = "_timer"
+.line	205	gettable      r2    r0    k2 ; k2 = "_timer"
+.line	205	lt             0    r2    k3 ; k3 = 0
+.line	205	jmp            0   l27
+.line	206	gettable      r2    r0    k2 ; k2 = "_timer"
+.line	206	add           r2    r2    k4 ; k4 = 1
+.line	206	settable      r0    k2    r2 ; k2 = "_timer"
+.line	207	gettable      r2    r0    k5 ; k5 = "_next_update"
+.line	207	test          r2     0
+.line	207	jmp            0   l27
+.line	208	gettabup      r2    u1    k6 ; k6 = "instance"
+.line	209	self          r3    r2    k7 ; k7 = "server_time"
+.line	209	call          r3     2     2
+.line	210	gettable      r4    r0    k5 ; k5 = "_next_update"
+.line	210	lt             0    r4    r3
+.line	210	jmp            0   l27
+.line	211	settable      r0    k5    k8 ; k8 = nil
+.line	212	self          r4    r0    k9 ; k9 = "update_visual"
+.line	212	call          r4     2     1
+.label	l27
+.line	216	return        r0     1
+
+.function	main/f16
+
+.linedefined	218
+.lastlinedefined	223
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/map/task_building.lua"
+
+.constant	k0	"_skeleton"
+.constant	k1	"get_task_color"
+.constant	k2	"controller"
+.constant	k3	"AddAnimation"
+.constant	k4	"Idle"
+.constant	k5	0
+
+.line	219	gettable      r2    r0    k0 ; k0 = "_skeleton"
+.line	219	test          r2     0
+.line	219	jmp            0   l14
+.line	220	self          r2    r0    k1 ; k1 = "get_task_color"
+.line	220	call          r2     2     2
+.line	221	gettable      r3    r0    k0 ; k0 = "_skeleton"
+.line	221	gettable      r3    r3    k2 ; k2 = "controller"
+.line	221	self          r3    r3    k3 ; k3 = "AddAnimation"
+.line	221	move          r5    r2
+.line	221	loadk         r6    k4 ; k4 = "Idle"
+.line	221	concat        r5    r5    r6
+.line	221	loadk         r6    k5 ; k5 = 0
+.line	221	call          r3     4     1
+.label	l14
+.line	223	return        r0     1
+
+.function	main/f17
+
+.linedefined	225
+.lastlinedefined	228
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/map/task_building.lua"
+
+.constant	k0	"get_task_color"
+.constant	k1	"Idle"
+
+.line	226	self          r1    r0    k0 ; k0 = "get_task_color"
+.line	226	call          r1     2     2
+.line	227	newtable      r2     1     0
+.line	227	move          r3    r1
+.line	227	loadk         r4    k1 ; k1 = "Idle"
+.line	227	concat        r3    r3    r4
+.line	227	setlist       r2     1     1
+.line	227	return        r2     2
+.line	228	return        r0     1
+
+.function	main/f18
+
+.linedefined	230
+.lastlinedefined	243
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"task"
+.constant	k1	"Green_"
+.constant	k2	"complexity"
+.constant	k3	"assignments_complexity"
+.constant	k4	"hard"
+.constant	k5	"Red_"
+.constant	k6	"normal"
+.constant	k7	"Yellow_"
+
+.line	231	gettable      r1    r0    k0 ; k0 = "task"
+.line	231	test          r1     1
+.line	231	jmp            0    l7
+.line	232	loadk         r1    k1 ; k1 = "Green_"
+.line	232	return        r1     2
+.line	232	jmp            0   l25
+.label	l7
+.line	234	gettable      r1    r0    k0 ; k0 = "task"
+.line	234	gettable      r1    r1    k2 ; k2 = "complexity"
+.line	235	gettabup      r2    u0    k3 ; k3 = "assignments_complexi" (truncated)
+.line	235	gettable      r2    r2    k4 ; k4 = "hard"
+.line	235	eq             0    r1    r2
+.line	235	jmp            0   l16
+.line	236	loadk         r2    k5 ; k5 = "Red_"
+.line	236	return        r2     2
+.line	236	jmp            0   l25
+.label	l16
+.line	237	gettabup      r2    u0    k3 ; k3 = "assignments_complexi" (truncated)
+.line	237	gettable      r2    r2    k6 ; k6 = "normal"
+.line	237	eq             0    r1    r2
+.line	237	jmp            0   l23
+.line	238	loadk         r2    k7 ; k7 = "Yellow_"
+.line	238	return        r2     2
+.line	238	jmp            0   l25
+.label	l23
+.line	240	loadk         r2    k1 ; k1 = "Green_"
+.line	240	return        r2     2
+.label	l25
+.line	243	return        r0     1
+
+.function	main/f19
+
+.linedefined	245
+.lastlinedefined	251
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	8	true
+
+.constant	k0	"_skeleton"
+.constant	k1	nil
+.constant	k2	"baseclass"
+.constant	k3	"build_outline"
+
+.line	246	gettable      r1    r0    k0 ; k0 = "_skeleton"
+.line	247	settable      r0    k0    k1 ; k1 = nil
+.line	248	gettabup      r2    u0    k2 ; k2 = "baseclass"
+.line	248	gettable      r2    r2    k3 ; k3 = "build_outline"
+.line	248	move          r3    r0
+.line	248	call          r2     2     1
+.line	250	settable      r0    k0    r1 ; k0 = "_skeleton"
+.line	251	return        r0     1
+
+.function	main/f20
+
+.linedefined	253
+.lastlinedefined	263
+.numparams	4
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"play_skeleton_animation"
+.constant	k1	"skelet"
+.constant	k2	"/"
+.constant	k3	"map"
+.constant	k4	"images_prefix"
+.constant	k5	".nxa"
+.constant	k6	"scale"
+.constant	k7	1
+.constant	k8	"mix"
+.constant	k9	0
+.constant	k10	"container"
+.constant	k11	"_anim_container"
+.constant	k12	"thread"
+.constant	k13	"dnt_remove"
+.constant	k14	true
+.constant	k15	"play"
+.constant	k16	"get_start_animations"
+
+.line	254	gettabup      r4    u0    k0 ; k0 = "play_skeleton_animat" (truncated)
+.line	254	newtable      r5     0     7
+.line	255	loadk         r6    k2 ; k2 = "/"
+.line	255	gettable      r7    r0    k3 ; k3 = "map"
+.line	255	gettable      r7    r7    k4 ; k4 = "images_prefix"
+.line	255	move          r8    r1
+.line	255	loadk         r9    k5 ; k5 = ".nxa"
+.line	255	concat        r6    r6    r9
+.line	255	settable      r5    k1    r6 ; k1 = "skelet"
+.line	256	testset       r6    r2     1
+.line	256	jmp            0   l13
+.line	256	loadk         r6    k7 ; k7 = 1
+.label	l13
+.line	256	settable      r5    k6    r6 ; k6 = "scale"
+.line	257	settable      r5    k8    k9 ; k9 = 0
+.line	258	testset       r6    r3     1
+.line	258	jmp            0   l18
+.line	258	gettable      r6    r0   k11 ; k11 = "_anim_container"
+.label	l18
+.line	258	settable      r5   k10    r6 ; k10 = "container"
+.line	259	gettable      r6    r0    k3 ; k3 = "map"
+.line	259	gettable      r6    r6   k12 ; k12 = "thread"
+.line	259	settable      r5   k12    r6 ; k12 = "thread"
+.line	260	settable      r5   k13   k14 ; k14 = true
+.line	261	self          r6    r0   k16 ; k16 = "get_start_animations"
+.line	261	call          r6     2     2
+.line	261	settable      r5   k15    r6 ; k15 = "play"
+.line	254	tailcall      r4     2
+.line	262	return        r4     0
+.line	263	return        r0     1
+
+.function	main/f21
+
+.linedefined	265
+.lastlinedefined	303
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"update_position"
+.constant	k1	"_container"
+.constant	k2	"Order"
+.constant	k3	"get_order"
+.constant	k4	"_def"
+.constant	k5	"image"
+.constant	k6	""
+.constant	k7	"_sprite"
+.constant	k8	"Sandbox"
+.constant	k9	"ColorizedSprite"
+.constant	k10	"_image"
+.constant	k11	"load_image"
+.constant	k12	"image_offset"
+.constant	k13	"Hotspot"
+.constant	k14	"x"
+.constant	k15	"y"
+.constant	k16	"Image"
+.constant	k17	"_image_container"
+.constant	k18	"AddObject"
+.constant	k19	"animation"
+.constant	k20	"_skeleton"
+.constant	k21	"load_animation"
+.constant	k22	"scale"
+.constant	k23	"_anim_container"
+.constant	k24	"mask"
+.constant	k25	"_mask"
+.constant	k26	"mask_offset"
+.constant	k27	"add_anim"
+.constant	k28	"_bg_anim_skeleton"
+.constant	k29	"_add_anim_container"
+.constant	k30	"controller"
+.constant	k31	"StartAnimation"
+.constant	k32	"Loop"
+.constant	k33	0
+.constant	k34	"GetTransformModificator"
+.constant	k35	"Translate"
+.constant	k36	"Vector2f"
+.constant	k37	"add_anim_offset"
+.constant	k38	"load_point_anim"
+.constant	k39	"add_label"
+.constant	k40	"update_visual"
+
+.line	267	self          r1    r0    k0 ; k0 = "update_position"
+.line	267	call          r1     2     1
+.line	268	gettable      r1    r0    k1 ; k1 = "_container"
+.line	268	self          r2    r0    k3 ; k3 = "get_order"
+.line	268	call          r2     2     2
+.line	268	settable      r1    k2    r2 ; k2 = "Order"
+.line	271	gettable      r1    r0    k4 ; k4 = "_def"
+.line	271	gettable      r1    r1    k5 ; k5 = "image"
+.line	271	test          r1     0
+.line	271	jmp            0   l47
+.line	271	gettable      r1    r0    k4 ; k4 = "_def"
+.line	271	gettable      r1    r1    k5 ; k5 = "image"
+.line	271	eq             1    r1    k6 ; k6 = ""
+.line	271	jmp            0   l47
+.line	272	gettabup      r1    u0    k8 ; k8 = "Sandbox"
+.line	272	gettable      r1    r1    k9 ; k9 = "ColorizedSprite"
+.line	272	call          r1     1     2
+.line	272	settable      r0    k7    r1 ; k7 = "_sprite"
+.line	273	self          r1    r0   k11 ; k11 = "load_image"
+.line	273	gettable      r3    r0    k4 ; k4 = "_def"
+.line	273	gettable      r3    r3    k5 ; k5 = "image"
+.line	273	call          r1     3     2
+.line	273	settable      r0   k10    r1 ; k10 = "_image"
+.line	274	gettable      r1    r0    k4 ; k4 = "_def"
+.line	274	gettable      r1    r1   k12 ; k12 = "image_offset"
+.line	274	test          r1     0
+.line	274	jmp            0   l40
+.line	275	gettable      r1    r0   k10 ; k10 = "_image"
+.line	275	newtable      r2     2     0
+.line	275	gettable      r3    r0    k4 ; k4 = "_def"
+.line	275	gettable      r3    r3   k12 ; k12 = "image_offset"
+.line	275	gettable      r3    r3   k14 ; k14 = "x"
+.line	275	unm           r3    r3
+.line	275	gettable      r4    r0    k4 ; k4 = "_def"
+.line	275	gettable      r4    r4   k12 ; k12 = "image_offset"
+.line	275	gettable      r4    r4   k15 ; k15 = "y"
+.line	275	unm           r4    r4
+.line	275	setlist       r2     2     1
+.line	275	settable      r1   k13    r2 ; k13 = "Hotspot"
+.label	l40
+.line	277	gettable      r1    r0    k7 ; k7 = "_sprite"
+.line	277	gettable      r2    r0   k10 ; k10 = "_image"
+.line	277	settable      r1   k16    r2 ; k16 = "Image"
+.line	278	gettable      r1    r0   k17 ; k17 = "_image_container"
+.line	278	self          r1    r1   k18 ; k18 = "AddObject"
+.line	278	gettable      r3    r0    k7 ; k7 = "_sprite"
+.line	278	call          r1     3     1
+.label	l47
+.line	281	gettable      r1    r0    k4 ; k4 = "_def"
+.line	281	gettable      r1    r1   k19 ; k19 = "animation"
+.line	281	test          r1     0
+.line	281	jmp            0   l63
+.line	281	gettable      r1    r0    k4 ; k4 = "_def"
+.line	281	gettable      r1    r1   k19 ; k19 = "animation"
+.line	281	eq             1    r1    k6 ; k6 = ""
+.line	281	jmp            0   l63
+.line	282	self          r1    r0   k21 ; k21 = "load_animation"
+.line	282	gettable      r3    r0    k4 ; k4 = "_def"
+.line	282	gettable      r3    r3   k19 ; k19 = "animation"
+.line	282	gettable      r4    r0    k4 ; k4 = "_def"
+.line	282	gettable      r4    r4   k22 ; k22 = "scale"
+.line	282	gettable      r5    r0   k23 ; k23 = "_anim_container"
+.line	282	call          r1     5     2
+.line	282	settable      r0   k20    r1 ; k20 = "_skeleton"
+.label	l63
+.line	285	gettable      r1    r0    k4 ; k4 = "_def"
+.line	285	gettable      r1    r1   k24 ; k24 = "mask"
+.line	285	test          r1     0
+.line	285	jmp            0   l92
+.line	285	gettable      r1    r0    k4 ; k4 = "_def"
+.line	285	gettable      r1    r1   k24 ; k24 = "mask"
+.line	285	eq             1    r1    k6 ; k6 = ""
+.line	285	jmp            0   l92
+.line	286	self          r1    r0   k11 ; k11 = "load_image"
+.line	286	gettable      r3    r0    k4 ; k4 = "_def"
+.line	286	gettable      r3    r3   k24 ; k24 = "mask"
+.line	286	call          r1     3     2
+.line	286	settable      r0   k25    r1 ; k25 = "_mask"
+.line	287	gettable      r1    r0    k4 ; k4 = "_def"
+.line	287	gettable      r1    r1   k26 ; k26 = "mask_offset"
+.line	287	test          r1     0
+.line	287	jmp            0   l92
+.line	288	gettable      r1    r0   k25 ; k25 = "_mask"
+.line	288	newtable      r2     2     0
+.line	288	gettable      r3    r0    k4 ; k4 = "_def"
+.line	288	gettable      r3    r3   k26 ; k26 = "mask_offset"
+.line	288	gettable      r3    r3   k14 ; k14 = "x"
+.line	288	unm           r3    r3
+.line	288	gettable      r4    r0    k4 ; k4 = "_def"
+.line	288	gettable      r4    r4   k26 ; k26 = "mask_offset"
+.line	288	gettable      r4    r4   k15 ; k15 = "y"
+.line	288	unm           r4    r4
+.line	288	setlist       r2     2     1
+.line	288	settable      r1   k13    r2 ; k13 = "Hotspot"
+.label	l92
+.line	292	gettable      r1    r0    k4 ; k4 = "_def"
+.line	292	gettable      r1    r1   k27 ; k27 = "add_anim"
+.line	292	test          r1     0
+.line	292	jmp            0  l130
+.line	292	gettable      r1    r0    k4 ; k4 = "_def"
+.line	292	gettable      r1    r1   k27 ; k27 = "add_anim"
+.line	292	eq             1    r1    k6 ; k6 = ""
+.line	292	jmp            0  l130
+.line	293	self          r1    r0   k21 ; k21 = "load_animation"
+.line	293	gettable      r3    r0    k4 ; k4 = "_def"
+.line	293	gettable      r3    r3   k27 ; k27 = "add_anim"
+.line	293	loadnil       r4     0
+.line	293	gettable      r5    r0   k29 ; k29 = "_add_anim_container"
+.line	293	call          r1     5     2
+.line	293	settable      r0   k28    r1 ; k28 = "_bg_anim_skeleton"
+.line	294	gettable      r1    r0   k28 ; k28 = "_bg_anim_skeleton"
+.line	294	gettable      r1    r1   k30 ; k30 = "controller"
+.line	294	self          r1    r1   k31 ; k31 = "StartAnimation"
+.line	294	loadk         r3   k32 ; k32 = "Loop"
+.line	294	loadk         r4   k33 ; k33 = 0
+.line	294	call          r1     4     1
+.line	295	gettable      r1    r0   k17 ; k17 = "_image_container"
+.line	295	self          r1    r1   k18 ; k18 = "AddObject"
+.line	295	gettable      r3    r0   k29 ; k29 = "_add_anim_container"
+.line	295	call          r1     3     1
+.line	296	gettable      r1    r0   k29 ; k29 = "_add_anim_container"
+.line	296	self          r1    r1   k34 ; k34 = "GetTransformModifica" (truncated)
+.line	296	call          r1     2     2
+.line	297	gettabup      r2    u0    k8 ; k8 = "Sandbox"
+.line	297	gettable      r2    r2   k36 ; k36 = "Vector2f"
+.line	297	gettable      r3    r0    k4 ; k4 = "_def"
+.line	297	gettable      r3    r3   k37 ; k37 = "add_anim_offset"
+.line	297	gettable      r3    r3   k14 ; k14 = "x"
+.line	297	gettable      r4    r0    k4 ; k4 = "_def"
+.line	297	gettable      r4    r4   k37 ; k37 = "add_anim_offset"
+.line	297	gettable      r4    r4   k15 ; k15 = "y"
+.line	297	call          r2     3     2
+.line	297	settable      r1   k35    r2 ; k35 = "Translate"
+.label	l130
+.line	300	self          r1    r0   k38 ; k38 = "load_point_anim"
+.line	300	call          r1     2     1
+.line	301	self          r1    r0   k39 ; k39 = "add_label"
+.line	301	call          r1     2     1
+.line	302	self          r1    r0   k40 ; k40 = "update_visual"
+.line	302	call          r1     2     1
+.line	303	return        r0     1
+
+.function	main/f22
+
+.linedefined	305
+.lastlinedefined	329
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	8	true
+.upvalue	null	0	false
+
+.constant	k0	"is_active"
+.constant	k1	"_label"
+.constant	k2	nil
+.constant	k3	"baseclass"
+.constant	k4	"check_touch"
+.constant	k5	"Sandbox"
+.constant	k6	"Vector2f"
+.constant	k7	"x"
+.constant	k8	"y"
+.constant	k9	"_popup"
+.constant	k10	"_root"
+.constant	k11	"GlobalToLocal"
+.constant	k12	"check_over"
+.constant	k13	"_skeleton"
+.constant	k14	"container"
+.constant	k15	"object"
+.constant	k16	"CheckHitLocal"
+.constant	k17	"application"
+.constant	k18	"resources"
+
+.line	306	self          r2    r0    k0 ; k0 = "is_active"
+.line	306	call          r2     2     2
+.line	306	test          r2     1
+.line	306	jmp            0    l7
+.line	307	loadbool      r2     0     0
+.line	307	return        r2     2
+.label	l7
+.line	309	gettable      r2    r0    k1 ; k1 = "_label"
+.line	310	settable      r0    k1    k2 ; k2 = nil
+.line	311	gettabup      r3    u0    k3 ; k3 = "baseclass"
+.line	311	gettable      r3    r3    k4 ; k4 = "check_touch"
+.line	311	move          r4    r0
+.line	311	move          r5    r1
+.line	311	call          r3     3     2
+.line	312	settable      r0    k1    r2 ; k1 = "_label"
+.line	313	test          r3     0
+.line	313	jmp            0   l19
+.line	314	loadbool      r4     1     0
+.line	314	return        r4     2
+.label	l19
+.line	316	gettabup      r4    u1    k5 ; k5 = "Sandbox"
+.line	316	gettable      r4    r4    k6 ; k6 = "Vector2f"
+.line	316	gettable      r5    r1    k7 ; k7 = "x"
+.line	316	gettable      r6    r1    k8 ; k8 = "y"
+.line	316	call          r4     3     2
+.line	317	gettable      r5    r0    k9 ; k9 = "_popup"
+.line	317	test          r5     0
+.line	317	jmp            0   l40
+.line	318	gettable      r5    r0    k9 ; k9 = "_popup"
+.line	318	gettable      r5    r5   k10 ; k10 = "_root"
+.line	318	self          r5    r5   k11 ; k11 = "GlobalToLocal"
+.line	318	move          r7    r4
+.line	318	call          r5     3     2
+.line	319	gettable      r6    r0    k9 ; k9 = "_popup"
+.line	319	self          r6    r6   k12 ; k12 = "check_over"
+.line	319	move          r8    r5
+.line	319	call          r6     3     2
+.line	319	test          r6     0
+.line	319	jmp            0   l40
+.line	320	loadbool      r6     1     0
+.line	320	return        r6     2
+.label	l40
+.line	323	loadbool      r5     0     0
+.line	324	gettable      r6    r0   k13 ; k13 = "_skeleton"
+.line	324	test          r6     0
+.line	324	jmp            0   l57
+.line	325	gettable      r6    r0   k13 ; k13 = "_skeleton"
+.line	325	gettable      r6    r6   k14 ; k14 = "container"
+.line	325	self          r6    r6   k11 ; k11 = "GlobalToLocal"
+.line	325	move          r8    r4
+.line	325	call          r6     3     2
+.line	326	gettable      r7    r0   k13 ; k13 = "_skeleton"
+.line	326	gettable      r7    r7   k15 ; k15 = "object"
+.line	326	self          r7    r7   k16 ; k16 = "CheckHitLocal"
+.line	326	move          r9    r6
+.line	326	gettabup     r10    u1   k17 ; k17 = "application"
+.line	326	gettable     r10   r10   k18 ; k18 = "resources"
+.line	326	call          r7     4     2
+.line	326	move          r5    r7
+.label	l57
+.line	328	return        r5     2
+.line	329	return        r0     1
+
+.function	main/f23
+
+.linedefined	331
+.lastlinedefined	340
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/map/task_building.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"_point_anim"
+.constant	k1	"load_animation"
+.constant	k2	"point"
+.constant	k3	"_point_container"
+.constant	k4	"_anim_container"
+.constant	k5	"AddObject"
+.constant	k6	"GetTransformModificator"
+.constant	k7	"_def"
+.constant	k8	"point_offset"
+.constant	k9	"x"
+.constant	k10	0
+.constant	k11	"y"
+.constant	k12	"Translate"
+.constant	k13	"Sandbox"
+.constant	k14	"Vector2f"
+.constant	k15	15
+.constant	k16	120
+.constant	k17	"controller"
+.constant	k18	"StartAnimation"
+.constant	k19	"Idle"
+.constant	k20	1
+.constant	k21	"SetTime"
+.constant	k22	6.6
+
+.line	332	self          r1    r0    k1 ; k1 = "load_animation"
+.line	332	loadk         r3    k2 ; k2 = "point"
+.line	332	loadnil       r4     0
+.line	332	gettable      r5    r0    k3 ; k3 = "_point_container"
+.line	332	call          r1     5     2
+.line	332	settable      r0    k0    r1 ; k0 = "_point_anim"
+.line	333	gettable      r1    r0    k4 ; k4 = "_anim_container"
+.line	333	self          r1    r1    k5 ; k5 = "AddObject"
+.line	333	gettable      r3    r0    k3 ; k3 = "_point_container"
+.line	333	call          r1     3     1
+.line	334	gettable      r1    r0    k3 ; k3 = "_point_container"
+.line	334	self          r1    r1    k6 ; k6 = "GetTransformModifica" (truncated)
+.line	334	call          r1     2     2
+.line	335	gettable      r2    r0    k7 ; k7 = "_def"
+.line	335	gettable      r2    r2    k8 ; k8 = "point_offset"
+.line	335	test          r2     0
+.line	335	jmp            0   l23
+.line	335	gettable      r2    r0    k7 ; k7 = "_def"
+.line	335	gettable      r2    r2    k8 ; k8 = "point_offset"
+.line	335	gettable      r2    r2    k9 ; k9 = "x"
+.line	335	test          r2     1
+.line	335	jmp            0   l24
+.label	l23
+.line	335	loadk         r2   k10 ; k10 = 0
+.label	l24
+.line	336	gettable      r3    r0    k7 ; k7 = "_def"
+.line	336	gettable      r3    r3    k8 ; k8 = "point_offset"
+.line	336	test          r3     0
+.line	336	jmp            0   l33
+.line	336	gettable      r3    r0    k7 ; k7 = "_def"
+.line	336	gettable      r3    r3    k8 ; k8 = "point_offset"
+.line	336	gettable      r3    r3   k11 ; k11 = "y"
+.line	336	test          r3     1
+.line	336	jmp            0   l34
+.label	l33
+.line	336	loadk         r3   k10 ; k10 = 0
+.label	l34
+.line	337	gettabup      r4    u0   k13 ; k13 = "Sandbox"
+.line	337	gettable      r4    r4   k14 ; k14 = "Vector2f"
+.line	337	add           r5   k15    r2 ; k15 = 15
+.line	337	add           r6   k16    r3 ; k16 = 120
+.line	337	call          r4     3     2
+.line	337	settable      r1   k12    r4 ; k12 = "Translate"
+.line	338	gettable      r4    r0    k0 ; k0 = "_point_anim"
+.line	338	gettable      r4    r4   k17 ; k17 = "controller"
+.line	338	self          r4    r4   k18 ; k18 = "StartAnimation"
+.line	338	loadk         r6   k19 ; k19 = "Idle"
+.line	338	loadk         r7   k20 ; k20 = 1
+.line	338	call          r4     4     1
+.line	339	gettable      r4    r0    k0 ; k0 = "_point_anim"
+.line	339	gettable      r4    r4   k17 ; k17 = "controller"
+.line	339	self          r4    r4   k21 ; k21 = "SetTime"
+.line	339	loadk         r6   k22 ; k22 = 6.6
+.line	339	call          r4     3     1
+.line	340	return        r0     1
+
+.function	main/f24
+
+.linedefined	342
+.lastlinedefined	346
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/map/task_building.lua"
+
+.constant	k0	"_point_anim"
+.constant	k1	"controller"
+.constant	k2	"StartAnimation"
+.constant	k3	"Idle"
+.constant	k4	1
+
+.line	343	gettable      r1    r0    k0 ; k0 = "_point_anim"
+.line	343	test          r1     0
+.line	343	jmp            0   l10
+.line	344	gettable      r1    r0    k0 ; k0 = "_point_anim"
+.line	344	gettable      r1    r1    k1 ; k1 = "controller"
+.line	344	self          r1    r1    k2 ; k2 = "StartAnimation"
+.line	344	loadk         r3    k3 ; k3 = "Idle"
+.line	344	loadk         r4    k4 ; k4 = 1
+.line	344	call          r1     4     1
+.label	l10
+.line	346	return        r0     1
+
+.function	main/f25
+
+.linedefined	348
+.lastlinedefined	353
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/map/task_building.lua"
+
+.constant	k0	"_popup"
+.constant	k1	"_root"
+.constant	k2	"LocalToGlobal"
+.constant	k3	30
+.constant	k4	-26
+.constant	k5	"_labels_container"
+.constant	k6	0
+
+.line	349	gettable      r1    r0    k0 ; k0 = "_popup"
+.line	349	test          r1     0
+.line	349	jmp            0   l13
+.line	350	gettable      r1    r0    k0 ; k0 = "_popup"
+.line	350	gettable      r1    r1    k1 ; k1 = "_root"
+.line	350	self          r1    r1    k2 ; k2 = "LocalToGlobal"
+.line	350	newtable      r3     2     0
+.line	350	loadk         r4    k3 ; k3 = 30
+.line	350	loadk         r5    k4 ; k4 = -26
+.line	350	setlist       r3     2     1
+.line	350	tailcall      r1     3
+.line	350	return        r1     0
+.label	l13
+.line	352	gettable      r1    r0    k5 ; k5 = "_labels_container"
+.line	352	self          r1    r1    k2 ; k2 = "LocalToGlobal"
+.line	352	newtable      r3     2     0
+.line	352	loadk         r4    k6 ; k6 = 0
+.line	352	loadk         r5    k6 ; k6 = 0
+.line	352	setlist       r3     2     1
+.line	352	tailcall      r1     3
+.line	352	return        r1     0
+.line	353	return        r0     1
+

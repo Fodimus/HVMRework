@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 61 44" style="Overlapped">
+		<Property key="InheritsPick" value="false" />
+		<Property key="Origin" value="30 22" />
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 61 44" style="Overlapped" align="Stretch" name="normal_root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="fortune_blue_item" position="0 0 61 44" name="multistate_root" align="Stretch">
+				<Property key="Multistate" value="1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 61 44" style="Overlapped" align="Stretch" name="active_root">
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="fortune_blue_item" position="0 0 61 44" name="multistate_root" align="Stretch">
+				<Property key="Multistate" value="2" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 2 40 40" align="Center" name="reward_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

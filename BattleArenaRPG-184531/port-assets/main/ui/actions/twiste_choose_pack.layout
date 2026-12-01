@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 128 240">
+		<Widget type="Widget" skin="frame_blue_light_av2" position="2 0 124 240" name="blue_frame">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="frame_yellow_light_av2" position="2 0 124 240" name="yellow_frame">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="2 0 124 240">
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="3 3 118 12" name="title">
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_choose_tick" position="98 2 17 12" name="choose_tick">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="3 18 118 175" name="rewards_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 118 52" name="static_rewards">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="PanelEmpty" position="11 0 52 52" name="gems_w">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 52 52" name="gems_icon_w" style="Overlapped">
+							<OverrideType value="DelayedImageWidget" />
+							<UserString key="dnt_destroy" value="true" />
+							<Widget type="TextWidget" skin="nx_label_h2" position="5 37 42 12" name="gems_value" style="Overlapped">
+								<Property key="TextAlign" value="Center VCenter" />
+							</Widget>
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="69 5 42 42" name="twiste_tickets_w">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 5 32 32" name="twiste_tickets_icon_w" style="Overlapped">
+							<OverrideType value="DelayedImageWidget" />
+							<UserString key="dnt_destroy" value="true" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_label_h2" position="0 32 32 12" name="twiste_tickets_value" style="Overlapped">
+							<Property key="TextAlign" value="Center VCenter" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4_ol" position="3 56 112 10" name="choose_decsr_lb">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="Caption" value="#{twiste_choose.do_choose_decsr}" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 70 116 120" name="container" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="3 225 118 10" name="vip_points_tb">
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="22 198 80 27" style="Overlapped" name="buy_btn">
+				<Property key="TextOutlineColour" value="#8b4b00" />
+				<Property key="StateSelected" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="22 198 80 27" name="taken_text">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{daily_chests.got}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

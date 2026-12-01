@@ -1,0 +1,187 @@
+===== ConfigTools — Quick Start =====
+
+===== 1. ПОЛУЧИТЬ ДАННЫЕ ИЗ КОНФИГА =====
+
+Самый быстрый способ — через IConfigInitializerEntry:
+
+  // 1. Создай класс с данными
+  [System.Serializable]
+  public class MyConfig
+  {
+      public int speed = 10;
+      public string name = "default";
+  }
+
+  // 2. Создай провайдер (держит данные)
+  public class MyConfigProvider
+  {
+      public MyConfig Config { get; private set; } = new MyConfig();
+      public void SetConfig(MyConfig config) { Config = config; }
+  }
+
+  // 3. Создай инициализатор
+  public class MyConfigInitializer : AbstractInitializerState, IConfigInitializerEntry
+  {
+      private readonly MyConfigProvider _provider;
+      public RequestType RequestType { get { return RequestType.MyConfig; } }
+
+      public MyConfigInitializer(MyConfigProvider provider) : base(null)
+      {
+          _provider = provider;
+      }
+
+      public IObservable<bool> Initialize(ConfigParser.Folder folder)
+      {
+          var json = folder.GetContentString(RequestType.MyConfig);
+          if (!string.IsNullOrEmpty(json) && json != "[]")
+              _provider.SetConfig(JsonConvert.DeserializeObject<MyConfig>(json));
+          return Observable.Return(true).Do(init => isInitialized.Value = init);
+      }
+  }
+
+  // 4. Добавь в RequestType enum
+  MyConfig = 99,
+
+  // 5. Забиндь в инсталлере
+  Container.Bind<MyConfigProvider>().AsSingle();
+  Container.BindInterfacesAndSelfTo<MyConfigInitializer>().AsSingle();
+
+  // 6. Используй где нужно
+  [Inject] private MyConfigProvider _configProvider;
+  void Start() { Debug.Log(_configProvider.Config.speed); }
+
+Всё. ConfigInitService подхватит инициализатор автоматически.
+
+===== 2. ЗАГРУЗИТЬ МАССИВ ОБЪЕКТОВ =====
+
+Для коллекций (уровни, предметы, рецепты) — через Mapper/Factory/Manager:
+
+  // 1. Mapper (JSON → промежуточный объект)
+  public class ItemMapper
+  {
+      public int item_id;
+      public string item_name;
+      public int price;
+  }
+
+  // 2. Entity (доменный объект)
+  public class ItemEntity
+  {
+      public int Id { get; }
+      public string Name { get; }
+      public int Price { get; }
+      public ItemEntity(int id, string name, int price)
+      { Id = id; Name = name; Price = price; }
+  }
+
+  // 3. Factory
+  public class ItemFactory : IFactory<ItemMapper, ItemEntity>
+  {
+      public ItemEntity Create(ItemMapper m)
+          => new ItemEntity(m.item_id, m.item_name, m.price);
+  }
+
+  // 4. Manager (хранилище)
+  public class ItemManager : IManager<ItemEntity>
+  {
+      private readonly List<ItemEntity> _items = new List<ItemEntity>();
+      private readonly Subject<ItemEntity> _onNew = new Subject<ItemEntity>();
+      public IEnumerable<ItemEntity> Collection => _items;
+      public IObservable<ItemEntity> OnNew => _onNew;
+      public void Add(ItemEntity e) { _items.Add(e); _onNew.OnNext(e); }
+      public void AddRange(IEnumerable<ItemEntity> entities)
+      {
+          foreach (var e in entities) Add(e);
+          OnDataLoaded();
+      }
+      private void OnDataLoaded() { Debug.Log("Items loaded: " + _items.Count); }
+  }
+
+  // 5. RequestType
+  Items = 99,
+
+  // 6. Installer
+  Container.Bind<IManager<ItemEntity>>().To<ItemManager>().AsSingle();
+  Container.Bind<IFactory<ItemMapper, ItemEntity>>().To<ItemFactory>().AsSingle();
+  Container.Bind<IStructureInitializer<IEnumerable<ItemMapper>>>()
+      .To<StructureInitializerViaArray<ItemMapper, ItemEntity>>().AsSingle();
+  Container.Bind<StructureInitializerProxyWithArrayFromConfig<ItemMapper>>().AsSingle();
+
+  // 7. JSON файл items.json
+  [
+    {"item_id": 1, "item_name": "Sword", "price": 100},
+    {"item_id": 2, "item_name": "Shield", "price": 150}
+  ]
+
+===== 3. НАСТРОИТЬ СЦЕНУ =====
+
+Минимальный набор на сцене:
+
+  a) SceneContext (Zenject)
+
+  b) Твой Installer (биндит провайдеры/инициализаторы)
+
+  c) ConfigInstaller — биндит ConfigLoader + ConfigInitService:
+
+     public class MyConfigInstaller : MonoInstaller
+     {
+         [SerializeField] private ConfigLoader _configLoader;
+
+         public override void InstallBindings()
+         {
+             Container.Bind<ConfigLoader>().FromInstance(_configLoader).AsSingle();
+             Container.Bind<ConfigBatchInitializer>().AsSingle();
+             Container.BindInterfacesAndSelfTo<ConfigInitService>().AsSingle();
+         }
+     }
+
+     Перетяни ConfigLoader SO в поле.
+
+  d) (Опционально) Bootstrap — наследник ConfigBootstrapBase:
+
+     public class MyBootstrap : ConfigBootstrapBase
+     {
+         protected override void OnReady()
+         {
+             // конфиги загружены, делай что хочешь
+         }
+     }
+
+===== 4. СОЗДАТЬ CONFIGLOADER SO =====
+
+  a) Create -> GreenT -> Editor -> Config -> Config Files Settings
+     Назови MyCofigSettings.
+     Добавь записи: RequestType -> TextAsset (твой JSON файл).
+
+  b) Create -> GreenT -> Editor -> Config -> Config Loader
+     - Configuration Settings -> добавь запись: FileSource -> ConfigSettings SO
+     - Config Batch -> создай пустой .json файл, перетяни
+     - Source -> выбери тот же FileSource
+
+  c) ПКМ на ConfigLoader -> "Собрать конфиг из локальных файлов"
+     configBatch заполнится.
+
+===== 5. ПОЛУЧИТЬ ДАННЫЕ БЕЗ CONFIGINITSERVICE =====
+
+Если не хочешь ConfigInitService — парси руками:
+
+  [SerializeField] private TextAsset _configJson;
+  [Inject] private ConfigBatchInitializer _batchInitializer;
+
+  void Start()
+  {
+      var folder = ConfigParser.GetConfigFolder(_configJson.text);
+      _batchInitializer.InitializeAll(folder)
+          .Subscribe(success => Debug.Log("Loaded: " + success));
+  }
+
+===== ЧЕКЛИСТ =====
+
+  [ ] RequestType enum — добавлено значение
+  [ ] JSON файл — создан с данными
+  [ ] Инициализатор — создан (IConfigInitializerEntry или Proxy)
+  [ ] Installer — забинжен инициализатор
+  [ ] ConfigSettings SO — добавлен маппинг RequestType -> TextAsset
+  [ ] ConfigLoader SO — configBatch собран ("Собрать конфиг")
+  [ ] ConfigInstaller на сцене — биндит ConfigLoader + ConfigInitService
+  [ ] SceneContext -> Mono Installers — все инсталлеры добавлены

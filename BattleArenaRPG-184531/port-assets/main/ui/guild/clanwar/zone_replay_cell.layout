@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 447 58" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_blue_panel_active_frame" position="0 0 447 58" align="Stretch" name="active_frame">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_clanwar_replay_cell" position="0 -4 190 60" align="Left Top" name="attacker">
+			<Widget type="AnimatedWidget" skin="nx_common_busy" position="60 0 64 64" style="Overlapped" align="Center" name="busy" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_blades" position="200 23 24 20">
+			<Property key="InheritsState" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_clanwar_replay_cell" position="264 -4 190 60" align="Left Top" name="defender">
+			<Widget type="AnimatedWidget" skin="nx_common_busy" position="60 0 64 64" style="Overlapped" align="Center" name="busy" />
+		</Widget>
+	</Widget>
+</MyGUI>

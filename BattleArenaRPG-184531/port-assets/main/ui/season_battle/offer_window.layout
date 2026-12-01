@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 370 238" layer="Modal" align="Center">
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 180 281" style="Overlapped" name="vip_girl">
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h1" position="90 0 244 30" name="title">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{hero_skin.special_offer}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 6 84 25" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 4 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="26 0 53 24" name="timer_label">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="-1 29 34 34">
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 32 27" style="Overlapped" name="item_animation">
+				<Property key="Depth" value="1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ItemWidget" skin="nx_item_29x27" position="2 2 30 27" style="Overlapped" name="sale_item">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="drop_to" value="s_b_sale" />
+				<UserString key="dnt_destroy" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="6 32 362 198" name="bg_art">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="190 37 80 20" name="hot" style="Overlapped">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="ng_vip_shop_pink_panel_s" position="2 1 17 18">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="1 1 15 16" name="hot_count">
+					<Property key="Caption" value="x5" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextOutlineColour" value="#710d30" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="22 1 60 16" name="hot_descr">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Left" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="210 70 48 40" align="Bottom HCenter" name="rewards_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="144 110 174 20">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextColour" value="#fbcc0f" />
+			<Property key="Caption" value="#{season_battle.golden}" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h1" position="144 140 174 20">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Caption" value="#{season_battle_offer.info}" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1" position="144 160 174 20" name="reward_lable">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_offer_purchase_bnt" position="194 194 74 28" name="buy" style="Overlapped" />
+		<Widget type="TextWidget" skin="nx_label_h2" position="280 200 80 20" name="vip_points_tb" align="Top Left">
+			<Property key="TextColour" value="#ffea70" />
+			<Property key="TextAlign" value="Top Left" />
+		</Widget>
+	</Widget>
+</MyGUI>

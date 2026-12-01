@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="festive_halloween_window" position="0 0 284 106" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="30 0 224 30" name="window_caption">
+			<Property key="TextColour" value="#ffe21d" />
+		</Widget>
+		<Widget type="Widget" skin="halloween_bg_panel" position="6 28 272 42" />
+		<Widget type="TextWidget" skin="nx_label_h2_autosize" position="12 30 260 36" name="window_info">
+			<Property key="WordWrap" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="halloween_bg_panel" position="6 74 272 112" name="rewards_panel">
+			<Widget type="TextWidget" skin="nx_label_h3_autosize" position="6 2 260 14" name="info_lv">
+				<Property key="Caption" value="#{festive_event.info_lv}" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 2 260 40" name="level_rewards">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="halloween_panel_line" position="0 10 260 20" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_autosize" position="6 2 260 14" name="info_next_lv">
+				<Property key="Caption" value="#{festive_event.info_next_lv}" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Visible" value="false" />
+				<Property key="TextColour" value="#ffe21d" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 2 260 40" name="next_level_rewards">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<Widget type="Widget" skin="halloween_panel_line" position="0 10 260 20" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_busy" position="104 20 64 64" style="Overlapped" name="busy" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2_autosize" position="12 120 260 12" name="alert">
+			<Property key="Caption" value="#{festive_event.info_lv}" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextColour" value="#0fe7ff" />
+			<Property key="TextShadowColour" value="#0d3042" />
+			<Property key="TextAlign" value="Top HCenter" />
+		</Widget>
+	</Widget>
+</MyGUI>

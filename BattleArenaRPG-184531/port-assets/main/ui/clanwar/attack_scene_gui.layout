@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Overlapped" name="_Main" align="HCenter Top">
+		<UserString key="Fullscreen" value="true" />
+		<Property key="InheritsPick" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="outside" align="Stretch">
+			<Property key="InheritsPick" value="false" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="buttons" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 420 32" name="topgui_buttons_place" align="HCenter Top">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="32 5 90 26" name="choose_division" style="Overlapped" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="167 5 70 26" name="timer_panel" align="Top Left">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="4 4 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="20 0 48 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="127 5 35 26" name="attacks_panel" align="Top Left">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="4 4 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.icon_sword" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="14 0 16 24" name="lable">
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="130 268 46 48" style="Overlapped" align="Bottom Left">
+			<Widget type="XButton" skin="nx_common_big_gold_button" position="0 0 46 48" name="divisions" align="Bottom Left" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="7 2 32 32" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="34 1 11 11" name="notification">
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Property key="Caption" value="#{clanwar.divisions.bnt}" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="186 268 46 48" style="Overlapped" align="Bottom Left" name="drop_target_group">
+			<UserString key="EndDropSound" value="ash_poof_01" />
+			<Widget type="XButton" skin="nx_common_big_gold_button" position="0 0 46 48" name="group" align="Bottom Left" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="7 2 32 32" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="34 1 11 11" name="notification">
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Property key="Caption" value="#{clanwar.group.bnt}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 34 233 26" name="perks_panel">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_perks" style="Overlapped" />
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="30 0 50 26" style="Overlapped" align="Top Left" name="drop_target_perk_1">
+				<Widget type="Widget" skin="nx_clanwar_perk_28" position="1 0 24 24" name="img">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2_autosize" position="28 0 20 26" name="lb">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="81 0 50 26" style="Overlapped" align="Top Left" name="drop_target_perk_2">
+				<Widget type="Widget" skin="nx_clanwar_perk_28" position="1 0 24 24" name="img">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2_autosize" position="28 0 20 26" name="lb">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="132 0 50 26" style="Overlapped" align="Top Left" name="drop_target_perk_3">
+				<Widget type="Widget" skin="nx_clanwar_perk_28" position="1 0 24 24" name="img">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2_autosize" position="28 0 20 26" name="lb">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="183 0 50 26" style="Overlapped" align="Top Left" name="drop_target_perk_4">
+				<Widget type="Widget" skin="nx_clanwar_perk_28" position="1 0 24 24" name="img">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2_autosize" position="28 0 20 26" name="lb">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

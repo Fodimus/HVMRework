@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window_no_close" layer="Modal" position="218 2 260 316" align="Right VStretch" name="defend_modal" style="Overlapped">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="XButton" skin="nx_common_big_pointer_left" position="6 4 15 24" name="prev_button" align="Left Top" style="Overlapped">
+			<UserString key="ClickSound" value="tap_gui" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_big_pointer_right" position="239 4 15 24" name="nex_button" align="Left Top" style="Overlapped">
+			<UserString key="ClickSound" value="tap_gui" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h1" position="30 2 200 26" name="wnd_caption" align="Left Top" />
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="10 30 250 278" name="scroll_area" align="Left VStretch">
+			<Property key="CanvasSize" value="240 200" />
+			<Widget type="Widget" skin="nx_common_panel" position="0 4 240 60" name="top_panel" align="Left Top">
+				<Widget type="TextBox" skin="nx_label_h2" position="6 4 228 20">
+					<Property key="Caption" value="#{clanwar.wnd.choose_defenders}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_green_button" position="68 26 100 28" name="choose_defenders" style="Overlapped">
+					<Property key="Caption" value="#{clanwar.wnd.choose_defenders.btn}" />
+					<Property key="StateSelected" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="0 4 240 60" name="empty_message" align="Left Top">
+				<Property key="Caption" value="#{clanwar.empty_message}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 68 240 60" name="defenders_list" align="Left Top" />
+		</Widget>
+	</Widget>
+</MyGUI>

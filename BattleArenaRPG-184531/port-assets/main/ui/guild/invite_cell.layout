@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="5 0 454 36" name="cell">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="0 1 454 36" name="bg">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="30 1 55 35">
+			<Widget type="Widget" skin="nx_player_cell_35" position="0 0 35 35" name="user_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="108 8 202 24" name="invite" style="Overlapped">
+			<Property key="Caption" value="#{social.invite_friends}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="312 8 110 24" name="find" style="Overlapped">
+			<Property key="Caption" value="#{top.find_yourself}" />
+		</Widget>
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+	</Widget>
+</MyGUI>

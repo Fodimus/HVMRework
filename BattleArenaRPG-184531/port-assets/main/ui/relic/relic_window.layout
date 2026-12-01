@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="PanelEmpty" position="0 4 480 316" name="page" align="Stretch" />
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 350 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 100 27" name="goto_craft" style="Overlapped">
+				<Property key="Caption" value="#{relic.craft}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="100 0 100 27" name="goto_shop" style="Overlapped">
+				<Property key="Caption" value="#{shop.name.relic}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

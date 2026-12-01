@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Overlapped" name="_Main" align="HCenter Top">
+		<UserString key="Fullscreen" value="true" />
+		<Property key="InheritsPick" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="buttons" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 440 32" name="topgui_buttons_place" align="HCenter Top">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 5 58 26" name="coins_panel2">
+				<Widget type="TextBox" skin="nx_label_h2" position="3 2 30 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="36 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="paragon_mana2" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="58 5 58 26" name="coins_panel">
+				<Widget type="TextBox" skin="nx_label_h2" position="3 2 30 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="36 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="paragon_mana" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="116 4 80 28" name="offers_shop_btn" style="Overlapped">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Caption" value="#{paragon.offers_shop}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="205 4 100 28" name="reload" style="Overlapped" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="305 5 105 26" name="tries_panel">
+				<Widget type="TextBox" skin="nx_label_h2" position="2 0 101 22" name="tries_label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="300 253 175 62" style="Overlapped" name="road_button" align="Bottom Right">
+			<Widget type="SelectableWidget" skin="nx_common_blue_panel_push" position="0 0 175 62" name="wait_st">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<Widget type="TextWidget" skin="ng_label_autosize" position="9 3 100 30" align="HStretch" name="descr" style="Overlapped">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="WordWrap" value="true" />
+					<Property key="FontName" value="ng_main_12" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="9 36 100 16" align="Top HStretch" name="progress" align="Stretch" style="Overlapped">
+					<Property key="Colour" value="#e49313" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 1 100 14" align="HStretch" name="label" style="Overlapped">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="115 8 51 46" name="reward_icon">
+					<Widget type="ItemWidget" skin="nx_item_51x46" position="0 0 51 46" align="Top Left" name="item_container" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 175 62" name="ready_st">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<Widget type="TextWidget" skin="nx_label_h2" position="9 6 100 50" align="HStretch" style="Overlapped">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{take}" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="115 8 51 46" name="reward_icon">
+					<Widget type="ItemWidget" skin="nx_item_51x46" position="0 0 51 46" align="Top Left" name="item_container" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

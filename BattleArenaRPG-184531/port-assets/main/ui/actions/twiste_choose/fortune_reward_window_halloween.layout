@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="Panel_Empty" position="0 0 282 112" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="2 2 278 108" align="Stretch">
+			<Property key="Colour" value="#544a80" />
+		</Widget>
+		<Widget type="Widget" skin="cell_gold_frame_w_sh_purp" position="0 0 282 112" align="Stretch" />
+		<Widget type="Widget" skin="PanelEmpty" position="11 5 260 68" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1_autosize" position="0 2 260 12" name="rewards_lb" align="Stretch">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextOutlineColour" value="#191919" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 16 260 50" name="rewards_panel" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="80 76 120 28" name="take" align="HCenter Bottom">
+			<Property key="Caption" value="#{take}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 30 30" align="Left Top">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 30 30" name="item_container">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_item_small_text" position="15 15 28 11" name="amount">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

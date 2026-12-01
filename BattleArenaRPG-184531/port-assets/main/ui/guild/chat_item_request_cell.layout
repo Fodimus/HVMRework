@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 455 44" align="Stretch" name="content">
+		<UserString key="MessageType" value="item_request" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel_fill" position="0 1 455 42" align="Stretch" name="bg">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_player_cell_35" position="4 5 35 35" name="user_icon">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="41 7 116 9" align="Left Top" name="name_role_container">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 0 79 9" align="Left Top" name="user_name_label">
+				<UserString key="MaxWidth" value="176" />
+				<Property key="FontName" value="ng_main_8_ol" />
+				<Property key="TextAlign" value="Left Bottom" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h6_blue" position="81 0 35 9" align="Right Top" name="role_label">
+				<Property key="TextAlign" value="Left Bottom" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text10_autosize" position="41 17 119 11" align="Left VStretch" name="message_text" />
+		<Widget type="TextWidget" skin="nx_label_h6_blue" position="41 29 100 9" align="Left Bottom" name="time_label">
+			<Property key="TextAlign" value="Left Bottom" />
+		</Widget>
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="170 0 229 51" align="Right Top" name="item_panel">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="17 25 105 19" align="Left Top">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ProgressBar" skin="nx_common_progress" position="3 2 99 13" name="items_progress">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#ffb733" />
+				<UserString key="NormalColour" value="#ffb733" />
+				<UserString key="DisabledColour" value="#555555" />
+				<Widget type="TextBox" skin="nx_label_h5" position="5 1 94 11" name="progress_label" />
+			</Widget>
+		</Widget>
+		<Widget type="ItemWidget" skin="nx_item_38x33" position="0 10 38 33" align="Left Top" name="item_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h5" position="22 15 105 11" align="Left Bottom" name="available_label" />
+		<Widget type="TextWidget" skin="nx_label_h6" position="22 8 105 16" align="Left Bottom" name="reason_label" />
+		<Widget type="Widget" skin="PanelEmpty" position="130 1 90 20" align="Right Top" name="donat_info_panel">
+			<Widget type="ImageWidget" skin="ng_common_icon" position="0 4 16 16" align="Left Top" name="item_container_gold" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.currency.gold" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="16 4 30 16" TextAlign="Left" name="gold_label">
+				<Property key="Caption" value="#{10000}" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" position="64 4 16 16" align="Left Top" name="item_container_exp" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.currency.exp" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="80 4 10 16" TextAlign="Left" name="exp_label">
+				<Property key="Caption" value="#{8}" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="129 17 100 28" name="transfer_item" style="Overlapped">
+			<UserString key="OriginSkin" value="nx_common_green_button" />
+			<Property key="Caption" value="#{chat.item_send}" />
+		</Widget>
+		<Widget type="XButton" skin="ng_common_info" position="135 24 27 20" name="transfer_info" style="Overlapped" />
+	</Widget>
+</MyGUI>

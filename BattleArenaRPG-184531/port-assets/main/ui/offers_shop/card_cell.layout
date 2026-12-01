@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 357 65" name="item_cell_root" align="Stretch">
+		<Property key="InheritsPick" value="true" />
+		<UserString key="cell_type" value="pack" />
+		<Widget type="XButton" style="Overlapped" skin="PanelEmpty" position="0 0 357 65" name="pack_base" align="Stretch">
+			<Property key="CancelScroll" value="false" />
+			<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="0 0 357 65" name="rewards_base" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 357 65" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="AnimatedWidget" skin="PanelEmpty" position="6 8 55 50" align="Bottom HCenter" name="rewards_container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Origin" value="25 40" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h2" position="66 7 200 15" name="perk_name">
+						<Property key="TextColour" value="#fbcc0f" />
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="66 27 200 0" name="perks">
+						<Property key="NeedMouse" value="false" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="277 5 287 65" name="base_container">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h3" position="5 2 70 20" name="vip_points_tb">
+							<Property key="TextColour" value="#ffea70" />
+							<Property key="TextAlign" value="Left VCenter" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_label_h3" position="5 8 70 35" name="bought_caption">
+							<Property key="TextAlign" value="Center" />
+							<Property key="Caption" value="#{pair_chest.bought}" />
+							<Property key="Visible" value="false" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_label_h4" position="5 52 60 4" name="purchase_left">
+							<Property key="TextAlign" value="Right VCenter" />
+							<Property key="FontHeight" value="11" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="XButton" skin="nx_offer_purchase_bnt" position="5 27 70 25" name="buy" style="Overlapped" align="HCenter Top" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 60 357 85" align="Top Left" name="update_container">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 0 357 90" name="bonus_glow" align="Stretch">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 0 357 8" name="bonus_separator" align="Stretch">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h2" position="10 5 337 15">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextColour" value="#fbcc0f" />
+						<Property key="TextAlign" value="Top HCenter" />
+						<Property key="Caption" value="#{bonus_cards.upgrade_title}" />
+					</Widget>
+					<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="5 20 60 60" align="Top Left" name="momentum_bonus" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h3" position="4 2 52 24" name="momentum_title">
+							<Property key="TextColour" value="#fbcc0f" />
+							<Property key="TextAlign" value="Top HCenter" />
+							<Property key="WordWrap" value="true" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="15 30 30 26" name="perk_img">
+							<Property key="InheritsPick" value="true" />
+							<OverrideType value="DelayedImageWidget" />
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="ng_hero_info_icon_plus_outline" position="72 44 12 12" name="plus" style="Overlapped" />
+					<Widget type="Widget" skin="PanelEmpty" position="90 26 190 50" align="Top Left" name="up_benefits">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h2" position="0 0 190 15">
+							<Property key="TextAlign" value="Left Top" />
+							<Property key="Caption" value="#{bonus_cards.benefits}" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_label_h2" position="0 13 190 35" name="up_descr">
+							<Property key="TextAlign" value="Left Top" />
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3" position="282 30 70 20" name="vip_points_update">
+						<Property key="TextColour" value="#ffea70" />
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="XButton" skin="nx_offer_purchase_bnt" position="282 55 70 25" name="card_update" style="Overlapped" align="HCenter Top" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

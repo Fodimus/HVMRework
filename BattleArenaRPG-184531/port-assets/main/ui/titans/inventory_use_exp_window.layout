@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 460 280" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1" position="30 6 400 20" name="item_name">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{inventory.use_exp_caption}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="13 41 434 26">
+			<Widget type="ItemWidget" skin="nx_item_29x27" position="4 -1 29 27" name="item_container" />
+			<Widget type="TextWidget" skin="nx_label_h4" position="38 0 426 24" name="header">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="8 68 452 205" name="heroes_list">
+			<Property key="ItemSize" value="76" />
+			<Property key="SubItemsCount" value="2" />
+		</Widget>
+	</Widget>
+</MyGUI>

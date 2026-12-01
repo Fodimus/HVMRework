@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel_light" position="6 30 468 40" align="Top HStretch">
+		<Property key="Colour" value="#307192" />
+	</Widget>
+	<Widget type="TextWidget" skin="nx_label_h2" position="13 41 188 26" name="heroes_label">
+		<Property key="Caption" value="#{ENEMIES}:" />
+		<Property key="TextAlign" value="Left VCenter" />
+	</Widget>
+	<Widget type="Widget" skin="nx_common_panel_line" position="104 41 363 26" name="" />
+	<Widget type="ScrollList" skin="nx_heroes_h_list" position="108 38 347 34" name="hero_choose_enemies">
+		<Property key="ItemSize" value="36" />
+	</Widget>
+</MyGUI>

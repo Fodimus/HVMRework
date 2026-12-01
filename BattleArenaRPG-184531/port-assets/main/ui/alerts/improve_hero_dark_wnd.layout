@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 307 255" layer="Popup" name="Root">
+		<Widget type="TextWidget" skin="nx_label_h1" position="30 7 247 15" name="caption">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{QUALITY_UP}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_background_mask" position="6 29 295 220">
+			<Property key="Colour" value="#132330" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 4 295 55">
+				<Widget type="Widget" skin="nx_small_hero_cell_with_level" position="45 6 56 52" name="hero" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="110 10 50 15" name="power_label">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{POWER}:" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="169 10 80 15" name="power_text">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="110 34 50 15" name="frame_caption">
+					<Property key="TextAlign" value="Left" />
+					<Property key="Caption" value="#{improve_hero.new_frame}:" />
+				</Widget>
+				<Widget type="MultistateWidget" skin="nx_hero_rank_frame" position="170 30 80 26" name="upgrade_frame">
+					<Widget type="TextBox" skin="nx_label_h3" position="1 1 78 24" name="upgrade_label" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_background_mask" position="6 68 282 90" name="attributes">
+				<Property key="Colour" value="#163347" />
+			</Widget>
+			<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="8 72 278 85" name="attributes_list" align="Stretch">
+				<Property key="CanvasSize" value="278 110" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="37 126 221 6" name="new_skill_lable">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Visible" value="false" />
+				<Property key="Caption" value="#{alert.new_skill}" />
+			</Widget>
+			<Widget type="Widget" skin="list_gradient_blue" position="37 136 221 47" align="Stretch" name="list_gradient">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="Visible" value="false" />
+				<Widget type="Widget" skin="stroke_gradient_blue" position="0 -1 221 11" align="Top HStretch" name="stroke_gradient_up" />
+				<Widget type="Widget" skin="stroke_gradient_blue" position="0 44 221 11" align="Bottom HStretch" name="stroke_gradient_down" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="37 139 221 44" name="skill_slot">
+				<Property key="Visible" value="false" />
+				<Widget type="MaskImageWidget" skin="ng_hero_info_skill_mask" position="88 1 44 39" name="icon">
+					<OverrideType value="DelayedMaskImageWidget" />
+					<Widget type="Widget" skin="ng_hero_info_skill_frame" position="-1 0 46 40" name="skill_frame" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="105 187 85 28" style="Overlapped" align="Left Bottom" name="ok">
+				<Property key="Caption" value="#{OK}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

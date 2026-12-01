@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 245 241" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{common_soul.exchange_quantum.title}" />
+		<Widget type="TextBox" skin="nx_label_h3" position="0 40 245 16" name="exchange_hero_name">
+			<Property key="TextAlign" value="VCenter" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 219 76">
+			<Widget type="ItemWidget" skin="nx_item_51x46" position="40 17 51 46" name="item_container" style="Overlapped" />
+			<Widget type="Widget" skin="ng_common_gold_arrow_mini_right" position="99 28 23 23" />
+			<Widget type="ItemWidget" skin="nx_item_51x46" position="132 17 51 46" name="stone_container" style="Overlapped" />
+			<Widget type="ProgressBar" skin="nx_common_progress" position="132 61 51 13" name="progress_bar">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#fe7100" />
+				<Widget type="TextBox" skin="nx_label_h5" position="6 1 45 10" name="progress_bar_label" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="128 61 12 12" name="progress_icon">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.loot.icon_sphere" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 119 219 80" />
+		<Widget type="TextBox" skin="nx_label_h2" position="13 120 219 18">
+			<Property key="Caption" value="#{common_soul.exchange_quantum.item_amount}" />
+			<Property key="TextAlign" value="VCenter" />
+		</Widget>
+		<Widget type="TextInput" skin="ng_chat_msg_edit" position="10000 0 1 1" name="message_edit">
+			<Property key="MaxTextLength" value="100" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_minus" position="18 166 28 28" style="Overlapped" name="decrement" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="18 141 208 25" name="count_label_panel">
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="0 0 208 25" name="count">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_plus" position="198 166 28 28" style="Overlapped" name="increment" />
+		<Widget type="ScrollBar" skin="ng_settings_scroll_bar" position="49 168 147 24" name="slider_count">
+			<Property key="Range" value="101" />
+			<Property key="RangePosition" value="50" />
+			<Property key="MoveToClick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="13 202 219 28" style="Overlapped" name="exchange">
+			<Property key="Caption" value="#{common_soul.exchange_quantum.exchange}" />
+		</Widget>
+	</Widget>
+</MyGUI>

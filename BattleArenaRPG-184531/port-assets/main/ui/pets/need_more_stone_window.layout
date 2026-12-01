@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 250 160" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextBox" skin="nx_label_h1" position="20 0 200 30" name="descr" align="Top Center">
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="Caption" value="#{pet.need_more_stone_title}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="3 30 244 127">
+			<Widget type="Widget" skin="nx_common_panel" position="2 2 240 95" align="Stretch">
+				<Widget type="TextWidget" skin="nx_label_h2" position="3 3 234 89" name="descr" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{pet.need_more_stone_descr}" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="40 100 80 24" style="Overlapped" name="to_shop">
+				<Property key="Caption" value="#{info.shop}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="130 100 80 24" style="Overlapped" name="to_scene">
+				<Property key="Caption" value="#{info.to_map}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

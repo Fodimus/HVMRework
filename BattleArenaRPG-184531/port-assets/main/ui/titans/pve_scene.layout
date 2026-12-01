@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Overlapped" name="_Main" align="HCenter Top">
+		<UserString key="Fullscreen" value="true" />
+		<Property key="InheritsPick" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="buttons" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="6 72 216 54" name="actions_place" align="Left Top">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="offset_between_icons" value="54" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="6 126 216 54" name="low_actions_place" align="Left Top">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="offset_between_icons" value="54" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="32 5 70 26" name="timer_panel" align="Top Left">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="4 4 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="20 0 48 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="105 0 284 32" name="topgui_buttons_place" align="Left Top">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 5 95 26" name="attack_panel">
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_attack_button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 46 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="72 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="titan_attack" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="98 5 70 26" name="trophy_panel">
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="5 2 43 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="48 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="titan_trophy" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="171 5 70 26" name="coins_panel">
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="5 2 40 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="45 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="titans_coins" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="256 278 218 38" name="progress_panel" align="Right Bottom">
+			<Widget type="ProgressBar" skin="nx_common_progress" position="6 10 100 18" name="progress" style="Overlapped">
+				<Property key="Colour" value="#e49313" />
+				<Widget type="TextBox" skin="nx_label_h3_autosize" position="5 2 90 14" name="progress_label" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="112 6 100 26" name="choose_complexity" style="Overlapped" />
+		</Widget>
+	</Widget>
+</MyGUI>

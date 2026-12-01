@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 100 206" align="Top Left" name="element_cell">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="2 0 96 206" name="element_bg">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="5 5 86 155" name="container">
+				<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="5 3 20 21" name="x_label_place">
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="x_label">
+						<Property key="Caption" value="x5" />
+						<Property key="TextOutlineColour" value="#710d30" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="15 7 81 14" name="gems_all_tb">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_14_ns" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="5 24 76 10" name="vip_points_tb">
+					<Property key="TextColour" value="#ffea70" />
+				</Widget>
+				<Widget type="Widget" skin="ng_hero_info_icon_plus_outline" position="36 35 14 14">
+					<Property key="TextColour" value="#ffea70" />
+				</Widget>
+				<Widget type="Widget" skin="nx_action_bonus" position="25 50 36 30">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="7 2 22 8">
+						<Property key="Caption" value="#{BONUS}" />
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+				<Widget type="ItemWidget" skin="nx_item_51x46" position="20 66 51 46" name="item_container">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" style="Overlapped" position="23 66 12 12" name="soul_icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.loot.icon_sphere" />
+				</Widget>
+				<Widget type="Widget" skin="ng_hero_info_icon_plus_outline" position="36 111 14 14">
+					<Property key="TextColour" value="#ffea70" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 100 206" align="Top Left" name="bonus_items">
+					<Widget type="ItemWidget" skin="nx_item_29x27_text" position="4 111 29 27" align="Top Left" name="item1" />
+					<Widget type="ItemWidget" skin="nx_item_29x27_text" position="28 125 29 27" align="Top Left" name="item2" />
+					<Widget type="ItemWidget" skin="nx_item_29x27_text" position="52 111 29 27" align="Top Left" name="item3" />
+				</Widget>
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="5 162 86 28" name="price_btn" style="Overlapped" />
+			<Widget type="Widget" skin="nx_common_choose_tick" position="31 162 33 25" name="completed" />
+			<Widget type="TextWidget" skin="nx_label_h3_ol" position="5 187 86 16" name="purchase_count" TextAlign="Center">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

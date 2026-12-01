@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Overlapped" name="_Main" align="Stretch">
+		<Widget type="Widget" skin="PanelEmpty" position="5 30 230 60" align="Top Left" name="player_auras" />
+		<Widget type="Widget" skin="PanelEmpty" position="245 30 230 60" align="Top Right" name="opponent_auras" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 258 240 85" align="Left Bottom" name="heroes_bg_left">
+			<UserString key="HorizSpcae" value="6" />
+			<Property key="Alpha" value="0.7" />
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="2 20 236 26" align="Stretch" />
+			<Widget type="Widget" skin="PanelEmpty" position="3 3 234 62" name="heroes_left" align="Stretch">
+				<UserString key="HeroSpace" value="0" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsAlpha" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="224 278 32 28" align="Bottom HCenter" style="Overlapped" name="pause">
+			<UserString key="PressSound" value="" />
+			<UserString key="ClickSound" value="" />
+			<Widget type="Widget" skin="ng_battle_icon_pause" position="1 0 32 26" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="240 258 240 85" align="Right Bottom" name="heroes_bg_right">
+			<UserString key="HorizSpcae" value="6" />
+			<Property key="Alpha" value="0.7" />
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="2 20 236 26" align="Stretch" />
+			<Widget type="Widget" skin="PanelEmpty" position="3 3 234 62" name="heroes_right" align="Right Bottom">
+				<UserString key="HeroSpace" value="0" />
+				<UserString key="Mirror" value="true" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsAlpha" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_checkbutton" position="214 250 52 28" align="Bottom HCenter" style="Overlapped" name="speedlow">
+			<Property key="Visible" value="false" />
+			<Property key="Caption" value="speedlow" />
+			<Property key="FontName" value="ng_main_8_ol" />
+		</Widget>
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+	</Widget>
+</MyGUI>

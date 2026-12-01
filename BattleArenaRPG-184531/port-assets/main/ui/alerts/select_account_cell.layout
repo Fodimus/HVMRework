@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 250 58" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_player_cell_76" position="-8 -4 76 76" name="user_icon">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="70 3 166 16" name="hero_name">
+			<Property key="TextAlign" value="VCenter Left" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="70 19 166 16" name="guild_name">
+			<Property key="TextAlign" value="VCenter Left" />
+			<UserString key="active_color" value="#0fe7ff" />
+			<UserString key="disable_color" value="#BBBBBB" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="70 35 166 16" name="vip_level">
+			<Property key="TextAlign" value="VCenter Left" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 472 271" align="Top Left">
+		<Widget type="Widget" skin="nx_common_panel" position="5 0 454 70" name="top_panel">
+			<Widget type="Widget" skin="ng_guild_icon" position="12 5 47 58" name="icon" />
+			<Widget type="TextBox" skin="nx_label_h1" position="70 7 150 16" name="name">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="70 25 170 44" name="description" />
+			<Widget type="Widget" skin="PanelEmpty" position="322 0 112 62" align="Top Left" name="properties">
+				<UserString key="LeftPosition" value="240" />
+				<Widget type="TextWidget" skin="nx_label_h4" position="0 8 40 12" name="flag_caption">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="42 8 70 12" name="region_caption">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="0 22 140 12" name="min_rating">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="0 36 140 12" name="type">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="0 50 140 12" name="member_count">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="241 10 75 26" style="Overlapped" name="message">
+				<Property key="Caption" value="#{guild.message}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="241 40 75 26" style="Overlapped" name="edit">
+				<Property key="Caption" value="#{guild.edit}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_red_button" position="420 40 26 26" style="Overlapped" name="leave">
+				<Widget type="Widget" skin="ng_guild_exit" position="3 3 20 20">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="360 38 86 28" style="Overlapped" name="enter">
+				<Property key="Caption" value="#{guild.join_button}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="5 74 454 36" name="expedition_start">
+			<Widget type="XButton" skin="nx_top_button" position="5 5 100 27" name="by_rating" style="Overlapped">
+				<Property key="Caption" value="#{guild_expedition.by_rating}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_top_button" position="108 5 100 27" name="by_activity" style="Overlapped">
+				<Property key="Caption" value="#{guild_expedition.by_activity}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="210 5 100 28" name="activity">
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 80 25" name="expedition_opened">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h3_blue" position="2 2 54 22" align="HStretch VCenter" name="activity_points_label">
+						<Property key="TextAlign" value="Right VCenter" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="58 4 20 20" align="Top Left">
+						<Property key="Image" value="icons.currency.guild_activity_points" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 100 25" name="expedition_closed">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="ProgressBar" skin="nx_common_progress" position="10 6 86 15" align="Top HStretch" name="activity_progress">
+						<Property key="Colour" value="#8236e0" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextBox" skin="nx_label_h4" position="6 1 80 13" align="HStretch VCenter" name="activity_progress_label">
+							<Property key="TextAlign" value="Center" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="4 4 20 20" align="Top Left">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Image" value="icons.currency.guild_activity_points" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="89 0 11 11" name="activity_dot">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="310 4 70 28" style="Overlapped" name="shop">
+				<Property key="Caption" value="#{guild_expedition.shop}" />
+				<Widget type="Widget" skin="nx_common_red_dot" position="58 1 11 11" style="Overlapped" name="notification">
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="380 4 70 28" style="Overlapped" name="raid">
+				<Property key="Caption" value="#{guild_expedition.raids}" />
+			</Widget>
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="0 112 472 155" name="member_list_rating">
+			<Property key="ItemSize" value="36" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="0 112 472 155" name="member_list_activity">
+			<Property key="ItemSize" value="36" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="197 157 64 64" style="Overlapped" align="Center" name="members_busy">
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

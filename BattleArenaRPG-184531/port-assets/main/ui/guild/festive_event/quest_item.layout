@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 86 100" align="Top Left" style="Overlapped" name="root">
+		<Property key="Origin" value="43 50" />
+		<Widget type="XButton" skin="PanelEmpty" position="2 4 80 92" name="cell_area" style="Overlapped">
+			<Property key="InheritsPick" value="false" />
+			<Property key="CancelScroll" value="false" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 80 92" name="bg_root_skin">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 80 92" name="bg_root" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_icon_action_40_35" position="20 8 40 35" name="image">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="4 48 72 18" name="reward_container">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 18 18" name="cards_icon" style="Overlapped">
+						<Property key="InheritsPick" value="false" />
+						<OverrideType value="DelayedImageWidget" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_autosize" position="0 0 18 18" name="cards_amount">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 18 18" name="scores_icon" style="Overlapped">
+						<Property key="InheritsPick" value="false" />
+						<OverrideType value="DelayedImageWidget" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_autosize" position="0 0 18 18" name="scores_amount">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="4 68 72 18" name="progress" align="Stretch">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#e49313" />
+					<Widget type="TextBox" skin="nx_label_h3" position="0 1 72 16" name="progress_label" align="Stretch">
+						<Property key="TextAlign" value="HCenter VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="4 46 72 16" name="status" align="Stretch">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />/&gt;
+                    <Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+					<Property key="Caption" value="#{quest.taken}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="5 66 70 22" name="take_button" style="Overlapped">
+					<Property key="Caption" value="#{month_bonus_chest.get}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_blue_button" position="5 66 70 22" name="restart_button" style="Overlapped">
+				<Property key="Caption" value="#{festive_evenе.update_bnt}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_choose_tick" position="32 15 33 25" name="tick">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 476 308">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel" position="13 30 446 44">
+			<Widget type="XButton" skin="nx_common_blue_button_icon" position="8 8 110 28" name="fb" style="Overlapped">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16" name="image">
+					<Property key="Image" value="icons.FB" />
+				</Widget>
+				<Property key="Caption" value="#{settings.social_connect}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="190 8 110 28" name="scores" style="Overlapped">
+				<Property key="Caption" value="#{top.scores}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="308 8 134 28" name="find" style="Overlapped">
+				<Property key="Caption" value="#{top.find_yourself}" />
+			</Widget>
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="8 73 468 224" name="scroll_w">
+			<Property key="ItemSize" value="38" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 150 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

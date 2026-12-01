@@ -1,0 +1,911 @@
+local L0_1, L1_1, L2_1, L3_1, L4_1, L5_1
+L0_1 = require
+L1_1 = "model.defs"
+L0_1 = L0_1(L1_1)
+L1_1 = require
+L2_1 = "model.constants"
+L1_1 = L1_1(L2_1)
+L2_1 = require
+L3_1 = "utils.common"
+L2_1 = L2_1(L3_1)
+L3_1 = require
+L4_1 = "model.actions.simple"
+L3_1 = L3_1(L4_1)
+L4_1 = L2_1.class
+L5_1 = L3_1
+L4_1 = L4_1(L5_1)
+L4_1.name = "guild_chest"
+
+function L5_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2
+  L1_2 = L0_1.settings
+  L1_2 = L1_2.guild_chest_active_time
+  if not L1_2 then
+    L1_2 = 259200
+  end
+  L2_2 = A0_2.def
+  L2_2 = L2_2["repeat"]
+  if not L2_2 then
+    L2_2 = 0
+  end
+  if L2_2 ~= 0 then
+    L3_2 = A0_2.def
+    L3_2 = L3_2.length
+    L3_2 = L2_2 - L3_2
+    L4_2 = A0_2.def
+    L4_2 = L4_2.announcement
+    if not L4_2 then
+      L4_2 = 0
+    end
+    L3_2 = L3_2 - L4_2
+    if L3_2 <= 0 then
+      return L1_2
+    end
+    if L1_2 > L3_2 then
+      return L3_2
+    end
+  end
+  return L1_2
+end
+
+L4_1.get_reward_ready_time = L5_1
+
+function L5_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2, L6_2
+  L2_2 = A0_2.active
+  if L2_2 then
+    L2_2 = L1_1.guild_chest_state
+    L2_2 = L2_2.collect_souls
+    L3_2 = A0_2.end_at
+    return L2_2, L3_2
+  end
+  L2_2 = A0_2.def
+  L2_2 = L2_2["repeat"]
+  if L2_2 ~= 0 then
+    L2_2 = A0_2.start_at
+    if L2_2 then
+      L2_2 = A0_2.start_at
+      L3_2 = A0_2.def
+      L3_2 = L3_2["repeat"]
+      L2_2 = L2_2 - L3_2
+      L3_2 = A0_2.def
+      L3_2 = L3_2.length
+      L2_2 = L2_2 + L3_2
+    end
+    if L2_2 then
+      L3_2 = A0_2.def
+      L3_2 = L3_2.start_at
+      if L2_2 > L3_2 then
+        A0_2.prev_end_at = L2_2
+      end
+    end
+  else
+    L2_2 = A0_2.def
+    L2_2 = L2_2.start_at
+    if A1_2 > L2_2 then
+      L2_2 = A0_2.def
+      L2_2 = L2_2.start_at
+      L3_2 = A0_2.def
+      L3_2 = L3_2.length
+      L2_2 = L2_2 + L3_2
+      A0_2.prev_end_at = L2_2
+    end
+  end
+  L2_2 = A0_2.prev_end_at
+  if L2_2 then
+    L2_2 = A0_2.prev_end_at
+    L2_2 = A1_2 - L2_2
+    L3_2 = L4_1.get_reward_ready_time
+    L4_2 = A0_2
+    L3_2 = L3_2(L4_2)
+    if L2_2 > L3_2 then
+      L4_2 = A0_2.start_at
+      if L4_2 then
+        L4_2 = A0_2.start_at
+        L5_2 = A0_2.def
+        L5_2 = L5_2.announcement
+        L4_2 = L4_2 - L5_2
+        if A1_2 >= L4_2 then
+          L5_2 = L1_1.guild_chest_state
+          L5_2 = L5_2.anonce
+          L6_2 = A0_2.start_at
+          return L5_2, L6_2
+        end
+      end
+      L4_2 = L1_1.guild_chest_state
+      L4_2 = L4_2.last
+      return L4_2
+    end
+    L4_2 = L1_1.guild_chest_state
+    L4_2 = L4_2.ready
+    L5_2 = A0_2.prev_end_at
+    L5_2 = L5_2 + L3_2
+    return L4_2, L5_2
+  end
+  L2_2 = A0_2.start_at
+  if L2_2 then
+    L2_2 = A0_2.start_at
+    L3_2 = A0_2.def
+    L3_2 = L3_2.announcement
+    L2_2 = L2_2 - L3_2
+    if A1_2 >= L2_2 then
+      L3_2 = L1_1.guild_chest_state
+      L3_2 = L3_2.anonce
+      L4_2 = A0_2.start_at
+      return L3_2, L4_2
+    end
+  end
+  L2_2 = L1_1.guild_chest_state
+  L2_2 = L2_2.none
+  L3_2 = A0_2.start_at
+  return L2_2, L3_2
+end
+
+L4_1.get_chest_state = L5_1
+
+function L5_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
+  L1_2 = nil
+  L2_2 = nil
+  L3_2 = ipairs
+  L4_2 = L0_1.guild_chest_stages
+  L4_2 = L4_2.by_stage_sorted
+  L3_2, L4_2, L5_2 = L3_2(L4_2)
+  for L6_2, L7_2 in L3_2, L4_2, L5_2 do
+    L1_2 = L7_2
+    L2_2 = L6_2
+    L8_2 = L7_2.souls
+    if A0_2 <= L8_2 then
+      break
+    end
+  end
+  L3_2 = L2_2
+  L4_2 = assert
+  L5_2 = L1_2
+  L4_2, L5_2, L6_2, L7_2, L8_2 = L4_2(L5_2)
+  return L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
+end
+
+L4_1.get_stage = L5_1
+
+function L5_1(A0_2, A1_2, A2_2, A3_2)
+  A0_2.chest_level = A3_2
+  A0_2.chest_stage = A2_2
+end
+
+L4_1.make_chest = L5_1
+
+function L5_1(A0_2)
+  local L1_2, L2_2, L3_2
+  L1_2 = A0_2.action_id
+  if L1_2 == 0 then
+    L1_2 = nil
+    return L1_2
+  end
+  L1_2 = A0_2.chest_stage
+  if L1_2 == 0 then
+    L1_2 = nil
+    return L1_2
+  end
+  L1_2 = L0_1.guild_chest_stages
+  L1_2 = L1_2.by_stage
+  L2_2 = A0_2.chest_stage
+  L1_2 = L1_2[L2_2]
+  L2_2 = {}
+  L3_2 = L1_2.chest_type_name
+  L2_2.type = L3_2
+  L3_2 = A0_2.chest_level
+  L2_2.level = L3_2
+  L3_2 = A0_2.chest_stage
+  L2_2.stage = L3_2
+  return L2_2
+end
+
+L4_1.get_chest = L5_1
+
+function L5_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2
+  L2_2 = L4_1.get_stage
+  L3_2 = A1_2.souls
+  L2_2, L3_2 = L2_2(L3_2)
+  L4_2 = {}
+  L4_2.idx = L2_2
+  L5_2 = L3_2.chest_type_name
+  L4_2.chest = L5_2
+  L5_2 = L3_2.souls
+  L4_2.souls = L5_2
+  A1_2.stage = L4_2
+  L4_2 = A1_2.state
+  L5_2 = L1_1.guild_chest_action_state
+  L5_2 = L5_2.ready
+  if L4_2 ~= L5_2 then
+    L4_2 = A1_2.state
+    L5_2 = L1_1.guild_chest_action_state
+    L5_2 = L5_2.wait
+    if L4_2 ~= L5_2 then
+      L4_2 = A1_2.state
+      L5_2 = L1_1.guild_chest_action_state
+      L5_2 = L5_2.last
+      if L4_2 ~= L5_2 then
+        goto lbl_44
+      end
+    end
+  end
+  L4_2 = A1_2.souls
+  L5_2 = A1_2.stage
+  L5_2 = L5_2.souls
+  if not (L4_2 < L5_2) or L2_2 == 1 then
+  else
+    L2_2 = L2_2 - 1
+    L4_2 = L0_1.guild_chest_stages
+    L4_2 = L4_2.by_stage
+    L3_2 = L4_2[L2_2]
+  end
+  L4_2 = {}
+  L5_2 = L3_2.chest_type_name
+  L4_2.type = L5_2
+  L4_2.level = 1
+  L4_2.stage = L2_2
+  A1_2.chest = L4_2
+  ::lbl_44::
+end
+
+L4_1.fill_chest_stage = L5_1
+
+function L5_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2
+  L3_2 = A0_2.souls
+  if not L3_2 then
+    L3_2 = 0
+  end
+  L4_2 = A0_2.action_id
+  L4_2 = L4_2 ~= 0
+  L5_2 = L4_2 or L5_2
+  L5_2 = L4_2 and 0 < L3_2
+  L6_2 = L0_1.guild_chest_stages
+  L6_2 = L6_2.by_stage_sorted
+  L7_2 = L0_1.guild_chest_stages
+  L7_2 = L7_2.by_stage_sorted
+  L7_2 = #L7_2
+  L6_2 = L6_2[L7_2]
+  L6_2 = L6_2.souls
+  L7_2 = A0_2.action_state
+  L8_2 = L1_1.guild_chest_action_state
+  L8_2 = L8_2.complete
+  if L7_2 ~= L8_2 then
+    L7_2 = A0_2.action_state
+    L8_2 = L1_1.guild_chest_action_state
+    L8_2 = L8_2.chest_taken
+    if not (L7_2 == L8_2 and L4_2) then
+      goto lbl_42
+    end
+  end
+  L7_2 = A0_2.chest_souls
+  A2_2.souls = L7_2
+  goto lbl_51
+  ::lbl_42::
+  L7_2 = A2_2.last_action_id
+  L8_2 = A2_2.local_action_id
+  if L7_2 == L8_2 then
+    L7_2 = A2_2.last_souls
+    A2_2.souls = L7_2
+  else
+    A2_2.ignore_last_info = true
+    A2_2.souls = 0
+  end
+  ::lbl_51::
+  L7_2 = L0_1.guild_chest_stages
+  L7_2 = L7_2.by_stage_sorted
+  L8_2 = L0_1.guild_chest_stages
+  L8_2 = L8_2.by_stage_sorted
+  L8_2 = #L8_2
+  L7_2 = L7_2[L8_2]
+  L7_2 = L7_2.souls
+  L8_2 = L0_1.guild_chest_stages
+  L8_2 = L8_2.by_stage_sorted
+  L8_2 = L8_2[1]
+  L8_2 = L8_2.souls
+  L9_2 = A2_2.state
+  L10_2 = L1_1.guild_chest_state
+  L10_2 = L10_2.ready
+  if L9_2 == L10_2 then
+    L9_2 = A2_2.souls
+    if L8_2 > L9_2 then
+      L9_2 = L1_1.guild_chest_state
+      L9_2 = L9_2.not_collected
+      A2_2.state = L9_2
+    end
+  else
+    L9_2 = A2_2.state
+    L10_2 = L1_1.guild_chest_state
+    L10_2 = L10_2.collect_souls
+    if L9_2 == L10_2 then
+      L9_2 = A2_2.souls
+      if L7_2 <= L9_2 then
+        L9_2 = L1_1.guild_chest_state
+        L9_2 = L9_2.ready
+        A2_2.state = L9_2
+      end
+    end
+  end
+  L9_2 = A2_2.state
+  L10_2 = L1_1.guild_chest_state
+  L10_2 = L10_2.ready
+  if L9_2 == L10_2 then
+    L9_2 = A2_2.next_at
+    L10_2 = A0_2.action_state
+    L11_2 = L1_1.guild_chest_action_state
+    L11_2 = L11_2.active
+    if L10_2 == L11_2 then
+      L10_2 = L1_1.guild_chest_state
+      L10_2 = L10_2.wait
+      A2_2.state = L10_2
+      A2_2.next_at = A1_2
+    else
+      L10_2 = A0_2.action_state
+      L11_2 = L1_1.guild_chest_action_state
+      L11_2 = L11_2.chest_taken
+      if L10_2 == L11_2 then
+        L10_2 = L1_1.guild_chest_state
+        L10_2 = L10_2.last
+        A2_2.state = L10_2
+      end
+    end
+    if not L5_2 then
+      L10_2 = L1_1.guild_chest_state
+      L10_2 = L10_2.last
+      A2_2.state = L10_2
+      A2_2.next_at = L9_2
+    end
+  else
+    L9_2 = A2_2.state
+    L10_2 = L1_1.guild_chest_state
+    L10_2 = L10_2.collect_souls
+    if L9_2 == L10_2 and not L4_2 then
+      L9_2 = L1_1.guild_chest_state
+      L9_2 = L9_2.anonce
+      A2_2.state = L9_2
+      A2_2.last_souls = 0
+      A2_2.next_at = A1_2
+    end
+  end
+  L9_2 = A2_2.souls
+  if L7_2 < L9_2 then
+    A2_2.souls = L7_2
+  end
+  L10_2 = A0_2
+  L9_2 = A0_2.fill_chest_stage
+  L11_2 = A2_2
+  L9_2(L10_2, L11_2)
+  L9_2 = 1
+  L10_2 = A2_2.state
+  L11_2 = L1_1.guild_chest_state
+  L11_2 = L11_2.ready
+  if L10_2 == L11_2 then
+    L10_2 = A0_2.chest_stage
+    if L10_2 ~= 0 then
+      L10_2 = A0_2.chest_stage
+      L11_2 = L0_1.guild_chest_stages
+      L11_2 = L11_2.by_stage
+      L11_2 = L11_2[L10_2]
+      L9_2 = A0_2.chest_level
+      L12_2 = {}
+      L13_2 = L11_2.chest_type_name
+      L12_2.type = L13_2
+      L12_2.level = L9_2
+      L12_2.stage = L10_2
+      A2_2.chest = L12_2
+    end
+  end
+  return A2_2
+end
+
+L4_1.get_me_info = L5_1
+
+function L5_1(A0_2, A1_2, A2_2, A3_2)
+  local L4_2, L5_2, L6_2
+  L4_2 = A2_2.state
+  L5_2 = L1_1.guild_chest_state
+  L5_2 = L5_2.last
+  if L4_2 ~= L5_2 then
+    L4_2 = A2_2.state
+    L5_2 = L1_1.guild_chest_state
+    L5_2 = L5_2.ready
+    if L4_2 ~= L5_2 then
+      L4_2 = A2_2.state
+      L5_2 = L1_1.guild_chest_state
+      L5_2 = L5_2.none
+      if L4_2 ~= L5_2 then
+        goto lbl_32
+      end
+    end
+  end
+  L4_2 = A2_2.last_souls
+  A2_2.souls = L4_2
+  L4_2 = A2_2.last_action_id
+  if L4_2 == 0 then
+    L4_2 = L1_1.guild_chest_state
+    L4_2 = L4_2.none
+    A2_2.state = L4_2
+  else
+    L4_2 = L1_1.guild_chest_state
+    L4_2 = L4_2.last
+    A2_2.state = L4_2
+    L5_2 = A0_2
+    L4_2 = A0_2.fill_chest_stage
+    L6_2 = A2_2
+    L4_2(L5_2, L6_2)
+  end
+  do return A2_2 end
+  ::lbl_32::
+end
+
+L4_1.get_history_info = L5_1
+
+function L5_1(A0_2, A1_2, A2_2, A3_2, A4_2)
+  local L5_2, L6_2, L7_2, L8_2, L9_2, L10_2
+  L5_2 = {}
+  L5_2.ignore_last_info = false
+  L6_2 = A2_2 or L6_2
+  if not A2_2 then
+    L6_2 = 0
+  end
+  L5_2.last_souls = L6_2
+  L6_2 = A4_2 or L6_2
+  if not A4_2 then
+    L6_2 = 0
+  end
+  L5_2.last_action_id = L6_2
+  L7_2 = A0_2
+  L6_2 = A0_2.get_active_action_id
+  L8_2 = A1_2
+  L6_2 = L6_2(L7_2, L8_2)
+  L5_2.local_action_id = L6_2
+  L7_2 = A0_2
+  L6_2 = A0_2.simple_get_info
+  L8_2 = A1_2
+  L6_2 = L6_2(L7_2, L8_2)
+  L5_2.action = L6_2
+  L6_2 = L4_1.get_chest_state
+  L7_2 = L5_2.action
+  L8_2 = A1_2
+  L6_2, L7_2 = L6_2(L7_2, L8_2)
+  L5_2.next_at = L7_2
+  L5_2.state = L6_2
+  L6_2 = L5_2.local_action_id
+  L7_2 = L5_2.last_action_id
+  if L6_2 ~= L7_2 then
+    L7_2 = A0_2
+    L6_2 = A0_2.get_history_info
+    L8_2 = A1_2
+    L9_2 = L5_2
+    L10_2 = A3_2
+    L6_2 = L6_2(L7_2, L8_2, L9_2, L10_2)
+    if L6_2 then
+      return L5_2
+    end
+  end
+  if A3_2 then
+    L7_2 = A0_2
+    L6_2 = A0_2.get_me_info
+    L8_2 = A1_2
+    L9_2 = L5_2
+    return L6_2(L7_2, L8_2, L9_2)
+  end
+  L6_2 = L5_2.last_souls
+  L5_2.souls = L6_2
+  L6_2 = L0_1.guild_chest_stages
+  L6_2 = L6_2.by_stage_sorted
+  L7_2 = L0_1.guild_chest_stages
+  L7_2 = L7_2.by_stage_sorted
+  L7_2 = #L7_2
+  L6_2 = L6_2[L7_2]
+  L6_2 = L6_2.souls
+  L7_2 = L5_2.souls
+  if L6_2 < L7_2 then
+    L5_2.souls = L6_2
+  end
+  L7_2 = L5_2.state
+  L8_2 = L1_1.guild_chest_state
+  L8_2 = L8_2.ready
+  if L7_2 ~= L8_2 then
+    L7_2 = L5_2.state
+    L8_2 = L1_1.guild_chest_state
+    L8_2 = L8_2.not_collected
+    if L7_2 ~= L8_2 then
+      goto lbl_70
+    end
+  end
+  L7_2 = L1_1.guild_chest_state
+  L7_2 = L7_2.last
+  L5_2.state = L7_2
+  ::lbl_70::
+  L7_2 = L5_2.state
+  L8_2 = L1_1.guild_chest_state
+  L8_2 = L8_2.none
+  if L7_2 ~= L8_2 then
+    L7_2 = L5_2.state
+    L8_2 = L1_1.guild_chest_state
+    L8_2 = L8_2.last
+    if L7_2 ~= L8_2 then
+      L7_2 = L5_2.local_action_id
+      L8_2 = L5_2.last_action_id
+      if L7_2 ~= L8_2 then
+        L5_2.souls = 0
+        L5_2.ignore_last_info = true
+      end
+    end
+    L8_2 = A0_2
+    L7_2 = A0_2.fill_chest_stage
+    L9_2 = L5_2
+    L7_2(L8_2, L9_2)
+  end
+  if not A3_2 then
+    L7_2 = L5_2.state
+    L8_2 = L1_1.guild_chest_state
+    L8_2 = L8_2.collect_souls
+    if L7_2 == L8_2 then
+      L7_2 = L5_2.souls
+      if L7_2 == L6_2 then
+        L7_2 = L1_1.guild_chest_state
+        L7_2 = L7_2.last
+        L5_2.state = L7_2
+      end
+    end
+  end
+  return L5_2
+end
+
+L4_1.get_chest_info = L5_1
+
+function L5_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2
+  L3_2 = A0_2
+  L2_2 = A0_2.simple_get_info
+  L4_2 = A1_2
+  L2_2 = L2_2(L3_2, L4_2)
+  L3_2 = L2_2.active
+  if L3_2 then
+    L3_2 = L2_2.start_at
+    return L3_2
+  end
+  L3_2 = L2_2.def
+  L3_2 = L3_2["repeat"]
+  if L3_2 ~= 0 then
+    L3_2 = L2_2.start_at
+    if L3_2 then
+      L3_2 = L2_2.start_at
+      if A1_2 <= L3_2 then
+        L3_2 = L2_2.start_at
+        L4_2 = L2_2.def
+        L4_2 = L4_2.announcement
+        if not L4_2 then
+          L4_2 = 0
+        end
+        L3_2 = L3_2 - L4_2
+        if A1_2 >= L3_2 then
+          L4_2 = L2_2.start_at
+          return L4_2
+        end
+        L4_2 = L2_2.start_at
+        L5_2 = L2_2.def
+        L5_2 = L5_2.start_at
+        if L4_2 > L5_2 then
+          L4_2 = L2_2.start_at
+          L5_2 = L2_2.def
+          L5_2 = L5_2["repeat"]
+          L4_2 = L4_2 - L5_2
+          return L4_2
+        end
+      end
+    end
+  end
+  L3_2 = L2_2.def
+  L3_2 = L3_2.start_at
+  return L3_2
+end
+
+L4_1.get_active_action_id = L5_1
+
+function L5_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2
+  L2_2 = L4_1.baseclass
+  L2_2 = L2_2.get_info
+  L3_2 = A0_2
+  L4_2 = A1_2
+  return L2_2(L3_2, L4_2)
+end
+
+L4_1.simple_get_info = L5_1
+
+function L5_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2
+  L3_2 = A0_2
+  L2_2 = A0_2.get_active_action_id
+  L4_2 = A1_2
+  L2_2 = L2_2(L3_2, L4_2)
+  L3_2 = A0_2.action_id
+  if L2_2 == L3_2 then
+    L4_2 = A0_2
+    L3_2 = A0_2.simple_get_info
+    L5_2 = A1_2
+    L3_2 = L3_2(L4_2, L5_2)
+    L3_2 = L3_2.active
+    if not L3_2 then
+      L3_2 = false
+      L4_2 = nil
+      return L3_2, L4_2
+    end
+    L3_2 = A0_2.action_state
+    L4_2 = L1_1.guild_chest_action_state
+    L4_2 = L4_2.active
+    L3_2 = L3_2 == L4_2
+    L4_2 = L2_2
+    return L3_2, L4_2
+  end
+  L3_2 = false
+  L4_2 = nil
+  return L3_2, L4_2
+end
+
+L4_1.is_active_for_me = L5_1
+
+function L5_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2
+  L3_2 = A0_2
+  L2_2 = A0_2.get_active_action_id
+  L4_2 = A1_2
+  L2_2 = L2_2(L3_2, L4_2)
+  L3_2 = A0_2.action_id
+  if L2_2 == L3_2 then
+    L3_2 = A0_2.action_state
+    L4_2 = L1_1.guild_chest_action_state
+    L4_2 = L4_2.leave
+    L3_2 = L3_2 == L4_2
+    return L3_2
+  end
+  L3_2 = false
+  return L3_2
+end
+
+L4_1.is_leaved = L5_1
+
+function L5_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2
+  L3_2 = A0_2
+  L2_2 = A0_2.simple_get_info
+  L4_2 = A1_2
+  L2_2 = L2_2(L3_2, L4_2)
+  L2_2 = L2_2.active
+  return L2_2
+end
+
+L4_1.is_active = L5_1
+
+function L5_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2
+  L3_2 = A0_2
+  L2_2 = A0_2.simple_get_info
+  L4_2 = A1_2
+  L2_2 = L2_2(L3_2, L4_2)
+  L3_2 = L2_2.active
+  if not L3_2 then
+    L3_2 = false
+    return L3_2
+  end
+  L4_2 = A0_2
+  L3_2 = A0_2.get_active_action_id
+  L5_2 = A1_2
+  L3_2 = L3_2(L4_2, L5_2)
+  L4_2 = A0_2.action_id
+  L4_2 = L4_2 ~= L3_2
+  return L4_2
+end
+
+L4_1.need_start = L5_1
+
+function L5_1(A0_2)
+  local L1_2
+  L1_2 = L0_1.guild_chest_stages
+  return L1_2
+end
+
+L4_1.get_reward_chest_stages = L5_1
+
+function L5_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2
+  L4_2 = A0_2
+  L3_2 = A0_2.simple_get_info
+  L5_2 = A1_2
+  L3_2 = L3_2(L4_2, L5_2)
+  L5_2 = A0_2
+  L4_2 = A0_2.get_active_action_id
+  L6_2 = A1_2
+  L4_2 = L4_2(L5_2, L6_2)
+  L5_2 = A0_2.action_id
+  if L4_2 ~= L5_2 then
+    L5_2 = false
+    return L5_2
+  end
+  L5_2 = A0_2.action_state
+  L6_2 = L1_1.guild_chest_action_state
+  L6_2 = L6_2.active
+  if L5_2 ~= L6_2 then
+    L5_2 = false
+    return L5_2
+  end
+  L5_2 = L3_2.active
+  if L5_2 then
+    L5_2 = L0_1.guild_chest_stages
+    L5_2 = L5_2.by_stage_sorted
+    L6_2 = L0_1.guild_chest_stages
+    L6_2 = L6_2.by_stage_sorted
+    L6_2 = #L6_2
+    L5_2 = L5_2[L6_2]
+    L5_2 = L5_2.souls
+    if A2_2 and A2_2 >= L5_2 then
+      L6_2 = true
+      return L6_2
+    end
+    L6_2 = false
+    return L6_2
+  end
+  L5_2 = L3_2.start_at
+  if not L5_2 then
+    L6_2 = L3_2.def
+    L5_2 = L6_2.start_at
+  end
+  if A1_2 < L5_2 then
+    L6_2 = L3_2.def
+    L6_2 = L6_2["repeat"]
+    if L6_2 ~= 0 then
+      L6_2 = L3_2.def
+      L6_2 = L6_2["repeat"]
+      L5_2 = L5_2 - L6_2
+    else
+      L6_2 = false
+      return L6_2
+    end
+  end
+  L6_2 = L4_1.get_reward_ready_time
+  L7_2 = L3_2
+  L6_2 = L6_2(L7_2)
+  L7_2 = L3_2.def
+  L7_2 = L7_2.length
+  L7_2 = L5_2 + L7_2
+  L8_2 = L3_2.def
+  L8_2 = L8_2.length
+  L8_2 = L5_2 + L8_2
+  L8_2 = L8_2 + L6_2
+  if A1_2 < L7_2 then
+    L9_2 = false
+    return L9_2
+  end
+  if A1_2 > L8_2 then
+    L9_2 = false
+    return L9_2
+  end
+  L9_2 = true
+  return L9_2
+end
+
+L4_1.need_stop = L5_1
+
+function L5_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2
+  L4_2 = A0_2
+  L3_2 = A0_2.simple_get_info
+  L5_2 = A1_2.exec_time
+  L3_2 = L3_2(L4_2, L5_2)
+  L4_2 = L3_2.active
+  if not L4_2 then
+    L4_2 = log
+    L4_2 = L4_2.info
+    L5_2 = A0_2.name
+    L6_2 = " action not active"
+    L5_2 = L5_2 .. L6_2
+    L4_2(L5_2)
+    return
+  end
+  A0_2.chest_souls = 0
+  A0_2.chest_stage = 0
+  A0_2.souls = 0
+  L4_2 = L1_1.guild_chest_action_state
+  L4_2 = L4_2.active
+  A0_2.action_state = L4_2
+  L4_2 = A2_2.args
+  L4_2 = L4_2.action_id
+  A0_2.action_id = L4_2
+  L4_2 = A0_2.name
+  L5_2 = "_add_souls"
+  L4_2 = L4_2 .. L5_2
+  L5_2 = {}
+  L6_2 = A2_2.args
+  L6_2 = L6_2.action_id
+  L5_2.action_id = L6_2
+  L5_2.souls = 0
+  A2_2[L4_2] = L5_2
+end
+
+L4_1.start = L5_1
+
+function L5_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2
+  L2_2 = L4_1.get_stage
+  L3_2 = A1_2
+  L2_2, L3_2 = L2_2(L3_2)
+  L4_2 = L2_2
+  L5_2 = L3_2
+  return L4_2, L5_2
+end
+
+L4_1.get_stage_stop = L5_1
+
+function L5_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2
+  L3_2 = A0_2.action_id
+  L4_2 = A2_2.args
+  L4_2 = L4_2.action_id
+  if L3_2 ~= L4_2 then
+    return
+  end
+  L3_2 = L1_1.guild_chest_action_state
+  L3_2 = L3_2.complete
+  A0_2.action_state = L3_2
+  L3_2 = A2_2.args
+  L3_2 = L3_2.souls
+  A0_2.chest_souls = L3_2
+  L3_2 = A0_2.souls
+  if L3_2 == 0 then
+    return
+  end
+  L4_2 = A0_2
+  L3_2 = A0_2.get_stage_stop
+  L5_2 = A2_2.args
+  L5_2 = L5_2.souls
+  L3_2, L4_2 = L3_2(L4_2, L5_2)
+  if not L4_2 or not L3_2 then
+    return
+  end
+  L5_2 = A2_2.args
+  L5_2 = L5_2.souls
+  L6_2 = L4_2.souls
+  if L5_2 < L6_2 then
+    if L3_2 == 1 then
+      return
+    end
+    L3_2 = L3_2 - 1
+    L6_2 = A0_2
+    L5_2 = A0_2.get_reward_chest_stages
+    L5_2 = L5_2(L6_2)
+    L6_2 = L5_2.by_stage
+    L4_2 = L6_2[L3_2]
+  end
+  L5_2 = A1_2.ds
+  L5_2 = L5_2.user
+  L5_2 = L5_2.pvp_arena
+  L6_2 = L5_2
+  L5_2 = L5_2.get_current_league
+  L7_2 = A1_2.exec_time
+  L5_2 = L5_2(L6_2, L7_2)
+  L6_2 = 1
+  L7_2 = L0_1.pvp_arena_leagues
+  L7_2 = L7_2.by_id
+  L7_2 = L7_2[L5_2]
+  if L7_2 then
+    L8_2 = L7_2.chest_level
+    L6_2 = L8_2 or L6_2
+    if not L8_2 then
+    end
+  end
+  L9_2 = A0_2
+  L8_2 = A0_2.make_chest
+  L10_2 = L4_2
+  L11_2 = L3_2
+  L12_2 = L6_2
+  L8_2(L9_2, L10_2, L11_2, L12_2)
+  A0_2.chest_level = L6_2
+end
+
+L4_1.stop = L5_1
+return L4_1

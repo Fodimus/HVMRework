@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 240 156" layer="Modal" align="Center">
+		<Property key="Caption" value="#{main_scene.add_energy}" />
+		<Widget type="Widget" skin="nx_common_panel" position="10 34 220 80">
+			<Widget type="TextWidget" skin="nx_label_h4" position="0 4 220 15" name="more">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="0 19 220 15" name="full">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="0 40 220 15" name="paid_retries">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="45 55 130 20" align="Top HStretch" name="progress">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h3" position="0 0 130 20" align="Center" name="progress_label" />
+				<Property key="Colour" value="#fe7100" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 4 65 26" name="action_timer">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="3 3 18 18" name="image_timer">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.action_green_icon" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="3 2 18 18" name="action_notification_text" style="Overlapped">
+				<Property key="Caption" value="#{x2}" />
+				<Property key="TextOutlineColour" value="#3d583d" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="24 1 36 24" name="timer_caption">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{OK}" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="80 118 80 28" style="Overlapped" align="Left Bottom" name="buy_button" />
+		<Widget type="XButton" skin="nx_common_gold_button" position="165 118 65 28" style="Overlapped" align="Left Bottom" name="ad_view_ad">
+			<UserString key="PressSound" value="" />
+			<UserString key="ClickSound" value="" />
+			<Property key="Visible" value="false" />
+			<UserString key="dnt_destroy" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

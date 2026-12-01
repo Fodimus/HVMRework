@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 460 280" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1" position="170 6 260 20" name="item_name">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{inventory.use_exp_caption}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 444 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 70 27" name="goto_filter_hero" style="Overlapped">
+				<Property key="Caption" value="#{main.heroes}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="66 0 70 27" name="goto_filter_pet" style="Overlapped">
+				<Property key="Caption" value="#{main.pets}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="13 41 434 26">
+			<Widget type="ItemWidget" skin="nx_item_29x27" position="4 -1 29 27" name="item_container" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="38 0 426 26" name="header">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="8 68 452 205" name="heroes_list">
+			<Property key="ItemSize" value="76" />
+			<Property key="SubItemsCount" value="2" />
+		</Widget>
+	</Widget>
+</MyGUI>

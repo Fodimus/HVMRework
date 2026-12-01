@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="SelectableWidget" skin="PanelEmpty" position="0 0 60 60" align="Top Left" name="main_hex">
+		<UserString key="MinHeight" value="60" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" name="Root_square" align="Top Left">
+			<Widget type="MultistateWidget" skin="nx_icon_action_square" position="3 0 46 46" name="frame">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="5 5 51 51" name="Root">
+			<Widget type="MultistateWidget" skin="nx_player_cell_frame_76" position="-5 -5 62 62" name="frame" align="Center">
+				<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="12 8 38 38" align="Stretch" name="icon">
+					<Property key="InheritsState" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedMaskImageWidget" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

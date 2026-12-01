@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 473 320" align="Stretch">
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="15 37 106 26" name="resource_panel" align="Left Top">
+			<Widget type="TextBox" skin="nx_label_h2" position="26 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="80 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="gold" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="124 37 255 28" name="refresh_panel" align="HStretch Top">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 0 255 26" align="Stretch">
+				<Widget type="TextBox" skin="nx_label_h3" position="5 1 245 24" name="refresh_label">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{guild.shop_guild_expedition.refresh}" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" style="Overlapped" position="382 36 75 28" name="refresh">
+			<Property key="Caption" value="#{shop.refresh_for}" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" name="items_list" position="11 64 462 248" align="Stretch">
+			<Property key="CanvasSize" value="447 248" />
+		</Widget>
+	</Widget>
+</MyGUI>

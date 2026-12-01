@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 354 296" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="13 38 328 32" name="tags_info">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="ng_label_autosize" position="0 1 100 26" name="battle_tags_descr" align="Top Left">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{paragon.battle_tags}" />
+				<Property key="TextOutlineColour" value="#382c18" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="50 0 100 32" name="pos_tag">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 3 26 26" name="tag_positive" align="Top Left" />
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="16 3 15 16" align="Top Left" name="positive_arrow" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.arrow_up_new" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="30 1 70 26" name="tag_positive_descr" align="Top Left">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="170 0 100 32" name="neg_tag">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 3 26 26" name="tag_negative" align="Top Left" />
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="16 3 15 16" align="Top Left" name="negative_arrow" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.arrow_down" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="30 1 70 26" name="tag_negative_descr" align="Top Left">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 75 328 85" name="units_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 6 120 12">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{ENEMIES}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 18 328 62" align="Stretch" name="units_panel_content">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 18 316 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="2 0 314 62" name="hero_container" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 165 328 75" name="rewards_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 6 120 12">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{trophies}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 24 51 46" name="rewards_container" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_gold_button" position="261 244 80 41" name="fight" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_blades" position="30 9 24 20">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="177 244 80 41" name="offers_shop" style="Overlapped">
+			<Property key="Caption" value="#{paragon.offers_shop}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

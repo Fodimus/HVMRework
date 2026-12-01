@@ -1,0 +1,5630 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	31
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"ui.modal_base"
+.constant	k3	"model.defs"
+.constant	k4	"model.constants"
+.constant	k5	"ui.message_box"
+.constant	k6	"client.utils"
+.constant	k7	"model.battle.hero"
+.constant	k8	"model.battle.battle"
+.constant	k9	"ui.hero_cell"
+.constant	k10	"ui.string"
+.constant	k11	"ui.notification_popup"
+.constant	k12	"ui.utils"
+.constant	k13	"ui.pet_cell"
+.constant	k14	"window.guild.guild_join_modal"
+.constant	k15	"window.hire_hero.hire_modal"
+.constant	k16	"window.hire_hero.hire_confirmation_modal"
+.constant	k17	"ui.tab_bar"
+.constant	k18	"client.context"
+.constant	k19	"client.config"
+.constant	k20	"window.hero_choose.hero_choose_delegate"
+.constant	k21	"window.pets.pet_choose_modal"
+.constant	k22	"class"
+.constant	k23	"name"
+.constant	k24	"hero_choose"
+.constant	k25	"_next_sound"
+.constant	k26	"battle_start"
+.constant	k27	1000
+.constant	k28	5
+.constant	k29	52
+.constant	k30	"_init"
+.constant	k31	"get_hero_layout"
+.constant	k32	"get_opponent_layout"
+.constant	k33	"get_pet_layout"
+.constant	k34	"get_hero_model"
+.constant	k35	"fill_heroes_enemies"
+.constant	k36	"fill_pets"
+.constant	k37	"get_hero_gs"
+.constant	k38	"create_available_heroes"
+.constant	k39	"create_available_pets"
+.constant	k40	"fill_data"
+.constant	k41	"sort_heroes"
+.constant	k42	"sort_pets"
+.constant	k43	"on_tab_change"
+.constant	k44	"get_saved_squad"
+.constant	k45	"is_hero_locked"
+.constant	k46	"load_saved_heroes"
+.constant	k47	"get_hero_widget"
+.constant	k48	"update_hero_item"
+.constant	k49	"get_hero_position"
+.constant	k50	"fill_hero_list_widget"
+.constant	k51	"get_filtered_list"
+.constant	k52	"fill_heroes"
+.constant	k53	"get_delegate_layout"
+.constant	k54	"get_delegate_size"
+.constant	k55	"check_hero_list_popup"
+.constant	k56	"join_guild"
+.constant	k57	"init_mercenary_field"
+.constant	k58	"on_mercenary_MouseButtonPressed"
+.constant	k59	"get_filter_data"
+.constant	k60	"on_mercenary_MouseButtonClick"
+.constant	k61	"try_select_hero"
+.constant	k62	"on_hero_list_click"
+.constant	k63	"get_separator_text"
+.constant	k64	"get_resurrect_panel_text"
+.constant	k65	"on_resurrect_btn_click"
+.constant	k66	"_on_hero_cell_item_click"
+.constant	k67	"setup_window_type"
+.constant	k68	"_resize_tabs"
+.constant	k69	"resize_tabs"
+.constant	k70	"lock_battle"
+.constant	k71	"show_lock_battle_popup"
+.constant	k72	"on_next_MouseButtonClick"
+.constant	k73	"do_next"
+.constant	k74	"on_window_back_pressed"
+.constant	k75	"fill_enemies"
+.constant	k76	"deselect_hero"
+.constant	k77	"create_sprite"
+.constant	k78	"finish"
+.constant	k79	"update"
+.constant	k80	"move_hero"
+.constant	k81	"stop_animations"
+.constant	k82	"select_hero"
+.constant	k83	"set_next_btn_enabled"
+.constant	k84	"update_pet"
+.constant	k85	"update_chosen_list"
+.constant	k86	"fill_hero"
+.constant	k87	"on_selected_hero_click"
+.constant	k88	"get_position"
+.constant	k89	"set_hero"
+.constant	k90	"hide"
+.constant	k91	"show"
+.constant	k92	"set_unit"
+.constant	k93	"create_chosen_items"
+.constant	k94	"show_notification_popup"
+.constant	k95	"show_baloon_popup"
+.constant	k96	"update_window_data"
+.constant	k97	"create_tabs_popup"
+.constant	k98	"on_show"
+.constant	k99	"create_pet_item"
+.constant	k100	"setup_gui_low_level"
+.constant	k101	"close"
+.constant	k102	"get_selected_list"
+.constant	k103	"get_available_units"
+.constant	k104	"count_alive"
+.constant	k105	"get_resurrect_panel_descr"
+.constant	k106	"fill_pet"
+.constant	k107	"on_pet_click"
+.constant	k108	"get_pet_dead_text"
+.constant	k109	"get_pet_defender_text"
+.constant	k110	"get_pet_loked_text"
+.constant	k111	"pets_enabled"
+.constant	k112	"pets_unlocked"
+.constant	k113	"pets_available"
+.constant	k114	"set_pet_not_dead"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "ui.modal_base"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.constants"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "ui.message_box"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "client.utils"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "model.battle.hero"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "model.battle.battle"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "ui.hero_cell"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "ui.string"
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "ui.notification_popu" (truncated)
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "ui.utils"
+.line	12	call         r11     2     2
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "ui.pet_cell"
+.line	13	call         r12     2     2
+.line	14	gettabup     r13    u0    k0 ; k0 = "require"
+.line	14	loadk        r14   k14 ; k14 = "window.guild.guild_j" (truncated)
+.line	14	call         r13     2     2
+.line	15	gettabup     r14    u0    k0 ; k0 = "require"
+.line	15	loadk        r15   k15 ; k15 = "window.hire_hero.hir" (truncated)
+.line	15	call         r14     2     2
+.line	16	gettabup     r15    u0    k0 ; k0 = "require"
+.line	16	loadk        r16   k16 ; k16 = "window.hire_hero.hir" (truncated)
+.line	16	call         r15     2     2
+.line	17	gettabup     r16    u0    k0 ; k0 = "require"
+.line	17	loadk        r17   k17 ; k17 = "ui.tab_bar"
+.line	17	call         r16     2     2
+.line	18	gettabup     r17    u0    k0 ; k0 = "require"
+.line	18	loadk        r18   k18 ; k18 = "client.context"
+.line	18	call         r17     2     2
+.line	19	gettabup     r18    u0    k0 ; k0 = "require"
+.line	19	loadk        r19   k19 ; k19 = "client.config"
+.line	19	call         r18     2     2
+.line	20	gettabup     r19    u0    k0 ; k0 = "require"
+.line	20	loadk        r20   k20 ; k20 = "window.hero_choose.h" (truncated)
+.line	20	call         r19     2     2
+.line	21	gettabup     r20    u0    k0 ; k0 = "require"
+.line	21	loadk        r21   k21 ; k21 = "window.pets.pet_choo" (truncated)
+.line	21	call         r20     2     2
+.line	23	gettable     r21    r0   k22 ; k22 = "class"
+.line	23	move         r22    r1
+.line	23	call         r21     2     2
+.line	24	settable     r21   k23   k24 ; k24 = "hero_choose"
+.line	25	settable     r21   k25   k26 ; k26 = "battle_start"
+.line	28	loadk        r22   k27 ; k27 = 1000
+.line	29	loadk        r23   k28 ; k28 = 5
+.line	30	loadk        r24   k29 ; k29 = 52
+.line	41	closure      r25    f0
+.line	53	closure      r26    f1
+.line	93	closure      r27    f2
+.line	56	settable     r21   k30   r27 ; k30 = "_init"
+.line	97	closure      r27    f3
+.line	95	settable     r21   k31   r27 ; k31 = "get_hero_layout"
+.line	101	closure      r27    f4
+.line	99	settable     r21   k32   r27 ; k32 = "get_opponent_layout"
+.line	105	closure      r27    f5
+.line	103	settable     r21   k33   r27 ; k33 = "get_pet_layout"
+.line	109	closure      r27    f6
+.line	107	settable     r21   k34   r27 ; k34 = "get_hero_model"
+.line	118	closure      r27    f7
+.line	111	settable     r21   k35   r27 ; k35 = "fill_heroes_enemies"
+.line	125	closure      r27    f8
+.line	120	settable     r21   k36   r27 ; k36 = "fill_pets"
+.line	133	closure      r27    f9
+.line	127	settable     r21   k37   r27 ; k37 = "get_hero_gs"
+.line	152	closure      r27   f10
+.line	135	settable     r21   k38   r27 ; k38 = "create_available_her" (truncated)
+.line	169	closure      r27   f11
+.line	154	settable     r21   k39   r27 ; k39 = "create_available_pet" (truncated)
+.line	225	closure      r27   f12
+.line	172	settable     r21   k40   r27 ; k40 = "fill_data"
+.line	238	closure      r27   f13
+.line	227	settable     r21   k41   r27 ; k41 = "sort_heroes"
+.line	244	closure      r27   f14
+.line	240	settable     r21   k42   r27 ; k42 = "sort_pets"
+.line	255	closure      r27   f15
+.line	246	settable     r21   k43   r27 ; k43 = "on_tab_change"
+.line	261	closure      r27   f16
+.line	257	settable     r21   k44   r27 ; k44 = "get_saved_squad"
+.line	265	closure      r27   f17
+.line	263	settable     r21   k45   r27 ; k45 = "is_hero_locked"
+.line	283	closure      r27   f18
+.line	267	settable     r21   k46   r27 ; k46 = "load_saved_heroes"
+.line	302	closure      r27   f19
+.line	285	settable     r21   k47   r27 ; k47 = "get_hero_widget"
+.line	308	closure      r27   f20
+.line	304	settable     r21   k48   r27 ; k48 = "update_hero_item"
+.line	329	closure      r27   f21
+.line	310	settable     r21   k49   r27 ; k49 = "get_hero_position"
+.line	338	closure      r27   f22
+.line	331	settable     r21   k50   r27 ; k50 = "fill_hero_list_widge" (truncated)
+.line	354	closure      r27   f23
+.line	340	settable     r21   k51   r27 ; k51 = "get_filtered_list"
+.line	383	closure      r27   f24
+.line	356	settable     r21   k52   r27 ; k52 = "fill_heroes"
+.line	387	closure      r27   f25
+.line	385	settable     r21   k53   r27 ; k53 = "get_delegate_layout"
+.line	391	closure      r27   f26
+.line	389	settable     r21   k54   r27 ; k54 = "get_delegate_size"
+.line	413	closure      r27   f27
+.line	393	settable     r21   k55   r27 ; k55 = "check_hero_list_popu" (truncated)
+.line	418	closure      r27   f28
+.line	415	settable     r21   k56   r27 ; k56 = "join_guild"
+.line	423	closure      r27   f29
+.line	420	settable     r21   k57   r27 ; k57 = "init_mercenary_field"
+.line	436	closure      r27   f30
+.line	425	settable     r21   k58   r27 ; k58 = "on_mercenary_MouseBu" (truncated)
+.line	439	closure      r27   f31
+.line	438	settable     r21   k59   r27 ; k59 = "get_filter_data"
+.line	484	closure      r27   f32
+.line	441	settable     r21   k60   r27 ; k60 = "on_mercenary_MouseBu" (truncated)
+.line	488	closure      r27   f33
+.line	486	settable     r21   k61   r27 ; k61 = "try_select_hero"
+.line	517	closure      r27   f34
+.line	490	settable     r21   k62   r27 ; k62 = "on_hero_list_click"
+.line	521	closure      r27   f35
+.line	519	settable     r21   k63   r27 ; k63 = "get_separator_text"
+.line	525	closure      r27   f36
+.line	523	settable     r21   k64   r27 ; k64 = "get_resurrect_panel_" (truncated)
+.line	528	closure      r27   f37
+.line	527	settable     r21   k65   r27 ; k65 = "on_resurrect_btn_cli" (truncated)
+.line	537	closure      r27   f38
+.line	530	settable     r21   k66   r27 ; k66 = "_on_hero_cell_item_c" (truncated)
+.line	540	closure      r27   f39
+.line	539	settable     r21   k67   r27 ; k67 = "setup_window_type"
+.line	551	closure      r27   f40
+.line	542	settable     r21   k68   r27 ; k68 = "_resize_tabs"
+.line	555	closure      r27   f41
+.line	553	settable     r21   k69   r27 ; k69 = "resize_tabs"
+.line	559	closure      r27   f42
+.line	557	settable     r21   k70   r27 ; k70 = "lock_battle"
+.line	562	closure      r27   f43
+.line	561	settable     r21   k71   r27 ; k71 = "show_lock_battle_pop" (truncated)
+.line	578	closure      r27   f44
+.line	564	settable     r21   k72   r27 ; k72 = "on_next_MouseButtonC" (truncated)
+.line	600	closure      r27   f45
+.line	580	settable     r21   k73   r27 ; k73 = "do_next"
+.line	606	closure      r27   f46
+.line	602	settable     r21   k74   r27 ; k74 = "on_window_back_press" (truncated)
+.line	654	closure      r27   f47
+.line	608	settable     r21   k75   r27 ; k75 = "fill_enemies"
+.line	661	closure      r27   f48
+.line	656	settable     r21   k76   r27 ; k76 = "deselect_hero"
+.line	677	closure      r27   f49
+.line	663	settable     r21   k77   r27 ; k77 = "create_sprite"
+.line	679	gettable     r27    r0   k22 ; k22 = "class"
+.line	679	call         r27     1     2
+.line	683	closure      r28   f50
+.line	680	settable     r27   k30   r28 ; k30 = "_init"
+.line	693	closure      r28   f51
+.line	684	settable     r27   k78   r28 ; k78 = "finish"
+.line	730	closure      r28   f52
+.line	694	settable     r27   k79   r28 ; k79 = "update"
+.line	757	closure      r28   f53
+.line	732	settable     r21   k80   r28 ; k80 = "move_hero"
+.line	770	closure      r28   f54
+.line	759	settable     r21   k79   r28 ; k79 = "update"
+.line	780	closure      r28   f55
+.line	772	settable     r21   k81   r28 ; k81 = "stop_animations"
+.line	787	closure      r28   f56
+.line	782	settable     r21   k82   r28 ; k82 = "select_hero"
+.line	791	closure      r28   f57
+.line	789	settable     r21   k83   r28 ; k83 = "set_next_btn_enabled"
+.line	797	closure      r28   f58
+.line	793	settable     r21   k84   r28 ; k84 = "update_pet"
+.line	847	closure      r28   f59
+.line	799	settable     r21   k85   r28 ; k85 = "update_chosen_list"
+.line	855	closure      r28   f60
+.line	849	settable     r21   k86   r28 ; k86 = "fill_hero"
+.line	862	closure      r28   f61
+.line	857	settable     r21   k87   r28 ; k87 = "on_selected_hero_cli" (truncated)
+.line	864	gettable     r28    r0   k22 ; k22 = "class"
+.line	864	call         r28     1     2
+.line	870	closure      r29   f62
+.line	865	settable     r28   k30   r29 ; k30 = "_init"
+.line	877	closure      r29   f63
+.line	872	settable     r28   k88   r29 ; k88 = "get_position"
+.line	891	closure      r29   f64
+.line	879	settable     r28   k89   r29 ; k89 = "set_hero"
+.line	902	closure      r29   f65
+.line	894	settable     r28   k90   r29 ; k90 = "hide"
+.line	909	closure      r29   f66
+.line	904	settable     r28   k91   r29 ; k91 = "show"
+.line	911	gettable     r29    r0   k22 ; k22 = "class"
+.line	911	call         r29     1     2
+.line	917	closure      r30   f67
+.line	912	settable     r29   k30   r30 ; k30 = "_init"
+.line	926	closure      r30   f68
+.line	919	settable     r29   k90   r30 ; k90 = "hide"
+.line	931	closure      r30   f69
+.line	928	settable     r29   k92   r30 ; k92 = "set_unit"
+.line	941	closure      r30   f70
+.line	933	settable     r29   k91   r30 ; k91 = "show"
+.line	982	closure      r30   f71
+.line	943	settable     r21   k93   r30 ; k93 = "create_chosen_items"
+.line	991	closure      r30   f72
+.line	984	settable     r21   k94   r30 ; k94 = "show_notification_po" (truncated)
+.line	996	closure      r30   f73
+.line	993	settable     r21   k95   r30 ; k95 = "show_baloon_popup"
+.line	1008	closure      r30   f74
+.line	998	settable     r21   k96   r30 ; k96 = "update_window_data"
+.line	1019	closure      r30   f75
+.line	1010	settable     r21   k97   r30 ; k97 = "create_tabs_popup"
+.line	1068	closure      r30   f76
+.line	1021	settable     r21   k98   r30 ; k98 = "on_show"
+.line	1107	closure      r30   f77
+.line	1070	settable     r21   k99   r30 ; k99 = "create_pet_item"
+.line	1116	closure      r30   f78
+.line	1109	settable     r21  k100   r30 ; k100 = "setup_gui_low_level"
+.line	1126	closure      r30   f79
+.line	1118	settable     r21  k101   r30 ; k101 = "close"
+.line	1138	closure      r30   f80
+.line	1129	settable     r21  k102   r30 ; k102 = "get_selected_list"
+.line	1154	closure      r30   f81
+.line	1141	settable     r21  k103   r30 ; k103 = "get_available_units"
+.line	1163	closure      r30   f82
+.line	1155	settable     r21  k104   r30 ; k104 = "count_alive"
+.line	1167	closure      r30   f83
+.line	1165	settable     r21  k105   r30 ; k105 = "get_resurrect_panel_" (truncated)
+.line	1172	closure      r30   f84
+.line	1169	settable     r21  k106   r30 ; k106 = "fill_pet"
+.line	1199	closure      r30   f85
+.line	1174	settable     r21  k107   r30 ; k107 = "on_pet_click"
+.line	1203	closure      r30   f86
+.line	1201	settable     r21  k108   r30 ; k108 = "get_pet_dead_text"
+.line	1207	closure      r30   f87
+.line	1205	settable     r21  k109   r30 ; k109 = "get_pet_defender_tex" (truncated)
+.line	1211	closure      r30   f88
+.line	1209	settable     r21  k110   r30 ; k110 = "get_pet_loked_text"
+.line	1215	closure      r30   f89
+.line	1213	settable     r21  k111   r30 ; k111 = "pets_enabled"
+.line	1221	closure      r30   f90
+.line	1217	settable     r21  k112   r30 ; k112 = "pets_unlocked"
+.line	1226	closure      r30   f91
+.line	1223	settable     r21  k113   r30 ; k113 = "pets_available"
+.line	1229	closure      r30   f92
+.line	1228	settable     r21  k114   r30 ; k114 = "set_pet_not_dead"
+.line	1231	return       r21     2
+.line	1231	return        r0     1
+
+.function	main/f0
+
+.linedefined	33
+.lastlinedefined	41
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	3	true
+.upvalue	null	0	false
+
+.line	40	closure       r1    f0
+.line	40	return        r1     2
+.line	41	return        r0     1
+
+.function	main/f0/f0
+
+.linedefined	34
+.lastlinedefined	40
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	1	false
+
+.constant	k0	"position"
+.constant	k1	"type"
+.constant	k2	"unit_type"
+.constant	k3	"mercenary"
+.constant	k4	"table"
+.constant	k5	"insert"
+
+.line	35	gettable      r2    r1    k0 ; k0 = "position"
+.line	35	test          r2     0
+.line	35	jmp            0    l8
+.line	36	gettable      r2    r1    k0 ; k0 = "position"
+.line	36	getupval      r3    u0
+.line	36	eq             1    r2    r3
+.line	36	jmp            0   l13
+.label	l8
+.line	37	gettable      r2    r1    k1 ; k1 = "type"
+.line	37	gettabup      r3    u1    k2 ; k2 = "unit_type"
+.line	37	gettable      r3    r3    k3 ; k3 = "mercenary"
+.line	37	eq             0    r2    r3
+.line	37	jmp            0   l18
+.label	l13
+.line	38	gettabup      r2    u2    k4 ; k4 = "table"
+.line	38	gettable      r2    r2    k5 ; k5 = "insert"
+.line	38	move          r3    r0
+.line	38	move          r4    r1
+.line	38	call          r2     3     1
+.label	l18
+.line	40	return        r0     1
+
+.function	main/f1
+
+.linedefined	43
+.lastlinedefined	53
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	3	true
+
+.line	52	closure       r1    f0
+.line	52	return        r1     2
+.line	53	return        r0     1
+
+.function	main/f1/f0
+
+.linedefined	44
+.lastlinedefined	52
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"role"
+.constant	k1	"unit_role"
+.constant	k2	"type"
+.constant	k3	"unit_type"
+.constant	k4	"mercenary"
+
+.line	45	loadbool      r2     0     0
+.line	46	gettable      r3    r1    k0 ; k0 = "role"
+.line	46	test          r3     0
+.line	46	jmp            0   l11
+.line	47	gettable      r3    r1    k0 ; k0 = "role"
+.line	47	gettabup      r4    u0    k1 ; k1 = "unit_role"
+.line	47	getupval      r5    u1
+.line	47	gettable      r4    r4    r5
+.line	47	eq             1    r3    r4
+.line	47	jmp            0   l16
+.label	l11
+.line	48	gettable      r3    r1    k2 ; k2 = "type"
+.line	48	gettabup      r4    u0    k3 ; k3 = "unit_type"
+.line	48	gettable      r4    r4    k4 ; k4 = "mercenary"
+.line	48	eq             0    r3    r4
+.line	48	jmp            0   l17
+.label	l16
+.line	49	loadbool      r2     1     0
+.label	l17
+.line	51	return        r2     2
+.line	52	return        r0     1
+
+.function	main/f2
+
+.linedefined	56
+.lastlinedefined	93
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	21	true
+.upvalue	null	5	true
+.upvalue	null	26	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"layout"
+.constant	k3	"ui/hero_choose/window.layout"
+.constant	k4	"type"
+.constant	k5	"data"
+.constant	k6	"heroes"
+.constant	k7	"heroes_by_id"
+.constant	k8	"_alive_count"
+.constant	k9	0
+.constant	k10	"heroes_not_available"
+.constant	k11	"pets"
+.constant	k12	"fly_hero"
+.constant	k13	"chosen_heroes"
+.constant	k14	"chosen_heroes_items"
+.constant	k15	"enemies"
+.constant	k16	"enemy_power"
+.constant	k17	"old_order"
+.constant	k18	"tabs"
+.constant	k19	"get_filter_tabs"
+.constant	k20	"all"
+.constant	k21	"tank"
+.constant	k22	"killer"
+.constant	k23	"support"
+.constant	k24	"doctor"
+.constant	k25	"role"
+.constant	k26	"filter_"
+.constant	k27	"active_filter"
+.constant	k28	"filter_all"
+.constant	k29	"tag_tabs"
+.constant	k30	"active_tag_filter"
+.constant	k31	"filter_tag_all"
+.constant	k32	"_with_pet"
+.constant	k33	true
+
+.line	57	gettabup      r3    u0    k0 ; k0 = "baseclass"
+.line	57	gettable      r3    r3    k1 ; k1 = "_init"
+.line	57	move          r4    r0
+.line	57	call          r3     2     1
+.line	59	settable      r0    k2    k3 ; k3 = "ui/hero_choose/windo" (truncated)
+.line	60	settable      r0    k4    r1 ; k4 = "type"
+.line	61	settable      r0    k5    r2 ; k5 = "data"
+.line	64	newtable      r3     0     0
+.line	64	settable      r0    k6    r3 ; k6 = "heroes"
+.line	65	newtable      r3     0     0
+.line	65	settable      r0    k7    r3 ; k7 = "heroes_by_id"
+.line	66	settable      r0    k8    k9 ; k9 = 0
+.line	67	newtable      r3     0     0
+.line	67	settable      r0   k10    r3 ; k10 = "heroes_not_available"
+.line	69	newtable      r3     0     0
+.line	69	settable      r0   k11    r3 ; k11 = "pets"
+.line	72	newtable      r3     0     0
+.line	72	settable      r0   k12    r3 ; k12 = "fly_hero"
+.line	75	newtable      r3     0     0
+.line	75	settable      r0   k13    r3 ; k13 = "chosen_heroes"
+.line	77	newtable      r3     0     0
+.line	77	settable      r0   k14    r3 ; k14 = "chosen_heroes_items"
+.line	80	newtable      r3     0     0
+.line	80	settable      r0   k15    r3 ; k15 = "enemies"
+.line	82	settable      r0   k16    k9 ; k9 = 0
+.line	84	newtable      r3     0     0
+.line	84	settable      r0   k17    r3 ; k17 = "old_order"
+.line	87	gettabup      r3    u1   k19 ; k19 = "get_filter_tabs"
+.line	87	newtable      r4     5     0
+.line	87	loadk         r5   k20 ; k20 = "all"
+.line	87	loadk         r6   k21 ; k21 = "tank"
+.line	87	loadk         r7   k22 ; k22 = "killer"
+.line	87	loadk         r8   k23 ; k23 = "support"
+.line	87	loadk         r9   k24 ; k24 = "doctor"
+.line	87	setlist       r4     5     1
+.line	87	getupval      r5    u2
+.line	87	loadk         r6   k25 ; k25 = "role"
+.line	87	loadk         r7   k26 ; k26 = "filter_"
+.line	87	call          r3     5     2
+.line	87	settable      r0   k18    r3 ; k18 = "tabs"
+.line	88	gettable      r3    r0   k18 ; k18 = "tabs"
+.line	88	gettable      r3    r3   k28 ; k28 = "filter_all"
+.line	88	settable      r0   k27    r3 ; k27 = "active_filter"
+.line	90	gettabup      r3    u1   k19 ; k19 = "get_filter_tabs"
+.line	90	call          r3     1     2
+.line	90	settable      r0   k29    r3 ; k29 = "tag_tabs"
+.line	91	gettable      r3    r0   k29 ; k29 = "tag_tabs"
+.line	91	gettable      r3    r3   k31 ; k31 = "filter_tag_all"
+.line	91	settable      r0   k30    r3 ; k30 = "active_tag_filter"
+.line	92	settable      r0   k32   k33 ; k33 = true
+.line	93	return        r0     1
+
+.function	main/f3
+
+.linedefined	95
+.lastlinedefined	97
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"ui/hero_choose/hero_cell.layout"
+
+.line	96	loadk         r1    k0 ; k0 = "ui/hero_choose/hero_" (truncated)
+.line	96	return        r1     2
+.line	97	return        r0     1
+
+.function	main/f4
+
+.linedefined	99
+.lastlinedefined	101
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"ui/hero_choose/enemy_cell.layout"
+
+.line	100	loadk         r1    k0 ; k0 = "ui/hero_choose/enemy" (truncated)
+.line	100	return        r1     2
+.line	101	return        r0     1
+
+.function	main/f5
+
+.linedefined	103
+.lastlinedefined	105
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"ui/hero_choose/pet_cell.layout"
+
+.line	104	loadk         r1    k0 ; k0 = "ui/hero_choose/pet_c" (truncated)
+.line	104	return        r1     2
+.line	105	return        r0     1
+
+.function	main/f6
+
+.linedefined	107
+.lastlinedefined	109
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	17	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"heroes"
+
+.line	108	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	108	gettable      r2    r2    k1 ; k1 = "model"
+.line	108	gettable      r2    r2    k2 ; k2 = "heroes"
+.line	108	gettable      r2    r2    r1
+.line	108	return        r2     2
+.line	109	return        r0     1
+
+.function	main/f7
+
+.linedefined	111
+.lastlinedefined	118
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	17	true
+
+.constant	k0	"heroes"
+.constant	k1	"heroes_not_available"
+.constant	k2	"enemies"
+.constant	k3	"enemy_power"
+.constant	k4	0
+.constant	k5	"instance"
+.constant	k6	"model"
+.constant	k7	"create_available_heroes"
+
+.line	112	newtable      r1     0     0
+.line	112	settable      r0    k0    r1 ; k0 = "heroes"
+.line	113	newtable      r1     0     0
+.line	113	settable      r0    k1    r1 ; k1 = "heroes_not_available"
+.line	114	newtable      r1     0     0
+.line	114	settable      r0    k2    r1 ; k2 = "enemies"
+.line	115	settable      r0    k3    k4 ; k4 = 0
+.line	116	gettabup      r1    u0    k5 ; k5 = "instance"
+.line	116	gettable      r1    r1    k6 ; k6 = "model"
+.line	116	gettable      r1    r1    k0 ; k0 = "heroes"
+.line	117	self          r2    r0    k7 ; k7 = "create_available_her" (truncated)
+.line	117	move          r4    r1
+.line	117	call          r2     3     1
+.line	118	return        r0     1
+
+.function	main/f8
+
+.linedefined	120
+.lastlinedefined	125
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	17	true
+
+.constant	k0	"pets"
+.constant	k1	"pets_not_available"
+.constant	k2	"instance"
+.constant	k3	"model"
+.constant	k4	"create_available_pets"
+
+.line	121	newtable      r1     0     0
+.line	121	settable      r0    k0    r1 ; k0 = "pets"
+.line	122	newtable      r1     0     0
+.line	122	settable      r0    k1    r1 ; k1 = "pets_not_available"
+.line	123	gettabup      r1    u0    k2 ; k2 = "instance"
+.line	123	gettable      r1    r1    k3 ; k3 = "model"
+.line	123	gettable      r1    r1    k0 ; k0 = "pets"
+.line	124	self          r2    r0    k4 ; k4 = "create_available_pet" (truncated)
+.line	124	move          r4    r1
+.line	124	call          r2     3     1
+.line	125	return        r0     1
+
+.function	main/f9
+
+.linedefined	127
+.lastlinedefined	133
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	3	true
+.upvalue	null	17	true
+
+.constant	k0	"def"
+.constant	k1	"unit_type"
+.constant	k2	"pet"
+.constant	k3	"instance"
+.constant	k4	"available"
+.constant	k5	"get_pet_gs"
+.constant	k6	"id"
+.constant	k7	"get_hero_gs"
+
+.line	128	gettable      r2    r1    k0 ; k0 = "def"
+.line	128	gettable      r2    r2    k1 ; k1 = "unit_type"
+.line	128	gettabup      r3    u0    k1 ; k1 = "unit_type"
+.line	128	gettable      r3    r3    k2 ; k2 = "pet"
+.line	128	eq             0    r2    r3
+.line	128	jmp            0   l14
+.line	129	gettabup      r2    u1    k3 ; k3 = "instance"
+.line	129	gettable      r2    r2    k4 ; k4 = "available"
+.line	129	self          r2    r2    k5 ; k5 = "get_pet_gs"
+.line	129	gettable      r4    r1    k6 ; k6 = "id"
+.line	129	tailcall      r2     3
+.line	129	return        r2     0
+.line	129	jmp            0   l20
+.label	l14
+.line	131	gettabup      r2    u1    k3 ; k3 = "instance"
+.line	131	gettable      r2    r2    k4 ; k4 = "available"
+.line	131	self          r2    r2    k7 ; k7 = "get_hero_gs"
+.line	131	gettable      r4    r1    k6 ; k6 = "id"
+.line	131	tailcall      r2     3
+.line	131	return        r2     0
+.label	l20
+.line	133	return        r0     1
+
+.function	main/f10
+
+.linedefined	135
+.lastlinedefined	152
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	17	true
+
+.constant	k0	"pairs"
+.constant	k1	"tonumber"
+.constant	k2	"units"
+.constant	k3	"by_id"
+.constant	k4	"is_hero_disabled"
+.constant	k5	"dump"
+.constant	k6	"id"
+.constant	k7	"type"
+.constant	k8	"unit_type"
+.constant	k9	"hero"
+.constant	k10	"position"
+.constant	k11	"role"
+.constant	k12	"def"
+.constant	k13	"gs"
+.constant	k14	"get_hero_gs"
+.constant	k15	"power"
+.constant	k16	"max_gs"
+.constant	k17	"instance"
+.constant	k18	"available"
+.constant	k19	"get_hero_max_gs"
+.constant	k20	"table"
+.constant	k21	"insert"
+.constant	k22	"heroes"
+
+.line	136	gettabup      r2    u0    k0 ; k0 = "pairs"
+.line	136	move          r3    r1
+.line	136	call          r2     2     4
+.line	136	jmp            0   l47
+.label	l5
+.line	137	gettabup      r7    u0    k1 ; k1 = "tonumber"
+.line	137	move          r8    r5
+.line	137	call          r7     2     2
+.line	138	gettabup      r8    u1    k2 ; k2 = "units"
+.line	138	gettable      r8    r8    k3 ; k3 = "by_id"
+.line	138	gettable      r8    r8    r7
+.line	139	test          r8     0
+.line	139	jmp            0   l47
+.line	139	getupval      r9    u1
+.line	139	self          r9    r9    k4 ; k4 = "is_hero_disabled"
+.line	139	move         r11    r8
+.line	139	call          r9     3     2
+.line	139	test          r9     1
+.line	139	jmp            0   l47
+.line	140	self          r9    r6    k5 ; k5 = "dump"
+.line	140	call          r9     2     2
+.line	141	settable      r9    k6    r7 ; k6 = "id"
+.line	142	gettabup     r10    u2    k8 ; k8 = "unit_type"
+.line	142	gettable     r10   r10    k9 ; k9 = "hero"
+.line	142	settable      r9    k7   r10 ; k7 = "type"
+.line	143	gettable     r10    r8   k10 ; k10 = "position"
+.line	143	settable      r9   k10   r10 ; k10 = "position"
+.line	144	gettable     r10    r8   k11 ; k11 = "role"
+.line	144	settable      r9   k11   r10 ; k11 = "role"
+.line	145	settable      r9   k12    r8 ; k12 = "def"
+.line	146	self         r10    r0   k14 ; k14 = "get_hero_gs"
+.line	146	move         r12    r9
+.line	146	call         r10     3     2
+.line	146	settable      r9   k13   r10 ; k13 = "gs"
+.line	147	gettable     r10    r9   k13 ; k13 = "gs"
+.line	147	settable      r9   k15   r10 ; k15 = "power"
+.line	148	gettabup     r10    u3   k17 ; k17 = "instance"
+.line	148	gettable     r10   r10   k18 ; k18 = "available"
+.line	148	self         r10   r10   k19 ; k19 = "get_hero_max_gs"
+.line	148	gettable     r12    r9    k6 ; k6 = "id"
+.line	148	call         r10     3     2
+.line	148	settable      r9   k16   r10 ; k16 = "max_gs"
+.line	149	gettabup     r10    u0   k20 ; k20 = "table"
+.line	149	gettable     r10   r10   k21 ; k21 = "insert"
+.line	149	gettable     r11    r0   k22 ; k22 = "heroes"
+.line	149	move         r12    r9
+.line	149	call         r10     3     1
+.label	l47
+.line	136	tforcall      r2     2
+.line	136	tforloop      r4    l5
+.line	152	return        r0     1
+
+.function	main/f11
+
+.linedefined	154
+.lastlinedefined	169
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	17	true
+
+.constant	k0	"pairs"
+.constant	k1	"tonumber"
+.constant	k2	"units"
+.constant	k3	"by_id"
+.constant	k4	"is_hero_disabled"
+.constant	k5	"dump"
+.constant	k6	"id"
+.constant	k7	"type"
+.constant	k8	"unit_type"
+.constant	k9	"pet"
+.constant	k10	"def"
+.constant	k11	"gs"
+.constant	k12	"get_hero_gs"
+.constant	k13	"power"
+.constant	k14	"max_gs"
+.constant	k15	"instance"
+.constant	k16	"available"
+.constant	k17	"get_pet_max_gs"
+.constant	k18	"table"
+.constant	k19	"insert"
+.constant	k20	"pets"
+
+.line	155	gettabup      r2    u0    k0 ; k0 = "pairs"
+.line	155	move          r3    r1
+.line	155	call          r2     2     4
+.line	155	jmp            0   l43
+.label	l5
+.line	156	gettabup      r7    u0    k1 ; k1 = "tonumber"
+.line	156	move          r8    r5
+.line	156	call          r7     2     2
+.line	157	gettabup      r8    u1    k2 ; k2 = "units"
+.line	157	gettable      r8    r8    k3 ; k3 = "by_id"
+.line	157	gettable      r8    r8    r7
+.line	158	test          r8     0
+.line	158	jmp            0   l43
+.line	158	getupval      r9    u1
+.line	158	self          r9    r9    k4 ; k4 = "is_hero_disabled"
+.line	158	move         r11    r8
+.line	158	call          r9     3     2
+.line	158	test          r9     1
+.line	158	jmp            0   l43
+.line	159	self          r9    r6    k5 ; k5 = "dump"
+.line	159	call          r9     2     2
+.line	160	settable      r9    k6    r7 ; k6 = "id"
+.line	161	gettabup     r10    u2    k8 ; k8 = "unit_type"
+.line	161	gettable     r10   r10    k9 ; k9 = "pet"
+.line	161	settable      r9    k7   r10 ; k7 = "type"
+.line	162	settable      r9   k10    r8 ; k10 = "def"
+.line	163	self         r10    r0   k12 ; k12 = "get_hero_gs"
+.line	163	move         r12    r9
+.line	163	call         r10     3     2
+.line	163	settable      r9   k11   r10 ; k11 = "gs"
+.line	164	gettable     r10    r9   k11 ; k11 = "gs"
+.line	164	settable      r9   k13   r10 ; k13 = "power"
+.line	165	gettabup     r10    u3   k15 ; k15 = "instance"
+.line	165	gettable     r10   r10   k16 ; k16 = "available"
+.line	165	self         r10   r10   k17 ; k17 = "get_pet_max_gs"
+.line	165	gettable     r12    r9    k6 ; k6 = "id"
+.line	165	call         r10     3     2
+.line	165	settable      r9   k14   r10 ; k14 = "max_gs"
+.line	166	gettabup     r10    u0   k18 ; k18 = "table"
+.line	166	gettable     r10   r10   k19 ; k19 = "insert"
+.line	166	gettable     r11    r0   k20 ; k20 = "pets"
+.line	166	move         r12    r9
+.line	166	call         r10     3     1
+.label	l43
+.line	155	tforcall      r2     2
+.line	155	tforloop      r4    l5
+.line	169	return        r0     1
+
+.function	main/f12
+
+.linedefined	172
+.lastlinedefined	225
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	17	true
+.upvalue	null	3	true
+.upvalue	null	6	true
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"fill_heroes_enemies"
+.constant	k1	"fill_pets"
+.constant	k2	"instance"
+.constant	k3	"model"
+.constant	k4	"mercenaries"
+.constant	k5	"type"
+.constant	k6	"hire_disabled"
+.constant	k7	"root"
+.constant	k8	"findWidget"
+.constant	k9	"mercenary"
+.constant	k10	"visible"
+.constant	k11	nil
+.constant	k12	"user"
+.constant	k13	"unlock_require"
+.constant	k14	"guild"
+.constant	k15	"enabled"
+.constant	k16	false
+.constant	k17	"is_active"
+.constant	k18	"has_mercenary"
+.constant	k19	true
+.constant	k20	"dump"
+.constant	k21	"unit_type"
+.constant	k22	"power"
+.constant	k23	"gs"
+.constant	k24	"max_gs"
+.constant	k25	"units"
+.constant	k26	"by_id"
+.constant	k27	"id"
+.constant	k28	"def"
+.constant	k29	"table"
+.constant	k30	"insert"
+.constant	k31	"heroes"
+.constant	k32	"sort_heroes"
+.constant	k33	"heroes_not_available"
+.constant	k34	"sort_pets"
+.constant	k35	"heroes_by_id"
+.constant	k36	"ipairs"
+.constant	k37	"hero"
+.constant	k38	"titan"
+.constant	k39	"pets"
+.constant	k40	"pet"
+
+.line	173	self          r1    r0    k0 ; k0 = "fill_heroes_enemies"
+.line	173	call          r1     2     1
+.line	174	self          r1    r0    k1 ; k1 = "fill_pets"
+.line	174	call          r1     2     1
+.line	176	gettabup      r1    u0    k2 ; k2 = "instance"
+.line	176	gettable      r1    r1    k3 ; k3 = "model"
+.line	176	gettable      r1    r1    k4 ; k4 = "mercenaries"
+.line	176	gettable      r2    r0    k5 ; k5 = "type"
+.line	176	gettable      r1    r1    r2
+.line	177	gettable      r2    r0    k6 ; k6 = "hire_disabled"
+.line	177	test          r2     0
+.line	177	jmp            0   l14
+.line	178	loadnil       r1     0
+.label	l14
+.line	181	gettable      r2    r0    k7 ; k7 = "root"
+.line	181	self          r2    r2    k8 ; k8 = "findWidget"
+.line	181	loadk         r4    k9 ; k9 = "mercenary"
+.line	181	call          r2     3     2
+.line	181	test          r2     0
+.line	181	jmp            0   l38
+.line	182	gettable      r2    r0    k7 ; k7 = "root"
+.line	182	self          r2    r2    k8 ; k8 = "findWidget"
+.line	182	loadk         r4    k9 ; k9 = "mercenary"
+.line	182	call          r2     3     2
+.line	183	eq             0    r1   k11 ; k11 = nil
+.line	183	jmp            0   l27
+.line	183	loadbool      r3     0     1
+.label	l27
+.line	183	loadbool      r3     1     0
+.line	183	settable      r2   k10    r3 ; k10 = "visible"
+.line	185	gettabup      r3    u0    k2 ; k2 = "instance"
+.line	185	gettable      r3    r3    k3 ; k3 = "model"
+.line	185	gettable      r3    r3   k12 ; k12 = "user"
+.line	186	self          r4    r3   k13 ; k13 = "unlock_require"
+.line	186	loadk         r6   k14 ; k14 = "guild"
+.line	186	call          r4     3     4
+.line	187	test          r4     1
+.line	187	jmp            0   l38
+.line	188	settable      r2   k15   k16 ; k16 = false
+.label	l38
+.line	192	test          r1     0
+.line	192	jmp            0   l69
+.line	192	self          r2    r1   k17 ; k17 = "is_active"
+.line	192	call          r2     2     2
+.line	192	test          r2     0
+.line	192	jmp            0   l69
+.line	193	settable      r0   k18   k19 ; k19 = true
+.line	194	self          r2    r1   k20 ; k20 = "dump"
+.line	194	call          r2     2     2
+.line	195	gettabup      r3    u1   k21 ; k21 = "unit_type"
+.line	195	gettable      r3    r3    k9 ; k9 = "mercenary"
+.line	195	settable      r2    k5    r3 ; k5 = "type"
+.line	196	getupval      r3    u2
+.line	196	move          r4    r2
+.line	196	call          r3     2     2
+.line	196	gettable      r3    r3   k23 ; k23 = "gs"
+.line	196	settable      r2   k22    r3 ; k22 = "power"
+.line	197	gettable      r3    r2   k22 ; k22 = "power"
+.line	197	settable      r2   k23    r3 ; k23 = "gs"
+.line	198	gettable      r3    r1   k24 ; k24 = "max_gs"
+.line	198	settable      r2   k24    r3 ; k24 = "max_gs"
+.line	199	gettabup      r3    u3   k25 ; k25 = "units"
+.line	199	gettable      r3    r3   k26 ; k26 = "by_id"
+.line	199	gettable      r4    r2   k27 ; k27 = "id"
+.line	199	gettable      r3    r3    r4
+.line	200	settable      r2   k28    r3 ; k28 = "def"
+.line	201	gettabup      r4    u4   k29 ; k29 = "table"
+.line	201	gettable      r4    r4   k30 ; k30 = "insert"
+.line	201	gettable      r5    r0   k31 ; k31 = "heroes"
+.line	201	move          r6    r2
+.line	201	call          r4     3     1
+.label	l69
+.line	204	self          r2    r0   k32 ; k32 = "sort_heroes"
+.line	204	gettable      r4    r0   k31 ; k31 = "heroes"
+.line	204	call          r2     3     1
+.line	205	self          r2    r0   k32 ; k32 = "sort_heroes"
+.line	205	gettable      r4    r0   k33 ; k33 = "heroes_not_available"
+.line	205	call          r2     3     1
+.line	206	self          r2    r0   k34 ; k34 = "sort_pets"
+.line	206	call          r2     2     1
+.line	208	newtable      r2     0     0
+.line	208	settable      r0   k35    r2 ; k35 = "heroes_by_id"
+.line	209	gettabup      r2    u4   k36 ; k36 = "ipairs"
+.line	209	gettable      r3    r0   k31 ; k31 = "heroes"
+.line	209	call          r2     2     4
+.line	209	jmp            0  l107
+.label	l83
+.line	210	gettable      r7    r6   k27 ; k27 = "id"
+.line	210	test          r7     0
+.line	210	jmp            0  l107
+.line	211	gettable      r7    r6    k5 ; k5 = "type"
+.line	211	gettabup      r8    u1   k21 ; k21 = "unit_type"
+.line	211	gettable      r8    r8   k37 ; k37 = "hero"
+.line	211	eq             1    r7    r8
+.line	211	jmp            0   l96
+.line	211	gettable      r7    r6    k5 ; k5 = "type"
+.line	211	gettabup      r8    u1   k21 ; k21 = "unit_type"
+.line	211	gettable      r8    r8   k38 ; k38 = "titan"
+.line	211	eq             0    r7    r8
+.line	211	jmp            0  l100
+.label	l96
+.line	212	gettable      r7    r0   k35 ; k35 = "heroes_by_id"
+.line	212	gettable      r8    r6   k27 ; k27 = "id"
+.line	212	settable      r7    r8    r6
+.line	212	jmp            0  l107
+.label	l100
+.line	213	gettable      r7    r6    k5 ; k5 = "type"
+.line	213	gettabup      r8    u1   k21 ; k21 = "unit_type"
+.line	213	gettable      r8    r8    k9 ; k9 = "mercenary"
+.line	213	eq             0    r7    r8
+.line	213	jmp            0  l107
+.line	214	gettable      r7    r0   k35 ; k35 = "heroes_by_id"
+.line	214	settable      r7    k9    r6 ; k9 = "mercenary"
+.label	l107
+.line	209	tforcall      r2     2
+.line	209	tforloop      r4   l83
+.line	218	gettabup      r2    u4   k36 ; k36 = "ipairs"
+.line	218	gettable      r3    r0   k39 ; k39 = "pets"
+.line	218	call          r2     2     4
+.line	218	jmp            0  l124
+.label	l113
+.line	219	gettable      r7    r6   k27 ; k27 = "id"
+.line	219	test          r7     0
+.line	219	jmp            0  l124
+.line	220	gettable      r7    r6    k5 ; k5 = "type"
+.line	220	gettabup      r8    u1   k21 ; k21 = "unit_type"
+.line	220	gettable      r8    r8   k40 ; k40 = "pet"
+.line	220	eq             0    r7    r8
+.line	220	jmp            0  l124
+.line	221	gettable      r7    r0   k35 ; k35 = "heroes_by_id"
+.line	221	gettable      r8    r6   k27 ; k27 = "id"
+.line	221	settable      r7    r8    r6
+.label	l124
+.line	218	tforcall      r2     2
+.line	218	tforloop      r4  l113
+.line	225	return        r0     1
+
+.function	main/f13
+
+.linedefined	227
+.lastlinedefined	238
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	1
+.constant	k1	"table"
+.constant	k2	"sort"
+
+.line	228	test          r1     0
+.line	228	jmp            0    l6
+.line	228	gettable      r2    r1    k0 ; k0 = 1
+.line	228	test          r2     1
+.line	228	jmp            0    l7
+.label	l6
+.line	228	return        r0     1
+.label	l7
+.line	229	gettabup      r2    u0    k1 ; k1 = "table"
+.line	229	gettable      r2    r2    k2 ; k2 = "sort"
+.line	229	move          r3    r1
+.line	237	closure       r4    f0
+.line	229	call          r2     3     1
+.line	238	return        r0     1
+
+.function	main/f13/f0
+
+.linedefined	229
+.lastlinedefined	237
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	1	false
+
+.constant	k0	"type"
+.constant	k1	"unit_type"
+.constant	k2	"mercenary"
+.constant	k3	"level"
+.constant	k4	"gs"
+
+.line	230	gettable      r2    r0    k0 ; k0 = "type"
+.line	230	gettabup      r3    u0    k1 ; k1 = "unit_type"
+.line	230	gettable      r3    r3    k2 ; k2 = "mercenary"
+.line	230	eq             0    r2    r3
+.line	230	jmp            0    l9
+.line	231	loadbool      r2     1     0
+.line	231	return        r2     2
+.line	231	jmp            0   l32
+.label	l9
+.line	232	gettable      r2    r1    k0 ; k0 = "type"
+.line	232	gettabup      r3    u0    k1 ; k1 = "unit_type"
+.line	232	gettable      r3    r3    k2 ; k2 = "mercenary"
+.line	232	eq             0    r2    r3
+.line	232	jmp            0   l17
+.line	233	loadbool      r2     0     0
+.line	233	return        r2     2
+.line	233	jmp            0   l32
+.label	l17
+.line	235	gettable      r2    r0    k3 ; k3 = "level"
+.line	235	gettable      r3    r1    k3 ; k3 = "level"
+.line	235	lt             1    r3    r2
+.line	235	jmp            0   l30
+.line	235	gettable      r2    r0    k3 ; k3 = "level"
+.line	235	gettable      r3    r1    k3 ; k3 = "level"
+.line	235	eq             0    r2    r3
+.line	235	jmp            0   l29
+.line	235	gettable      r2    r0    k4 ; k4 = "gs"
+.line	235	gettable      r3    r1    k4 ; k4 = "gs"
+.line	235	lt             1    r3    r2
+.line	235	jmp            0   l30
+.label	l29
+.line	235	loadbool      r2     0     1
+.label	l30
+.line	235	loadbool      r2     1     0
+.line	235	return        r2     2
+.label	l32
+.line	237	return        r0     1
+
+.function	main/f14
+
+.linedefined	240
+.lastlinedefined	244
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"table"
+.constant	k1	"sort"
+.constant	k2	"pets"
+
+.line	241	gettabup      r1    u0    k0 ; k0 = "table"
+.line	241	gettable      r1    r1    k1 ; k1 = "sort"
+.line	241	gettable      r2    r0    k2 ; k2 = "pets"
+.line	243	closure       r3    f0
+.line	241	call          r1     3     1
+.line	244	return        r0     1
+
+.function	main/f14/f0
+
+.linedefined	241
+.lastlinedefined	243
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"level"
+.constant	k1	"gs"
+
+.line	242	gettable      r2    r0    k0 ; k0 = "level"
+.line	242	gettable      r3    r1    k0 ; k0 = "level"
+.line	242	lt             1    r3    r2
+.line	242	jmp            0   l14
+.line	242	gettable      r2    r0    k0 ; k0 = "level"
+.line	242	gettable      r3    r1    k0 ; k0 = "level"
+.line	242	eq             0    r2    r3
+.line	242	jmp            0   l13
+.line	242	gettable      r2    r0    k1 ; k1 = "gs"
+.line	242	gettable      r3    r1    k1 ; k1 = "gs"
+.line	242	lt             1    r3    r2
+.line	242	jmp            0   l14
+.label	l13
+.line	242	loadbool      r2     0     1
+.label	l14
+.line	242	loadbool      r2     1     0
+.line	242	return        r2     2
+.line	243	return        r0     1
+
+.function	main/f15
+
+.linedefined	246
+.lastlinedefined	255
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"type"
+.constant	k1	"role"
+.constant	k2	"active_filter"
+.constant	k3	"active_tag_filter"
+.constant	k4	"stop_animations"
+.constant	k5	"fill_heroes"
+
+.line	247	gettable      r2    r1    k0 ; k0 = "type"
+.line	247	eq             0    r2    k1 ; k1 = "role"
+.line	247	jmp            0    l6
+.line	248	settable      r0    k2    r1 ; k2 = "active_filter"
+.line	248	jmp            0    l7
+.label	l6
+.line	250	settable      r0    k3    r1 ; k3 = "active_tag_filter"
+.label	l7
+.line	252	self          r2    r0    k4 ; k4 = "stop_animations"
+.line	252	call          r2     2     1
+.line	253	self          r2    r0    k5 ; k5 = "fill_heroes"
+.line	253	call          r2     2     1
+.line	254	loadbool      r2     1     0
+.line	254	return        r2     2
+.line	255	return        r0     1
+
+.function	main/f16
+
+.linedefined	257
+.lastlinedefined	261
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	17	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"squad"
+.constant	k3	"type"
+.constant	k4	"dump"
+
+.line	258	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	258	gettable      r1    r1    k1 ; k1 = "model"
+.line	258	gettable      r1    r1    k2 ; k2 = "squad"
+.line	258	gettable      r2    r0    k3 ; k3 = "type"
+.line	258	gettable      r1    r1    r2
+.line	258	test          r1     0
+.line	258	jmp            0   l16
+.line	259	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	259	gettable      r1    r1    k1 ; k1 = "model"
+.line	259	gettable      r1    r1    k2 ; k2 = "squad"
+.line	259	gettable      r2    r0    k3 ; k3 = "type"
+.line	259	gettable      r1    r1    r2
+.line	259	self          r1    r1    k4 ; k4 = "dump"
+.line	259	tailcall      r1     2
+.line	259	return        r1     0
+.label	l16
+.line	261	return        r0     1
+
+.function	main/f17
+
+.linedefined	263
+.lastlinedefined	265
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"is_dead"
+
+.line	264	gettable      r2    r1    k0 ; k0 = "is_dead"
+.line	264	return        r2     2
+.line	265	return        r0     1
+
+.function	main/f18
+
+.linedefined	267
+.lastlinedefined	283
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	7	true
+
+.constant	k0	"chosen_heroes"
+.constant	k1	"get_saved_squad"
+.constant	k2	"ipairs"
+.constant	k3	"heroes_by_id"
+.constant	k4	"type"
+.constant	k5	"unit_type"
+.constant	k6	"hero"
+.constant	k7	"mercenary"
+.constant	k8	"is_hero_locked"
+.constant	k9	"is_chosen"
+.constant	k10	true
+.constant	k11	"table"
+.constant	k12	"insert"
+.constant	k13	"pet"
+.constant	k14	"chosen_pet"
+.constant	k15	"titan"
+.constant	k16	"sort_hero_list"
+
+.line	268	newtable      r1     0     0
+.line	268	settable      r0    k0    r1 ; k0 = "chosen_heroes"
+.line	269	self          r1    r0    k1 ; k1 = "get_saved_squad"
+.line	269	call          r1     2     2
+.line	270	gettabup      r2    u0    k2 ; k2 = "ipairs"
+.line	270	move          r3    r1
+.line	270	call          r2     2     4
+.line	270	jmp            0   l67
+.label	l9
+.line	271	gettable      r7    r0    k3 ; k3 = "heroes_by_id"
+.line	271	gettable      r7    r7    r6
+.line	272	test          r7     0
+.line	272	jmp            0   l35
+.line	272	gettable      r8    r7    k4 ; k4 = "type"
+.line	272	gettabup      r9    u1    k5 ; k5 = "unit_type"
+.line	272	gettable      r9    r9    k6 ; k6 = "hero"
+.line	272	eq             1    r8    r9
+.line	272	jmp            0   l23
+.line	272	gettable      r8    r7    k4 ; k4 = "type"
+.line	272	gettabup      r9    u1    k5 ; k5 = "unit_type"
+.line	272	gettable      r9    r9    k7 ; k7 = "mercenary"
+.line	272	eq             0    r8    r9
+.line	272	jmp            0   l35
+.label	l23
+.line	272	self          r8    r0    k8 ; k8 = "is_hero_locked"
+.line	272	move         r10    r7
+.line	272	call          r8     3     2
+.line	272	test          r8     1
+.line	272	jmp            0   l35
+.line	273	settable      r7    k9   k10 ; k10 = true
+.line	274	gettabup      r8    u0   k11 ; k11 = "table"
+.line	274	gettable      r8    r8   k12 ; k12 = "insert"
+.line	274	gettable      r9    r0    k0 ; k0 = "chosen_heroes"
+.line	274	move         r10    r7
+.line	274	call          r8     3     1
+.line	274	jmp            0   l67
+.label	l35
+.line	275	test          r7     0
+.line	275	jmp            0   l49
+.line	275	gettable      r8    r7    k4 ; k4 = "type"
+.line	275	gettabup      r9    u1    k5 ; k5 = "unit_type"
+.line	275	gettable      r9    r9   k13 ; k13 = "pet"
+.line	275	eq             0    r8    r9
+.line	275	jmp            0   l49
+.line	275	self          r8    r0    k8 ; k8 = "is_hero_locked"
+.line	275	move         r10    r7
+.line	275	call          r8     3     2
+.line	275	test          r8     1
+.line	275	jmp            0   l49
+.line	276	settable      r0   k14    r7 ; k14 = "chosen_pet"
+.line	276	jmp            0   l67
+.label	l49
+.line	277	test          r7     0
+.line	277	jmp            0   l67
+.line	277	gettable      r8    r7    k4 ; k4 = "type"
+.line	277	gettabup      r9    u1    k5 ; k5 = "unit_type"
+.line	277	gettable      r9    r9   k15 ; k15 = "titan"
+.line	277	eq             0    r8    r9
+.line	277	jmp            0   l67
+.line	277	self          r8    r0    k8 ; k8 = "is_hero_locked"
+.line	277	move         r10    r7
+.line	277	call          r8     3     2
+.line	277	test          r8     1
+.line	277	jmp            0   l67
+.line	278	settable      r7    k9   k10 ; k10 = true
+.line	279	gettabup      r8    u0   k11 ; k11 = "table"
+.line	279	gettable      r8    r8   k12 ; k12 = "insert"
+.line	279	gettable      r9    r0    k0 ; k0 = "chosen_heroes"
+.line	279	move         r10    r7
+.line	279	call          r8     3     1
+.label	l67
+.line	270	tforcall      r2     2
+.line	270	tforloop      r4    l9
+.line	282	gettabup      r2    u2   k16 ; k16 = "sort_hero_list"
+.line	282	gettable      r3    r0    k0 ; k0 = "chosen_heroes"
+.line	282	loadbool      r4     1     0
+.line	282	call          r2     3     1
+.line	283	return        r0     1
+
+.function	main/f19
+
+.linedefined	285
+.lastlinedefined	302
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"hero_choose_heroes"
+.constant	k3	"heroes_by_id"
+.constant	k4	"line_index"
+.constant	k5	"cell_ind"
+.constant	k6	"getWidgetByIndex"
+.constant	k7	"cell"
+
+.line	286	gettable      r2    r0    k0 ; k0 = "root"
+.line	286	self          r2    r2    k1 ; k1 = "findWidget"
+.line	286	loadk         r4    k2 ; k2 = "hero_choose_heroes"
+.line	286	call          r2     3     2
+.line	287	test          r2     1
+.line	287	jmp            0    l9
+.line	288	loadnil       r3     0
+.line	288	return        r3     2
+.label	l9
+.line	291	gettable      r3    r0    k3 ; k3 = "heroes_by_id"
+.line	291	gettable      r3    r3    r1
+.line	292	test          r3     0
+.line	292	jmp            0   l34
+.line	293	gettable      r4    r3    k4 ; k4 = "line_index"
+.line	293	test          r4     0
+.line	293	jmp            0   l19
+.line	293	gettable      r4    r3    k5 ; k5 = "cell_ind"
+.line	293	test          r4     1
+.line	293	jmp            0   l21
+.label	l19
+.line	294	loadnil       r4     0
+.line	294	return        r4     2
+.label	l21
+.line	296	self          r4    r2    k6 ; k6 = "getWidgetByIndex"
+.line	296	gettable      r6    r3    k4 ; k4 = "line_index"
+.line	296	call          r4     3     2
+.line	297	test          r4     1
+.line	297	jmp            0   l28
+.line	297	loadnil       r5     0
+.line	297	return        r5     2
+.label	l28
+.line	299	self          r5    r4    k1 ; k1 = "findWidget"
+.line	299	loadk         r7    k7 ; k7 = "cell"
+.line	299	gettable      r8    r3    k5 ; k5 = "cell_ind"
+.line	299	concat        r7    r7    r8
+.line	299	tailcall      r5     3
+.line	299	return        r5     0
+.label	l34
+.line	301	loadnil       r4     0
+.line	301	return        r4     2
+.line	302	return        r0     1
+
+.function	main/f20
+
+.linedefined	304
+.lastlinedefined	308
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"line_index"
+.constant	k1	"root"
+.constant	k2	"findWidget"
+.constant	k3	"hero_choose_heroes"
+.constant	k4	"redrawItemAt"
+
+.line	305	gettable      r2    r1    k0 ; k0 = "line_index"
+.line	305	test          r2     0
+.line	305	jmp            0   l11
+.line	306	gettable      r2    r0    k1 ; k1 = "root"
+.line	306	self          r2    r2    k2 ; k2 = "findWidget"
+.line	306	loadk         r4    k3 ; k3 = "hero_choose_heroes"
+.line	306	call          r2     3     2
+.line	306	self          r2    r2    k4 ; k4 = "redrawItemAt"
+.line	306	gettable      r4    r1    k0 ; k0 = "line_index"
+.line	306	call          r2     3     1
+.label	l11
+.line	308	return        r0     1
+
+.function	main/f21
+
+.linedefined	310
+.lastlinedefined	329
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"hero_choose_heroes"
+.constant	k3	"line_index"
+.constant	k4	"getWidgetByIndex"
+.constant	k5	"cell"
+.constant	k6	"cell_ind"
+.constant	k7	"findSkinWidget"
+.constant	k8	"Client"
+.constant	k9	"hero"
+.constant	k10	"absoluteTop"
+.constant	k11	"height"
+.constant	k12	10
+.constant	k13	"Sandbox"
+.constant	k14	"Vector2f"
+.constant	k15	"absolutePosition"
+.constant	k16	"left"
+.constant	k17	"top"
+
+.line	311	gettable      r2    r0    k0 ; k0 = "root"
+.line	311	self          r2    r2    k1 ; k1 = "findWidget"
+.line	311	loadk         r4    k2 ; k2 = "hero_choose_heroes"
+.line	311	call          r2     3     2
+.line	312	gettable      r3    r1    k3 ; k3 = "line_index"
+.line	313	test          r3     0
+.line	313	jmp            0   l55
+.line	314	self          r4    r2    k4 ; k4 = "getWidgetByIndex"
+.line	314	move          r6    r3
+.line	314	call          r4     3     2
+.line	315	test          r4     0
+.line	315	jmp            0   l55
+.line	316	self          r5    r4    k1 ; k1 = "findWidget"
+.line	316	loadk         r7    k5 ; k5 = "cell"
+.line	316	gettable      r8    r1    k6 ; k6 = "cell_ind"
+.line	316	concat        r7    r7    r8
+.line	316	call          r5     3     2
+.line	317	self          r6    r2    k7 ; k7 = "findSkinWidget"
+.line	317	loadk         r8    k8 ; k8 = "Client"
+.line	317	call          r6     3     2
+.line	317	move          r2    r6
+.line	318	test          r5     0
+.line	318	jmp            0   l55
+.line	318	test          r2     0
+.line	318	jmp            0   l55
+.line	319	self          r6    r5    k1 ; k1 = "findWidget"
+.line	319	loadk         r8    k9 ; k9 = "hero"
+.line	319	call          r6     3     2
+.line	319	testset       r5    r6     1
+.line	319	jmp            0   l31
+.label	l31
+.line	320	gettable      r6    r5   k10 ; k10 = "absoluteTop"
+.line	320	gettable      r7    r5   k11 ; k11 = "height"
+.line	320	add           r6    r6    r7
+.line	320	gettable      r7    r2   k10 ; k10 = "absoluteTop"
+.line	320	gettable      r8    r2   k11 ; k11 = "height"
+.line	320	add           r7    r7    r8
+.line	320	add           r7    r7   k12 ; k12 = 10
+.line	320	lt             1    r7    r6
+.line	320	jmp            0   l45
+.line	321	gettable      r6    r5   k10 ; k10 = "absoluteTop"
+.line	321	add           r6    r6   k12 ; k12 = 10
+.line	321	gettable      r7    r2   k10 ; k10 = "absoluteTop"
+.line	321	lt             0    r6    r7
+.line	321	jmp            0   l47
+.label	l45
+.line	322	loadnil       r6     0
+.line	322	return        r6     2
+.label	l47
+.line	324	gettabup      r6    u0   k13 ; k13 = "Sandbox"
+.line	324	gettable      r6    r6   k14 ; k14 = "Vector2f"
+.line	324	gettable      r7    r5   k15 ; k15 = "absolutePosition"
+.line	324	gettable      r7    r7   k16 ; k16 = "left"
+.line	324	gettable      r8    r5   k15 ; k15 = "absolutePosition"
+.line	324	gettable      r8    r8   k17 ; k17 = "top"
+.line	324	tailcall      r6     3
+.line	324	return        r6     0
+.label	l55
+.line	328	loadnil       r4     0
+.line	328	return        r4     2
+.line	329	return        r0     1
+
+.function	main/f22
+
+.linedefined	331
+.lastlinedefined	338
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"id"
+.constant	k1	"findWidget"
+.constant	k2	"hero_choose_tick"
+.constant	k3	"visible"
+.constant	k4	"is_chosen"
+.constant	k5	"fill_hero"
+
+.line	332	gettable      r3    r2    k0 ; k0 = "id"
+.line	332	test          r3     0
+.line	332	jmp            0   l14
+.line	333	self          r3    r1    k1 ; k1 = "findWidget"
+.line	333	loadk         r5    k2 ; k2 = "hero_choose_tick"
+.line	333	call          r3     3     2
+.line	334	gettable      r4    r2    k4 ; k4 = "is_chosen"
+.line	334	settable      r3    k3    r4 ; k3 = "visible"
+.line	336	self          r4    r0    k5 ; k5 = "fill_hero"
+.line	336	move          r6    r1
+.line	336	move          r7    r2
+.line	336	gettable      r8    r2    k4 ; k4 = "is_chosen"
+.line	336	call          r4     5     1
+.label	l14
+.line	338	return        r0     1
+
+.function	main/f23
+
+.linedefined	340
+.lastlinedefined	354
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"active_filter"
+.constant	k2	"filter"
+.constant	k3	"table"
+.constant	k4	"insert"
+.constant	k5	"active_tag_filter"
+.constant	k6	"def"
+
+.line	341	newtable      r2     0     0
+.line	342	newtable      r3     0     0
+.line	343	gettabup      r4    u0    k0 ; k0 = "ipairs"
+.line	343	move          r5    r1
+.line	343	call          r4     2     4
+.line	343	jmp            0   l19
+.label	l7
+.line	344	gettable      r9    r0    k1 ; k1 = "active_filter"
+.line	344	gettable      r9    r9    k2 ; k2 = "filter"
+.line	344	loadnil      r10     0
+.line	344	move         r11    r8
+.line	344	call          r9     3     2
+.line	344	test          r9     0
+.line	344	jmp            0   l19
+.line	345	gettabup      r9    u0    k3 ; k3 = "table"
+.line	345	gettable      r9    r9    k4 ; k4 = "insert"
+.line	345	move         r10    r2
+.line	345	move         r11    r8
+.line	345	call          r9     3     1
+.label	l19
+.line	343	tforcall      r4     2
+.line	343	tforloop      r6    l7
+.line	348	gettabup      r4    u0    k0 ; k0 = "ipairs"
+.line	348	move          r5    r2
+.line	348	call          r4     2     4
+.line	348	jmp            0   l37
+.label	l25
+.line	349	gettable      r9    r0    k5 ; k5 = "active_tag_filter"
+.line	349	gettable      r9    r9    k2 ; k2 = "filter"
+.line	349	loadnil      r10     0
+.line	349	gettable     r11    r8    k6 ; k6 = "def"
+.line	349	call          r9     3     2
+.line	349	test          r9     0
+.line	349	jmp            0   l37
+.line	350	gettabup      r9    u0    k3 ; k3 = "table"
+.line	350	gettable      r9    r9    k4 ; k4 = "insert"
+.line	350	move         r10    r3
+.line	350	move         r11    r8
+.line	350	call          r9     3     1
+.label	l37
+.line	348	tforcall      r4     2
+.line	348	tforloop      r6   l25
+.line	353	return        r3     2
+.line	354	return        r0     1
+
+.function	main/f24
+
+.linedefined	356
+.lastlinedefined	383
+.numparams	1
+.is_vararg	1
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	19	true
+
+.constant	k0	"next"
+.constant	k1	"heroes"
+.constant	k2	"heroes_not_available"
+.constant	k3	"container"
+.constant	k4	"root"
+.constant	k5	"findWidget"
+.constant	k6	"hero_choose_heroes"
+.constant	k7	"heroes_list"
+.constant	k8	"get_filtered_list"
+.constant	k9	"heroes_list_not_available"
+.constant	k10	"empty_message"
+.constant	k11	"visible"
+.constant	k12	"caption"
+.constant	k13	"TRSTR"
+.constant	k14	"team.no_hero_in_team"
+.constant	k15	"_items_list"
+.constant	k16	"fill_heroes"
+.constant	k17	"hero_delegate"
+.constant	k18	"items"
+.constant	k19	"updateData"
+.constant	k20	"delegate"
+
+.line	357	gettabup      r1    u0    k0 ; k0 = "next"
+.line	357	gettable      r2    r0    k1 ; k1 = "heroes"
+.line	357	call          r1     2     2
+.line	357	test          r1     1
+.line	357	jmp            0   l12
+.line	357	gettabup      r1    u0    k0 ; k0 = "next"
+.line	357	gettable      r2    r0    k2 ; k2 = "heroes_not_available"
+.line	357	call          r1     2     2
+.line	357	test          r1     1
+.line	357	jmp            0   l12
+.line	357	return        r0     1
+.label	l12
+.line	358	gettable      r1    r0    k3 ; k3 = "container"
+.line	358	test          r1     1
+.line	358	jmp            0   l20
+.line	359	gettable      r1    r0    k4 ; k4 = "root"
+.line	359	self          r1    r1    k5 ; k5 = "findWidget"
+.line	359	loadk         r3    k6 ; k6 = "hero_choose_heroes"
+.line	359	call          r1     3     2
+.line	359	settable      r0    k3    r1 ; k3 = "container"
+.label	l20
+.line	362	self          r1    r0    k8 ; k8 = "get_filtered_list"
+.line	362	gettable      r3    r0    k1 ; k1 = "heroes"
+.line	362	call          r1     3     2
+.line	362	settable      r0    k7    r1 ; k7 = "heroes_list"
+.line	363	self          r1    r0    k8 ; k8 = "get_filtered_list"
+.line	363	gettable      r3    r0    k2 ; k2 = "heroes_not_available"
+.line	363	call          r1     3     2
+.line	363	settable      r0    k9    r1 ; k9 = "heroes_list_not_avai" (truncated)
+.line	365	gettable      r1    r0    k4 ; k4 = "root"
+.line	365	self          r1    r1    k5 ; k5 = "findWidget"
+.line	365	loadk         r3   k10 ; k10 = "empty_message"
+.line	365	call          r1     3     2
+.line	365	gettabup      r2    u0    k0 ; k0 = "next"
+.line	365	gettable      r3    r0    k7 ; k7 = "heroes_list"
+.line	365	call          r2     2     2
+.line	365	test          r2     1
+.line	365	jmp            0   l42
+.line	365	gettabup      r2    u0    k0 ; k0 = "next"
+.line	365	gettable      r3    r0    k9 ; k9 = "heroes_list_not_avai" (truncated)
+.line	365	call          r2     2     2
+.line	365	not           r2    r2
+.line	365	jmp            0   l44
+.label	l42
+.line	365	loadbool      r2     0     1
+.line	365	loadbool      r2     1     0
+.label	l44
+.line	365	settable      r1   k11    r2 ; k11 = "visible"
+.line	366	gettable      r1    r0    k4 ; k4 = "root"
+.line	366	self          r1    r1    k5 ; k5 = "findWidget"
+.line	366	loadk         r3   k10 ; k10 = "empty_message"
+.line	366	call          r1     3     2
+.line	366	gettabup      r2    u0   k13 ; k13 = "TRSTR"
+.line	366	gettable      r2    r2   k14 ; k14 = "team.no_hero_in_team"
+.line	366	settable      r1   k12    r2 ; k12 = "caption"
+.line	368	getupval      r1    u1
+.line	368	self          r1    r1   k16 ; k16 = "fill_heroes"
+.line	368	move          r3    r0
+.line	368	call          r1     3     2
+.line	368	settable      r0   k15    r1 ; k15 = "_items_list"
+.line	370	gettable      r1    r0   k17 ; k17 = "hero_delegate"
+.line	370	test          r1     0
+.line	370	jmp            0   l67
+.line	371	gettable      r1    r0   k17 ; k17 = "hero_delegate"
+.line	371	gettable      r2    r0   k15 ; k15 = "_items_list"
+.line	371	settable      r1   k18    r2 ; k18 = "items"
+.line	372	gettable      r1    r0    k3 ; k3 = "container"
+.line	372	self          r1    r1   k19 ; k19 = "updateData"
+.line	372	call          r1     2     1
+.line	373	return        r0     1
+.label	l67
+.line	376	newtable      r1     0     0
+.line	377	gettable      r2    r0   k15 ; k15 = "_items_list"
+.line	377	settable      r1   k18    r2 ; k18 = "items"
+.line	379	gettabup      r2    u0    k0 ; k0 = "next"
+.line	379	gettable      r3    r0   k15 ; k15 = "_items_list"
+.line	379	call          r2     2     2
+.line	379	test          r2     0
+.line	379	jmp            0   l78
+.line	380	gettable      r2    r0    k3 ; k3 = "container"
+.line	380	settable      r2   k20    r1 ; k20 = "delegate"
+.line	381	settable      r0   k17    r1 ; k17 = "hero_delegate"
+.label	l78
+.line	383	return        r0     1
+
+.function	main/f25
+
+.linedefined	385
+.lastlinedefined	387
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"ui/hero_choose/hero_items.layout"
+
+.line	386	loadk         r1    k0 ; k0 = "ui/hero_choose/hero_" (truncated)
+.line	386	return        r1     2
+.line	387	return        r0     1
+
+.function	main/f26
+
+.linedefined	389
+.lastlinedefined	391
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	24	true
+
+.line	390	getupval      r1    u0
+.line	390	return        r1     2
+.line	391	return        r0     1
+
+.function	main/f27
+
+.linedefined	393
+.lastlinedefined	413
+.numparams	3
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	17	true
+.upvalue	null	23	true
+
+.constant	k0	"id"
+.constant	k1	"is_chosen"
+.constant	k2	"ifind"
+.constant	k3	"chosen_heroes"
+.constant	k4	"show_notification_popup"
+.constant	k5	"TRSTR"
+.constant	k6	"hire.alert.can_hire_only_one_instance_hero"
+.constant	k7	"instance"
+.constant	k8	"guild"
+.constant	k9	"is_joined"
+.constant	k10	"hire.alert.squad_is_full"
+.constant	k11	"model"
+.constant	k12	"user"
+.constant	k13	"unlock_require"
+.constant	k14	"format"
+.constant	k15	"hire.need_team_level_to_hire_format"
+.constant	k16	"level"
+
+.line	394	gettable      r3    r2    k0 ; k0 = "id"
+.line	394	test          r3     0
+.line	394	jmp            0   l19
+.line	395	gettable      r3    r2    k1 ; k1 = "is_chosen"
+.line	395	test          r3     1
+.line	395	jmp            0   l18
+.line	395	gettabup      r3    u0    k2 ; k2 = "ifind"
+.line	395	gettable      r4    r0    k3 ; k3 = "chosen_heroes"
+.line	395	closure       r5    f0
+.line	395	call          r3     3     2
+.line	395	test          r3     0
+.line	395	jmp            0   l18
+.line	396	self          r3    r0    k4 ; k4 = "show_notification_po" (truncated)
+.line	396	move          r5    r1
+.line	396	gettabup      r6    u1    k5 ; k5 = "TRSTR"
+.line	396	gettable      r6    r6    k6 ; k6 = "hire.alert.can_hire_" (truncated)
+.line	396	call          r3     4     1
+.label	l18
+.line	398	return        r0     1
+.label	l19
+.line	401	gettabup      r3    u2    k7 ; k7 = "instance"
+.line	401	gettable      r3    r3    k8 ; k8 = "guild"
+.line	401	self          r3    r3    k9 ; k9 = "is_joined"
+.line	401	call          r3     2     2
+.line	401	test          r3     0
+.line	401	jmp            0   l42
+.line	402	gettabup      r3    u0    k2 ; k2 = "ifind"
+.line	402	gettable      r4    r0    k3 ; k3 = "chosen_heroes"
+.line	402	closure       r5    f1
+.line	402	call          r3     3     3
+.line	403	gettable      r5    r0    k3 ; k3 = "chosen_heroes"
+.line	403	len           r5    r5
+.line	403	getupval      r6    u3
+.line	403	le             0    r6    r5
+.line	403	jmp            0   l60
+.line	403	test          r4     1
+.line	403	jmp            0   l60
+.line	404	self          r5    r0    k4 ; k4 = "show_notification_po" (truncated)
+.line	404	move          r7    r1
+.line	404	gettabup      r8    u1    k5 ; k5 = "TRSTR"
+.line	404	gettable      r8    r8   k10 ; k10 = "hire.alert.squad_is_" (truncated)
+.line	404	call          r5     4     1
+.line	405	jmp            0   l60
+.label	l42
+.line	407	gettabup      r3    u2    k7 ; k7 = "instance"
+.line	407	gettable      r3    r3   k11 ; k11 = "model"
+.line	407	gettable      r3    r3   k12 ; k12 = "user"
+.line	408	self          r4    r3   k13 ; k13 = "unlock_require"
+.line	408	loadk         r6    k8 ; k8 = "guild"
+.line	408	call          r4     3     4
+.line	409	test          r4     1
+.line	409	jmp            0   l60
+.line	410	self          r7    r0    k4 ; k4 = "show_notification_po" (truncated)
+.line	410	move          r9    r1
+.line	410	gettabup     r10    u0   k14 ; k14 = "format"
+.line	410	newtable     r11     1     1
+.line	410	gettabup     r12    u1    k5 ; k5 = "TRSTR"
+.line	410	gettable     r12   r12   k15 ; k15 = "hire.need_team_level" (truncated)
+.line	410	settable     r11   k16    r6 ; k16 = "level"
+.line	410	setlist      r11     1     1
+.line	410	call         r10     2     0
+.line	410	call          r7     0     1
+.label	l60
+.line	413	return        r0     1
+
+.function	main/f27/f0
+
+.linedefined	395
+.lastlinedefined	395
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"id"
+
+.line	395	gettable      r1    r0    k0 ; k0 = "id"
+.line	395	gettabup      r2    u0    k0 ; k0 = "id"
+.line	395	eq             1    r1    r2
+.line	395	jmp            0    l6
+.line	395	loadbool      r1     0     1
+.label	l6
+.line	395	loadbool      r1     1     0
+.line	395	return        r1     2
+.line	395	return        r0     1
+
+.function	main/f27/f1
+
+.linedefined	402
+.lastlinedefined	402
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"owner"
+.constant	k1	nil
+
+.line	402	gettable      r1    r0    k0 ; k0 = "owner"
+.line	402	eq             0    r1    k1 ; k1 = nil
+.line	402	jmp            0    l5
+.line	402	loadbool      r1     0     1
+.label	l5
+.line	402	loadbool      r1     1     0
+.line	402	return        r1     2
+.line	402	return        r0     1
+
+.function	main/f28
+
+.linedefined	415
+.lastlinedefined	418
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	13	true
+
+.constant	k0	"show"
+
+.line	416	getupval      r1    u0
+.line	416	call          r1     1     2
+.line	417	self          r2    r1    k0 ; k0 = "show"
+.line	417	call          r2     2     1
+.line	418	return        r0     1
+
+.function	main/f29
+
+.linedefined	420
+.lastlinedefined	423
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	3	true
+
+.constant	k0	"def"
+.constant	k1	"units"
+.constant	k2	"by_id"
+.constant	k3	"id"
+.constant	k4	"type"
+.constant	k5	"unit_type"
+.constant	k6	"mercenary"
+
+.line	421	gettabup      r2    u0    k1 ; k1 = "units"
+.line	421	gettable      r2    r2    k2 ; k2 = "by_id"
+.line	421	gettable      r3    r1    k3 ; k3 = "id"
+.line	421	gettable      r2    r2    r3
+.line	421	settable      r1    k0    r2 ; k0 = "def"
+.line	422	gettabup      r2    u1    k5 ; k5 = "unit_type"
+.line	422	gettable      r2    r2    k6 ; k6 = "mercenary"
+.line	422	settable      r1    k4    r2 ; k4 = "type"
+.line	423	return        r0     1
+
+.function	main/f30
+
+.linedefined	425
+.lastlinedefined	436
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	23	true
+
+.constant	k0	"has_mercenary"
+.constant	k1	"show_notification_popup"
+.constant	k2	"TRSTR"
+.constant	k3	"hire.mercenary_already_hired"
+.constant	k4	"ifind"
+.constant	k5	"chosen_heroes"
+.constant	k6	"hire.alert.squad_is_full"
+
+.line	426	gettable      r2    r0    k0 ; k0 = "has_mercenary"
+.line	426	test          r2     0
+.line	426	jmp            0   l10
+.line	427	self          r2    r0    k1 ; k1 = "show_notification_po" (truncated)
+.line	427	move          r4    r1
+.line	427	gettabup      r5    u0    k2 ; k2 = "TRSTR"
+.line	427	gettable      r5    r5    k3 ; k3 = "hire.mercenary_alrea" (truncated)
+.line	427	call          r2     4     1
+.line	428	return        r0     1
+.label	l10
+.line	431	gettabup      r2    u1    k4 ; k4 = "ifind"
+.line	431	gettable      r3    r0    k5 ; k5 = "chosen_heroes"
+.line	431	closure       r4    f0
+.line	431	call          r2     3     3
+.line	432	gettable      r4    r0    k5 ; k5 = "chosen_heroes"
+.line	432	len           r4    r4
+.line	432	getupval      r5    u2
+.line	432	le             0    r5    r4
+.line	432	jmp            0   l28
+.line	432	test          r3     1
+.line	432	jmp            0   l28
+.line	433	self          r4    r0    k1 ; k1 = "show_notification_po" (truncated)
+.line	433	move          r6    r1
+.line	433	gettabup      r7    u0    k2 ; k2 = "TRSTR"
+.line	433	gettable      r7    r7    k6 ; k6 = "hire.alert.squad_is_" (truncated)
+.line	433	loadbool      r8     1     0
+.line	433	call          r4     5     1
+.line	434	return        r0     1
+.label	l28
+.line	436	return        r0     1
+
+.function	main/f30/f0
+
+.linedefined	431
+.lastlinedefined	431
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"owner"
+.constant	k1	nil
+
+.line	431	gettable      r1    r0    k0 ; k0 = "owner"
+.line	431	eq             0    r1    k1 ; k1 = nil
+.line	431	jmp            0    l5
+.line	431	loadbool      r1     0     1
+.label	l5
+.line	431	loadbool      r1     1     0
+.line	431	return        r1     2
+.line	431	return        r0     1
+
+.function	main/f31
+
+.linedefined	438
+.lastlinedefined	439
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.line	439	return        r0     1
+
+.function	main/f32
+
+.linedefined	441
+.lastlinedefined	484
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	23	true
+.upvalue	null	17	true
+.upvalue	null	4	true
+.upvalue	null	0	false
+.upvalue	null	14	true
+.upvalue	null	7	true
+
+.constant	k0	"has_mercenary"
+.constant	k1	"ifind"
+.constant	k2	"chosen_heroes"
+.constant	k3	"instance"
+.constant	k4	"guild"
+.constant	k5	"is_joined"
+.constant	k6	"model"
+.constant	k7	"user"
+.constant	k8	"unlock_require"
+.constant	k9	"_mb"
+.constant	k10	"show"
+.constant	k11	"caption"
+.constant	k12	"TRSTR"
+.constant	k13	"hire.alert.join_guild_header"
+.constant	k14	"text"
+.constant	k15	"hire.alert.join_guild"
+.constant	k16	"ok"
+.constant	k17	"hire.alert.join"
+.constant	k18	"on"
+.constant	k19	"cancel"
+.constant	k20	"red"
+.constant	k21	true
+.constant	k22	"application"
+.constant	k23	"thread"
+.constant	k24	"AddThread"
+
+.line	442	gettable      r2    r0    k0 ; k0 = "has_mercenary"
+.line	442	test          r2     0
+.line	442	jmp            0    l5
+.line	443	return        r0     1
+.label	l5
+.line	446	gettabup      r2    u0    k1 ; k1 = "ifind"
+.line	446	gettable      r3    r0    k2 ; k2 = "chosen_heroes"
+.line	446	closure       r4    f0
+.line	446	call          r2     3     3
+.line	447	gettable      r4    r0    k2 ; k2 = "chosen_heroes"
+.line	447	len           r4    r4
+.line	447	getupval      r5    u1
+.line	447	le             0    r5    r4
+.line	447	jmp            0   l17
+.line	447	test          r3     1
+.line	447	jmp            0   l17
+.line	448	return        r0     1
+.label	l17
+.line	451	gettabup      r4    u2    k3 ; k3 = "instance"
+.line	451	gettable      r4    r4    k4 ; k4 = "guild"
+.line	451	self          r4    r4    k5 ; k5 = "is_joined"
+.line	451	call          r4     2     2
+.line	451	test          r4     1
+.line	451	jmp            0   l52
+.line	452	gettabup      r4    u2    k3 ; k3 = "instance"
+.line	452	gettable      r4    r4    k6 ; k6 = "model"
+.line	452	gettable      r4    r4    k7 ; k7 = "user"
+.line	453	self          r5    r4    k8 ; k8 = "unlock_require"
+.line	453	loadk         r7    k4 ; k4 = "guild"
+.line	453	call          r5     3     4
+.line	454	test          r5     0
+.line	454	jmp            0   l51
+.line	455	gettabup      r8    u3   k10 ; k10 = "show"
+.line	455	newtable      r9     0     4
+.line	455	gettabup     r10    u4   k12 ; k12 = "TRSTR"
+.line	455	gettable     r10   r10   k13 ; k13 = "hire.alert.join_guil" (truncated)
+.line	455	settable      r9   k11   r10 ; k11 = "caption"
+.line	455	gettabup     r10    u4   k12 ; k12 = "TRSTR"
+.line	455	gettable     r10   r10   k15 ; k15 = "hire.alert.join_guil" (truncated)
+.line	455	settable      r9   k14   r10 ; k14 = "text"
+.line	456	newtable     r10     0     2
+.line	456	gettabup     r11    u4   k12 ; k12 = "TRSTR"
+.line	456	gettable     r11   r11   k17 ; k17 = "hire.alert.join"
+.line	456	settable     r10   k14   r11 ; k14 = "text"
+.line	456	closure      r11    f1
+.line	456	settable     r10   k18   r11 ; k18 = "on"
+.line	456	settable      r9   k16   r10 ; k16 = "ok"
+.line	457	newtable     r10     0     1
+.line	457	settable     r10   k20   k21 ; k21 = true
+.line	457	settable      r9   k19   r10 ; k19 = "cancel"
+.line	455	call          r8     2     2
+.line	458	settable      r0    k9    r8 ; k9 = "_mb"
+.label	l51
+.line	460	return        r0     1
+.label	l52
+.line	463	gettabup      r4    u4   k22 ; k22 = "application"
+.line	463	gettable      r4    r4   k23 ; k23 = "thread"
+.line	463	self          r4    r4   k24 ; k24 = "AddThread"
+.line	483	closure       r6    f2
+.line	463	call          r4     3     1
+.line	484	return        r0     1
+
+.function	main/f32/f0
+
+.linedefined	446
+.lastlinedefined	446
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"owner"
+.constant	k1	nil
+
+.line	446	gettable      r1    r0    k0 ; k0 = "owner"
+.line	446	eq             0    r1    k1 ; k1 = nil
+.line	446	jmp            0    l5
+.line	446	loadbool      r1     0     1
+.label	l5
+.line	446	loadbool      r1     1     0
+.line	446	return        r1     2
+.line	446	return        r0     1
+
+.function	main/f32/f1
+
+.linedefined	456
+.lastlinedefined	456
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"join_guild"
+
+.line	456	getupval      r0    u0
+.line	456	self          r0    r0    k0 ; k0 = "join_guild"
+.line	456	call          r0     2     1
+.line	456	return        r0     1
+
+.function	main/f32/f2
+
+.linedefined	463
+.lastlinedefined	483
+.numparams	0
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	5	false
+.upvalue	null	0	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	4	false
+.upvalue	null	2	true
+.upvalue	null	6	false
+
+.constant	k0	"get_filter_data"
+.constant	k1	"show"
+.constant	k2	"wait_close"
+.constant	k3	"get_hero"
+.constant	k4	"id"
+.constant	k5	"owner"
+.constant	k6	"ifind"
+.constant	k7	"chosen_heroes"
+.constant	k8	"show_notification_popup"
+.constant	k9	"TRSTR"
+.constant	k10	"hire.alert.can_hire_only_one_instance_hero"
+.constant	k11	"table"
+.constant	k12	"remove"
+.constant	k13	"init_mercenary_field"
+.constant	k14	"insert"
+.constant	k15	"sort_hero_list"
+.constant	k16	"update_chosen_list"
+
+.line	464	getupval      r0    u0
+.line	464	getupval      r1    u1
+.line	464	self          r1    r1    k0 ; k0 = "get_filter_data"
+.line	464	call          r1     2     0
+.line	464	call          r0     0     2
+.line	465	self          r1    r0    k1 ; k1 = "show"
+.line	465	call          r1     2     1
+.line	466	self          r1    r0    k2 ; k2 = "wait_close"
+.line	466	call          r1     2     1
+.line	468	self          r1    r0    k3 ; k3 = "get_hero"
+.line	468	call          r1     2     2
+.line	469	test          r1     0
+.line	469	jmp            0   l64
+.line	469	getupval      r2    u2
+.line	469	test          r2     0
+.line	469	jmp            0   l25
+.line	469	gettable      r2    r1    k4 ; k4 = "id"
+.line	469	gettabup      r3    u2    k4 ; k4 = "id"
+.line	469	eq             0    r2    r3
+.line	469	jmp            0   l25
+.line	469	gettable      r2    r1    k5 ; k5 = "owner"
+.line	469	gettabup      r3    u2    k5 ; k5 = "owner"
+.line	469	eq             1    r2    r3
+.line	469	jmp            0   l64
+.label	l25
+.line	470	gettabup      r2    u3    k6 ; k6 = "ifind"
+.line	470	gettabup      r3    u1    k7 ; k7 = "chosen_heroes"
+.line	470	closure       r4    f0
+.line	470	call          r2     3     2
+.line	470	test          r2     0
+.line	470	jmp            0   l39
+.line	471	getupval      r2    u1
+.line	471	self          r2    r2    k8 ; k8 = "show_notification_po" (truncated)
+.line	471	getupval      r4    u4
+.line	471	gettabup      r5    u5    k9 ; k9 = "TRSTR"
+.line	471	gettable      r5    r5   k10 ; k10 = "hire.alert.can_hire_" (truncated)
+.line	471	loadbool      r6     1     0
+.line	471	call          r2     5     1
+.line	472	return        r0     1
+.label	l39
+.line	475	getupval      r2    u2
+.line	475	test          r2     0
+.line	475	jmp            0   l47
+.line	476	gettabup      r2    u5   k11 ; k11 = "table"
+.line	476	gettable      r2    r2   k12 ; k12 = "remove"
+.line	476	gettabup      r3    u1    k7 ; k7 = "chosen_heroes"
+.line	476	getupval      r4    u6
+.line	476	call          r2     3     1
+.label	l47
+.line	478	getupval      r2    u1
+.line	478	self          r2    r2   k13 ; k13 = "init_mercenary_field"
+.line	478	move          r4    r1
+.line	478	call          r2     3     1
+.line	479	gettabup      r2    u5   k11 ; k11 = "table"
+.line	479	gettable      r2    r2   k14 ; k14 = "insert"
+.line	479	gettabup      r3    u1    k7 ; k7 = "chosen_heroes"
+.line	479	move          r4    r1
+.line	479	call          r2     3     1
+.line	480	gettabup      r2    u7   k15 ; k15 = "sort_hero_list"
+.line	480	gettabup      r3    u1    k7 ; k7 = "chosen_heroes"
+.line	480	loadbool      r4     1     0
+.line	480	call          r2     3     1
+.line	481	getupval      r2    u1
+.line	481	self          r2    r2   k16 ; k16 = "update_chosen_list"
+.line	481	loadbool      r4     1     0
+.line	481	call          r2     3     1
+.label	l64
+.line	483	return        r0     1
+
+.function	main/f32/f2/f0
+
+.linedefined	470
+.lastlinedefined	470
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"id"
+.constant	k1	"owner"
+.constant	k2	nil
+
+.line	470	gettable      r1    r0    k0 ; k0 = "id"
+.line	470	gettabup      r2    u0    k0 ; k0 = "id"
+.line	470	eq             0    r1    r2
+.line	470	jmp            0    l8
+.line	470	gettable      r1    r0    k1 ; k1 = "owner"
+.line	470	eq             1    r1    k2 ; k2 = nil
+.line	470	jmp            0    l9
+.label	l8
+.line	470	loadbool      r1     0     1
+.label	l9
+.line	470	loadbool      r1     1     0
+.line	470	return        r1     2
+.line	470	return        r0     1
+
+.function	main/f33
+
+.linedefined	486
+.lastlinedefined	488
+.numparams	3
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.line	487	loadbool      r3     1     0
+.line	487	return        r3     2
+.line	488	return        r0     1
+
+.function	main/f34
+
+.linedefined	490
+.lastlinedefined	517
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	23	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"chosen_heroes"
+.constant	k1	"is_chosen"
+.constant	k2	"ifind"
+.constant	k3	"try_select_hero"
+.constant	k4	"ui_event_sound"
+.constant	k5	"_add_hero_sound"
+.constant	k6	true
+.constant	k7	"root"
+.constant	k8	"findWidget"
+.constant	k9	"hero_choose_heroes"
+.constant	k10	"redrawItemAt"
+.constant	k11	"line_index"
+.constant	k12	"select_hero"
+.constant	k13	"_remove_hero_sound"
+.constant	k14	"deselect_hero"
+
+.line	493	gettable      r3    r0    k0 ; k0 = "chosen_heroes"
+.line	493	len           r3    r3
+.line	493	getupval      r4    u0
+.line	493	le             0    r4    r3
+.line	493	jmp            0   l10
+.line	493	gettable      r3    r1    k1 ; k1 = "is_chosen"
+.line	493	test          r3     1
+.line	493	jmp            0   l10
+.line	494	return        r0     1
+.label	l10
+.line	497	gettable      r3    r1    k1 ; k1 = "is_chosen"
+.line	497	test          r3     1
+.line	497	jmp            0   l42
+.line	498	gettabup      r3    u1    k2 ; k2 = "ifind"
+.line	498	gettable      r4    r0    k0 ; k0 = "chosen_heroes"
+.line	498	closure       r5    f0
+.line	498	call          r3     3     2
+.line	498	test          r3     0
+.line	498	jmp            0   l20
+.line	499	return        r0     1
+.label	l20
+.line	502	self          r3    r0    k3 ; k3 = "try_select_hero"
+.line	502	move          r5    r1
+.line	502	move          r6    r2
+.line	502	call          r3     4     2
+.line	502	test          r3     1
+.line	502	jmp            0   l27
+.line	503	return        r0     1
+.label	l27
+.line	506	gettabup      r3    u2    k4 ; k4 = "ui_event_sound"
+.line	506	gettable      r4    r0    k5 ; k5 = "_add_hero_sound"
+.line	506	call          r3     2     1
+.line	508	settable      r1    k1    k6 ; k6 = true
+.line	509	gettable      r3    r0    k7 ; k7 = "root"
+.line	509	self          r3    r3    k8 ; k8 = "findWidget"
+.line	509	loadk         r5    k9 ; k9 = "hero_choose_heroes"
+.line	509	call          r3     3     2
+.line	510	self          r4    r3   k10 ; k10 = "redrawItemAt"
+.line	510	gettable      r6    r1   k11 ; k11 = "line_index"
+.line	510	call          r4     3     1
+.line	511	self          r4    r0   k12 ; k12 = "select_hero"
+.line	511	move          r6    r1
+.line	511	call          r4     3     1
+.line	511	jmp            0   l48
+.label	l42
+.line	513	gettabup      r3    u2    k4 ; k4 = "ui_event_sound"
+.line	513	gettable      r4    r0   k13 ; k13 = "_remove_hero_sound"
+.line	513	call          r3     2     1
+.line	514	self          r3    r0   k14 ; k14 = "deselect_hero"
+.line	514	move          r5    r1
+.line	514	call          r3     3     1
+.label	l48
+.line	517	return        r0     1
+
+.function	main/f34/f0
+
+.linedefined	498
+.lastlinedefined	498
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"id"
+
+.line	498	gettable      r1    r0    k0 ; k0 = "id"
+.line	498	gettabup      r2    u0    k0 ; k0 = "id"
+.line	498	eq             1    r1    r2
+.line	498	jmp            0    l6
+.line	498	loadbool      r1     0     1
+.label	l6
+.line	498	loadbool      r1     1     0
+.line	498	return        r1     2
+.line	498	return        r0     1
+
+.function	main/f35
+
+.linedefined	519
+.lastlinedefined	521
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"format"
+.constant	k1	"TRSTR"
+.constant	k2	"spaceport.min_hero_level_format"
+
+.line	520	gettabup      r1    u0    k0 ; k0 = "format"
+.line	520	newtable      r2     1     0
+.line	520	gettabup      r3    u1    k1 ; k1 = "TRSTR"
+.line	520	gettable      r3    r3    k2 ; k2 = "spaceport.min_hero_l" (truncated)
+.line	520	setlist       r2     1     1
+.line	520	tailcall      r1     2
+.line	520	return        r1     0
+.line	521	return        r0     1
+
+.function	main/f36
+
+.linedefined	523
+.lastlinedefined	525
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"format"
+.constant	k1	"TRSTR"
+.constant	k2	"hero_choose.resurrect"
+
+.line	524	gettabup      r1    u0    k0 ; k0 = "format"
+.line	524	newtable      r2     1     0
+.line	524	gettabup      r3    u1    k1 ; k1 = "TRSTR"
+.line	524	gettable      r3    r3    k2 ; k2 = "hero_choose.resurrec" (truncated)
+.line	524	setlist       r2     1     1
+.line	524	tailcall      r1     2
+.line	524	return        r1     0
+.line	525	return        r0     1
+
+.function	main/f37
+
+.linedefined	527
+.lastlinedefined	528
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.line	528	return        r0     1
+
+.function	main/f38
+
+.linedefined	530
+.lastlinedefined	537
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"container"
+.constant	k1	"getIndexByWidget"
+.constant	k2	"parent"
+.constant	k3	"_items_list"
+.constant	k4	1
+.constant	k5	"check_hero_list_popup"
+.constant	k6	"heroes"
+.constant	k7	"on_hero_list_click"
+
+.line	531	gettable      r3    r0    k0 ; k0 = "container"
+.line	531	self          r3    r3    k1 ; k1 = "getIndexByWidget"
+.line	531	gettable      r5    r1    k2 ; k2 = "parent"
+.line	531	call          r3     3     2
+.line	532	gettable      r4    r0    k3 ; k3 = "_items_list"
+.line	532	add           r5    r3    k4 ; k4 = 1
+.line	532	gettable      r4    r4    r5
+.line	533	test          r4     0
+.line	533	jmp            0   l20
+.line	534	self          r5    r0    k5 ; k5 = "check_hero_list_popu" (truncated)
+.line	534	move          r7    r1
+.line	534	gettable      r8    r4    k6 ; k6 = "heroes"
+.line	534	gettable      r8    r8    r2
+.line	534	call          r5     4     1
+.line	535	self          r5    r0    k7 ; k7 = "on_hero_list_click"
+.line	535	gettable      r7    r4    k6 ; k6 = "heroes"
+.line	535	gettable      r7    r7    r2
+.line	535	move          r8    r1
+.line	535	call          r5     4     1
+.label	l20
+.line	537	return        r0     1
+
+.function	main/f39
+
+.linedefined	539
+.lastlinedefined	540
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.line	540	return        r0     1
+
+.function	main/f40
+
+.linedefined	542
+.lastlinedefined	551
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"tabs_panel"
+.constant	k3	"coord"
+.constant	k4	"bottom_area"
+.constant	k5	"top"
+.constant	k6	4
+.constant	k7	"height"
+
+.line	544	gettable      r2    r0    k0 ; k0 = "root"
+.line	544	self          r2    r2    k1 ; k1 = "findWidget"
+.line	544	loadk         r4    k2 ; k2 = "tabs_panel"
+.line	544	call          r2     3     2
+.line	545	gettable      r3    r2    k3 ; k3 = "coord"
+.line	546	gettable      r4    r0    k0 ; k0 = "root"
+.line	546	self          r4    r4    k1 ; k1 = "findWidget"
+.line	546	loadk         r6    k4 ; k4 = "bottom_area"
+.line	546	call          r4     3     2
+.line	546	gettable      r4    r4    k5 ; k5 = "top"
+.line	547	loadk         r5    k6 ; k6 = 4
+.line	548	settable      r3    k5    r1 ; k5 = "top"
+.line	549	sub           r6    r4    r1
+.line	549	sub           r6    r6    r5
+.line	549	settable      r3    k7    r6 ; k7 = "height"
+.line	550	settable      r2    k3    r3 ; k3 = "coord"
+.line	551	return        r0     1
+
+.function	main/f41
+
+.linedefined	553
+.lastlinedefined	555
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"_resize_tabs"
+.constant	k1	2
+
+.line	554	self          r1    r0    k0 ; k0 = "_resize_tabs"
+.line	554	loadk         r3    k1 ; k1 = 2
+.line	554	call          r1     3     1
+.line	555	return        r0     1
+
+.function	main/f42
+
+.linedefined	557
+.lastlinedefined	559
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	17	true
+
+.constant	k0	"instance"
+.constant	k1	"check_server_update"
+
+.line	558	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	558	self          r1    r1    k1 ; k1 = "check_server_update"
+.line	558	tailcall      r1     2
+.line	558	return        r1     0
+.line	559	return        r0     1
+
+.function	main/f43
+
+.linedefined	561
+.lastlinedefined	562
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.line	562	return        r0     1
+
+.function	main/f44
+
+.linedefined	564
+.lastlinedefined	578
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	23	true
+.upvalue	null	4	true
+.upvalue	null	0	false
+
+.constant	k0	"stateSelected"
+.constant	k1	"chosen_heroes"
+.constant	k2	"get_available_units"
+.constant	k3	"_mb"
+.constant	k4	"show"
+.constant	k5	"text"
+.constant	k6	"TRSTR"
+.constant	k7	"team.you_can_add_more_heroes"
+.constant	k8	"ok"
+.constant	k9	"TO_BATTLE"
+.constant	k10	"on"
+.constant	k11	"cancel"
+.constant	k12	"red"
+.constant	k13	true
+.constant	k14	"do_next"
+.constant	k15	"show_lock_battle_popup"
+
+.line	565	gettable      r2    r1    k0 ; k0 = "stateSelected"
+.line	565	test          r2     0
+.line	565	jmp            0   l36
+.line	566	gettable      r2    r0    k1 ; k1 = "chosen_heroes"
+.line	566	len           r2    r2
+.line	566	getupval      r3    u0
+.line	566	lt             0    r2    r3
+.line	566	jmp            0   l33
+.line	566	gettable      r2    r0    k1 ; k1 = "chosen_heroes"
+.line	566	len           r2    r2
+.line	566	self          r3    r0    k2 ; k2 = "get_available_units"
+.line	566	call          r3     2     2
+.line	566	lt             0    r2    r3
+.line	566	jmp            0   l33
+.line	567	gettabup      r2    u1    k4 ; k4 = "show"
+.line	567	newtable      r3     0     3
+.line	568	gettabup      r4    u2    k6 ; k6 = "TRSTR"
+.line	568	gettable      r4    r4    k7 ; k7 = "team.you_can_add_mor" (truncated)
+.line	568	settable      r3    k5    r4 ; k5 = "text"
+.line	569	newtable      r4     0     2
+.line	569	gettabup      r5    u2    k6 ; k6 = "TRSTR"
+.line	569	gettable      r5    r5    k9 ; k9 = "TO_BATTLE"
+.line	569	settable      r4    k5    r5 ; k5 = "text"
+.line	569	closure       r5    f0
+.line	569	settable      r4   k10    r5 ; k10 = "on"
+.line	569	settable      r3    k8    r4 ; k8 = "ok"
+.line	570	newtable      r4     0     1
+.line	570	settable      r4   k12   k13 ; k13 = true
+.line	570	settable      r3   k11    r4 ; k11 = "cancel"
+.line	567	call          r2     2     2
+.line	571	settable      r0    k3    r2 ; k3 = "_mb"
+.line	572	return        r0     1
+.label	l33
+.line	574	self          r2    r0   k14 ; k14 = "do_next"
+.line	574	call          r2     2     1
+.line	574	jmp            0   l39
+.label	l36
+.line	576	self          r2    r0   k15 ; k15 = "show_lock_battle_pop" (truncated)
+.line	576	move          r4    r1
+.line	576	call          r2     3     1
+.label	l39
+.line	578	return        r0     1
+
+.function	main/f44/f0
+
+.linedefined	569
+.lastlinedefined	569
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"do_next"
+
+.line	569	getupval      r0    u0
+.line	569	self          r0    r0    k0 ; k0 = "do_next"
+.line	569	call          r0     2     1
+.line	569	return        r0     1
+
+.function	main/f45
+
+.linedefined	580
+.lastlinedefined	600
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	15	true
+
+.constant	k0	"ifind"
+.constant	k1	"chosen_heroes"
+.constant	k2	"heroes_by_id"
+.constant	k3	"mercenary"
+.constant	k4	"application"
+.constant	k5	"thread"
+.constant	k6	"AddThread"
+.constant	k7	"accepted"
+.constant	k8	true
+.constant	k9	"close"
+.constant	k10	"sound"
+.constant	k11	"_next_sound"
+
+.line	581	gettabup      r1    u0    k0 ; k0 = "ifind"
+.line	581	gettable      r2    r0    k1 ; k1 = "chosen_heroes"
+.line	581	closure       r3    f0
+.line	581	call          r1     3     3
+.line	583	test          r2     0
+.line	583	jmp            0   l17
+.line	583	gettable      r3    r0    k2 ; k2 = "heroes_by_id"
+.line	583	gettable      r3    r3    k3 ; k3 = "mercenary"
+.line	583	test          r3     1
+.line	583	jmp            0   l17
+.line	584	gettabup      r3    u2    k4 ; k4 = "application"
+.line	584	gettable      r3    r3    k5 ; k5 = "thread"
+.line	584	self          r3    r3    k6 ; k6 = "AddThread"
+.line	595	closure       r5    f1
+.line	584	call          r3     3     1
+.line	595	jmp            0   l23
+.label	l17
+.line	597	settable      r0    k7    k8 ; k8 = true
+.line	598	self          r3    r0    k9 ; k9 = "close"
+.line	598	newtable      r5     0     1
+.line	598	gettable      r6    r0   k11 ; k11 = "_next_sound"
+.line	598	settable      r5   k10    r6 ; k10 = "sound"
+.line	598	call          r3     3     1
+.label	l23
+.line	600	return        r0     1
+
+.function	main/f45/f0
+
+.linedefined	581
+.lastlinedefined	581
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	1	false
+
+.constant	k0	"type"
+.constant	k1	"unit_type"
+.constant	k2	"mercenary"
+
+.line	581	gettable      r1    r0    k0 ; k0 = "type"
+.line	581	gettabup      r2    u0    k1 ; k1 = "unit_type"
+.line	581	gettable      r2    r2    k2 ; k2 = "mercenary"
+.line	581	eq             1    r1    r2
+.line	581	jmp            0    l7
+.line	581	loadbool      r1     0     1
+.label	l7
+.line	581	loadbool      r1     1     0
+.line	581	return        r1     2
+.line	581	return        r0     1
+
+.function	main/f45/f1
+
+.linedefined	584
+.lastlinedefined	595
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	3	false
+.upvalue	null	2	true
+.upvalue	null	0	true
+
+.constant	k0	"type"
+.constant	k1	"show"
+.constant	k2	"wait_close"
+.constant	k3	"is_confirm"
+.constant	k4	"accepted"
+.constant	k5	true
+.constant	k6	"close"
+.constant	k7	"sound"
+.constant	k8	"_next_sound"
+.constant	k9	"deselect_hero"
+
+.line	585	getupval      r0    u0
+.line	585	getupval      r1    u1
+.line	585	gettabup      r2    u2    k0 ; k0 = "type"
+.line	585	call          r0     3     2
+.line	586	self          r1    r0    k1 ; k1 = "show"
+.line	586	call          r1     2     1
+.line	587	self          r1    r0    k2 ; k2 = "wait_close"
+.line	587	call          r1     2     1
+.line	589	gettable      r1    r0    k3 ; k3 = "is_confirm"
+.line	589	test          r1     0
+.line	589	jmp            0   l20
+.line	590	settabup      u2    k4    k5 ; k5 = true
+.line	591	getupval      r1    u2
+.line	591	self          r1    r1    k6 ; k6 = "close"
+.line	591	newtable      r3     0     1
+.line	591	gettabup      r4    u2    k8 ; k8 = "_next_sound"
+.line	591	settable      r3    k7    r4 ; k7 = "sound"
+.line	591	call          r1     3     1
+.line	591	jmp            0   l24
+.label	l20
+.line	593	getupval      r1    u2
+.line	593	self          r1    r1    k9 ; k9 = "deselect_hero"
+.line	593	getupval      r3    u1
+.line	593	call          r1     3     1
+.label	l24
+.line	595	return        r0     1
+
+.function	main/f46
+
+.linedefined	602
+.lastlinedefined	606
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"accepted"
+.constant	k1	false
+.constant	k2	"back_pressed"
+.constant	k3	true
+.constant	k4	"close"
+
+.line	603	settable      r0    k0    k1 ; k1 = false
+.line	604	settable      r0    k2    k3 ; k3 = true
+.line	605	self          r1    r0    k4 ; k4 = "close"
+.line	605	call          r1     2     1
+.line	606	return        r0     1
+
+.function	main/f47
+
+.linedefined	608
+.lastlinedefined	654
+.numparams	1
+.is_vararg	1
+.maxstacksize	7
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	10	true
+.upvalue	null	0	false
+.upvalue	null	5	true
+
+.constant	k0	"enemy_popup"
+.constant	k1	"MyGUI"
+.constant	k2	"LayoutManager"
+.constant	k3	"getInstancePtr"
+.constant	k4	"loadLayout"
+.constant	k5	"ui/common/baloon_title.layout"
+.constant	k6	""
+.constant	k7	"root"
+.constant	k8	1
+.constant	k9	"findWidget"
+.constant	k10	"hero_choose_enemies"
+.constant	k11	"enemies_list"
+.constant	k12	"enemies"
+.constant	k13	"window"
+.constant	k14	"opponent_layout"
+.constant	k15	"get_opponent_layout"
+.constant	k16	"getItemsCount"
+.constant	k17	"getItemData"
+.constant	k18	"createWidget"
+.constant	k19	"onBeginScroll"
+.constant	k20	"updateWidget"
+.constant	k21	"onItemClick"
+.constant	k22	"delegate"
+
+.line	610	getupval      r1    u0
+.line	611	gettabup      r2    u1    k1 ; k1 = "MyGUI"
+.line	611	gettable      r2    r2    k2 ; k2 = "LayoutManager"
+.line	611	gettable      r2    r2    k3 ; k3 = "getInstancePtr"
+.line	611	call          r2     1     2
+.line	611	self          r2    r2    k4 ; k4 = "loadLayout"
+.line	611	loadk         r4    k5 ; k5 = "ui/common/baloon_tit" (truncated)
+.line	611	loadk         r5    k6 ; k6 = ""
+.line	611	gettable      r6    r0    k7 ; k7 = "root"
+.line	611	call          r2     5     2
+.line	611	gettable      r2    r2    k8 ; k8 = 1
+.line	610	call          r1     2     2
+.line	611	settable      r0    k0    r1 ; k0 = "enemy_popup"
+.line	613	gettable      r1    r0    k7 ; k7 = "root"
+.line	613	self          r1    r1    k9 ; k9 = "findWidget"
+.line	613	loadk         r3   k10 ; k10 = "hero_choose_enemies"
+.line	613	call          r1     3     2
+.line	615	newtable      r2     0     0
+.line	617	gettable      r3    r0   k12 ; k12 = "enemies"
+.line	617	settable      r2   k11    r3 ; k11 = "enemies_list"
+.line	618	settable      r2   k13    r0 ; k13 = "window"
+.line	619	self          r3    r0   k15 ; k15 = "get_opponent_layout"
+.line	619	call          r3     2     2
+.line	619	settable      r2   k14    r3 ; k14 = "opponent_layout"
+.line	623	closure       r3    f0
+.line	621	settable      r2   k16    r3 ; k16 = "getItemsCount"
+.line	627	closure       r3    f1
+.line	625	settable      r2   k17    r3 ; k17 = "getItemData"
+.line	638	closure       r3    f2
+.line	629	settable      r2   k18    r3 ; k18 = "createWidget"
+.line	642	closure       r3    f3
+.line	640	settable      r2   k19    r3 ; k19 = "onBeginScroll"
+.line	646	closure       r3    f4
+.line	644	settable      r2   k20    r3 ; k20 = "updateWidget"
+.line	649	closure       r3    f5
+.line	648	settable      r2   k21    r3 ; k21 = "onItemClick"
+.line	651	test          r1     0
+.line	651	jmp            0   l40
+.line	652	settable      r1   k22    r2 ; k22 = "delegate"
+.label	l40
+.line	654	return        r0     1
+
+.function	main/f47/f0
+
+.linedefined	621
+.lastlinedefined	623
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"enemies_list"
+
+.line	622	gettable      r1    r0    k0 ; k0 = "enemies_list"
+.line	622	len           r1    r1
+.line	622	return        r1     2
+.line	623	return        r0     1
+
+.function	main/f47/f1
+
+.linedefined	625
+.lastlinedefined	627
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"enemies_list"
+.constant	k1	1
+
+.line	626	gettable      r2    r0    k0 ; k0 = "enemies_list"
+.line	626	add           r3    r1    k1 ; k1 = 1
+.line	626	gettable      r2    r2    r3
+.line	626	return        r2     2
+.line	627	return        r0     1
+
+.function	main/f47/f2
+
+.linedefined	629
+.lastlinedefined	638
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	1	false
+.upvalue	null	1	true
+.upvalue	null	2	false
+
+.constant	k0	"MyGUI"
+.constant	k1	"LayoutManager"
+.constant	k2	"getInstancePtr"
+.constant	k3	"loadLayout"
+.constant	k4	"opponent_layout"
+.constant	k5	""
+.constant	k6	1
+.constant	k7	"eventMouseButtonPressed"
+
+.line	630	gettabup      r2    u0    k0 ; k0 = "MyGUI"
+.line	630	gettable      r2    r2    k1 ; k1 = "LayoutManager"
+.line	630	gettable      r2    r2    k2 ; k2 = "getInstancePtr"
+.line	630	call          r2     1     2
+.line	630	self          r2    r2    k3 ; k3 = "loadLayout"
+.line	630	gettable      r4    r0    k4 ; k4 = "opponent_layout"
+.line	630	loadk         r5    k5 ; k5 = ""
+.line	630	move          r6    r1
+.line	630	call          r2     5     2
+.line	630	gettable      r2    r2    k6 ; k6 = 1
+.line	632	self          r3    r1    k7 ; k7 = "eventMouseButtonPres" (truncated)
+.line	635	closure       r5    f0
+.line	632	call          r3     3     1
+.line	637	return        r2     2
+.line	638	return        r0     1
+
+.function	main/f47/f2/f0
+
+.linedefined	632
+.lastlinedefined	635
+.numparams	4
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"getItemData"
+.constant	k1	"getIndexByWidget"
+.constant	k2	"window"
+.constant	k3	"show_baloon_popup"
+.constant	k4	"get_hero_name"
+.constant	k5	"id"
+
+.line	633	getupval      r4    u0
+.line	633	self          r4    r4    k0 ; k0 = "getItemData"
+.line	633	getupval      r6    u1
+.line	633	self          r6    r6    k1 ; k1 = "getIndexByWidget"
+.line	633	move          r8    r0
+.line	633	call          r6     3     0
+.line	633	call          r4     0     2
+.line	634	gettabup      r5    u0    k2 ; k2 = "window"
+.line	634	self          r5    r5    k3 ; k3 = "show_baloon_popup"
+.line	634	move          r7    r0
+.line	634	gettabup      r8    u2    k4 ; k4 = "get_hero_name"
+.line	634	gettable      r9    r4    k5 ; k5 = "id"
+.line	634	call          r8     2     0
+.line	634	call          r5     0     1
+.line	635	return        r0     1
+
+.function	main/f47/f3
+
+.linedefined	640
+.lastlinedefined	642
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"window"
+.constant	k1	"enemy_popup"
+.constant	k2	"hide"
+
+.line	641	gettable      r1    r0    k0 ; k0 = "window"
+.line	641	gettable      r1    r1    k1 ; k1 = "enemy_popup"
+.line	641	self          r1    r1    k2 ; k2 = "hide"
+.line	641	call          r1     2     1
+.line	642	return        r0     1
+
+.function	main/f47/f4
+
+.linedefined	644
+.lastlinedefined	646
+.numparams	4
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"window"
+.constant	k1	"fill_hero"
+
+.line	645	gettable      r4    r0    k0 ; k0 = "window"
+.line	645	self          r4    r4    k1 ; k1 = "fill_hero"
+.line	645	move          r6    r1
+.line	645	move          r7    r2
+.line	645	call          r4     4     1
+.line	646	return        r0     1
+
+.function	main/f47/f5
+
+.linedefined	648
+.lastlinedefined	649
+.numparams	3
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.line	649	return        r0     1
+
+.function	main/f48
+
+.linedefined	656
+.lastlinedefined	661
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"remove"
+.constant	k1	"chosen_heroes"
+.constant	k2	"update_chosen_list"
+
+.line	657	gettabup      r2    u0    k0 ; k0 = "remove"
+.line	657	gettable      r3    r0    k1 ; k1 = "chosen_heroes"
+.line	657	move          r4    r1
+.line	657	call          r2     3     1
+.line	660	self          r2    r0    k2 ; k2 = "update_chosen_list"
+.line	660	loadbool      r4     1     0
+.line	660	call          r2     3     1
+.line	661	return        r0     1
+
+.function	main/f49
+
+.linedefined	663
+.lastlinedefined	677
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	8	true
+.upvalue	null	0	true
+
+.constant	k0	"fly_image"
+.constant	k1	"Sandbox"
+.constant	k2	"mygui"
+.constant	k3	"RenderManager"
+.constant	k4	"getInstancePtr"
+.constant	k5	"renderLayout"
+.constant	k6	54
+.constant	k7	52
+.constant	k8	"get_hero_layout"
+.constant	k9	"findWidget"
+.constant	k10	"hero_choose_tick"
+.constant	k11	"visible"
+.constant	k12	false
+.constant	k13	"make_stars"
+.constant	k14	"stars"
+.constant	k15	"nx_common_star"
+.constant	k16	15
+.constant	k17	"fill_hero"
+.constant	k18	"render"
+.constant	k19	"image"
+.constant	k20	"new"
+.constant	k21	"ColorizedSprite"
+.constant	k22	"Image"
+
+.line	664	gettable      r2    r1    k0 ; k0 = "fly_image"
+.line	665	test          r2     1
+.line	665	jmp            0   l37
+.line	666	gettabup      r3    u0    k1 ; k1 = "Sandbox"
+.line	666	gettable      r3    r3    k2 ; k2 = "mygui"
+.line	666	gettable      r3    r3    k3 ; k3 = "RenderManager"
+.line	666	gettable      r3    r3    k4 ; k4 = "getInstancePtr"
+.line	666	call          r3     1     2
+.line	666	self          r3    r3    k5 ; k5 = "renderLayout"
+.line	666	newtable      r5     2     0
+.line	666	loadk         r6    k6 ; k6 = 54
+.line	666	loadk         r7    k7 ; k7 = 52
+.line	666	setlist       r5     2     1
+.line	666	self          r6    r0    k8 ; k8 = "get_hero_layout"
+.line	666	call          r6     2     0
+.line	666	call          r3     0     2
+.line	667	self          r4    r3    k9 ; k9 = "findWidget"
+.line	667	loadk         r6   k10 ; k10 = "hero_choose_tick"
+.line	667	call          r4     3     2
+.line	667	settable      r4   k11   k12 ; k12 = false
+.line	669	gettabup      r4    u1   k13 ; k13 = "make_stars"
+.line	669	gettable      r5    r1   k14 ; k14 = "stars"
+.line	669	move          r6    r3
+.line	669	loadk         r7   k15 ; k15 = "nx_common_star"
+.line	669	loadk         r8   k16 ; k16 = 15
+.line	669	loadk         r9   k16 ; k16 = 15
+.line	669	call          r4     6     1
+.line	670	self          r4    r0   k17 ; k17 = "fill_hero"
+.line	670	move          r6    r3
+.line	670	move          r7    r1
+.line	670	call          r4     4     1
+.line	671	self          r4    r3   k18 ; k18 = "render"
+.line	671	call          r4     2     1
+.line	672	gettable      r4    r3   k19 ; k19 = "image"
+.line	672	settable      r1    k0    r4 ; k0 = "fly_image"
+.line	673	gettable      r2    r3   k19 ; k19 = "image"
+.label	l37
+.line	675	gettabup      r3    u2   k20 ; k20 = "new"
+.line	675	newtable      r4     1     1
+.line	675	gettabup      r5    u0    k1 ; k1 = "Sandbox"
+.line	675	gettable      r5    r5   k21 ; k21 = "ColorizedSprite"
+.line	675	call          r5     1     2
+.line	675	settable      r4   k22    r2 ; k22 = "Image"
+.line	675	setlist       r4     1     1
+.line	675	call          r3     2     2
+.line	676	return        r3     2
+.line	677	return        r0     1
+
+.function	main/f50
+
+.linedefined	680
+.lastlinedefined	683
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"hero"
+.constant	k1	"alpha"
+.constant	k2	1
+
+.line	681	settable      r0    k0    r1 ; k0 = "hero"
+.line	682	settable      r0    k1    k2 ; k2 = 1
+.line	683	return        r0     1
+
+.function	main/f51
+
+.linedefined	684
+.lastlinedefined	693
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"hero"
+.constant	k1	"choosen_container"
+.constant	k2	"show"
+.constant	k3	"is_chosen"
+.constant	k4	false
+.constant	k5	"window"
+.constant	k6	"update_hero_item"
+
+.line	685	gettable      r1    r0    k0 ; k0 = "hero"
+.line	685	test          r1     0
+.line	685	jmp            0   l19
+.line	686	gettable      r1    r0    k0 ; k0 = "hero"
+.line	686	gettable      r1    r1    k1 ; k1 = "choosen_container"
+.line	686	test          r1     0
+.line	686	jmp            0   l13
+.line	687	gettable      r1    r0    k0 ; k0 = "hero"
+.line	687	gettable      r1    r1    k1 ; k1 = "choosen_container"
+.line	687	self          r1    r1    k2 ; k2 = "show"
+.line	687	call          r1     2     1
+.line	687	jmp            0   l19
+.label	l13
+.line	689	gettable      r1    r0    k0 ; k0 = "hero"
+.line	689	settable      r1    k3    k4 ; k4 = false
+.line	690	gettable      r1    r0    k5 ; k5 = "window"
+.line	690	self          r1    r1    k6 ; k6 = "update_hero_item"
+.line	690	gettable      r3    r0    k0 ; k0 = "hero"
+.line	690	call          r1     3     1
+.label	l19
+.line	693	return        r0     1
+
+.function	main/f52
+
+.linedefined	694
+.lastlinedefined	730
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	22	true
+
+.constant	k0	"hero"
+.constant	k1	"choosen_container"
+.constant	k2	"get_position"
+.constant	k3	"window"
+.constant	k4	"get_hero_position"
+.constant	k5	"alpha"
+.constant	k6	2
+.constant	k7	0
+.constant	k8	"finish"
+.constant	k9	"sprite"
+.constant	k10	"Color"
+.constant	k11	"Sandbox"
+.constant	k12	1
+.constant	k13	"Pos"
+.constant	k14	"length"
+.constant	k15	"type"
+.constant	k16	"unit_type"
+.constant	k17	"mercenary"
+.constant	k18	"math"
+.constant	k19	"min"
+.constant	k20	40
+.constant	k21	"unit"
+
+.line	695	loadnil       r2     0
+.line	696	gettable      r3    r0    k0 ; k0 = "hero"
+.line	696	gettable      r3    r3    k1 ; k1 = "choosen_container"
+.line	696	test          r3     0
+.line	696	jmp            0   l12
+.line	697	gettable      r3    r0    k0 ; k0 = "hero"
+.line	697	gettable      r3    r3    k1 ; k1 = "choosen_container"
+.line	697	self          r3    r3    k2 ; k2 = "get_position"
+.line	697	call          r3     2     2
+.line	697	move          r2    r3
+.line	697	jmp            0   l17
+.label	l12
+.line	699	gettable      r3    r0    k3 ; k3 = "window"
+.line	699	self          r3    r3    k4 ; k4 = "get_hero_position"
+.line	699	gettable      r5    r0    k0 ; k0 = "hero"
+.line	699	call          r3     3     2
+.line	699	move          r2    r3
+.label	l17
+.line	701	test          r2     1
+.line	701	jmp            0   l42
+.line	702	gettable      r3    r0    k5 ; k5 = "alpha"
+.line	702	mul           r4    r1    k6 ; k6 = 2
+.line	702	sub           r3    r3    r4
+.line	702	settable      r0    k5    r3 ; k5 = "alpha"
+.line	703	gettable      r3    r0    k5 ; k5 = "alpha"
+.line	703	lt             0    r3    k7 ; k7 = 0
+.line	703	jmp            0   l30
+.line	704	self          r3    r0    k8 ; k8 = "finish"
+.line	704	call          r3     2     1
+.line	705	loadbool      r3     0     0
+.line	705	return        r3     2
+.label	l30
+.line	707	gettable      r3    r0    k9 ; k9 = "sprite"
+.line	707	gettabup      r4    u0   k11 ; k11 = "Sandbox"
+.line	707	gettable      r4    r4   k10 ; k10 = "Color"
+.line	707	loadk         r5   k12 ; k12 = 1
+.line	707	loadk         r6   k12 ; k12 = 1
+.line	707	loadk         r7   k12 ; k12 = 1
+.line	707	gettable      r8    r0    k5 ; k5 = "alpha"
+.line	707	call          r4     5     2
+.line	707	settable      r3   k10    r4 ; k10 = "Color"
+.line	708	loadbool      r3     1     0
+.line	708	return        r3     2
+.line	708	jmp            0   l49
+.label	l42
+.line	710	gettable      r3    r0    k5 ; k5 = "alpha"
+.line	710	add           r3    r3   k12 ; k12 = 1
+.line	710	settable      r0    k5    r3 ; k5 = "alpha"
+.line	711	gettable      r3    r0    k5 ; k5 = "alpha"
+.line	711	lt             0   k12    r3 ; k12 = 1
+.line	711	jmp            0   l49
+.line	712	settable      r0    k5   k12 ; k12 = 1
+.label	l49
+.line	715	gettable      r3    r0    k9 ; k9 = "sprite"
+.line	715	gettable      r3    r3   k13 ; k13 = "Pos"
+.line	715	sub           r3    r2    r3
+.line	716	self          r4    r3   k14 ; k14 = "length"
+.line	716	call          r4     2     2
+.line	717	loadk         r5   k12 ; k12 = 1
+.line	718	gettable      r6    r0    k0 ; k0 = "hero"
+.line	718	gettable      r6    r6    k1 ; k1 = "choosen_container"
+.line	718	test          r6     1
+.line	718	jmp            0   l71
+.line	719	gettable      r6    r0    k0 ; k0 = "hero"
+.line	719	gettable      r6    r6   k15 ; k15 = "type"
+.line	719	gettabup      r7    u1   k16 ; k16 = "unit_type"
+.line	719	gettable      r7    r7   k17 ; k17 = "mercenary"
+.line	719	eq             0    r6    r7
+.line	719	jmp            0   l71
+.line	720	gettabup      r6    u0   k18 ; k18 = "math"
+.line	720	gettable      r6    r6   k19 ; k19 = "min"
+.line	720	gettable      r7    r0    k5 ; k5 = "alpha"
+.line	720	div           r8    r4   k20 ; k20 = 40
+.line	720	call          r6     3     2
+.line	720	move          r5    r6
+.label	l71
+.line	722	gettable      r6    r0    k9 ; k9 = "sprite"
+.line	722	gettabup      r7    u0   k11 ; k11 = "Sandbox"
+.line	722	gettable      r7    r7   k10 ; k10 = "Color"
+.line	722	loadk         r8   k12 ; k12 = 1
+.line	722	loadk         r9   k12 ; k12 = 1
+.line	722	loadk        r10   k12 ; k12 = 1
+.line	722	move         r11    r5
+.line	722	call          r7     5     2
+.line	722	settable      r6   k10    r7 ; k10 = "Color"
+.line	723	lt             0    r4   k12 ; k12 = 1
+.line	723	jmp            0   l86
+.line	724	self          r6    r0    k8 ; k8 = "finish"
+.line	724	call          r6     2     1
+.line	725	loadbool      r6     0     0
+.line	725	return        r6     2
+.label	l86
+.line	727	gettabup      r6    u0   k18 ; k18 = "math"
+.line	727	gettable      r6    r6   k19 ; k19 = "min"
+.line	727	move          r7    r4
+.line	727	getupval      r8    u2
+.line	727	mul           r8    r8    r1
+.line	727	call          r6     3     2
+.line	728	gettable      r7    r0    k9 ; k9 = "sprite"
+.line	728	gettable      r8    r0    k9 ; k9 = "sprite"
+.line	728	gettable      r8    r8   k13 ; k13 = "Pos"
+.line	728	self          r9    r3   k21 ; k21 = "unit"
+.line	728	call          r9     2     2
+.line	728	mul           r9    r9    r6
+.line	728	add           r8    r8    r9
+.line	728	settable      r7   k13    r8 ; k13 = "Pos"
+.line	729	loadbool      r7     1     0
+.line	729	return        r7     2
+.line	730	return        r0     1
+
+.function	main/f53
+
+.linedefined	732
+.lastlinedefined	757
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	27	true
+
+.constant	k0	"fly_hero"
+.constant	k1	"sprite"
+.constant	k2	"window"
+.constant	k3	"create_sprite"
+.constant	k4	"choosen_container"
+.constant	k5	"Pos"
+.constant	k6	"get_position"
+.constant	k7	"get_hero_position"
+.constant	k8	"finish"
+.constant	k9	"fly_scene"
+.constant	k10	"get_effects_scene"
+.constant	k11	"AddObject"
+
+.line	733	gettable      r3    r0    k0 ; k0 = "fly_hero"
+.line	733	gettable      r3    r3    r1
+.line	733	test          r3     1
+.line	733	jmp            0    l8
+.line	733	getupval      r3    u0
+.line	733	move          r4    r1
+.line	733	call          r3     2     2
+.label	l8
+.line	734	gettable      r4    r3    k1 ; k1 = "sprite"
+.line	734	test          r4     1
+.line	734	jmp            0   l49
+.line	735	settable      r3    k2    r0 ; k2 = "window"
+.line	736	self          r4    r0    k3 ; k3 = "create_sprite"
+.line	736	move          r6    r1
+.line	736	call          r4     3     2
+.line	736	settable      r3    k1    r4 ; k1 = "sprite"
+.line	737	gettable      r4    r1    k4 ; k4 = "choosen_container"
+.line	737	test          r4     0
+.line	737	jmp            0   l25
+.line	738	gettable      r4    r3    k1 ; k1 = "sprite"
+.line	738	gettable      r5    r1    k4 ; k4 = "choosen_container"
+.line	738	self          r5    r5    k6 ; k6 = "get_position"
+.line	738	call          r5     2     2
+.line	738	settable      r4    k5    r5 ; k5 = "Pos"
+.line	738	jmp            0   l39
+.label	l25
+.line	740	self          r4    r0    k7 ; k7 = "get_hero_position"
+.line	740	move          r6    r1
+.line	740	call          r4     3     2
+.line	741	test          r4     1
+.line	741	jmp            0   l37
+.line	742	test          r2     1
+.line	742	jmp            0   l36
+.line	743	self          r5    r3    k8 ; k8 = "finish"
+.line	743	call          r5     2     1
+.line	744	return        r0     1
+.line	744	jmp            0   l37
+.label	l36
+.line	746	move          r4    r2
+.label	l37
+.line	749	gettable      r5    r3    k1 ; k1 = "sprite"
+.line	749	settable      r5    k5    r4 ; k5 = "Pos"
+.label	l39
+.line	751	gettable      r4    r0    k9 ; k9 = "fly_scene"
+.line	751	test          r4     1
+.line	751	jmp            0   l45
+.line	752	self          r4    r0   k10 ; k10 = "get_effects_scene"
+.line	752	call          r4     2     2
+.line	752	settable      r0    k9    r4 ; k9 = "fly_scene"
+.label	l45
+.line	754	gettable      r4    r0    k9 ; k9 = "fly_scene"
+.line	754	self          r4    r4   k11 ; k11 = "AddObject"
+.line	754	gettable      r6    r3    k1 ; k1 = "sprite"
+.line	754	call          r4     3     1
+.label	l49
+.line	756	gettable      r4    r0    k0 ; k0 = "fly_hero"
+.line	756	settable      r4    r1    r3
+.line	757	return        r0     1
+
+.function	main/f54
+
+.linedefined	759
+.lastlinedefined	770
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	21	true
+.upvalue	null	0	false
+
+.constant	k0	"baseclass"
+.constant	k1	"update"
+.constant	k2	"pairs"
+.constant	k3	"fly_hero"
+.constant	k4	"sprite"
+.constant	k5	"RemoveFromScene"
+
+.line	760	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	760	gettable      r2    r2    k1 ; k1 = "update"
+.line	760	move          r3    r0
+.line	760	move          r4    r1
+.line	760	call          r2     3     1
+.line	761	newtable      r2     0     0
+.line	762	gettabup      r3    u1    k2 ; k2 = "pairs"
+.line	762	gettable      r4    r0    k3 ; k3 = "fly_hero"
+.line	762	call          r3     2     4
+.line	762	jmp            0   l21
+.label	l11
+.line	763	self          r8    r7    k1 ; k1 = "update"
+.line	763	move         r10    r1
+.line	763	call          r8     3     2
+.line	763	test          r8     0
+.line	763	jmp            0   l18
+.line	764	settable      r2    r6    r7
+.line	764	jmp            0   l21
+.label	l18
+.line	766	gettable      r8    r7    k4 ; k4 = "sprite"
+.line	766	self          r8    r8    k5 ; k5 = "RemoveFromScene"
+.line	766	call          r8     2     1
+.label	l21
+.line	762	tforcall      r3     2
+.line	762	tforloop      r5   l11
+.line	769	settable      r0    k3    r2 ; k3 = "fly_hero"
+.line	770	return        r0     1
+
+.function	main/f55
+
+.linedefined	772
+.lastlinedefined	780
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"fly_hero"
+.constant	k2	"finish"
+.constant	k3	"sprite"
+.constant	k4	"RemoveFromScene"
+
+.line	773	gettabup      r1    u0    k0 ; k0 = "pairs"
+.line	773	gettable      r2    r0    k1 ; k1 = "fly_hero"
+.line	773	call          r1     2     4
+.line	773	jmp            0   l13
+.label	l5
+.line	774	self          r6    r5    k2 ; k2 = "finish"
+.line	774	call          r6     2     1
+.line	775	gettable      r6    r5    k3 ; k3 = "sprite"
+.line	775	test          r6     0
+.line	775	jmp            0   l13
+.line	776	gettable      r6    r5    k3 ; k3 = "sprite"
+.line	776	self          r6    r6    k4 ; k4 = "RemoveFromScene"
+.line	776	call          r6     2     1
+.label	l13
+.line	773	tforcall      r1     2
+.line	773	tforloop      r3    l5
+.line	779	newtable      r1     0     0
+.line	779	settable      r0    k1    r1 ; k1 = "fly_hero"
+.line	780	return        r0     1
+
+.function	main/f56
+
+.linedefined	782
+.lastlinedefined	787
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"is_chosen"
+.constant	k1	true
+.constant	k2	"table"
+.constant	k3	"insert"
+.constant	k4	"chosen_heroes"
+.constant	k5	"sort_hero_list"
+.constant	k6	"update_chosen_list"
+
+.line	783	settable      r1    k0    k1 ; k1 = true
+.line	784	gettabup      r2    u0    k2 ; k2 = "table"
+.line	784	gettable      r2    r2    k3 ; k3 = "insert"
+.line	784	gettable      r3    r0    k4 ; k4 = "chosen_heroes"
+.line	784	move          r4    r1
+.line	784	call          r2     3     1
+.line	785	gettabup      r2    u1    k5 ; k5 = "sort_hero_list"
+.line	785	gettable      r3    r0    k4 ; k4 = "chosen_heroes"
+.line	785	loadbool      r4     1     0
+.line	785	call          r2     3     1
+.line	786	self          r2    r0    k6 ; k6 = "update_chosen_list"
+.line	786	loadbool      r4     1     0
+.line	786	call          r2     3     1
+.line	787	return        r0     1
+
+.function	main/f57
+
+.linedefined	789
+.lastlinedefined	791
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"next"
+.constant	k3	"stateSelected"
+
+.line	790	gettable      r2    r0    k0 ; k0 = "root"
+.line	790	self          r2    r2    k1 ; k1 = "findWidget"
+.line	790	loadk         r4    k2 ; k2 = "next"
+.line	790	call          r2     3     2
+.line	790	settable      r2    k3    r1 ; k3 = "stateSelected"
+.line	791	return        r0     1
+
+.function	main/f58
+
+.linedefined	793
+.lastlinedefined	797
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"chosen_pet"
+.constant	k1	"_pet_container"
+.constant	k2	"set_unit"
+
+.line	794	gettable      r1    r0    k0 ; k0 = "chosen_pet"
+.line	794	test          r1     0
+.line	794	jmp            0    l8
+.line	795	gettable      r1    r0    k1 ; k1 = "_pet_container"
+.line	795	self          r1    r1    k2 ; k2 = "set_unit"
+.line	795	gettable      r3    r0    k0 ; k0 = "chosen_pet"
+.line	795	call          r1     3     1
+.label	l8
+.line	797	return        r0     1
+
+.function	main/f59
+
+.linedefined	799
+.lastlinedefined	847
+.numparams	2
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	9	true
+.upvalue	null	11	true
+
+.constant	k0	"get_available_units"
+.constant	k1	"ipairs"
+.constant	k2	"chosen_heroes_items"
+.constant	k3	"available"
+.constant	k4	"hide"
+.constant	k5	0
+.constant	k6	"chosen_heroes"
+.constant	k7	"set_hero"
+.constant	k8	"power"
+.constant	k9	"max_gs"
+.constant	k10	"set_next_btn_enabled"
+.constant	k11	"chosen_pet"
+.constant	k12	"gs"
+.constant	k13	"_with_pet"
+.constant	k14	"root"
+.constant	k15	"findWidget"
+.constant	k16	"power_caption"
+.constant	k17	"caption"
+.constant	k18	"int_to_string"
+.constant	k19	"math"
+.constant	k20	"floor"
+.constant	k21	" "
+.constant	k22	"get_power_percent_label"
+.constant	k23	"setup_power_percent"
+.constant	k24	"label"
+.constant	k25	"power_percent"
+.constant	k26	"progress_w"
+.constant	k27	"power_progress"
+.constant	k28	"label_power"
+.constant	k29	"selected_heroes_number"
+.constant	k30	"TRSTR"
+.constant	k31	"SELECTED"
+.constant	k32	"/5"
+
+.line	800	self          r2    r0    k0 ; k0 = "get_available_units"
+.line	800	call          r2     2     2
+.line	801	gettabup      r3    u0    k1 ; k1 = "ipairs"
+.line	801	gettable      r4    r0    k2 ; k2 = "chosen_heroes_items"
+.line	801	call          r3     2     4
+.line	801	jmp            0   l14
+.label	l7
+.line	802	le             1    r6    r2
+.line	802	jmp            0   l10
+.line	802	loadbool      r8     0     1
+.label	l10
+.line	802	loadbool      r8     1     0
+.line	802	settable      r7    k3    r8 ; k3 = "available"
+.line	803	self          r8    r7    k4 ; k4 = "hide"
+.line	803	call          r8     2     1
+.label	l14
+.line	801	tforcall      r3     2
+.line	801	tforloop      r5    l7
+.line	806	loadk         r3    k5 ; k5 = 0
+.line	807	loadk         r4    k5 ; k5 = 0
+.line	808	gettable      r5    r0    k6 ; k6 = "chosen_heroes"
+.line	808	len           r5    r5
+.line	808	lt             0    k5    r5 ; k5 = 0
+.line	808	jmp            0   l42
+.line	809	gettabup      r5    u0    k1 ; k1 = "ipairs"
+.line	809	gettable      r6    r0    k6 ; k6 = "chosen_heroes"
+.line	809	call          r5     2     4
+.line	809	jmp            0   l36
+.label	l26
+.line	810	gettable     r10    r0    k2 ; k2 = "chosen_heroes_items"
+.line	810	gettable     r10   r10    r8
+.line	812	self         r11   r10    k7 ; k7 = "set_hero"
+.line	812	move         r13    r9
+.line	812	move         r14    r1
+.line	812	call         r11     4     1
+.line	814	gettable     r11    r9    k8 ; k8 = "power"
+.line	814	add           r3    r3   r11
+.line	815	gettable     r11    r9    k9 ; k9 = "max_gs"
+.line	815	add           r4    r4   r11
+.label	l36
+.line	809	tforcall      r5     2
+.line	809	tforloop      r7   l26
+.line	817	self          r5    r0   k10 ; k10 = "set_next_btn_enabled"
+.line	817	loadbool      r7     1     0
+.line	817	call          r5     3     1
+.line	817	jmp            0   l45
+.label	l42
+.line	819	self          r5    r0   k10 ; k10 = "set_next_btn_enabled"
+.line	819	loadbool      r7     0     0
+.line	819	call          r5     3     1
+.label	l45
+.line	823	gettable      r5    r0   k11 ; k11 = "chosen_pet"
+.line	823	test          r5     0
+.line	823	jmp            0   l54
+.line	824	gettable      r5    r0   k11 ; k11 = "chosen_pet"
+.line	824	gettable      r5    r5   k12 ; k12 = "gs"
+.line	824	add           r3    r3    r5
+.line	825	gettable      r5    r0   k11 ; k11 = "chosen_pet"
+.line	825	gettable      r5    r5    k9 ; k9 = "max_gs"
+.line	825	add           r4    r4    r5
+.label	l54
+.line	828	gettable      r5    r0   k13 ; k13 = "_with_pet"
+.line	828	test          r5     0
+.line	828	jmp            0   l78
+.line	829	gettable      r5    r0   k14 ; k14 = "root"
+.line	829	self          r5    r5   k15 ; k15 = "findWidget"
+.line	829	loadk         r7   k16 ; k16 = "power_caption"
+.line	829	call          r5     3     2
+.line	830	test          r5     0
+.line	830	jmp            0  l104
+.line	831	gettabup      r6    u1   k18 ; k18 = "int_to_string"
+.line	831	gettabup      r7    u0   k19 ; k19 = "math"
+.line	831	gettable      r7    r7   k20 ; k20 = "floor"
+.line	831	move          r8    r3
+.line	831	call          r7     2     0
+.line	831	call          r6     0     2
+.line	831	loadk         r7   k21 ; k21 = " "
+.line	831	gettabup      r8    u2   k22 ; k22 = "get_power_percent_la" (truncated)
+.line	831	newtable      r9     0     2
+.line	831	settable      r9   k12    r3 ; k12 = "gs"
+.line	831	settable      r9    k9    r4 ; k9 = "max_gs"
+.line	831	call          r8     2     2
+.line	831	concat        r6    r6    r8
+.line	831	settable      r5   k17    r6 ; k17 = "caption"
+.line	832	jmp            0  l104
+.label	l78
+.line	834	gettabup      r5    u2   k23 ; k23 = "setup_power_percent"
+.line	834	newtable      r6     0     4
+.line	835	settable      r6   k12    r3 ; k12 = "gs"
+.line	836	settable      r6    k9    r4 ; k9 = "max_gs"
+.line	837	gettable      r7    r0   k14 ; k14 = "root"
+.line	837	self          r7    r7   k15 ; k15 = "findWidget"
+.line	837	loadk         r9   k25 ; k25 = "power_percent"
+.line	837	call          r7     3     2
+.line	837	settable      r6   k24    r7 ; k24 = "label"
+.line	838	gettable      r7    r0   k14 ; k14 = "root"
+.line	838	self          r7    r7   k15 ; k15 = "findWidget"
+.line	838	loadk         r9   k27 ; k27 = "power_progress"
+.line	838	call          r7     3     2
+.line	838	settable      r6   k26    r7 ; k26 = "progress_w"
+.line	834	call          r5     2     1
+.line	840	gettable      r5    r0   k14 ; k14 = "root"
+.line	840	self          r5    r5   k15 ; k15 = "findWidget"
+.line	840	loadk         r7   k28 ; k28 = "label_power"
+.line	840	call          r5     3     2
+.line	840	gettabup      r6    u1   k18 ; k18 = "int_to_string"
+.line	840	gettabup      r7    u0   k19 ; k19 = "math"
+.line	840	gettable      r7    r7   k20 ; k20 = "floor"
+.line	840	move          r8    r3
+.line	840	call          r7     2     0
+.line	840	call          r6     0     2
+.line	840	settable      r5   k17    r6 ; k17 = "caption"
+.label	l104
+.line	843	gettable      r5    r0   k14 ; k14 = "root"
+.line	843	self          r5    r5   k15 ; k15 = "findWidget"
+.line	843	loadk         r7   k29 ; k29 = "selected_heroes_numb" (truncated)
+.line	843	call          r5     3     2
+.line	844	test          r5     0
+.line	844	jmp            0  l118
+.line	845	gettabup      r6    u0   k30 ; k30 = "TRSTR"
+.line	845	gettable      r6    r6   k31 ; k31 = "SELECTED"
+.line	845	loadk         r7   k21 ; k21 = " "
+.line	845	gettable      r8    r0    k6 ; k6 = "chosen_heroes"
+.line	845	len           r8    r8
+.line	845	loadk         r9   k32 ; k32 = "/5"
+.line	845	concat        r6    r6    r9
+.line	845	settable      r5   k17    r6 ; k17 = "caption"
+.label	l118
+.line	847	return        r0     1
+
+.function	main/f60
+
+.linedefined	849
+.lastlinedefined	855
+.numparams	4
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	8	true
+.upvalue	null	3	true
+
+.constant	k0	"fill_layout"
+.constant	k1	"findWidget"
+.constant	k2	"hero_cell"
+.constant	k3	"disabled"
+.constant	k4	"is_mercenary"
+.constant	k5	"type"
+.constant	k6	"unit_type"
+.constant	k7	"mercenary"
+.constant	k8	"updateChilds"
+
+.line	850	gettabup      r4    u0    k0 ; k0 = "fill_layout"
+.line	850	self          r5    r1    k1 ; k1 = "findWidget"
+.line	850	loadk         r7    k2 ; k2 = "hero_cell"
+.line	850	call          r5     3     2
+.line	850	test          r5     1
+.line	850	jmp            0    l8
+.line	850	move          r5    r1
+.label	l8
+.line	850	move          r6    r2
+.line	850	newtable      r7     0     2
+.line	851	settable      r7    k3    r3 ; k3 = "disabled"
+.line	852	gettable      r8    r2    k5 ; k5 = "type"
+.line	852	gettabup      r9    u1    k6 ; k6 = "unit_type"
+.line	852	gettable      r9    r9    k7 ; k7 = "mercenary"
+.line	852	eq             1    r8    r9
+.line	852	jmp            0   l17
+.line	852	loadbool      r8     0     1
+.label	l17
+.line	852	loadbool      r8     1     0
+.line	852	settable      r7    k4    r8 ; k4 = "is_mercenary"
+.line	850	call          r4     4     1
+.line	854	self          r4    r1    k8 ; k8 = "updateChilds"
+.line	854	call          r4     2     1
+.line	855	return        r0     1
+
+.function	main/f61
+
+.linedefined	857
+.lastlinedefined	862
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"hero"
+.constant	k1	"ui_event_sound"
+.constant	k2	"_remove_hero_sound"
+.constant	k3	"deselect_hero"
+
+.line	858	gettable      r2    r1    k0 ; k0 = "hero"
+.line	858	test          r2     0
+.line	858	jmp            0   l10
+.line	859	gettabup      r2    u0    k1 ; k1 = "ui_event_sound"
+.line	859	gettable      r3    r0    k2 ; k2 = "_remove_hero_sound"
+.line	859	call          r2     2     1
+.line	860	self          r2    r0    k3 ; k3 = "deselect_hero"
+.line	860	gettable      r4    r1    k0 ; k0 = "hero"
+.line	860	call          r2     3     1
+.label	l10
+.line	862	return        r0     1
+
+.function	main/f62
+
+.linedefined	865
+.lastlinedefined	870
+.numparams	4
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"window"
+.constant	k1	"layout"
+.constant	k2	"placeholder"
+.constant	k3	"available"
+.constant	k4	false
+
+.line	866	settable      r0    k0    r1 ; k0 = "window"
+.line	867	settable      r0    k1    r2 ; k1 = "layout"
+.line	868	settable      r0    k2    r3 ; k2 = "placeholder"
+.line	869	settable      r0    k3    k4 ; k4 = false
+.line	870	return        r0     1
+
+.function	main/f63
+
+.linedefined	872
+.lastlinedefined	877
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"Sandbox"
+.constant	k1	"Vector2f"
+.constant	k2	"layout"
+.constant	k3	"absolutePosition"
+.constant	k4	"left"
+.constant	k5	"top"
+
+.line	873	gettabup      r1    u0    k0 ; k0 = "Sandbox"
+.line	873	gettable      r1    r1    k1 ; k1 = "Vector2f"
+.line	874	gettable      r2    r0    k2 ; k2 = "layout"
+.line	874	gettable      r2    r2    k3 ; k3 = "absolutePosition"
+.line	874	gettable      r2    r2    k4 ; k4 = "left"
+.line	875	gettable      r3    r0    k2 ; k2 = "layout"
+.line	875	gettable      r3    r3    k3 ; k3 = "absolutePosition"
+.line	876	gettable      r3    r3    k5 ; k5 = "top"
+.line	873	tailcall      r1     3
+.line	876	return        r1     0
+.line	877	return        r0     1
+
+.function	main/f64
+
+.linedefined	879
+.lastlinedefined	891
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"hero"
+.constant	k1	"layout"
+.constant	k2	"visible"
+.constant	k3	false
+.constant	k4	"placeholder"
+.constant	k5	true
+.constant	k6	"window"
+.constant	k7	"move_hero"
+.constant	k8	"get_position"
+.constant	k9	"show"
+.constant	k10	"choosen_container"
+
+.line	881	settable      r0    k0    r1 ; k0 = "hero"
+.line	883	test          r2     0
+.line	883	jmp            0   l15
+.line	884	gettable      r3    r0    k1 ; k1 = "layout"
+.line	884	settable      r3    k2    k3 ; k3 = false
+.line	885	gettable      r3    r0    k4 ; k4 = "placeholder"
+.line	885	settable      r3    k2    k5 ; k5 = true
+.line	886	gettable      r3    r0    k6 ; k6 = "window"
+.line	886	self          r3    r3    k7 ; k7 = "move_hero"
+.line	886	move          r5    r1
+.line	886	self          r6    r0    k8 ; k8 = "get_position"
+.line	886	call          r6     2     0
+.line	886	call          r3     0     1
+.line	886	jmp            0   l17
+.label	l15
+.line	888	self          r3    r0    k9 ; k9 = "show"
+.line	888	call          r3     2     1
+.label	l17
+.line	890	settable      r1   k10    r0 ; k10 = "choosen_container"
+.line	891	return        r0     1
+
+.function	main/f65
+
+.linedefined	894
+.lastlinedefined	902
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"hero"
+.constant	k1	"window"
+.constant	k2	"move_hero"
+.constant	k3	"choosen_container"
+.constant	k4	nil
+.constant	k5	"layout"
+.constant	k6	"visible"
+.constant	k7	false
+.constant	k8	"placeholder"
+.constant	k9	"available"
+
+.line	895	gettable      r1    r0    k0 ; k0 = "hero"
+.line	895	test          r1     0
+.line	895	jmp            0   l11
+.line	896	gettable      r1    r0    k1 ; k1 = "window"
+.line	896	self          r1    r1    k2 ; k2 = "move_hero"
+.line	896	gettable      r3    r0    k0 ; k0 = "hero"
+.line	896	call          r1     3     1
+.line	897	gettable      r1    r0    k0 ; k0 = "hero"
+.line	897	settable      r1    k3    k4 ; k4 = nil
+.line	898	settable      r0    k0    k4 ; k4 = nil
+.label	l11
+.line	900	gettable      r1    r0    k5 ; k5 = "layout"
+.line	900	settable      r1    k6    k7 ; k7 = false
+.line	901	gettable      r1    r0    k8 ; k8 = "placeholder"
+.line	901	gettable      r2    r0    k9 ; k9 = "available"
+.line	901	settable      r1    k6    r2 ; k6 = "visible"
+.line	902	return        r0     1
+
+.function	main/f66
+
+.linedefined	904
+.lastlinedefined	909
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"assert"
+.constant	k1	"hero"
+.constant	k2	"window"
+.constant	k3	"fill_hero"
+.constant	k4	"layout"
+.constant	k5	"visible"
+.constant	k6	true
+.constant	k7	"placeholder"
+.constant	k8	false
+
+.line	905	gettabup      r1    u0    k0 ; k0 = "assert"
+.line	905	gettable      r2    r0    k1 ; k1 = "hero"
+.line	905	call          r1     2     1
+.line	906	gettable      r1    r0    k2 ; k2 = "window"
+.line	906	self          r1    r1    k3 ; k3 = "fill_hero"
+.line	906	gettable      r3    r0    k4 ; k4 = "layout"
+.line	906	gettable      r4    r0    k1 ; k1 = "hero"
+.line	906	call          r1     4     1
+.line	907	gettable      r1    r0    k4 ; k4 = "layout"
+.line	907	settable      r1    k5    k6 ; k6 = true
+.line	908	gettable      r1    r0    k7 ; k7 = "placeholder"
+.line	908	settable      r1    k5    k8 ; k8 = false
+.line	909	return        r0     1
+
+.function	main/f67
+
+.linedefined	912
+.lastlinedefined	917
+.numparams	5
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"window"
+.constant	k1	"layout"
+.constant	k2	"lock"
+.constant	k3	"placeholder"
+
+.line	913	settable      r0    k0    r1 ; k0 = "window"
+.line	914	settable      r0    k1    r2 ; k1 = "layout"
+.line	915	settable      r0    k2    r4 ; k2 = "lock"
+.line	916	settable      r0    k3    r3 ; k3 = "placeholder"
+.line	917	return        r0     1
+
+.function	main/f68
+
+.linedefined	919
+.lastlinedefined	926
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"unit"
+.constant	k1	nil
+.constant	k2	"layout"
+.constant	k3	"visible"
+.constant	k4	false
+.constant	k5	"placeholder"
+.constant	k6	true
+.constant	k7	"lock"
+
+.line	920	settable      r0    k0    k1 ; k1 = nil
+.line	921	gettable      r1    r0    k2 ; k2 = "layout"
+.line	921	settable      r1    k3    k4 ; k4 = false
+.line	922	gettable      r1    r0    k5 ; k5 = "placeholder"
+.line	922	settable      r1    k3    k6 ; k6 = true
+.line	923	gettable      r1    r0    k7 ; k7 = "lock"
+.line	923	test          r1     0
+.line	923	jmp            0   l11
+.line	924	gettable      r1    r0    k7 ; k7 = "lock"
+.line	924	settable      r1    k3    k6 ; k6 = true
+.label	l11
+.line	926	return        r0     1
+
+.function	main/f69
+
+.linedefined	928
+.lastlinedefined	931
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"unit"
+.constant	k1	"show"
+
+.line	929	settable      r0    k0    r1 ; k0 = "unit"
+.line	930	self          r2    r0    k1 ; k1 = "show"
+.line	930	call          r2     2     1
+.line	931	return        r0     1
+
+.function	main/f70
+
+.linedefined	933
+.lastlinedefined	941
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"assert"
+.constant	k1	"unit"
+.constant	k2	"window"
+.constant	k3	"fill_pet"
+.constant	k4	"layout"
+.constant	k5	"visible"
+.constant	k6	true
+.constant	k7	"placeholder"
+.constant	k8	false
+.constant	k9	"lock"
+
+.line	934	gettabup      r1    u0    k0 ; k0 = "assert"
+.line	934	gettable      r2    r0    k1 ; k1 = "unit"
+.line	934	call          r1     2     1
+.line	935	gettable      r1    r0    k2 ; k2 = "window"
+.line	935	self          r1    r1    k3 ; k3 = "fill_pet"
+.line	935	gettable      r3    r0    k4 ; k4 = "layout"
+.line	935	gettable      r4    r0    k1 ; k1 = "unit"
+.line	935	call          r1     4     1
+.line	936	gettable      r1    r0    k4 ; k4 = "layout"
+.line	936	settable      r1    k5    k6 ; k6 = true
+.line	937	gettable      r1    r0    k7 ; k7 = "placeholder"
+.line	937	settable      r1    k5    k8 ; k8 = false
+.line	938	gettable      r1    r0    k9 ; k9 = "lock"
+.line	938	test          r1     0
+.line	938	jmp            0   l18
+.line	939	gettable      r1    r0    k9 ; k9 = "lock"
+.line	939	settable      r1    k5    k8 ; k8 = false
+.label	l18
+.line	941	return        r0     1
+
+.function	main/f71
+
+.linedefined	943
+.lastlinedefined	982
+.numparams	1
+.is_vararg	0
+.maxstacksize	22
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	23	true
+.upvalue	null	0	false
+.upvalue	null	28	true
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"selected_heroes"
+.constant	k3	"chosen_heroes_items"
+.constant	k4	1
+.constant	k5	"MyGUI"
+.constant	k6	"LayoutManager"
+.constant	k7	"getInstancePtr"
+.constant	k8	"loadLayout"
+.constant	k9	"get_hero_layout"
+.constant	k10	""
+.constant	k11	"hero_choose_tick"
+.constant	k12	"visible"
+.constant	k13	false
+.constant	k14	"inheritsPick"
+.constant	k15	"needMouse"
+.constant	k16	true
+.constant	k17	"isUserString"
+.constant	k18	"ContentSize"
+.constant	k19	"size"
+.constant	k20	"IntSize"
+.constant	k21	"parse"
+.constant	k22	"getUserString"
+.constant	k23	"position"
+.constant	k24	"left"
+.constant	k25	"width"
+.constant	k26	"hero"
+.constant	k27	"hero_icon"
+.constant	k28	"findSkinWidget"
+.constant	k29	"absoluteLeft"
+.constant	k30	"absoluteTop"
+.constant	k31	"createWidget"
+.constant	k32	"Widget"
+.constant	k33	"nx_hero_cell_placeholder"
+.constant	k34	"IntCoord"
+.constant	k35	"height"
+.constant	k36	"Align"
+.constant	k37	"hide"
+.constant	k38	"idx"
+.constant	k39	"eventMouseButtonClick"
+.constant	k40	"table"
+.constant	k41	"insert"
+
+.line	944	gettable      r1    r0    k0 ; k0 = "root"
+.line	944	self          r1    r1    k1 ; k1 = "findWidget"
+.line	944	loadk         r3    k2 ; k2 = "selected_heroes"
+.line	944	call          r1     3     2
+.line	945	newtable      r2     0     0
+.line	945	settable      r0    k3    r2 ; k3 = "chosen_heroes_items"
+.line	946	move          r2    r0
+.line	947	loadk         r3    k4 ; k4 = 1
+.line	947	getupval      r4    u0
+.line	947	loadk         r5    k4 ; k4 = 1
+.line	947	forprep       r3   l98
+.label	l12
+.line	949	gettabup      r7    u1    k5 ; k5 = "MyGUI"
+.line	949	gettable      r7    r7    k6 ; k6 = "LayoutManager"
+.line	949	gettable      r7    r7    k7 ; k7 = "getInstancePtr"
+.line	949	call          r7     1     2
+.line	949	self          r7    r7    k8 ; k8 = "loadLayout"
+.line	949	self          r9    r0    k9 ; k9 = "get_hero_layout"
+.line	949	call          r9     2     2
+.line	949	loadk        r10   k10 ; k10 = ""
+.line	949	move         r11    r1
+.line	949	call          r7     5     2
+.line	949	gettable      r7    r7    k4 ; k4 = 1
+.line	950	self          r8    r7    k1 ; k1 = "findWidget"
+.line	950	loadk        r10   k11 ; k11 = "hero_choose_tick"
+.line	950	call          r8     3     2
+.line	950	settable      r8   k12   k13 ; k13 = false
+.line	951	settable      r7   k14   k13 ; k13 = false
+.line	952	settable      r7   k15   k16 ; k16 = true
+.line	954	self          r8    r7   k17 ; k17 = "isUserString"
+.line	954	loadk        r10   k18 ; k18 = "ContentSize"
+.line	954	call          r8     3     2
+.line	954	test          r8     0
+.line	954	jmp            0   l42
+.line	955	gettabup      r8    u1    k5 ; k5 = "MyGUI"
+.line	955	gettable      r8    r8   k20 ; k20 = "IntSize"
+.line	955	gettable      r8    r8   k21 ; k21 = "parse"
+.line	955	self          r9    r7   k22 ; k22 = "getUserString"
+.line	955	loadk        r11   k18 ; k18 = "ContentSize"
+.line	955	call          r9     3     0
+.line	955	call          r8     0     2
+.line	955	settable      r7   k19    r8 ; k19 = "size"
+.label	l42
+.line	958	gettable      r8    r7   k23 ; k23 = "position"
+.line	959	sub           r9    r6    k4 ; k4 = 1
+.line	959	gettable     r10    r7   k19 ; k19 = "size"
+.line	959	gettable     r10   r10   k25 ; k25 = "width"
+.line	959	mul           r9    r9   r10
+.line	959	settable      r8   k24    r9 ; k24 = "left"
+.line	960	settable      r7   k23    r8 ; k23 = "position"
+.line	962	self          r9    r7    k1 ; k1 = "findWidget"
+.line	962	loadk        r11   k26 ; k26 = "hero"
+.line	962	call          r9     3     2
+.line	964	self         r10    r7    k1 ; k1 = "findWidget"
+.line	964	loadk        r12   k27 ; k27 = "hero_icon"
+.line	964	call         r10     3     2
+.line	964	test         r10     1
+.line	964	jmp            0   l60
+.line	964	self         r10    r7   k28 ; k28 = "findSkinWidget"
+.line	964	loadk        r12   k27 ; k27 = "hero_icon"
+.line	964	call         r10     3     2
+.label	l60
+.line	965	gettable     r11   r10   k29 ; k29 = "absoluteLeft"
+.line	965	gettable     r12    r1   k29 ; k29 = "absoluteLeft"
+.line	965	sub          r11   r11   r12
+.line	966	gettable     r12   r10   k30 ; k30 = "absoluteTop"
+.line	966	gettable     r13    r1   k30 ; k30 = "absoluteTop"
+.line	966	sub          r12   r12   r13
+.line	967	self         r13    r1   k31 ; k31 = "createWidget"
+.line	968	loadk        r15   k32 ; k32 = "Widget"
+.line	968	loadk        r16   k33 ; k33 = "nx_hero_cell_placeho" (truncated)
+.line	969	gettabup     r17    u1    k5 ; k5 = "MyGUI"
+.line	969	gettable     r17   r17   k34 ; k34 = "IntCoord"
+.line	969	move         r18   r11
+.line	969	move         r19   r12
+.line	969	gettable     r20   r10   k25 ; k25 = "width"
+.line	969	gettable     r21   r10   k35 ; k35 = "height"
+.line	969	call         r17     5     2
+.line	970	gettabup     r18    u1    k5 ; k5 = "MyGUI"
+.line	970	gettable     r18   r18   k36 ; k36 = "Align"
+.line	970	call         r18     1     2
+.line	971	loadk        r19   k10 ; k10 = ""
+.line	967	call         r13     7     2
+.line	973	getupval     r14    u2
+.line	973	move         r15    r0
+.line	973	move         r16    r7
+.line	973	move         r17   r13
+.line	973	call         r14     4     2
+.line	974	self         r15   r14   k37 ; k37 = "hide"
+.line	974	call         r15     2     1
+.line	975	settable     r14   k38    r6 ; k38 = "idx"
+.line	976	self         r15    r9   k39 ; k39 = "eventMouseButtonClic" (truncated)
+.line	978	closure      r17    f0
+.line	976	call         r15     3     1
+.line	980	gettabup     r15    u1   k40 ; k40 = "table"
+.line	980	gettable     r15   r15   k41 ; k41 = "insert"
+.line	980	gettable     r16    r0    k3 ; k3 = "chosen_heroes_items"
+.line	980	move         r17   r14
+.line	980	call         r15     3     1
+.line	980	jmp            8   l98
+.label	l98
+.line	947	forloop       r3   l12
+.line	982	return        r0     1
+
+.function	main/f71/f0
+
+.linedefined	976
+.lastlinedefined	978
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	14	true
+
+.constant	k0	"on_selected_hero_click"
+
+.line	977	getupval      r0    u0
+.line	977	self          r0    r0    k0 ; k0 = "on_selected_hero_cli" (truncated)
+.line	977	getupval      r2    u1
+.line	977	call          r0     3     1
+.line	978	return        r0     1
+
+.function	main/f72
+
+.linedefined	984
+.lastlinedefined	991
+.numparams	4
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"enemy_popup"
+.constant	k1	"hide"
+.constant	k2	"notification_popup"
+.constant	k3	"show_on_widget_vert"
+.constant	k4	"show_on_widget"
+
+.line	985	gettable      r4    r0    k0 ; k0 = "enemy_popup"
+.line	985	test          r4     0
+.line	985	jmp            0    l7
+.line	985	gettable      r4    r0    k0 ; k0 = "enemy_popup"
+.line	985	self          r4    r4    k1 ; k1 = "hide"
+.line	985	call          r4     2     1
+.label	l7
+.line	986	test          r3     1
+.line	986	jmp            0   l15
+.line	987	gettable      r4    r0    k2 ; k2 = "notification_popup"
+.line	987	self          r4    r4    k3 ; k3 = "show_on_widget_vert"
+.line	987	move          r6    r1
+.line	987	move          r7    r2
+.line	987	call          r4     4     1
+.line	987	jmp            0   l20
+.label	l15
+.line	989	gettable      r4    r0    k2 ; k2 = "notification_popup"
+.line	989	self          r4    r4    k4 ; k4 = "show_on_widget"
+.line	989	move          r6    r1
+.line	989	move          r7    r2
+.line	989	call          r4     4     1
+.label	l20
+.line	991	return        r0     1
+
+.function	main/f73
+
+.linedefined	993
+.lastlinedefined	996
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"notification_popup"
+.constant	k1	"hide"
+.constant	k2	"enemy_popup"
+.constant	k3	"show_on_widget"
+
+.line	994	gettable      r3    r0    k0 ; k0 = "notification_popup"
+.line	994	self          r3    r3    k1 ; k1 = "hide"
+.line	994	call          r3     2     1
+.line	995	gettable      r3    r0    k2 ; k2 = "enemy_popup"
+.line	995	self          r3    r3    k3 ; k3 = "show_on_widget"
+.line	995	move          r5    r1
+.line	995	move          r6    r2
+.line	995	call          r3     4     1
+.line	996	return        r0     1
+
+.function	main/f74
+
+.linedefined	998
+.lastlinedefined	1008
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"fill_data"
+.constant	k1	"load_saved_heroes"
+.constant	k2	"_alive_count"
+.constant	k3	"count_alive"
+.constant	k4	"fill_heroes"
+.constant	k5	"fill_enemies"
+.constant	k6	"update_chosen_list"
+.constant	k7	"update_pet"
+
+.line	999	self          r1    r0    k0 ; k0 = "fill_data"
+.line	999	call          r1     2     1
+.line	1000	self          r1    r0    k1 ; k1 = "load_saved_heroes"
+.line	1000	call          r1     2     1
+.line	1001	self          r1    r0    k3 ; k3 = "count_alive"
+.line	1001	call          r1     2     2
+.line	1001	settable      r0    k2    r1 ; k2 = "_alive_count"
+.line	1003	self          r1    r0    k4 ; k4 = "fill_heroes"
+.line	1003	call          r1     2     1
+.line	1004	self          r1    r0    k5 ; k5 = "fill_enemies"
+.line	1004	call          r1     2     1
+.line	1006	self          r1    r0    k6 ; k6 = "update_chosen_list"
+.line	1006	loadbool      r3     0     0
+.line	1006	call          r1     3     1
+.line	1007	self          r1    r0    k7 ; k7 = "update_pet"
+.line	1007	call          r1     2     1
+.line	1008	return        r0     1
+
+.function	main/f75
+
+.linedefined	1010
+.lastlinedefined	1019
+.numparams	4
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"root"
+.constant	k2	"findWidget"
+.constant	k3	"goto_"
+.constant	k4	"eventMouseButtonPressed"
+
+.line	1011	gettabup      r4    u0    k0 ; k0 = "pairs"
+.line	1011	move          r5    r1
+.line	1011	call          r4     2     4
+.line	1011	jmp            0   l15
+.label	l5
+.line	1012	gettable      r8    r0    k1 ; k1 = "root"
+.line	1012	self          r8    r8    k2 ; k2 = "findWidget"
+.line	1012	loadk        r10    k3 ; k3 = "goto_"
+.line	1012	move         r11    r7
+.line	1012	concat       r10   r10   r11
+.line	1012	call          r8     3     2
+.line	1013	self          r9    r8    k4 ; k4 = "eventMouseButtonPres" (truncated)
+.line	1017	closure      r11    f0
+.line	1013	call          r9     3     1
+.line	1017	jmp            8   l15
+.label	l15
+.line	1011	tforcall      r4     1
+.line	1011	tforloop      r6    l5
+.line	1019	return        r0     1
+
+.function	main/f75/f0
+
+.linedefined	1013
+.lastlinedefined	1017
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	7	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	"get_current_tab"
+.constant	k1	"name"
+.constant	k2	"show_notification_popup"
+.constant	k3	"TRSTR"
+.constant	k4	"team.hint_category_"
+
+.line	1014	getupval      r1    u0
+.line	1014	self          r1    r1    k0 ; k0 = "get_current_tab"
+.line	1014	call          r1     2     2
+.line	1014	gettable      r1    r1    k1 ; k1 = "name"
+.line	1014	getupval      r2    u1
+.line	1014	eq             0    r1    r2
+.line	1014	jmp            0   l18
+.line	1015	getupval      r1    u2
+.line	1015	self          r1    r1    k2 ; k2 = "show_notification_po" (truncated)
+.line	1015	move          r3    r0
+.line	1015	gettabup      r4    u3    k3 ; k3 = "TRSTR"
+.line	1015	loadk         r5    k4 ; k4 = "team.hint_category_"
+.line	1015	getupval      r6    u1
+.line	1015	concat        r5    r5    r6
+.line	1015	gettable      r4    r4    r5
+.line	1015	getupval      r5    u4
+.line	1015	call          r1     5     1
+.label	l18
+.line	1017	return        r0     1
+
+.function	main/f76
+
+.linedefined	1021
+.lastlinedefined	1068
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	21	true
+.upvalue	null	16	true
+.upvalue	null	17	true
+.upvalue	null	18	true
+.upvalue	null	10	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show"
+.constant	k2	"accepted"
+.constant	k3	false
+.constant	k4	"tab_bar"
+.constant	k5	"tabs_panel"
+.constant	k6	"tabs"
+.constant	k7	"active_filter"
+.constant	k8	"name"
+.constant	k9	"create_tabs_popup"
+.constant	k10	"instance"
+.constant	k11	"model"
+.constant	k12	"user"
+.constant	k13	"team"
+.constant	k14	"level"
+.constant	k15	"gui_mechanics_lv_show"
+.constant	k16	"view_heroes_tag_filters"
+.constant	k17	"tag_tab_bar"
+.constant	k18	"tag_tabs"
+.constant	k19	"active_tag_filter"
+.constant	k20	"root"
+.constant	k21	"findWidget"
+.constant	k22	"window_caption"
+.constant	k23	"visible"
+.constant	k24	"setup_gui_low_level"
+.constant	k25	"notification_popup"
+.constant	k26	"MyGUI"
+.constant	k27	"LayoutManager"
+.constant	k28	"getInstancePtr"
+.constant	k29	"loadLayout"
+.constant	k30	"ui/common/baloon_title.layout"
+.constant	k31	""
+.constant	k32	1
+.constant	k33	"fill_data"
+.constant	k34	"_alive_count"
+.constant	k35	"count_alive"
+.constant	k36	"create_chosen_items"
+.constant	k37	"create_pet_item"
+.constant	k38	"setup_window_type"
+.constant	k39	"load_saved_heroes"
+.constant	k40	"fill_heroes"
+.constant	k41	"fill_enemies"
+.constant	k42	"update_chosen_list"
+.constant	k43	"update_pet"
+.constant	k44	"_add_hero_sound"
+.constant	k45	"nil_if_empty"
+.constant	k46	"hero_choose_heroes"
+.constant	k47	"getUserString"
+.constant	k48	"ClickAddSound"
+.constant	k49	"_remove_hero_sound"
+.constant	k50	"ClickRemoveSound"
+
+.line	1022	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	1022	gettable      r1    r1    k1 ; k1 = "on_show"
+.line	1022	move          r2    r0
+.line	1022	call          r1     2     1
+.line	1027	settable      r0    k2    k3 ; k3 = false
+.line	1029	getupval      r1    u1
+.line	1029	move          r2    r0
+.line	1029	loadk         r3    k5 ; k5 = "tabs_panel"
+.line	1029	gettable      r4    r0    k6 ; k6 = "tabs"
+.line	1029	gettable      r5    r0    k7 ; k7 = "active_filter"
+.line	1029	gettable      r5    r5    k8 ; k8 = "name"
+.line	1029	call          r1     5     2
+.line	1029	settable      r0    k4    r1 ; k4 = "tab_bar"
+.line	1030	self          r1    r0    k9 ; k9 = "create_tabs_popup"
+.line	1030	gettable      r3    r0    k6 ; k6 = "tabs"
+.line	1030	gettable      r4    r0    k4 ; k4 = "tab_bar"
+.line	1030	call          r1     4     1
+.line	1032	gettabup      r1    u2   k10 ; k10 = "instance"
+.line	1033	gettable      r2    r1   k11 ; k11 = "model"
+.line	1033	gettable      r2    r2   k12 ; k12 = "user"
+.line	1033	gettable      r2    r2   k13 ; k13 = "team"
+.line	1033	gettable      r2    r2   k14 ; k14 = "level"
+.line	1033	gettabup      r3    u3   k15 ; k15 = "gui_mechanics_lv_sho" (truncated)
+.line	1033	gettable      r3    r3   k16 ; k16 = "view_heroes_tag_filt" (truncated)
+.line	1033	le             0    r3    r2
+.line	1033	jmp            0   l46
+.line	1034	getupval      r2    u1
+.line	1034	move          r3    r0
+.line	1034	loadk         r4    k5 ; k5 = "tabs_panel"
+.line	1034	gettable      r5    r0   k18 ; k18 = "tag_tabs"
+.line	1034	gettable      r6    r0   k19 ; k19 = "active_tag_filter"
+.line	1034	gettable      r6    r6    k8 ; k8 = "name"
+.line	1034	call          r2     5     2
+.line	1034	settable      r0   k17    r2 ; k17 = "tag_tab_bar"
+.line	1035	self          r2    r0    k9 ; k9 = "create_tabs_popup"
+.line	1035	gettable      r4    r0   k18 ; k18 = "tag_tabs"
+.line	1035	gettable      r5    r0   k17 ; k17 = "tag_tab_bar"
+.line	1035	loadbool      r6     1     0
+.line	1035	call          r2     5     1
+.line	1036	gettable      r2    r0   k20 ; k20 = "root"
+.line	1036	self          r2    r2   k21 ; k21 = "findWidget"
+.line	1036	loadk         r4   k22 ; k22 = "window_caption"
+.line	1036	call          r2     3     2
+.line	1036	settable      r2   k23    k3 ; k3 = false
+.line	1036	jmp            0   l48
+.label	l46
+.line	1038	self          r2    r0   k24 ; k24 = "setup_gui_low_level"
+.line	1038	call          r2     2     1
+.label	l48
+.line	1042	getupval      r2    u4
+.line	1043	gettabup      r3    u5   k26 ; k26 = "MyGUI"
+.line	1043	gettable      r3    r3   k27 ; k27 = "LayoutManager"
+.line	1043	gettable      r3    r3   k28 ; k28 = "getInstancePtr"
+.line	1043	call          r3     1     2
+.line	1043	self          r3    r3   k29 ; k29 = "loadLayout"
+.line	1043	loadk         r5   k30 ; k30 = "ui/common/baloon_tit" (truncated)
+.line	1043	loadk         r6   k31 ; k31 = ""
+.line	1043	gettable      r7    r0   k20 ; k20 = "root"
+.line	1043	call          r3     5     2
+.line	1043	gettable      r3    r3   k32 ; k32 = 1
+.line	1042	call          r2     2     2
+.line	1043	settable      r0   k25    r2 ; k25 = "notification_popup"
+.line	1045	self          r2    r0   k33 ; k33 = "fill_data"
+.line	1045	call          r2     2     1
+.line	1046	self          r2    r0   k35 ; k35 = "count_alive"
+.line	1046	call          r2     2     2
+.line	1046	settable      r0   k34    r2 ; k34 = "_alive_count"
+.line	1048	self          r2    r0   k36 ; k36 = "create_chosen_items"
+.line	1048	call          r2     2     1
+.line	1049	self          r2    r0   k37 ; k37 = "create_pet_item"
+.line	1049	call          r2     2     1
+.line	1051	self          r2    r0   k38 ; k38 = "setup_window_type"
+.line	1051	call          r2     2     1
+.line	1053	self          r2    r0   k39 ; k39 = "load_saved_heroes"
+.line	1053	call          r2     2     1
+.line	1055	self          r2    r0   k40 ; k40 = "fill_heroes"
+.line	1055	call          r2     2     1
+.line	1056	self          r2    r0   k41 ; k41 = "fill_enemies"
+.line	1056	call          r2     2     1
+.line	1058	self          r2    r0   k42 ; k42 = "update_chosen_list"
+.line	1058	loadbool      r4     0     0
+.line	1058	call          r2     3     1
+.line	1059	self          r2    r0   k43 ; k43 = "update_pet"
+.line	1059	call          r2     2     1
+.line	1062	gettabup      r2    u6   k45 ; k45 = "nil_if_empty"
+.line	1063	gettable      r3    r0   k20 ; k20 = "root"
+.line	1063	self          r3    r3   k21 ; k21 = "findWidget"
+.line	1063	loadk         r5   k46 ; k46 = "hero_choose_heroes"
+.line	1063	call          r3     3     2
+.line	1063	self          r3    r3   k47 ; k47 = "getUserString"
+.line	1063	loadk         r5   k48 ; k48 = "ClickAddSound"
+.line	1063	call          r3     3     0
+.line	1062	call          r2     0     2
+.line	1063	settable      r0   k44    r2 ; k44 = "_add_hero_sound"
+.line	1064	gettabup      r2    u6   k45 ; k45 = "nil_if_empty"
+.line	1065	gettable      r3    r0   k20 ; k20 = "root"
+.line	1065	self          r3    r3   k21 ; k21 = "findWidget"
+.line	1065	loadk         r5   k46 ; k46 = "hero_choose_heroes"
+.line	1065	call          r3     3     2
+.line	1065	self          r3    r3   k47 ; k47 = "getUserString"
+.line	1065	loadk         r5   k50 ; k50 = "ClickRemoveSound"
+.line	1065	call          r3     3     0
+.line	1064	call          r2     0     2
+.line	1065	settable      r0   k49    r2 ; k49 = "_remove_hero_sound"
+.line	1068	return        r0     1
+
+.function	main/f77
+
+.linedefined	1070
+.lastlinedefined	1107
+.numparams	1
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	29	true
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"pet_container"
+.constant	k3	"MyGUI"
+.constant	k4	"LayoutManager"
+.constant	k5	"getInstancePtr"
+.constant	k6	"loadLayout"
+.constant	k7	"get_pet_layout"
+.constant	k8	""
+.constant	k9	1
+.constant	k10	"hero_choose_tick"
+.constant	k11	"visible"
+.constant	k12	false
+.constant	k13	"inheritsPick"
+.constant	k14	"needMouse"
+.constant	k15	true
+.constant	k16	"hero_icon"
+.constant	k17	"findSkinWidget"
+.constant	k18	"absoluteLeft"
+.constant	k19	"absoluteTop"
+.constant	k20	"createWidget"
+.constant	k21	"Widget"
+.constant	k22	"nx_hero_cell_placeholder"
+.constant	k23	"IntCoord"
+.constant	k24	"width"
+.constant	k25	"height"
+.constant	k26	"Align"
+.constant	k27	"pets_available"
+.constant	k28	"ng_hero_info_lock"
+.constant	k29	32
+.constant	k30	2
+.constant	k31	"hide"
+.constant	k32	"_pet_container"
+.constant	k33	"hero"
+.constant	k34	"eventMouseButtonClick"
+
+.line	1071	gettable      r1    r0    k0 ; k0 = "root"
+.line	1071	self          r1    r1    k1 ; k1 = "findWidget"
+.line	1071	loadk         r3    k2 ; k2 = "pet_container"
+.line	1071	call          r1     3     2
+.line	1072	test          r1     0
+.line	1072	jmp            0   l98
+.line	1073	gettabup      r2    u0    k3 ; k3 = "MyGUI"
+.line	1073	gettable      r2    r2    k4 ; k4 = "LayoutManager"
+.line	1073	gettable      r2    r2    k5 ; k5 = "getInstancePtr"
+.line	1073	call          r2     1     2
+.line	1073	self          r2    r2    k6 ; k6 = "loadLayout"
+.line	1073	self          r4    r0    k7 ; k7 = "get_pet_layout"
+.line	1073	call          r4     2     2
+.line	1073	loadk         r5    k8 ; k8 = ""
+.line	1073	move          r6    r1
+.line	1073	call          r2     5     2
+.line	1073	gettable      r2    r2    k9 ; k9 = 1
+.line	1074	self          r3    r2    k1 ; k1 = "findWidget"
+.line	1074	loadk         r5   k10 ; k10 = "hero_choose_tick"
+.line	1074	call          r3     3     2
+.line	1074	settable      r3   k11   k12 ; k12 = false
+.line	1075	settable      r2   k13   k12 ; k12 = false
+.line	1076	settable      r2   k14   k15 ; k15 = true
+.line	1078	self          r3    r2    k1 ; k1 = "findWidget"
+.line	1078	loadk         r5   k16 ; k16 = "hero_icon"
+.line	1078	call          r3     3     2
+.line	1078	test          r3     1
+.line	1078	jmp            0   l32
+.line	1078	self          r3    r2   k17 ; k17 = "findSkinWidget"
+.line	1078	loadk         r5   k16 ; k16 = "hero_icon"
+.line	1078	call          r3     3     2
+.label	l32
+.line	1079	gettable      r4    r3   k18 ; k18 = "absoluteLeft"
+.line	1079	gettable      r5    r1   k18 ; k18 = "absoluteLeft"
+.line	1079	sub           r4    r4    r5
+.line	1080	gettable      r5    r3   k19 ; k19 = "absoluteTop"
+.line	1080	gettable      r6    r1   k19 ; k19 = "absoluteTop"
+.line	1080	sub           r5    r5    r6
+.line	1081	self          r6    r1   k20 ; k20 = "createWidget"
+.line	1082	loadk         r8   k21 ; k21 = "Widget"
+.line	1082	loadk         r9   k22 ; k22 = "nx_hero_cell_placeho" (truncated)
+.line	1083	gettabup     r10    u0    k3 ; k3 = "MyGUI"
+.line	1083	gettable     r10   r10   k23 ; k23 = "IntCoord"
+.line	1083	move         r11    r4
+.line	1083	move         r12    r5
+.line	1083	gettable     r13    r3   k24 ; k24 = "width"
+.line	1083	gettable     r14    r3   k25 ; k25 = "height"
+.line	1083	call         r10     5     2
+.line	1084	gettabup     r11    u0    k3 ; k3 = "MyGUI"
+.line	1084	gettable     r11   r11   k26 ; k26 = "Align"
+.line	1084	call         r11     1     2
+.line	1085	loadk        r12    k8 ; k8 = ""
+.line	1081	call          r6     7     2
+.line	1087	loadnil       r7     0
+.line	1088	self          r8    r0   k27 ; k27 = "pets_available"
+.line	1088	call          r8     2     2
+.line	1088	test          r8     1
+.line	1088	jmp            0   l80
+.line	1089	self          r8    r1   k20 ; k20 = "createWidget"
+.line	1090	loadk        r10   k21 ; k21 = "Widget"
+.line	1090	loadk        r11   k28 ; k28 = "ng_hero_info_lock"
+.line	1091	gettabup     r12    u0    k3 ; k3 = "MyGUI"
+.line	1091	gettable     r12   r12   k23 ; k23 = "IntCoord"
+.line	1091	gettable     r13    r6   k24 ; k24 = "width"
+.line	1091	sub          r13   r13   k29 ; k29 = 32
+.line	1091	div          r13   r13   k30 ; k30 = 2
+.line	1091	add          r13    r4   r13
+.line	1091	gettable     r14    r6   k25 ; k25 = "height"
+.line	1091	sub          r14   r14   k29 ; k29 = 32
+.line	1091	div          r14   r14   k30 ; k30 = 2
+.line	1091	add          r14    r5   r14
+.line	1091	loadk        r15   k29 ; k29 = 32
+.line	1091	loadk        r16   k29 ; k29 = 32
+.line	1091	call         r12     5     2
+.line	1092	gettabup     r13    u0    k3 ; k3 = "MyGUI"
+.line	1092	gettable     r13   r13   k26 ; k26 = "Align"
+.line	1092	call         r13     1     2
+.line	1093	loadk        r14    k8 ; k8 = ""
+.line	1089	call          r8     7     2
+.line	1093	move          r7    r8
+.label	l80
+.line	1096	getupval      r8    u1
+.line	1096	move          r9    r0
+.line	1096	move         r10    r2
+.line	1096	move         r11    r6
+.line	1096	move         r12    r7
+.line	1096	call          r8     5     2
+.line	1097	self          r9    r8   k31 ; k31 = "hide"
+.line	1097	call          r9     2     1
+.line	1098	settable      r0   k32    r8 ; k32 = "_pet_container"
+.line	1099	self          r9    r2    k1 ; k1 = "findWidget"
+.line	1099	loadk        r11   k33 ; k33 = "hero"
+.line	1099	call          r9     3     2
+.line	1100	self         r10    r6   k34 ; k34 = "eventMouseButtonClic" (truncated)
+.line	1102	closure      r12    f0
+.line	1100	call         r10     3     1
+.line	1103	self         r10    r9   k34 ; k34 = "eventMouseButtonClic" (truncated)
+.line	1105	closure      r12    f1
+.line	1103	call         r10     3     1
+.label	l98
+.line	1107	return        r0     1
+
+.function	main/f77/f0
+
+.linedefined	1100
+.lastlinedefined	1102
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"on_pet_click"
+
+.line	1101	getupval      r1    u0
+.line	1101	self          r1    r1    k0 ; k0 = "on_pet_click"
+.line	1101	move          r3    r0
+.line	1101	call          r1     3     1
+.line	1102	return        r0     1
+
+.function	main/f77/f1
+
+.linedefined	1103
+.lastlinedefined	1105
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"on_pet_click"
+
+.line	1104	getupval      r1    u0
+.line	1104	self          r1    r1    k0 ; k0 = "on_pet_click"
+.line	1104	move          r3    r0
+.line	1104	call          r1     3     1
+.line	1105	return        r0     1
+
+.function	main/f78
+
+.linedefined	1109
+.lastlinedefined	1116
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"tag_tabs"
+.constant	k2	"root"
+.constant	k3	"findWidget"
+.constant	k4	"goto_"
+.constant	k5	"visible"
+.constant	k6	false
+.constant	k7	"select_bg_w_sq"
+.constant	k8	"select_bg_w_low"
+.constant	k9	true
+.constant	k10	"window_caption"
+
+.line	1110	gettabup      r1    u0    k0 ; k0 = "pairs"
+.line	1110	gettable      r2    r0    k1 ; k1 = "tag_tabs"
+.line	1110	call          r1     2     4
+.line	1110	jmp            0   l12
+.label	l5
+.line	1111	gettable      r5    r0    k2 ; k2 = "root"
+.line	1111	self          r5    r5    k3 ; k3 = "findWidget"
+.line	1111	loadk         r7    k4 ; k4 = "goto_"
+.line	1111	move          r8    r4
+.line	1111	concat        r7    r7    r8
+.line	1111	call          r5     3     2
+.line	1111	settable      r5    k5    k6 ; k6 = false
+.label	l12
+.line	1110	tforcall      r1     1
+.line	1110	tforloop      r3    l5
+.line	1113	gettable      r1    r0    k2 ; k2 = "root"
+.line	1113	self          r1    r1    k3 ; k3 = "findWidget"
+.line	1113	loadk         r3    k7 ; k7 = "select_bg_w_sq"
+.line	1113	call          r1     3     2
+.line	1113	settable      r1    k5    k6 ; k6 = false
+.line	1114	gettable      r1    r0    k2 ; k2 = "root"
+.line	1114	self          r1    r1    k3 ; k3 = "findWidget"
+.line	1114	loadk         r3    k8 ; k8 = "select_bg_w_low"
+.line	1114	call          r1     3     2
+.line	1114	settable      r1    k5    k9 ; k9 = true
+.line	1115	gettable      r1    r0    k2 ; k2 = "root"
+.line	1115	self          r1    r1    k3 ; k3 = "findWidget"
+.line	1115	loadk         r3   k10 ; k10 = "window_caption"
+.line	1115	call          r1     3     2
+.line	1115	settable      r1    k5    k9 ; k9 = true
+.line	1116	return        r0     1
+
+.function	main/f79
+
+.linedefined	1118
+.lastlinedefined	1126
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	21	true
+
+.constant	k0	"baseclass"
+.constant	k1	"close"
+.constant	k2	"enemy_popup"
+.constant	k3	"notification_popup"
+.constant	k4	"_mb"
+.constant	k5	nil
+
+.line	1119	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	1119	gettable      r1    r1    k1 ; k1 = "close"
+.line	1119	move          r2    r0
+.line	1119	call          r1     2     1
+.line	1120	gettable      r1    r0    k2 ; k2 = "enemy_popup"
+.line	1120	test          r1     0
+.line	1120	jmp            0   l11
+.line	1120	gettable      r1    r0    k2 ; k2 = "enemy_popup"
+.line	1120	self          r1    r1    k1 ; k1 = "close"
+.line	1120	call          r1     2     1
+.label	l11
+.line	1121	gettable      r1    r0    k3 ; k3 = "notification_popup"
+.line	1121	test          r1     0
+.line	1121	jmp            0   l17
+.line	1121	gettable      r1    r0    k3 ; k3 = "notification_popup"
+.line	1121	self          r1    r1    k1 ; k1 = "close"
+.line	1121	call          r1     2     1
+.label	l17
+.line	1122	gettable      r1    r0    k4 ; k4 = "_mb"
+.line	1122	test          r1     0
+.line	1122	jmp            0   l24
+.line	1123	gettable      r1    r0    k4 ; k4 = "_mb"
+.line	1123	self          r1    r1    k1 ; k1 = "close"
+.line	1123	call          r1     2     1
+.line	1124	settable      r0    k4    k5 ; k5 = nil
+.label	l24
+.line	1126	return        r0     1
+
+.function	main/f80
+
+.linedefined	1129
+.lastlinedefined	1138
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"chosen_heroes"
+.constant	k2	"table"
+.constant	k3	"insert"
+.constant	k4	"id"
+.constant	k5	"type"
+.constant	k6	"chosen_pet"
+
+.line	1130	newtable      r1     0     0
+.line	1131	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	1131	gettable      r3    r0    k1 ; k1 = "chosen_heroes"
+.line	1131	call          r2     2     4
+.line	1131	jmp            0   l15
+.label	l6
+.line	1132	gettabup      r7    u0    k2 ; k2 = "table"
+.line	1132	gettable      r7    r7    k3 ; k3 = "insert"
+.line	1132	move          r8    r1
+.line	1132	newtable      r9     0     2
+.line	1132	gettable     r10    r6    k4 ; k4 = "id"
+.line	1132	settable      r9    k4   r10 ; k4 = "id"
+.line	1132	gettable     r10    r6    k5 ; k5 = "type"
+.line	1132	settable      r9    k5   r10 ; k5 = "type"
+.line	1132	call          r7     3     1
+.label	l15
+.line	1131	tforcall      r2     2
+.line	1131	tforloop      r4    l6
+.line	1134	gettable      r2    r0    k6 ; k6 = "chosen_pet"
+.line	1134	test          r2     0
+.line	1134	jmp            0   l31
+.line	1135	gettabup      r2    u0    k2 ; k2 = "table"
+.line	1135	gettable      r2    r2    k3 ; k3 = "insert"
+.line	1135	move          r3    r1
+.line	1135	newtable      r4     0     2
+.line	1135	gettable      r5    r0    k6 ; k6 = "chosen_pet"
+.line	1135	gettable      r5    r5    k4 ; k4 = "id"
+.line	1135	settable      r4    k4    r5 ; k4 = "id"
+.line	1135	gettable      r5    r0    k6 ; k6 = "chosen_pet"
+.line	1135	gettable      r5    r5    k5 ; k5 = "type"
+.line	1135	settable      r4    k5    r5 ; k5 = "type"
+.line	1135	call          r2     3     1
+.label	l31
+.line	1137	return        r1     2
+.line	1138	return        r0     1
+
+.function	main/f81
+
+.linedefined	1141
+.lastlinedefined	1154
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	3	true
+
+.constant	k0	"_alive_count"
+.constant	k1	"has_mercenary"
+.constant	k2	"ifind"
+.constant	k3	"chosen_heroes"
+.constant	k4	"heroes"
+.constant	k5	1
+
+.line	1142	gettable      r1    r0    k0 ; k0 = "_alive_count"
+.line	1143	gettable      r2    r0    k1 ; k1 = "has_mercenary"
+.line	1143	test          r2     1
+.line	1143	jmp            0   l19
+.line	1144	gettabup      r2    u0    k2 ; k2 = "ifind"
+.line	1144	gettable      r3    r0    k3 ; k3 = "chosen_heroes"
+.line	1146	closure       r4    f0
+.line	1144	call          r2     3     3
+.line	1147	test          r3     0
+.line	1147	jmp            3   l19
+.line	1148	gettabup      r4    u0    k2 ; k2 = "ifind"
+.line	1148	gettable      r5    r0    k4 ; k4 = "heroes"
+.line	1148	closure       r6    f1
+.line	1148	call          r4     3     2
+.line	1149	test          r4     1
+.line	1149	jmp            3   l19
+.line	1150	add           r1    r1    k5 ; k5 = 1
+.line	1151	jmp            3   l19
+.label	l19
+.line	1153	return        r1     2
+.line	1154	return        r0     1
+
+.function	main/f81/f0
+
+.linedefined	1144
+.lastlinedefined	1146
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	1	false
+
+.constant	k0	"type"
+.constant	k1	"unit_type"
+.constant	k2	"mercenary"
+
+.line	1145	gettable      r1    r0    k0 ; k0 = "type"
+.line	1145	gettabup      r2    u0    k1 ; k1 = "unit_type"
+.line	1145	gettable      r2    r2    k2 ; k2 = "mercenary"
+.line	1145	eq             1    r1    r2
+.line	1145	jmp            0    l7
+.line	1145	loadbool      r1     0     1
+.label	l7
+.line	1145	loadbool      r1     1     0
+.line	1145	return        r1     2
+.line	1146	return        r0     1
+
+.function	main/f81/f1
+
+.linedefined	1148
+.lastlinedefined	1148
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"id"
+
+.line	1148	gettable      r1    r0    k0 ; k0 = "id"
+.line	1148	gettabup      r2    u0    k0 ; k0 = "id"
+.line	1148	eq             1    r1    r2
+.line	1148	jmp            0    l6
+.line	1148	loadbool      r1     0     1
+.label	l6
+.line	1148	loadbool      r1     1     0
+.line	1148	return        r1     2
+.line	1148	return        r0     1
+
+.function	main/f82
+
+.linedefined	1155
+.lastlinedefined	1163
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"heroes"
+.constant	k1	"ipairs"
+.constant	k2	"is_hero_locked"
+.constant	k3	1
+
+.line	1156	gettable      r1    r0    k0 ; k0 = "heroes"
+.line	1156	len           r1    r1
+.line	1157	gettabup      r2    u0    k1 ; k1 = "ipairs"
+.line	1157	gettable      r3    r0    k0 ; k0 = "heroes"
+.line	1157	call          r2     2     4
+.line	1157	jmp            0   l13
+.label	l7
+.line	1158	self          r7    r0    k2 ; k2 = "is_hero_locked"
+.line	1158	move          r9    r6
+.line	1158	call          r7     3     2
+.line	1158	test          r7     0
+.line	1158	jmp            0   l13
+.line	1159	sub           r1    r1    k3 ; k3 = 1
+.label	l13
+.line	1157	tforcall      r2     2
+.line	1157	tforloop      r4    l7
+.line	1162	return        r1     2
+.line	1163	return        r0     1
+
+.function	main/f83
+
+.linedefined	1165
+.lastlinedefined	1167
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	""
+
+.line	1166	loadk         r1    k0 ; k0 = ""
+.line	1166	return        r1     2
+.line	1167	return        r0     1
+
+.function	main/f84
+
+.linedefined	1169
+.lastlinedefined	1172
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	12	true
+
+.constant	k0	"fill_layout"
+.constant	k1	"findWidget"
+.constant	k2	"hero_cell"
+.constant	k3	"updateChilds"
+
+.line	1170	gettabup      r3    u0    k0 ; k0 = "fill_layout"
+.line	1170	self          r4    r1    k1 ; k1 = "findWidget"
+.line	1170	loadk         r6    k2 ; k2 = "hero_cell"
+.line	1170	call          r4     3     2
+.line	1170	test          r4     1
+.line	1170	jmp            0    l8
+.line	1170	move          r4    r1
+.label	l8
+.line	1170	move          r5    r2
+.line	1170	call          r3     3     1
+.line	1171	self          r3    r1    k3 ; k3 = "updateChilds"
+.line	1171	call          r3     2     1
+.line	1172	return        r0     1
+
+.function	main/f85
+
+.linedefined	1174
+.lastlinedefined	1199
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	20	true
+.upvalue	null	0	true
+
+.constant	k0	"pets_enabled"
+.constant	k1	"show_notification_popup"
+.constant	k2	"TRSTR"
+.constant	k3	"pet.choose_disabled"
+.constant	k4	"pets_unlocked"
+.constant	k5	"start_thread"
+.constant	k6	"format"
+.constant	k7	"stageselect.available_on_level"
+.constant	k8	"level"
+
+.line	1175	self          r2    r0    k0 ; k0 = "pets_enabled"
+.line	1175	call          r2     2     2
+.line	1175	test          r2     1
+.line	1175	jmp            0   l11
+.line	1176	self          r2    r0    k1 ; k1 = "show_notification_po" (truncated)
+.line	1176	move          r4    r1
+.line	1176	gettabup      r5    u0    k2 ; k2 = "TRSTR"
+.line	1176	gettable      r5    r5    k3 ; k3 = "pet.choose_disabled"
+.line	1176	call          r2     4     1
+.line	1177	return        r0     1
+.label	l11
+.line	1180	self          r2    r0    k4 ; k4 = "pets_unlocked"
+.line	1180	call          r2     2     3
+.line	1181	test          r2     0
+.line	1181	jmp            0   l19
+.line	1182	self          r4    r0    k5 ; k5 = "start_thread"
+.line	1195	closure       r6    f0
+.line	1182	call          r4     3     1
+.line	1195	jmp            0   l29
+.label	l19
+.line	1197	self          r4    r0    k1 ; k1 = "show_notification_po" (truncated)
+.line	1197	move          r6    r1
+.line	1197	gettabup      r7    u2    k6 ; k6 = "format"
+.line	1197	newtable      r8     1     1
+.line	1197	gettabup      r9    u0    k2 ; k2 = "TRSTR"
+.line	1197	gettable      r9    r9    k7 ; k7 = "stageselect.availabl" (truncated)
+.line	1197	settable      r8    k8    r3 ; k8 = "level"
+.line	1197	setlist       r8     1     1
+.line	1197	call          r7     2     0
+.line	1197	call          r4     0     1
+.label	l29
+.line	1199	return        r0     1
+
+.function	main/f85/f0
+
+.linedefined	1182
+.lastlinedefined	1195
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	true
+
+.constant	k0	"show"
+.constant	k1	"wait_close"
+.constant	k2	"accepted"
+.constant	k3	"chosen_pet"
+.constant	k4	"update_pet"
+.constant	k5	nil
+.constant	k6	"_pet_container"
+.constant	k7	"hide"
+.constant	k8	"update_chosen_list"
+
+.line	1183	getupval      r0    u0
+.line	1183	getupval      r1    u1
+.line	1183	call          r0     2     2
+.line	1184	self          r1    r0    k0 ; k0 = "show"
+.line	1184	call          r1     2     1
+.line	1185	self          r1    r0    k1 ; k1 = "wait_close"
+.line	1185	call          r1     2     1
+.line	1187	gettable      r1    r0    k2 ; k2 = "accepted"
+.line	1187	test          r1     0
+.line	1187	jmp            0   l17
+.line	1188	gettable      r1    r0    k2 ; k2 = "accepted"
+.line	1188	settabup      u1    k3    r1 ; k3 = "chosen_pet"
+.line	1189	getupval      r1    u1
+.line	1189	self          r1    r1    k4 ; k4 = "update_pet"
+.line	1189	call          r1     2     1
+.line	1189	jmp            0   l21
+.label	l17
+.line	1191	settabup      u1    k3    k5 ; k5 = nil
+.line	1192	gettabup      r1    u1    k6 ; k6 = "_pet_container"
+.line	1192	self          r1    r1    k7 ; k7 = "hide"
+.line	1192	call          r1     2     1
+.label	l21
+.line	1194	getupval      r1    u1
+.line	1194	self          r1    r1    k8 ; k8 = "update_chosen_list"
+.line	1194	loadbool      r3     1     0
+.line	1194	call          r1     3     1
+.line	1195	return        r0     1
+
+.function	main/f86
+
+.linedefined	1201
+.lastlinedefined	1203
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"TRSTR"
+.constant	k1	"pets.dead_text"
+
+.line	1202	gettabup      r1    u0    k0 ; k0 = "TRSTR"
+.line	1202	gettable      r1    r1    k1 ; k1 = "pets.dead_text"
+.line	1202	return        r1     2
+.line	1203	return        r0     1
+
+.function	main/f87
+
+.linedefined	1205
+.lastlinedefined	1207
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.line	1206	loadnil       r1     0
+.line	1206	return        r1     2
+.line	1207	return        r0     1
+
+.function	main/f88
+
+.linedefined	1209
+.lastlinedefined	1211
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.line	1210	loadnil       r1     0
+.line	1210	return        r1     2
+.line	1211	return        r0     1
+
+.function	main/f89
+
+.linedefined	1213
+.lastlinedefined	1215
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.line	1214	loadbool      r1     1     0
+.line	1214	return        r1     2
+.line	1215	return        r0     1
+
+.function	main/f90
+
+.linedefined	1217
+.lastlinedefined	1221
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.upvalue	null	17	true
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	"pets"
+.constant	k2	0
+.constant	k3	"model"
+.constant	k4	"user"
+.constant	k5	"team"
+.constant	k6	"level"
+.constant	k7	"pets_settings"
+.constant	k8	"level_add_battle"
+
+.line	1218	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	1219	gettable      r2    r0    k1 ; k1 = "pets"
+.line	1219	len           r2    r2
+.line	1219	lt             1    k2    r2 ; k2 = 0
+.line	1219	jmp            0   l15
+.line	1219	gettable      r2    r1    k3 ; k3 = "model"
+.line	1219	gettable      r2    r2    k4 ; k4 = "user"
+.line	1219	gettable      r2    r2    k5 ; k5 = "team"
+.line	1219	gettable      r2    r2    k6 ; k6 = "level"
+.line	1219	gettabup      r3    u1    k7 ; k7 = "pets_settings"
+.line	1219	gettable      r3    r3    k8 ; k8 = "level_add_battle"
+.line	1219	le             1    r3    r2
+.line	1219	jmp            0   l15
+.line	1219	loadbool      r2     0     1
+.label	l15
+.line	1219	loadbool      r2     1     0
+.line	1220	move          r3    r2
+.line	1220	gettabup      r4    u1    k7 ; k7 = "pets_settings"
+.line	1220	gettable      r4    r4    k8 ; k8 = "level_add_battle"
+.line	1220	return        r3     3
+.line	1221	return        r0     1
+
+.function	main/f91
+
+.linedefined	1223
+.lastlinedefined	1226
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.constant	k0	"pets_unlocked"
+.constant	k1	"pets_enabled"
+
+.line	1224	self          r1    r0    k0 ; k0 = "pets_unlocked"
+.line	1224	call          r1     2     3
+.line	1225	self          r3    r0    k1 ; k1 = "pets_enabled"
+.line	1225	call          r3     2     2
+.line	1225	test          r3     0
+.line	1225	jmp            0    l8
+.line	1225	move          r3    r1
+.label	l8
+.line	1225	return        r3     2
+.line	1226	return        r0     1
+
+.function	main/f92
+
+.linedefined	1228
+.lastlinedefined	1229
+.numparams	3
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/hero_choose/hero_choose_base_modal.lua"
+
+.line	1229	return        r0     1
+

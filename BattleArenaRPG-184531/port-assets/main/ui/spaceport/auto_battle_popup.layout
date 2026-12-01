@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_background" position="0 0 200 60" layer="FadeBusy" name="Root" align="Center">
+		<Widget type="TextBox" skin="ng_label_14_autosize" position="10 10 180 30" align="Stretch" name="text">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Caption" value="#{WAIT}" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextColour" value="#FFFFFF" />
+		</Widget>
+		<Widget type="ProgressBar" skin="nx_common_progress" position="10 40 180 12" align="Top HStretch" name="progress">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#ffb733" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 180 240" align="Top Left" name="element_cell">
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 180 240">
+			<Widget type="TextWidget" skin="nx_label_h1" position="10 3 160 20" name="hero_name" align="Center" />
+			<Widget type="Widget" skin="PanelEmpty" position="28 23 124 28" name="stars_container">
+				<Widget type="Widget" skin="nx_common_big_star" name="star_1" position="4 0 19 18" />
+				<Widget type="Widget" skin="nx_common_big_star" name="star_2" position="28 0 19 18" />
+				<Widget type="Widget" skin="nx_common_big_star" name="star_3" position="52 0 19 18" />
+				<Widget type="Widget" skin="nx_common_big_star" name="star_4" position="76 0 19 18" />
+				<Widget type="Widget" skin="nx_common_big_star" name="star_5" position="100 0 19 18" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="3 42 174 14" name="user_name" align="Center">
+				<Property key="Caption" value="#{newbie_offer.immediate_reward}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="6 60 168 60" name="panel">
+				<Widget type="ItemWidget" style="Overlapped" skin="nx_item_51x46" position="10 8 51 46" name="hero_container" />
+				<Widget type="TextWidget" skin="nx_label_h1" position="67 20 20 20" align="Center">
+					<Property key="Caption" value="+" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h1" position="83 7 90 30" name="gems_all_tb" />
+				<Widget type="TextWidget" skin="nx_label_h2" position="83 27 90 30" name="vip_points">
+					<Property key="TextColour" value="#ffea70" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 125 168 14" name="future_reward_lbl" align="Center">
+				<Property key="Caption" value="#{newbie_offer.future_reward}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" name="rewards_panel" position="6 144 168 60" />
+			<Widget type="XButton" skin="nx_common_gold_button" position="40 205 100 30" style="Overlapped" name="buy" />
+		</Widget>
+	</Widget>
+</MyGUI>

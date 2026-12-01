@@ -1,0 +1,2671 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	16
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"ui.modal_base"
+.constant	k3	"model.defs"
+.constant	k4	"model.constants"
+.constant	k5	"client.context"
+.constant	k6	"ui.hero_cell"
+.constant	k7	"ui.item_cell"
+.constant	k8	"ui.string"
+.constant	k9	"ui.notification_popup"
+.constant	k10	"ui.utils"
+.constant	k11	"ui.anim.counter"
+.constant	k12	"ui.anim.icon"
+.constant	k13	"ui.pet_cell"
+.constant	k14	"class"
+.constant	k15	"name"
+.constant	k16	"battle_end"
+.constant	k17	"_init"
+.constant	k18	"is_need_stat"
+.constant	k19	"load_heroes"
+.constant	k20	"fill_exp_info"
+.constant	k21	"prepare_show_stars"
+.constant	k22	"show_stars"
+.constant	k23	"get_stars"
+.constant	k24	"get_drop_rewards"
+.constant	k25	"get_drop_resources"
+.constant	k26	"prepare_counters_delegate"
+.constant	k27	"setup_victory_window"
+.constant	k28	"start_anim"
+.constant	k29	"skip_anim"
+.constant	k30	"fill_heroes"
+.constant	k31	"is_item_usable"
+.constant	k32	"fill_loot"
+.constant	k33	"prepare_fill_loot"
+.constant	k34	"on_show"
+.constant	k35	"on_close"
+.constant	k36	"show_baloon_popup"
+.constant	k37	"on_next_MouseButtonClick"
+.constant	k38	"on_background_MouseButtonClick"
+.constant	k39	"create_fight_info_data"
+.constant	k40	"on_stats_click"
+.constant	k41	"on_back_pressed"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "ui.modal_base"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.constants"
+.line	4	call          r3     2     2
+.line	6	gettabup      r4    u0    k0 ; k0 = "require"
+.line	6	loadk         r5    k5 ; k5 = "client.context"
+.line	6	call          r4     2     2
+.line	8	gettabup      r5    u0    k0 ; k0 = "require"
+.line	8	loadk         r6    k6 ; k6 = "ui.hero_cell"
+.line	8	call          r5     2     2
+.line	9	gettabup      r6    u0    k0 ; k0 = "require"
+.line	9	loadk         r7    k7 ; k7 = "ui.item_cell"
+.line	9	call          r6     2     2
+.line	10	gettabup      r7    u0    k0 ; k0 = "require"
+.line	10	loadk         r8    k8 ; k8 = "ui.string"
+.line	10	call          r7     2     2
+.line	11	gettabup      r8    u0    k0 ; k0 = "require"
+.line	11	loadk         r9    k9 ; k9 = "ui.notification_popu" (truncated)
+.line	11	call          r8     2     2
+.line	12	gettabup      r9    u0    k0 ; k0 = "require"
+.line	12	loadk        r10   k10 ; k10 = "ui.utils"
+.line	12	call          r9     2     2
+.line	13	gettabup     r10    u0    k0 ; k0 = "require"
+.line	13	loadk        r11   k11 ; k11 = "ui.anim.counter"
+.line	13	call         r10     2     2
+.line	14	gettabup     r11    u0    k0 ; k0 = "require"
+.line	14	loadk        r12   k12 ; k12 = "ui.anim.icon"
+.line	14	call         r11     2     2
+.line	15	gettabup     r12    u0    k0 ; k0 = "require"
+.line	15	loadk        r13   k13 ; k13 = "ui.pet_cell"
+.line	15	call         r12     2     2
+.line	17	gettable     r13    r0   k14 ; k14 = "class"
+.line	17	move         r14    r1
+.line	17	call         r13     2     2
+.line	18	settable     r13   k15   k16 ; k16 = "battle_end"
+.line	47	closure      r14    f0
+.line	20	settable     r13   k17   r14 ; k17 = "_init"
+.line	51	closure      r14    f1
+.line	49	settable     r13   k18   r14 ; k18 = "is_need_stat"
+.line	63	closure      r14    f2
+.line	53	settable     r13   k19   r14 ; k19 = "load_heroes"
+.line	89	closure      r14    f3
+.line	65	settable     r13   k20   r14 ; k20 = "fill_exp_info"
+.line	120	closure      r14    f4
+.line	91	settable     r13   k21   r14 ; k21 = "prepare_show_stars"
+.line	127	closure      r14    f5
+.line	123	settable     r13   k22   r14 ; k22 = "show_stars"
+.line	139	closure      r14    f6
+.line	148	closure      r15    f7
+.line	141	settable     r13   k23   r15 ; k23 = "get_stars"
+.line	154	closure      r15    f8
+.line	150	settable     r13   k24   r15 ; k24 = "get_drop_rewards"
+.line	158	closure      r15    f9
+.line	156	settable     r13   k25   r15 ; k25 = "get_drop_resources"
+.line	234	closure      r15   f10
+.line	160	settable     r13   k26   r15 ; k26 = "prepare_counters_del" (truncated)
+.line	288	closure      r15   f11
+.line	236	settable     r13   k27   r15 ; k27 = "setup_victory_window"
+.line	308	closure      r15   f12
+.line	290	settable     r13   k28   r15 ; k28 = "start_anim"
+.line	328	closure      r15   f13
+.line	310	settable     r13   k29   r15 ; k29 = "skip_anim"
+.line	469	closure      r15   f14
+.line	330	settable     r13   k30   r15 ; k30 = "fill_heroes"
+.line	476	closure      r15   f15
+.line	471	settable     r13   k31   r15 ; k31 = "is_item_usable"
+.line	500	closure      r15   f16
+.line	479	settable     r13   k32   r15 ; k32 = "fill_loot"
+.line	532	closure      r15   f17
+.line	502	settable     r13   k33   r15 ; k33 = "prepare_fill_loot"
+.line	545	closure      r15   f18
+.line	534	settable     r13   k34   r15 ; k34 = "on_show"
+.line	556	closure      r15   f19
+.line	547	settable     r13   k35   r15 ; k35 = "on_close"
+.line	560	closure      r15   f20
+.line	558	settable     r13   k36   r15 ; k36 = "show_baloon_popup"
+.line	570	closure      r15   f21
+.line	563	settable     r13   k37   r15 ; k37 = "on_next_MouseButtonC" (truncated)
+.line	574	closure      r15   f22
+.line	572	settable     r13   k38   r15 ; k38 = "on_background_MouseB" (truncated)
+.line	604	closure      r15   f23
+.line	576	settable     r13   k39   r15 ; k39 = "create_fight_info_da" (truncated)
+.line	612	closure      r15   f24
+.line	606	settable     r13   k40   r15 ; k40 = "on_stats_click"
+.line	620	closure      r15   f25
+.line	614	settable     r13   k41   r15 ; k41 = "on_back_pressed"
+.line	623	return       r13     2
+.line	623	return        r0     1
+
+.function	main/f0
+
+.linedefined	20
+.lastlinedefined	47
+.numparams	4
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	13	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"type"
+.constant	k3	"data"
+.constant	k4	"drop"
+.constant	k5	"search_item"
+.constant	k6	"layout"
+.constant	k7	"ui/battle_end/window.layout"
+.constant	k8	"heroes"
+.constant	k9	"load_heroes"
+.constant	k10	"fill_exp_info"
+.constant	k11	"loot"
+.constant	k12	"bonus"
+.constant	k13	"dead_heroes"
+.constant	k14	0
+.constant	k15	"show_statisticks"
+.constant	k16	"is_need_stat"
+.constant	k17	"stage"
+.constant	k18	"exercise"
+.constant	k19	"pve_boss"
+.constant	k20	"drop_resources"
+
+.line	21	gettabup      r4    u0    k0 ; k0 = "baseclass"
+.line	21	gettable      r4    r4    k1 ; k1 = "_init"
+.line	21	move          r5    r0
+.line	21	call          r4     2     1
+.line	24	settable      r0    k2    r1 ; k2 = "type"
+.line	25	settable      r0    k3    r2 ; k3 = "data"
+.line	26	settable      r0    k4    r3 ; k4 = "drop"
+.line	27	gettable      r4    r2    k5 ; k5 = "search_item"
+.line	27	settable      r0    k5    r4 ; k5 = "search_item"
+.line	29	settable      r0    k6    k7 ; k7 = "ui/battle_end/window" (truncated)
+.line	31	gettabup      r4    u0    k9 ; k9 = "load_heroes"
+.line	31	gettable      r5    r2    k8 ; k8 = "heroes"
+.line	31	call          r4     2     2
+.line	31	settable      r0    k8    r4 ; k8 = "heroes"
+.line	32	gettabup      r4    u0   k10 ; k10 = "fill_exp_info"
+.line	32	gettable      r5    r0    k8 ; k8 = "heroes"
+.line	32	call          r4     2     1
+.line	33	newtable      r4     0     0
+.line	33	settable      r0   k11    r4 ; k11 = "loot"
+.line	34	newtable      r4     0     0
+.line	34	settable      r0   k12    r4 ; k12 = "bonus"
+.line	36	settable      r0   k13   k14 ; k14 = 0
+.line	37	gettabup      r4    u0   k16 ; k16 = "is_need_stat"
+.line	37	gettable      r5    r0    k2 ; k2 = "type"
+.line	37	call          r4     2     2
+.line	37	settable      r0   k15    r4 ; k15 = "show_statisticks"
+.line	38	gettable      r4    r0    k2 ; k2 = "type"
+.line	38	eq             0    r4   k17 ; k17 = "stage"
+.line	38	jmp            0   l33
+.line	39	gettable      r4    r2   k11 ; k11 = "loot"
+.line	39	settable      r0   k11    r4 ; k11 = "loot"
+.line	39	jmp            0   l44
+.label	l33
+.line	40	gettable      r4    r0    k2 ; k2 = "type"
+.line	40	eq             0    r4   k18 ; k18 = "exercise"
+.line	40	jmp            0   l39
+.line	41	gettable      r4    r2   k11 ; k11 = "loot"
+.line	41	settable      r0   k11    r4 ; k11 = "loot"
+.line	41	jmp            0   l44
+.label	l39
+.line	42	gettable      r4    r0    k2 ; k2 = "type"
+.line	42	eq             0    r4   k19 ; k19 = "pve_boss"
+.line	42	jmp            0   l44
+.line	43	gettable      r4    r2   k11 ; k11 = "loot"
+.line	43	settable      r0   k11    r4 ; k11 = "loot"
+.label	l44
+.line	46	newtable      r4     0     0
+.line	46	settable      r0   k20    r4 ; k20 = "drop_resources"
+.line	47	return        r0     1
+
+.function	main/f1
+
+.linedefined	49
+.lastlinedefined	51
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"stage"
+.constant	k1	"exercise"
+.constant	k2	"pve_boss"
+
+.line	50	eq             1    r0    k0 ; k0 = "stage"
+.line	50	jmp            0    l7
+.line	50	eq             1    r0    k1 ; k1 = "exercise"
+.line	50	jmp            0    l7
+.line	50	eq             0    r0    k2 ; k2 = "pve_boss"
+.line	50	jmp            0    l8
+.label	l7
+.line	50	loadbool      r1     0     1
+.label	l8
+.line	50	loadbool      r1     1     0
+.line	50	return        r1     2
+.line	51	return        r0     1
+
+.function	main/f2
+
+.linedefined	53
+.lastlinedefined	63
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	3	true
+
+.constant	k0	"ipairs"
+.constant	k1	"table"
+.constant	k2	"insert"
+.constant	k3	1
+.constant	k4	"sort"
+
+.line	54	newtable      r1     0     0
+.line	55	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	55	move          r3    r0
+.line	55	call          r2     2     4
+.line	55	jmp            0   l12
+.label	l6
+.line	56	gettabup      r7    u0    k1 ; k1 = "table"
+.line	56	gettable      r7    r7    k2 ; k2 = "insert"
+.line	56	move          r8    r1
+.line	56	loadk         r9    k3 ; k3 = 1
+.line	56	move         r10    r6
+.line	56	call          r7     4     1
+.label	l12
+.line	55	tforcall      r2     2
+.line	55	tforloop      r4    l6
+.line	58	gettabup      r2    u0    k1 ; k1 = "table"
+.line	58	gettable      r2    r2    k4 ; k4 = "sort"
+.line	58	move          r3    r1
+.line	61	closure       r4    f0
+.line	58	call          r2     3     1
+.line	62	return        r1     2
+.line	63	return        r0     1
+
+.function	main/f2/f0
+
+.linedefined	58
+.lastlinedefined	61
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"units"
+.constant	k1	"by_id"
+.constant	k2	"id"
+.constant	k3	"unit_type"
+.constant	k4	"pet"
+
+.line	59	gettabup      r2    u0    k0 ; k0 = "units"
+.line	59	gettable      r2    r2    k1 ; k1 = "by_id"
+.line	59	gettable      r3    r0    k2 ; k2 = "id"
+.line	59	gettable      r2    r2    r3
+.line	60	gettable      r3    r2    k3 ; k3 = "unit_type"
+.line	60	gettabup      r4    u1    k3 ; k3 = "unit_type"
+.line	60	gettable      r4    r4    k4 ; k4 = "pet"
+.line	60	eq             1    r3    r4
+.line	60	jmp            0   l11
+.line	60	loadbool      r3     0     1
+.label	l11
+.line	60	loadbool      r3     1     0
+.line	60	return        r3     2
+.line	61	return        r0     1
+
+.function	main/f3
+
+.linedefined	65
+.lastlinedefined	89
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	2	true
+.upvalue	null	4	true
+
+.constant	k0	"ipairs"
+.constant	k1	"type"
+.constant	k2	nil
+.constant	k3	"unit_type"
+.constant	k4	"mercenary"
+.constant	k5	"hero"
+.constant	k6	"level"
+.constant	k7	"exp"
+.constant	k8	"max_exp"
+.constant	k9	"hero_levels"
+.constant	k10	"by_level"
+.constant	k11	"is_max_exp"
+.constant	k12	"instance"
+.constant	k13	"model"
+.constant	k14	"user"
+.constant	k15	"get_hero_level_limit"
+.constant	k16	true
+.constant	k17	"pet"
+.constant	k18	"pets_levels"
+.constant	k19	"get_pet_level_limit"
+
+.line	66	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	66	move          r2    r0
+.line	66	call          r1     2     4
+.line	66	jmp            0   l86
+.label	l5
+.line	67	gettable      r6    r5    k1 ; k1 = "type"
+.line	67	eq             1    r6    k2 ; k2 = nil
+.line	67	jmp            0   l13
+.line	67	gettable      r6    r5    k1 ; k1 = "type"
+.line	67	gettabup      r7    u1    k3 ; k3 = "unit_type"
+.line	67	gettable      r7    r7    k4 ; k4 = "mercenary"
+.line	67	eq             1    r6    r7
+.line	67	jmp            0   l86
+.label	l13
+.line	68	gettable      r6    r5    k1 ; k1 = "type"
+.line	68	gettabup      r7    u1    k3 ; k3 = "unit_type"
+.line	68	gettable      r7    r7    k5 ; k5 = "hero"
+.line	68	eq             0    r6    r7
+.line	68	jmp            0   l50
+.line	69	gettable      r6    r5    k6 ; k6 = "level"
+.line	69	test          r6     0
+.line	69	jmp            0   l46
+.line	69	gettable      r6    r5    k7 ; k7 = "exp"
+.line	69	test          r6     0
+.line	69	jmp            0   l46
+.line	70	gettabup      r6    u2    k9 ; k9 = "hero_levels"
+.line	70	gettable      r6    r6   k10 ; k10 = "by_level"
+.line	70	gettable      r7    r5    k6 ; k6 = "level"
+.line	70	gettable      r6    r6    r7
+.line	70	gettable      r6    r6    k7 ; k7 = "exp"
+.line	70	settable      r5    k8    r6 ; k8 = "max_exp"
+.line	71	gettable      r6    r5    k7 ; k7 = "exp"
+.line	71	gettable      r7    r5    k8 ; k8 = "max_exp"
+.line	71	le             0    r7    r6
+.line	71	jmp            0   l42
+.line	72	gettable      r6    r5    k6 ; k6 = "level"
+.line	72	gettabup      r7    u3   k12 ; k12 = "instance"
+.line	72	gettable      r7    r7   k13 ; k13 = "model"
+.line	72	gettable      r7    r7   k14 ; k14 = "user"
+.line	72	self          r7    r7   k15 ; k15 = "get_hero_level_limit"
+.line	72	call          r7     2     2
+.line	72	le             1    r7    r6
+.line	72	jmp            0   l43
+.label	l42
+.line	72	loadbool      r6     0     1
+.label	l43
+.line	72	loadbool      r6     1     0
+.line	72	settable      r5   k11    r6 ; k11 = "is_max_exp"
+.line	72	jmp            0   l86
+.label	l46
+.line	74	gettable      r6    r5    k7 ; k7 = "exp"
+.line	74	settable      r5    k8    r6 ; k8 = "max_exp"
+.line	75	settable      r5   k11   k16 ; k16 = true
+.line	76	jmp            0   l86
+.label	l50
+.line	77	gettable      r6    r5    k1 ; k1 = "type"
+.line	77	gettabup      r7    u1    k3 ; k3 = "unit_type"
+.line	77	gettable      r7    r7   k17 ; k17 = "pet"
+.line	77	eq             0    r6    r7
+.line	77	jmp            0   l86
+.line	78	gettable      r6    r5    k6 ; k6 = "level"
+.line	78	test          r6     0
+.line	78	jmp            0   l83
+.line	78	gettable      r6    r5    k7 ; k7 = "exp"
+.line	78	test          r6     0
+.line	78	jmp            0   l83
+.line	79	gettabup      r6    u2   k18 ; k18 = "pets_levels"
+.line	79	gettable      r6    r6   k10 ; k10 = "by_level"
+.line	79	gettable      r7    r5    k6 ; k6 = "level"
+.line	79	gettable      r6    r6    r7
+.line	79	gettable      r6    r6    k7 ; k7 = "exp"
+.line	79	settable      r5    k8    r6 ; k8 = "max_exp"
+.line	80	gettable      r6    r5    k7 ; k7 = "exp"
+.line	80	gettable      r7    r5    k8 ; k8 = "max_exp"
+.line	80	le             0    r7    r6
+.line	80	jmp            0   l79
+.line	81	gettable      r6    r5    k6 ; k6 = "level"
+.line	81	gettabup      r7    u3   k12 ; k12 = "instance"
+.line	81	gettable      r7    r7   k13 ; k13 = "model"
+.line	81	gettable      r7    r7   k14 ; k14 = "user"
+.line	81	self          r7    r7   k19 ; k19 = "get_pet_level_limit"
+.line	81	call          r7     2     2
+.line	81	le             1    r7    r6
+.line	81	jmp            0   l80
+.label	l79
+.line	81	loadbool      r6     0     1
+.label	l80
+.line	81	loadbool      r6     1     0
+.line	81	settable      r5   k11    r6 ; k11 = "is_max_exp"
+.line	81	jmp            0   l86
+.label	l83
+.line	83	gettable      r6    r5    k7 ; k7 = "exp"
+.line	83	settable      r5    k8    r6 ; k8 = "max_exp"
+.line	84	settable      r5   k11   k16 ; k16 = true
+.label	l86
+.line	66	tforcall      r1     2
+.line	66	tforloop      r3    l5
+.line	89	return        r0     1
+
+.function	main/f4
+
+.linedefined	91
+.lastlinedefined	120
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	11	true
+
+.constant	k0	"is_completed"
+.constant	k1	"create_signal"
+.constant	k2	"start"
+.constant	k3	"wait"
+.constant	k4	"force"
+
+.line	92	newtable      r2     0     1
+.line	92	gettabup      r3    u0    k1 ; k1 = "create_signal"
+.line	92	call          r3     1     2
+.line	92	settable      r2    k0    r3 ; k0 = "is_completed"
+.line	93	move          r3    r0
+.line	108	closure       r4    f0
+.line	94	settable      r2    k2    r4 ; k2 = "start"
+.line	111	closure       r4    f1
+.line	109	settable      r2    k3    r4 ; k3 = "wait"
+.line	118	closure       r4    f2
+.line	112	settable      r2    k4    r4 ; k4 = "force"
+.line	119	return        r2     2
+.line	120	return        r0     1
+
+.function	main/f4/f0
+
+.linedefined	94
+.lastlinedefined	108
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	1	false
+.upvalue	null	1	true
+.upvalue	null	2	false
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	"anim_thread"
+.constant	k1	"Sandbox"
+.constant	k2	"LuaThread"
+.constant	k3	"thread"
+.constant	k4	"AddThread"
+
+.line	95	gettabup      r1    u0    k1 ; k1 = "Sandbox"
+.line	95	gettable      r1    r1    k2 ; k2 = "LuaThread"
+.line	106	closure       r2    f0
+.line	95	call          r1     2     2
+.line	106	settable      r0    k0    r1 ; k0 = "anim_thread"
+.line	107	gettabup      r1    u4    k3 ; k3 = "thread"
+.line	107	self          r1    r1    k4 ; k4 = "AddThread"
+.line	107	gettable      r3    r0    k0 ; k0 = "anim_thread"
+.line	107	call          r1     3     1
+.line	108	return        r0     1
+
+.function	main/f4/f0/f0
+
+.linedefined	95
+.lastlinedefined	106
+.numparams	0
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+.upvalue	null	3	false
+.upvalue	null	0	true
+
+.constant	k0	"ipairs"
+.constant	k1	"visible"
+.constant	k2	true
+.constant	k3	"animate_widget"
+.constant	k4	"enabled"
+.constant	k5	"ui_event_sound"
+.constant	k6	"getUserString"
+.constant	k7	"ShowSound"
+.constant	k8	"pause"
+.constant	k9	0.1
+.constant	k10	"is_completed"
+.constant	k11	"Emmit"
+
+.line	96	gettabup      r0    u0    k0 ; k0 = "ipairs"
+.line	96	getupval      r1    u1
+.line	96	call          r0     2     4
+.line	96	jmp            0   l20
+.label	l5
+.line	97	settable      r4    k1    k2 ; k2 = true
+.line	98	gettabup      r5    u2    k3 ; k3 = "animate_widget"
+.line	98	move          r6    r4
+.line	98	call          r5     2     1
+.line	100	gettable      r5    r4    k4 ; k4 = "enabled"
+.line	100	test          r5     0
+.line	100	jmp            0   l20
+.line	101	gettabup      r5    u0    k5 ; k5 = "ui_event_sound"
+.line	101	self          r6    r4    k6 ; k6 = "getUserString"
+.line	101	loadk         r8    k7 ; k7 = "ShowSound"
+.line	101	call          r6     3     0
+.line	101	call          r5     0     1
+.line	102	gettabup      r5    u3    k8 ; k8 = "pause"
+.line	102	loadk         r6    k9 ; k9 = 0.1
+.line	102	call          r5     2     1
+.label	l20
+.line	96	tforcall      r0     2
+.line	96	tforloop      r2    l5
+.line	105	gettabup      r0    u4   k10 ; k10 = "is_completed"
+.line	105	self          r0    r0   k11 ; k11 = "Emmit"
+.line	105	call          r0     2     1
+.line	106	return        r0     1
+
+.function	main/f4/f1
+
+.linedefined	109
+.lastlinedefined	111
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"is_completed"
+.constant	k1	"Wait"
+
+.line	110	gettable      r1    r0    k0 ; k0 = "is_completed"
+.line	110	self          r1    r1    k1 ; k1 = "Wait"
+.line	110	call          r1     2     1
+.line	111	return        r0     1
+
+.function	main/f4/f2
+
+.linedefined	112
+.lastlinedefined	118
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	3	true
+.upvalue	null	1	false
+.upvalue	null	1	true
+
+.constant	k0	"thread"
+.constant	k1	"RemoveThread"
+.constant	k2	"anim_thread"
+.constant	k3	"is_completed"
+.constant	k4	"Emmit"
+.constant	k5	"ipairs"
+.constant	k6	"visible"
+.constant	k7	true
+
+.line	113	gettabup      r1    u0    k0 ; k0 = "thread"
+.line	113	self          r1    r1    k1 ; k1 = "RemoveThread"
+.line	113	gettable      r3    r0    k2 ; k2 = "anim_thread"
+.line	113	call          r1     3     1
+.line	114	gettable      r1    r0    k3 ; k3 = "is_completed"
+.line	114	self          r1    r1    k4 ; k4 = "Emmit"
+.line	114	call          r1     2     1
+.line	115	gettabup      r1    u1    k5 ; k5 = "ipairs"
+.line	115	getupval      r2    u2
+.line	115	call          r1     2     4
+.line	115	jmp            0   l13
+.label	l12
+.line	116	settable      r5    k6    k7 ; k7 = true
+.label	l13
+.line	115	tforcall      r1     2
+.line	115	tforloop      r3   l12
+.line	118	return        r0     1
+
+.function	main/f5
+
+.linedefined	123
+.lastlinedefined	127
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	13	true
+
+.constant	k0	"prepare_show_stars"
+.constant	k1	"start"
+
+.line	124	gettabup      r2    u0    k0 ; k0 = "prepare_show_stars"
+.line	124	move          r3    r0
+.line	124	move          r4    r1
+.line	124	call          r2     3     2
+.line	125	self          r3    r2    k1 ; k1 = "start"
+.line	125	call          r3     2     1
+.line	126	return        r2     2
+.line	127	return        r0     1
+
+.function	main/f6
+
+.linedefined	129
+.lastlinedefined	139
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"createWidgetS"
+.constant	k1	"MyGUI"
+.constant	k2	"WidgetStyle"
+.constant	k3	"Overlapped"
+.constant	k4	"AnimatedWidget"
+.constant	k5	"nx_common_big_star"
+.constant	k6	"Align"
+.constant	k7	""
+
+.line	130	self          r2    r0    k0 ; k0 = "createWidgetS"
+.line	131	gettabup      r4    u0    k1 ; k1 = "MyGUI"
+.line	131	gettable      r4    r4    k2 ; k2 = "WidgetStyle"
+.line	131	gettable      r4    r4    k3 ; k3 = "Overlapped"
+.line	132	loadk         r5    k4 ; k4 = "AnimatedWidget"
+.line	133	loadk         r6    k5 ; k5 = "nx_common_big_star"
+.line	134	move          r7    r1
+.line	135	gettabup      r8    u0    k1 ; k1 = "MyGUI"
+.line	135	gettable      r8    r8    k6 ; k6 = "Align"
+.line	135	call          r8     1     2
+.line	136	loadk         r9    k7 ; k7 = ""
+.line	138	loadk        r10    k7 ; k7 = ""
+.line	130	tailcall      r2     9
+.line	138	return        r2     0
+.line	139	return        r0     1
+
+.function	main/f7
+
+.linedefined	141
+.lastlinedefined	148
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	9	true
+
+.constant	k0	"ipairs"
+.constant	k1	"_stars"
+.constant	k2	"table"
+.constant	k3	"insert"
+.constant	k4	"absolute_center"
+
+.line	142	newtable      r1     0     0
+.line	144	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	144	gettable      r3    r0    k1 ; k1 = "_stars"
+.line	144	call          r2     2     4
+.line	144	jmp            0   l13
+.label	l6
+.line	145	gettabup      r7    u0    k2 ; k2 = "table"
+.line	145	gettable      r7    r7    k3 ; k3 = "insert"
+.line	145	move          r8    r1
+.line	145	gettabup      r9    u1    k4 ; k4 = "absolute_center"
+.line	145	move         r10    r6
+.line	145	call          r9     2     0
+.line	145	call          r7     0     1
+.label	l13
+.line	144	tforcall      r2     2
+.line	144	tforloop      r4    l6
+.line	147	return        r1     2
+.line	148	return        r0     1
+
+.function	main/f8
+
+.linedefined	150
+.lastlinedefined	154
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"loot_list_delegate"
+.constant	k1	"extract_rewards"
+
+.line	151	gettable      r1    r0    k0 ; k0 = "loot_list_delegate"
+.line	151	test          r1     0
+.line	151	jmp            0    l8
+.line	152	gettable      r1    r0    k0 ; k0 = "loot_list_delegate"
+.line	152	self          r1    r1    k1 ; k1 = "extract_rewards"
+.line	152	tailcall      r1     2
+.line	152	return        r1     0
+.label	l8
+.line	154	return        r0     1
+
+.function	main/f9
+
+.linedefined	156
+.lastlinedefined	158
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"drop_resources"
+
+.line	157	gettable      r1    r0    k0 ; k0 = "drop_resources"
+.line	157	return        r1     2
+.line	158	return        r0     1
+
+.function	main/f10
+
+.linedefined	160
+.lastlinedefined	234
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	11	true
+.upvalue	null	9	true
+.upvalue	null	0	false
+.upvalue	null	10	true
+.upvalue	null	7	true
+
+.constant	k0	"data"
+.constant	k1	"add_exp"
+.constant	k2	"add_gold"
+.constant	k3	"exp_modifiers"
+.constant	k4	"root"
+.constant	k5	"findWidget"
+.constant	k6	"exp_panel"
+.constant	k7	"gold_panel"
+.constant	k8	"visible"
+.constant	k9	false
+.constant	k10	"start"
+.constant	k11	"wait"
+.constant	k12	"force"
+
+.line	161	gettable      r1    r0    k0 ; k0 = "data"
+.line	161	gettable      r1    r1    k1 ; k1 = "add_exp"
+.line	162	gettable      r2    r0    k0 ; k0 = "data"
+.line	162	gettable      r2    r2    k2 ; k2 = "add_gold"
+.line	163	gettable      r3    r0    k0 ; k0 = "data"
+.line	163	gettable      r3    r3    k3 ; k3 = "exp_modifiers"
+.line	165	gettable      r4    r0    k4 ; k4 = "root"
+.line	165	self          r4    r4    k5 ; k5 = "findWidget"
+.line	165	loadk         r6    k6 ; k6 = "exp_panel"
+.line	165	call          r4     3     2
+.line	166	gettable      r5    r0    k4 ; k4 = "root"
+.line	166	self          r5    r5    k5 ; k5 = "findWidget"
+.line	166	loadk         r7    k7 ; k7 = "gold_panel"
+.line	166	call          r5     3     2
+.line	167	settable      r4    k8    k9 ; k9 = false
+.line	168	settable      r5    k8    k9 ; k9 = false
+.line	170	newtable      r6     0     0
+.line	172	move          r7    r0
+.line	211	closure       r8    f0
+.line	174	settable      r6   k10    r8 ; k10 = "start"
+.line	224	closure       r8    f1
+.line	213	settable      r6   k11    r8 ; k11 = "wait"
+.line	230	closure       r8    f2
+.line	226	settable      r6   k12    r8 ; k12 = "force"
+.line	232	return        r6     2
+.line	234	return        r0     1
+
+.function	main/f10/f0
+
+.linedefined	174
+.lastlinedefined	211
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	1	true
+.upvalue	null	4	true
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	7	true
+.upvalue	null	3	true
+.upvalue	null	2	false
+.upvalue	null	3	false
+.upvalue	null	4	false
+.upvalue	null	2	true
+.upvalue	null	5	true
+
+.constant	k0	"counters"
+.constant	k1	0
+.constant	k2	"visible"
+.constant	k3	true
+.constant	k4	"animate_widget"
+.constant	k5	"findWidget"
+.constant	k6	"icon"
+.constant	k7	"setup_exp_color"
+.constant	k8	"root"
+.constant	k9	"exp_label"
+.constant	k10	"table"
+.constant	k11	"insert"
+.constant	k12	"window"
+.constant	k13	"object"
+.constant	k14	"format"
+.constant	k15	"set_target"
+.constant	k16	"drop"
+.constant	k17	"get_locker"
+.constant	k18	"exp"
+.constant	k19	"drop_resources"
+.constant	k20	"locker"
+.constant	k21	"start_pos"
+.constant	k22	"absolute_center"
+.constant	k23	"count"
+.constant	k24	"remove_locker"
+.constant	k25	"ui_event_sound"
+.constant	k26	"coin_jingle15"
+.constant	k27	"gold_label"
+.constant	k28	"int_to_string_plus"
+.constant	k29	"gold"
+
+.line	175	newtable      r1     0     0
+.line	175	settable      r0    k0    r1 ; k0 = "counters"
+.line	176	getupval      r1    u0
+.line	176	test          r1     0
+.line	176	jmp            0   l70
+.line	176	getupval      r1    u0
+.line	176	lt             0    k1    r1 ; k1 = 0
+.line	176	jmp            0   l70
+.line	177	settabup      u1    k2    k3 ; k3 = true
+.line	178	gettabup      r1    u2    k4 ; k4 = "animate_widget"
+.line	178	getupval      r2    u1
+.line	178	self          r2    r2    k5 ; k5 = "findWidget"
+.line	178	loadk         r4    k6 ; k6 = "icon"
+.line	178	call          r2     3     0
+.line	178	call          r1     0     1
+.line	179	gettabup      r1    u3    k7 ; k7 = "setup_exp_color"
+.line	179	gettabup      r2    u4    k8 ; k8 = "root"
+.line	179	self          r2    r2    k5 ; k5 = "findWidget"
+.line	179	loadk         r4    k9 ; k9 = "exp_label"
+.line	179	call          r2     3     2
+.line	179	getupval      r3    u5
+.line	179	call          r1     3     1
+.line	180	gettabup      r1    u6   k10 ; k10 = "table"
+.line	180	gettable      r1    r1   k11 ; k11 = "insert"
+.line	180	gettable      r2    r0    k0 ; k0 = "counters"
+.line	180	getupval      r3    u7
+.line	180	newtable      r4     0     3
+.line	181	getupval      r5    u4
+.line	181	settable      r4   k12    r5 ; k12 = "window"
+.line	182	gettabup      r5    u4    k8 ; k8 = "root"
+.line	182	self          r5    r5    k5 ; k5 = "findWidget"
+.line	182	loadk         r7    k9 ; k9 = "exp_label"
+.line	182	call          r5     3     2
+.line	182	settable      r4   k13    r5 ; k13 = "object"
+.line	183	closure       r5    f0
+.line	183	settable      r4   k14    r5 ; k14 = "format"
+.line	180	call          r3     2     2
+.line	184	self          r3    r3   k15 ; k15 = "set_target"
+.line	184	getupval      r5    u0
+.line	180	call          r3     3     0
+.line	180	call          r1     0     1
+.line	185	gettabup      r1    u4   k16 ; k16 = "drop"
+.line	185	test          r1     0
+.line	185	jmp            0   l49
+.line	185	gettabup      r1    u4   k16 ; k16 = "drop"
+.line	185	self          r1    r1   k17 ; k17 = "get_locker"
+.line	185	loadk         r3   k18 ; k18 = "exp"
+.line	185	call          r1     3     2
+.label	l49
+.line	186	gettabup      r2    u6   k10 ; k10 = "table"
+.line	186	gettable      r2    r2   k11 ; k11 = "insert"
+.line	186	gettabup      r3    u4   k19 ; k19 = "drop_resources"
+.line	186	newtable      r4     0     3
+.line	187	settable      r4   k20    r1 ; k20 = "locker"
+.line	188	gettabup      r5    u3   k22 ; k22 = "absolute_center"
+.line	188	getupval      r6    u1
+.line	188	self          r6    r6    k5 ; k5 = "findWidget"
+.line	188	loadk         r8    k6 ; k6 = "icon"
+.line	188	call          r6     3     0
+.line	188	call          r5     0     2
+.line	188	settable      r4   k21    r5 ; k21 = "start_pos"
+.line	189	getupval      r5    u0
+.line	189	settable      r4   k23    r5 ; k23 = "count"
+.line	186	call          r2     3     1
+.line	191	test          r1     0
+.line	191	jmp            0   l70
+.line	191	gettabup      r2    u4   k16 ; k16 = "drop"
+.line	191	self          r2    r2   k24 ; k24 = "remove_locker"
+.line	191	move          r4    r1
+.line	191	call          r2     3     1
+.label	l70
+.line	194	getupval      r1    u9
+.line	194	test          r1     0
+.line	194	jmp            0  l133
+.line	194	getupval      r1    u9
+.line	194	lt             0    k1    r1 ; k1 = 0
+.line	194	jmp            0  l133
+.line	195	gettabup      r1    u6   k25 ; k25 = "ui_event_sound"
+.line	195	loadk         r2   k26 ; k26 = "coin_jingle15"
+.line	195	call          r1     2     1
+.line	196	settabup     u10    k2    k3 ; k3 = true
+.line	197	gettabup      r1    u2    k4 ; k4 = "animate_widget"
+.line	197	getupval      r2   u10
+.line	197	self          r2    r2    k5 ; k5 = "findWidget"
+.line	197	loadk         r4    k6 ; k6 = "icon"
+.line	197	call          r2     3     0
+.line	197	call          r1     0     1
+.line	198	gettabup      r1    u6   k10 ; k10 = "table"
+.line	198	gettable      r1    r1   k11 ; k11 = "insert"
+.line	198	gettable      r2    r0    k0 ; k0 = "counters"
+.line	198	getupval      r3    u7
+.line	198	newtable      r4     0     3
+.line	199	getupval      r5    u4
+.line	199	settable      r4   k12    r5 ; k12 = "window"
+.line	200	gettabup      r5    u4    k8 ; k8 = "root"
+.line	200	self          r5    r5    k5 ; k5 = "findWidget"
+.line	200	loadk         r7   k27 ; k27 = "gold_label"
+.line	200	call          r5     3     2
+.line	200	settable      r4   k13    r5 ; k13 = "object"
+.line	201	gettabup      r5    u8   k28 ; k28 = "int_to_string_plus"
+.line	201	settable      r4   k14    r5 ; k14 = "format"
+.line	198	call          r3     2     2
+.line	202	self          r3    r3   k15 ; k15 = "set_target"
+.line	202	getupval      r5    u9
+.line	198	call          r3     3     0
+.line	198	call          r1     0     1
+.line	203	gettabup      r1    u4   k16 ; k16 = "drop"
+.line	203	test          r1     0
+.line	203	jmp            0  l112
+.line	203	gettabup      r1    u4   k16 ; k16 = "drop"
+.line	203	self          r1    r1   k17 ; k17 = "get_locker"
+.line	203	loadk         r3   k29 ; k29 = "gold"
+.line	203	call          r1     3     2
+.label	l112
+.line	204	gettabup      r2    u6   k10 ; k10 = "table"
+.line	204	gettable      r2    r2   k11 ; k11 = "insert"
+.line	204	gettabup      r3    u4   k19 ; k19 = "drop_resources"
+.line	204	newtable      r4     0     3
+.line	205	settable      r4   k20    r1 ; k20 = "locker"
+.line	206	gettabup      r5    u3   k22 ; k22 = "absolute_center"
+.line	206	getupval      r6   u10
+.line	206	self          r6    r6    k5 ; k5 = "findWidget"
+.line	206	loadk         r8    k6 ; k6 = "icon"
+.line	206	call          r6     3     0
+.line	206	call          r5     0     2
+.line	206	settable      r4   k21    r5 ; k21 = "start_pos"
+.line	207	getupval      r5    u9
+.line	207	settable      r4   k23    r5 ; k23 = "count"
+.line	204	call          r2     3     1
+.line	209	test          r1     0
+.line	209	jmp            0  l133
+.line	209	gettabup      r2    u4   k16 ; k16 = "drop"
+.line	209	self          r2    r2   k24 ; k24 = "remove_locker"
+.line	209	move          r4    r1
+.line	209	call          r2     3     1
+.label	l133
+.line	211	return        r0     1
+
+.function	main/f10/f0/f0
+
+.linedefined	183
+.lastlinedefined	183
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	8	false
+
+.constant	k0	"int_to_string_plus"
+
+.line	183	gettabup      r1    u0    k0 ; k0 = "int_to_string_plus"
+.line	183	move          r2    r0
+.line	183	tailcall      r1     2
+.line	183	return        r1     0
+.line	183	return        r0     1
+
+.function	main/f10/f1
+
+.linedefined	213
+.lastlinedefined	224
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	2	false
+
+.constant	k0	"ipairs"
+.constant	k1	"counters"
+.constant	k2	"is_completed"
+.constant	k3	"coroutine"
+.constant	k4	"yield"
+
+.line	214	loadbool      r1     1     0
+.label	l2
+.line	215	test          r1     0
+.line	215	jmp            0   l20
+.line	216	loadbool      r1     0     0
+.line	217	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	217	gettable      r3    r0    k1 ; k1 = "counters"
+.line	217	call          r2     2     4
+.line	217	jmp            0   l14
+.label	l9
+.line	218	self          r7    r6    k2 ; k2 = "is_completed"
+.line	218	call          r7     2     2
+.line	218	test          r7     1
+.line	218	jmp            0   l14
+.line	219	loadbool      r1     1     0
+.label	l14
+.line	217	tforcall      r2     2
+.line	217	tforloop      r4    l9
+.line	222	gettabup      r2    u0    k3 ; k3 = "coroutine"
+.line	222	gettable      r2    r2    k4 ; k4 = "yield"
+.line	222	call          r2     1     1
+.line	222	jmp            0    l2
+.label	l20
+.line	224	return        r0     1
+
+.function	main/f10/f2
+
+.linedefined	226
+.lastlinedefined	230
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	2	false
+
+.constant	k0	"ipairs"
+.constant	k1	"counters"
+.constant	k2	"force"
+
+.line	227	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	227	gettable      r2    r0    k1 ; k1 = "counters"
+.line	227	call          r1     2     4
+.line	227	jmp            0    l7
+.label	l5
+.line	228	self          r6    r5    k2 ; k2 = "force"
+.line	228	call          r6     2     1
+.label	l7
+.line	227	tforcall      r1     2
+.line	227	tforloop      r3    l5
+.line	230	return        r0     1
+
+.function	main/f11
+
+.linedefined	236
+.lastlinedefined	288
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	1
+.constant	k1	"root"
+.constant	k2	"findWidget"
+.constant	k3	"star_1"
+.constant	k4	2
+.constant	k5	"star_2"
+.constant	k6	3
+.constant	k7	"star_3"
+.constant	k8	"_stars"
+.constant	k9	"math"
+.constant	k10	"max"
+.constant	k11	"data"
+.constant	k12	"dead_heroes"
+.constant	k13	"visible"
+.constant	k14	false
+.constant	k15	"enabled"
+.constant	k16	"table"
+.constant	k17	"insert"
+.constant	k18	"show_statisticks"
+.constant	k19	"log"
+.constant	k20	"stats_button"
+.constant	k21	"eventMouseButtonClick"
+.constant	k22	"money_label"
+.constant	k23	"position"
+.constant	k24	"left"
+.constant	k25	"size"
+.constant	k26	"width"
+.constant	k27	"fill_heroes"
+.constant	k28	"prepare_counters_delegate"
+.constant	k29	"loot_list"
+.constant	k30	"no_loot_label"
+.constant	k31	"next"
+.constant	k32	"loot"
+.constant	k33	"prepare_show_stars"
+.constant	k34	"prepare_fill_loot"
+.constant	k35	"start_anim"
+
+.line	240	newtable      r1     0     0
+.line	242	gettable      r2    r0    k1 ; k1 = "root"
+.line	242	self          r2    r2    k2 ; k2 = "findWidget"
+.line	242	loadk         r4    k3 ; k3 = "star_1"
+.line	242	call          r2     3     2
+.line	242	settable      r1    k0    r2 ; k0 = 1
+.line	243	gettable      r2    r0    k1 ; k1 = "root"
+.line	243	self          r2    r2    k2 ; k2 = "findWidget"
+.line	243	loadk         r4    k5 ; k5 = "star_2"
+.line	243	call          r2     3     2
+.line	243	settable      r1    k4    r2 ; k4 = 2
+.line	244	gettable      r2    r0    k1 ; k1 = "root"
+.line	244	self          r2    r2    k2 ; k2 = "findWidget"
+.line	244	loadk         r4    k7 ; k7 = "star_3"
+.line	244	call          r2     3     2
+.line	244	settable      r1    k6    r2 ; k6 = 3
+.line	247	newtable      r2     0     0
+.line	247	settable      r0    k8    r2 ; k8 = "_stars"
+.line	248	gettabup      r2    u0    k9 ; k9 = "math"
+.line	248	gettable      r2    r2   k10 ; k10 = "max"
+.line	248	loadk         r3    k0 ; k0 = 1
+.line	248	gettable      r4    r0   k11 ; k11 = "data"
+.line	248	gettable      r4    r4   k12 ; k12 = "dead_heroes"
+.line	248	sub           r4    k6    r4 ; k6 = 3
+.line	248	call          r2     3     2
+.line	249	loadk         r3    k0 ; k0 = 1
+.line	249	loadk         r4    k6 ; k6 = 3
+.line	249	loadk         r5    k0 ; k0 = 1
+.line	249	forprep       r3   l47
+.label	l30
+.line	250	gettable      r7    r1    r6
+.line	250	settable      r7   k13   k14 ; k14 = false
+.line	251	gettable      r7    r1    r6
+.line	251	le             1    r6    r2
+.line	251	jmp            0   l36
+.line	251	loadbool      r8     0     1
+.label	l36
+.line	251	loadbool      r8     1     0
+.line	251	settable      r7   k15    r8 ; k15 = "enabled"
+.line	252	gettable      r7    r1    r6
+.line	252	gettable      r7    r7   k15 ; k15 = "enabled"
+.line	252	test          r7     0
+.line	252	jmp            0   l47
+.line	253	gettabup      r7    u0   k16 ; k16 = "table"
+.line	253	gettable      r7    r7   k17 ; k17 = "insert"
+.line	253	gettable      r8    r0    k8 ; k8 = "_stars"
+.line	253	gettable      r9    r1    r6
+.line	253	call          r7     3     1
+.label	l47
+.line	249	forloop       r3   l30
+.line	257	gettable      r3    r0   k18 ; k18 = "show_statisticks"
+.line	257	test          r3     0
+.line	257	jmp            0   l63
+.line	257	gettable      r3    r0   k11 ; k11 = "data"
+.line	257	gettable      r3    r3   k19 ; k19 = "log"
+.line	257	test          r3     0
+.line	257	jmp            0   l63
+.line	258	gettable      r3    r0    k1 ; k1 = "root"
+.line	258	self          r3    r3    k2 ; k2 = "findWidget"
+.line	258	loadk         r5   k20 ; k20 = "stats_button"
+.line	258	call          r3     3     2
+.line	258	self          r3    r3   k21 ; k21 = "eventMouseButtonClic" (truncated)
+.line	260	closure       r5    f0
+.line	258	call          r3     3     1
+.line	260	jmp            0   l99
+.label	l63
+.line	262	gettable      r3    r0    k1 ; k1 = "root"
+.line	262	self          r3    r3    k2 ; k2 = "findWidget"
+.line	262	loadk         r5   k20 ; k20 = "stats_button"
+.line	262	call          r3     3     2
+.line	262	settable      r3   k13   k14 ; k14 = false
+.line	263	gettable      r3    r0    k1 ; k1 = "root"
+.line	263	self          r3    r3    k2 ; k2 = "findWidget"
+.line	263	loadk         r5   k22 ; k22 = "money_label"
+.line	263	call          r3     3     2
+.line	263	gettable      r3    r3   k23 ; k23 = "position"
+.line	264	gettable      r4    r0    k1 ; k1 = "root"
+.line	264	self          r4    r4    k2 ; k2 = "findWidget"
+.line	264	loadk         r6   k20 ; k20 = "stats_button"
+.line	264	call          r4     3     2
+.line	264	gettable      r4    r4   k23 ; k23 = "position"
+.line	266	gettable      r5    r3   k24 ; k24 = "left"
+.line	266	gettable      r6    r4   k24 ; k24 = "left"
+.line	266	sub           r5    r5    r6
+.line	267	gettable      r6    r0    k1 ; k1 = "root"
+.line	267	self          r6    r6    k2 ; k2 = "findWidget"
+.line	267	loadk         r8   k22 ; k22 = "money_label"
+.line	267	call          r6     3     2
+.line	267	settable      r6   k23    r4 ; k23 = "position"
+.line	269	gettable      r6    r0    k1 ; k1 = "root"
+.line	269	self          r6    r6    k2 ; k2 = "findWidget"
+.line	269	loadk         r8   k22 ; k22 = "money_label"
+.line	269	call          r6     3     2
+.line	269	gettable      r6    r6   k25 ; k25 = "size"
+.line	270	gettable      r7    r6   k26 ; k26 = "width"
+.line	270	add           r7    r7    r5
+.line	270	settable      r6   k26    r7 ; k26 = "width"
+.line	271	gettable      r7    r0    k1 ; k1 = "root"
+.line	271	self          r7    r7    k2 ; k2 = "findWidget"
+.line	271	loadk         r9   k22 ; k22 = "money_label"
+.line	271	call          r7     3     2
+.line	271	settable      r7   k25    r6 ; k25 = "size"
+.label	l99
+.line	274	self          r3    r0   k27 ; k27 = "fill_heroes"
+.line	274	call          r3     2     2
+.line	275	self          r4    r0   k28 ; k28 = "prepare_counters_del" (truncated)
+.line	275	call          r4     2     2
+.line	276	gettable      r5    r0    k1 ; k1 = "root"
+.line	276	self          r5    r5    k2 ; k2 = "findWidget"
+.line	276	loadk         r7   k29 ; k29 = "loot_list"
+.line	276	call          r5     3     2
+.line	277	gettable      r6    r0    k1 ; k1 = "root"
+.line	277	self          r6    r6    k2 ; k2 = "findWidget"
+.line	277	loadk         r8   k30 ; k30 = "no_loot_label"
+.line	277	call          r6     3     2
+.line	278	testset       r7    r6     0
+.line	278	jmp            0  l117
+.line	278	gettabup      r7    u0   k31 ; k31 = "next"
+.line	278	gettable      r8    r0   k32 ; k32 = "loot"
+.line	278	call          r7     2     2
+.line	278	not           r7    r7
+.label	l117
+.line	278	settable      r6   k13    r7 ; k13 = "visible"
+.line	280	newtable      r7     0     0
+.line	282	gettabup      r8    u0   k16 ; k16 = "table"
+.line	282	gettable      r8    r8   k17 ; k17 = "insert"
+.line	282	move          r9    r7
+.line	282	self         r10    r0   k33 ; k33 = "prepare_show_stars"
+.line	282	move         r12    r1
+.line	282	call         r10     3     0
+.line	282	call          r8     0     1
+.line	283	gettabup      r8    u0   k16 ; k16 = "table"
+.line	283	gettable      r8    r8   k17 ; k17 = "insert"
+.line	283	move          r9    r7
+.line	283	move         r10    r3
+.line	283	call          r8     3     1
+.line	284	gettabup      r8    u0   k16 ; k16 = "table"
+.line	284	gettable      r8    r8   k17 ; k17 = "insert"
+.line	284	move          r9    r7
+.line	284	self         r10    r0   k34 ; k34 = "prepare_fill_loot"
+.line	284	move         r12    r5
+.line	284	gettable     r13    r0   k32 ; k32 = "loot"
+.line	284	call         r10     4     0
+.line	284	call          r8     0     1
+.line	285	gettabup      r8    u0   k16 ; k16 = "table"
+.line	285	gettable      r8    r8   k17 ; k17 = "insert"
+.line	285	move          r9    r7
+.line	285	move         r10    r4
+.line	285	call          r8     3     1
+.line	287	self          r8    r0   k35 ; k35 = "start_anim"
+.line	287	move         r10    r7
+.line	287	call          r8     3     1
+.line	288	return        r0     1
+
+.function	main/f11/f0
+
+.linedefined	258
+.lastlinedefined	260
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"on_stats_click"
+
+.line	259	getupval      r0    u0
+.line	259	self          r0    r0    k0 ; k0 = "on_stats_click"
+.line	259	call          r0     2     1
+.line	260	return        r0     1
+
+.function	main/f12
+
+.linedefined	290
+.lastlinedefined	308
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"active_anim_part"
+.constant	k1	0
+.constant	k2	"anim_parts"
+.constant	k3	"animation_thread"
+.constant	k4	"Sandbox"
+.constant	k5	"LuaThread"
+.constant	k6	"thread"
+.constant	k7	"AddThread"
+
+.line	291	settable      r0    k0    k1 ; k1 = 0
+.line	292	settable      r0    k2    r1 ; k2 = "anim_parts"
+.line	295	gettabup      r2    u0    k4 ; k4 = "Sandbox"
+.line	295	gettable      r2    r2    k5 ; k5 = "LuaThread"
+.line	306	closure       r3    f0
+.line	295	call          r2     2     2
+.line	306	settable      r0    k3    r2 ; k3 = "animation_thread"
+.line	307	gettable      r2    r0    k6 ; k6 = "thread"
+.line	307	self          r2    r2    k7 ; k7 = "AddThread"
+.line	307	gettable      r4    r0    k3 ; k3 = "animation_thread"
+.line	307	call          r2     3     1
+.line	308	return        r0     1
+
+.function	main/f12/f0
+
+.linedefined	295
+.lastlinedefined	306
+.numparams	0
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	0	true
+
+.constant	k0	"pause"
+.constant	k1	0.2
+.constant	k2	"ipairs"
+.constant	k3	"start"
+.constant	k4	"save_loot"
+.constant	k5	"loot_list_delegate"
+.constant	k6	"active_anim_part"
+.constant	k7	"wait"
+.constant	k8	"animation_thread"
+.constant	k9	nil
+
+.line	296	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	296	loadk         r1    k1 ; k1 = 0.2
+.line	296	call          r0     2     1
+.line	297	gettabup      r0    u1    k2 ; k2 = "ipairs"
+.line	297	getupval      r1    u2
+.line	297	call          r0     2     4
+.line	297	jmp            0   l17
+.label	l8
+.line	298	self          r5    r4    k3 ; k3 = "start"
+.line	298	call          r5     2     2
+.line	299	gettable      r6    r4    k4 ; k4 = "save_loot"
+.line	299	test          r6     0
+.line	299	jmp            0   l14
+.line	300	settabup      u3    k5    r5 ; k5 = "loot_list_delegate"
+.label	l14
+.line	302	settabup      u3    k6    r3 ; k6 = "active_anim_part"
+.line	303	self          r6    r4    k7 ; k7 = "wait"
+.line	303	call          r6     2     1
+.label	l17
+.line	297	tforcall      r0     2
+.line	297	tforloop      r2    l8
+.line	305	settabup      u3    k8    k9 ; k9 = nil
+.line	306	return        r0     1
+
+.function	main/f13
+
+.linedefined	310
+.lastlinedefined	328
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"animation_thread"
+.constant	k1	"thread"
+.constant	k2	"RemoveThread"
+.constant	k3	nil
+.constant	k4	"anim_parts"
+.constant	k5	"active_anim_part"
+.constant	k6	"force"
+.constant	k7	1
+.constant	k8	"start"
+.constant	k9	"save_loot"
+.constant	k10	"loot_list_delegate"
+
+.line	311	gettable      r1    r0    k0 ; k0 = "animation_thread"
+.line	311	test          r1     0
+.line	311	jmp            0   l39
+.line	312	gettable      r1    r0    k1 ; k1 = "thread"
+.line	312	self          r1    r1    k2 ; k2 = "RemoveThread"
+.line	312	gettable      r3    r0    k0 ; k0 = "animation_thread"
+.line	312	call          r1     3     1
+.line	313	settable      r0    k0    k3 ; k3 = nil
+.line	314	gettable      r1    r0    k4 ; k4 = "anim_parts"
+.line	314	test          r1     0
+.line	314	jmp            0   l39
+.line	315	gettable      r1    r0    k4 ; k4 = "anim_parts"
+.line	315	gettable      r2    r0    k5 ; k5 = "active_anim_part"
+.line	315	gettable      r1    r1    r2
+.line	315	test          r1     0
+.line	315	jmp            0   l22
+.line	316	gettable      r1    r0    k4 ; k4 = "anim_parts"
+.line	316	gettable      r2    r0    k5 ; k5 = "active_anim_part"
+.line	316	gettable      r1    r1    r2
+.line	316	self          r1    r1    k6 ; k6 = "force"
+.line	316	call          r1     2     1
+.label	l22
+.line	318	gettable      r1    r0    k5 ; k5 = "active_anim_part"
+.line	318	add           r1    r1    k7 ; k7 = 1
+.line	318	gettable      r2    r0    k4 ; k4 = "anim_parts"
+.line	318	len           r2    r2
+.line	318	loadk         r3    k7 ; k7 = 1
+.line	318	forprep       r1   l38
+.label	l28
+.line	319	gettable      r5    r0    k4 ; k4 = "anim_parts"
+.line	319	gettable      r5    r5    r4
+.line	320	self          r6    r5    k8 ; k8 = "start"
+.line	320	call          r6     2     2
+.line	321	gettable      r7    r5    k9 ; k9 = "save_loot"
+.line	321	test          r7     0
+.line	321	jmp            0   l36
+.line	322	settable      r0   k10    r6 ; k10 = "loot_list_delegate"
+.label	l36
+.line	324	self          r7    r5    k6 ; k6 = "force"
+.line	324	call          r7     2     1
+.label	l38
+.line	318	forloop       r1   l28
+.label	l39
+.line	328	return        r0     1
+
+.function	main/f14
+
+.linedefined	330
+.lastlinedefined	469
+.numparams	2
+.is_vararg	0
+.maxstacksize	25
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	12	true
+.upvalue	null	5	true
+.upvalue	null	10	true
+.upvalue	null	7	true
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"heroes_container"
+.constant	k3	6
+.constant	k4	"items"
+.constant	k5	"ipairs"
+.constant	k6	"heroes"
+.constant	k7	"MyGUI"
+.constant	k8	"LayoutManager"
+.constant	k9	"getInstancePtr"
+.constant	k10	"loadLayout"
+.constant	k11	"ui/hero_cell/battle_end.layout"
+.constant	k12	""
+.constant	k13	1
+.constant	k14	"size"
+.constant	k15	"width"
+.constant	k16	0.5
+.constant	k17	"position"
+.constant	k18	"left"
+.constant	k19	"progress"
+.constant	k20	"progress_label"
+.constant	k21	"exp_add_label"
+.constant	k22	"hero_cell"
+.constant	k23	"type"
+.constant	k24	"unit_type"
+.constant	k25	"pet"
+.constant	k26	"hero_icon"
+.constant	k27	"changeWidgetSkin"
+.constant	k28	"pet_cell_icon_62"
+.constant	k29	"fill_layout"
+.constant	k30	"is_dead"
+.constant	k31	"set_dead"
+.constant	k32	nil
+.constant	k33	"mercenary"
+.constant	k34	"add_exp"
+.constant	k35	0
+.constant	k36	"update_exp"
+.constant	k37	"exp"
+.constant	k38	"old_exp"
+.constant	k39	"level"
+.constant	k40	"old_level"
+.constant	k41	"target_exp"
+.constant	k42	"target_level"
+.constant	k43	"init_max"
+.constant	k44	"progress_value_visible"
+.constant	k45	false
+.constant	k46	"update_hero_widget"
+.constant	k47	"speeder"
+.constant	k48	1.3
+.constant	k49	"prefix"
+.constant	k50	"TRSTR"
+.constant	k51	"EXP"
+.constant	k52	": #0fe7ff"
+.constant	k53	"+"
+.constant	k54	"window"
+.constant	k55	"object"
+.constant	k56	"format"
+.constant	k57	"int_to_string"
+.constant	k58	"visible"
+.constant	k59	"add_hero_exp"
+.constant	k60	"start"
+.constant	k61	"force"
+.constant	k62	"update"
+.constant	k63	"is_completed"
+.constant	k64	"on_finish"
+.constant	k65	"table"
+.constant	k66	"insert"
+.constant	k67	"progressRange"
+.constant	k68	"max_exp"
+.constant	k69	"progressPosition"
+.constant	k70	"is_max_exp"
+.constant	k71	"wait"
+
+.line	332	gettable      r2    r0    k0 ; k0 = "root"
+.line	332	self          r2    r2    k1 ; k1 = "findWidget"
+.line	332	loadk         r4    k2 ; k2 = "heroes_container"
+.line	332	call          r2     3     2
+.line	333	loadk         r3    k3 ; k3 = 6
+.line	335	loadnil       r4     1
+.line	338	newtable      r6     0     1
+.line	338	newtable      r7     0     0
+.line	338	settable      r6    k4    r7 ; k4 = "items"
+.line	340	gettabup      r7    u0    k5 ; k5 = "ipairs"
+.line	340	gettable      r8    r0    k6 ; k6 = "heroes"
+.line	340	call          r7     2     4
+.line	340	jmp            0  l195
+.label	l14
+.line	341	gettabup     r12    u0    k7 ; k7 = "MyGUI"
+.line	341	gettable     r12   r12    k8 ; k8 = "LayoutManager"
+.line	341	gettable     r12   r12    k9 ; k9 = "getInstancePtr"
+.line	341	call         r12     1     2
+.line	341	self         r12   r12   k10 ; k10 = "loadLayout"
+.line	341	loadk        r14   k11 ; k11 = "ui/hero_cell/battle_" (truncated)
+.line	341	loadk        r15   k12 ; k12 = ""
+.line	341	move         r16    r2
+.line	341	call         r12     5     2
+.line	341	gettable     r12   r12   k13 ; k13 = 1
+.line	343	gettable     r13   r12   k14 ; k14 = "size"
+.line	343	gettable     r13   r13   k15 ; k15 = "width"
+.line	345	test          r4     1
+.line	345	jmp            0   l34
+.line	346	gettable     r14    r2   k15 ; k15 = "width"
+.line	346	mul          r15    r3   r13
+.line	346	sub          r14   r14   r15
+.line	346	sub          r14   r14    k3 ; k3 = 6
+.line	346	sub          r15    r3   k13 ; k13 = 1
+.line	346	div           r4   r14   r15
+.label	l34
+.line	349	test          r5     1
+.line	349	jmp            0   l47
+.line	350	gettable     r14    r2   k15 ; k15 = "width"
+.line	350	gettable     r15    r0    k6 ; k6 = "heroes"
+.line	350	len          r15   r15
+.line	350	mul          r15   r15   r13
+.line	350	sub          r14   r14   r15
+.line	350	gettable     r15    r0    k6 ; k6 = "heroes"
+.line	350	len          r15   r15
+.line	350	sub          r15   r15   k13 ; k13 = 1
+.line	350	mul          r15   r15    r4
+.line	350	sub          r14   r14   r15
+.line	350	mul           r5   k16   r14 ; k16 = 0.5
+.label	l47
+.line	353	gettable     r14   r12   k17 ; k17 = "position"
+.line	354	sub          r15   r10   k13 ; k13 = 1
+.line	354	add          r16    r4   r13
+.line	354	mul          r15   r15   r16
+.line	354	add          r15    r5   r15
+.line	354	settable     r14   k18   r15 ; k18 = "left"
+.line	355	settable     r12   k17   r14 ; k17 = "position"
+.line	358	self         r15   r12    k1 ; k1 = "findWidget"
+.line	358	loadk        r17   k19 ; k19 = "progress"
+.line	358	call         r15     3     2
+.line	359	self         r16   r12    k1 ; k1 = "findWidget"
+.line	359	loadk        r18   k20 ; k20 = "progress_label"
+.line	359	call         r16     3     2
+.line	360	self         r17   r12    k1 ; k1 = "findWidget"
+.line	360	loadk        r19   k21 ; k21 = "exp_add_label"
+.line	360	call         r17     3     2
+.line	361	self         r18   r12    k1 ; k1 = "findWidget"
+.line	361	loadk        r20   k22 ; k22 = "hero_cell"
+.line	361	call         r18     3     2
+.line	363	gettable     r19   r11   k23 ; k23 = "type"
+.line	363	gettabup     r20    u1   k24 ; k24 = "unit_type"
+.line	363	gettable     r20   r20   k25 ; k25 = "pet"
+.line	363	eq             0   r19   r20
+.line	363	jmp            0   l90
+.line	364	self         r19   r18    k1 ; k1 = "findWidget"
+.line	364	loadk        r21   k26 ; k26 = "hero_icon"
+.line	364	call         r19     3     2
+.line	364	self         r19   r19   k27 ; k27 = "changeWidgetSkin"
+.line	364	loadk        r21   k28 ; k28 = "pet_cell_icon_62"
+.line	364	call         r19     3     1
+.line	365	gettabup     r19    u2   k29 ; k29 = "fill_layout"
+.line	365	move         r20   r18
+.line	365	move         r21   r11
+.line	365	call         r19     3     1
+.line	366	test          r1     0
+.line	366	jmp            0  l102
+.line	366	gettable     r19   r11   k30 ; k30 = "is_dead"
+.line	366	test         r19     0
+.line	366	jmp            0  l102
+.line	367	gettabup     r19    u2   k31 ; k31 = "set_dead"
+.line	367	move         r20   r18
+.line	367	call         r19     2     1
+.line	368	jmp            0  l102
+.label	l90
+.line	370	gettabup     r19    u3   k29 ; k29 = "fill_layout"
+.line	370	move         r20   r18
+.line	370	move         r21   r11
+.line	370	call         r19     3     1
+.line	371	test          r1     0
+.line	371	jmp            0  l102
+.line	371	gettable     r19   r11   k30 ; k30 = "is_dead"
+.line	371	test         r19     0
+.line	371	jmp            0  l102
+.line	372	gettabup     r19    u3   k31 ; k31 = "set_dead"
+.line	372	move         r20   r18
+.line	372	call         r19     2     1
+.label	l102
+.line	376	gettable     r19   r11   k23 ; k23 = "type"
+.line	376	eq             1   r19   k32 ; k32 = nil
+.line	376	jmp            0  l110
+.line	376	gettable     r19   r11   k23 ; k23 = "type"
+.line	376	gettabup     r20    u1   k24 ; k24 = "unit_type"
+.line	376	gettable     r20   r20   k33 ; k33 = "mercenary"
+.line	376	eq             1   r19   r20
+.line	376	jmp            0  l186
+.label	l110
+.line	377	gettable     r19   r11   k34 ; k34 = "add_exp"
+.line	377	test         r19     0
+.line	377	jmp            0  l186
+.line	377	gettable     r19   r11   k34 ; k34 = "add_exp"
+.line	377	lt             0   k35   r19 ; k35 = 0
+.line	377	jmp            0  l186
+.line	379	gettable     r19   r11   k23 ; k23 = "type"
+.line	379	gettabup     r20    u1   k24 ; k24 = "unit_type"
+.line	379	gettable     r20   r20   k25 ; k25 = "pet"
+.line	379	eq             0   r19   r20
+.line	379	jmp            0  l127
+.line	379	gettabup     r19    u2   k36 ; k36 = "update_exp"
+.line	379	move         r20    r0
+.line	379	loadbool     r21     1     0
+.line	379	call         r19     3     2
+.line	379	test         r19     1
+.line	379	jmp            0  l131
+.label	l127
+.line	379	gettabup     r19    u3   k36 ; k36 = "update_exp"
+.line	379	move         r20    r0
+.line	379	loadbool     r21     1     0
+.line	379	call         r19     3     2
+.label	l131
+.line	380	gettable     r20   r11   k38 ; k38 = "old_exp"
+.line	380	test         r20     1
+.line	380	jmp            0  l135
+.line	380	gettable     r20   r11   k37 ; k37 = "exp"
+.label	l135
+.line	380	settable     r19   k37   r20 ; k37 = "exp"
+.line	381	gettable     r20   r11   k40 ; k40 = "old_level"
+.line	381	test         r20     1
+.line	381	jmp            0  l140
+.line	381	gettable     r20   r11   k39 ; k39 = "level"
+.label	l140
+.line	381	settable     r19   k39   r20 ; k39 = "level"
+.line	382	gettable     r20   r11   k37 ; k37 = "exp"
+.line	382	settable     r19   k41   r20 ; k41 = "target_exp"
+.line	383	gettable     r20   r11   k39 ; k39 = "level"
+.line	383	settable     r19   k42   r20 ; k42 = "target_level"
+.line	384	self         r20   r19   k43 ; k43 = "init_max"
+.line	384	call         r20     2     1
+.line	385	settable     r19   k44   k45 ; k45 = false
+.line	386	self         r20   r19   k46 ; k46 = "update_hero_widget"
+.line	386	move         r22   r12
+.line	386	call         r20     3     1
+.line	387	settable     r19   k47   k48 ; k48 = 1.3
+.line	390	getupval     r20    u4
+.line	390	newtable     r21     0     4
+.line	391	gettabup     r22    u0   k50 ; k50 = "TRSTR"
+.line	391	gettable     r22   r22   k51 ; k51 = "EXP"
+.line	391	loadk        r23   k52 ; k52 = ": #0fe7ff"
+.line	391	loadk        r24   k53 ; k53 = "+"
+.line	391	concat       r22   r22   r24
+.line	391	settable     r21   k49   r22 ; k49 = "prefix"
+.line	392	settable     r21   k54    r0 ; k54 = "window"
+.line	393	settable     r21   k55   r17 ; k55 = "object"
+.line	394	gettabup     r22    u5   k57 ; k57 = "int_to_string"
+.line	394	settable     r21   k56   r22 ; k56 = "format"
+.line	390	call         r20     2     2
+.line	396	settable     r17   k58   k45 ; k45 = false
+.line	398	newtable     r21     0     1
+.line	398	gettable     r22   r11   k34 ; k34 = "add_exp"
+.line	398	settable     r21   k59   r22 ; k59 = "add_hero_exp"
+.line	405	closure      r22    f0
+.line	399	settable     r21   k60   r22 ; k60 = "start"
+.line	409	closure      r22    f1
+.line	406	settable     r21   k61   r22 ; k61 = "force"
+.line	415	closure      r22    f2
+.line	410	settable     r21   k62   r22 ; k62 = "update"
+.line	418	closure      r22    f3
+.line	416	settable     r21   k63   r22 ; k63 = "is_completed"
+.line	421	closure      r22    f4
+.line	419	settable     r21   k64   r22 ; k64 = "on_finish"
+.line	422	gettabup     r22    u0   k65 ; k65 = "table"
+.line	422	gettable     r22   r22   k66 ; k66 = "insert"
+.line	422	gettable     r23    r6    k4 ; k4 = "items"
+.line	422	move         r24   r21
+.line	422	call         r22     3     1
+.line	422	jmp           11  l195
+.line	422	jmp           11  l195
+.label	l186
+.line	424	gettable     r19   r11   k68 ; k68 = "max_exp"
+.line	424	settable     r15   k67   r19 ; k67 = "progressRange"
+.line	425	gettable     r19   r11   k37 ; k37 = "exp"
+.line	425	settable     r15   k69   r19 ; k69 = "progressPosition"
+.line	426	gettable     r19   r11   k70 ; k70 = "is_max_exp"
+.line	426	settable     r16   k58   r19 ; k58 = "visible"
+.line	427	settable     r17   k58   k45 ; k45 = false
+.line	428	jmp           11  l195
+.line	428	jmp           11  l195
+.label	l195
+.line	340	tforcall      r7     2
+.line	340	tforloop      r9   l14
+.line	435	closure       r7    f5
+.line	431	settable      r6   k60    r7 ; k60 = "start"
+.line	459	closure       r7    f6
+.line	437	settable      r6   k71    r7 ; k71 = "wait"
+.line	465	closure       r7    f7
+.line	461	settable      r6   k61    r7 ; k61 = "force"
+.line	467	return        r6     2
+.line	469	return        r0     1
+
+.function	main/f14/f0
+
+.linedefined	399
+.lastlinedefined	405
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	17	true
+.upvalue	null	20	true
+.upvalue	null	19	true
+.upvalue	null	12	true
+
+.constant	k0	"_complete_handled"
+.constant	k1	false
+.constant	k2	"visible"
+.constant	k3	true
+.constant	k4	"set_target"
+.constant	k5	"add_hero_exp"
+.constant	k6	"start"
+
+.line	400	settable      r0    k0    k1 ; k1 = false
+.line	401	settabup      u0    k2    k3 ; k3 = true
+.line	402	getupval      r1    u1
+.line	402	self          r1    r1    k4 ; k4 = "set_target"
+.line	402	gettable      r3    r0    k5 ; k5 = "add_hero_exp"
+.line	402	call          r1     3     1
+.line	404	getupval      r1    u2
+.line	404	self          r1    r1    k6 ; k6 = "start"
+.line	404	getupval      r3    u3
+.line	404	call          r1     3     1
+.line	405	return        r0     1
+
+.function	main/f14/f1
+
+.linedefined	406
+.lastlinedefined	409
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	20	true
+.upvalue	null	19	true
+
+.constant	k0	"force"
+
+.line	407	getupval      r1    u0
+.line	407	self          r1    r1    k0 ; k0 = "force"
+.line	407	call          r1     2     1
+.line	408	getupval      r1    u1
+.line	408	self          r1    r1    k0 ; k0 = "force"
+.line	408	call          r1     2     1
+.line	409	return        r0     1
+
+.function	main/f14/f2
+
+.linedefined	410
+.lastlinedefined	415
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	16	true
+.upvalue	null	11	true
+
+.constant	k0	"is_completed"
+.constant	k1	"_complete_handled"
+.constant	k2	true
+.constant	k3	"visible"
+.constant	k4	"is_max_exp"
+
+.line	411	self          r1    r0    k0 ; k0 = "is_completed"
+.line	411	call          r1     2     2
+.line	411	test          r1     0
+.line	411	jmp            0   l11
+.line	411	gettable      r1    r0    k1 ; k1 = "_complete_handled"
+.line	411	test          r1     1
+.line	411	jmp            0   l11
+.line	412	settable      r0    k1    k2 ; k2 = true
+.line	413	gettabup      r1    u1    k4 ; k4 = "is_max_exp"
+.line	413	settabup      u0    k3    r1 ; k3 = "visible"
+.label	l11
+.line	415	return        r0     1
+
+.function	main/f14/f3
+
+.linedefined	416
+.lastlinedefined	418
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	20	true
+.upvalue	null	19	true
+
+.constant	k0	"is_completed"
+
+.line	417	getupval      r1    u0
+.line	417	self          r1    r1    k0 ; k0 = "is_completed"
+.line	417	call          r1     2     2
+.line	417	test          r1     0
+.line	417	jmp            0    l9
+.line	417	getupval      r1    u1
+.line	417	self          r1    r1    k0 ; k0 = "is_completed"
+.line	417	call          r1     2     2
+.label	l9
+.line	417	return        r1     2
+.line	418	return        r0     1
+
+.function	main/f14/f4
+
+.linedefined	419
+.lastlinedefined	421
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	19	true
+
+.constant	k0	"on_finish_animations"
+
+.line	420	getupval      r1    u0
+.line	420	self          r1    r1    k0 ; k0 = "on_finish_animations"
+.line	420	call          r1     2     1
+.line	421	return        r0     1
+
+.function	main/f14/f5
+
+.linedefined	431
+.lastlinedefined	435
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"items"
+.constant	k2	"start"
+
+.line	432	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	432	gettable      r2    r0    k1 ; k1 = "items"
+.line	432	call          r1     2     4
+.line	432	jmp            0    l7
+.label	l5
+.line	433	self          r6    r5    k2 ; k2 = "start"
+.line	433	call          r6     2     1
+.label	l7
+.line	432	tforcall      r1     2
+.line	432	tforloop      r3    l5
+.line	435	return        r0     1
+
+.function	main/f14/f6
+
+.linedefined	437
+.lastlinedefined	459
+.numparams	1
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"items"
+.constant	k1	1
+.constant	k2	nil
+.constant	k3	0.25
+.constant	k4	0
+.constant	k5	"ui_event_sound"
+.constant	k6	"use_exp"
+.constant	k7	"coroutine"
+.constant	k8	"yield"
+.constant	k9	"ipairs"
+.constant	k10	"update"
+.constant	k11	"is_completed"
+.constant	k12	"on_finish"
+
+.line	438	gettable      r1    r0    k0 ; k0 = "items"
+.line	438	gettable      r1    r1    k1 ; k1 = 1
+.line	438	eq             0    r1    k2 ; k2 = nil
+.line	438	jmp            0    l6
+.line	438	loadbool      r1     0     1
+.label	l6
+.line	438	loadbool      r1     1     0
+.line	439	loadk         r2    k3 ; k3 = 0.25
+.line	440	loadk         r3    k4 ; k4 = 0
+.label	l9
+.line	441	test          r1     0
+.line	441	jmp            0   l37
+.line	442	loadbool      r1     0     0
+.line	443	le             0    r3    k4 ; k4 = 0
+.line	443	jmp            0   l18
+.line	444	gettabup      r4    u0    k5 ; k5 = "ui_event_sound"
+.line	444	loadk         r5    k6 ; k6 = "use_exp"
+.line	444	call          r4     2     1
+.line	445	add           r3    r3    r2
+.label	l18
+.line	447	gettabup      r4    u0    k7 ; k7 = "coroutine"
+.line	447	gettable      r4    r4    k8 ; k8 = "yield"
+.line	447	call          r4     1     2
+.line	448	sub           r3    r3    r4
+.line	449	gettabup      r5    u0    k9 ; k9 = "ipairs"
+.line	449	gettable      r6    r0    k0 ; k0 = "items"
+.line	449	call          r5     2     4
+.line	449	jmp            0   l34
+.label	l26
+.line	450	self         r10    r9   k10 ; k10 = "update"
+.line	450	move         r12    r4
+.line	450	call         r10     3     1
+.line	451	self         r10    r9   k11 ; k11 = "is_completed"
+.line	451	call         r10     2     2
+.line	451	test         r10     1
+.line	451	jmp            0   l34
+.line	452	loadbool      r1     1     0
+.label	l34
+.line	449	tforcall      r5     2
+.line	449	tforloop      r7   l26
+.line	454	jmp            0    l9
+.label	l37
+.line	456	gettabup      r4    u0    k9 ; k9 = "ipairs"
+.line	456	gettable      r5    r0    k0 ; k0 = "items"
+.line	456	call          r4     2     4
+.line	456	jmp            0   l43
+.label	l41
+.line	457	self          r9    r8   k12 ; k12 = "on_finish"
+.line	457	call          r9     2     1
+.label	l43
+.line	456	tforcall      r4     2
+.line	456	tforloop      r6   l41
+.line	459	return        r0     1
+
+.function	main/f14/f7
+
+.linedefined	461
+.lastlinedefined	465
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"items"
+.constant	k2	"force"
+
+.line	462	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	462	gettable      r2    r0    k1 ; k1 = "items"
+.line	462	call          r1     2     4
+.line	462	jmp            0    l7
+.label	l5
+.line	463	self          r6    r5    k2 ; k2 = "force"
+.line	463	call          r6     2     1
+.label	l7
+.line	462	tforcall      r1     2
+.line	462	tforloop      r3    l5
+.line	465	return        r0     1
+
+.function	main/f15
+
+.linedefined	471
+.lastlinedefined	476
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	3	true
+.upvalue	null	4	true
+
+.constant	k0	"search_item"
+.constant	k1	"type"
+.constant	k2	"reward_type"
+.constant	k3	"item"
+.constant	k4	"id"
+.constant	k5	"instance"
+.constant	k6	"available"
+.constant	k7	"is_reward_new_usable"
+
+.line	472	gettable      r2    r0    k0 ; k0 = "search_item"
+.line	472	test          r2     0
+.line	472	jmp            0   l21
+.line	472	gettable      r2    r1    k1 ; k1 = "type"
+.line	472	gettabup      r3    u0    k2 ; k2 = "reward_type"
+.line	472	gettable      r3    r3    k3 ; k3 = "item"
+.line	472	eq             0    r2    r3
+.line	472	jmp            0   l21
+.line	472	gettable      r2    r0    k0 ; k0 = "search_item"
+.line	472	gettable      r2    r2    k4 ; k4 = "id"
+.line	472	gettable      r3    r1    k4 ; k4 = "id"
+.line	472	eq             0    r2    r3
+.line	472	jmp            0   l21
+.line	473	gettabup      r2    u1    k5 ; k5 = "instance"
+.line	473	gettable      r2    r2    k6 ; k6 = "available"
+.line	473	self          r2    r2    k7 ; k7 = "is_reward_new_usable"
+.line	473	move          r4    r1
+.line	473	call          r2     3     2
+.line	473	loadbool      r3     1     0
+.line	473	return        r2     3
+.label	l21
+.line	475	gettabup      r2    u1    k5 ; k5 = "instance"
+.line	475	gettable      r2    r2    k6 ; k6 = "available"
+.line	475	self          r2    r2    k7 ; k7 = "is_reward_new_usable"
+.line	475	move          r4    r1
+.line	475	tailcall      r2     3
+.line	475	return        r2     0
+.line	476	return        r0     1
+
+.function	main/f16
+
+.linedefined	479
+.lastlinedefined	500
+.numparams	3
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	8	true
+.upvalue	null	0	false
+.upvalue	null	6	true
+
+.constant	k0	"item_popup"
+.constant	k1	"MyGUI"
+.constant	k2	"LayoutManager"
+.constant	k3	"getInstancePtr"
+.constant	k4	"loadLayout"
+.constant	k5	"ui/common/baloon_title.layout"
+.constant	k6	""
+.constant	k7	"root"
+.constant	k8	1
+.constant	k9	"ipairs"
+.constant	k10	"notification"
+.constant	k11	nil
+.constant	k12	"selected"
+.constant	k13	"is_item_usable"
+.constant	k14	"highlighted_delegate"
+.constant	k15	"ui/battle_end/item_reward.layout"
+.constant	k16	"delegate"
+
+.line	482	getupval      r3    u0
+.line	483	gettabup      r4    u1    k1 ; k1 = "MyGUI"
+.line	483	gettable      r4    r4    k2 ; k2 = "LayoutManager"
+.line	483	gettable      r4    r4    k3 ; k3 = "getInstancePtr"
+.line	483	call          r4     1     2
+.line	483	self          r4    r4    k4 ; k4 = "loadLayout"
+.line	483	loadk         r6    k5 ; k5 = "ui/common/baloon_tit" (truncated)
+.line	483	loadk         r7    k6 ; k6 = ""
+.line	483	gettable      r8    r0    k7 ; k7 = "root"
+.line	483	call          r4     5     2
+.line	483	gettable      r4    r4    k8 ; k8 = 1
+.line	482	call          r3     2     2
+.line	483	settable      r0    k0    r3 ; k0 = "item_popup"
+.line	485	gettabup      r3    u1    k9 ; k9 = "ipairs"
+.line	485	move          r4    r2
+.line	485	call          r3     2     4
+.line	485	jmp            0   l26
+.label	l18
+.line	486	gettable      r8    r7   k10 ; k10 = "notification"
+.line	486	eq             0    r8   k11 ; k11 = nil
+.line	486	jmp            0   l26
+.line	487	self          r8    r0   k13 ; k13 = "is_item_usable"
+.line	487	move         r10    r7
+.line	487	call          r8     3     3
+.line	487	settable      r7   k12    r9 ; k12 = "selected"
+.line	487	settable      r7   k10    r8 ; k10 = "notification"
+.label	l26
+.line	485	tforcall      r3     2
+.line	485	tforloop      r5   l18
+.line	492	move          r3    r1
+.line	493	gettabup      r4    u2   k14 ; k14 = "highlighted_delegate"
+.line	493	move          r5    r2
+.line	493	move          r6    r0
+.line	494	loadk         r7   k15 ; k15 = "ui/battle_end/item_r" (truncated)
+.line	495	move          r8    r3
+.line	495	gettable      r9    r0    k0 ; k0 = "item_popup"
+.line	493	call          r4     6     2
+.line	497	settable      r3   k16    r4 ; k16 = "delegate"
+.line	499	return        r4     2
+.line	500	return        r0     1
+
+.function	main/f17
+
+.linedefined	502
+.lastlinedefined	532
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	1
+.constant	k1	"next"
+.constant	k2	"start"
+.constant	k3	"wait"
+.constant	k4	"force"
+.constant	k5	"save_loot"
+.constant	k6	true
+
+.line	503	newtable      r3     0     0
+.line	504	loadk         r4    k0 ; k0 = 1
+.line	505	gettabup      r5    u0    k1 ; k1 = "next"
+.line	505	move          r6    r2
+.line	505	call          r5     2     2
+.line	505	test          r5     0
+.line	505	jmp            0   l18
+.line	506	move          r5    r0
+.line	510	closure       r6    f0
+.line	507	settable      r3    k2    r6 ; k2 = "start"
+.line	513	closure       r6    f1
+.line	511	settable      r3    k3    r6 ; k3 = "wait"
+.line	516	closure       r6    f2
+.line	514	settable      r3    k4    r6 ; k4 = "force"
+.line	517	settable      r3    k5    k6 ; k6 = true
+.line	517	jmp            6   l24
+.line	517	jmp            0   l24
+.label	l18
+.line	521	closure       r5    f3
+.line	519	settable      r3    k2    r5 ; k2 = "start"
+.line	526	closure       r5    f4
+.line	522	settable      r3    k3    r5 ; k3 = "wait"
+.line	529	closure       r5    f5
+.line	527	settable      r3    k4    r5 ; k4 = "force"
+.label	l24
+.line	531	return        r3     2
+.line	532	return        r0     1
+
+.function	main/f17/f0
+
+.linedefined	507
+.lastlinedefined	510
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	5	true
+.upvalue	null	1	true
+.upvalue	null	2	true
+
+.constant	k0	"delegate"
+.constant	k1	"fill_loot"
+
+.line	508	getupval      r1    u0
+.line	508	self          r1    r1    k1 ; k1 = "fill_loot"
+.line	508	getupval      r3    u1
+.line	508	getupval      r4    u2
+.line	508	call          r1     4     2
+.line	508	settable      r0    k0    r1 ; k0 = "delegate"
+.line	509	gettable      r1    r0    k0 ; k0 = "delegate"
+.line	509	return        r1     2
+.line	510	return        r0     1
+
+.function	main/f17/f1
+
+.linedefined	511
+.lastlinedefined	513
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"delegate"
+.constant	k1	"wait"
+
+.line	512	gettable      r1    r0    k0 ; k0 = "delegate"
+.line	512	self          r1    r1    k1 ; k1 = "wait"
+.line	512	call          r1     2     1
+.line	513	return        r0     1
+
+.function	main/f17/f2
+
+.linedefined	514
+.lastlinedefined	516
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"delegate"
+.constant	k1	"force"
+
+.line	515	gettable      r1    r0    k0 ; k0 = "delegate"
+.line	515	self          r1    r1    k1 ; k1 = "force"
+.line	515	call          r1     2     1
+.line	516	return        r0     1
+
+.function	main/f17/f3
+
+.linedefined	519
+.lastlinedefined	521
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"timer"
+
+.line	520	getupval      r1    u0
+.line	520	settable      r0    k0    r1 ; k0 = "timer"
+.line	521	return        r0     1
+
+.function	main/f17/f4
+
+.linedefined	522
+.lastlinedefined	526
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"timer"
+.constant	k1	0
+.constant	k2	"coroutine"
+.constant	k3	"yield"
+
+.line	523	gettable      r1    r0    k0 ; k0 = "timer"
+.line	523	lt             0    k1    r1 ; k1 = 0
+.line	523	jmp            0   l10
+.line	524	gettable      r1    r0    k0 ; k0 = "timer"
+.line	524	gettabup      r2    u0    k2 ; k2 = "coroutine"
+.line	524	gettable      r2    r2    k3 ; k3 = "yield"
+.line	524	call          r2     1     2
+.line	524	sub           r1    r1    r2
+.line	524	settable      r0    k0    r1 ; k0 = "timer"
+.label	l10
+.line	526	return        r0     1
+
+.function	main/f17/f5
+
+.linedefined	527
+.lastlinedefined	529
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"timer"
+.constant	k1	0
+
+.line	528	settable      r0    k0    k1 ; k1 = 0
+.line	529	return        r0     1
+
+.function	main/f18
+
+.linedefined	534
+.lastlinedefined	545
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	13	true
+.upvalue	null	0	false
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show"
+.constant	k2	"type"
+.constant	k3	"stage"
+.constant	k4	"setup_victory_window"
+.constant	k5	"exercise"
+.constant	k6	"pve_boss"
+.constant	k7	"error"
+.constant	k8	"unknown type"
+
+.line	535	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	535	gettable      r1    r1    k1 ; k1 = "on_show"
+.line	535	move          r2    r0
+.line	535	call          r1     2     1
+.line	536	gettable      r1    r0    k2 ; k2 = "type"
+.line	536	eq             0    r1    k3 ; k3 = "stage"
+.line	536	jmp            0   l11
+.line	537	self          r1    r0    k4 ; k4 = "setup_victory_window"
+.line	537	call          r1     2     1
+.line	537	jmp            0   l26
+.label	l11
+.line	538	gettable      r1    r0    k2 ; k2 = "type"
+.line	538	eq             0    r1    k5 ; k5 = "exercise"
+.line	538	jmp            0   l17
+.line	539	self          r1    r0    k4 ; k4 = "setup_victory_window"
+.line	539	call          r1     2     1
+.line	539	jmp            0   l26
+.label	l17
+.line	540	gettable      r1    r0    k2 ; k2 = "type"
+.line	540	eq             0    r1    k6 ; k6 = "pve_boss"
+.line	540	jmp            0   l23
+.line	541	self          r1    r0    k4 ; k4 = "setup_victory_window"
+.line	541	call          r1     2     1
+.line	541	jmp            0   l26
+.label	l23
+.line	543	gettabup      r1    u1    k7 ; k7 = "error"
+.line	543	loadk         r2    k8 ; k8 = "unknown type"
+.line	543	call          r1     2     1
+.label	l26
+.line	545	return        r0     1
+
+.function	main/f19
+
+.linedefined	547
+.lastlinedefined	556
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	13	true
+
+.constant	k0	"item_popup"
+.constant	k1	"close"
+.constant	k2	"drop"
+.constant	k3	"free"
+.constant	k4	"ui_event_sound"
+.constant	k5	"tap_gui"
+.constant	k6	"baseclass"
+.constant	k7	"on_close"
+
+.line	548	gettable      r1    r0    k0 ; k0 = "item_popup"
+.line	548	test          r1     0
+.line	548	jmp            0    l7
+.line	549	gettable      r1    r0    k0 ; k0 = "item_popup"
+.line	549	self          r1    r1    k1 ; k1 = "close"
+.line	549	call          r1     2     1
+.label	l7
+.line	551	gettable      r1    r0    k2 ; k2 = "drop"
+.line	551	test          r1     0
+.line	551	jmp            0   l13
+.line	552	gettable      r1    r0    k2 ; k2 = "drop"
+.line	552	self          r1    r1    k3 ; k3 = "free"
+.line	552	call          r1     2     1
+.label	l13
+.line	554	gettabup      r1    u0    k4 ; k4 = "ui_event_sound"
+.line	554	loadk         r2    k5 ; k5 = "tap_gui"
+.line	554	call          r1     2     1
+.line	555	gettabup      r1    u1    k6 ; k6 = "baseclass"
+.line	555	gettable      r1    r1    k7 ; k7 = "on_close"
+.line	555	move          r2    r0
+.line	555	call          r1     2     1
+.line	556	return        r0     1
+
+.function	main/f20
+
+.linedefined	558
+.lastlinedefined	560
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"item_popup"
+.constant	k1	"show_on_widget"
+
+.line	559	gettable      r3    r0    k0 ; k0 = "item_popup"
+.line	559	self          r3    r3    k1 ; k1 = "show_on_widget"
+.line	559	move          r5    r1
+.line	559	move          r6    r2
+.line	559	call          r3     4     1
+.line	560	return        r0     1
+
+.function	main/f21
+
+.linedefined	563
+.lastlinedefined	570
+.numparams	1
+.is_vararg	1
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"animation_thread"
+.constant	k1	"skip_anim"
+.constant	k2	"accepted"
+.constant	k3	true
+.constant	k4	"close"
+
+.line	564	gettable      r1    r0    k0 ; k0 = "animation_thread"
+.line	564	test          r1     0
+.line	564	jmp            0    l7
+.line	565	self          r1    r0    k1 ; k1 = "skip_anim"
+.line	565	call          r1     2     1
+.line	566	return        r0     1
+.label	l7
+.line	568	settable      r0    k2    k3 ; k3 = true
+.line	569	self          r1    r0    k4 ; k4 = "close"
+.line	569	call          r1     2     1
+.line	570	return        r0     1
+
+.function	main/f22
+
+.linedefined	572
+.lastlinedefined	574
+.numparams	1
+.is_vararg	1
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"skip_anim"
+
+.line	573	self          r1    r0    k0 ; k0 = "skip_anim"
+.line	573	call          r1     2     1
+.line	574	return        r0     1
+
+.function	main/f23
+
+.linedefined	576
+.lastlinedefined	604
+.numparams	2
+.is_vararg	0
+.maxstacksize	18
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"stage"
+.constant	k1	"exercise"
+.constant	k2	"ipairs"
+.constant	k3	"log"
+.constant	k4	"waves"
+.constant	k5	"enemies"
+.constant	k6	"copy"
+.constant	k7	"wave_id"
+.constant	k8	"table"
+.constant	k9	"insert"
+.constant	k10	"heroes"
+.constant	k11	"hero_info"
+.constant	k12	"enemy_info"
+.constant	k13	"type"
+.constant	k14	"my_log"
+.constant	k15	true
+
+.line	577	newtable      r2     0     0
+.line	578	eq             1    r0    k0 ; k0 = "stage"
+.line	578	jmp            0    l6
+.line	578	eq             0    r0    k1 ; k1 = "exercise"
+.line	578	jmp            0   l34
+.label	l6
+.line	579	newtable      r3     0     0
+.line	580	gettabup      r4    u0    k2 ; k2 = "ipairs"
+.line	580	gettable      r5    r1    k3 ; k3 = "log"
+.line	580	gettable      r5    r5    k4 ; k4 = "waves"
+.line	580	call          r4     2     4
+.line	580	jmp            0   l27
+.label	l12
+.line	581	gettabup      r9    u0    k2 ; k2 = "ipairs"
+.line	581	gettable     r10    r8    k5 ; k5 = "enemies"
+.line	581	call          r9     2     4
+.line	581	jmp            0   l25
+.label	l16
+.line	582	gettabup     r14    u1    k6 ; k6 = "copy"
+.line	582	move         r15   r13
+.line	582	call         r14     2     2
+.line	583	settable     r14    k7    r7 ; k7 = "wave_id"
+.line	584	gettabup     r15    u0    k8 ; k8 = "table"
+.line	584	gettable     r15   r15    k9 ; k9 = "insert"
+.line	584	move         r16    r3
+.line	584	move         r17   r14
+.line	584	call         r15     3     1
+.label	l25
+.line	581	tforcall      r9     2
+.line	581	tforloop     r11   l16
+.label	l27
+.line	580	tforcall      r4     2
+.line	580	tforloop      r6   l12
+.line	587	gettable      r4    r1    k3 ; k3 = "log"
+.line	587	gettable      r4    r4   k10 ; k10 = "heroes"
+.line	588	settable      r2   k10    r4 ; k10 = "heroes"
+.line	589	settable      r2    k5    r3 ; k5 = "enemies"
+.line	589	jmp            0   l58
+.label	l34
+.line	591	gettabup      r3    u1    k6 ; k6 = "copy"
+.line	591	gettable      r4    r1    k3 ; k3 = "log"
+.line	591	gettable      r4    r4   k10 ; k10 = "heroes"
+.line	591	call          r3     2     2
+.line	591	settable      r2   k10    r3 ; k10 = "heroes"
+.line	592	gettabup      r3    u1    k6 ; k6 = "copy"
+.line	592	gettable      r4    r1    k3 ; k3 = "log"
+.line	592	gettable      r4    r4    k5 ; k5 = "enemies"
+.line	592	call          r3     2     2
+.line	592	settable      r2    k5    r3 ; k5 = "enemies"
+.line	593	gettable      r3    r1   k11 ; k11 = "hero_info"
+.line	593	test          r3     0
+.line	593	jmp            0   l51
+.line	594	gettabup      r3    u1    k6 ; k6 = "copy"
+.line	594	gettable      r4    r1   k11 ; k11 = "hero_info"
+.line	594	call          r3     2     2
+.line	594	settable      r2   k11    r3 ; k11 = "hero_info"
+.label	l51
+.line	596	gettable      r3    r1   k12 ; k12 = "enemy_info"
+.line	596	test          r3     0
+.line	596	jmp            0   l58
+.line	597	gettabup      r3    u1    k6 ; k6 = "copy"
+.line	597	gettable      r4    r1   k12 ; k12 = "enemy_info"
+.line	597	call          r3     2     2
+.line	597	settable      r2   k12    r3 ; k12 = "enemy_info"
+.label	l58
+.line	600	settable      r2   k13    r0 ; k13 = "type"
+.line	601	gettable      r3    r1    k3 ; k3 = "log"
+.line	601	settable      r2    k3    r3 ; k3 = "log"
+.line	602	settable      r1   k14   k15 ; k15 = true
+.line	603	return        r2     2
+.line	604	return        r0     1
+
+.function	main/f24
+
+.linedefined	606
+.lastlinedefined	612
+.numparams	1
+.is_vararg	1
+.maxstacksize	5
+.source	"@scripts/window/battle_end_modal.lua"
+
+.upvalue	null	13	true
+.upvalue	null	0	false
+
+.constant	k0	"data"
+.constant	k1	"log"
+.constant	k2	"create_fight_info_data"
+.constant	k3	"type"
+.constant	k4	"require"
+.constant	k5	"window.fight_stat.fight_stat_controller"
+.constant	k6	"show_stat_wnd"
+
+.line	607	gettable      r1    r0    k0 ; k0 = "data"
+.line	607	gettable      r1    r1    k1 ; k1 = "log"
+.line	607	test          r1     0
+.line	607	jmp            0   l15
+.line	608	gettabup      r1    u0    k2 ; k2 = "create_fight_info_da" (truncated)
+.line	608	gettable      r2    r0    k3 ; k3 = "type"
+.line	608	gettable      r3    r0    k0 ; k0 = "data"
+.line	608	call          r1     3     2
+.line	609	gettabup      r2    u1    k4 ; k4 = "require"
+.line	609	loadk         r3    k5 ; k5 = "window.fight_stat.fi" (truncated)
+.line	609	call          r2     2     2
+.line	610	gettable      r3    r2    k6 ; k6 = "show_stat_wnd"
+.line	610	move          r4    r1
+.line	610	call          r3     2     1
+.label	l15
+.line	612	return        r0     1
+
+.function	main/f25
+
+.linedefined	614
+.lastlinedefined	620
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/battle_end_modal.lua"
+
+.constant	k0	"root"
+.constant	k1	"close"
+
+.line	615	gettable      r1    r0    k0 ; k0 = "root"
+.line	615	test          r1     1
+.line	615	jmp            0    l6
+.line	616	loadbool      r1     0     0
+.line	616	return        r1     2
+.label	l6
+.line	618	self          r1    r0    k1 ; k1 = "close"
+.line	618	call          r1     2     1
+.line	619	loadbool      r1     1     0
+.line	619	return        r1     2
+.line	620	return        r0     1
+

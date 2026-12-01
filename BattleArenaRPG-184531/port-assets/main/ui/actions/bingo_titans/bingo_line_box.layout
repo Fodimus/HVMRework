@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 54 54" align="Top Left" name="root">
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="12 40 24 18" name="arrow_bottom">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="-4 14 18 24" name="arrow_left">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" style="Overlapped" position="7 7 40 40" align="Center" name="main_button">
+			<Property key="NeedMouse" value="true" />
+			<Property key="InheritsPick" value="false" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="22 22 24 24" style="Overlapped" name="reward_1">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="dnt_destroy" value="true" />
+				<Property key="Visible" value="false" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="22 22 24 24" style="Overlapped" name="reward_2">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="dnt_destroy" value="true" />
+				<Property key="Visible" value="false" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 0 40 40" name="bg">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 2 40 40" name="item_animation" style="Overlapped">
+				<Property key="Depth" value="1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="4 4 32 32" style="Overlapped" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="18 5 20 16" style="Overlapped" name="tick">
+			<Property key="Visible" value="false" />
+			<Property key="Colour" value="#67e600" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="164 37 296 28" name="progress_panel">
+		<Widget type="TextWidget" skin="nx_label_text10_autosize" position="5 5 96 20" name="progress_description" align="Center">
+			<Property key="Caption" value="#{newbie_subscription.full_subscriptions_reward}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="100 5 180 18">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="276 1 11 11" name="red_dot" style="Overlapped" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 296 28" style="Overlapped" name="chest_button" />
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="246 0 30 21" name="scene">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<UserString key="Scale" value="0.19" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="252 5 30 21" name="tick" style="Overlapped">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel_line" position="126 268 232 48" align="HStretch Bottom" name="complexity_road_panel">
+		<Property key="InheritsPick" value="false" />
+		<Property key="Visible" value="false" />
+		<Widget type="TextBox" skin="ng_label_autosize" position="7 0 100 14" name="progress_label" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="Caption" value="#{titans_pve.rewards_road.name}" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextOutlineColour" value="#000000" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 6 223 40" name="trophy_rewards" align="Top HStretch">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="ProgressBar" skin="nx_common_progress" position="6 19 203 15" name="progress" align="Top HStretch" style="Overlapped">
+			<Property key="Colour" value="#eb9d0e" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,3137 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	20
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.depths_chaos_battle.battle"
+.constant	k3	"model.isometric_tutorial.battle.monster_unit"
+.constant	k4	"model.isometric_tutorial.battle.hero"
+.constant	k5	"model.isometric_tutorial.battle.battle_unit"
+.constant	k6	"model.defs"
+.constant	k7	"model.constants"
+.constant	k8	"model.isometric_battle.engine"
+.constant	k9	"model.random"
+.constant	k10	"model.isometric_tutorial.chest"
+.constant	k11	"model.isometric_tutorial.persistent_chest"
+.constant	k12	"model.isometric_tutorial.equipment_chest"
+.constant	k13	"model.isometric_battle.task_point"
+.constant	k14	"model.isometric_tutorial.interest_point"
+.constant	k15	"model.isometric_tutorial.battle.barricade"
+.constant	k16	"model.isometric_battle.rune_point"
+.constant	k17	"class"
+.constant	k18	7
+.constant	k19	6
+.constant	k20	"_init"
+.constant	k21	"get_map_config"
+.constant	k22	"get_start_position"
+.constant	k23	"init_event_data"
+.constant	k24	"update_battle_level"
+.constant	k25	"create"
+.constant	k26	"create_left_unit"
+.constant	k27	"setup_battle"
+.constant	k28	"update_right_camp"
+.constant	k29	"reset_unit_positions"
+.constant	k30	"process_end_conditions"
+.constant	k31	"update_nearest_battle"
+.constant	k32	"on_collect_item"
+.constant	k33	"init_map"
+.constant	k34	"create_map_elements"
+.constant	k35	"get_map_position"
+.constant	k36	"place_bridge_between_islands"
+.constant	k37	"create_enemys"
+.constant	k38	"create_monster_unit"
+.constant	k39	"create_collectable"
+.constant	k40	"create_collectables"
+.constant	k41	"point_interact"
+.constant	k42	"on_unit_die"
+.constant	k43	"get_levels_for_monsters"
+.constant	k44	"update_nearest_interest_point"
+.constant	k45	"do_apply_kill_unit"
+.constant	k46	"push_away_hero"
+.constant	k47	"do_apply_win_unit"
+.constant	k48	"do_apply_tower_battle"
+.constant	k49	"on_monster_die"
+.constant	k50	"on_battle_monster_die"
+.constant	k51	"get_data_to_store"
+.constant	k52	"create_barricades"
+.constant	k53	"destroy_barricades"
+.constant	k54	"register_collectable"
+.constant	k55	"add_battle_rune"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.depths_chaos_b" (truncated)
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.isometric_tuto" (truncated)
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.isometric_tuto" (truncated)
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.isometric_tuto" (truncated)
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "model.defs"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "model.constants"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "model.isometric_batt" (truncated)
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "model.random"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "model.isometric_tuto" (truncated)
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "model.isometric_tuto" (truncated)
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "model.isometric_tuto" (truncated)
+.line	12	call         r11     2     2
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "model.isometric_batt" (truncated)
+.line	13	call         r12     2     2
+.line	14	gettabup     r13    u0    k0 ; k0 = "require"
+.line	14	loadk        r14   k14 ; k14 = "model.isometric_tuto" (truncated)
+.line	14	call         r13     2     2
+.line	15	gettabup     r14    u0    k0 ; k0 = "require"
+.line	15	loadk        r15   k15 ; k15 = "model.isometric_tuto" (truncated)
+.line	15	call         r14     2     2
+.line	16	gettabup     r15    u0    k0 ; k0 = "require"
+.line	16	loadk        r16   k16 ; k16 = "model.isometric_batt" (truncated)
+.line	16	call         r15     2     2
+.line	17	gettable     r16    r0   k17 ; k17 = "class"
+.line	17	move         r17    r1
+.line	17	call         r16     2     2
+.line	19	newtable     r17     2     0
+.line	19	loadk        r18   k18 ; k18 = 7
+.line	19	loadk        r19   k19 ; k19 = 6
+.line	19	setlist      r17     2     1
+.line	28	closure      r18    f0
+.line	21	settable     r16   k20   r18 ; k20 = "_init"
+.line	32	closure      r18    f1
+.line	30	settable     r16   k21   r18 ; k21 = "get_map_config"
+.line	36	closure      r18    f2
+.line	34	settable     r16   k22   r18 ; k22 = "get_start_position"
+.line	39	closure      r18    f3
+.line	38	settable     r16   k23   r18 ; k23 = "init_event_data"
+.line	42	closure      r18    f4
+.line	41	settable     r16   k24   r18 ; k24 = "update_battle_level"
+.line	60	closure      r18    f5
+.line	44	settable     r16   k25   r18 ; k25 = "create"
+.line	64	closure      r18    f6
+.line	62	settable     r16   k26   r18 ; k26 = "create_left_unit"
+.line	79	closure      r18    f7
+.line	66	settable     r16   k27   r18 ; k27 = "setup_battle"
+.line	86	closure      r18    f8
+.line	81	settable     r16   k28   r18 ; k28 = "update_right_camp"
+.line	116	closure      r18    f9
+.line	88	settable     r16   k29   r18 ; k29 = "reset_unit_positions"
+.line	126	closure      r18   f10
+.line	118	settable     r16   k30   r18 ; k30 = "process_end_conditio" (truncated)
+.line	151	closure      r18   f11
+.line	128	settable     r16   k31   r18 ; k31 = "update_nearest_battl" (truncated)
+.line	169	closure      r18   f12
+.line	153	settable     r16   k32   r18 ; k32 = "on_collect_item"
+.line	377	closure      r18   f13
+.line	171	settable     r16   k33   r18 ; k33 = "init_map"
+.line	391	closure      r18   f14
+.line	379	settable     r16   k34   r18 ; k34 = "create_map_elements"
+.line	412	closure      r18   f15
+.line	393	settable     r16   k35   r18 ; k35 = "get_map_position"
+.line	439	closure      r18   f16
+.line	414	settable     r16   k36   r18 ; k36 = "place_bridge_between" (truncated)
+.line	536	closure      r18   f17
+.line	441	settable     r16   k37   r18 ; k37 = "create_enemys"
+.line	540	closure      r18   f18
+.line	538	settable     r16   k38   r18 ; k38 = "create_monster_unit"
+.line	548	closure      r18   f19
+.line	542	settable     r16   k39   r18 ; k39 = "create_collectable"
+.line	631	closure      r18   f20
+.line	550	settable     r16   k40   r18 ; k40 = "create_collectables"
+.line	644	closure      r18   f21
+.line	633	settable     r16   k41   r18 ; k41 = "point_interact"
+.line	658	closure      r18   f22
+.line	646	settable     r16   k42   r18 ; k42 = "on_unit_die"
+.line	662	closure      r18   f23
+.line	660	settable     r16   k43   r18 ; k43 = "get_levels_for_monst" (truncated)
+.line	681	closure      r18   f24
+.line	664	settable     r16   k44   r18 ; k44 = "update_nearest_inter" (truncated)
+.line	685	closure      r18   f25
+.line	683	settable     r16   k45   r18 ; k45 = "do_apply_kill_unit"
+.line	699	closure      r18   f26
+.line	687	settable     r16   k46   r18 ; k46 = "push_away_hero"
+.line	703	closure      r18   f27
+.line	701	settable     r16   k47   r18 ; k47 = "do_apply_win_unit"
+.line	717	closure      r18   f28
+.line	705	settable     r16   k48   r18 ; k48 = "do_apply_tower_battl" (truncated)
+.line	730	closure      r18   f29
+.line	719	settable     r16   k49   r18 ; k49 = "on_monster_die"
+.line	740	closure      r18   f30
+.line	732	settable     r16   k50   r18 ; k50 = "on_battle_monster_di" (truncated)
+.line	751	closure      r18   f31
+.line	765	closure      r19   f32
+.line	753	settable     r16   k51   r19 ; k51 = "get_data_to_store"
+.line	810	closure      r19   f33
+.line	767	settable     r16   k52   r19 ; k52 = "create_barricades"
+.line	817	closure      r19   f34
+.line	812	settable     r16   k53   r19 ; k53 = "destroy_barricades"
+.line	823	closure      r19   f35
+.line	819	settable     r16   k54   r19 ; k54 = "register_collectable"
+.line	845	closure      r19   f36
+.line	825	settable     r16   k55   r19 ; k55 = "add_battle_rune"
+.line	847	return       r16     2
+.line	847	return        r0     1
+
+.function	main/f0
+
+.linedefined	21
+.lastlinedefined	28
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	16	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"money"
+.constant	k3	0
+.constant	k4	"active_buffs"
+.constant	k5	"active_debuffs"
+.constant	k6	"save_killed_monsters"
+.constant	k7	"save_killed_battle_monsters"
+
+.line	22	gettabup      r4    u0    k0 ; k0 = "baseclass"
+.line	22	gettable      r4    r4    k1 ; k1 = "_init"
+.line	22	move          r5    r0
+.line	22	move          r6    r1
+.line	22	move          r7    r2
+.line	22	move          r8    r3
+.line	22	call          r4     5     1
+.line	23	settable      r0    k2    k3 ; k3 = 0
+.line	24	newtable      r4     0     0
+.line	24	settable      r0    k4    r4 ; k4 = "active_buffs"
+.line	25	newtable      r4     0     0
+.line	25	settable      r0    k5    r4 ; k5 = "active_debuffs"
+.line	26	newtable      r4     0     0
+.line	26	settable      r0    k6    r4 ; k6 = "save_killed_monsters"
+.line	27	newtable      r4     0     0
+.line	27	settable      r0    k7    r4 ; k7 = "save_killed_battle_m" (truncated)
+.line	28	return        r0     1
+
+.function	main/f1
+
+.linedefined	30
+.lastlinedefined	32
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"isometric_tutorial_map_config"
+
+.line	31	gettabup      r1    u0    k0 ; k0 = "isometric_tutorial_m" (truncated)
+.line	31	return        r1     2
+.line	32	return        r0     1
+
+.function	main/f2
+
+.linedefined	34
+.lastlinedefined	36
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	17	true
+
+.line	35	getupval      r1    u0
+.line	35	return        r1     2
+.line	36	return        r0     1
+
+.function	main/f3
+
+.linedefined	38
+.lastlinedefined	39
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.line	39	return        r0     1
+
+.function	main/f4
+
+.linedefined	41
+.lastlinedefined	42
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.line	42	return        r0     1
+
+.function	main/f5
+
+.linedefined	44
+.lastlinedefined	60
+.numparams	4
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	8	true
+.upvalue	null	16	true
+
+.constant	k0	"random_seed"
+.constant	k1	"completed_poi"
+.constant	k2	"point_id"
+.constant	k3	"load_battle_options"
+.constant	k4	"load_user_battle_options"
+.constant	k5	"isometric_type"
+.constant	k6	"tutorial"
+.constant	k7	"additional_quest_objects"
+.constant	k8	"setup_battle"
+
+.line	45	gettable      r4    r2    k0 ; k0 = "random_seed"
+.line	46	getupval      r5    u0
+.line	46	move          r6    r4
+.line	46	call          r5     2     2
+.line	48	getupval      r6    u1
+.line	48	move          r7    r0
+.line	48	move          r8    r2
+.line	48	move          r9    r5
+.line	48	call          r6     4     2
+.line	49	newtable      r7     0     0
+.line	50	len           r8    r7
+.line	50	settable      r6    k1    r8 ; k1 = "completed_poi"
+.line	51	settable      r6    k2    r1 ; k2 = "point_id"
+.line	52	self          r8    r6    k3 ; k3 = "load_battle_options"
+.line	52	self         r10    r6    k4 ; k4 = "load_user_battle_opt" (truncated)
+.line	52	move         r12    r0
+.line	52	call         r10     3     2
+.line	52	loadnil      r11     0
+.line	52	call          r8     4     1
+.line	53	settable      r6    k0    r4 ; k0 = "random_seed"
+.line	54	settable      r6    k5    k6 ; k6 = "tutorial"
+.line	55	newtable      r8     0     0
+.line	55	settable      r6    k7    r8 ; k7 = "additional_quest_obj" (truncated)
+.line	57	self          r8    r6    k8 ; k8 = "setup_battle"
+.line	57	move         r10    r3
+.line	57	call          r8     3     1
+.line	59	return        r6     2
+.line	60	return        r0     1
+
+.function	main/f6
+
+.linedefined	62
+.lastlinedefined	64
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	3	true
+
+.line	63	getupval      r2    u0
+.line	63	move          r3    r1
+.line	63	newtable      r4     0     0
+.line	63	tailcall      r2     3
+.line	63	return        r2     0
+.line	64	return        r0     1
+
+.function	main/f7
+
+.linedefined	66
+.lastlinedefined	79
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	"start_island"
+.constant	k1	1
+.constant	k2	"wave_id"
+.constant	k3	"alive_camps"
+.constant	k4	"camp"
+.constant	k5	"right"
+.constant	k6	"right_info_list"
+.constant	k7	"alive_monster_packs"
+.constant	k8	"init_map"
+.constant	k9	"complete"
+.constant	k10	"update_right_camp"
+.constant	k11	"delegate"
+.constant	k12	"map_render"
+
+.line	67	testset       r2    r1     1
+.line	67	jmp            0    l4
+.line	67	newtable      r2     0     0
+.label	l4
+.line	67	gettable      r2    r2    k0 ; k0 = "start_island"
+.line	67	test          r2     1
+.line	67	jmp            0    l8
+.line	67	loadk         r2    k1 ; k1 = 1
+.label	l8
+.line	68	settable      r0    k2    r2 ; k2 = "wave_id"
+.line	69	gettable      r3    r0    k3 ; k3 = "alive_camps"
+.line	69	gettabup      r4    u0    k4 ; k4 = "camp"
+.line	69	gettable      r4    r4    k5 ; k5 = "right"
+.line	69	newtable      r5     0     0
+.line	69	settable      r3    r4    r5
+.line	70	newtable      r3     0     0
+.line	70	settable      r0    k6    r3 ; k6 = "right_info_list"
+.line	71	newtable      r3     0     0
+.line	71	settable      r0    k7    r3 ; k7 = "alive_monster_packs"
+.line	73	self          r3    r0    k8 ; k8 = "init_map"
+.line	73	gettable      r5    r1    k9 ; k9 = "complete"
+.line	73	call          r3     3     1
+.line	74	self          r3    r0   k10 ; k10 = "update_right_camp"
+.line	74	loadnil       r5     0
+.line	74	call          r3     3     1
+.line	76	gettable      r3    r0   k11 ; k11 = "delegate"
+.line	76	test          r3     0
+.line	76	jmp            0   l30
+.line	77	gettable      r3    r0   k11 ; k11 = "delegate"
+.line	77	self          r3    r3   k12 ; k12 = "map_render"
+.line	77	call          r3     2     1
+.label	l30
+.line	79	return        r0     1
+
+.function	main/f8
+
+.linedefined	81
+.lastlinedefined	86
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	16	true
+
+.constant	k0	"baseclass"
+.constant	k1	"update_right_camp"
+.constant	k2	"delegate"
+.constant	k3	"on_right_camp_update"
+
+.line	82	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	82	gettable      r2    r2    k1 ; k1 = "update_right_camp"
+.line	82	move          r3    r0
+.line	82	move          r4    r1
+.line	82	call          r2     3     1
+.line	83	gettable      r2    r0    k2 ; k2 = "delegate"
+.line	83	test          r2     0
+.line	83	jmp            0   l12
+.line	84	gettable      r2    r0    k2 ; k2 = "delegate"
+.line	84	self          r2    r2    k3 ; k3 = "on_right_camp_update"
+.line	84	call          r2     2     1
+.label	l12
+.line	86	return        r0     1
+
+.function	main/f9
+
+.linedefined	88
+.lastlinedefined	116
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	6	true
+
+.constant	k0	"wave_id"
+.constant	k1	"bridge_exit"
+.constant	k2	"map_positions"
+.constant	k3	1
+.constant	k4	2
+.constant	k5	"get_start_position"
+.constant	k6	"initial_positions"
+.constant	k7	"create_initial_positions"
+.constant	k8	3
+.constant	k9	"ipairs"
+.constant	k10	"alive_camps"
+.constant	k11	"camp"
+.constant	k12	"left"
+.constant	k13	"destination"
+.constant	k14	nil
+.constant	k15	0
+.constant	k16	"position"
+.constant	k17	"prev_position"
+
+.line	89	gettable      r1    r0    k0 ; k0 = "wave_id"
+.line	90	gettable      r2    r0    k1 ; k1 = "bridge_exit"
+.line	90	gettable      r2    r2    r1
+.line	91	loadnil       r3     1
+.line	92	test          r2     0
+.line	92	jmp            0   l16
+.line	93	gettable      r5    r0    k2 ; k2 = "map_positions"
+.line	93	sub           r6    r1    k3 ; k3 = 1
+.line	93	gettable      r3    r5    r6
+.line	94	newtable      r5     2     0
+.line	94	gettable      r6    r2    k3 ; k3 = 1
+.line	94	gettable      r7    r2    k4 ; k4 = 2
+.line	94	setlist       r5     2     1
+.line	94	move          r4    r5
+.line	94	jmp            0   l21
+.label	l16
+.line	96	gettable      r5    r0    k2 ; k2 = "map_positions"
+.line	96	gettable      r3    r5    r1
+.line	97	self          r5    r0    k5 ; k5 = "get_start_position"
+.line	97	call          r5     2     2
+.line	97	move          r4    r5
+.label	l21
+.line	100	newtable      r5     0     0
+.line	101	gettable      r6    r3    k3 ; k3 = 1
+.line	101	gettable      r7    r4    k3 ; k3 = 1
+.line	101	add           r6    r6    r7
+.line	101	settable      r5    k3    r6 ; k3 = 1
+.line	102	gettable      r6    r3    k4 ; k4 = 2
+.line	102	gettable      r7    r4    k4 ; k4 = 2
+.line	102	add           r6    r6    r7
+.line	102	settable      r5    k4    r6 ; k4 = 2
+.line	103	self          r6    r0    k7 ; k7 = "create_initial_posit" (truncated)
+.line	103	move          r8    r5
+.line	103	loadk         r9    k8 ; k8 = 3
+.line	103	loadk        r10    k4 ; k4 = 2
+.line	103	call          r6     5     2
+.line	103	settable      r0    k6    r6 ; k6 = "initial_positions"
+.line	104	loadk         r6    k3 ; k3 = 1
+.line	105	gettabup      r7    u0    k9 ; k9 = "ipairs"
+.line	105	gettable      r8    r0   k10 ; k10 = "alive_camps"
+.line	105	gettabup      r9    u1   k11 ; k11 = "camp"
+.line	105	gettable      r9    r9   k12 ; k12 = "left"
+.line	105	gettable      r8    r8    r9
+.line	105	call          r7     2     4
+.line	105	jmp            0   l68
+.label	l44
+.line	106	settable     r11   k13   k14 ; k14 = nil
+.line	107	lt             0   k15    r6 ; k15 = 0
+.line	107	jmp            0   l67
+.line	107	gettable     r12    r0    k6 ; k6 = "initial_positions"
+.line	107	len          r12   r12
+.line	107	le             0    r6   r12
+.line	107	jmp            0   l67
+.line	108	newtable     r12     2     0
+.line	109	gettable     r13    r0    k6 ; k6 = "initial_positions"
+.line	109	gettable     r13   r13    r6
+.line	109	gettable     r13   r13    k3 ; k3 = 1
+.line	110	gettable     r14    r0    k6 ; k6 = "initial_positions"
+.line	110	gettable     r14   r14    r6
+.line	111	gettable     r14   r14    k4 ; k4 = 2
+.line	111	setlist      r12     2     1
+.line	111	settable     r11   k16   r12 ; k16 = "position"
+.line	112	newtable     r12     2     0
+.line	112	gettable     r13   r11   k16 ; k16 = "position"
+.line	112	gettable     r13   r13    k3 ; k3 = 1
+.line	112	gettable     r14   r11   k16 ; k16 = "position"
+.line	112	gettable     r14   r14    k4 ; k4 = 2
+.line	112	setlist      r12     2     1
+.line	112	settable     r11   k17   r12 ; k17 = "prev_position"
+.label	l67
+.line	114	add           r6    r6    k3 ; k3 = 1
+.label	l68
+.line	105	tforcall      r7     2
+.line	105	tforloop      r9   l44
+.line	116	return        r0     1
+
+.function	main/f10
+
+.linedefined	118
+.lastlinedefined	126
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	"active_relic"
+.constant	k1	"get_player_alive_count"
+.constant	k2	0
+.constant	k3	"end_battle"
+.constant	k4	"battle_result_code"
+.constant	k5	"lose"
+
+.line	119	gettable      r1    r0    k0 ; k0 = "active_relic"
+.line	119	test          r1     0
+.line	119	jmp            0    l5
+.line	120	return        r0     1
+.label	l5
+.line	122	self          r1    r0    k1 ; k1 = "get_player_alive_cou" (truncated)
+.line	122	call          r1     2     2
+.line	122	eq             0    r1    k2 ; k2 = 0
+.line	122	jmp            0   l13
+.line	123	self          r1    r0    k3 ; k3 = "end_battle"
+.line	123	gettabup      r3    u0    k4 ; k4 = "battle_result_code"
+.line	123	gettable      r3    r3    k5 ; k5 = "lose"
+.line	123	call          r1     3     1
+.label	l13
+.line	126	return        r0     1
+
+.function	main/f11
+
+.linedefined	128
+.lastlinedefined	151
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"math"
+.constant	k1	"huge"
+.constant	k2	"main_hero"
+.constant	k3	"position"
+.constant	k4	"foreach_alive_pack"
+.constant	k5	"anchor"
+.constant	k6	1
+.constant	k7	2
+.constant	k8	"radius"
+.constant	k9	"last_nearest_pack"
+.constant	k10	"prev_pack"
+.constant	k11	"update_right_camp"
+
+.line	129	gettabup      r1    u0    k0 ; k0 = "math"
+.line	129	gettable      r1    r1    k1 ; k1 = "huge"
+.line	130	loadnil       r2     0
+.line	131	gettable      r3    r0    k2 ; k2 = "main_hero"
+.line	131	test          r3     0
+.line	131	jmp            0   l36
+.line	132	gettable      r3    r0    k2 ; k2 = "main_hero"
+.line	132	gettable      r3    r3    k3 ; k3 = "position"
+.line	133	self          r4    r0    k4 ; k4 = "foreach_alive_pack"
+.line	133	call          r4     2     4
+.line	133	jmp            0   l34
+.label	l12
+.line	134	gettable      r9    r8    k5 ; k5 = "anchor"
+.line	134	gettable      r9    r9    k3 ; k3 = "position"
+.line	134	gettable      r9    r9    k6 ; k6 = 1
+.line	134	gettable     r10    r3    k6 ; k6 = 1
+.line	134	sub           r9    r9   r10
+.line	135	gettable     r10    r8    k5 ; k5 = "anchor"
+.line	135	gettable     r10   r10    k3 ; k3 = "position"
+.line	135	gettable     r10   r10    k7 ; k7 = 2
+.line	135	gettable     r11    r3    k7 ; k7 = 2
+.line	135	sub          r10   r10   r11
+.line	136	mul          r11    r9    r9
+.line	136	mul          r12   r10   r10
+.line	136	add          r11   r11   r12
+.line	137	gettable     r12    r8    k5 ; k5 = "anchor"
+.line	137	gettable     r12   r12    k8 ; k8 = "radius"
+.line	138	lt             0   r11    r1
+.line	138	jmp            0   l34
+.line	138	mul          r13   r12   r12
+.line	138	lt             0   r11   r13
+.line	138	jmp            0   l34
+.line	139	move          r1   r11
+.line	140	move          r2    r8
+.label	l34
+.line	133	tforcall      r4     2
+.line	133	tforloop      r6   l12
+.label	l36
+.line	144	test          r2     0
+.line	144	jmp            0   l39
+.line	145	settable      r0    k9    r2 ; k9 = "last_nearest_pack"
+.label	l39
+.line	147	gettable      r3    r0   k10 ; k10 = "prev_pack"
+.line	147	eq             1    r2    r3
+.line	147	jmp            0   l46
+.line	148	self          r3    r0   k11 ; k11 = "update_right_camp"
+.line	148	move          r5    r2
+.line	148	call          r3     3     1
+.line	149	settable      r0   k10    r2 ; k10 = "prev_pack"
+.label	l46
+.line	151	return        r0     1
+
+.function	main/f12
+
+.linedefined	153
+.lastlinedefined	169
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.constant	k0	"proto"
+.constant	k1	"type"
+.constant	k2	"collectable_chest"
+.constant	k3	"delegate"
+.constant	k4	"collect_money_chest"
+.constant	k5	"chest"
+.constant	k6	"equipment_chest"
+.constant	k7	"main_hero"
+.constant	k8	"change_sp"
+.constant	k9	"sp"
+.constant	k10	1
+.constant	k11	0
+.constant	k12	"collect_battle_chest"
+.constant	k13	"persistent_chest"
+
+.line	154	gettable      r3    r1    k0 ; k0 = "proto"
+.line	154	gettable      r3    r3    k1 ; k1 = "type"
+.line	154	eq             0    r3    k2 ; k2 = "collectable_chest"
+.line	154	jmp            0   l17
+.line	155	gettable      r3    r0    k3 ; k3 = "delegate"
+.line	155	test          r3     0
+.line	155	jmp            0   l53
+.line	155	gettable      r3    r1    k3 ; k3 = "delegate"
+.line	155	test          r3     0
+.line	155	jmp            0   l53
+.line	156	gettable      r3    r0    k3 ; k3 = "delegate"
+.line	156	self          r3    r3    k4 ; k4 = "collect_money_chest"
+.line	156	move          r5    r1
+.line	156	move          r6    r2
+.line	156	call          r3     4     1
+.line	157	jmp            0   l53
+.label	l17
+.line	158	gettable      r3    r1    k0 ; k0 = "proto"
+.line	158	gettable      r3    r3    k1 ; k1 = "type"
+.line	158	eq             1    r3    k5 ; k5 = "chest"
+.line	158	jmp            0   l25
+.line	158	gettable      r3    r1    k0 ; k0 = "proto"
+.line	158	gettable      r3    r3    k1 ; k1 = "type"
+.line	158	eq             0    r3    k6 ; k6 = "equipment_chest"
+.line	158	jmp            0   l41
+.label	l25
+.line	159	gettable      r3    r0    k7 ; k7 = "main_hero"
+.line	159	self          r3    r3    k8 ; k8 = "change_sp"
+.line	159	gettable      r5    r1    k9 ; k9 = "sp"
+.line	159	loadk         r6   k10 ; k10 = 1
+.line	159	call          r3     4     1
+.line	160	settable      r1    k9   k11 ; k11 = 0
+.line	161	gettable      r3    r0    k3 ; k3 = "delegate"
+.line	161	test          r3     0
+.line	161	jmp            0   l53
+.line	162	gettable      r3    r0    k3 ; k3 = "delegate"
+.line	162	self          r3    r3   k12 ; k12 = "collect_battle_chest"
+.line	162	move          r5    r1
+.line	162	move          r6    r2
+.line	162	loadbool      r7     1     0
+.line	162	call          r3     5     1
+.line	163	jmp            0   l53
+.label	l41
+.line	164	gettable      r3    r1    k0 ; k0 = "proto"
+.line	164	gettable      r3    r3    k1 ; k1 = "type"
+.line	164	eq             0    r3   k13 ; k13 = "persistent_chest"
+.line	164	jmp            0   l53
+.line	165	gettable      r3    r0    k3 ; k3 = "delegate"
+.line	165	test          r3     0
+.line	165	jmp            0   l53
+.line	166	gettable      r3    r0    k3 ; k3 = "delegate"
+.line	166	self          r3    r3   k12 ; k12 = "collect_battle_chest"
+.line	166	move          r5    r1
+.line	166	move          r6    r2
+.line	166	call          r3     4     1
+.label	l53
+.line	169	return        r0     1
+
+.function	main/f13
+
+.linedefined	171
+.lastlinedefined	377
+.numparams	2
+.is_vararg	0
+.maxstacksize	39
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+.upvalue	null	17	true
+.upvalue	null	5	true
+.upvalue	null	4	true
+.upvalue	null	6	true
+.upvalue	null	13	true
+.upvalue	null	12	true
+
+.constant	k0	"map"
+.constant	k1	"interact_tiles"
+.constant	k2	"interest_points"
+.constant	k3	"task_points"
+.constant	k4	"map_positions"
+.constant	k5	"map_configs"
+.constant	k6	"anchor_cache"
+.constant	k7	"bridge_exit"
+.constant	k8	"collectables"
+.constant	k9	"collectables_chest"
+.constant	k10	"enemy_defend_zone"
+.constant	k11	"enemy_battle_units"
+.constant	k12	"ally_battle_units"
+.constant	k13	"wave_id"
+.constant	k14	1
+.constant	k15	"get_map_config"
+.constant	k16	"by_id_sorted"
+.constant	k17	0
+.constant	k18	"ipairs"
+.constant	k19	"get_map_position"
+.constant	k20	"grid_to_iso"
+.constant	k21	2
+.constant	k22	"position"
+.constant	k23	"radius"
+.constant	k24	"isometric_tutorial_battle_settings"
+.constant	k25	"anchor_radius"
+.constant	k26	"patrol_radius"
+.constant	k27	"island_id"
+.constant	k28	"place_bridge_between_islands"
+.constant	k29	"create_map_elements"
+.constant	k30	"collectable"
+.constant	k31	"chests"
+.constant	k32	"create_collectables"
+.constant	k33	"enemy"
+.constant	k34	"create_enemys"
+.constant	k35	"table"
+.constant	k36	"insert"
+.constant	k37	"map_position"
+.constant	k38	"defend"
+.constant	k39	"points_of_interest"
+.constant	k40	"interest"
+.constant	k41	"id"
+.constant	k42	"type"
+.constant	k43	"battle_unit"
+.constant	k44	111
+.constant	k45	"extra"
+.constant	k46	"isometric_tutorial_battles"
+.constant	k47	"by_id"
+.constant	k48	"waves"
+.constant	k49	"monsters"
+.constant	k50	"boss_position"
+.constant	k51	"level"
+.constant	k52	"stars"
+.constant	k53	"config_id"
+.constant	k54	"is_monster"
+.constant	k55	true
+.constant	k56	"is_boss"
+.constant	k57	false
+.constant	k58	"battle_id"
+.constant	k59	"size_mod"
+.constant	k60	1.5
+.constant	k61	"isometric_type"
+.constant	k62	"_interest_type"
+.constant	k63	"vec_sum"
+.constant	k64	"set_camp"
+.constant	k65	"camp"
+.constant	k66	"right"
+.constant	k67	"anchor"
+.constant	k68	"alive_monster_packs"
+.constant	k69	"add_unit"
+.constant	k70	"register_unit"
+.constant	k71	"battle_tower"
+.constant	k72	"depths_chaos_interest_point"
+.constant	k73	"by_type"
+.constant	k74	"size"
+.constant	k75	"origin"
+.constant	k76	340
+.constant	k77	1075
+.constant	k78	"animation"
+.constant	k79	4
+.constant	k80	"def"
+.constant	k81	"poi_id"
+.constant	k82	"is_poi_available"
+.constant	k83	"set_in_map"
+.constant	k84	"task_point"
+.constant	k85	"extra_data"
+.constant	k86	"get_extra_data"
+.constant	k87	"grid_pos"
+.constant	k88	"ally_unit"
+.constant	k89	"left"
+.constant	k90	"bridge_position"
+.constant	k91	3
+.constant	k92	"set_in_map_with_cache"
+.constant	k93	"unit"
+.constant	k94	"_defend_cache"
+
+.line	172	newtable      r2     0     0
+.line	172	settable      r0    k0    r2 ; k0 = "map"
+.line	173	newtable      r2     0     0
+.line	173	settable      r0    k1    r2 ; k1 = "interact_tiles"
+.line	174	newtable      r2     0     0
+.line	174	newtable      r3     0     0
+.line	174	settable      r0    k3    r3 ; k3 = "task_points"
+.line	174	settable      r0    k2    r2 ; k2 = "interest_points"
+.line	175	newtable      r2     0     0
+.line	175	settable      r0    k4    r2 ; k4 = "map_positions"
+.line	176	newtable      r2     0     0
+.line	176	settable      r0    k5    r2 ; k5 = "map_configs"
+.line	177	newtable      r2     0     0
+.line	177	newtable      r3     0     0
+.line	177	settable      r0    k7    r3 ; k7 = "bridge_exit"
+.line	177	settable      r0    k6    r2 ; k6 = "anchor_cache"
+.line	178	newtable      r2     0     0
+.line	178	settable      r0    k8    r2 ; k8 = "collectables"
+.line	179	newtable      r2     0     0
+.line	179	settable      r0    k9    r2 ; k9 = "collectables_chest"
+.line	180	newtable      r2     0     0
+.line	180	settable      r0   k10    r2 ; k10 = "enemy_defend_zone"
+.line	181	newtable      r2     0     0
+.line	181	newtable      r3     0     0
+.line	181	settable      r0   k12    r3 ; k12 = "ally_battle_units"
+.line	181	settable      r0   k11    r2 ; k11 = "enemy_battle_units"
+.line	182	testset       r2    r1     1
+.line	182	jmp            0   l30
+.line	182	newtable      r2     0     0
+.label	l30
+.line	183	gettable      r3    r0   k13 ; k13 = "wave_id"
+.line	183	test          r3     1
+.line	183	jmp            0   l34
+.line	183	loadk         r3   k14 ; k14 = 1
+.label	l34
+.line	185	self          r4    r0   k15 ; k15 = "get_map_config"
+.line	185	call          r4     2     2
+.line	186	gettable      r5    r4   k16 ; k16 = "by_id_sorted"
+.line	187	test          r5     0
+.line	187	jmp            0   l42
+.line	187	len           r6    r5
+.line	187	eq             0    r6   k17 ; k17 = 0
+.line	187	jmp            0   l43
+.label	l42
+.line	188	return        r0     1
+.label	l43
+.line	191	newtable      r6     0     0
+.line	192	gettabup      r7    u0   k18 ; k18 = "ipairs"
+.line	192	move          r8    r5
+.line	192	call          r7     2     4
+.line	192	jmp            0  l477
+.label	l48
+.line	193	move         r12   r11
+.line	194	self         r13    r0   k19 ; k19 = "get_map_position"
+.line	194	move         r15   r12
+.line	194	move         r16   r10
+.line	194	move         r17    r6
+.line	194	call         r13     5     2
+.line	195	gettable     r14    r0    k4 ; k4 = "map_positions"
+.line	195	settable     r14   r10   r13
+.line	197	gettabup     r14    u1   k20 ; k20 = "grid_to_iso"
+.line	197	gettable     r15   r13   k14 ; k14 = 1
+.line	197	gettabup     r16    u2   k14 ; k14 = 1
+.line	197	add          r15   r15   r16
+.line	197	gettable     r16   r13   k21 ; k21 = 2
+.line	197	gettabup     r17    u2   k21 ; k21 = 2
+.line	197	add          r16   r16   r17
+.line	197	call         r14     3     2
+.line	198	newtable     r15     0     4
+.line	199	newtable     r16     2     0
+.line	199	gettable     r17   r14   k14 ; k14 = 1
+.line	199	gettable     r18   r14   k21 ; k21 = 2
+.line	199	setlist      r16     2     1
+.line	199	settable     r15   k22   r16 ; k22 = "position"
+.line	200	gettabup     r16    u3   k24 ; k24 = "isometric_tutorial_b" (truncated)
+.line	200	gettable     r16   r16   k25 ; k25 = "anchor_radius"
+.line	200	settable     r15   k23   r16 ; k23 = "radius"
+.line	201	gettabup     r16    u3   k24 ; k24 = "isometric_tutorial_b" (truncated)
+.line	201	gettable     r16   r16   k26 ; k26 = "patrol_radius"
+.line	201	settable     r15   k26   r16 ; k26 = "patrol_radius"
+.line	202	settable     r15   k27   r10 ; k27 = "island_id"
+.line	204	gettable     r16    r0    k6 ; k6 = "anchor_cache"
+.line	204	settable     r16   r10   r15
+.line	205	test          r6     0
+.line	205	jmp            0   l86
+.line	206	self         r16    r0   k28 ; k28 = "place_bridge_between" (truncated)
+.line	206	move         r18   r12
+.line	206	move         r19    r6
+.line	206	move         r20   r10
+.line	206	call         r16     5     1
+.label	l86
+.line	209	self         r16    r0   k29 ; k29 = "create_map_elements"
+.line	209	move         r18   r12
+.line	209	move         r19   r13
+.line	209	call         r16     4     1
+.line	210	gettable     r16    r2   k30 ; k30 = "collectable"
+.line	210	test         r16     1
+.line	210	jmp            0   l94
+.line	210	newtable     r16     0     0
+.label	l94
+.line	210	gettable     r16   r16   r10
+.line	210	test         r16     1
+.line	210	jmp            0   l98
+.line	210	newtable     r16     0     0
+.label	l98
+.line	211	gettable     r17    r2   k31 ; k31 = "chests"
+.line	211	test         r17     1
+.line	211	jmp            0  l102
+.line	211	newtable     r17     0     0
+.label	l102
+.line	211	gettable     r17   r17   r10
+.line	211	test         r17     1
+.line	211	jmp            0  l106
+.line	211	newtable     r17     0     0
+.label	l106
+.line	212	self         r18    r0   k32 ; k32 = "create_collectables"
+.line	212	move         r20   r12
+.line	212	move         r21   r13
+.line	212	move         r22   r10
+.line	212	newtable     r23     0     2
+.line	212	settable     r23   k31   r17 ; k31 = "chests"
+.line	212	settable     r23   k30   r16 ; k30 = "collectable"
+.line	212	call         r18     6     1
+.line	214	gettable     r18    r2   k33 ; k33 = "enemy"
+.line	214	test         r18     1
+.line	214	jmp            0  l118
+.line	214	newtable     r18     0     0
+.label	l118
+.line	214	gettable     r18   r18   r10
+.line	214	test         r18     1
+.line	214	jmp            0  l122
+.line	214	newtable     r18     0     0
+.label	l122
+.line	215	self         r19    r0   k34 ; k34 = "create_enemys"
+.line	215	move         r21   r12
+.line	215	move         r22   r10
+.line	215	move         r23   r18
+.line	215	call         r19     5     2
+.line	216	test         r19     0
+.line	216	jmp            0  l136
+.line	217	gettabup     r20    u0   k35 ; k35 = "table"
+.line	217	gettable     r20   r20   k36 ; k36 = "insert"
+.line	217	gettable     r21    r0   k10 ; k10 = "enemy_defend_zone"
+.line	217	newtable     r22     0     2
+.line	218	settable     r22   k37   r13 ; k37 = "map_position"
+.line	219	settable     r22   k38   r19 ; k38 = "defend"
+.line	217	call         r20     3     1
+.label	l136
+.line	222	gettable     r20   r12   k39 ; k39 = "points_of_interest"
+.line	223	test         r20     0
+.line	223	jmp            0  l471
+.line	224	gettable     r21    r2   k40 ; k40 = "interest"
+.line	224	test         r21     1
+.line	224	jmp            0  l143
+.line	224	newtable     r21     0     0
+.label	l143
+.line	224	gettable     r21   r21   r10
+.line	224	test         r21     1
+.line	224	jmp            0  l147
+.line	224	newtable     r21     0     0
+.label	l147
+.line	225	gettabup     r22    u0   k18 ; k18 = "ipairs"
+.line	225	gettable     r23   r20   k16 ; k16 = "by_id_sorted"
+.line	225	call         r22     2     4
+.line	225	jmp            0  l469
+.label	l151
+.line	226	gettable     r27   r26   k41 ; k41 = "id"
+.line	226	gettable     r27   r21   r27
+.line	226	test         r27     0
+.line	226	jmp            0  l156
+.line	226	jmp            0  l469
+.label	l156
+.line	228	gettable     r27   r26   k42 ; k42 = "type"
+.line	228	eq             0   r27   k43 ; k43 = "battle_unit"
+.line	228	jmp            0  l269
+.line	229	loadk        r27   k44 ; k44 = 111
+.line	230	gettable     r28   r26   k45 ; k45 = "extra"
+.line	230	test         r28     0
+.line	230	jmp            0  l182
+.line	231	gettabup     r28    u3   k46 ; k46 = "isometric_tutorial_b" (truncated)
+.line	231	gettable     r28   r28   k47 ; k47 = "by_id"
+.line	231	gettable     r29   r26   k45 ; k45 = "extra"
+.line	231	gettable     r28   r28   r29
+.line	232	gettable     r29   r28   k48 ; k48 = "waves"
+.line	232	gettable     r30   r28   k48 ; k48 = "waves"
+.line	232	len          r30   r30
+.line	232	gettable     r29   r29   r30
+.line	234	gettabup     r30    u0   k18 ; k18 = "ipairs"
+.line	234	gettable     r31   r29   k49 ; k49 = "monsters"
+.line	234	call         r30     2     4
+.line	234	jmp            0  l180
+.label	l175
+.line	235	gettable     r35   r29   k50 ; k50 = "boss_position"
+.line	235	eq             0   r35   r33
+.line	235	jmp            0  l180
+.line	236	gettable     r27   r34   k41 ; k41 = "id"
+.line	236	jmp            0  l182
+.label	l180
+.line	234	tforcall     r30     2
+.line	234	tforloop     r32  l175
+.label	l182
+.line	241	newtable     r28     0     5
+.line	242	settable     r28   k41   r27 ; k41 = "id"
+.line	243	settable     r28   k51   k14 ; k14 = 1
+.line	244	settable     r28   k52   k14 ; k14 = 1
+.line	245	gettable     r29   r26   k41 ; k41 = "id"
+.line	245	settable     r28   k53   r29 ; k53 = "config_id"
+.line	246	settable     r28   k27   r10 ; k27 = "island_id"
+.line	249	newtable     r29     0     5
+.line	250	settable     r29   k54   k55 ; k55 = true
+.line	251	settable     r29   k56   k57 ; k57 = false
+.line	252	gettable     r30   r26   k45 ; k45 = "extra"
+.line	252	settable     r29   k58   r30 ; k58 = "battle_id"
+.line	253	settable     r29   k59   k60 ; k60 = 1.5
+.line	254	gettable     r30    r0   k61 ; k61 = "isometric_type"
+.line	254	settable     r29   k61   r30 ; k61 = "isometric_type"
+.line	257	getupval     r30    u4
+.line	257	move         r31   r28
+.line	257	move         r32   r29
+.line	257	call         r30     3     2
+.line	258	settable     r30   k62   k43 ; k43 = "battle_unit"
+.line	259	gettabup     r31    u1   k63 ; k63 = "vec_sum"
+.line	259	gettable     r32   r26   k22 ; k22 = "position"
+.line	259	move         r33   r13
+.line	259	call         r31     3     2
+.line	260	self         r32   r30   k64 ; k64 = "set_camp"
+.line	260	gettabup     r34    u5   k65 ; k65 = "camp"
+.line	260	gettable     r34   r34   k66 ; k66 = "right"
+.line	260	call         r32     3     1
+.line	261	gettabup     r32    u1   k20 ; k20 = "grid_to_iso"
+.line	261	gettable     r33   r31   k14 ; k14 = 1
+.line	261	gettable     r34   r31   k21 ; k21 = 2
+.line	261	call         r32     3     2
+.line	261	settable     r30   k22   r32 ; k22 = "position"
+.line	262	newtable     r32     0     1
+.line	262	newtable     r33     0     0
+.line	262	settable     r32   k49   r33 ; k49 = "monsters"
+.line	263	newtable     r33     0     4
+.line	264	gettable     r34   r15   k27 ; k27 = "island_id"
+.line	264	settable     r33   k27   r34 ; k27 = "island_id"
+.line	265	gettable     r34   r15   k26 ; k26 = "patrol_radius"
+.line	265	settable     r33   k26   r34 ; k26 = "patrol_radius"
+.line	266	gettable     r34   r15   k23 ; k23 = "radius"
+.line	266	settable     r33   k23   r34 ; k23 = "radius"
+.line	267	newtable     r34     2     0
+.line	267	gettable     r35   r30   k22 ; k22 = "position"
+.line	267	gettable     r35   r35   k14 ; k14 = 1
+.line	267	gettable     r36   r30   k22 ; k22 = "position"
+.line	267	gettable     r36   r36   k21 ; k21 = 2
+.line	267	setlist      r34     2     1
+.line	267	settable     r33   k22   r34 ; k22 = "position"
+.line	268	settable     r32   k67   r33 ; k67 = "anchor"
+.line	269	gettable     r33    r0   k68 ; k68 = "alive_monster_packs"
+.line	269	gettable     r34    r0   k68 ; k68 = "alive_monster_packs"
+.line	269	len          r34   r34
+.line	269	add          r34   r34   k14 ; k14 = 1
+.line	269	settable     r33   r34   r32
+.line	271	gettabup     r33    u0   k35 ; k35 = "table"
+.line	271	gettable     r33   r33   k36 ; k36 = "insert"
+.line	271	gettable     r34   r32   k49 ; k49 = "monsters"
+.line	271	move         r35   r30
+.line	271	call         r33     3     1
+.line	272	gettabup     r33    u0   k35 ; k35 = "table"
+.line	272	gettable     r33   r33   k36 ; k36 = "insert"
+.line	272	gettable     r34    r0    k2 ; k2 = "interest_points"
+.line	272	move         r35   r30
+.line	272	call         r33     3     1
+.line	273	self         r33    r0   k69 ; k69 = "add_unit"
+.line	273	move         r35   r30
+.line	273	loadbool     r36     0     0
+.line	273	call         r33     4     1
+.line	274	self         r33    r0   k70 ; k70 = "register_unit"
+.line	274	move         r35   r30
+.line	274	call         r33     3     1
+.line	275	gettable     r33    r0   k11 ; k11 = "enemy_battle_units"
+.line	275	gettable     r33   r33   r10
+.line	275	test         r33     1
+.line	275	jmp            0  l262
+.line	276	gettable     r33    r0   k11 ; k11 = "enemy_battle_units"
+.line	276	newtable     r34     0     0
+.line	276	settable     r33   r10   r34
+.label	l262
+.line	278	gettabup     r33    u0   k35 ; k35 = "table"
+.line	278	gettable     r33   r33   k36 ; k36 = "insert"
+.line	278	gettable     r34    r0   k11 ; k11 = "enemy_battle_units"
+.line	278	gettable     r34   r34   r10
+.line	278	move         r35   r30
+.line	278	call         r33     3     1
+.line	278	jmp            0  l469
+.label	l269
+.line	279	gettable     r27   r26   k42 ; k42 = "type"
+.line	279	eq             0   r27   k71 ; k71 = "battle_tower"
+.line	279	jmp            0  l330
+.line	280	gettabup     r27    u3   k72 ; k72 = "depths_chaos_interes" (truncated)
+.line	280	gettable     r27   r27   k73 ; k73 = "by_type"
+.line	280	gettable     r28   r26   k42 ; k42 = "type"
+.line	280	gettable     r27   r27   r28
+.line	281	gettable     r28   r27   k14 ; k14 = 1
+.line	282	loadbool     r29     1     0
+.line	283	gettabup     r30    u1   k63 ; k63 = "vec_sum"
+.line	283	gettable     r31   r26   k22 ; k22 = "position"
+.line	283	move         r32   r13
+.line	283	call         r30     3     2
+.line	284	newtable     r31     0     2
+.line	284	gettable     r32   r28   k74 ; k74 = "size"
+.line	284	settable     r31   k74   r32 ; k74 = "size"
+.line	284	gettable     r32   r26   k22 ; k22 = "position"
+.line	284	settable     r31   k22   r32 ; k22 = "position"
+.line	285	gettabup     r32    u1   k20 ; k20 = "grid_to_iso"
+.line	285	gettable     r33   r30   k14 ; k14 = 1
+.line	285	gettable     r34   r30   k21 ; k21 = 2
+.line	285	call         r32     3     2
+.line	286	newtable     r33     0     4
+.line	287	settable     r33   k42   k71 ; k71 = "battle_tower"
+.line	288	newtable     r34     2     0
+.line	288	loadk        r35   k76 ; k76 = 340
+.line	288	loadk        r36   k77 ; k77 = 1075
+.line	288	setlist      r34     2     1
+.line	288	settable     r33   k75   r34 ; k75 = "origin"
+.line	289	settable     r33   k78   k71 ; k71 = "battle_tower"
+.line	290	newtable     r34     2     0
+.line	290	loadk        r35   k79 ; k79 = 4
+.line	290	loadk        r36   k79 ; k79 = 4
+.line	290	setlist      r34     2     1
+.line	290	settable     r33   k74   r34 ; k74 = "size"
+.line	291	move         r28   r33
+.line	292	getupval     r33    u6
+.line	292	newtable     r34     0     4
+.line	293	settable     r34   k80   r28 ; k80 = "def"
+.line	294	gettable     r35   r26   k45 ; k45 = "extra"
+.line	294	settable     r34   k81   r35 ; k81 = "poi_id"
+.line	295	settable     r34   k82   r29 ; k82 = "is_poi_available"
+.line	296	settable     r34   k27   r10 ; k27 = "island_id"
+.line	297	move         r35    r0
+.line	297	move         r36   r32
+.line	292	call         r33     4     2
+.line	299	test         r33     0
+.line	299	jmp            0  l323
+.line	300	settable     r33   k62   k71 ; k71 = "battle_tower"
+.line	301	gettabup     r34    u0   k35 ; k35 = "table"
+.line	301	gettable     r34   r34   k36 ; k36 = "insert"
+.line	301	gettable     r35    r0    k2 ; k2 = "interest_points"
+.line	301	move         r36   r33
+.line	301	call         r34     3     1
+.label	l323
+.line	303	gettabup     r34    u1   k83 ; k83 = "set_in_map"
+.line	303	gettable     r35    r0    k0 ; k0 = "map"
+.line	303	move         r36   r31
+.line	303	gettable     r37   r26   k42 ; k42 = "type"
+.line	303	move         r38   r13
+.line	303	call         r34     5     1
+.line	303	jmp            0  l469
+.label	l330
+.line	304	gettable     r27   r26   k42 ; k42 = "type"
+.line	304	eq             0   r27   k84 ; k84 = "task_point"
+.line	304	jmp            0  l382
+.line	305	le             0    r3   r10
+.line	305	jmp            0  l469
+.line	306	gettabup     r27    u1   k63 ; k63 = "vec_sum"
+.line	306	gettable     r28   r26   k22 ; k22 = "position"
+.line	306	move         r29   r13
+.line	306	call         r27     3     2
+.line	307	gettabup     r28    u1   k20 ; k20 = "grid_to_iso"
+.line	307	gettable     r29   r27   k14 ; k14 = 1
+.line	307	gettable     r30   r27   k21 ; k21 = 2
+.line	307	call         r28     3     2
+.line	308	newtable     r29     0     4
+.line	309	newtable     r30     0     4
+.line	310	newtable     r31     2     0
+.line	310	loadk        r32   k14 ; k14 = 1
+.line	310	loadk        r33   k14 ; k14 = 1
+.line	310	setlist      r31     2     1
+.line	310	settable     r30   k74   r31 ; k74 = "size"
+.line	311	settable     r30   k22   r28 ; k22 = "position"
+.line	312	getupval     r31    u3
+.line	312	self         r31   r31   k86 ; k86 = "get_extra_data"
+.line	312	move         r33   r26
+.line	312	call         r31     3     2
+.line	312	settable     r30   k85   r31 ; k85 = "extra_data"
+.line	313	gettable     r31   r26   k22 ; k22 = "position"
+.line	313	settable     r30   k87   r31 ; k87 = "grid_pos"
+.line	314	settable     r29   k80   r30 ; k80 = "def"
+.line	315	settable     r29   k82   k55 ; k55 = true
+.line	316	gettable     r30   r26   k45 ; k45 = "extra"
+.line	316	settable     r29   k41   r30 ; k41 = "id"
+.line	317	settable     r29   k27   r10 ; k27 = "island_id"
+.line	319	getupval     r30    u7
+.line	319	move         r31   r29
+.line	319	move         r32    r0
+.line	319	move         r33   r28
+.line	319	call         r30     4     2
+.line	320	test         r30     0
+.line	320	jmp            0  l469
+.line	321	settable     r30   k62   k84 ; k84 = "task_point"
+.line	322	gettabup     r31    u0   k35 ; k35 = "table"
+.line	322	gettable     r31   r31   k36 ; k36 = "insert"
+.line	322	gettable     r32    r0    k2 ; k2 = "interest_points"
+.line	322	move         r33   r30
+.line	322	call         r31     3     1
+.line	323	gettabup     r31    u0   k35 ; k35 = "table"
+.line	323	gettable     r31   r31   k36 ; k36 = "insert"
+.line	323	gettable     r32    r0    k3 ; k3 = "task_points"
+.line	323	move         r33   r30
+.line	323	call         r31     3     1
+.line	325	jmp            0  l469
+.label	l382
+.line	326	gettable     r27   r26   k42 ; k42 = "type"
+.line	326	eq             0   r27   k88 ; k88 = "ally_unit"
+.line	326	jmp            0  l469
+.line	327	newtable     r27     0     5
+.line	328	gettable     r28   r26   k45 ; k45 = "extra"
+.line	328	settable     r27   k41   r28 ; k41 = "id"
+.line	329	settable     r27   k51   k14 ; k14 = 1
+.line	330	settable     r27   k52   k14 ; k14 = 1
+.line	331	settable     r27   k27   r10 ; k27 = "island_id"
+.line	332	gettable     r28   r26   k41 ; k41 = "id"
+.line	332	settable     r27   k53   r28 ; k53 = "config_id"
+.line	335	newtable     r28     0     4
+.line	336	settable     r28   k54   k55 ; k55 = true
+.line	337	settable     r28   k56   k57 ; k57 = false
+.line	338	settable     r28   k59   k14 ; k14 = 1
+.line	339	settable     r28   k88   k55 ; k55 = true
+.line	342	getupval     r29    u4
+.line	342	move         r30   r27
+.line	342	move         r31   r28
+.line	342	call         r29     3     2
+.line	343	settable     r29   k62   k88 ; k88 = "ally_unit"
+.line	344	gettabup     r30    u1   k63 ; k63 = "vec_sum"
+.line	344	gettable     r31   r26   k22 ; k22 = "position"
+.line	344	move         r32   r13
+.line	344	call         r30     3     2
+.line	345	self         r31   r29   k64 ; k64 = "set_camp"
+.line	345	gettabup     r33    u5   k65 ; k65 = "camp"
+.line	345	gettable     r33   r33   k89 ; k89 = "left"
+.line	345	call         r31     3     1
+.line	346	gettabup     r31    u1   k20 ; k20 = "grid_to_iso"
+.line	346	gettable     r32   r30   k14 ; k14 = 1
+.line	346	gettable     r33   r30   k21 ; k21 = 2
+.line	346	call         r31     3     2
+.line	346	settable     r29   k22   r31 ; k22 = "position"
+.line	347	newtable     r31     0     1
+.line	347	newtable     r32     0     0
+.line	347	settable     r31   k49   r32 ; k49 = "monsters"
+.line	348	newtable     r32     0     4
+.line	349	gettable     r33   r15   k27 ; k27 = "island_id"
+.line	349	settable     r32   k27   r33 ; k27 = "island_id"
+.line	350	gettable     r33   r15   k26 ; k26 = "patrol_radius"
+.line	350	settable     r32   k26   r33 ; k26 = "patrol_radius"
+.line	351	gettable     r33   r15   k23 ; k23 = "radius"
+.line	351	settable     r32   k23   r33 ; k23 = "radius"
+.line	352	newtable     r33     2     0
+.line	352	gettable     r34   r29   k22 ; k22 = "position"
+.line	352	gettable     r34   r34   k14 ; k14 = 1
+.line	352	gettable     r35   r29   k22 ; k22 = "position"
+.line	352	gettable     r35   r35   k21 ; k21 = 2
+.line	352	setlist      r33     2     1
+.line	352	settable     r32   k22   r33 ; k22 = "position"
+.line	353	settable     r31   k67   r32 ; k67 = "anchor"
+.line	354	gettable     r32    r0   k68 ; k68 = "alive_monster_packs"
+.line	354	gettable     r33    r0   k68 ; k68 = "alive_monster_packs"
+.line	354	len          r33   r33
+.line	354	add          r33   r33   k14 ; k14 = 1
+.line	354	settable     r32   r33   r31
+.line	356	gettabup     r32    u0   k35 ; k35 = "table"
+.line	356	gettable     r32   r32   k36 ; k36 = "insert"
+.line	356	gettable     r33   r31   k49 ; k49 = "monsters"
+.line	356	move         r34   r29
+.line	356	call         r32     3     1
+.line	357	gettabup     r32    u0   k35 ; k35 = "table"
+.line	357	gettable     r32   r32   k36 ; k36 = "insert"
+.line	357	gettable     r33    r0    k2 ; k2 = "interest_points"
+.line	357	move         r34   r29
+.line	357	call         r32     3     1
+.line	358	self         r32    r0   k69 ; k69 = "add_unit"
+.line	358	move         r34   r29
+.line	358	loadbool     r35     0     0
+.line	358	call         r32     4     1
+.line	359	self         r32    r0   k70 ; k70 = "register_unit"
+.line	359	move         r34   r29
+.line	359	call         r32     3     1
+.line	360	gettable     r32    r0   k12 ; k12 = "ally_battle_units"
+.line	360	gettable     r32   r32   r10
+.line	360	test         r32     1
+.line	360	jmp            0  l463
+.line	361	gettable     r32    r0   k12 ; k12 = "ally_battle_units"
+.line	361	newtable     r33     0     0
+.line	361	settable     r32   r10   r33
+.label	l463
+.line	363	gettabup     r32    u0   k35 ; k35 = "table"
+.line	363	gettable     r32   r32   k36 ; k36 = "insert"
+.line	363	gettable     r33    r0   k12 ; k12 = "ally_battle_units"
+.line	363	gettable     r33   r33   r10
+.line	363	move         r34   r29
+.line	363	call         r32     3     1
+.label	l469
+.line	225	tforcall     r22     2
+.line	225	tforloop     r24  l151
+.label	l471
+.line	367	gettable     r21   r12   k90 ; k90 = "bridge_position"
+.line	367	gettable     r21   r21   k91 ; k91 = 3
+.line	367	settable      r6   k14   r21 ; k14 = 1
+.line	368	gettable     r21   r12   k90 ; k90 = "bridge_position"
+.line	368	gettable     r21   r21   k79 ; k79 = 4
+.line	368	settable      r6   k21   r21 ; k21 = 2
+.label	l477
+.line	192	tforcall      r7     2
+.line	192	tforloop      r9   l48
+.line	371	gettabup      r7    u0   k18 ; k18 = "ipairs"
+.line	371	gettable      r8    r0   k10 ; k10 = "enemy_defend_zone"
+.line	371	test          r8     1
+.line	371	jmp            0  l484
+.line	371	newtable      r8     0     0
+.label	l484
+.line	371	call          r7     2     4
+.line	371	jmp            0  l503
+.label	l486
+.line	372	gettabup     r12    u0   k18 ; k18 = "ipairs"
+.line	372	gettable     r13   r11   k38 ; k38 = "defend"
+.line	372	test         r13     1
+.line	372	jmp            0  l491
+.line	372	newtable     r13     0     0
+.label	l491
+.line	372	call         r12     2     4
+.line	372	jmp            0  l501
+.label	l493
+.line	373	gettabup     r17    u1   k92 ; k92 = "set_in_map_with_cach" (truncated)
+.line	373	gettable     r18    r0    k0 ; k0 = "map"
+.line	373	move         r19   r16
+.line	373	loadk        r20   k21 ; k21 = 2
+.line	373	gettable     r21   r11   k37 ; k37 = "map_position"
+.line	373	call         r17     5     2
+.line	374	gettable     r18   r16   k93 ; k93 = "unit"
+.line	374	settable     r18   k94   r17 ; k94 = "_defend_cache"
+.label	l501
+.line	372	tforcall     r12     2
+.line	372	tforloop     r14  l493
+.label	l503
+.line	371	tforcall      r7     2
+.line	371	tforloop      r9  l486
+.line	377	return        r0     1
+
+.function	main/f14
+
+.linedefined	379
+.lastlinedefined	391
+.numparams	3
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"map_elements"
+.constant	k1	"pairs"
+.constant	k2	"by_id"
+.constant	k3	"type"
+.constant	k4	"floor"
+.constant	k5	"set_in_map"
+.constant	k6	"map"
+.constant	k7	0
+.constant	k8	"block"
+.constant	k9	1
+
+.line	380	gettable      r3    r1    k0 ; k0 = "map_elements"
+.line	380	test          r3     1
+.line	380	jmp            0    l5
+.line	381	return        r0     1
+.label	l5
+.line	384	gettabup      r3    u0    k1 ; k1 = "pairs"
+.line	384	gettable      r4    r1    k0 ; k0 = "map_elements"
+.line	384	gettable      r4    r4    k2 ; k2 = "by_id"
+.line	384	test          r4     1
+.line	384	jmp            0   l11
+.line	384	newtable      r4     0     0
+.label	l11
+.line	384	call          r3     2     4
+.line	384	jmp            0   l32
+.label	l13
+.line	385	gettable      r8    r7    k3 ; k3 = "type"
+.line	385	eq             0    r8    k4 ; k4 = "floor"
+.line	385	jmp            0   l23
+.line	386	gettabup      r8    u1    k5 ; k5 = "set_in_map"
+.line	386	gettable      r9    r0    k6 ; k6 = "map"
+.line	386	move         r10    r7
+.line	386	loadk        r11    k7 ; k7 = 0
+.line	386	move         r12    r2
+.line	386	call          r8     5     1
+.line	386	jmp            0   l32
+.label	l23
+.line	387	gettable      r8    r7    k3 ; k3 = "type"
+.line	387	eq             0    r8    k8 ; k8 = "block"
+.line	387	jmp            0   l32
+.line	388	gettabup      r8    u1    k5 ; k5 = "set_in_map"
+.line	388	gettable      r9    r0    k6 ; k6 = "map"
+.line	388	move         r10    r7
+.line	388	loadk        r11    k9 ; k9 = 1
+.line	388	move         r12    r2
+.line	388	call          r8     5     1
+.label	l32
+.line	384	tforcall      r3     2
+.line	384	tforloop      r5   l13
+.line	391	return        r0     1
+
+.function	main/f15
+
+.linedefined	393
+.lastlinedefined	412
+.numparams	4
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	7	true
+
+.constant	k0	0
+.constant	k1	"tutor_bridge_size"
+.constant	k2	"island_size"
+.constant	k3	"bridge_position"
+.constant	k4	"map_positions"
+.constant	k5	1
+.constant	k6	"bridge_down"
+.constant	k7	2
+
+.line	395	newtable      r4     2     0
+.line	395	loadk         r5    k0 ; k0 = 0
+.line	395	loadk         r6    k0 ; k0 = 0
+.line	395	setlist       r4     2     1
+.line	396	gettabup      r5    u0    k1 ; k1 = "tutor_bridge_size"
+.line	397	gettabup      r6    u0    k2 ; k2 = "island_size"
+.line	398	test          r3     0
+.line	398	jmp            0   l56
+.line	399	gettable      r7    r1    k3 ; k3 = "bridge_position"
+.line	400	gettable      r8    r0    k4 ; k4 = "map_positions"
+.line	400	sub           r9    r2    k5 ; k5 = 1
+.line	400	gettable      r8    r8    r9
+.line	401	gettable      r9    r3    k5 ; k5 = 1
+.line	401	test          r9     0
+.line	401	jmp            0   l56
+.line	402	gettable      r9    r1    k6 ; k6 = "bridge_down"
+.line	402	test          r9     0
+.line	402	jmp            0   l38
+.line	403	gettable      r9    r8    k5 ; k5 = 1
+.line	403	test          r9     1
+.line	403	jmp            0   l23
+.line	403	loadk         r9    k0 ; k0 = 0
+.label	l23
+.line	403	gettable     r10    r3    k5 ; k5 = 1
+.line	403	add           r9    r9   r10
+.line	403	gettable     r10    r7    k5 ; k5 = 1
+.line	403	sub           r9    r9   r10
+.line	403	settable      r4    k5    r9 ; k5 = 1
+.line	404	gettable      r9    r8    k7 ; k7 = 2
+.line	404	test          r9     1
+.line	404	jmp            0   l32
+.line	404	loadk         r9    k0 ; k0 = 0
+.label	l32
+.line	404	add           r9    r9    r6
+.line	404	gettable     r10    r5    k5 ; k5 = 1
+.line	404	add           r9    r9   r10
+.line	404	sub           r9    r9    k5 ; k5 = 1
+.line	404	settable      r4    k7    r9 ; k7 = 2
+.line	404	jmp            0   l56
+.label	l38
+.line	406	gettable      r9    r8    k5 ; k5 = 1
+.line	406	test          r9     1
+.line	406	jmp            0   l42
+.line	406	loadk         r9    k0 ; k0 = 0
+.label	l42
+.line	406	add           r9    r9    r6
+.line	406	gettable     r10    r5    k5 ; k5 = 1
+.line	406	add           r9    r9   r10
+.line	406	sub           r9    r9    k5 ; k5 = 1
+.line	406	settable      r4    k5    r9 ; k5 = 1
+.line	407	gettable      r9    r8    k7 ; k7 = 2
+.line	407	test          r9     1
+.line	407	jmp            0   l51
+.line	407	loadk         r9    k0 ; k0 = 0
+.label	l51
+.line	407	gettable     r10    r3    k7 ; k7 = 2
+.line	407	add           r9    r9   r10
+.line	407	gettable     r10    r7    k7 ; k7 = 2
+.line	407	sub           r9    r9   r10
+.line	407	settable      r4    k7    r9 ; k7 = 2
+.label	l56
+.line	411	return        r4     2
+.line	412	return        r0     1
+
+.function	main/f16
+
+.linedefined	414
+.lastlinedefined	439
+.numparams	4
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	7	true
+
+.constant	k0	1
+.constant	k1	"tutor_bridge_size"
+.constant	k2	"island_size"
+.constant	k3	"map_positions"
+.constant	k4	"bridge_down"
+.constant	k5	"position"
+.constant	k6	"size"
+.constant	k7	2
+.constant	k8	"bridge_exit"
+.constant	k9	"set_in_map"
+.constant	k10	"map"
+.constant	k11	0
+
+.line	415	gettable      r4    r2    k0 ; k0 = 1
+.line	415	test          r4     1
+.line	415	jmp            0    l5
+.line	416	return        r0     1
+.label	l5
+.line	419	gettabup      r4    u0    k1 ; k1 = "tutor_bridge_size"
+.line	420	gettabup      r5    u0    k2 ; k2 = "island_size"
+.line	421	gettable      r6    r0    k3 ; k3 = "map_positions"
+.line	421	sub           r7    r3    k0 ; k0 = 1
+.line	421	gettable      r6    r6    r7
+.line	423	loadnil       r7     0
+.line	424	gettable      r8    r1    k4 ; k4 = "bridge_down"
+.line	424	test          r8     0
+.line	424	jmp            0   l38
+.line	425	newtable      r8     0     2
+.line	426	newtable      r9     2     0
+.line	426	gettable     r10    r2    k0 ; k0 = 1
+.line	426	move         r11    r5
+.line	426	setlist       r9     2     1
+.line	426	settable      r8    k5    r9 ; k5 = "position"
+.line	427	newtable      r9     2     0
+.line	427	gettable     r10    r4    k7 ; k7 = 2
+.line	427	gettable     r11    r4    k0 ; k0 = 1
+.line	427	setlist       r9     2     1
+.line	427	settable      r8    k6    r9 ; k6 = "size"
+.line	428	move          r7    r8
+.line	429	gettable      r8    r0    k8 ; k8 = "bridge_exit"
+.line	429	newtable      r9     2     0
+.line	429	gettable     r10    r7    k5 ; k5 = "position"
+.line	429	gettable     r10   r10    k0 ; k0 = 1
+.line	429	gettable     r11    r7    k5 ; k5 = "position"
+.line	429	gettable     r11   r11    k7 ; k7 = 2
+.line	429	gettable     r12    r4    k0 ; k0 = 1
+.line	429	add          r11   r11   r12
+.line	429	sub          r11   r11    k0 ; k0 = 1
+.line	429	setlist       r9     2     1
+.line	429	settable      r8    r3    r9
+.line	429	jmp            0   l61
+.label	l38
+.line	431	newtable      r8     0     2
+.line	432	newtable      r9     2     0
+.line	432	move         r10    r5
+.line	432	gettable     r11    r2    k7 ; k7 = 2
+.line	432	setlist       r9     2     1
+.line	432	settable      r8    k5    r9 ; k5 = "position"
+.line	433	newtable      r9     2     0
+.line	433	gettable     r10    r4    k0 ; k0 = 1
+.line	433	gettable     r11    r4    k7 ; k7 = 2
+.line	433	setlist       r9     2     1
+.line	433	settable      r8    k6    r9 ; k6 = "size"
+.line	434	move          r7    r8
+.line	435	gettable      r8    r0    k8 ; k8 = "bridge_exit"
+.line	435	newtable      r9     2     0
+.line	435	gettable     r10    r7    k5 ; k5 = "position"
+.line	435	gettable     r10   r10    k0 ; k0 = 1
+.line	435	gettable     r11    r4    k0 ; k0 = 1
+.line	435	add          r10   r10   r11
+.line	435	sub          r10   r10    k0 ; k0 = 1
+.line	435	gettable     r11    r7    k5 ; k5 = "position"
+.line	435	gettable     r11   r11    k7 ; k7 = 2
+.line	435	setlist       r9     2     1
+.line	435	settable      r8    r3    r9
+.label	l61
+.line	438	gettabup      r8    u0    k9 ; k9 = "set_in_map"
+.line	438	gettable      r9    r0   k10 ; k10 = "map"
+.line	438	move         r10    r7
+.line	438	loadk        r11   k11 ; k11 = 0
+.line	438	move         r12    r6
+.line	438	call          r8     5     1
+.line	439	return        r0     1
+
+.function	main/f17
+
+.linedefined	441
+.lastlinedefined	536
+.numparams	4
+.is_vararg	0
+.maxstacksize	30
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	5	true
+.upvalue	null	6	true
+.upvalue	null	7	true
+
+.constant	k0	"map_positions"
+.constant	k1	"anchor_cache"
+.constant	k2	"is_monster"
+.constant	k3	true
+.constant	k4	"is_boss"
+.constant	k5	false
+.constant	k6	"size_mod"
+.constant	k7	1
+.constant	k8	"island_monsters"
+.constant	k9	"ipairs"
+.constant	k10	"enemy_units"
+.constant	k11	"by_id_sorted"
+.constant	k12	"id"
+.constant	k13	"units"
+.constant	k14	"by_id"
+.constant	k15	"unit_id"
+.constant	k16	"log"
+.constant	k17	"warning"
+.constant	k18	"Unit info missing for id:"
+.constant	k19	"unit_type"
+.constant	k20	"pet"
+.constant	k21	"monsters"
+.constant	k22	"level"
+.constant	k23	"stars"
+.constant	k24	"sp"
+.constant	k25	"power"
+.constant	k26	"config_id"
+.constant	k27	"grid_pos"
+.constant	k28	"position"
+.constant	k29	"skin_id"
+.constant	k30	"skins"
+.constant	k31	"hero_id"
+.constant	k32	"active_skin"
+.constant	k33	"create_monster_unit"
+.constant	k34	"mp"
+.constant	k35	0
+.constant	k36	"table"
+.constant	k37	"insert"
+.constant	k38	"grid_to_iso"
+.constant	k39	2
+.constant	k40	"set_camp"
+.constant	k41	"camp"
+.constant	k42	"right"
+.constant	k43	"set_anchor"
+.constant	k44	"island_id"
+.constant	k45	"patrol_radius"
+.constant	k46	"radius"
+.constant	k47	"add_unit"
+.constant	k48	"right_info_list"
+.constant	k49	"def"
+.constant	k50	"rank"
+.constant	k51	"gs"
+.constant	k52	"math"
+.constant	k53	"ceil"
+.constant	k54	"defend_zone"
+.constant	k55	3
+.constant	k56	4
+.constant	k57	"size"
+.constant	k58	"unit"
+
+.line	442	test          r1     1
+.line	442	jmp            0    l4
+.line	443	return        r0     1
+.label	l4
+.line	446	gettable      r4    r0    k0 ; k0 = "map_positions"
+.line	446	gettable      r4    r4    r2
+.line	447	gettable      r5    r0    k1 ; k1 = "anchor_cache"
+.line	447	gettable      r5    r5    r2
+.line	448	newtable      r6     0     0
+.line	449	newtable      r7     0     3
+.line	450	settable      r7    k2    k3 ; k3 = true
+.line	451	settable      r7    k4    k5 ; k5 = false
+.line	452	settable      r7    k6    k7 ; k7 = 1
+.line	454	loadnil       r8     0
+.line	456	settable      r5    k8    r6 ; k8 = "island_monsters"
+.line	467	closure       r9    f0
+.line	469	gettabup     r10    u0    k9 ; k9 = "ipairs"
+.line	469	gettable     r11    r1   k10 ; k10 = "enemy_units"
+.line	469	gettable     r11   r11   k11 ; k11 = "by_id_sorted"
+.line	469	call         r10     2     4
+.line	469	jmp            0  l197
+.label	l21
+.line	470	gettable     r15   r14   k12 ; k12 = "id"
+.line	470	gettable     r15    r3   r15
+.line	470	test         r15     0
+.line	470	jmp            0   l26
+.line	470	jmp            0  l197
+.label	l26
+.line	472	gettabup     r15    u1   k13 ; k13 = "units"
+.line	472	gettable     r15   r15   k14 ; k14 = "by_id"
+.line	472	gettable     r16   r14   k15 ; k15 = "unit_id"
+.line	472	gettable     r15   r15   r16
+.line	472	test         r15     1
+.line	472	jmp            0   l38
+.line	473	gettabup     r15    u0   k16 ; k16 = "log"
+.line	473	gettable     r15   r15   k17 ; k17 = "warning"
+.line	473	loadk        r16   k18 ; k18 = "Unit info missing fo" (truncated)
+.line	473	gettable     r17   r14   k12 ; k12 = "id"
+.line	473	call         r15     3     1
+.line	473	jmp            0  l197
+.label	l38
+.line	475	gettabup     r15    u1   k13 ; k13 = "units"
+.line	475	gettable     r15   r15   k14 ; k14 = "by_id"
+.line	475	gettable     r16   r14   k15 ; k15 = "unit_id"
+.line	475	gettable     r15   r15   r16
+.line	476	gettable     r16   r15   k19 ; k19 = "unit_type"
+.line	476	gettabup     r17    u2   k19 ; k19 = "unit_type"
+.line	476	gettable     r17   r17   k20 ; k20 = "pet"
+.line	476	eq             1   r16   r17
+.line	476	jmp            0  l197
+.line	477	newtable     r16     0     1
+.line	477	newtable     r17     0     0
+.line	477	settable     r16   k21   r17 ; k21 = "monsters"
+.line	479	newtable     r17     0     6
+.line	480	gettable     r18   r14   k15 ; k15 = "unit_id"
+.line	480	settable     r17   k12   r18 ; k12 = "id"
+.line	481	settable     r17   k22    k7 ; k7 = 1
+.line	482	gettable     r18   r14   k23 ; k23 = "stars"
+.line	482	test         r18     1
+.line	482	jmp            0   l58
+.line	482	loadk        r18    k7 ; k7 = 1
+.label	l58
+.line	482	settable     r17   k23   r18 ; k23 = "stars"
+.line	483	gettable     r18   r14   k25 ; k25 = "power"
+.line	483	settable     r17   k24   r18 ; k24 = "sp"
+.line	484	gettable     r18   r14   k12 ; k12 = "id"
+.line	484	settable     r17   k26   r18 ; k26 = "config_id"
+.line	485	gettable     r18   r14   k28 ; k28 = "position"
+.line	485	settable     r17   k27   r18 ; k27 = "grid_pos"
+.line	488	gettable     r18   r14   k29 ; k29 = "skin_id"
+.line	488	test         r18     0
+.line	488	jmp            0   l80
+.line	489	gettabup     r18    u1   k30 ; k30 = "skins"
+.line	489	gettable     r18   r18   k14 ; k14 = "by_id"
+.line	489	gettable     r19   r14   k29 ; k29 = "skin_id"
+.line	489	gettable     r18   r18   r19
+.line	490	test         r18     0
+.line	490	jmp            0   l80
+.line	490	gettable     r19   r18   k31 ; k31 = "hero_id"
+.line	490	gettable     r20   r14   k12 ; k12 = "id"
+.line	490	eq             0   r19   r20
+.line	490	jmp            0   l80
+.line	491	gettable     r19   r14   k29 ; k29 = "skin_id"
+.line	491	settable     r17   k32   r19 ; k32 = "active_skin"
+.label	l80
+.line	495	gettable     r18    r0   k33 ; k33 = "create_monster_unit"
+.line	495	move         r19   r17
+.line	495	move         r20    r7
+.line	495	call         r18     3     2
+.line	496	settable     r18   k34   k35 ; k35 = 0
+.line	497	gettabup     r19    u0   k36 ; k36 = "table"
+.line	497	gettable     r19   r19   k37 ; k37 = "insert"
+.line	497	gettable     r20   r16   k21 ; k21 = "monsters"
+.line	497	move         r21   r18
+.line	497	call         r19     3     1
+.line	498	gettabup     r19    u0   k36 ; k36 = "table"
+.line	498	gettable     r19   r19   k37 ; k37 = "insert"
+.line	498	move         r20    r6
+.line	498	move         r21   r18
+.line	498	call         r19     3     1
+.line	500	gettabup     r19    u3   k38 ; k38 = "grid_to_iso"
+.line	500	gettable     r20    r4    k7 ; k7 = 1
+.line	500	gettable     r21   r14   k28 ; k28 = "position"
+.line	500	gettable     r21   r21    k7 ; k7 = 1
+.line	500	add          r20   r20   r21
+.line	500	gettable     r21    r4   k39 ; k39 = 2
+.line	500	gettable     r22   r14   k28 ; k28 = "position"
+.line	500	gettable     r22   r22   k39 ; k39 = 2
+.line	500	add          r21   r21   r22
+.line	500	call         r19     3     2
+.line	501	self         r20   r18   k40 ; k40 = "set_camp"
+.line	501	gettabup     r22    u2   k41 ; k41 = "camp"
+.line	501	gettable     r22   r22   k42 ; k42 = "right"
+.line	501	call         r20     3     1
+.line	502	self         r20   r18   k43 ; k43 = "set_anchor"
+.line	502	newtable     r22     0     4
+.line	503	gettable     r23    r5   k44 ; k44 = "island_id"
+.line	503	settable     r22   k44   r23 ; k44 = "island_id"
+.line	504	gettable     r23    r5   k45 ; k45 = "patrol_radius"
+.line	504	settable     r22   k45   r23 ; k45 = "patrol_radius"
+.line	505	gettable     r23    r5   k46 ; k46 = "radius"
+.line	505	settable     r22   k46   r23 ; k46 = "radius"
+.line	506	settable     r22   k28   r19 ; k28 = "position"
+.line	502	call         r20     3     1
+.line	508	settable     r18   k28   r19 ; k28 = "position"
+.line	509	self         r20    r0   k47 ; k47 = "add_unit"
+.line	509	move         r22   r18
+.line	509	call         r20     3     1
+.line	510	gettabup     r20    u0   k36 ; k36 = "table"
+.line	510	gettable     r20   r20   k37 ; k37 = "insert"
+.line	510	gettable     r21    r0   k48 ; k48 = "right_info_list"
+.line	510	newtable     r22     0     6
+.line	511	gettable     r23   r18   k49 ; k49 = "def"
+.line	511	gettable     r23   r23   k12 ; k12 = "id"
+.line	511	settable     r22   k12   r23 ; k12 = "id"
+.line	512	gettable     r23   r18   k23 ; k23 = "stars"
+.line	512	settable     r22   k23   r23 ; k23 = "stars"
+.line	513	gettable     r23   r18   k50 ; k50 = "rank"
+.line	513	settable     r22   k50   r23 ; k50 = "rank"
+.line	514	gettable     r23   r18   k22 ; k22 = "level"
+.line	514	settable     r22   k22   r23 ; k22 = "level"
+.line	515	gettable     r23   r18   k15 ; k15 = "unit_id"
+.line	515	settable     r22   k15   r23 ; k15 = "unit_id"
+.line	516	gettabup     r23    u0   k52 ; k52 = "math"
+.line	516	gettable     r23   r23   k53 ; k53 = "ceil"
+.line	516	gettable     r24   r18   k51 ; k51 = "gs"
+.line	516	call         r23     2     2
+.line	516	settable     r22   k51   r23 ; k51 = "gs"
+.line	510	call         r20     3     1
+.line	518	gettable     r20   r16   k21 ; k21 = "monsters"
+.line	518	settable      r5   k21   r20 ; k21 = "monsters"
+.line	519	move         r20    r9
+.line	519	move         r21   r16
+.line	519	newtable     r22     2     0
+.line	519	gettable     r23   r19    k7 ; k7 = 1
+.line	519	gettable     r24   r19   k39 ; k39 = 2
+.line	519	setlist      r22     2     1
+.line	519	call         r20     3     1
+.line	520	gettable     r20   r14   k54 ; k54 = "defend_zone"
+.line	520	test         r20     0
+.line	520	jmp            0  l197
+.line	520	gettable     r20   r14   k54 ; k54 = "defend_zone"
+.line	520	gettable     r20   r20    k7 ; k7 = 1
+.line	520	test         r20     0
+.line	520	jmp            0  l197
+.line	521	test          r8     1
+.line	521	jmp            0  l164
+.line	522	newtable     r20     0     0
+.line	522	move          r8   r20
+.label	l164
+.line	524	gettable     r20   r14   k54 ; k54 = "defend_zone"
+.line	524	gettable     r20   r20    k7 ; k7 = 1
+.line	524	gettable     r21   r14   k54 ; k54 = "defend_zone"
+.line	524	gettable     r21   r21   k39 ; k39 = 2
+.line	524	test         r21     1
+.line	524	jmp            0  l171
+.line	524	loadk        r21   k35 ; k35 = 0
+.label	l171
+.line	525	gettable     r22   r14   k54 ; k54 = "defend_zone"
+.line	525	gettable     r22   r22   k55 ; k55 = 3
+.line	525	test         r22     1
+.line	525	jmp            0  l176
+.line	525	loadk        r22   k35 ; k35 = 0
+.label	l176
+.line	525	gettable     r23   r14   k54 ; k54 = "defend_zone"
+.line	525	gettable     r23   r23   k56 ; k56 = 4
+.line	525	test         r23     1
+.line	525	jmp            0  l181
+.line	525	loadk        r23   k35 ; k35 = 0
+.label	l181
+.line	526	gettabup     r24    u0   k36 ; k36 = "table"
+.line	526	gettable     r24   r24   k37 ; k37 = "insert"
+.line	526	move         r25    r8
+.line	526	newtable     r26     0     3
+.line	527	newtable     r27     2     0
+.line	527	move         r28   r20
+.line	527	move         r29   r21
+.line	527	setlist      r27     2     1
+.line	527	settable     r26   k28   r27 ; k28 = "position"
+.line	528	newtable     r27     2     0
+.line	528	move         r28   r22
+.line	528	move         r29   r23
+.line	528	setlist      r27     2     1
+.line	528	settable     r26   k57   r27 ; k57 = "size"
+.line	529	settable     r26   k58   r18 ; k58 = "unit"
+.line	526	call         r24     3     1
+.label	l197
+.line	469	tforcall     r10     2
+.line	469	tforloop     r12   l21
+.line	535	return        r8     2
+.line	536	return        r0     1
+
+.function	main/f17/f0
+
+.linedefined	458
+.lastlinedefined	467
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	true
+.upvalue	null	5	true
+
+.constant	k0	"alive_monster_packs"
+.constant	k1	1
+.constant	k2	"anchor"
+.constant	k3	"island_id"
+.constant	k4	"patrol_radius"
+.constant	k5	"radius"
+.constant	k6	"position"
+
+.line	459	gettabup      r2    u0    k0 ; k0 = "alive_monster_packs"
+.line	459	len           r2    r2
+.line	459	add           r2    r2    k1 ; k1 = 1
+.line	460	gettabup      r3    u0    k0 ; k0 = "alive_monster_packs"
+.line	460	settable      r3    r2    r0
+.line	461	newtable      r3     0     4
+.line	462	gettabup      r4    u1    k3 ; k3 = "island_id"
+.line	462	settable      r3    k3    r4 ; k3 = "island_id"
+.line	463	gettabup      r4    u1    k4 ; k4 = "patrol_radius"
+.line	463	settable      r3    k4    r4 ; k4 = "patrol_radius"
+.line	464	gettabup      r4    u1    k5 ; k5 = "radius"
+.line	464	settable      r3    k5    r4 ; k5 = "radius"
+.line	465	settable      r3    k6    r1 ; k6 = "position"
+.line	466	settable      r0    k2    r3 ; k2 = "anchor"
+.line	467	return        r0     1
+
+.function	main/f18
+
+.linedefined	538
+.lastlinedefined	540
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	2	true
+
+.line	539	getupval      r2    u0
+.line	539	move          r3    r0
+.line	539	move          r4    r1
+.line	539	tailcall      r2     3
+.line	539	return        r2     0
+.line	540	return        r0     1
+
+.function	main/f19
+
+.linedefined	542
+.lastlinedefined	548
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.constant	k0	"type"
+.constant	k1	"collectable_chest"
+.constant	k2	"chest"
+
+.line	543	gettable      r2    r1    k0 ; k0 = "type"
+.line	543	eq             0    r2    k1 ; k1 = "collectable_chest"
+.line	543	jmp            0    l5
+.line	543	jmp            0    l8
+.label	l5
+.line	545	gettable      r2    r1    k0 ; k0 = "type"
+.line	545	eq             0    r2    k2 ; k2 = "chest"
+.line	545	jmp            0    l8
+.label	l8
+.line	548	return        r0     1
+
+.function	main/f20
+
+.linedefined	550
+.lastlinedefined	631
+.numparams	5
+.is_vararg	0
+.maxstacksize	25
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+.upvalue	null	5	true
+.upvalue	null	14	true
+.upvalue	null	10	true
+.upvalue	null	11	true
+.upvalue	null	9	true
+
+.constant	k0	"get_map_config"
+.constant	k1	"by_id_sorted"
+.constant	k2	0
+.constant	k3	"collectable"
+.constant	k4	"collectables"
+.constant	k5	"ipairs"
+.constant	k6	"id"
+.constant	k7	1
+.constant	k8	"position"
+.constant	k9	2
+.constant	k10	"grid_to_iso"
+.constant	k11	"isometric_tutorial_interest_point"
+.constant	k12	"by_type"
+.constant	k13	"collectable_chest"
+.constant	k14	"quality"
+.constant	k15	"isometric_tutorial_collectables"
+.constant	k16	"by_id"
+.constant	k17	"collectable_id"
+.constant	k18	"art_def"
+.constant	k19	"type"
+.constant	k20	"grid_position"
+.constant	k21	"size"
+.constant	k22	"max_hp"
+.constant	k23	"money_item_id"
+.constant	k24	"island_id"
+.constant	k25	"money"
+.constant	k26	"_interest_type"
+.constant	k27	"table"
+.constant	k28	"insert"
+.constant	k29	"chests"
+.constant	k30	"chest_type"
+.constant	k31	"persistent"
+.constant	k32	"chest"
+.constant	k33	"power"
+.constant	k34	"chest_id"
+.constant	k35	"interacted"
+.constant	k36	"persistent_chest"
+.constant	k37	"equipment"
+.constant	k38	"equipment_chest"
+.constant	k39	"main_hero_collect"
+.constant	k40	true
+.constant	k41	"battle"
+.constant	k42	"sp"
+.constant	k43	"interest_points"
+.constant	k44	"collectables_chest"
+
+.line	551	self          r5    r0    k0 ; k0 = "get_map_config"
+.line	551	call          r5     2     2
+.line	552	gettable      r6    r5    k1 ; k1 = "by_id_sorted"
+.line	553	test          r6     0
+.line	553	jmp            0    l9
+.line	553	len           r7    r6
+.line	553	eq             0    r7    k2 ; k2 = 0
+.line	553	jmp            0   l10
+.label	l9
+.line	554	return        r0     1
+.label	l10
+.line	556	gettable      r7    r4    k3 ; k3 = "collectable"
+.line	556	test          r7     1
+.line	556	jmp            0   l14
+.line	556	newtable      r7     0     0
+.label	l14
+.line	557	gettable      r8    r1    k4 ; k4 = "collectables"
+.line	558	test          r8     0
+.line	558	jmp            0   l78
+.line	559	gettabup      r9    u0    k5 ; k5 = "ipairs"
+.line	559	gettable     r10    r8    k1 ; k1 = "by_id_sorted"
+.line	559	call          r9     2     4
+.line	559	jmp            0   l76
+.label	l21
+.line	560	gettable     r14   r13    k6 ; k6 = "id"
+.line	560	gettable     r14    r7   r14
+.line	560	test         r14     0
+.line	560	jmp            0   l26
+.line	560	jmp            0   l76
+.label	l26
+.line	563	newtable     r14     2     0
+.line	563	gettable     r15    r2    k7 ; k7 = 1
+.line	563	gettable     r16   r13    k8 ; k8 = "position"
+.line	563	gettable     r16   r16    k7 ; k7 = 1
+.line	563	add          r15   r15   r16
+.line	563	gettable     r16    r2    k9 ; k9 = 2
+.line	563	gettable     r17   r13    k8 ; k8 = "position"
+.line	563	gettable     r17   r17    k9 ; k9 = 2
+.line	563	add          r16   r16   r17
+.line	563	setlist      r14     2     1
+.line	564	gettabup     r15    u1   k10 ; k10 = "grid_to_iso"
+.line	564	gettable     r16   r14    k7 ; k7 = 1
+.line	564	gettable     r17   r14    k9 ; k9 = 2
+.line	564	call         r15     3     2
+.line	565	gettabup     r16    u2   k11 ; k11 = "isometric_tutorial_i" (truncated)
+.line	565	gettable     r16   r16   k12 ; k12 = "by_type"
+.line	565	gettable     r16   r16   k13 ; k13 = "collectable_chest"
+.line	566	gettable     r17   r13   k14 ; k14 = "quality"
+.line	566	gettable     r17   r16   r17
+.line	567	gettabup     r18    u2   k15 ; k15 = "isometric_tutorial_c" (truncated)
+.line	567	gettable     r18   r18   k16 ; k16 = "by_id"
+.line	567	gettable     r19   r13   k17 ; k17 = "collectable_id"
+.line	567	gettable     r18   r18   r19
+.line	568	newtable     r19     0     9
+.line	569	gettable     r20   r13   k14 ; k14 = "quality"
+.line	569	settable     r19    k6   r20 ; k6 = "id"
+.line	570	settable     r19    k8   r15 ; k8 = "position"
+.line	571	settable     r19   k18   r17 ; k18 = "art_def"
+.line	572	settable     r19   k19   k13 ; k13 = "collectable_chest"
+.line	573	settable     r19   k20   r14 ; k20 = "grid_position"
+.line	574	gettable     r20   r17   k21 ; k21 = "size"
+.line	574	settable     r19   k21   r20 ; k21 = "size"
+.line	575	gettable     r20   r18   k22 ; k22 = "max_hp"
+.line	575	settable     r19   k22   r20 ; k22 = "max_hp"
+.line	576	gettable     r20   r13    k6 ; k6 = "id"
+.line	576	settable     r19   k23   r20 ; k23 = "money_item_id"
+.line	577	settable     r19   k24    r3 ; k24 = "island_id"
+.line	579	getupval     r20    u3
+.line	579	move         r21    r0
+.line	579	move         r22   r19
+.line	579	call         r20     3     2
+.line	580	gettable     r21   r18   k25 ; k25 = "money"
+.line	580	settable     r20   k25   r21 ; k25 = "money"
+.line	581	gettable     r21   r19   k19 ; k19 = "type"
+.line	581	settable     r20   k26   r21 ; k26 = "_interest_type"
+.line	582	gettabup     r21    u0   k27 ; k27 = "table"
+.line	582	gettable     r21   r21   k28 ; k28 = "insert"
+.line	582	gettable     r22    r0    k4 ; k4 = "collectables"
+.line	582	move         r23   r20
+.line	582	call         r21     3     1
+.label	l76
+.line	559	tforcall      r9     2
+.line	559	tforloop     r11   l21
+.label	l78
+.line	586	gettable      r9    r4   k29 ; k29 = "chests"
+.line	586	test          r9     1
+.line	586	jmp            0   l82
+.line	586	newtable      r9     0     0
+.label	l82
+.line	587	gettable     r10    r1   k29 ; k29 = "chests"
+.line	588	test         r10     0
+.line	588	jmp            0  l179
+.line	589	gettabup     r11    u0    k5 ; k5 = "ipairs"
+.line	589	gettable     r12   r10    k1 ; k1 = "by_id_sorted"
+.line	589	call         r11     2     4
+.line	589	jmp            0  l177
+.label	l89
+.line	590	gettable     r16   r15    k6 ; k6 = "id"
+.line	590	gettable     r16    r9   r16
+.line	590	test         r16     0
+.line	590	jmp            0   l97
+.line	590	gettable     r16   r15   k30 ; k30 = "chest_type"
+.line	590	eq             1   r16   k31 ; k31 = "persistent"
+.line	590	jmp            0   l97
+.line	590	jmp            0  l177
+.label	l97
+.line	593	gettabup     r16    u2   k11 ; k11 = "isometric_tutorial_i" (truncated)
+.line	593	gettable     r16   r16   k12 ; k12 = "by_type"
+.line	593	gettable     r16   r16   k32 ; k32 = "chest"
+.line	594	gettable     r17   r15   k14 ; k14 = "quality"
+.line	594	gettable     r17   r16   r17
+.line	595	test         r17     0
+.line	595	jmp            0  l177
+.line	596	newtable     r18     2     0
+.line	596	gettable     r19    r2    k7 ; k7 = 1
+.line	596	gettable     r20   r15    k8 ; k8 = "position"
+.line	596	gettable     r20   r20    k7 ; k7 = 1
+.line	596	add          r19   r19   r20
+.line	596	gettable     r20    r2    k9 ; k9 = 2
+.line	596	gettable     r21   r15    k8 ; k8 = "position"
+.line	596	gettable     r21   r21    k9 ; k9 = 2
+.line	596	add          r20   r20   r21
+.line	596	setlist      r18     2     1
+.line	597	gettabup     r19    u1   k10 ; k10 = "grid_to_iso"
+.line	597	gettable     r20   r18    k7 ; k7 = 1
+.line	597	gettable     r21   r18    k9 ; k9 = 2
+.line	597	call         r19     3     2
+.line	598	newtable     r20     0    10
+.line	599	gettable     r21   r15   k14 ; k14 = "quality"
+.line	599	settable     r20    k6   r21 ; k6 = "id"
+.line	600	settable     r20    k8   r19 ; k8 = "position"
+.line	601	settable     r20   k18   r17 ; k18 = "art_def"
+.line	602	settable     r20   k19   k32 ; k32 = "chest"
+.line	603	settable     r20   k20   r18 ; k20 = "grid_position"
+.line	604	gettable     r21   r17   k21 ; k21 = "size"
+.line	604	settable     r20   k21   r21 ; k21 = "size"
+.line	605	gettable     r21   r15   k33 ; k33 = "power"
+.line	605	settable     r20   k33   r21 ; k33 = "power"
+.line	606	gettable     r21   r15    k6 ; k6 = "id"
+.line	606	settable     r20   k34   r21 ; k34 = "chest_id"
+.line	607	settable     r20   k24    r3 ; k24 = "island_id"
+.line	608	gettable     r21   r15    k6 ; k6 = "id"
+.line	608	gettable     r21    r9   r21
+.line	608	settable     r20   k35   r21 ; k35 = "interacted"
+.line	611	loadnil      r21     0
+.line	612	gettable     r22   r15   k30 ; k30 = "chest_type"
+.line	612	eq             0   r22   k31 ; k31 = "persistent"
+.line	612	jmp            0  l146
+.line	613	settable     r20   k19   k36 ; k36 = "persistent_chest"
+.line	614	getupval     r22    u4
+.line	614	move         r23    r0
+.line	614	move         r24   r20
+.line	614	call         r22     3     2
+.line	614	move         r21   r22
+.line	614	jmp            0  l161
+.label	l146
+.line	615	gettable     r22   r15   k30 ; k30 = "chest_type"
+.line	615	eq             0   r22   k37 ; k37 = "equipment"
+.line	615	jmp            0  l156
+.line	616	settable     r20   k19   k38 ; k38 = "equipment_chest"
+.line	617	getupval     r22    u5
+.line	617	move         r23    r0
+.line	617	move         r24   r20
+.line	617	call         r22     3     2
+.line	617	move         r21   r22
+.line	617	jmp            0  l161
+.label	l156
+.line	619	getupval     r22    u6
+.line	619	move         r23    r0
+.line	619	move         r24   r20
+.line	619	call         r22     3     2
+.line	619	move         r21   r22
+.label	l161
+.line	621	gettable     r22   r20   k19 ; k19 = "type"
+.line	621	settable     r21   k26   r22 ; k26 = "_interest_type"
+.line	622	settable     r21   k39   k40 ; k40 = true
+.line	623	settable     r21   k41    r0 ; k41 = "battle"
+.line	624	gettable     r22   r15   k33 ; k33 = "power"
+.line	624	settable     r21   k42   r22 ; k42 = "sp"
+.line	625	gettabup     r22    u0   k27 ; k27 = "table"
+.line	625	gettable     r22   r22   k28 ; k28 = "insert"
+.line	625	gettable     r23    r0   k43 ; k43 = "interest_points"
+.line	625	move         r24   r21
+.line	625	call         r22     3     1
+.line	626	gettabup     r22    u0   k27 ; k27 = "table"
+.line	626	gettable     r22   r22   k28 ; k28 = "insert"
+.line	626	gettable     r23    r0   k44 ; k44 = "collectables_chest"
+.line	626	move         r24   r21
+.line	626	call         r22     3     1
+.label	l177
+.line	589	tforcall     r11     2
+.line	589	tforloop     r13   l89
+.label	l179
+.line	631	return        r0     1
+
+.function	main/f21
+
+.linedefined	633
+.lastlinedefined	644
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.constant	k0	"foreach_alive_unit"
+.constant	k1	"player_camp"
+.constant	k2	"current_skill"
+.constant	k3	"interrupt"
+.constant	k4	"remove_all_buffs"
+.constant	k5	"delegate"
+.constant	k6	"point_interact"
+
+.line	634	self          r2    r0    k0 ; k0 = "foreach_alive_unit"
+.line	634	gettable      r4    r0    k1 ; k1 = "player_camp"
+.line	634	call          r2     3     4
+.line	634	jmp            0   l13
+.label	l5
+.line	635	gettable      r6    r5    k2 ; k2 = "current_skill"
+.line	635	test          r6     0
+.line	635	jmp            0   l11
+.line	636	gettable      r6    r5    k2 ; k2 = "current_skill"
+.line	636	self          r6    r6    k3 ; k3 = "interrupt"
+.line	636	call          r6     2     1
+.label	l11
+.line	638	self          r6    r5    k4 ; k4 = "remove_all_buffs"
+.line	638	call          r6     2     1
+.label	l13
+.line	634	tforcall      r2     1
+.line	634	tforloop      r4    l5
+.line	641	gettable      r2    r0    k5 ; k5 = "delegate"
+.line	641	test          r2     0
+.line	641	jmp            0   l22
+.line	642	gettable      r2    r0    k5 ; k5 = "delegate"
+.line	642	self          r2    r2    k6 ; k6 = "point_interact"
+.line	642	move          r4    r1
+.line	642	call          r2     3     1
+.label	l22
+.line	644	return        r0     1
+
+.function	main/f22
+
+.linedefined	646
+.lastlinedefined	658
+.numparams	4
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	16	true
+
+.constant	k0	"is_monster"
+.constant	k1	"_defend_cache"
+.constant	k2	"pairs"
+.constant	k3	"map"
+.constant	k4	nil
+.constant	k5	"baseclass"
+.constant	k6	"on_unit_die"
+
+.line	647	self          r4    r1    k0 ; k0 = "is_monster"
+.line	647	call          r4     2     2
+.line	647	test          r4     0
+.line	647	jmp            0   l27
+.line	648	gettable      r4    r1    k1 ; k1 = "_defend_cache"
+.line	648	test          r4     0
+.line	648	jmp            0   l27
+.line	649	gettabup      r4    u0    k2 ; k2 = "pairs"
+.line	649	gettable      r5    r1    k1 ; k1 = "_defend_cache"
+.line	649	test          r5     1
+.line	649	jmp            0   l13
+.line	649	newtable      r5     0     0
+.label	l13
+.line	649	call          r4     2     4
+.line	649	jmp            0   l24
+.label	l15
+.line	650	gettabup      r9    u0    k2 ; k2 = "pairs"
+.line	650	move         r10    r8
+.line	650	call          r9     2     4
+.line	650	jmp            0   l22
+.label	l19
+.line	651	gettable     r14    r0    k3 ; k3 = "map"
+.line	651	gettable     r14   r14    r7
+.line	651	settable     r14   r12   r13
+.label	l22
+.line	650	tforcall      r9     2
+.line	650	tforloop     r11   l19
+.label	l24
+.line	649	tforcall      r4     2
+.line	649	tforloop      r6   l15
+.line	654	settable      r1    k1    k4 ; k4 = nil
+.label	l27
+.line	657	gettabup      r4    u1    k5 ; k5 = "baseclass"
+.line	657	gettable      r4    r4    k6 ; k6 = "on_unit_die"
+.line	657	move          r5    r0
+.line	657	move          r6    r1
+.line	657	move          r7    r2
+.line	657	move          r8    r3
+.line	657	call          r4     5     1
+.line	658	return        r0     1
+
+.function	main/f23
+
+.linedefined	660
+.lastlinedefined	662
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.constant	k0	0
+
+.line	661	loadk         r1    k0 ; k0 = 0
+.line	661	loadk         r2    k0 ; k0 = 0
+.line	661	return        r1     3
+.line	662	return        r0     1
+
+.function	main/f24
+
+.linedefined	664
+.lastlinedefined	681
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"main_hero"
+.constant	k1	"math"
+.constant	k2	"huge"
+.constant	k3	"ipairs"
+.constant	k4	"task_points"
+.constant	k5	"is_reachable"
+.constant	k6	"calc_distance_linear"
+.constant	k7	"position"
+.constant	k8	"center_position"
+.constant	k9	"nearest_poi"
+
+.line	665	gettable      r1    r0    k0 ; k0 = "main_hero"
+.line	665	test          r1     0
+.line	665	jmp            0   l32
+.line	666	gettabup      r1    u0    k1 ; k1 = "math"
+.line	666	gettable      r1    r1    k2 ; k2 = "huge"
+.line	667	loadnil       r2     0
+.line	668	gettabup      r3    u0    k3 ; k3 = "ipairs"
+.line	668	gettable      r4    r0    k4 ; k4 = "task_points"
+.line	668	call          r3     2     4
+.line	668	jmp            0   l24
+.label	l11
+.line	669	self          r8    r7    k5 ; k5 = "is_reachable"
+.line	669	call          r8     2     2
+.line	669	test          r8     0
+.line	669	jmp            0   l24
+.line	670	gettabup      r8    u1    k6 ; k6 = "calc_distance_linear"
+.line	670	gettable      r9    r0    k0 ; k0 = "main_hero"
+.line	670	gettable      r9    r9    k7 ; k7 = "position"
+.line	670	gettable     r10    r7    k8 ; k8 = "center_position"
+.line	670	call          r8     3     2
+.line	671	lt             0    r8    r1
+.line	671	jmp            0   l24
+.line	672	move          r1    r8
+.line	673	move          r2    r7
+.label	l24
+.line	668	tforcall      r3     2
+.line	668	tforloop      r5   l11
+.line	677	test          r2     0
+.line	677	jmp            0   l32
+.line	677	gettable      r3    r0    k9 ; k9 = "nearest_poi"
+.line	677	eq             1    r2    r3
+.line	677	jmp            0   l32
+.line	678	settable      r0    k9    r2 ; k9 = "nearest_poi"
+.label	l32
+.line	681	return        r0     1
+
+.function	main/f25
+
+.linedefined	683
+.lastlinedefined	685
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.constant	k0	"do_die"
+
+.line	684	self          r2    r1    k0 ; k0 = "do_die"
+.line	684	call          r2     2     1
+.line	685	return        r0     1
+
+.function	main/f26
+
+.linedefined	687
+.lastlinedefined	699
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.constant	k0	"main_hero"
+.constant	k1	"stop_move"
+.constant	k2	"knock_up"
+.constant	k3	0.5
+.constant	k4	"direction"
+.constant	k5	-1
+.constant	k6	100
+.constant	k7	5
+.constant	k8	"is_alive"
+.constant	k9	"interacted"
+.constant	k10	false
+.constant	k11	"activator"
+.constant	k12	"time_to_activation"
+.constant	k13	3
+.constant	k14	"delegate"
+.constant	k15	"start_animation"
+.constant	k16	"atk"
+.constant	k17	"add_animation"
+.constant	k18	"Idle"
+
+.line	688	gettable      r2    r0    k0 ; k0 = "main_hero"
+.line	688	test          r2     0
+.line	688	jmp            0   l18
+.line	689	gettable      r2    r0    k0 ; k0 = "main_hero"
+.line	689	self          r2    r2    k1 ; k1 = "stop_move"
+.line	689	call          r2     2     1
+.line	690	gettable      r2    r0    k0 ; k0 = "main_hero"
+.line	690	self          r2    r2    k2 ; k2 = "knock_up"
+.line	690	loadk         r4    k3 ; k3 = 0.5
+.line	690	newtable      r5     2     0
+.line	690	gettable      r6    r0    k0 ; k0 = "main_hero"
+.line	690	gettable      r6    r6    k4 ; k4 = "direction"
+.line	690	mul           r6    k5    r6 ; k5 = -1
+.line	690	mul           r6    r6    k6 ; k6 = 100
+.line	690	loadk         r7    k7 ; k7 = 5
+.line	690	setlist       r5     2     1
+.line	690	call          r2     4     1
+.label	l18
+.line	693	test          r1     0
+.line	693	jmp            0   l37
+.line	693	self          r2    r1    k8 ; k8 = "is_alive"
+.line	693	call          r2     2     2
+.line	693	test          r2     0
+.line	693	jmp            0   l37
+.line	694	settable      r1    k9   k10 ; k10 = false
+.line	695	gettable      r2    r1   k11 ; k11 = "activator"
+.line	695	settable      r2   k12   k13 ; k13 = 3
+.line	696	gettable      r2    r1   k14 ; k14 = "delegate"
+.line	696	self          r2    r2   k15 ; k15 = "start_animation"
+.line	696	loadk         r4   k16 ; k16 = "atk"
+.line	696	loadbool      r5     0     0
+.line	696	call          r2     4     1
+.line	697	gettable      r2    r1   k14 ; k14 = "delegate"
+.line	697	self          r2    r2   k17 ; k17 = "add_animation"
+.line	697	loadk         r4   k18 ; k18 = "Idle"
+.line	697	loadbool      r5     1     0
+.line	697	call          r2     4     1
+.label	l37
+.line	699	return        r0     1
+
+.function	main/f27
+
+.linedefined	701
+.lastlinedefined	703
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.constant	k0	"push_away_hero"
+
+.line	702	self          r2    r0    k0 ; k0 = "push_away_hero"
+.line	702	move          r4    r1
+.line	702	call          r2     3     1
+.line	703	return        r0     1
+
+.function	main/f28
+
+.linedefined	705
+.lastlinedefined	717
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.constant	k0	"main_hero"
+.constant	k1	"position"
+.constant	k2	1
+.constant	k3	60
+.constant	k4	2
+.constant	k5	30
+.constant	k6	"prev_position"
+.constant	k7	"tower_poi"
+.constant	k8	"activator"
+.constant	k9	"time_to_activation"
+.constant	k10	1.5
+.constant	k11	"delegate"
+.constant	k12	"start_animation"
+.constant	k13	"Loop"
+
+.line	706	gettable      r2    r0    k0 ; k0 = "main_hero"
+.line	706	test          r2     0
+.line	706	jmp            0   l38
+.line	707	gettable      r2    r0    k0 ; k0 = "main_hero"
+.line	707	gettable      r2    r2    k1 ; k1 = "position"
+.line	708	gettable      r3    r0    k0 ; k0 = "main_hero"
+.line	708	newtable      r4     2     0
+.line	708	gettable      r5    r2    k2 ; k2 = 1
+.line	708	add           r5    r5    k3 ; k3 = 60
+.line	708	gettable      r6    r2    k4 ; k4 = 2
+.line	708	add           r6    r6    k5 ; k5 = 30
+.line	708	setlist       r4     2     1
+.line	708	settable      r3    k1    r4 ; k1 = "position"
+.line	709	gettable      r3    r0    k0 ; k0 = "main_hero"
+.line	709	newtable      r4     2     0
+.line	709	gettable      r5    r2    k2 ; k2 = 1
+.line	709	add           r5    r5    k3 ; k3 = 60
+.line	709	gettable      r6    r2    k4 ; k4 = 2
+.line	709	add           r6    r6    k5 ; k5 = 30
+.line	709	setlist       r4     2     1
+.line	709	settable      r3    k6    r4 ; k6 = "prev_position"
+.line	710	gettable      r3    r1    k7 ; k7 = "tower_poi"
+.line	710	test          r3     0
+.line	710	jmp            0   l38
+.line	711	gettable      r3    r1    k7 ; k7 = "tower_poi"
+.line	711	gettable      r3    r3    k8 ; k8 = "activator"
+.line	711	settable      r3    k9   k10 ; k10 = 1.5
+.line	712	gettable      r3    r1    k7 ; k7 = "tower_poi"
+.line	712	gettable      r3    r3   k11 ; k11 = "delegate"
+.line	712	test          r3     0
+.line	712	jmp            0   l38
+.line	713	gettable      r3    r1    k7 ; k7 = "tower_poi"
+.line	713	gettable      r3    r3   k11 ; k11 = "delegate"
+.line	713	self          r3    r3   k12 ; k12 = "start_animation"
+.line	713	loadk         r5   k13 ; k13 = "Loop"
+.line	713	loadbool      r6     1     0
+.line	713	call          r3     4     1
+.label	l38
+.line	717	return        r0     1
+
+.function	main/f29
+
+.linedefined	719
+.lastlinedefined	730
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"anchor"
+.constant	k1	"island_id"
+.constant	k2	"proto"
+.constant	k3	"config_id"
+.constant	k4	"save_killed_monsters"
+.constant	k5	"table"
+.constant	k6	"insert"
+.constant	k7	"delegate"
+.constant	k8	"main_hero"
+.constant	k9	"create_light_effect"
+
+.line	720	gettable      r2    r1    k0 ; k0 = "anchor"
+.line	720	gettable      r2    r2    k1 ; k1 = "island_id"
+.line	721	gettable      r3    r1    k2 ; k2 = "proto"
+.line	721	gettable      r3    r3    k3 ; k3 = "config_id"
+.line	722	gettable      r4    r0    k4 ; k4 = "save_killed_monsters"
+.line	722	gettable      r4    r4    r2
+.line	722	test          r4     1
+.line	722	jmp            0   l12
+.line	723	gettable      r4    r0    k4 ; k4 = "save_killed_monsters"
+.line	723	newtable      r5     0     0
+.line	723	settable      r4    r2    r5
+.label	l12
+.line	726	gettabup      r4    u0    k5 ; k5 = "table"
+.line	726	gettable      r4    r4    k6 ; k6 = "insert"
+.line	726	gettable      r5    r0    k4 ; k4 = "save_killed_monsters"
+.line	726	gettable      r5    r5    r2
+.line	726	move          r6    r3
+.line	726	call          r4     3     1
+.line	727	gettable      r4    r0    k7 ; k7 = "delegate"
+.line	727	test          r4     0
+.line	727	jmp            0   l29
+.line	727	gettable      r4    r0    k8 ; k8 = "main_hero"
+.line	727	test          r4     0
+.line	727	jmp            0   l29
+.line	728	gettable      r4    r0    k7 ; k7 = "delegate"
+.line	728	self          r4    r4    k9 ; k9 = "create_light_effect"
+.line	728	move          r6    r1
+.line	728	gettable      r7    r0    k8 ; k8 = "main_hero"
+.line	728	call          r4     4     1
+.label	l29
+.line	730	return        r0     1
+
+.function	main/f30
+
+.linedefined	732
+.lastlinedefined	740
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"proto"
+.constant	k1	"island_id"
+.constant	k2	"config_id"
+.constant	k3	"save_killed_battle_monsters"
+.constant	k4	"table"
+.constant	k5	"insert"
+
+.line	733	gettable      r2    r1    k0 ; k0 = "proto"
+.line	733	gettable      r2    r2    k1 ; k1 = "island_id"
+.line	734	gettable      r3    r1    k0 ; k0 = "proto"
+.line	734	gettable      r3    r3    k2 ; k2 = "config_id"
+.line	735	gettable      r4    r0    k3 ; k3 = "save_killed_battle_m" (truncated)
+.line	735	gettable      r4    r4    r2
+.line	735	test          r4     1
+.line	735	jmp            0   l12
+.line	736	gettable      r4    r0    k3 ; k3 = "save_killed_battle_m" (truncated)
+.line	736	newtable      r5     0     0
+.line	736	settable      r4    r2    r5
+.label	l12
+.line	739	gettabup      r4    u0    k4 ; k4 = "table"
+.line	739	gettable      r4    r4    k5 ; k5 = "insert"
+.line	739	gettable      r5    r0    k3 ; k3 = "save_killed_battle_m" (truncated)
+.line	739	gettable      r5    r5    r2
+.line	739	move          r6    r3
+.line	739	call          r4     3     1
+.line	740	return        r0     1
+
+.function	main/f31
+
+.linedefined	742
+.lastlinedefined	751
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"table"
+.constant	k2	"insert"
+.constant	k3	"island_id"
+.constant	k4	"units"
+.constant	k5	"sort"
+
+.line	743	newtable      r1     0     0
+.line	745	gettabup      r2    u0    k0 ; k0 = "pairs"
+.line	745	move          r3    r0
+.line	745	call          r2     2     4
+.line	745	jmp            0   l13
+.label	l6
+.line	746	gettabup      r7    u0    k1 ; k1 = "table"
+.line	746	gettable      r7    r7    k2 ; k2 = "insert"
+.line	746	move          r8    r1
+.line	746	newtable      r9     0     2
+.line	746	settable      r9    k3    r5 ; k3 = "island_id"
+.line	746	settable      r9    k4    r6 ; k4 = "units"
+.line	746	call          r7     3     1
+.label	l13
+.line	745	tforcall      r2     2
+.line	745	tforloop      r4    l6
+.line	748	gettabup      r2    u0    k1 ; k1 = "table"
+.line	748	gettable      r2    r2    k5 ; k5 = "sort"
+.line	748	move          r3    r1
+.line	748	closure       r4    f0
+.line	748	call          r2     3     1
+.line	750	return        r1     2
+.line	751	return        r0     1
+
+.function	main/f31/f0
+
+.linedefined	748
+.lastlinedefined	748
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.constant	k0	"island_id"
+
+.line	748	gettable      r2    r0    k0 ; k0 = "island_id"
+.line	748	gettable      r3    r1    k0 ; k0 = "island_id"
+.line	748	lt             1    r2    r3
+.line	748	jmp            0    l6
+.line	748	loadbool      r2     0     1
+.label	l6
+.line	748	loadbool      r2     1     0
+.line	748	return        r2     2
+.line	748	return        r0     1
+
+.function	main/f32
+
+.linedefined	753
+.lastlinedefined	765
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	18	true
+
+.constant	k0	"hp"
+.constant	k1	"main_hero"
+.constant	k2	"sp"
+.constant	k3	0
+.constant	k4	"killed_monsters"
+.constant	k5	"save_killed_monsters"
+.constant	k6	"killed_battle_monsters"
+.constant	k7	"save_killed_battle_monsters"
+.constant	k8	"chests_collected"
+
+.line	754	newtable      r1     0     0
+.line	756	gettable      r2    r0    k1 ; k1 = "main_hero"
+.line	756	test          r2     0
+.line	756	jmp            0    l9
+.line	756	gettable      r2    r0    k1 ; k1 = "main_hero"
+.line	756	gettable      r2    r2    k2 ; k2 = "sp"
+.line	756	test          r2     1
+.line	756	jmp            0   l10
+.label	l9
+.line	756	loadk         r2    k3 ; k3 = 0
+.label	l10
+.line	756	settable      r1    k0    r2 ; k0 = "hp"
+.line	757	getupval      r2    u0
+.line	757	gettable      r3    r0    k5 ; k5 = "save_killed_monsters"
+.line	757	call          r2     2     2
+.line	757	settable      r1    k4    r2 ; k4 = "killed_monsters"
+.line	758	newtable      r2     0     0
+.line	758	settable      r0    k5    r2 ; k5 = "save_killed_monsters"
+.line	760	getupval      r2    u0
+.line	760	gettable      r3    r0    k7 ; k7 = "save_killed_battle_m" (truncated)
+.line	760	call          r2     2     2
+.line	760	settable      r1    k6    r2 ; k6 = "killed_battle_monste" (truncated)
+.line	761	newtable      r2     0     0
+.line	761	settable      r0    k7    r2 ; k7 = "save_killed_battle_m" (truncated)
+.line	762	newtable      r2     0     0
+.line	762	settable      r1    k8    r2 ; k8 = "chests_collected"
+.line	764	return        r1     2
+.line	765	return        r0     1
+
+.function	main/f33
+
+.linedefined	767
+.lastlinedefined	810
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	7	true
+.upvalue	null	14	true
+.upvalue	null	0	false
+
+.constant	k0	"island_id"
+.constant	k1	1
+.constant	k2	"map_positions"
+.constant	k3	0
+.constant	k4	"mirror"
+.constant	k5	"barricades"
+.constant	k6	"size"
+.constant	k7	0.5
+.constant	k8	"origin"
+.constant	k9	190
+.constant	k10	135
+.constant	k11	77
+.constant	k12	125
+.constant	k13	"animation"
+.constant	k14	"barricade_name"
+.constant	k15	"fence"
+.constant	k16	"animation_scale"
+.constant	k17	"position"
+.constant	k18	2
+.constant	k19	"grid_to_iso"
+.constant	k20	"block_zone"
+.constant	k21	3
+.constant	k22	4
+.constant	k23	"grid_position"
+.constant	k24	"art_def"
+.constant	k25	"max_hp"
+.constant	k26	"hp"
+.constant	k27	"register_collectable"
+.constant	k28	"destructible"
+.constant	k29	false
+.constant	k30	"table"
+.constant	k31	"insert"
+.constant	k32	"collectables"
+
+.line	768	gettable      r2    r1    k0 ; k0 = "island_id"
+.line	768	test          r2     1
+.line	768	jmp            0    l5
+.line	768	loadk         r2    k1 ; k1 = 1
+.label	l5
+.line	769	gettable      r3    r0    k2 ; k2 = "map_positions"
+.line	769	gettable      r3    r3    r2
+.line	769	test          r3     1
+.line	769	jmp            0   l13
+.line	769	newtable      r3     2     0
+.line	769	loadk         r4    k3 ; k3 = 0
+.line	769	loadk         r5    k3 ; k3 = 0
+.line	769	setlist       r3     2     1
+.label	l13
+.line	770	gettable      r4    r1    k4 ; k4 = "mirror"
+.line	771	gettable      r5    r0    k5 ; k5 = "barricades"
+.line	771	test          r5     1
+.line	771	jmp            0   l19
+.line	772	newtable      r5     0     0
+.line	772	settable      r0    k5    r5 ; k5 = "barricades"
+.label	l19
+.line	774	gettable      r5    r0    k5 ; k5 = "barricades"
+.line	774	gettable      r5    r5    r2
+.line	774	test          r5     1
+.line	774	jmp            0   l26
+.line	775	gettable      r5    r0    k5 ; k5 = "barricades"
+.line	775	newtable      r6     0     0
+.line	775	settable      r5    r2    r6
+.label	l26
+.line	777	gettable      r5    r1    k6 ; k6 = "size"
+.line	777	test          r5     1
+.line	777	jmp            0   l30
+.line	777	loadk         r5    k7 ; k7 = 0.5
+.label	l30
+.line	778	newtable      r6     0     5
+.line	779	test          r4     0
+.line	779	jmp            0   l39
+.line	779	newtable      r7     2     0
+.line	779	loadk         r8    k9 ; k9 = 190
+.line	779	loadk         r9   k10 ; k10 = 135
+.line	779	setlist       r7     2     1
+.line	779	test          r7     1
+.line	779	jmp            0   l43
+.label	l39
+.line	779	newtable      r7     2     0
+.line	779	loadk         r8   k11 ; k11 = 77
+.line	779	loadk         r9   k12 ; k12 = 125
+.line	779	setlist       r7     2     1
+.label	l43
+.line	779	settable      r6    k8    r7 ; k8 = "origin"
+.line	780	gettable      r7    r1   k14 ; k14 = "barricade_name"
+.line	780	test          r7     1
+.line	780	jmp            0   l48
+.line	780	loadk         r7   k15 ; k15 = "fence"
+.label	l48
+.line	780	settable      r6   k13    r7 ; k13 = "animation"
+.line	781	newtable      r7     2     0
+.line	781	loadk         r8    k1 ; k1 = 1
+.line	781	loadk         r9    k1 ; k1 = 1
+.line	781	setlist       r7     2     1
+.line	781	settable      r6    k6    r7 ; k6 = "size"
+.line	782	settable      r6    k4    r4 ; k4 = "mirror"
+.line	783	settable      r6   k16    r5 ; k16 = "animation_scale"
+.line	785	gettable      r7    r1   k17 ; k17 = "position"
+.line	787	newtable      r8     2     0
+.line	787	gettable      r9    r3    k1 ; k1 = 1
+.line	787	gettable     r10    r7    k1 ; k1 = 1
+.line	787	add           r9    r9   r10
+.line	787	gettable     r10    r3   k18 ; k18 = 2
+.line	787	gettable     r11    r7   k18 ; k18 = 2
+.line	787	add          r10   r10   r11
+.line	787	setlist       r8     2     1
+.line	788	gettabup      r9    u0   k19 ; k19 = "grid_to_iso"
+.line	788	gettable     r10    r8    k1 ; k1 = 1
+.line	788	gettable     r11    r8   k18 ; k18 = 2
+.line	788	call          r9     3     2
+.line	789	newtable     r10     2     0
+.line	789	gettable     r11    r6    k6 ; k6 = "size"
+.line	789	gettable     r11   r11    k1 ; k1 = 1
+.line	789	gettable     r12    r6    k6 ; k6 = "size"
+.line	789	gettable     r12   r12   k18 ; k18 = 2
+.line	789	setlist      r10     2     1
+.line	790	gettable     r11    r1   k20 ; k20 = "block_zone"
+.line	790	test         r11     0
+.line	790	jmp            0   l94
+.line	791	gettable     r11    r3    k1 ; k1 = 1
+.line	791	gettable     r12    r1   k20 ; k20 = "block_zone"
+.line	791	gettable     r12   r12    k1 ; k1 = 1
+.line	791	add          r11   r11   r12
+.line	791	settable      r8    k1   r11 ; k1 = 1
+.line	792	gettable     r11    r3   k18 ; k18 = 2
+.line	792	gettable     r12    r1   k20 ; k20 = "block_zone"
+.line	792	gettable     r12   r12   k18 ; k18 = 2
+.line	792	add          r11   r11   r12
+.line	792	settable      r8   k18   r11 ; k18 = 2
+.line	793	gettable     r11    r1   k20 ; k20 = "block_zone"
+.line	793	gettable     r11   r11   k21 ; k21 = 3
+.line	793	settable     r10    k1   r11 ; k1 = 1
+.line	794	gettable     r11    r1   k20 ; k20 = "block_zone"
+.line	794	gettable     r11   r11   k22 ; k22 = 4
+.line	794	settable     r10   k18   r11 ; k18 = 2
+.label	l94
+.line	796	newtable     r11     0     6
+.line	797	settable     r11   k17    r9 ; k17 = "position"
+.line	798	settable     r11   k23    r8 ; k23 = "grid_position"
+.line	799	settable     r11    k6   r10 ; k6 = "size"
+.line	800	settable     r11   k24    r6 ; k24 = "art_def"
+.line	801	settable     r11   k25    k1 ; k1 = 1
+.line	802	settable     r11   k26    k1 ; k1 = 1
+.line	804	getupval     r12    u1
+.line	804	move         r13    r0
+.line	804	move         r14   r11
+.line	804	call         r12     3     2
+.line	805	self         r13    r0   k27 ; k27 = "register_collectable"
+.line	805	move         r15   r12
+.line	805	call         r13     3     1
+.line	806	settable     r12   k28   k29 ; k29 = false
+.line	807	gettabup     r13    u2   k30 ; k30 = "table"
+.line	807	gettable     r13   r13   k31 ; k31 = "insert"
+.line	807	gettable     r14    r0    k5 ; k5 = "barricades"
+.line	807	gettable     r14   r14    r2
+.line	807	move         r15   r12
+.line	807	call         r13     3     1
+.line	808	gettabup     r13    u2   k30 ; k30 = "table"
+.line	808	gettable     r13   r13   k31 ; k31 = "insert"
+.line	808	gettable     r14    r0   k32 ; k32 = "collectables"
+.line	808	move         r15   r12
+.line	808	call         r13     3     1
+.line	810	return        r0     1
+
+.function	main/f34
+
+.linedefined	812
+.lastlinedefined	817
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"barricades"
+.constant	k1	"ipairs"
+.constant	k2	"do_die"
+
+.line	813	gettable      r2    r0    k0 ; k0 = "barricades"
+.line	813	test          r2     1
+.line	813	jmp            0    l5
+.line	813	newtable      r2     0     0
+.label	l5
+.line	813	gettable      r2    r2    r1
+.line	813	test          r2     1
+.line	813	jmp            0    l9
+.line	813	newtable      r2     0     0
+.label	l9
+.line	814	gettabup      r3    u0    k1 ; k1 = "ipairs"
+.line	814	move          r4    r2
+.line	814	call          r3     2     4
+.line	814	jmp            0   l15
+.label	l13
+.line	815	self          r8    r7    k2 ; k2 = "do_die"
+.line	815	call          r8     2     1
+.label	l15
+.line	814	tforcall      r3     2
+.line	814	tforloop      r5   l13
+.line	817	return        r0     1
+
+.function	main/f35
+
+.linedefined	819
+.lastlinedefined	823
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.constant	k0	"delegate"
+.constant	k1	"register_collectable"
+
+.line	820	gettable      r2    r0    k0 ; k0 = "delegate"
+.line	820	test          r2     0
+.line	820	jmp            0    l8
+.line	821	gettable      r2    r0    k0 ; k0 = "delegate"
+.line	821	self          r2    r2    k1 ; k1 = "register_collectable"
+.line	821	move          r4    r1
+.line	821	call          r2     3     1
+.label	l8
+.line	823	return        r0     1
+
+.function	main/f36
+
+.linedefined	825
+.lastlinedefined	845
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/isometric_tutorial/battle/battle.lua"
+
+.upvalue	null	7	true
+.upvalue	null	15	true
+.upvalue	null	0	false
+
+.constant	k0	"island_id"
+.constant	k1	"map_positions"
+.constant	k2	"vec_sum"
+.constant	k3	"position"
+.constant	k4	"grid_to_iso"
+.constant	k5	1
+.constant	k6	2
+.constant	k7	"def"
+.constant	k8	"size"
+.constant	k9	"grid"
+.constant	k10	"id"
+.constant	k11	"_interest_type"
+.constant	k12	"rune_point"
+.constant	k13	"table"
+.constant	k14	"insert"
+.constant	k15	"additional_quest_objects"
+
+.line	826	gettable      r2    r1    k0 ; k0 = "island_id"
+.line	827	gettable      r3    r0    k1 ; k1 = "map_positions"
+.line	827	gettable      r3    r3    r2
+.line	828	gettabup      r4    u0    k2 ; k2 = "vec_sum"
+.line	828	gettable      r5    r1    k3 ; k3 = "position"
+.line	828	move          r6    r3
+.line	828	call          r4     3     2
+.line	829	gettabup      r5    u0    k4 ; k4 = "grid_to_iso"
+.line	829	gettable      r6    r4    k5 ; k5 = 1
+.line	829	gettable      r7    r4    k6 ; k6 = 2
+.line	829	call          r5     3     2
+.line	830	newtable      r6     0     3
+.line	831	newtable      r7     0     3
+.line	832	newtable      r8     2     0
+.line	832	loadk         r9    k6 ; k6 = 2
+.line	832	loadk        r10    k6 ; k6 = 2
+.line	832	setlist       r8     2     1
+.line	832	settable      r7    k8    r8 ; k8 = "size"
+.line	833	settable      r7    k3    r5 ; k3 = "position"
+.line	834	newtable      r8     2     0
+.line	834	gettable      r9    r1    k3 ; k3 = "position"
+.line	834	gettable      r9    r9    k5 ; k5 = 1
+.line	834	gettable     r10    r1    k3 ; k3 = "position"
+.line	834	gettable     r10   r10    k6 ; k6 = 2
+.line	834	setlist       r8     2     1
+.line	834	settable      r7    k9    r8 ; k9 = "grid"
+.line	835	settable      r6    k7    r7 ; k7 = "def"
+.line	836	gettable      r7    r1   k10 ; k10 = "id"
+.line	836	settable      r6   k10    r7 ; k10 = "id"
+.line	837	settable      r6    k0    r2 ; k0 = "island_id"
+.line	839	getupval      r7    u1
+.line	839	move          r8    r6
+.line	839	move          r9    r0
+.line	839	call          r7     3     2
+.line	840	test          r7     0
+.line	840	jmp            0   l44
+.line	841	settable      r7   k11   k12 ; k12 = "rune_point"
+.line	842	gettabup      r8    u2   k13 ; k13 = "table"
+.line	842	gettable      r8    r8   k14 ; k14 = "insert"
+.line	842	gettable      r9    r0   k15 ; k15 = "additional_quest_obj" (truncated)
+.line	842	move         r10    r7
+.line	842	call          r8     3     1
+.line	843	return        r7     2
+.label	l44
+.line	845	return        r0     1
+

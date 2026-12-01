@@ -1,0 +1,402 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="titan_item_40x35" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 40 35" align="Center" name="Root">
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="ItemWidget" skin="nx_item_40x35" style="Overlapped" position="0 0 40 35" name="item_container">
+				<UserString key="ClickSound" value="tap_gui" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="10 2 20 11" name="level_slot" align="Top Left" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 0 20 11" name="level_icon" align="Bottom Left">
+					<Property key="FontName" value="ng_main_11_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="2 13 30 19" name="x_value">
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_item_51x46" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 51 46" align="Center" name="Root">
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="ItemWidget" skin="nx_item_51x46" style="Overlapped" position="0 0 51 46" name="item_container">
+				<UserString key="ClickSound" value="tap_gui" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="12 2 27 12" name="level_slot" align="Top Left" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 0 27 12" name="level_icon" align="Bottom Left">
+					<Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_item_button" version="3.2.0">
+		<Widget type="XButton" skin="PanelEmpty" position="0 0 51 46" name="Root">
+			<Widget type="Widget" skin="titan_item_51x46" name="item_widget" style="Overlapped" position="0 0 51 46">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_item_button_44" version="3.2.0">
+		<Widget type="XButton" skin="PanelEmpty" position="0 0 44 39" name="Root">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="ItemWidget" skin="nx_item_51x46" position="0 0 44 39" name="item_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 2 44 12" name="level_slot" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="10 0 24 5" name="level_icon">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_scroll_list" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 416 40" name="Root">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 0 404 20" name="title">
+				<Property key="TextAlign" value="Left" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="4 20 416 20" name="list">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedWheel" value="false" />
+				<Property key="SubItemsCount" value="6" />
+				<Property key="ItemSize" value="66" />
+				<Property key="SmallScrollEnabled" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_titan_plate" version="3.2.0">
+		<Widget type="ClientWidget" skin="PanelEmpty" position="0 0 214 76" align="Top Left" name="Root">
+			<Widget type="TextBox" skin="nx_label_h3_ol" position="73 4 141 12" name="hero_name" />
+			<Widget type="SelectableWidget" skin="nx_common_panel" position="8 9 206 64" align="Stretch" name="hero_bg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ProgressBar" skin="nx_common_progress" position="90 49 85 12" name="progress_bar">
+					<Property key="Colour" value="#fe7100" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 1 85 10" name="progress_bar_lable">
+						<Property key="FontName" value="ng_main_7_ol" />
+						<Property key="TextColour" value="#FFFFFF" />
+						<Property key="TextOutlineColour" value="0 0 0 .5" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="88 49 12 12" name="progress_bar_icon">
+					<Property key="Visible" value="false" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.loot.icon_stone" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="65 10 150 42" name="Client" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_titan_cell_with_level_73" position="0 4 73 73" name="hero_cell" align="Left Top" name="icon_bg">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="195 12 16 16" name="red_dot" align="Right Top">
+				<Property key="Visible" value="false" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_green_array_up" position="197 13 12 12" name="array_up" align="Stretch">
+				<Property key="Visible" value="false" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="NeedMouse" value="true" />
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_titan_cell_with_level_73" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 73 73" name="Root" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MaskImageWidget" skin="titan_cell_icon_62" position="8 6 62 62" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 52 20 20" name="level_icon" align="Bottom Left">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="14 55 52 17" name="hero_stars" align="Bottom HStretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="StarsSkin" value="nx_common_hero_star" />
+				<UserString key="StarsSize" value="15 15" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_titan_cell_with_level_49" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 51 49" name="Root">
+			<Widget type="MaskImageWidget" skin="titan_cell_icon_35" position="6 0 44 44" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 32 15 15" name="level_icon" align="Bottom Left">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="10 36 34 11" name="hero_stars" align="Bottom HStretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="StarsSkin" value="nx_common_hero_star" />
+				<UserString key="StarsSize" value="10 10" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_gold" position="6 0 44 44" name="died">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Caption" value="#{dead}" />
+				<Property key="Visible" value="false" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_titan_cell_with_level_39" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 39 39" name="Root" align="Stretch">
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="titan_cell_icon_35" position="5 0 34 34" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" position="20 2 10 10" name="mercenary_icon" align="Right Top">
+				<UserString key="icon" value="icons.currency.gold" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 25 14 13" name="level_icon" align="Bottom Left">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="12 26 20 8" name="hero_stars" align="Bottom HStretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="StarsSkin" value="nx_common_hero_star" />
+				<UserString key="StarsSize" value="7 7" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_icon_62" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="titan_cell_mask_62" position="0 0 62 62" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="titan_cell_frame_build_62" position="0 0 62 62" name="hero_frame" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_icon_35" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="titan_cell_mask_35" position="0 0 35 35" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="titan_cell_frame_build_35" position="0 0 35 35" name="hero_frame" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_icon_35_b" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="titan_cell_mask_35_b" position="0 0 35 35" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="titan_cell_frame_build_35_b" position="0 0 35 35" name="hero_frame" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_icon_30_b" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="titan_cell_mask_30_b" position="0 0 30 30" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="titan_cell_frame_build_30_b" position="0 0 30 30" name="hero_frame" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_icon_24_b" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="titan_cell_mask_24_b" position="0 0 24 24" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="titan_cell_frame_build_24_b" position="0 0 24 24" name="hero_frame" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_frame_build_62" version="3.2.0">
+		<Widget type="Widget" position="0 0 62 62" name="Root" align="Stretch">
+			<Widget type="Widget" skin="titan_cell_frame_62" position="0 0 62 62" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_frame_build_35" version="3.2.0">
+		<Widget type="Widget" position="0 0 35 35" name="Root" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="titan_cell_frame_35" position="0 0 35 35" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_frame_build_35_b" version="3.2.0">
+		<Widget type="Widget" position="0 0 35 35" name="Root" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="titan_cell_frame_35_b" position="0 0 35 35" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_frame_build_30_b" version="3.2.0">
+		<Widget type="Widget" position="0 0 30 30" name="Root" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="titan_cell_frame_30_b" position="0 0 30 30" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_frame_build_24_b" version="3.2.0">
+		<Widget type="Widget" position="0 0 24 24" name="Root" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="titan_cell_frame_24_b" position="0 0 24 24" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_shot_icon_35" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="titan_cell_mask_35" position="0 0 35 35" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="titan_cell_frame_build_35" position="0 0 35 35" name="hero_frame" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_patronage_cell" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 73 73" name="Root">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="MultistateWidget" skin="connection_skill_add_big" position="5 5 63 63" name="free_cell">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_hero_cell_with_level" position="0 0 73 73" name="hero_cell">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_soul_stone_24" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 24 24" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="1 1 22 22" align="Center" name="icon_stone">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.loot.icon_titan_stone" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="2 16 20 8" name="x_value" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_8_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_soul_stone_30" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 30 30" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 2 26 26" align="Center" name="icon_stone">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.loot.icon_titan_sphere" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="2 20 26 10" name="x_value" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_soul_stone_50" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 50 50" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 2 46 46" align="Center" name="icon_stone">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.loot.icon_titan_sphere" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="18 24 36 25" name="x_value" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_with_skin_ava" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="PanelEmpty" position="0 0 50 50" name="Root" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="titan_cell_icon_62" position="3 3 45 45" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_hero_skin_ava_icon" position="1 1 16 15" name="hero_ava">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_with_skin_ava_35" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="PanelEmpty" position="0 0 35 35" name="Root" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="titan_cell_icon_35_b" position="2 2 32 32" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_hero_skin_ava_icon" position="1 1 16 15" name="hero_ava">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_with_skin_ava_30" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="PanelEmpty" position="0 0 30 30" name="Root" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="titan_cell_icon_30_b" position="2 2 27 27" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_hero_skin_ava_icon" position="1 1 16 15" name="hero_ava">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="titan_cell_with_skin_ava_24" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="PanelEmpty" position="0 0 24 24" name="Root" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="titan_cell_icon_24_b" position="2 2 21 21" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_hero_skin_ava_icon" position="1 1 10 10" name="hero_ava">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

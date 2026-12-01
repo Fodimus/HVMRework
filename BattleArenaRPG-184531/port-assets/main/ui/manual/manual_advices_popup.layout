@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="ng_manual_popup" position="0 0 80 40" name="notification_popup" style="Popup" layer="Overlapped">
+		<UserString key="ShowSound" value="tap_gui" />
+		<Property key="Visible" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 80 40" align="Stretch" name="content">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="ng_label" position="0 0 80 40" name="descr" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#0d3042" />
+				<Property key="TextShadowColour" value="0 0 0 0" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,1730 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	6
+.source	"@scripts/ui/rewards_info_popup.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.defs"
+.constant	k3	"model.constants"
+.constant	k4	"client.utils"
+.constant	k5	"class"
+.constant	k6	"get_reward_name_by_format"
+.constant	k7	"get_reward_info"
+.constant	k8	"get_events_reward_info"
+.constant	k9	"get_reward_descr"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.defs"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.constants"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "client.utils"
+.line	4	call          r3     2     2
+.line	6	gettable      r4    r0    k5 ; k5 = "class"
+.line	6	call          r4     1     2
+.line	27	closure       r5    f0
+.line	8	settable      r4    k6    r5 ; k6 = "get_reward_name_by_f" (truncated)
+.line	254	closure       r5    f1
+.line	29	settable      r4    k7    r5 ; k7 = "get_reward_info"
+.line	279	closure       r5    f2
+.line	256	settable      r4    k8    r5 ; k8 = "get_events_reward_in" (truncated)
+.line	312	closure       r5    f3
+.line	281	settable      r4    k9    r5 ; k9 = "get_reward_descr"
+.line	315	return        r4     2
+.line	315	return        r0     1
+
+.function	main/f0
+
+.linedefined	8
+.lastlinedefined	27
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/ui/rewards_info_popup.lua"
+
+.upvalue	null	2	true
+.upvalue	null	1	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+
+.constant	k0	"type"
+.constant	k1	"reward_type"
+.constant	k2	"item"
+.constant	k3	"items"
+.constant	k4	"by_id"
+.constant	k5	"id"
+.constant	k6	"get_item_full_descr"
+.constant	k7	"extra_reward_type"
+.constant	k8	"rune_rnd"
+.constant	k9	"quality"
+.constant	k10	"tonumber"
+.constant	k11	"tag"
+.constant	k12	"get_rnd_rune_description"
+.constant	k13	"none"
+.constant	k14	"chest_type"
+.constant	k15	"TRSTR"
+.constant	k16	"chest."
+.constant	k17	".name"
+.constant	k18	"treasure_attempts"
+.constant	k19	"treasure_attempts.name"
+.constant	k20	"_tostring"
+
+.line	9	loadnil       r1     0
+.line	10	gettable      r2    r0    k0 ; k0 = "type"
+.line	11	gettabup      r3    u0    k1 ; k1 = "reward_type"
+.line	11	gettable      r3    r3    k2 ; k2 = "item"
+.line	11	eq             0    r2    r3
+.line	11	jmp            0   l18
+.line	12	gettabup      r3    u1    k3 ; k3 = "items"
+.line	12	gettable      r3    r3    k4 ; k4 = "by_id"
+.line	12	gettable      r4    r0    k5 ; k5 = "id"
+.line	12	gettable      r3    r3    r4
+.line	13	test          r3     0
+.line	13	jmp            0   l59
+.line	14	gettabup      r4    u2    k6 ; k6 = "get_item_full_descr"
+.line	14	gettable      r5    r0    k5 ; k5 = "id"
+.line	14	call          r4     2     2
+.line	14	move          r1    r4
+.line	15	jmp            0   l59
+.label	l18
+.line	16	gettabup      r3    u0    k7 ; k7 = "extra_reward_type"
+.line	16	gettable      r3    r3    k8 ; k8 = "rune_rnd"
+.line	16	eq             0    r2    r3
+.line	16	jmp            0   l33
+.line	17	gettable      r3    r0    k9 ; k9 = "quality"
+.line	17	test          r3     1
+.line	17	jmp            0   l28
+.line	17	gettabup      r3    u3   k10 ; k10 = "tonumber"
+.line	17	gettable      r4    r0   k11 ; k11 = "tag"
+.line	17	call          r3     2     2
+.label	l28
+.line	18	gettabup      r4    u2   k12 ; k12 = "get_rnd_rune_descrip" (truncated)
+.line	18	move          r5    r3
+.line	18	call          r4     2     2
+.line	18	move          r1    r4
+.line	18	jmp            0   l59
+.label	l33
+.line	19	gettabup      r3    u0    k1 ; k1 = "reward_type"
+.line	19	gettable      r3    r3   k13 ; k13 = "none"
+.line	19	eq             0    r2    r3
+.line	19	jmp            0   l47
+.line	19	gettable      r3    r0   k14 ; k14 = "chest_type"
+.line	19	test          r3     0
+.line	19	jmp            0   l47
+.line	20	gettabup      r3    u3   k15 ; k15 = "TRSTR"
+.line	20	loadk         r4   k16 ; k16 = "chest."
+.line	20	gettable      r5    r0   k14 ; k14 = "chest_type"
+.line	20	loadk         r6   k17 ; k17 = ".name"
+.line	20	concat        r4    r4    r6
+.line	20	gettable      r1    r3    r4
+.line	20	jmp            0   l59
+.label	l47
+.line	21	gettabup      r3    u0    k7 ; k7 = "extra_reward_type"
+.line	21	gettable      r3    r3   k18 ; k18 = "treasure_attempts"
+.line	21	eq             0    r2    r3
+.line	21	jmp            0   l54
+.line	22	gettabup      r3    u3   k15 ; k15 = "TRSTR"
+.line	22	gettable      r1    r3   k19 ; k19 = "treasure_attempts.na" (truncated)
+.line	22	jmp            0   l59
+.label	l54
+.line	24	gettabup      r3    u3   k15 ; k15 = "TRSTR"
+.line	24	gettabup      r4    u0    k1 ; k1 = "reward_type"
+.line	24	gettable      r4    r4   k20 ; k20 = "_tostring"
+.line	24	gettable      r4    r4    r2
+.line	24	gettable      r1    r3    r4
+.label	l59
+.line	26	return        r1     2
+.line	27	return        r0     1
+
+.function	main/f1
+
+.linedefined	29
+.lastlinedefined	254
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/ui/rewards_info_popup.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	0	true
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	4	true
+
+.constant	k0	"color"
+.constant	k1	"#ffffff"
+.constant	k2	"reward_type"
+.constant	k3	"type"
+.constant	k4	"chest_type"
+.constant	k5	"string_type"
+.constant	k6	"none"
+.constant	k7	"tag"
+.constant	k8	"titan_pick"
+.constant	k9	"title"
+.constant	k10	"TRSTR"
+.constant	k11	"bingo_titans.choose_titan"
+.constant	k12	"unknown"
+.constant	k13	""
+.constant	k14	"chest_types"
+.constant	k15	"by_type"
+.constant	k16	"name_key"
+.constant	k17	"key_params"
+.constant	k18	"format"
+.constant	k19	"relic"
+.constant	k20	"extra_reward_type"
+.constant	k21	"get_relic_name"
+.constant	k22	"id"
+.constant	k23	"#efd955"
+.constant	k24	"description"
+.constant	k25	"get_relic_descr"
+.constant	k26	"titans_relic"
+.constant	k27	"get_titans_relic_name"
+.constant	k28	"get_titans_relic_descr"
+.constant	k29	"\n \n"
+.constant	k30	"#0fe7ff"
+.constant	k31	"get_titans_relic_effect_descr"
+.constant	k32	"avatar"
+.constant	k33	"season_battle.unique_avatar"
+.constant	k34	"#a64deb"
+.constant	k35	"skin"
+.constant	k36	"skins"
+.constant	k37	"by_id"
+.constant	k38	"get_hero_with_skin_name"
+.constant	k39	"get_skin_descr"
+.constant	k40	"skin_id"
+.constant	k41	"hero_name"
+.constant	k42	"hero."
+.constant	k43	"hero_id"
+.constant	k44	".name"
+.constant	k45	"skin_name"
+.constant	k46	"legend_soul_stone"
+.constant	k47	"legend_soul_stone_rnd"
+.constant	k48	"collection.reward_legend_soul_stone"
+.constant	k49	"get_legend_hero_color"
+.constant	k50	"unic_soul_stone"
+.constant	k51	"unic_soul_stone_rnd"
+.constant	k52	"unic_soul_stone_name"
+.constant	k53	"soul_stone"
+.constant	k54	"soul_stone_rnd"
+.constant	k55	"dungeon.popup.soul_stone"
+.constant	k56	"skin_coins"
+.constant	k57	"skin_coins_rnd3"
+.constant	k58	"math"
+.constant	k59	"floor"
+.constant	k60	"amount"
+.constant	k61	1
+.constant	k62	"skin_currency"
+.constant	k63	"ipairs"
+.constant	k64	"icon_"
+.constant	k65	" "
+.constant	k66	"hero_skin.skin_signs"
+.constant	k67	"\n"
+.constant	k68	"skin_coins.descr"
+.constant	k69	"skin_coins_rnd"
+.constant	k70	"titans_sign_coins_rnd"
+.constant	k71	"titans_sign_coins"
+.constant	k72	"titans_skin_currency"
+.constant	k73	"titans_skin"
+.constant	k74	"titans_skins"
+.constant	k75	"titan_skin"
+.constant	k76	true
+.constant	k77	"get_unit_name"
+.constant	k78	"get_skin_name"
+.constant	k79	"titans_rune_rnd"
+.constant	k80	"tonumber"
+.constant	k81	"quality_to_color"
+.constant	k82	"quality_to_name"
+.constant	k83	"rnd_titans_rune.quality"
+.constant	k84	"quality"
+.constant	k85	"titans_rune.descr"
+.constant	k86	"collection_chest"
+.constant	k87	"chest.collection.name"
+.constant	k88	"chest."
+.constant	k89	"pets_chest"
+.constant	k90	"common_soul_chest1"
+.constant	k91	"icon_pet_stone"
+.constant	k92	"icon_stone"
+.constant	k93	" x "
+.constant	k94	"calc_chest_stone"
+.constant	k95	"skillpoints"
+.constant	k96	"upgrade_new_hero.skillpoints.title"
+.constant	k97	"item"
+.constant	k98	"items"
+.constant	k99	"category"
+.constant	k100	"item_category_types"
+.constant	k101	"rune_spark"
+.constant	k102	"rune_spark_quality"
+.constant	k103	"rune_spark.descr"
+.constant	k104	"titans_rune_spark"
+.constant	k105	"titans_rune_spark_quality"
+.constant	k106	"titans_rune_spark.descr"
+.constant	k107	"get_item_name"
+.constant	k108	"get_item_descr"
+.constant	k109	"rune_rnd"
+.constant	k110	"rnd_rune.quality"
+.constant	k111	"rune.descr"
+.constant	k112	"rune"
+.constant	k113	"get_rune_name"
+.constant	k114	"get_rune_descr"
+.constant	k115	"paragon_mana"
+.constant	k116	"paragon.popup.paragon_mana"
+.constant	k117	"essence"
+.constant	k118	"essence.descr"
+.constant	k119	"concrete_item"
+.constant	k120	"relic_rnd"
+.constant	k121	"relic_rnd.popup.descr"
+.constant	k122	"relics_rnd"
+.constant	k123	"relic_socket_coins"
+.constant	k124	"relic_socket_coins.name"
+.constant	k125	"relic_socket_coins.descr"
+.constant	k126	"rnd_clanwar_perk"
+.constant	k127	"rnd_clanwar_perk.descr"
+.constant	k128	"clanwar_perk"
+.constant	k129	"clanwar_buffs"
+.constant	k130	"skill"
+.constant	k131	"arg"
+.constant	k132	"level"
+.constant	k133	".desc"
+.constant	k134	"pair_chest"
+.constant	k135	"pair_chests"
+.constant	k136	0
+.constant	k137	"legend"
+.constant	k138	"titan"
+.constant	k139	"pair_chest_legend_titan"
+.constant	k140	"pair_chest_legend"
+.constant	k141	"icon_legend_titan_stone"
+.constant	k142	"icon_legend_stone"
+.constant	k143	"pet"
+.constant	k144	"pair_chest_pet"
+.constant	k145	"pair_chest_titan"
+.constant	k146	"icon_titan_stone"
+.constant	k147	"require"
+.constant	k148	"client.context"
+.constant	k149	"instance"
+.constant	k150	"model"
+.constant	k151	"get_quantums_configuration"
+.constant	k152	"x"
+.constant	k153	"skin_rnd"
+.constant	k154	"skin_rnd.popup.descr"
+.constant	k155	"skins_rnd"
+.constant	k156	"reward_id"
+.constant	k157	"legend_titan_soul_stone"
+.constant	k158	"legend_titan_soul_stone_rnd"
+.constant	k159	"reward_legend_titan_soul_stone"
+.constant	k160	"titan_soul_stone"
+.constant	k161	"titan_soul_stone_rnd"
+.constant	k162	"reward_titan_soul_stone"
+.constant	k163	"unic_titan_soul_stone"
+.constant	k164	"unic_titan_soul_stone_rnd"
+.constant	k165	"unic_titan_soul_stone_name"
+.constant	k166	"elemental_stone_rnd"
+.constant	k167	"string"
+.constant	k168	"find"
+.constant	k169	"elemental_stone_"
+.constant	k170	"match"
+.constant	k171	"^elemental_stone_([%w_]+)"
+.constant	k172	"get_elemental_stone_name"
+.constant	k173	"elemental_stone.descr"
+.constant	k174	"titan_item"
+.constant	k175	"get_titan_item_name"
+.constant	k176	"titans_items"
+.constant	k177	"titan_fragment"
+.constant	k178	"get_titan_item_descr"
+.constant	k179	"titan_fragment_rnd"
+.constant	k180	"titan_fragment_descr_format"
+.constant	k181	"fix_icon"
+.constant	k182	"glory"
+.constant	k183	"glory.name"
+.constant	k184	"assignments_keys"
+.constant	k185	"assignments_keys.name"
+.constant	k186	"pet_soul_stone_rnd"
+.constant	k187	"pet_soul_stone"
+.constant	k188	"hero"
+.constant	k189	"units"
+.constant	k190	"soul_stone_id"
+.constant	k191	"bingo_skip"
+.constant	k192	"bingo_titans.skip_quest"
+.constant	k193	"get_events_reward_info"
+.constant	k194	"add_lb"
+
+.line	30	newtable      r1     0     1
+.line	30	settable      r1    k0    k1 ; k1 = "#ffffff"
+.line	31	gettable      r2    r0    k2 ; k2 = "reward_type"
+.line	31	test          r2     1
+.line	31	jmp            0    l7
+.line	31	gettable      r2    r0    k3 ; k3 = "type"
+.label	l7
+.line	32	gettable      r3    r0    k4 ; k4 = "chest_type"
+.line	33	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	33	eq             0    r4    k6 ; k6 = "none"
+.line	33	jmp            0   l24
+.line	33	gettable      r4    r0    k7 ; k7 = "tag"
+.line	33	test          r4     0
+.line	33	jmp            0   l24
+.line	33	gettable      r4    r0    k7 ; k7 = "tag"
+.line	33	eq             0    r4    k8 ; k8 = "titan_pick"
+.line	33	jmp            0   l24
+.line	34	newtable      r4     0     2
+.line	35	gettabup      r5    u0   k10 ; k10 = "TRSTR"
+.line	35	gettable      r5    r5   k11 ; k11 = "bingo_titans.choose_" (truncated)
+.line	35	settable      r4    k9    r5 ; k9 = "title"
+.line	36	settable      r4    k0    k1 ; k1 = "#ffffff"
+.line	37	return        r4     2
+.line	37	jmp            0   l45
+.label	l24
+.line	38	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	38	eq             1    r4    k6 ; k6 = "none"
+.line	38	jmp            0   l30
+.line	38	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	38	eq             0    r4   k12 ; k12 = "unknown"
+.line	38	jmp            0   l45
+.label	l30
+.line	38	gettable      r4    r0    k7 ; k7 = "tag"
+.line	38	test          r4     0
+.line	38	jmp            0   l45
+.line	38	gettable      r4    r0    k7 ; k7 = "tag"
+.line	38	eq             1    r4   k13 ; k13 = ""
+.line	38	jmp            0   l45
+.line	38	test          r3     1
+.line	38	jmp            0   l45
+.line	39	gettabup      r4    u1   k14 ; k14 = "chest_types"
+.line	39	gettable      r4    r4   k15 ; k15 = "by_type"
+.line	39	gettable      r5    r0    k7 ; k7 = "tag"
+.line	39	gettable      r4    r4    r5
+.line	40	test          r4     0
+.line	40	jmp            0   l45
+.line	41	gettable      r3    r0    k7 ; k7 = "tag"
+.label	l45
+.line	44	gettable      r4    r0   k16 ; k16 = "name_key"
+.line	44	test          r4     0
+.line	44	jmp            0   l64
+.line	45	gettable      r4    r0   k17 ; k17 = "key_params"
+.line	45	test          r4     0
+.line	45	jmp            0   l59
+.line	46	gettabup      r4    u2   k18 ; k18 = "format"
+.line	46	gettabup      r5    u0   k10 ; k10 = "TRSTR"
+.line	46	gettable      r6    r0   k16 ; k16 = "name_key"
+.line	46	gettable      r5    r5    r6
+.line	46	gettable      r6    r0   k17 ; k17 = "key_params"
+.line	46	call          r4     3     2
+.line	46	settable      r1    k9    r4 ; k9 = "title"
+.line	46	jmp            0  l875
+.label	l59
+.line	48	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	48	gettable      r5    r0   k16 ; k16 = "name_key"
+.line	48	gettable      r4    r4    r5
+.line	48	settable      r1    k9    r4 ; k9 = "title"
+.line	49	jmp            0  l875
+.label	l64
+.line	50	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	50	eq             1    r4   k19 ; k19 = "relic"
+.line	50	jmp            0   l71
+.line	50	gettabup      r4    u3   k20 ; k20 = "extra_reward_type"
+.line	50	gettable      r4    r4   k19 ; k19 = "relic"
+.line	50	eq             0    r2    r4
+.line	50	jmp            0   l82
+.label	l71
+.line	51	gettabup      r4    u4   k21 ; k21 = "get_relic_name"
+.line	51	gettable      r5    r0   k22 ; k22 = "id"
+.line	51	call          r4     2     2
+.line	51	settable      r1    k9    r4 ; k9 = "title"
+.line	52	settable      r1    k0   k23 ; k23 = "#efd955"
+.line	53	gettabup      r4    u4   k25 ; k25 = "get_relic_descr"
+.line	53	gettable      r5    r0   k22 ; k22 = "id"
+.line	53	loadnil       r6     0
+.line	53	call          r4     3     2
+.line	53	settable      r1   k24    r4 ; k24 = "description"
+.line	53	jmp            0  l875
+.label	l82
+.line	54	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	54	eq             1    r4   k26 ; k26 = "titans_relic"
+.line	54	jmp            0   l89
+.line	54	gettabup      r4    u3   k20 ; k20 = "extra_reward_type"
+.line	54	gettable      r4    r4   k26 ; k26 = "titans_relic"
+.line	54	eq             0    r2    r4
+.line	54	jmp            0  l107
+.label	l89
+.line	55	gettabup      r4    u4   k27 ; k27 = "get_titans_relic_nam" (truncated)
+.line	55	gettable      r5    r0   k22 ; k22 = "id"
+.line	55	call          r4     2     2
+.line	55	settable      r1    k9    r4 ; k9 = "title"
+.line	56	settable      r1    k0   k23 ; k23 = "#efd955"
+.line	57	gettabup      r4    u4   k28 ; k28 = "get_titans_relic_des" (truncated)
+.line	57	gettable      r5    r0   k22 ; k22 = "id"
+.line	57	loadnil       r6     0
+.line	57	call          r4     3     2
+.line	57	loadk         r5   k29 ; k29 = "\n \n"
+.line	57	loadk         r6   k30 ; k30 = "#0fe7ff"
+.line	57	gettabup      r7    u4   k31 ; k31 = "get_titans_relic_eff" (truncated)
+.line	57	gettable      r8    r0   k22 ; k22 = "id"
+.line	57	loadbool      r9     1     0
+.line	57	call          r7     3     2
+.line	57	concat        r4    r4    r7
+.line	57	settable      r1   k24    r4 ; k24 = "description"
+.line	57	jmp            0  l875
+.label	l107
+.line	58	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	58	eq             1    r4   k32 ; k32 = "avatar"
+.line	58	jmp            0  l114
+.line	58	gettabup      r4    u3   k20 ; k20 = "extra_reward_type"
+.line	58	gettable      r4    r4   k32 ; k32 = "avatar"
+.line	58	eq             0    r2    r4
+.line	58	jmp            0  l119
+.label	l114
+.line	59	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	59	gettable      r4    r4   k33 ; k33 = "season_battle.unique" (truncated)
+.line	59	settable      r1    k9    r4 ; k9 = "title"
+.line	60	settable      r1    k0   k34 ; k34 = "#a64deb"
+.line	60	jmp            0  l875
+.label	l119
+.line	61	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	61	eq             1    r4   k35 ; k35 = "skin"
+.line	61	jmp            0  l126
+.line	61	gettabup      r4    u3   k20 ; k20 = "extra_reward_type"
+.line	61	gettable      r4    r4   k35 ; k35 = "skin"
+.line	61	eq             0    r2    r4
+.line	61	jmp            0  l155
+.label	l126
+.line	62	gettabup      r4    u1   k36 ; k36 = "skins"
+.line	62	gettable      r4    r4   k37 ; k37 = "by_id"
+.line	62	gettable      r5    r0   k22 ; k22 = "id"
+.line	62	gettable      r4    r4    r5
+.line	63	gettabup      r5    u4   k38 ; k38 = "get_hero_with_skin_n" (truncated)
+.line	63	gettable      r6    r4   k22 ; k22 = "id"
+.line	63	call          r5     2     2
+.line	63	settable      r1    k9    r5 ; k9 = "title"
+.line	64	gettabup      r5    u4   k39 ; k39 = "get_skin_descr"
+.line	64	gettable      r6    r0   k22 ; k22 = "id"
+.line	64	call          r5     2     2
+.line	64	settable      r1   k24    r5 ; k24 = "description"
+.line	65	gettable      r5    r0   k22 ; k22 = "id"
+.line	65	settable      r1   k40    r5 ; k40 = "skin_id"
+.line	66	gettabup      r5    u0   k10 ; k10 = "TRSTR"
+.line	66	loadk         r6   k42 ; k42 = "hero."
+.line	66	gettable      r7    r4   k43 ; k43 = "hero_id"
+.line	66	loadk         r8   k44 ; k44 = ".name"
+.line	66	concat        r6    r6    r8
+.line	66	gettable      r5    r5    r6
+.line	66	settable      r1   k41    r5 ; k41 = "hero_name"
+.line	67	gettabup      r5    u0   k10 ; k10 = "TRSTR"
+.line	67	loadk         r6   k42 ; k42 = "hero."
+.line	67	gettable      r7    r4   k43 ; k43 = "hero_id"
+.line	67	loadk         r8   k44 ; k44 = ".name"
+.line	67	concat        r6    r6    r8
+.line	67	gettable      r5    r5    r6
+.line	67	settable      r1   k45    r5 ; k45 = "skin_name"
+.line	67	jmp            0  l875
+.label	l155
+.line	68	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	68	eq             1    r4   k46 ; k46 = "legend_soul_stone"
+.line	68	jmp            0  l161
+.line	68	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	68	eq             0    r4   k47 ; k47 = "legend_soul_stone_rn" (truncated)
+.line	68	jmp            0  l168
+.label	l161
+.line	69	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	69	gettable      r4    r4   k48 ; k48 = "collection.reward_le" (truncated)
+.line	69	settable      r1    k9    r4 ; k9 = "title"
+.line	70	gettabup      r4    u4   k49 ; k49 = "get_legend_hero_colo" (truncated)
+.line	70	call          r4     1     2
+.line	70	settable      r1    k0    r4 ; k0 = "color"
+.line	70	jmp            0  l875
+.label	l168
+.line	71	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	71	eq             1    r4   k50 ; k50 = "unic_soul_stone"
+.line	71	jmp            0  l174
+.line	71	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	71	eq             0    r4   k51 ; k51 = "unic_soul_stone_rnd"
+.line	71	jmp            0  l181
+.label	l174
+.line	72	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	72	gettable      r4    r4   k52 ; k52 = "unic_soul_stone_name"
+.line	72	settable      r1    k9    r4 ; k9 = "title"
+.line	73	gettabup      r4    u4   k49 ; k49 = "get_legend_hero_colo" (truncated)
+.line	73	call          r4     1     2
+.line	73	settable      r1    k0    r4 ; k0 = "color"
+.line	73	jmp            0  l875
+.label	l181
+.line	74	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	74	eq             1    r4   k53 ; k53 = "soul_stone"
+.line	74	jmp            0  l187
+.line	74	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	74	eq             0    r4   k54 ; k54 = "soul_stone_rnd"
+.line	74	jmp            0  l194
+.label	l187
+.line	75	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	75	gettable      r4    r4   k55 ; k55 = "dungeon.popup.soul_s" (truncated)
+.line	75	settable      r1    k9    r4 ; k9 = "title"
+.line	76	gettabup      r4    u4   k49 ; k49 = "get_legend_hero_colo" (truncated)
+.line	76	call          r4     1     2
+.line	76	settable      r1    k0    r4 ; k0 = "color"
+.line	76	jmp            0  l875
+.label	l194
+.line	77	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	77	eq             1    r4   k56 ; k56 = "skin_coins"
+.line	77	jmp            0  l200
+.line	77	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	77	eq             0    r4   k57 ; k57 = "skin_coins_rnd3"
+.line	77	jmp            0  l237
+.label	l200
+.line	78	loadk         r4   k13 ; k13 = ""
+.line	79	gettabup      r5    u0   k58 ; k58 = "math"
+.line	79	gettable      r5    r5   k59 ; k59 = "floor"
+.line	79	gettable      r6    r0   k60 ; k60 = "amount"
+.line	79	test          r6     1
+.line	79	jmp            0  l207
+.line	79	loadk         r6   k61 ; k61 = 1
+.label	l207
+.line	79	gettabup      r7    u3   k62 ; k62 = "skin_currency"
+.line	79	len           r7    r7
+.line	79	div           r6    r6    r7
+.line	79	call          r5     2     2
+.line	80	gettabup      r6    u0   k63 ; k63 = "ipairs"
+.line	80	gettabup      r7    u3   k62 ; k62 = "skin_currency"
+.line	80	call          r6     2     4
+.line	80	jmp            0  l224
+.label	l215
+.line	81	move         r11    r4
+.line	81	gettabup     r12    u0   k10 ; k10 = "TRSTR"
+.line	81	loadk        r13   k64 ; k64 = "icon_"
+.line	81	move         r14   r10
+.line	81	concat       r13   r13   r14
+.line	81	gettable     r12   r12   r13
+.line	81	move         r13    r5
+.line	81	loadk        r14   k65 ; k65 = " "
+.line	81	concat        r4   r11   r14
+.label	l224
+.line	80	tforcall      r6     2
+.line	80	tforloop      r8  l215
+.line	83	gettabup      r6    u0   k10 ; k10 = "TRSTR"
+.line	83	gettable      r6    r6   k66 ; k66 = "hero_skin.skin_signs"
+.line	83	settable      r1    k9    r6 ; k9 = "title"
+.line	84	settable      r1    k0   k23 ; k23 = "#efd955"
+.line	85	move          r6    r4
+.line	85	loadk         r7   k67 ; k67 = "\n"
+.line	85	gettabup      r8    u0   k10 ; k10 = "TRSTR"
+.line	85	gettable      r8    r8   k68 ; k68 = "skin_coins.descr"
+.line	85	concat        r6    r6    r8
+.line	85	settable      r1   k24    r6 ; k24 = "description"
+.line	85	jmp            0  l875
+.label	l237
+.line	86	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	86	eq             0    r4   k69 ; k69 = "skin_coins_rnd"
+.line	86	jmp            0  l245
+.line	87	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	87	gettable      r4    r4   k66 ; k66 = "hero_skin.skin_signs"
+.line	87	settable      r1    k9    r4 ; k9 = "title"
+.line	88	settable      r1    k0   k23 ; k23 = "#efd955"
+.line	88	jmp            0  l875
+.label	l245
+.line	89	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	89	eq             1    r4   k70 ; k70 = "titans_sign_coins_rn" (truncated)
+.line	89	jmp            0  l251
+.line	89	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	89	eq             0    r4   k71 ; k71 = "titans_sign_coins"
+.line	89	jmp            0  l288
+.label	l251
+.line	90	loadk         r4   k13 ; k13 = ""
+.line	91	gettabup      r5    u0   k58 ; k58 = "math"
+.line	91	gettable      r5    r5   k59 ; k59 = "floor"
+.line	91	gettable      r6    r0   k60 ; k60 = "amount"
+.line	91	test          r6     1
+.line	91	jmp            0  l258
+.line	91	loadk         r6   k61 ; k61 = 1
+.label	l258
+.line	91	gettabup      r7    u3   k72 ; k72 = "titans_skin_currency"
+.line	91	len           r7    r7
+.line	91	div           r6    r6    r7
+.line	91	call          r5     2     2
+.line	92	gettabup      r6    u0   k63 ; k63 = "ipairs"
+.line	92	gettabup      r7    u3   k72 ; k72 = "titans_skin_currency"
+.line	92	call          r6     2     4
+.line	92	jmp            0  l275
+.label	l266
+.line	93	move         r11    r4
+.line	93	gettabup     r12    u0   k10 ; k10 = "TRSTR"
+.line	93	loadk        r13   k64 ; k64 = "icon_"
+.line	93	move         r14   r10
+.line	93	concat       r13   r13   r14
+.line	93	gettable     r12   r12   r13
+.line	93	move         r13    r5
+.line	93	loadk        r14   k65 ; k65 = " "
+.line	93	concat        r4   r11   r14
+.label	l275
+.line	92	tforcall      r6     2
+.line	92	tforloop      r8  l266
+.line	95	gettabup      r6    u0   k10 ; k10 = "TRSTR"
+.line	95	gettable      r6    r6   k71 ; k71 = "titans_sign_coins"
+.line	95	settable      r1    k9    r6 ; k9 = "title"
+.line	96	settable      r1    k0   k23 ; k23 = "#efd955"
+.line	97	move          r6    r4
+.line	97	loadk         r7   k67 ; k67 = "\n"
+.line	97	gettabup      r8    u0   k10 ; k10 = "TRSTR"
+.line	97	gettable      r8    r8   k68 ; k68 = "skin_coins.descr"
+.line	97	concat        r6    r6    r8
+.line	97	settable      r1   k24    r6 ; k24 = "description"
+.line	97	jmp            0  l875
+.label	l288
+.line	98	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	98	eq             1    r4   k73 ; k73 = "titans_skin"
+.line	98	jmp            0  l295
+.line	98	gettabup      r4    u3   k20 ; k20 = "extra_reward_type"
+.line	98	gettable      r4    r4   k73 ; k73 = "titans_skin"
+.line	98	eq             0    r2    r4
+.line	98	jmp            0  l322
+.label	l295
+.line	99	gettabup      r4    u1   k74 ; k74 = "titans_skins"
+.line	99	gettable      r4    r4   k37 ; k37 = "by_id"
+.line	99	gettable      r5    r0   k22 ; k22 = "id"
+.line	99	gettable      r4    r4    r5
+.line	100	gettabup      r5    u4   k38 ; k38 = "get_hero_with_skin_n" (truncated)
+.line	100	gettable      r6    r4   k22 ; k22 = "id"
+.line	100	loadbool      r7     1     0
+.line	100	call          r5     3     2
+.line	100	settable      r1    k9    r5 ; k9 = "title"
+.line	101	gettabup      r5    u4   k39 ; k39 = "get_skin_descr"
+.line	101	gettable      r6    r0   k22 ; k22 = "id"
+.line	101	loadbool      r7     1     0
+.line	101	call          r5     3     2
+.line	101	settable      r1   k24    r5 ; k24 = "description"
+.line	102	gettable      r5    r0   k22 ; k22 = "id"
+.line	102	settable      r1   k40    r5 ; k40 = "skin_id"
+.line	103	settable      r1   k75   k76 ; k76 = true
+.line	104	gettabup      r5    u4   k77 ; k77 = "get_unit_name"
+.line	104	gettable      r6    r4   k43 ; k43 = "hero_id"
+.line	104	call          r5     2     2
+.line	104	settable      r1   k41    r5 ; k41 = "hero_name"
+.line	105	gettabup      r5    u4   k78 ; k78 = "get_skin_name"
+.line	105	gettable      r6    r0   k22 ; k22 = "id"
+.line	105	loadbool      r7     1     0
+.line	105	call          r5     3     2
+.line	105	settable      r1   k45    r5 ; k45 = "skin_name"
+.line	105	jmp            0  l875
+.label	l322
+.line	106	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	106	eq             0    r4   k79 ; k79 = "titans_rune_rnd"
+.line	106	jmp            0  l348
+.line	107	gettabup      r4    u0   k80 ; k80 = "tonumber"
+.line	107	gettable      r5    r0    k7 ; k7 = "tag"
+.line	107	call          r4     2     2
+.line	108	gettabup      r5    u4   k81 ; k81 = "quality_to_color"
+.line	108	move          r6    r4
+.line	108	call          r5     2     2
+.line	108	gettabup      r6    u4   k82 ; k82 = "quality_to_name"
+.line	108	move          r7    r4
+.line	108	call          r6     2     2
+.line	108	loadk         r7    k1 ; k1 = "#ffffff"
+.line	108	concat        r5    r5    r7
+.line	109	gettabup      r6    u2   k18 ; k18 = "format"
+.line	109	newtable      r7     1     1
+.line	110	gettabup      r8    u0   k10 ; k10 = "TRSTR"
+.line	110	gettable      r8    r8   k83 ; k83 = "rnd_titans_rune.qual" (truncated)
+.line	111	settable      r7   k84    r5 ; k84 = "quality"
+.line	112	setlist       r7     1     1
+.line	109	call          r6     2     2
+.line	112	settable      r1    k9    r6 ; k9 = "title"
+.line	113	gettabup      r6    u0   k10 ; k10 = "TRSTR"
+.line	113	gettable      r6    r6   k85 ; k85 = "titans_rune.descr"
+.line	113	settable      r1   k24    r6 ; k24 = "description"
+.line	113	jmp            0  l875
+.label	l348
+.line	114	test          r3     0
+.line	114	jmp            0  l386
+.line	115	eq             0    r3   k86 ; k86 = "collection_chest"
+.line	115	jmp            0  l356
+.line	116	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	116	gettable      r4    r4   k87 ; k87 = "chest.collection.nam" (truncated)
+.line	116	settable      r1    k9    r4 ; k9 = "title"
+.line	116	jmp            0  l363
+.label	l356
+.line	118	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	118	loadk         r5   k88 ; k88 = "chest."
+.line	118	move          r6    r3
+.line	118	loadk         r7   k44 ; k44 = ".name"
+.line	118	concat        r5    r5    r7
+.line	118	gettable      r4    r4    r5
+.line	118	settable      r1    k9    r4 ; k9 = "title"
+.label	l363
+.line	120	eq             1    r3   k89 ; k89 = "pets_chest"
+.line	120	jmp            0  l367
+.line	120	eq             0    r3   k90 ; k90 = "common_soul_chest1"
+.line	120	jmp            0  l875
+.label	l367
+.line	121	gettabup      r4    u1   k14 ; k14 = "chest_types"
+.line	121	gettable      r4    r4   k15 ; k15 = "by_type"
+.line	121	gettable      r4    r4    r3
+.line	122	eq             0    r3   k89 ; k89 = "pets_chest"
+.line	122	jmp            0  l376
+.line	122	gettabup      r5    u0   k10 ; k10 = "TRSTR"
+.line	122	gettable      r5    r5   k91 ; k91 = "icon_pet_stone"
+.line	122	test          r5     1
+.line	122	jmp            0  l378
+.label	l376
+.line	122	gettabup      r5    u0   k10 ; k10 = "TRSTR"
+.line	122	gettable      r5    r5   k92 ; k92 = "icon_stone"
+.label	l378
+.line	123	move          r6    r5
+.line	123	loadk         r7   k93 ; k93 = " x "
+.line	123	gettabup      r8    u4   k94 ; k94 = "calc_chest_stone"
+.line	123	move          r9    r4
+.line	123	call          r8     2     2
+.line	123	concat        r6    r6    r8
+.line	123	settable      r1   k24    r6 ; k24 = "description"
+.line	124	jmp            0  l875
+.label	l386
+.line	125	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	125	eq             0    r4   k95 ; k95 = "skillpoints"
+.line	125	jmp            0  l393
+.line	126	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	126	gettable      r4    r4   k96 ; k96 = "upgrade_new_hero.ski" (truncated)
+.line	126	settable      r1    k9    r4 ; k9 = "title"
+.line	126	jmp            0  l875
+.label	l393
+.line	127	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	127	eq             1    r4   k97 ; k97 = "item"
+.line	127	jmp            0  l400
+.line	127	gettabup      r4    u3   k20 ; k20 = "extra_reward_type"
+.line	127	gettable      r4    r4   k97 ; k97 = "item"
+.line	127	eq             0    r2    r4
+.line	127	jmp            0  l463
+.label	l400
+.line	128	gettabup      r4    u1   k98 ; k98 = "items"
+.line	128	gettable      r4    r4   k37 ; k37 = "by_id"
+.line	128	gettable      r5    r0   k22 ; k22 = "id"
+.line	128	gettable      r4    r4    r5
+.line	129	gettable      r5    r4   k99 ; k99 = "category"
+.line	129	gettabup      r6    u3  k100 ; k100 = "item_category_types"
+.line	129	gettable      r6    r6  k101 ; k101 = "rune_spark"
+.line	129	eq             0    r5    r6
+.line	129	jmp            0  l429
+.line	130	gettabup      r5    u4   k81 ; k81 = "quality_to_color"
+.line	130	gettable      r6    r4   k84 ; k84 = "quality"
+.line	130	call          r5     2     2
+.line	130	gettabup      r6    u4   k82 ; k82 = "quality_to_name"
+.line	130	gettable      r7    r4   k84 ; k84 = "quality"
+.line	130	call          r6     2     2
+.line	130	loadk         r7    k1 ; k1 = "#ffffff"
+.line	130	concat        r5    r5    r7
+.line	131	gettabup      r6    u2   k18 ; k18 = "format"
+.line	131	newtable      r7     1     1
+.line	131	gettabup      r8    u0   k10 ; k10 = "TRSTR"
+.line	131	gettable      r8    r8  k102 ; k102 = "rune_spark_quality"
+.line	131	settable      r7   k84    r5 ; k84 = "quality"
+.line	131	setlist       r7     1     1
+.line	131	call          r6     2     2
+.line	131	settable      r1    k9    r6 ; k9 = "title"
+.line	132	gettabup      r6    u0   k10 ; k10 = "TRSTR"
+.line	132	gettable      r6    r6  k103 ; k103 = "rune_spark.descr"
+.line	132	settable      r1   k24    r6 ; k24 = "description"
+.line	132	jmp            0  l875
+.label	l429
+.line	133	gettable      r5    r4   k99 ; k99 = "category"
+.line	133	gettabup      r6    u3  k100 ; k100 = "item_category_types"
+.line	133	gettable      r6    r6  k104 ; k104 = "titans_rune_spark"
+.line	133	eq             0    r5    r6
+.line	133	jmp            0  l454
+.line	134	gettabup      r5    u4   k81 ; k81 = "quality_to_color"
+.line	134	gettable      r6    r4   k84 ; k84 = "quality"
+.line	134	call          r5     2     2
+.line	134	gettabup      r6    u4   k82 ; k82 = "quality_to_name"
+.line	134	gettable      r7    r4   k84 ; k84 = "quality"
+.line	134	call          r6     2     2
+.line	134	loadk         r7    k1 ; k1 = "#ffffff"
+.line	134	concat        r5    r5    r7
+.line	135	gettabup      r6    u2   k18 ; k18 = "format"
+.line	135	newtable      r7     1     1
+.line	135	gettabup      r8    u0   k10 ; k10 = "TRSTR"
+.line	135	gettable      r8    r8  k105 ; k105 = "titans_rune_spark_qu" (truncated)
+.line	135	settable      r7   k84    r5 ; k84 = "quality"
+.line	135	setlist       r7     1     1
+.line	135	call          r6     2     2
+.line	135	settable      r1    k9    r6 ; k9 = "title"
+.line	136	gettabup      r6    u0   k10 ; k10 = "TRSTR"
+.line	136	gettable      r6    r6  k106 ; k106 = "titans_rune_spark.de" (truncated)
+.line	136	settable      r1   k24    r6 ; k24 = "description"
+.line	136	jmp            0  l875
+.label	l454
+.line	138	gettabup      r5    u4  k107 ; k107 = "get_item_name"
+.line	138	gettable      r6    r0   k22 ; k22 = "id"
+.line	138	call          r5     2     2
+.line	138	settable      r1    k9    r5 ; k9 = "title"
+.line	139	gettabup      r5    u4  k108 ; k108 = "get_item_descr"
+.line	139	gettable      r6    r0   k22 ; k22 = "id"
+.line	139	call          r5     2     2
+.line	139	settable      r1   k24    r5 ; k24 = "description"
+.line	140	jmp            0  l875
+.label	l463
+.line	141	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	141	eq             1    r4  k109 ; k109 = "rune_rnd"
+.line	141	jmp            0  l470
+.line	141	gettabup      r4    u3   k20 ; k20 = "extra_reward_type"
+.line	141	gettable      r4    r4  k109 ; k109 = "rune_rnd"
+.line	141	eq             0    r2    r4
+.line	141	jmp            0  l494
+.label	l470
+.line	142	gettabup      r4    u4   k81 ; k81 = "quality_to_color"
+.line	142	gettabup      r5    u0   k80 ; k80 = "tonumber"
+.line	142	gettable      r6    r0    k7 ; k7 = "tag"
+.line	142	call          r5     2     0
+.line	142	call          r4     0     2
+.line	142	gettabup      r5    u4   k82 ; k82 = "quality_to_name"
+.line	142	gettabup      r6    u0   k80 ; k80 = "tonumber"
+.line	142	gettable      r7    r0    k7 ; k7 = "tag"
+.line	142	call          r6     2     0
+.line	142	call          r5     0     2
+.line	142	loadk         r6    k1 ; k1 = "#ffffff"
+.line	142	concat        r4    r4    r6
+.line	143	gettabup      r5    u2   k18 ; k18 = "format"
+.line	143	newtable      r6     1     1
+.line	143	gettabup      r7    u0   k10 ; k10 = "TRSTR"
+.line	143	gettable      r7    r7  k110 ; k110 = "rnd_rune.quality"
+.line	143	settable      r6   k84    r4 ; k84 = "quality"
+.line	143	setlist       r6     1     1
+.line	143	call          r5     2     2
+.line	143	settable      r1    k9    r5 ; k9 = "title"
+.line	144	gettabup      r5    u0   k10 ; k10 = "TRSTR"
+.line	144	gettable      r5    r5  k111 ; k111 = "rune.descr"
+.line	144	settable      r1   k24    r5 ; k24 = "description"
+.line	144	jmp            0  l875
+.label	l494
+.line	145	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	145	eq             1    r4  k112 ; k112 = "rune"
+.line	145	jmp            0  l501
+.line	145	gettabup      r4    u3   k20 ; k20 = "extra_reward_type"
+.line	145	gettable      r4    r4  k112 ; k112 = "rune"
+.line	145	eq             0    r2    r4
+.line	145	jmp            0  l511
+.label	l501
+.line	146	gettabup      r4    u4  k113 ; k113 = "get_rune_name"
+.line	146	gettable      r5    r0   k22 ; k22 = "id"
+.line	146	call          r4     2     2
+.line	146	settable      r1    k9    r4 ; k9 = "title"
+.line	147	gettabup      r4    u4  k114 ; k114 = "get_rune_descr"
+.line	147	move          r5    r0
+.line	147	loadnil       r6     0
+.line	147	call          r4     3     2
+.line	147	settable      r1   k24    r4 ; k24 = "description"
+.line	147	jmp            0  l875
+.label	l511
+.line	148	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	148	eq             1    r4  k115 ; k115 = "paragon_mana"
+.line	148	jmp            0  l518
+.line	148	gettabup      r4    u3   k20 ; k20 = "extra_reward_type"
+.line	148	gettable      r4    r4  k115 ; k115 = "paragon_mana"
+.line	148	eq             0    r2    r4
+.line	148	jmp            0  l526
+.label	l518
+.line	149	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	149	gettable      r5    r0    k5 ; k5 = "string_type"
+.line	149	gettable      r4    r4    r5
+.line	149	settable      r1    k9    r4 ; k9 = "title"
+.line	150	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	150	gettable      r4    r4  k116 ; k116 = "paragon.popup.parago" (truncated)
+.line	150	settable      r1   k24    r4 ; k24 = "description"
+.line	150	jmp            0  l875
+.label	l526
+.line	151	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	151	eq             1    r4  k117 ; k117 = "essence"
+.line	151	jmp            0  l533
+.line	151	gettabup      r4    u3   k20 ; k20 = "extra_reward_type"
+.line	151	gettable      r4    r4  k117 ; k117 = "essence"
+.line	151	eq             0    r2    r4
+.line	151	jmp            0  l541
+.label	l533
+.line	152	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	152	gettable      r5    r0    k5 ; k5 = "string_type"
+.line	152	gettable      r4    r4    r5
+.line	152	settable      r1    k9    r4 ; k9 = "title"
+.line	153	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	153	gettable      r4    r4  k118 ; k118 = "essence.descr"
+.line	153	settable      r1   k24    r4 ; k24 = "description"
+.line	153	jmp            0  l875
+.label	l541
+.line	154	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	154	eq             0    r4  k119 ; k119 = "concrete_item"
+.line	154	jmp            0  l549
+.line	155	gettabup      r4    u4  k107 ; k107 = "get_item_name"
+.line	155	gettable      r5    r0   k22 ; k22 = "id"
+.line	155	call          r4     2     2
+.line	155	settable      r1    k9    r4 ; k9 = "title"
+.line	155	jmp            0  l875
+.label	l549
+.line	156	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	156	eq             0    r4  k120 ; k120 = "relic_rnd"
+.line	156	jmp            0  l564
+.line	157	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	157	gettable      r4    r4  k120 ; k120 = "relic_rnd"
+.line	157	settable      r1    k9    r4 ; k9 = "title"
+.line	158	gettabup      r4    u4   k49 ; k49 = "get_legend_hero_colo" (truncated)
+.line	158	call          r4     1     2
+.line	158	settable      r1    k0    r4 ; k0 = "color"
+.line	159	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	159	gettable      r4    r4  k121 ; k121 = "relic_rnd.popup.desc" (truncated)
+.line	159	settable      r1   k24    r4 ; k24 = "description"
+.line	160	gettable      r4    r0   k22 ; k22 = "id"
+.line	160	settable      r1  k122    r4 ; k122 = "relics_rnd"
+.line	160	jmp            0  l875
+.label	l564
+.line	161	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	161	eq             0    r4  k123 ; k123 = "relic_socket_coins"
+.line	161	jmp            0  l574
+.line	162	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	162	gettable      r4    r4  k124 ; k124 = "relic_socket_coins.n" (truncated)
+.line	162	settable      r1    k9    r4 ; k9 = "title"
+.line	163	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	163	gettable      r4    r4  k125 ; k125 = "relic_socket_coins.d" (truncated)
+.line	163	settable      r1   k24    r4 ; k24 = "description"
+.line	163	jmp            0  l875
+.label	l574
+.line	164	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	164	eq             0    r4  k126 ; k126 = "rnd_clanwar_perk"
+.line	164	jmp            0  l584
+.line	165	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	165	gettable      r4    r4  k126 ; k126 = "rnd_clanwar_perk"
+.line	165	settable      r1    k9    r4 ; k9 = "title"
+.line	166	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	166	gettable      r4    r4  k127 ; k127 = "rnd_clanwar_perk.des" (truncated)
+.line	166	settable      r1   k24    r4 ; k24 = "description"
+.line	166	jmp            0  l875
+.label	l584
+.line	167	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	167	eq             0    r4  k128 ; k128 = "clanwar_perk"
+.line	167	jmp            0  l615
+.line	168	gettabup      r4    u1  k129 ; k129 = "clanwar_buffs"
+.line	168	gettable      r4    r4   k37 ; k37 = "by_id"
+.line	168	gettable      r5    r0   k22 ; k22 = "id"
+.line	168	gettable      r4    r4    r5
+.line	169	gettabup      r5    u0   k10 ; k10 = "TRSTR"
+.line	169	gettable      r6    r4  k130 ; k130 = "skill"
+.line	169	loadk         r7   k44 ; k44 = ".name"
+.line	169	concat        r6    r6    r7
+.line	169	gettable      r5    r5    r6
+.line	169	settable      r1    k9    r5 ; k9 = "title"
+.line	170	gettable      r5    r4  k131 ; k131 = "arg"
+.line	171	gettable      r6    r0  k132 ; k132 = "level"
+.line	171	test          r6     0
+.line	171	jmp            0  l603
+.line	172	gettable      r6    r0  k132 ; k132 = "level"
+.line	172	mul           r5    r5    r6
+.label	l603
+.line	174	gettabup      r6    u2   k18 ; k18 = "format"
+.line	174	newtable      r7     1     1
+.line	174	gettabup      r8    u0   k10 ; k10 = "TRSTR"
+.line	174	gettable      r9    r4  k130 ; k130 = "skill"
+.line	174	loadk        r10  k133 ; k133 = ".desc"
+.line	174	concat        r9    r9   r10
+.line	174	gettable      r8    r8    r9
+.line	174	settable      r7  k131    r5 ; k131 = "arg"
+.line	174	setlist       r7     1     1
+.line	174	call          r6     2     2
+.line	174	settable      r1   k24    r6 ; k24 = "description"
+.line	174	jmp            0  l875
+.label	l615
+.line	175	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	175	eq             0    r4  k134 ; k134 = "pair_chest"
+.line	175	jmp            0  l688
+.line	176	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	176	gettable      r4    r4  k134 ; k134 = "pair_chest"
+.line	176	settable      r1    k9    r4 ; k9 = "title"
+.line	177	gettabup      r4    u1  k135 ; k135 = "pair_chests"
+.line	177	gettable      r4    r4   k37 ; k37 = "by_id"
+.line	177	gettable      r5    r0   k22 ; k22 = "id"
+.line	177	test          r5     1
+.line	177	jmp            0  l627
+.line	177	loadk         r5  k136 ; k136 = 0
+.label	l627
+.line	177	gettable      r4    r4    r5
+.line	178	test          r4     0
+.line	178	jmp            0  l875
+.line	179	loadk         r5   k92 ; k92 = "icon_stone"
+.line	180	gettable      r6    r4  k137 ; k137 = "legend"
+.line	180	test          r6     0
+.line	180	jmp            0  l655
+.line	181	gettable      r6    r4  k138 ; k138 = "titan"
+.line	181	test          r6     0
+.line	181	jmp            0  l641
+.line	181	gettabup      r6    u0   k10 ; k10 = "TRSTR"
+.line	181	gettable      r6    r6  k139 ; k139 = "pair_chest_legend_ti" (truncated)
+.line	181	test          r6     1
+.line	181	jmp            0  l643
+.label	l641
+.line	181	gettabup      r6    u0   k10 ; k10 = "TRSTR"
+.line	181	gettable      r6    r6  k140 ; k140 = "pair_chest_legend"
+.label	l643
+.line	181	settable      r1    k9    r6 ; k9 = "title"
+.line	182	gettabup      r6    u4   k49 ; k49 = "get_legend_hero_colo" (truncated)
+.line	182	call          r6     1     2
+.line	182	settable      r1    k0    r6 ; k0 = "color"
+.line	183	gettable      r6    r4  k138 ; k138 = "titan"
+.line	183	test          r6     0
+.line	183	jmp            0  l653
+.line	183	loadk         r6  k141 ; k141 = "icon_legend_titan_st" (truncated)
+.line	183	testset       r5    r6     1
+.line	183	jmp            0  l654
+.label	l653
+.line	183	loadk         r5  k142 ; k142 = "icon_legend_stone"
+.label	l654
+.line	183	jmp            0  l670
+.label	l655
+.line	184	gettable      r6    r4  k143 ; k143 = "pet"
+.line	184	test          r6     0
+.line	184	jmp            0  l663
+.line	185	gettabup      r6    u0   k10 ; k10 = "TRSTR"
+.line	185	gettable      r6    r6  k144 ; k144 = "pair_chest_pet"
+.line	185	settable      r1    k9    r6 ; k9 = "title"
+.line	186	loadk         r5   k91 ; k91 = "icon_pet_stone"
+.line	186	jmp            0  l670
+.label	l663
+.line	187	gettable      r6    r4  k138 ; k138 = "titan"
+.line	187	test          r6     0
+.line	187	jmp            0  l670
+.line	188	gettabup      r6    u0   k10 ; k10 = "TRSTR"
+.line	188	gettable      r6    r6  k145 ; k145 = "pair_chest_titan"
+.line	188	settable      r1    k9    r6 ; k9 = "title"
+.line	189	loadk         r5  k146 ; k146 = "icon_titan_stone"
+.label	l670
+.line	191	gettabup      r6    u0  k147 ; k147 = "require"
+.line	191	loadk         r7  k148 ; k148 = "client.context"
+.line	191	call          r6     2     2
+.line	192	gettable      r7    r6  k149 ; k149 = "instance"
+.line	192	gettable      r7    r7  k150 ; k150 = "model"
+.line	192	gettable      r7    r7  k135 ; k135 = "pair_chests"
+.line	192	gettable      r8    r4   k22 ; k22 = "id"
+.line	192	gettable      r7    r7    r8
+.line	192	self          r7    r7  k151 ; k151 = "get_quantums_configu" (truncated)
+.line	192	call          r7     2     4
+.line	193	gettabup     r10    u0   k10 ; k10 = "TRSTR"
+.line	193	gettable     r10   r10    r5
+.line	193	move         r11    r7
+.line	193	loadk        r12  k152 ; k152 = "x"
+.line	193	move         r13    r8
+.line	193	concat       r10   r10   r13
+.line	193	settable      r1   k24   r10 ; k24 = "description"
+.line	194	jmp            0  l875
+.label	l688
+.line	195	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	195	eq             0    r4  k153 ; k153 = "skin_rnd"
+.line	195	jmp            0  l701
+.line	196	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	196	gettable      r4    r4  k153 ; k153 = "skin_rnd"
+.line	196	settable      r1    k9    r4 ; k9 = "title"
+.line	197	settable      r1    k0   k23 ; k23 = "#efd955"
+.line	198	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	198	gettable      r4    r4  k154 ; k154 = "skin_rnd.popup.descr"
+.line	198	settable      r1   k24    r4 ; k24 = "description"
+.line	199	gettable      r4    r0  k156 ; k156 = "reward_id"
+.line	199	settable      r1  k155    r4 ; k155 = "skins_rnd"
+.line	199	jmp            0  l875
+.label	l701
+.line	200	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	200	eq             1    r4  k157 ; k157 = "legend_titan_soul_st" (truncated)
+.line	200	jmp            0  l707
+.line	200	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	200	eq             0    r4  k158 ; k158 = "legend_titan_soul_st" (truncated)
+.line	200	jmp            0  l714
+.label	l707
+.line	201	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	201	gettable      r4    r4  k159 ; k159 = "reward_legend_titan_" (truncated)
+.line	201	settable      r1    k9    r4 ; k9 = "title"
+.line	202	gettabup      r4    u4   k49 ; k49 = "get_legend_hero_colo" (truncated)
+.line	202	call          r4     1     2
+.line	202	settable      r1    k0    r4 ; k0 = "color"
+.line	202	jmp            0  l875
+.label	l714
+.line	203	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	203	eq             1    r4  k160 ; k160 = "titan_soul_stone"
+.line	203	jmp            0  l720
+.line	203	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	203	eq             0    r4  k161 ; k161 = "titan_soul_stone_rnd"
+.line	203	jmp            0  l724
+.label	l720
+.line	204	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	204	gettable      r4    r4  k162 ; k162 = "reward_titan_soul_st" (truncated)
+.line	204	settable      r1    k9    r4 ; k9 = "title"
+.line	204	jmp            0  l875
+.label	l724
+.line	205	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	205	eq             1    r4  k163 ; k163 = "unic_titan_soul_ston" (truncated)
+.line	205	jmp            0  l730
+.line	205	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	205	eq             0    r4  k164 ; k164 = "unic_titan_soul_ston" (truncated)
+.line	205	jmp            0  l737
+.label	l730
+.line	206	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	206	gettable      r4    r4  k165 ; k165 = "unic_titan_soul_ston" (truncated)
+.line	206	settable      r1    k9    r4 ; k9 = "title"
+.line	207	gettabup      r4    u4   k49 ; k49 = "get_legend_hero_colo" (truncated)
+.line	207	call          r4     1     2
+.line	207	settable      r1    k0    r4 ; k0 = "color"
+.line	207	jmp            0  l875
+.label	l737
+.line	208	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	208	eq             0    r4  k166 ; k166 = "elemental_stone_rnd"
+.line	208	jmp            0  l744
+.line	209	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	209	gettable      r4    r4  k166 ; k166 = "elemental_stone_rnd"
+.line	209	settable      r1    k9    r4 ; k9 = "title"
+.line	209	jmp            0  l875
+.label	l744
+.line	210	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	210	test          r4     0
+.line	210	jmp            0  l774
+.line	210	gettabup      r4    u0  k167 ; k167 = "string"
+.line	210	gettable      r4    r4  k168 ; k168 = "find"
+.line	210	gettable      r5    r0    k5 ; k5 = "string_type"
+.line	210	loadk         r6  k169 ; k169 = "elemental_stone_"
+.line	210	call          r4     3     2
+.line	210	test          r4     0
+.line	210	jmp            0  l774
+.line	211	gettable      r4    r0   k84 ; k84 = "quality"
+.line	212	test          r4     1
+.line	212	jmp            0  l766
+.line	213	gettabup      r5    u0  k167 ; k167 = "string"
+.line	213	gettable      r5    r5  k170 ; k170 = "match"
+.line	213	gettable      r6    r0    k5 ; k5 = "string_type"
+.line	213	loadk         r7  k171 ; k171 = "^elemental_stone_([%" (truncated)
+.line	213	call          r5     3     2
+.line	214	gettabup      r6    u0   k80 ; k80 = "tonumber"
+.line	214	move          r7    r5
+.line	214	call          r6     2     2
+.line	214	move          r4    r6
+.label	l766
+.line	216	gettabup      r5    u4  k172 ; k172 = "get_elemental_stone_" (truncated)
+.line	216	move          r6    r4
+.line	216	call          r5     2     2
+.line	216	settable      r1    k9    r5 ; k9 = "title"
+.line	217	gettabup      r5    u0   k10 ; k10 = "TRSTR"
+.line	217	gettable      r5    r5  k173 ; k173 = "elemental_stone.desc" (truncated)
+.line	217	settable      r1   k24    r5 ; k24 = "description"
+.line	217	jmp            0  l875
+.label	l774
+.line	218	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	218	eq             0    r4  k174 ; k174 = "titan_item"
+.line	218	jmp            0  l795
+.line	219	gettabup      r4    u4  k175 ; k175 = "get_titan_item_name"
+.line	219	gettable      r5    r0   k22 ; k22 = "id"
+.line	219	call          r4     2     2
+.line	219	settable      r1    k9    r4 ; k9 = "title"
+.line	220	gettabup      r4    u1  k176 ; k176 = "titans_items"
+.line	220	gettable      r4    r4   k37 ; k37 = "by_id"
+.line	220	gettable      r5    r0   k22 ; k22 = "id"
+.line	220	gettable      r4    r4    r5
+.line	221	gettable      r5    r4   k99 ; k99 = "category"
+.line	221	gettabup      r6    u3  k100 ; k100 = "item_category_types"
+.line	221	gettable      r6    r6  k177 ; k177 = "titan_fragment"
+.line	221	eq             0    r5    r6
+.line	221	jmp            0  l875
+.line	222	gettabup      r5    u4  k178 ; k178 = "get_titan_item_descr"
+.line	222	gettable      r6    r0   k22 ; k22 = "id"
+.line	222	call          r5     2     2
+.line	222	settable      r1   k24    r5 ; k24 = "description"
+.line	223	jmp            0  l875
+.label	l795
+.line	224	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	224	eq             0    r4  k179 ; k179 = "titan_fragment_rnd"
+.line	224	jmp            0  l821
+.line	225	gettabup      r4    u0   k80 ; k80 = "tonumber"
+.line	225	gettable      r5    r0    k7 ; k7 = "tag"
+.line	225	call          r4     2     2
+.line	225	test          r4     1
+.line	225	jmp            0  l804
+.line	225	loadk         r4   k61 ; k61 = 1
+.label	l804
+.line	226	gettabup      r5    u4   k81 ; k81 = "quality_to_color"
+.line	226	move          r6    r4
+.line	226	call          r5     2     2
+.line	226	gettabup      r6    u4   k82 ; k82 = "quality_to_name"
+.line	226	move          r7    r4
+.line	226	call          r6     2     2
+.line	226	loadk         r7    k1 ; k1 = "#ffffff"
+.line	226	concat        r5    r5    r7
+.line	227	gettabup      r6    u2   k18 ; k18 = "format"
+.line	227	newtable      r7     1     1
+.line	228	gettabup      r8    u0   k10 ; k10 = "TRSTR"
+.line	228	gettable      r8    r8  k180 ; k180 = "titan_fragment_descr" (truncated)
+.line	229	settable      r7   k84    r5 ; k84 = "quality"
+.line	230	setlist       r7     1     1
+.line	227	call          r6     2     2
+.line	230	settable      r1    k9    r6 ; k9 = "title"
+.line	230	jmp            0  l875
+.label	l821
+.line	231	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	231	eq             0    r4  k181 ; k181 = "fix_icon"
+.line	231	jmp            0  l831
+.line	231	gettable      r4    r0    k7 ; k7 = "tag"
+.line	231	eq             0    r4  k182 ; k182 = "glory"
+.line	231	jmp            0  l831
+.line	232	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	232	gettable      r4    r4  k183 ; k183 = "glory.name"
+.line	232	settable      r1    k9    r4 ; k9 = "title"
+.line	232	jmp            0  l875
+.label	l831
+.line	233	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	233	eq             0    r4  k184 ; k184 = "assignments_keys"
+.line	233	jmp            0  l838
+.line	234	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	234	gettable      r4    r4  k185 ; k185 = "assignments_keys.nam" (truncated)
+.line	234	settable      r1    k9    r4 ; k9 = "title"
+.line	234	jmp            0  l875
+.label	l838
+.line	235	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	235	eq             0    r4  k186 ; k186 = "pet_soul_stone_rnd"
+.line	235	jmp            0  l845
+.line	236	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	236	gettable      r4    r4  k187 ; k187 = "pet_soul_stone"
+.line	236	settable      r1    k9    r4 ; k9 = "title"
+.line	236	jmp            0  l875
+.label	l845
+.line	237	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	237	eq             0    r4  k188 ; k188 = "hero"
+.line	237	jmp            0  l861
+.line	238	gettabup      r4    u1  k189 ; k189 = "units"
+.line	238	gettable      r4    r4   k37 ; k37 = "by_id"
+.line	238	gettable      r5    r0   k22 ; k22 = "id"
+.line	238	gettable      r4    r4    r5
+.line	239	gettabup      r5    u4   k77 ; k77 = "get_unit_name"
+.line	239	gettable      r6    r4   k22 ; k22 = "id"
+.line	239	call          r5     2     2
+.line	239	settable      r1    k9    r5 ; k9 = "title"
+.line	240	gettabup      r5    u4  k108 ; k108 = "get_item_descr"
+.line	240	gettable      r6    r4  k190 ; k190 = "soul_stone_id"
+.line	240	call          r5     2     2
+.line	240	settable      r1   k24    r5 ; k24 = "description"
+.line	240	jmp            0  l875
+.label	l861
+.line	241	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	241	eq             0    r4  k191 ; k191 = "bingo_skip"
+.line	241	jmp            0  l868
+.line	242	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	242	gettable      r4    r4  k192 ; k192 = "bingo_titans.skip_qu" (truncated)
+.line	242	settable      r1    k9    r4 ; k9 = "title"
+.line	242	jmp            0  l875
+.label	l868
+.line	243	gettable      r4    r0    k5 ; k5 = "string_type"
+.line	243	test          r4     0
+.line	243	jmp            0  l875
+.line	244	gettabup      r4    u0   k10 ; k10 = "TRSTR"
+.line	244	gettable      r5    r0    k5 ; k5 = "string_type"
+.line	244	gettable      r4    r4    r5
+.line	244	settable      r1    k9    r4 ; k9 = "title"
+.label	l875
+.line	247	gettable      r4    r1    k9 ; k9 = "title"
+.line	247	test          r4     1
+.line	247	jmp            0  l883
+.line	248	gettabup      r4    u5  k193 ; k193 = "get_events_reward_in" (truncated)
+.line	248	move          r5    r1
+.line	248	move          r6    r0
+.line	248	call          r4     3     2
+.line	248	move          r1    r4
+.label	l883
+.line	250	gettable      r4    r1   k24 ; k24 = "description"
+.line	250	test          r4     0
+.line	250	jmp            0  l894
+.line	250	gettable      r4    r0  k194 ; k194 = "add_lb"
+.line	250	test          r4     0
+.line	250	jmp            0  l894
+.line	251	gettable      r4    r1   k24 ; k24 = "description"
+.line	251	loadk         r5   k67 ; k67 = "\n"
+.line	251	gettable      r6    r0  k194 ; k194 = "add_lb"
+.line	251	concat        r4    r4    r6
+.line	251	settable      r1   k24    r4 ; k24 = "description"
+.label	l894
+.line	253	return        r1     2
+.line	254	return        r0     1
+
+.function	main/f2
+
+.linedefined	256
+.lastlinedefined	279
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/rewards_info_popup.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	"string_type"
+.constant	k1	"extra_reward_type"
+.constant	k2	"_tostring"
+.constant	k3	"type"
+.constant	k4	"collection_item"
+.constant	k5	"title"
+.constant	k6	"TRSTR"
+.constant	k7	"collection.collection_cards"
+.constant	k8	"color"
+.constant	k9	"get_legend_hero_color"
+.constant	k10	"tag"
+.constant	k11	"pass_benefit"
+.constant	k12	"collection.sale_shop_descr"
+.constant	k13	"season_battle_progress"
+.constant	k14	"collection.reward_season_battle"
+.constant	k15	"treasure_attempts"
+.constant	k16	"treasure_attempts.name"
+.constant	k17	"cyber_item"
+.constant	k18	"cyber.chip_rnd.pack"
+.constant	k19	"twiste_tickets"
+.constant	k20	"amount"
+.constant	k21	1
+.constant	k22	"twiste_choose.fortune_ticket.one_name"
+.constant	k23	"twiste_choose.fortune_ticket.name"
+
+.line	257	gettable      r2    r1    k0 ; k0 = "string_type"
+.line	257	test          r2     1
+.line	257	jmp            0    l8
+.line	257	gettabup      r2    u0    k1 ; k1 = "extra_reward_type"
+.line	257	gettable      r2    r2    k2 ; k2 = "_tostring"
+.line	257	gettable      r3    r1    k3 ; k3 = "type"
+.line	257	gettable      r2    r2    r3
+.label	l8
+.line	258	eq             0    r2    k4 ; k4 = "collection_item"
+.line	258	jmp            0   l17
+.line	259	gettabup      r3    u1    k6 ; k6 = "TRSTR"
+.line	259	gettable      r3    r3    k7 ; k7 = "collection.collectio" (truncated)
+.line	259	settable      r0    k5    r3 ; k5 = "title"
+.line	260	gettabup      r3    u2    k9 ; k9 = "get_legend_hero_colo" (truncated)
+.line	260	call          r3     1     2
+.line	260	settable      r0    k8    r3 ; k8 = "color"
+.line	260	jmp            0   l69
+.label	l17
+.line	261	gettable      r3    r1    k0 ; k0 = "string_type"
+.line	261	test          r3     1
+.line	261	jmp            0   l30
+.line	261	gettable      r3    r1   k10 ; k10 = "tag"
+.line	261	test          r3     0
+.line	261	jmp            0   l30
+.line	261	gettable      r3    r1   k10 ; k10 = "tag"
+.line	261	eq             0    r3   k11 ; k11 = "pass_benefit"
+.line	261	jmp            0   l30
+.line	262	gettabup      r3    u1    k6 ; k6 = "TRSTR"
+.line	262	gettable      r3    r3   k12 ; k12 = "collection.sale_shop" (truncated)
+.line	262	settable      r0    k5    r3 ; k5 = "title"
+.line	262	jmp            0   l69
+.label	l30
+.line	263	eq             0    r2   k13 ; k13 = "season_battle_progre" (truncated)
+.line	263	jmp            0   l36
+.line	264	gettabup      r3    u1    k6 ; k6 = "TRSTR"
+.line	264	gettable      r3    r3   k14 ; k14 = "collection.reward_se" (truncated)
+.line	264	settable      r0    k5    r3 ; k5 = "title"
+.line	264	jmp            0   l69
+.label	l36
+.line	265	eq             0    r2   k15 ; k15 = "treasure_attempts"
+.line	265	jmp            0   l45
+.line	266	gettabup      r3    u1    k6 ; k6 = "TRSTR"
+.line	266	gettable      r3    r3   k16 ; k16 = "treasure_attempts.na" (truncated)
+.line	266	settable      r0    k5    r3 ; k5 = "title"
+.line	267	gettabup      r3    u2    k9 ; k9 = "get_legend_hero_colo" (truncated)
+.line	267	call          r3     1     2
+.line	267	settable      r0    k8    r3 ; k8 = "color"
+.line	267	jmp            0   l69
+.label	l45
+.line	268	eq             0    r2   k17 ; k17 = "cyber_item"
+.line	268	jmp            0   l54
+.line	269	gettabup      r3    u1    k6 ; k6 = "TRSTR"
+.line	269	gettable      r3    r3   k18 ; k18 = "cyber.chip_rnd.pack"
+.line	269	settable      r0    k5    r3 ; k5 = "title"
+.line	270	gettabup      r3    u2    k9 ; k9 = "get_legend_hero_colo" (truncated)
+.line	270	call          r3     1     2
+.line	270	settable      r0    k8    r3 ; k8 = "color"
+.line	270	jmp            0   l69
+.label	l54
+.line	271	eq             0    r2   k19 ; k19 = "twiste_tickets"
+.line	271	jmp            0   l69
+.line	272	gettable      r3    r1   k20 ; k20 = "amount"
+.line	272	test          r3     0
+.line	272	jmp            0   l66
+.line	272	gettable      r3    r1   k20 ; k20 = "amount"
+.line	272	eq             0    r3   k21 ; k21 = 1
+.line	272	jmp            0   l66
+.line	273	gettabup      r3    u1    k6 ; k6 = "TRSTR"
+.line	273	gettable      r3    r3   k22 ; k22 = "twiste_choose.fortun" (truncated)
+.line	273	settable      r0    k5    r3 ; k5 = "title"
+.line	273	jmp            0   l69
+.label	l66
+.line	275	gettabup      r3    u1    k6 ; k6 = "TRSTR"
+.line	275	gettable      r3    r3   k23 ; k23 = "twiste_choose.fortun" (truncated)
+.line	275	settable      r0    k5    r3 ; k5 = "title"
+.label	l69
+.line	278	return        r0     2
+.line	279	return        r0     1
+
+.function	main/f3
+
+.linedefined	281
+.lastlinedefined	312
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/ui/rewards_info_popup.lua"
+
+.upvalue	null	2	true
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	0	true
+
+.constant	k0	""
+.constant	k1	"reward_type"
+.constant	k2	"type"
+.constant	k3	"string_type"
+.constant	k4	"skin"
+.constant	k5	"extra_reward_type"
+.constant	k6	"skins"
+.constant	k7	"by_id"
+.constant	k8	"id"
+.constant	k9	"TRSTR"
+.constant	k10	"hero_skin."
+.constant	k11	"skin_types"
+.constant	k12	"_tostring"
+.constant	k13	"_skin"
+.constant	k14	"legend_soul_stone"
+.constant	k15	"legend_soul_stone_rnd"
+.constant	k16	"collection.reward_legend_soul_stone"
+.constant	k17	"none"
+.constant	k18	"unknown"
+.constant	k19	"tag"
+.constant	k20	"chest_type"
+.constant	k21	"chest."
+.constant	k22	".name"
+.constant	k23	"rune_rnd"
+.constant	k24	"quality_to_color"
+.constant	k25	"tonumber"
+.constant	k26	"quality_to_name"
+.constant	k27	"#ffffff"
+.constant	k28	"format"
+.constant	k29	"rnd_rune.quality"
+.constant	k30	"quality"
+.constant	k31	"relic"
+.constant	k32	"get_relic_name"
+.constant	k33	"titans_relic"
+.constant	k34	"get_titans_relic_name"
+.constant	k35	"item"
+.constant	k36	"items"
+.constant	k37	"category"
+.constant	k38	"item_category_types"
+.constant	k39	"rune_spark"
+.constant	k40	"rune_spark_quality"
+.constant	k41	"titans_rune_spark"
+.constant	k42	"titans_rune_spark_quality"
+.constant	k43	"get_item_name"
+
+.line	282	loadk         r1    k0 ; k0 = ""
+.line	283	gettable      r2    r0    k1 ; k1 = "reward_type"
+.line	283	test          r2     1
+.line	283	jmp            0    l6
+.line	283	gettable      r2    r0    k2 ; k2 = "type"
+.label	l6
+.line	284	gettable      r3    r0    k3 ; k3 = "string_type"
+.line	284	eq             1    r3    k4 ; k4 = "skin"
+.line	284	jmp            0   l13
+.line	284	gettabup      r3    u0    k5 ; k5 = "extra_reward_type"
+.line	284	gettable      r3    r3    k4 ; k4 = "skin"
+.line	284	eq             0    r2    r3
+.line	284	jmp            0   l27
+.label	l13
+.line	285	gettabup      r3    u1    k6 ; k6 = "skins"
+.line	285	gettable      r3    r3    k7 ; k7 = "by_id"
+.line	285	gettable      r4    r0    k8 ; k8 = "id"
+.line	285	gettable      r3    r3    r4
+.line	286	gettabup      r4    u2    k9 ; k9 = "TRSTR"
+.line	286	loadk         r5   k10 ; k10 = "hero_skin."
+.line	286	gettabup      r6    u0   k11 ; k11 = "skin_types"
+.line	286	gettable      r6    r6   k12 ; k12 = "_tostring"
+.line	286	gettable      r7    r3    k2 ; k2 = "type"
+.line	286	gettable      r6    r6    r7
+.line	286	loadk         r7   k13 ; k13 = "_skin"
+.line	286	concat        r5    r5    r7
+.line	286	gettable      r1    r4    r5
+.line	286	jmp            0  l176
+.label	l27
+.line	287	gettable      r3    r0    k3 ; k3 = "string_type"
+.line	287	eq             1    r3   k14 ; k14 = "legend_soul_stone"
+.line	287	jmp            0   l33
+.line	287	gettable      r3    r0    k3 ; k3 = "string_type"
+.line	287	eq             0    r3   k15 ; k15 = "legend_soul_stone_rn" (truncated)
+.line	287	jmp            0   l36
+.label	l33
+.line	288	gettabup      r3    u2    k9 ; k9 = "TRSTR"
+.line	288	gettable      r1    r3   k16 ; k16 = "collection.reward_le" (truncated)
+.line	288	jmp            0  l176
+.label	l36
+.line	289	gettable      r3    r0    k3 ; k3 = "string_type"
+.line	289	eq             1    r3   k17 ; k17 = "none"
+.line	289	jmp            0   l42
+.line	289	gettable      r3    r0    k3 ; k3 = "string_type"
+.line	289	eq             0    r3   k18 ; k18 = "unknown"
+.line	289	jmp            0   l65
+.label	l42
+.line	289	gettable      r3    r0   k19 ; k19 = "tag"
+.line	289	test          r3     1
+.line	289	jmp            0   l48
+.line	289	gettable      r3    r0   k20 ; k20 = "chest_type"
+.line	289	test          r3     0
+.line	289	jmp            0   l65
+.label	l48
+.line	289	gettable      r3    r0   k19 ; k19 = "tag"
+.line	289	eq             1    r3    k0 ; k0 = ""
+.line	289	jmp            0   l65
+.line	289	gettable      r3    r0   k20 ; k20 = "chest_type"
+.line	289	eq             1    r3    k0 ; k0 = ""
+.line	289	jmp            0   l65
+.line	290	gettable      r3    r0   k20 ; k20 = "chest_type"
+.line	290	test          r3     1
+.line	290	jmp            0   l58
+.line	290	gettable      r3    r0   k19 ; k19 = "tag"
+.label	l58
+.line	291	gettabup      r4    u2    k9 ; k9 = "TRSTR"
+.line	291	loadk         r5   k21 ; k21 = "chest."
+.line	291	move          r6    r3
+.line	291	loadk         r7   k22 ; k22 = ".name"
+.line	291	concat        r5    r5    r7
+.line	291	gettable      r1    r4    r5
+.line	291	jmp            0  l176
+.label	l65
+.line	292	gettable      r3    r0    k3 ; k3 = "string_type"
+.line	292	eq             1    r3   k23 ; k23 = "rune_rnd"
+.line	292	jmp            0   l72
+.line	292	gettabup      r3    u0    k5 ; k5 = "extra_reward_type"
+.line	292	gettable      r3    r3   k23 ; k23 = "rune_rnd"
+.line	292	eq             0    r2    r3
+.line	292	jmp            0   l93
+.label	l72
+.line	293	gettabup      r3    u3   k24 ; k24 = "quality_to_color"
+.line	293	gettabup      r4    u2   k25 ; k25 = "tonumber"
+.line	293	gettable      r5    r0   k19 ; k19 = "tag"
+.line	293	call          r4     2     0
+.line	293	call          r3     0     2
+.line	293	gettabup      r4    u3   k26 ; k26 = "quality_to_name"
+.line	293	gettabup      r5    u2   k25 ; k25 = "tonumber"
+.line	293	gettable      r6    r0   k19 ; k19 = "tag"
+.line	293	call          r5     2     0
+.line	293	call          r4     0     2
+.line	293	loadk         r5   k27 ; k27 = "#ffffff"
+.line	293	concat        r3    r3    r5
+.line	294	gettabup      r4    u4   k28 ; k28 = "format"
+.line	294	newtable      r5     1     1
+.line	294	gettabup      r6    u2    k9 ; k9 = "TRSTR"
+.line	294	gettable      r6    r6   k29 ; k29 = "rnd_rune.quality"
+.line	294	settable      r5   k30    r3 ; k30 = "quality"
+.line	294	setlist       r5     1     1
+.line	294	call          r4     2     2
+.line	294	move          r1    r4
+.line	294	jmp            0  l176
+.label	l93
+.line	295	gettable      r3    r0    k3 ; k3 = "string_type"
+.line	295	eq             1    r3   k31 ; k31 = "relic"
+.line	295	jmp            0  l100
+.line	295	gettabup      r3    u0    k5 ; k5 = "extra_reward_type"
+.line	295	gettable      r3    r3   k31 ; k31 = "relic"
+.line	295	eq             0    r2    r3
+.line	295	jmp            0  l105
+.label	l100
+.line	296	gettabup      r3    u3   k32 ; k32 = "get_relic_name"
+.line	296	gettable      r4    r0    k8 ; k8 = "id"
+.line	296	call          r3     2     2
+.line	296	move          r1    r3
+.line	296	jmp            0  l176
+.label	l105
+.line	297	gettable      r3    r0    k3 ; k3 = "string_type"
+.line	297	eq             1    r3   k33 ; k33 = "titans_relic"
+.line	297	jmp            0  l112
+.line	297	gettabup      r3    u0    k5 ; k5 = "extra_reward_type"
+.line	297	gettable      r3    r3   k33 ; k33 = "titans_relic"
+.line	297	eq             0    r2    r3
+.line	297	jmp            0  l117
+.label	l112
+.line	298	gettabup      r3    u3   k34 ; k34 = "get_titans_relic_nam" (truncated)
+.line	298	gettable      r4    r0    k8 ; k8 = "id"
+.line	298	call          r3     2     2
+.line	298	move          r1    r3
+.line	298	jmp            0  l176
+.label	l117
+.line	299	gettable      r3    r0    k3 ; k3 = "string_type"
+.line	299	eq             1    r3   k35 ; k35 = "item"
+.line	299	jmp            0  l124
+.line	299	gettabup      r3    u0    k5 ; k5 = "extra_reward_type"
+.line	299	gettable      r3    r3   k35 ; k35 = "item"
+.line	299	eq             0    r2    r3
+.line	299	jmp            0  l176
+.label	l124
+.line	300	gettabup      r3    u1   k36 ; k36 = "items"
+.line	300	gettable      r3    r3    k7 ; k7 = "by_id"
+.line	300	gettable      r4    r0    k8 ; k8 = "id"
+.line	300	gettable      r3    r3    r4
+.line	301	gettable      r4    r3   k37 ; k37 = "category"
+.line	301	gettabup      r5    u0   k38 ; k38 = "item_category_types"
+.line	301	gettable      r5    r5   k39 ; k39 = "rune_spark"
+.line	301	eq             0    r4    r5
+.line	301	jmp            0  l150
+.line	302	gettabup      r4    u3   k24 ; k24 = "quality_to_color"
+.line	302	gettable      r5    r3   k30 ; k30 = "quality"
+.line	302	call          r4     2     2
+.line	302	gettabup      r5    u3   k26 ; k26 = "quality_to_name"
+.line	302	gettable      r6    r3   k30 ; k30 = "quality"
+.line	302	call          r5     2     2
+.line	302	loadk         r6   k27 ; k27 = "#ffffff"
+.line	302	concat        r4    r4    r6
+.line	303	gettabup      r5    u4   k28 ; k28 = "format"
+.line	303	newtable      r6     1     1
+.line	303	gettabup      r7    u2    k9 ; k9 = "TRSTR"
+.line	303	gettable      r7    r7   k40 ; k40 = "rune_spark_quality"
+.line	303	settable      r6   k30    r4 ; k30 = "quality"
+.line	303	setlist       r6     1     1
+.line	303	call          r5     2     2
+.line	303	move          r1    r5
+.line	303	jmp            0  l176
+.label	l150
+.line	304	gettable      r4    r3   k37 ; k37 = "category"
+.line	304	gettabup      r5    u0   k38 ; k38 = "item_category_types"
+.line	304	gettable      r5    r5   k41 ; k41 = "titans_rune_spark"
+.line	304	eq             0    r4    r5
+.line	304	jmp            0  l172
+.line	305	gettabup      r4    u3   k24 ; k24 = "quality_to_color"
+.line	305	gettable      r5    r3   k30 ; k30 = "quality"
+.line	305	call          r4     2     2
+.line	305	gettabup      r5    u3   k26 ; k26 = "quality_to_name"
+.line	305	gettable      r6    r3   k30 ; k30 = "quality"
+.line	305	call          r5     2     2
+.line	305	loadk         r6   k27 ; k27 = "#ffffff"
+.line	305	concat        r4    r4    r6
+.line	306	gettabup      r5    u4   k28 ; k28 = "format"
+.line	306	newtable      r6     1     1
+.line	306	gettabup      r7    u2    k9 ; k9 = "TRSTR"
+.line	306	gettable      r7    r7   k42 ; k42 = "titans_rune_spark_qu" (truncated)
+.line	306	settable      r6   k30    r4 ; k30 = "quality"
+.line	306	setlist       r6     1     1
+.line	306	call          r5     2     2
+.line	306	move          r1    r5
+.line	306	jmp            0  l176
+.label	l172
+.line	308	gettabup      r4    u3   k43 ; k43 = "get_item_name"
+.line	308	gettable      r5    r0    k8 ; k8 = "id"
+.line	308	call          r4     2     2
+.line	308	move          r1    r4
+.label	l176
+.line	311	return        r1     2
+.line	312	return        r0     1
+

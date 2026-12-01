@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 454 54" name="cell_root">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 454 54" name="bg" align="HStretch Top">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 454 54" align="HStretch Top">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="5 0 54 54" name="scene_w">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Depth" value="2" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="60 4 280 14" name="event_name">
+				<Property key="TextAlign" value="Left Top" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{action.clanwar.title}" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="60 16 280 24" name="event_descr">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextShadowColour" value="#0b2a3a" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{action.clanwar.text}" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="60 30 210 8" name="alert">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="FontName" value="ng_main_8" />
+				<Property key="TextColour" value="#ff4c4c" />
+				<Property key="WordWrap" value="false" />
+				<Property key="Caption" value="#{clanwar.not_approve_alert}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="368 20 80 12" name="excepted">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{excepted}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="60 39 140 12" name="event_timer">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="282 14 80 28" style="Overlapped" name="map" align="Right Top">
+				<Property key="Caption" value="#{clanwar.map_btn}" />
+				<Property key="StateSelected" value="false" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="282 14 80 28" style="Overlapped" name="raid" align="Right Top">
+				<Property key="Caption" value="#{clanwar.raid_btn}" />
+				<Property key="StateSelected" value="false" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="368 14 80 28" style="Overlapped" name="divisions" align="Right Top">
+				<Property key="Caption" value="#{clanwar.divisions_btn}" />
+				<Property key="StateSelected" value="false" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="368 14 80 28" style="Overlapped" name="group" align="Right Top">
+				<Property key="Caption" value="#{guild_boss.group}" />
+				<Property key="StateSelected" value="false" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="368 14 80 28" style="Overlapped" name="results" align="Right Top">
+				<Property key="Caption" value="#{tournament.result.caption}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_busy" position="17 10 39 39" style="Overlapped" align="Stretch" name="busy" />
+		</Widget>
+	</Widget>
+</MyGUI>

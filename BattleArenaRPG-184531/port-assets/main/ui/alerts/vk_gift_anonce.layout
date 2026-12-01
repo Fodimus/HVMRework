@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_nocaption_window" position="0 0 300 150" align="Center" layer="Info" name="Root">
+		<Widget type="Widget" skin="nx_common_panel" position="3 3 294 144" />
+		<Widget type="TextWidget" skin="nx_label_h2" position="10 10 280 20" name="title">
+			<Property key="Caption" value="#{vk.register_mail.text}" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3" position="10 30 280 20" name="text" />
+		<Widget type="ItemWidget" skin="nx_item_51x46" position="90 55 51 46" align="Top Left" name="item1" style="Overlapped" />
+		<Widget type="ItemWidget" skin="nx_item_51x46" position="159 55 51 46" align="Top Left" name="item2" style="Overlapped" />
+		<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="100 110 100 28" name="ok">
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

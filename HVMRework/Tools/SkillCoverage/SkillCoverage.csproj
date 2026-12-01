@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <NoWarn>$(NoWarn);0169;0649</NoWarn>
+    <Game>../../Assets/BattleArena</Game>
+    <DefineConstants>$(DefineConstants);DEVELOPMENT_BUILD</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Game)/Combat/*.cs" />
+    <Compile Include="$(Game)/Verification/JokerRuptureCheck.cs" />
+    <Compile Include="$(Game)/Verification/CombatSingleLinkCheck.cs" />
+    <Compile Include="$(Game)/Verification/CombatPiercingCheck.cs" />
+    <Compile Include="$(Game)/Verification/CombatStunningStrikesCheck.cs" />
+    <Compile Include="../ArenaReplay/RavenWoundsChecks.cs" Link="RavenWoundsChecks.cs" />
+    <Compile Include="$(Game)/Pets/PetCatalog.cs" />
+    <Content Include="$(Game)/Pets/Resources/BattleArena/Pets.json" Link="Pets.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(Game)/Resources/BattleArena/ItemsCatalog.json;$(Game)/Ranks/Resources/BattleArena/HeroRankBonuses.json;$(Game)/Combat/Resources/BattleArena/CombatTimings.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="$(Game)/Campaign/CampaignCatalog.cs" />
+    <Compile Include="$(Game)/FighterCatalog.cs" />
+    <Compile Include="$(Game)/Items/ItemCatalog.cs" />
+    <Compile Include="$(Game)/Items/Enchanting/EquipmentEnchantmentCatalog.cs" />
+    <Compile Include="$(Game)/Ranks/HeroRankBonuses.cs" />
+  </ItemGroup>
+</Project>

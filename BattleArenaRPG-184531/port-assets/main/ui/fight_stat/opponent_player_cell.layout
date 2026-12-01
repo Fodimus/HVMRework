@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel_line" position="0 0 200 26" style="Overlapped" align="Top Right" name="icon">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextWidget" skin="nx_label_h3_gold" position="153 4 43 14" name="win">
+			<Property key="Caption" value="#{VICTORY}" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="TextBox" skin="ng_label_autosize" position="90 6 57 12" name="power">
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_12" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 90 26" name="user_name_frame" align="Top HStretch">
+			<Widget type="TextWidget" skin="nx_player_level_star_micro" position="2 2 22 22" name="_level">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="30 2 60 10" name="hero_name">
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4_blue" position="30 13 60 8" name="guild_name">
+				<Property key="FontName" value="ng_main_8" />
+				<Property key="TextAlign" value="Right VCenter" />
+				<UserString key="active_color" value="#0fe7ff" />
+				<UserString key="disable_color" value="#BBBBBB" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

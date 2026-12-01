@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 357 65" name="item_cell_root">
+		<Property key="InheritsPick" value="true" />
+		<UserString key="cell_type" value="pack" />
+		<Widget type="XButton" style="Overlapped" skin="PanelEmpty" position="0 0 357 65" name="pack_base">
+			<Property key="CancelScroll" value="false" />
+			<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="0 0 357 65" name="rewards_base">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 357 65" name="bg_art">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="343 -6 20 20" name="sale_icon" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="1 1 355 63">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="116 -28 128 140" name="bg_glow">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="100 10 155 65" name="rewards_container" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="path_id" value="2" />
+					<UserString key="scale_path" value="1.75" />
+					<UserString key="y_path" value="0" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 22 22" name="hot" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="ng_vip_shop_pink_panel_small" position="3 3 15 16">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h3_ol" position="0 0 15 14" name="hot_count">
+							<Property key="Caption" value="x5" />
+							<Property key="TextOutlineColour" value="#710d30" />
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_blue" position="20 2 60 16" name="hot_descr">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="Left" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="5 12 94 52" name="offer_name">
+					<Property key="TextColour" value="#fbcc0f" />
+					<Property key="WordWrap" value="true" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="282 3 70 35" name="timer">
+					<Property key="TextAlign" value="HCenter Top" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="282 8 70 35" name="vip_points_tb">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="282 10 70 35" name="bought_caption">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{pair_chest.bought}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="XButton" skin="nx_offer_purchase_bnt" position="282 34 70 25" name="buy" style="Overlapped" align="HCenter Top" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

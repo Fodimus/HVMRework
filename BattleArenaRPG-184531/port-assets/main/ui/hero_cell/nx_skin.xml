@@ -1,0 +1,461 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="nx_hero_cell_frame" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 8 8" align="Left Top">
+			<State name="normal" offset="326 415 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 15 8" align="HStretch Top">
+			<State name="normal" offset="334 415 15 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="23 0 8 8" align="Right Top">
+			<State name="normal" offset="349 415 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 8 8 15" align="Left VStretch">
+			<State name="normal" offset="326 423 8 15" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="23 8 8 15" align="Right VStretch">
+			<State name="normal" offset="349 423 8 15" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 23 8 8" align="Left Bottom">
+			<State name="normal" offset="326 438 8 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 23 15 8" align="HStretch Bottom">
+			<State name="normal" offset="334 438 15 8" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="23 23 8 8" align="Right Bottom">
+			<State name="normal" offset="349 438 8 8" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_mask" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="MaskSubSkin" offset="0 0 8 8" align="Left Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="326 448 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 0 15 8" align="HStretch Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="334 448 15 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="23 0 8 8" align="Right Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="349 448 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 8 8 15" align="Left VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="326 456 8 15" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 8 15 15" align="HStretch VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="334 456 15 15" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="23 8 8 15" align="Right VStretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="349 456 8 15" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 23 8 8" align="Left Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="326 471 8 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="8 23 15 8" align="HStretch Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="334 471 15 8" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="23 23 8 8" align="Right Bottom" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="349 471 8 8" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 0 8 8" align="Left Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="326 448 8 8" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="8 0 15 8" align="HStretch Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="334 448 15 8" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="23 0 8 8" align="Right Top" override_mask="busy.hero_bg">
+			<State name="normal" offset="349 448 8 8" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 8 8 15" align="Left VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="326 456 8 15" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="8 8 15 15" align="HStretch VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="334 456 15 15" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="23 8 8 15" align="Right VStretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="349 456 8 15" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 23 8 8" align="Left Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="326 471 8 8" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="8 23 15 8" align="HStretch Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="334 471 15 8" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="23 23 8 8" align="Right Bottom" override_mask="busy.hero_bg">
+			<State name="normal" offset="349 471 8 8" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 31 31" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_placeholder" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 5 5" align="Left Top">
+			<State name="normal" offset="359 349 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 20 5" align="HStretch Top">
+			<State name="normal" offset="364 349 20 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 0 6 5" align="Right Top">
+			<State name="normal" offset="384 349 6 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 5 20" align="Left VStretch">
+			<State name="normal" offset="359 354 5 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 5 20 20" align="HStretch VStretch">
+			<State name="normal" offset="364 354 20 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 5 6 20" align="Right VStretch">
+			<State name="normal" offset="384 354 6 20" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 25 5 6" align="Left Bottom">
+			<State name="normal" offset="359 374 5 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 25 20 6" align="HStretch Bottom">
+			<State name="normal" offset="364 374 20 6" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="25 25 6 6" align="Right Bottom">
+			<State name="normal" offset="384 374 6 6" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_1" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_1" offset="356 313 15 15" color="#ffffff" />
+			<State name="disabled_1" offset="356 313 15 15" color="#777777" />
+			<State name="normal" offset="356 313 15 15" color="#ffffff" />
+			<State name="disabled" offset="356 313 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal_1" offset="372 313 15 15" color="#ffffff" />
+			<State name="disabled_1" offset="372 313 15 15" color="#777777" />
+			<State name="normal" offset="372 313 15 15" color="#ffffff" />
+			<State name="disabled" offset="372 313 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal_1" offset="356 329 15 15" color="#ffffff" />
+			<State name="disabled_1" offset="356 329 15 15" color="#777777" />
+			<State name="normal" offset="356 329 15 15" color="#ffffff" />
+			<State name="disabled" offset="356 329 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="16 16 15 15" align="Right Bottom">
+			<State name="normal_1" offset="372 329 15 15" color="#ffffff" />
+			<State name="disabled_1" offset="372 329 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_2" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_2" offset="389 313 15 15" color="#ffffff" />
+			<State name="disabled_2" offset="389 313 15 15" color="#777777" />
+			<State name="normal" offset="389 313 15 15" color="#ffffff" />
+			<State name="disabled" offset="389 313 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal_2" offset="405 313 15 15" color="#ffffff" />
+			<State name="disabled_2" offset="405 313 15 15" color="#777777" />
+			<State name="normal" offset="405 313 15 15" color="#ffffff" />
+			<State name="disabled" offset="405 313 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal_2" offset="389 329 15 15" color="#ffffff" />
+			<State name="disabled_2" offset="389 329 15 15" color="#777777" />
+			<State name="normal" offset="389 329 15 15" color="#ffffff" />
+			<State name="disabled" offset="389 329 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="16 16 15 15" align="Right Bottom">
+			<State name="normal_2" offset="405 329 15 15" color="#ffffff" />
+			<State name="disabled_2" offset="405 329 15 15" color="#777777" />
+			<State name="normal" offset="405 329 15 15" color="#ffffff" />
+			<State name="disabled" offset="405 329 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_3" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_3" offset="422 313 15 15" color="#ffffff" />
+			<State name="disabled_3" offset="422 313 15 15" color="#777777" />
+			<State name="normal" offset="422 313 15 15" color="#ffffff" />
+			<State name="disabled" offset="422 313 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal_3" offset="438 313 15 15" color="#ffffff" />
+			<State name="disabled_3" offset="438 313 15 15" color="#777777" />
+			<State name="normal" offset="438 313 15 15" color="#ffffff" />
+			<State name="disabled" offset="438 313 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal_3" offset="422 329 15 15" color="#ffffff" />
+			<State name="disabled_3" offset="422 329 15 15" color="#777777" />
+			<State name="normal" offset="422 329 15 15" color="#ffffff" />
+			<State name="disabled" offset="422 329 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="16 16 15 15" align="Right Bottom">
+			<State name="normal_3" offset="438 329 15 15" color="#ffffff" />
+			<State name="disabled_3" offset="438 329 15 15" color="#777777" />
+			<State name="normal" offset="438 329 15 15" color="#ffffff" />
+			<State name="disabled" offset="438 329 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_4" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal" offset="455 313 15 15" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal" offset="471 313 15 15" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal" offset="455 329 15 15" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="16 16 15 15" align="Right Bottom">
+			<State name="normal" offset="471 329 15 15" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_5" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_5" offset="326 349 15 15" color="#ffffff" />
+			<State name="disabled_5" offset="326 349 15 15" color="#777777" />
+			<State name="normal" offset="326 349 15 15" color="#ffffff" />
+			<State name="disabled" offset="326 349 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal_5" offset="342 349 15 15" color="#ffffff" />
+			<State name="disabled_5" offset="342 349 15 15" color="#777777" />
+			<State name="normal" offset="342 349 15 15" color="#ffffff" />
+			<State name="disabled" offset="342 349 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal_5" offset="326 365 15 15" color="#ffffff" />
+			<State name="disabled_5" offset="326 365 15 15" color="#777777" />
+			<State name="normal" offset="326 365 15 15" color="#ffffff" />
+			<State name="disabled" offset="326 365 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="16 16 15 15" align="Right Bottom">
+			<State name="normal_5" offset="342 365 15 15" color="#ffffff" />
+			<State name="disabled_5" offset="342 365 15 15" color="#777777" />
+			<State name="normal" offset="342 365 15 15" color="#ffffff" />
+			<State name="disabled" offset="342 365 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_6" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_6" offset="326 382 15 15" color="#ffffff" />
+			<State name="disabled_6" offset="326 382 15 15" color="#777777" />
+			<State name="normal" offset="326 382 15 15" color="#ffffff" />
+			<State name="disabled" offset="326 382 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal_6" offset="342 382 15 15" color="#ffffff" />
+			<State name="disabled_6" offset="342 382 15 15" color="#777777" />
+			<State name="normal" offset="342 382 15 15" color="#ffffff" />
+			<State name="disabled" offset="342 382 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal_6" offset="326 398 15 15" color="#ffffff" />
+			<State name="disabled_6" offset="326 398 15 15" color="#777777" />
+			<State name="normal" offset="326 398 15 15" color="#ffffff" />
+			<State name="disabled" offset="326 398 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="16 16 15 15" align="Right Bottom">
+			<State name="normal_6" offset="342 398 15 15" color="#ffffff" />
+			<State name="disabled_6" offset="342 398 15 15" color="#777777" />
+			<State name="normal" offset="342 398 15 15" color="#ffffff" />
+			<State name="disabled" offset="342 398 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_small_1" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_1" offset="356 313 15 15" color="#ffffff" />
+			<State name="disabled_1" offset="356 313 15 15" color="#777777" />
+			<State name="normal" offset="356 313 15 15" color="#ffffff" />
+			<State name="disabled" offset="356 313 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_small_2" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_2" offset="389 313 15 15" color="#ffffff" />
+			<State name="disabled_2" offset="389 313 15 15" color="#777777" />
+			<State name="normal" offset="389 313 15 15" color="#ffffff" />
+			<State name="disabled" offset="389 313 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_small_3" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_3" offset="422 313 15 15" color="#ffffff" />
+			<State name="disabled_3" offset="422 313 15 15" color="#777777" />
+			<State name="normal" offset="422 313 15 15" color="#ffffff" />
+			<State name="disabled" offset="422 313 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_small_4" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal" offset="455 313 15 15" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_small_5" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_5" offset="326 349 15 15" color="#ffffff" />
+			<State name="disabled_5" offset="326 349 15 15" color="#777777" />
+			<State name="normal" offset="326 349 15 15" color="#ffffff" />
+			<State name="disabled" offset="326 349 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_corners_small_6" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal_6" offset="326 382 15 15" color="#ffffff" />
+			<State name="disabled_6" offset="326 382 15 15" color="#777777" />
+			<State name="normal" offset="326 382 15 15" color="#ffffff" />
+			<State name="disabled" offset="326 382 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_frame_corners_1" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal_1" offset="372 313 15 15" color="#ffffff" />
+			<State name="disabled_1" offset="372 313 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal_1" offset="356 329 15 15" color="#ffffff" />
+			<State name="disabled_1" offset="356 329 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_frame_corners_2" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal_2" offset="405 313 15 15" color="#ffffff" />
+			<State name="disabled_2" offset="405 313 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal_2" offset="389 329 15 15" color="#ffffff" />
+			<State name="disabled_2" offset="389 329 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_frame_corners_3" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal_3" offset="438 313 15 15" color="#ffffff" />
+			<State name="disabled_3" offset="438 313 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal_3" offset="422 329 15 15" color="#ffffff" />
+			<State name="disabled_3" offset="422 329 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal_4" offset="438 313 15 15" color="#ffffff" />
+			<State name="disabled_4" offset="438 313 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal_4" offset="422 329 15 15" color="#ffffff" />
+			<State name="disabled_4" offset="422 329 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_frame_corners_4" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal" offset="471 313 15 15" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal" offset="455 329 15 15" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_frame_corners_5" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal_5" offset="342 349 15 15" color="#ffffff" />
+			<State name="disabled_5" offset="342 349 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal_5" offset="326 365 15 15" color="#ffffff" />
+			<State name="disabled_5" offset="326 365 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_frame_corners_6" size="31 31" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="16 0 15 15" align="Right Top">
+			<State name="normal_6" offset="342 382 15 15" color="#ffffff" />
+			<State name="disabled_6" offset="342 382 15 15" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="ColorizedSubSkin" offset="0 16 15 15" align="Left Bottom">
+			<State name="normal_6" offset="326 398 15 15" color="#ffffff" />
+			<State name="disabled_6" offset="326 398 15 15" color="#777777" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_level_star" size="29 30" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 29 30" align="Stretch">
+			<State name="normal" offset="389 382 29 30" color="#ffffff" />
+			<State name="disabled" offset="389 382 29 30" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="AutoWidthText" offset="2 2 25 26" align="Stretch">
+			<State name="normal" colour="#ffffff" />
+			<State name="disabled" colour="#4184a6" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="FontName" value="ng_main_7_ol" />
+		<Property key="TextOutlineColour" value="#38270a" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_cell_level_star_big" size="29 30" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="ColorizedSubSkin" offset="0 0 29 30" align="Stretch">
+			<State name="normal" offset="389 382 29 30" color="#ffffff" />
+			<State name="disabled" offset="389 382 29 30" color="#777777" />
+		</BasisSkin>
+		<BasisSkin type="AutoWidthText" offset="2 1 25 26" align="Stretch">
+			<State name="normal" colour="#ffffff" />
+			<State name="disabled" colour="#4184a6" />
+		</BasisSkin>
+		<Property key="InheritsPick" value="true" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="FontName" value="ng_main_7_ol" />
+		<Property key="TextOutlineColour" value="#38270a" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_skill_mask_15x14" size="15 14" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="2 2 11 10" align="Stretch">
+			<State name="normal" offset="495 488 11 10" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_skill_frame_15x14" size="15 14" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 15 14" align="Stretch">
+			<State name="normal" offset="493 472 15 14" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_hp_progress_bg" size="11 7" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 3 7" align="Left VStretch">
+			<State name="normal" offset="440 105 3 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="3 0 5 7" align="HStretch VStretch">
+			<State name="normal" offset="443 105 5 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 3 7" align="Right VStretch">
+			<State name="normal" offset="448 105 3 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_hp_progress_fg_mask" size="11 7" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 3 7" align="Left VStretch">
+			<State name="normal" offset="398 107 3 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="3 0 5 7" align="HStretch VStretch">
+			<State name="normal" offset="401 107 5 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 3 7" align="Right VStretch">
+			<State name="normal" offset="406 107 3 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_hero_hp_progress_fg_overlay" size="11 7" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 3 7" align="Left VStretch">
+			<State name="normal" offset="412 107 3 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="3 0 5 7" align="HStretch VStretch">
+			<State name="normal" offset="415 107 5 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="8 0 3 7" align="Right VStretch">
+			<State name="normal" offset="420 107 3 7" />
+		</BasisSkin>
+	</Resource>
+</MyGUI>

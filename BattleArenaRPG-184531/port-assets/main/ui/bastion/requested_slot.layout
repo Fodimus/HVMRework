@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 458 50" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Property key="Colour" value="#969696" />
+		<Widget type="Widget" skin="nx_common_panel" position="5 0 448 50">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#969696" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="30 12 270 26" align="Right Top">
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="34 6 260 45" name="empty_container">
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedMouse" value="false" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="34 6 260 45" name="units_container">
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="328 5 94 42" name="power_line">
+			<Widget type="Widget" skin="nx_common_power_progress" position="5 6 56 14" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="61 5 29 16" name="power_percent">
+				<Property key="TextAlign" value="HCenter VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="5 20 71 16" name="power">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="ng_common_power_icon" position="78 20 14 18" name="power_icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

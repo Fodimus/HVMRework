@@ -1,0 +1,3489 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	20
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"ui.modal_base"
+.constant	k3	"client.context"
+.constant	k4	"window.season_battle.reward_popup"
+.constant	k5	"ui.utils"
+.constant	k6	"ui.rewards_fill"
+.constant	k7	"model.defs"
+.constant	k8	"ui.notification_popup"
+.constant	k9	"model.commands"
+.constant	k10	"client.utils"
+.constant	k11	"ui.rewards_info_popup"
+.constant	k12	"ui.string"
+.constant	k13	"utils.unit_utils"
+.constant	k14	"model.constants"
+.constant	k15	"window.actions.bingo_titans.pass_panel"
+.constant	k16	"window.vip.vip_shop_modal"
+.constant	k17	"window.actions.bingo_titans.bank_panel"
+.constant	k18	"class"
+.constant	k19	"name"
+.constant	k20	"titans_tr_modal"
+.constant	k21	"parent_visible"
+.constant	k22	true
+.constant	k23	"_init"
+.constant	k24	"on_show"
+.constant	k25	"on_show_modal"
+.constant	k26	"fill_data"
+.constant	k27	"draw_rewards"
+.constant	k28	"set_rewards_cell"
+.constant	k29	"setup_container"
+.constant	k30	"setup_reward"
+.constant	k31	"update_container"
+.constant	k32	"update_reward"
+.constant	k33	"setup_list"
+.constant	k34	"update"
+.constant	k35	"check_active"
+.constant	k36	"show_pass_modal"
+.constant	k37	"buy_pass"
+.constant	k38	"show_titan_pick_window"
+.constant	k39	"show_notification_popup"
+.constant	k40	"on_close"
+.constant	k41	"on_close_MouseButtonClick"
+.constant	k42	"on_reward_icon_click"
+.constant	k43	"try_take_item"
+.constant	k44	"show_chest_open"
+.constant	k45	"update_rewards"
+.constant	k46	"on_first_star_MouseButtonClick"
+.constant	k47	"on__Main_MouseButtonClick"
+.constant	k48	"on_stars_panel_MouseButtonClick"
+.constant	k49	"process_events"
+.constant	k50	"scroll_to_current"
+.constant	k51	"show_popup"
+.constant	k52	"setup_animated_reward"
+.constant	k53	"drop_rewards"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "ui.modal_base"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "client.context"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "window.season_battle" (truncated)
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "ui.utils"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "ui.rewards_fill"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "model.defs"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "ui.notification_popu" (truncated)
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "model.commands"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "client.utils"
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "ui.rewards_info_popu" (truncated)
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "ui.string"
+.line	12	call         r11     2     2
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "utils.unit_utils"
+.line	13	call         r12     2     2
+.line	14	gettabup     r13    u0    k0 ; k0 = "require"
+.line	14	loadk        r14   k14 ; k14 = "model.constants"
+.line	14	call         r13     2     2
+.line	15	gettabup     r14    u0    k0 ; k0 = "require"
+.line	15	loadk        r15   k15 ; k15 = "window.actions.bingo" (truncated)
+.line	15	call         r14     2     2
+.line	16	gettabup     r15    u0    k0 ; k0 = "require"
+.line	16	loadk        r16   k16 ; k16 = "window.vip.vip_shop_" (truncated)
+.line	16	call         r15     2     2
+.line	17	gettabup     r16    u0    k0 ; k0 = "require"
+.line	17	loadk        r17   k17 ; k17 = "window.actions.bingo" (truncated)
+.line	17	call         r16     2     2
+.line	19	gettable     r17    r0   k18 ; k18 = "class"
+.line	19	move         r18    r1
+.line	19	call         r17     2     2
+.line	20	settable     r17   k19   k20 ; k20 = "titans_tr_modal"
+.line	21	settable     r17   k21   k22 ; k22 = true
+.line	29	closure      r18    f0
+.line	23	settable     r17   k23   r18 ; k23 = "_init"
+.line	63	closure      r18    f1
+.line	31	settable     r17   k24   r18 ; k24 = "on_show"
+.line	74	closure      r18    f2
+.line	65	settable     r17   k25   r18 ; k25 = "on_show_modal"
+.line	92	closure      r18    f3
+.line	76	settable     r17   k26   r18 ; k26 = "fill_data"
+.line	100	closure      r18    f4
+.line	94	settable     r17   k27   r18 ; k27 = "draw_rewards"
+.line	117	closure      r18    f5
+.line	102	settable     r17   k28   r18 ; k28 = "set_rewards_cell"
+.line	141	closure      r18    f6
+.line	119	settable     r17   k29   r18 ; k29 = "setup_container"
+.line	148	closure      r18    f7
+.line	192	closure      r19    f8
+.line	150	settable     r17   k30   r19 ; k30 = "setup_reward"
+.line	233	closure      r19    f9
+.line	194	settable     r17   k31   r19 ; k31 = "update_container"
+.line	321	closure      r19   f10
+.line	235	settable     r17   k32   r19 ; k32 = "update_reward"
+.line	384	closure      r19   f11
+.line	323	settable     r17   k33   r19 ; k33 = "setup_list"
+.line	400	closure      r19   f12
+.line	386	settable     r17   k34   r19 ; k34 = "update"
+.line	410	closure      r19   f13
+.line	402	settable     r17   k35   r19 ; k35 = "check_active"
+.line	422	closure      r19   f14
+.line	412	settable     r17   k36   r19 ; k36 = "show_pass_modal"
+.line	437	closure      r19   f15
+.line	424	settable     r17   k37   r19 ; k37 = "buy_pass"
+.line	450	closure      r19   f16
+.line	439	settable     r17   k38   r19 ; k38 = "show_titan_pick_wind" (truncated)
+.line	458	closure      r19   f17
+.line	452	settable     r17   k39   r19 ; k39 = "show_notification_po" (truncated)
+.line	473	closure      r19   f18
+.line	460	settable     r17   k40   r19 ; k40 = "on_close"
+.line	477	closure      r19   f19
+.line	475	settable     r17   k41   r19 ; k41 = "on_close_MouseButton" (truncated)
+.line	511	closure      r19   f20
+.line	479	settable     r17   k42   r19 ; k42 = "on_reward_icon_click"
+.line	569	closure      r19   f21
+.line	513	settable     r17   k43   r19 ; k43 = "try_take_item"
+.line	592	closure      r19   f22
+.line	571	settable     r17   k44   r19 ; k44 = "show_chest_open"
+.line	608	closure      r19   f23
+.line	594	settable     r17   k45   r19 ; k45 = "update_rewards"
+.line	612	closure      r19   f24
+.line	610	settable     r17   k46   r19 ; k46 = "on_first_star_MouseB" (truncated)
+.line	619	closure      r19   f25
+.line	614	settable     r17   k47   r19 ; k47 = "on__Main_MouseButton" (truncated)
+.line	623	closure      r19   f26
+.line	621	settable     r17   k48   r19 ; k48 = "on_stars_panel_Mouse" (truncated)
+.line	632	closure      r19   f27
+.line	625	settable     r17   k49   r19 ; k49 = "process_events"
+.line	648	closure      r19   f28
+.line	634	settable     r17   k50   r19 ; k50 = "scroll_to_current"
+.line	653	closure      r19   f29
+.line	651	settable     r17   k51   r19 ; k51 = "show_popup"
+.line	775	closure      r19   f30
+.line	655	settable     r17   k52   r19 ; k52 = "setup_animated_rewar" (truncated)
+.line	836	closure      r19   f31
+.line	777	settable     r17   k53   r19 ; k53 = "drop_rewards"
+.line	838	return       r17     2
+.line	838	return        r0     1
+
+.function	main/f0
+
+.linedefined	23
+.lastlinedefined	29
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	17	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"layout"
+.constant	k3	"ui/titans/trophy_road_window.layout"
+.constant	k4	"_time"
+.constant	k5	0
+.constant	k6	"_containers"
+.constant	k7	"_anim_threads"
+
+.line	24	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	24	gettable      r1    r1    k1 ; k1 = "_init"
+.line	24	move          r2    r0
+.line	24	call          r1     2     1
+.line	25	settable      r0    k2    k3 ; k3 = "ui/titans/trophy_roa" (truncated)
+.line	26	settable      r0    k4    k5 ; k5 = 0
+.line	27	newtable      r1     0     0
+.line	27	settable      r0    k6    r1 ; k6 = "_containers"
+.line	28	newtable      r1     0     0
+.line	28	settable      r0    k7    r1 ; k7 = "_anim_threads"
+.line	29	return        r0     1
+
+.function	main/f1
+
+.linedefined	31
+.lastlinedefined	63
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	17	true
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	11	true
+.upvalue	null	0	false
+.upvalue	null	14	true
+.upvalue	null	16	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show"
+.constant	k2	"instance"
+.constant	k3	"model"
+.constant	k4	"actions"
+.constant	k5	"bingo_titans"
+.constant	k6	"server_time"
+.constant	k7	"is_active"
+.constant	k8	"close"
+.constant	k9	"season_end"
+.constant	k10	"get_next_end"
+.constant	k11	"reward_popup"
+.constant	k12	"root"
+.constant	k13	"titans_trophy_road"
+.constant	k14	"get_current_progress"
+.constant	k15	"findWidget"
+.constant	k16	"start_counter"
+.constant	k17	"caption"
+.constant	k18	"int_to_string"
+.constant	k19	" "
+.constant	k20	"TRSTR"
+.constant	k21	"icon_bingo_progress"
+.constant	k22	"track"
+.constant	k23	"colour"
+.constant	k24	"#f3ce48"
+.constant	k25	"first_star_icon"
+.constant	k26	"image"
+.constant	k27	"application"
+.constant	k28	"resources"
+.constant	k29	"GetDelayedImage"
+.constant	k30	"gamedata/art/bingo_titans/bingo_titans_progress.nxi"
+.constant	k31	"pass_info_block"
+.constant	k32	"fill"
+.constant	k33	"bank_panel"
+.constant	k34	"fill_data"
+.constant	k35	"draw_rewards"
+.constant	k36	"setup_list"
+.constant	k37	"scroll_to_current"
+
+.line	32	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	32	gettable      r1    r1    k1 ; k1 = "on_show"
+.line	32	move          r2    r0
+.line	32	call          r1     2     1
+.line	33	gettabup      r1    u1    k2 ; k2 = "instance"
+.line	34	gettable      r2    r1    k3 ; k3 = "model"
+.line	34	gettable      r2    r2    k4 ; k4 = "actions"
+.line	34	gettable      r2    r2    k5 ; k5 = "bingo_titans"
+.line	35	gettabup      r3    u1    k2 ; k2 = "instance"
+.line	35	self          r3    r3    k6 ; k6 = "server_time"
+.line	35	call          r3     2     2
+.line	36	self          r4    r2    k7 ; k7 = "is_active"
+.line	36	move          r6    r3
+.line	36	call          r4     3     2
+.line	36	test          r4     1
+.line	36	jmp            0   l20
+.line	37	self          r4    r0    k8 ; k8 = "close"
+.line	37	call          r4     2     1
+.line	38	return        r0     1
+.label	l20
+.line	40	self          r4    r2   k10 ; k10 = "get_next_end"
+.line	40	call          r4     2     2
+.line	40	settable      r0    k9    r4 ; k9 = "season_end"
+.line	41	getupval      r4    u2
+.line	41	gettable      r5    r0   k12 ; k12 = "root"
+.line	41	loadk         r6   k13 ; k13 = "titans_trophy_road"
+.line	41	call          r4     3     2
+.line	41	settable      r0   k11    r4 ; k11 = "reward_popup"
+.line	42	self          r4    r2   k14 ; k14 = "get_current_progress"
+.line	42	call          r4     2     2
+.line	43	gettable      r5    r0   k12 ; k12 = "root"
+.line	43	self          r5    r5   k15 ; k15 = "findWidget"
+.line	43	loadk         r7   k16 ; k16 = "start_counter"
+.line	43	call          r5     3     2
+.line	43	gettabup      r6    u3   k18 ; k18 = "int_to_string"
+.line	43	move          r7    r4
+.line	43	call          r6     2     2
+.line	43	loadk         r7   k19 ; k19 = " "
+.line	43	gettabup      r8    u4   k20 ; k20 = "TRSTR"
+.line	43	gettable      r8    r8   k21 ; k21 = "icon_bingo_progress"
+.line	43	concat        r6    r6    r8
+.line	43	settable      r5   k17    r6 ; k17 = "caption"
+.line	45	gettable      r5    r0   k12 ; k12 = "root"
+.line	45	self          r5    r5   k15 ; k15 = "findWidget"
+.line	45	loadk         r7   k22 ; k22 = "track"
+.line	45	call          r5     3     2
+.line	45	settable      r5   k23   k24 ; k24 = "#f3ce48"
+.line	47	gettable      r5    r0   k12 ; k12 = "root"
+.line	47	self          r5    r5   k15 ; k15 = "findWidget"
+.line	47	loadk         r7   k25 ; k25 = "first_star_icon"
+.line	47	call          r5     3     2
+.line	47	gettabup      r6    u4   k27 ; k27 = "application"
+.line	47	gettable      r6    r6   k28 ; k28 = "resources"
+.line	47	self          r6    r6   k29 ; k29 = "GetDelayedImage"
+.line	47	loadk         r8   k30 ; k30 = "gamedata/art/bingo_t" (truncated)
+.line	47	call          r6     3     2
+.line	47	settable      r5   k26    r6 ; k26 = "image"
+.line	49	gettable      r5    r0   k31 ; k31 = "pass_info_block"
+.line	49	test          r5     1
+.line	49	jmp            0   l64
+.line	50	getupval      r5    u5
+.line	50	move          r6    r0
+.line	50	call          r5     2     2
+.line	50	settable      r0   k31    r5 ; k31 = "pass_info_block"
+.label	l64
+.line	52	gettable      r5    r0   k31 ; k31 = "pass_info_block"
+.line	52	self          r5    r5   k32 ; k32 = "fill"
+.line	52	call          r5     2     1
+.line	54	gettable      r5    r0   k33 ; k33 = "bank_panel"
+.line	54	test          r5     1
+.line	54	jmp            0   l74
+.line	55	getupval      r5    u6
+.line	55	move          r6    r0
+.line	55	call          r5     2     2
+.line	55	settable      r0   k33    r5 ; k33 = "bank_panel"
+.label	l74
+.line	58	self          r5    r0   k34 ; k34 = "fill_data"
+.line	58	call          r5     2     1
+.line	59	self          r5    r0   k35 ; k35 = "draw_rewards"
+.line	59	call          r5     2     1
+.line	60	self          r5    r0   k36 ; k36 = "setup_list"
+.line	60	call          r5     2     1
+.line	61	gettable      r5    r0   k33 ; k33 = "bank_panel"
+.line	61	self          r5    r5   k32 ; k32 = "fill"
+.line	61	call          r5     2     1
+.line	62	self          r5    r0   k37 ; k37 = "scroll_to_current"
+.line	62	call          r5     2     1
+.line	63	return        r0     1
+
+.function	main/f2
+
+.linedefined	65
+.lastlinedefined	74
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	17	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show_modal"
+.constant	k2	"check_active"
+.constant	k3	"update_rewards"
+.constant	k4	"pass_info_block"
+.constant	k5	"fill"
+.constant	k6	"bank_panel"
+.constant	k7	"update_panel"
+
+.line	66	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	66	gettable      r1    r1    k1 ; k1 = "on_show_modal"
+.line	66	move          r2    r0
+.line	66	call          r1     2     1
+.line	67	self          r1    r0    k2 ; k2 = "check_active"
+.line	67	call          r1     2     2
+.line	67	test          r1     0
+.line	67	jmp            0   l20
+.line	68	self          r1    r0    k3 ; k3 = "update_rewards"
+.line	68	call          r1     2     1
+.line	69	gettable      r1    r0    k4 ; k4 = "pass_info_block"
+.line	69	test          r1     0
+.line	69	jmp            0   l17
+.line	70	gettable      r1    r0    k4 ; k4 = "pass_info_block"
+.line	70	self          r1    r1    k5 ; k5 = "fill"
+.line	70	call          r1     2     1
+.label	l17
+.line	72	gettable      r1    r0    k6 ; k6 = "bank_panel"
+.line	72	self          r1    r1    k7 ; k7 = "update_panel"
+.line	72	call          r1     2     1
+.label	l20
+.line	74	return        r0     1
+
+.function	main/f3
+
+.linedefined	76
+.lastlinedefined	92
+.numparams	1
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"_rewards"
+.constant	k1	"free"
+.constant	k2	"donate"
+.constant	k3	"instance"
+.constant	k4	"model"
+.constant	k5	"actions"
+.constant	k6	"bingo_titans"
+.constant	k7	"server_time"
+.constant	k8	"get_trophy_rewards"
+.constant	k9	"ipairs"
+.constant	k10	"by_id_sorted"
+.constant	k11	"table"
+.constant	k12	"insert"
+
+.line	77	newtable      r1     0     2
+.line	78	newtable      r2     0     0
+.line	78	settable      r1    k1    r2 ; k1 = "free"
+.line	79	newtable      r2     0     0
+.line	79	settable      r1    k2    r2 ; k2 = "donate"
+.line	80	settable      r0    k0    r1 ; k0 = "_rewards"
+.line	81	gettabup      r1    u0    k3 ; k3 = "instance"
+.line	82	gettable      r2    r1    k4 ; k4 = "model"
+.line	82	gettable      r2    r2    k5 ; k5 = "actions"
+.line	82	gettable      r2    r2    k6 ; k6 = "bingo_titans"
+.line	83	self          r3    r1    k7 ; k7 = "server_time"
+.line	83	call          r3     2     2
+.line	84	self          r4    r2    k8 ; k8 = "get_trophy_rewards"
+.line	84	move          r6    r3
+.line	84	call          r4     3     2
+.line	85	gettabup      r5    u1    k9 ; k9 = "ipairs"
+.line	85	test          r4     0
+.line	85	jmp            0   l22
+.line	85	gettable      r6    r4   k10 ; k10 = "by_id_sorted"
+.line	85	test          r6     1
+.line	85	jmp            0   l23
+.label	l22
+.line	85	newtable      r6     0     0
+.label	l23
+.line	85	call          r5     2     4
+.line	85	jmp            0   l41
+.label	l25
+.line	86	gettable     r10    r9    k2 ; k2 = "donate"
+.line	86	test         r10     0
+.line	86	jmp            0   l35
+.line	87	gettabup     r10    u1   k11 ; k11 = "table"
+.line	87	gettable     r10   r10   k12 ; k12 = "insert"
+.line	87	gettable     r11    r0    k0 ; k0 = "_rewards"
+.line	87	gettable     r11   r11    k2 ; k2 = "donate"
+.line	87	move         r12    r9
+.line	87	call         r10     3     1
+.line	87	jmp            0   l41
+.label	l35
+.line	89	gettabup     r10    u1   k11 ; k11 = "table"
+.line	89	gettable     r10   r10   k12 ; k12 = "insert"
+.line	89	gettable     r11    r0    k0 ; k0 = "_rewards"
+.line	89	gettable     r11   r11    k1 ; k1 = "free"
+.line	89	move         r12    r9
+.line	89	call         r10     3     1
+.label	l41
+.line	85	tforcall      r5     2
+.line	85	tforloop      r7   l25
+.line	92	return        r0     1
+
+.function	main/f4
+
+.linedefined	94
+.lastlinedefined	100
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"list"
+.constant	k3	"x"
+.constant	k4	0
+.constant	k5	"y"
+.constant	k6	1
+.constant	k7	"_rewards"
+.constant	k8	"free"
+.constant	k9	"set_rewards_cell"
+
+.line	95	gettable      r1    r0    k0 ; k0 = "root"
+.line	95	self          r1    r1    k1 ; k1 = "findWidget"
+.line	95	loadk         r3    k2 ; k2 = "list"
+.line	95	call          r1     3     2
+.line	96	newtable      r2     0     2
+.line	96	settable      r2    k3    k4 ; k4 = 0
+.line	96	settable      r2    k5    k4 ; k4 = 0
+.line	97	loadk         r3    k6 ; k6 = 1
+.line	97	gettable      r4    r0    k7 ; k7 = "_rewards"
+.line	97	gettable      r4    r4    k8 ; k8 = "free"
+.line	97	len           r4    r4
+.line	97	loadk         r5    k6 ; k6 = 1
+.line	97	forprep       r3   l19
+.label	l14
+.line	98	self          r7    r0    k9 ; k9 = "set_rewards_cell"
+.line	98	move          r9    r1
+.line	98	move         r10    r2
+.line	98	move         r11    r6
+.line	98	call          r7     5     1
+.label	l19
+.line	97	forloop       r3   l14
+.line	100	return        r0     1
+
+.function	main/f5
+
+.linedefined	102
+.lastlinedefined	117
+.numparams	4
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"createWidget"
+.constant	k1	"Widget"
+.constant	k2	"PanelEmpty"
+.constant	k3	"MyGUI"
+.constant	k4	"IntCoord"
+.constant	k5	"x"
+.constant	k6	"y"
+.constant	k7	80
+.constant	k8	216
+.constant	k9	"Align"
+.constant	k10	"container_"
+.constant	k11	"LayoutManager"
+.constant	k12	"getInstancePtr"
+.constant	k13	"loadLayout"
+.constant	k14	"ui/story_event/reward_cell.layout"
+.constant	k15	""
+.constant	k16	1
+.constant	k17	"findWidget"
+.constant	k18	"pass_icon"
+.constant	k19	"position"
+.constant	k20	"IntPoint"
+.constant	k21	"left"
+.constant	k22	2
+.constant	k23	"top"
+.constant	k24	"inheritsPick"
+.constant	k25	true
+.constant	k26	"setup_container"
+.constant	k27	"update_container"
+.constant	k28	"size"
+.constant	k29	"width"
+
+.line	104	self          r4    r1    k0 ; k0 = "createWidget"
+.line	104	loadk         r6    k1 ; k1 = "Widget"
+.line	104	loadk         r7    k2 ; k2 = "PanelEmpty"
+.line	104	gettabup      r8    u0    k3 ; k3 = "MyGUI"
+.line	104	gettable      r8    r8    k4 ; k4 = "IntCoord"
+.line	104	gettable      r9    r2    k5 ; k5 = "x"
+.line	104	gettable     r10    r2    k6 ; k6 = "y"
+.line	104	loadk        r11    k7 ; k7 = 80
+.line	104	loadk        r12    k8 ; k8 = 216
+.line	104	call          r8     5     2
+.line	104	gettabup      r9    u0    k3 ; k3 = "MyGUI"
+.line	104	gettable      r9    r9    k9 ; k9 = "Align"
+.line	104	call          r9     1     2
+.line	104	loadk        r10   k10 ; k10 = "container_"
+.line	104	move         r11    r3
+.line	104	concat       r10   r10   r11
+.line	104	call          r4     7     2
+.line	106	gettabup      r5    u0    k3 ; k3 = "MyGUI"
+.line	106	gettable      r5    r5   k11 ; k11 = "LayoutManager"
+.line	106	gettable      r5    r5   k12 ; k12 = "getInstancePtr"
+.line	106	call          r5     1     2
+.line	106	self          r5    r5   k13 ; k13 = "loadLayout"
+.line	106	loadk         r7   k14 ; k14 = "ui/story_event/rewar" (truncated)
+.line	106	loadk         r8   k15 ; k15 = ""
+.line	106	move          r9    r4
+.line	106	call          r5     5     2
+.line	106	gettable      r5    r5   k16 ; k16 = 1
+.line	108	self          r6    r5   k17 ; k17 = "findWidget"
+.line	108	loadk         r8   k18 ; k18 = "pass_icon"
+.line	108	call          r6     3     2
+.line	109	gettabup      r7    u0    k3 ; k3 = "MyGUI"
+.line	109	gettable      r7    r7   k20 ; k20 = "IntPoint"
+.line	109	gettable      r8    r6   k19 ; k19 = "position"
+.line	109	gettable      r8    r8   k21 ; k21 = "left"
+.line	109	sub           r8    r8   k22 ; k22 = 2
+.line	109	gettable      r9    r6   k19 ; k19 = "position"
+.line	109	gettable      r9    r9   k23 ; k23 = "top"
+.line	109	call          r7     3     2
+.line	109	settable      r6   k19    r7 ; k19 = "position"
+.line	111	settable      r5   k24   k25 ; k25 = true
+.line	112	settable      r4   k24   k25 ; k25 = true
+.line	113	self          r7    r0   k26 ; k26 = "setup_container"
+.line	113	move          r9    r4
+.line	113	move         r10    r3
+.line	113	call          r7     4     1
+.line	114	self          r7    r0   k27 ; k27 = "update_container"
+.line	114	move          r9    r4
+.line	114	move         r10    r3
+.line	114	call          r7     4     1
+.line	116	gettable      r7    r2    k5 ; k5 = "x"
+.line	116	gettable      r8    r5   k28 ; k28 = "size"
+.line	116	gettable      r8    r8   k29 ; k29 = "width"
+.line	116	add           r7    r7    r8
+.line	116	settable      r2    k5    r7 ; k5 = "x"
+.line	117	return        r0     1
+
+.function	main/f6
+
+.linedefined	119
+.lastlinedefined	141
+.numparams	3
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	4	true
+.upvalue	null	0	false
+
+.constant	k0	"findWidget"
+.constant	k1	"reward_donate_item_cell"
+.constant	k2	"reward_item_cell"
+.constant	k3	"_rewards"
+.constant	k4	"donate"
+.constant	k5	"free"
+.constant	k6	"setup_reward"
+.constant	k7	"instance"
+.constant	k8	"model"
+.constant	k9	"actions"
+.constant	k10	"bingo_titans"
+.constant	k11	"server_time"
+.constant	k12	"is_trophy_reward_taken"
+.constant	k13	"id"
+.constant	k14	"stars"
+.constant	k15	"setup_button_click"
+
+.line	120	self          r3    r1    k0 ; k0 = "findWidget"
+.line	120	loadk         r5    k1 ; k1 = "reward_donate_item_c" (truncated)
+.line	120	call          r3     3     2
+.line	121	self          r4    r1    k0 ; k0 = "findWidget"
+.line	121	loadk         r6    k2 ; k2 = "reward_item_cell"
+.line	121	call          r4     3     2
+.line	122	gettable      r5    r0    k3 ; k3 = "_rewards"
+.line	122	gettable      r5    r5    k4 ; k4 = "donate"
+.line	122	gettable      r5    r5    r2
+.line	123	gettable      r6    r0    k3 ; k3 = "_rewards"
+.line	123	gettable      r6    r6    k5 ; k5 = "free"
+.line	123	gettable      r6    r6    r2
+.line	124	self          r7    r0    k6 ; k6 = "setup_reward"
+.line	124	move          r9    r3
+.line	124	move         r10    r5
+.line	124	call          r7     4     1
+.line	125	self          r7    r0    k6 ; k6 = "setup_reward"
+.line	125	move          r9    r4
+.line	125	move         r10    r6
+.line	125	call          r7     4     1
+.line	127	gettabup      r7    u0    k7 ; k7 = "instance"
+.line	128	gettable      r8    r7    k8 ; k8 = "model"
+.line	128	gettable      r8    r8    k9 ; k9 = "actions"
+.line	128	gettable      r8    r8   k10 ; k10 = "bingo_titans"
+.line	129	self          r9    r7   k11 ; k11 = "server_time"
+.line	129	call          r9     2     2
+.line	131	self         r10    r8   k12 ; k12 = "is_trophy_reward_tak" (truncated)
+.line	131	gettable     r12    r5   k13 ; k13 = "id"
+.line	131	move         r13    r9
+.line	131	call         r10     4     2
+.line	132	self         r11    r8   k12 ; k12 = "is_trophy_reward_tak" (truncated)
+.line	132	gettable     r13    r6   k13 ; k13 = "id"
+.line	132	move         r14    r9
+.line	132	call         r11     4     2
+.line	133	testset      r12   r10     1
+.line	133	jmp            0   l38
+.line	133	move         r12   r11
+.label	l38
+.line	135	test         r12     1
+.line	135	jmp            0   l47
+.line	136	self         r13    r1    k0 ; k0 = "findWidget"
+.line	136	loadk        r15   k14 ; k14 = "stars"
+.line	136	call         r13     3     2
+.line	137	gettabup     r14    u1   k15 ; k15 = "setup_button_click"
+.line	137	move         r15   r13
+.line	139	closure      r16    f0
+.line	137	call         r14     3     1
+.label	l47
+.line	141	return        r0     1
+
+.function	main/f6/f0
+
+.linedefined	137
+.lastlinedefined	139
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	2	false
+
+.constant	k0	"show_notification_popup"
+.constant	k1	"TRSTR"
+.constant	k2	"titans_pve.progress_info"
+
+.line	138	getupval      r1    u0
+.line	138	self          r1    r1    k0 ; k0 = "show_notification_po" (truncated)
+.line	138	move          r3    r0
+.line	138	gettabup      r4    u1    k1 ; k1 = "TRSTR"
+.line	138	gettable      r4    r4    k2 ; k2 = "titans_pve.progress_" (truncated)
+.line	138	call          r1     4     1
+.line	139	return        r0     1
+
+.function	main/f7
+
+.linedefined	143
+.lastlinedefined	148
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"prepear_reward_data"
+.constant	k1	"progress_target"
+.constant	k2	"donate"
+
+.line	144	gettabup      r1    u0    k0 ; k0 = "prepear_reward_data"
+.line	144	move          r2    r0
+.line	144	call          r1     2     2
+.line	145	gettable      r2    r0    k1 ; k1 = "progress_target"
+.line	145	settable      r1    k1    r2 ; k1 = "progress_target"
+.line	146	gettable      r2    r0    k2 ; k2 = "donate"
+.line	146	settable      r1    k2    r2 ; k2 = "donate"
+.line	147	return        r1     2
+.line	148	return        r0     1
+
+.function	main/f8
+
+.linedefined	150
+.lastlinedefined	192
+.numparams	3
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	4	true
+.upvalue	null	13	true
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	18	true
+
+.constant	k0	"findWidget"
+.constant	k1	"reward"
+.constant	k2	"take_button"
+.constant	k3	"setup_button_click"
+.constant	k4	"inheritsPick"
+.constant	k5	false
+.constant	k6	"needMouse"
+.constant	k7	true
+.constant	k8	"extra_reward_type"
+.constant	k9	"_tostring"
+.constant	k10	"reward_type"
+.constant	k11	"none"
+.constant	k12	"reward_tag"
+.constant	k13	"titan_pick"
+.constant	k14	"instance"
+.constant	k15	"model"
+.constant	k16	"actions"
+.constant	k17	"bingo_titans"
+.constant	k18	"is_trophy_reward_taken"
+.constant	k19	"id"
+.constant	k20	"server_time"
+.constant	k21	"visible"
+.constant	k22	"taken"
+.constant	k23	"caption"
+.constant	k24	"TRSTR"
+.constant	k25	"bingo_titans.choose_titan"
+.constant	k26	"textColour"
+.constant	k27	"#67e600"
+
+.line	151	self          r3    r1    k0 ; k0 = "findWidget"
+.line	151	loadk         r5    k1 ; k1 = "reward"
+.line	151	call          r3     3     2
+.line	152	self          r4    r1    k0 ; k0 = "findWidget"
+.line	152	loadk         r6    k2 ; k2 = "take_button"
+.line	152	call          r4     3     2
+.line	154	gettabup      r5    u0    k3 ; k3 = "setup_button_click"
+.line	154	move          r6    r4
+.line	156	closure       r7    f0
+.line	154	call          r5     3     1
+.line	157	settable      r1    k4    k5 ; k5 = false
+.line	158	settable      r1    k6    k7 ; k7 = true
+.line	159	settable      r3    k4    k7 ; k7 = true
+.line	160	gettabup      r5    u0    k3 ; k3 = "setup_button_click"
+.line	160	move          r6    r1
+.line	162	closure       r7    f1
+.line	160	call          r5     3     1
+.line	164	gettabup      r5    u1    k8 ; k8 = "extra_reward_type"
+.line	164	gettable      r5    r5    k9 ; k9 = "_tostring"
+.line	164	gettable      r6    r2   k10 ; k10 = "reward_type"
+.line	164	gettable      r5    r5    r6
+.line	164	eq             0    r5   k11 ; k11 = "none"
+.line	164	jmp            0   l55
+.line	164	gettable      r5    r2   k12 ; k12 = "reward_tag"
+.line	164	test          r5     0
+.line	164	jmp            0   l55
+.line	164	gettable      r5    r2   k12 ; k12 = "reward_tag"
+.line	164	eq             0    r5   k13 ; k13 = "titan_pick"
+.line	164	jmp            0   l55
+.line	165	gettabup      r5    u2   k14 ; k14 = "instance"
+.line	165	gettable      r5    r5   k15 ; k15 = "model"
+.line	165	gettable      r5    r5   k16 ; k16 = "actions"
+.line	165	gettable      r5    r5   k17 ; k17 = "bingo_titans"
+.line	166	self          r6    r5   k18 ; k18 = "is_trophy_reward_tak" (truncated)
+.line	166	gettable      r8    r2   k19 ; k19 = "id"
+.line	166	gettabup      r9    u2   k14 ; k14 = "instance"
+.line	166	self          r9    r9   k20 ; k20 = "server_time"
+.line	166	call          r9     2     0
+.line	166	call          r6     0     2
+.line	167	test          r6     1
+.line	167	jmp            0   l51
+.line	168	settable      r4   k21    k5 ; k5 = false
+.line	169	self          r7    r1    k0 ; k0 = "findWidget"
+.line	169	loadk         r9   k22 ; k22 = "taken"
+.line	169	call          r7     3     2
+.line	170	settable      r7   k21    k7 ; k7 = true
+.line	171	gettabup      r8    u3   k24 ; k24 = "TRSTR"
+.line	171	gettable      r8    r8   k25 ; k25 = "bingo_titans.choose_" (truncated)
+.line	171	settable      r7   k23    r8 ; k23 = "caption"
+.line	172	settable      r7   k26   k27 ; k27 = "#67e600"
+.label	l51
+.line	175	gettabup      r7    u0    k3 ; k3 = "setup_button_click"
+.line	175	move          r8    r1
+.line	190	closure       r9    f2
+.line	175	call          r7     3     1
+.label	l55
+.line	192	return        r0     1
+
+.function	main/f8/f0
+
+.linedefined	154
+.lastlinedefined	156
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	3	true
+.upvalue	null	2	true
+
+.constant	k0	"try_take_item"
+
+.line	155	getupval      r1    u0
+.line	155	self          r1    r1    k0 ; k0 = "try_take_item"
+.line	155	getupval      r3    u1
+.line	155	getupval      r4    u2
+.line	155	call          r1     4     1
+.line	156	return        r0     1
+
+.function	main/f8/f1
+
+.linedefined	160
+.lastlinedefined	162
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	3	true
+.upvalue	null	2	true
+
+.constant	k0	"on_reward_icon_click"
+
+.line	161	getupval      r1    u0
+.line	161	self          r1    r1    k0 ; k0 = "on_reward_icon_click"
+.line	161	getupval      r3    u1
+.line	161	getupval      r4    u2
+.line	161	call          r1     4     1
+.line	162	return        r0     1
+
+.function	main/f8/f2
+
+.linedefined	175
+.lastlinedefined	190
+.numparams	0
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	4	false
+.upvalue	null	2	true
+.upvalue	null	2	false
+.upvalue	null	0	true
+.upvalue	null	3	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"actions"
+.constant	k4	"bingo_titans"
+.constant	k5	"donate"
+.constant	k6	"has_pass"
+.constant	k7	"id"
+.constant	k8	"is_trophy_reward_taken"
+.constant	k9	"is_trophy_reward_available"
+.constant	k10	"low progress"
+.constant	k11	"show_titan_pick_window"
+.constant	k12	"on_reward_icon_click"
+
+.line	176	getupval      r0    u0
+.line	176	getupval      r1    u1
+.line	176	call          r0     2     2
+.line	177	gettabup      r1    u2    k0 ; k0 = "instance"
+.line	178	self          r2    r1    k1 ; k1 = "server_time"
+.line	178	call          r2     2     2
+.line	179	gettable      r3    r1    k2 ; k2 = "model"
+.line	179	gettable      r3    r3    k3 ; k3 = "actions"
+.line	179	gettable      r3    r3    k4 ; k4 = "bingo_titans"
+.line	180	gettable      r4    r0    k5 ; k5 = "donate"
+.line	180	test          r4     0
+.line	180	jmp            0   l18
+.line	180	self          r4    r3    k6 ; k6 = "has_pass"
+.line	180	move          r6    r2
+.line	180	gettable      r7    r0    k5 ; k5 = "donate"
+.line	180	gettable      r7    r7    k7 ; k7 = "id"
+.line	180	call          r4     4     2
+.label	l18
+.line	181	self          r5    r3    k8 ; k8 = "is_trophy_reward_tak" (truncated)
+.line	181	gettabup      r7    u1    k7 ; k7 = "id"
+.line	181	move          r8    r2
+.line	181	call          r5     4     2
+.line	182	test          r4     0
+.line	182	jmp            0   l40
+.line	182	test          r5     1
+.line	182	jmp            0   l40
+.line	183	self          r6    r3    k9 ; k9 = "is_trophy_reward_ava" (truncated)
+.line	183	gettabup      r8    u1    k7 ; k7 = "id"
+.line	183	self          r9    r1    k1 ; k1 = "server_time"
+.line	183	call          r9     2     0
+.line	183	call          r6     0     3
+.line	184	test          r6     1
+.line	184	jmp            0   l35
+.line	184	eq             0    r7   k10 ; k10 = "low progress"
+.line	184	jmp            0   l45
+.label	l35
+.line	185	getupval      r8    u3
+.line	185	self          r8    r8   k11 ; k11 = "show_titan_pick_wind" (truncated)
+.line	185	getupval     r10    u1
+.line	185	call          r8     3     1
+.line	186	jmp            0   l45
+.label	l40
+.line	188	getupval      r6    u3
+.line	188	self          r6    r6   k12 ; k12 = "on_reward_icon_click"
+.line	188	getupval      r8    u4
+.line	188	getupval      r9    u1
+.line	188	call          r6     4     1
+.label	l45
+.line	190	return        r0     1
+
+.function	main/f9
+
+.linedefined	194
+.lastlinedefined	233
+.numparams	3
+.is_vararg	0
+.maxstacksize	27
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	11	true
+.upvalue	null	0	false
+.upvalue	null	6	true
+.upvalue	null	4	true
+
+.constant	k0	"findWidget"
+.constant	k1	"reward_donate_item_cell"
+.constant	k2	"reward_item_cell"
+.constant	k3	"instance"
+.constant	k4	"model"
+.constant	k5	"actions"
+.constant	k6	"bingo_titans"
+.constant	k7	"get_info"
+.constant	k8	"server_time"
+.constant	k9	"reskin"
+.constant	k10	"common"
+.constant	k11	"_rewards"
+.constant	k12	"free"
+.constant	k13	"donate"
+.constant	k14	"is_trophy_reward_taken"
+.constant	k15	"id"
+.constant	k16	"star_count"
+.constant	k17	"caption"
+.constant	k18	"int_to_string"
+.constant	k19	"progress_target"
+.constant	k20	"TRSTR"
+.constant	k21	"icon_bingo_progress"
+.constant	k22	"tick_cell"
+.constant	k23	"visible"
+.constant	k24	"pass_icon"
+.constant	k25	"donate_id"
+.constant	k26	"bingo_titans_settings"
+.constant	k27	"advanced_pass_donate_id"
+.constant	k28	"icon_pass_advanced"
+.constant	k29	"icon_pass_gold"
+.constant	k30	"item_animation"
+.constant	k31	"object"
+.constant	k32	"create_legend_animation"
+.constant	k33	"thread"
+.constant	k34	"scale"
+.constant	k35	0.4
+.constant	k36	"image"
+.constant	k37	"application"
+.constant	k38	"resources"
+.constant	k39	"GetDelayedImage"
+.constant	k40	"gamedata/art/bingo_titans/"
+.constant	k41	"/"
+.constant	k42	".nxi"
+.constant	k43	"update_reward"
+.constant	k44	"_containers"
+
+.line	195	self          r3    r1    k0 ; k0 = "findWidget"
+.line	195	loadk         r5    k1 ; k1 = "reward_donate_item_c" (truncated)
+.line	195	call          r3     3     2
+.line	196	self          r4    r1    k0 ; k0 = "findWidget"
+.line	196	loadk         r6    k2 ; k2 = "reward_item_cell"
+.line	196	call          r4     3     2
+.line	198	gettabup      r5    u0    k3 ; k3 = "instance"
+.line	199	gettable      r6    r5    k4 ; k4 = "model"
+.line	199	gettable      r6    r6    k5 ; k5 = "actions"
+.line	199	gettable      r6    r6    k6 ; k6 = "bingo_titans"
+.line	200	self          r7    r6    k7 ; k7 = "get_info"
+.line	200	self          r9    r5    k8 ; k8 = "server_time"
+.line	200	call          r9     2     0
+.line	200	call          r7     0     2
+.line	201	gettable      r8    r7    k9 ; k9 = "reskin"
+.line	201	test          r8     1
+.line	201	jmp            0   l19
+.line	201	loadk         r8   k10 ; k10 = "common"
+.label	l19
+.line	203	gettable      r9    r0   k11 ; k11 = "_rewards"
+.line	203	gettable      r9    r9   k12 ; k12 = "free"
+.line	203	gettable      r9    r9    r2
+.line	204	gettable     r10    r0   k11 ; k11 = "_rewards"
+.line	204	gettable     r10   r10   k13 ; k13 = "donate"
+.line	204	gettable     r10   r10    r2
+.line	205	self         r11    r5    k8 ; k8 = "server_time"
+.line	205	call         r11     2     2
+.line	206	self         r12    r6   k14 ; k14 = "is_trophy_reward_tak" (truncated)
+.line	206	gettable     r14   r10   k15 ; k15 = "id"
+.line	206	move         r15   r11
+.line	206	call         r12     4     2
+.line	207	self         r13    r6   k14 ; k14 = "is_trophy_reward_tak" (truncated)
+.line	207	gettable     r15    r9   k15 ; k15 = "id"
+.line	207	move         r16   r11
+.line	207	call         r13     4     2
+.line	209	testset      r14   r12     1
+.line	209	jmp            0   l38
+.line	209	move         r14   r13
+.label	l38
+.line	211	self         r15    r1    k0 ; k0 = "findWidget"
+.line	211	loadk        r17   k16 ; k16 = "star_count"
+.line	211	call         r15     3     2
+.line	212	gettabup     r16    u1   k18 ; k18 = "int_to_string"
+.line	212	gettable     r17    r9   k19 ; k19 = "progress_target"
+.line	212	call         r16     2     2
+.line	212	gettabup     r17    u2   k20 ; k20 = "TRSTR"
+.line	212	gettable     r17   r17   k21 ; k21 = "icon_bingo_progress"
+.line	212	concat       r16   r16   r17
+.line	212	settable     r15   k17   r16 ; k17 = "caption"
+.line	214	self         r16    r1    k0 ; k0 = "findWidget"
+.line	214	loadk        r18   k22 ; k22 = "tick_cell"
+.line	214	call         r16     3     2
+.line	215	settable     r16   k23   r14 ; k23 = "visible"
+.line	216	not          r17   r14
+.line	216	settable     r15   k23   r17 ; k23 = "visible"
+.line	218	self         r17    r1    k0 ; k0 = "findWidget"
+.line	218	loadk        r19   k24 ; k24 = "pass_icon"
+.line	218	call         r17     3     2
+.line	219	gettable     r18   r10   k25 ; k25 = "donate_id"
+.line	219	gettabup     r19    u3   k26 ; k26 = "bingo_titans_setting" (truncated)
+.line	219	gettable     r19   r19   k27 ; k27 = "advanced_pass_donate" (truncated)
+.line	219	eq             1   r18   r19
+.line	219	jmp            0   l63
+.line	219	loadbool     r18     0     1
+.label	l63
+.line	219	loadbool     r18     1     0
+.line	220	test         r18     0
+.line	220	jmp            0   l69
+.line	220	loadk        r19   k28 ; k28 = "icon_pass_advanced"
+.line	220	test         r19     1
+.line	220	jmp            0   l70
+.label	l69
+.line	220	loadk        r19   k29 ; k29 = "icon_pass_gold"
+.label	l70
+.line	221	test         r18     0
+.line	221	jmp            0   l84
+.line	222	self         r20    r1    k0 ; k0 = "findWidget"
+.line	222	loadk        r22   k30 ; k30 = "item_animation"
+.line	222	call         r20     3     2
+.line	223	gettable     r21   r20   k31 ; k31 = "object"
+.line	223	test         r21     1
+.line	223	jmp            0   l84
+.line	224	gettabup     r21    u4   k32 ; k32 = "create_legend_animat" (truncated)
+.line	224	move         r22    r1
+.line	224	gettable     r23    r0   k33 ; k33 = "thread"
+.line	224	newtable     r24     0     1
+.line	224	settable     r24   k34   k35 ; k35 = 0.4
+.line	224	call         r21     4     1
+.label	l84
+.line	227	gettabup     r20    u2   k37 ; k37 = "application"
+.line	227	gettable     r20   r20   k38 ; k38 = "resources"
+.line	227	self         r20   r20   k39 ; k39 = "GetDelayedImage"
+.line	227	loadk        r22   k40 ; k40 = "gamedata/art/bingo_t" (truncated)
+.line	227	move         r23    r8
+.line	227	loadk        r24   k41 ; k41 = "/"
+.line	227	move         r25   r19
+.line	227	loadk        r26   k42 ; k42 = ".nxi"
+.line	227	concat       r22   r22   r26
+.line	227	call         r20     3     2
+.line	227	settable     r17   k36   r20 ; k36 = "image"
+.line	229	self         r20    r0   k43 ; k43 = "update_reward"
+.line	229	move         r22    r3
+.line	229	move         r23   r10
+.line	229	move         r24   r12
+.line	229	call         r20     5     1
+.line	230	self         r20    r0   k43 ; k43 = "update_reward"
+.line	230	move         r22    r4
+.line	230	move         r23    r9
+.line	230	move         r24   r13
+.line	230	call         r20     5     1
+.line	231	gettable     r20    r0   k44 ; k44 = "_containers"
+.line	231	gettable     r21    r9   k15 ; k15 = "id"
+.line	231	settable     r20   r21    r1
+.line	232	gettable     r20    r0   k44 ; k44 = "_containers"
+.line	232	gettable     r21   r10   k15 ; k15 = "id"
+.line	232	settable     r20   r21    r1
+.line	233	return        r0     1
+
+.function	main/f10
+
+.linedefined	235
+.lastlinedefined	321
+.numparams	4
+.is_vararg	0
+.maxstacksize	31
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	13	true
+.upvalue	null	0	false
+.upvalue	null	6	true
+.upvalue	null	18	true
+.upvalue	null	5	true
+
+.constant	k0	"findWidget"
+.constant	k1	"taken"
+.constant	k2	"visible"
+.constant	k3	"take_button"
+.constant	k4	"instance"
+.constant	k5	"server_time"
+.constant	k6	"model"
+.constant	k7	"actions"
+.constant	k8	"bingo_titans"
+.constant	k9	"is_trophy_reward_available"
+.constant	k10	"id"
+.constant	k11	"extra_reward_type"
+.constant	k12	"_tostring"
+.constant	k13	"reward_type"
+.constant	k14	"none"
+.constant	k15	"reward_tag"
+.constant	k16	"titan_pick"
+.constant	k17	"changeWidgetSkin"
+.constant	k18	"nx_common_green_button"
+.constant	k19	"caption"
+.constant	k20	"TRSTR"
+.constant	k21	"month_bonus_chest.get"
+.constant	k22	"need pass"
+.constant	k23	"get_current_progress"
+.constant	k24	"progress_target"
+.constant	k25	true
+.constant	k26	"donate_id"
+.constant	k27	"bingo_titans_settings"
+.constant	k28	"advanced_pass_donate_id"
+.constant	k29	"has_pass"
+.constant	k30	"pass_donate_id"
+.constant	k31	false
+.constant	k32	"nx_common_gold_button"
+.constant	k33	"season_battle.button.unlock"
+.constant	k34	"bingo_titans.choose_titan"
+.constant	k35	"textColour"
+.constant	k36	"#67e600"
+.constant	k37	"dungeon.chest_open.taken"
+.constant	k38	"#7FDDEE"
+.constant	k39	"reward"
+.constant	k40	"fill_event_reward"
+.constant	k41	"is_small"
+.constant	k42	"disabled"
+.constant	k43	"hide_tick"
+.constant	k44	"inheritsPick"
+.constant	k45	"getUserString"
+.constant	k46	"is_animated_action"
+.constant	k47	"true"
+.constant	k48	"season_action_scene"
+.constant	k49	"titan_pick_plus"
+.constant	k50	"titan_pick_mask"
+.constant	k51	"createWidget"
+.constant	k52	"Widget"
+.constant	k53	"PanelEmpty"
+.constant	k54	"MyGUI"
+.constant	k55	"IntCoord"
+.constant	k56	4
+.constant	k57	2
+.constant	k58	34
+.constant	k59	"Align"
+.constant	k60	"ImageWidget"
+.constant	k61	"ng_common_delayed_image_skin"
+.constant	k62	0
+.constant	k63	""
+.constant	k64	"image"
+.constant	k65	"application"
+.constant	k66	"resources"
+.constant	k67	"GetDelayedImage"
+.constant	k68	"gamedata/art/bingo_titans/titan_pick_bg.nxi"
+.constant	k69	"nx_action_green_plus"
+.constant	k70	11
+.constant	k71	12
+.constant	k72	"setProperty"
+.constant	k73	"NeedMouse"
+.constant	k74	"false"
+.constant	k75	"nx_action_dark_bg"
+.constant	k76	"coord"
+.constant	k77	"Colour"
+.constant	k78	"#000000"
+.constant	k79	"alpha"
+.constant	k80	0.6
+.constant	k81	"donate"
+.constant	k82	"chosen_road_titan"
+.constant	k83	"setup_animated_reward"
+
+.line	236	self          r4    r1    k0 ; k0 = "findWidget"
+.line	236	loadk         r6    k1 ; k1 = "taken"
+.line	236	call          r4     3     2
+.line	237	settable      r4    k2    r3 ; k2 = "visible"
+.line	238	self          r5    r1    k0 ; k0 = "findWidget"
+.line	238	loadk         r7    k3 ; k3 = "take_button"
+.line	238	call          r5     3     2
+.line	239	gettabup      r6    u0    k4 ; k4 = "instance"
+.line	240	self          r7    r6    k5 ; k5 = "server_time"
+.line	240	call          r7     2     2
+.line	241	gettable      r8    r6    k6 ; k6 = "model"
+.line	241	gettable      r8    r8    k7 ; k7 = "actions"
+.line	241	gettable      r8    r8    k8 ; k8 = "bingo_titans"
+.line	242	self          r9    r8    k9 ; k9 = "is_trophy_reward_ava" (truncated)
+.line	242	gettable     r11    r2   k10 ; k10 = "id"
+.line	242	move         r12    r7
+.line	242	call          r9     4     3
+.line	243	loadbool     r11     0     0
+.line	244	gettabup     r12    u1   k11 ; k11 = "extra_reward_type"
+.line	244	gettable     r12   r12   k12 ; k12 = "_tostring"
+.line	244	gettable     r13    r2   k13 ; k13 = "reward_type"
+.line	244	gettable     r12   r12   r13
+.line	244	eq             0   r12   k14 ; k14 = "none"
+.line	244	jmp            0   l32
+.line	244	gettable     r12    r2   k15 ; k15 = "reward_tag"
+.line	244	test         r12     0
+.line	244	jmp            0   l32
+.line	244	gettable     r12    r2   k15 ; k15 = "reward_tag"
+.line	244	eq             0   r12   k16 ; k16 = "titan_pick"
+.line	244	jmp            0   l32
+.line	245	loadbool     r11     1     0
+.label	l32
+.line	248	test          r9     0
+.line	248	jmp            0   l48
+.line	249	test         r11     1
+.line	249	jmp            0   l38
+.line	249	not          r12    r3
+.line	249	jmp            0   l40
+.label	l38
+.line	249	loadbool     r12     0     1
+.line	249	loadbool     r12     1     0
+.label	l40
+.line	249	settable      r5    k2   r12 ; k2 = "visible"
+.line	250	self         r12    r5   k17 ; k17 = "changeWidgetSkin"
+.line	250	loadk        r14   k18 ; k18 = "nx_common_green_butt" (truncated)
+.line	250	call         r12     3     1
+.line	251	gettabup     r12    u2   k20 ; k20 = "TRSTR"
+.line	251	gettable     r12   r12   k21 ; k21 = "month_bonus_chest.ge" (truncated)
+.line	251	settable      r5   k19   r12 ; k19 = "caption"
+.line	251	jmp            0   l77
+.label	l48
+.line	253	eq             0   r10   k22 ; k22 = "need pass"
+.line	253	jmp            0   l76
+.line	253	self         r12    r8   k23 ; k23 = "get_current_progress"
+.line	253	call         r12     2     2
+.line	253	gettable     r13    r2   k24 ; k24 = "progress_target"
+.line	253	le             0   r13   r12
+.line	253	jmp            0   l76
+.line	254	settable      r5    k2   k25 ; k25 = true
+.line	255	gettable     r12    r2   k26 ; k26 = "donate_id"
+.line	255	gettabup     r13    u3   k27 ; k27 = "bingo_titans_setting" (truncated)
+.line	255	gettable     r13   r13   k28 ; k28 = "advanced_pass_donate" (truncated)
+.line	255	eq             0   r12   r13
+.line	255	jmp            0   l69
+.line	255	self         r12    r8   k29 ; k29 = "has_pass"
+.line	255	move         r14    r7
+.line	255	gettabup     r15    u3   k27 ; k27 = "bingo_titans_setting" (truncated)
+.line	255	gettable     r15   r15   k30 ; k30 = "pass_donate_id"
+.line	255	call         r12     4     2
+.line	255	test         r12     1
+.line	255	jmp            0   l69
+.line	256	settable      r5    k2   k31 ; k31 = false
+.label	l69
+.line	258	self         r12    r5   k17 ; k17 = "changeWidgetSkin"
+.line	258	loadk        r14   k32 ; k32 = "nx_common_gold_butto" (truncated)
+.line	258	call         r12     3     1
+.line	259	gettabup     r12    u2   k20 ; k20 = "TRSTR"
+.line	259	gettable     r12   r12   k33 ; k33 = "season_battle.button" (truncated)
+.line	259	settable      r5   k19   r12 ; k19 = "caption"
+.line	259	jmp            0   l77
+.label	l76
+.line	261	settable      r5    k2   k31 ; k31 = false
+.label	l77
+.line	265	test         r11     0
+.line	265	jmp            0   l91
+.line	266	settable      r4    k2   k25 ; k25 = true
+.line	267	test          r3     1
+.line	267	jmp            0   l87
+.line	268	gettabup     r12    u2   k20 ; k20 = "TRSTR"
+.line	268	gettable     r12   r12   k34 ; k34 = "bingo_titans.choose_" (truncated)
+.line	268	settable      r4   k19   r12 ; k19 = "caption"
+.line	269	settable      r4   k35   k36 ; k36 = "#67e600"
+.line	269	jmp            0   l91
+.label	l87
+.line	271	gettabup     r12    u2   k20 ; k20 = "TRSTR"
+.line	271	gettable     r12   r12   k37 ; k37 = "dungeon.chest_open.t" (truncated)
+.line	271	settable      r4   k19   r12 ; k19 = "caption"
+.line	272	settable      r4   k35   k38 ; k38 = "#7FDDEE"
+.label	l91
+.line	276	getupval     r12    u4
+.line	276	move         r13    r2
+.line	276	call         r12     2     2
+.line	277	self         r13    r1    k0 ; k0 = "findWidget"
+.line	277	loadk        r15   k39 ; k39 = "reward"
+.line	277	call         r13     3     2
+.line	279	gettabup     r14    u5   k40 ; k40 = "fill_event_reward"
+.line	279	move         r15   r13
+.line	279	move         r16   r12
+.line	279	newtable     r17     0     3
+.line	279	settable     r17   k41   k25 ; k25 = true
+.line	279	settable     r17   k42    r3 ; k42 = "disabled"
+.line	279	settable     r17   k43   k25 ; k25 = true
+.line	279	call         r14     4     3
+.line	280	settable     r13   k44   k25 ; k25 = true
+.line	281	settable     r14   k44   k25 ; k25 = true
+.line	282	settable     r15   k44   k25 ; k25 = true
+.line	284	self         r16   r14   k45 ; k45 = "getUserString"
+.line	284	loadk        r18   k46 ; k46 = "is_animated_action"
+.line	284	call         r16     3     2
+.line	284	eq             0   r16   k47 ; k47 = "true"
+.line	284	jmp            0  l233
+.line	285	self         r16   r14    k0 ; k0 = "findWidget"
+.line	285	loadk        r18   k48 ; k48 = "season_action_scene"
+.line	285	call         r16     3     2
+.line	286	self         r17   r14    k0 ; k0 = "findWidget"
+.line	286	loadk        r19   k49 ; k49 = "titan_pick_plus"
+.line	286	call         r17     3     2
+.line	287	self         r18   r14    k0 ; k0 = "findWidget"
+.line	287	loadk        r20   k50 ; k50 = "titan_pick_mask"
+.line	287	call         r18     3     2
+.line	289	test         r17     1
+.line	289	jmp            0  l189
+.line	290	self         r19   r14   k51 ; k51 = "createWidget"
+.line	290	loadk        r21   k52 ; k52 = "Widget"
+.line	290	loadk        r22   k53 ; k53 = "PanelEmpty"
+.line	290	gettabup     r23    u2   k54 ; k54 = "MyGUI"
+.line	290	gettable     r23   r23   k55 ; k55 = "IntCoord"
+.line	290	loadk        r24   k56 ; k56 = 4
+.line	290	loadk        r25   k57 ; k57 = 2
+.line	290	loadk        r26   k58 ; k58 = 34
+.line	290	loadk        r27   k58 ; k58 = 34
+.line	290	call         r23     5     2
+.line	290	gettabup     r24    u2   k54 ; k54 = "MyGUI"
+.line	290	gettable     r24   r24   k59 ; k59 = "Align"
+.line	290	call         r24     1     2
+.line	290	loadk        r25   k49 ; k49 = "titan_pick_plus"
+.line	290	call         r19     7     2
+.line	290	move         r17   r19
+.line	292	self         r19   r17   k51 ; k51 = "createWidget"
+.line	292	loadk        r21   k60 ; k60 = "ImageWidget"
+.line	292	loadk        r22   k61 ; k61 = "ng_common_delayed_im" (truncated)
+.line	292	gettabup     r23    u2   k54 ; k54 = "MyGUI"
+.line	292	gettable     r23   r23   k55 ; k55 = "IntCoord"
+.line	292	loadk        r24   k62 ; k62 = 0
+.line	292	loadk        r25   k62 ; k62 = 0
+.line	292	loadk        r26   k58 ; k58 = 34
+.line	292	loadk        r27   k58 ; k58 = 34
+.line	292	call         r23     5     2
+.line	292	gettabup     r24    u2   k54 ; k54 = "MyGUI"
+.line	292	gettable     r24   r24   k59 ; k59 = "Align"
+.line	292	call         r24     1     2
+.line	292	loadk        r25   k63 ; k63 = ""
+.line	292	call         r19     7     2
+.line	293	gettabup     r20    u2   k65 ; k65 = "application"
+.line	293	gettable     r20   r20   k66 ; k66 = "resources"
+.line	293	self         r20   r20   k67 ; k67 = "GetDelayedImage"
+.line	293	loadk        r22   k68 ; k68 = "gamedata/art/bingo_t" (truncated)
+.line	293	call         r20     3     2
+.line	293	settable     r19   k64   r20 ; k64 = "image"
+.line	295	self         r20   r17   k51 ; k51 = "createWidget"
+.line	295	loadk        r22   k52 ; k52 = "Widget"
+.line	295	loadk        r23   k69 ; k69 = "nx_action_green_plus"
+.line	295	gettabup     r24    u2   k54 ; k54 = "MyGUI"
+.line	295	gettable     r24   r24   k55 ; k55 = "IntCoord"
+.line	295	loadk        r25   k70 ; k70 = 11
+.line	295	loadk        r26   k70 ; k70 = 11
+.line	295	loadk        r27   k71 ; k71 = 12
+.line	295	loadk        r28   k71 ; k71 = 12
+.line	295	call         r24     5     2
+.line	295	gettabup     r25    u2   k54 ; k54 = "MyGUI"
+.line	295	gettable     r25   r25   k59 ; k59 = "Align"
+.line	295	call         r25     1     2
+.line	295	loadk        r26   k63 ; k63 = ""
+.line	295	call         r20     7     2
+.line	297	self         r21   r17   k72 ; k72 = "setProperty"
+.line	297	loadk        r23   k73 ; k73 = "NeedMouse"
+.line	297	loadk        r24   k74 ; k74 = "false"
+.line	297	call         r21     4     1
+.line	298	self         r21   r19   k72 ; k72 = "setProperty"
+.line	298	loadk        r23   k73 ; k73 = "NeedMouse"
+.line	298	loadk        r24   k74 ; k74 = "false"
+.line	298	call         r21     4     1
+.line	299	self         r21   r20   k72 ; k72 = "setProperty"
+.line	299	loadk        r23   k73 ; k73 = "NeedMouse"
+.line	299	loadk        r24   k74 ; k74 = "false"
+.line	299	call         r21     4     1
+.line	301	settable     r17    k2   k31 ; k31 = false
+.label	l189
+.line	304	test         r16     0
+.line	304	jmp            0  l233
+.line	305	test         r18     1
+.line	305	jmp            0  l213
+.line	306	self         r19   r14   k51 ; k51 = "createWidget"
+.line	306	loadk        r21   k52 ; k52 = "Widget"
+.line	306	loadk        r22   k75 ; k75 = "nx_action_dark_bg"
+.line	306	gettable     r23   r16   k76 ; k76 = "coord"
+.line	306	gettabup     r24    u2   k54 ; k54 = "MyGUI"
+.line	306	gettable     r24   r24   k59 ; k59 = "Align"
+.line	306	call         r24     1     2
+.line	306	loadk        r25   k50 ; k50 = "titan_pick_mask"
+.line	306	call         r19     7     2
+.line	306	move         r18   r19
+.line	307	self         r19   r18   k72 ; k72 = "setProperty"
+.line	307	loadk        r21   k77 ; k77 = "Colour"
+.line	307	loadk        r22   k78 ; k78 = "#000000"
+.line	307	call         r19     4     1
+.line	308	settable     r18   k79   k80 ; k80 = 0.6
+.line	310	self         r19   r18   k72 ; k72 = "setProperty"
+.line	310	loadk        r21   k73 ; k73 = "NeedMouse"
+.line	310	loadk        r22   k74 ; k74 = "false"
+.line	310	call         r19     4     1
+.line	311	settable     r18    k2   k31 ; k31 = false
+.label	l213
+.line	314	self         r19    r6    k5 ; k5 = "server_time"
+.line	314	call         r19     2     2
+.line	315	gettable     r20    r2   k81 ; k81 = "donate"
+.line	315	test         r20     0
+.line	315	jmp            0  l223
+.line	315	self         r20    r8   k29 ; k29 = "has_pass"
+.line	315	move         r22   r19
+.line	315	gettable     r23    r2   k81 ; k81 = "donate"
+.line	315	gettable     r23   r23   k10 ; k10 = "id"
+.line	315	call         r20     4     2
+.label	l223
+.line	316	gettable     r21    r8   k82 ; k82 = "chosen_road_titan"
+.line	318	self         r22    r0   k83 ; k83 = "setup_animated_rewar" (truncated)
+.line	318	move         r24   r16
+.line	318	move         r25   r17
+.line	318	move         r26   r18
+.line	318	gettable     r27    r2   k10 ; k10 = "id"
+.line	318	move         r28   r20
+.line	318	move         r29   r21
+.line	318	move         r30    r3
+.line	318	call         r22     9     1
+.label	l233
+.line	321	return        r0     1
+
+.function	main/f11
+
+.linedefined	323
+.lastlinedefined	384
+.numparams	1
+.is_vararg	0
+.maxstacksize	22
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"bingo_titans"
+.constant	k4	"root"
+.constant	k5	"findWidget"
+.constant	k6	"area"
+.constant	k7	"bank_panel"
+.constant	k8	"get_width"
+.constant	k9	0
+.constant	k10	"pass_info_block"
+.constant	k11	"visible"
+.constant	k12	"get_offset"
+.constant	k13	52
+.constant	k14	80
+.constant	k15	70
+.constant	k16	"_rewards"
+.constant	k17	"free"
+.constant	k18	"get_current_progress"
+.constant	k19	"ipairs"
+.constant	k20	"progress_target"
+.constant	k21	1
+.constant	k22	10
+.constant	k23	"canvasSize"
+.constant	k24	"height"
+.constant	k25	"list"
+.constant	k26	"position"
+.constant	k27	"MyGUI"
+.constant	k28	"IntPoint"
+.constant	k29	"top"
+.constant	k30	"size"
+.constant	k31	"set_position"
+.constant	k32	"progress"
+.constant	k33	"track"
+
+.line	324	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	325	gettable      r2    r1    k1 ; k1 = "model"
+.line	325	gettable      r2    r2    k2 ; k2 = "actions"
+.line	325	gettable      r2    r2    k3 ; k3 = "bingo_titans"
+.line	326	gettable      r3    r0    k4 ; k4 = "root"
+.line	326	self          r3    r3    k5 ; k5 = "findWidget"
+.line	326	loadk         r5    k6 ; k6 = "area"
+.line	326	call          r3     3     2
+.line	327	gettable      r4    r0    k7 ; k7 = "bank_panel"
+.line	327	self          r4    r4    k8 ; k8 = "get_width"
+.line	327	call          r4     2     2
+.line	329	loadk         r5    k9 ; k9 = 0
+.line	330	gettable      r6    r0   k10 ; k10 = "pass_info_block"
+.line	330	test          r6     0
+.line	330	jmp            0   l27
+.line	330	gettable      r6    r0   k10 ; k10 = "pass_info_block"
+.line	330	gettable      r6    r6    k4 ; k4 = "root"
+.line	330	gettable      r6    r6   k11 ; k11 = "visible"
+.line	330	test          r6     0
+.line	330	jmp            0   l27
+.line	331	gettable      r6    r0   k10 ; k10 = "pass_info_block"
+.line	331	self          r6    r6   k12 ; k12 = "get_offset"
+.line	331	call          r6     2     2
+.line	331	testset       r5    r6     1
+.line	331	jmp            0   l27
+.line	331	loadk         r5    k9 ; k9 = 0
+.label	l27
+.line	334	add           r6   k13    r5 ; k13 = 52
+.line	334	loadk         r7   k14 ; k14 = 80
+.line	335	loadk         r8   k15 ; k15 = 70
+.line	336	gettable      r9    r0   k16 ; k16 = "_rewards"
+.line	336	gettable      r9    r9   k17 ; k17 = "free"
+.line	336	len           r9    r9
+.line	336	mul           r9    r9    r7
+.line	337	loadnil      r10     1
+.line	338	self         r12    r2   k18 ; k18 = "get_current_progress"
+.line	338	call         r12     2     2
+.line	340	gettabup     r13    u1   k19 ; k19 = "ipairs"
+.line	340	gettable     r14    r0   k16 ; k16 = "_rewards"
+.line	340	gettable     r14   r14   k17 ; k17 = "free"
+.line	340	call         r13     2     4
+.line	340	jmp            0   l71
+.label	l42
+.line	341	gettable     r18   r17   k20 ; k20 = "progress_target"
+.line	341	le             0   r12   r18
+.line	341	jmp            0   l70
+.line	342	sub          r18   r16   k21 ; k21 = 1
+.line	342	mul          r10   r18    r7
+.line	344	test         r11     0
+.line	344	jmp            0   l64
+.line	345	gettable     r18   r17   k20 ; k20 = "progress_target"
+.line	345	gettable     r19   r11   k20 ; k20 = "progress_target"
+.line	345	sub          r18   r18   r19
+.line	346	gettable     r19   r11   k20 ; k20 = "progress_target"
+.line	346	sub          r19   r12   r19
+.line	347	mul          r20   r19    r7
+.line	347	div          r20   r20   r18
+.line	348	gettable     r21   r17   k20 ; k20 = "progress_target"
+.line	348	eq             0   r21   r12
+.line	348	jmp            0   l61
+.line	349	add          r10   r10    r7
+.line	349	jmp            0   l62
+.label	l61
+.line	351	add          r10   r10   r20
+.label	l62
+.line	353	sub          r10   r10   k22 ; k22 = 10
+.line	353	jmp            0   l73
+.label	l64
+.line	355	gettable     r18   r17   k20 ; k20 = "progress_target"
+.line	355	div          r18   r12   r18
+.line	355	mul          r18    r8   r18
+.line	356	add          r10   r10   r18
+.line	357	jmp            0   l73
+.line	358	jmp            0   l71
+.label	l70
+.line	360	move         r11   r17
+.label	l71
+.line	340	tforcall     r13     2
+.line	340	tforloop     r15   l42
+.label	l73
+.line	364	newtable     r13     2     0
+.line	364	add          r14    r9    r6
+.line	364	add          r14   r14    r4
+.line	364	gettable     r15    r3   k23 ; k23 = "canvasSize"
+.line	364	gettable     r15   r15   k24 ; k24 = "height"
+.line	364	setlist      r13     2     1
+.line	364	settable      r3   k23   r13 ; k23 = "canvasSize"
+.line	366	self         r13    r3    k5 ; k5 = "findWidget"
+.line	366	loadk        r15   k25 ; k25 = "list"
+.line	366	call         r13     3     2
+.line	367	gettabup     r14    u1   k27 ; k27 = "MyGUI"
+.line	367	gettable     r14   r14   k28 ; k28 = "IntPoint"
+.line	367	move         r15    r6
+.line	367	gettable     r16   r13   k26 ; k26 = "position"
+.line	367	gettable     r16   r16   k29 ; k29 = "top"
+.line	367	call         r14     3     2
+.line	367	settable     r13   k26   r14 ; k26 = "position"
+.line	368	newtable     r14     2     0
+.line	368	add          r15    r9    r4
+.line	368	gettable     r16    r3   k30 ; k30 = "size"
+.line	368	gettable     r16   r16   k24 ; k24 = "height"
+.line	368	setlist      r14     2     1
+.line	368	settable     r13   k30   r14 ; k30 = "size"
+.line	369	gettable     r14    r0    k7 ; k7 = "bank_panel"
+.line	369	self         r14   r14   k31 ; k31 = "set_position"
+.line	369	gettabup     r16    u1   k27 ; k27 = "MyGUI"
+.line	369	gettable     r16   r16   k28 ; k28 = "IntPoint"
+.line	369	add          r17    r9    r6
+.line	369	gettable     r18   r13   k29 ; k29 = "top"
+.line	369	call         r16     3     0
+.line	369	call         r14     0     1
+.line	371	test         r10     1
+.line	371	jmp            0  l107
+.line	372	add          r10    r9    r4
+.label	l107
+.line	375	self         r14    r3    k5 ; k5 = "findWidget"
+.line	375	loadk        r16   k32 ; k32 = "progress"
+.line	375	call         r14     3     2
+.line	377	newtable     r15     2     0
+.line	377	add          r16    r9    r5
+.line	377	add          r16   r16    r4
+.line	377	gettable     r17   r14   k30 ; k30 = "size"
+.line	377	gettable     r17   r17   k24 ; k24 = "height"
+.line	377	setlist      r15     2     1
+.line	377	settable     r14   k30   r15 ; k30 = "size"
+.line	378	self         r15   r14    k5 ; k5 = "findWidget"
+.line	378	loadk        r17   k33 ; k33 = "track"
+.line	378	call         r15     3     2
+.line	380	lt             0    k9   r10 ; k9 = 0
+.line	380	jmp            0  l123
+.line	381	add          r10   r10    r5
+.label	l123
+.line	383	newtable     r16     2     0
+.line	383	move         r17   r10
+.line	383	gettable     r18   r15   k30 ; k30 = "size"
+.line	383	gettable     r18   r18   k24 ; k24 = "height"
+.line	383	setlist      r16     2     1
+.line	383	settable     r15   k30   r16 ; k30 = "size"
+.line	384	return        r0     1
+
+.function	main/f12
+
+.linedefined	386
+.lastlinedefined	400
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	17	true
+.upvalue	null	2	true
+
+.constant	k0	"baseclass"
+.constant	k1	"update"
+.constant	k2	"_time"
+.constant	k3	0
+.constant	k4	1
+.constant	k5	"instance"
+.constant	k6	"server_time"
+.constant	k7	"season_end"
+.constant	k8	"_need_close"
+.constant	k9	true
+.constant	k10	"_lock_close"
+.constant	k11	"close"
+
+.line	387	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	387	gettable      r2    r2    k1 ; k1 = "update"
+.line	387	move          r3    r0
+.line	387	move          r4    r1
+.line	387	call          r2     3     1
+.line	388	gettable      r2    r0    k2 ; k2 = "_time"
+.line	388	sub           r2    r2    r1
+.line	388	settable      r0    k2    r2 ; k2 = "_time"
+.line	389	gettable      r2    r0    k2 ; k2 = "_time"
+.line	389	le             0    r2    k3 ; k3 = 0
+.line	389	jmp            0   l26
+.line	390	gettable      r2    r0    k2 ; k2 = "_time"
+.line	390	add           r2    r2    k4 ; k4 = 1
+.line	390	settable      r0    k2    r2 ; k2 = "_time"
+.line	391	gettabup      r2    u1    k5 ; k5 = "instance"
+.line	391	self          r2    r2    k6 ; k6 = "server_time"
+.line	391	call          r2     2     2
+.line	392	gettable      r3    r0    k7 ; k7 = "season_end"
+.line	392	test          r3     1
+.line	392	jmp            0   l22
+.line	392	loadk         r3    k3 ; k3 = 0
+.label	l22
+.line	392	sub           r3    r3    r2
+.line	393	lt             0    r3    k3 ; k3 = 0
+.line	393	jmp            0   l26
+.line	394	settable      r0    k8    k9 ; k9 = true
+.label	l26
+.line	397	gettable      r2    r0    k8 ; k8 = "_need_close"
+.line	397	test          r2     0
+.line	397	jmp            0   l34
+.line	397	gettable      r2    r0   k10 ; k10 = "_lock_close"
+.line	397	test          r2     1
+.line	397	jmp            0   l34
+.line	398	self          r2    r0   k11 ; k11 = "close"
+.line	398	call          r2     2     1
+.label	l34
+.line	400	return        r0     1
+
+.function	main/f13
+
+.linedefined	402
+.lastlinedefined	410
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"bingo_titans"
+.constant	k4	"server_time"
+.constant	k5	"is_active"
+.constant	k6	"close"
+
+.line	403	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	403	gettable      r1    r1    k1 ; k1 = "model"
+.line	403	gettable      r1    r1    k2 ; k2 = "actions"
+.line	403	gettable      r1    r1    k3 ; k3 = "bingo_titans"
+.line	404	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	404	self          r2    r2    k4 ; k4 = "server_time"
+.line	404	call          r2     2     2
+.line	405	self          r3    r1    k5 ; k5 = "is_active"
+.line	405	move          r5    r2
+.line	405	call          r3     3     2
+.line	405	test          r3     1
+.line	405	jmp            0   l17
+.line	406	self          r3    r0    k6 ; k6 = "close"
+.line	406	call          r3     2     1
+.line	407	loadnil       r3     0
+.line	407	return        r3     2
+.label	l17
+.line	409	loadbool      r3     1     0
+.line	409	return        r3     2
+.line	410	return        r0     1
+
+.function	main/f14
+
+.linedefined	412
+.lastlinedefined	422
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"start_thread"
+
+.line	413	self          r1    r0    k0 ; k0 = "start_thread"
+.line	421	closure       r3    f0
+.line	413	call          r1     3     1
+.line	422	return        r0     1
+
+.function	main/f14/f0
+
+.linedefined	413
+.lastlinedefined	421
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"require"
+.constant	k1	"window.choose_pass.choose_bingo_titans_pass"
+.constant	k2	"show"
+.constant	k3	"wait_close"
+.constant	k4	"accepted"
+.constant	k5	"update_rewards"
+.constant	k6	"setup_list"
+
+.line	414	gettabup      r0    u0    k0 ; k0 = "require"
+.line	414	loadk         r1    k1 ; k1 = "window.choose_pass.c" (truncated)
+.line	414	call          r0     2     2
+.line	414	call          r0     1     2
+.line	415	self          r1    r0    k2 ; k2 = "show"
+.line	415	call          r1     2     1
+.line	416	self          r1    r0    k3 ; k3 = "wait_close"
+.line	416	call          r1     2     1
+.line	417	gettable      r1    r0    k4 ; k4 = "accepted"
+.line	417	test          r1     0
+.line	417	jmp            0   l18
+.line	418	getupval      r1    u1
+.line	418	self          r1    r1    k5 ; k5 = "update_rewards"
+.line	418	call          r1     2     1
+.line	419	getupval      r1    u1
+.line	419	self          r1    r1    k6 ; k6 = "setup_list"
+.line	419	call          r1     2     1
+.label	l18
+.line	421	return        r0     1
+
+.function	main/f15
+
+.linedefined	424
+.lastlinedefined	437
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	6	true
+.upvalue	null	15	true
+
+.constant	k0	"start_thread"
+
+.line	425	self          r3    r0    k0 ; k0 = "start_thread"
+.line	436	closure       r5    f0
+.line	425	call          r3     3     1
+.line	437	return        r0     1
+
+.function	main/f15/f0
+
+.linedefined	425
+.lastlinedefined	436
+.numparams	0
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	1	false
+.upvalue	null	1	true
+
+.constant	k0	"_lock_close"
+.constant	k1	true
+.constant	k2	"donate"
+.constant	k3	"by_id"
+.constant	k4	"purchas_item_select"
+.constant	k5	"accepted"
+.constant	k6	nil
+.constant	k7	"pass_info_block"
+.constant	k8	"fill"
+.constant	k9	"update_rewards"
+.constant	k10	"setup_list"
+.constant	k11	"bank_panel"
+
+.line	426	settabup      u0    k0    k1 ; k1 = true
+.line	427	gettabup      r0    u1    k2 ; k2 = "donate"
+.line	427	gettable      r0    r0    k3 ; k3 = "by_id"
+.line	427	getupval      r1    u2
+.line	427	gettable      r0    r0    r1
+.line	428	gettabup      r1    u3    k4 ; k4 = "purchas_item_select"
+.line	428	move          r2    r0
+.line	428	getupval      r3    u0
+.line	428	getupval      r4    u4
+.line	428	loadbool      r5     1     0
+.line	428	call          r1     5     2
+.line	428	test          r1     0
+.line	428	jmp            0   l15
+.line	429	settabup      u0    k5    k1 ; k1 = true
+.label	l15
+.line	431	settabup      u0    k0    k6 ; k6 = nil
+.line	432	gettabup      r1    u0    k7 ; k7 = "pass_info_block"
+.line	432	self          r1    r1    k8 ; k8 = "fill"
+.line	432	call          r1     2     1
+.line	433	getupval      r1    u0
+.line	433	self          r1    r1    k9 ; k9 = "update_rewards"
+.line	433	call          r1     2     1
+.line	434	getupval      r1    u0
+.line	434	self          r1    r1   k10 ; k10 = "setup_list"
+.line	434	call          r1     2     1
+.line	435	gettabup      r1    u0   k11 ; k11 = "bank_panel"
+.line	435	self          r1    r1    k8 ; k8 = "fill"
+.line	435	call          r1     2     1
+.line	436	return        r0     1
+
+.function	main/f16
+
+.linedefined	439
+.lastlinedefined	450
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"start_thread"
+
+.line	440	self          r2    r0    k0 ; k0 = "start_thread"
+.line	449	closure       r4    f0
+.line	440	call          r2     3     1
+.line	450	return        r0     1
+
+.function	main/f16/f0
+
+.linedefined	440
+.lastlinedefined	449
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	0	true
+
+.constant	k0	"require"
+.constant	k1	"window.actions.bingo_titans.titans_scroll_modal"
+.constant	k2	"reward_def"
+.constant	k3	"show"
+.constant	k4	"wait_close"
+.constant	k5	"accepted"
+.constant	k6	"update_rewards"
+
+.line	441	gettabup      r0    u0    k0 ; k0 = "require"
+.line	441	loadk         r1    k1 ; k1 = "window.actions.bingo" (truncated)
+.line	441	call          r0     2     2
+.line	441	call          r0     1     2
+.line	442	getupval      r1    u1
+.line	442	settable      r0    k2    r1 ; k2 = "reward_def"
+.line	443	self          r1    r0    k3 ; k3 = "show"
+.line	443	call          r1     2     1
+.line	444	self          r1    r0    k4 ; k4 = "wait_close"
+.line	444	call          r1     2     1
+.line	446	gettable      r1    r0    k5 ; k5 = "accepted"
+.line	446	test          r1     0
+.line	446	jmp            0   l17
+.line	447	getupval      r1    u2
+.line	447	self          r1    r1    k6 ; k6 = "update_rewards"
+.line	447	call          r1     2     1
+.label	l17
+.line	449	return        r0     1
+
+.function	main/f17
+
+.linedefined	452
+.lastlinedefined	458
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	7	true
+.upvalue	null	0	false
+
+.constant	k0	"notification_popup"
+.constant	k1	"MyGUI"
+.constant	k2	"LayoutManager"
+.constant	k3	"getInstancePtr"
+.constant	k4	"loadLayout"
+.constant	k5	"ui/common/baloon_title.layout"
+.constant	k6	""
+.constant	k7	"root"
+.constant	k8	1
+.constant	k9	"show_on_widget"
+
+.line	453	gettable      r3    r0    k0 ; k0 = "notification_popup"
+.line	453	test          r3     1
+.line	453	jmp            0   l17
+.line	454	getupval      r3    u0
+.line	455	gettabup      r4    u1    k1 ; k1 = "MyGUI"
+.line	455	gettable      r4    r4    k2 ; k2 = "LayoutManager"
+.line	455	gettable      r4    r4    k3 ; k3 = "getInstancePtr"
+.line	455	call          r4     1     2
+.line	455	self          r4    r4    k4 ; k4 = "loadLayout"
+.line	455	loadk         r6    k5 ; k5 = "ui/common/baloon_tit" (truncated)
+.line	455	loadk         r7    k6 ; k6 = ""
+.line	455	gettable      r8    r0    k7 ; k7 = "root"
+.line	455	call          r4     5     2
+.line	455	gettable      r4    r4    k8 ; k8 = 1
+.line	454	call          r3     2     2
+.line	455	settable      r0    k0    r3 ; k0 = "notification_popup"
+.label	l17
+.line	457	gettable      r3    r0    k0 ; k0 = "notification_popup"
+.line	457	self          r3    r3    k9 ; k9 = "show_on_widget"
+.line	457	move          r5    r1
+.line	457	move          r6    r2
+.line	457	call          r3     4     1
+.line	458	return        r0     1
+
+.function	main/f18
+
+.linedefined	460
+.lastlinedefined	473
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	17	true
+
+.constant	k0	"pairs"
+.constant	k1	"_anim_threads"
+.constant	k2	"thread"
+.constant	k3	"RemoveThread"
+.constant	k4	"Clear"
+.constant	k5	"notification_popup"
+.constant	k6	"close"
+.constant	k7	"baseclass"
+.constant	k8	"on_close"
+
+.line	461	gettabup      r1    u0    k0 ; k0 = "pairs"
+.line	461	gettable      r2    r0    k1 ; k1 = "_anim_threads"
+.line	461	call          r1     2     4
+.line	461	jmp            0   l14
+.label	l5
+.line	462	test          r5     0
+.line	462	jmp            0   l11
+.line	463	gettable      r6    r0    k2 ; k2 = "thread"
+.line	463	self          r6    r6    k3 ; k3 = "RemoveThread"
+.line	463	move          r8    r5
+.line	463	call          r6     3     1
+.label	l11
+.line	465	self          r6    r5    k4 ; k4 = "Clear"
+.line	465	call          r6     2     1
+.line	466	loadnil       r5     0
+.label	l14
+.line	461	tforcall      r1     2
+.line	461	tforloop      r3    l5
+.line	468	newtable      r1     0     0
+.line	468	settable      r0    k1    r1 ; k1 = "_anim_threads"
+.line	469	gettable      r1    r0    k5 ; k5 = "notification_popup"
+.line	469	test          r1     0
+.line	469	jmp            0   l24
+.line	470	gettable      r1    r0    k5 ; k5 = "notification_popup"
+.line	470	self          r1    r1    k6 ; k6 = "close"
+.line	470	call          r1     2     1
+.label	l24
+.line	472	gettabup      r1    u1    k7 ; k7 = "baseclass"
+.line	472	gettable      r1    r1    k8 ; k8 = "on_close"
+.line	472	move          r2    r0
+.line	472	call          r1     2     1
+.line	473	return        r0     1
+
+.function	main/f19
+
+.linedefined	475
+.lastlinedefined	477
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.constant	k0	"close"
+
+.line	476	self          r1    r0    k0 ; k0 = "close"
+.line	476	call          r1     2     1
+.line	477	return        r0     1
+
+.function	main/f20
+
+.linedefined	479
+.lastlinedefined	511
+.numparams	3
+.is_vararg	0
+.maxstacksize	19
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	18	true
+.upvalue	null	2	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	10	true
+.upvalue	null	9	true
+.upvalue	null	6	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"actions"
+.constant	k4	"bingo_titans"
+.constant	k5	"donate"
+.constant	k6	"has_pass"
+.constant	k7	"id"
+.constant	k8	"progress_target"
+.constant	k9	"get_current_progress"
+.constant	k10	0
+.constant	k11	"format"
+.constant	k12	"TRSTR"
+.constant	k13	"bingo_titans.trophy_road_hint"
+.constant	k14	"count"
+.constant	k15	"get_reward_info"
+.constant	k16	"status"
+.constant	k17	"#0fe7ff"
+.constant	k18	"get_legend_hero_color"
+.constant	k19	"bingo_titans_settings"
+.constant	k20	"advanced_pass_donate_id"
+.constant	k21	"bingo_titans.advanced_pass_name"
+.constant	k22	"bingo_titans.common_pass_name"
+.constant	k23	"season_reward.need_pass"
+.constant	k24	"pass"
+.constant	k25	"#ffffff"
+.constant	k26	"\n"
+.constant	k27	"reward_popup"
+.constant	k28	"update_info"
+.constant	k29	"root"
+.constant	k30	"show_on_widget"
+
+.line	480	getupval      r3    u0
+.line	480	move          r4    r2
+.line	480	call          r3     2     2
+.line	481	gettabup      r4    u1    k0 ; k0 = "instance"
+.line	482	self          r5    r4    k1 ; k1 = "server_time"
+.line	482	call          r5     2     2
+.line	483	gettable      r6    r4    k2 ; k2 = "model"
+.line	483	gettable      r6    r6    k3 ; k3 = "actions"
+.line	483	gettable      r6    r6    k4 ; k4 = "bingo_titans"
+.line	484	gettable      r7    r3    k5 ; k5 = "donate"
+.line	484	test          r7     0
+.line	484	jmp            0   l19
+.line	484	self          r7    r6    k6 ; k6 = "has_pass"
+.line	484	move          r9    r5
+.line	484	gettable     r10    r3    k5 ; k5 = "donate"
+.line	484	gettable     r10   r10    k7 ; k7 = "id"
+.line	484	call          r7     4     2
+.line	484	not           r7    r7
+.label	l19
+.line	486	gettable      r8    r3    k8 ; k8 = "progress_target"
+.line	486	self          r9    r6    k9 ; k9 = "get_current_progress"
+.line	486	move         r11    r5
+.line	486	call          r9     3     2
+.line	486	sub           r8    r8    r9
+.line	487	loadnil       r9     0
+.line	488	lt             0   k10    r8 ; k10 = 0
+.line	488	jmp            0   l35
+.line	489	gettabup     r10    u2   k11 ; k11 = "format"
+.line	489	newtable     r11     1     1
+.line	489	gettabup     r12    u3   k12 ; k12 = "TRSTR"
+.line	489	gettable     r12   r12   k13 ; k13 = "bingo_titans.trophy_" (truncated)
+.line	489	settable     r11   k14    r8 ; k14 = "count"
+.line	489	setlist      r11     1     1
+.line	489	call         r10     2     2
+.line	489	move          r9   r10
+.label	l35
+.line	491	gettabup     r10    u4   k15 ; k15 = "get_reward_info"
+.line	491	move         r11    r3
+.line	491	call         r10     2     2
+.line	492	test          r9     0
+.line	492	jmp            0   l44
+.line	493	loadk        r11   k17 ; k17 = "#0fe7ff"
+.line	493	move         r12    r9
+.line	493	concat       r11   r11   r12
+.line	493	settable     r10   k16   r11 ; k16 = "status"
+.label	l44
+.line	495	test          r7     0
+.line	495	jmp            0   l84
+.line	496	gettabup     r11    u5   k18 ; k18 = "get_legend_hero_colo" (truncated)
+.line	496	call         r11     1     2
+.line	498	gettable     r12    r3    k5 ; k5 = "donate"
+.line	498	gettable     r12   r12    k7 ; k7 = "id"
+.line	498	gettabup     r13    u6   k19 ; k19 = "bingo_titans_setting" (truncated)
+.line	498	gettable     r13   r13   k20 ; k20 = "advanced_pass_donate" (truncated)
+.line	498	eq             0   r12   r13
+.line	498	jmp            0   l58
+.line	498	gettabup     r12    u3   k12 ; k12 = "TRSTR"
+.line	498	gettable     r12   r12   k21 ; k21 = "bingo_titans.advance" (truncated)
+.line	498	test         r12     1
+.line	498	jmp            0   l60
+.label	l58
+.line	498	gettabup     r12    u3   k12 ; k12 = "TRSTR"
+.line	498	gettable     r12   r12   k22 ; k22 = "bingo_titans.common_" (truncated)
+.label	l60
+.line	499	gettabup     r13    u2   k11 ; k11 = "format"
+.line	499	newtable     r14     1     1
+.line	500	gettabup     r15    u3   k12 ; k12 = "TRSTR"
+.line	500	gettable     r15   r15   k23 ; k23 = "season_reward.need_p" (truncated)
+.line	501	move         r16   r11
+.line	501	move         r17   r12
+.line	501	loadk        r18   k25 ; k25 = "#ffffff"
+.line	501	concat       r16   r16   r18
+.line	501	settable     r14   k24   r16 ; k24 = "pass"
+.line	502	setlist      r14     1     1
+.line	499	call         r13     2     2
+.line	503	gettable     r14   r10   k16 ; k16 = "status"
+.line	503	test         r14     0
+.line	503	jmp            0   l80
+.line	504	gettable     r14   r10   k16 ; k16 = "status"
+.line	504	loadk        r15   k26 ; k26 = "\n"
+.line	504	move         r16   r13
+.line	504	concat       r14   r14   r16
+.line	504	settable     r10   k16   r14 ; k16 = "status"
+.line	504	jmp            0   l84
+.label	l80
+.line	506	loadk        r14   k17 ; k17 = "#0fe7ff"
+.line	506	move         r15   r13
+.line	506	concat       r14   r14   r15
+.line	506	settable     r10   k16   r14 ; k16 = "status"
+.label	l84
+.line	509	gettable     r11    r0   k27 ; k27 = "reward_popup"
+.line	509	self         r11   r11   k28 ; k28 = "update_info"
+.line	509	move         r13   r10
+.line	509	call         r11     3     1
+.line	510	gettable     r11    r0   k27 ; k27 = "reward_popup"
+.line	510	gettable     r11   r11   k29 ; k29 = "root"
+.line	510	self         r11   r11   k30 ; k30 = "show_on_widget"
+.line	510	move         r13    r1
+.line	510	call         r11     3     1
+.line	511	return        r0     1
+
+.function	main/f21
+
+.linedefined	513
+.lastlinedefined	569
+.numparams	3
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	8	true
+.upvalue	null	13	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	4	true
+.upvalue	null	9	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"actions"
+.constant	k4	"bingo_titans"
+.constant	k5	"is_trophy_reward_available"
+.constant	k6	"id"
+.constant	k7	"event_take_trophy_reward"
+.constant	k8	"reward_id"
+.constant	k9	"road"
+.constant	k10	"is_action"
+.constant	k11	true
+.constant	k12	"execute_drop"
+.constant	k13	"get_trophy_reward"
+.constant	k14	"mechanics"
+.constant	k15	"bingo_road"
+.constant	k16	"k1"
+.constant	k17	"k2"
+.constant	k18	"donate_id"
+.constant	k19	"reward_type"
+.constant	k20	"extra_reward_type"
+.constant	k21	"none"
+.constant	k22	"reward_tag"
+.constant	k23	""
+.constant	k24	"user"
+.constant	k25	"pvp_arena"
+.constant	k26	"get_current_league_level"
+.constant	k27	"show_chest_open"
+.constant	k28	"chests"
+.constant	k29	1
+.constant	k30	"rune_rnd"
+.constant	k31	"titans_rune_rnd"
+.constant	k32	"drop_rune_rnd"
+.constant	k33	0
+.constant	k34	"require"
+.constant	k35	"window.titans.rune.random_rune_modal"
+.constant	k36	"window.rune.random_rune_modal"
+.constant	k37	"show"
+.constant	k38	"titan_fragment_rnd"
+.constant	k39	"drop_titan_fragment_rnd"
+.constant	k40	"scale"
+.constant	k41	0.3
+.constant	k42	"league"
+.constant	k43	"get_chest_level"
+.constant	k44	"type"
+.constant	k45	"titans_advanced"
+.constant	k46	"window.titans.chest_opening_modal"
+.constant	k47	"pair_chest"
+.constant	k48	"application"
+.constant	k49	"stat"
+.constant	k50	"send_event"
+.constant	k51	"gain"
+.constant	k52	"merge"
+.constant	k53	"count"
+.constant	k54	"value"
+.constant	k55	"drop_rewards_widget"
+.constant	k56	"stat_rewards"
+.constant	k57	"rewards"
+.constant	k58	"update_rewards"
+.constant	k59	"donate"
+.constant	k60	"has_pass"
+.constant	k61	"show_pass_modal"
+.constant	k62	"on_reward_icon_click"
+
+.line	514	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	515	self          r4    r3    k1 ; k1 = "server_time"
+.line	515	call          r4     2     2
+.line	516	gettable      r5    r3    k2 ; k2 = "model"
+.line	516	gettable      r5    r5    k3 ; k3 = "actions"
+.line	516	gettable      r5    r5    k4 ; k4 = "bingo_titans"
+.line	517	self          r6    r5    k5 ; k5 = "is_trophy_reward_ava" (truncated)
+.line	517	gettable      r8    r2    k6 ; k6 = "id"
+.line	517	move          r9    r4
+.line	517	call          r6     4     2
+.line	517	test          r6     0
+.line	517	jmp            0  l172
+.line	518	gettabup      r6    u1    k7 ; k7 = "event_take_trophy_re" (truncated)
+.line	518	newtable      r7     0     3
+.line	519	gettable      r8    r2    k6 ; k6 = "id"
+.line	519	settable      r7    k8    r8 ; k8 = "reward_id"
+.line	520	settable      r7    k9    k4 ; k4 = "bingo_titans"
+.line	521	settable      r7   k10   k11 ; k11 = true
+.line	518	call          r6     2     2
+.line	523	self          r7    r3   k12 ; k12 = "execute_drop"
+.line	523	move          r9    r6
+.line	523	call          r7     3     2
+.line	524	test          r7     0
+.line	524	jmp            0  l189
+.line	525	self          r8    r5   k13 ; k13 = "get_trophy_reward"
+.line	525	gettable     r10    r2    k6 ; k6 = "id"
+.line	525	move         r11    r4
+.line	525	call          r8     4     2
+.line	526	newtable      r9     0     3
+.line	527	settable      r9   k14   k15 ; k15 = "bingo_road"
+.line	528	gettable     r10    r8    k6 ; k6 = "id"
+.line	528	settable      r9   k16   r10 ; k16 = "k1"
+.line	529	gettable     r10    r8   k18 ; k18 = "donate_id"
+.line	529	settable      r9   k17   r10 ; k17 = "k2"
+.line	531	gettable     r10    r8   k19 ; k19 = "reward_type"
+.line	531	gettabup     r11    u2   k20 ; k20 = "extra_reward_type"
+.line	531	gettable     r11   r11   k21 ; k21 = "none"
+.line	531	eq             0   r10   r11
+.line	531	jmp            0   l59
+.line	531	gettable     r10    r8   k22 ; k22 = "reward_tag"
+.line	531	eq             1   r10   k23 ; k23 = ""
+.line	531	jmp            0   l59
+.line	532	gettable     r10    r3    k2 ; k2 = "model"
+.line	532	gettable     r10   r10   k24 ; k24 = "user"
+.line	532	gettable     r10   r10   k25 ; k25 = "pvp_arena"
+.line	532	self         r10   r10   k26 ; k26 = "get_current_league_l" (truncated)
+.line	532	self         r12    r3    k1 ; k1 = "server_time"
+.line	532	call         r12     2     0
+.line	532	call         r10     0     3
+.line	533	gettable     r12    r8   k22 ; k22 = "reward_tag"
+.line	533	settable      r9   k16   r12 ; k16 = "k1"
+.line	534	settable      r9   k17   r11 ; k17 = "k2"
+.line	535	self         r12    r0   k27 ; k27 = "show_chest_open"
+.line	535	move         r14    r1
+.line	535	move         r15    r7
+.line	535	move         r16    r6
+.line	535	call         r12     5     1
+.line	535	jmp            0  l165
+.label	l59
+.line	536	gettable     r10    r6   k28 ; k28 = "chests"
+.line	536	test         r10     0
+.line	536	jmp            0   l72
+.line	536	gettable     r10    r6   k28 ; k28 = "chests"
+.line	536	gettable     r10   r10   k29 ; k29 = 1
+.line	536	test         r10     0
+.line	536	jmp            0   l72
+.line	537	self         r10    r0   k27 ; k27 = "show_chest_open"
+.line	537	move         r12    r1
+.line	537	move         r13    r7
+.line	537	move         r14    r6
+.line	537	call         r10     5     1
+.line	537	jmp            0  l165
+.label	l72
+.line	538	gettable     r10    r8   k19 ; k19 = "reward_type"
+.line	538	gettabup     r11    u2   k20 ; k20 = "extra_reward_type"
+.line	538	gettable     r11   r11   k30 ; k30 = "rune_rnd"
+.line	538	eq             1   r10   r11
+.line	538	jmp            0   l82
+.line	538	gettable     r10    r8   k19 ; k19 = "reward_type"
+.line	538	gettabup     r11    u2   k20 ; k20 = "extra_reward_type"
+.line	538	gettable     r11   r11   k31 ; k31 = "titans_rune_rnd"
+.line	538	eq             0   r10   r11
+.line	538	jmp            0  l113
+.label	l82
+.line	539	gettable     r10    r6   k32 ; k32 = "drop_rune_rnd"
+.line	539	test         r10     0
+.line	539	jmp            0  l165
+.line	539	gettable     r10    r6   k32 ; k32 = "drop_rune_rnd"
+.line	539	len          r10   r10
+.line	539	lt             0   k33   r10 ; k33 = 0
+.line	539	jmp            0  l165
+.line	540	gettable     r10    r8   k19 ; k19 = "reward_type"
+.line	540	gettabup     r11    u2   k20 ; k20 = "extra_reward_type"
+.line	540	gettable     r11   r11   k31 ; k31 = "titans_rune_rnd"
+.line	540	eq             1   r10   r11
+.line	540	jmp            0   l95
+.line	540	loadbool     r10     0     1
+.label	l95
+.line	540	loadbool     r10     1     0
+.line	541	test         r10     0
+.line	541	jmp            0  l103
+.line	541	gettabup     r11    u3   k34 ; k34 = "require"
+.line	541	loadk        r12   k35 ; k35 = "window.titans.rune.r" (truncated)
+.line	541	call         r11     2     2
+.line	541	test         r11     1
+.line	541	jmp            0  l106
+.label	l103
+.line	541	gettabup     r11    u3   k34 ; k34 = "require"
+.line	541	loadk        r12   k36 ; k36 = "window.rune.random_r" (truncated)
+.line	541	call         r11     2     2
+.label	l106
+.line	542	move         r12   r11
+.line	542	gettable     r13    r6   k32 ; k32 = "drop_rune_rnd"
+.line	542	move         r14    r7
+.line	542	call         r12     3     2
+.line	543	self         r13   r12   k37 ; k37 = "show"
+.line	543	call         r13     2     1
+.line	544	jmp            0  l165
+.label	l113
+.line	545	gettable     r10    r8   k19 ; k19 = "reward_type"
+.line	545	gettabup     r11    u2   k20 ; k20 = "extra_reward_type"
+.line	545	gettable     r11   r11   k38 ; k38 = "titan_fragment_rnd"
+.line	545	eq             0   r10   r11
+.line	545	jmp            0  l143
+.line	546	gettable     r10    r6   k39 ; k39 = "drop_titan_fragment_" (truncated)
+.line	546	test         r10     0
+.line	546	jmp            0  l165
+.line	547	newtable     r10     0     3
+.line	548	settable     r10   k40   k41 ; k41 = 0.3
+.line	549	gettable     r11    r3    k2 ; k2 = "model"
+.line	549	gettable     r11   r11   k24 ; k24 = "user"
+.line	549	self         r11   r11   k43 ; k43 = "get_chest_level"
+.line	549	move         r13    r3
+.line	549	call         r11     3     2
+.line	549	settable     r10   k42   r11 ; k42 = "league"
+.line	550	settable     r10   k44   k45 ; k45 = "titans_advanced"
+.line	552	gettabup     r11    u3   k34 ; k34 = "require"
+.line	552	loadk        r12   k46 ; k46 = "window.titans.chest_" (truncated)
+.line	552	call         r11     2     2
+.line	553	move         r12   r11
+.line	553	move         r13   r10
+.line	553	newtable     r14     1     0
+.line	553	gettable     r15    r6   k39 ; k39 = "drop_titan_fragment_" (truncated)
+.line	553	setlist      r14     1     1
+.line	553	move         r15    r7
+.line	553	call         r12     4     2
+.line	554	self         r13   r12   k37 ; k37 = "show"
+.line	554	call         r13     2     1
+.line	555	jmp            0  l165
+.label	l143
+.line	556	gettable     r10    r8   k19 ; k19 = "reward_type"
+.line	556	gettabup     r11    u2   k20 ; k20 = "extra_reward_type"
+.line	556	gettable     r11   r11   k47 ; k47 = "pair_chest"
+.line	556	eq             0   r10   r11
+.line	556	jmp            0  l161
+.line	557	gettabup     r10    u3   k48 ; k48 = "application"
+.line	557	gettable     r10   r10   k49 ; k49 = "stat"
+.line	557	self         r10   r10   k50 ; k50 = "send_event"
+.line	557	loadk        r12   k51 ; k51 = "gain"
+.line	557	gettabup     r13    u4   k52 ; k52 = "merge"
+.line	557	move         r14    r9
+.line	557	newtable     r15     0     3
+.line	557	settable     r15   k53   k29 ; k29 = 1
+.line	557	settable     r15   k54   k29 ; k29 = 1
+.line	557	settable     r15   k44   k47 ; k47 = "pair_chest"
+.line	557	call         r13     3     0
+.line	557	call         r10     0     1
+.line	557	jmp            0  l165
+.label	l161
+.line	559	gettabup     r10    u5   k55 ; k55 = "drop_rewards_widget"
+.line	559	move         r11    r1
+.line	559	move         r12    r7
+.line	559	call         r10     3     1
+.label	l165
+.line	561	gettabup     r10    u6   k56 ; k56 = "stat_rewards"
+.line	561	gettable     r11    r6   k57 ; k57 = "rewards"
+.line	561	move         r12    r9
+.line	561	call         r10     3     1
+.line	562	self         r10    r0   k58 ; k58 = "update_rewards"
+.line	562	call         r10     2     1
+.line	563	jmp            0  l189
+.label	l172
+.line	564	gettable      r6    r2   k59 ; k59 = "donate"
+.line	564	test          r6     0
+.line	564	jmp            0  l185
+.line	564	self          r6    r5   k60 ; k60 = "has_pass"
+.line	564	move          r8    r4
+.line	564	gettable      r9    r2   k59 ; k59 = "donate"
+.line	564	gettable      r9    r9    k6 ; k6 = "id"
+.line	564	call          r6     4     2
+.line	564	test          r6     1
+.line	564	jmp            0  l185
+.line	565	self          r6    r0   k61 ; k61 = "show_pass_modal"
+.line	565	call          r6     2     1
+.line	565	jmp            0  l189
+.label	l185
+.line	567	self          r6    r0   k62 ; k62 = "on_reward_icon_click"
+.line	567	move          r8    r1
+.line	567	move          r9    r2
+.line	567	call          r6     4     1
+.label	l189
+.line	569	return        r0     1
+
+.function	main/f22
+
+.linedefined	571
+.lastlinedefined	592
+.numparams	4
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"absolutePosition"
+.constant	k1	"left"
+.constant	k2	"top"
+.constant	k3	"ipairs"
+.constant	k4	"chests"
+.constant	k5	"rewards"
+.constant	k6	"scale"
+.constant	k7	0.18
+.constant	k8	"chest_pos"
+.constant	k9	"type"
+.constant	k10	"league"
+.constant	k11	"level"
+.constant	k12	"table"
+.constant	k13	"insert"
+.constant	k14	"require"
+.constant	k15	"window.offers_shop.multy_chest_opening_modal"
+.constant	k16	"show"
+
+.line	572	newtable      r4     0     0
+.line	573	newtable      r5     0     0
+.line	574	newtable      r6     2     0
+.line	575	gettable      r7    r1    k0 ; k0 = "absolutePosition"
+.line	575	gettable      r7    r7    k1 ; k1 = "left"
+.line	576	gettable      r8    r1    k0 ; k0 = "absolutePosition"
+.line	577	gettable      r8    r8    k2 ; k2 = "top"
+.line	577	setlist       r6     2     1
+.line	578	gettabup      r7    u0    k3 ; k3 = "ipairs"
+.line	578	gettable      r8    r3    k4 ; k4 = "chests"
+.line	578	call          r7     2     4
+.line	578	jmp            0   l31
+.label	l13
+.line	579	gettable     r12   r11    k5 ; k5 = "rewards"
+.line	580	newtable     r13     0     4
+.line	581	settable     r13    k6    k7 ; k7 = 0.18
+.line	582	settable     r13    k8    r6 ; k8 = "chest_pos"
+.line	583	gettable     r14   r11    k9 ; k9 = "type"
+.line	583	settable     r13    k9   r14 ; k9 = "type"
+.line	584	gettable     r14   r11   k11 ; k11 = "level"
+.line	584	settable     r13   k10   r14 ; k10 = "league"
+.line	586	gettabup     r14    u0   k12 ; k12 = "table"
+.line	586	gettable     r14   r14   k13 ; k13 = "insert"
+.line	586	move         r15    r4
+.line	586	move         r16   r13
+.line	586	call         r14     3     1
+.line	587	gettabup     r14    u0   k12 ; k12 = "table"
+.line	587	gettable     r14   r14   k13 ; k13 = "insert"
+.line	587	move         r15    r5
+.line	587	move         r16   r12
+.line	587	call         r14     3     1
+.label	l31
+.line	578	tforcall      r7     2
+.line	578	tforloop      r9   l13
+.line	589	gettabup      r7    u0   k14 ; k14 = "require"
+.line	589	loadk         r8   k15 ; k15 = "window.offers_shop.m" (truncated)
+.line	589	call          r7     2     2
+.line	590	move          r8    r7
+.line	590	move          r9    r4
+.line	590	move         r10    r5
+.line	590	move         r11    r2
+.line	590	call          r8     4     2
+.line	591	self          r9    r8   k16 ; k16 = "show"
+.line	591	call          r9     2     1
+.line	592	return        r0     1
+
+.function	main/f23
+
+.linedefined	594
+.lastlinedefined	608
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"list"
+.constant	k3	"check_active"
+.constant	k4	"close"
+.constant	k5	"fill_data"
+.constant	k6	1
+.constant	k7	"_rewards"
+.constant	k8	"free"
+.constant	k9	"container_"
+.constant	k10	"update_container"
+
+.line	595	gettable      r1    r0    k0 ; k0 = "root"
+.line	595	self          r1    r1    k1 ; k1 = "findWidget"
+.line	595	loadk         r3    k2 ; k2 = "list"
+.line	595	call          r1     3     2
+.line	597	self          r2    r0    k3 ; k3 = "check_active"
+.line	597	call          r2     2     2
+.line	597	test          r2     1
+.line	597	jmp            0   l12
+.line	598	self          r2    r0    k4 ; k4 = "close"
+.line	598	call          r2     2     1
+.line	599	return        r0     1
+.label	l12
+.line	601	self          r2    r0    k5 ; k5 = "fill_data"
+.line	601	call          r2     2     1
+.line	602	loadk         r2    k6 ; k6 = 1
+.line	602	gettable      r3    r0    k7 ; k7 = "_rewards"
+.line	602	gettable      r3    r3    k8 ; k8 = "free"
+.line	602	len           r3    r3
+.line	602	loadk         r4    k6 ; k6 = 1
+.line	602	forprep       r2   l31
+.label	l20
+.line	603	self          r6    r1    k1 ; k1 = "findWidget"
+.line	603	loadk         r8    k9 ; k9 = "container_"
+.line	603	move          r9    r5
+.line	603	concat        r8    r8    r9
+.line	603	call          r6     3     2
+.line	604	test          r6     0
+.line	604	jmp            0   l31
+.line	605	self          r7    r0   k10 ; k10 = "update_container"
+.line	605	move          r9    r6
+.line	605	move         r10    r5
+.line	605	call          r7     4     1
+.label	l31
+.line	602	forloop       r2   l20
+.line	608	return        r0     1
+
+.function	main/f24
+
+.linedefined	610
+.lastlinedefined	612
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"show_notification_popup"
+.constant	k1	"TRSTR"
+.constant	k2	"titans_pve.progress_info"
+
+.line	611	self          r2    r0    k0 ; k0 = "show_notification_po" (truncated)
+.line	611	move          r4    r1
+.line	611	gettabup      r5    u0    k1 ; k1 = "TRSTR"
+.line	611	gettable      r5    r5    k2 ; k2 = "titans_pve.progress_" (truncated)
+.line	611	call          r2     4     1
+.line	612	return        r0     1
+
+.function	main/f25
+
+.linedefined	614
+.lastlinedefined	619
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.constant	k0	"root"
+.constant	k1	"alpha"
+.constant	k2	1
+.constant	k3	"on_window_close_pressed"
+
+.line	615	gettable      r1    r0    k0 ; k0 = "root"
+.line	615	test          r1     0
+.line	615	jmp            0   l10
+.line	616	gettable      r1    r0    k0 ; k0 = "root"
+.line	616	gettable      r1    r1    k1 ; k1 = "alpha"
+.line	616	le             0    k2    r1 ; k2 = 1
+.line	616	jmp            0   l10
+.line	617	self          r1    r0    k3 ; k3 = "on_window_close_pres" (truncated)
+.line	617	call          r1     2     1
+.label	l10
+.line	619	return        r0     1
+
+.function	main/f26
+
+.linedefined	621
+.lastlinedefined	623
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"show_notification_popup"
+.constant	k1	"TRSTR"
+.constant	k2	"titans_pve.progress_info"
+
+.line	622	self          r2    r0    k0 ; k0 = "show_notification_po" (truncated)
+.line	622	move          r4    r1
+.line	622	gettabup      r5    u0    k1 ; k1 = "TRSTR"
+.line	622	gettable      r5    r5    k2 ; k2 = "titans_pve.progress_" (truncated)
+.line	622	call          r2     4     1
+.line	623	return        r0     1
+
+.function	main/f27
+
+.linedefined	625
+.lastlinedefined	632
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	17	true
+
+.constant	k0	"baseclass"
+.constant	k1	"process_events"
+.constant	k2	"world_change"
+.constant	k3	"check_active"
+.constant	k4	"update_rewards"
+
+.line	626	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	626	gettable      r2    r2    k1 ; k1 = "process_events"
+.line	626	move          r3    r0
+.line	626	move          r4    r1
+.line	626	call          r2     3     1
+.line	627	test          r1     0
+.line	627	jmp            0   l17
+.line	627	gettable      r2    r1    k2 ; k2 = "world_change"
+.line	627	test          r2     0
+.line	627	jmp            0   l17
+.line	628	self          r2    r0    k3 ; k3 = "check_active"
+.line	628	call          r2     2     2
+.line	628	test          r2     0
+.line	628	jmp            0   l17
+.line	629	self          r2    r0    k4 ; k4 = "update_rewards"
+.line	629	call          r2     2     1
+.label	l17
+.line	632	return        r0     1
+
+.function	main/f28
+
+.linedefined	634
+.lastlinedefined	648
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"bingo_titans"
+.constant	k4	"get_trophy_next_reward"
+.constant	k5	"server_time"
+.constant	k6	"root"
+.constant	k7	"findWidget"
+.constant	k8	"area"
+.constant	k9	"list"
+.constant	k10	"_containers"
+.constant	k11	"id"
+.constant	k12	"left"
+.constant	k13	"width"
+.constant	k14	2
+.constant	k15	"scrollPos"
+.constant	k16	"MyGUI"
+.constant	k17	"IntPoint"
+.constant	k18	"math"
+.constant	k19	"max"
+.constant	k20	0
+.constant	k21	"min"
+.constant	k22	"canvasSize"
+
+.line	635	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	636	gettable      r2    r1    k1 ; k1 = "model"
+.line	636	gettable      r2    r2    k2 ; k2 = "actions"
+.line	636	gettable      r2    r2    k3 ; k3 = "bingo_titans"
+.line	637	self          r3    r2    k4 ; k4 = "get_trophy_next_rewa" (truncated)
+.line	637	self          r5    r1    k5 ; k5 = "server_time"
+.line	637	call          r5     2     0
+.line	637	call          r3     0     2
+.line	638	test          r3     0
+.line	638	jmp            0   l50
+.line	639	gettable      r4    r0    k6 ; k6 = "root"
+.line	639	self          r4    r4    k7 ; k7 = "findWidget"
+.line	639	loadk         r6    k8 ; k8 = "area"
+.line	639	call          r4     3     2
+.line	640	gettable      r5    r0    k6 ; k6 = "root"
+.line	640	self          r5    r5    k7 ; k7 = "findWidget"
+.line	640	loadk         r7    k9 ; k9 = "list"
+.line	640	call          r5     3     2
+.line	641	gettable      r6    r0   k10 ; k10 = "_containers"
+.line	641	gettable      r7    r3   k11 ; k11 = "id"
+.line	641	gettable      r6    r6    r7
+.line	642	test          r6     0
+.line	642	jmp            0   l50
+.line	643	gettable      r7    r5   k12 ; k12 = "left"
+.line	643	gettable      r8    r6   k12 ; k12 = "left"
+.line	643	add           r7    r7    r8
+.line	643	gettable      r8    r4   k13 ; k13 = "width"
+.line	643	gettable      r9    r6   k13 ; k13 = "width"
+.line	643	sub           r8    r8    r9
+.line	643	div           r8    r8   k14 ; k14 = 2
+.line	643	sub           r7    r7    r8
+.line	644	gettabup      r8    u1   k16 ; k16 = "MyGUI"
+.line	644	gettable      r8    r8   k17 ; k17 = "IntPoint"
+.line	644	gettabup      r9    u1   k18 ; k18 = "math"
+.line	644	gettable      r9    r9   k19 ; k19 = "max"
+.line	644	loadk        r10   k20 ; k20 = 0
+.line	644	gettabup     r11    u1   k18 ; k18 = "math"
+.line	644	gettable     r11   r11   k21 ; k21 = "min"
+.line	644	gettable     r12    r4   k22 ; k22 = "canvasSize"
+.line	644	gettable     r12   r12   k13 ; k13 = "width"
+.line	644	gettable     r13    r4   k13 ; k13 = "width"
+.line	644	sub          r12   r12   r13
+.line	644	move         r13    r7
+.line	644	call         r11     3     0
+.line	644	call          r9     0     2
+.line	644	unm           r9    r9
+.line	644	loadk        r10   k20 ; k20 = 0
+.line	644	call          r8     3     2
+.line	644	settable      r4   k15    r8 ; k15 = "scrollPos"
+.label	l50
+.line	648	return        r0     1
+
+.function	main/f29
+
+.linedefined	651
+.lastlinedefined	653
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.constant	k0	"window"
+.constant	k1	"show_popup"
+
+.line	652	gettable      r3    r0    k0 ; k0 = "window"
+.line	652	self          r3    r3    k1 ; k1 = "show_popup"
+.line	652	move          r5    r1
+.line	652	move          r6    r2
+.line	652	call          r3     4     1
+.line	653	return        r0     1
+
+.function	main/f30
+
+.linedefined	655
+.lastlinedefined	775
+.numparams	8
+.is_vararg	0
+.maxstacksize	34
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	6	true
+.upvalue	null	9	true
+.upvalue	null	2	true
+.upvalue	null	12	true
+
+.constant	k0	"_anim_threads"
+.constant	k1	"thread"
+.constant	k2	"RemoveThread"
+.constant	k3	"Clear"
+.constant	k4	nil
+.constant	k5	"visible"
+.constant	k6	0
+.constant	k7	false
+.constant	k8	true
+.constant	k9	0.19
+.constant	k10	"Sandbox"
+.constant	k11	"Container"
+.constant	k12	"object"
+.constant	k13	"ContainerMask"
+.constant	k14	"Mode"
+.constant	k15	"MaskMode"
+.constant	k16	"MASK_MODE_ALPHA"
+.constant	k17	"Image"
+.constant	k18	"images"
+.constant	k19	"campaign_bp"
+.constant	k20	"mask"
+.constant	k21	"Rect"
+.constant	k22	"width"
+.constant	k23	"height"
+.constant	k24	"ImageBox"
+.constant	k25	"frame"
+.constant	k26	"Texture"
+.constant	k27	"SetTextureRect"
+.constant	k28	"Width"
+.constant	k29	"Height"
+.constant	k30	"SetSize"
+.constant	k31	"new"
+.constant	k32	"SpriteBox"
+.constant	k33	"Pos"
+.constant	k34	"Size"
+.constant	k35	"get_unit_icon"
+.constant	k36	"get_avatar_icon"
+.constant	k37	"Sprite"
+.constant	k38	-30
+.constant	k39	"AddObject"
+.constant	k40	"instance"
+.constant	k41	"server_time"
+.constant	k42	"pairs"
+.constant	k43	"_titans_with_stone"
+.constant	k44	1
+.constant	k45	"is_unit_active"
+.constant	k46	"is_premium"
+.constant	k47	"id"
+.constant	k48	"table"
+.constant	k49	"insert"
+.constant	k50	200
+.constant	k51	"ipairs"
+.constant	k52	"LuaThread"
+.constant	k53	"AddThread"
+.constant	k54	"GetTransformModificator"
+.constant	k55	"Scale"
+
+.line	656	gettable      r8    r0    k0 ; k0 = "_anim_threads"
+.line	656	gettable      r8    r8    r4
+.line	656	test          r8     0
+.line	656	jmp            0   l19
+.line	657	gettable      r8    r0    k1 ; k1 = "thread"
+.line	657	test          r8     0
+.line	657	jmp            0   l13
+.line	658	gettable      r8    r0    k1 ; k1 = "thread"
+.line	658	self          r8    r8    k2 ; k2 = "RemoveThread"
+.line	658	gettable     r10    r0    k0 ; k0 = "_anim_threads"
+.line	658	gettable     r10   r10    r4
+.line	658	call          r8     3     1
+.label	l13
+.line	660	gettable      r8    r0    k0 ; k0 = "_anim_threads"
+.line	660	gettable      r8    r8    r4
+.line	660	self          r8    r8    k3 ; k3 = "Clear"
+.line	660	call          r8     2     1
+.line	661	gettable      r8    r0    k0 ; k0 = "_anim_threads"
+.line	661	settable      r8    r4    k4 ; k4 = nil
+.label	l19
+.line	664	test          r3     0
+.line	664	jmp            0   l22
+.line	665	settable      r3    k5    r7 ; k5 = "visible"
+.label	l22
+.line	668	test          r5     0
+.line	668	jmp            0   l34
+.line	668	test          r6     0
+.line	668	jmp            0   l28
+.line	668	eq             0    r6    k6 ; k6 = 0
+.line	668	jmp            0   l34
+.label	l28
+.line	669	settable      r1    k5    k7 ; k7 = false
+.line	670	test          r2     0
+.line	670	jmp            0   l32
+.line	671	settable      r2    k5    k8 ; k8 = true
+.label	l32
+.line	673	return        r0     1
+.line	673	jmp            0   l38
+.label	l34
+.line	675	test          r2     0
+.line	675	jmp            0   l37
+.line	676	settable      r2    k5    k7 ; k7 = false
+.label	l37
+.line	678	settable      r1    k5    k8 ; k8 = true
+.label	l38
+.line	681	loadk         r8    k9 ; k9 = 0.19
+.line	682	gettabup      r9    u0   k10 ; k10 = "Sandbox"
+.line	682	gettable      r9    r9   k11 ; k11 = "Container"
+.line	682	call          r9     1     2
+.line	683	settable      r1   k12    r9 ; k12 = "object"
+.line	685	gettabup     r10    u0   k10 ; k10 = "Sandbox"
+.line	685	gettable     r10   r10   k13 ; k13 = "ContainerMask"
+.line	685	call         r10     1     2
+.line	686	gettabup     r11    u0   k10 ; k10 = "Sandbox"
+.line	686	gettable     r11   r11   k15 ; k15 = "MaskMode"
+.line	686	gettable     r11   r11   k16 ; k16 = "MASK_MODE_ALPHA"
+.line	686	settable     r10   k14   r11 ; k14 = "Mode"
+.line	687	gettabup     r11    u0   k18 ; k18 = "images"
+.line	687	gettable     r11   r11   k19 ; k19 = "campaign_bp"
+.line	687	gettable     r11   r11   k20 ; k20 = "mask"
+.line	687	settable     r10   k17   r11 ; k17 = "Image"
+.line	688	newtable     r11     4     0
+.line	688	loadk        r12    k6 ; k6 = 0
+.line	688	loadk        r13    k6 ; k6 = 0
+.line	688	gettable     r14    r1   k22 ; k22 = "width"
+.line	688	gettable     r15    r1   k23 ; k23 = "height"
+.line	688	setlist      r11     4     1
+.line	688	settable     r10   k21   r11 ; k21 = "Rect"
+.line	690	gettabup     r11    u0   k10 ; k10 = "Sandbox"
+.line	690	gettable     r11   r11   k24 ; k24 = "ImageBox"
+.line	690	call         r11     1     2
+.line	691	gettabup     r12    u0   k18 ; k18 = "images"
+.line	691	gettable     r12   r12   k19 ; k19 = "campaign_bp"
+.line	691	gettable     r12   r12   k25 ; k25 = "frame"
+.line	692	gettable     r13   r12   k26 ; k26 = "Texture"
+.line	692	settable     r11   k26   r13 ; k26 = "Texture"
+.line	693	self         r13   r11   k27 ; k27 = "SetTextureRect"
+.line	693	loadk        r15    k6 ; k6 = 0
+.line	693	loadk        r16    k6 ; k6 = 0
+.line	693	gettable     r17   r12   k28 ; k28 = "Width"
+.line	693	gettable     r18   r12   k29 ; k29 = "Height"
+.line	693	call         r13     6     1
+.line	694	self         r13   r11   k30 ; k30 = "SetSize"
+.line	694	gettable     r15    r1   k22 ; k22 = "width"
+.line	694	gettable     r16    r1   k23 ; k23 = "height"
+.line	694	call         r13     4     1
+.line	695	gettabup     r13    u1   k31 ; k31 = "new"
+.line	695	newtable     r14     1     3
+.line	696	gettabup     r15    u0   k10 ; k10 = "Sandbox"
+.line	696	gettable     r15   r15   k32 ; k32 = "SpriteBox"
+.line	696	call         r15     1     2
+.line	697	settable     r14   k17   r11 ; k17 = "Image"
+.line	698	newtable     r16     2     0
+.line	698	loadk        r17    k6 ; k6 = 0
+.line	698	loadk        r18    k6 ; k6 = 0
+.line	698	setlist      r16     2     1
+.line	698	settable     r14   k33   r16 ; k33 = "Pos"
+.line	699	newtable     r16     2     0
+.line	699	gettable     r17    r1   k22 ; k22 = "width"
+.line	699	gettable     r18    r1   k23 ; k23 = "height"
+.line	699	setlist      r16     2     1
+.line	699	settable     r14   k34   r16 ; k34 = "Size"
+.line	700	setlist      r14     1     1
+.line	695	call         r13     2     2
+.line	702	gettabup     r14    u0   k10 ; k10 = "Sandbox"
+.line	702	gettable     r14   r14   k11 ; k11 = "Container"
+.line	702	call         r14     1     2
+.line	704	test          r6     0
+.line	704	jmp            0  l129
+.line	704	eq             1    r6    k6 ; k6 = 0
+.line	704	jmp            0  l129
+.line	705	getupval     r15    u2
+.line	705	self         r15   r15   k35 ; k35 = "get_unit_icon"
+.line	705	move         r17    r6
+.line	705	loadnil      r18     1
+.line	705	call         r15     5     2
+.line	706	gettabup     r16    u3   k36 ; k36 = "get_avatar_icon"
+.line	706	move         r17   r15
+.line	706	call         r16     2     2
+.line	707	gettabup     r17    u1   k31 ; k31 = "new"
+.line	707	newtable     r18     1     2
+.line	707	gettabup     r19    u0   k10 ; k10 = "Sandbox"
+.line	707	gettable     r19   r19   k37 ; k37 = "Sprite"
+.line	707	call         r19     1     2
+.line	707	settable     r18   k17   r16 ; k17 = "Image"
+.line	707	newtable     r20     2     0
+.line	707	loadk        r21    k6 ; k6 = 0
+.line	707	loadk        r22   k38 ; k38 = -30
+.line	707	setlist      r20     2     1
+.line	707	settable     r18   k33   r20 ; k33 = "Pos"
+.line	707	setlist      r18     1     1
+.line	707	call         r17     2     2
+.line	709	self         r18   r14   k39 ; k39 = "AddObject"
+.line	709	move         r20   r17
+.line	709	call         r18     3     1
+.line	709	jmp            0  l222
+.label	l129
+.line	711	newtable     r15     0     0
+.line	712	gettabup     r16    u4   k40 ; k40 = "instance"
+.line	712	self         r16   r16   k41 ; k41 = "server_time"
+.line	712	call         r16     2     2
+.line	713	gettabup     r17    u0   k42 ; k42 = "pairs"
+.line	713	gettabup     r18    u2   k43 ; k43 = "_titans_with_stone"
+.line	713	call         r17     2     4
+.line	713	jmp            0  l154
+.label	l137
+.line	714	gettable     r22   r21   k44 ; k44 = 1
+.line	715	gettabup     r23    u5   k45 ; k45 = "is_unit_active"
+.line	715	move         r24   r22
+.line	715	move         r25   r16
+.line	715	call         r23     3     2
+.line	715	test         r23     0
+.line	715	jmp            0  l154
+.line	715	gettabup     r23    u5   k46 ; k46 = "is_premium"
+.line	715	gettable     r24   r22   k47 ; k47 = "id"
+.line	715	call         r23     2     2
+.line	715	test         r23     1
+.line	715	jmp            0  l154
+.line	716	gettabup     r23    u0   k48 ; k48 = "table"
+.line	716	gettable     r23   r23   k49 ; k49 = "insert"
+.line	716	move         r24   r15
+.line	716	gettable     r25   r22   k47 ; k47 = "id"
+.line	716	call         r23     3     1
+.label	l154
+.line	713	tforcall     r17     2
+.line	713	tforloop     r19  l137
+.line	720	loadk        r17    k6 ; k6 = 0
+.line	721	loadk        r18   k50 ; k50 = 200
+.line	723	gettabup     r19    u0   k51 ; k51 = "ipairs"
+.line	723	move         r20   r15
+.line	723	call         r19     2     4
+.line	723	jmp            0  l186
+.label	l162
+.line	724	getupval     r24    u2
+.line	724	self         r24   r24   k35 ; k35 = "get_unit_icon"
+.line	724	move         r26   r23
+.line	724	loadnil      r27     1
+.line	724	call         r24     5     2
+.line	725	gettabup     r25    u3   k36 ; k36 = "get_avatar_icon"
+.line	725	move         r26   r24
+.line	725	call         r25     2     2
+.line	726	self         r26   r14   k39 ; k39 = "AddObject"
+.line	726	gettabup     r28    u1   k31 ; k31 = "new"
+.line	726	newtable     r29     1     2
+.line	726	gettabup     r30    u0   k10 ; k10 = "Sandbox"
+.line	726	gettable     r30   r30   k37 ; k37 = "Sprite"
+.line	726	call         r30     1     2
+.line	726	settable     r29   k17   r25 ; k17 = "Image"
+.line	726	newtable     r31     2     0
+.line	726	move         r32   r17
+.line	726	loadk        r33   k38 ; k38 = -30
+.line	726	setlist      r31     2     1
+.line	726	settable     r29   k33   r31 ; k33 = "Pos"
+.line	726	setlist      r29     1     1
+.line	726	call         r28     2     0
+.line	726	call         r26     0     1
+.line	727	add          r17   r17   r18
+.label	l186
+.line	723	tforcall     r19     2
+.line	723	tforloop     r21  l162
+.line	730	getupval     r19    u2
+.line	730	self         r19   r19   k35 ; k35 = "get_unit_icon"
+.line	730	gettable     r21   r15   k44 ; k44 = 1
+.line	730	loadnil      r22     1
+.line	730	call         r19     5     2
+.line	731	gettabup     r20    u3   k36 ; k36 = "get_avatar_icon"
+.line	731	move         r21   r19
+.line	731	call         r20     2     2
+.line	732	self         r21   r14   k39 ; k39 = "AddObject"
+.line	732	gettabup     r23    u1   k31 ; k31 = "new"
+.line	732	newtable     r24     1     2
+.line	732	gettabup     r25    u0   k10 ; k10 = "Sandbox"
+.line	732	gettable     r25   r25   k37 ; k37 = "Sprite"
+.line	732	call         r25     1     2
+.line	732	settable     r24   k17   r20 ; k17 = "Image"
+.line	732	newtable     r26     2     0
+.line	732	move         r27   r17
+.line	732	loadk        r28   k38 ; k38 = -30
+.line	732	setlist      r26     2     1
+.line	732	settable     r24   k33   r26 ; k33 = "Pos"
+.line	732	setlist      r24     1     1
+.line	732	call         r23     2     0
+.line	732	call         r21     0     1
+.line	734	gettabup     r21    u0   k10 ; k10 = "Sandbox"
+.line	734	gettable     r21   r21   k52 ; k52 = "LuaThread"
+.line	765	closure      r22    f0
+.line	734	call         r21     2     2
+.line	767	gettable     r22    r0    k1 ; k1 = "thread"
+.line	767	self         r22   r22   k53 ; k53 = "AddThread"
+.line	767	move         r24   r21
+.line	767	call         r22     3     1
+.line	768	gettable     r22    r0    k0 ; k0 = "_anim_threads"
+.line	768	settable     r22    r4   r21
+.line	768	jmp           16  l222
+.label	l222
+.line	771	self         r15   r14   k54 ; k54 = "GetTransformModifica" (truncated)
+.line	771	call         r15     2     2
+.line	771	settable     r15   k55    r8 ; k55 = "Scale"
+.line	772	self         r15   r10   k39 ; k39 = "AddObject"
+.line	772	move         r17   r14
+.line	772	call         r15     3     1
+.line	773	self         r15    r9   k39 ; k39 = "AddObject"
+.line	773	move         r17   r10
+.line	773	call         r15     3     1
+.line	774	self         r15    r9   k39 ; k39 = "AddObject"
+.line	774	move         r17   r13
+.line	774	call         r15     3     1
+.line	775	return        r0     1
+
+.function	main/f30/f0
+
+.linedefined	734
+.lastlinedefined	765
+.numparams	0
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	14	true
+.upvalue	null	18	true
+.upvalue	null	8	true
+.upvalue	null	17	true
+.upvalue	null	0	false
+
+.constant	k0	"GetTransformModificator"
+.constant	k1	2
+.constant	k2	0
+.constant	k3	"coroutine"
+.constant	k4	"yield"
+.constant	k5	0.5
+.constant	k6	"TranslateX"
+.constant	k7	1
+
+.line	735	getupval      r0    u0
+.line	735	self          r0    r0    k0 ; k0 = "GetTransformModifica" (truncated)
+.line	735	call          r0     2     2
+.line	736	getupval      r1    u1
+.line	736	getupval      r2    u2
+.line	736	mul           r1    r1    r2
+.line	737	getupval      r2    u3
+.line	737	getupval      r3    u2
+.line	737	mul           r2    r2    r3
+.line	738	loadk         r3    k1 ; k1 = 2
+.label	l11
+.line	741	loadk         r4    k2 ; k2 = 0
+.label	l12
+.line	742	lt             0    r4    r3
+.line	742	jmp            0   l19
+.line	743	gettabup      r5    u4    k3 ; k3 = "coroutine"
+.line	743	gettable      r5    r5    k4 ; k4 = "yield"
+.line	743	call          r5     1     2
+.line	744	add           r4    r4    r5
+.line	744	jmp            0   l12
+.label	l19
+.line	747	loadk         r5    k2 ; k2 = 0
+.line	747	loadk         r6    k5 ; k5 = 0.5
+.line	748	gettable      r7    r0    k6 ; k6 = "TranslateX"
+.line	749	sub           r8    r7    r1
+.label	l23
+.line	751	lt             0    r5    r6
+.line	751	jmp            0   l37
+.line	752	gettabup      r9    u4    k3 ; k3 = "coroutine"
+.line	752	gettable      r9    r9    k4 ; k4 = "yield"
+.line	752	call          r9     1     2
+.line	753	add           r5    r5    r9
+.line	754	div          r10    r5    r6
+.line	755	lt             0    k7   r10 ; k7 = 1
+.line	755	jmp            0   l33
+.line	755	loadk        r10    k7 ; k7 = 1
+.label	l33
+.line	757	mul          r11    r1   r10
+.line	757	sub          r11    r7   r11
+.line	757	settable      r0    k6   r11 ; k6 = "TranslateX"
+.line	757	jmp            0   l23
+.label	l37
+.line	760	settable      r0    k6    r8 ; k6 = "TranslateX"
+.line	761	unm           r9    r2
+.line	761	le             0    r8    r9
+.line	761	jmp            0   l11
+.line	762	settable      r0    k6    k2 ; k2 = 0
+.line	763	jmp            0   l11
+.line	765	return        r0     1
+
+.function	main/f31
+
+.linedefined	777
+.lastlinedefined	836
+.numparams	6
+.is_vararg	0
+.maxstacksize	21
+.source	"@scripts/window/actions/bingo_titans/trophy_road_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	4	true
+.upvalue	null	2	true
+
+.constant	k0	"findWidget"
+.constant	k1	"rewards_text"
+.constant	k2	"resources_for_drop"
+.constant	k3	"gems"
+.constant	k4	"fortune_coins"
+.constant	k5	"tournament_tickets"
+.constant	k6	"ipairs"
+.constant	k7	"get_locker"
+.constant	k8	"locker"
+.constant	k9	"start_pos"
+.constant	k10	"absolute_center"
+.constant	k11	"count"
+.constant	k12	"get_diff"
+.constant	k13	"scene"
+.constant	k14	"drop_resource"
+.constant	k15	"remove_locker"
+.constant	k16	"chests"
+.constant	k17	"instance"
+.constant	k18	"checkers_queue"
+.constant	k19	"lock"
+.constant	k20	"absolutePosition"
+.constant	k21	"left"
+.constant	k22	"top"
+.constant	k23	"rewards"
+.constant	k24	"scale"
+.constant	k25	0.18
+.constant	k26	"chest_pos"
+.constant	k27	"type"
+.constant	k28	"league"
+.constant	k29	"level"
+.constant	k30	"table"
+.constant	k31	"insert"
+.constant	k32	"multi_animate_open"
+.constant	k33	"unlock"
+.constant	k34	"cards"
+.constant	k35	"require"
+.constant	k36	"window.collection.card_opening_modal"
+.constant	k37	"show"
+.constant	k38	"wait_close"
+.constant	k39	"chips"
+.constant	k40	"window.cyber.chip_opening_modal"
+.constant	k41	"season_battle_progress"
+.constant	k42	"drop_progress"
+.constant	k43	"origin"
+.constant	k44	"progress"
+.constant	k45	"free"
+
+.line	778	self          r6    r1    k0 ; k0 = "findWidget"
+.line	778	loadk         r8    k1 ; k1 = "rewards_text"
+.line	778	call          r6     3     2
+.line	779	gettable      r7    r0    k2 ; k2 = "resources_for_drop"
+.line	779	test          r7     1
+.line	779	jmp            0   l12
+.line	779	newtable      r7     3     0
+.line	779	loadk         r8    k3 ; k3 = "gems"
+.line	779	loadk         r9    k4 ; k4 = "fortune_coins"
+.line	779	loadk        r10    k5 ; k5 = "tournament_tickets"
+.line	779	setlist       r7     3     1
+.label	l12
+.line	781	test          r2     0
+.line	781	jmp            0   l41
+.line	782	gettabup      r8    u0    k6 ; k6 = "ipairs"
+.line	782	move          r9    r7
+.line	782	call          r8     2     4
+.line	782	jmp            0   l39
+.label	l18
+.line	783	self         r13    r2    k7 ; k7 = "get_locker"
+.line	783	move         r15   r12
+.line	783	call         r13     3     2
+.line	784	test         r13     0
+.line	784	jmp            0   l39
+.line	785	newtable     r14     0     3
+.line	785	settable     r14    k8   r13 ; k8 = "locker"
+.line	785	gettabup     r15    u1   k10 ; k10 = "absolute_center"
+.line	785	move         r16    r6
+.line	785	call         r15     2     2
+.line	785	settable     r14    k9   r15 ; k9 = "start_pos"
+.line	785	self         r15   r13   k12 ; k12 = "get_diff"
+.line	785	call         r15     2     2
+.line	785	settable     r14   k11   r15 ; k11 = "count"
+.line	786	gettable     r15    r0   k13 ; k13 = "scene"
+.line	786	self         r15   r15   k14 ; k14 = "drop_resource"
+.line	786	move         r17   r14
+.line	786	call         r15     3     1
+.line	787	self         r15    r2   k15 ; k15 = "remove_locker"
+.line	787	move         r17   r13
+.line	787	call         r15     3     1
+.label	l39
+.line	782	tforcall      r8     2
+.line	782	tforloop     r10   l18
+.label	l41
+.line	792	test          r5     0
+.line	792	jmp            0  l127
+.line	793	gettable      r8    r5   k16 ; k16 = "chests"
+.line	793	test          r8     0
+.line	793	jmp            0   l91
+.line	794	gettabup      r8    u2   k17 ; k17 = "instance"
+.line	794	gettable      r8    r8   k18 ; k18 = "checkers_queue"
+.line	794	self          r8    r8   k19 ; k19 = "lock"
+.line	794	call          r8     2     1
+.line	795	newtable      r8     0     0
+.line	796	newtable      r9     0     0
+.line	797	newtable     r10     2     0
+.line	798	gettable     r11    r6   k20 ; k20 = "absolutePosition"
+.line	798	gettable     r11   r11   k21 ; k21 = "left"
+.line	799	gettable     r12    r6   k20 ; k20 = "absolutePosition"
+.line	800	gettable     r12   r12   k22 ; k22 = "top"
+.line	800	setlist      r10     2     1
+.line	801	gettabup     r11    u0    k6 ; k6 = "ipairs"
+.line	801	gettable     r12    r5   k16 ; k16 = "chests"
+.line	801	call         r11     2     4
+.line	801	jmp            0   l80
+.label	l62
+.line	802	gettable     r16   r15   k23 ; k23 = "rewards"
+.line	803	newtable     r17     0     4
+.line	804	settable     r17   k24   k25 ; k25 = 0.18
+.line	805	settable     r17   k26   r10 ; k26 = "chest_pos"
+.line	806	gettable     r18   r15   k27 ; k27 = "type"
+.line	806	settable     r17   k27   r18 ; k27 = "type"
+.line	807	gettable     r18   r15   k29 ; k29 = "level"
+.line	807	settable     r17   k28   r18 ; k28 = "league"
+.line	809	gettabup     r18    u0   k30 ; k30 = "table"
+.line	809	gettable     r18   r18   k31 ; k31 = "insert"
+.line	809	move         r19    r8
+.line	809	move         r20   r17
+.line	809	call         r18     3     1
+.line	810	gettabup     r18    u0   k30 ; k30 = "table"
+.line	810	gettable     r18   r18   k31 ; k31 = "insert"
+.line	810	move         r19    r9
+.line	810	move         r20   r16
+.line	810	call         r18     3     1
+.label	l80
+.line	801	tforcall     r11     2
+.line	801	tforloop     r13   l62
+.line	812	self         r11    r0   k32 ; k32 = "multi_animate_open"
+.line	812	move         r13    r9
+.line	812	move         r14    r2
+.line	812	move         r15    r8
+.line	812	call         r11     5     1
+.line	813	gettabup     r11    u2   k17 ; k17 = "instance"
+.line	813	gettable     r11   r11   k18 ; k18 = "checkers_queue"
+.line	813	self         r11   r11   k33 ; k33 = "unlock"
+.line	813	call         r11     2     1
+.label	l91
+.line	816	gettable      r8    r5   k34 ; k34 = "cards"
+.line	816	test          r8     0
+.line	816	jmp            0  l105
+.line	817	gettabup      r8    u0   k35 ; k35 = "require"
+.line	817	loadk         r9   k36 ; k36 = "window.collection.ca" (truncated)
+.line	817	call          r8     2     2
+.line	818	move          r9    r8
+.line	818	gettable     r10    r5   k34 ; k34 = "cards"
+.line	818	move         r11    r2
+.line	818	call          r9     3     2
+.line	819	self         r10    r9   k37 ; k37 = "show"
+.line	819	call         r10     2     1
+.line	820	self         r10    r9   k38 ; k38 = "wait_close"
+.line	820	call         r10     2     1
+.label	l105
+.line	823	gettable      r8    r5   k39 ; k39 = "chips"
+.line	823	test          r8     0
+.line	823	jmp            0  l119
+.line	824	gettabup      r8    u0   k35 ; k35 = "require"
+.line	824	loadk         r9   k40 ; k40 = "window.cyber.chip_op" (truncated)
+.line	824	call          r8     2     2
+.line	825	move          r9    r8
+.line	825	gettable     r10    r5   k39 ; k39 = "chips"
+.line	825	move         r11    r2
+.line	825	call          r9     3     2
+.line	826	self         r10    r9   k37 ; k37 = "show"
+.line	826	call         r10     2     1
+.line	827	self         r10    r9   k38 ; k38 = "wait_close"
+.line	827	call         r10     2     1
+.label	l119
+.line	830	gettable      r8    r5   k41 ; k41 = "season_battle_progre" (truncated)
+.line	830	test          r8     0
+.line	830	jmp            0  l127
+.line	831	newtable      r8     0     2
+.line	831	settable      r8   k43    r1 ; k43 = "origin"
+.line	831	gettable      r9    r5   k41 ; k41 = "season_battle_progre" (truncated)
+.line	831	settable      r8   k44    r9 ; k44 = "progress"
+.line	831	settable      r0   k42    r8 ; k42 = "drop_progress"
+.label	l127
+.line	835	self          r8    r2   k45 ; k45 = "free"
+.line	835	call          r8     2     1
+.line	836	return        r0     1
+

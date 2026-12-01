@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="images/scenes/chests/back_chests" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="Window" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1" position="20 2 440 30" name="header">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{dungeon.chest_open.title}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="50 44 380 20" name="descr">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{dungeon.chest_open.text}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="55 90 370 140" name="chest_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 90 140" name="cell_1">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="SceneObjectWidget" style="Overlapped" skin="ng_common_object" position="5 10 80 80" name="chest_1">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="AnimatedWidget" style="Overlapped" skin="PanelEmpty" position="5 0 60 60" name="reward_container">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_panel_line" position="10 102 70 26" name="taken_1">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Visible" value="false" />
+						<Widget type="TextWidget" skin="ng_label_autosize" position="5 4 60 14">
+							<Property key="InheritsPick" value="true" />
+							<Property key="TextAlign" value="Center" />
+							<Property key="Caption" value="#{dungeon.chest_open.taken}" />
+							<Property key="FontName" value="ng_main_10" />
+						</Widget>
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button" position="10 102 70 26" name="open_1" style="Overlapped">
+						<Property key="Caption" value="#{dungeon.chest_open.open}" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="140 0 90 140" name="cell_2">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="SceneObjectWidget" style="Overlapped" skin="ng_common_object" position="5 10 80 80" name="chest_2">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="AnimatedWidget" style="Overlapped" skin="PanelEmpty" position="5 0 60 60" name="reward_container">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_panel_line" position="10 102 70 26" name="taken_2">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Visible" value="false" />
+						<Widget type="TextWidget" skin="ng_label_autosize" position="5 4 60 14">
+							<Property key="InheritsPick" value="true" />
+							<Property key="TextAlign" value="Center" />
+							<Property key="Caption" value="#{dungeon.chest_open.taken}" />
+							<Property key="FontName" value="ng_main_10" />
+						</Widget>
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button" position="10 102 70 26" name="open_2" style="Overlapped">
+						<Property key="Caption" value="#{dungeon.chest_open.open}" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="280 0 90 140" name="cell_3">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="SceneObjectWidget" style="Overlapped" skin="ng_common_object" position="5 10 80 80" name="chest_3">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="AnimatedWidget" style="Overlapped" skin="PanelEmpty" position="5 0 60 60" name="reward_container">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_panel_line" position="10 102 70 26" name="taken_3">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Visible" value="false" />
+						<Widget type="TextWidget" skin="ng_label_autosize" position="5 4 60 14">
+							<Property key="InheritsPick" value="true" />
+							<Property key="TextAlign" value="Center" />
+							<Property key="Caption" value="#{dungeon.chest_open.taken}" />
+							<Property key="FontName" value="ng_main_10" />
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="nx_common_panel_line" position="10 102 70 26" name="taken_3">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Visible" value="false" />
+						<Widget type="TextWidget" skin="ng_label_autosize" position="5 4 60 14">
+							<Property key="InheritsPick" value="true" />
+							<Property key="TextAlign" value="Center" />
+							<Property key="Caption" value="#{dungeon.chest_open.taken}" />
+							<Property key="FontName" value="ng_main_10" />
+						</Widget>
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button" position="10 102 70 26" name="open_3" style="Overlapped">
+						<Property key="Caption" value="#{dungeon.chest_open.open}" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="65 234 350 60" name="info_panel">
+				<Widget type="TextWidget" skin="ng_label_autosize" position="0 27 75 20" name="info_descr">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{dungeon.chest_open.info}" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" position="80 27 190 26" />
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="98 16 154 48" name="loot_list" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_blue_button" position="345 261 70 26" name="close" style="Overlapped">
+				<Property key="Caption" value="#{dungeon.chest_open.close}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 105 26" name="add_crystals_label_button">
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="26 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_crystals_button" style="Overlapped">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="80 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="gems" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="92 0 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

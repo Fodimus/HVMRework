@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 360 282" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1" position="0 1 360 27" name="wnd_caption">
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" name="background" position="6 30 348 214" align="Stretch">
+			<Widget type="TextWidget" skin="nx_label_h2_blue" position="6 2 336 15" name="unlock_when">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="6 20 336 15" name="header">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="6 38 336 146" align="Top Left" name="image">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="20 184 307 27" name="desc">
+				<Property key="WordWrap" value="true" />
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="135 248 89 28" style="Overlapped" name="btn_ok">
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

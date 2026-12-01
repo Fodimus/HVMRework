@@ -1,0 +1,2301 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	15
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"utils.time"
+.constant	k3	"model.defs"
+.constant	k4	"client.context"
+.constant	k5	"ui.anim.chest"
+.constant	k6	"model.commands"
+.constant	k7	"ui.string"
+.constant	k8	"model.constants"
+.constant	k9	"window.vip.vip_chest_opening_modal"
+.constant	k10	"window.guild.chest_info_modal"
+.constant	k11	"window.guild.chest_members_modal"
+.constant	k12	"class"
+.constant	k13	"window.guild.events.base"
+.constant	k14	"name"
+.constant	k15	"guild_chest"
+.constant	k16	"_init"
+.constant	k17	"need_create"
+.constant	k18	"load_ui"
+.constant	k19	"update_data"
+.constant	k20	"resize"
+.constant	k21	"update_anonce"
+.constant	k22	"update_collect_souls"
+.constant	k23	"update_wait"
+.constant	k24	"update_ready"
+.constant	k25	"get_info"
+.constant	k26	"get_container"
+.constant	k27	"setup"
+.constant	k28	"check_update_time"
+.constant	k29	"get_reward"
+.constant	k30	"animate_open"
+.constant	k31	"update"
+.constant	k32	"timer_update"
+.constant	k33	"setup_gui"
+.constant	k34	"show_chest_info"
+.constant	k35	"on_guild_chest_souls_changed"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "utils.time"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "client.context"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "ui.anim.chest"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "model.commands"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "ui.string"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "model.constants"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "window.vip.vip_chest" (truncated)
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "window.guild.chest_i" (truncated)
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "window.guild.chest_m" (truncated)
+.line	11	call         r10     2     2
+.line	13	gettable     r11    r0   k12 ; k12 = "class"
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "window.guild.events." (truncated)
+.line	13	call         r12     2     0
+.line	13	call         r11     0     2
+.line	15	settable     r11   k14   k15 ; k15 = "guild_chest"
+.line	22	closure      r12    f0
+.line	17	settable     r11   k16   r12 ; k16 = "_init"
+.line	26	closure      r12    f1
+.line	24	settable     r11   k17   r12 ; k17 = "need_create"
+.line	45	closure      r12    f2
+.line	28	settable     r11   k18   r12 ; k18 = "load_ui"
+.line	50	closure      r12    f3
+.line	47	settable     r11   k19   r12 ; k19 = "update_data"
+.line	149	closure      r12    f4
+.line	52	settable     r11   k20   r12 ; k20 = "resize"
+.line	158	closure      r12    f5
+.line	175	closure      r13    f6
+.line	180	closure      r14    f7
+.line	177	settable     r11   k21   r14 ; k21 = "update_anonce"
+.line	184	closure      r14    f8
+.line	181	settable     r11   k22   r14 ; k22 = "update_collect_souls"
+.line	188	closure      r14    f9
+.line	185	settable     r11   k23   r14 ; k23 = "update_wait"
+.line	192	closure      r14   f10
+.line	189	settable     r11   k24   r14 ; k24 = "update_ready"
+.line	205	closure      r14   f11
+.line	195	settable     r11   k25   r14 ; k25 = "get_info"
+.line	209	closure      r14   f12
+.line	207	settable     r11   k26   r14 ; k26 = "get_container"
+.line	441	closure      r14   f13
+.line	211	settable     r11   k27   r14 ; k27 = "setup"
+.line	458	closure      r14   f14
+.line	443	settable     r11   k28   r14 ; k28 = "check_update_time"
+.line	489	closure      r14   f15
+.line	460	settable     r11   k29   r14 ; k29 = "get_reward"
+.line	505	closure      r14   f16
+.line	491	settable     r11   k30   r14 ; k30 = "animate_open"
+.line	513	closure      r14   f17
+.line	507	settable     r11   k31   r14 ; k31 = "update"
+.line	536	closure      r14   f18
+.line	515	settable     r11   k32   r14 ; k32 = "timer_update"
+.line	560	closure      r14   f19
+.line	538	settable     r11   k33   r14 ; k33 = "setup_gui"
+.line	567	closure      r14   f20
+.line	562	settable     r11   k34   r14 ; k34 = "show_chest_info"
+.line	571	closure      r14   f21
+.line	569	settable     r11   k35   r14 ; k35 = "on_guild_chest_souls" (truncated)
+.line	573	return       r11     2
+.line	573	return        r0     1
+
+.function	main/f0
+
+.linedefined	17
+.lastlinedefined	22
+.numparams	4
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	11	true
+
+.constant	k0	"_layout"
+.constant	k1	"ui/guild/guild_chest_cell.layout"
+.constant	k2	"_window"
+.constant	k3	"baseclass"
+.constant	k4	"_init"
+.constant	k5	"_time"
+.constant	k6	0
+
+.line	18	settable      r0    k0    k1 ; k1 = "ui/guild/guild_chest" (truncated)
+.line	19	settable      r0    k2    r1 ; k2 = "_window"
+.line	20	gettabup      r4    u0    k3 ; k3 = "baseclass"
+.line	20	gettable      r4    r4    k4 ; k4 = "_init"
+.line	20	move          r5    r0
+.line	20	move          r6    r1
+.line	20	call          r4     3     1
+.line	21	settable      r0    k5    k6 ; k6 = 0
+.line	22	return        r0     1
+
+.function	main/f1
+
+.linedefined	24
+.lastlinedefined	26
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	11	true
+
+.constant	k0	"has_cell"
+.constant	k1	"name"
+
+.line	25	self          r3    r1    k0 ; k0 = "has_cell"
+.line	25	gettabup      r5    u0    k1 ; k1 = "name"
+.line	25	call          r3     3     2
+.line	25	not           r3    r3
+.line	25	return        r3     2
+.line	26	return        r0     1
+
+.function	main/f2
+
+.linedefined	28
+.lastlinedefined	45
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	11	true
+.upvalue	null	10	true
+
+.constant	k0	"_container"
+.constant	k1	"baseclass"
+.constant	k2	"load_ui"
+.constant	k3	"_layout"
+.constant	k4	"findWidget"
+.constant	k5	"get"
+.constant	k6	"eventMouseButtonClick"
+.constant	k7	"members"
+.constant	k8	"setup"
+
+.line	29	settable      r0    k0    r1 ; k0 = "_container"
+.line	30	gettabup      r3    u0    k1 ; k1 = "baseclass"
+.line	30	gettable      r3    r3    k2 ; k2 = "load_ui"
+.line	30	move          r4    r0
+.line	30	move          r5    r1
+.line	30	call          r3     3     1
+.line	32	gettable      r3    r0    k3 ; k3 = "_layout"
+.line	32	self          r3    r3    k4 ; k4 = "findWidget"
+.line	32	loadk         r5    k5 ; k5 = "get"
+.line	32	call          r3     3     2
+.line	32	self          r3    r3    k6 ; k6 = "eventMouseButtonClic" (truncated)
+.line	34	closure       r5    f0
+.line	32	call          r3     3     1
+.line	36	gettable      r3    r0    k3 ; k3 = "_layout"
+.line	36	self          r3    r3    k6 ; k6 = "eventMouseButtonClic" (truncated)
+.line	38	closure       r5    f1
+.line	36	call          r3     3     1
+.line	40	gettable      r3    r0    k3 ; k3 = "_layout"
+.line	40	self          r3    r3    k4 ; k4 = "findWidget"
+.line	40	loadk         r5    k7 ; k7 = "members"
+.line	40	call          r3     3     2
+.line	40	self          r3    r3    k6 ; k6 = "eventMouseButtonClic" (truncated)
+.line	43	closure       r5    f2
+.line	40	call          r3     3     1
+.line	44	self          r3    r0    k8 ; k8 = "setup"
+.line	44	move          r5    r2
+.line	44	call          r3     3     1
+.line	45	return        r0     1
+
+.function	main/f2/f0
+
+.linedefined	32
+.lastlinedefined	34
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"get_reward"
+
+.line	33	getupval      r0    u0
+.line	33	self          r0    r0    k0 ; k0 = "get_reward"
+.line	33	call          r0     2     1
+.line	34	return        r0     1
+
+.function	main/f2/f1
+
+.linedefined	36
+.lastlinedefined	38
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"show_chest_info"
+
+.line	37	getupval      r0    u0
+.line	37	self          r0    r0    k0 ; k0 = "show_chest_info"
+.line	37	call          r0     2     1
+.line	38	return        r0     1
+
+.function	main/f2/f2
+
+.linedefined	40
+.lastlinedefined	43
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	true
+
+.constant	k0	"_window"
+.constant	k1	"get_guild_info_controller"
+.constant	k2	"show"
+
+.line	41	getupval      r0    u0
+.line	41	gettabup      r1    u1    k0 ; k0 = "_window"
+.line	41	self          r1    r1    k1 ; k1 = "get_guild_info_contr" (truncated)
+.line	41	call          r1     2     0
+.line	41	call          r0     0     2
+.line	42	self          r1    r0    k2 ; k2 = "show"
+.line	42	call          r1     2     1
+.line	43	return        r0     1
+
+.function	main/f3
+
+.linedefined	47
+.lastlinedefined	50
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/guild/events/chest.lua"
+
+.constant	k0	"setup_gui"
+
+.line	48	self          r1    r0    k0 ; k0 = "setup_gui"
+.line	48	call          r1     2     1
+.line	49	loadbool      r1     1     0
+.line	49	return        r1     2
+.line	50	return        r0     1
+
+.function	main/f4
+
+.linedefined	52
+.lastlinedefined	149
+.numparams	3
+.is_vararg	0
+.maxstacksize	23
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	11	true
+.upvalue	null	7	true
+.upvalue	null	0	false
+
+.constant	k0	"_container"
+.constant	k1	"size"
+.constant	k2	"baseclass"
+.constant	k3	"resize"
+.constant	k4	"_layout"
+.constant	k5	"findWidget"
+.constant	k6	"progress_block"
+.constant	k7	"text_block"
+.constant	k8	"members"
+.constant	k9	"soul_icon"
+.constant	k10	"souls_progress"
+.constant	k11	"label_1"
+.constant	k12	"label_2"
+.constant	k13	"label_3"
+.constant	k14	"scene_1"
+.constant	k15	"stage_label"
+.constant	k16	"get"
+.constant	k17	"save_layout"
+.constant	k18	true
+.constant	k19	"save_progress_block_pos"
+.constant	k20	"coord"
+.constant	k21	"save_text_block_pos"
+.constant	k22	"save_soul_icon_p_pos"
+.constant	k23	"save_progress_pos"
+.constant	k24	"save_label_1_w_pos"
+.constant	k25	"save_label_2_w_pos"
+.constant	k26	"save_label_3_w_pos"
+.constant	k27	"save_scene4_w_pos"
+.constant	k28	"save_stage_label_w_pos"
+.constant	k29	"save_get_w"
+.constant	k30	"position"
+.constant	k31	"compact_mode"
+.constant	k32	"visible"
+.constant	k33	7
+.constant	k34	20
+.constant	k35	16
+.constant	k36	5
+.constant	k37	0
+.constant	k38	36
+.constant	k39	"left"
+.constant	k40	150
+.constant	k41	"chest_state"
+.constant	k42	"guild_chest_state"
+.constant	k43	"wait"
+.constant	k44	false
+.constant	k45	"anonce"
+.constant	k46	13
+.constant	k47	"top"
+.constant	k48	3
+.constant	k49	2
+.constant	k50	55
+.constant	k51	"object"
+.constant	k52	"GetTransformModificator"
+.constant	k53	"Scale"
+.constant	k54	0.2
+.constant	k55	"caption"
+.constant	k56	"TRSTR"
+.constant	k57	"guild_chest.announce_descr"
+.constant	k58	"collect_souls"
+.constant	k59	"ready"
+.constant	k60	227
+.constant	k61	"not_collected"
+.constant	k62	8
+.constant	k63	"width"
+.constant	k64	30
+.constant	k65	"last"
+.constant	k66	4
+.constant	k67	10
+.constant	k68	"math"
+.constant	k69	"min"
+.constant	k70	"height"
+
+.line	53	testset       r3    r1     1
+.line	53	jmp            0    l5
+.line	53	gettable      r3    r0    k0 ; k0 = "_container"
+.line	53	gettable      r3    r3    k1 ; k1 = "size"
+.label	l5
+.line	54	gettabup      r4    u0    k2 ; k2 = "baseclass"
+.line	54	gettable      r4    r4    k3 ; k3 = "resize"
+.line	54	move          r5    r0
+.line	54	move          r6    r3
+.line	54	move          r7    r2
+.line	54	call          r4     4     1
+.line	56	gettable      r4    r0    k4 ; k4 = "_layout"
+.line	56	self          r4    r4    k5 ; k5 = "findWidget"
+.line	56	loadk         r6    k6 ; k6 = "progress_block"
+.line	56	call          r4     3     2
+.line	57	gettable      r5    r0    k4 ; k4 = "_layout"
+.line	57	self          r5    r5    k5 ; k5 = "findWidget"
+.line	57	loadk         r7    k7 ; k7 = "text_block"
+.line	57	call          r5     3     2
+.line	58	gettable      r6    r0    k4 ; k4 = "_layout"
+.line	58	self          r6    r6    k5 ; k5 = "findWidget"
+.line	58	loadk         r8    k8 ; k8 = "members"
+.line	58	call          r6     3     2
+.line	59	self          r7    r4    k5 ; k5 = "findWidget"
+.line	59	loadk         r9    k9 ; k9 = "soul_icon"
+.line	59	call          r7     3     2
+.line	60	gettable      r8    r0    k4 ; k4 = "_layout"
+.line	60	self          r8    r8    k5 ; k5 = "findWidget"
+.line	60	loadk        r10   k10 ; k10 = "souls_progress"
+.line	60	call          r8     3     2
+.line	61	self          r9    r5    k5 ; k5 = "findWidget"
+.line	61	loadk        r11   k11 ; k11 = "label_1"
+.line	61	call          r9     3     2
+.line	62	self         r10    r5    k5 ; k5 = "findWidget"
+.line	62	loadk        r12   k12 ; k12 = "label_2"
+.line	62	call         r10     3     2
+.line	63	self         r11    r5    k5 ; k5 = "findWidget"
+.line	63	loadk        r13   k13 ; k13 = "label_3"
+.line	63	call         r11     3     2
+.line	64	self         r12    r5    k5 ; k5 = "findWidget"
+.line	64	loadk        r14   k13 ; k13 = "label_3"
+.line	64	call         r12     3     2
+.line	65	self         r13    r5    k5 ; k5 = "findWidget"
+.line	65	loadk        r15   k14 ; k14 = "scene_1"
+.line	65	call         r13     3     2
+.line	66	gettable     r14    r0    k4 ; k4 = "_layout"
+.line	66	self         r14   r14    k5 ; k5 = "findWidget"
+.line	66	loadk        r16   k15 ; k15 = "stage_label"
+.line	66	call         r14     3     2
+.line	67	gettable     r15    r0    k4 ; k4 = "_layout"
+.line	67	self         r15   r15    k5 ; k5 = "findWidget"
+.line	67	loadk        r17   k16 ; k16 = "get"
+.line	67	call         r15     3     2
+.line	69	gettable     r16    r0   k17 ; k17 = "save_layout"
+.line	69	test         r16     1
+.line	69	jmp            0   l77
+.line	70	settable      r0   k17   k18 ; k18 = true
+.line	72	gettable     r16    r4   k20 ; k20 = "coord"
+.line	72	settable      r0   k19   r16 ; k19 = "save_progress_block_" (truncated)
+.line	73	gettable     r16    r5   k20 ; k20 = "coord"
+.line	73	settable      r0   k21   r16 ; k21 = "save_text_block_pos"
+.line	74	gettable     r16    r7   k20 ; k20 = "coord"
+.line	74	settable      r0   k22   r16 ; k22 = "save_soul_icon_p_pos"
+.line	75	gettable     r16    r8   k20 ; k20 = "coord"
+.line	75	settable      r0   k23   r16 ; k23 = "save_progress_pos"
+.line	76	gettable     r16    r9   k20 ; k20 = "coord"
+.line	76	settable      r0   k24   r16 ; k24 = "save_label_1_w_pos"
+.line	77	gettable     r16   r10   k20 ; k20 = "coord"
+.line	77	settable      r0   k25   r16 ; k25 = "save_label_2_w_pos"
+.line	78	gettable     r16   r11   k20 ; k20 = "coord"
+.line	78	settable      r0   k26   r16 ; k26 = "save_label_3_w_pos"
+.line	79	gettable     r16   r12   k20 ; k20 = "coord"
+.line	79	settable      r0   k27   r16 ; k27 = "save_scene4_w_pos"
+.line	80	gettable     r16   r14   k20 ; k20 = "coord"
+.line	80	settable      r0   k28   r16 ; k28 = "save_stage_label_w_p" (truncated)
+.line	81	gettable     r16   r15   k30 ; k30 = "position"
+.line	81	settable      r0   k29   r16 ; k29 = "save_get_w"
+.label	l77
+.line	84	gettable     r16    r0   k19 ; k19 = "save_progress_block_" (truncated)
+.line	84	settable      r4   k20   r16 ; k20 = "coord"
+.line	85	gettable     r16    r0   k21 ; k21 = "save_text_block_pos"
+.line	85	settable      r5   k20   r16 ; k20 = "coord"
+.line	86	gettable     r16    r0   k22 ; k22 = "save_soul_icon_p_pos"
+.line	86	settable      r7   k20   r16 ; k20 = "coord"
+.line	87	gettable     r16    r0   k23 ; k23 = "save_progress_pos"
+.line	87	settable      r8   k20   r16 ; k20 = "coord"
+.line	88	gettable     r16    r0   k24 ; k24 = "save_label_1_w_pos"
+.line	88	settable      r9   k20   r16 ; k20 = "coord"
+.line	89	gettable     r16    r0   k25 ; k25 = "save_label_2_w_pos"
+.line	89	settable     r10   k20   r16 ; k20 = "coord"
+.line	90	gettable     r16    r0   k26 ; k26 = "save_label_3_w_pos"
+.line	90	settable     r11   k20   r16 ; k20 = "coord"
+.line	91	gettable     r16    r0   k27 ; k27 = "save_scene4_w_pos"
+.line	91	settable     r12   k20   r16 ; k20 = "coord"
+.line	92	gettable     r16    r0   k28 ; k28 = "save_stage_label_w_p" (truncated)
+.line	92	settable     r14   k20   r16 ; k20 = "coord"
+.line	93	gettable     r16    r0   k29 ; k29 = "save_get_w"
+.line	93	settable     r15   k30   r16 ; k30 = "position"
+.line	95	test          r2     1
+.line	95	jmp            0  l100
+.line	95	gettable      r2    r0   k31 ; k31 = "compact_mode"
+.label	l100
+.line	97	gettable     r16    r0    k4 ; k4 = "_layout"
+.line	97	settable     r16    k1    r3 ; k1 = "size"
+.line	98	settable      r0   k31    r2 ; k31 = "compact_mode"
+.line	100	gettable     r16    r0    k4 ; k4 = "_layout"
+.line	100	self         r16   r16    k5 ; k5 = "findWidget"
+.line	100	loadk        r18   k12 ; k12 = "label_2"
+.line	100	call         r16     3     2
+.line	100	not          r17    r2
+.line	100	settable     r16   k32   r17 ; k32 = "visible"
+.line	102	test          r2     0
+.line	102	jmp            0  l280
+.line	103	newtable     r16     4     0
+.line	103	loadk        r17   k33 ; k33 = 7
+.line	103	loadk        r18   k34 ; k34 = 20
+.line	103	loadk        r19   k35 ; k35 = 16
+.line	103	loadk        r20   k35 ; k35 = 16
+.line	103	setlist      r16     4     1
+.line	103	settable      r7   k20   r16 ; k20 = "coord"
+.line	104	newtable     r16     4     0
+.line	104	loadk        r17   k36 ; k36 = 5
+.line	104	loadk        r18   k37 ; k37 = 0
+.line	104	loadk        r19   k38 ; k38 = 36
+.line	104	loadk        r20   k38 ; k38 = 36
+.line	104	setlist      r16     4     1
+.line	104	settable     r13   k20   r16 ; k20 = "coord"
+.line	105	gettable     r16   r14   k20 ; k20 = "coord"
+.line	105	gettable     r17   r16   k39 ; k39 = "left"
+.line	105	sub          r17   r17   k40 ; k40 = 150
+.line	105	settable     r16   k39   r17 ; k39 = "left"
+.line	105	settable     r14   k20   r16 ; k20 = "coord"
+.line	107	gettable     r17    r0   k41 ; k41 = "chest_state"
+.line	107	gettabup     r18    u1   k42 ; k42 = "guild_chest_state"
+.line	107	gettable     r18   r18   k43 ; k43 = "wait"
+.line	107	eq             0   r17   r18
+.line	107	jmp            0  l137
+.line	111	settable      r6   k32   k44 ; k44 = false
+.line	111	jmp            0  l251
+.label	l137
+.line	112	gettable     r17    r0   k41 ; k41 = "chest_state"
+.line	112	gettabup     r18    u1   k42 ; k42 = "guild_chest_state"
+.line	112	gettable     r18   r18   k45 ; k45 = "anonce"
+.line	112	eq             0   r17   r18
+.line	112	jmp            0  l179
+.line	113	gettable     r17    r9   k20 ; k20 = "coord"
+.line	113	gettable     r18   r17   k39 ; k39 = "left"
+.line	113	sub          r18   r18   k46 ; k46 = 13
+.line	113	settable     r17   k39   r18 ; k39 = "left"
+.line	113	settable      r9   k20   r17 ; k20 = "coord"
+.line	114	gettable     r18   r10   k20 ; k20 = "coord"
+.line	114	gettable     r18   r18   k47 ; k47 = "top"
+.line	114	add          r18   r18   k48 ; k48 = 3
+.line	114	settable     r17   k47   r18 ; k47 = "top"
+.line	114	settable     r10   k20   r17 ; k20 = "coord"
+.line	115	gettable     r17   r11   k20 ; k20 = "coord"
+.line	115	gettable     r18   r17   k47 ; k47 = "top"
+.line	115	add          r18   r18   k49 ; k49 = 2
+.line	115	settable     r17   k47   r18 ; k47 = "top"
+.line	115	gettable     r18   r17   k39 ; k39 = "left"
+.line	115	sub          r18   r18   k50 ; k50 = 55
+.line	115	settable     r17   k39   r18 ; k39 = "left"
+.line	115	settable     r11   k20   r17 ; k20 = "coord"
+.line	116	gettable     r18    r0    k4 ; k4 = "_layout"
+.line	116	self         r18   r18    k5 ; k5 = "findWidget"
+.line	116	loadk        r20   k14 ; k14 = "scene_1"
+.line	116	call         r18     3     2
+.line	116	gettable     r18   r18   k51 ; k51 = "object"
+.line	117	self         r19   r18   k52 ; k52 = "GetTransformModifica" (truncated)
+.line	117	call         r19     2     2
+.line	117	settable     r19   k53   k54 ; k54 = 0.2
+.line	118	settable     r10   k32   k18 ; k18 = true
+.line	119	gettabup     r19    u2   k56 ; k56 = "TRSTR"
+.line	119	gettable     r19   r19   k57 ; k57 = "guild_chest.announce" (truncated)
+.line	119	settable     r10   k55   r19 ; k55 = "caption"
+.line	120	gettable     r17    r6   k20 ; k20 = "coord"
+.line	120	gettable     r19   r17   k47 ; k47 = "top"
+.line	120	sub          r19   r19   k33 ; k33 = 7
+.line	120	settable     r17   k47   r19 ; k47 = "top"
+.line	120	settable      r6   k20   r17 ; k20 = "coord"
+.line	121	settable      r6   k32   k18 ; k18 = true
+.line	121	jmp            0  l251
+.label	l179
+.line	122	gettable     r17    r0   k41 ; k41 = "chest_state"
+.line	122	gettabup     r18    u1   k42 ; k42 = "guild_chest_state"
+.line	122	gettable     r18   r18   k58 ; k58 = "collect_souls"
+.line	122	eq             0   r17   r18
+.line	122	jmp            0  l186
+.line	123	settable      r6   k32   k44 ; k44 = false
+.line	123	jmp            0  l251
+.label	l186
+.line	124	gettable     r17    r0   k41 ; k41 = "chest_state"
+.line	124	gettabup     r18    u1   k42 ; k42 = "guild_chest_state"
+.line	124	gettable     r18   r18   k59 ; k59 = "ready"
+.line	124	eq             0   r17   r18
+.line	124	jmp            0  l201
+.line	125	settable      r6   k32   k44 ; k44 = false
+.line	126	gettable     r17   r15   k30 ; k30 = "position"
+.line	127	gettable     r18   r17   k39 ; k39 = "left"
+.line	127	sub          r18   r18   k60 ; k60 = 227
+.line	127	settable     r17   k39   r18 ; k39 = "left"
+.line	128	gettable     r18   r17   k47 ; k47 = "top"
+.line	128	sub          r18   r18   k33 ; k33 = 7
+.line	128	settable     r17   k47   r18 ; k47 = "top"
+.line	129	settable     r15   k30   r17 ; k30 = "position"
+.line	129	jmp            0  l251
+.label	l201
+.line	130	gettable     r17    r0   k41 ; k41 = "chest_state"
+.line	130	gettabup     r18    u1   k42 ; k42 = "guild_chest_state"
+.line	130	gettable     r18   r18   k61 ; k61 = "not_collected"
+.line	130	eq             0   r17   r18
+.line	130	jmp            0  l235
+.line	131	settable      r6   k32   k44 ; k44 = false
+.line	132	gettable     r17    r0    k4 ; k4 = "_layout"
+.line	132	self         r17   r17    k5 ; k5 = "findWidget"
+.line	132	loadk        r19   k12 ; k12 = "label_2"
+.line	132	call         r17     3     2
+.line	132	settable     r17   k32   k18 ; k18 = true
+.line	133	gettable     r17    r9   k20 ; k20 = "coord"
+.line	133	gettable     r18   r17   k47 ; k47 = "top"
+.line	133	add          r18   r18   k33 ; k33 = 7
+.line	133	settable     r17   k47   r18 ; k47 = "top"
+.line	133	gettable     r18   r17   k39 ; k39 = "left"
+.line	133	sub          r18   r18   k62 ; k62 = 8
+.line	133	settable     r17   k39   r18 ; k39 = "left"
+.line	133	gettable     r18   r17   k63 ; k63 = "width"
+.line	133	add          r18   r18   k64 ; k64 = 30
+.line	133	settable     r17   k63   r18 ; k63 = "width"
+.line	133	settable      r9   k20   r17 ; k20 = "coord"
+.line	134	gettable     r18   r11   k20 ; k20 = "coord"
+.line	134	gettable     r19   r18   k47 ; k47 = "top"
+.line	134	sub          r19   r19   k33 ; k33 = 7
+.line	134	settable     r18   k47   r19 ; k47 = "top"
+.line	134	gettable     r19   r18   k39 ; k39 = "left"
+.line	134	sub          r19   r19   k62 ; k62 = 8
+.line	134	settable     r18   k39   r19 ; k39 = "left"
+.line	134	gettable     r19   r18   k63 ; k63 = "width"
+.line	134	add          r19   r19   k64 ; k64 = 30
+.line	134	settable     r18   k63   r19 ; k63 = "width"
+.line	134	settable     r11   k20   r18 ; k20 = "coord"
+.line	134	jmp            0  l251
+.label	l235
+.line	135	gettable     r17    r0   k41 ; k41 = "chest_state"
+.line	135	gettabup     r18    u1   k42 ; k42 = "guild_chest_state"
+.line	135	gettable     r18   r18   k65 ; k65 = "last"
+.line	135	eq             0   r17   r18
+.line	135	jmp            0  l251
+.line	137	settable      r6   k32   k44 ; k44 = false
+.line	138	gettable     r17    r4   k20 ; k20 = "coord"
+.line	138	gettable     r18   r17   k47 ; k47 = "top"
+.line	138	add          r18   r18   k66 ; k66 = 4
+.line	138	settable     r17   k47   r18 ; k47 = "top"
+.line	138	settable      r4   k20   r17 ; k20 = "coord"
+.line	139	gettable     r18   r12   k20 ; k20 = "coord"
+.line	139	gettable     r19   r18   k47 ; k47 = "top"
+.line	139	add          r19   r19   k33 ; k33 = 7
+.line	139	settable     r18   k47   r19 ; k47 = "top"
+.line	139	settable     r12   k20   r18 ; k20 = "coord"
+.label	l251
+.line	141	gettable     r17    r4    k1 ; k1 = "size"
+.line	142	gettable     r18    r6   k20 ; k20 = "coord"
+.line	142	gettable     r18   r18   k39 ; k39 = "left"
+.line	142	gettable     r19    r6    k1 ; k1 = "size"
+.line	142	gettable     r19   r19   k63 ; k63 = "width"
+.line	142	add          r18   r18   r19
+.line	142	gettable     r19    r4   k30 ; k30 = "position"
+.line	142	gettable     r19   r19   k39 ; k39 = "left"
+.line	142	sub          r18   r18   r19
+.line	142	sub          r18   r18   k67 ; k67 = 10
+.line	142	settable     r17   k63   r18 ; k63 = "width"
+.line	143	settable      r4    k1   r17 ; k1 = "size"
+.line	144	settable      r5    k1   r17 ; k1 = "size"
+.line	145	newtable     r18     2     0
+.line	145	gettabup     r19    u2   k68 ; k68 = "math"
+.line	145	gettable     r19   r19   k69 ; k69 = "min"
+.line	145	gettable     r20   r11    k1 ; k1 = "size"
+.line	145	gettable     r20   r20   k63 ; k63 = "width"
+.line	145	gettable     r21   r17   k63 ; k63 = "width"
+.line	145	gettable     r22   r11   k20 ; k20 = "coord"
+.line	145	gettable     r22   r22   k39 ; k39 = "left"
+.line	145	sub          r21   r21   r22
+.line	145	sub          r21   r21   k36 ; k36 = 5
+.line	145	call         r19     3     2
+.line	145	gettable     r20   r11    k1 ; k1 = "size"
+.line	145	gettable     r20   r20   k70 ; k70 = "height"
+.line	145	setlist      r18     2     1
+.line	145	settable     r11    k1   r18 ; k1 = "size"
+.line	145	jmp            0  l280
+.label	l280
+.line	149	return        r0     1
+
+.function	main/f5
+
+.linedefined	151
+.lastlinedefined	158
+.numparams	5
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	0	true
+.upvalue	null	1	true
+
+.constant	k0	"next_at"
+.constant	k1	0
+.constant	k2	"caption"
+.constant	k3	"#ffffff"
+.constant	k4	"format"
+.constant	k5	"time"
+.constant	k6	"timediff_tostring"
+.constant	k7	""
+
+.line	152	gettable      r5    r2    k0 ; k0 = "next_at"
+.line	152	test          r5     1
+.line	152	jmp            0    l5
+.line	152	loadk         r5    k1 ; k1 = 0
+.label	l5
+.line	152	sub           r5    r5    r3
+.line	153	lt             0    k1    r5 ; k1 = 0
+.line	153	jmp            0   l21
+.line	154	loadk         r6    k3 ; k3 = "#ffffff"
+.line	154	gettabup      r7    u0    k4 ; k4 = "format"
+.line	154	newtable      r8     1     1
+.line	154	move          r9    r1
+.line	154	gettabup     r10    u1    k6 ; k6 = "timediff_tostring"
+.line	154	move         r11    r5
+.line	154	call         r10     2     2
+.line	154	settable      r8    k5   r10 ; k5 = "time"
+.line	154	setlist       r8     1     1
+.line	154	call          r7     2     2
+.line	154	concat        r6    r6    r7
+.line	154	settable      r0    k2    r6 ; k2 = "caption"
+.line	154	jmp            0   l22
+.label	l21
+.line	156	settable      r0    k2    k7 ; k7 = ""
+.label	l22
+.line	158	return        r0     1
+
+.function	main/f6
+
+.linedefined	160
+.lastlinedefined	175
+.numparams	5
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	3	true
+.upvalue	null	0	true
+.upvalue	null	1	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"guild_chest"
+.constant	k4	"action"
+.constant	k5	0
+.constant	k6	"active"
+.constant	k7	"get_reward_ready_time"
+.constant	k8	"next_at"
+.constant	k9	"caption"
+.constant	k10	"#ffffff"
+.constant	k11	"format"
+.constant	k12	"time"
+.constant	k13	"timediff_tostring"
+.constant	k14	""
+
+.line	161	gettabup      r5    u0    k0 ; k0 = "instance"
+.line	161	gettable      r5    r5    k1 ; k1 = "model"
+.line	161	gettable      r5    r5    k2 ; k2 = "actions"
+.line	161	gettable      r5    r5    k3 ; k3 = "guild_chest"
+.line	162	gettable      r6    r2    k4 ; k4 = "action"
+.line	163	loadk         r7    k5 ; k5 = 0
+.line	164	gettable      r8    r6    k6 ; k6 = "active"
+.line	164	test          r8     0
+.line	164	jmp            0   l20
+.line	165	gettable      r8    r5    k7 ; k7 = "get_reward_ready_tim" (truncated)
+.line	165	move          r9    r6
+.line	165	call          r8     2     2
+.line	166	gettable      r9    r2    k8 ; k8 = "next_at"
+.line	166	test          r9     1
+.line	166	jmp            0   l17
+.line	166	loadk         r9    k5 ; k5 = 0
+.label	l17
+.line	166	add           r9    r9    r8
+.line	166	sub           r7    r9    r3
+.line	166	jmp            0   l25
+.label	l20
+.line	168	gettable      r8    r2    k8 ; k8 = "next_at"
+.line	168	test          r8     1
+.line	168	jmp            0   l24
+.line	168	loadk         r8    k5 ; k5 = 0
+.label	l24
+.line	168	sub           r7    r8    r3
+.label	l25
+.line	170	lt             0    k5    r7 ; k5 = 0
+.line	170	jmp            0   l40
+.line	171	loadk         r8   k10 ; k10 = "#ffffff"
+.line	171	gettabup      r9    u1   k11 ; k11 = "format"
+.line	171	newtable     r10     1     1
+.line	171	move         r11    r1
+.line	171	gettabup     r12    u2   k13 ; k13 = "timediff_tostring"
+.line	171	move         r13    r7
+.line	171	call         r12     2     2
+.line	171	settable     r10   k12   r12 ; k12 = "time"
+.line	171	setlist      r10     1     1
+.line	171	call          r9     2     2
+.line	171	concat        r8    r8    r9
+.line	171	settable      r0    k9    r8 ; k9 = "caption"
+.line	171	jmp            0   l41
+.label	l40
+.line	173	settable      r0    k9   k14 ; k14 = ""
+.label	l41
+.line	175	return        r0     1
+
+.function	main/f7
+
+.linedefined	177
+.lastlinedefined	180
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	12	true
+.upvalue	null	0	false
+
+.constant	k0	"_layout"
+.constant	k1	"findWidget"
+.constant	k2	"label_3"
+.constant	k3	"TRSTR"
+.constant	k4	"guild_chest.start_in_format"
+
+.line	178	gettable      r3    r0    k0 ; k0 = "_layout"
+.line	178	self          r3    r3    k1 ; k1 = "findWidget"
+.line	178	loadk         r5    k2 ; k2 = "label_3"
+.line	178	call          r3     3     2
+.line	179	getupval      r4    u0
+.line	179	move          r5    r3
+.line	179	gettabup      r6    u1    k3 ; k3 = "TRSTR"
+.line	179	gettable      r6    r6    k4 ; k4 = "guild_chest.start_in" (truncated)
+.line	179	move          r7    r1
+.line	179	move          r8    r2
+.line	179	loadbool      r9     0     0
+.line	179	call          r4     6     1
+.line	180	return        r0     1
+
+.function	main/f8
+
+.linedefined	181
+.lastlinedefined	184
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	12	true
+.upvalue	null	0	false
+
+.constant	k0	"_layout"
+.constant	k1	"findWidget"
+.constant	k2	"finish_time_label"
+.constant	k3	"TRSTR"
+.constant	k4	"guild_chest.finish_in_format"
+
+.line	182	gettable      r3    r0    k0 ; k0 = "_layout"
+.line	182	self          r3    r3    k1 ; k1 = "findWidget"
+.line	182	loadk         r5    k2 ; k2 = "finish_time_label"
+.line	182	call          r3     3     2
+.line	183	getupval      r4    u0
+.line	183	move          r5    r3
+.line	183	gettabup      r6    u1    k3 ; k3 = "TRSTR"
+.line	183	gettable      r6    r6    k4 ; k4 = "guild_chest.finish_i" (truncated)
+.line	183	move          r7    r1
+.line	183	move          r8    r2
+.line	183	loadbool      r9     1     0
+.line	183	call          r4     6     1
+.line	184	return        r0     1
+
+.function	main/f9
+
+.linedefined	185
+.lastlinedefined	188
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	12	true
+.upvalue	null	0	false
+
+.constant	k0	"_layout"
+.constant	k1	"findWidget"
+.constant	k2	"finish_time_label"
+.constant	k3	"TRSTR"
+.constant	k4	"guild_chest.reward_in_format"
+
+.line	186	gettable      r3    r0    k0 ; k0 = "_layout"
+.line	186	self          r3    r3    k1 ; k1 = "findWidget"
+.line	186	loadk         r5    k2 ; k2 = "finish_time_label"
+.line	186	call          r3     3     2
+.line	187	getupval      r4    u0
+.line	187	move          r5    r3
+.line	187	gettabup      r6    u1    k3 ; k3 = "TRSTR"
+.line	187	gettable      r6    r6    k4 ; k4 = "guild_chest.reward_i" (truncated)
+.line	187	move          r7    r1
+.line	187	move          r8    r2
+.line	187	loadbool      r9     0     0
+.line	187	call          r4     6     1
+.line	188	return        r0     1
+
+.function	main/f10
+
+.linedefined	189
+.lastlinedefined	192
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	13	true
+.upvalue	null	0	false
+
+.constant	k0	"_layout"
+.constant	k1	"findWidget"
+.constant	k2	"label_3"
+.constant	k3	"TRSTR"
+.constant	k4	"guild_chest.ready_in_format"
+
+.line	190	gettable      r3    r0    k0 ; k0 = "_layout"
+.line	190	self          r3    r3    k1 ; k1 = "findWidget"
+.line	190	loadk         r5    k2 ; k2 = "label_3"
+.line	190	call          r3     3     2
+.line	191	getupval      r4    u0
+.line	191	move          r5    r3
+.line	191	gettabup      r6    u1    k3 ; k3 = "TRSTR"
+.line	191	gettable      r6    r6    k4 ; k4 = "guild_chest.ready_in" (truncated)
+.line	191	move          r7    r1
+.line	191	move          r8    r2
+.line	191	loadbool      r9     0     0
+.line	191	call          r4     6     1
+.line	192	return        r0     1
+
+.function	main/f11
+
+.linedefined	195
+.lastlinedefined	205
+.numparams	5
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	3	true
+.upvalue	null	7	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"guild_chest"
+.constant	k4	"get_active_action_id"
+.constant	k5	"guild_created_at"
+.constant	k6	"state"
+.constant	k7	"guild_chest_state"
+.constant	k8	"none"
+.constant	k9	"get_chest_info"
+
+.line	196	gettabup      r5    u0    k0 ; k0 = "instance"
+.line	196	gettable      r5    r5    k1 ; k1 = "model"
+.line	196	gettable      r5    r5    k2 ; k2 = "actions"
+.line	196	gettable      r5    r5    k3 ; k3 = "guild_chest"
+.line	197	self          r6    r5    k4 ; k4 = "get_active_action_id"
+.line	197	move          r8    r1
+.line	197	call          r6     3     2
+.line	198	gettable      r7    r0    k5 ; k5 = "guild_created_at"
+.line	198	test          r7     0
+.line	198	jmp            0   l19
+.line	198	gettable      r7    r0    k5 ; k5 = "guild_created_at"
+.line	198	lt             0    r6    r7
+.line	198	jmp            0   l19
+.line	199	newtable      r7     0     1
+.line	200	gettabup      r8    u1    k7 ; k7 = "guild_chest_state"
+.line	200	gettable      r8    r8    k8 ; k8 = "none"
+.line	200	settable      r7    k6    r8 ; k6 = "state"
+.line	201	return        r7     2
+.label	l19
+.line	203	self          r7    r5    k9 ; k9 = "get_chest_info"
+.line	203	move          r9    r1
+.line	203	move         r10    r2
+.line	203	move         r11    r3
+.line	203	move         r12    r4
+.line	203	call          r7     6     2
+.line	204	return        r7     2
+.line	205	return        r0     1
+
+.function	main/f12
+
+.linedefined	207
+.lastlinedefined	209
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/guild/events/chest.lua"
+
+.constant	k0	"findWidget"
+.constant	k1	"chest_cell_container"
+.constant	k2	"events_list"
+
+.line	208	self          r2    r1    k0 ; k0 = "findWidget"
+.line	208	loadk         r4    k1 ; k1 = "chest_cell_container"
+.line	208	call          r2     3     2
+.line	208	test          r2     1
+.line	208	jmp            0    l9
+.line	208	self          r2    r1    k0 ; k0 = "findWidget"
+.line	208	loadk         r4    k2 ; k2 = "events_list"
+.line	208	call          r2     3     2
+.label	l9
+.line	208	return        r2     2
+.line	209	return        r0     1
+
+.function	main/f13
+
+.linedefined	211
+.lastlinedefined	441
+.numparams	2
+.is_vararg	0
+.maxstacksize	39
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	3	true
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	4	true
+.upvalue	null	7	true
+.upvalue	null	6	true
+
+.constant	k0	"is_my_guild"
+.constant	k1	"guild_created_at"
+.constant	k2	"created_at"
+.constant	k3	0
+.constant	k4	"guild_chest_souls"
+.constant	k5	"guild_chest_action_id"
+.constant	k6	"save_data"
+.constant	k7	"souls"
+.constant	k8	"action_id"
+.constant	k9	"is_my"
+.constant	k10	"guild"
+.constant	k11	"instance"
+.constant	k12	"server_time"
+.constant	k13	"actions"
+.constant	k14	"by_name"
+.constant	k15	"guild_chest"
+.constant	k16	"guild_chest_stages"
+.constant	k17	"by_stage_sorted"
+.constant	k18	"get_info"
+.constant	k19	"chest_state"
+.constant	k20	"state"
+.constant	k21	"log"
+.constant	k22	"info"
+.constant	k23	"guild_chest_data:"
+.constant	k24	"tostringf"
+.constant	k25	"now:"
+.constant	k26	"action"
+.constant	k27	"action:"
+.constant	k28	"active"
+.constant	k29	"start_at"
+.constant	k30	"stage"
+.constant	k31	"idx"
+.constant	k32	1
+.constant	k33	"_layout"
+.constant	k34	"findWidget"
+.constant	k35	"bg"
+.constant	k36	"progress_block"
+.constant	k37	"text_block"
+.constant	k38	"right_label"
+.constant	k39	"get"
+.constant	k40	"members"
+.constant	k41	"chest"
+.constant	k42	"chest_type"
+.constant	k43	"type"
+.constant	k44	"stage_idx"
+.constant	k45	"chest_type_name"
+.constant	k46	"silver"
+.constant	k47	4
+.constant	k48	"scene_"
+.constant	k49	"object"
+.constant	k50	nil
+.constant	k51	"visible"
+.constant	k52	true
+.constant	k53	"guild_chest_state"
+.constant	k54	"ready"
+.constant	k55	"label_4"
+.constant	k56	"none"
+.constant	k57	"anonce"
+.constant	k58	"enabled"
+.constant	k59	false
+.constant	k60	"soul_icon"
+.constant	k61	"label_1"
+.constant	k62	"label_2"
+.constant	k63	"label_3"
+.constant	k64	"caption"
+.constant	k65	""
+.constant	k66	"TRSTR"
+.constant	k67	"guild_chest.name!"
+.constant	k68	"guild_chest.descr"
+.constant	k69	"update_anonce"
+.constant	k70	"scene_1"
+.constant	k71	0.25
+.constant	k72	"static"
+.constant	k73	"update_ready"
+.constant	k74	"scene_2"
+.constant	k75	"jamp"
+.constant	k76	"guild_chest.default_descr_1"
+.constant	k77	"model"
+.constant	k78	"guild_chest.you_are_not_in_current_game"
+.constant	k79	"guild_chest.default_descr_2"
+.constant	k80	"compact_mode"
+.constant	k81	"souls_progress"
+.constant	k82	"souls_progress_label"
+.constant	k83	"have_all_label"
+.constant	k84	"finish_time_label"
+.constant	k85	"header"
+.constant	k86	"progressRange"
+.constant	k87	"progressPosition"
+.constant	k88	"int_to_string"
+.constant	k89	" / "
+.constant	k90	"scene_4"
+.constant	k91	"collect_souls"
+.constant	k92	"user"
+.constant	k93	"stats"
+.constant	k94	"guild_join_time"
+.constant	k95	"format"
+.constant	k96	"guild_chest.stage"
+.constant	k97	"current"
+.constant	k98	"max"
+.constant	k99	"stage_label"
+.constant	k100	"#ffffff"
+.constant	k101	"update_collect_souls"
+.constant	k102	"guild_chest.name"
+.constant	k103	0.2
+.constant	k104	"_update_guild_at"
+.constant	k105	10
+.constant	k106	"wait"
+.constant	k107	"update_wait"
+.constant	k108	"guild_chest.finished"
+.constant	k109	"last"
+.constant	k110	"not_collected"
+.constant	k111	"guild_chest.last_results"
+.constant	k112	"check_update_time"
+
+.line	212	self          r2    r0    k0 ; k0 = "is_my_guild"
+.line	212	call          r2     2     2
+.line	214	gettable      r3    r1    k2 ; k2 = "created_at"
+.line	214	test          r3     1
+.line	214	jmp            0    l7
+.line	214	loadk         r3    k3 ; k3 = 0
+.label	l7
+.line	214	settable      r0    k1    r3 ; k1 = "guild_created_at"
+.line	215	gettable      r3    r1    k4 ; k4 = "guild_chest_souls"
+.line	215	test          r3     1
+.line	215	jmp            0   l12
+.line	215	loadk         r3    k3 ; k3 = 0
+.label	l12
+.line	216	gettable      r4    r1    k5 ; k5 = "guild_chest_action_i" (truncated)
+.line	216	test          r4     1
+.line	216	jmp            0   l16
+.line	216	loadk         r4    k3 ; k3 = 0
+.label	l16
+.line	218	gettable      r5    r0    k6 ; k6 = "save_data"
+.line	218	test          r5     0
+.line	218	jmp            0   l21
+.line	218	gettable      r5    r0    k6 ; k6 = "save_data"
+.line	218	gettable      r5    r5    k7 ; k7 = "souls"
+.label	l21
+.line	220	newtable      r6     0     4
+.line	221	settable      r6    k7    r3 ; k7 = "souls"
+.line	222	settable      r6    k8    r4 ; k8 = "action_id"
+.line	223	settable      r6    k9    r2 ; k9 = "is_my"
+.line	224	settable      r6   k10    r1 ; k10 = "guild"
+.line	225	settable      r0    k6    r6 ; k6 = "save_data"
+.line	227	gettabup      r6    u0   k11 ; k11 = "instance"
+.line	227	self          r6    r6   k12 ; k12 = "server_time"
+.line	227	call          r6     2     2
+.line	229	gettabup      r7    u1   k13 ; k13 = "actions"
+.line	229	gettable      r7    r7   k14 ; k14 = "by_name"
+.line	229	gettable      r7    r7   k15 ; k15 = "guild_chest"
+.line	230	gettabup      r8    u1   k16 ; k16 = "guild_chest_stages"
+.line	230	gettable      r8    r8   k17 ; k17 = "by_stage_sorted"
+.line	232	self          r9    r0   k18 ; k18 = "get_info"
+.line	232	move         r11    r6
+.line	232	move         r12    r3
+.line	232	move         r13    r2
+.line	232	move         r14    r4
+.line	232	call          r9     6     2
+.line	238	gettable     r10    r9   k20 ; k20 = "state"
+.line	238	settable      r0   k19   r10 ; k19 = "chest_state"
+.line	240	gettabup     r10    u2   k21 ; k21 = "log"
+.line	240	gettable     r10   r10   k22 ; k22 = "info"
+.line	240	loadk        r11   k23 ; k23 = "guild_chest_data:"
+.line	240	gettabup     r12    u3   k24 ; k24 = "tostringf"
+.line	240	move         r13    r9
+.line	240	call         r12     2     0
+.line	240	call         r10     0     1
+.line	241	gettabup     r10    u2   k21 ; k21 = "log"
+.line	241	gettable     r10   r10   k22 ; k22 = "info"
+.line	241	loadk        r11   k25 ; k25 = "now:"
+.line	241	move         r12    r6
+.line	241	call         r10     3     1
+.line	242	gettable     r10    r9   k26 ; k26 = "action"
+.line	242	test         r10     0
+.line	242	jmp            0   l66
+.line	243	gettabup     r10    u2   k21 ; k21 = "log"
+.line	243	gettable     r10   r10   k22 ; k22 = "info"
+.line	243	loadk        r11   k27 ; k27 = "action:"
+.line	243	gettable     r12    r9   k26 ; k26 = "action"
+.line	243	gettable     r12   r12   k28 ; k28 = "active"
+.line	243	gettable     r13    r9   k26 ; k26 = "action"
+.line	243	gettable     r13   r13   k29 ; k29 = "start_at"
+.line	243	call         r10     4     1
+.label	l66
+.line	246	len          r10    r8
+.line	248	gettable     r11    r9    k7 ; k7 = "souls"
+.line	249	loadk        r12    k3 ; k3 = 0
+.line	251	gettable     r13    r9   k30 ; k30 = "stage"
+.line	251	test         r13     0
+.line	251	jmp            0   l88
+.line	252	loadk        r13    k3 ; k3 = 0
+.line	253	gettable     r14    r9   k30 ; k30 = "stage"
+.line	253	gettable     r14   r14   k31 ; k31 = "idx"
+.line	253	lt             0   k32   r14 ; k32 = 1
+.line	253	jmp            0   l82
+.line	254	gettable     r14    r9   k30 ; k30 = "stage"
+.line	254	gettable     r14   r14   k31 ; k31 = "idx"
+.line	254	sub          r14   r14   k32 ; k32 = 1
+.line	254	gettable     r14    r8   r14
+.line	254	gettable     r13   r14    k7 ; k7 = "souls"
+.label	l82
+.line	256	gettable     r14    r9   k30 ; k30 = "stage"
+.line	256	gettable     r14   r14   k31 ; k31 = "idx"
+.line	256	gettable     r14    r8   r14
+.line	256	gettable     r14   r14    k7 ; k7 = "souls"
+.line	256	sub          r12   r14   r13
+.line	257	sub          r11   r11   r13
+.label	l88
+.line	260	gettable     r13    r0   k33 ; k33 = "_layout"
+.line	260	self         r13   r13   k34 ; k34 = "findWidget"
+.line	260	loadk        r15   k35 ; k35 = "bg"
+.line	260	call         r13     3     2
+.line	262	gettable     r14    r0   k33 ; k33 = "_layout"
+.line	262	self         r14   r14   k34 ; k34 = "findWidget"
+.line	262	loadk        r16   k36 ; k36 = "progress_block"
+.line	262	call         r14     3     2
+.line	263	gettable     r15    r0   k33 ; k33 = "_layout"
+.line	263	self         r15   r15   k34 ; k34 = "findWidget"
+.line	263	loadk        r17   k37 ; k37 = "text_block"
+.line	263	call         r15     3     2
+.line	264	gettable     r16    r0   k33 ; k33 = "_layout"
+.line	264	self         r16   r16   k34 ; k34 = "findWidget"
+.line	264	loadk        r18   k38 ; k38 = "right_label"
+.line	264	call         r16     3     2
+.line	265	gettable     r17    r0   k33 ; k33 = "_layout"
+.line	265	self         r17   r17   k34 ; k34 = "findWidget"
+.line	265	loadk        r19   k39 ; k39 = "get"
+.line	265	call         r17     3     2
+.line	266	gettable     r18    r0   k33 ; k33 = "_layout"
+.line	266	self         r18   r18   k34 ; k34 = "findWidget"
+.line	266	loadk        r20   k40 ; k40 = "members"
+.line	266	call         r18     3     2
+.line	268	loadnil      r19     0
+.line	269	getupval     r20    u4
+.line	269	call         r20     1     2
+.line	270	gettable     r21    r0    k6 ; k6 = "save_data"
+.line	270	settable     r21   k41   r20 ; k41 = "chest"
+.line	271	gettable     r21    r0    k6 ; k6 = "save_data"
+.line	271	gettable     r22    r9   k20 ; k20 = "state"
+.line	271	settable     r21   k20   r22 ; k20 = "state"
+.line	272	gettable     r21    r9   k41 ; k41 = "chest"
+.line	272	test         r21     0
+.line	272	jmp            0  l132
+.line	273	gettable     r21    r0    k6 ; k6 = "save_data"
+.line	273	gettable     r22    r9   k41 ; k41 = "chest"
+.line	273	gettable     r22   r22   k43 ; k43 = "type"
+.line	273	settable     r21   k42   r22 ; k42 = "chest_type"
+.line	274	gettable     r21    r0    k6 ; k6 = "save_data"
+.line	274	gettable     r22    r9   k41 ; k41 = "chest"
+.line	274	gettable     r22   r22   k30 ; k30 = "stage"
+.line	274	settable     r21   k44   r22 ; k44 = "stage_idx"
+.line	274	jmp            0  l143
+.label	l132
+.line	275	gettable     r21    r9   k30 ; k30 = "stage"
+.line	275	test         r21     0
+.line	275	jmp            0  l143
+.line	276	gettable     r21    r0    k6 ; k6 = "save_data"
+.line	276	gettable     r22    r9   k30 ; k30 = "stage"
+.line	276	gettable     r22   r22   k41 ; k41 = "chest"
+.line	276	settable     r21   k42   r22 ; k42 = "chest_type"
+.line	277	gettable     r21    r0    k6 ; k6 = "save_data"
+.line	277	gettable     r22    r9   k30 ; k30 = "stage"
+.line	277	gettable     r22   r22   k31 ; k31 = "idx"
+.line	277	settable     r21   k44   r22 ; k44 = "stage_idx"
+.label	l143
+.line	281	gettabup     r21    u1   k16 ; k16 = "guild_chest_stages"
+.line	281	gettable     r21   r21   k17 ; k17 = "by_stage_sorted"
+.line	281	gettable     r21   r21   k32 ; k32 = 1
+.line	281	gettable     r21   r21   k45 ; k45 = "chest_type_name"
+.line	281	test         r21     1
+.line	281	jmp            0  l150
+.line	281	loadk        r21   k46 ; k46 = "silver"
+.label	l150
+.line	294	closure      r22    f0
+.line	296	loadk        r23   k32 ; k32 = 1
+.line	296	loadk        r24   k47 ; k47 = 4
+.line	296	loadk        r25   k32 ; k32 = 1
+.line	296	forprep      r23  l162
+.label	l155
+.line	297	gettable     r27    r0   k33 ; k33 = "_layout"
+.line	297	self         r27   r27   k34 ; k34 = "findWidget"
+.line	297	loadk        r29   k48 ; k48 = "scene_"
+.line	297	move         r30   r26
+.line	297	concat       r29   r29   r30
+.line	297	call         r27     3     2
+.line	297	settable     r27   k49   k50 ; k50 = nil
+.label	l162
+.line	296	forloop      r23  l155
+.line	300	settable     r13   k51   k52 ; k52 = true
+.line	301	gettable     r23    r9   k20 ; k20 = "state"
+.line	301	gettabup     r24    u5   k53 ; k53 = "guild_chest_state"
+.line	301	gettable     r24   r24   k54 ; k54 = "ready"
+.line	301	eq             1   r23   r24
+.line	301	jmp            0  l170
+.line	301	loadbool     r23     0     1
+.label	l170
+.line	301	loadbool     r23     1     0
+.line	301	settable     r17   k51   r23 ; k51 = "visible"
+.line	302	gettable     r23    r0   k33 ; k33 = "_layout"
+.line	302	self         r23   r23   k34 ; k34 = "findWidget"
+.line	302	loadk        r25   k55 ; k55 = "label_4"
+.line	302	call         r23     3     2
+.line	303	gettable     r24    r9   k20 ; k20 = "state"
+.line	303	gettabup     r25    u5   k53 ; k53 = "guild_chest_state"
+.line	303	gettable     r25   r25   k54 ; k54 = "ready"
+.line	303	eq             1   r24   r25
+.line	303	jmp            0  l182
+.line	303	loadbool     r24     0     1
+.label	l182
+.line	303	loadbool     r24     1     0
+.line	303	settable     r23   k51   r24 ; k51 = "visible"
+.line	305	gettable     r24    r9   k20 ; k20 = "state"
+.line	305	gettabup     r25    u5   k53 ; k53 = "guild_chest_state"
+.line	305	gettable     r25   r25   k56 ; k56 = "none"
+.line	305	eq             1   r24   r25
+.line	305	jmp            0  l199
+.line	306	gettable     r24    r9   k20 ; k20 = "state"
+.line	306	gettabup     r25    u5   k53 ; k53 = "guild_chest_state"
+.line	306	gettable     r25   r25   k57 ; k57 = "anonce"
+.line	306	eq             1   r24   r25
+.line	306	jmp            0  l199
+.line	307	gettable     r24    r9   k20 ; k20 = "state"
+.line	307	gettabup     r25    u5   k53 ; k53 = "guild_chest_state"
+.line	307	gettable     r25   r25   k54 ; k54 = "ready"
+.line	307	eq             0   r24   r25
+.line	307	jmp            0  l317
+.label	l199
+.line	309	settable     r13   k58   k59 ; k59 = false
+.line	310	settable     r14   k51   k59 ; k59 = false
+.line	311	settable     r15   k51   k52 ; k52 = true
+.line	313	self         r24   r15   k34 ; k34 = "findWidget"
+.line	313	loadk        r26   k60 ; k60 = "soul_icon"
+.line	313	call         r24     3     2
+.line	314	gettable     r25    r0   k33 ; k33 = "_layout"
+.line	314	self         r25   r25   k34 ; k34 = "findWidget"
+.line	314	loadk        r27   k61 ; k61 = "label_1"
+.line	314	call         r25     3     2
+.line	315	gettable     r26    r0   k33 ; k33 = "_layout"
+.line	315	self         r26   r26   k34 ; k34 = "findWidget"
+.line	315	loadk        r28   k62 ; k62 = "label_2"
+.line	315	call         r26     3     2
+.line	316	gettable     r27    r0   k33 ; k33 = "_layout"
+.line	316	self         r27   r27   k34 ; k34 = "findWidget"
+.line	316	loadk        r29   k63 ; k63 = "label_3"
+.line	316	call         r27     3     2
+.line	318	gettable     r28    r9   k20 ; k20 = "state"
+.line	318	gettabup     r29    u5   k53 ; k53 = "guild_chest_state"
+.line	318	gettable     r29   r29   k57 ; k57 = "anonce"
+.line	318	eq             0   r28   r29
+.line	318	jmp            0  l246
+.line	320	settable     r16   k64   k65 ; k65 = ""
+.line	321	settable     r24   k51   k59 ; k59 = false
+.line	322	settable     r18   k51   k52 ; k52 = true
+.line	323	gettabup     r28    u2   k66 ; k66 = "TRSTR"
+.line	323	gettable     r28   r28   k67 ; k67 = "guild_chest.name!"
+.line	323	settable     r25   k64   r28 ; k64 = "caption"
+.line	324	gettabup     r28    u2   k66 ; k66 = "TRSTR"
+.line	324	gettable     r28   r28   k68 ; k68 = "guild_chest.descr"
+.line	324	settable     r26   k64   r28 ; k64 = "caption"
+.line	325	self         r28    r0   k69 ; k69 = "update_anonce"
+.line	325	move         r30    r9
+.line	325	move         r31    r6
+.line	325	call         r28     4     1
+.line	326	gettable     r28    r0   k33 ; k33 = "_layout"
+.line	326	self         r28   r28   k34 ; k34 = "findWidget"
+.line	326	loadk        r30   k70 ; k70 = "scene_1"
+.line	326	call         r28     3     2
+.line	326	move         r19   r28
+.line	327	move         r28   r22
+.line	327	move         r29   r19
+.line	327	loadk        r30   k71 ; k71 = 0.25
+.line	327	loadk        r31   k72 ; k72 = "static"
+.line	327	call         r28     4     1
+.line	327	jmp            0  l543
+.label	l246
+.line	328	gettable     r28    r9   k20 ; k20 = "state"
+.line	328	gettabup     r29    u5   k53 ; k53 = "guild_chest_state"
+.line	328	gettable     r29   r29   k54 ; k54 = "ready"
+.line	328	eq             0   r28   r29
+.line	328	jmp            0  l274
+.line	329	settable     r13   k58   k52 ; k52 = true
+.line	330	settable     r24   k51   k52 ; k52 = true
+.line	331	settable     r18   k51   k59 ; k59 = false
+.line	332	settable     r16   k64   k65 ; k65 = ""
+.line	333	self         r28    r0   k73 ; k73 = "update_ready"
+.line	333	move         r30    r9
+.line	333	move         r31    r6
+.line	333	call         r28     4     1
+.line	334	settable     r25   k64   k65 ; k65 = ""
+.line	335	settable     r26   k64   k65 ; k65 = ""
+.line	336	gettable     r28    r0   k33 ; k33 = "_layout"
+.line	336	self         r28   r28   k34 ; k34 = "findWidget"
+.line	336	loadk        r30   k74 ; k74 = "scene_2"
+.line	336	call         r28     3     2
+.line	336	move         r19   r28
+.line	337	move         r28   r22
+.line	337	move         r29   r19
+.line	337	loadk        r30   k71 ; k71 = 0.25
+.line	337	loadk        r31   k75 ; k75 = "jamp"
+.line	337	gettable     r32    r9   k41 ; k41 = "chest"
+.line	337	gettable     r32   r32   k43 ; k43 = "type"
+.line	337	call         r28     5     1
+.line	337	jmp            0  l543
+.label	l274
+.line	338	gettable     r28    r9   k20 ; k20 = "state"
+.line	338	gettabup     r29    u5   k53 ; k53 = "guild_chest_state"
+.line	338	gettable     r29   r29   k56 ; k56 = "none"
+.line	338	eq             0   r28   r29
+.line	338	jmp            0  l543
+.line	339	gettabup     r28    u2   k66 ; k66 = "TRSTR"
+.line	339	gettable     r28   r28   k67 ; k67 = "guild_chest.name!"
+.line	339	settable     r25   k64   r28 ; k64 = "caption"
+.line	340	gettabup     r28    u2   k66 ; k66 = "TRSTR"
+.line	340	gettable     r28   r28   k76 ; k76 = "guild_chest.default_" (truncated)
+.line	340	settable     r26   k64   r28 ; k64 = "caption"
+.line	341	gettabup     r28    u0   k11 ; k11 = "instance"
+.line	341	gettable     r28   r28   k77 ; k77 = "model"
+.line	341	gettable     r28   r28   k13 ; k13 = "actions"
+.line	341	gettable     r28   r28   k15 ; k15 = "guild_chest"
+.line	341	gettable     r28   r28    k8 ; k8 = "action_id"
+.line	342	test         r28     0
+.line	342	jmp            0  l300
+.line	342	gettable     r29    r0    k1 ; k1 = "guild_created_at"
+.line	342	lt             0   r28   r29
+.line	342	jmp            0  l300
+.line	343	gettabup     r29    u2   k66 ; k66 = "TRSTR"
+.line	343	gettable     r29   r29   k78 ; k78 = "guild_chest.you_are_" (truncated)
+.line	343	settable     r27   k64   r29 ; k64 = "caption"
+.line	344	settable     r18   k51   k59 ; k59 = false
+.line	344	jmp            0  l304
+.label	l300
+.line	346	gettabup     r29    u2   k66 ; k66 = "TRSTR"
+.line	346	gettable     r29   r29   k79 ; k79 = "guild_chest.default_" (truncated)
+.line	346	settable     r27   k64   r29 ; k64 = "caption"
+.line	347	settable     r18   k51   k52 ; k52 = true
+.label	l304
+.line	349	settable     r16   k64   k65 ; k65 = ""
+.line	350	settable     r24   k51   k59 ; k59 = false
+.line	351	gettable     r29    r0   k33 ; k33 = "_layout"
+.line	351	self         r29   r29   k34 ; k34 = "findWidget"
+.line	351	loadk        r31   k70 ; k70 = "scene_1"
+.line	351	call         r29     3     2
+.line	351	move         r19   r29
+.line	352	move         r29   r22
+.line	352	move         r30   r19
+.line	352	loadk        r31   k71 ; k71 = 0.25
+.line	352	loadk        r32   k72 ; k72 = "static"
+.line	352	call         r29     4     1
+.line	353	jmp            0  l543
+.label	l317
+.line	355	settable     r14   k51   k52 ; k52 = true
+.line	356	settable     r15   k51   k59 ; k59 = false
+.line	357	gettable     r24    r0   k80 ; k80 = "compact_mode"
+.line	357	not          r24   r24
+.line	357	settable     r18   k51   r24 ; k51 = "visible"
+.line	359	gettable     r24    r0   k33 ; k33 = "_layout"
+.line	359	self         r24   r24   k34 ; k34 = "findWidget"
+.line	359	loadk        r26   k81 ; k81 = "souls_progress"
+.line	359	call         r24     3     2
+.line	360	gettable     r25    r0   k33 ; k33 = "_layout"
+.line	360	self         r25   r25   k34 ; k34 = "findWidget"
+.line	360	loadk        r27   k82 ; k82 = "souls_progress_label"
+.line	360	call         r25     3     2
+.line	361	gettable     r26    r0   k33 ; k33 = "_layout"
+.line	361	self         r26   r26   k34 ; k34 = "findWidget"
+.line	361	loadk        r28   k83 ; k83 = "have_all_label"
+.line	361	call         r26     3     2
+.line	362	gettable     r27    r0   k33 ; k33 = "_layout"
+.line	362	self         r27   r27   k34 ; k34 = "findWidget"
+.line	362	loadk        r29   k84 ; k84 = "finish_time_label"
+.line	362	call         r27     3     2
+.line	363	gettable     r28    r0   k33 ; k33 = "_layout"
+.line	363	self         r28   r28   k34 ; k34 = "findWidget"
+.line	363	loadk        r30   k85 ; k85 = "header"
+.line	363	call         r28     3     2
+.line	365	settable     r27   k51   k52 ; k52 = true
+.line	366	settable     r24   k86   r12 ; k86 = "progressRange"
+.line	367	settable     r24   k87   r11 ; k87 = "progressPosition"
+.line	368	gettabup     r29    u6   k88 ; k88 = "int_to_string"
+.line	368	move         r30   r11
+.line	368	call         r29     2     2
+.line	368	loadk        r30   k89 ; k89 = " / "
+.line	368	gettabup     r31    u6   k88 ; k88 = "int_to_string"
+.line	368	move         r32   r12
+.line	368	call         r31     2     2
+.line	368	concat       r29   r29   r31
+.line	368	settable     r25   k64   r29 ; k64 = "caption"
+.line	370	settable     r16   k64   k65 ; k65 = ""
+.line	376	settable     r26   k51   k59 ; k59 = false
+.line	378	gettable     r29    r0   k33 ; k33 = "_layout"
+.line	378	self         r29   r29   k34 ; k34 = "findWidget"
+.line	378	loadk        r31   k90 ; k90 = "scene_4"
+.line	378	call         r29     3     2
+.line	378	move         r19   r29
+.line	380	gettable     r29    r9   k20 ; k20 = "state"
+.line	380	gettabup     r30    u5   k53 ; k53 = "guild_chest_state"
+.line	380	gettable     r30   r30   k91 ; k91 = "collect_souls"
+.line	380	eq             0   r29   r30
+.line	380	jmp            0  l453
+.line	382	gettabup     r29    u0   k11 ; k11 = "instance"
+.line	382	gettable     r29   r29   k77 ; k77 = "model"
+.line	382	gettable     r29   r29   k13 ; k13 = "actions"
+.line	382	gettable     r29   r29   k15 ; k15 = "guild_chest"
+.line	382	gettable     r29   r29    k8 ; k8 = "action_id"
+.line	383	test          r2     0
+.line	383	jmp            0  l375
+.line	383	eq             1   r29    r4
+.line	383	jmp            0  l378
+.label	l375
+.line	383	eq             1    r4    k3 ; k3 = 0
+.line	383	jmp            0  l378
+.line	383	loadbool     r30     0     1
+.label	l378
+.line	383	loadbool     r30     1     0
+.line	384	gettabup     r31    u0   k11 ; k11 = "instance"
+.line	384	gettable     r31   r31   k77 ; k77 = "model"
+.line	384	gettable     r31   r31   k92 ; k92 = "user"
+.line	384	gettable     r31   r31   k93 ; k93 = "stats"
+.line	384	gettable     r31   r31   k94 ; k94 = "guild_join_time"
+.line	385	test         r31     0
+.line	385	jmp            0  l392
+.line	386	test         r30     0
+.line	386	jmp            0  l392
+.line	386	lt             1   r31    r4
+.line	386	jmp            0  l391
+.line	386	loadbool     r30     0     1
+.label	l391
+.line	386	loadbool     r30     1     0
+.label	l392
+.line	389	testset      r32    r2     0
+.line	389	jmp            0  l395
+.line	389	not          r32   r30
+.label	l395
+.line	389	settable     r26   k51   r32 ; k51 = "visible"
+.line	390	test          r2     0
+.line	390	jmp            0  l400
+.line	390	testset      r32   r30     1
+.line	390	jmp            0  l401
+.label	l400
+.line	390	not          r32    r2
+.label	l401
+.line	390	settable     r27   k51   r32 ; k51 = "visible"
+.line	391	gettabup     r32    u3   k95 ; k95 = "format"
+.line	391	newtable     r33     1     2
+.line	392	gettabup     r34    u2   k66 ; k66 = "TRSTR"
+.line	392	gettable     r34   r34   k96 ; k96 = "guild_chest.stage"
+.line	393	gettabup     r35    u6   k88 ; k88 = "int_to_string"
+.line	393	gettable     r36    r9   k30 ; k30 = "stage"
+.line	393	gettable     r36   r36   k31 ; k31 = "idx"
+.line	393	call         r35     2     2
+.line	393	settable     r33   k97   r35 ; k97 = "current"
+.line	394	gettabup     r35    u6   k88 ; k88 = "int_to_string"
+.line	394	move         r36   r10
+.line	394	call         r35     2     2
+.line	394	settable     r33   k98   r35 ; k98 = "max"
+.line	395	setlist      r33     1     1
+.line	391	call         r32     2     2
+.line	396	gettable     r33    r0   k33 ; k33 = "_layout"
+.line	396	self         r33   r33   k34 ; k34 = "findWidget"
+.line	396	loadk        r35   k99 ; k99 = "stage_label"
+.line	396	call         r33     3     2
+.line	397	loadk        r34  k100 ; k100 = "#ffffff"
+.line	397	move         r35   r32
+.line	397	concat       r34   r34   r35
+.line	397	settable     r33   k64   r34 ; k64 = "caption"
+.line	398	settable     r33   k51   r30 ; k51 = "visible"
+.line	399	settable     r13   k58   k52 ; k52 = true
+.line	400	self         r34    r0  k101 ; k101 = "update_collect_souls"
+.line	400	move         r36    r9
+.line	400	move         r37    r6
+.line	400	call         r34     4     1
+.line	401	gettabup     r34    u2   k66 ; k66 = "TRSTR"
+.line	401	gettable     r34   r34  k102 ; k102 = "guild_chest.name"
+.line	401	settable     r28   k64   r34 ; k64 = "caption"
+.line	402	move         r34   r22
+.line	402	move         r35   r19
+.line	402	loadk        r36  k103 ; k103 = 0.2
+.line	402	loadk        r37   k72 ; k72 = "static"
+.line	402	gettable     r38    r0    k6 ; k6 = "save_data"
+.line	402	gettable     r38   r38   k42 ; k42 = "chest_type"
+.line	402	call         r34     5     1
+.line	403	test          r5     0
+.line	403	jmp            0  l543
+.line	403	test          r2     0
+.line	403	jmp            0  l543
+.line	404	eq             1    r5    r3
+.line	404	jmp            0  l543
+.line	405	gettable     r34    r0  k104 ; k104 = "_update_guild_at"
+.line	405	test         r34     1
+.line	405	jmp            0  l543
+.line	406	add          r34    r6  k105 ; k105 = 10
+.line	406	settable      r0  k104   r34 ; k104 = "_update_guild_at"
+.line	408	jmp            0  l543
+.label	l453
+.line	409	gettable     r29    r9   k20 ; k20 = "state"
+.line	409	gettabup     r30    u5   k53 ; k53 = "guild_chest_state"
+.line	409	gettable     r30   r30  k106 ; k106 = "wait"
+.line	409	eq             0   r29   r30
+.line	409	jmp            0  l493
+.line	410	gettabup     r29    u0   k11 ; k11 = "instance"
+.line	410	gettable     r29   r29   k77 ; k77 = "model"
+.line	410	gettable     r29   r29   k13 ; k13 = "actions"
+.line	410	gettable     r29   r29   k15 ; k15 = "guild_chest"
+.line	410	gettable     r29   r29    k8 ; k8 = "action_id"
+.line	411	gettabup     r30    u0   k11 ; k11 = "instance"
+.line	411	gettable     r30   r30   k77 ; k77 = "model"
+.line	411	gettable     r30   r30   k13 ; k13 = "actions"
+.line	411	gettable     r30   r30   k15 ; k15 = "guild_chest"
+.line	411	gettable     r30   r30    k7 ; k7 = "souls"
+.line	413	eq             0   r29    r4
+.line	413	jmp            0  l472
+.line	414	lt             1    k3   r30 ; k3 = 0
+.line	414	jmp            0  l473
+.label	l472
+.line	414	loadbool     r31     0     1
+.label	l473
+.line	414	loadbool     r31     1     0
+.line	416	not          r32   r31
+.line	416	settable     r26   k51   r32 ; k51 = "visible"
+.line	417	settable     r27   k51   r31 ; k51 = "visible"
+.line	419	settable     r13   k58   k59 ; k59 = false
+.line	420	self         r32    r0  k107 ; k107 = "update_wait"
+.line	420	move         r34    r9
+.line	420	move         r35    r6
+.line	420	call         r32     4     1
+.line	421	gettabup     r32    u2   k66 ; k66 = "TRSTR"
+.line	421	gettable     r32   r32  k108 ; k108 = "guild_chest.finished"
+.line	421	settable     r28   k64   r32 ; k64 = "caption"
+.line	422	move         r32   r22
+.line	422	move         r33   r19
+.line	422	loadk        r34  k103 ; k103 = 0.2
+.line	422	loadk        r35   k72 ; k72 = "static"
+.line	422	gettable     r36    r0    k6 ; k6 = "save_data"
+.line	422	gettable     r36   r36   k42 ; k42 = "chest_type"
+.line	422	call         r32     5     1
+.line	422	jmp            0  l543
+.label	l493
+.line	423	gettable     r29    r9   k20 ; k20 = "state"
+.line	423	gettabup     r30    u5   k53 ; k53 = "guild_chest_state"
+.line	423	gettable     r30   r30  k109 ; k109 = "last"
+.line	423	eq             1   r29   r30
+.line	423	jmp            0  l503
+.line	424	gettable     r29    r9   k20 ; k20 = "state"
+.line	424	gettabup     r30    u5   k53 ; k53 = "guild_chest_state"
+.line	424	gettable     r30   r30  k110 ; k110 = "not_collected"
+.line	424	eq             0   r29   r30
+.line	424	jmp            0  l543
+.label	l503
+.line	425	settable     r13   k58   k59 ; k59 = false
+.line	426	loadk        r29  k100 ; k100 = "#ffffff"
+.line	426	gettabup     r30    u2   k66 ; k66 = "TRSTR"
+.line	426	gettable     r30   r30  k108 ; k108 = "guild_chest.finished"
+.line	426	concat       r29   r29   r30
+.line	426	settable     r27   k64   r29 ; k64 = "caption"
+.line	427	gettabup     r29    u2   k66 ; k66 = "TRSTR"
+.line	427	gettable     r29   r29  k111 ; k111 = "guild_chest.last_res" (truncated)
+.line	427	settable     r28   k64   r29 ; k64 = "caption"
+.line	428	gettabup     r29    u3   k95 ; k95 = "format"
+.line	428	newtable     r30     1     2
+.line	429	gettabup     r31    u2   k66 ; k66 = "TRSTR"
+.line	429	gettable     r31   r31   k96 ; k96 = "guild_chest.stage"
+.line	430	gettabup     r32    u6   k88 ; k88 = "int_to_string"
+.line	430	gettable     r33    r9   k30 ; k30 = "stage"
+.line	430	gettable     r33   r33   k31 ; k31 = "idx"
+.line	430	call         r32     2     2
+.line	430	settable     r30   k97   r32 ; k97 = "current"
+.line	431	gettabup     r32    u6   k88 ; k88 = "int_to_string"
+.line	431	move         r33   r10
+.line	431	call         r32     2     2
+.line	431	settable     r30   k98   r32 ; k98 = "max"
+.line	432	setlist      r30     1     1
+.line	428	call         r29     2     2
+.line	433	gettable     r30    r0   k33 ; k33 = "_layout"
+.line	433	self         r30   r30   k34 ; k34 = "findWidget"
+.line	433	loadk        r32   k99 ; k99 = "stage_label"
+.line	433	call         r30     3     2
+.line	433	loadk        r31  k100 ; k100 = "#ffffff"
+.line	433	move         r32   r29
+.line	433	concat       r31   r31   r32
+.line	433	settable     r30   k64   r31 ; k64 = "caption"
+.line	434	move         r30   r22
+.line	434	move         r31   r19
+.line	434	loadk        r32  k103 ; k103 = 0.2
+.line	434	loadk        r33   k72 ; k72 = "static"
+.line	434	gettable     r34    r0    k6 ; k6 = "save_data"
+.line	434	gettable     r34   r34   k42 ; k42 = "chest_type"
+.line	434	call         r30     5     1
+.line	434	jmp            0  l543
+.label	l543
+.line	439	self         r24    r0  k112 ; k112 = "check_update_time"
+.line	439	move         r26    r9
+.line	439	call         r24     3     1
+.line	440	return        r9     2
+.line	441	return        r0     1
+
+.function	main/f13/f0
+
+.linedefined	283
+.lastlinedefined	294
+.numparams	4
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	20	true
+.upvalue	null	21	true
+
+.constant	k0	"load"
+.constant	k1	"type"
+.constant	k2	"shadow"
+.constant	k3	true
+.constant	k4	"scale"
+.constant	k5	"widget"
+.constant	k6	"pos"
+.constant	k7	"width"
+.constant	k8	2
+.constant	k9	"height"
+.constant	k10	15
+.constant	k11	"play"
+
+.line	285	getupval      r4    u0
+.line	285	self          r4    r4    k0 ; k0 = "load"
+.line	285	newtable      r6     0     5
+.line	286	testset       r7    r3     1
+.line	286	jmp            0    l7
+.line	286	getupval      r7    u1
+.label	l7
+.line	286	settable      r6    k1    r7 ; k1 = "type"
+.line	287	settable      r6    k2    k3 ; k3 = true
+.line	288	settable      r6    k4    r1 ; k4 = "scale"
+.line	289	settable      r6    k5    r0 ; k5 = "widget"
+.line	290	newtable      r7     2     0
+.line	290	gettable      r8    r0    k7 ; k7 = "width"
+.line	290	div           r8    r8    k8 ; k8 = 2
+.line	290	gettable      r9    r0    k9 ; k9 = "height"
+.line	290	mul          r10   k10    r1 ; k10 = 15
+.line	290	sub           r9    r9   r10
+.line	290	setlist       r7     2     1
+.line	290	settable      r6    k6    r7 ; k6 = "pos"
+.line	285	call          r4     3     1
+.line	293	getupval      r4    u0
+.line	293	self          r4    r4   k11 ; k11 = "play"
+.line	293	move          r6    r2
+.line	293	loadbool      r7     1     0
+.line	293	call          r4     4     1
+.line	294	return        r0     1
+
+.function	main/f14
+
+.linedefined	443
+.lastlinedefined	458
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	7	true
+.upvalue	null	3	true
+
+.constant	k0	"state"
+.constant	k1	"guild_chest_state"
+.constant	k2	"ready"
+.constant	k3	"instance"
+.constant	k4	"model"
+.constant	k5	"actions"
+.constant	k6	"guild_chest"
+.constant	k7	"action"
+.constant	k8	0
+.constant	k9	"active"
+.constant	k10	"get_reward_ready_time"
+.constant	k11	"next_at"
+.constant	k12	"_time_for_updatde"
+.constant	k13	nil
+
+.line	444	gettable      r2    r1    k0 ; k0 = "state"
+.line	444	gettabup      r3    u0    k1 ; k1 = "guild_chest_state"
+.line	444	gettable      r3    r3    k2 ; k2 = "ready"
+.line	444	eq             0    r2    r3
+.line	444	jmp            0   l30
+.line	445	gettabup      r2    u1    k3 ; k3 = "instance"
+.line	445	gettable      r2    r2    k4 ; k4 = "model"
+.line	445	gettable      r2    r2    k5 ; k5 = "actions"
+.line	445	gettable      r2    r2    k6 ; k6 = "guild_chest"
+.line	446	gettable      r3    r1    k7 ; k7 = "action"
+.line	447	loadk         r4    k8 ; k8 = 0
+.line	448	gettable      r5    r3    k9 ; k9 = "active"
+.line	448	test          r5     0
+.line	448	jmp            0   l24
+.line	449	gettable      r5    r2   k10 ; k10 = "get_reward_ready_tim" (truncated)
+.line	449	move          r6    r3
+.line	449	call          r5     2     2
+.line	450	gettable      r6    r1   k11 ; k11 = "next_at"
+.line	450	test          r6     1
+.line	450	jmp            0   l22
+.line	450	loadk         r6    k8 ; k8 = 0
+.label	l22
+.line	450	add           r4    r6    r5
+.line	450	jmp            0   l28
+.label	l24
+.line	452	gettable      r5    r1   k11 ; k11 = "next_at"
+.line	452	testset       r4    r5     1
+.line	452	jmp            0   l28
+.line	452	loadk         r4    k8 ; k8 = 0
+.label	l28
+.line	454	settable      r0   k12    r4 ; k12 = "_time_for_updatde"
+.line	454	jmp            0   l31
+.label	l30
+.line	456	settable      r0   k12   k13 ; k13 = nil
+.label	l31
+.line	458	return        r0     1
+
+.function	main/f15
+
+.linedefined	460
+.lastlinedefined	489
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	5	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	8	true
+
+.constant	k0	"_window"
+.constant	k1	"thread"
+.constant	k2	"AddThread"
+
+.line	462	gettable      r1    r0    k0 ; k0 = "_window"
+.line	462	gettable      r1    r1    k1 ; k1 = "thread"
+.line	462	self          r1    r1    k2 ; k2 = "AddThread"
+.line	488	closure       r3    f0
+.line	462	call          r1     3     1
+.line	489	return        r0     1
+
+.function	main/f15/f0
+
+.linedefined	462
+.lastlinedefined	488
+.numparams	0
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+.upvalue	null	3	false
+.upvalue	null	0	true
+
+.constant	k0	"open_guild_chest"
+.constant	k1	"instance"
+.constant	k2	"execute_drop"
+.constant	k3	"guild"
+.constant	k4	"get_cached_info"
+.constant	k5	0
+.constant	k6	"ipairs"
+.constant	k7	"members"
+.constant	k8	"guild_chest_action_active"
+.constant	k9	"guild_chest_souls"
+.constant	k10	1
+.constant	k11	"send_stat"
+.constant	k12	"value"
+.constant	k13	"count"
+.constant	k14	"animate_open"
+.constant	k15	"save_data"
+.constant	k16	"chest"
+.constant	k17	"type"
+.constant	k18	"rewards"
+.constant	k19	"level"
+
+.line	463	gettabup      r0    u0    k0 ; k0 = "open_guild_chest"
+.line	463	newtable      r1     0     0
+.line	463	call          r0     2     2
+.line	464	test          r0     0
+.line	464	jmp            0   l55
+.line	465	gettabup      r1    u1    k1 ; k1 = "instance"
+.line	465	self          r1    r1    k2 ; k2 = "execute_drop"
+.line	465	move          r3    r0
+.line	465	call          r1     3     2
+.line	466	test          r1     0
+.line	466	jmp            0   l55
+.line	467	gettabup      r2    u1    k1 ; k1 = "instance"
+.line	467	gettable      r2    r2    k3 ; k3 = "guild"
+.line	468	self          r3    r2    k4 ; k4 = "get_cached_info"
+.line	468	call          r3     2     2
+.line	468	test          r3     1
+.line	468	jmp            0   l19
+.line	468	newtable      r3     0     0
+.label	l19
+.line	469	loadk         r4    k5 ; k5 = 0
+.line	470	gettabup      r5    u2    k6 ; k6 = "ipairs"
+.line	470	gettable      r6    r3    k7 ; k7 = "members"
+.line	470	test          r6     1
+.line	470	jmp            0   l25
+.line	470	newtable      r6     0     0
+.label	l25
+.line	470	call          r5     2     4
+.line	470	jmp            0   l34
+.label	l27
+.line	471	gettable     r10    r9    k8 ; k8 = "guild_chest_action_a" (truncated)
+.line	471	test         r10     0
+.line	471	jmp            0   l34
+.line	471	gettable     r10    r9    k9 ; k9 = "guild_chest_souls"
+.line	471	lt             0    k5   r10 ; k5 = 0
+.line	471	jmp            0   l34
+.line	472	add           r4    r4   k10 ; k10 = 1
+.label	l34
+.line	470	tforcall      r5     2
+.line	470	tforloop      r7   l27
+.line	475	gettabup      r5    u3   k11 ; k11 = "send_stat"
+.line	475	move          r6    r0
+.line	475	loadk         r7    k3 ; k3 = "guild"
+.line	475	newtable      r8     0     2
+.line	476	gettable      r9    r3    k9 ; k9 = "guild_chest_souls"
+.line	476	settable      r8   k12    r9 ; k12 = "value"
+.line	477	settable      r8   k13    r4 ; k13 = "count"
+.line	475	call          r5     4     1
+.line	480	getupval      r5    u4
+.line	480	self          r5    r5   k14 ; k14 = "animate_open"
+.line	480	gettabup      r7    u4   k15 ; k15 = "save_data"
+.line	480	gettable      r7    r7   k16 ; k16 = "chest"
+.line	481	gettable      r8    r0   k16 ; k16 = "chest"
+.line	481	gettable      r8    r8   k17 ; k17 = "type"
+.line	482	gettable      r9    r0   k18 ; k18 = "rewards"
+.line	483	gettable     r10    r0   k16 ; k16 = "chest"
+.line	483	gettable     r10   r10   k19 ; k19 = "level"
+.line	484	move         r11    r1
+.line	480	call          r5     7     1
+.label	l55
+.line	488	return        r0     1
+
+.function	main/f16
+
+.linedefined	491
+.lastlinedefined	505
+.numparams	6
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	8	true
+
+.constant	k0	"scale"
+.constant	k1	"get_scale"
+.constant	k2	"chest_pos"
+.constant	k3	"get_absolute_position"
+.constant	k4	"type"
+.constant	k5	"league"
+.constant	k6	"destroy"
+.constant	k7	"show"
+.constant	k8	"wait_close"
+.constant	k9	"setup"
+.constant	k10	"save_data"
+.constant	k11	"guild"
+
+.line	492	newtable      r6     0     4
+.line	493	self          r7    r1    k1 ; k1 = "get_scale"
+.line	493	call          r7     2     2
+.line	493	settable      r6    k0    r7 ; k0 = "scale"
+.line	494	self          r7    r1    k3 ; k3 = "get_absolute_positio" (truncated)
+.line	494	call          r7     2     2
+.line	494	settable      r6    k2    r7 ; k2 = "chest_pos"
+.line	495	settable      r6    k4    r2 ; k4 = "type"
+.line	496	settable      r6    k5    r4 ; k5 = "league"
+.line	498	self          r7    r1    k6 ; k6 = "destroy"
+.line	498	call          r7     2     1
+.line	500	getupval      r7    u0
+.line	500	move          r8    r6
+.line	500	newtable      r9     1     0
+.line	500	move         r10    r3
+.line	500	setlist       r9     1     1
+.line	500	move         r10    r5
+.line	500	call          r7     4     2
+.line	501	self          r8    r7    k7 ; k7 = "show"
+.line	501	call          r8     2     1
+.line	502	self          r8    r7    k8 ; k8 = "wait_close"
+.line	502	call          r8     2     1
+.line	504	self          r8    r0    k9 ; k9 = "setup"
+.line	504	gettable     r10    r0   k10 ; k10 = "save_data"
+.line	504	gettable     r10   r10   k11 ; k11 = "guild"
+.line	504	call          r8     3     1
+.line	505	return        r0     1
+
+.function	main/f17
+
+.linedefined	507
+.lastlinedefined	513
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/guild/events/chest.lua"
+
+.constant	k0	"_time"
+.constant	k1	0
+.constant	k2	1
+.constant	k3	"timer_update"
+
+.line	508	gettable      r2    r0    k0 ; k0 = "_time"
+.line	508	sub           r2    r2    r1
+.line	508	settable      r0    k0    r2 ; k0 = "_time"
+.line	509	gettable      r2    r0    k0 ; k0 = "_time"
+.line	509	lt             0    r2    k1 ; k1 = 0
+.line	509	jmp            0   l10
+.line	510	settable      r0    k0    k2 ; k2 = 1
+.line	511	self          r2    r0    k3 ; k3 = "timer_update"
+.line	511	call          r2     2     1
+.label	l10
+.line	513	return        r0     1
+
+.function	main/f18
+
+.linedefined	515
+.lastlinedefined	536
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	3	true
+.upvalue	null	7	true
+
+.constant	k0	"save_data"
+.constant	k1	"instance"
+.constant	k2	"server_time"
+.constant	k3	"get_info"
+.constant	k4	"souls"
+.constant	k5	"is_my"
+.constant	k6	"action_id"
+.constant	k7	"state"
+.constant	k8	"guild_chest_state"
+.constant	k9	"anonce"
+.constant	k10	"update_anonce"
+.constant	k11	"collect_souls"
+.constant	k12	"update_collect_souls"
+.constant	k13	"wait"
+.constant	k14	"update_wait"
+.constant	k15	"ready"
+.constant	k16	"update_ready"
+.constant	k17	"_time_for_updatde"
+.constant	k18	"update_data"
+
+.line	516	gettable      r1    r0    k0 ; k0 = "save_data"
+.line	516	test          r1     1
+.line	516	jmp            0    l5
+.line	517	return        r0     1
+.label	l5
+.line	519	gettabup      r1    u0    k1 ; k1 = "instance"
+.line	519	self          r1    r1    k2 ; k2 = "server_time"
+.line	519	call          r1     2     2
+.line	520	self          r2    r0    k3 ; k3 = "get_info"
+.line	520	move          r4    r1
+.line	521	gettable      r5    r0    k0 ; k0 = "save_data"
+.line	521	gettable      r5    r5    k4 ; k4 = "souls"
+.line	522	gettable      r6    r0    k0 ; k0 = "save_data"
+.line	522	gettable      r6    r6    k5 ; k5 = "is_my"
+.line	523	gettable      r7    r0    k0 ; k0 = "save_data"
+.line	523	gettable      r7    r7    k6 ; k6 = "action_id"
+.line	520	call          r2     6     2
+.line	524	gettable      r3    r2    k7 ; k7 = "state"
+.line	524	gettabup      r4    u1    k8 ; k8 = "guild_chest_state"
+.line	524	gettable      r4    r4    k9 ; k9 = "anonce"
+.line	524	eq             0    r3    r4
+.line	524	jmp            0   l27
+.line	525	self          r3    r0   k10 ; k10 = "update_anonce"
+.line	525	move          r5    r2
+.line	525	move          r6    r1
+.line	525	call          r3     4     1
+.line	525	jmp            0   l56
+.label	l27
+.line	526	gettable      r3    r2    k7 ; k7 = "state"
+.line	526	gettabup      r4    u1    k8 ; k8 = "guild_chest_state"
+.line	526	gettable      r4    r4   k11 ; k11 = "collect_souls"
+.line	526	eq             0    r3    r4
+.line	526	jmp            0   l37
+.line	527	self          r3    r0   k12 ; k12 = "update_collect_souls"
+.line	527	move          r5    r2
+.line	527	move          r6    r1
+.line	527	call          r3     4     1
+.line	527	jmp            0   l56
+.label	l37
+.line	528	gettable      r3    r2    k7 ; k7 = "state"
+.line	528	gettabup      r4    u1    k8 ; k8 = "guild_chest_state"
+.line	528	gettable      r4    r4   k13 ; k13 = "wait"
+.line	528	eq             0    r3    r4
+.line	528	jmp            0   l47
+.line	529	self          r3    r0   k14 ; k14 = "update_wait"
+.line	529	move          r5    r2
+.line	529	move          r6    r1
+.line	529	call          r3     4     1
+.line	529	jmp            0   l56
+.label	l47
+.line	530	gettable      r3    r2    k7 ; k7 = "state"
+.line	530	gettabup      r4    u1    k8 ; k8 = "guild_chest_state"
+.line	530	gettable      r4    r4   k15 ; k15 = "ready"
+.line	530	eq             0    r3    r4
+.line	530	jmp            0   l56
+.line	531	self          r3    r0   k16 ; k16 = "update_ready"
+.line	531	move          r5    r2
+.line	531	move          r6    r1
+.line	531	call          r3     4     1
+.label	l56
+.line	533	gettable      r3    r0   k17 ; k17 = "_time_for_updatde"
+.line	533	test          r3     0
+.line	533	jmp            0   l64
+.line	533	gettable      r3    r0   k17 ; k17 = "_time_for_updatde"
+.line	533	lt             0    r3    r1
+.line	533	jmp            0   l64
+.line	534	self          r3    r0   k18 ; k18 = "update_data"
+.line	534	call          r3     2     1
+.label	l64
+.line	536	return        r0     1
+
+.function	main/f19
+
+.linedefined	538
+.lastlinedefined	560
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	3	true
+.upvalue	null	7	true
+
+.constant	k0	"save_data"
+.constant	k1	"instance"
+.constant	k2	"server_time"
+.constant	k3	"get_info"
+.constant	k4	"souls"
+.constant	k5	"is_my"
+.constant	k6	"action_id"
+.constant	k7	"state"
+.constant	k8	"setup"
+.constant	k9	"guild"
+.constant	k10	"guild_chest_state"
+.constant	k11	"anonce"
+.constant	k12	"update_anonce"
+.constant	k13	"collect_souls"
+.constant	k14	"update_collect_souls"
+.constant	k15	"wait"
+.constant	k16	"update_wait"
+
+.line	539	gettable      r1    r0    k0 ; k0 = "save_data"
+.line	539	test          r1     1
+.line	539	jmp            0    l5
+.line	540	return        r0     1
+.label	l5
+.line	543	gettabup      r1    u0    k1 ; k1 = "instance"
+.line	543	self          r1    r1    k2 ; k2 = "server_time"
+.line	543	call          r1     2     2
+.line	544	self          r2    r0    k3 ; k3 = "get_info"
+.line	544	move          r4    r1
+.line	545	gettable      r5    r0    k0 ; k0 = "save_data"
+.line	545	gettable      r5    r5    k4 ; k4 = "souls"
+.line	546	gettable      r6    r0    k0 ; k0 = "save_data"
+.line	546	gettable      r6    r6    k5 ; k5 = "is_my"
+.line	547	gettable      r7    r0    k0 ; k0 = "save_data"
+.line	547	gettable      r7    r7    k6 ; k6 = "action_id"
+.line	544	call          r2     6     2
+.line	548	gettable      r3    r2    k7 ; k7 = "state"
+.line	548	gettable      r4    r0    k0 ; k0 = "save_data"
+.line	548	gettable      r4    r4    k7 ; k7 = "state"
+.line	548	eq             1    r3    r4
+.line	548	jmp            0   l29
+.line	549	self          r3    r0    k8 ; k8 = "setup"
+.line	549	gettable      r5    r0    k0 ; k0 = "save_data"
+.line	549	gettable      r5    r5    k9 ; k9 = "guild"
+.line	549	call          r3     3     1
+.line	550	loadbool      r3     1     0
+.line	550	return        r3     2
+.line	550	jmp            0   l58
+.label	l29
+.line	552	gettable      r3    r2    k7 ; k7 = "state"
+.line	552	gettabup      r4    u1   k10 ; k10 = "guild_chest_state"
+.line	552	gettable      r4    r4   k11 ; k11 = "anonce"
+.line	552	eq             0    r3    r4
+.line	552	jmp            0   l39
+.line	553	self          r3    r0   k12 ; k12 = "update_anonce"
+.line	553	move          r5    r2
+.line	553	move          r6    r1
+.line	553	call          r3     4     1
+.line	553	jmp            0   l58
+.label	l39
+.line	554	gettable      r3    r2    k7 ; k7 = "state"
+.line	554	gettabup      r4    u1   k10 ; k10 = "guild_chest_state"
+.line	554	gettable      r4    r4   k13 ; k13 = "collect_souls"
+.line	554	eq             0    r3    r4
+.line	554	jmp            0   l49
+.line	555	self          r3    r0   k14 ; k14 = "update_collect_souls"
+.line	555	move          r5    r2
+.line	555	move          r6    r1
+.line	555	call          r3     4     1
+.line	555	jmp            0   l58
+.label	l49
+.line	556	gettable      r3    r2    k7 ; k7 = "state"
+.line	556	gettabup      r4    u1   k10 ; k10 = "guild_chest_state"
+.line	556	gettable      r4    r4   k15 ; k15 = "wait"
+.line	556	eq             0    r3    r4
+.line	556	jmp            0   l58
+.line	557	self          r3    r0   k16 ; k16 = "update_wait"
+.line	557	move          r5    r2
+.line	557	move          r6    r1
+.line	557	call          r3     4     1
+.label	l58
+.line	560	return        r0     1
+
+.function	main/f20
+
+.linedefined	562
+.lastlinedefined	567
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/guild/events/chest.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"save_data"
+.constant	k1	"chest_type"
+.constant	k2	"stage_idx"
+.constant	k3	"show"
+
+.line	563	gettable      r1    r0    k0 ; k0 = "save_data"
+.line	563	gettable      r1    r1    k1 ; k1 = "chest_type"
+.line	563	test          r1     0
+.line	563	jmp            0   l17
+.line	563	gettable      r1    r0    k0 ; k0 = "save_data"
+.line	563	gettable      r1    r1    k2 ; k2 = "stage_idx"
+.line	563	test          r1     0
+.line	563	jmp            0   l17
+.line	564	getupval      r1    u0
+.line	564	gettable      r2    r0    k0 ; k0 = "save_data"
+.line	564	gettable      r2    r2    k1 ; k1 = "chest_type"
+.line	564	gettable      r3    r0    k0 ; k0 = "save_data"
+.line	564	gettable      r3    r3    k2 ; k2 = "stage_idx"
+.line	564	call          r1     3     2
+.line	565	self          r2    r1    k3 ; k3 = "show"
+.line	565	call          r2     2     1
+.label	l17
+.line	567	return        r0     1
+
+.function	main/f21
+
+.linedefined	569
+.lastlinedefined	571
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/guild/events/chest.lua"
+
+.constant	k0	"setup"
+.constant	k1	"guild"
+
+.line	570	self          r2    r0    k0 ; k0 = "setup"
+.line	570	gettable      r4    r1    k1 ; k1 = "guild"
+.line	570	call          r2     3     1
+.line	571	return        r0     1
+

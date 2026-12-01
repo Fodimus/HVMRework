@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 72 100" layer="Overlapped" align="Top Left" name="hero">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 73 73" name="hero_cell">
+			<Property key="InheritsState" value="true" />
+			<Property key="NeedMouse" value="false" />
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="8 6 62 62" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" position="54 5 18 18" name="mercenary_icon" align="Right Top">
+				<UserString key="icon" value="icons.currency.gold" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="14 55 52 17" name="hero_stars" align="Bottom HStretch">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="StarsSkin" value="nx_common_hero_star" />
+				<UserString key="StarsSize" value="15 15" />
+			</Widget>
+			<Widget type="AnimatedWidget" position="0 52 20 20" skin="PanelEmpty" style="Overlapped" name="level_icon_star">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 0 20 20" name="level_icon" align="Bottom Left">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="MaskTextWidget" skin="ng_common_gold_label" style="Overlapped" position="10 36 62 16" name="died">
+				<Property key="Caption" value="#{dead}" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="ProgressBar" skin="nx_common_progress" position="8 74 62 14" name="progress">
+			<Property key="Colour" value="#33b7ff" />
+			<Widget type="TextBox" skin="nx_label_h4_ol" position="0 0 62 13" name="progress_label">
+				<Property key="Caption" value="#{MAX}" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="6 88 66 12" name="exp_add_label">
+			<Property key="Caption" value="#{hero_info.exp}" />
+		</Widget>
+	</Widget>
+</MyGUI>

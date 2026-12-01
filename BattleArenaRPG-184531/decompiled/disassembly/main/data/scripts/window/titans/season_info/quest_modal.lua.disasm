@@ -1,0 +1,1586 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	16
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"client.context"
+.constant	k3	"ui.anim.money_get"
+.constant	k4	"utils.time"
+.constant	k5	"ui.modal_base"
+.constant	k6	"ui.notification_popup"
+.constant	k7	"ui.utils"
+.constant	k8	"model.constants"
+.constant	k9	"model.defs"
+.constant	k10	"model.commands"
+.constant	k11	"window.titans.season_info.quest_item"
+.constant	k12	"client.utils"
+.constant	k13	"class"
+.constant	k14	"name"
+.constant	k15	"titans_pve_quest_modal"
+.constant	k16	62
+.constant	k17	"_init"
+.constant	k18	"on_show"
+.constant	k19	"get_model"
+.constant	k20	"fill_data"
+.constant	k21	"setup_ui"
+.constant	k22	"update_wnd_data"
+.constant	k23	"update_content"
+.constant	k24	"pass_panel_update"
+.constant	k25	"fill_pass_info"
+.constant	k26	"on_show_modal"
+.constant	k27	"on_close"
+.constant	k28	"update"
+.constant	k29	"get_pve_model"
+.constant	k30	"update_time"
+.constant	k31	"on_purchase_battle_pass_MouseButtonClick"
+.constant	k32	"purchase_battle_pass"
+.constant	k33	"show_progress_drop"
+.constant	k34	"drop_progress"
+.constant	k35	"process_events"
+.constant	k36	"update_data"
+.constant	k37	"show_popup"
+.constant	k38	"anim_items_hide"
+.constant	k39	"anim_items_show"
+.constant	k40	"take_quest"
+.constant	k41	"get_notifications"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "client.context"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "ui.anim.money_get"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "utils.time"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "ui.modal_base"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "ui.notification_popu" (truncated)
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "ui.utils"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "model.constants"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "model.defs"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "model.commands"
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "window.titans.season" (truncated)
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "client.utils"
+.line	12	call         r11     2     2
+.line	14	gettable     r12    r0   k13 ; k13 = "class"
+.line	14	move         r13    r4
+.line	14	call         r12     2     2
+.line	15	settable     r12   k14   k15 ; k15 = "titans_pve_quest_mod" (truncated)
+.line	16	loadk        r13   k16 ; k16 = 62
+.line	23	closure      r14    f0
+.line	18	settable     r12   k17   r14 ; k17 = "_init"
+.line	35	closure      r14    f1
+.line	25	settable     r12   k18   r14 ; k18 = "on_show"
+.line	39	closure      r14    f2
+.line	37	settable     r12   k19   r14 ; k19 = "get_model"
+.line	53	closure      r14    f3
+.line	41	settable     r12   k20   r14 ; k20 = "fill_data"
+.line	72	closure      r14    f4
+.line	55	settable     r12   k21   r14 ; k21 = "setup_ui"
+.line	78	closure      r14    f5
+.line	74	settable     r12   k22   r14 ; k22 = "update_wnd_data"
+.line	88	closure      r14    f6
+.line	80	settable     r12   k23   r14 ; k23 = "update_content"
+.line	115	closure      r14    f7
+.line	90	settable     r12   k24   r14 ; k24 = "pass_panel_update"
+.line	156	closure      r14    f8
+.line	117	settable     r12   k25   r14 ; k25 = "fill_pass_info"
+.line	161	closure      r14    f9
+.line	158	settable     r12   k26   r14 ; k26 = "on_show_modal"
+.line	166	closure      r14   f10
+.line	163	settable     r12   k27   r14 ; k27 = "on_close"
+.line	180	closure      r14   f11
+.line	168	settable     r12   k28   r14 ; k28 = "update"
+.line	184	closure      r14   f12
+.line	182	settable     r12   k29   r14 ; k29 = "get_pve_model"
+.line	203	closure      r14   f13
+.line	186	settable     r12   k30   r14 ; k30 = "update_time"
+.line	207	closure      r14   f14
+.line	205	settable     r12   k31   r14 ; k31 = "on_purchase_battle_p" (truncated)
+.line	218	closure      r14   f15
+.line	209	settable     r12   k32   r14 ; k32 = "purchase_battle_pass"
+.line	224	closure      r14   f16
+.line	220	settable     r12   k33   r14 ; k33 = "show_progress_drop"
+.line	253	closure      r14   f17
+.line	226	settable     r12   k34   r14 ; k34 = "drop_progress"
+.line	261	closure      r14   f18
+.line	255	settable     r12   k35   r14 ; k35 = "process_events"
+.line	270	closure      r14   f19
+.line	263	settable     r12   k36   r14 ; k36 = "update_data"
+.line	274	closure      r14   f20
+.line	272	settable     r12   k37   r14 ; k37 = "show_popup"
+.line	283	closure      r14   f21
+.line	276	settable     r12   k38   r14 ; k38 = "anim_items_hide"
+.line	291	closure      r14   f22
+.line	285	settable     r12   k39   r14 ; k39 = "anim_items_show"
+.line	309	closure      r14   f23
+.line	353	closure      r15   f24
+.line	311	settable     r12   k40   r15 ; k40 = "take_quest"
+.line	358	closure      r15   f25
+.line	355	settable     r12   k41   r15 ; k41 = "get_notifications"
+.line	360	return       r12     2
+.line	360	return        r0     1
+
+.function	main/f0
+
+.linedefined	18
+.lastlinedefined	23
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	12	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"layout"
+.constant	k3	"ui/titans/quests_modal.layout"
+.constant	k4	"time"
+.constant	k5	0
+.constant	k6	"items"
+
+.line	19	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	19	gettable      r1    r1    k1 ; k1 = "_init"
+.line	19	move          r2    r0
+.line	19	call          r1     2     1
+.line	20	settable      r0    k2    k3 ; k3 = "ui/titans/quests_mod" (truncated)
+.line	21	settable      r0    k4    k5 ; k5 = 0
+.line	22	newtable      r1     0     0
+.line	22	settable      r0    k6    r1 ; k6 = "items"
+.line	23	return        r0     1
+
+.function	main/f1
+
+.linedefined	25
+.lastlinedefined	35
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	12	true
+.upvalue	null	0	false
+.upvalue	null	5	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show"
+.constant	k2	"MyGUI"
+.constant	k3	"LayoutManager"
+.constant	k4	"getInstancePtr"
+.constant	k5	"timer_popup"
+.constant	k6	"loadLayout"
+.constant	k7	"ui/season_battle/simple_popup.layout"
+.constant	k8	""
+.constant	k9	"root"
+.constant	k10	1
+.constant	k11	"resizable"
+.constant	k12	true
+.constant	k13	"fill_data"
+.constant	k14	"setup_ui"
+.constant	k15	"update_wnd_data"
+
+.line	26	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	26	gettable      r1    r1    k1 ; k1 = "on_show"
+.line	26	move          r2    r0
+.line	26	call          r1     2     1
+.line	28	gettabup      r1    u1    k2 ; k2 = "MyGUI"
+.line	28	gettable      r1    r1    k3 ; k3 = "LayoutManager"
+.line	28	gettable      r1    r1    k4 ; k4 = "getInstancePtr"
+.line	28	call          r1     1     2
+.line	29	getupval      r2    u2
+.line	29	self          r3    r1    k6 ; k6 = "loadLayout"
+.line	29	loadk         r5    k7 ; k7 = "ui/season_battle/sim" (truncated)
+.line	29	loadk         r6    k8 ; k8 = ""
+.line	29	gettable      r7    r0    k9 ; k9 = "root"
+.line	29	call          r3     5     2
+.line	29	gettable      r3    r3   k10 ; k10 = 1
+.line	29	newtable      r4     0     1
+.line	30	settable      r4   k11   k12 ; k12 = true
+.line	29	call          r2     3     2
+.line	31	settable      r0    k5    r2 ; k5 = "timer_popup"
+.line	32	self          r2    r0   k13 ; k13 = "fill_data"
+.line	32	call          r2     2     1
+.line	33	self          r2    r0   k14 ; k14 = "setup_ui"
+.line	33	call          r2     2     1
+.line	34	self          r2    r0   k15 ; k15 = "update_wnd_data"
+.line	34	call          r2     2     1
+.line	35	return        r0     1
+
+.function	main/f2
+
+.linedefined	37
+.lastlinedefined	39
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"titans_pve_quests"
+
+.line	38	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	38	gettable      r1    r1    k1 ; k1 = "model"
+.line	38	gettable      r1    r1    k2 ; k2 = "titans_pve_quests"
+.line	38	return        r1     2
+.line	39	return        r0     1
+
+.function	main/f3
+
+.linedefined	41
+.lastlinedefined	53
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	8	true
+.upvalue	null	10	true
+
+.constant	k0	"items"
+.constant	k1	"instance"
+.constant	k2	"server_time"
+.constant	k3	"get_model"
+.constant	k4	"ipairs"
+.constant	k5	"titans_pve_quests"
+.constant	k6	"by_id_sorted"
+.constant	k7	"get"
+.constant	k8	"id"
+.constant	k9	"get_info"
+.constant	k10	"table"
+.constant	k11	"insert"
+
+.line	42	newtable      r1     0     0
+.line	42	settable      r0    k0    r1 ; k0 = "items"
+.line	43	gettabup      r1    u0    k1 ; k1 = "instance"
+.line	43	self          r1    r1    k2 ; k2 = "server_time"
+.line	43	call          r1     2     2
+.line	44	self          r2    r0    k3 ; k3 = "get_model"
+.line	44	call          r2     2     2
+.line	46	gettabup      r3    u1    k4 ; k4 = "ipairs"
+.line	46	gettabup      r4    u2    k5 ; k5 = "titans_pve_quests"
+.line	46	gettable      r4    r4    k6 ; k6 = "by_id_sorted"
+.line	46	call          r3     2     4
+.line	46	jmp            0   l29
+.label	l13
+.line	47	self          r8    r2    k7 ; k7 = "get"
+.line	47	gettable     r10    r7    k8 ; k8 = "id"
+.line	47	call          r8     3     2
+.line	48	self          r9    r8    k9 ; k9 = "get_info"
+.line	48	move         r11    r1
+.line	48	call          r9     3     2
+.line	49	test          r9     0
+.line	49	jmp            0   l29
+.line	50	gettabup     r10    u1   k10 ; k10 = "table"
+.line	50	gettable     r10   r10   k11 ; k11 = "insert"
+.line	50	gettable     r11    r0    k0 ; k0 = "items"
+.line	50	getupval     r12    u3
+.line	50	move         r13    r0
+.line	50	move         r14    r8
+.line	50	call         r12     3     0
+.line	50	call         r10     0     1
+.label	l29
+.line	46	tforcall      r3     2
+.line	46	tforloop      r5   l13
+.line	53	return        r0     1
+
+.function	main/f4
+
+.linedefined	55
+.lastlinedefined	72
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	13	true
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"list"
+.constant	k3	"visible"
+.constant	k4	"items"
+.constant	k5	0
+.constant	k6	"destroyAllChilds"
+.constant	k7	4
+.constant	k8	"ipairs"
+.constant	k9	"create_widget"
+.constant	k10	"position"
+.constant	k11	"MyGUI"
+.constant	k12	"IntPoint"
+.constant	k13	true
+.constant	k14	1
+.constant	k15	"canvasSize"
+.constant	k16	"IntSize"
+.constant	k17	"width"
+
+.line	56	gettable      r1    r0    k0 ; k0 = "root"
+.line	56	self          r1    r1    k1 ; k1 = "findWidget"
+.line	56	loadk         r3    k2 ; k2 = "list"
+.line	56	call          r1     3     2
+.line	57	gettable      r2    r0    k4 ; k4 = "items"
+.line	57	len           r2    r2
+.line	57	lt             1    k5    r2 ; k5 = 0
+.line	57	jmp            0   l10
+.line	57	loadbool      r2     0     1
+.label	l10
+.line	57	loadbool      r2     1     0
+.line	57	settable      r1    k3    r2 ; k3 = "visible"
+.line	58	self          r2    r1    k6 ; k6 = "destroyAllChilds"
+.line	58	call          r2     2     1
+.line	60	getupval      r2    u0
+.line	61	loadk         r3    k7 ; k7 = 4
+.line	63	loadk         r4    k5 ; k5 = 0
+.line	64	gettabup      r5    u1    k8 ; k8 = "ipairs"
+.line	64	gettable      r6    r0    k4 ; k4 = "items"
+.line	64	call          r5     2     4
+.line	64	jmp            0   l33
+.label	l21
+.line	65	self         r10    r9    k9 ; k9 = "create_widget"
+.line	65	move         r12    r1
+.line	65	call         r10     3     2
+.line	66	gettabup     r11    u1   k11 ; k11 = "MyGUI"
+.line	66	gettable     r11   r11   k12 ; k12 = "IntPoint"
+.line	66	loadk        r12    k5 ; k5 = 0
+.line	66	mul          r13    r2    r4
+.line	66	add          r13    r3   r13
+.line	66	call         r11     3     2
+.line	66	settable     r10   k10   r11 ; k10 = "position"
+.line	67	settable     r10    k3   k13 ; k13 = true
+.line	68	add           r4    r4   k14 ; k14 = 1
+.label	l33
+.line	64	tforcall      r5     2
+.line	64	tforloop      r7   l21
+.line	71	gettabup      r5    u1   k11 ; k11 = "MyGUI"
+.line	71	gettable      r5    r5   k16 ; k16 = "IntSize"
+.line	71	gettable      r6    r1   k15 ; k15 = "canvasSize"
+.line	71	gettable      r6    r6   k17 ; k17 = "width"
+.line	71	mul           r7    r2    r4
+.line	71	call          r5     3     2
+.line	71	settable      r1   k15    r5 ; k15 = "canvasSize"
+.line	72	return        r0     1
+
+.function	main/f5
+
+.linedefined	74
+.lastlinedefined	78
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.constant	k0	"update_time"
+.constant	k1	"pass_panel_update"
+.constant	k2	"update_content"
+
+.line	75	self          r1    r0    k0 ; k0 = "update_time"
+.line	75	call          r1     2     1
+.line	76	self          r1    r0    k1 ; k1 = "pass_panel_update"
+.line	76	call          r1     2     1
+.line	77	self          r1    r0    k2 ; k2 = "update_content"
+.line	77	call          r1     2     1
+.line	78	return        r0     1
+
+.function	main/f6
+
+.linedefined	80
+.lastlinedefined	88
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"items"
+.constant	k1	"ipairs"
+.constant	k2	"update_widget"
+
+.line	81	gettable      r1    r0    k0 ; k0 = "items"
+.line	81	test          r1     1
+.line	81	jmp            0    l5
+.line	82	return        r0     1
+.label	l5
+.line	85	gettabup      r1    u0    k1 ; k1 = "ipairs"
+.line	85	gettable      r2    r0    k0 ; k0 = "items"
+.line	85	call          r1     2     4
+.line	85	jmp            0   l11
+.label	l9
+.line	86	self          r6    r5    k2 ; k2 = "update_widget"
+.line	86	call          r6     2     1
+.label	l11
+.line	85	tforcall      r1     2
+.line	85	tforloop      r3    l9
+.line	88	return        r0     1
+
+.function	main/f7
+
+.linedefined	90
+.lastlinedefined	115
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	1	true
+.upvalue	null	8	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"get_pve_model"
+.constant	k3	"get_pass"
+.constant	k4	"root"
+.constant	k5	"findWidget"
+.constant	k6	"top_panel"
+.constant	k7	"pass_panel"
+.constant	k8	"visible"
+.constant	k9	true
+.constant	k10	"purchase_battle_pass"
+.constant	k11	"titans_settings"
+.constant	k12	"pass_donate_id"
+.constant	k13	"advanced_pass_donate_id"
+.constant	k14	"changeWidgetSkin"
+.constant	k15	"nx_common_gold_button"
+.constant	k16	"caption"
+.constant	k17	"TRSTR"
+.constant	k18	"subscribe.upgrade"
+.constant	k19	"nx_common_green_button"
+.constant	k20	"collection.rewards"
+.constant	k21	"ACTIVATE"
+.constant	k22	"fill_pass_info"
+
+.line	91	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	92	self          r3    r2    k1 ; k1 = "server_time"
+.line	92	call          r3     2     2
+.line	93	self          r4    r0    k2 ; k2 = "get_pve_model"
+.line	93	call          r4     2     2
+.line	94	self          r5    r4    k3 ; k3 = "get_pass"
+.line	94	move          r7    r3
+.line	94	call          r5     3     2
+.line	96	gettable      r6    r0    k4 ; k4 = "root"
+.line	96	self          r6    r6    k5 ; k5 = "findWidget"
+.line	96	loadk         r8    k6 ; k6 = "top_panel"
+.line	96	call          r6     3     2
+.line	97	self          r7    r6    k5 ; k5 = "findWidget"
+.line	97	loadk         r9    k7 ; k7 = "pass_panel"
+.line	97	call          r7     3     2
+.line	99	settable      r7    k8    k9 ; k9 = true
+.line	100	self          r8    r7    k5 ; k5 = "findWidget"
+.line	100	loadk        r10   k10 ; k10 = "purchase_battle_pass"
+.line	100	call          r8     3     2
+.line	102	test          r5     0
+.line	102	jmp            0   l44
+.line	103	gettabup      r9    u1   k11 ; k11 = "titans_settings"
+.line	103	gettable      r9    r9   k12 ; k12 = "pass_donate_id"
+.line	103	eq             1    r5    r9
+.line	103	jmp            0   l30
+.line	103	gettabup      r9    u1   k11 ; k11 = "titans_settings"
+.line	103	gettable      r9    r9   k13 ; k13 = "advanced_pass_donate" (truncated)
+.line	103	eq             0    r5    r9
+.line	103	jmp            0   l37
+.label	l30
+.line	104	self          r9    r8   k14 ; k14 = "changeWidgetSkin"
+.line	104	loadk        r11   k15 ; k15 = "nx_common_gold_butto" (truncated)
+.line	104	call          r9     3     1
+.line	105	gettabup      r9    u2   k17 ; k17 = "TRSTR"
+.line	105	gettable      r9    r9   k18 ; k18 = "subscribe.upgrade"
+.line	105	settable      r8   k16    r9 ; k16 = "caption"
+.line	105	jmp            0   l50
+.label	l37
+.line	107	self          r9    r8   k14 ; k14 = "changeWidgetSkin"
+.line	107	loadk        r11   k19 ; k19 = "nx_common_green_butt" (truncated)
+.line	107	call          r9     3     1
+.line	108	gettabup      r9    u2   k17 ; k17 = "TRSTR"
+.line	108	gettable      r9    r9   k20 ; k20 = "collection.rewards"
+.line	108	settable      r8   k16    r9 ; k16 = "caption"
+.line	109	jmp            0   l50
+.label	l44
+.line	111	self          r9    r8   k14 ; k14 = "changeWidgetSkin"
+.line	111	loadk        r11   k15 ; k15 = "nx_common_gold_butto" (truncated)
+.line	111	call          r9     3     1
+.line	112	gettabup      r9    u2   k17 ; k17 = "TRSTR"
+.line	112	gettable      r9    r9   k21 ; k21 = "ACTIVATE"
+.line	112	settable      r8   k16    r9 ; k16 = "caption"
+.label	l50
+.line	114	self          r9    r0   k22 ; k22 = "fill_pass_info"
+.line	114	move         r11    r5
+.line	114	call          r9     3     1
+.line	115	return        r0     1
+
+.function	main/f8
+
+.linedefined	117
+.lastlinedefined	156
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	8	true
+.upvalue	null	0	true
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"top_panel"
+.constant	k3	"benefit_container"
+.constant	k4	"icon"
+.constant	k5	"image"
+.constant	k6	"application"
+.constant	k7	"resources"
+.constant	k8	"GetDelayedImage"
+.constant	k9	"gamedata/art/titans/pass_coins.nxi"
+.constant	k10	"lable"
+.constant	k11	"#67EF54"
+.constant	k12	"#0fe7ff"
+.constant	k13	"#ffffff"
+.constant	k14	"titans_settings"
+.constant	k15	"legend_pass_donate_id"
+.constant	k16	"all_pass_donate_id_full"
+.constant	k17	"all_pass_donate_id_mid"
+.constant	k18	"all_pass_donate_id_cheap"
+.constant	k19	"caption"
+.constant	k20	"format"
+.constant	k21	"TRSTR"
+.constant	k22	"titans_pve.full_pass_description"
+.constant	k23	"pass"
+.constant	k24	"#ffe21d"
+.constant	k25	"titans.pass_name_legend"
+.constant	k26	"bonus"
+.constant	k27	"x"
+.constant	k28	"legend_coins_mult"
+.constant	k29	"advanced_pass_donate_id"
+.constant	k30	"titans_pve.advanced_pass_description"
+.constant	k31	"bonus1"
+.constant	k32	"advanced_coins_mult"
+.constant	k33	"bonus2"
+.constant	k34	"titans.pass_name_advanced"
+.constant	k35	"coins_mult"
+.constant	k36	"titans_pve.no_pass_description"
+.constant	k37	"pass1"
+.constant	k38	"titans.pass_name"
+.constant	k39	"pass2"
+
+.line	118	gettable      r2    r0    k0 ; k0 = "root"
+.line	118	self          r2    r2    k1 ; k1 = "findWidget"
+.line	118	loadk         r4    k2 ; k2 = "top_panel"
+.line	118	call          r2     3     2
+.line	119	self          r3    r2    k1 ; k1 = "findWidget"
+.line	119	loadk         r5    k3 ; k3 = "benefit_container"
+.line	119	call          r3     3     2
+.line	120	self          r4    r3    k1 ; k1 = "findWidget"
+.line	120	loadk         r6    k4 ; k4 = "icon"
+.line	120	call          r4     3     2
+.line	121	gettabup      r5    u0    k6 ; k6 = "application"
+.line	121	gettable      r5    r5    k7 ; k7 = "resources"
+.line	121	self          r5    r5    k8 ; k8 = "GetDelayedImage"
+.line	121	loadk         r7    k9 ; k9 = "gamedata/art/titans/" (truncated)
+.line	121	call          r5     3     2
+.line	121	settable      r4    k5    r5 ; k5 = "image"
+.line	122	self          r5    r3    k1 ; k1 = "findWidget"
+.line	122	loadk         r7   k10 ; k10 = "lable"
+.line	122	call          r5     3     2
+.line	123	loadk         r6   k11 ; k11 = "#67EF54"
+.line	124	loadk         r7   k12 ; k12 = "#0fe7ff"
+.line	125	loadk         r8   k13 ; k13 = "#ffffff"
+.line	126	test          r1     0
+.line	126	jmp            0   l60
+.line	126	gettabup      r9    u1   k14 ; k14 = "titans_settings"
+.line	126	gettable      r9    r9   k15 ; k15 = "legend_pass_donate_i" (truncated)
+.line	126	eq             1    r1    r9
+.line	126	jmp            0   l39
+.line	126	gettabup      r9    u1   k14 ; k14 = "titans_settings"
+.line	126	gettable      r9    r9   k16 ; k16 = "all_pass_donate_id_f" (truncated)
+.line	126	eq             1    r1    r9
+.line	126	jmp            0   l39
+.line	127	gettabup      r9    u1   k17 ; k17 = "all_pass_donate_id_m" (truncated)
+.line	127	eq             1    r1    r9
+.line	127	jmp            0   l39
+.line	127	gettabup      r9    u1   k18 ; k18 = "all_pass_donate_id_c" (truncated)
+.line	127	eq             0    r1    r9
+.line	127	jmp            0   l60
+.label	l39
+.line	128	gettabup      r9    u2   k20 ; k20 = "format"
+.line	128	newtable     r10     1     2
+.line	129	gettabup     r11    u0   k21 ; k21 = "TRSTR"
+.line	129	gettable     r11   r11   k22 ; k22 = "titans_pve.full_pass" (truncated)
+.line	130	loadk        r12   k24 ; k24 = "#ffe21d"
+.line	130	gettabup     r13    u0   k21 ; k21 = "TRSTR"
+.line	130	gettable     r13   r13   k25 ; k25 = "titans.pass_name_leg" (truncated)
+.line	130	move         r14    r8
+.line	130	concat       r12   r12   r14
+.line	130	settable     r10   k23   r12 ; k23 = "pass"
+.line	131	move         r12    r6
+.line	131	loadk        r13   k27 ; k27 = "x"
+.line	131	gettabup     r14    u1   k14 ; k14 = "titans_settings"
+.line	131	gettable     r14   r14   k28 ; k28 = "legend_coins_mult"
+.line	131	move         r15    r8
+.line	131	concat       r12   r12   r15
+.line	131	settable     r10   k26   r12 ; k26 = "bonus"
+.line	132	setlist      r10     1     1
+.line	128	call          r9     2     2
+.line	132	settable      r5   k19    r9 ; k19 = "caption"
+.line	132	jmp            0  l153
+.label	l60
+.line	133	test          r1     0
+.line	133	jmp            0   l92
+.line	133	gettabup      r9    u1   k14 ; k14 = "titans_settings"
+.line	133	gettable      r9    r9   k29 ; k29 = "advanced_pass_donate" (truncated)
+.line	133	eq             0    r1    r9
+.line	133	jmp            0   l92
+.line	134	gettabup      r9    u2   k20 ; k20 = "format"
+.line	134	newtable     r10     1     3
+.line	135	gettabup     r11    u0   k21 ; k21 = "TRSTR"
+.line	135	gettable     r11   r11   k30 ; k30 = "titans_pve.advanced_" (truncated)
+.line	136	move         r12    r7
+.line	136	gettabup     r13    u0   k21 ; k21 = "TRSTR"
+.line	136	gettable     r13   r13   k25 ; k25 = "titans.pass_name_leg" (truncated)
+.line	136	move         r14    r8
+.line	136	concat       r12   r12   r14
+.line	136	settable     r10   k23   r12 ; k23 = "pass"
+.line	137	loadk        r12   k27 ; k27 = "x"
+.line	137	gettabup     r13    u1   k14 ; k14 = "titans_settings"
+.line	137	gettable     r13   r13   k32 ; k32 = "advanced_coins_mult"
+.line	137	concat       r12   r12   r13
+.line	137	settable     r10   k31   r12 ; k31 = "bonus1"
+.line	138	move         r12    r6
+.line	138	loadk        r13   k27 ; k27 = "x"
+.line	138	gettabup     r14    u1   k14 ; k14 = "titans_settings"
+.line	138	gettable     r14   r14   k28 ; k28 = "legend_coins_mult"
+.line	138	move         r15    r8
+.line	138	concat       r12   r12   r15
+.line	138	settable     r10   k33   r12 ; k33 = "bonus2"
+.line	139	setlist      r10     1     1
+.line	134	call          r9     2     2
+.line	139	settable      r5   k19    r9 ; k19 = "caption"
+.line	139	jmp            0  l153
+.label	l92
+.line	140	test          r1     0
+.line	140	jmp            0  l120
+.line	141	gettabup      r9    u2   k20 ; k20 = "format"
+.line	141	newtable     r10     1     3
+.line	142	gettabup     r11    u0   k21 ; k21 = "TRSTR"
+.line	142	gettable     r11   r11   k30 ; k30 = "titans_pve.advanced_" (truncated)
+.line	143	move         r12    r7
+.line	143	gettabup     r13    u0   k21 ; k21 = "TRSTR"
+.line	143	gettable     r13   r13   k34 ; k34 = "titans.pass_name_adv" (truncated)
+.line	143	move         r14    r8
+.line	143	concat       r12   r12   r14
+.line	143	settable     r10   k23   r12 ; k23 = "pass"
+.line	144	loadk        r12   k27 ; k27 = "x"
+.line	144	gettabup     r13    u1   k14 ; k14 = "titans_settings"
+.line	144	gettable     r13   r13   k35 ; k35 = "coins_mult"
+.line	144	concat       r12   r12   r13
+.line	144	settable     r10   k31   r12 ; k31 = "bonus1"
+.line	145	move         r12    r6
+.line	145	loadk        r13   k27 ; k27 = "x"
+.line	145	gettabup     r14    u1   k14 ; k14 = "titans_settings"
+.line	145	gettable     r14   r14   k32 ; k32 = "advanced_coins_mult"
+.line	145	move         r15    r8
+.line	145	concat       r12   r12   r15
+.line	145	settable     r10   k33   r12 ; k33 = "bonus2"
+.line	146	setlist      r10     1     1
+.line	141	call          r9     2     2
+.line	146	settable      r5   k19    r9 ; k19 = "caption"
+.line	146	jmp            0  l153
+.label	l120
+.line	148	gettabup      r9    u2   k20 ; k20 = "format"
+.line	148	newtable     r10     1     4
+.line	149	gettabup     r11    u0   k21 ; k21 = "TRSTR"
+.line	149	gettable     r11   r11   k36 ; k36 = "titans_pve.no_pass_d" (truncated)
+.line	150	move         r12    r7
+.line	150	gettabup     r13    u0   k21 ; k21 = "TRSTR"
+.line	150	gettable     r13   r13   k38 ; k38 = "titans.pass_name"
+.line	150	move         r14    r8
+.line	150	concat       r12   r12   r14
+.line	150	settable     r10   k37   r12 ; k37 = "pass1"
+.line	151	move         r12    r7
+.line	151	gettabup     r13    u0   k21 ; k21 = "TRSTR"
+.line	151	gettable     r13   r13   k34 ; k34 = "titans.pass_name_adv" (truncated)
+.line	151	move         r14    r8
+.line	151	concat       r12   r12   r14
+.line	151	settable     r10   k39   r12 ; k39 = "pass2"
+.line	152	move         r12    r6
+.line	152	loadk        r13   k27 ; k27 = "x"
+.line	152	gettabup     r14    u1   k14 ; k14 = "titans_settings"
+.line	152	gettable     r14   r14   k35 ; k35 = "coins_mult"
+.line	152	move         r15    r8
+.line	152	concat       r12   r12   r15
+.line	152	settable     r10   k31   r12 ; k31 = "bonus1"
+.line	153	move         r12    r6
+.line	153	loadk        r13   k27 ; k27 = "x"
+.line	153	gettabup     r14    u1   k14 ; k14 = "titans_settings"
+.line	153	gettable     r14   r14   k32 ; k32 = "advanced_coins_mult"
+.line	153	move         r15    r8
+.line	153	concat       r12   r12   r15
+.line	153	settable     r10   k33   r12 ; k33 = "bonus2"
+.line	154	setlist      r10     1     1
+.line	148	call          r9     2     2
+.line	154	settable      r5   k19    r9 ; k19 = "caption"
+.label	l153
+.line	156	return        r0     1
+
+.function	main/f9
+
+.linedefined	158
+.lastlinedefined	161
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	12	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show_modal"
+.constant	k2	"pass_panel_update"
+
+.line	159	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	159	gettable      r1    r1    k1 ; k1 = "on_show_modal"
+.line	159	move          r2    r0
+.line	159	call          r1     2     1
+.line	160	self          r1    r0    k2 ; k2 = "pass_panel_update"
+.line	160	call          r1     2     1
+.line	161	return        r0     1
+
+.function	main/f10
+
+.linedefined	163
+.lastlinedefined	166
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	12	true
+
+.constant	k0	"timer_popup"
+.constant	k1	"close"
+.constant	k2	"baseclass"
+.constant	k3	"on_close"
+
+.line	164	gettable      r1    r0    k0 ; k0 = "timer_popup"
+.line	164	self          r1    r1    k1 ; k1 = "close"
+.line	164	call          r1     2     1
+.line	165	gettabup      r1    u0    k2 ; k2 = "baseclass"
+.line	165	gettable      r1    r1    k3 ; k3 = "on_close"
+.line	165	move          r2    r0
+.line	165	call          r1     2     1
+.line	166	return        r0     1
+
+.function	main/f11
+
+.linedefined	168
+.lastlinedefined	180
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	12	true
+
+.constant	k0	"baseclass"
+.constant	k1	"update"
+.constant	k2	"time"
+.constant	k3	"need_close"
+.constant	k4	"close"
+.constant	k5	1
+.constant	k6	"update_time"
+
+.line	169	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	169	gettable      r2    r2    k1 ; k1 = "update"
+.line	169	move          r3    r0
+.line	169	move          r4    r1
+.line	169	call          r2     3     1
+.line	171	gettable      r2    r0    k2 ; k2 = "time"
+.line	171	add           r2    r2    r1
+.line	171	settable      r0    k2    r2 ; k2 = "time"
+.line	172	gettable      r2    r0    k3 ; k3 = "need_close"
+.line	172	test          r2     0
+.line	172	jmp            0   l14
+.line	173	self          r2    r0    k4 ; k4 = "close"
+.line	173	call          r2     2     1
+.label	l14
+.line	176	gettable      r2    r0    k2 ; k2 = "time"
+.line	176	lt             0    k5    r2 ; k5 = 1
+.line	176	jmp            0   l22
+.line	177	gettable      r2    r0    k2 ; k2 = "time"
+.line	177	sub           r2    r2    k5 ; k5 = 1
+.line	177	settable      r0    k2    r2 ; k2 = "time"
+.line	178	self          r2    r0    k6 ; k6 = "update_time"
+.line	178	call          r2     2     1
+.label	l22
+.line	180	return        r0     1
+
+.function	main/f12
+
+.linedefined	182
+.lastlinedefined	184
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"instance"
+.constant	k1	"titans_pve"
+.constant	k2	"get_pve_model"
+
+.line	183	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	183	gettable      r1    r1    k1 ; k1 = "titans_pve"
+.line	183	self          r1    r1    k2 ; k2 = "get_pve_model"
+.line	183	tailcall      r1     2
+.line	183	return        r1     0
+.line	184	return        r0     1
+
+.function	main/f13
+
+.linedefined	186
+.lastlinedefined	203
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	1	true
+.upvalue	null	3	true
+
+.constant	k0	"get_pve_model"
+.constant	k1	"get_active_season"
+.constant	k2	"root"
+.constant	k3	"findWidget"
+.constant	k4	"time_left"
+.constant	k5	"to"
+.constant	k6	"caption"
+.constant	k7	"---"
+.constant	k8	"instance"
+.constant	k9	"server_time"
+.constant	k10	0
+.constant	k11	"need_close"
+.constant	k12	true
+.constant	k13	"timediff_tostring"
+
+.line	187	self          r1    r0    k0 ; k0 = "get_pve_model"
+.line	187	call          r1     2     2
+.line	188	self          r2    r1    k1 ; k1 = "get_active_season"
+.line	188	call          r2     2     3
+.line	189	gettable      r4    r0    k2 ; k2 = "root"
+.line	189	self          r4    r4    k3 ; k3 = "findWidget"
+.line	189	loadk         r6    k4 ; k4 = "time_left"
+.line	189	call          r4     3     2
+.line	191	test          r3     0
+.line	191	jmp            0   l14
+.line	191	gettable      r5    r3    k5 ; k5 = "to"
+.line	191	test          r5     1
+.line	191	jmp            0   l16
+.label	l14
+.line	192	settable      r4    k6    k7 ; k7 = "---"
+.line	193	return        r0     1
+.label	l16
+.line	196	gettabup      r5    u0    k8 ; k8 = "instance"
+.line	197	gettable      r6    r3    k5 ; k5 = "to"
+.line	197	self          r7    r5    k9 ; k9 = "server_time"
+.line	197	call          r7     2     2
+.line	197	sub           r6    r6    r7
+.line	198	lt             0    r6   k10 ; k10 = 0
+.line	198	jmp            0   l25
+.line	199	loadk         r6   k10 ; k10 = 0
+.line	200	settable      r0   k11   k12 ; k12 = true
+.label	l25
+.line	202	gettabup      r7    u1   k13 ; k13 = "timediff_tostring"
+.line	202	move          r8    r6
+.line	202	call          r7     2     2
+.line	202	settable      r4    k6    r7 ; k6 = "caption"
+.line	203	return        r0     1
+
+.function	main/f14
+
+.linedefined	205
+.lastlinedefined	207
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.constant	k0	"purchase_battle_pass"
+
+.line	206	self          r1    r0    k0 ; k0 = "purchase_battle_pass"
+.line	206	call          r1     2     1
+.line	207	return        r0     1
+
+.function	main/f15
+
+.linedefined	209
+.lastlinedefined	218
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"start_thread"
+
+.line	210	self          r1    r0    k0 ; k0 = "start_thread"
+.line	217	closure       r3    f0
+.line	210	call          r1     3     1
+.line	218	return        r0     1
+
+.function	main/f15/f0
+
+.linedefined	210
+.lastlinedefined	217
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"require"
+.constant	k1	"window.choose_pass.choose_titans_pass_modal"
+.constant	k2	"show"
+.constant	k3	"wait_close"
+.constant	k4	"accepted"
+.constant	k5	"update_wnd_data"
+
+.line	211	gettabup      r0    u0    k0 ; k0 = "require"
+.line	211	loadk         r1    k1 ; k1 = "window.choose_pass.c" (truncated)
+.line	211	call          r0     2     2
+.line	211	call          r0     1     2
+.line	212	self          r1    r0    k2 ; k2 = "show"
+.line	212	call          r1     2     1
+.line	213	self          r1    r0    k3 ; k3 = "wait_close"
+.line	213	call          r1     2     1
+.line	214	gettable      r1    r0    k4 ; k4 = "accepted"
+.line	214	test          r1     0
+.line	214	jmp            0   l15
+.line	215	getupval      r1    u1
+.line	215	self          r1    r1    k5 ; k5 = "update_wnd_data"
+.line	215	call          r1     2     1
+.label	l15
+.line	217	return        r0     1
+
+.function	main/f16
+
+.linedefined	220
+.lastlinedefined	224
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.constant	k0	0
+.constant	k1	"drop_progress"
+.constant	k2	"findWidget"
+.constant	k3	"rewards_container"
+.constant	k4	"titans_progress"
+.constant	k5	"#ca4afa"
+
+.line	221	test          r1     0
+.line	221	jmp            0   l13
+.line	221	lt             0    k0    r1 ; k0 = 0
+.line	221	jmp            0   l13
+.line	222	self          r3    r0    k1 ; k1 = "drop_progress"
+.line	222	self          r5    r2    k2 ; k2 = "findWidget"
+.line	222	loadk         r7    k3 ; k3 = "rewards_container"
+.line	222	call          r5     3     2
+.line	222	move          r6    r1
+.line	222	loadk         r7    k4 ; k4 = "titans_progress"
+.line	222	loadk         r8    k5 ; k5 = "#ca4afa"
+.line	222	call          r3     6     1
+.label	l13
+.line	224	return        r0     1
+
+.function	main/f17
+
+.linedefined	226
+.lastlinedefined	253
+.numparams	5
+.is_vararg	0
+.maxstacksize	16
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	6	true
+.upvalue	null	2	true
+
+.constant	k0	"findWidget"
+.constant	k1	"images"
+.constant	k2	"icons"
+.constant	k3	"currency"
+.constant	k4	"scene"
+.constant	k5	"map"
+.constant	k6	"find_building"
+.constant	k7	3
+.constant	k8	"_container"
+.constant	k9	"LocalToGlobal"
+.constant	k10	100
+.constant	k11	-50
+.constant	k12	"x"
+.constant	k13	"y"
+.constant	k14	"absolute_center"
+.constant	k15	"create_fireworks"
+.constant	k16	"start_pos"
+.constant	k17	1
+.constant	k18	2
+.constant	k19	"end_pos"
+.constant	k20	"icon"
+.constant	k21	"modal"
+.constant	k22	"count"
+.constant	k23	"skip_sound"
+.constant	k24	true
+.constant	k25	"on_end"
+.constant	k26	"popup_colour"
+.constant	k27	"#ca4afa"
+
+.line	227	testset       r5    r1     0
+.line	227	jmp            0    l6
+.line	227	self          r5    r1    k0 ; k0 = "findWidget"
+.line	227	move          r7    r3
+.line	227	call          r5     3     2
+.label	l6
+.line	228	test          r5     1
+.line	228	jmp            0    l9
+.line	229	return        r0     1
+.label	l9
+.line	231	gettabup      r6    u0    k1 ; k1 = "images"
+.line	231	gettable      r6    r6    k2 ; k2 = "icons"
+.line	231	gettable      r6    r6    k3 ; k3 = "currency"
+.line	231	gettable      r6    r6    r3
+.line	232	gettable      r7    r0    k4 ; k4 = "scene"
+.line	232	gettable      r7    r7    k5 ; k5 = "map"
+.line	232	self          r7    r7    k6 ; k6 = "find_building"
+.line	232	loadk         r9    k7 ; k7 = 3
+.line	232	call          r7     3     2
+.line	233	test          r7     1
+.line	233	jmp            0   l21
+.line	234	return        r0     1
+.label	l21
+.line	236	gettable      r8    r7    k8 ; k8 = "_container"
+.line	236	self          r8    r8    k9 ; k9 = "LocalToGlobal"
+.line	236	newtable     r10     2     0
+.line	236	loadk        r11   k10 ; k10 = 100
+.line	236	loadk        r12   k11 ; k11 = -50
+.line	236	setlist      r10     2     1
+.line	236	call          r8     3     2
+.line	237	newtable      r9     2     0
+.line	238	gettable     r10    r8   k12 ; k12 = "x"
+.line	240	gettable     r11    r8   k13 ; k13 = "y"
+.line	240	setlist       r9     2     1
+.line	241	gettabup     r10    u1   k14 ; k14 = "absolute_center"
+.line	241	move         r11    r5
+.line	241	call         r10     2     2
+.line	242	gettabup     r11    u2   k15 ; k15 = "create_fireworks"
+.line	242	newtable     r12     0     8
+.line	243	newtable     r13     2     0
+.line	243	gettable     r14   r10   k17 ; k17 = 1
+.line	243	gettable     r15   r10   k18 ; k18 = 2
+.line	243	setlist      r13     2     1
+.line	243	settable     r12   k16   r13 ; k16 = "start_pos"
+.line	244	settable     r12   k19    r9 ; k19 = "end_pos"
+.line	245	settable     r12   k20    r6 ; k20 = "icon"
+.line	246	gettable     r13    r0    k4 ; k4 = "scene"
+.line	246	settable     r12   k21   r13 ; k21 = "modal"
+.line	247	settable     r12   k22    r2 ; k22 = "count"
+.line	248	settable     r12   k23   k24 ; k24 = true
+.line	250	closure      r13    f0
+.line	250	settable     r12   k25   r13 ; k25 = "on_end"
+.line	251	testset      r13    r4     1
+.line	251	jmp            0   l53
+.line	251	loadk        r13   k27 ; k27 = "#ca4afa"
+.label	l53
+.line	251	settable     r12   k26   r13 ; k26 = "popup_colour"
+.line	242	call         r11     2     1
+.line	253	return        r0     1
+
+.function	main/f17/f0
+
+.linedefined	249
+.lastlinedefined	250
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.line	250	return        r0     1
+
+.function	main/f18
+
+.linedefined	255
+.lastlinedefined	261
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	12	true
+
+.constant	k0	"baseclass"
+.constant	k1	"process_events"
+.constant	k2	"world_change"
+.constant	k3	"update_data"
+.constant	k4	"update_content"
+
+.line	256	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	256	gettable      r2    r2    k1 ; k1 = "process_events"
+.line	256	move          r3    r0
+.line	256	move          r4    r1
+.line	256	call          r2     3     1
+.line	257	test          r1     0
+.line	257	jmp            0   l15
+.line	257	gettable      r2    r1    k2 ; k2 = "world_change"
+.line	257	test          r2     0
+.line	257	jmp            0   l15
+.line	258	self          r2    r0    k3 ; k3 = "update_data"
+.line	258	call          r2     2     1
+.line	259	self          r2    r0    k4 ; k4 = "update_content"
+.line	259	call          r2     2     1
+.label	l15
+.line	261	return        r0     1
+
+.function	main/f19
+
+.linedefined	263
+.lastlinedefined	270
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"get_model"
+.constant	k1	"ipairs"
+.constant	k2	"items"
+.constant	k3	"_model"
+.constant	k4	"def"
+.constant	k5	"id"
+.constant	k6	"get"
+
+.line	264	self          r1    r0    k0 ; k0 = "get_model"
+.line	264	call          r1     2     2
+.line	265	gettabup      r2    u0    k1 ; k1 = "ipairs"
+.line	265	gettable      r3    r0    k2 ; k2 = "items"
+.line	265	call          r2     2     4
+.line	265	jmp            0   l14
+.label	l7
+.line	266	gettable      r7    r6    k3 ; k3 = "_model"
+.line	266	gettable      r7    r7    k4 ; k4 = "def"
+.line	266	gettable      r7    r7    k5 ; k5 = "id"
+.line	267	self          r8    r1    k6 ; k6 = "get"
+.line	267	move         r10    r7
+.line	267	call          r8     3     2
+.line	268	settable      r6    k3    r8 ; k3 = "_model"
+.label	l14
+.line	265	tforcall      r2     2
+.line	265	tforloop      r4    l7
+.line	270	return        r0     1
+
+.function	main/f20
+
+.linedefined	272
+.lastlinedefined	274
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.constant	k0	"timer_popup"
+.constant	k1	"show_on_widget"
+
+.line	273	gettable      r3    r0    k0 ; k0 = "timer_popup"
+.line	273	self          r3    r3    k1 ; k1 = "show_on_widget"
+.line	273	move          r5    r1
+.line	273	move          r6    r2
+.line	273	call          r3     4     1
+.line	274	return        r0     1
+
+.function	main/f21
+
+.linedefined	276
+.lastlinedefined	283
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"items"
+.constant	k2	"_model"
+.constant	k3	"def"
+.constant	k4	"id"
+.constant	k5	"anim_hide"
+
+.line	277	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	277	gettable      r3    r0    k1 ; k1 = "items"
+.line	277	call          r2     2     4
+.line	277	jmp            0   l13
+.label	l5
+.line	278	gettable      r7    r6    k2 ; k2 = "_model"
+.line	278	gettable      r7    r7    k3 ; k3 = "def"
+.line	278	gettable      r7    r7    k4 ; k4 = "id"
+.line	278	eq             0    r7    r1
+.line	278	jmp            0   l13
+.line	279	self          r7    r6    k5 ; k5 = "anim_hide"
+.line	279	call          r7     2     1
+.line	280	return        r0     1
+.label	l13
+.line	277	tforcall      r2     2
+.line	277	tforloop      r4    l5
+.line	283	return        r0     1
+
+.function	main/f22
+
+.linedefined	285
+.lastlinedefined	291
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"items"
+.constant	k2	"_model"
+.constant	k3	"def"
+.constant	k4	"id"
+.constant	k5	"anim_show"
+
+.line	286	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	286	gettable      r3    r0    k1 ; k1 = "items"
+.line	286	call          r2     2     4
+.line	286	jmp            0   l12
+.label	l5
+.line	287	gettable      r7    r6    k2 ; k2 = "_model"
+.line	287	gettable      r7    r7    k3 ; k3 = "def"
+.line	287	gettable      r7    r7    k4 ; k4 = "id"
+.line	287	eq             0    r7    r1
+.line	287	jmp            0   l12
+.line	288	self          r7    r6    k5 ; k5 = "anim_show"
+.line	288	call          r7     2     1
+.label	l12
+.line	286	tforcall      r2     2
+.line	286	tforloop      r4    l5
+.line	291	return        r0     1
+
+.function	main/f23
+
+.linedefined	293
+.lastlinedefined	309
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	11	true
+
+.constant	k0	"quests_titans_pve"
+.constant	k1	"k1"
+.constant	k2	"quest_id"
+.constant	k3	"k2"
+.constant	k4	"variant"
+.constant	k5	"titans_pve_road_progress"
+.constant	k6	"instance"
+.constant	k7	"application"
+.constant	k8	"stat"
+.constant	k9	"send_event"
+.constant	k10	"gain"
+.constant	k11	"merge"
+.constant	k12	"type"
+.constant	k13	"titans_pve_road__points"
+.constant	k14	"count"
+.constant	k15	"value"
+.constant	k16	"model"
+.constant	k17	"titans_pve_road"
+.constant	k18	"get_current_progress"
+.constant	k19	"stat_rewards"
+.constant	k20	"rewards"
+
+.line	294	newtable      r2     1     2
+.line	295	loadk         r3    k0 ; k0 = "quests_titans_pve"
+.line	296	gettable      r4    r0    k2 ; k2 = "quest_id"
+.line	296	settable      r2    k1    r4 ; k1 = "k1"
+.line	297	gettable      r4    r0    k4 ; k4 = "variant"
+.line	297	settable      r2    k3    r4 ; k3 = "k2"
+.line	298	setlist       r2     1     1
+.line	299	gettable      r3    r1    k5 ; k5 = "titans_pve_road_prog" (truncated)
+.line	299	test          r3     0
+.line	299	jmp            0   l29
+.line	300	gettabup      r3    u0    k6 ; k6 = "instance"
+.line	301	gettabup      r4    u1    k7 ; k7 = "application"
+.line	301	gettable      r4    r4    k8 ; k8 = "stat"
+.line	301	self          r4    r4    k9 ; k9 = "send_event"
+.line	301	loadk         r6   k10 ; k10 = "gain"
+.line	301	gettabup      r7    u2   k11 ; k11 = "merge"
+.line	301	move          r8    r2
+.line	301	newtable      r9     0     3
+.line	302	settable      r9   k12   k13 ; k13 = "titans_pve_road__poi" (truncated)
+.line	303	gettable     r10    r1    k5 ; k5 = "titans_pve_road_prog" (truncated)
+.line	303	settable      r9   k14   r10 ; k14 = "count"
+.line	304	gettable     r10    r3   k16 ; k16 = "model"
+.line	304	gettable     r10   r10   k17 ; k17 = "titans_pve_road"
+.line	304	self         r10   r10   k18 ; k18 = "get_current_progress"
+.line	304	call         r10     2     2
+.line	304	settable      r9   k15   r10 ; k15 = "value"
+.line	301	call          r7     3     0
+.line	301	call          r4     0     1
+.label	l29
+.line	308	gettabup      r3    u3   k19 ; k19 = "stat_rewards"
+.line	308	gettable      r4    r1   k20 ; k20 = "rewards"
+.line	308	test          r4     1
+.line	308	jmp            0   l34
+.line	308	newtable      r4     0     0
+.label	l34
+.line	308	move          r5    r2
+.line	308	call          r3     3     1
+.line	309	return        r0     1
+
+.function	main/f24
+
+.linedefined	311
+.lastlinedefined	353
+.numparams	3
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	1	true
+.upvalue	null	7	true
+.upvalue	null	9	true
+.upvalue	null	14	true
+.upvalue	null	6	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"_lock_update"
+.constant	k1	"instance"
+.constant	k2	"server_time"
+.constant	k3	"get_model"
+.constant	k4	"get"
+.constant	k5	"id"
+.constant	k6	"variant"
+.constant	k7	"get_state"
+.constant	k8	"quest_state"
+.constant	k9	"complete"
+.constant	k10	"take_titans_pve_quest"
+.constant	k11	"execute_drop"
+.constant	k12	"model"
+.constant	k13	"titans_pve"
+.constant	k14	"get_active_season"
+.constant	k15	"season_id"
+.constant	k16	"quest_id"
+.constant	k17	"show_progress_drop"
+.constant	k18	"titans_pve_road_progress"
+.constant	k19	"findWidget"
+.constant	k20	"rewards_container"
+.constant	k21	"drop_rewards"
+.constant	k22	"free"
+.constant	k23	"quest_restarted"
+.constant	k24	"start_thread"
+.constant	k25	"log"
+.constant	k26	"error"
+.constant	k27	"[guild_bp] error take_quest for state "
+.constant	k28	" at "
+.constant	k29	"update_content"
+
+.line	312	gettable      r3    r0    k0 ; k0 = "_lock_update"
+.line	312	test          r3     0
+.line	312	jmp            0    l5
+.line	313	return        r0     1
+.label	l5
+.line	315	gettabup      r3    u0    k1 ; k1 = "instance"
+.line	316	self          r4    r3    k2 ; k2 = "server_time"
+.line	316	call          r4     2     2
+.line	317	self          r5    r0    k3 ; k3 = "get_model"
+.line	317	call          r5     2     2
+.line	318	self          r6    r5    k4 ; k4 = "get"
+.line	318	gettable      r8    r2    k5 ; k5 = "id"
+.line	318	call          r6     3     2
+.line	319	gettable      r7    r6    k6 ; k6 = "variant"
+.line	320	self          r8    r6    k7 ; k7 = "get_state"
+.line	320	move         r10    r4
+.line	320	call          r8     3     2
+.line	321	gettabup      r9    u1    k8 ; k8 = "quest_state"
+.line	321	gettable      r9    r9    k9 ; k9 = "complete"
+.line	321	eq             0    r8    r9
+.line	321	jmp            0   l65
+.line	322	gettabup      r9    u2   k10 ; k10 = "take_titans_pve_ques" (truncated)
+.line	322	newtable     r10     0     1
+.line	322	gettable     r11    r2    k5 ; k5 = "id"
+.line	322	settable     r10    k5   r11 ; k5 = "id"
+.line	322	call          r9     2     2
+.line	323	self         r10    r3   k11 ; k11 = "execute_drop"
+.line	323	move         r12    r9
+.line	323	call         r10     3     2
+.line	324	test         r10     0
+.line	324	jmp            0   l75
+.line	325	gettable     r11    r3   k12 ; k12 = "model"
+.line	325	gettable     r11   r11   k13 ; k13 = "titans_pve"
+.line	325	self         r11   r11   k14 ; k14 = "get_active_season"
+.line	325	call         r11     2     2
+.line	326	newtable     r12     0     3
+.line	327	settable     r12   k15   r11 ; k15 = "season_id"
+.line	328	gettable     r13    r6    k5 ; k5 = "id"
+.line	328	settable     r12   k16   r13 ; k16 = "quest_id"
+.line	329	settable     r12    k6    r7 ; k6 = "variant"
+.line	331	getupval     r13    u3
+.line	331	move         r14   r12
+.line	331	move         r15    r9
+.line	331	call         r13     3     1
+.line	332	self         r13    r0   k17 ; k17 = "show_progress_drop"
+.line	332	gettable     r15    r9   k18 ; k18 = "titans_pve_road_prog" (truncated)
+.line	332	move         r16    r1
+.line	332	call         r13     4     1
+.line	333	self         r13    r1   k19 ; k19 = "findWidget"
+.line	333	loadk        r15   k20 ; k20 = "rewards_container"
+.line	333	call         r13     3     2
+.line	334	gettabup     r14    u4   k21 ; k21 = "drop_rewards"
+.line	334	move         r15   r13
+.line	334	move         r16   r10
+.line	334	call         r14     3     1
+.line	335	self         r14   r10   k22 ; k22 = "free"
+.line	335	call         r14     2     1
+.line	336	gettable     r14    r9   k23 ; k23 = "quest_restarted"
+.line	336	test         r14     0
+.line	336	jmp            0   l75
+.line	337	self         r14    r0   k24 ; k24 = "start_thread"
+.line	345	closure      r16    f0
+.line	337	call         r14     3     1
+.line	346	return        r0     1
+.line	348	jmp            0   l75
+.label	l65
+.line	350	gettabup      r9    u6   k25 ; k25 = "log"
+.line	350	gettable      r9    r9   k26 ; k26 = "error"
+.line	350	loadk        r10   k27 ; k27 = "[guild_bp] error tak" (truncated)
+.line	350	move         r11    r8
+.line	350	loadk        r12   k28 ; k28 = " at "
+.line	350	move         r13    r4
+.line	350	concat       r10   r10   r13
+.line	350	call          r9     2     1
+.line	351	self          r9    r0   k29 ; k29 = "update_content"
+.line	351	call          r9     2     1
+.label	l75
+.line	353	return        r0     1
+
+.function	main/f24/f0
+
+.linedefined	337
+.lastlinedefined	345
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	2	true
+.upvalue	null	5	false
+
+.constant	k0	"_lock_update"
+.constant	k1	true
+.constant	k2	"anim_items_hide"
+.constant	k3	"id"
+.constant	k4	"pause"
+.constant	k5	0.4
+.constant	k6	"update_content"
+.constant	k7	"anim_items_show"
+.constant	k8	nil
+
+.line	338	settabup      u0    k0    k1 ; k1 = true
+.line	339	getupval      r0    u0
+.line	339	self          r0    r0    k2 ; k2 = "anim_items_hide"
+.line	339	gettabup      r2    u1    k3 ; k3 = "id"
+.line	339	call          r0     3     1
+.line	340	gettabup      r0    u2    k4 ; k4 = "pause"
+.line	340	loadk         r1    k5 ; k5 = 0.4
+.line	340	call          r0     2     1
+.line	341	getupval      r0    u0
+.line	341	self          r0    r0    k6 ; k6 = "update_content"
+.line	341	call          r0     2     1
+.line	342	getupval      r0    u0
+.line	342	self          r0    r0    k7 ; k7 = "anim_items_show"
+.line	342	gettabup      r2    u1    k3 ; k3 = "id"
+.line	342	call          r0     3     1
+.line	343	gettabup      r0    u2    k4 ; k4 = "pause"
+.line	343	loadk         r1    k5 ; k5 = 0.4
+.line	343	call          r0     2     1
+.line	344	settabup      u0    k0    k8 ; k8 = nil
+.line	345	return        r0     1
+
+.function	main/f25
+
+.linedefined	355
+.lastlinedefined	358
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/titans/season_info/quest_modal.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"titans_pve_quests"
+.constant	k3	"has_complete"
+.constant	k4	"server_time"
+
+.line	356	gettabup      r0    u0    k0 ; k0 = "instance"
+.line	357	gettable      r1    r0    k1 ; k1 = "model"
+.line	357	gettable      r1    r1    k2 ; k2 = "titans_pve_quests"
+.line	357	self          r1    r1    k3 ; k3 = "has_complete"
+.line	357	self          r3    r0    k4 ; k4 = "server_time"
+.line	357	call          r3     2     0
+.line	357	tailcall      r1     0
+.line	357	return        r1     0
+.line	358	return        r0     1
+

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 359 197" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 333 92" name="enemies_cont">
+			<Widget type="Widget" skin="PanelEmpty" position="100 -1 230 30" align="Top Right" name="auras" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 6 120 12">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{ENEMIES}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="6 40 321 26" />
+			<Widget type="Widget" skin="PanelEmpty" position="6 23 321 65" name="enemies_list" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 143 359 41" align="Bottom Left" name="bottom_cont">
+			<Widget type="XButton" skin="nx_common_green_button" position="19 7 80 26" name="members" style="Overlapped">
+				<Property key="Caption" value="#{guild_expedition.members}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="124 7 117 26" name="collected_coins_panel">
+				<Widget type="TextWidget" skin="nx_label_h2" position="6 6 105 12" name="collected_coins_lb">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="266 0 80 41" name="fight" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_blades_checked" position="28 9 24 20">
+					<Property key="InheritsState" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

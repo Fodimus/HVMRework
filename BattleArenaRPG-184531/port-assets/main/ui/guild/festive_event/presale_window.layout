@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 367 294" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 367 294" name="wnd_root">
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="32 0 70 20" align="Left Top" name="counter_panel">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 0 20 20" name="counter_image">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="22 2 48 16" name="counter">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="5 0 357 18" name="wnd_caption_root" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1_gold" position="0 0 357 18" name="wnd_caption">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_action_black_bg" position="32 20 303 274" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 0 385 80" name="bg_art">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="72 24 223 18" align="Top Left" name="wnd_descr" />
+		<Widget type="Widget" skin="PanelEmpty" position="53 44 120 216" name="pack_1" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="cell_presale_left" position="0 12 120 204">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="-5 -35 240 180" name="glow">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="10 0 100 100" name="pack_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 96 120 70" name="rewards_container" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="26 0 31 31" name="element_icon">
+						<Property key="InheritsPick" value="false" />
+						<OverrideType value="DelayedImageWidget" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h1" position="62 6 56 18" name="element_value">
+						<Property key="TextAlign" value="Left VCenter" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="26 37 31 26" name="gems_icon">
+						<Property key="InheritsPick" value="false" />
+						<OverrideType value="DelayedImageWidget" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h1" position="62 41 56 18" name="gems_value">
+						<Property key="TextAlign" value="Left VCenter" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="10 170 100 28" name="donate_container">
+					<Widget type="XButton" skin="nx_common_animated_green_button" position="0 0 100 28" name="buy_bnt" style="Overlapped">
+						<Property key="FontName" value="ng_main_14_ol" />
+						<Property key="TextOutlineColour" value="#356938" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="2 0 96 28" TextAlign="Center" name="buyed">
+						<Property key="TextAlign" value="Center VCenter" />
+						<Property key="Caption" value="#{action_skin.bought}" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="15 0 90 21" name="benefit_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="0 0 20 21" name="x_label_place">
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 1 20 18" name="x_label">
+						<Property key="TextOutlineColour" value="#710d30" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2_blue" position="24 0 66 21" name="benefit" style="Overlapped">
+					<Property key="TextOutlinexColour" value="#011b2d" />
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{newbie_offer.benefit}" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="194 44 120 216" name="pack_2" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="cell_presale_right" position="0 12 120 204">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="-5 -35 240 180" name="glow">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="10 0 100 100" name="pack_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 96 120 70" name="rewards_container">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="26 0 31 31" name="element_icon">
+						<Property key="InheritsPick" value="false" />
+						<OverrideType value="DelayedImageWidget" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h1" position="62 6 56 18" name="element_value">
+						<Property key="TextAlign" value="Left VCenter" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="26 37 31 26" name="gems_icon">
+						<Property key="InheritsPick" value="false" />
+						<OverrideType value="DelayedImageWidget" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h1" position="62 41 56 18" name="gems_value">
+						<Property key="TextAlign" value="Left VCenter" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="10 164 110 34" name="free_container">
+					<Widget type="XButton" skin="PanelEmpty" position="2 0 105 34" style="Overlapped" name="get_bnt">
+						<Property key="InheritsPick" value="false" />
+						<Widget type="XButton" skin="nx_common_animated_green_button" position="0 6 100 28" style="Overlapped">
+							<Property key="Caption" value="#{action.festive_event_presale.free_bnt}" />
+							<Property key="FontName" value="ng_main_14_ol" />
+							<Property key="TextOutlineColour" value="#356938" />
+							<Property key="InheritsPick" value="true" />
+							<Property key="NeedMouse" value="false" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="84 0 21 24" name="lock" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<OverrideType value="DelayedImageWidget" />
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="0 6 100 28" TextAlign="Center" name="rewarded">
+						<Property key="TextAlign" value="Center VCenter" />
+						<Property key="Caption" value="#{daily_chests.got}" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="15 0 90 21" name="benefit_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="0 0 20 21" name="x_label_place">
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 1 20 18" name="x_label">
+						<Property key="TextOutlineColour" value="#710d30" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2_blue" position="24 0 66 21" name="benefit" style="Overlapped">
+					<Property key="TextOutlinexColour" value="#011b2d" />
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{newbie_offer.benefit}" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="165 124 37 37" name="plus_art" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1" position="32 260 303 16" TextAlign="Center" name="vip_points">
+			<Property key="TextColour" value="#ffea70" />
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3" position="32 274 303 14" name="event_descr" />
+	</Widget>
+</MyGUI>

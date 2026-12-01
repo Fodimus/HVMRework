@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 454 304" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{bank.name}" />
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 210 250" name="bank">
+			<Widget type="TextBox" skin="nx_label_h2" position="0 13 210 20">
+				<Property key="Caption" value="#{bank.exchange_label}" />
+			</Widget>
+			<Widget type="ImageBox" skin="ImageBox" position="70 40 60 60" name="image" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="13 115 184 26" name="chance_panel">
+				<Widget type="TextBox" skin="nx_label_h2" position="0 3 78 20" name="use_crystal_amount">
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="ng_alerts_gold_arrow_mini" position="80 4 24 20" />
+				<Widget type="TextBox" skin="nx_label_h2" position="102 3 78 20" name="use_gold_amount">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4_blue" position="13 145 184 20" name="chance_label">
+				<Property key="Caption" value="#{bank.chance}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="32 173 146 28" name="exchange" style="Overlapped">
+				<Property key="Caption" value="#{bank.exchange}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="32 209 146 28" name="multiple" style="Overlapped">
+				<Property key="Caption" value="#{bank.multiple}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="231 41 210 250">
+			<Property key="Depth" value="9" />
+			<Widget type="Widget" skin="PanelEmpty" position="13 13 197 224" name="rules_container">
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 0 184 20">
+					<Property key="Caption" value="#{bank.rules_header}" />
+				</Widget>
+				<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="0 30 197 194" name="rules_scroll">
+					<Widget type="TextWidget" skin="nx_label_text10" position="0 2 180 500" name="rules">
+						<Property key="Caption" value="#{bank.rules}" />
+					</Widget>
+					<Property key="CanvasSize" value="180 500" />
+				</Widget>
+			</Widget>
+			<Widget type="ScrollList" skin="nx_common_v_list" position="13 13 197 224" name="history">
+				<Property key="ItemSize" value="34" />
+				<Property key="ScrollBounds" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

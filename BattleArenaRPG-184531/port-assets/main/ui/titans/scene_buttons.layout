@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="nx_common_blue_button" position="421 5 25 26" style="Overlapped" align="Right Top" name="rules">
+		<Widget type="Widget" skin="icon_help" position="4 3 17 17">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="428 111 46 100" style="Overlapped" align="VCenter Right">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="XButton" skin="nx_common_main_gui_button" position="0 0 46 46" name="rating" style="Overlapped">
+			<Property key="Caption" value="#{main.rating}" />
+			<Widget type="Widget" skin="nx_main_icon_rating" position="-2 -6 50 50">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="33 2 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_big_gold_button" position="0 50 46 48" name="quests" style="Overlapped">
+			<Widget type="Widget" skin="nx_titans_icon_quests" position="-2 -6 50 50">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="34 1 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Property key="Caption" value="#{main.quests}" />
+		</Widget>
+	</Widget>
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="6 256 58 60" style="Overlapped" align="Bottom Left" name="drop_target_heroes">
+		<Widget type="XButton" skin="nx_common_big_gold_button" position="0 0 58 60" name="heroes" align="Bottom Left" style="Overlapped">
+			<Widget type="Widget" skin="nx_main_icon_heroes" position="4 0 50 50">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="46 1 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Property key="Caption" value="#{main.heroes}" />
+		</Widget>
+	</Widget>
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="74 268 46 48" style="Overlapped" align="Bottom Left" name="drop_target_items">
+		<UserString key="EndDropSound" value="ash_poof_01" />
+		<Widget type="XButton" skin="nx_common_big_gold_button" position="0 0 46 48" name="items" align="Bottom Left" style="Overlapped">
+			<Widget type="Widget" skin="nx_main_icon_items" position="-2 -6 50 50">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="34 1 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Property key="Caption" value="#{main.items}" />
+		</Widget>
+	</Widget>
+</MyGUI>

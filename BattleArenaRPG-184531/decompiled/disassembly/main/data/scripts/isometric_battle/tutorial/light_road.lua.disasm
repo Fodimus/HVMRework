@@ -1,0 +1,1432 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	13
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"battle.entity"
+.constant	k3	"battle.utils"
+.constant	k4	"model.isometric_battle.engine"
+.constant	k5	"isometric_battle.tutorial.road_helpers"
+.constant	k6	"Sandbox"
+.constant	k7	"Vector2f"
+.constant	k8	"class"
+.constant	k9	25
+.constant	k10	"_init"
+.constant	k11	"load_skeleton"
+.constant	k12	"set_visible"
+.constant	k13	"set_position"
+.constant	k14	"destroy"
+.constant	k15	"initialize"
+.constant	k16	"pursue_goal"
+.constant	k17	"task_point"
+.constant	k18	0
+.constant	k19	3
+.constant	k20	"chest"
+.constant	k21	2
+.constant	k22	"enemy"
+.constant	k23	1
+.constant	k24	"select_target"
+.constant	k25	"update"
+.constant	k26	"create_way"
+.constant	k27	"add_point"
+.constant	k28	"check_block"
+.constant	k29	"apply_destination_path"
+.constant	k30	"hide"
+.constant	k31	"show"
+.constant	k32	"make_visible"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "battle.entity"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "battle.utils"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.isometric_batt" (truncated)
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "isometric_battle.tut" (truncated)
+.line	5	call          r4     2     2
+.line	7	gettabup      r5    u0    k6 ; k6 = "Sandbox"
+.line	7	gettable      r5    r5    k7 ; k7 = "Vector2f"
+.line	8	gettable      r6    r0    k8 ; k8 = "class"
+.line	8	call          r6     1     2
+.line	9	loadk         r7    k9 ; k9 = 25
+.line	15	closure       r8    f0
+.line	11	settable      r6   k10    r8 ; k10 = "_init"
+.line	28	closure       r8    f1
+.line	17	settable      r6   k11    r8 ; k11 = "load_skeleton"
+.line	34	closure       r8    f2
+.line	30	settable      r6   k12    r8 ; k12 = "set_visible"
+.line	47	closure       r8    f3
+.line	36	settable      r6   k13    r8 ; k13 = "set_position"
+.line	67	closure       r8    f4
+.line	49	settable      r6   k14    r8 ; k14 = "destroy"
+.line	69	gettable      r8    r0    k8 ; k8 = "class"
+.line	69	move          r9    r1
+.line	69	call          r8     2     2
+.line	78	closure       r9    f5
+.line	71	settable      r8   k10    r9 ; k10 = "_init"
+.line	93	closure       r9    f6
+.line	80	settable      r8   k15    r9 ; k15 = "initialize"
+.line	109	closure       r9    f7
+.line	95	settable      r8   k16    r9 ; k16 = "pursue_goal"
+.line	111	newtable      r9     0     3
+.line	112	newtable     r10     2     0
+.line	112	loadk        r11   k18 ; k18 = 0
+.line	112	loadk        r12   k19 ; k19 = 3
+.line	112	setlist      r10     2     1
+.line	112	settable      r9   k17   r10 ; k17 = "task_point"
+.line	113	newtable     r10     1     0
+.line	113	loadk        r11   k21 ; k21 = 2
+.line	113	setlist      r10     1     1
+.line	113	settable      r9   k20   r10 ; k20 = "chest"
+.line	114	newtable     r10     1     0
+.line	114	loadk        r11   k23 ; k23 = 1
+.line	114	setlist      r10     1     1
+.line	114	settable      r9   k22   r10 ; k22 = "enemy"
+.line	168	closure      r10    f8
+.line	117	settable      r8   k24   r10 ; k24 = "select_target"
+.line	198	closure      r10    f9
+.line	170	settable      r8   k25   r10 ; k25 = "update"
+.line	233	closure      r10   f10
+.line	200	settable      r8   k26   r10 ; k26 = "create_way"
+.line	247	closure      r10   f11
+.line	235	settable      r8   k27   r10 ; k27 = "add_point"
+.line	271	closure      r10   f12
+.line	249	settable      r8   k28   r10 ; k28 = "check_block"
+.line	296	closure      r10   f13
+.line	273	settable      r8   k29   r10 ; k29 = "apply_destination_pa" (truncated)
+.line	315	closure      r10   f14
+.line	298	settable      r8   k14   r10 ; k14 = "destroy"
+.line	319	closure      r10   f15
+.line	317	settable      r8   k30   r10 ; k30 = "hide"
+.line	323	closure      r10   f16
+.line	321	settable      r8   k31   r10 ; k31 = "show"
+.line	332	closure      r10   f17
+.line	325	settable      r8   k32   r10 ; k32 = "make_visible"
+.line	334	return        r8     2
+.line	334	return        r0     1
+
+.function	main/f0
+
+.linedefined	11
+.lastlinedefined	15
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.constant	k0	"_parent"
+.constant	k1	"skelet_name"
+.constant	k2	"scale"
+
+.line	12	settable      r0    k0    r1 ; k0 = "_parent"
+.line	13	gettable      r2    r1    k1 ; k1 = "skelet_name"
+.line	13	settable      r0    k1    r2 ; k1 = "skelet_name"
+.line	14	gettable      r2    r1    k2 ; k2 = "scale"
+.line	14	settable      r0    k2    r2 ; k2 = "scale"
+.line	15	return        r0     1
+
+.function	main/f1
+
+.linedefined	17
+.lastlinedefined	28
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"load_animation"
+.constant	k1	"skelet_name"
+.constant	k2	"create_object_and_controller"
+.constant	k3	"container"
+.constant	k4	"_parent"
+.constant	k5	"skeleton_container"
+.constant	k6	"AddObject"
+.constant	k7	"object"
+.constant	k8	"transform"
+.constant	k9	"GetTransformModificator"
+.constant	k10	"Scale"
+.constant	k11	"scale"
+.constant	k12	"object_container"
+.constant	k13	"thread"
+.constant	k14	"AddThread"
+.constant	k15	"controller"
+.constant	k16	"StartAnimation"
+.constant	k17	"Loop"
+.constant	k18	0
+.constant	k19	"skeleton"
+
+.line	18	getupval      r1    u0
+.line	18	self          r1    r1    k0 ; k0 = "load_animation"
+.line	18	gettable      r3    r0    k1 ; k1 = "skelet_name"
+.line	18	call          r1     3     2
+.line	19	self          r2    r1    k2 ; k2 = "create_object_and_co" (truncated)
+.line	19	call          r2     2     1
+.line	20	gettable      r2    r0    k4 ; k4 = "_parent"
+.line	20	gettable      r2    r2    k5 ; k5 = "skeleton_container"
+.line	20	call          r2     1     2
+.line	20	settable      r1    k3    r2 ; k3 = "container"
+.line	21	gettable      r2    r1    k3 ; k3 = "container"
+.line	21	self          r2    r2    k6 ; k6 = "AddObject"
+.line	21	gettable      r4    r1    k7 ; k7 = "object"
+.line	21	call          r2     3     1
+.line	22	gettable      r2    r1    k3 ; k3 = "container"
+.line	22	self          r2    r2    k9 ; k9 = "GetTransformModifica" (truncated)
+.line	22	call          r2     2     2
+.line	22	settable      r1    k8    r2 ; k8 = "transform"
+.line	23	gettable      r2    r1    k8 ; k8 = "transform"
+.line	23	gettable      r3    r0   k11 ; k11 = "scale"
+.line	23	settable      r2   k10    r3 ; k10 = "Scale"
+.line	24	gettable      r2    r0    k4 ; k4 = "_parent"
+.line	24	gettable      r2    r2   k12 ; k12 = "object_container"
+.line	24	self          r2    r2    k6 ; k6 = "AddObject"
+.line	24	gettable      r4    r1    k3 ; k3 = "container"
+.line	24	call          r2     3     1
+.line	25	gettable      r2    r0    k4 ; k4 = "_parent"
+.line	25	gettable      r2    r2   k13 ; k13 = "thread"
+.line	25	self          r2    r2   k14 ; k14 = "AddThread"
+.line	25	gettable      r4    r1   k15 ; k15 = "controller"
+.line	25	call          r2     3     1
+.line	26	gettable      r2    r1   k15 ; k15 = "controller"
+.line	26	self          r2    r2   k16 ; k16 = "StartAnimation"
+.line	26	loadk         r4   k17 ; k17 = "Loop"
+.line	26	loadk         r5   k18 ; k18 = 0
+.line	26	call          r2     4     1
+.line	27	settable      r0   k19    r1 ; k19 = "skeleton"
+.line	28	return        r0     1
+
+.function	main/f2
+
+.linedefined	30
+.lastlinedefined	34
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.constant	k0	"skeleton"
+.constant	k1	"container"
+.constant	k2	"Visible"
+
+.line	31	gettable      r2    r0    k0 ; k0 = "skeleton"
+.line	31	test          r2     0
+.line	31	jmp            0   l11
+.line	31	gettable      r2    r0    k0 ; k0 = "skeleton"
+.line	31	gettable      r2    r2    k1 ; k1 = "container"
+.line	31	test          r2     0
+.line	31	jmp            0   l11
+.line	32	gettable      r2    r0    k0 ; k0 = "skeleton"
+.line	32	gettable      r2    r2    k1 ; k1 = "container"
+.line	32	settable      r2    k2    r1 ; k2 = "Visible"
+.label	l11
+.line	34	return        r0     1
+
+.function	main/f3
+
+.linedefined	36
+.lastlinedefined	47
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	2	true
+.upvalue	null	5	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+
+.constant	k0	"position"
+.constant	k1	"skeleton"
+.constant	k2	"transform"
+.constant	k3	"Translate"
+.constant	k4	"transform_world"
+.constant	k5	0
+.constant	k6	"transform_to_orth"
+.constant	k7	"orth_to_grid"
+.constant	k8	"math"
+.constant	k9	"floor"
+.constant	k10	1
+.constant	k11	2
+.constant	k12	"tile_pos"
+
+.line	37	newtable      r3     2     0
+.line	37	move          r4    r1
+.line	37	move          r5    r2
+.line	37	setlist       r3     2     1
+.line	37	settable      r0    k0    r3 ; k0 = "position"
+.line	38	gettable      r3    r0    k1 ; k1 = "skeleton"
+.line	38	test          r3     0
+.line	38	jmp            0   l24
+.line	38	gettable      r3    r0    k1 ; k1 = "skeleton"
+.line	38	gettable      r3    r3    k2 ; k2 = "transform"
+.line	38	test          r3     0
+.line	38	jmp            0   l24
+.line	39	gettable      r3    r0    k1 ; k1 = "skeleton"
+.line	39	gettable      r3    r3    k2 ; k2 = "transform"
+.line	40	getupval      r4    u0
+.line	40	self          r4    r4    k4 ; k4 = "transform_world"
+.line	40	getupval      r6    u1
+.line	40	move          r7    r1
+.line	40	move          r8    r2
+.line	40	call          r6     3     2
+.line	40	loadk         r7    k5 ; k5 = 0
+.line	40	call          r4     4     2
+.line	40	settable      r3    k3    r4 ; k3 = "Translate"
+.label	l24
+.line	43	gettabup      r3    u2    k6 ; k6 = "transform_to_orth"
+.line	43	move          r4    r1
+.line	43	move          r5    r2
+.line	43	call          r3     3     2
+.line	44	gettabup      r4    u2    k7 ; k7 = "orth_to_grid"
+.line	44	move          r5    r3
+.line	44	call          r4     2     2
+.line	45	newtable      r5     2     0
+.line	45	gettabup      r6    u3    k8 ; k8 = "math"
+.line	45	gettable      r6    r6    k9 ; k9 = "floor"
+.line	45	gettable      r7    r4   k10 ; k10 = 1
+.line	45	call          r6     2     2
+.line	45	add           r6    r6   k10 ; k10 = 1
+.line	45	gettabup      r7    u3    k8 ; k8 = "math"
+.line	45	gettable      r7    r7    k9 ; k9 = "floor"
+.line	45	gettable      r8    r4   k11 ; k11 = 2
+.line	45	call          r7     2     2
+.line	45	add           r7    r7   k10 ; k10 = 1
+.line	45	setlist       r5     2     1
+.line	46	settable      r0   k12    r5 ; k12 = "tile_pos"
+.line	47	return        r0     1
+
+.function	main/f4
+
+.linedefined	49
+.lastlinedefined	67
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.constant	k0	"skeleton"
+.constant	k1	"controller"
+.constant	k2	"Clear"
+.constant	k3	"OnEvent"
+.constant	k4	nil
+.constant	k5	"container"
+.constant	k6	"object"
+.constant	k7	"discard"
+
+.line	50	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	50	test          r1     0
+.line	50	jmp            0   l17
+.line	50	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	50	gettable      r1    r1    k1 ; k1 = "controller"
+.line	50	test          r1     0
+.line	50	jmp            0   l17
+.line	51	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	51	gettable      r1    r1    k1 ; k1 = "controller"
+.line	51	self          r1    r1    k2 ; k2 = "Clear"
+.line	51	call          r1     2     1
+.line	52	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	52	gettable      r1    r1    k1 ; k1 = "controller"
+.line	52	settable      r1    k3    k4 ; k4 = nil
+.line	53	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	53	settable      r1    k1    k4 ; k4 = nil
+.label	l17
+.line	55	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	55	test          r1     0
+.line	55	jmp            0   l30
+.line	55	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	55	gettable      r1    r1    k5 ; k5 = "container"
+.line	55	test          r1     0
+.line	55	jmp            0   l30
+.line	56	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	56	gettable      r1    r1    k5 ; k5 = "container"
+.line	56	self          r1    r1    k2 ; k2 = "Clear"
+.line	56	call          r1     2     1
+.line	57	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	57	settable      r1    k5    k4 ; k4 = nil
+.label	l30
+.line	59	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	59	test          r1     0
+.line	59	jmp            0   l43
+.line	59	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	59	gettable      r1    r1    k6 ; k6 = "object"
+.line	59	test          r1     0
+.line	59	jmp            0   l43
+.line	60	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	60	gettable      r1    r1    k6 ; k6 = "object"
+.line	60	self          r1    r1    k2 ; k2 = "Clear"
+.line	60	call          r1     2     1
+.line	61	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	61	settable      r1    k6    k4 ; k4 = nil
+.label	l43
+.line	63	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	63	test          r1     0
+.line	63	jmp            0   l53
+.line	63	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	63	gettable      r1    r1    k7 ; k7 = "discard"
+.line	63	test          r1     0
+.line	63	jmp            0   l53
+.line	64	gettable      r1    r0    k0 ; k0 = "skeleton"
+.line	64	self          r1    r1    k7 ; k7 = "discard"
+.line	64	call          r1     2     1
+.label	l53
+.line	66	newtable      r1     0     0
+.line	66	settable      r0    k0    r1 ; k0 = "skeleton"
+.line	67	return        r0     1
+
+.function	main/f5
+
+.linedefined	71
+.lastlinedefined	78
+.numparams	3
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	8	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"config"
+.constant	k3	"owner"
+.constant	k4	"island_id"
+.constant	k5	"battle"
+.constant	k6	"initialize"
+
+.line	72	gettabup      r3    u0    k0 ; k0 = "baseclass"
+.line	72	gettable      r3    r3    k1 ; k1 = "_init"
+.line	72	move          r4    r0
+.line	72	call          r3     2     1
+.line	73	settable      r0    k2    r2 ; k2 = "config"
+.line	74	gettable      r3    r2    k3 ; k3 = "owner"
+.line	74	settable      r0    k3    r3 ; k3 = "owner"
+.line	75	gettable      r3    r2    k4 ; k4 = "island_id"
+.line	75	settable      r0    k4    r3 ; k4 = "island_id"
+.line	76	settable      r0    k5    r1 ; k5 = "battle"
+.line	77	self          r3    r0    k6 ; k6 = "initialize"
+.line	77	call          r3     2     1
+.line	78	return        r0     1
+
+.function	main/f6
+
+.linedefined	80
+.lastlinedefined	93
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"height"
+.constant	k1	0
+.constant	k2	"scale"
+.constant	k3	"config"
+.constant	k4	1
+.constant	k5	"skeleton"
+.constant	k6	"skelet_name"
+.constant	k7	"skelet"
+.constant	k8	"position"
+.constant	k9	"owner"
+.constant	k10	2
+.constant	k11	"root"
+.constant	k12	"Order"
+.constant	k13	-4000
+.constant	k14	"way"
+.constant	k15	"old_points"
+.constant	k16	"cm"
+.constant	k17	"GetColorModificator"
+.constant	k18	"alpha_ctr"
+.constant	k19	"Sandbox"
+.constant	k20	"ControllerAlpha"
+.constant	k21	"alpha_pr"
+.constant	k22	"new"
+.constant	k23	"Processor"
+.constant	k24	"Controller"
+.constant	k25	"_root_thread"
+.constant	k26	"battle"
+.constant	k27	"effects"
+.constant	k28	"thread"
+
+.line	81	settable      r0    k0    k1 ; k1 = 0
+.line	82	gettable      r1    r0    k3 ; k3 = "config"
+.line	82	gettable      r1    r1    k2 ; k2 = "scale"
+.line	82	test          r1     1
+.line	82	jmp            0    l7
+.line	82	loadk         r1    k4 ; k4 = 1
+.label	l7
+.line	82	settable      r0    k2    r1 ; k2 = "scale"
+.line	83	newtable      r1     0     0
+.line	83	settable      r0    k5    r1 ; k5 = "skeleton"
+.line	84	gettable      r1    r0    k3 ; k3 = "config"
+.line	84	gettable      r1    r1    k7 ; k7 = "skelet"
+.line	84	settable      r0    k6    r1 ; k6 = "skelet_name"
+.line	85	newtable      r1     2     0
+.line	85	gettable      r2    r0    k9 ; k9 = "owner"
+.line	85	gettable      r2    r2    k8 ; k8 = "position"
+.line	85	gettable      r2    r2    k4 ; k4 = 1
+.line	85	gettable      r3    r0    k9 ; k9 = "owner"
+.line	85	gettable      r3    r3    k8 ; k8 = "position"
+.line	85	gettable      r3    r3   k10 ; k10 = 2
+.line	85	setlist       r1     2     1
+.line	85	settable      r0    k8    r1 ; k8 = "position"
+.line	86	gettable      r1    r0   k11 ; k11 = "root"
+.line	86	settable      r1   k12   k13 ; k13 = -4000
+.line	87	newtable      r1     0     0
+.line	87	settable      r0   k14    r1 ; k14 = "way"
+.line	88	newtable      r1     0     0
+.line	88	settable      r0   k15    r1 ; k15 = "old_points"
+.line	89	gettable      r1    r0   k11 ; k11 = "root"
+.line	89	self          r1    r1   k17 ; k17 = "GetColorModificator"
+.line	89	call          r1     2     2
+.line	89	settable      r0   k16    r1 ; k16 = "cm"
+.line	90	gettabup      r1    u0   k19 ; k19 = "Sandbox"
+.line	90	gettable      r1    r1   k20 ; k20 = "ControllerAlpha"
+.line	90	gettable      r2    r0   k16 ; k16 = "cm"
+.line	90	call          r1     2     2
+.line	90	settable      r0   k18    r1 ; k18 = "alpha_ctr"
+.line	91	gettabup      r1    u1   k22 ; k22 = "new"
+.line	91	newtable      r2     1     1
+.line	91	gettabup      r3    u0   k19 ; k19 = "Sandbox"
+.line	91	gettable      r3    r3   k23 ; k23 = "Processor"
+.line	91	call          r3     1     2
+.line	91	gettable      r4    r0   k18 ; k18 = "alpha_ctr"
+.line	91	settable      r2   k24    r4 ; k24 = "Controller"
+.line	91	setlist       r2     1     1
+.line	91	call          r1     2     2
+.line	91	settable      r0   k21    r1 ; k21 = "alpha_pr"
+.line	92	gettable      r1    r0   k26 ; k26 = "battle"
+.line	92	gettable      r1    r1   k27 ; k27 = "effects"
+.line	92	gettable      r1    r1   k28 ; k28 = "thread"
+.line	92	settable      r0   k25    r1 ; k25 = "_root_thread"
+.line	93	return        r0     1
+
+.function	main/f7
+
+.linedefined	95
+.lastlinedefined	109
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.constant	k0	"target"
+.constant	k1	nil
+.constant	k2	"select_target"
+.constant	k3	"config"
+.constant	k4	"ofset"
+.constant	k5	"target_ofset"
+.constant	k6	0
+.constant	k7	"create_way"
+.constant	k8	"destroy"
+
+.line	96	settable      r0    k0    k1 ; k1 = nil
+.line	97	self          r1    r0    k2 ; k2 = "select_target"
+.line	97	call          r1     2     3
+.line	98	test          r1     0
+.line	98	jmp            0   l31
+.line	99	settable      r0    k0    r1 ; k0 = "target"
+.line	100	gettable      r3    r0    k3 ; k3 = "config"
+.line	100	gettable      r3    r3    k4 ; k4 = "ofset"
+.line	100	test          r3     0
+.line	100	jmp            0   l22
+.line	101	gettable      r3    r0    k3 ; k3 = "config"
+.line	101	gettable      r3    r3    k4 ; k4 = "ofset"
+.line	101	gettable      r3    r3    r2
+.line	101	test          r3     1
+.line	101	jmp            0   l20
+.line	101	newtable      r3     2     0
+.line	101	loadk         r4    k6 ; k6 = 0
+.line	101	loadk         r5    k6 ; k6 = 0
+.line	101	setlist       r3     2     1
+.label	l20
+.line	101	settable      r0    k5    r3 ; k5 = "target_ofset"
+.line	101	jmp            0   l27
+.label	l22
+.line	103	newtable      r3     2     0
+.line	103	loadk         r4    k6 ; k6 = 0
+.line	103	loadk         r5    k6 ; k6 = 0
+.line	103	setlist       r3     2     1
+.line	103	settable      r0    k5    r3 ; k5 = "target_ofset"
+.label	l27
+.line	105	self          r3    r0    k7 ; k7 = "create_way"
+.line	105	loadbool      r5     1     0
+.line	105	call          r3     3     1
+.line	105	jmp            0   l33
+.label	l31
+.line	107	self          r3    r0    k8 ; k8 = "destroy"
+.line	107	call          r3     2     1
+.label	l33
+.line	109	return        r0     1
+
+.function	main/f8
+
+.linedefined	117
+.lastlinedefined	168
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	0	false
+.upvalue	null	9	true
+
+.constant	k0	"config"
+.constant	k1	"runes"
+.constant	k2	"ipairs"
+.constant	k3	"state"
+.constant	k4	"battle"
+.constant	k5	"rune"
+.constant	k6	"active"
+.constant	k7	"task_point"
+.constant	k8	"available"
+.constant	k9	"chest"
+.constant	k10	"interacted"
+.constant	k11	"is_alive"
+.constant	k12	"enemes"
+.constant	k13	"sp"
+.constant	k14	"enemy"
+.constant	k15	"table"
+.constant	k16	"sort"
+.constant	k17	1
+.constant	k18	"target"
+.constant	k19	"target_type"
+
+.line	118	gettable      r1    r0    k0 ; k0 = "config"
+.line	118	gettable      r1    r1    k1 ; k1 = "runes"
+.line	118	test          r1     0
+.line	118	jmp            0   l29
+.line	119	loadnil       r1     0
+.line	120	gettabup      r2    u0    k2 ; k2 = "ipairs"
+.line	120	gettable      r3    r0    k0 ; k0 = "config"
+.line	120	gettable      r3    r3    k1 ; k1 = "runes"
+.line	120	call          r2     2     4
+.line	120	jmp            0   l24
+.label	l11
+.line	121	gettable      r7    r6    k3 ; k3 = "state"
+.line	121	eq             0    r7    k4 ; k4 = "battle"
+.line	121	jmp            0   l18
+.line	122	move          r7    r6
+.line	122	loadk         r8    k5 ; k5 = "rune"
+.line	122	return        r7     3
+.line	122	jmp            0   l24
+.label	l18
+.line	123	gettable      r7    r6    k3 ; k3 = "state"
+.line	123	eq             0    r7    k6 ; k6 = "active"
+.line	123	jmp            0   l24
+.line	123	test          r1     1
+.line	123	jmp            0   l24
+.line	124	move          r1    r6
+.label	l24
+.line	120	tforcall      r2     2
+.line	120	tforloop      r4   l11
+.line	127	move          r2    r1
+.line	127	loadk         r3    k5 ; k5 = "rune"
+.line	127	return        r2     3
+.label	l29
+.line	129	newtable      r1     0     0
+.line	139	closure       r2    f0
+.line	141	gettable      r3    r0    k0 ; k0 = "config"
+.line	141	gettable      r3    r3    k7 ; k7 = "task_point"
+.line	142	test          r3     0
+.line	142	jmp            0   l42
+.line	142	gettable      r4    r3    k8 ; k8 = "available"
+.line	142	test          r4     0
+.line	142	jmp            0   l42
+.line	143	move          r4    r2
+.line	143	move          r5    r3
+.line	143	loadk         r6    k7 ; k7 = "task_point"
+.line	143	call          r4     3     1
+.label	l42
+.line	145	gettable      r4    r0    k0 ; k0 = "config"
+.line	145	gettable      r4    r4    k9 ; k9 = "chest"
+.line	146	test          r4     0
+.line	146	jmp            0   l60
+.line	146	gettable      r5    r4    k8 ; k8 = "available"
+.line	146	test          r5     0
+.line	146	jmp            0   l60
+.line	146	gettable      r5    r4   k10 ; k10 = "interacted"
+.line	146	test          r5     1
+.line	146	jmp            0   l60
+.line	146	self          r5    r4   k11 ; k11 = "is_alive"
+.line	146	call          r5     2     2
+.line	146	test          r5     0
+.line	146	jmp            0   l60
+.line	147	move          r5    r2
+.line	147	move          r6    r4
+.line	147	loadk         r7    k9 ; k9 = "chest"
+.line	147	call          r5     3     1
+.label	l60
+.line	149	loadnil       r5     0
+.line	150	gettable      r6    r0    k0 ; k0 = "config"
+.line	150	gettable      r6    r6   k12 ; k12 = "enemes"
+.line	150	test          r6     1
+.line	150	jmp            0   l66
+.line	150	newtable      r6     0     0
+.label	l66
+.line	151	gettabup      r7    u0    k2 ; k2 = "ipairs"
+.line	151	move          r8    r6
+.line	151	call          r7     2     4
+.line	151	jmp            0   l81
+.label	l70
+.line	152	self         r12   r11   k11 ; k11 = "is_alive"
+.line	152	call         r12     2     2
+.line	152	test         r12     0
+.line	152	jmp            0   l81
+.line	152	test          r5     0
+.line	152	jmp            0   l80
+.line	152	gettable     r12    r5   k13 ; k13 = "sp"
+.line	152	gettable     r13   r11   k13 ; k13 = "sp"
+.line	152	lt             0   r13   r12
+.line	152	jmp            0   l81
+.label	l80
+.line	153	move          r5   r11
+.label	l81
+.line	151	tforcall      r7     2
+.line	151	tforloop      r9   l70
+.line	156	test          r5     0
+.line	156	jmp            0   l89
+.line	157	move          r7    r2
+.line	157	move          r8    r5
+.line	157	loadk         r9   k14 ; k14 = "enemy"
+.line	157	call          r7     3     1
+.label	l89
+.line	160	gettabup      r7    u0   k15 ; k15 = "table"
+.line	160	gettable      r7    r7   k16 ; k16 = "sort"
+.line	160	move          r8    r1
+.line	162	closure       r9    f1
+.line	160	call          r7     3     1
+.line	164	gettable      r7    r1   k17 ; k17 = 1
+.line	165	test          r7     0
+.line	165	jmp            0  l100
+.line	166	gettable      r8    r7   k18 ; k18 = "target"
+.line	166	gettable      r9    r7   k19 ; k19 = "target_type"
+.line	166	return        r8     3
+.label	l100
+.line	168	return        r0     1
+
+.function	main/f8/f0
+
+.linedefined	131
+.lastlinedefined	139
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"island_id"
+.constant	k1	"table"
+.constant	k2	"insert"
+.constant	k3	"target"
+.constant	k4	"target_type"
+.constant	k5	"priority"
+.constant	k6	0
+
+.line	132	gettabup      r2    u0    r1
+.line	132	test          r2     1
+.line	132	jmp            0    l5
+.line	132	newtable      r2     0     0
+.label	l5
+.line	133	gettabup      r3    u1    k0 ; k0 = "island_id"
+.line	133	gettable      r3    r2    r3
+.line	133	test          r3     1
+.line	133	jmp            0   l11
+.line	133	len           r3    r2
+.line	133	gettable      r3    r2    r3
+.label	l11
+.line	134	gettabup      r4    u2    k1 ; k1 = "table"
+.line	134	gettable      r4    r4    k2 ; k2 = "insert"
+.line	134	getupval      r5    u3
+.line	134	newtable      r6     0     3
+.line	135	settable      r6    k3    r0 ; k3 = "target"
+.line	136	settable      r6    k4    r1 ; k4 = "target_type"
+.line	137	testset       r7    r3     1
+.line	137	jmp            0   l20
+.line	137	loadk         r7    k6 ; k6 = 0
+.label	l20
+.line	137	settable      r6    k5    r7 ; k5 = "priority"
+.line	134	call          r4     3     1
+.line	139	return        r0     1
+
+.function	main/f8/f1
+
+.linedefined	160
+.lastlinedefined	162
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.constant	k0	"priority"
+
+.line	161	gettable      r2    r0    k0 ; k0 = "priority"
+.line	161	gettable      r3    r1    k0 ; k0 = "priority"
+.line	161	lt             1    r3    r2
+.line	161	jmp            0    l6
+.line	161	loadbool      r2     0     1
+.label	l6
+.line	161	loadbool      r2     1     0
+.line	161	return        r2     2
+.line	162	return        r0     1
+
+.function	main/f9
+
+.linedefined	170
+.lastlinedefined	198
+.numparams	3
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	8	true
+
+.constant	k0	"baseclass"
+.constant	k1	"update"
+.constant	k2	"target"
+.constant	k3	"is_alive"
+.constant	k4	"pursue_goal"
+.constant	k5	"_timer"
+.constant	k6	0.8
+.constant	k7	"hide"
+.constant	k8	0
+.constant	k9	nil
+.constant	k10	"show"
+.constant	k11	"owner"
+.constant	k12	"position"
+.constant	k13	1
+.constant	k14	2
+.constant	k15	"create_way"
+
+.line	171	gettabup      r3    u0    k0 ; k0 = "baseclass"
+.line	171	gettable      r3    r3    k1 ; k1 = "update"
+.line	171	move          r4    r0
+.line	171	move          r5    r1
+.line	171	move          r6    r2
+.line	171	call          r3     4     1
+.line	172	gettable      r3    r0    k2 ; k2 = "target"
+.line	172	test          r3     0
+.line	172	jmp            0   l69
+.line	173	gettable      r3    r0    k2 ; k2 = "target"
+.line	173	self          r3    r3    k3 ; k3 = "is_alive"
+.line	173	call          r3     2     2
+.line	173	test          r3     1
+.line	173	jmp            0   l24
+.line	174	self          r3    r0    k4 ; k4 = "pursue_goal"
+.line	174	call          r3     2     1
+.line	175	gettable      r3    r0    k2 ; k2 = "target"
+.line	175	test          r3     0
+.line	175	jmp            0   l23
+.line	176	settable      r0    k5    k6 ; k6 = 0.8
+.line	177	self          r3    r0    k7 ; k7 = "hide"
+.line	177	call          r3     2     1
+.label	l23
+.line	179	return        r0     1
+.label	l24
+.line	181	gettable      r3    r0    k5 ; k5 = "_timer"
+.line	181	test          r3     0
+.line	181	jmp            0   l37
+.line	182	gettable      r3    r0    k5 ; k5 = "_timer"
+.line	182	sub           r3    r3    r1
+.line	182	settable      r0    k5    r3 ; k5 = "_timer"
+.line	183	gettable      r3    r0    k5 ; k5 = "_timer"
+.line	183	le             0    r3    k8 ; k8 = 0
+.line	183	jmp            0   l36
+.line	184	settable      r0    k5    k9 ; k9 = nil
+.line	185	self          r3    r0   k10 ; k10 = "show"
+.line	185	call          r3     2     1
+.label	l36
+.line	187	return        r0     1
+.label	l37
+.line	190	loadk         r3    k8 ; k8 = 0
+.line	191	gettable      r4    r0   k11 ; k11 = "owner"
+.line	191	gettable      r4    r4   k12 ; k12 = "position"
+.line	191	gettable      r4    r4   k13 ; k13 = 1
+.line	191	gettable      r5    r0   k11 ; k11 = "owner"
+.line	191	gettable      r5    r5   k12 ; k12 = "position"
+.line	191	gettable      r5    r5   k14 ; k14 = 2
+.line	192	gettable      r6    r0   k12 ; k12 = "position"
+.line	192	gettable      r6    r6   k13 ; k13 = 1
+.line	192	gettable      r7    r0   k12 ; k12 = "position"
+.line	192	gettable      r7    r7   k14 ; k14 = 2
+.line	193	sub           r8    r4    r6
+.line	193	pow           r8    r8   k14 ; k14 = 2
+.line	193	pow           r9    r3   k14 ; k14 = 2
+.line	193	lt             1    r9    r8
+.line	193	jmp            0   l58
+.line	193	sub           r8    r5    r7
+.line	193	pow           r8    r8   k14 ; k14 = 2
+.line	193	pow           r9    r3   k14 ; k14 = 2
+.line	193	lt             0    r9    r8
+.line	193	jmp            0   l69
+.label	l58
+.line	194	self          r8    r0   k15 ; k15 = "create_way"
+.line	194	call          r8     2     1
+.line	195	newtable      r8     2     0
+.line	195	gettable      r9    r0   k11 ; k11 = "owner"
+.line	195	gettable      r9    r9   k12 ; k12 = "position"
+.line	195	gettable      r9    r9   k13 ; k13 = 1
+.line	195	gettable     r10    r0   k11 ; k11 = "owner"
+.line	195	gettable     r10   r10   k12 ; k12 = "position"
+.line	195	gettable     r10   r10   k14 ; k14 = 2
+.line	195	setlist       r8     2     1
+.line	195	settable      r0   k12    r8 ; k12 = "position"
+.label	l69
+.line	198	return        r0     1
+
+.function	main/f10
+
+.linedefined	200
+.lastlinedefined	233
+.numparams	2
+.is_vararg	0
+.maxstacksize	25
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"way"
+.constant	k1	"target_ofset"
+.constant	k2	1
+.constant	k3	2
+.constant	k4	"target"
+.constant	k5	"position"
+.constant	k6	"owner"
+.constant	k7	"transform_to_orth"
+.constant	k8	"orth_to_grid"
+.constant	k9	"math"
+.constant	k10	"floor"
+.constant	k11	"target_tile_pos"
+.constant	k12	"owner_tile_pos"
+.constant	k13	"sqrt"
+.constant	k14	"max"
+.constant	k15	0
+.constant	k16	"ceil"
+.constant	k17	"add_point"
+.constant	k18	"old_points"
+.constant	k19	"set_visible"
+.constant	k20	"check_block"
+
+.line	202	newtable      r2     0     0
+.line	202	settable      r0    k0    r2 ; k0 = "way"
+.line	203	gettable      r2    r0    k1 ; k1 = "target_ofset"
+.line	203	gettable      r2    r2    k2 ; k2 = 1
+.line	203	gettable      r3    r0    k1 ; k1 = "target_ofset"
+.line	203	gettable      r3    r3    k3 ; k3 = 2
+.line	204	gettable      r4    r0    k4 ; k4 = "target"
+.line	204	gettable      r4    r4    k5 ; k5 = "position"
+.line	204	gettable      r4    r4    k2 ; k2 = 1
+.line	204	add           r4    r4    r2
+.line	204	gettable      r5    r0    k4 ; k4 = "target"
+.line	204	gettable      r5    r5    k5 ; k5 = "position"
+.line	204	gettable      r5    r5    k3 ; k3 = 2
+.line	204	add           r5    r5    r3
+.line	205	gettable      r6    r0    k6 ; k6 = "owner"
+.line	205	gettable      r6    r6    k5 ; k5 = "position"
+.line	205	gettable      r6    r6    k2 ; k2 = 1
+.line	205	gettable      r7    r0    k6 ; k6 = "owner"
+.line	205	gettable      r7    r7    k5 ; k5 = "position"
+.line	205	gettable      r7    r7    k3 ; k3 = 2
+.line	207	test          r1     0
+.line	207	jmp            0   l43
+.line	208	gettabup      r8    u0    k7 ; k7 = "transform_to_orth"
+.line	208	move          r9    r4
+.line	208	move         r10    r5
+.line	208	call          r8     3     2
+.line	209	gettabup      r9    u0    k8 ; k8 = "orth_to_grid"
+.line	209	move         r10    r8
+.line	209	call          r9     2     2
+.line	210	newtable     r10     2     0
+.line	210	gettabup     r11    u1    k9 ; k9 = "math"
+.line	210	gettable     r11   r11   k10 ; k10 = "floor"
+.line	210	gettable     r12    r9    k2 ; k2 = 1
+.line	210	call         r11     2     2
+.line	210	add          r11   r11    k2 ; k2 = 1
+.line	210	gettabup     r12    u1    k9 ; k9 = "math"
+.line	210	gettable     r12   r12   k10 ; k10 = "floor"
+.line	210	gettable     r13    r9    k3 ; k3 = 2
+.line	210	call         r12     2     2
+.line	210	add          r12   r12    k2 ; k2 = 1
+.line	210	setlist      r10     2     1
+.line	211	settable      r0   k11   r10 ; k11 = "target_tile_pos"
+.label	l43
+.line	214	gettabup      r8    u0    k7 ; k7 = "transform_to_orth"
+.line	214	move          r9    r6
+.line	214	move         r10    r7
+.line	214	call          r8     3     2
+.line	215	gettabup      r9    u0    k8 ; k8 = "orth_to_grid"
+.line	215	move         r10    r8
+.line	215	call          r9     2     2
+.line	216	newtable     r10     2     0
+.line	216	gettabup     r11    u1    k9 ; k9 = "math"
+.line	216	gettable     r11   r11   k10 ; k10 = "floor"
+.line	216	gettable     r12    r9    k2 ; k2 = 1
+.line	216	call         r11     2     2
+.line	216	add          r11   r11    k2 ; k2 = 1
+.line	216	gettabup     r12    u1    k9 ; k9 = "math"
+.line	216	gettable     r12   r12   k10 ; k10 = "floor"
+.line	216	gettable     r13    r9    k3 ; k3 = 2
+.line	216	call         r12     2     2
+.line	216	add          r12   r12    k2 ; k2 = 1
+.line	216	setlist      r10     2     1
+.line	217	settable      r0   k12   r10 ; k12 = "owner_tile_pos"
+.line	219	sub          r11    r6    r4
+.line	219	sub          r12    r7    r5
+.line	220	gettabup     r13    u1    k9 ; k9 = "math"
+.line	220	gettable     r13   r13   k13 ; k13 = "sqrt"
+.line	220	mul          r14   r11   r11
+.line	220	mul          r15   r12   r12
+.line	220	add          r14   r14   r15
+.line	220	call         r13     2     2
+.line	221	gettabup     r14    u1    k9 ; k9 = "math"
+.line	221	gettable     r14   r14   k14 ; k14 = "max"
+.line	221	loadk        r15   k15 ; k15 = 0
+.line	221	gettabup     r16    u1    k9 ; k9 = "math"
+.line	221	gettable     r16   r16   k16 ; k16 = "ceil"
+.line	221	getupval     r17    u2
+.line	221	div          r17   r13   r17
+.line	221	call         r16     2     2
+.line	221	sub          r16   r16    k3 ; k3 = 2
+.line	221	call         r14     3     2
+.line	222	loadk        r15    k2 ; k2 = 1
+.line	222	move         r16   r14
+.line	222	loadk        r17    k2 ; k2 = 1
+.line	222	forprep      r15   l95
+.label	l85
+.line	223	getupval     r19    u2
+.line	223	mul          r19   r18   r19
+.line	223	div          r19   r19   r13
+.line	224	self         r20    r0   k17 ; k17 = "add_point"
+.line	224	move         r22   r18
+.line	224	mul          r23   r11   r19
+.line	224	add          r23    r4   r23
+.line	224	mul          r24   r12   r19
+.line	224	add          r24    r5   r24
+.line	224	call         r20     5     1
+.label	l95
+.line	222	forloop      r15   l85
+.line	226	add          r15   r14    k2 ; k2 = 1
+.label	l97
+.line	227	gettable     r16    r0   k18 ; k18 = "old_points"
+.line	227	gettable     r16   r16   r15
+.line	227	test         r16     0
+.line	227	jmp            0  l108
+.line	228	gettable     r16    r0   k18 ; k18 = "old_points"
+.line	228	gettable     r16   r16   r15
+.line	229	self         r17   r16   k19 ; k19 = "set_visible"
+.line	229	loadbool     r19     0     0
+.line	229	call         r17     3     1
+.line	230	add          r15   r15    k2 ; k2 = 1
+.line	230	jmp            0   l97
+.label	l108
+.line	232	self         r16    r0   k20 ; k20 = "check_block"
+.line	232	call         r16     2     1
+.line	233	return        r0     1
+
+.function	main/f11
+
+.linedefined	235
+.lastlinedefined	247
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	"old_points"
+.constant	k1	"set_visible"
+.constant	k2	"load_skeleton"
+.constant	k3	"set_position"
+.constant	k4	"way"
+
+.line	236	loadnil       r4     0
+.line	237	gettable      r5    r0    k0 ; k0 = "old_points"
+.line	237	gettable      r5    r5    r1
+.line	237	test          r5     0
+.line	237	jmp            0   l12
+.line	238	gettable      r5    r0    k0 ; k0 = "old_points"
+.line	238	gettable      r4    r5    r1
+.line	239	self          r5    r4    k1 ; k1 = "set_visible"
+.line	239	loadbool      r7     1     0
+.line	239	call          r5     3     1
+.line	239	jmp            0   l20
+.label	l12
+.line	241	getupval      r5    u0
+.line	241	move          r6    r0
+.line	241	call          r5     2     2
+.line	241	move          r4    r5
+.line	242	self          r5    r4    k2 ; k2 = "load_skeleton"
+.line	242	call          r5     2     1
+.line	243	gettable      r5    r0    k0 ; k0 = "old_points"
+.line	243	settable      r5    r1    r4
+.label	l20
+.line	245	self          r5    r4    k3 ; k3 = "set_position"
+.line	245	move          r7    r2
+.line	245	move          r8    r3
+.line	245	call          r5     4     1
+.line	246	gettable      r5    r0    k4 ; k4 = "way"
+.line	246	settable      r5    r1    r4
+.line	247	return        r0     1
+
+.function	main/f12
+
+.linedefined	249
+.lastlinedefined	271
+.numparams	1
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	"battle"
+.constant	k1	"model"
+.constant	k2	"map"
+.constant	k3	"ipairs"
+.constant	k4	"way"
+.constant	k5	"tile_pos"
+.constant	k6	1
+.constant	k7	2
+.constant	k8	0
+.constant	k9	"a_star_search"
+.constant	k10	"owner_tile_pos"
+.constant	k11	"apply_destination_path"
+
+.line	250	loadbool      r1     1     0
+.line	251	gettable      r2    r0    k0 ; k0 = "battle"
+.line	251	gettable      r2    r2    k1 ; k1 = "model"
+.line	251	gettable      r2    r2    k2 ; k2 = "map"
+.line	252	loadnil       r3     0
+.line	253	gettabup      r4    u0    k3 ; k3 = "ipairs"
+.line	253	gettable      r5    r0    k4 ; k4 = "way"
+.line	253	call          r4     2     4
+.line	253	jmp            0   l51
+.label	l10
+.line	254	gettable      r9    r8    k5 ; k5 = "tile_pos"
+.line	255	gettable     r10    r0    k4 ; k4 = "way"
+.line	255	sub          r11    r7    k6 ; k6 = 1
+.line	255	gettable     r10   r10   r11
+.line	256	gettable     r11    r9    k7 ; k7 = 2
+.line	256	gettable     r11    r2   r11
+.line	256	test         r11     0
+.line	256	jmp            0   l25
+.line	256	gettable     r11    r9    k7 ; k7 = 2
+.line	256	gettable     r11    r2   r11
+.line	256	gettable     r12    r9    k6 ; k6 = 1
+.line	256	gettable     r11   r11   r12
+.line	256	not          r11   r11
+.line	256	jmp            0   l26
+.line	256	loadbool     r11     0     1
+.label	l25
+.line	256	loadbool     r11     1     0
+.label	l26
+.line	257	test         r11     1
+.line	257	jmp            0   l34
+.line	257	gettable     r12    r9    k7 ; k7 = 2
+.line	257	gettable     r12    r2   r12
+.line	257	gettable     r13    r9    k6 ; k6 = 1
+.line	257	gettable     r12   r12   r13
+.line	257	eq             1   r12    k8 ; k8 = 0
+.line	257	jmp            0   l50
+.label	l34
+.line	258	test         r10     0
+.line	258	jmp            0   l51
+.line	258	test          r1     1
+.line	258	jmp            0   l51
+.line	259	test          r3     1
+.line	259	jmp            0   l51
+.line	260	gettable     r12    r0    k4 ; k4 = "way"
+.line	260	sub          r13    r7    k6 ; k6 = 1
+.line	260	gettable     r12   r12   r13
+.line	261	gettabup     r13    u1    k9 ; k9 = "a_star_search"
+.line	261	move         r14    r2
+.line	261	gettable     r15   r12    k5 ; k5 = "tile_pos"
+.line	261	gettable     r16    r0   k10 ; k10 = "owner_tile_pos"
+.line	261	call         r13     4     2
+.line	261	move          r3   r13
+.line	263	jmp            0   l51
+.label	l50
+.line	265	loadnil       r1     0
+.label	l51
+.line	253	tforcall      r4     2
+.line	253	tforloop      r6   l10
+.line	268	test          r3     0
+.line	268	jmp            0   l58
+.line	269	self          r4    r0   k11 ; k11 = "apply_destination_pa" (truncated)
+.line	269	move          r6    r3
+.line	269	call          r4     3     1
+.label	l58
+.line	271	return        r0     1
+
+.function	main/f13
+
+.linedefined	273
+.lastlinedefined	296
+.numparams	2
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	4	true
+.upvalue	null	7	true
+
+.constant	k0	"way"
+.constant	k1	1
+.constant	k2	"table"
+.constant	k3	"insert"
+.constant	k4	"x"
+.constant	k5	"position"
+.constant	k6	"y"
+.constant	k7	2
+.constant	k8	"ipairs"
+.constant	k9	"grid_to_iso"
+.constant	k10	"make_smooth_way"
+.constant	k11	"spacing"
+.constant	k12	"cornerDistance"
+.constant	k13	20
+.constant	k14	"curveSamples"
+.constant	k15	15
+.constant	k16	"targetDistance"
+.constant	k17	40
+.constant	k18	"add_point"
+
+.line	274	newtable      r2     0     0
+.line	275	gettable      r3    r0    k0 ; k0 = "way"
+.line	275	gettable      r3    r3    k1 ; k1 = 1
+.line	276	gettabup      r4    u0    k2 ; k2 = "table"
+.line	276	gettable      r4    r4    k3 ; k3 = "insert"
+.line	276	move          r5    r2
+.line	276	newtable      r6     0     2
+.line	277	gettable      r7    r3    k5 ; k5 = "position"
+.line	277	gettable      r7    r7    k1 ; k1 = 1
+.line	277	settable      r6    k4    r7 ; k4 = "x"
+.line	278	gettable      r7    r3    k5 ; k5 = "position"
+.line	278	gettable      r7    r7    k7 ; k7 = 2
+.line	278	settable      r6    k6    r7 ; k6 = "y"
+.line	276	call          r4     3     1
+.line	280	gettabup      r4    u0    k8 ; k8 = "ipairs"
+.line	280	move          r5    r1
+.line	280	call          r4     2     4
+.line	280	jmp            0   l30
+.label	l19
+.line	281	gettabup      r9    u1    k9 ; k9 = "grid_to_iso"
+.line	281	gettable     r10    r8    k1 ; k1 = 1
+.line	281	gettable     r11    r8    k7 ; k7 = 2
+.line	281	call          r9     3     2
+.line	282	add          r10    r7    k1 ; k1 = 1
+.line	282	newtable     r11     0     2
+.line	282	gettable     r12    r9    k1 ; k1 = 1
+.line	282	settable     r11    k4   r12 ; k4 = "x"
+.line	282	gettable     r12    r9    k7 ; k7 = 2
+.line	282	settable     r11    k6   r12 ; k6 = "y"
+.line	282	settable      r2   r10   r11
+.label	l30
+.line	280	tforcall      r4     2
+.line	280	tforloop      r6   l19
+.line	285	gettabup      r4    u2   k10 ; k10 = "make_smooth_way"
+.line	285	move          r5    r2
+.line	285	newtable      r6     0     4
+.line	286	getupval      r7    u3
+.line	286	settable      r6   k11    r7 ; k11 = "spacing"
+.line	287	settable      r6   k12   k13 ; k13 = 20
+.line	288	settable      r6   k14   k15 ; k15 = 15
+.line	289	settable      r6   k16   k17 ; k17 = 40
+.line	285	call          r4     3     2
+.line	292	newtable      r5     0     0
+.line	292	settable      r0    k0    r5 ; k0 = "way"
+.line	293	gettabup      r5    u0    k8 ; k8 = "ipairs"
+.line	293	move          r6    r4
+.line	293	call          r5     2     4
+.line	293	jmp            0   l52
+.label	l47
+.line	294	self         r10    r0   k18 ; k18 = "add_point"
+.line	294	move         r12    r8
+.line	294	gettable     r13    r9    k4 ; k4 = "x"
+.line	294	gettable     r14    r9    k6 ; k6 = "y"
+.line	294	call         r10     5     1
+.label	l52
+.line	293	tforcall      r5     2
+.line	293	tforloop      r7   l47
+.line	296	return        r0     1
+
+.function	main/f14
+
+.linedefined	298
+.lastlinedefined	315
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.upvalue	null	0	false
+.upvalue	null	8	true
+
+.constant	k0	"battle"
+.constant	k1	"ligth_road"
+.constant	k2	nil
+.constant	k3	"remove_animation_entitys"
+.constant	k4	"ipairs"
+.constant	k5	"old_points"
+.constant	k6	"destroy"
+.constant	k7	"way"
+.constant	k8	"object_container"
+.constant	k9	"Clear"
+.constant	k10	"baseclass"
+
+.line	299	gettable      r1    r0    k0 ; k0 = "battle"
+.line	299	gettable      r1    r1    k1 ; k1 = "ligth_road"
+.line	299	eq             0    r1    r0
+.line	299	jmp            0    l7
+.line	300	gettable      r1    r0    k0 ; k0 = "battle"
+.line	300	settable      r1    k1    k2 ; k2 = nil
+.label	l7
+.line	302	gettable      r1    r0    k0 ; k0 = "battle"
+.line	302	gettable      r1    r1    k3 ; k3 = "remove_animation_ent" (truncated)
+.line	302	test          r1     0
+.line	302	jmp            0   l15
+.line	303	gettable      r1    r0    k0 ; k0 = "battle"
+.line	303	self          r1    r1    k3 ; k3 = "remove_animation_ent" (truncated)
+.line	303	move          r3    r0
+.line	303	call          r1     3     1
+.label	l15
+.line	306	gettabup      r1    u0    k4 ; k4 = "ipairs"
+.line	306	gettable      r2    r0    k5 ; k5 = "old_points"
+.line	306	test          r2     1
+.line	306	jmp            0   l20
+.line	306	newtable      r2     0     0
+.label	l20
+.line	306	call          r1     2     4
+.line	306	jmp            0   l24
+.label	l22
+.line	307	self          r6    r5    k6 ; k6 = "destroy"
+.line	307	call          r6     2     1
+.label	l24
+.line	306	tforcall      r1     2
+.line	306	tforloop      r3   l22
+.line	309	newtable      r1     0     0
+.line	309	settable      r0    k5    r1 ; k5 = "old_points"
+.line	310	newtable      r1     0     0
+.line	310	settable      r0    k7    r1 ; k7 = "way"
+.line	312	gettable      r1    r0    k8 ; k8 = "object_container"
+.line	312	self          r1    r1    k9 ; k9 = "Clear"
+.line	312	call          r1     2     1
+.line	314	gettabup      r1    u1   k10 ; k10 = "baseclass"
+.line	314	gettable      r1    r1    k6 ; k6 = "destroy"
+.line	314	move          r2    r0
+.line	314	gettable      r3    r0    k0 ; k0 = "battle"
+.line	314	call          r1     3     1
+.line	315	return        r0     1
+
+.function	main/f15
+
+.linedefined	317
+.lastlinedefined	319
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.constant	k0	"root"
+.constant	k1	"Visible"
+.constant	k2	false
+
+.line	318	gettable      r1    r0    k0 ; k0 = "root"
+.line	318	settable      r1    k1    k2 ; k2 = false
+.line	319	return        r0     1
+
+.function	main/f16
+
+.linedefined	321
+.lastlinedefined	323
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.constant	k0	"root"
+.constant	k1	"Visible"
+.constant	k2	true
+
+.line	322	gettable      r1    r0    k0 ; k0 = "root"
+.line	322	settable      r1    k1    k2 ; k2 = true
+.line	323	return        r0     1
+
+.function	main/f17
+
+.linedefined	325
+.lastlinedefined	332
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/isometric_battle/tutorial/light_road.lua"
+
+.constant	k0	"alpha_ctr"
+.constant	k1	"Begin"
+.constant	k2	"cm"
+.constant	k3	"Alpha"
+.constant	k4	"End"
+.constant	k5	"alpha"
+.constant	k6	"alpha_pr"
+.constant	k7	"Time"
+.constant	k8	"time"
+.constant	k9	"Stop"
+.constant	k10	"Start"
+.constant	k11	"_root_thread"
+.constant	k12	"AddThread"
+
+.line	326	gettable      r2    r0    k0 ; k0 = "alpha_ctr"
+.line	326	gettable      r3    r0    k2 ; k2 = "cm"
+.line	326	gettable      r3    r3    k3 ; k3 = "Alpha"
+.line	326	settable      r2    k1    r3 ; k1 = "Begin"
+.line	327	gettable      r2    r0    k0 ; k0 = "alpha_ctr"
+.line	327	gettable      r3    r1    k5 ; k5 = "alpha"
+.line	327	settable      r2    k4    r3 ; k4 = "End"
+.line	328	gettable      r2    r0    k6 ; k6 = "alpha_pr"
+.line	328	gettable      r3    r1    k8 ; k8 = "time"
+.line	328	settable      r2    k7    r3 ; k7 = "Time"
+.line	329	gettable      r2    r0    k6 ; k6 = "alpha_pr"
+.line	329	self          r2    r2    k9 ; k9 = "Stop"
+.line	329	call          r2     2     1
+.line	330	gettable      r2    r0    k6 ; k6 = "alpha_pr"
+.line	330	self          r2    r2   k10 ; k10 = "Start"
+.line	330	call          r2     2     1
+.line	331	gettable      r2    r0   k11 ; k11 = "_root_thread"
+.line	331	self          r2    r2   k12 ; k12 = "AddThread"
+.line	331	gettable      r4    r0    k6 ; k6 = "alpha_pr"
+.line	331	call          r2     3     1
+.line	332	return        r0     1
+

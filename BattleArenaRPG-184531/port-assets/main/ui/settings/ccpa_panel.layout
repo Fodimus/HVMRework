@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Button" skin="nx_common_panel" position="0 0 160 40" style="Overlapped" align="Top Left" name="ccpa_panel">
+		<UserString key="PressSound" value="tap_gui" />
+		<Widget type="TextWidget" skin="nx_label_h4" position="12 2 116 36" name="text">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="Caption" value="Do not sell my personal information" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="WordWrap" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="ng_settings_checkbox" position="128 11 21 17" name="status">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

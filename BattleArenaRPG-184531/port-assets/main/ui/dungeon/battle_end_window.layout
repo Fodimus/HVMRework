@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_nocaption_window" position="0 0 480 260" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="ng_battle_end_header_gold" position="42 -40 395 160" name="header_font">
+			<Widget type="MaskTextWidget" skin="ng_header_gold_label" position="0 50 395 60" name="header_label">
+				<Property key="Caption" value="#{VICTORY}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 90 220 62" name="player_panel">
+			<Widget type="Widget" skin="PanelEmpty" position="6 6 208 55" name="units_block">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 8 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 0 200 55" name="hero_container" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="247 90 220 62" name="opponent_panel">
+			<Widget type="Widget" skin="PanelEmpty" position="6 6 208 55" name="units_block">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 8 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 0 200 55" name="hero_container" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_blades" position="228 106 24 20" name="versus">
+			<Property key="InheritsState" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 158 454 58" name="rewards_panel">
+			<Widget type="TextWidget" skin="nx_label_h3" position="37 0 380 18" name="damage_label">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="37 20 380 30">
+				<Widget type="Widget" skin="nx_common_progress_bg" position="10 4 360 20" name="progress_bg">
+					<Widget type="Widget" skin="nx_common_progress_fg_mask" position="0 0 360 20" name="full_progress">
+						<Property key="Colour" value="#50FF47" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_progress_fg_mask_right" position="100 0 206 20" name="additional_progress">
+						<Property key="Colour" value="#F8F477" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 360 20" name="boss_progress_overlay" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 0 360 20" name="progress_label">
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="390 10 46 46" name="scene">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 223 454 28">
+			<Widget type="XButton" skin="nx_common_blue_button" position="0 0 118 28" style="Overlapped" name="stats_button">
+				<Property key="Caption" value="#{STATS}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="128 1 196 26">
+				<Widget type="Widget" skin="PanelEmpty" position="5 4 93 18" name="coins_panel">
+					<Widget type="TextWidget" skin="nx_label_h3" position="4 0 44 18" name="coins_label">
+						<Property key="TextAlign" value="Right VCenter" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="50 0 18 18" name="coins_icon" style="Overlapped">
+						<Property key="Image" value="icons.currency.dungeon_coins" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="98 4 93 18" name="exp_panel">
+					<Widget type="TextWidget" skin="nx_label_h3" position="8 0 30 18" name="exp_label">
+						<Property key="TextAlign" value="Right VCenter" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="42 0 18 18" name="exp_icon" style="Overlapped">
+						<Property key="Image" value="icons.currency.exp" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="334 0 119 28" style="Overlapped" name="next">
+				<Property key="Caption" value="#{NEXT}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 454 54">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 454 54" name="bg" align="HStretch Top">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="5 1 52 52" name="boss_frame">
+			<Property key="Multistate" value="2" />
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="4 4 45 45" name="boss_icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="62 4 76 12" name="boss_name">
+			<Property key="TextAlign" value="Left Top" />
+			<Property key="Caption" value="#{guild_boss.name}" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3" position="62 20 76 12" name="boss_place">
+			<Property key="TextAlign" value="Left Top" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3" position="62 33 76 12" name="boss_soul">
+			<Property key="TextAlign" value="Left Top" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 454 54" name="active">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="XButton" skin="nx_common_green_button" position="138 15 60 26" style="Overlapped" name="group" align="Right">
+				<Property key="Caption" value="#{guild_boss.group}" />
+				<Widget type="Widget" skin="nx_common_red_dot" position="48 1 11 11" name="red_dot" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="202 15 60 26" style="Overlapped" name="members" align="Right">
+				<Property key="Caption" value="#{guild_expedition.members}" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="308 15 86 27" name="resource_panel" align="Left Top">
+				<Widget type="TextBox" skin="nx_label_h2" position="28 0 38 24" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_currency" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="66 4 18 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="boss_attackpoints" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="398 10 50 35" name="go_to_battle" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_blades" position="13 7 24 20">
+					<Property key="InheritsState" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="138 29 86 24" name="go_to_battle_short" style="Overlapped" />
+			<Widget type="XButton" skin="nx_common_gold_button" position="328 4 122 46" name="get" style="Overlapped">
+				<Widget type="TextWidget" skin="nx_label_h2" position="4 3 62 40">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{GET}" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="80 3 40 40" name="scene_1" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="0 0 226 54" name="big_get" align="Stretch" style="Overlapped">
+				<Property key="Caption" value="#{GET}" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="180 3 40 40" name="scene_2" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="308 10 136 26" name="complete_text">
+			<Property key="Caption" value="#{guild_chest.finished}" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="Visible" value="false" />
+			<Property key="WordWrap" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 454 54" name="passive">
+			<Widget type="TextWidget" skin="nx_label_h2" position="62 4 300 12">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{guild_boss.name}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="62 20 300 30">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{guild_boss.pass_descr}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

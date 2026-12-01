@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_tournament_win_reward" version="3.2.0">
+		<Widget type="ImageWidget" skin="PanelEmpty" position="0 0 147 24" align="Stretch" name="Root">
+			<Widget type="MultistateWidget" skin="ng_tournament_place_panel" position="0 1 55 21" name="place_bg">
+				<Widget type="TextBox" skin="nx_label_h4" position="4 0 51 21" name="place_lable">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="57 0 90 24" align="Stretch" name="rewards_container">
+				<UserString key="RewardOffset" value="10" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_tournament_reward" version="3.2.0">
+		<Widget type="ImageWidget" skin="PanelEmpty" position="0 0 90 24" align="Stretch" name="Root">
+			<Widget type="TextBox" skin="nx_label_h4" position="3 0 45 24" name="place_lable">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 0 90 24" align="Stretch" name="rewards_container">
+				<UserString key="RewardOffset" value="50" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_tournament_panel" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskMultiImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch" name="bg">
+				<Property key="InheritsState" value="true" />
+				<Property key="TextureStateNormal_1" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateNormal_2" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_tournament_panel_bottom_fade" position="0 44 64 20" align="Bottom HStretch">
+				<Property key="Colour" value="#000000" />
+				<Property key="Alpha" value="0.3" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_window_with_arrows" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 118 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="nx_common_background_window" position="29 0 60 60" align="Stretch">
+				<Widget type="TextBox" skin="nx_label_h1" position="6 2 33 26" name="Caption" align="Top HStretch" />
+				<Widget type="Widget" skin="nx_common_panel_light" position="6 30 48 24" align="Stretch" name="client_bg" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="29 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_big_pointer_left" position="0 6 29 49" name="Button" align="Left VCenter" style="Overlapped">
+				<UserString key="Event" value="prev" />
+			</Widget>
+			<UserString key="prevClickSound" value="tap_gui" />
+			<Widget type="XButton" skin="nx_common_big_pointer_right" position="89 6 29 49" name="Button" align="Right VCenter" style="Overlapped">
+				<UserString key="Event" value="next" />
+			</Widget>
+			<UserString key="nextClickSound" value="tap_gui" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_tournament_cup" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 26 28" align="Stretch" name="Root">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 26 28" name="cup_icon" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="12 12 14 16" name="league_icon" align="Bottom Right Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="6 8 20 22" name="league_icon_small" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_tournament_replay_user_cell" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 190 60" align="Stretch" name="Root">
+			<Widget type="Widget" skin="nx_player_cell_76" position="-6 0 76 76" name="user_icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="70 8 120 16" name="user_name">
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h2" position="70 25 80 16" name="win_lose">
+				<Property key="Caption" value="#{YOU_WIN}" />
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="70 40 80 16" name="rating">
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_tournament_icon_chest" version="3.2.0">
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 26 28" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="images.icons.icon_chest_silver" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="7 17 10 10" align="Bottom Left" name="icon_coins">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.loot.icon_stone" />
+			</Widget>
+			<Widget type="TextBox" skin="TextBoxAutoWidthSkin" position="10 17 26 10" name="x_value" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Left Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_tournament_pass_reward" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 230 32" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 40 32" name="container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedMouse" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="38 0 170 32" name="text">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_11" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

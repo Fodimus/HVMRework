@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" align="Center" layer="Modal" name="Root">
+		<Property key="InheritsPick" value="true" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center" name="all_panel">
+			<Widget type="Widget" skin="nx_common_panel_light" position="125 99 230 122" align="Center" name="common_tags">
+				<Property key="Colour" value="#544a80" />
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 5 230 16" name="tags_pick_popup_descr" style="Overlapped" />
+			</Widget>
+			<Widget type="Widget" skin="cell_gold_frame_w_sh" position="123 97 234 126" align="Center">
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

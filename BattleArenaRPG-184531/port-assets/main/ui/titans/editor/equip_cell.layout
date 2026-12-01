@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="0 0 150 50" align="Top Left" name="hero">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextWidget" skin="nx_label_text11" position="0 0 27 12" name="id">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="Widget" style="Overlapped" skin="titan_item_40x35" position="0 12 40 35" name="item_widget">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="44 10 40 30" name="add" style="Overlapped">
+			<Property key="Caption" value="Надеть" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_red_button" position="44 10 40 30" name="off" style="Overlapped">
+			<Property key="Caption" value="Снять" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="88 10 40 30" name="char_max" style="Overlapped">
+			<Property key="Caption" value="max" />
+			<Property key="StateSelected" value="false" />
+			<UserString key="OriginSkin" value="nx_common_gray_green_button" />
+			<UserString key="OriginState" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

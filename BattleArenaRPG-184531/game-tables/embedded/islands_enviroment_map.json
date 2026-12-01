@@ -1,0 +1,97 @@
+[
+	{
+		"id": 101,
+		"animation": "island_1",
+		"unlock_level": 1,
+		"visual": "map.islands_map_island",
+		"position": {
+			"x": 960,
+			"y": 240
+		},
+		"origin": {
+			"x": 200,
+			"y": 200
+		},
+		"on_click": ""
+	},
+	{
+		"id": 102,
+		"animation": "island_2",
+		"unlock_level": 2,
+		"visual": "map.islands_map_island",
+		"position": {
+			"x": 520,
+			"y": 60
+		},
+		"origin": {
+			"x": 200,
+			"y": 200
+		},
+		"on_click": "",
+		"order": -101
+	},
+	{
+		"id": 103,
+		 
+		"animation": "island_3",
+		"unlock_level": 9,
+		"visual": "map.islands_map_island",
+		"position": {
+			"x": 610,
+			"y": 380
+		},
+		"origin": {
+			"x": 200,
+			"y": 200
+		},
+		"on_click": ""
+	},
+	{
+		"id": 104,
+		"animation": "island_4",
+		"unlock_level": 15,
+		"visual": "map.islands_map_island",
+		"position": {
+			"x": 1330,
+			"y": 140
+		},
+		"origin": {
+			"x": 200,
+			"y": 200
+		},
+
+		"on_click": ""
+	},
+	{
+		"id": 105,
+		"animation": "island_ship",
+		"mask": "",
+		"visual": "map.environment_building",
+		"place_on_top": true,
+		"on_click": "",
+		"order": -10,
+		"position": {
+			"x": 1100,
+			"y": 84
+		}
+	},
+	{
+		"id": 106,
+		"name": "tower",
+		"animation": "tower",
+		"class": "model.map.city_game_building",
+		"visual": "map.islands_map_tower",
+		"parent": 101,
+		"slot": "PlaceCastle",
+		"on_click": "",
+		 
+		"position": {
+			"x": 0,
+			"y": 0
+		},
+		"origin": {
+			"x": -40,
+			"y": 20
+		}
+	}
+]

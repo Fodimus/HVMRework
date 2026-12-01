@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="8 9 465 302" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{newbie_subscription.header}" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 90 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="36 1 30 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="5 37 155 253" name="hero_scene_w" style="Overlapped">
+			<Property key="NeedMouse" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="5 37 155 253" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="32 3 20 21" name="x_label_place" style="Overlapped">
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="x_label">
+					<Property key="Caption" value="x5" />
+					<Property key="TextOutlineColour" value="#710d30" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_blue" position="54 3 145 21" name="benefit" style="Overlapped">
+				<Property key="TextOutlinexColour" value="#011b2d" />
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{newbie_offer.benefit}" />
+			</Widget>
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_h_list" position="162 67 300 246" name="products_scroll">
+			<Property key="ScrollBounds" value="0" />
+			<Property key="ContentMargins" value="2 0 2 0" />
+			<Property key="ItemSize" value="100" />
+		</Widget>
+	</Widget>
+</MyGUI>

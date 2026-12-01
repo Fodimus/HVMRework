@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="37 10 320 140" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextBox" skin="nx_label_h2" position="25 20 270 30" name="destroy_text">
+			<Property key="TextAlign" value="Center" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="25 58 270 30">
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 3 270 24" name="reward_container" align="Center">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="65 96 90 28" name="close_button" style="Overlapped">
+			<Property key="Caption" value="#{islands.mine.back}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_red_button" position="165 96 90 28" name="destroy_button" style="Overlapped">
+			<Property key="Caption" value="#{islands.mine.change}" />
+		</Widget>
+	</Widget>
+</MyGUI>

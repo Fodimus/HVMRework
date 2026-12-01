@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/actions/bg/back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1" position="120 4 240 20" name="action_name" align="Top Left">
+				<Property key="Caption" value="#{action.choice_pet.name}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="80 28 320 211" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="236 8 82 21" align="Top Right">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="0 0 20 21" name="x_label_place" style="Overlapped">
+						<Widget type="TextWidget" skin="nx_label_h3" position="0 0 20 21" name="x_label">
+							<Property key="TextOutlineColour" value="#710d30" />
+						</Widget>
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4_blue" position="22 0 59 21" name="benefit" style="Overlapped">
+						<Property key="TextOutlinexColour" value="#011b2d" />
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="87 8 145 20" name="hero_name" align="Center" />
+				<Widget type="Widget" skin="PanelEmpty" position="95 28 130 130" name="tap_hero">
+					<Property key="NeedMouse" value="true" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 130 130" name="anim_scene_w">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Depth" value="2" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="205 28 22 66" align="Stretch" name="tag_container" />
+				<Widget type="Widget" skin="PanelEmpty" position="87 165 145 45" name="skill_container">
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 0 145 20" name="skill_label" align="Center">
+						<Property key="Caption" value="#{hero_info.skills}" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="80 238 320 60" align="Top Left">
+				<Widget type="TextWidget" skin="nx_label_h4_blue" position="0 22 70 14" TextAlign="Center" name="reward_descr">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="Caption" value="#{action.repeat_legend_packs.take_info}" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="65 5 50 50" style="Overlapped" name="stone_reward">
+					<Property key="NeedMouse" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="120 5 50 50" style="Overlapped" name="fragment_reward">
+					<Property key="NeedMouse" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="175 5 50 50" style="Overlapped" name="gems_reward">
+					<Property key="NeedMouse" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="235 8 80 14" TextAlign="Center" name="vip_points">
+					<Property key="TextColour" value="#ffea70" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="235 25 80 25" style="Overlapped" name="buy">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 302 100 20" name="pointer_panel" />
+			<Widget type="XButton" skin="nx_common_big_pointer_left" position="46 137 29 49" name="prev_button" align="Top Left" style="Overlapped">
+				<UserString key="ClickSound" value="tap_gui" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_big_pointer_right" position="406 137 29 49" name="nex_button" align="Top Left" style="Overlapped">
+				<UserString key="ClickSound" value="tap_gui" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 93 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="22 1 66 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

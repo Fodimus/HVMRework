@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 240 200" layer="Modal" align="Center">
+		<Widget type="TextBox" skin="nx_label_h1" position="30 0 180 30" name="name">
+			<Property key="Caption" value="#{trophy_road.start_modal.head}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="8 32 224 160">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="5 2 214 30">
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#38270a" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{trophy_road.start_modal.text}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="5 36 214 100" align="Top HStretch">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h4" position="2 0 210 30">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{trophy_road.start_modal.present}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="40 32 134 56" name="get_btn">
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 0 54 54" align="Stretch">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Image" value="icons.icon_pair_chest" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h2" position="56 0 76 56">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="Center" />
+						<Property key="FontName" value="ng_main_14_ol" />
+						<Property key="TextOutlineColour" value="#38270a" />
+						<Property key="Caption" value="#{chest_info.open}" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="0 138 224 16" align="Center" name="rating_label">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{trophy_road.start_modal.new_rating}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

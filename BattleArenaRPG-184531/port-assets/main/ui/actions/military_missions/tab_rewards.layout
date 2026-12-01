@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 230">
+		<Widget type="ScrollList" skin="nx_common_h_list_no_bar" position="6 3 468 224" name="area" align="Stretch">
+			<Property key="CanvasSize" value="2720 224" />
+			<Property key="ScrollBounds" value="0" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 5 2832 216">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="52 0 2700 216" name="list">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_progress_bounds" position="22 105 2608 16" align="Top Left" name="progress">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="nx_common_progress_fg_mask" position="0 0 24 16" name="track">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Colour" value="#FFB733" />
+						<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 24 16" align="Stretch">
+							<Property key="InheritsPick" value="true" />
+							<Property key="InheritsColour" value="false" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_hex_counter" position="4 96 37 33" name="first_point">
+					<Property key="InheritsPick" value="false" />
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" name="first_point_icon" position="6 4 24 24">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

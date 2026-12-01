@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="PanelEmpty" position="8 36 472 271" name="page" align="HCenter Top" />
+		<Widget type="Widget" skin="PanelEmpty" position="13 5 442 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button" position="0 0 90 27" name="goto_chat" style="Overlapped">
+				<Property key="Caption" value="#{guild.chat}" />
+				<Widget type="TextWidget" skin="ng_chat_unread_back" position="10 5 27 17" name="notification_chat">
+					<Property key="FontName" value="ng_main_10" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="TextColour" value="#FFFFFF" />
+					<Property key="TextShadowColour" value="0 0 0 0.7" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="90 0 90 27" name="goto_guild" style="Overlapped">
+				<Property key="Caption" value="#{guild.aliance}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="180 0 90 27" name="goto_camp" style="Overlapped">
+				<Property key="Caption" value="#{guild.camp}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="270 0 90 27" name="goto_events" style="Overlapped">
+				<Property key="Caption" value="#{guild.events}" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_olb" position="360 0 75 27" name="online_counter">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 120 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

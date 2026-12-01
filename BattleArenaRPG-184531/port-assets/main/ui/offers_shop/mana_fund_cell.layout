@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 357 65" name="df_reward_cell_root" style="Overlapped">
+		<Property key="Origin" value="175 33" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="XButton" style="Overlapped" skin="PanelEmpty" position="0 0 357 65" name="pack_base">
+			<Property key="CancelScroll" value="false" />
+			<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="0 0 357 65">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 357 65" name="purchase_container">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="PanelEmpty" position="8 7 207 51" align="Top Left" name="up_info">
+						<Property key="Visible" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h3" position="0 0 207 12" name="descr_1">
+							<Property key="TextAlign" value="Left VCenter" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_label_h3" position="0 25 207 12" name="descr_2">
+							<Property key="TextAlign" value="Left VCenter" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_label_h3" position="0 39 207 12" name="descr_3">
+							<Property key="TextAlign" value="Left VCenter" />
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3" position="8 7 90 50" name="info_caption">
+						<Property key="TextColour" value="#fbcc0f" />
+						<Property key="TextAlign" value="Left VCenter" />
+						<Property key="Caption" value="#{offer_shop.diamonds.buy_info}" />
+						<Property key="WordWrap" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="100 7 55 50" align="Top Left" name="rewards_container">
+						<Widget type="ItemWidget" skin="nx_offer_gray_reward" position="0 0 55 50" align="Top Left" name="item_container" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<UserString key="create_fireworks" value="paragon_mana" />
+							<UserString key="dnt_destroy" value="true" />
+							<Widget type="TextWidget" skin="nx_label_h3" position="0 36 55 14" name="x_value">
+								<Property key="TextAlign" value="Right" />
+							</Widget>
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="170 7 55 50" align="Top Left" name="quantum_converter">
+						<Property key="Visible" value="false" />
+						<Widget type="ItemWidget" skin="nx_offer_gray_reward" position="0 0 55 50" align="Top Left" name="item_container" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<UserString key="create_fireworks" value="converter_stone" />
+							<UserString key="dnt_destroy" value="true" />
+							<Widget type="TextWidget" skin="nx_label_h3" position="0 36 55 14" name="x_value">
+								<Property key="TextAlign" value="Right" />
+							</Widget>
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="277 5 287 65" name="base_container">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h3" position="5 2 70 20" name="vip_points_tb">
+							<Property key="TextColour" value="#ffea70" />
+							<Property key="TextAlign" value="Left VCenter" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_label_h3" position="5 8 70 35" name="bought_caption">
+							<Property key="TextAlign" value="Center" />
+							<Property key="Caption" value="#{pair_chest.bought}" />
+							<Property key="Visible" value="false" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_label_h4" position="5 52 60 4" name="purchase_left">
+							<Property key="TextAlign" value="Right VCenter" />
+							<Property key="FontHeight" value="11" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="XButton" skin="nx_offer_purchase_bnt" position="5 27 70 25" name="buy" style="Overlapped" align="HCenter Top" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 357 65" name="info_container">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="PanelEmpty" position="8 7 55 50" align="Top Left" name="rewards_container">
+						<Widget type="ItemWidget" skin="nx_offer_gray_reward" position="0 0 55 50" align="Top Left" name="item_container" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<UserString key="create_fireworks" value="paragon_mana" />
+							<UserString key="dnt_destroy" value="true" />
+							<Widget type="TextWidget" skin="nx_label_h3" position="0 36 55 14" name="x_value">
+								<Property key="TextAlign" value="Right" />
+							</Widget>
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3" position="88 7 155 50" name="info_caption">
+						<Property key="TextColour" value="#fbcc0f" />
+						<Property key="TextAlign" value="Center" />
+						<Property key="WordWrap" value="true" />
+						<Property key="Caption" value="#{offer_shop.diamonds.last_info}" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3" position="70 7 210 50" name="info_caption_do">
+						<Property key="TextColour" value="#fbcc0f" />
+						<Property key="TextAlign" value="Center" />
+						<Property key="WordWrap" value="true" />
+						<Property key="Caption" value="#{offer_shop.diamonds.up_info}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_offer_purchase_bnt" position="282 22 70 25" name="take_reward" style="Overlapped" align="HCenter Top">
+						<Widget type="Widget" skin="nx_common_red_dot" position="58 1 11 11" name="notification">
+							<Property key="NeedMouse" value="false" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

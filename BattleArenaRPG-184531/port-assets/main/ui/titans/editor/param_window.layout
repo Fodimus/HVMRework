@@ -1,0 +1,143 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="Параметры героя" />
+		<Widget type="Widget" skin="nx_common_panel" position="10 35 285 210">
+			<Property key="Depth" value="10" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="5 35 120 30">
+			<Property key="Caption" value="Герой" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 60 110 30" align="Top Left">
+			<Widget type="TextBox" skin="nx_label_h3" position="6 1 40 24">
+				<Property key="Caption" value="Уровень" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="50 1 40 26">
+				<Widget type="TextEdit" skin="ng_settings_name_edit" position="5 1 30 24" name="level_edit">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="Caption" value="1" />
+					<Property key="MaxTextLength" value="20" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="90 0 15 15" name="level_up" style="Overlapped">
+				<Property key="Caption" value="↑" />
+				<Property key="StateSelected" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="90 15 15 15" name="level_down" style="Overlapped">
+				<Property key="Caption" value="↓" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 100 110 30" align="Top Left">
+			<Widget type="TextBox" skin="nx_label_h3" position="6 1 40 24">
+				<Property key="Caption" value="Звезды" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="50 1 40 26">
+				<Widget type="TextEdit" skin="ng_settings_name_edit" position="5 1 30 24" name="stars_edit">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="Caption" value="1" />
+					<Property key="MaxTextLength" value="20" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="90 0 15 15" name="stars_up" style="Overlapped">
+				<Property key="Caption" value="↑" />
+				<Property key="StateSelected" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="90 15 15 15" name="stars_down" style="Overlapped">
+				<Property key="Caption" value="↓" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 140 110 30" align="Top Left">
+			<Widget type="TextBox" skin="nx_label_h3" position="6 1 40 24">
+				<Property key="Caption" value="Ранг" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="50 1 40 26">
+				<Widget type="TextEdit" skin="ng_settings_name_edit" position="5 1 30 24" name="rank_edit">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="Caption" value="1" />
+					<Property key="MaxTextLength" value="20" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="90 0 15 15" name="rank_up" style="Overlapped">
+				<Property key="Caption" value="↑" />
+				<Property key="StateSelected" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="90 15 15 15" name="rank_down" style="Overlapped">
+				<Property key="Caption" value="↓" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="115 30 192 190" align="Top Left">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h3" position="6 5 150 24">
+				<Property key="Caption" value="Способности героя" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="ScrollList" skin="ng_hero_choose_hero_list" position="6 30 170 150" name="skills">
+				<Property key="ItemSize" value="30" />
+				<Property key="SubItemsCount" value="1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="75 240 84 72" align="Top Left" name="relic_panel" />
+		<Widget type="Widget" skin="PanelEmpty" position="160 240 84 72" align="Top Left" name="skins_panel" />
+		<Widget type="Widget" skin="PanelEmpty" position="300 30 190 240" align="Top Left" name="equip_bg">
+			<Property key="Visible" value="false" />
+			<Widget type="Widget" skin="nx_common_panel" position="0 5 170 210">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="6 5 168 24" name="equip_name">
+				<Property key="Caption" value="Экипировка героя" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="ScrollList" skin="ng_hero_choose_hero_list" position="6 30 158 180" name="equip">
+				<Property key="ItemSize" value="40" />
+				<Property key="SubItemsCount" value="1" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="111 210 80 28" name="apply_bnt" style="Overlapped">
+			<Property key="Caption" value="Применить" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_red_button" position="191 210 80 28" name="all_max_bnt" style="Overlapped">
+			<Property key="Caption" value="ALL MAX" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="11 250 80 28" name="relic_bnt" style="Overlapped">
+			<Property key="Caption" value="Реликвия" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="11 280 80 28" name="skins_bnt" style="Overlapped">
+			<Property key="Caption" value="Образы" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="389 282 80 28" name="ok_bnt" style="Overlapped">
+			<Property key="Caption" value="Добавить героя" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_red_button" position="289 282 80 28" name="delete_bnt" style="Overlapped">
+			<Property key="Caption" value="Удалить героя" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_text10" position="140 240 220 80" name="error">
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextColour" value="#9d0000" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="20 190 82 46">
+			<Widget type="Widget" skin="nx_common_power_progress" position="3 6 56 14" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="60 1 19 24" name="power_percent" />
+			<Widget type="TextBox" skin="nx_label_h3" position="6 21 28 24">
+				<Property key="Caption" value="#{hero_info.power}" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="36 21 20 24" name="label_power">
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="ng_common_power_icon" position="58 23 16 20" />
+		</Widget>
+	</Widget>
+</MyGUI>

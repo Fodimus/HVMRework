@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 480 320" name="bg">
+			<UserString key="Background" value="shared/gamedata/art/offer_packs/back" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="340 20 140 300" align="Left Bottom" style="Overlapped" name="vip_girl">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1" position="0 0 480 20" align="Top">
+			<Property key="Caption" value="#{special_offers.modal_caption}" />
+			<Property key="TextColour" value="#fbcc0f" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center" name="offers_root" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" style="Overlapped" skin="nx_common_panel_line" name="credits_panel" position="395 3 80 24">
+				<Widget type="TextBox" skin="nx_label_h2" position="5 1 70 22" name="credits_balance">
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+			</Widget>
+			<Widget type="XScrollList" skin="nx_common_v_list_scroll_right" position="0 30 105 272" name="packs_list">
+				<Property key="CanvasSize" value="97 270" />
+				<Property key="ItemSize" value="35" />
+				<Property key="VisibleVScroll" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_blue_up" position="22 15 61 14" name="up_arrow" />
+			<Widget type="Widget" skin="nx_common_blue_down" position="22 303 61 14" name="down_arrow" />
+			<Widget type="ScrollList" skin="nx_common_v_list_no_bar" position="110 30 374 272" name="area">
+				<Property key="CanvasSize" value="362 290" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="0 0 480 320" name="empty_message">
+			<Property key="Caption" value="#{vip_shop.iap_disabled}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

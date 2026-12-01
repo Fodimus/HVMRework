@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 100 206" align="Top Left" name="element_cell">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="2 0 96 206" name="element_bg">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="5 5 86 155" name="container">
+				<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="5 3 20 21" name="x_label_place">
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="x_label">
+						<Property key="Caption" value="x5" />
+						<Property key="TextOutlineColour" value="#710d30" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="15 7 81 14" name="gems_all_tb">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_14_ns" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="5 26 76 10" name="pack_name" />
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="5 134 76 10" name="vip_points_tb">
+					<Property key="TextColour" value="#ffea70" />
+				</Widget>
+				<Widget type="Widget" skin="nx_action_bonus" position="15 46 55 50">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="0 2 55 14">
+						<Property key="Caption" value="#{BONUS}" />
+					</Widget>
+				</Widget>
+				<Widget type="ItemWidget" skin="nx_item_79x69" position="3 62 79 69" name="item_container">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="5 162 86 28" name="price_btn" style="Overlapped" />
+			<Widget type="Widget" skin="nx_common_choose_tick" position="31 162 33 25" name="completed" />
+			<Widget type="TextWidget" skin="nx_label_h3_ol" position="5 187 86 16" name="purchase_count" TextAlign="Center">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

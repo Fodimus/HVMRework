@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 10 338 260" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 -50 338 312" name="glow">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="80 90 178 100" name="bg">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="14 40 310 20">
+			<Property key="Caption" value="#{rune.have_not.title}" />
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="14 60 310 20" name="rune_use_text">
+			<Property key="Caption" value="#{rune.have_not.use}" />
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="34 168 270 40" name="rune_descr">
+			<Property key="Caption" value="#{rune.have_not.descr}" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="124 220 90 28" name="go_to_shop" style="Overlapped">
+			<Property key="Caption" value="#{first_donate_bonus.go_to_shop}" />
+			<Property key="TextOutlineColour" value="#8b4b00" />
+		</Widget>
+	</Widget>
+</MyGUI>

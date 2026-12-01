@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_window_with_arrows" position="0 0 417 276" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 333 78">
+			<Widget type="Widget" position="6 6 76 76" skin="nx_player_cell_76" name="user_widget" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="75 6 190 15" name="hero_name">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="75 21 190 15" name="guild_name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<UserString key="active_color" value="#0fe7ff" />
+				<UserString key="disable_color" value="#BBBBBB" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="220 70 118 26" name="reward_widget">
+			<Widget type="TextBox" skin="nx_label_h2" position="4 2 110 20" name="reward_label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 127 333 89" name="units_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 4 40 12">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{tournament.opponent.heroes}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="58 2 265 20" name="tags_info">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+				<Widget type="Widget" skin="PanelEmpty" position="70 0 75 20" name="pos_tag">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 1 18 18" name="tag_positive" align="Top Left" />
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="12 1 11 12" align="Top Left" name="positive_arrow" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Image" value="icons.arrow_up_new" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="22 2 50 16" name="tag_positive_descr" align="Top Left">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="170 0 75 20" name="neg_tag">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#969696" />
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 1 18 18" name="tag_negative" align="Top Left" />
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="12 1 11 12" align="Top Left" name="negative_arrow" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Image" value="icons.arrow_down" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="22 1 50 16" name="tag_negative_descr" align="Top Left">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_busy" position="134 12 64 64" style="Overlapped" align="Center" name="busy" />
+			<Widget type="TextBox" skin="nx_label_h3" position="5 18 28 24">
+				<Property key="Caption" value="#{hero_info.power}" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 20 333 60" align="Stretch" name="units_panel_content">
+				<Widget type="Widget" skin="nx_common_panel_line" position="5 16 50 26" name="power_line">
+					<Widget type="TextBox" skin="ng_label_autosize" position="2 1 30 24" name="power">
+						<Property key="TextAlign" value="Right VCenter" />
+						<Property key="FontName" value="ng_main_11" />
+						<Property key="TextColour" value="#0fe7ff" />
+					</Widget>
+					<Widget type="Widget" skin="ng_common_power_icon" position="32 3 16 20">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" position="58 16 265 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="60 6 261 50" name="hero_container" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 222 359 41" align="Bottom Left" name="bottom_cont">
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="266 0 80 41" name="fight" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_blades" position="30 9 24 20">
+					<Property key="InheritsState" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,286 @@
+local L0_1, L1_1, L2_1, L3_1, L4_1, L5_1, L6_1, L7_1, L8_1, L9_1, L10_1, L11_1
+L0_1 = 31
+
+function L1_1(A0_2, A1_2, A2_2, A3_2)
+  local L4_2, L5_2, L6_2, L7_2, L8_2
+  L4_2 = A0_2
+  L5_2 = A1_2
+  L6_2 = A2_2
+  L7_2 = A3_2
+  L4_2 = L4_2(L5_2, L6_2, L7_2)
+  if L4_2 then
+    L4_2 = A2_2
+    L5_2 = A2_2.is_a
+    if L5_2 then
+      L5_2 = A2_2.is_a
+      L6_2 = Buff
+      L5_2 = L5_2[L6_2]
+      if L5_2 then
+        goto lbl_23
+      end
+    end
+    L5_2 = Buff
+    L6_2 = A2_2
+    L7_2 = A1_2
+    L8_2 = A3_2
+    L5_2 = L5_2(L6_2, L7_2, L8_2)
+    L4_2 = L5_2
+    ::lbl_23::
+    L6_2 = L4_2
+    L5_2 = L4_2.has_negative_controll_effect
+    L5_2 = L5_2(L6_2)
+    if L5_2 then
+      L5_2 = relic
+      L5_2.cast_ready = true
+    end
+    L5_2 = true
+    return L5_2
+  end
+end
+
+function L2_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2
+  L3_2 = A0_2
+  L4_2 = A1_2
+  L5_2 = A2_2
+  L3_2(L4_2, L5_2)
+  L3_2 = A1_2.cast_ready
+  if L3_2 then
+    L3_2 = A1_2.active_in_battle
+    if not L3_2 then
+      L4_2 = A1_2
+      L3_2 = A1_2.activate
+      L3_2(L4_2)
+    end
+  end
+end
+
+function L3_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2
+  L2_2 = A1_2.caster
+  L3_2 = L2_2.position
+  L5_2 = L2_2
+  L4_2 = L2_2.get_affected_camp
+  L6_2 = L2_2.opp_camp
+  L4_2 = L4_2(L5_2, L6_2)
+  L5_2 = A1_2.source_relic
+  L5_2 = L5_2.def
+  L5_2 = L5_2.skill
+  L5_2 = L5_2.script_args
+  L5_2 = L5_2[2]
+  L6_2 = ipairs
+  L7_2 = L4_2
+  L6_2, L7_2, L8_2 = L6_2(L7_2)
+  for L9_2, L10_2 in L6_2, L7_2, L8_2 do
+    L11_2 = Engine
+    L11_2 = L11_2.calc_distance_linear
+    L12_2 = L3_2
+    L13_2 = L10_2.position
+    L11_2 = L11_2(L12_2, L13_2)
+    if L5_2 >= L11_2 then
+      L12_2 = table
+      L12_2 = L12_2.insert
+      L13_2 = L2_2.relic_reflection_damage_369
+      L14_2 = {}
+      L14_2.target = L10_2
+      L15_2 = A1_2.source_relic
+      L16_2 = L15_2
+      L15_2 = L15_2.get_arg0
+      L15_2 = L15_2(L16_2)
+      L14_2.dmg_data = L15_2
+      L12_2(L13_2, L14_2)
+    end
+  end
+  L6_2 = A0_2
+  L7_2 = A1_2
+  L6_2(L7_2)
+end
+
+function L4_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
+  L2_2 = A0_2.unit
+  L4_2 = L2_2
+  L3_2 = L2_2.is_alive
+  L3_2 = L3_2(L4_2)
+  if not L3_2 then
+    return
+  end
+  L3_2 = common
+  L3_2 = L3_2.wraptable
+  L4_2 = Defs
+  L4_2 = L4_2.buffs
+  L4_2 = L4_2.by_id
+  L5_2 = L0_1
+  L4_2 = L4_2[L5_2]
+  L5_2 = {}
+  L6_2 = A0_2.def
+  L6_2 = L6_2.skill
+  L6_2 = L6_2.script_args
+  L6_2 = L6_2[1]
+  L5_2.time = L6_2
+  L7_2 = A0_2
+  L6_2 = A0_2.get_arg0
+  L6_2 = L6_2(L7_2)
+  L5_2.shield_value = L6_2
+  L3_2 = L3_2(L4_2, L5_2)
+  L4_2 = Buff
+  L4_2 = L4_2.create
+  L5_2 = L3_2
+  L6_2 = L2_2
+  L7_2 = L2_2
+  L4_2 = L4_2(L5_2, L6_2, L7_2)
+  L4_2.source_relic = A0_2
+  L5_2 = override_method
+  L6_2 = L4_2.on_removed_damage
+  L7_2 = L3_1
+  L5_2 = L5_2(L6_2, L7_2)
+  L4_2.on_removed_damage = L5_2
+  L6_2 = L2_2
+  L5_2 = L2_2.add_buff
+  L7_2 = L4_2
+  L8_2 = L2_2
+  L5_2(L6_2, L7_2, L8_2)
+end
+
+function L5_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2
+  L3_2 = A0_2
+  L4_2 = A1_2
+  L5_2 = A2_2
+  L3_2(L4_2, L5_2)
+  L3_2 = A1_2.relic_reflection_damage_369
+  L3_2 = L3_2[1]
+  if L3_2 then
+    L3_2 = A1_2.battle
+    L4_2 = L3_2
+    L3_2 = L3_2.is_finished
+    L3_2 = L3_2(L4_2)
+    if not L3_2 then
+      L3_2 = ipairs
+      L4_2 = A1_2.relic_reflection_damage_369
+      if not L4_2 then
+        L4_2 = {}
+      end
+      L3_2, L4_2, L5_2 = L3_2(L4_2)
+      for L6_2, L7_2 in L3_2, L4_2, L5_2 do
+        L8_2 = L7_2.target
+        if L8_2 then
+          L8_2 = L7_2.target
+          if L8_2 ~= A1_2 then
+            L8_2 = L7_2.target
+            L9_2 = L8_2
+            L8_2 = L8_2.is_alive
+            L8_2 = L8_2(L9_2)
+            if L8_2 then
+              L8_2 = L7_2.target
+              L9_2 = L8_2
+              L8_2 = L8_2.take_damage
+              L10_2 = {}
+              L11_2 = Constants
+              L11_2 = L11_2.damage_type
+              L11_2 = L11_2.holy
+              L10_2.damage_type = L11_2
+              L10_2.field = "hp"
+              L10_2.source = A1_2
+              L11_2 = L7_2.dmg_data
+              L10_2.amount = L11_2
+              L8_2(L9_2, L10_2)
+              L8_2 = L7_2.target
+              L9_2 = L8_2
+              L8_2 = L8_2.add_effect
+              L10_2 = {}
+              L11_2 = Defs
+              L11_2 = L11_2.effects
+              L11_2 = L11_2.by_name
+              L11_2 = L11_2.HeroFrostninja_Sp3_fx
+              L10_2.def = L11_2
+              L8_2(L9_2, L10_2)
+            end
+          end
+        end
+      end
+    end
+  end
+  L3_2 = {}
+  A1_2.relic_reflection_damage_369 = L3_2
+end
+
+function L6_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2
+  L2_2 = A0_2
+  L3_2 = A1_2
+  L2_2(L3_2)
+  L2_2 = A1_2.unit
+  if L2_2 then
+    L3_2 = {}
+    L2_2.relic_reflection_damage_369 = L3_2
+    L3_2 = override_method
+    L4_2 = L2_2.add_buff
+    L5_2 = L1_1
+    L3_2 = L3_2(L4_2, L5_2)
+    L2_2.add_buff = L3_2
+    L3_2 = override_method
+    L4_2 = L2_2.do_delay_damage
+    L5_2 = L5_1
+    L3_2 = L3_2(L4_2, L5_2)
+    L2_2.do_delay_damage = L3_2
+  end
+end
+
+function L7_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2
+  L3_2 = A0_2
+  L4_2 = A1_2
+  L5_2 = A2_2
+  L3_2(L4_2, L5_2)
+  L3_2 = A1_2.unit
+  L4_2 = L3_2
+  L3_2 = L3_2.register_additional_effect
+  L5_2 = Defs
+  L5_2 = L5_2.effects
+  L5_2 = L5_2.by_name
+  L5_2 = L5_2.Druid_shield
+  L3_2(L4_2, L5_2)
+  L3_2 = A1_2.unit
+  L4_2 = L3_2
+  L3_2 = L3_2.register_additional_effect
+  L5_2 = Defs
+  L5_2 = L5_2.effects
+  L5_2 = L5_2.by_name
+  L5_2 = L5_2.HeroFrostninja_Sp3_fx
+  L3_2(L4_2, L5_2)
+end
+
+L8_1 = relic
+L9_1 = override_method
+L10_1 = relic
+L10_1 = L10_1.preload_resources
+L11_1 = L7_1
+L9_1 = L9_1(L10_1, L11_1)
+L8_1.preload_resources = L9_1
+L8_1 = relic
+L9_1 = override_method
+L10_1 = relic
+L10_1 = L10_1.update
+L11_1 = L2_1
+L9_1 = L9_1(L10_1, L11_1)
+L8_1.update = L9_1
+L8_1 = relic
+L9_1 = override_method
+L10_1 = relic
+L10_1 = L10_1.apply_start_change
+L11_1 = L6_1
+L9_1 = L9_1(L10_1, L11_1)
+L8_1.apply_start_change = L9_1
+L8_1 = relic
+L9_1 = {}
+L10_1 = {}
+L10_1.time = 0.5
+L10_1.name = "wait"
+L11_1 = {}
+L11_1.time = 0
+L11_1.name = "activate"
+L11_1.on_start = L4_1
+L9_1[1] = L10_1
+L9_1[2] = L11_1
+L8_1.stages = L9_1

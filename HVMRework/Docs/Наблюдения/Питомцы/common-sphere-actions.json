@@ -1,0 +1,827 @@
+{
+  "sources": [
+    "pets-and-skill-slots.json.gz",
+    "published-pet-tables.json.gz",
+    "live-balance/skills.json",
+    "live-balance/units.json",
+    "Combat/Source~/periodic-buff-rows.json.gz",
+    "Pets/Resources/BattleArena/Pets.json"
+  ],
+  "sphere_id": 1,
+  "pool_arena_ceiling_in_port": 3,
+  "slot_census": [
+    {
+      "slot": 1,
+      "groups": [
+        {
+          "active_type": 1,
+          "unlock_rank": 1,
+          "init_level": 1,
+          "count": 68
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "groups": [
+        {
+          "active_type": 5,
+          "unlock_rank": 2,
+          "init_level": 1,
+          "count": 68
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "groups": [
+        {
+          "active_type": 5,
+          "unlock_rank": 4,
+          "init_level": 21,
+          "count": 68
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "groups": [
+        {
+          "active_type": 3,
+          "unlock_rank": 7,
+          "init_level": 41,
+          "count": 65
+        },
+        {
+          "active_type": 4,
+          "unlock_rank": 7,
+          "init_level": 41,
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "selected_pets": [
+    {
+      "id": 5104,
+      "name": "Скример",
+      "get_level": 3,
+      "template_attributes": {
+        "MP": 0,
+        "ENERGY_SUPPLY": 0,
+        "SPIRIT": 5,
+        "INGENUITY": 10,
+        "QUICKNESS": 0
+      },
+      "skills": [
+        {
+          "slot_1based": 1,
+          "id": 51041,
+          "name": "Взрывной паралич",
+          "description": "#0fe7ffТип: магическая#ffffff\nБросает бомбы, которые наносят магический урон и обездвиживают на 2 секунды 2-х случайных противников.",
+          "active_type": 1,
+          "unlock": 1,
+          "init_level": 1,
+          "priority": 1,
+          "growths": [
+            {
+              "field": "base_value",
+              "mul": 1,
+              "value": 60,
+              "descr_type": "increase_ability_damage",
+              "compare_with_null": false
+            }
+          ],
+          "parameters": {
+            "target_type": 1,
+            "actions": [
+              "atk"
+            ],
+            "track_type": 1,
+            "buff_id": 502,
+            "affected_camp": -1,
+            "base_value": 800,
+            "cd": 0,
+            "damage_type": 2,
+            "global_cd": 0,
+            "init_cd": 0,
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "INGENUITY",
+            "plus_mul": 1.7,
+            "script_args": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": -1,
+            "tile_speed_xy": 600,
+            "cost_mp_select": [
+              16,
+              15,
+              14,
+              13,
+              12,
+              11,
+              10,
+              9
+            ],
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "min_range": 0,
+            "max_range": 9999
+          },
+          "periodic_buff_row": null
+        },
+        {
+          "slot_1based": 2,
+          "id": 51042,
+          "name": "Разрывные бомбы",
+          "description": "#ad42f4Улучшение основной способности#ffffff\nЦели взрываются и наносят магический урон в небольшом радиусе.",
+          "active_type": 5,
+          "unlock": 2,
+          "init_level": 1,
+          "priority": 2,
+          "growths": [
+            {
+              "field": "base_value",
+              "mul": 1,
+              "value": 55,
+              "descr_type": "increase_ability_damage",
+              "compare_with_null": false
+            }
+          ],
+          "parameters": {
+            "target_type": 1,
+            "track_type": 0,
+            "affected_camp": -1,
+            "aoe_origin": "target",
+            "aoe_form": "circle",
+            "aoe_radius": 200,
+            "base_value": 0,
+            "cd": 999,
+            "damage_type": 2,
+            "global_cd": 0,
+            "init_cd": 999,
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "SPIRIT",
+            "plus_mul": 1.5,
+            "script_args": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": -1,
+            "tile_speed_xy": 0,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "min_range": 0,
+            "max_range": 9999
+          }
+        },
+        {
+          "slot_1based": 3,
+          "id": 51043,
+          "name": "Снаряд с напалмом",
+          "description": "#ad42f4Улучшение основной способности#ffffff\nПораженные взрывом противники обездвиживаются на 0.5 секунды и получают урон от горения в течение 3 секунд.",
+          "active_type": 5,
+          "unlock": 4,
+          "init_level": 21,
+          "priority": 3,
+          "growths": [
+            {
+              "field": "HEALTH_SUPPLY",
+              "mul": -1,
+              "value": -15,
+              "descr_type": "periodically_deals_damage",
+              "compare_with_null": true
+            }
+          ],
+          "parameters": {
+            "target_type": 1,
+            "track_type": 0,
+            "buff_id": 513,
+            "affected_camp": -1,
+            "base_value": 0,
+            "cd": 999,
+            "damage_type": 0,
+            "global_cd": 0,
+            "init_cd": 999,
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "QUICKNESS",
+            "plus_mul": -0.25,
+            "script_args": [
+              0,
+              0.5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": -1,
+            "tile_speed_xy": 0,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "min_range": 0,
+            "max_range": 9999
+          },
+          "periodic_buff_row": {
+            "id": 513,
+            "name": "PetGoblin_atk3",
+            "time": 3,
+            "HEALTH_SUPPLY": -10,
+            "HEALTH_SUPPLY.a": 0
+          }
+        },
+        {
+          "slot_1based": 4,
+          "id": 51044,
+          "name": "Напролом",
+          "description": "#ad42f4Тип: пассивная#ffffff\nУвеличивает магическую силу союзников с особенностью Орда.",
+          "active_type": 3,
+          "unlock": 7,
+          "init_level": 41,
+          "priority": 4,
+          "growths": [
+            {
+              "field": "base_value",
+              "mul": 1,
+              "value": 10,
+              "descr_type": "increase_magic_strength",
+              "compare_with_null": false
+            }
+          ],
+          "parameters": {
+            "target_type": 0,
+            "track_type": 0,
+            "affected_camp": 1,
+            "base_value": 100,
+            "cd": 0,
+            "damage_type": 0,
+            "global_cd": 0,
+            "init_cd": 0,
+            "passive_attr": "MAGIC_STRENGTH",
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "SPIRIT",
+            "plus_mul": 0.22,
+            "script_args": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": 1,
+            "tile_speed_xy": 0,
+            "aura_tag": "ordu",
+            "aura_coeff": 0,
+            "min_range": 0,
+            "max_range": 9999
+          }
+        }
+      ]
+    },
+    {
+      "id": 5105,
+      "name": "Спрутти",
+      "get_level": 1,
+      "template_attributes": {
+        "MP": 0,
+        "ENERGY_SUPPLY": 0,
+        "SPIRIT": 5,
+        "INGENUITY": 10,
+        "QUICKNESS": 0
+      },
+      "skills": [
+        {
+          "slot_1based": 1,
+          "id": 51051,
+          "name": "В кольце щупалец",
+          "description": "#24CF3FТип: универсальная#ffffff\nЗамедляет и наносит постепенный урон всем противникам в течении 7 секунд.",
+          "active_type": 1,
+          "unlock": 1,
+          "init_level": 1,
+          "priority": 1,
+          "growths": [
+            {
+              "field": "HEALTH_SUPPLY",
+              "mul": -1,
+              "value": -4.5,
+              "descr_type": "periodically_deals_damage",
+              "compare_with_null": true
+            }
+          ],
+          "parameters": {
+            "target_type": 1,
+            "actions": [
+              "atk"
+            ],
+            "track_type": 0,
+            "buff_id": 503,
+            "affected_camp": -1,
+            "aoe_origin": "self",
+            "aoe_form": "circle",
+            "aoe_radius": 800,
+            "base_value": 0,
+            "cd": 0,
+            "damage_type": 0,
+            "global_cd": 0,
+            "init_cd": 0,
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "INGENUITY",
+            "plus_mul": -0.05,
+            "script_args": [
+              0,
+              -60,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": -1,
+            "tile_speed_xy": 0,
+            "cost_mp_select": [
+              14,
+              13,
+              12,
+              11,
+              10,
+              9,
+              8,
+              7
+            ],
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "min_range": 0,
+            "max_range": 9999
+          },
+          "periodic_buff_row": {
+            "id": 503,
+            "name": "PetOctopus_atk",
+            "time": 7,
+            "HEALTH_SUPPLY": -500,
+            "HEALTH_SUPPLY.a": 0
+          }
+        },
+        {
+          "slot_1based": 2,
+          "id": 51052,
+          "name": "Ядовитые присоски",
+          "description": "#ad42f4Улучшение основной способности#ffffff\nСнижает физическую защиту всем противникам.",
+          "active_type": 5,
+          "unlock": 2,
+          "init_level": 1,
+          "priority": 2,
+          "growths": [
+            {
+              "field": "PHYSICAL_ARMOR",
+              "mul": -1,
+              "value": -1.38,
+              "descr_type": "decrease_enemy_armor",
+              "compare_with_null": true
+            }
+          ],
+          "parameters": {
+            "target_type": 1,
+            "track_type": 0,
+            "buff_id": 514,
+            "affected_camp": -1,
+            "base_value": 0,
+            "cd": 999,
+            "damage_type": 0,
+            "global_cd": 0,
+            "init_cd": 999,
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "SPIRIT",
+            "plus_mul": -0.01,
+            "script_args": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": -1,
+            "tile_speed_xy": 0,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "min_range": 0,
+            "max_range": 9999
+          },
+          "periodic_buff_row": null
+        },
+        {
+          "slot_1based": 3,
+          "id": 51053,
+          "name": "Проклятие Древних",
+          "description": "#ad42f4Улучшение основной способности#ffffff\nСнижает магическую защиту всем противникам.",
+          "active_type": 5,
+          "unlock": 4,
+          "init_level": 21,
+          "priority": 3,
+          "growths": [
+            {
+              "field": "MAGIC_RESISTANCE",
+              "mul": -1,
+              "value": -1.5,
+              "descr_type": "decrease_magic_resistence",
+              "compare_with_null": true
+            }
+          ],
+          "parameters": {
+            "target_type": 1,
+            "track_type": 0,
+            "buff_id": 515,
+            "affected_camp": -1,
+            "base_value": 0,
+            "cd": 999,
+            "damage_type": 0,
+            "global_cd": 0,
+            "init_cd": 999,
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "QUICKNESS",
+            "plus_mul": -0.01,
+            "script_args": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": -1,
+            "tile_speed_xy": 0,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "min_range": 0,
+            "max_range": 9999
+          },
+          "periodic_buff_row": null
+        },
+        {
+          "slot_1based": 4,
+          "id": 51054,
+          "name": "Хозяин морей",
+          "description": "#ad42f4Тип: пассивная#ffffff\nСнижает меткость всем противникам.",
+          "active_type": 4,
+          "unlock": 7,
+          "init_level": 41,
+          "priority": 4,
+          "growths": [
+            {
+              "field": "base_value",
+              "mul": -1,
+              "value": -0.3,
+              "descr_type": "decrease_hit",
+              "compare_with_null": false
+            }
+          ],
+          "parameters": {
+            "target_type": 0,
+            "track_type": 0,
+            "affected_camp": 1,
+            "base_value": -100,
+            "cd": 0,
+            "damage_type": 0,
+            "global_cd": 0,
+            "init_cd": 0,
+            "passive_attr": "HIT",
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "QUICKNESS",
+            "plus_mul": -0.002,
+            "script_args": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": 1,
+            "tile_speed_xy": 0,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "min_range": 0,
+            "max_range": 9999
+          }
+        }
+      ]
+    },
+    {
+      "id": 5110,
+      "name": "Бомбардир",
+      "get_level": 2,
+      "template_attributes": {
+        "MP": 0,
+        "ENERGY_SUPPLY": 0,
+        "SPIRIT": 5,
+        "INGENUITY": 10,
+        "QUICKNESS": 0
+      },
+      "skills": [
+        {
+          "slot_1based": 1,
+          "id": 51101,
+          "name": "Часовой механизм",
+          "description": "#0fe7ffТип: магическая#ffffff\nСтреляет миной в героя с наибольшим количеством здоровья. Взрыв происходит через 3 секунды после выстрела и наносит магический урон по цели и в небольшом радиусе.",
+          "active_type": 1,
+          "unlock": 1,
+          "init_level": 1,
+          "priority": 1,
+          "growths": [
+            {
+              "field": "base_value",
+              "mul": 1,
+              "value": 90,
+              "descr_type": "increase_ability_damage",
+              "compare_with_null": false
+            }
+          ],
+          "parameters": {
+            "target_type": 5,
+            "actions": [
+              "atk"
+            ],
+            "track_type": 1,
+            "affected_camp": -1,
+            "aoe_origin": "target",
+            "aoe_form": "circle",
+            "aoe_radius": 200,
+            "base_value": 1000,
+            "cd": 0,
+            "damage_type": 2,
+            "global_cd": 0,
+            "init_cd": 0,
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "INGENUITY",
+            "plus_mul": 1.7,
+            "script_args": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": -1,
+            "tile_speed_xy": 600,
+            "cost_mp_select": [
+              17,
+              16,
+              15,
+              14,
+              13,
+              12,
+              11,
+              10
+            ],
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "min_range": 0,
+            "max_range": 9999
+          }
+        },
+        {
+          "slot_1based": 2,
+          "id": 51102,
+          "name": "Крупная цель",
+          "description": "#ad42f4Улучшение основной способности#ffffff\nЦели с ролью “Танк” получают дополнительный магический урон от взрыва.",
+          "active_type": 5,
+          "unlock": 2,
+          "init_level": 1,
+          "priority": 2,
+          "growths": [
+            {
+              "field": "base_value",
+              "mul": 1,
+              "value": 120,
+              "descr_type": "increase_ability_damage",
+              "compare_with_null": false
+            }
+          ],
+          "parameters": {
+            "target_type": 1,
+            "track_type": 0,
+            "affected_camp": -1,
+            "base_value": 100,
+            "cd": 999,
+            "damage_type": 2,
+            "global_cd": 0,
+            "init_cd": 999,
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "SPIRIT",
+            "plus_mul": 2.5,
+            "script_args": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": -1,
+            "tile_speed_xy": 0,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "min_range": 0,
+            "max_range": 9999
+          }
+        },
+        {
+          "slot_1based": 3,
+          "id": 51103,
+          "name": "Магнитная мина",
+          "description": "#ad42f4Улучшение основной способности#ffffff\nВ течении 3 секунд притягивает героев к заминированному противнику и наносит постепенный урон.",
+          "active_type": 5,
+          "unlock": 4,
+          "init_level": 21,
+          "priority": 3,
+          "growths": [
+            {
+              "field": "HEALTH_SUPPLY",
+              "mul": -1,
+              "value": -18,
+              "descr_type": "periodically_deals_damage",
+              "compare_with_null": true
+            }
+          ],
+          "parameters": {
+            "target_type": 1,
+            "track_type": 0,
+            "buff_id": 522,
+            "affected_camp": -1,
+            "aoe_origin": "target",
+            "aoe_form": "circle",
+            "aoe_radius": 300,
+            "base_value": 0,
+            "cd": 999,
+            "damage_type": 0,
+            "global_cd": 0,
+            "init_cd": 999,
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "QUICKNESS",
+            "plus_mul": -0.3,
+            "script_args": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": -1,
+            "tile_speed_xy": 0,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "min_range": 0,
+            "max_range": 9999
+          },
+          "periodic_buff_row": {
+            "id": 522,
+            "name": "PetGnom_atk3_hp",
+            "time": 3,
+            "HEALTH_SUPPLY": -20,
+            "HEALTH_SUPPLY.a": 0
+          }
+        },
+        {
+          "slot_1based": 4,
+          "id": 51104,
+          "name": "Протекторат",
+          "description": "#ad42f4Тип: пассивная#ffffff\nПовышает магическое сопротивление всем союзникам с особенностью Гномы.",
+          "active_type": 3,
+          "unlock": 7,
+          "init_level": 41,
+          "priority": 4,
+          "growths": [
+            {
+              "field": "base_value",
+              "mul": 1,
+              "value": 1,
+              "descr_type": "increase_hero_magic_resistance",
+              "compare_with_null": false
+            }
+          ],
+          "parameters": {
+            "target_type": 0,
+            "track_type": 0,
+            "affected_camp": 1,
+            "base_value": 100,
+            "cd": 0,
+            "damage_type": 0,
+            "global_cd": 0,
+            "init_cd": 0,
+            "passive_attr": "MAGIC_RESISTANCE",
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "SPIRIT",
+            "plus_mul": 0.02,
+            "script_args": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "target_camp": 1,
+            "tile_speed_xy": 0,
+            "aura_tag": "dwarf",
+            "aura_coeff": 0,
+            "min_range": 0,
+            "max_range": 9999
+          }
+        }
+      ]
+    }
+  ],
+  "bombardier_port_examples": {
+    "template": {
+      "SPIRIT": 5,
+      "INGENUITY": 10,
+      "QUICKNESS": 0
+    },
+    "growth_2_stars": {
+      "SPIRIT": 16,
+      "INGENUITY": 17,
+      "QUICKNESS": 15
+    },
+    "promoted_rank_1_slot_ids": [
+      81,
+      1,
+      11,
+      51,
+      61,
+      71
+    ],
+    "promoted_rank_1_bonuses": {
+      "SPIRIT": 36,
+      "INGENUITY": 34,
+      "QUICKNESS": 52
+    },
+    "initial_skill_levels": [
+      1,
+      1
+    ],
+    "profiles": [
+      {
+        "level": 1,
+        "rank": 1,
+        "stars": 2,
+        "current_gear_mask": 0,
+        "attributes": {
+          "SPIRIT": 21,
+          "INGENUITY": 27,
+          "QUICKNESS": 15
+        },
+        "mine": 1045.9,
+        "tank_bonus": 0,
+        "total_before_mitigation": 1045.9
+      },
+      {
+        "level": 10,
+        "rank": 2,
+        "stars": 2,
+        "current_gear_mask": 0,
+        "attributes": {
+          "SPIRIT": 201,
+          "INGENUITY": 214,
+          "QUICKNESS": 202
+        },
+        "mine": 1363.8,
+        "tank_bonus": 602.5,
+        "total_before_mitigation": 1966.3
+      }
+    ]
+  }
+}

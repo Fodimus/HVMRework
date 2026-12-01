@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 200 206" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 4 65 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="20 1 42 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="ng_label_autosize" position="70 4 100 20" align="Top Left">
+			<Property key="Caption" value="#{rune_pack.free.name}" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="WordWrap" value="true" />
+			<Property key="FontName" value="ng_main_14" />
+		</Widget>
+		<Widget type="Widget" skin="nx_action_bg_blue" position="5 30 190 142">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="25 0 140 140" name="ornament">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="25 11 140 118" name="glow">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="10 5 170 24" align="Top Left">
+				<Property key="Caption" value="#{rune_pack.free.descr}" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="55 40 80 100" name="rewards_container" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="60 175 80 28" name="take">
+			<Property key="Caption" value="#{daily_chests.ready}" />
+			<Property key="TextOutlineColour" value="#8b4b00" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="39 0 353 281" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 327 91" name="item_panel">
+			<Widget type="ItemWidget" skin="nx_item_51x46" position="12 16 51 46" name="item_container" style="Overlapped" />
+			<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="90 4 237 80" name="improve_list">
+				<Property key="CanvasSize" value="220 80" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 140 327 80" name="need_for_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 3 327 23">
+				<Property key="Caption" value="#{shop.need_for}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 37 327 26" />
+			<Widget type="ScrollList" skin="nx_heroes_h_list" position="0 25 327 52" name="hero_container" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 240 327 28" name="purchase_panel">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 1 205 26">
+				<Widget type="TextWidget" skin="nx_label_h4" position="0 0 205 26" name="available" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="207 0 118 28" style="Overlapped" name="purchase" />
+		</Widget>
+	</Widget>
+</MyGUI>

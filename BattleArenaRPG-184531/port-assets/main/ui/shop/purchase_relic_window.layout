@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="39 0 353 190" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 327 100" name="item_panel">
+			<Widget type="ItemWidget" skin="nx_relic_51" position="12 16 51 51" name="item_container" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_label_text10" position="90 10 228 80" name="description" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 149 327 28" name="purchase_panel">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 1 205 26">
+				<Widget type="TextWidget" skin="nx_label_h4" position="0 0 205 26" name="available" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="207 0 118 28" style="Overlapped" name="purchase" />
+		</Widget>
+	</Widget>
+</MyGUI>

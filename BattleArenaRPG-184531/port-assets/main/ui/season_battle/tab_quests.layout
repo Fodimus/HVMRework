@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 428 246" align="Top Left">
+		<Widget type="TextBox" skin="nx_label_h2" position="6 6 416 222" name="empty_message" />
+		<Widget type="ScrollArea" skin="nx_common_h_scroll_area" position="3 4 422 236" name="area" align="Stretch">
+			<Property key="CanvasSize" value="748 234" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 184 236" align="Top Left" name="daily_container">
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 3 184 14" name="group_caption">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.daily_quests}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_h_list_no_cache" position="0 16 184 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="SubItemsCount" value="2" />
+					<Property key="ItemSize" value="86" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="188 0 184 236" align="Top Left" name="static_container">
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 3 184 14" name="group_caption">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.static_quests}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_h_list_no_cache" position="0 16 184 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="SubItemsCount" value="2" />
+					<Property key="ItemSize" value="86" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="376 0 184 236" align="Top Left" name="future_container">
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 3 184 14" name="group_caption">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.future_quests}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_h_list_no_cache" position="0 16 184 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="SubItemsCount" value="2" />
+					<Property key="ItemSize" value="86" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="564 0 184 236" align="Top Left" name="taken_container">
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 3 184 14" name="group_caption">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.taken_quests}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_h_list_no_cache" position="0 16 184 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="SubItemsCount" value="2" />
+					<Property key="ItemSize" value="86" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

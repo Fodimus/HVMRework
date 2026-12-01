@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 10 480 318" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="nx_common_panel" position="13 37 233 268" name="bg_1" />
+		<Widget type="ItemsList" skin="nx_common_v_list" position="13 39 240 262" name="buffs_list">
+			<Property key="ContentMargins" value="7 6 0 6" />
+			<Property key="SubItemsCount" value="4" />
+			<Property key="ItemSize" value="50" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ItemsList" skin="nx_common_v_list" position="13 39 240 262" name="tags_list">
+			<Property key="ContentMargins" value="7 6 0 6" />
+			<Property key="SubItemsCount" value="4" />
+			<Property key="ItemSize" value="50" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="13 39 454 260" name="empty_message">
+			<Property key="Caption" value="#{inventory.empty}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="252 37 215 268" name="bg_2" />
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 442 27" name="tabs_panel">
+			<Widget type="XButton" skin="nx_common_tab_button" position="0 0 140 27" name="goto_buffs" style="Overlapped">
+				<Property key="Caption" value="#{he_inventory.category.buffs}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button" position="140 0 140 27" name="goto_tags" style="Overlapped">
+				<Property key="Caption" value="#{he_inventory.category.tags}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

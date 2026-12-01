@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" layer="TutorialFade" name="Root" align="Stretch">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="fade_mask">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 20 20" name="nw" />
+			<Widget type="Widget" skin="PanelEmpty" position="20 0 20 20" name="n" />
+			<Widget type="Widget" skin="PanelEmpty" position="40 0 20 20" name="ne" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 20 20 20" name="w" />
+			<Widget type="Widget" skin="PanelEmpty" position="20 20 20 20" name="hole">
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="40 20 20 20" name="e" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 40 20 20" name="sw" />
+			<Widget type="Widget" skin="PanelEmpty" position="20 40 20 20" name="s" />
+			<Widget type="Widget" skin="PanelEmpty" position="40 40 20 20" name="se" />
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 60 60" name="fade" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 60 60" name="pointer" layer="Pointer" style="Popup" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

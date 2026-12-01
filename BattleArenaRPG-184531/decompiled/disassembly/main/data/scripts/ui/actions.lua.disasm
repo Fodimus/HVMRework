@@ -1,0 +1,3995 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	18
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"client.context"
+.constant	k3	"utils.time"
+.constant	k4	"model.constants"
+.constant	k5	"model.defs"
+.constant	k6	"utils.days_cooldown"
+.constant	k7	"ui.message_box"
+.constant	k8	"ui.string"
+.constant	k9	"client.utils"
+.constant	k10	"show_buy_modal"
+.constant	k11	"add_energy"
+.constant	k12	"add_attackpoints"
+.constant	k13	"add_elixir"
+.constant	k14	"add_skillpoints"
+.constant	k15	"add_energy_tournament"
+.constant	k16	"add_tournament_tickets"
+.constant	k17	"add_boss_attackpoints"
+.constant	k18	"add_assignments_keys"
+.constant	k19	"add_hike_tickets"
+.constant	k20	"add_treasure_attempts"
+.constant	k21	"add_arena_attack"
+.constant	k22	"add_titan_attack"
+.constant	k23	"add_he_attack"
+.constant	k24	"add_titans_arena_attack"
+.constant	k25	"add_bastion_tickets"
+.constant	k26	"add_depths_chaos_attack"
+.constant	k27	"add_gold"
+.constant	k28	"need_more_gold"
+.constant	k29	"modal"
+.constant	k30	"window.vip.convert_gems_to_gold_modal"
+.constant	k31	"modal_arg"
+.constant	k32	"gold"
+.constant	k33	"modal_arg1"
+.constant	k34	true
+.constant	k35	"default"
+.constant	k36	"actions.need_more_gold"
+.constant	k37	"suffix"
+.constant	k38	"actions.want_convert_gems_to_gold"
+.constant	k39	"icon"
+.constant	k40	"icon_gold"
+.constant	k41	"ok_btn"
+.constant	k42	"GO_TO"
+.constant	k43	"need_more_gems"
+.constant	k44	"window.vip.vip_shop_modal"
+.constant	k45	"actions.need_more_gems"
+.constant	k46	"actions.want_buy_more_gems"
+.constant	k47	"icon_gems"
+.constant	k48	"need_vip_level"
+.constant	k49	"actions.need_more_vip_level"
+.constant	k50	"actions.want_upgrade_vip_level"
+.constant	k51	"need_more_spaceport_coins"
+.constant	k52	"window.chest.coins_chests_modal"
+.constant	k53	"spaceport_coins"
+.constant	k54	"actions.need_more_spaceport_coins"
+.constant	k55	"actions.want_use_coins_chest"
+.constant	k56	"icon_spaceport_coins"
+.constant	k57	"need_more_arena_coins"
+.constant	k58	"arena_coins"
+.constant	k59	"actions.need_more_arena_coins"
+.constant	k60	"icon_arena_coins"
+.constant	k61	"need_more_honour_coins"
+.constant	k62	"actions.need_more_honour_coins"
+.constant	k63	"icon_honour_coins"
+.constant	k64	"need_more_guild_coins"
+.constant	k65	"actions.need_more_guild_coins"
+.constant	k66	"icon_guild_coins"
+.constant	k67	"need_more_expedition_coins"
+.constant	k68	"actions.need_more_expedition_coins"
+.constant	k69	"icon_expedition_coins"
+.constant	k70	"need_more_tournament_coins"
+.constant	k71	"tournament_coins"
+.constant	k72	"actions.need_more_tournament_coins"
+.constant	k73	"icon_tournament_coins"
+.constant	k74	"need_more_converter_stone"
+.constant	k75	"window.offers_shop.offers_shop_modal"
+.constant	k76	"converter_pack"
+.constant	k77	"actions.need_more_converter_stone"
+.constant	k78	"icon_converter_stone"
+.constant	k79	"need_more_dungeon_coins"
+.constant	k80	"dungeon_coins"
+.constant	k81	"actions.need_more_dungeon_coins"
+.constant	k82	"icon_dungeon_coins"
+.constant	k83	"need_more_pet_fragments"
+.constant	k84	"actions.need_more_pet_fragments"
+.constant	k85	"need_more_paragon_mana"
+.constant	k86	"paragon_mana.need_more"
+.constant	k87	"icon_paragon_mana"
+.constant	k88	"need_cancel"
+.constant	k89	"need_more_paragon_mana2"
+.constant	k90	"icon_paragon_mana2"
+.constant	k91	"need_more_bastion_soul"
+.constant	k92	"actions.need_more_bastion_soul"
+.constant	k93	"icon_bastion_soul"
+.constant	k94	"bastion.bastion_soul_info"
+.constant	k95	"need_more_essence"
+.constant	k96	"actions.need_more_essence"
+.constant	k97	"icon_essence"
+.constant	k98	"need_more_titans_coins"
+.constant	k99	"actions.need_more_titans_coins"
+.constant	k100	"icon_titans_coins"
+.constant	k101	"need_more_he_coins"
+.constant	k102	"actions.need_more_he_coins"
+.constant	k103	"icon_he_coins"
+.constant	k104	"need_more_depths_chaos_coins"
+.constant	k105	"actions.need_more_depths_chaos_coins"
+.constant	k106	"icon_depths_chaos_coins"
+.constant	k107	"need_more_depths_chaos_coins2"
+.constant	k108	"actions.need_more_depths_chaos_coins2"
+.constant	k109	"icon_depths_chaos_coins2"
+.constant	k110	"need_more_depths_chaos_souls"
+.constant	k111	"actions.need_more_depths_chaos_souls"
+.constant	k112	"icon_depths_chaos_souls"
+.constant	k113	"need_more_relic_socket_coins"
+.constant	k114	"actions.need_more_relic_socket_coins"
+.constant	k115	"icon_relic_socket_coins"
+.constant	k116	"need_more_gold_tutorial"
+.constant	k117	"window.isometric_tutor.convert_gems_to_gold_modal"
+.constant	k118	"need_more_gems_tutorial"
+.constant	k119	"window.isometric_tutor.vip_shop_modal"
+.constant	k120	"need_vip_level_tutorial"
+.constant	k121	"need_more_relic_coins"
+.constant	k122	"need_more_elixir"
+.constant	k123	"pairs"
+.constant	k124	"create_energy_popup"
+.constant	k125	"configure_energy_label"
+.constant	k126	"configure_attackpoints_label"
+.constant	k127	"configure_exp_label"
+.constant	k128	"configure_gold_label"
+.constant	k129	"configure_gems_label"
+.constant	k130	"configure_boss_attackpoints_label"
+.constant	k131	"configure_arena_attack_label"
+.constant	k132	"configure_he_attack_label"
+.constant	k133	"configure_he_attack_presale_label"
+.constant	k134	"configure_titans_attack_label"
+.constant	k135	"configure_depths_chaos_attack_label"
+.constant	k136	"configure_titans_arena_attack_label"
+.constant	k137	"configure_bingo_skip_label"
+.constant	k138	"setup_energy_widget"
+.constant	k139	"create_notification_helper"
+.constant	k140	1
+.constant	k141	3
+.constant	k142	7
+.constant	k143	"check_notifications_enabled"
+.constant	k144	"open_review_url"
+.constant	k145	"mark_positive_review_case"
+.constant	k146	"open_window"
+.constant	k147	"on_action_click"
+
+.line	2	gettabup      r0    u0    k0 ; k0 = "require"
+.line	2	loadk         r1    k1 ; k1 = "utils.common"
+.line	2	call          r0     2     2
+.line	3	gettabup      r1    u0    k0 ; k0 = "require"
+.line	3	loadk         r2    k2 ; k2 = "client.context"
+.line	3	call          r1     2     2
+.line	4	gettabup      r2    u0    k0 ; k0 = "require"
+.line	4	loadk         r3    k3 ; k3 = "utils.time"
+.line	4	call          r2     2     2
+.line	5	gettabup      r3    u0    k0 ; k0 = "require"
+.line	5	loadk         r4    k4 ; k4 = "model.constants"
+.line	5	call          r3     2     2
+.line	6	gettabup      r4    u0    k0 ; k0 = "require"
+.line	6	loadk         r5    k5 ; k5 = "model.defs"
+.line	6	call          r4     2     2
+.line	7	gettabup      r5    u0    k0 ; k0 = "require"
+.line	7	loadk         r6    k6 ; k6 = "utils.days_cooldown"
+.line	7	call          r5     2     2
+.line	9	gettabup      r6    u0    k0 ; k0 = "require"
+.line	9	loadk         r7    k7 ; k7 = "ui.message_box"
+.line	9	call          r6     2     2
+.line	10	gettabup      r7    u0    k0 ; k0 = "require"
+.line	10	loadk         r8    k8 ; k8 = "ui.string"
+.line	10	call          r7     2     2
+.line	12	gettabup      r8    u0    k0 ; k0 = "require"
+.line	12	loadk         r9    k9 ; k9 = "client.utils"
+.line	12	call          r8     2     2
+.line	14	newtable      r9     0     0
+.line	33	closure      r10    f0
+.line	16	settable      r9   k10   r10 ; k10 = "show_buy_modal"
+.line	37	closure      r10    f1
+.line	35	settable      r9   k11   r10 ; k11 = "add_energy"
+.line	41	closure      r10    f2
+.line	39	settable      r9   k12   r10 ; k12 = "add_attackpoints"
+.line	45	closure      r10    f3
+.line	43	settable      r9   k13   r10 ; k13 = "add_elixir"
+.line	49	closure      r10    f4
+.line	47	settable      r9   k14   r10 ; k14 = "add_skillpoints"
+.line	53	closure      r10    f5
+.line	51	settable      r9   k15   r10 ; k15 = "add_energy_tournamen" (truncated)
+.line	57	closure      r10    f6
+.line	55	settable      r9   k16   r10 ; k16 = "add_tournament_ticke" (truncated)
+.line	61	closure      r10    f7
+.line	59	settable      r9   k17   r10 ; k17 = "add_boss_attackpoint" (truncated)
+.line	65	closure      r10    f8
+.line	63	settable      r9   k18   r10 ; k18 = "add_assignments_keys"
+.line	69	closure      r10    f9
+.line	67	settable      r9   k19   r10 ; k19 = "add_hike_tickets"
+.line	73	closure      r10   f10
+.line	71	settable      r9   k20   r10 ; k20 = "add_treasure_attempt" (truncated)
+.line	77	closure      r10   f11
+.line	75	settable      r9   k21   r10 ; k21 = "add_arena_attack"
+.line	81	closure      r10   f12
+.line	79	settable      r9   k22   r10 ; k22 = "add_titan_attack"
+.line	85	closure      r10   f13
+.line	83	settable      r9   k23   r10 ; k23 = "add_he_attack"
+.line	89	closure      r10   f14
+.line	87	settable      r9   k24   r10 ; k24 = "add_titans_arena_att" (truncated)
+.line	93	closure      r10   f15
+.line	91	settable      r9   k25   r10 ; k25 = "add_bastion_tickets"
+.line	97	closure      r10   f16
+.line	95	settable      r9   k26   r10 ; k26 = "add_depths_chaos_att" (truncated)
+.line	112	closure      r10   f17
+.line	99	settable      r9   k27   r10 ; k27 = "add_gold"
+.line	114	newtable     r10     0    21
+.line	115	newtable     r11     0     7
+.line	116	settable     r11   k29   k30 ; k30 = "window.vip.convert_g" (truncated)
+.line	117	settable     r11   k31   k32 ; k32 = "gold"
+.line	118	settable     r11   k33   k34 ; k34 = true
+.line	119	settable     r11   k35   k36 ; k36 = "actions.need_more_go" (truncated)
+.line	120	settable     r11   k37   k38 ; k38 = "actions.want_convert" (truncated)
+.line	121	settable     r11   k39   k40 ; k40 = "icon_gold"
+.line	122	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	123	settable     r10   k28   r11 ; k28 = "need_more_gold"
+.line	124	newtable     r11     0     5
+.line	125	settable     r11   k29   k44 ; k44 = "window.vip.vip_shop_" (truncated)
+.line	126	settable     r11   k35   k45 ; k45 = "actions.need_more_ge" (truncated)
+.line	127	settable     r11   k37   k46 ; k46 = "actions.want_buy_mor" (truncated)
+.line	128	settable     r11   k39   k47 ; k47 = "icon_gems"
+.line	129	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	130	settable     r10   k43   r11 ; k43 = "need_more_gems"
+.line	131	newtable     r11     0     4
+.line	132	settable     r11   k29   k44 ; k44 = "window.vip.vip_shop_" (truncated)
+.line	133	settable     r11   k35   k49 ; k49 = "actions.need_more_vi" (truncated)
+.line	134	settable     r11   k37   k50 ; k50 = "actions.want_upgrade" (truncated)
+.line	135	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	136	settable     r10   k48   r11 ; k48 = "need_vip_level"
+.line	137	newtable     r11     0     7
+.line	138	settable     r11   k29   k52 ; k52 = "window.chest.coins_c" (truncated)
+.line	139	settable     r11   k31   k53 ; k53 = "spaceport_coins"
+.line	140	settable     r11   k33   k34 ; k34 = true
+.line	141	settable     r11   k35   k54 ; k54 = "actions.need_more_sp" (truncated)
+.line	142	settable     r11   k37   k55 ; k55 = "actions.want_use_coi" (truncated)
+.line	143	settable     r11   k39   k56 ; k56 = "icon_spaceport_coins"
+.line	144	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	145	settable     r10   k51   r11 ; k51 = "need_more_spaceport_" (truncated)
+.line	146	newtable     r11     0     7
+.line	147	settable     r11   k29   k52 ; k52 = "window.chest.coins_c" (truncated)
+.line	148	settable     r11   k31   k58 ; k58 = "arena_coins"
+.line	149	settable     r11   k33   k34 ; k34 = true
+.line	150	settable     r11   k35   k59 ; k59 = "actions.need_more_ar" (truncated)
+.line	151	settable     r11   k37   k55 ; k55 = "actions.want_use_coi" (truncated)
+.line	152	settable     r11   k39   k60 ; k60 = "icon_arena_coins"
+.line	153	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	154	settable     r10   k57   r11 ; k57 = "need_more_arena_coin" (truncated)
+.line	155	newtable     r11     0     2
+.line	156	settable     r11   k35   k62 ; k62 = "actions.need_more_ho" (truncated)
+.line	157	settable     r11   k39   k63 ; k63 = "icon_honour_coins"
+.line	158	settable     r10   k61   r11 ; k61 = "need_more_honour_coi" (truncated)
+.line	159	newtable     r11     0     2
+.line	160	settable     r11   k35   k65 ; k65 = "actions.need_more_gu" (truncated)
+.line	161	settable     r11   k39   k66 ; k66 = "icon_guild_coins"
+.line	162	settable     r10   k64   r11 ; k64 = "need_more_guild_coin" (truncated)
+.line	163	newtable     r11     0     2
+.line	164	settable     r11   k35   k68 ; k68 = "actions.need_more_ex" (truncated)
+.line	165	settable     r11   k39   k69 ; k69 = "icon_expedition_coin" (truncated)
+.line	166	settable     r10   k67   r11 ; k67 = "need_more_expedition" (truncated)
+.line	167	newtable     r11     0     7
+.line	168	settable     r11   k29   k52 ; k52 = "window.chest.coins_c" (truncated)
+.line	169	settable     r11   k31   k71 ; k71 = "tournament_coins"
+.line	170	settable     r11   k33   k34 ; k34 = true
+.line	171	settable     r11   k35   k72 ; k72 = "actions.need_more_to" (truncated)
+.line	172	settable     r11   k37   k55 ; k55 = "actions.want_use_coi" (truncated)
+.line	173	settable     r11   k39   k73 ; k73 = "icon_tournament_coin" (truncated)
+.line	174	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	175	settable     r10   k70   r11 ; k70 = "need_more_tournament" (truncated)
+.line	176	newtable     r11     0     4
+.line	177	settable     r11   k29   k75 ; k75 = "window.offers_shop.o" (truncated)
+.line	178	settable     r11   k31   k76 ; k76 = "converter_pack"
+.line	179	settable     r11   k35   k77 ; k77 = "actions.need_more_co" (truncated)
+.line	180	settable     r11   k39   k78 ; k78 = "icon_converter_stone"
+.line	181	settable     r10   k74   r11 ; k74 = "need_more_converter_" (truncated)
+.line	182	newtable     r11     0     7
+.line	183	settable     r11   k29   k52 ; k52 = "window.chest.coins_c" (truncated)
+.line	184	settable     r11   k31   k80 ; k80 = "dungeon_coins"
+.line	185	settable     r11   k33   k34 ; k34 = true
+.line	186	settable     r11   k35   k81 ; k81 = "actions.need_more_du" (truncated)
+.line	187	settable     r11   k37   k55 ; k55 = "actions.want_use_coi" (truncated)
+.line	188	settable     r11   k39   k82 ; k82 = "icon_dungeon_coins"
+.line	189	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	190	settable     r10   k79   r11 ; k79 = "need_more_dungeon_co" (truncated)
+.line	191	newtable     r11     0     1
+.line	192	settable     r11   k35   k84 ; k84 = "actions.need_more_pe" (truncated)
+.line	193	settable     r10   k83   r11 ; k83 = "need_more_pet_fragme" (truncated)
+.line	194	newtable     r11     0     5
+.line	195	settable     r11   k35   k86 ; k86 = "paragon_mana.need_mo" (truncated)
+.line	196	settable     r11   k37   k86 ; k86 = "paragon_mana.need_mo" (truncated)
+.line	197	settable     r11   k39   k87 ; k87 = "icon_paragon_mana"
+.line	198	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	199	settable     r11   k88   k34 ; k34 = true
+.line	200	settable     r10   k85   r11 ; k85 = "need_more_paragon_ma" (truncated)
+.line	201	newtable     r11     0     5
+.line	202	settable     r11   k35   k86 ; k86 = "paragon_mana.need_mo" (truncated)
+.line	203	settable     r11   k37   k86 ; k86 = "paragon_mana.need_mo" (truncated)
+.line	204	settable     r11   k39   k90 ; k90 = "icon_paragon_mana2"
+.line	205	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	206	settable     r11   k88   k34 ; k34 = true
+.line	207	settable     r10   k89   r11 ; k89 = "need_more_paragon_ma" (truncated)
+.line	208	newtable     r11     0     3
+.line	209	settable     r11   k35   k92 ; k92 = "actions.need_more_ba" (truncated)
+.line	210	settable     r11   k39   k93 ; k93 = "icon_bastion_soul"
+.line	211	settable     r11   k37   k94 ; k94 = "bastion.bastion_soul" (truncated)
+.line	212	settable     r10   k91   r11 ; k91 = "need_more_bastion_so" (truncated)
+.line	213	newtable     r11     0     2
+.line	214	settable     r11   k35   k96 ; k96 = "actions.need_more_es" (truncated)
+.line	215	settable     r11   k39   k97 ; k97 = "icon_essence"
+.line	216	settable     r10   k95   r11 ; k95 = "need_more_essence"
+.line	217	newtable     r11     0     2
+.line	218	settable     r11   k35   k99 ; k99 = "actions.need_more_ti" (truncated)
+.line	219	settable     r11   k39  k100 ; k100 = "icon_titans_coins"
+.line	220	settable     r10   k98   r11 ; k98 = "need_more_titans_coi" (truncated)
+.line	221	newtable     r11     0     2
+.line	222	settable     r11   k35  k102 ; k102 = "actions.need_more_he" (truncated)
+.line	223	settable     r11   k39  k103 ; k103 = "icon_he_coins"
+.line	224	settable     r10  k101   r11 ; k101 = "need_more_he_coins"
+.line	225	newtable     r11     0     2
+.line	226	settable     r11   k35  k105 ; k105 = "actions.need_more_de" (truncated)
+.line	227	settable     r11   k39  k106 ; k106 = "icon_depths_chaos_co" (truncated)
+.line	228	settable     r10  k104   r11 ; k104 = "need_more_depths_cha" (truncated)
+.line	229	newtable     r11     0     2
+.line	230	settable     r11   k35  k108 ; k108 = "actions.need_more_de" (truncated)
+.line	231	settable     r11   k39  k109 ; k109 = "icon_depths_chaos_co" (truncated)
+.line	232	settable     r10  k107   r11 ; k107 = "need_more_depths_cha" (truncated)
+.line	233	newtable     r11     0     2
+.line	234	settable     r11   k35  k111 ; k111 = "actions.need_more_de" (truncated)
+.line	235	settable     r11   k39  k112 ; k112 = "icon_depths_chaos_so" (truncated)
+.line	236	settable     r10  k110   r11 ; k110 = "need_more_depths_cha" (truncated)
+.line	237	newtable     r11     0     2
+.line	238	settable     r11   k35  k114 ; k114 = "actions.need_more_re" (truncated)
+.line	239	settable     r11   k39  k115 ; k115 = "icon_relic_socket_co" (truncated)
+.line	240	settable     r10  k113   r11 ; k113 = "need_more_relic_sock" (truncated)
+.line	241	newtable     r11     0     5
+.line	242	settable     r11   k29  k117 ; k117 = "window.isometric_tut" (truncated)
+.line	243	settable     r11   k35   k36 ; k36 = "actions.need_more_go" (truncated)
+.line	244	settable     r11   k37   k38 ; k38 = "actions.want_convert" (truncated)
+.line	245	settable     r11   k39   k40 ; k40 = "icon_gold"
+.line	246	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	247	settable     r10  k116   r11 ; k116 = "need_more_gold_tutor" (truncated)
+.line	248	newtable     r11     0     5
+.line	249	settable     r11   k29  k119 ; k119 = "window.isometric_tut" (truncated)
+.line	250	settable     r11   k35   k45 ; k45 = "actions.need_more_ge" (truncated)
+.line	251	settable     r11   k37   k46 ; k46 = "actions.want_buy_mor" (truncated)
+.line	252	settable     r11   k39   k47 ; k47 = "icon_gems"
+.line	253	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	254	settable     r10  k118   r11 ; k118 = "need_more_gems_tutor" (truncated)
+.line	255	newtable     r11     0     4
+.line	256	settable     r11   k29  k119 ; k119 = "window.isometric_tut" (truncated)
+.line	257	settable     r11   k35   k49 ; k49 = "actions.need_more_vi" (truncated)
+.line	258	settable     r11   k37   k50 ; k50 = "actions.want_upgrade" (truncated)
+.line	259	settable     r11   k41   k42 ; k42 = "GO_TO"
+.line	260	settable     r10  k120   r11 ; k120 = "need_vip_level_tutor" (truncated)
+.line	266	closure      r11   f18
+.line	263	settable      r9  k121   r11 ; k121 = "need_more_relic_coin" (truncated)
+.line	270	closure      r11   f19
+.line	268	settable      r9  k122   r11 ; k122 = "need_more_elixir"
+.line	327	closure      r11   f20
+.line	329	gettabup     r12    u0  k123 ; k123 = "pairs"
+.line	329	move         r13   r10
+.line	329	call         r12     2     4
+.line	329	jmp            0  l224
+.label	l221
+.line	330	closure      r17   f21
+.line	330	settable      r9   r15   r17
+.line	330	jmp           16  l224
+.label	l224
+.line	329	tforcall     r12     2
+.line	329	tforloop     r14  l221
+.line	346	closure      r12   f22
+.line	334	settable      r9  k124   r12 ; k124 = "create_energy_popup"
+.line	411	closure      r12   f23
+.line	348	settable      r9  k125   r12 ; k125 = "configure_energy_lab" (truncated)
+.line	430	closure      r12   f24
+.line	414	settable      r9  k126   r12 ; k126 = "configure_attackpoin" (truncated)
+.line	448	closure      r12   f25
+.line	433	settable      r9  k127   r12 ; k127 = "configure_exp_label"
+.line	477	closure      r12   f26
+.line	450	settable      r9  k128   r12 ; k128 = "configure_gold_label"
+.line	502	closure      r12   f27
+.line	479	settable      r9  k129   r12 ; k129 = "configure_gems_label"
+.line	514	closure      r12   f28
+.line	504	settable      r9  k130   r12 ; k130 = "configure_boss_attac" (truncated)
+.line	527	closure      r12   f29
+.line	516	settable      r9  k131   r12 ; k131 = "configure_arena_atta" (truncated)
+.line	540	closure      r12   f30
+.line	529	settable      r9  k132   r12 ; k132 = "configure_he_attack_" (truncated)
+.line	552	closure      r12   f31
+.line	542	settable      r9  k133   r12 ; k133 = "configure_he_attack_" (truncated)
+.line	565	closure      r12   f32
+.line	554	settable      r9  k134   r12 ; k134 = "configure_titans_att" (truncated)
+.line	578	closure      r12   f33
+.line	567	settable      r9  k135   r12 ; k135 = "configure_depths_cha" (truncated)
+.line	591	closure      r12   f34
+.line	580	settable      r9  k136   r12 ; k136 = "configure_titans_are" (truncated)
+.line	604	closure      r12   f35
+.line	593	settable      r9  k137   r12 ; k137 = "configure_bingo_skip" (truncated)
+.line	641	closure      r12   f36
+.line	606	settable      r9  k138   r12 ; k138 = "setup_energy_widget"
+.line	776	closure      r12   f37
+.line	645	settable      r9  k139   r12 ; k139 = "create_notification_" (truncated)
+.line	778	newtable     r12     3     0
+.line	778	loadk        r13  k140 ; k140 = 1
+.line	778	loadk        r14  k141 ; k141 = 3
+.line	778	loadk        r15  k142 ; k142 = 7
+.line	778	setlist      r12     3     1
+.line	853	closure      r13   f38
+.line	781	settable      r9  k143   r13 ; k143 = "check_notifications_" (truncated)
+.line	871	closure      r13   f39
+.line	855	settable      r9  k144   r13 ; k144 = "open_review_url"
+.line	884	closure      r13   f40
+.line	873	settable      r9  k145   r13 ; k145 = "mark_positive_review" (truncated)
+.line	886	newtable     r13     0     0
+.line	892	closure      r14   f41
+.line	888	settable     r13  k146   r14 ; k146 = "open_window"
+.line	901	closure      r14   f42
+.line	915	closure      r15   f43
+.line	904	settable      r9  k147   r15 ; k147 = "on_action_click"
+.line	917	return        r9     2
+.line	917	return        r0     1
+
+.function	main/f0
+
+.linedefined	16
+.lastlinedefined	33
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"require"
+.constant	k1	"show"
+.constant	k2	"application"
+.constant	k3	"thread"
+.constant	k4	"AddThread"
+
+.line	17	test          r0     1
+.line	17	jmp            0    l5
+.line	17	newtable      r2     0     0
+.line	17	move          r0    r2
+.label	l5
+.line	19	gettabup      r2    u0    k0 ; k0 = "require"
+.line	19	move          r3    r1
+.line	19	call          r2     2     2
+.line	19	move          r3    r0
+.line	19	call          r2     2     2
+.line	20	self          r3    r2    k1 ; k1 = "show"
+.line	20	call          r3     2     1
+.line	21	gettabup      r3    u0    k2 ; k2 = "application"
+.line	21	gettable      r3    r3    k3 ; k3 = "thread"
+.line	21	self          r3    r3    k4 ; k4 = "AddThread"
+.line	32	closure       r5    f0
+.line	21	call          r3     3     1
+.line	33	return        r0     1
+
+.function	main/f0/f0
+
+.linedefined	21
+.lastlinedefined	32
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	true
+
+.constant	k0	"wait_close"
+.constant	k1	"accepted"
+.constant	k2	"wait_callback"
+.constant	k3	"fail_callback"
+
+.line	22	getupval      r0    u0
+.line	22	self          r0    r0    k0 ; k0 = "wait_close"
+.line	22	call          r0     2     1
+.line	23	gettabup      r0    u0    k1 ; k1 = "accepted"
+.line	23	test          r0     0
+.line	23	jmp            0   l13
+.line	24	gettabup      r0    u1    k2 ; k2 = "wait_callback"
+.line	24	test          r0     0
+.line	24	jmp            0   l18
+.line	25	gettabup      r0    u1    k2 ; k2 = "wait_callback"
+.line	25	call          r0     1     1
+.line	26	jmp            0   l18
+.label	l13
+.line	28	gettabup      r0    u1    k3 ; k3 = "fail_callback"
+.line	28	test          r0     0
+.line	28	jmp            0   l18
+.line	29	gettabup      r0    u1    k3 ; k3 = "fail_callback"
+.line	29	call          r0     1     1
+.label	l18
+.line	32	return        r0     1
+
+.function	main/f1
+
+.linedefined	35
+.lastlinedefined	37
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_energy"
+
+.line	36	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	36	move          r2    r0
+.line	36	loadk         r3    k1 ; k1 = "alerts.buy_energy"
+.line	36	call          r1     3     1
+.line	37	return        r0     1
+
+.function	main/f2
+
+.linedefined	39
+.lastlinedefined	41
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_attackpoints"
+
+.line	40	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	40	move          r2    r0
+.line	40	loadk         r3    k1 ; k1 = "alerts.buy_attackpoi" (truncated)
+.line	40	call          r1     3     1
+.line	41	return        r0     1
+
+.function	main/f3
+
+.linedefined	43
+.lastlinedefined	45
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_elixir"
+
+.line	44	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	44	move          r2    r0
+.line	44	loadk         r3    k1 ; k1 = "alerts.buy_elixir"
+.line	44	call          r1     3     1
+.line	45	return        r0     1
+
+.function	main/f4
+
+.linedefined	47
+.lastlinedefined	49
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_skillpoints"
+
+.line	48	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	48	move          r2    r0
+.line	48	loadk         r3    k1 ; k1 = "alerts.buy_skillpoin" (truncated)
+.line	48	call          r1     3     1
+.line	49	return        r0     1
+
+.function	main/f5
+
+.linedefined	51
+.lastlinedefined	53
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_energy_tournament"
+
+.line	52	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	52	move          r2    r0
+.line	52	loadk         r3    k1 ; k1 = "alerts.buy_energy_to" (truncated)
+.line	52	call          r1     3     1
+.line	53	return        r0     1
+
+.function	main/f6
+
+.linedefined	55
+.lastlinedefined	57
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_tournament_tickets"
+
+.line	56	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	56	move          r2    r0
+.line	56	loadk         r3    k1 ; k1 = "alerts.buy_tournamen" (truncated)
+.line	56	call          r1     3     1
+.line	57	return        r0     1
+
+.function	main/f7
+
+.linedefined	59
+.lastlinedefined	61
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_boss_attackpoints"
+
+.line	60	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	60	move          r2    r0
+.line	60	loadk         r3    k1 ; k1 = "alerts.buy_boss_atta" (truncated)
+.line	60	call          r1     3     1
+.line	61	return        r0     1
+
+.function	main/f8
+
+.linedefined	63
+.lastlinedefined	65
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_assignments_keys"
+
+.line	64	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	64	move          r2    r0
+.line	64	loadk         r3    k1 ; k1 = "alerts.buy_assignmen" (truncated)
+.line	64	call          r1     3     1
+.line	65	return        r0     1
+
+.function	main/f9
+
+.linedefined	67
+.lastlinedefined	69
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_hike_tickets"
+
+.line	68	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	68	move          r2    r0
+.line	68	loadk         r3    k1 ; k1 = "alerts.buy_hike_tick" (truncated)
+.line	68	call          r1     3     1
+.line	69	return        r0     1
+
+.function	main/f10
+
+.linedefined	71
+.lastlinedefined	73
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_treasure_attempts"
+
+.line	72	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	72	move          r2    r0
+.line	72	loadk         r3    k1 ; k1 = "alerts.buy_treasure_" (truncated)
+.line	72	call          r1     3     1
+.line	73	return        r0     1
+
+.function	main/f11
+
+.linedefined	75
+.lastlinedefined	77
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_arena_attack"
+
+.line	76	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	76	move          r2    r0
+.line	76	loadk         r3    k1 ; k1 = "alerts.buy_arena_att" (truncated)
+.line	76	call          r1     3     1
+.line	77	return        r0     1
+
+.function	main/f12
+
+.linedefined	79
+.lastlinedefined	81
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_titan_attack"
+
+.line	80	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	80	move          r2    r0
+.line	80	loadk         r3    k1 ; k1 = "alerts.buy_titan_att" (truncated)
+.line	80	call          r1     3     1
+.line	81	return        r0     1
+
+.function	main/f13
+
+.linedefined	83
+.lastlinedefined	85
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_he_attack"
+
+.line	84	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	84	move          r2    r0
+.line	84	loadk         r3    k1 ; k1 = "alerts.buy_he_attack"
+.line	84	call          r1     3     1
+.line	85	return        r0     1
+
+.function	main/f14
+
+.linedefined	87
+.lastlinedefined	89
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_titans_arena_attack"
+
+.line	88	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	88	move          r2    r0
+.line	88	loadk         r3    k1 ; k1 = "alerts.buy_titans_ar" (truncated)
+.line	88	call          r1     3     1
+.line	89	return        r0     1
+
+.function	main/f15
+
+.linedefined	91
+.lastlinedefined	93
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_bastion_tickets"
+
+.line	92	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	92	move          r2    r0
+.line	92	loadk         r3    k1 ; k1 = "alerts.buy_bastion_t" (truncated)
+.line	92	call          r1     3     1
+.line	93	return        r0     1
+
+.function	main/f16
+
+.linedefined	95
+.lastlinedefined	97
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_depths_chaos_attack"
+
+.line	96	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	96	move          r2    r0
+.line	96	loadk         r3    k1 ; k1 = "alerts.buy_depths_ch" (truncated)
+.line	96	call          r1     3     1
+.line	97	return        r0     1
+
+.function	main/f17
+
+.linedefined	99
+.lastlinedefined	112
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"user"
+.constant	k3	"resources"
+.constant	k4	"gold"
+.constant	k5	"gold_limit"
+.constant	k6	"show_limit_popup"
+.constant	k7	"require"
+.constant	k8	"window.chest.coins_chests_modal"
+.constant	k9	"parent_visible"
+.constant	k10	"show"
+
+.line	100	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	100	gettable      r3    r3    k1 ; k1 = "model"
+.line	100	gettable      r3    r3    k2 ; k2 = "user"
+.line	100	gettable      r3    r3    k3 ; k3 = "resources"
+.line	100	gettable      r3    r3    k4 ; k4 = "gold"
+.line	100	gettabup      r4    u1    k5 ; k5 = "gold_limit"
+.line	100	le             0    r4    r3
+.line	100	jmp            0   l17
+.line	101	test          r0     0
+.line	101	jmp            0   l29
+.line	101	gettable      r3    r0    k6 ; k6 = "show_limit_popup"
+.line	101	test          r3     0
+.line	101	jmp            0   l29
+.line	102	self          r3    r0    k6 ; k6 = "show_limit_popup"
+.line	102	call          r3     2     1
+.line	103	jmp            0   l29
+.label	l17
+.line	105	gettabup      r3    u2    k7 ; k7 = "require"
+.line	105	loadk         r4    k8 ; k8 = "window.chest.coins_c" (truncated)
+.line	105	call          r3     2     2
+.line	106	move          r4    r3
+.line	106	loadk         r5    k4 ; k4 = "gold"
+.line	106	move          r6    r1
+.line	106	call          r4     3     2
+.line	107	test          r2     0
+.line	107	jmp            0   l27
+.line	108	settable      r4    k9    r2 ; k9 = "parent_visible"
+.label	l27
+.line	110	self          r5    r4   k10 ; k10 = "show"
+.line	110	call          r5     2     1
+.label	l29
+.line	112	return        r0     1
+
+.function	main/f18
+
+.linedefined	263
+.lastlinedefined	266
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"require"
+.constant	k1	"alerts.relic_coins_find_modal"
+.constant	k2	"show"
+.constant	k3	"cost"
+
+.line	264	gettabup      r1    u0    k0 ; k0 = "require"
+.line	264	loadk         r2    k1 ; k1 = "alerts.relic_coins_f" (truncated)
+.line	264	call          r1     2     2
+.line	264	call          r1     1     2
+.line	265	self          r2    r1    k2 ; k2 = "show"
+.line	265	gettable      r4    r0    k3 ; k3 = "cost"
+.line	265	call          r2     3     1
+.line	266	return        r0     1
+
+.function	main/f19
+
+.linedefined	268
+.lastlinedefined	270
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"show_buy_modal"
+.constant	k1	"alerts.buy_elixir"
+
+.line	269	gettabup      r1    u0    k0 ; k0 = "show_buy_modal"
+.line	269	move          r2    r0
+.line	269	loadk         r3    k1 ; k1 = "alerts.buy_elixir"
+.line	269	call          r1     3     1
+.line	270	return        r0     1
+
+.function	main/f20
+
+.linedefined	272
+.lastlinedefined	327
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	7	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	6	true
+
+.constant	k0	"text"
+.constant	k1	"cost"
+.constant	k2	"text_format"
+.constant	k3	"actions.need_more_resource_format"
+.constant	k4	"text_params"
+.constant	k5	"int_to_string"
+.constant	k6	"resource"
+.constant	k7	"TRSTR"
+.constant	k8	"icon"
+.constant	k9	"format"
+.constant	k10	"default"
+.constant	k11	"wait_callback"
+.constant	k12	"modal"
+.constant	k13	"need_cancel"
+.constant	k14	"red"
+.constant	k15	true
+.constant	k16	"on"
+.constant	k17	"fail_callback"
+.constant	k18	"suffix"
+.constant	k19	"\n"
+.constant	k20	"ok_btn"
+.constant	k21	"show"
+.constant	k22	"ok"
+.constant	k23	"cancel"
+
+.line	273	test          r0     1
+.line	273	jmp            0    l5
+.line	273	newtable      r2     0     0
+.line	273	move          r0    r2
+.label	l5
+.line	275	gettable      r2    r0    k0 ; k0 = "text"
+.line	276	test          r2     1
+.line	276	jmp            0   l37
+.line	277	gettable      r3    r0    k1 ; k1 = "cost"
+.line	277	test          r3     0
+.line	277	jmp            0   l34
+.line	278	gettable      r3    r0    k2 ; k2 = "text_format"
+.line	278	test          r3     1
+.line	278	jmp            0   l15
+.line	278	loadk         r3    k3 ; k3 = "actions.need_more_re" (truncated)
+.label	l15
+.line	279	gettable      r4    r0    k4 ; k4 = "text_params"
+.line	279	test          r4     1
+.line	279	jmp            0   l19
+.line	279	newtable      r4     0     0
+.label	l19
+.line	280	gettabup      r5    u0    k5 ; k5 = "int_to_string"
+.line	280	gettable      r6    r0    k1 ; k1 = "cost"
+.line	280	call          r5     2     2
+.line	280	settable      r4    k1    r5 ; k1 = "cost"
+.line	281	gettabup      r5    u1    k7 ; k7 = "TRSTR"
+.line	281	gettable      r6    r1    k8 ; k8 = "icon"
+.line	281	gettable      r5    r5    r6
+.line	281	settable      r4    k6    r5 ; k6 = "resource"
+.line	282	gettabup      r5    u2    k9 ; k9 = "format"
+.line	282	gettabup      r6    u1    k7 ; k7 = "TRSTR"
+.line	282	gettable      r6    r6    r3
+.line	282	move          r7    r4
+.line	282	call          r5     3     2
+.line	282	move          r2    r5
+.line	282	jmp            0   l37
+.label	l34
+.line	284	gettabup      r3    u1    k7 ; k7 = "TRSTR"
+.line	284	gettable      r4    r1   k10 ; k10 = "default"
+.line	284	gettable      r2    r3    r4
+.label	l37
+.line	287	gettable      r3    r0   k11 ; k11 = "wait_callback"
+.line	289	loadnil       r4     0
+.line	290	gettable      r5    r1   k12 ; k12 = "modal"
+.line	291	loadnil       r6     0
+.line	292	gettable      r7    r1   k13 ; k13 = "need_cancel"
+.line	292	test          r7     0
+.line	292	jmp            0   l49
+.line	293	newtable      r7     0     2
+.line	293	settable      r7   k14   k15 ; k15 = true
+.line	293	gettable      r8    r0   k17 ; k17 = "fail_callback"
+.line	293	settable      r7   k16    r8 ; k16 = "on"
+.line	293	move          r6    r7
+.label	l49
+.line	295	test          r5     0
+.line	295	jmp            0   l59
+.line	308	closure       r7    f0
+.line	308	move          r4    r7
+.line	309	newtable      r7     0     2
+.line	309	settable      r7   k14   k15 ; k15 = true
+.line	309	gettable      r8    r0   k17 ; k17 = "fail_callback"
+.line	309	settable      r7   k16    r8 ; k16 = "on"
+.line	309	move          r6    r7
+.line	309	jmp            0   l63
+.label	l59
+.line	311	gettable      r7    r0   k17 ; k17 = "fail_callback"
+.line	311	testset       r4    r7     1
+.line	311	jmp            0   l63
+.line	311	move          r4    r3
+.label	l63
+.line	313	gettable      r7    r0   k18 ; k18 = "suffix"
+.line	313	test          r7     1
+.line	313	jmp            0   l72
+.line	313	gettable      r7    r1   k18 ; k18 = "suffix"
+.line	313	test          r7     0
+.line	313	jmp            0   l72
+.line	313	gettabup      r7    u1    k7 ; k7 = "TRSTR"
+.line	313	gettable      r8    r1   k18 ; k18 = "suffix"
+.line	313	gettable      r7    r7    r8
+.label	l72
+.line	314	test          r7     0
+.line	314	jmp            0   l78
+.line	315	move          r8    r2
+.line	315	loadk         r9   k19 ; k19 = "\n"
+.line	315	move         r10    r7
+.line	315	concat        r2    r8   r10
+.label	l78
+.line	318	loadnil       r8     0
+.line	319	gettable      r9    r1   k20 ; k20 = "ok_btn"
+.line	319	test          r9     0
+.line	319	jmp            0   l85
+.line	320	gettabup      r9    u1    k7 ; k7 = "TRSTR"
+.line	320	gettable     r10    r1   k20 ; k20 = "ok_btn"
+.line	320	gettable      r8    r9   r10
+.label	l85
+.line	323	gettabup      r9    u3   k21 ; k21 = "show"
+.line	323	newtable     r10     0     3
+.line	323	settable     r10    k0    r2 ; k0 = "text"
+.line	324	newtable     r11     0     2
+.line	324	settable     r11    k0    r8 ; k0 = "text"
+.line	324	settable     r11   k16    r4 ; k16 = "on"
+.line	324	settable     r10   k22   r11 ; k22 = "ok"
+.line	325	settable     r10   k23    r6 ; k23 = "cancel"
+.line	323	call          r9     2     1
+.line	327	return        r0     1
+
+.function	main/f20/f0
+
+.linedefined	296
+.lastlinedefined	308
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	false
+.upvalue	null	5	true
+.upvalue	null	1	true
+.upvalue	null	0	true
+.upvalue	null	3	true
+
+.constant	k0	"require"
+.constant	k1	"modal_arg"
+.constant	k2	"modal_arg1"
+.constant	k3	"show"
+.constant	k4	"on_ok"
+.constant	k5	"application"
+.constant	k6	"thread"
+.constant	k7	"AddThread"
+
+.line	297	gettabup      r0    u0    k0 ; k0 = "require"
+.line	297	getupval      r1    u1
+.line	297	call          r0     2     2
+.line	297	gettabup      r1    u2    k1 ; k1 = "modal_arg"
+.line	297	gettabup      r2    u2    k2 ; k2 = "modal_arg1"
+.line	297	getupval      r3    u3
+.line	297	call          r0     4     2
+.line	298	self          r1    r0    k3 ; k3 = "show"
+.line	298	call          r1     2     1
+.line	299	gettabup      r1    u3    k4 ; k4 = "on_ok"
+.line	299	test          r1     0
+.line	299	jmp            0   l15
+.line	300	gettabup      r1    u3    k4 ; k4 = "on_ok"
+.line	300	call          r1     1     1
+.label	l15
+.line	302	getupval      r1    u4
+.line	302	test          r1     0
+.line	302	jmp            0   l23
+.line	303	gettabup      r1    u0    k5 ; k5 = "application"
+.line	303	gettable      r1    r1    k6 ; k6 = "thread"
+.line	303	self          r1    r1    k7 ; k7 = "AddThread"
+.line	306	closure       r3    f0
+.line	303	call          r1     3     1
+.label	l23
+.line	308	return        r0     1
+
+.function	main/f20/f0/f0
+
+.linedefined	303
+.lastlinedefined	306
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	true
+.upvalue	null	4	false
+
+.constant	k0	"wait_close"
+
+.line	304	getupval      r0    u0
+.line	304	self          r0    r0    k0 ; k0 = "wait_close"
+.line	304	call          r0     2     1
+.line	305	getupval      r0    u1
+.line	305	call          r0     1     1
+.line	306	return        r0     1
+
+.function	main/f21
+
+.linedefined	330
+.lastlinedefined	330
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	11	true
+.upvalue	null	16	true
+
+.line	330	getupval      r1    u0
+.line	330	move          r2    r0
+.line	330	getupval      r3    u1
+.line	330	call          r1     3     1
+.line	330	return        r0     1
+
+.function	main/f22
+
+.linedefined	334
+.lastlinedefined	346
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	9	true
+
+.constant	k0	"require"
+.constant	k1	"ui.notification_popup"
+.constant	k2	"energy_popup"
+.constant	k3	"MyGUI"
+.constant	k4	"LayoutManager"
+.constant	k5	"getInstancePtr"
+.constant	k6	"loadLayout"
+.constant	k7	"ui/common/energy_popup.layout"
+.constant	k8	""
+.constant	k9	"gui"
+.constant	k10	1
+.constant	k11	"findWidget"
+.constant	k12	"add_energy_label_button"
+.constant	k13	"eventMouseButtonPressed"
+
+.line	335	gettabup      r1    u0    k0 ; k0 = "require"
+.line	335	loadk         r2    k1 ; k1 = "ui.notification_popu" (truncated)
+.line	335	call          r1     2     2
+.line	337	move          r2    r1
+.line	338	gettabup      r3    u0    k3 ; k3 = "MyGUI"
+.line	338	gettable      r3    r3    k4 ; k4 = "LayoutManager"
+.line	338	gettable      r3    r3    k5 ; k5 = "getInstancePtr"
+.line	338	call          r3     1     2
+.line	338	self          r3    r3    k6 ; k6 = "loadLayout"
+.line	338	loadk         r5    k7 ; k7 = "ui/common/energy_pop" (truncated)
+.line	338	loadk         r6    k8 ; k8 = ""
+.line	338	gettable      r7    r0    k9 ; k9 = "gui"
+.line	338	call          r3     5     2
+.line	338	gettable      r3    r3   k10 ; k10 = 1
+.line	337	call          r2     2     2
+.line	338	settable      r0    k2    r2 ; k2 = "energy_popup"
+.line	340	gettable      r2    r0    k9 ; k9 = "gui"
+.line	340	self          r2    r2   k11 ; k11 = "findWidget"
+.line	340	loadk         r4   k12 ; k12 = "add_energy_label_but" (truncated)
+.line	340	call          r2     3     2
+.line	342	self          r3    r2   k13 ; k13 = "eventMouseButtonPres" (truncated)
+.line	345	closure       r5    f0
+.line	342	call          r3     3     1
+.line	346	return        r0     1
+
+.function	main/f22/f0
+
+.linedefined	342
+.lastlinedefined	345
+.numparams	4
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	true
+.upvalue	null	2	true
+
+.constant	k0	"setup_energy_widget"
+.constant	k1	"energy_popup"
+.constant	k2	"show_on_widget"
+
+.line	343	gettabup      r4    u0    k0 ; k0 = "setup_energy_widget"
+.line	343	getupval      r5    u1
+.line	343	call          r4     2     1
+.line	344	gettabup      r4    u1    k1 ; k1 = "energy_popup"
+.line	344	self          r4    r4    k2 ; k2 = "show_on_widget"
+.line	344	getupval      r6    u2
+.line	344	call          r4     3     1
+.line	345	return        r0     1
+
+.function	main/f23
+
+.linedefined	348
+.lastlinedefined	411
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	8	true
+.upvalue	null	7	true
+.upvalue	null	0	false
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"update_value"
+.constant	k3	"purchase_double_energy"
+.constant	k4	"align_label_width"
+.constant	k5	"check_action_in_gui"
+.constant	k6	"setup_notification"
+.constant	k7	"hide_notification"
+
+.line	349	self          r1    r0    k0 ; k0 = "get_counter"
+.line	349	call          r1     2     2
+.line	356	closure       r2    f0
+.line	356	settable      r1    k1    r2 ; k1 = "format"
+.line	357	self          r1    r0    k2 ; k2 = "update_value"
+.line	357	call          r1     2     1
+.line	359	newtable      r1     1     0
+.line	361	loadk         r2    k3 ; k3 = "purchase_double_ener" (truncated)
+.line	361	setlist       r1     1     1
+.line	366	closure       r2    f1
+.line	363	settable      r0    k4    r2 ; k4 = "align_label_width"
+.line	377	closure       r2    f2
+.line	368	settable      r0    k5    r2 ; k5 = "check_action_in_gui"
+.line	402	closure       r2    f3
+.line	379	settable      r0    k6    r2 ; k6 = "setup_notification"
+.line	409	closure       r2    f4
+.line	403	settable      r0    k7    r2 ; k7 = "hide_notification"
+.line	411	return        r0     1
+
+.function	main/f23/f0
+
+.linedefined	349
+.lastlinedefined	356
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"user"
+.constant	k3	"get_max_energy"
+.constant	k4	"colors"
+.constant	k5	"overfill"
+.constant	k6	"int_to_string"
+.constant	k7	"#FFFFFF/"
+.constant	k8	"/"
+
+.line	350	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	350	gettable      r2    r2    k1 ; k1 = "model"
+.line	350	gettable      r2    r2    k2 ; k2 = "user"
+.line	350	self          r2    r2    k3 ; k3 = "get_max_energy"
+.line	350	call          r2     2     2
+.line	351	lt             0    r2    r0
+.line	351	jmp            0   l20
+.line	352	gettabup      r3    u1    k4 ; k4 = "colors"
+.line	352	gettable      r3    r3    k5 ; k5 = "overfill"
+.line	352	gettabup      r4    u2    k6 ; k6 = "int_to_string"
+.line	352	move          r5    r0
+.line	352	call          r4     2     2
+.line	352	loadk         r5    k7 ; k7 = "#FFFFFF/"
+.line	352	gettabup      r6    u2    k6 ; k6 = "int_to_string"
+.line	352	move          r7    r2
+.line	352	call          r6     2     2
+.line	352	concat        r3    r3    r6
+.line	352	return        r3     2
+.line	352	jmp            0   l29
+.label	l20
+.line	354	gettabup      r3    u2    k6 ; k6 = "int_to_string"
+.line	354	move          r4    r0
+.line	354	call          r3     2     2
+.line	354	loadk         r4    k8 ; k8 = "/"
+.line	354	gettabup      r5    u2    k6 ; k6 = "int_to_string"
+.line	354	move          r6    r2
+.line	354	call          r5     2     2
+.line	354	concat        r3    r3    r5
+.line	354	return        r3     2
+.label	l29
+.line	356	return        r0     1
+
+.function	main/f23/f1
+
+.linedefined	363
+.lastlinedefined	366
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"_root"
+.constant	k1	"size"
+.constant	k2	"right"
+.constant	k3	"height"
+
+.line	364	test          r1     1
+.line	364	jmp            0    l4
+.line	364	return        r0     1
+.label	l4
+.line	365	gettabup      r2    u0    k0 ; k0 = "_root"
+.line	365	newtable      r3     2     0
+.line	365	gettable      r4    r1    k2 ; k2 = "right"
+.line	365	gettabup      r5    u0    k0 ; k0 = "_root"
+.line	365	gettable      r5    r5    k3 ; k3 = "height"
+.line	365	setlist       r3     2     1
+.line	365	settable      r2    k1    r3 ; k1 = "size"
+.line	366	return        r0     1
+
+.function	main/f23/f2
+
+.linedefined	368
+.lastlinedefined	377
+.numparams	4
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	3	false
+
+.constant	k0	"pairs"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"get"
+.constant	k4	"active"
+.constant	k5	"#FFFFFFx"
+.constant	k6	"def"
+.constant	k7	"mul"
+
+.line	369	gettabup      r4    u0    k0 ; k0 = "pairs"
+.line	369	move          r5    r2
+.line	369	call          r4     2     4
+.line	369	jmp            0   l22
+.label	l5
+.line	370	gettable      r9    r3    k1 ; k1 = "model"
+.line	370	gettable      r9    r9    k2 ; k2 = "actions"
+.line	370	self          r9    r9    k3 ; k3 = "get"
+.line	370	move         r11    r8
+.line	370	move         r12    r1
+.line	370	call          r9     4     2
+.line	371	gettable     r10    r9    k4 ; k4 = "active"
+.line	371	test         r10     0
+.line	371	jmp            0   l22
+.line	372	loadk        r10    k5 ; k5 = "#FFFFFFx"
+.line	372	gettable     r11    r9    k6 ; k6 = "def"
+.line	372	gettable     r11   r11    k7 ; k7 = "mul"
+.line	372	concat       r10   r10   r11
+.line	373	loadbool     r11     1     0
+.line	373	move         r12    r9
+.line	373	move         r13   r10
+.line	373	return       r11     4
+.label	l22
+.line	369	tforcall      r4     2
+.line	369	tforloop      r6    l5
+.line	376	loadbool      r4     0     0
+.line	376	loadnil       r5     0
+.line	376	return        r4     3
+.line	377	return        r0     1
+
+.function	main/f23/f3
+
+.linedefined	379
+.lastlinedefined	402
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	3	false
+
+.constant	k0	"findWidget"
+.constant	k1	"notification_widget"
+.constant	k2	"instance"
+.constant	k3	"server_time"
+.constant	k4	"check_action_in_gui"
+.constant	k5	"notification_action"
+.constant	k6	"notification_label"
+.constant	k7	"notification_icon"
+.constant	k8	"image"
+.constant	k9	"images"
+.constant	k10	"icons"
+.constant	k11	"action_green_icon"
+.constant	k12	"caption"
+.constant	k13	"visible"
+.constant	k14	"add_energy_button_label"
+.constant	k15	"align_label_width"
+
+.line	380	getupval      r1    u0
+.line	380	self          r1    r1    k0 ; k0 = "findWidget"
+.line	380	loadk         r3    k1 ; k1 = "notification_widget"
+.line	380	call          r1     3     2
+.line	381	test          r1     1
+.line	381	jmp            0    l8
+.line	381	return        r0     1
+.label	l8
+.line	382	gettabup      r2    u1    k2 ; k2 = "instance"
+.line	383	self          r3    r2    k3 ; k3 = "server_time"
+.line	383	call          r3     2     2
+.line	384	loadbool      r4     1     0
+.line	386	self          r5    r0    k4 ; k4 = "check_action_in_gui"
+.line	386	move          r7    r3
+.line	386	getupval      r8    u2
+.line	386	move          r9    r2
+.line	386	call          r5     5     4
+.line	387	test          r5     0
+.line	387	jmp            0   l33
+.line	388	loadbool      r4     1     0
+.line	389	settable      r0    k5    r6 ; k5 = "notification_action"
+.line	390	self          r8    r1    k0 ; k0 = "findWidget"
+.line	390	loadk        r10    k6 ; k6 = "notification_label"
+.line	390	call          r8     3     2
+.line	391	self          r9    r1    k0 ; k0 = "findWidget"
+.line	391	loadk        r11    k7 ; k7 = "notification_icon"
+.line	391	call          r9     3     2
+.line	392	gettabup     r10    u3    k9 ; k9 = "images"
+.line	392	gettable     r10   r10   k10 ; k10 = "icons"
+.line	392	gettable     r10   r10   k11 ; k11 = "action_green_icon"
+.line	392	settable      r9    k8   r10 ; k8 = "image"
+.line	393	settable      r8   k12    r7 ; k12 = "caption"
+.line	393	jmp            0   l34
+.label	l33
+.line	395	loadbool      r4     0     0
+.label	l34
+.line	398	settable      r1   k13    r4 ; k13 = "visible"
+.line	400	test          r4     0
+.line	400	jmp            0   l39
+.line	400	testset       r8    r1     1
+.line	400	jmp            0   l43
+.label	l39
+.line	400	getupval      r8    u0
+.line	400	self          r8    r8    k0 ; k0 = "findWidget"
+.line	400	loadk        r10   k14 ; k14 = "add_energy_button_la" (truncated)
+.line	400	call          r8     3     2
+.label	l43
+.line	401	getupval      r9    u0
+.line	401	self          r9    r9   k15 ; k15 = "align_label_width"
+.line	401	move         r11    r8
+.line	401	call          r9     3     1
+.line	402	return        r0     1
+
+.function	main/f23/f4
+
+.linedefined	403
+.lastlinedefined	409
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"findWidget"
+.constant	k1	"notification_widget"
+.constant	k2	"visible"
+.constant	k3	false
+.constant	k4	"align_label_width"
+.constant	k5	"add_energy_button_label"
+
+.line	404	getupval      r1    u0
+.line	404	self          r1    r1    k0 ; k0 = "findWidget"
+.line	404	loadk         r3    k1 ; k1 = "notification_widget"
+.line	404	call          r1     3     2
+.line	405	test          r1     1
+.line	405	jmp            0    l8
+.line	405	return        r0     1
+.label	l8
+.line	406	settable      r1    k2    k3 ; k3 = false
+.line	408	getupval      r2    u0
+.line	408	self          r2    r2    k4 ; k4 = "align_label_width"
+.line	408	getupval      r4    u0
+.line	408	self          r4    r4    k0 ; k0 = "findWidget"
+.line	408	loadk         r6    k5 ; k5 = "add_energy_button_la" (truncated)
+.line	408	call          r4     3     0
+.line	408	call          r2     0     1
+.line	409	return        r0     1
+
+.function	main/f24
+
+.linedefined	414
+.lastlinedefined	430
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"update_value"
+.constant	k3	"update_label"
+
+.line	415	self          r1    r0    k0 ; k0 = "get_counter"
+.line	415	call          r1     2     2
+.line	422	closure       r2    f0
+.line	422	settable      r1    k1    r2 ; k1 = "format"
+.line	423	self          r1    r0    k2 ; k2 = "update_value"
+.line	423	call          r1     2     1
+.line	429	closure       r1    f1
+.line	425	settable      r0    k3    r1 ; k3 = "update_label"
+.line	430	return        r0     1
+
+.function	main/f24/f0
+
+.linedefined	415
+.lastlinedefined	422
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"islands"
+.constant	k3	"get_max_attackpoints"
+.constant	k4	"colors"
+.constant	k5	"overfill"
+.constant	k6	"int_to_string"
+.constant	k7	"#FFFFFF/"
+.constant	k8	"/"
+
+.line	416	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	416	gettable      r2    r2    k1 ; k1 = "model"
+.line	416	gettable      r2    r2    k2 ; k2 = "islands"
+.line	416	self          r2    r2    k3 ; k3 = "get_max_attackpoints"
+.line	416	call          r2     2     2
+.line	417	lt             0    r2    r0
+.line	417	jmp            0   l20
+.line	418	gettabup      r3    u1    k4 ; k4 = "colors"
+.line	418	gettable      r3    r3    k5 ; k5 = "overfill"
+.line	418	gettabup      r4    u2    k6 ; k6 = "int_to_string"
+.line	418	move          r5    r0
+.line	418	call          r4     2     2
+.line	418	loadk         r5    k7 ; k7 = "#FFFFFF/"
+.line	418	gettabup      r6    u2    k6 ; k6 = "int_to_string"
+.line	418	move          r7    r2
+.line	418	call          r6     2     2
+.line	418	concat        r3    r3    r6
+.line	418	return        r3     2
+.line	418	jmp            0   l29
+.label	l20
+.line	420	gettabup      r3    u2    k6 ; k6 = "int_to_string"
+.line	420	move          r4    r0
+.line	420	call          r3     2     2
+.line	420	loadk         r4    k8 ; k8 = "/"
+.line	420	gettabup      r5    u2    k6 ; k6 = "int_to_string"
+.line	420	move          r6    r2
+.line	420	call          r5     2     2
+.line	420	concat        r3    r3    r5
+.line	420	return        r3     2
+.label	l29
+.line	422	return        r0     1
+
+.function	main/f24/f1
+
+.linedefined	425
+.lastlinedefined	429
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"findWidget"
+.constant	k1	"notification_widget"
+.constant	k2	"visible"
+.constant	k3	false
+
+.line	426	getupval      r1    u0
+.line	426	self          r1    r1    k0 ; k0 = "findWidget"
+.line	426	loadk         r3    k1 ; k1 = "notification_widget"
+.line	426	call          r1     3     2
+.line	427	test          r1     1
+.line	427	jmp            0    l8
+.line	427	return        r0     1
+.label	l8
+.line	428	settable      r1    k2    k3 ; k3 = false
+.line	429	return        r0     1
+
+.function	main/f25
+
+.linedefined	433
+.lastlinedefined	448
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	7	true
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"set_caption"
+.constant	k3	"update_value"
+
+.line	434	self          r2    r0    k0 ; k0 = "get_counter"
+.line	434	call          r2     2     2
+.line	437	closure       r3    f0
+.line	437	settable      r2    k1    r3 ; k1 = "format"
+.line	438	test          r1     0
+.line	438	jmp            0   l11
+.line	439	self          r2    r0    k0 ; k0 = "get_counter"
+.line	439	call          r2     2     2
+.line	445	closure       r3    f1
+.line	445	settable      r2    k2    r3 ; k2 = "set_caption"
+.label	l11
+.line	447	self          r2    r0    k3 ; k3 = "update_value"
+.line	447	call          r2     2     1
+.line	448	return        r0     1
+
+.function	main/f25/f0
+
+.linedefined	434
+.lastlinedefined	437
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"user"
+.constant	k3	"get_team_level"
+.constant	k4	"int_to_string"
+.constant	k5	"/"
+
+.line	435	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	435	gettable      r2    r2    k1 ; k1 = "model"
+.line	435	gettable      r2    r2    k2 ; k2 = "user"
+.line	435	self          r2    r2    k3 ; k3 = "get_team_level"
+.line	435	call          r2     2     3
+.line	436	gettabup      r4    u1    k4 ; k4 = "int_to_string"
+.line	436	move          r5    r0
+.line	436	call          r4     2     2
+.line	436	loadk         r5    k5 ; k5 = "/"
+.line	436	gettabup      r6    u1    k4 ; k4 = "int_to_string"
+.line	436	move          r7    r3
+.line	436	call          r6     2     2
+.line	436	concat        r4    r4    r6
+.line	436	return        r4     2
+.line	437	return        r0     1
+
+.function	main/f25/f1
+
+.linedefined	439
+.lastlinedefined	445
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	0	true
+
+.constant	k0	"object"
+.constant	k1	"caption"
+.constant	k2	"instance"
+.constant	k3	"model"
+.constant	k4	"user"
+.constant	k5	"get_team_level"
+.constant	k6	"progressRange"
+.constant	k7	"progressPosition"
+.constant	k8	"value"
+.constant	k9	"findWidget"
+.constant	k10	"user_level_label"
+
+.line	440	gettable      r2    r0    k0 ; k0 = "object"
+.line	440	settable      r2    k1    r1 ; k1 = "caption"
+.line	441	gettabup      r2    u0    k2 ; k2 = "instance"
+.line	441	gettable      r2    r2    k3 ; k3 = "model"
+.line	441	gettable      r2    r2    k4 ; k4 = "user"
+.line	441	self          r2    r2    k5 ; k5 = "get_team_level"
+.line	441	call          r2     2     3
+.line	442	settabup      u1    k6    r3 ; k6 = "progressRange"
+.line	443	gettable      r4    r0    k8 ; k8 = "value"
+.line	443	settabup      u1    k7    r4 ; k7 = "progressPosition"
+.line	444	getupval      r4    u2
+.line	444	self          r4    r4    k9 ; k9 = "findWidget"
+.line	444	loadk         r6   k10 ; k10 = "user_level_label"
+.line	444	call          r4     3     2
+.line	444	settable      r4    k1    r2 ; k1 = "caption"
+.line	445	return        r0     1
+
+.function	main/f26
+
+.linedefined	450
+.lastlinedefined	477
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	3	true
+.upvalue	null	7	true
+.upvalue	null	8	true
+.upvalue	null	0	false
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"update_value"
+.constant	k3	"show_limit_popup"
+.constant	k4	"discard"
+
+.line	451	self          r1    r0    k0 ; k0 = "get_counter"
+.line	451	call          r1     2     2
+.line	458	closure       r2    f0
+.line	458	settable      r1    k1    r2 ; k1 = "format"
+.line	459	self          r1    r0    k2 ; k2 = "update_value"
+.line	459	call          r1     2     1
+.line	469	closure       r1    f1
+.line	460	settable      r0    k3    r1 ; k3 = "show_limit_popup"
+.line	470	gettable      r1    r0    k4 ; k4 = "discard"
+.line	476	closure       r2    f2
+.line	471	settable      r0    k4    r2 ; k4 = "discard"
+.line	477	return        r0     1
+
+.function	main/f26/f0
+
+.linedefined	451
+.lastlinedefined	458
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"gold_limit"
+.constant	k1	"int_to_string"
+.constant	k2	"colors"
+.constant	k3	"overfill"
+
+.line	452	gettabup      r2    u0    k0 ; k0 = "gold_limit"
+.line	452	le             1    r2    r0
+.line	452	jmp            0    l5
+.line	452	loadbool      r2     0     1
+.label	l5
+.line	452	loadbool      r2     1     0
+.line	453	gettabup      r3    u1    k1 ; k1 = "int_to_string"
+.line	453	move          r4    r0
+.line	453	call          r3     2     2
+.line	454	test          r2     0
+.line	454	jmp            0   l15
+.line	455	gettabup      r4    u2    k2 ; k2 = "colors"
+.line	455	gettable      r4    r4    k3 ; k3 = "overfill"
+.line	455	move          r5    r3
+.line	455	concat        r3    r4    r5
+.label	l15
+.line	457	return        r3     2
+.line	458	return        r0     1
+
+.function	main/f26/f1
+
+.linedefined	460
+.lastlinedefined	469
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	3	false
+
+.constant	k0	"_limit_popup"
+.constant	k1	"require"
+.constant	k2	"ui.notification_popup"
+.constant	k3	"MyGUI"
+.constant	k4	"LayoutManager"
+.constant	k5	"getInstancePtr"
+.constant	k6	"loadLayout"
+.constant	k7	"ui/common/notification_popup.layout"
+.constant	k8	""
+.constant	k9	"_root"
+.constant	k10	1
+.constant	k11	"setup_text"
+.constant	k12	"TRSTR"
+.constant	k13	"gold_limit_popup"
+.constant	k14	"show_on_widget"
+
+.line	461	gettable      r1    r0    k0 ; k0 = "_limit_popup"
+.line	461	test          r1     1
+.line	461	jmp            0   l25
+.line	462	gettabup      r1    u0    k1 ; k1 = "require"
+.line	462	loadk         r2    k2 ; k2 = "ui.notification_popu" (truncated)
+.line	462	call          r1     2     2
+.line	464	move          r2    r1
+.line	465	gettabup      r3    u0    k3 ; k3 = "MyGUI"
+.line	465	gettable      r3    r3    k4 ; k4 = "LayoutManager"
+.line	465	gettable      r3    r3    k5 ; k5 = "getInstancePtr"
+.line	465	call          r3     1     2
+.line	465	self          r3    r3    k6 ; k6 = "loadLayout"
+.line	465	loadk         r5    k7 ; k7 = "ui/common/notificati" (truncated)
+.line	465	loadk         r6    k8 ; k8 = ""
+.line	465	gettable      r7    r0    k9 ; k9 = "_root"
+.line	465	call          r3     5     2
+.line	465	gettable      r3    r3   k10 ; k10 = 1
+.line	464	call          r2     2     2
+.line	465	settable      r0    k0    r2 ; k0 = "_limit_popup"
+.line	466	gettable      r2    r0    k0 ; k0 = "_limit_popup"
+.line	466	self          r2    r2   k11 ; k11 = "setup_text"
+.line	466	gettabup      r4    u0   k12 ; k12 = "TRSTR"
+.line	466	gettable      r4    r4   k13 ; k13 = "gold_limit_popup"
+.line	466	call          r2     3     1
+.label	l25
+.line	468	gettable      r1    r0    k0 ; k0 = "_limit_popup"
+.line	468	self          r1    r1   k14 ; k14 = "show_on_widget"
+.line	468	gettable      r3    r0    k9 ; k9 = "_root"
+.line	468	call          r1     3     1
+.line	469	return        r0     1
+
+.function	main/f26/f2
+
+.linedefined	471
+.lastlinedefined	476
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"_limit_popup"
+.constant	k1	"close"
+
+.line	472	gettable      r1    r0    k0 ; k0 = "_limit_popup"
+.line	472	test          r1     0
+.line	472	jmp            0    l7
+.line	473	gettable      r1    r0    k0 ; k0 = "_limit_popup"
+.line	473	self          r1    r1    k1 ; k1 = "close"
+.line	473	call          r1     2     1
+.label	l7
+.line	475	getupval      r1    u0
+.line	475	move          r2    r0
+.line	475	call          r1     2     1
+.line	476	return        r0     1
+
+.function	main/f27
+
+.linedefined	479
+.lastlinedefined	502
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"setup_notification"
+.constant	k1	"hide_notification"
+
+.line	496	closure       r1    f0
+.line	480	settable      r0    k0    r1 ; k0 = "setup_notification"
+.line	501	closure       r1    f1
+.line	497	settable      r0    k1    r1 ; k1 = "hide_notification"
+.line	502	return        r0     1
+
+.function	main/f27/f0
+
+.linedefined	480
+.lastlinedefined	496
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	1	false
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"instance"
+.constant	k3	"available"
+.constant	k4	"has_vip_action"
+.constant	k5	"visible"
+.constant	k6	"model"
+.constant	k7	"actions"
+.constant	k8	"sale_day"
+.constant	k9	"get_info"
+.constant	k10	"server_time"
+.constant	k11	"badge"
+.constant	k12	"active"
+.constant	k13	"image"
+.constant	k14	"application"
+.constant	k15	"resources"
+.constant	k16	"GetDelayedImage"
+.constant	k17	"gamedata/art/actions/sale_day_icon.nxi"
+
+.line	481	getupval      r1    u0
+.line	481	self          r1    r1    k0 ; k0 = "findWidget"
+.line	481	loadk         r3    k1 ; k1 = "notification"
+.line	481	call          r1     3     2
+.line	482	test          r1     1
+.line	482	jmp            0    l8
+.line	482	return        r0     1
+.label	l8
+.line	483	gettabup      r2    u1    k2 ; k2 = "instance"
+.line	485	gettable      r3    r2    k3 ; k3 = "available"
+.line	485	self          r3    r3    k4 ; k4 = "has_vip_action"
+.line	485	call          r3     2     2
+.line	486	settable      r1    k5    r3 ; k5 = "visible"
+.line	488	gettable      r4    r2    k6 ; k6 = "model"
+.line	488	gettable      r4    r4    k7 ; k7 = "actions"
+.line	488	gettable      r4    r4    k8 ; k8 = "sale_day"
+.line	488	self          r4    r4    k9 ; k9 = "get_info"
+.line	488	self          r6    r2   k10 ; k10 = "server_time"
+.line	488	call          r6     2     0
+.line	488	call          r4     0     2
+.line	489	getupval      r5    u0
+.line	489	self          r5    r5    k0 ; k0 = "findWidget"
+.line	489	loadk         r7   k11 ; k11 = "badge"
+.line	489	call          r5     3     2
+.line	490	test          r5     0
+.line	490	jmp            0   l37
+.line	491	gettable      r6    r4   k12 ; k12 = "active"
+.line	491	settable      r5    k5    r6 ; k5 = "visible"
+.line	492	gettable      r6    r4   k12 ; k12 = "active"
+.line	492	test          r6     0
+.line	492	jmp            0   l37
+.line	493	gettabup      r6    u2   k14 ; k14 = "application"
+.line	493	gettable      r6    r6   k15 ; k15 = "resources"
+.line	493	self          r6    r6   k16 ; k16 = "GetDelayedImage"
+.line	493	loadk         r8   k17 ; k17 = "gamedata/art/actions" (truncated)
+.line	493	call          r6     3     2
+.line	493	settable      r5   k13    r6 ; k13 = "image"
+.label	l37
+.line	496	return        r0     1
+
+.function	main/f27/f1
+
+.linedefined	497
+.lastlinedefined	501
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"visible"
+.constant	k3	false
+
+.line	498	getupval      r1    u0
+.line	498	self          r1    r1    k0 ; k0 = "findWidget"
+.line	498	loadk         r3    k1 ; k1 = "notification"
+.line	498	call          r1     3     2
+.line	499	test          r1     1
+.line	499	jmp            0    l8
+.line	499	return        r0     1
+.label	l8
+.line	500	settable      r1    k2    k3 ; k3 = false
+.line	501	return        r0     1
+
+.function	main/f28
+
+.linedefined	504
+.lastlinedefined	514
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	4	true
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"update_value"
+
+.line	505	self          r1    r0    k0 ; k0 = "get_counter"
+.line	505	call          r1     2     2
+.line	512	closure       r2    f0
+.line	512	settable      r1    k1    r2 ; k1 = "format"
+.line	513	self          r1    r0    k2 ; k2 = "update_value"
+.line	513	call          r1     2     1
+.line	514	return        r0     1
+
+.function	main/f28/f0
+
+.linedefined	505
+.lastlinedefined	512
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"guild_boss_settings"
+.constant	k1	"max_attackpoints"
+.constant	k2	"colors"
+.constant	k3	"overfill"
+.constant	k4	"int_to_string"
+.constant	k5	"#FFFFFF/"
+.constant	k6	"/"
+
+.line	506	gettabup      r2    u0    k0 ; k0 = "guild_boss_settings"
+.line	506	gettable      r2    r2    k1 ; k1 = "max_attackpoints"
+.line	507	lt             0    r2    r0
+.line	507	jmp            0   l17
+.line	508	gettabup      r3    u1    k2 ; k2 = "colors"
+.line	508	gettable      r3    r3    k3 ; k3 = "overfill"
+.line	508	gettabup      r4    u2    k4 ; k4 = "int_to_string"
+.line	508	move          r5    r0
+.line	508	call          r4     2     2
+.line	508	loadk         r5    k5 ; k5 = "#FFFFFF/"
+.line	508	gettabup      r6    u2    k4 ; k4 = "int_to_string"
+.line	508	move          r7    r2
+.line	508	call          r6     2     2
+.line	508	concat        r3    r3    r6
+.line	508	return        r3     2
+.line	508	jmp            0   l26
+.label	l17
+.line	510	gettabup      r3    u2    k4 ; k4 = "int_to_string"
+.line	510	move          r4    r0
+.line	510	call          r3     2     2
+.line	510	loadk         r4    k6 ; k6 = "/"
+.line	510	gettabup      r5    u2    k4 ; k4 = "int_to_string"
+.line	510	move          r6    r2
+.line	510	call          r5     2     2
+.line	510	concat        r3    r3    r5
+.line	510	return        r3     2
+.label	l26
+.line	512	return        r0     1
+
+.function	main/f29
+
+.linedefined	516
+.lastlinedefined	527
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"update_value"
+
+.line	517	self          r1    r0    k0 ; k0 = "get_counter"
+.line	517	call          r1     2     2
+.line	525	closure       r2    f0
+.line	525	settable      r1    k1    r2 ; k1 = "format"
+.line	526	self          r1    r0    k2 ; k2 = "update_value"
+.line	526	call          r1     2     1
+.line	527	return        r0     1
+
+.function	main/f29/f0
+
+.linedefined	517
+.lastlinedefined	525
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"user"
+.constant	k4	"get_max_arena_attack"
+.constant	k5	"colors"
+.constant	k6	"overfill"
+.constant	k7	"int_to_string"
+.constant	k8	"#FFFFFF/"
+.constant	k9	"/"
+
+.line	518	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	518	self          r2    r2    k1 ; k1 = "server_time"
+.line	518	call          r2     2     2
+.line	519	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	519	gettable      r3    r3    k2 ; k2 = "model"
+.line	519	gettable      r3    r3    k3 ; k3 = "user"
+.line	519	self          r3    r3    k4 ; k4 = "get_max_arena_attack"
+.line	519	move          r5    r2
+.line	519	call          r3     3     2
+.line	520	lt             0    r3    r0
+.line	520	jmp            0   l24
+.line	521	gettabup      r4    u1    k5 ; k5 = "colors"
+.line	521	gettable      r4    r4    k6 ; k6 = "overfill"
+.line	521	gettabup      r5    u2    k7 ; k7 = "int_to_string"
+.line	521	move          r6    r0
+.line	521	call          r5     2     2
+.line	521	loadk         r6    k8 ; k8 = "#FFFFFF/"
+.line	521	gettabup      r7    u2    k7 ; k7 = "int_to_string"
+.line	521	move          r8    r3
+.line	521	call          r7     2     2
+.line	521	concat        r4    r4    r7
+.line	521	return        r4     2
+.line	521	jmp            0   l33
+.label	l24
+.line	523	gettabup      r4    u2    k7 ; k7 = "int_to_string"
+.line	523	move          r5    r0
+.line	523	call          r4     2     2
+.line	523	loadk         r5    k9 ; k9 = "/"
+.line	523	gettabup      r6    u2    k7 ; k7 = "int_to_string"
+.line	523	move          r7    r3
+.line	523	call          r6     2     2
+.line	523	concat        r4    r4    r6
+.line	523	return        r4     2
+.label	l33
+.line	525	return        r0     1
+
+.function	main/f30
+
+.linedefined	529
+.lastlinedefined	540
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"update_value"
+
+.line	530	self          r1    r0    k0 ; k0 = "get_counter"
+.line	530	call          r1     2     2
+.line	538	closure       r2    f0
+.line	538	settable      r1    k1    r2 ; k1 = "format"
+.line	539	self          r1    r0    k2 ; k2 = "update_value"
+.line	539	call          r1     2     1
+.line	540	return        r0     1
+
+.function	main/f30/f0
+
+.linedefined	530
+.lastlinedefined	538
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"user"
+.constant	k4	"get_max_he_attack"
+.constant	k5	"colors"
+.constant	k6	"overfill"
+.constant	k7	"int_to_string"
+.constant	k8	"#FFFFFF/"
+.constant	k9	"/"
+
+.line	531	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	531	self          r2    r2    k1 ; k1 = "server_time"
+.line	531	call          r2     2     2
+.line	532	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	532	gettable      r3    r3    k2 ; k2 = "model"
+.line	532	gettable      r3    r3    k3 ; k3 = "user"
+.line	532	self          r3    r3    k4 ; k4 = "get_max_he_attack"
+.line	532	move          r5    r2
+.line	532	call          r3     3     2
+.line	533	lt             0    r3    r0
+.line	533	jmp            0   l24
+.line	534	gettabup      r4    u1    k5 ; k5 = "colors"
+.line	534	gettable      r4    r4    k6 ; k6 = "overfill"
+.line	534	gettabup      r5    u2    k7 ; k7 = "int_to_string"
+.line	534	move          r6    r0
+.line	534	call          r5     2     2
+.line	534	loadk         r6    k8 ; k8 = "#FFFFFF/"
+.line	534	gettabup      r7    u2    k7 ; k7 = "int_to_string"
+.line	534	move          r8    r3
+.line	534	call          r7     2     2
+.line	534	concat        r4    r4    r7
+.line	534	return        r4     2
+.line	534	jmp            0   l33
+.label	l24
+.line	536	gettabup      r4    u2    k7 ; k7 = "int_to_string"
+.line	536	move          r5    r0
+.line	536	call          r4     2     2
+.line	536	loadk         r5    k9 ; k9 = "/"
+.line	536	gettabup      r6    u2    k7 ; k7 = "int_to_string"
+.line	536	move          r7    r3
+.line	536	call          r6     2     2
+.line	536	concat        r4    r4    r6
+.line	536	return        r4     2
+.label	l33
+.line	538	return        r0     1
+
+.function	main/f31
+
+.linedefined	542
+.lastlinedefined	552
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	7	true
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"update_value"
+
+.line	543	self          r2    r0    k0 ; k0 = "get_counter"
+.line	543	call          r2     2     2
+.line	550	closure       r3    f0
+.line	550	settable      r2    k1    r3 ; k1 = "format"
+.line	551	self          r2    r0    k2 ; k2 = "update_value"
+.line	551	call          r2     2     1
+.line	552	return        r0     1
+
+.function	main/f31/f0
+
+.linedefined	543
+.lastlinedefined	550
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	1	false
+
+.constant	k0	0
+.constant	k1	"instance"
+.constant	k2	"model"
+.constant	k3	"actions"
+.constant	k4	"hero_event"
+.constant	k5	"used_presale"
+.constant	k6	"presale_attacks"
+.constant	k7	"x"
+.constant	k8	"int_to_string"
+
+.line	544	loadk         r2    k0 ; k0 = 0
+.line	545	gettabup      r3    u0    k1 ; k1 = "instance"
+.line	545	gettable      r3    r3    k2 ; k2 = "model"
+.line	545	gettable      r3    r3    k3 ; k3 = "actions"
+.line	545	gettable      r3    r3    k4 ; k4 = "hero_event"
+.line	546	self          r4    r3    k5 ; k5 = "used_presale"
+.line	546	getupval      r6    u1
+.line	546	call          r4     3     2
+.line	546	test          r4     0
+.line	546	jmp            0   l12
+.line	547	gettable      r2    r3    k6 ; k6 = "presale_attacks"
+.label	l12
+.line	549	loadk         r4    k7 ; k7 = "x"
+.line	549	gettabup      r5    u2    k8 ; k8 = "int_to_string"
+.line	549	move          r6    r2
+.line	549	call          r5     2     2
+.line	549	concat        r4    r4    r5
+.line	549	return        r4     2
+.line	550	return        r0     1
+
+.function	main/f32
+
+.linedefined	554
+.lastlinedefined	565
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"update_value"
+
+.line	555	self          r1    r0    k0 ; k0 = "get_counter"
+.line	555	call          r1     2     2
+.line	563	closure       r2    f0
+.line	563	settable      r1    k1    r2 ; k1 = "format"
+.line	564	self          r1    r0    k2 ; k2 = "update_value"
+.line	564	call          r1     2     1
+.line	565	return        r0     1
+
+.function	main/f32/f0
+
+.linedefined	555
+.lastlinedefined	563
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"user"
+.constant	k4	"get_max_titan_attack"
+.constant	k5	"colors"
+.constant	k6	"overfill"
+.constant	k7	"int_to_string"
+.constant	k8	"#FFFFFF/"
+.constant	k9	"/"
+
+.line	556	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	556	self          r2    r2    k1 ; k1 = "server_time"
+.line	556	call          r2     2     2
+.line	557	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	557	gettable      r3    r3    k2 ; k2 = "model"
+.line	557	gettable      r3    r3    k3 ; k3 = "user"
+.line	557	self          r3    r3    k4 ; k4 = "get_max_titan_attack"
+.line	557	move          r5    r2
+.line	557	call          r3     3     2
+.line	558	lt             0    r3    r0
+.line	558	jmp            0   l24
+.line	559	gettabup      r4    u1    k5 ; k5 = "colors"
+.line	559	gettable      r4    r4    k6 ; k6 = "overfill"
+.line	559	gettabup      r5    u2    k7 ; k7 = "int_to_string"
+.line	559	move          r6    r0
+.line	559	call          r5     2     2
+.line	559	loadk         r6    k8 ; k8 = "#FFFFFF/"
+.line	559	gettabup      r7    u2    k7 ; k7 = "int_to_string"
+.line	559	move          r8    r3
+.line	559	call          r7     2     2
+.line	559	concat        r4    r4    r7
+.line	559	return        r4     2
+.line	559	jmp            0   l33
+.label	l24
+.line	561	gettabup      r4    u2    k7 ; k7 = "int_to_string"
+.line	561	move          r5    r0
+.line	561	call          r4     2     2
+.line	561	loadk         r5    k9 ; k9 = "/"
+.line	561	gettabup      r6    u2    k7 ; k7 = "int_to_string"
+.line	561	move          r7    r3
+.line	561	call          r6     2     2
+.line	561	concat        r4    r4    r6
+.line	561	return        r4     2
+.label	l33
+.line	563	return        r0     1
+
+.function	main/f33
+
+.linedefined	567
+.lastlinedefined	578
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"update_value"
+
+.line	568	self          r1    r0    k0 ; k0 = "get_counter"
+.line	568	call          r1     2     2
+.line	576	closure       r2    f0
+.line	576	settable      r1    k1    r2 ; k1 = "format"
+.line	577	self          r1    r0    k2 ; k2 = "update_value"
+.line	577	call          r1     2     1
+.line	578	return        r0     1
+
+.function	main/f33/f0
+
+.linedefined	568
+.lastlinedefined	576
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"user"
+.constant	k4	"get_max_depths_chaos_attack"
+.constant	k5	"colors"
+.constant	k6	"overfill"
+.constant	k7	"int_to_string"
+.constant	k8	"#FFFFFF/"
+.constant	k9	"/"
+
+.line	569	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	569	self          r2    r2    k1 ; k1 = "server_time"
+.line	569	call          r2     2     2
+.line	570	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	570	gettable      r3    r3    k2 ; k2 = "model"
+.line	570	gettable      r3    r3    k3 ; k3 = "user"
+.line	570	self          r3    r3    k4 ; k4 = "get_max_depths_chaos" (truncated)
+.line	570	move          r5    r2
+.line	570	call          r3     3     2
+.line	571	lt             0    r3    r0
+.line	571	jmp            0   l24
+.line	572	gettabup      r4    u1    k5 ; k5 = "colors"
+.line	572	gettable      r4    r4    k6 ; k6 = "overfill"
+.line	572	gettabup      r5    u2    k7 ; k7 = "int_to_string"
+.line	572	move          r6    r0
+.line	572	call          r5     2     2
+.line	572	loadk         r6    k8 ; k8 = "#FFFFFF/"
+.line	572	gettabup      r7    u2    k7 ; k7 = "int_to_string"
+.line	572	move          r8    r3
+.line	572	call          r7     2     2
+.line	572	concat        r4    r4    r7
+.line	572	return        r4     2
+.line	572	jmp            0   l33
+.label	l24
+.line	574	gettabup      r4    u2    k7 ; k7 = "int_to_string"
+.line	574	move          r5    r0
+.line	574	call          r4     2     2
+.line	574	loadk         r5    k9 ; k9 = "/"
+.line	574	gettabup      r6    u2    k7 ; k7 = "int_to_string"
+.line	574	move          r7    r3
+.line	574	call          r6     2     2
+.line	574	concat        r4    r4    r6
+.line	574	return        r4     2
+.label	l33
+.line	576	return        r0     1
+
+.function	main/f34
+
+.linedefined	580
+.lastlinedefined	591
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"update_value"
+
+.line	581	self          r1    r0    k0 ; k0 = "get_counter"
+.line	581	call          r1     2     2
+.line	589	closure       r2    f0
+.line	589	settable      r1    k1    r2 ; k1 = "format"
+.line	590	self          r1    r0    k2 ; k2 = "update_value"
+.line	590	call          r1     2     1
+.line	591	return        r0     1
+
+.function	main/f34/f0
+
+.linedefined	581
+.lastlinedefined	589
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"user"
+.constant	k4	"get_max_titans_arena_attack"
+.constant	k5	"colors"
+.constant	k6	"overfill"
+.constant	k7	"int_to_string"
+.constant	k8	"#FFFFFF/"
+.constant	k9	"/"
+
+.line	582	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	582	self          r2    r2    k1 ; k1 = "server_time"
+.line	582	call          r2     2     2
+.line	583	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	583	gettable      r3    r3    k2 ; k2 = "model"
+.line	583	gettable      r3    r3    k3 ; k3 = "user"
+.line	583	self          r3    r3    k4 ; k4 = "get_max_titans_arena" (truncated)
+.line	583	move          r5    r2
+.line	583	call          r3     3     2
+.line	584	lt             0    r3    r0
+.line	584	jmp            0   l24
+.line	585	gettabup      r4    u1    k5 ; k5 = "colors"
+.line	585	gettable      r4    r4    k6 ; k6 = "overfill"
+.line	585	gettabup      r5    u2    k7 ; k7 = "int_to_string"
+.line	585	move          r6    r0
+.line	585	call          r5     2     2
+.line	585	loadk         r6    k8 ; k8 = "#FFFFFF/"
+.line	585	gettabup      r7    u2    k7 ; k7 = "int_to_string"
+.line	585	move          r8    r3
+.line	585	call          r7     2     2
+.line	585	concat        r4    r4    r7
+.line	585	return        r4     2
+.line	585	jmp            0   l33
+.label	l24
+.line	587	gettabup      r4    u2    k7 ; k7 = "int_to_string"
+.line	587	move          r5    r0
+.line	587	call          r4     2     2
+.line	587	loadk         r5    k9 ; k9 = "/"
+.line	587	gettabup      r6    u2    k7 ; k7 = "int_to_string"
+.line	587	move          r7    r3
+.line	587	call          r6     2     2
+.line	587	concat        r4    r4    r6
+.line	587	return        r4     2
+.label	l33
+.line	589	return        r0     1
+
+.function	main/f35
+
+.linedefined	593
+.lastlinedefined	604
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"get_counter"
+.constant	k1	"format"
+.constant	k2	"update_value"
+
+.line	594	self          r1    r0    k0 ; k0 = "get_counter"
+.line	594	call          r1     2     2
+.line	602	closure       r2    f0
+.line	602	settable      r1    k1    r2 ; k1 = "format"
+.line	603	self          r1    r0    k2 ; k2 = "update_value"
+.line	603	call          r1     2     1
+.line	604	return        r0     1
+
+.function	main/f35/f0
+
+.linedefined	594
+.lastlinedefined	602
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"user"
+.constant	k4	"get_max_bingo_skip"
+.constant	k5	"colors"
+.constant	k6	"overfill"
+.constant	k7	"int_to_string"
+.constant	k8	"#FFFFFF/"
+.constant	k9	"/"
+
+.line	595	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	595	self          r2    r2    k1 ; k1 = "server_time"
+.line	595	call          r2     2     2
+.line	596	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	596	gettable      r3    r3    k2 ; k2 = "model"
+.line	596	gettable      r3    r3    k3 ; k3 = "user"
+.line	596	self          r3    r3    k4 ; k4 = "get_max_bingo_skip"
+.line	596	move          r5    r2
+.line	596	call          r3     3     2
+.line	597	lt             0    r3    r0
+.line	597	jmp            0   l24
+.line	598	gettabup      r4    u1    k5 ; k5 = "colors"
+.line	598	gettable      r4    r4    k6 ; k6 = "overfill"
+.line	598	gettabup      r5    u2    k7 ; k7 = "int_to_string"
+.line	598	move          r6    r0
+.line	598	call          r5     2     2
+.line	598	loadk         r6    k8 ; k8 = "#FFFFFF/"
+.line	598	gettabup      r7    u2    k7 ; k7 = "int_to_string"
+.line	598	move          r8    r3
+.line	598	call          r7     2     2
+.line	598	concat        r4    r4    r7
+.line	598	return        r4     2
+.line	598	jmp            0   l33
+.label	l24
+.line	600	gettabup      r4    u2    k7 ; k7 = "int_to_string"
+.line	600	move          r5    r0
+.line	600	call          r4     2     2
+.line	600	loadk         r5    k9 ; k9 = "/"
+.line	600	gettabup      r6    u2    k7 ; k7 = "int_to_string"
+.line	600	move          r7    r3
+.line	600	call          r6     2     2
+.line	600	concat        r4    r4    r6
+.line	600	return        r4     2
+.label	l33
+.line	602	return        r0     1
+
+.function	main/f36
+
+.linedefined	606
+.lastlinedefined	641
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	7	true
+.upvalue	null	2	true
+.upvalue	null	4	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"user"
+.constant	k4	"get_energy"
+.constant	k5	"get_max_energy"
+.constant	k6	"get_energy_info"
+.constant	k7	"format"
+.constant	k8	"TRSTR"
+.constant	k9	"energy.purchase_num_format"
+.constant	k10	"count"
+.constant	k11	"int_to_string"
+.constant	k12	"purchase_cnt"
+.constant	k13	"max"
+.constant	k14	"purchase_max"
+.constant	k15	"\n"
+.constant	k16	"energy.full"
+.constant	k17	"main_scene.current_time"
+.constant	k18	" "
+.constant	k19	"format_full_time"
+.constant	k20	"application"
+.constant	k21	"app"
+.constant	k22	"UTCOffset"
+.constant	k23	"energy.how_to_get_format"
+.constant	k24	"next"
+.constant	k25	"timediff_tostring"
+.constant	k26	"next_get_time"
+.constant	k27	"full"
+.constant	k28	"max_get_time"
+.constant	k29	"cooldown"
+.constant	k30	"settings"
+.constant	k31	"energy_add_cd"
+.constant	k32	60
+.constant	k33	"energy_popup"
+.constant	k34	"findWidget"
+.constant	k35	"descr"
+.constant	k36	"caption"
+
+.line	607	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	607	self          r1    r1    k1 ; k1 = "server_time"
+.line	607	call          r1     2     2
+.line	608	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	608	gettable      r2    r2    k2 ; k2 = "model"
+.line	608	gettable      r2    r2    k3 ; k3 = "user"
+.line	608	self          r2    r2    k4 ; k4 = "get_energy"
+.line	608	move          r4    r1
+.line	608	call          r2     3     2
+.line	609	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	609	gettable      r3    r3    k2 ; k2 = "model"
+.line	609	gettable      r3    r3    k3 ; k3 = "user"
+.line	609	self          r3    r3    k5 ; k5 = "get_max_energy"
+.line	609	call          r3     2     2
+.line	620	gettabup      r4    u0    k0 ; k0 = "instance"
+.line	620	gettable      r4    r4    k2 ; k2 = "model"
+.line	620	gettable      r4    r4    k3 ; k3 = "user"
+.line	620	self          r4    r4    k6 ; k6 = "get_energy_info"
+.line	620	move          r6    r1
+.line	620	call          r4     3     2
+.line	621	gettabup      r5    u1    k7 ; k7 = "format"
+.line	621	newtable      r6     1     2
+.line	622	gettabup      r7    u2    k8 ; k8 = "TRSTR"
+.line	622	gettable      r7    r7    k9 ; k9 = "energy.purchase_num_" (truncated)
+.line	623	gettabup      r8    u3   k11 ; k11 = "int_to_string"
+.line	623	gettable      r9    r4   k12 ; k12 = "purchase_cnt"
+.line	623	call          r8     2     2
+.line	623	settable      r6   k10    r8 ; k10 = "count"
+.line	624	gettabup      r8    u3   k11 ; k11 = "int_to_string"
+.line	624	gettable      r9    r4   k14 ; k14 = "purchase_max"
+.line	624	call          r8     2     2
+.line	624	settable      r6   k13    r8 ; k13 = "max"
+.line	625	setlist       r6     1     1
+.line	621	call          r5     2     2
+.line	627	le             0    r3    r2
+.line	627	jmp            0   l53
+.line	628	move          r6    r5
+.line	628	loadk         r7   k15 ; k15 = "\n"
+.line	628	gettabup      r8    u2    k8 ; k8 = "TRSTR"
+.line	628	gettable      r8    r8   k16 ; k16 = "energy.full"
+.line	628	loadk         r9   k15 ; k15 = "\n"
+.line	628	gettabup     r10    u2    k8 ; k8 = "TRSTR"
+.line	628	gettable     r10   r10   k17 ; k17 = "main_scene.current_t" (truncated)
+.line	628	loadk        r11   k18 ; k18 = " "
+.line	628	gettabup     r12    u4   k19 ; k19 = "format_full_time"
+.line	628	gettabup     r13    u2   k20 ; k20 = "application"
+.line	628	gettable     r13   r13   k21 ; k21 = "app"
+.line	628	gettable     r13   r13   k22 ; k22 = "UTCOffset"
+.line	628	add          r13    r1   r13
+.line	628	call         r12     2     2
+.line	628	concat        r5    r6   r12
+.line	628	jmp            0   l74
+.label	l53
+.line	630	move          r6    r5
+.line	630	loadk         r7   k15 ; k15 = "\n"
+.line	630	gettabup      r8    u1    k7 ; k7 = "format"
+.line	630	newtable      r9     1     3
+.line	631	gettabup     r10    u2    k8 ; k8 = "TRSTR"
+.line	631	gettable     r10   r10   k23 ; k23 = "energy.how_to_get_fo" (truncated)
+.line	632	gettabup     r11    u4   k25 ; k25 = "timediff_tostring"
+.line	632	gettable     r12    r4   k26 ; k26 = "next_get_time"
+.line	632	call         r11     2     2
+.line	632	settable      r9   k24   r11 ; k24 = "next"
+.line	633	gettabup     r11    u4   k25 ; k25 = "timediff_tostring"
+.line	633	gettable     r12    r4   k28 ; k28 = "max_get_time"
+.line	633	call         r11     2     2
+.line	633	settable      r9   k27   r11 ; k27 = "full"
+.line	634	gettabup     r11    u5   k30 ; k30 = "settings"
+.line	634	gettable     r11   r11   k31 ; k31 = "energy_add_cd"
+.line	634	div          r11   r11   k32 ; k32 = 60
+.line	634	settable      r9   k29   r11 ; k29 = "cooldown"
+.line	635	setlist       r9     1     1
+.line	630	call          r8     2     2
+.line	630	concat        r5    r6    r8
+.label	l74
+.line	638	gettable      r6    r0   k33 ; k33 = "energy_popup"
+.line	638	test          r6     0
+.line	638	jmp            0   l82
+.line	639	gettable      r6    r0   k33 ; k33 = "energy_popup"
+.line	639	self          r6    r6   k34 ; k34 = "findWidget"
+.line	639	loadk         r8   k35 ; k35 = "descr"
+.line	639	call          r6     3     2
+.line	639	settable      r6   k36    r5 ; k36 = "caption"
+.label	l82
+.line	641	return        r0     1
+
+.function	main/f37
+
+.linedefined	645
+.lastlinedefined	776
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	4	true
+
+.constant	k0	"root"
+.constant	k1	"notifications"
+.constant	k2	"time_updatable"
+.constant	k3	"chat"
+.constant	k4	true
+.constant	k5	"quests"
+.constant	k6	"super"
+.constant	k7	"offers_shop"
+.constant	k8	"heroes"
+.constant	k9	"setup"
+.constant	k10	"on_update"
+.constant	k11	"hide_all"
+.constant	k12	"setup_heroes"
+.constant	k13	"require"
+.constant	k14	"window.quests.quests_modal"
+.constant	k15	"setup_quests"
+.constant	k16	"setup_items"
+.constant	k17	"setup_rating"
+.constant	k18	"setup_chat"
+.constant	k19	"model.daily_gift_drop"
+.constant	k20	"setup_super"
+.constant	k21	"window.mail.mail_modal"
+.constant	k22	"setup_mail"
+.constant	k23	"setup_offers_shop"
+.constant	k24	"setup_titans"
+.constant	k25	"setup_titans_items"
+
+.line	647	newtable      r2     0     3
+.line	648	settable      r2    k0    r0 ; k0 = "root"
+.line	649	settable      r2    k1    r1 ; k1 = "notifications"
+.line	650	newtable      r3     0     5
+.line	650	settable      r3    k3    k4 ; k4 = true
+.line	650	settable      r3    k5    k4 ; k4 = true
+.line	650	settable      r3    k6    k4 ; k4 = true
+.line	650	settable      r3    k7    k4 ; k4 = true
+.line	650	settable      r3    k8    k4 ; k4 = true
+.line	650	settable      r2    k2    r3 ; k2 = "time_updatable"
+.line	657	closure       r3    f0
+.line	653	settable      r2    k9    r3 ; k9 = "setup"
+.line	665	closure       r3    f1
+.line	659	settable      r2   k10    r3 ; k10 = "on_update"
+.line	671	closure       r3    f2
+.line	667	settable      r2   k11    r3 ; k11 = "hide_all"
+.line	678	closure       r3    f3
+.line	674	settable      r2   k12    r3 ; k12 = "setup_heroes"
+.line	680	gettabup      r3    u0   k13 ; k13 = "require"
+.line	680	loadk         r4   k14 ; k14 = "window.quests.quests" (truncated)
+.line	680	call          r3     2     2
+.line	685	closure       r4    f4
+.line	681	settable      r2   k15    r4 ; k15 = "setup_quests"
+.line	692	closure       r4    f5
+.line	687	settable      r2   k16    r4 ; k16 = "setup_items"
+.line	698	closure       r4    f6
+.line	694	settable      r2   k17    r4 ; k17 = "setup_rating"
+.line	729	closure       r4    f7
+.line	700	settable      r2   k18    r4 ; k18 = "setup_chat"
+.line	731	gettabup      r4    u0   k13 ; k13 = "require"
+.line	731	loadk         r5   k19 ; k19 = "model.daily_gift_dro" (truncated)
+.line	731	call          r4     2     2
+.line	745	closure       r5    f8
+.line	732	settable      r2   k20    r5 ; k20 = "setup_super"
+.line	747	gettabup      r5    u0   k13 ; k13 = "require"
+.line	747	loadk         r6   k21 ; k21 = "window.mail.mail_mod" (truncated)
+.line	747	call          r5     2     2
+.line	752	closure       r6    f9
+.line	748	settable      r2   k22    r6 ; k22 = "setup_mail"
+.line	762	closure       r6   f10
+.line	754	settable      r2   k23    r6 ; k23 = "setup_offers_shop"
+.line	768	closure       r6   f11
+.line	764	settable      r2   k24    r6 ; k24 = "setup_titans"
+.line	773	closure       r6   f12
+.line	770	settable      r2   k25    r6 ; k25 = "setup_titans_items"
+.line	775	return        r2     2
+.line	776	return        r0     1
+
+.function	main/f37/f0
+
+.linedefined	653
+.lastlinedefined	657
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"notifications"
+.constant	k2	"assert"
+.constant	k3	"setup_"
+.constant	k4	"root"
+.constant	k5	"findWidget"
+
+.line	654	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	654	gettable      r2    r0    k1 ; k1 = "notifications"
+.line	654	call          r1     2     4
+.line	654	jmp            0   l17
+.label	l5
+.line	655	gettabup      r6    u0    k2 ; k2 = "assert"
+.line	655	loadk         r7    k3 ; k3 = "setup_"
+.line	655	move          r8    r5
+.line	655	concat        r7    r7    r8
+.line	655	gettable      r7    r0    r7
+.line	655	call          r6     2     2
+.line	655	move          r7    r0
+.line	655	gettable      r8    r0    k4 ; k4 = "root"
+.line	655	self          r8    r8    k5 ; k5 = "findWidget"
+.line	655	move         r10    r5
+.line	655	call          r8     3     0
+.line	655	call          r6     0     1
+.label	l17
+.line	654	tforcall      r1     2
+.line	654	tforloop      r3    l5
+.line	657	return        r0     1
+
+.function	main/f37/f1
+
+.linedefined	659
+.lastlinedefined	665
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"notifications"
+.constant	k2	"time_updatable"
+.constant	k3	"assert"
+.constant	k4	"setup_"
+.constant	k5	"root"
+.constant	k6	"findWidget"
+
+.line	660	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	660	gettable      r2    r0    k1 ; k1 = "notifications"
+.line	660	call          r1     2     4
+.line	660	jmp            0   l21
+.label	l5
+.line	661	gettable      r6    r0    k2 ; k2 = "time_updatable"
+.line	661	gettable      r6    r6    r5
+.line	661	test          r6     0
+.line	661	jmp            0   l21
+.line	662	gettabup      r6    u0    k3 ; k3 = "assert"
+.line	662	loadk         r7    k4 ; k4 = "setup_"
+.line	662	move          r8    r5
+.line	662	concat        r7    r7    r8
+.line	662	gettable      r7    r0    r7
+.line	662	call          r6     2     2
+.line	662	move          r7    r0
+.line	662	gettable      r8    r0    k5 ; k5 = "root"
+.line	662	self          r8    r8    k6 ; k6 = "findWidget"
+.line	662	move         r10    r5
+.line	662	call          r8     3     0
+.line	662	call          r6     0     1
+.label	l21
+.line	660	tforcall      r1     2
+.line	660	tforloop      r3    l5
+.line	665	return        r0     1
+
+.function	main/f37/f2
+
+.linedefined	667
+.lastlinedefined	671
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"notifications"
+.constant	k2	"root"
+.constant	k3	"findWidget"
+.constant	k4	"notification"
+.constant	k5	"visible"
+.constant	k6	false
+
+.line	668	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	668	gettable      r2    r0    k1 ; k1 = "notifications"
+.line	668	call          r1     2     4
+.line	668	jmp            0   l13
+.label	l5
+.line	669	gettable      r6    r0    k2 ; k2 = "root"
+.line	669	self          r6    r6    k3 ; k3 = "findWidget"
+.line	669	move          r8    r5
+.line	669	call          r6     3     2
+.line	669	self          r6    r6    k3 ; k3 = "findWidget"
+.line	669	loadk         r8    k4 ; k4 = "notification"
+.line	669	call          r6     3     2
+.line	669	settable      r6    k5    k6 ; k6 = false
+.label	l13
+.line	668	tforcall      r1     2
+.line	668	tforloop      r3    l5
+.line	671	return        r0     1
+
+.function	main/f37/f3
+
+.linedefined	674
+.lastlinedefined	678
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	false
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"instance"
+.constant	k3	"available"
+.constant	k4	"has_any_applicable_for_heroes"
+.constant	k5	"visible"
+
+.line	675	self          r2    r1    k0 ; k0 = "findWidget"
+.line	675	loadk         r4    k1 ; k1 = "notification"
+.line	675	call          r2     3     2
+.line	676	gettabup      r3    u0    k2 ; k2 = "instance"
+.line	676	gettable      r3    r3    k3 ; k3 = "available"
+.line	676	self          r3    r3    k4 ; k4 = "has_any_applicable_f" (truncated)
+.line	676	call          r3     2     2
+.line	677	settable      r2    k5    r3 ; k5 = "visible"
+.line	678	return        r0     1
+
+.function	main/f37/f4
+
+.linedefined	681
+.lastlinedefined	685
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"get_notification"
+.constant	k3	"visible"
+
+.line	682	self          r2    r1    k0 ; k0 = "findWidget"
+.line	682	loadk         r4    k1 ; k1 = "notification"
+.line	682	call          r2     3     2
+.line	683	gettabup      r3    u0    k2 ; k2 = "get_notification"
+.line	683	call          r3     1     2
+.line	684	settable      r2    k3    r3 ; k3 = "visible"
+.line	685	return        r0     1
+
+.function	main/f37/f5
+
+.linedefined	687
+.lastlinedefined	692
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	false
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"instance"
+.constant	k3	"available"
+.constant	k4	"has_new_relic"
+.constant	k5	"has_new_rune"
+.constant	k6	"visible"
+
+.line	688	self          r2    r1    k0 ; k0 = "findWidget"
+.line	688	loadk         r4    k1 ; k1 = "notification"
+.line	688	call          r2     3     2
+.line	689	gettabup      r3    u0    k2 ; k2 = "instance"
+.line	689	gettable      r3    r3    k3 ; k3 = "available"
+.line	689	self          r3    r3    k4 ; k4 = "has_new_relic"
+.line	689	call          r3     2     2
+.line	690	test          r3     1
+.line	690	jmp            0   l15
+.line	690	gettabup      r4    u0    k2 ; k2 = "instance"
+.line	690	gettable      r4    r4    k3 ; k3 = "available"
+.line	690	self          r4    r4    k5 ; k5 = "has_new_rune"
+.line	690	call          r4     2     2
+.line	690	move          r3    r4
+.label	l15
+.line	691	settable      r2    k6    r3 ; k6 = "visible"
+.line	692	return        r0     1
+
+.function	main/f37/f6
+
+.linedefined	694
+.lastlinedefined	698
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/ui/actions.lua"
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"visible"
+
+.line	695	self          r2    r1    k0 ; k0 = "findWidget"
+.line	695	loadk         r4    k1 ; k1 = "notification"
+.line	695	call          r2     3     2
+.line	696	loadbool      r3     0     0
+.line	697	settable      r2    k2    r3 ; k2 = "visible"
+.line	698	return        r0     1
+
+.function	main/f37/f7
+
+.linedefined	700
+.lastlinedefined	729
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	false
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"instance"
+.constant	k3	"model"
+.constant	k4	"user"
+.constant	k5	"check_area_unlock"
+.constant	k6	"guild"
+.constant	k7	"inbox"
+.constant	k8	"is_joined"
+.constant	k9	"is_active_duel_request"
+.constant	k10	"has_new_message"
+.constant	k11	"has_guild_chest"
+.constant	k12	"has_pending_invites"
+.constant	k13	"has_expedition_chest"
+.constant	k14	"has_guild_boss_chest"
+.constant	k15	"has_guild_mail_chest"
+.constant	k16	"server_time"
+.constant	k17	"changeWidgetSkin"
+.constant	k18	"nx_common_red_dot"
+.constant	k19	"visible"
+.constant	k20	true
+.constant	k21	"can_request_item"
+.constant	k22	"nx_common_blue_dot"
+.constant	k23	false
+
+.line	701	self          r2    r1    k0 ; k0 = "findWidget"
+.line	701	loadk         r4    k1 ; k1 = "notification"
+.line	701	call          r2     3     2
+.line	702	gettabup      r3    u0    k2 ; k2 = "instance"
+.line	702	gettable      r3    r3    k3 ; k3 = "model"
+.line	702	gettable      r3    r3    k4 ; k4 = "user"
+.line	702	self          r3    r3    k5 ; k5 = "check_area_unlock"
+.line	702	loadk         r5    k6 ; k6 = "guild"
+.line	702	call          r3     3     2
+.line	703	gettabup      r4    u0    k2 ; k2 = "instance"
+.line	703	gettable      r4    r4    k6 ; k6 = "guild"
+.line	704	gettabup      r5    u0    k2 ; k2 = "instance"
+.line	704	gettable      r5    r5    k3 ; k3 = "model"
+.line	704	gettable      r5    r5    k7 ; k7 = "inbox"
+.line	706	test          r3     0
+.line	706	jmp            0   l68
+.line	706	self          r6    r4    k8 ; k8 = "is_joined"
+.line	706	call          r6     2     2
+.line	706	test          r6     0
+.line	706	jmp            0   l68
+.line	707	self          r6    r4    k9 ; k9 = "is_active_duel_reque" (truncated)
+.line	707	call          r6     2     2
+.line	707	test          r6     1
+.line	707	jmp            0   l50
+.line	708	self          r6    r4   k10 ; k10 = "has_new_message"
+.line	708	call          r6     2     2
+.line	708	test          r6     1
+.line	708	jmp            0   l50
+.line	709	self          r6    r4   k11 ; k11 = "has_guild_chest"
+.line	709	call          r6     2     2
+.line	709	test          r6     1
+.line	709	jmp            0   l50
+.line	710	self          r6    r4   k12 ; k12 = "has_pending_invites"
+.line	710	call          r6     2     2
+.line	710	test          r6     1
+.line	710	jmp            0   l50
+.line	711	self          r6    r4   k13 ; k13 = "has_expedition_chest"
+.line	711	call          r6     2     2
+.line	711	test          r6     1
+.line	711	jmp            0   l50
+.line	712	self          r6    r4   k14 ; k14 = "has_guild_boss_chest"
+.line	712	call          r6     2     2
+.line	712	test          r6     1
+.line	712	jmp            0   l50
+.line	713	self          r6    r5   k15 ; k15 = "has_guild_mail_chest"
+.line	713	gettabup      r8    u0    k2 ; k2 = "instance"
+.line	713	self          r8    r8   k16 ; k16 = "server_time"
+.line	713	call          r8     2     0
+.line	713	call          r6     0     2
+.label	l50
+.line	714	test          r6     0
+.line	714	jmp            0   l57
+.line	715	self          r7    r2   k17 ; k17 = "changeWidgetSkin"
+.line	715	loadk         r9   k18 ; k18 = "nx_common_red_dot"
+.line	715	call          r7     3     1
+.line	716	settable      r2   k19   k20 ; k20 = true
+.line	716	jmp            0   l69
+.label	l57
+.line	718	self          r7    r4   k21 ; k21 = "can_request_item"
+.line	718	call          r7     2     2
+.line	719	test          r7     0
+.line	719	jmp            0   l66
+.line	720	self          r8    r2   k17 ; k17 = "changeWidgetSkin"
+.line	720	loadk        r10   k22 ; k22 = "nx_common_blue_dot"
+.line	720	call          r8     3     1
+.line	721	settable      r2   k19   k20 ; k20 = true
+.line	721	jmp            0   l69
+.label	l66
+.line	723	settable      r2   k19   k23 ; k23 = false
+.line	725	jmp            0   l69
+.label	l68
+.line	727	settable      r2   k19   k23 ; k23 = false
+.label	l69
+.line	729	return        r0     1
+
+.function	main/f37/f8
+
+.linedefined	732
+.lastlinedefined	745
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	false
+.upvalue	null	4	true
+.upvalue	null	2	false
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"instance"
+.constant	k3	"server_time"
+.constant	k4	"is_time_to_get_gift"
+.constant	k5	"model"
+.constant	k6	"user"
+.constant	k7	"stats"
+.constant	k8	"daily_gift_progress"
+.constant	k9	"settings"
+.constant	k10	"actions"
+.constant	k11	"calendar_event"
+.constant	k12	"has_avail_reward"
+.constant	k13	"visible"
+
+.line	733	self          r2    r1    k0 ; k0 = "findWidget"
+.line	733	loadk         r4    k1 ; k1 = "notification"
+.line	733	call          r2     3     2
+.line	734	gettabup      r3    u0    k2 ; k2 = "instance"
+.line	735	self          r4    r3    k3 ; k3 = "server_time"
+.line	735	call          r4     2     2
+.line	736	gettabup      r5    u1    k4 ; k4 = "is_time_to_get_gift"
+.line	736	gettabup      r6    u0    k2 ; k2 = "instance"
+.line	736	move          r7    r4
+.line	736	call          r5     3     2
+.line	737	test          r5     1
+.line	737	jmp            0   l24
+.line	738	gettabup      r6    u0    k2 ; k2 = "instance"
+.line	738	gettable      r6    r6    k5 ; k5 = "model"
+.line	738	gettable      r6    r6    k6 ; k6 = "user"
+.line	738	gettable      r6    r6    k7 ; k7 = "stats"
+.line	738	gettable      r6    r6    k8 ; k8 = "daily_gift_progress"
+.line	739	gettabup      r7    u2    k9 ; k9 = "settings"
+.line	739	gettable      r7    r7    k8 ; k8 = "daily_gift_progress"
+.line	740	le             1    r7    r6
+.line	740	jmp            0   l23
+.line	740	loadbool      r5     0     1
+.label	l23
+.line	740	loadbool      r5     1     0
+.label	l24
+.line	743	gettable      r6    r3    k5 ; k5 = "model"
+.line	743	gettable      r6    r6   k10 ; k10 = "actions"
+.line	743	gettable      r6    r6   k11 ; k11 = "calendar_event"
+.line	743	self          r6    r6   k12 ; k12 = "has_avail_reward"
+.line	743	move          r8    r3
+.line	743	call          r6     3     2
+.line	744	testset       r7    r5     1
+.line	744	jmp            0   l33
+.line	744	move          r7    r6
+.label	l33
+.line	744	settable      r2   k13    r7 ; k13 = "visible"
+.line	745	return        r0     1
+
+.function	main/f37/f9
+
+.linedefined	748
+.lastlinedefined	752
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"check_inbox"
+.constant	k3	"check_actions"
+.constant	k4	"visible"
+
+.line	749	self          r2    r1    k0 ; k0 = "findWidget"
+.line	749	loadk         r4    k1 ; k1 = "notification"
+.line	749	call          r2     3     2
+.line	750	gettabup      r3    u0    k2 ; k2 = "check_inbox"
+.line	750	call          r3     1     2
+.line	750	test          r3     1
+.line	750	jmp            0   l10
+.line	750	gettabup      r3    u0    k3 ; k3 = "check_actions"
+.line	750	call          r3     1     2
+.label	l10
+.line	751	settable      r2    k4    r3 ; k4 = "visible"
+.line	752	return        r0     1
+
+.function	main/f37/f10
+
+.linedefined	754
+.lastlinedefined	762
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	false
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"instance"
+.constant	k3	"available"
+.constant	k4	"has_new_offer_pack"
+.constant	k5	"is_new_offer_video"
+.constant	k6	"visible"
+
+.line	755	self          r2    r1    k0 ; k0 = "findWidget"
+.line	755	loadk         r4    k1 ; k1 = "notification"
+.line	755	call          r2     3     2
+.line	756	gettabup      r3    u0    k2 ; k2 = "instance"
+.line	757	gettable      r4    r3    k3 ; k3 = "available"
+.line	757	self          r4    r4    k4 ; k4 = "has_new_offer_pack"
+.line	757	call          r4     2     2
+.line	758	test          r4     1
+.line	758	jmp            0   l14
+.line	759	gettable      r5    r3    k3 ; k3 = "available"
+.line	759	self          r5    r5    k5 ; k5 = "is_new_offer_video"
+.line	759	call          r5     2     2
+.line	759	move          r4    r5
+.label	l14
+.line	761	settable      r2    k6    r4 ; k6 = "visible"
+.line	762	return        r0     1
+
+.function	main/f37/f11
+
+.linedefined	764
+.lastlinedefined	768
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	false
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"instance"
+.constant	k3	"available"
+.constant	k4	"has_any_applicable_for_titans"
+.constant	k5	"visible"
+
+.line	765	self          r2    r1    k0 ; k0 = "findWidget"
+.line	765	loadk         r4    k1 ; k1 = "notification"
+.line	765	call          r2     3     2
+.line	766	gettabup      r3    u0    k2 ; k2 = "instance"
+.line	766	gettable      r3    r3    k3 ; k3 = "available"
+.line	766	self          r3    r3    k4 ; k4 = "has_any_applicable_f" (truncated)
+.line	766	call          r3     2     2
+.line	767	settable      r2    k5    r3 ; k5 = "visible"
+.line	768	return        r0     1
+
+.function	main/f37/f12
+
+.linedefined	770
+.lastlinedefined	773
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/ui/actions.lua"
+
+.constant	k0	"findWidget"
+.constant	k1	"notification"
+.constant	k2	"visible"
+.constant	k3	false
+
+.line	771	self          r2    r1    k0 ; k0 = "findWidget"
+.line	771	loadk         r4    k1 ; k1 = "notification"
+.line	771	call          r2     3     2
+.line	772	settable      r2    k2    k3 ; k3 = false
+.line	773	return        r0     1
+
+.function	main/f38
+
+.linedefined	781
+.lastlinedefined	853
+.numparams	0
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	5	true
+.upvalue	null	12	true
+.upvalue	null	1	true
+.upvalue	null	6	true
+
+.constant	k0	"log"
+.constant	k1	"info"
+.constant	k2	"check_notifications_enabled"
+.constant	k3	"start"
+.constant	k4	"application"
+.constant	k5	"profile"
+.constant	k6	"notification_cooldown"
+.constant	k7	"instance"
+.constant	k8	"model"
+.constant	k9	"user"
+.constant	k10	"stats"
+.constant	k11	"tz"
+.constant	k12	"server_time"
+.constant	k13	"check"
+.constant	k14	"notification_requested"
+.constant	k15	"platform"
+.constant	k16	"os"
+.constant	k17	"ios"
+.constant	k18	"mac"
+.constant	k19	"system"
+.constant	k20	"require"
+.constant	k21	"model.notifications"
+.constant	k22	"notification_list"
+.constant	k23	"notifications"
+.constant	k24	"ipairs"
+.constant	k25	"id"
+.constant	k26	"type"
+.constant	k27	"nil"
+.constant	k28	"debug"
+.constant	k29	"enabled:"
+.constant	k30	"settings"
+.constant	k31	"reason:"
+.constant	k32	"use"
+.constant	k33	"thread"
+.constant	k34	"AddThread"
+.constant	k35	"cooldown wait"
+
+.line	782	gettabup      r0    u0    k0 ; k0 = "log"
+.line	782	gettable      r0    r0    k1 ; k1 = "info"
+.line	782	loadk         r1    k2 ; k2 = "check_notifications_" (truncated)
+.line	782	loadk         r2    k3 ; k3 = "start"
+.line	782	call          r0     3     1
+.line	783	gettabup      r0    u0    k4 ; k4 = "application"
+.line	783	gettable      r0    r0    k5 ; k5 = "profile"
+.line	783	gettable      r0    r0    k6 ; k6 = "notification_cooldow" (truncated)
+.line	783	test          r0     1
+.line	783	jmp            0   l15
+.line	784	gettabup      r0    u0    k4 ; k4 = "application"
+.line	784	gettable      r0    r0    k5 ; k5 = "profile"
+.line	784	newtable      r1     0     0
+.line	784	settable      r0    k6    r1 ; k6 = "notification_cooldow" (truncated)
+.label	l15
+.line	786	getupval      r0    u1
+.line	786	gettabup      r1    u0    k4 ; k4 = "application"
+.line	786	gettable      r1    r1    k5 ; k5 = "profile"
+.line	786	gettable      r1    r1    k6 ; k6 = "notification_cooldow" (truncated)
+.line	787	getupval      r2    u2
+.line	788	gettabup      r3    u3    k7 ; k7 = "instance"
+.line	788	gettable      r3    r3    k8 ; k8 = "model"
+.line	788	gettable      r3    r3    k9 ; k9 = "user"
+.line	788	gettable      r3    r3   k10 ; k10 = "stats"
+.line	788	gettable      r3    r3   k11 ; k11 = "tz"
+.line	786	call          r0     4     2
+.line	789	gettabup      r1    u3    k7 ; k7 = "instance"
+.line	789	self          r1    r1   k12 ; k12 = "server_time"
+.line	789	call          r1     2     2
+.line	790	self          r2    r0   k13 ; k13 = "check"
+.line	790	move          r4    r1
+.line	790	call          r2     3     2
+.line	790	test          r2     0
+.line	790	jmp            0  l111
+.line	792	loadnil       r2     0
+.line	793	gettabup      r3    u0    k4 ; k4 = "application"
+.line	793	gettable      r3    r3    k5 ; k5 = "profile"
+.line	793	gettable      r3    r3   k14 ; k14 = "notification_request" (truncated)
+.line	793	test          r3     1
+.line	793	jmp            0   l50
+.line	793	gettabup      r3    u0   k15 ; k15 = "platform"
+.line	793	gettable      r3    r3   k16 ; k16 = "os"
+.line	793	eq             1    r3   k17 ; k17 = "ios"
+.line	793	jmp            0   l48
+.line	793	gettabup      r3    u0   k15 ; k15 = "platform"
+.line	793	gettable      r3    r3   k16 ; k16 = "os"
+.line	793	eq             0    r3   k18 ; k18 = "mac"
+.line	793	jmp            0   l50
+.label	l48
+.line	794	loadk         r2   k19 ; k19 = "system"
+.line	794	jmp            0   l91
+.label	l50
+.line	796	gettabup      r3    u0   k20 ; k20 = "require"
+.line	796	loadk         r4   k21 ; k21 = "model.notifications"
+.line	796	call          r3     2     2
+.line	796	gettable      r3    r3   k22 ; k22 = "notification_list"
+.line	797	loadbool      r4     0     0
+.line	798	gettabup      r5    u0    k4 ; k4 = "application"
+.line	798	gettable      r5    r5    k5 ; k5 = "profile"
+.line	798	gettable      r5    r5   k23 ; k23 = "notifications"
+.line	798	test          r5     1
+.line	798	jmp            0   l62
+.line	799	loadbool      r4     1     0
+.line	799	jmp            0   l88
+.label	l62
+.line	801	gettabup      r5    u0   k24 ; k24 = "ipairs"
+.line	801	move          r6    r3
+.line	801	call          r5     2     4
+.line	801	jmp            0   l86
+.label	l66
+.line	802	gettabup     r10    u0    k4 ; k4 = "application"
+.line	802	gettable     r10   r10    k5 ; k5 = "profile"
+.line	802	gettable     r10   r10   k23 ; k23 = "notifications"
+.line	802	gettable     r11    r9   k25 ; k25 = "id"
+.line	802	gettable     r10   r10   r11
+.line	803	gettabup     r11    u0   k26 ; k26 = "type"
+.line	803	move         r12   r10
+.line	803	call         r11     2     2
+.line	803	eq             0   r11   k27 ; k27 = "nil"
+.line	803	jmp            0   l77
+.line	804	loadbool     r10     1     0
+.label	l77
+.line	806	test         r10     0
+.line	806	jmp            0   l86
+.line	807	gettabup     r11    u0    k0 ; k0 = "log"
+.line	807	gettable     r11   r11   k28 ; k28 = "debug"
+.line	807	loadk        r12   k29 ; k29 = "enabled:"
+.line	807	gettable     r13    r9   k25 ; k25 = "id"
+.line	807	call         r11     3     1
+.line	808	loadbool      r4     1     0
+.line	808	jmp            0   l88
+.label	l86
+.line	801	tforcall      r5     2
+.line	801	tforloop      r7   l66
+.label	l88
+.line	813	test          r4     1
+.line	813	jmp            0   l91
+.line	814	loadk         r2   k30 ; k30 = "settings"
+.label	l91
+.line	818	gettabup      r3    u0    k0 ; k0 = "log"
+.line	818	gettable      r3    r3    k1 ; k1 = "info"
+.line	818	loadk         r4    k2 ; k2 = "check_notifications_" (truncated)
+.line	818	loadk         r5   k31 ; k31 = "reason:"
+.line	818	move          r6    r2
+.line	818	call          r3     4     1
+.line	820	test          r2     0
+.line	820	jmp            3  l116
+.line	821	self          r3    r0   k32 ; k32 = "use"
+.line	821	move          r5    r1
+.line	821	call          r3     3     1
+.line	822	gettabup      r3    u0    k4 ; k4 = "application"
+.line	822	gettable      r3    r3   k33 ; k33 = "thread"
+.line	822	self          r3    r3   k34 ; k34 = "AddThread"
+.line	847	closure       r5    f0
+.line	822	call          r3     3     1
+.line	848	loadbool      r3     1     0
+.line	848	return        r3     2
+.line	849	jmp            3  l116
+.line	849	jmp            0  l116
+.label	l111
+.line	851	gettabup      r2    u0    k0 ; k0 = "log"
+.line	851	gettable      r2    r2    k1 ; k1 = "info"
+.line	851	loadk         r3    k2 ; k2 = "check_notifications_" (truncated)
+.line	851	loadk         r4   k35 ; k35 = "cooldown wait"
+.line	851	call          r2     3     1
+.label	l116
+.line	853	return        r0     1
+
+.function	main/f38/f0
+
+.linedefined	822
+.lastlinedefined	847
+.numparams	0
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	4	false
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"show_and_wait"
+.constant	k1	"disable_outside"
+.constant	k2	true
+.constant	k3	"caption"
+.constant	k4	"TRSTR"
+.constant	k5	"notification.do_not_skip_smth_impartant"
+.constant	k6	"text"
+.constant	k7	"notification.enable_notifications"
+.constant	k8	"ok"
+.constant	k9	"notification.enable"
+.constant	k10	"on"
+.constant	k11	"cancel"
+.constant	k12	"notification.do_not_enable"
+.constant	k13	"red"
+.constant	k14	"application"
+.constant	k15	"stat"
+.constant	k16	"send_event"
+.constant	k17	"enable_notifications"
+.constant	k18	"k1"
+.constant	k19	"k2"
+.constant	k20	"tostring"
+
+.line	823	loadbool      r0     0     0
+.line	824	gettabup      r1    u0    k0 ; k0 = "show_and_wait"
+.line	824	newtable      r2     0     5
+.line	825	settable      r2    k1    k2 ; k2 = true
+.line	826	gettabup      r3    u1    k4 ; k4 = "TRSTR"
+.line	826	gettable      r3    r3    k5 ; k5 = "notification.do_not_" (truncated)
+.line	826	settable      r2    k3    r3 ; k3 = "caption"
+.line	827	gettabup      r3    u1    k4 ; k4 = "TRSTR"
+.line	827	gettable      r3    r3    k7 ; k7 = "notification.enable_" (truncated)
+.line	827	settable      r2    k6    r3 ; k6 = "text"
+.line	828	newtable      r3     0     2
+.line	829	gettabup      r4    u1    k4 ; k4 = "TRSTR"
+.line	829	gettable      r4    r4    k9 ; k9 = "notification.enable"
+.line	829	settable      r3    k6    r4 ; k6 = "text"
+.line	837	closure       r4    f0
+.line	837	settable      r3   k10    r4 ; k10 = "on"
+.line	838	settable      r2    k8    r3 ; k8 = "ok"
+.line	839	newtable      r3     0     2
+.line	839	gettabup      r4    u1    k4 ; k4 = "TRSTR"
+.line	839	gettable      r4    r4   k12 ; k12 = "notification.do_not_" (truncated)
+.line	839	settable      r3    k6    r4 ; k6 = "text"
+.line	839	settable      r3   k13    k2 ; k2 = true
+.line	839	settable      r2   k11    r3 ; k11 = "cancel"
+.line	824	call          r1     2     2
+.line	840	eq             0    r1    k8 ; k8 = "ok"
+.line	840	jmp            0   l28
+.line	841	loadbool      r0     1     0
+.label	l28
+.line	843	gettabup      r1    u1   k14 ; k14 = "application"
+.line	843	gettable      r1    r1   k15 ; k15 = "stat"
+.line	843	self          r1    r1   k16 ; k16 = "send_event"
+.line	843	loadk         r3   k17 ; k17 = "enable_notifications"
+.line	843	newtable      r4     0     2
+.line	844	getupval      r5    u2
+.line	844	settable      r4   k18    r5 ; k18 = "k1"
+.line	845	gettabup      r5    u1   k20 ; k20 = "tostring"
+.line	845	move          r6    r0
+.line	845	call          r5     2     2
+.line	845	settable      r4   k19    r5 ; k19 = "k2"
+.line	843	call          r1     4     1
+.line	847	return        r0     1
+
+.function	main/f38/f0/f0
+
+.linedefined	830
+.lastlinedefined	837
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	2	false
+.upvalue	null	1	false
+
+.constant	k0	"system"
+.constant	k1	"application"
+.constant	k2	"app"
+.constant	k3	"RegisterNotifications"
+.constant	k4	"profile"
+.constant	k5	"notification_requested"
+.constant	k6	true
+.constant	k7	"settings"
+.constant	k8	"require"
+.constant	k9	"window.settings.settings_notification_modal"
+.constant	k10	"show"
+
+.line	831	getupval      r0    u0
+.line	831	eq             0    r0    k0 ; k0 = "system"
+.line	831	jmp            0   l12
+.line	832	gettabup      r0    u1    k1 ; k1 = "application"
+.line	832	gettable      r0    r0    k2 ; k2 = "app"
+.line	832	self          r0    r0    k3 ; k3 = "RegisterNotification" (truncated)
+.line	832	call          r0     2     1
+.line	833	gettabup      r0    u1    k1 ; k1 = "application"
+.line	833	gettable      r0    r0    k4 ; k4 = "profile"
+.line	833	settable      r0    k5    k6 ; k6 = true
+.line	833	jmp            0   l21
+.label	l12
+.line	834	getupval      r0    u0
+.line	834	eq             0    r0    k7 ; k7 = "settings"
+.line	834	jmp            0   l21
+.line	835	gettabup      r0    u1    k8 ; k8 = "require"
+.line	835	loadk         r1    k9 ; k9 = "window.settings.sett" (truncated)
+.line	835	call          r0     2     2
+.line	835	call          r0     1     2
+.line	835	self          r0    r0   k10 ; k10 = "show"
+.line	835	call          r0     2     1
+.label	l21
+.line	837	return        r0     1
+
+.function	main/f39
+
+.linedefined	855
+.lastlinedefined	871
+.numparams	0
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	4	true
+
+.constant	k0	"require"
+.constant	k1	"loader.protocol"
+.constant	k2	"get_platform"
+.constant	k3	"yandex"
+.constant	k4	"client.social"
+.constant	k5	"try_review_app"
+.constant	k6	"settings"
+.constant	k7	"app_review_url_"
+.constant	k8	"server"
+.constant	k9	"/admin"
+.constant	k10	""
+.constant	k11	"none"
+.constant	k12	"application"
+.constant	k13	"app"
+.constant	k14	"OpenURL"
+
+.line	856	gettabup      r0    u0    k0 ; k0 = "require"
+.line	856	loadk         r1    k1 ; k1 = "loader.protocol"
+.line	856	call          r0     2     2
+.line	857	self          r1    r0    k2 ; k2 = "get_platform"
+.line	857	call          r1     2     2
+.line	858	eq             0    r1    k3 ; k3 = "yandex"
+.line	858	jmp            0   l14
+.line	859	gettabup      r2    u0    k0 ; k0 = "require"
+.line	859	loadk         r3    k4 ; k4 = "client.social"
+.line	859	call          r2     2     2
+.line	860	gettable      r3    r2    k5 ; k5 = "try_review_app"
+.line	860	call          r3     1     1
+.line	860	jmp            0   l35
+.label	l14
+.line	862	gettabup      r2    u1    k6 ; k6 = "settings"
+.line	862	loadk         r3    k7 ; k7 = "app_review_url_"
+.line	862	move          r4    r1
+.line	862	concat        r3    r3    r4
+.line	862	gettable      r2    r2    r3
+.line	863	test          r2     1
+.line	863	jmp            0   l24
+.line	864	gettable      r3    r0    k8 ; k8 = "server"
+.line	864	loadk         r4    k9 ; k9 = "/admin"
+.line	864	concat        r2    r3    r4
+.label	l24
+.line	866	test          r2     0
+.line	866	jmp            0   l35
+.line	866	eq             1    r2   k10 ; k10 = ""
+.line	866	jmp            0   l35
+.line	866	eq             1    r2   k11 ; k11 = "none"
+.line	866	jmp            0   l35
+.line	867	gettabup      r3    u0   k12 ; k12 = "application"
+.line	867	gettable      r3    r3   k13 ; k13 = "app"
+.line	867	self          r3    r3   k14 ; k14 = "OpenURL"
+.line	867	move          r5    r2
+.line	867	call          r3     3     1
+.label	l35
+.line	871	return        r0     1
+
+.function	main/f40
+
+.linedefined	873
+.lastlinedefined	884
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"get_platform"
+.constant	k2	"rustore"
+.constant	k3	"application"
+.constant	k4	"app"
+.constant	k5	"GetBuild"
+.constant	k6	8718
+.constant	k7	"get_checker"
+.constant	k8	"app_review"
+.constant	k9	"app_review_enable"
+.constant	k10	"on_positive_case"
+
+.line	874	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	875	self          r2    r1    k1 ; k1 = "get_platform"
+.line	875	call          r2     2     2
+.line	876	eq             0    r2    k2 ; k2 = "rustore"
+.line	876	jmp            0   l14
+.line	876	gettabup      r3    u1    k3 ; k3 = "application"
+.line	876	gettable      r3    r3    k4 ; k4 = "app"
+.line	876	self          r3    r3    k5 ; k5 = "GetBuild"
+.line	876	call          r3     2     2
+.line	876	lt             0    r3    k6 ; k6 = 8718
+.line	876	jmp            0   l14
+.line	877	loadbool      r3     0     0
+.line	877	return        r3     2
+.label	l14
+.line	879	self          r3    r1    k7 ; k7 = "get_checker"
+.line	879	loadk         r5    k8 ; k8 = "app_review"
+.line	879	call          r3     3     2
+.line	880	gettable      r4    r1    k9 ; k9 = "app_review_enable"
+.line	880	test          r4     0
+.line	880	jmp            0   l27
+.line	880	test          r3     0
+.line	880	jmp            0   l27
+.line	881	self          r4    r3   k10 ; k10 = "on_positive_case"
+.line	881	move          r6    r1
+.line	881	move          r7    r0
+.line	881	tailcall      r4     4
+.line	881	return        r4     0
+.label	l27
+.line	883	loadbool      r4     0     0
+.line	883	return        r4     2
+.line	884	return        r0     1
+
+.function	main/f41
+
+.linedefined	888
+.lastlinedefined	892
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"require"
+.constant	k1	"window."
+.constant	k2	"show"
+
+.line	889	gettabup      r1    u0    k0 ; k0 = "require"
+.line	889	loadk         r2    k1 ; k1 = "window."
+.line	889	move          r3    r0
+.line	889	concat        r2    r2    r3
+.line	889	call          r1     2     2
+.line	890	move          r2    r1
+.line	890	call          r2     1     2
+.line	891	self          r3    r2    k2 ; k2 = "show"
+.line	891	call          r3     2     1
+.line	892	return        r0     1
+
+.function	main/f42
+
+.linedefined	894
+.lastlinedefined	901
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	0	false
+.upvalue	null	13	true
+
+.constant	k0	"load"
+.constant	k1	"onclick"
+.constant	k2	"t"
+.constant	k3	"log"
+.constant	k4	"error"
+.constant	k5	"failed on click:"
+
+.line	895	gettabup      r1    u0    k0 ; k0 = "load"
+.line	895	move          r2    r0
+.line	895	loadk         r3    k1 ; k1 = "onclick"
+.line	895	loadk         r4    k2 ; k2 = "t"
+.line	895	getupval      r5    u1
+.line	895	call          r1     5     3
+.line	896	test          r1     0
+.line	896	jmp            0   l12
+.line	897	move          r3    r1
+.line	897	call          r3     1     1
+.line	897	jmp            0   l17
+.label	l12
+.line	899	gettabup      r3    u0    k3 ; k3 = "log"
+.line	899	gettable      r3    r3    k4 ; k4 = "error"
+.line	899	loadk         r4    k5 ; k5 = "failed on click:"
+.line	899	move          r5    r2
+.line	899	call          r3     3     1
+.label	l17
+.line	901	return        r0     1
+
+.function	main/f43
+
+.linedefined	904
+.lastlinedefined	915
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/ui/actions.lua"
+
+.upvalue	null	1	true
+.upvalue	null	14	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"get"
+.constant	k4	"server_time"
+.constant	k5	"active"
+.constant	k6	"def"
+.constant	k7	"onclick"
+.constant	k8	""
+
+.line	906	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	906	gettable      r1    r1    k1 ; k1 = "model"
+.line	906	gettable      r1    r1    k2 ; k2 = "actions"
+.line	906	self          r1    r1    k3 ; k3 = "get"
+.line	906	move          r3    r0
+.line	906	gettabup      r4    u0    k0 ; k0 = "instance"
+.line	906	self          r4    r4    k4 ; k4 = "server_time"
+.line	906	call          r4     2     0
+.line	906	call          r1     0     2
+.line	907	gettable      r2    r1    k5 ; k5 = "active"
+.line	907	test          r2     1
+.line	907	jmp            0   l14
+.line	908	return        r0     1
+.label	l14
+.line	910	gettable      r2    r1    k6 ; k6 = "def"
+.line	910	test          r2     0
+.line	910	jmp            0   l29
+.line	910	gettable      r2    r1    k6 ; k6 = "def"
+.line	910	gettable      r2    r2    k7 ; k7 = "onclick"
+.line	910	test          r2     0
+.line	910	jmp            0   l29
+.line	911	gettable      r2    r1    k6 ; k6 = "def"
+.line	911	gettable      r2    r2    k7 ; k7 = "onclick"
+.line	911	eq             1    r2    k8 ; k8 = ""
+.line	911	jmp            0   l29
+.line	912	getupval      r2    u1
+.line	912	gettable      r3    r1    k6 ; k6 = "def"
+.line	912	gettable      r3    r3    k7 ; k7 = "onclick"
+.line	912	call          r2     2     1
+.label	l29
+.line	915	return        r0     1
+

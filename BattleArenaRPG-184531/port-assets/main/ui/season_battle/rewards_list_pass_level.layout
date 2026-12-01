@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 348 290" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextBox" skin="nx_label_h1" position="0 2 356 26" name="Caption" align="Top HStretch" />
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect_centered" position="2 2 36 26" align="Top Left" name="pass_icon">
+			<Property key="Image" value="icons.season_battle.golden_pass" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 31 336 24">
+			<Widget type="TextBox" skin="nx_label_h2" position="5 4 326 14" name="info_descr">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 58 336 198" align="Stretch" />
+		<Widget type="Widget" skin="PanelEmpty" position="6 58 340 198">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="2 0 340 194" name="area">
+				<Property key="CanvasSize" value="330 194" />
+				<Property key="ScrollBounds" value="2" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 6 332 300" align="Top Left" name="reward_container">
+					<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="4 0 332 230" name="list" align="Left Top">
+						<Property key="InheritsPick" value="true" />
+						<Property key="NeedWheel" value="false" />
+						<Property key="SubItemsCount" value="4" />
+						<Property key="ItemSize" value="84" />
+						<Property key="SmallScrollEnabled" value="false" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="4 6 340 64" align="Top Left" name="fake_container" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="121 259 102 26" name="buy_btn" style="Overlapped">
+			<Property key="Visible" value="false" />
+			<Widget type="TextBox" skin="nx_label_h2" position="6 2 78 20" name="buy_btn_lbl">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect_centered" position="72 3 26 18" align="Top Left" name="buy_btn_icon">
+				<Property key="Image" value="icons.season_battle.golden_pass" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="10 260 328 20" name="no_buy_lbl">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{season_reward.need_golden_pass_and_progress}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 440 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextBox" skin="nx_label_h1" position="6 2 428 26" name="Caption" align="Top HStretch">
+			<Property key="Caption" value="#{season_battle.rewards_list}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 428 280" align="Stretch" name="scrollBg" />
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="6 36 434 270" name="area" align="Stretch">
+			<Property key="CanvasSize" value="424 256" />
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 416 256" align="Top Left" name="awards_container">
+				<Widget type="TextWidget" skin="nx_label_h2" position="6 0 404 20" name="title">
+					<Property key="TextAlign" value="Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.unique_rewards}" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="4 20 416 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedWheel" value="false" />
+					<Property key="SubItemsCount" value="5" />
+					<Property key="ItemSize" value="86" />
+					<Property key="SmallScrollEnabled" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 416 236" align="Top Left" name="quants_container">
+				<Widget type="TextWidget" skin="nx_label_h2" position="6 0 404 20" name="title">
+					<Property key="TextAlign" value="Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{chest_info.label_common_soul}" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="4 20 416 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedWheel" value="false" />
+					<Property key="SubItemsCount" value="5" />
+					<Property key="ItemSize" value="86" />
+					<Property key="SmallScrollEnabled" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 416 236" align="Top Left" name="res_and_items_container">
+				<Widget type="TextWidget" skin="nx_label_h2" position="6 0 404 20" name="title">
+					<Property key="TextAlign" value="Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{guild_bp.res_and_items}" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="4 20 416 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedWheel" value="false" />
+					<Property key="SubItemsCount" value="5" />
+					<Property key="ItemSize" value="86" />
+					<Property key="SmallScrollEnabled" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

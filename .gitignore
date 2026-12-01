@@ -1,0 +1,92 @@
+# Результаты сборок и одноразовые копии для проверок
+/Builds/
+/.validation/
+/HVMRework/[Bb]uild/
+/HVMRework/[Bb]uilds/
+/HVMRework/[Ll]ibrary/
+/HVMRework/[Tt]emp/
+/HVMRework/[Oo]bj/
+/HVMRework/[Ll]ogs/
+/HVMRework/UserSettings/
+/HVMRework/MemoryCaptures/
+/HVMRework/Recordings/
+/HVMRework/TestResults/
+/HVMRework/.unity-cache-cleanup-save-*/
+/HVMRework/[Cc]rashReports/
+/HVMRework/*_BurstDebugInformation_DoNotShip/
+/HVMRework/*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# Unity генерирует решения IDE в корне своего проекта.
+# Проекты .NET в Server и Tools, плагины .dll и все исходные .meta хранятся в Git.
+/HVMRework/*.csproj
+/HVMRework/*.sln
+/HVMRework/*.slnx
+/HVMRework/*.unityproj
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userprefs
+*.DotSettings.user
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Восстанавливаемые выходы .NET, Python и локальных проверок
+/HVMRework/Server/**/[Bb]in/
+/HVMRework/Server/**/[Oo]bj/
+/HVMRework/Tools/**/[Bb]in/
+/HVMRework/Tools/**/[Oo]bj/
+TestResults/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.playwright-cli/
+*.log
+*.har
+
+# Машинные секреты и состояние запущенного сервера
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.keystore
+*.jks
+/HVMRework/Server/GuildService/**/state.json
+/HVMRework/Server/GuildService/**/state.json.*
+/HVMRework/Server/GuildService/appsettings.*.local.json
+
+# Локальный архив веб-клиента. В Git остаются каталоги, таблицы,
+# разметка интерфейса, материалы разбора и инструменты извлечения.
+/BattleArenaRPG-184531/web-build/
+/BattleArenaRPG-184531/extracted/
+/BattleArenaRPG-184531/lua52-bytecode.zip
+/BattleArenaRPG-184531/additional-content/objects/
+/BattleArenaRPG-184531/additional-content/named-scripts/
+/BattleArenaRPG-184531/runtime/*
+!/BattleArenaRPG-184531/runtime/download-manifest.json
+/BattleArenaRPG-184531/outputs/
+/BattleArenaRPG-184531/port-assets/**
+!/BattleArenaRPG-184531/port-assets/main/
+!/BattleArenaRPG-184531/port-assets/main/ui/
+!/BattleArenaRPG-184531/port-assets/main/ui/**/
+!/BattleArenaRPG-184531/port-assets/main/ui/**/*.layout
+!/BattleArenaRPG-184531/port-assets/main/ui/**/*.xml
+
+# Промежуточные рендеры. Сохраняем рецепты, скрипты и описания прогонов.
+/FigureStaging/**
+!/FigureStaging/**/
+!/FigureStaging/**/*.py
+!/FigureStaging/**/*.ps1
+!/FigureStaging/**/*.cs
+!/FigureStaging/**/*.md
+!/FigureStaging/**/*.json
+/staging/**
+!/staging/**/
+!/staging/**/*.py
+!/staging/**/*.ps1
+!/staging/**/*.md
+!/staging/**/*.json

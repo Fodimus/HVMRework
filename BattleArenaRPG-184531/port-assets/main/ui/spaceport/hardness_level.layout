@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="4 17 473 285" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 248 27" align="HStretch Top" name="tabs_panel">
+			<Widget type="XButton" skin="nx_common_tab_button" position="0 0 74 27" name="normal" style="Overlapped">
+				<Property key="Caption" value="#{battle.hardness.1}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button" position="74 0 74 27" name="hard" style="Overlapped">
+				<Property key="Caption" value="#{battle.hardness.2}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button" position="148 0 74 27" name="expert" style="Overlapped">
+				<Property key="Caption" value="#{battle.hardness.3}" />
+			</Widget>
+		</Widget>
+		<Widget type="ScrollList" skin="nx_common_h_list" position="8 41 457 244" name="level_list">
+			<Property key="ItemSize" value="146" />
+		</Widget>
+	</Widget>
+</MyGUI>

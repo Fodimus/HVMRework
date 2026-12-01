@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Overlapped" name="_Main" align="Stretch">
+		<Widget type="Widget" skin="nx_common_fade_mask" position="0 0 481 40" align="Top HStretch" name="cinema_top">
+			<Property key="Colour" value="#000000" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_fade_mask" position="0 280 481 40" align="Bottom HStretch" name="cinema_bottom">
+			<Property key="Colour" value="#000000" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 235 0 108" align="HStretch Bottom" name="heroes_bg">
+			<UserString key="HorizSpcae" value="12" />
+			<Property key="Alpha" value="0.7" />
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 238 414 82" name="heroes" align="HStretch Bottom">
+			<UserString key="HeroSpace" value="2" />
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 60 60" name="pointer" layer="Pointer" style="Popup" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

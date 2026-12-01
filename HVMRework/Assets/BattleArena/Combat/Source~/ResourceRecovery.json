@@ -1,0 +1,1224 @@
+{
+  "source_paths": [
+    "game-tables/live-balance/units.json",
+    "game-tables/live-balance/skills.json",
+    "game-tables/live-balance/skill_slots.json",
+    "game-tables/live-balance/localization-ru.json",
+    "HVMRework/Assets/BattleArena/Resources/BattleArena/ItemsCatalog.json",
+    "HVMRework/Assets/BattleArena/Ranks/Resources/BattleArena/HeroRankBonuses.json",
+    "HVMRework/Assets/BattleArena/Pets/Resources/BattleArena/Pets.json"
+  ],
+  "unit_count": 477,
+  "nonzero_unit_templates": {
+    "HP_RECOVERY": [],
+    "ENERGY_RECOVERY": [],
+    "HEALTH_SUPPLY": [],
+    "ENERGY_SUPPLY": []
+  },
+  "skills": [
+    {
+      "owner": 12,
+      "owner_name": "Китти",
+      "name": "Освежающий импульс",
+      "description": "#ad42f4Тип: пассивная#ffffff\nСоздает импульс, который постепенно восстанавливает энергию всем союзникам.",
+      "row": {
+        "id": 124,
+        "name": "HeroKarma_pasv",
+        "target_type": 0,
+        "target_optional_type": 0,
+        "target_select_type": 0,
+        "target_select_visual": 0,
+        "active_type": 3,
+        "min_range": 0,
+        "max_range": 0,
+        "actions": [],
+        "track_type": 0,
+        "cost_mp": 0,
+        "gain_mp": 0,
+        "buff_id": 0,
+        "affected_camp": 0,
+        "aim_target": false,
+        "aoe_origin": "",
+        "aoe_form": "",
+        "base_value": 0.05,
+        "cd": 0,
+        "chain_effect": "",
+        "chain_gap": 0,
+        "chain_jumps": 0,
+        "crit": 100,
+        "damage_type": 0,
+        "global_cd": 0,
+        "impact_effect_name": "",
+        "init_cd": 0,
+        "knock_back": 0,
+        "knock_up": 0,
+        "launch_effect_name": "",
+        "manual": false,
+        "passive_attr": "ENERGY_SUPPLY",
+        "passive_1_base": 0,
+        "passive_2_base": 0,
+        "plus_attr": "ENERGY_SUPPLY",
+        "plus_mul": 0,
+        "point_effect_name": "",
+        "script_args": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "target_camp": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_gravity": 0,
+        "tile_height": 0,
+        "tile_piercing": false,
+        "tile_speed_xy": 0,
+        "tile_speed_z": 0,
+        "x_shift": 0,
+        "chain_y_scale": 0,
+        "chain_length": 0,
+        "affect_mp": false,
+        "vampirev_p": 0,
+        "outside_screen": false,
+        "aura_tag": "",
+        "aura_coeff": 1,
+        "cost_mp_select": []
+      },
+      "assignment": {
+        "basic_growth": 0,
+        "growths": [
+          {
+            "field": "base_value",
+            "mul": 60,
+            "value": 0.05,
+            "descr_type": "restore_every_ally_energy_per_minute",
+            "compare_with_null": true
+          }
+        ],
+        "skill_id": 124,
+        "skill": {
+          "id": 124,
+          "name": "HeroKarma_pasv"
+        },
+        "priority": 0,
+        "unlock": 7,
+        "unlock_monster": 7,
+        "init_level": 41,
+        "icon": "10020",
+        "subordinate_to": 0
+      }
+    },
+    {
+      "owner": 536,
+      "owner_name": "Стражница леса",
+      "name": "Священная земля",
+      "description": "#ad42f4Тип: пассивная#ffffff\nПассивная аура, которая постепенно восстанавливает здоровье всем союзникам.",
+      "row": {
+        "id": 5365,
+        "name": "HeroForestWarden_pasv",
+        "target_type": 0,
+        "target_optional_type": 0,
+        "target_select_type": 0,
+        "target_select_visual": 0,
+        "active_type": 3,
+        "min_range": 0,
+        "max_range": 0,
+        "actions": [],
+        "track_type": 0,
+        "cost_mp": 0,
+        "gain_mp": 90,
+        "affected_camp": 0,
+        "aim_target": false,
+        "aoe_origin": "",
+        "aoe_form": "",
+        "base_value": 3,
+        "cd": 0,
+        "chain_effect": "",
+        "chain_gap": 0,
+        "chain_jumps": 0,
+        "crit": 100,
+        "damage_type": 0,
+        "global_cd": 0,
+        "impact_effect_name": "",
+        "init_cd": 0,
+        "knock_back": 0,
+        "knock_up": 0,
+        "launch_effect_name": "",
+        "manual": false,
+        "passive_attr": "HEALTH_SUPPLY",
+        "passive_1_base": 0,
+        "passive_2_base": 0,
+        "plus_attr": "HEALTH_SUPPLY",
+        "plus_mul": 0,
+        "point_effect_name": "",
+        "script_args": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "target_camp": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_gravity": 0,
+        "tile_height": 0,
+        "tile_piercing": false,
+        "tile_speed_xy": 0,
+        "tile_speed_z": 0,
+        "x_shift": 0,
+        "chain_y_scale": 0,
+        "chain_length": 0,
+        "affect_mp": false,
+        "vampirev_p": 0,
+        "outside_screen": false,
+        "aura_tag": "",
+        "aura_coeff": 1,
+        "cost_mp_select": []
+      },
+      "assignment": {
+        "basic_growth": 0,
+        "growths": [
+          {
+            "field": "base_value",
+            "mul": 1,
+            "value": 2,
+            "descr_type": "restore_ally_health",
+            "compare_with_null": false
+          }
+        ],
+        "skill_id": 5365,
+        "skill": {
+          "id": 5365,
+          "name": "HeroForestWarden_pasv"
+        },
+        "priority": 1,
+        "unlock": 12,
+        "unlock_monster": 12,
+        "init_level": 61,
+        "icon": "5365",
+        "subordinate_to": 0
+      }
+    },
+    {
+      "owner": 555,
+      "owner_name": "Взрывные братья",
+      "name": "Постоянное обновление",
+      "description": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая каждые 30 секунд восстанавливает энергию герою.",
+      "row": {
+        "id": 5554,
+        "name": "HeroRider_atk4",
+        "target_type": 1,
+        "target_optional_type": 0,
+        "target_select_type": 0,
+        "target_select_visual": 0,
+        "active_type": 1,
+        "min_range": 0,
+        "max_range": 0,
+        "actions": [],
+        "track_type": 0,
+        "cost_mp": 0,
+        "gain_mp": 0,
+        "affected_camp": 1,
+        "aim_target": false,
+        "aoe_origin": "",
+        "aoe_form": "",
+        "base_value": 10,
+        "cd": 999,
+        "chain_effect": "",
+        "chain_gap": 0,
+        "chain_jumps": 0,
+        "crit": 100,
+        "damage_type": 4,
+        "global_cd": 0,
+        "impact_effect_name": "",
+        "init_cd": 999,
+        "knock_back": 0,
+        "knock_up": 0,
+        "launch_effect_name": "",
+        "manual": false,
+        "passive_attr": "PHYSICAL_DAMAGE",
+        "passive_1_base": 0,
+        "passive_2_base": 0,
+        "plus_attr": "PHYSICAL_DAMAGE",
+        "plus_mul": 0,
+        "point_effect_name": "",
+        "script_args": [
+          30,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "target_camp": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_gravity": 0,
+        "tile_height": 0,
+        "tile_piercing": false,
+        "tile_speed_xy": 0,
+        "tile_speed_z": 0,
+        "x_shift": 0,
+        "chain_y_scale": 0,
+        "chain_length": 0,
+        "affect_mp": true,
+        "vampirev_p": 0,
+        "outside_screen": false,
+        "aura_tag": "",
+        "aura_coeff": 1,
+        "cost_mp_select": []
+      },
+      "assignment": {
+        "basic_growth": 0,
+        "growths": [
+          {
+            "field": "base_value",
+            "mul": 1,
+            "value": 0.1,
+            "descr_type": "restore_energy",
+            "compare_with_null": true
+          }
+        ],
+        "skill_id": 5554,
+        "skill": {
+          "id": 5554,
+          "name": "HeroRider_atk4"
+        },
+        "priority": 1,
+        "unlock": 7,
+        "unlock_monster": 7,
+        "init_level": 41,
+        "icon": "5554",
+        "subordinate_to": 0
+      }
+    },
+    {
+      "owner": 5101,
+      "owner_name": null,
+      "name": "Связь с хозяином",
+      "description": "#ad42f4Тип: пассивная#ffffff\nУвеличивает скорость восстановления энергии хозяину.",
+      "row": {
+        "id": 51015,
+        "name": "PetDragon_connection",
+        "target_type": 0,
+        "target_optional_type": 0,
+        "target_select_type": 0,
+        "target_select_visual": 0,
+        "active_type": 6,
+        "min_range": 0,
+        "max_range": 9999,
+        "actions": [],
+        "track_type": 0,
+        "cost_mp": 0,
+        "gain_mp": 0,
+        "affected_camp": 1,
+        "aim_target": false,
+        "aoe_origin": "",
+        "aoe_form": "",
+        "base_value": 0,
+        "cd": 0,
+        "chain_effect": "",
+        "chain_gap": 0,
+        "chain_jumps": 0,
+        "crit": 0,
+        "damage_type": 0,
+        "global_cd": 0,
+        "impact_effect_name": "",
+        "init_cd": 0,
+        "knock_back": 0,
+        "knock_up": 0,
+        "launch_effect_name": "",
+        "manual": false,
+        "passive_attr": "",
+        "passive_1": "ENERGY_SUPPLY",
+        "passive_1_base": 1,
+        "passive_2_base": 0,
+        "plus_attr": "SPIRIT",
+        "plus_mul": 0.005,
+        "point_effect_name": "",
+        "script_args": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_camp": 1,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_gravity": 0,
+        "tile_height": 0,
+        "tile_piercing": false,
+        "tile_speed_xy": 0,
+        "tile_speed_z": 0,
+        "x_shift": 0,
+        "chain_y_scale": 0,
+        "chain_length": 0,
+        "affect_mp": false,
+        "vampirev_p": 0,
+        "outside_screen": false,
+        "aura_tag": "",
+        "aura_coeff": 1,
+        "cost_mp_select": []
+      },
+      "assignment": {
+        "basic_growth": 0,
+        "growths": [
+          {
+            "field": "passive_1",
+            "mul": 1,
+            "value": 0.6,
+            "descr_type": "restore_energy",
+            "compare_with_null": false
+          }
+        ],
+        "skill_id": 51015,
+        "skill": {
+          "id": 51015,
+          "name": "PetDragon_connection"
+        },
+        "priority": 5,
+        "unlock": 12,
+        "unlock_monster": 12,
+        "init_level": 1,
+        "icon": "p_connection"
+      }
+    },
+    {
+      "owner": 5106,
+      "owner_name": null,
+      "name": "Связь с хозяином",
+      "description": "#ad42f4Тип: пассивная#ffffff\nУвеличивает скорость восстановления здоровья хозяина.",
+      "row": {
+        "id": 51065,
+        "name": "PetPhoenix_connection",
+        "target_type": 0,
+        "target_optional_type": 0,
+        "target_select_type": 0,
+        "target_select_visual": 0,
+        "active_type": 6,
+        "min_range": 0,
+        "max_range": 9999,
+        "actions": [],
+        "track_type": 0,
+        "cost_mp": 0,
+        "gain_mp": 0,
+        "affected_camp": 1,
+        "aim_target": false,
+        "aoe_origin": "",
+        "aoe_form": "",
+        "base_value": 0,
+        "cd": 0,
+        "chain_effect": "",
+        "chain_gap": 0,
+        "chain_jumps": 0,
+        "crit": 0,
+        "damage_type": 0,
+        "global_cd": 0,
+        "impact_effect_name": "",
+        "init_cd": 0,
+        "knock_back": 0,
+        "knock_up": 0,
+        "launch_effect_name": "",
+        "manual": false,
+        "passive_attr": "",
+        "passive_1": "HP_RECOVERY",
+        "passive_1_base": 1,
+        "passive_2_base": 0,
+        "plus_attr": "QUICKNESS",
+        "plus_mul": 0.022,
+        "point_effect_name": "",
+        "script_args": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_camp": 1,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_gravity": 0,
+        "tile_height": 0,
+        "tile_piercing": false,
+        "tile_speed_xy": 0,
+        "tile_speed_z": 0,
+        "x_shift": 0,
+        "chain_y_scale": 0,
+        "chain_length": 0,
+        "affect_mp": false,
+        "vampirev_p": 0,
+        "outside_screen": false,
+        "aura_tag": "",
+        "aura_coeff": 1,
+        "cost_mp_select": []
+      },
+      "assignment": {
+        "basic_growth": 0,
+        "growths": [
+          {
+            "field": "passive_1",
+            "mul": 1,
+            "value": 2,
+            "descr_type": "increase_ability_damage",
+            "compare_with_null": false
+          }
+        ],
+        "skill_id": 51065,
+        "skill": {
+          "id": 51065,
+          "name": "PetPhoenix_connection"
+        },
+        "priority": 5,
+        "unlock": 12,
+        "unlock_monster": 12,
+        "init_level": 1,
+        "icon": "p_connection"
+      }
+    }
+  ],
+  "gear": [
+    {
+      "id": 107,
+      "name": "Боевой нож",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 15,
+          "EnhancementGrowth": 15
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 15,
+          "EnhancementGrowth": 15
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "name": "Стальной шлем",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 30,
+          "EnhancementGrowth": 30
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "name": "Книга жизни",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 80,
+          "EnhancementGrowth": 40
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "name": "Книга пророчеств",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 30,
+          "EnhancementGrowth": 20
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "name": "Шлем чести",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 120,
+          "EnhancementGrowth": 20
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "name": "Книга новолуния",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 150,
+          "EnhancementGrowth": 150
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "name": "Серебряная подвеска",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 60,
+          "EnhancementGrowth": 60
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "name": "Золотой шлем",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 90,
+          "EnhancementGrowth": 60
+        }
+      ]
+    },
+    {
+      "id": 196,
+      "name": "Реброкол",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 15,
+          "EnhancementGrowth": 15
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 15,
+          "EnhancementGrowth": 15
+        }
+      ]
+    },
+    {
+      "id": 197,
+      "name": "Книга возрождения",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 30,
+          "EnhancementGrowth": 20
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 120,
+          "EnhancementGrowth": 80
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "name": "Загадочное зелье",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 50,
+          "EnhancementGrowth": 40
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 70,
+          "EnhancementGrowth": 60
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "name": "Остроносые ботинки",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 90,
+          "EnhancementGrowth": 30
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "name": "Книга пламени",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 32,
+          "EnhancementGrowth": 20
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "name": "Сфера яда",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 50,
+          "EnhancementGrowth": 25
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "name": "Королевские ботинки",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 60,
+          "EnhancementGrowth": 10
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "name": "Жертвенный кинжал",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 40,
+          "EnhancementGrowth": 20
+        }
+      ]
+    },
+    {
+      "id": 209,
+      "name": "Янтарь",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 75,
+          "EnhancementGrowth": 35
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 200,
+          "EnhancementGrowth": 100
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "name": "Дикий пояс",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 40,
+          "EnhancementGrowth": 10
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "name": "Маска безумия",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 180,
+          "EnhancementGrowth": 50
+        }
+      ]
+    },
+    {
+      "id": 215,
+      "name": "Астральный доспех",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 240,
+          "EnhancementGrowth": 100
+        }
+      ]
+    },
+    {
+      "id": 246,
+      "name": "Пронзающий время",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 120,
+          "EnhancementGrowth": 100
+        }
+      ]
+    },
+    {
+      "id": 252,
+      "name": "Печать мага",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 90,
+          "EnhancementGrowth": 40
+        }
+      ]
+    },
+    {
+      "id": 257,
+      "name": "Зелье иллюзий",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 32,
+          "EnhancementGrowth": 10
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 100,
+          "EnhancementGrowth": 30
+        }
+      ]
+    },
+    {
+      "id": 262,
+      "name": "Железная воля",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 50,
+          "EnhancementGrowth": 10
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 140,
+          "EnhancementGrowth": 40
+        }
+      ]
+    },
+    {
+      "id": 265,
+      "name": "Грозовой кристалл",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 30,
+          "EnhancementGrowth": 10
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 200,
+          "EnhancementGrowth": 20
+        }
+      ]
+    },
+    {
+      "id": 305,
+      "name": "Сердце элементаля воды",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 100,
+          "EnhancementGrowth": 20
+        }
+      ]
+    },
+    {
+      "id": 307,
+      "name": "Поглотитель душ",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 100,
+          "EnhancementGrowth": 20
+        }
+      ]
+    },
+    {
+      "id": 310,
+      "name": "Могучий кристалл",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 100,
+          "EnhancementGrowth": 30
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 200,
+          "EnhancementGrowth": 60
+        }
+      ]
+    },
+    {
+      "id": 319,
+      "name": "Тлеющая булава",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 110,
+          "EnhancementGrowth": 20
+        }
+      ]
+    },
+    {
+      "id": 348,
+      "name": "Ясный хризолит",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 600,
+          "EnhancementGrowth": 120
+        }
+      ]
+    },
+    {
+      "id": 411,
+      "name": "Щит равенства",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 250,
+          "EnhancementGrowth": 45
+        }
+      ]
+    },
+    {
+      "id": 420,
+      "name": "Кольцо триумфа",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 100,
+          "EnhancementGrowth": 20
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 300,
+          "EnhancementGrowth": 50
+        }
+      ]
+    },
+    {
+      "id": 405,
+      "name": "Штормовая секира",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 500,
+          "EnhancementGrowth": 100
+        }
+      ]
+    },
+    {
+      "id": 409,
+      "name": "Длань правосудия",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 50,
+          "EnhancementGrowth": 10
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 200,
+          "EnhancementGrowth": 35
+        }
+      ]
+    },
+    {
+      "id": 412,
+      "name": "Демонический меч",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 100,
+          "EnhancementGrowth": 40
+        }
+      ]
+    },
+    {
+      "id": 413,
+      "name": "Ледяной кинжал",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 200,
+          "EnhancementGrowth": 40
+        }
+      ]
+    },
+    {
+      "id": 418,
+      "name": "Броня разорителя",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 400,
+          "EnhancementGrowth": 100
+        }
+      ]
+    },
+    {
+      "id": 568,
+      "name": "Выжженные письмена",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 600,
+          "EnhancementGrowth": 80
+        }
+      ]
+    },
+    {
+      "id": 569,
+      "name": "Изначальный алмаз",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 600,
+          "EnhancementGrowth": 80
+        }
+      ]
+    },
+    {
+      "id": 570,
+      "name": "Сфера познания",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 150,
+          "EnhancementGrowth": 50
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 600,
+          "EnhancementGrowth": 200
+        }
+      ]
+    },
+    {
+      "id": 582,
+      "name": "Всесокрушающий молот",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 125,
+          "EnhancementGrowth": 15
+        },
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 300,
+          "EnhancementGrowth": 100
+        }
+      ]
+    },
+    {
+      "id": 708,
+      "name": "Небесная маска",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 100,
+          "EnhancementGrowth": 20
+        }
+      ]
+    },
+    {
+      "id": 709,
+      "name": "Кираса чести",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 1000,
+          "EnhancementGrowth": 200
+        }
+      ]
+    },
+    {
+      "id": 711,
+      "name": "Меч тьмы",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 100,
+          "EnhancementGrowth": 20
+        }
+      ]
+    },
+    {
+      "id": 738,
+      "name": "Пояс нерушимости",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 1000,
+          "EnhancementGrowth": 200
+        }
+      ]
+    },
+    {
+      "id": 753,
+      "name": "Рунический топор",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 500,
+          "EnhancementGrowth": 100
+        }
+      ]
+    },
+    {
+      "id": 756,
+      "name": "Булава некроманта",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 1200,
+          "EnhancementGrowth": 240
+        }
+      ]
+    },
+    {
+      "id": 771,
+      "name": "Сигил древних",
+      "stats": [
+        {
+          "Key": "HP_RECOVERY",
+          "BaseValue": 600,
+          "EnhancementGrowth": 120
+        }
+      ]
+    },
+    {
+      "id": 772,
+      "name": "Наручи мага",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 250,
+          "EnhancementGrowth": 50
+        }
+      ]
+    },
+    {
+      "id": 780,
+      "name": "Аквамариновый крест",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 150,
+          "EnhancementGrowth": 30
+        }
+      ]
+    },
+    {
+      "id": 811,
+      "name": "Сердце вьюги",
+      "stats": [
+        {
+          "Key": "ENERGY_RECOVERY",
+          "BaseValue": 350,
+          "EnhancementGrowth": 70
+        }
+      ]
+    }
+  ],
+  "ranks": {
+    "owners_total": 272,
+    "HP_RECOVERY": {
+      "owners_with_nonzero_value": 272,
+      "thunder_ranks_1_to_12": [
+        0,
+        95,
+        185,
+        545,
+        995,
+        1150,
+        1390,
+        1590,
+        2670,
+        2870,
+        3110,
+        4285
+      ]
+    },
+    "ENERGY_RECOVERY": {
+      "owners_with_nonzero_value": 272,
+      "thunder_ranks_1_to_12": [
+        0,
+        15,
+        15,
+        15,
+        170,
+        235,
+        235,
+        310,
+        360,
+        460,
+        460,
+        660
+      ]
+    }
+  },
+  "bonds": [
+    {
+      "Id": 5101,
+      "Name": "Зубастик",
+      "Tag": "beast",
+      "HeroIds": [
+        7,
+        12,
+        13,
+        21,
+        23,
+        36,
+        47,
+        54,
+        508,
+        525,
+        529,
+        532,
+        553,
+        554,
+        557,
+        560,
+        602,
+        607,
+        631,
+        639,
+        647,
+        659
+      ],
+      "ConnectionSkillId": 51015,
+      "ConnectionStat": "ENERGY_SUPPLY",
+      "ConnectionBase": 1,
+      "ConnectionGrowth": 0.6
+    },
+    {
+      "Id": 5106,
+      "Name": "Рух",
+      "Tag": "beast",
+      "HeroIds": [
+        7,
+        12,
+        13,
+        21,
+        23,
+        36,
+        47,
+        54,
+        508,
+        525,
+        529,
+        532,
+        553,
+        554,
+        557,
+        560,
+        602,
+        607,
+        631,
+        639,
+        647,
+        659
+      ],
+      "ConnectionSkillId": 51065,
+      "ConnectionStat": "HP_RECOVERY",
+      "ConnectionBase": 1,
+      "ConnectionGrowth": 2
+    }
+  ]
+}

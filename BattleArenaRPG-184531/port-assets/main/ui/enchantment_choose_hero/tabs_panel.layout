@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="10 32 442 27" name="tabs_panel" align="HStretch Top">
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 50 27" name="goto_filter_tag_all" style="Overlapped">
+			<Property key="Caption" value="#{heroes_info.filter_tag_all}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="86 0 34 27" name="goto_filter_tag_elf" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 1 24 24" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.tags.elf" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="118 0 34 27" name="goto_filter_tag_robot" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 1 24 24" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.tags.robot" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="150 0 34 27" name="goto_filter_tag_unholy" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 1 24 24" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.tags.unholy" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="182 0 34 27" name="goto_filter_tag_dwarf" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 1 24 24" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.tags.dwarf" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="214 0 34 27" name="goto_filter_tag_ordu" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 1 24 24" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.tags.ordu" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="246 0 34 27" name="goto_filter_tag_sea_guards" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 1 24 24" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.tags.sea_guards" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="278 0 34 27" name="goto_filter_tag_beast" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 1 24 24" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.tags.beast" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="310 0 34 27" name="goto_filter_tag_hunter" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 1 24 24" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.tags.hunter" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="342 0 34 27" name="goto_filter_tag_light" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 1 24 24" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.tags.light" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="374 0 34 27" name="goto_filter_tag_fly" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 1 24 24" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.tags.fly" />
+			</Widget>
+		</Widget>
+	</Widget>
+	<Widget type="TextWidget" skin="nx_label_h2" position="13 58 447 20" name="filter_tag_name">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="Visible" value="false" />
+		<Property key="Caption" value="#{heroes_info.filter_tag_all}" />
+	</Widget>
+</MyGUI>

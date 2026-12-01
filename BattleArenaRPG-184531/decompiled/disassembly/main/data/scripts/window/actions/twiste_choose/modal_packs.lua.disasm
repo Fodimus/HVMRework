@@ -1,0 +1,3438 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	20
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.constants"
+.constant	k3	"client.context"
+.constant	k4	"model.commands"
+.constant	k5	"window.vip.vip_shop_modal"
+.constant	k6	"model.defs"
+.constant	k7	"ui.popup"
+.constant	k8	"ui.utils"
+.constant	k9	"client.iap"
+.constant	k10	"utils.unit_utils"
+.constant	k11	"ui.rewards_fill"
+.constant	k12	"ui.modal_base"
+.constant	k13	"utils.time"
+.constant	k14	"ui.rewards_info_popup"
+.constant	k15	"ui.notification_popup"
+.constant	k16	"ui.string"
+.constant	k17	"client.utils"
+.constant	k18	"class"
+.constant	k19	"name"
+.constant	k20	"twiste_choose_modal_packs"
+.constant	k21	"parent_visible"
+.constant	k22	true
+.constant	k23	"twiste_choose"
+.constant	k24	"_init"
+.constant	k25	"on_show"
+.constant	k26	"update"
+.constant	k27	"get_model"
+.constant	k28	"setup_bg"
+.constant	k29	"on_close_MouseButtonClick"
+.constant	k30	"load_from_profile"
+.constant	k31	"clear_profile"
+.constant	k32	"draw_rewards"
+.constant	k33	"create_pack_w"
+.constant	k34	"set_packs"
+.constant	k35	"set_frame"
+.constant	k36	"create_rewards"
+.constant	k37	"get_rewards_pos"
+.constant	k38	"update_reward"
+.constant	k39	"fill_reward"
+.constant	k40	"on_reward_cell_click"
+.constant	k41	"save_in_profile"
+.constant	k42	"fill_static_rewards"
+.constant	k43	"update_buy_btn"
+.constant	k44	"update_pack_cell"
+.constant	k45	"on_buy_btn_MouseButtonClick"
+.constant	k46	"drop_rewards"
+.constant	k47	"set_unactive_pack"
+.constant	k48	"set_daily_reward_panel"
+.constant	k49	"update_daily_reward"
+.constant	k50	"video_progress_bar"
+.constant	k51	"view_video"
+.constant	k52	"show_notification_popup"
+.constant	k53	"take_free_reward"
+.constant	k54	"update_timer"
+.constant	k55	"update_video_btn"
+.constant	k56	"process_events"
+.constant	k57	"accept_video_ad_reward"
+.constant	k58	"on_reward_click"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.constants"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "client.context"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.commands"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "window.vip.vip_shop_" (truncated)
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "model.defs"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "ui.popup"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "ui.utils"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "client.iap"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "utils.unit_utils"
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "ui.rewards_fill"
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "ui.modal_base"
+.line	12	call         r11     2     2
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "utils.time"
+.line	13	call         r12     2     2
+.line	14	gettabup     r13    u0    k0 ; k0 = "require"
+.line	14	loadk        r14   k14 ; k14 = "ui.rewards_info_popu" (truncated)
+.line	14	call         r13     2     2
+.line	15	gettabup     r14    u0    k0 ; k0 = "require"
+.line	15	loadk        r15   k15 ; k15 = "ui.notification_popu" (truncated)
+.line	15	call         r14     2     2
+.line	16	gettabup     r15    u0    k0 ; k0 = "require"
+.line	16	loadk        r16   k16 ; k16 = "ui.string"
+.line	16	call         r15     2     2
+.line	17	gettabup     r16    u0    k0 ; k0 = "require"
+.line	17	loadk        r17   k17 ; k17 = "client.utils"
+.line	17	call         r16     2     2
+.line	19	gettable     r17    r0   k18 ; k18 = "class"
+.line	19	move         r18   r11
+.line	19	call         r17     2     2
+.line	20	settable     r17   k19   k20 ; k20 = "twiste_choose_modal_" (truncated)
+.line	21	settable     r17   k21   k22 ; k22 = true
+.line	23	loadk        r18   k23 ; k23 = "twiste_choose"
+.line	36	closure      r19    f0
+.line	25	settable     r17   k24   r19 ; k24 = "_init"
+.line	67	closure      r19    f1
+.line	38	settable     r17   k25   r19 ; k25 = "on_show"
+.line	77	closure      r19    f2
+.line	69	settable     r17   k26   r19 ; k26 = "update"
+.line	81	closure      r19    f3
+.line	79	settable     r17   k27   r19 ; k27 = "get_model"
+.line	88	closure      r19    f4
+.line	83	settable     r17   k28   r19 ; k28 = "setup_bg"
+.line	92	closure      r19    f5
+.line	90	settable     r17   k29   r19 ; k29 = "on_close_MouseButton" (truncated)
+.line	133	closure      r19    f6
+.line	94	settable     r17   k30   r19 ; k30 = "load_from_profile"
+.line	145	closure      r19    f7
+.line	135	settable     r17   k31   r19 ; k31 = "clear_profile"
+.line	155	closure      r19    f8
+.line	147	settable     r17   k32   r19 ; k32 = "draw_rewards"
+.line	174	closure      r19    f9
+.line	157	settable     r17   k33   r19 ; k33 = "create_pack_w"
+.line	196	closure      r19   f10
+.line	176	settable     r17   k34   r19 ; k34 = "set_packs"
+.line	210	closure      r19   f11
+.line	198	settable     r17   k35   r19 ; k35 = "set_frame"
+.line	242	closure      r19   f12
+.line	212	settable     r17   k36   r19 ; k36 = "create_rewards"
+.line	266	closure      r19   f13
+.line	244	settable     r17   k37   r19 ; k37 = "get_rewards_pos"
+.line	303	closure      r19   f14
+.line	268	settable     r17   k38   r19 ; k38 = "update_reward"
+.line	312	closure      r19   f15
+.line	305	settable     r17   k39   r19 ; k39 = "fill_reward"
+.line	335	closure      r19   f16
+.line	314	settable     r17   k40   r19 ; k40 = "on_reward_cell_click"
+.line	346	closure      r19   f17
+.line	337	settable     r17   k41   r19 ; k41 = "save_in_profile"
+.line	391	closure      r19   f18
+.line	348	settable     r17   k42   r19 ; k42 = "fill_static_rewards"
+.line	413	closure      r19   f19
+.line	393	settable     r17   k43   r19 ; k43 = "update_buy_btn"
+.line	426	closure      r19   f20
+.line	415	settable     r17   k44   r19 ; k44 = "update_pack_cell"
+.line	471	closure      r19   f21
+.line	428	settable     r17   k45   r19 ; k45 = "on_buy_btn_MouseButt" (truncated)
+.line	493	closure      r19   f22
+.line	473	settable     r17   k46   r19 ; k46 = "drop_rewards"
+.line	511	closure      r19   f23
+.line	495	settable     r17   k47   r19 ; k47 = "set_unactive_pack"
+.line	540	closure      r19   f24
+.line	513	settable     r17   k48   r19 ; k48 = "set_daily_reward_pan" (truncated)
+.line	579	closure      r19   f25
+.line	542	settable     r17   k49   r19 ; k49 = "update_daily_reward"
+.line	607	closure      r19   f26
+.line	581	settable     r17   k50   r19 ; k50 = "video_progress_bar"
+.line	621	closure      r19   f27
+.line	609	settable     r17   k51   r19 ; k51 = "view_video"
+.line	629	closure      r19   f28
+.line	623	settable     r17   k52   r19 ; k52 = "show_notification_po" (truncated)
+.line	664	closure      r19   f29
+.line	631	settable     r17   k53   r19 ; k53 = "take_free_reward"
+.line	679	closure      r19   f30
+.line	666	settable     r17   k54   r19 ; k54 = "update_timer"
+.line	687	closure      r19   f31
+.line	681	settable     r17   k55   r19 ; k55 = "update_video_btn"
+.line	695	closure      r19   f32
+.line	689	settable     r17   k56   r19 ; k56 = "process_events"
+.line	721	closure      r19   f33
+.line	697	settable     r17   k57   r19 ; k57 = "accept_video_ad_rewa" (truncated)
+.line	735	closure      r19   f34
+.line	723	settable     r17   k58   r19 ; k58 = "on_reward_click"
+.line	737	return       r17     2
+.line	737	return        r0     1
+
+.function	main/f0
+
+.linedefined	25
+.lastlinedefined	36
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	17	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"layout"
+.constant	k3	"ui/actions/twiste_choose_packs_window.layout"
+.constant	k4	"layout_pack"
+.constant	k5	"ui/actions/twiste_choose_pack.layout"
+.constant	k6	"layout_free_pack"
+.constant	k7	"ui/actions/twiste_choose_pack_free.layout"
+.constant	k8	"action_name"
+.constant	k9	"twiste_choose"
+.constant	k10	"items"
+.constant	k11	"rewards_data"
+.constant	k12	"choosen"
+.constant	k13	"widgets"
+.constant	k14	"time"
+.constant	k15	0
+
+.line	26	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	26	gettable      r1    r1    k1 ; k1 = "_init"
+.line	26	move          r2    r0
+.line	26	call          r1     2     1
+.line	27	settable      r0    k2    k3 ; k3 = "ui/actions/twiste_ch" (truncated)
+.line	28	settable      r0    k4    k5 ; k5 = "ui/actions/twiste_ch" (truncated)
+.line	29	settable      r0    k6    k7 ; k7 = "ui/actions/twiste_ch" (truncated)
+.line	30	settable      r0    k8    k9 ; k9 = "twiste_choose"
+.line	31	newtable      r1     0     0
+.line	31	settable      r0   k10    r1 ; k10 = "items"
+.line	32	newtable      r1     0     0
+.line	32	settable      r0   k11    r1 ; k11 = "rewards_data"
+.line	33	newtable      r1     0     0
+.line	33	settable      r0   k12    r1 ; k12 = "choosen"
+.line	34	newtable      r1     0     0
+.line	34	settable      r0   k13    r1 ; k13 = "widgets"
+.line	35	settable      r0   k14   k15 ; k15 = 0
+.line	36	return        r0     1
+
+.function	main/f1
+
+.linedefined	38
+.lastlinedefined	67
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	17	true
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	5	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show"
+.constant	k2	"instance"
+.constant	k3	"model"
+.constant	k4	"twiste_choose"
+.constant	k5	"ipairs"
+.constant	k6	"twiste_choose_rewards"
+.constant	k7	"by_id_sorted"
+.constant	k8	"table"
+.constant	k9	"insert"
+.constant	k10	"rewards_data"
+.constant	k11	"def"
+.constant	k12	"donate_id"
+.constant	k13	"is_available"
+.constant	k14	"pack_is_available"
+.constant	k15	"idx"
+.constant	k16	"id"
+.constant	k17	"sort"
+.constant	k18	"server_time"
+.constant	k19	"action"
+.constant	k20	"actions"
+.constant	k21	"get"
+.constant	k22	"action_name"
+.constant	k23	"_reskin"
+.constant	k24	"reskin"
+.constant	k25	"common"
+.constant	k26	"get_user_profile_data"
+.constant	k27	"twiste_choose_view"
+.constant	k28	0
+.constant	k29	"clear_profile"
+.constant	k30	"set_user_profile_data"
+.constant	k31	"setup_bg"
+.constant	k32	"draw_rewards"
+
+.line	39	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	39	gettable      r1    r1    k1 ; k1 = "on_show"
+.line	39	move          r2    r0
+.line	39	call          r1     2     1
+.line	40	gettabup      r1    u1    k2 ; k2 = "instance"
+.line	41	gettable      r2    r1    k3 ; k3 = "model"
+.line	41	gettable      r2    r2    k4 ; k4 = "twiste_choose"
+.line	42	gettabup      r3    u2    k5 ; k5 = "ipairs"
+.line	42	gettabup      r4    u3    k6 ; k6 = "twiste_choose_reward" (truncated)
+.line	42	gettable      r4    r4    k7 ; k7 = "by_id_sorted"
+.line	42	call          r3     2     4
+.line	42	jmp            0   l27
+.label	l13
+.line	43	gettabup      r8    u2    k8 ; k8 = "table"
+.line	43	gettable      r8    r8    k9 ; k9 = "insert"
+.line	43	gettable      r9    r0   k10 ; k10 = "rewards_data"
+.line	43	newtable     r10     0     4
+.line	44	settable     r10   k11    r7 ; k11 = "def"
+.line	45	gettable     r11    r7   k12 ; k12 = "donate_id"
+.line	45	settable     r10   k12   r11 ; k12 = "donate_id"
+.line	46	self         r11    r2   k14 ; k14 = "pack_is_available"
+.line	46	gettable     r13    r7   k12 ; k12 = "donate_id"
+.line	46	call         r11     3     2
+.line	46	settable     r10   k13   r11 ; k13 = "is_available"
+.line	47	gettable     r11    r7   k16 ; k16 = "id"
+.line	47	settable     r10   k15   r11 ; k15 = "idx"
+.line	43	call          r8     3     1
+.label	l27
+.line	42	tforcall      r3     2
+.line	42	tforloop      r5   l13
+.line	50	gettabup      r3    u2    k8 ; k8 = "table"
+.line	50	gettable      r3    r3   k17 ; k17 = "sort"
+.line	50	gettable      r4    r0   k10 ; k10 = "rewards_data"
+.line	56	closure       r5    f0
+.line	50	call          r3     3     1
+.line	57	self          r3    r1   k18 ; k18 = "server_time"
+.line	57	call          r3     2     2
+.line	58	gettable      r4    r1    k3 ; k3 = "model"
+.line	58	gettable      r4    r4   k20 ; k20 = "actions"
+.line	58	self          r4    r4   k21 ; k21 = "get"
+.line	58	gettable      r6    r0   k22 ; k22 = "action_name"
+.line	58	move          r7    r3
+.line	58	call          r4     4     2
+.line	58	settable      r0   k19    r4 ; k19 = "action"
+.line	59	gettable      r4    r0   k19 ; k19 = "action"
+.line	59	gettable      r4    r4   k11 ; k11 = "def"
+.line	59	gettable      r4    r4   k24 ; k24 = "reskin"
+.line	59	test          r4     1
+.line	59	jmp            0   l49
+.line	59	loadk         r4   k25 ; k25 = "common"
+.label	l49
+.line	59	settable      r0   k23    r4 ; k23 = "_reskin"
+.line	60	self          r4    r1   k26 ; k26 = "get_user_profile_dat" (truncated)
+.line	60	loadk         r6   k27 ; k27 = "twiste_choose_view"
+.line	60	call          r4     3     2
+.line	60	test          r4     1
+.line	60	jmp            0   l56
+.line	60	loadk         r4   k28 ; k28 = 0
+.label	l56
+.line	61	gettable      r5    r0   k19 ; k19 = "action"
+.line	61	gettable      r5    r5   k11 ; k11 = "def"
+.line	61	gettable      r5    r5   k16 ; k16 = "id"
+.line	61	eq             1    r4    r5
+.line	61	jmp            0   l69
+.line	62	self          r5    r0   k29 ; k29 = "clear_profile"
+.line	62	call          r5     2     1
+.line	63	self          r5    r1   k30 ; k30 = "set_user_profile_dat" (truncated)
+.line	63	loadk         r7   k27 ; k27 = "twiste_choose_view"
+.line	63	gettable      r8    r0   k19 ; k19 = "action"
+.line	63	gettable      r8    r8   k11 ; k11 = "def"
+.line	63	gettable      r8    r8   k16 ; k16 = "id"
+.line	63	call          r5     4     1
+.label	l69
+.line	65	self          r5    r0   k31 ; k31 = "setup_bg"
+.line	65	call          r5     2     1
+.line	66	self          r5    r0   k32 ; k32 = "draw_rewards"
+.line	66	call          r5     2     1
+.line	67	return        r0     1
+
+.function	main/f1/f0
+
+.linedefined	50
+.lastlinedefined	56
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.constant	k0	"is_available"
+.constant	k1	"donate_id"
+
+.line	51	gettable      r2    r0    k0 ; k0 = "is_available"
+.line	51	gettable      r3    r1    k0 ; k0 = "is_available"
+.line	51	eq             0    r2    r3
+.line	51	jmp            0   l13
+.line	52	gettable      r2    r0    k1 ; k1 = "donate_id"
+.line	52	gettable      r3    r1    k1 ; k1 = "donate_id"
+.line	52	lt             1    r2    r3
+.line	52	jmp            0   l10
+.line	52	loadbool      r2     0     1
+.label	l10
+.line	52	loadbool      r2     1     0
+.line	52	return        r2     2
+.line	52	jmp            0   l15
+.label	l13
+.line	54	gettable      r2    r0    k0 ; k0 = "is_available"
+.line	54	return        r2     2
+.label	l15
+.line	56	return        r0     1
+
+.function	main/f2
+
+.linedefined	69
+.lastlinedefined	77
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	17	true
+
+.constant	k0	"baseclass"
+.constant	k1	"update"
+.constant	k2	"time"
+.constant	k3	0
+.constant	k4	1
+.constant	k5	"update_timer"
+.constant	k6	"update_video_btn"
+
+.line	70	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	70	gettable      r2    r2    k1 ; k1 = "update"
+.line	70	move          r3    r0
+.line	70	move          r4    r1
+.line	70	call          r2     3     1
+.line	71	gettable      r2    r0    k2 ; k2 = "time"
+.line	71	sub           r2    r2    r1
+.line	71	settable      r0    k2    r2 ; k2 = "time"
+.line	72	gettable      r2    r0    k2 ; k2 = "time"
+.line	72	le             0    r2    k3 ; k3 = 0
+.line	72	jmp            0   l17
+.line	73	settable      r0    k2    k4 ; k4 = 1
+.line	74	self          r2    r0    k5 ; k5 = "update_timer"
+.line	74	call          r2     2     1
+.line	75	self          r2    r0    k6 ; k6 = "update_video_btn"
+.line	75	call          r2     2     1
+.label	l17
+.line	77	return        r0     1
+
+.function	main/f3
+
+.linedefined	79
+.lastlinedefined	81
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"twiste_choose"
+
+.line	80	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	80	gettable      r1    r1    k1 ; k1 = "model"
+.line	80	gettable      r1    r1    k2 ; k2 = "twiste_choose"
+.line	80	return        r1     2
+.line	81	return        r0     1
+
+.function	main/f4
+
+.linedefined	83
+.lastlinedefined	88
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"background"
+.constant	k3	"shared/gamedata/art/actions/twiste_choose/back_"
+.constant	k4	"_reskin"
+.constant	k5	"application"
+.constant	k6	"background_file"
+.constant	k7	"title"
+.constant	k8	"caption"
+.constant	k9	"TRSTR"
+.constant	k10	"twiste_choose.title."
+
+.line	84	gettable      r1    r0    k0 ; k0 = "root"
+.line	84	self          r1    r1    k1 ; k1 = "findWidget"
+.line	84	loadk         r3    k2 ; k2 = "background"
+.line	84	call          r1     3     2
+.line	85	loadk         r2    k3 ; k3 = "shared/gamedata/art/" (truncated)
+.line	85	gettable      r3    r0    k4 ; k4 = "_reskin"
+.line	85	concat        r2    r2    r3
+.line	86	gettabup      r3    u0    k5 ; k5 = "application"
+.line	86	gettable      r3    r3    k6 ; k6 = "background_file"
+.line	86	move          r4    r2
+.line	86	call          r3     2     2
+.line	86	settable      r1    k2    r3 ; k2 = "background"
+.line	87	gettable      r3    r0    k0 ; k0 = "root"
+.line	87	self          r3    r3    k1 ; k1 = "findWidget"
+.line	87	loadk         r5    k7 ; k7 = "title"
+.line	87	call          r3     3     2
+.line	87	gettabup      r4    u0    k9 ; k9 = "TRSTR"
+.line	87	loadk         r5   k10 ; k10 = "twiste_choose.title."
+.line	87	gettable      r6    r0    k4 ; k4 = "_reskin"
+.line	87	concat        r5    r5    r6
+.line	87	gettable      r4    r4    r5
+.line	87	settable      r3    k8    r4 ; k8 = "caption"
+.line	88	return        r0     1
+
+.function	main/f5
+
+.linedefined	90
+.lastlinedefined	92
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.constant	k0	"close"
+
+.line	91	self          r1    r0    k0 ; k0 = "close"
+.line	91	call          r1     2     1
+.line	92	return        r0     1
+
+.function	main/f6
+
+.linedefined	94
+.lastlinedefined	133
+.numparams	2
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	5	true
+
+.constant	k0	"rewards_data"
+.constant	k1	"instance"
+.constant	k2	"get_user_profile_data"
+.constant	k3	"twiste_choose_choose_"
+.constant	k4	"idx"
+.constant	k5	"ipairs"
+.constant	k6	"def"
+.constant	k7	"rewards"
+.constant	k8	"n"
+.constant	k9	"slots"
+.constant	k10	"reward_id"
+.constant	k11	"id"
+.constant	k12	"reward_amount"
+.constant	k13	"amount"
+.constant	k14	"reward_type"
+.constant	k15	"type"
+.constant	k16	"reward_tag"
+.constant	k17	"tag"
+.constant	k18	"legend"
+.constant	k19	"pet"
+.constant	k20	"common_soul_stone"
+.constant	k21	"titan_soul_stone"
+.constant	k22	"legend_titan_soul_stone"
+.constant	k23	"item"
+.constant	k24	"items"
+.constant	k25	"by_id"
+.constant	k26	"choosen"
+.constant	k27	"clear_profile"
+
+.line	95	gettable      r2    r0    k0 ; k0 = "rewards_data"
+.line	95	gettable      r2    r2    r1
+.line	96	gettabup      r3    u0    k1 ; k1 = "instance"
+.line	97	self          r4    r3    k2 ; k2 = "get_user_profile_dat" (truncated)
+.line	97	loadk         r6    k3 ; k3 = "twiste_choose_choose" (truncated)
+.line	97	gettable      r7    r2    k4 ; k4 = "idx"
+.line	97	concat        r6    r6    r7
+.line	97	call          r4     3     2
+.line	97	test          r4     1
+.line	97	jmp            0   l12
+.line	97	newtable      r4     0     0
+.label	l12
+.line	98	loadbool      r5     1     0
+.line	99	gettabup      r6    u1    k5 ; k5 = "ipairs"
+.line	99	move          r7    r4
+.line	99	call          r6     2     4
+.line	99	jmp            0   l78
+.label	l17
+.line	100	gettable     r11    r2    k6 ; k6 = "def"
+.line	100	gettable     r11   r11    k7 ; k7 = "rewards"
+.line	100	gettable     r12   r10    k8 ; k8 = "n"
+.line	100	gettable     r11   r11   r12
+.line	101	test         r11     0
+.line	101	jmp            0   l27
+.line	101	gettable     r12    r2    k6 ; k6 = "def"
+.line	101	gettable     r12   r12    k9 ; k9 = "slots"
+.line	101	lt             0   r12    r9
+.line	101	jmp            0   l29
+.label	l27
+.line	102	loadbool      r5     0     0
+.line	102	jmp            0   l80
+.label	l29
+.line	106	newtable     r12     0     5
+.line	107	gettable     r13   r11   k11 ; k11 = "id"
+.line	107	settable     r12   k10   r13 ; k10 = "reward_id"
+.line	108	gettable     r13   r11   k13 ; k13 = "amount"
+.line	108	settable     r12   k12   r13 ; k12 = "reward_amount"
+.line	109	gettable     r13   r11   k15 ; k15 = "type"
+.line	109	settable     r12   k14   r13 ; k14 = "reward_type"
+.line	110	gettable     r13   r11   k17 ; k17 = "tag"
+.line	110	settable     r12   k16   r13 ; k16 = "reward_tag"
+.line	111	gettable     r13   r11    k8 ; k8 = "n"
+.line	111	settable     r12    k8   r13 ; k8 = "n"
+.line	113	gettable     r13   r11   k17 ; k17 = "tag"
+.line	113	eq             1   r13   k18 ; k18 = "legend"
+.line	113	jmp            0   l55
+.line	114	gettable     r13   r11   k17 ; k17 = "tag"
+.line	114	eq             1   r13   k19 ; k19 = "pet"
+.line	114	jmp            0   l55
+.line	115	gettable     r13   r11   k17 ; k17 = "tag"
+.line	115	eq             1   r13   k20 ; k20 = "common_soul_stone"
+.line	115	jmp            0   l55
+.line	116	gettable     r13   r11   k17 ; k17 = "tag"
+.line	116	eq             1   r13   k21 ; k21 = "titan_soul_stone"
+.line	116	jmp            0   l55
+.line	117	gettable     r13   r11   k17 ; k17 = "tag"
+.line	117	eq             0   r13   k22 ; k22 = "legend_titan_soul_st" (truncated)
+.line	117	jmp            0   l67
+.label	l55
+.line	119	gettable     r13   r10   k11 ; k11 = "id"
+.line	119	settable     r12   k10   r13 ; k10 = "reward_id"
+.line	120	gettabup     r13    u2   k14 ; k14 = "reward_type"
+.line	120	gettable     r13   r13   k23 ; k23 = "item"
+.line	120	settable     r12   k14   r13 ; k14 = "reward_type"
+.line	121	gettabup     r13    u3   k24 ; k24 = "items"
+.line	121	gettable     r13   r13   k25 ; k25 = "by_id"
+.line	121	gettable     r14   r10   k11 ; k11 = "id"
+.line	121	gettable     r13   r13   r14
+.line	122	test         r13     1
+.line	122	jmp            0   l67
+.line	123	loadbool      r5     0     0
+.label	l67
+.line	126	gettable     r13    r0   k26 ; k26 = "choosen"
+.line	126	gettable     r14    r0   k26 ; k26 = "choosen"
+.line	126	gettable     r14   r14    r1
+.line	126	test         r14     1
+.line	126	jmp            0   l73
+.line	126	newtable     r14     0     0
+.label	l73
+.line	126	settable     r13    r1   r14
+.line	127	gettable     r13    r0   k26 ; k26 = "choosen"
+.line	127	gettable     r13   r13    r1
+.line	127	gettable     r14   r10    k4 ; k4 = "idx"
+.line	127	settable     r13   r14   r12
+.label	l78
+.line	99	tforcall      r6     2
+.line	99	tforloop      r8   l17
+.label	l80
+.line	129	test          r5     1
+.line	129	jmp            0   l88
+.line	130	gettable      r6    r0   k26 ; k26 = "choosen"
+.line	130	newtable      r7     0     0
+.line	130	settable      r6    r1    r7
+.line	131	self          r6    r0   k27 ; k27 = "clear_profile"
+.line	131	move          r8    r1
+.line	131	call          r6     3     1
+.label	l88
+.line	133	return        r0     1
+
+.function	main/f7
+
+.linedefined	135
+.lastlinedefined	145
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	0
+.constant	k2	"rewards_data"
+.constant	k3	"set_user_profile_data"
+.constant	k4	"twiste_choose_choose_"
+.constant	k5	"idx"
+.constant	k6	1
+
+.line	136	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	137	test          r1     0
+.line	137	jmp            0   l15
+.line	137	lt             0    k1    r1 ; k1 = 0
+.line	137	jmp            0   l15
+.line	138	gettable      r3    r0    k2 ; k2 = "rewards_data"
+.line	138	gettable      r3    r3    r1
+.line	139	self          r4    r2    k3 ; k3 = "set_user_profile_dat" (truncated)
+.line	139	loadk         r6    k4 ; k4 = "twiste_choose_choose" (truncated)
+.line	139	gettable      r7    r3    k5 ; k5 = "idx"
+.line	139	concat        r6    r6    r7
+.line	139	newtable      r7     0     0
+.line	139	call          r4     4     1
+.line	139	jmp            0   l27
+.label	l15
+.line	141	loadk         r3    k6 ; k6 = 1
+.line	141	gettable      r4    r0    k2 ; k2 = "rewards_data"
+.line	141	len           r4    r4
+.line	141	loadk         r5    k6 ; k6 = 1
+.line	141	forprep       r3   l26
+.label	l20
+.line	142	self          r7    r2    k3 ; k3 = "set_user_profile_dat" (truncated)
+.line	142	loadk         r9    k4 ; k4 = "twiste_choose_choose" (truncated)
+.line	142	move         r10    r6
+.line	142	concat        r9    r9   r10
+.line	142	newtable     r10     0     0
+.line	142	call          r7     4     1
+.label	l26
+.line	141	forloop       r3   l20
+.label	l27
+.line	145	return        r0     1
+
+.function	main/f8
+
+.linedefined	147
+.lastlinedefined	155
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"list"
+.constant	k3	"x"
+.constant	k4	0
+.constant	k5	"y"
+.constant	k6	"create_pack_w"
+.constant	k7	1
+.constant	k8	"rewards_data"
+.constant	k9	"canvasSize"
+.constant	k10	"MyGUI"
+.constant	k11	"IntSize"
+.constant	k12	4
+.constant	k13	"height"
+
+.line	148	gettable      r1    r0    k0 ; k0 = "root"
+.line	148	self          r1    r1    k1 ; k1 = "findWidget"
+.line	148	loadk         r3    k2 ; k2 = "list"
+.line	148	call          r1     3     2
+.line	149	newtable      r2     0     2
+.line	149	settable      r2    k3    k4 ; k4 = 0
+.line	149	settable      r2    k5    k4 ; k4 = 0
+.line	150	self          r3    r0    k6 ; k6 = "create_pack_w"
+.line	150	move          r5    r1
+.line	150	move          r6    r2
+.line	150	loadk         r7    k4 ; k4 = 0
+.line	150	call          r3     5     1
+.line	151	loadk         r3    k7 ; k7 = 1
+.line	151	gettable      r4    r0    k8 ; k8 = "rewards_data"
+.line	151	len           r4    r4
+.line	151	loadk         r5    k7 ; k7 = 1
+.line	151	forprep       r3   l23
+.label	l18
+.line	152	self          r7    r0    k6 ; k6 = "create_pack_w"
+.line	152	move          r9    r1
+.line	152	move         r10    r2
+.line	152	move         r11    r6
+.line	152	call          r7     5     1
+.label	l23
+.line	151	forloop       r3   l18
+.line	154	gettabup      r3    u0   k10 ; k10 = "MyGUI"
+.line	154	gettable      r3    r3   k11 ; k11 = "IntSize"
+.line	154	gettable      r4    r2    k3 ; k3 = "x"
+.line	154	add           r4    r4   k12 ; k12 = 4
+.line	154	gettable      r5    r1    k9 ; k9 = "canvasSize"
+.line	154	gettable      r5    r5   k13 ; k13 = "height"
+.line	154	call          r3     3     2
+.line	154	settable      r1    k9    r3 ; k9 = "canvasSize"
+.line	155	return        r0     1
+
+.function	main/f9
+
+.linedefined	157
+.lastlinedefined	174
+.numparams	4
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	0
+.constant	k1	"layout_free_pack"
+.constant	k2	"layout_pack"
+.constant	k3	128
+.constant	k4	240
+.constant	k5	"createWidget"
+.constant	k6	"Widget"
+.constant	k7	"PanelEmpty"
+.constant	k8	"MyGUI"
+.constant	k9	"IntCoord"
+.constant	k10	"x"
+.constant	k11	"y"
+.constant	k12	"Align"
+.constant	k13	"container_"
+.constant	k14	"LayoutManager"
+.constant	k15	"getInstancePtr"
+.constant	k16	"loadLayout"
+.constant	k17	""
+.constant	k18	1
+.constant	k19	"inheritsPick"
+.constant	k20	true
+.constant	k21	"findWidget"
+.constant	k22	"buy_btn"
+.constant	k23	"set_frame"
+.constant	k24	"set_packs"
+.constant	k25	"set_daily_reward_panel"
+.constant	k26	"size"
+.constant	k27	"width"
+
+.line	158	eq             0    r3    k0 ; k0 = 0
+.line	158	jmp            0    l6
+.line	158	gettable      r4    r0    k1 ; k1 = "layout_free_pack"
+.line	158	test          r4     1
+.line	158	jmp            0    l7
+.label	l6
+.line	158	gettable      r4    r0    k2 ; k2 = "layout_pack"
+.label	l7
+.line	159	loadk         r5    k3 ; k3 = 128
+.line	159	loadk         r6    k4 ; k4 = 240
+.line	160	self          r7    r1    k5 ; k5 = "createWidget"
+.line	160	loadk         r9    k6 ; k6 = "Widget"
+.line	160	loadk        r10    k7 ; k7 = "PanelEmpty"
+.line	160	gettabup     r11    u0    k8 ; k8 = "MyGUI"
+.line	160	gettable     r11   r11    k9 ; k9 = "IntCoord"
+.line	160	gettable     r12    r2   k10 ; k10 = "x"
+.line	160	gettable     r13    r2   k11 ; k11 = "y"
+.line	160	move         r14    r5
+.line	160	move         r15    r6
+.line	160	call         r11     5     2
+.line	160	gettabup     r12    u0    k8 ; k8 = "MyGUI"
+.line	160	gettable     r12   r12   k12 ; k12 = "Align"
+.line	160	call         r12     1     2
+.line	160	loadk        r13   k13 ; k13 = "container_"
+.line	160	move         r14    r3
+.line	160	concat       r13   r13   r14
+.line	160	call          r7     7     2
+.line	161	gettabup      r8    u0    k8 ; k8 = "MyGUI"
+.line	161	gettable      r8    r8   k14 ; k14 = "LayoutManager"
+.line	161	gettable      r8    r8   k15 ; k15 = "getInstancePtr"
+.line	161	call          r8     1     2
+.line	161	self          r8    r8   k16 ; k16 = "loadLayout"
+.line	161	move         r10    r4
+.line	161	loadk        r11   k17 ; k17 = ""
+.line	161	move         r12    r7
+.line	161	call          r8     5     2
+.line	161	gettable      r8    r8   k18 ; k18 = 1
+.line	162	settable      r8   k19   k20 ; k20 = true
+.line	163	settable      r7   k19   k20 ; k20 = true
+.line	164	self          r9    r7   k21 ; k21 = "findWidget"
+.line	164	loadk        r11   k22 ; k22 = "buy_btn"
+.line	164	call          r9     3     2
+.line	165	self         r10    r0   k23 ; k23 = "set_frame"
+.line	165	move         r12    r3
+.line	165	move         r13    r7
+.line	165	call         r10     4     1
+.line	167	lt             0    k0    r3 ; k0 = 0
+.line	167	jmp            0   l55
+.line	168	self         r10    r0   k24 ; k24 = "set_packs"
+.line	168	move         r12    r7
+.line	168	move         r13    r3
+.line	168	move         r14    r9
+.line	168	move         r15    r1
+.line	168	move         r16    r8
+.line	168	call         r10     7     1
+.line	168	jmp            0   l58
+.label	l55
+.line	170	self         r10    r0   k25 ; k25 = "set_daily_reward_pan" (truncated)
+.line	170	move         r12    r7
+.line	170	call         r10     3     1
+.label	l58
+.line	173	gettable     r10    r2   k10 ; k10 = "x"
+.line	173	gettable     r11    r8   k26 ; k26 = "size"
+.line	173	gettable     r11   r11   k27 ; k27 = "width"
+.line	173	add          r10   r10   r11
+.line	173	settable      r2   k10   r10 ; k10 = "x"
+.line	174	return        r0     1
+
+.function	main/f10
+
+.linedefined	176
+.lastlinedefined	196
+.numparams	6
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"rewards_data"
+.constant	k1	"def"
+.constant	k2	"donate"
+.constant	k3	"findWidget"
+.constant	k4	"vip_points_tb"
+.constant	k5	"caption"
+.constant	k6	"format"
+.constant	k7	"TRSTR"
+.constant	k8	"vip_shop.base_gems_format"
+.constant	k9	"points"
+.constant	k10	"vip_points"
+.constant	k11	"gems"
+.constant	k12	"title"
+.constant	k13	"twiste_choose.name_pack_"
+.constant	k14	"idx"
+.constant	k15	"load_from_profile"
+.constant	k16	"update_buy_btn"
+.constant	k17	"fill_static_rewards"
+.constant	k18	"create_rewards"
+.constant	k19	"setup_button_click"
+.constant	k20	"is_available"
+.constant	k21	"set_unactive_pack"
+
+.line	177	gettable      r6    r0    k0 ; k0 = "rewards_data"
+.line	177	gettable      r6    r6    r2
+.line	178	gettable      r7    r6    k1 ; k1 = "def"
+.line	178	gettable      r7    r7    k2 ; k2 = "donate"
+.line	179	self          r8    r1    k3 ; k3 = "findWidget"
+.line	179	loadk        r10    k4 ; k4 = "vip_points_tb"
+.line	179	call          r8     3     2
+.line	179	gettabup      r9    u0    k6 ; k6 = "format"
+.line	179	newtable     r10     1     1
+.line	180	gettabup     r11    u1    k7 ; k7 = "TRSTR"
+.line	180	gettable     r11   r11    k8 ; k8 = "vip_shop.base_gems_f" (truncated)
+.line	181	gettable     r12    r7   k10 ; k10 = "vip_points"
+.line	181	test         r12     1
+.line	181	jmp            0   l16
+.line	181	gettable     r12    r7   k11 ; k11 = "gems"
+.label	l16
+.line	181	settable     r10    k9   r12 ; k9 = "points"
+.line	182	setlist      r10     1     1
+.line	179	call          r9     2     2
+.line	182	settable      r8    k5    r9 ; k5 = "caption"
+.line	183	self          r8    r1    k3 ; k3 = "findWidget"
+.line	183	loadk        r10   k12 ; k12 = "title"
+.line	183	call          r8     3     2
+.line	183	gettabup      r9    u1    k7 ; k7 = "TRSTR"
+.line	183	loadk        r10   k13 ; k13 = "twiste_choose.name_p" (truncated)
+.line	183	gettable     r11    r6   k14 ; k14 = "idx"
+.line	183	concat       r10   r10   r11
+.line	183	gettable      r9    r9   r10
+.line	183	settable      r8    k5    r9 ; k5 = "caption"
+.line	185	self          r8    r0   k15 ; k15 = "load_from_profile"
+.line	185	move         r10    r2
+.line	185	call          r8     3     1
+.line	186	self          r8    r0   k16 ; k16 = "update_buy_btn"
+.line	186	move         r10    r3
+.line	186	move         r11    r2
+.line	186	call          r8     4     1
+.line	187	self          r8    r0   k17 ; k17 = "fill_static_rewards"
+.line	187	move         r10    r1
+.line	187	move         r11    r2
+.line	187	call          r8     4     1
+.line	188	self          r8    r0   k18 ; k18 = "create_rewards"
+.line	188	move         r10    r4
+.line	188	move         r11    r2
+.line	188	move         r12    r5
+.line	188	move         r13    r1
+.line	188	call          r8     6     1
+.line	190	gettabup      r8    u2   k19 ; k19 = "setup_button_click"
+.line	190	move          r9    r3
+.line	192	closure      r10    f0
+.line	190	call          r8     3     1
+.line	193	gettable      r8    r6   k20 ; k20 = "is_available"
+.line	193	test          r8     1
+.line	193	jmp            0   l56
+.line	194	self          r8    r0   k21 ; k21 = "set_unactive_pack"
+.line	194	move         r10    r1
+.line	194	call          r8     3     1
+.label	l56
+.line	196	return        r0     1
+
+.function	main/f10/f0
+
+.linedefined	190
+.lastlinedefined	192
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	true
+.upvalue	null	3	true
+.upvalue	null	2	true
+.upvalue	null	1	true
+
+.constant	k0	"on_buy_btn_MouseButtonClick"
+
+.line	191	getupval      r0    u0
+.line	191	self          r0    r0    k0 ; k0 = "on_buy_btn_MouseButt" (truncated)
+.line	191	getupval      r2    u1
+.line	191	getupval      r3    u2
+.line	191	getupval      r4    u3
+.line	191	call          r0     5     1
+.line	192	return        r0     1
+
+.function	main/f11
+
+.linedefined	198
+.lastlinedefined	210
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.constant	k0	"rewards_data"
+.constant	k1	"idx"
+.constant	k2	0
+.constant	k3	"findWidget"
+.constant	k4	"blue_frame"
+.constant	k5	"yellow_frame"
+.constant	k6	5
+.constant	k7	"visible"
+.constant	k8	true
+.constant	k9	false
+
+.line	199	gettable      r3    r0    k0 ; k0 = "rewards_data"
+.line	199	gettable      r3    r3    r1
+.line	199	test          r3     1
+.line	199	jmp            0    l6
+.line	199	newtable      r3     0     0
+.label	l6
+.line	200	gettable      r4    r3    k1 ; k1 = "idx"
+.line	200	test          r4     1
+.line	200	jmp            0   l10
+.line	200	loadk         r4    k2 ; k2 = 0
+.label	l10
+.line	201	self          r5    r2    k3 ; k3 = "findWidget"
+.line	201	loadk         r7    k4 ; k4 = "blue_frame"
+.line	201	call          r5     3     2
+.line	202	self          r6    r2    k3 ; k3 = "findWidget"
+.line	202	loadk         r8    k5 ; k5 = "yellow_frame"
+.line	202	call          r6     3     2
+.line	203	lt             0    r4    k6 ; k6 = 5
+.line	203	jmp            0   l21
+.line	204	settable      r5    k7    k8 ; k8 = true
+.line	205	settable      r6    k7    k9 ; k9 = false
+.line	205	jmp            0   l23
+.label	l21
+.line	207	settable      r6    k7    k8 ; k8 = true
+.line	208	settable      r5    k7    k9 ; k9 = false
+.label	l23
+.line	210	return        r0     1
+
+.function	main/f12
+
+.linedefined	212
+.lastlinedefined	242
+.numparams	5
+.is_vararg	0
+.maxstacksize	22
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"widgets"
+.constant	k1	"findWidget"
+.constant	k2	"container"
+.constant	k3	"buy_btn"
+.constant	k4	"destroyAllChilds"
+.constant	k5	"get_rewards_pos"
+.constant	k6	"rewards_data"
+.constant	k7	"def"
+.constant	k8	"slots"
+.constant	k9	1
+.constant	k10	"MyGUI"
+.constant	k11	"LayoutManager"
+.constant	k12	"getInstancePtr"
+.constant	k13	"loadLayout"
+.constant	k14	"ui/actions/twiste_choose/reward_cell.layout"
+.constant	k15	""
+.constant	k16	"position"
+.constant	k17	0
+.constant	k18	2
+.constant	k19	"empty"
+.constant	k20	"full"
+.constant	k21	"eventMouseButtonClick"
+.constant	k22	"update_reward"
+.constant	k23	"icon_reselect"
+
+.line	213	gettable      r5    r0    k0 ; k0 = "widgets"
+.line	213	newtable      r6     0     0
+.line	213	settable      r5    r2    r6
+.line	215	self          r5    r4    k1 ; k1 = "findWidget"
+.line	215	loadk         r7    k2 ; k2 = "container"
+.line	215	call          r5     3     2
+.line	216	self          r6    r4    k1 ; k1 = "findWidget"
+.line	216	loadk         r8    k3 ; k3 = "buy_btn"
+.line	216	call          r6     3     2
+.line	217	self          r7    r5    k4 ; k4 = "destroyAllChilds"
+.line	217	call          r7     2     1
+.line	218	self          r7    r0    k5 ; k5 = "get_rewards_pos"
+.line	218	move          r9    r2
+.line	218	call          r7     3     2
+.line	219	gettable      r8    r0    k6 ; k6 = "rewards_data"
+.line	219	gettable      r8    r8    r2
+.line	220	gettable      r9    r8    k7 ; k7 = "def"
+.line	220	gettable      r9    r9    k8 ; k8 = "slots"
+.line	221	loadk        r10    k9 ; k9 = 1
+.line	221	move         r11    r9
+.line	221	loadk        r12    k9 ; k9 = 1
+.line	221	forprep      r10   l76
+.label	l23
+.line	222	gettabup     r14    u0   k10 ; k10 = "MyGUI"
+.line	222	gettable     r14   r14   k11 ; k11 = "LayoutManager"
+.line	222	gettable     r14   r14   k12 ; k12 = "getInstancePtr"
+.line	222	call         r14     1     2
+.line	222	self         r14   r14   k13 ; k13 = "loadLayout"
+.line	222	loadk        r16   k14 ; k14 = "ui/actions/twiste_ch" (truncated)
+.line	222	loadk        r17   k15 ; k15 = ""
+.line	222	move         r18    r5
+.line	222	call         r14     5     2
+.line	222	gettable     r14   r14    k9 ; k9 = 1
+.line	223	gettable     r15    r7   r13
+.line	223	test         r15     1
+.line	223	jmp            0   l37
+.line	223	newtable     r15     0     0
+.label	l37
+.line	224	newtable     r16     2     0
+.line	224	gettable     r17   r15    k9 ; k9 = 1
+.line	224	test         r17     1
+.line	224	jmp            0   l42
+.line	224	loadk        r17   k17 ; k17 = 0
+.label	l42
+.line	224	gettable     r18   r15   k18 ; k18 = 2
+.line	224	test         r18     1
+.line	224	jmp            0   l46
+.line	224	loadk        r18   k17 ; k17 = 0
+.label	l46
+.line	224	setlist      r16     2     1
+.line	224	settable     r14   k16   r16 ; k16 = "position"
+.line	225	self         r16   r14    k1 ; k1 = "findWidget"
+.line	225	loadk        r18   k19 ; k19 = "empty"
+.line	225	call         r16     3     2
+.line	226	self         r17   r14    k1 ; k1 = "findWidget"
+.line	226	loadk        r19   k20 ; k20 = "full"
+.line	226	call         r17     3     2
+.line	227	self         r18   r16   k21 ; k21 = "eventMouseButtonClic" (truncated)
+.line	229	closure      r20    f0
+.line	227	call         r18     3     1
+.line	230	self         r18   r17   k21 ; k21 = "eventMouseButtonClic" (truncated)
+.line	232	closure      r20    f1
+.line	230	call         r18     3     1
+.line	233	gettable     r18    r0    k0 ; k0 = "widgets"
+.line	233	gettable     r18   r18    r2
+.line	233	settable     r18   r13   r14
+.line	234	self         r18    r0   k22 ; k22 = "update_reward"
+.line	234	move         r20    r2
+.line	234	move         r21   r13
+.line	234	call         r18     4     1
+.line	235	self         r18   r14    k1 ; k1 = "findWidget"
+.line	235	loadk        r20   k23 ; k23 = "icon_reselect"
+.line	235	call         r18     3     2
+.line	236	test         r18     0
+.line	236	jmp           14   l76
+.line	237	self         r19   r18   k21 ; k21 = "eventMouseButtonClic" (truncated)
+.line	239	closure      r21    f2
+.line	237	call         r19     3     1
+.line	240	jmp           14   l76
+.label	l76
+.line	221	forloop      r10   l23
+.line	242	return        r0     1
+
+.function	main/f12/f0
+
+.linedefined	227
+.lastlinedefined	229
+.numparams	0
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	true
+.upvalue	null	13	true
+.upvalue	null	1	true
+.upvalue	null	2	true
+.upvalue	null	6	true
+
+.constant	k0	"on_reward_cell_click"
+
+.line	228	getupval      r0    u0
+.line	228	self          r0    r0    k0 ; k0 = "on_reward_cell_click"
+.line	228	getupval      r2    u1
+.line	228	getupval      r3    u2
+.line	228	getupval      r4    u3
+.line	228	getupval      r5    u4
+.line	228	call          r0     6     1
+.line	229	return        r0     1
+
+.function	main/f12/f1
+
+.linedefined	230
+.lastlinedefined	232
+.numparams	0
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	true
+.upvalue	null	13	true
+.upvalue	null	1	true
+.upvalue	null	2	true
+.upvalue	null	6	true
+
+.constant	k0	"on_reward_cell_click"
+
+.line	231	getupval      r0    u0
+.line	231	self          r0    r0    k0 ; k0 = "on_reward_cell_click"
+.line	231	getupval      r2    u1
+.line	231	getupval      r3    u2
+.line	231	getupval      r4    u3
+.line	231	getupval      r5    u4
+.line	231	call          r0     6     1
+.line	232	return        r0     1
+
+.function	main/f12/f2
+
+.linedefined	237
+.lastlinedefined	239
+.numparams	0
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	true
+.upvalue	null	13	true
+.upvalue	null	1	true
+.upvalue	null	2	true
+.upvalue	null	6	true
+
+.constant	k0	"on_reward_cell_click"
+
+.line	238	getupval      r0    u0
+.line	238	self          r0    r0    k0 ; k0 = "on_reward_cell_click"
+.line	238	getupval      r2    u1
+.line	238	getupval      r3    u2
+.line	238	getupval      r4    u3
+.line	238	getupval      r5    u4
+.line	238	call          r0     6     1
+.line	239	return        r0     1
+
+.function	main/f13
+
+.linedefined	244
+.lastlinedefined	266
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.constant	k0	2
+.constant	k1	5
+.constant	k2	0
+.constant	k3	60
+.constant	k4	3
+.constant	k5	32
+.constant	k6	50
+.constant	k7	4
+.constant	k8	"rewards_data"
+.constant	k9	"def"
+.constant	k10	"slots"
+
+.line	245	newtable      r2     0     3
+.line	246	newtable      r3     2     0
+.line	246	newtable      r4     2     0
+.line	247	loadk         r5    k1 ; k1 = 5
+.line	247	loadk         r6    k2 ; k2 = 0
+.line	247	setlist       r4     2     1
+.line	247	newtable      r5     2     0
+.line	248	loadk         r6    k3 ; k3 = 60
+.line	248	loadk         r7    k2 ; k2 = 0
+.line	248	setlist       r5     2     1
+.line	249	setlist       r3     2     1
+.line	249	settable      r2    k0    r3 ; k0 = 2
+.line	250	newtable      r3     3     0
+.line	250	newtable      r4     2     0
+.line	251	loadk         r5    k1 ; k1 = 5
+.line	251	loadk         r6    k2 ; k2 = 0
+.line	251	setlist       r4     2     1
+.line	251	newtable      r5     2     0
+.line	252	loadk         r6    k3 ; k3 = 60
+.line	252	loadk         r7    k2 ; k2 = 0
+.line	252	setlist       r5     2     1
+.line	252	newtable      r6     2     0
+.line	253	loadk         r7    k5 ; k5 = 32
+.line	253	loadk         r8    k6 ; k6 = 50
+.line	253	setlist       r6     2     1
+.line	254	setlist       r3     3     1
+.line	254	settable      r2    k4    r3 ; k4 = 3
+.line	255	newtable      r3     4     0
+.line	255	newtable      r4     2     0
+.line	256	loadk         r5    k1 ; k1 = 5
+.line	256	loadk         r6    k2 ; k2 = 0
+.line	256	setlist       r4     2     1
+.line	256	newtable      r5     2     0
+.line	257	loadk         r6    k3 ; k3 = 60
+.line	257	loadk         r7    k2 ; k2 = 0
+.line	257	setlist       r5     2     1
+.line	257	newtable      r6     2     0
+.line	258	loadk         r7    k1 ; k1 = 5
+.line	258	loadk         r8    k6 ; k6 = 50
+.line	258	setlist       r6     2     1
+.line	258	newtable      r7     2     0
+.line	259	loadk         r8    k3 ; k3 = 60
+.line	259	loadk         r9    k6 ; k6 = 50
+.line	259	setlist       r7     2     1
+.line	260	setlist       r3     4     1
+.line	260	settable      r2    k7    r3 ; k7 = 4
+.line	263	gettable      r3    r0    k8 ; k8 = "rewards_data"
+.line	263	gettable      r3    r3    r1
+.line	264	gettable      r4    r3    k9 ; k9 = "def"
+.line	264	gettable      r4    r4   k10 ; k10 = "slots"
+.line	265	gettable      r5    r2    r4
+.line	265	test          r5     1
+.line	265	jmp            0   l55
+.line	265	newtable      r5     0     0
+.label	l55
+.line	265	return        r5     2
+.line	266	return        r0     1
+
+.function	main/f14
+
+.linedefined	268
+.lastlinedefined	303
+.numparams	3
+.is_vararg	0
+.maxstacksize	16
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	1	true
+.upvalue	null	5	true
+.upvalue	null	9	true
+.upvalue	null	7	true
+
+.constant	k0	"choosen"
+.constant	k1	"widgets"
+.constant	k2	"rewards_data"
+.constant	k3	"findWidget"
+.constant	k4	"empty"
+.constant	k5	"full"
+.constant	k6	"icon_reselect"
+.constant	k7	"visible"
+.constant	k8	"blue_frame"
+.constant	k9	"fill_reward"
+.constant	k10	"item_animation"
+.constant	k11	false
+.constant	k12	"reward_type"
+.constant	k13	"item"
+.constant	k14	"get_hero_with_stone"
+.constant	k15	"reward_id"
+.constant	k16	"get_titan_with_stone"
+.constant	k17	"is_premium"
+.constant	k18	"id"
+.constant	k19	"object"
+.constant	k20	"create_legend_animation"
+.constant	k21	"thread"
+.constant	k22	"scale"
+.constant	k23	0.3
+.constant	k24	true
+.constant	k25	"is_available"
+
+.line	269	gettable      r3    r0    k0 ; k0 = "choosen"
+.line	269	gettable      r4    r0    k0 ; k0 = "choosen"
+.line	269	gettable      r4    r4    r1
+.line	269	test          r4     1
+.line	269	jmp            0    l7
+.line	269	newtable      r4     0     0
+.label	l7
+.line	269	settable      r3    r1    r4
+.line	270	gettable      r3    r0    k1 ; k1 = "widgets"
+.line	270	gettable      r3    r3    r1
+.line	270	gettable      r3    r3    r2
+.line	271	test          r3     1
+.line	271	jmp            0   l14
+.line	272	return        r0     1
+.label	l14
+.line	274	gettable      r4    r0    k2 ; k2 = "rewards_data"
+.line	274	gettable      r4    r4    r1
+.line	275	gettable      r5    r0    k0 ; k0 = "choosen"
+.line	275	gettable      r5    r5    r1
+.line	275	gettable      r5    r5    r2
+.line	276	self          r6    r3    k3 ; k3 = "findWidget"
+.line	276	loadk         r8    k4 ; k4 = "empty"
+.line	276	call          r6     3     2
+.line	277	self          r7    r3    k3 ; k3 = "findWidget"
+.line	277	loadk         r9    k5 ; k5 = "full"
+.line	277	call          r7     3     2
+.line	278	self          r8    r3    k3 ; k3 = "findWidget"
+.line	278	loadk        r10    k6 ; k6 = "icon_reselect"
+.line	278	call          r8     3     2
+.line	279	not           r9    r5
+.line	279	settable      r6    k7    r9 ; k7 = "visible"
+.line	280	gettable      r9    r6    k7 ; k7 = "visible"
+.line	280	not           r9    r9
+.line	280	settable      r7    k7    r9 ; k7 = "visible"
+.line	281	self          r9    r3    k3 ; k3 = "findWidget"
+.line	281	loadk        r11    k8 ; k8 = "blue_frame"
+.line	281	call          r9     3     2
+.line	281	gettable     r10    r7    k7 ; k7 = "visible"
+.line	281	settable      r9    k7   r10 ; k7 = "visible"
+.line	282	test          r5     0
+.line	282	jmp            0   l85
+.line	283	self          r9    r0    k9 ; k9 = "fill_reward"
+.line	283	move         r11    r7
+.line	283	move         r12    r5
+.line	283	call          r9     4     1
+.line	284	self          r9    r3    k3 ; k3 = "findWidget"
+.line	284	loadk        r11   k10 ; k10 = "item_animation"
+.line	284	call          r9     3     2
+.line	285	settable      r9    k7   k11 ; k11 = false
+.line	286	gettable     r10    r5   k12 ; k12 = "reward_type"
+.line	286	gettabup     r11    u0   k12 ; k12 = "reward_type"
+.line	286	gettable     r11   r11   k13 ; k13 = "item"
+.line	286	eq             0   r10   r11
+.line	286	jmp            0   l85
+.line	287	getupval     r10    u1
+.line	287	self         r10   r10   k14 ; k14 = "get_hero_with_stone"
+.line	287	gettable     r12    r5   k15 ; k15 = "reward_id"
+.line	287	call         r10     3     2
+.line	288	getupval     r11    u1
+.line	288	self         r11   r11   k16 ; k16 = "get_titan_with_stone"
+.line	288	gettable     r13    r5   k15 ; k15 = "reward_id"
+.line	288	call         r11     3     2
+.line	289	test         r10     0
+.line	289	jmp            0   l68
+.line	289	gettabup     r12    u2   k17 ; k17 = "is_premium"
+.line	289	gettable     r13   r10   k18 ; k18 = "id"
+.line	289	call         r12     2     2
+.line	289	test         r12     1
+.line	289	jmp            0   l75
+.label	l68
+.line	289	test         r11     0
+.line	289	jmp            0   l85
+.line	289	gettabup     r12    u2   k17 ; k17 = "is_premium"
+.line	289	gettable     r13   r11   k18 ; k18 = "id"
+.line	289	call         r12     2     2
+.line	289	test         r12     0
+.line	289	jmp            0   l85
+.label	l75
+.line	290	gettable     r12    r9   k19 ; k19 = "object"
+.line	290	test         r12     1
+.line	290	jmp            0   l84
+.line	291	gettabup     r12    u3   k20 ; k20 = "create_legend_animat" (truncated)
+.line	291	move         r13    r3
+.line	291	gettable     r14    r0   k21 ; k21 = "thread"
+.line	291	newtable     r15     0     1
+.line	291	settable     r15   k22   k23 ; k23 = 0.3
+.line	291	call         r12     4     1
+.label	l84
+.line	293	settable      r9    k7   k24 ; k24 = true
+.label	l85
+.line	298	gettable      r9    r4   k25 ; k25 = "is_available"
+.line	298	test          r9     1
+.line	298	jmp            0   l90
+.line	299	settable      r8    k7   k11 ; k11 = false
+.line	299	jmp            0   l92
+.label	l90
+.line	301	gettable      r9    r7    k7 ; k7 = "visible"
+.line	301	settable      r8    k7    r9 ; k7 = "visible"
+.label	l92
+.line	303	return        r0     1
+
+.function	main/f15
+
+.linedefined	305
+.lastlinedefined	312
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	10	true
+
+.constant	k0	"prepear_reward_data"
+.constant	k1	"fill_event_reward"
+.constant	k2	"is_small"
+.constant	k3	true
+.constant	k4	"TextAlign"
+.constant	k5	"HCenter Bottom"
+.constant	k6	"hide_tick"
+
+.line	306	gettabup      r3    u0    k0 ; k0 = "prepear_reward_data"
+.line	306	move          r4    r2
+.line	306	call          r3     2     2
+.line	307	gettabup      r4    u0    k1 ; k1 = "fill_event_reward"
+.line	307	move          r5    r1
+.line	307	move          r6    r3
+.line	307	newtable      r7     0     3
+.line	308	settable      r7    k2    k3 ; k3 = true
+.line	309	settable      r7    k4    k5 ; k5 = "HCenter Bottom"
+.line	310	settable      r7    k6    k3 ; k3 = true
+.line	307	call          r4     4     1
+.line	312	return        r0     1
+
+.function	main/f16
+
+.linedefined	314
+.lastlinedefined	335
+.numparams	5
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	10	true
+.upvalue	null	0	false
+
+.constant	k0	"rewards_data"
+.constant	k1	"is_available"
+.constant	k2	"choosen"
+.constant	k3	"widgets"
+.constant	k4	"prepear_reward_data"
+.constant	k5	"on_reward_click"
+.constant	k6	"start_thread"
+
+.line	315	gettable      r5    r0    k0 ; k0 = "rewards_data"
+.line	315	gettable      r5    r5    r3
+.line	316	gettable      r6    r5    k1 ; k1 = "is_available"
+.line	316	test          r6     1
+.line	316	jmp            0   l26
+.line	317	gettable      r6    r0    k2 ; k2 = "choosen"
+.line	317	gettable      r6    r6    r3
+.line	317	test          r6     1
+.line	317	jmp            0   l11
+.line	317	newtable      r6     0     0
+.label	l11
+.line	318	gettable      r7    r0    k3 ; k3 = "widgets"
+.line	318	gettable      r7    r7    r3
+.line	318	test          r7     1
+.line	318	jmp            0   l16
+.line	318	newtable      r7     0     0
+.label	l16
+.line	318	gettable      r7    r7    r1
+.line	319	gettable      r8    r6    r1
+.line	320	gettabup      r9    u0    k4 ; k4 = "prepear_reward_data"
+.line	320	move         r10    r8
+.line	320	call          r9     2     2
+.line	321	self         r10    r0    k5 ; k5 = "on_reward_click"
+.line	321	move         r12    r7
+.line	321	move         r13    r9
+.line	321	call         r10     4     1
+.line	321	jmp            0   l29
+.label	l26
+.line	323	self          r6    r0    k6 ; k6 = "start_thread"
+.line	333	closure       r8    f0
+.line	323	call          r6     3     1
+.label	l29
+.line	335	return        r0     1
+
+.function	main/f16/f0
+
+.linedefined	323
+.lastlinedefined	333
+.numparams	0
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	1	false
+.upvalue	null	5	true
+.upvalue	null	0	true
+.upvalue	null	3	true
+.upvalue	null	1	true
+.upvalue	null	4	true
+
+.constant	k0	"require"
+.constant	k1	"window.actions.twiste_choose.list"
+.constant	k2	"def"
+.constant	k3	"rewards"
+.constant	k4	"show"
+.constant	k5	"wait_close"
+.constant	k6	"accepted"
+.constant	k7	"choosen"
+.constant	k8	"save_in_profile"
+.constant	k9	"update_reward"
+.constant	k10	"update_buy_btn"
+
+.line	324	gettabup      r0    u0    k0 ; k0 = "require"
+.line	324	loadk         r1    k1 ; k1 = "window.actions.twist" (truncated)
+.line	324	call          r0     2     2
+.line	324	gettabup      r1    u1    k2 ; k2 = "def"
+.line	324	gettable      r1    r1    k3 ; k3 = "rewards"
+.line	324	call          r0     2     2
+.line	325	self          r1    r0    k4 ; k4 = "show"
+.line	325	call          r1     2     1
+.line	326	self          r1    r0    k5 ; k5 = "wait_close"
+.line	326	call          r1     2     1
+.line	327	gettable      r1    r0    k6 ; k6 = "accepted"
+.line	327	test          r1     0
+.line	327	jmp            0   l36
+.line	328	gettabup      r1    u2    k7 ; k7 = "choosen"
+.line	328	getupval      r2    u3
+.line	328	gettable      r1    r1    r2
+.line	328	getupval      r2    u4
+.line	328	gettable      r3    r0    k6 ; k6 = "accepted"
+.line	328	settable      r1    r2    r3
+.line	329	getupval      r1    u2
+.line	329	self          r1    r1    k8 ; k8 = "save_in_profile"
+.line	329	getupval      r3    u4
+.line	329	gettable      r4    r0    k6 ; k6 = "accepted"
+.line	329	getupval      r5    u3
+.line	329	call          r1     5     1
+.line	330	getupval      r1    u2
+.line	330	self          r1    r1    k9 ; k9 = "update_reward"
+.line	330	getupval      r3    u3
+.line	330	getupval      r4    u4
+.line	330	call          r1     4     1
+.line	331	getupval      r1    u2
+.line	331	self          r1    r1   k10 ; k10 = "update_buy_btn"
+.line	331	getupval      r3    u5
+.line	331	getupval      r4    u3
+.line	331	call          r1     4     1
+.label	l36
+.line	333	return        r0     1
+
+.function	main/f17
+
+.linedefined	337
+.lastlinedefined	346
+.numparams	4
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"rewards_data"
+.constant	k1	"instance"
+.constant	k2	"get_user_profile_data"
+.constant	k3	"twiste_choose_choose_"
+.constant	k4	"idx"
+.constant	k5	"removeif"
+.constant	k6	"table"
+.constant	k7	"insert"
+.constant	k8	"n"
+.constant	k9	"id"
+.constant	k10	"reward_id"
+.constant	k11	"set_user_profile_data"
+
+.line	338	gettable      r4    r0    k0 ; k0 = "rewards_data"
+.line	338	gettable      r4    r4    r3
+.line	339	gettabup      r5    u0    k1 ; k1 = "instance"
+.line	340	self          r6    r5    k2 ; k2 = "get_user_profile_dat" (truncated)
+.line	340	loadk         r8    k3 ; k3 = "twiste_choose_choose" (truncated)
+.line	340	gettable      r9    r4    k4 ; k4 = "idx"
+.line	340	concat        r8    r8    r9
+.line	340	call          r6     3     2
+.line	340	test          r6     1
+.line	340	jmp            0   l12
+.line	340	newtable      r6     0     0
+.label	l12
+.line	341	gettabup      r7    u1    k5 ; k5 = "removeif"
+.line	341	move          r8    r6
+.line	343	closure       r9    f0
+.line	341	call          r7     3     1
+.line	344	gettabup      r7    u2    k6 ; k6 = "table"
+.line	344	gettable      r7    r7    k7 ; k7 = "insert"
+.line	344	move          r8    r6
+.line	344	newtable      r9     0     3
+.line	344	settable      r9    k4    r1 ; k4 = "idx"
+.line	344	gettable     r10    r2    k8 ; k8 = "n"
+.line	344	settable      r9    k8   r10 ; k8 = "n"
+.line	344	gettable     r10    r2   k10 ; k10 = "reward_id"
+.line	344	settable      r9    k9   r10 ; k9 = "id"
+.line	344	call          r7     3     1
+.line	345	self          r7    r5   k11 ; k11 = "set_user_profile_dat" (truncated)
+.line	345	loadk         r9    k3 ; k3 = "twiste_choose_choose" (truncated)
+.line	345	gettable     r10    r4    k4 ; k4 = "idx"
+.line	345	concat        r9    r9   r10
+.line	345	move         r10    r6
+.line	345	call          r7     4     1
+.line	346	return        r0     1
+
+.function	main/f17/f0
+
+.linedefined	341
+.lastlinedefined	343
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"idx"
+
+.line	342	gettable      r1    r0    k0 ; k0 = "idx"
+.line	342	getupval      r2    u0
+.line	342	eq             1    r1    r2
+.line	342	jmp            0    l6
+.line	342	loadbool      r1     0     1
+.label	l6
+.line	342	loadbool      r1     1     0
+.line	342	return        r1     2
+.line	343	return        r0     1
+
+.function	main/f18
+
+.linedefined	348
+.lastlinedefined	391
+.numparams	3
+.is_vararg	0
+.maxstacksize	19
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	15	true
+.upvalue	null	7	true
+.upvalue	null	1	true
+
+.constant	k0	"findWidget"
+.constant	k1	"static_rewards"
+.constant	k2	"rewards_data"
+.constant	k3	"def"
+.constant	k4	"donate"
+.constant	k5	"instance"
+.constant	k6	"model"
+.constant	k7	"user"
+.constant	k8	"get_vip_bonus_gems"
+.constant	k9	"gems"
+.constant	k10	"gems_w"
+.constant	k11	"gems_icon_w"
+.constant	k12	"gamedata/art/campaign_bp/icon_gems.nxi"
+.constant	k13	"icon"
+.constant	k14	""
+.constant	k15	"gamedata/art/purchase_icons/"
+.constant	k16	".nxi"
+.constant	k17	"image"
+.constant	k18	"application"
+.constant	k19	"resources"
+.constant	k20	"GetDelayedImage"
+.constant	k21	"setUserString"
+.constant	k22	"item_amount"
+.constant	k23	"create_fireworks"
+.constant	k24	"gems_value"
+.constant	k25	"caption"
+.constant	k26	"x"
+.constant	k27	"int_to_string"
+.constant	k28	"twiste_tickets_w"
+.constant	k29	"twiste_tickets_icon_w"
+.constant	k30	"_1_"
+.constant	k31	"idx"
+.constant	k32	2
+.constant	k33	4
+.constant	k34	"_2_"
+.constant	k35	"_3_"
+.constant	k36	"gamedata/art/actions/twiste_choose/ticket"
+.constant	k37	"_reskin"
+.constant	k38	"tickets"
+.constant	k39	"twiste_tickets"
+.constant	k40	"twiste_tickets_value"
+.constant	k41	"setup_button_click"
+
+.line	349	self          r3    r1    k0 ; k0 = "findWidget"
+.line	349	loadk         r5    k1 ; k1 = "static_rewards"
+.line	349	call          r3     3     2
+.line	350	gettable      r4    r0    k2 ; k2 = "rewards_data"
+.line	350	gettable      r4    r4    r2
+.line	351	gettable      r5    r4    k3 ; k3 = "def"
+.line	351	gettable      r5    r5    k4 ; k4 = "donate"
+.line	352	gettabup      r6    u0    k5 ; k5 = "instance"
+.line	352	gettable      r6    r6    k6 ; k6 = "model"
+.line	352	gettable      r6    r6    k7 ; k7 = "user"
+.line	352	self          r6    r6    k8 ; k8 = "get_vip_bonus_gems"
+.line	352	gettable      r8    r5    k9 ; k9 = "gems"
+.line	352	call          r6     3     2
+.line	354	self          r7    r3    k0 ; k0 = "findWidget"
+.line	354	loadk         r9   k10 ; k10 = "gems_w"
+.line	354	call          r7     3     2
+.line	355	self          r8    r7    k0 ; k0 = "findWidget"
+.line	355	loadk        r10   k11 ; k11 = "gems_icon_w"
+.line	355	call          r8     3     2
+.line	356	loadk         r9   k12 ; k12 = "gamedata/art/campaig" (truncated)
+.line	357	gettable     r10    r5   k13 ; k13 = "icon"
+.line	357	test         r10     0
+.line	357	jmp            0   l31
+.line	357	gettable     r10    r5   k13 ; k13 = "icon"
+.line	357	eq             1   r10   k14 ; k14 = ""
+.line	357	jmp            0   l31
+.line	358	loadk        r10   k15 ; k15 = "gamedata/art/purchas" (truncated)
+.line	358	gettable     r11    r5   k13 ; k13 = "icon"
+.line	358	loadk        r12   k16 ; k16 = ".nxi"
+.line	358	concat        r9   r10   r12
+.label	l31
+.line	360	gettabup     r10    u1   k18 ; k18 = "application"
+.line	360	gettable     r10   r10   k19 ; k19 = "resources"
+.line	360	self         r10   r10   k20 ; k20 = "GetDelayedImage"
+.line	360	move         r12    r9
+.line	360	call         r10     3     2
+.line	360	settable      r8   k17   r10 ; k17 = "image"
+.line	361	self         r10    r8   k21 ; k21 = "setUserString"
+.line	361	loadk        r12   k22 ; k22 = "item_amount"
+.line	361	move         r13    r6
+.line	361	call         r10     4     1
+.line	362	self         r10    r8   k21 ; k21 = "setUserString"
+.line	362	loadk        r12   k23 ; k23 = "create_fireworks"
+.line	362	loadk        r13    k9 ; k9 = "gems"
+.line	362	call         r10     4     1
+.line	363	self         r10    r7    k0 ; k0 = "findWidget"
+.line	363	loadk        r12   k24 ; k24 = "gems_value"
+.line	363	call         r10     3     2
+.line	363	loadk        r11   k26 ; k26 = "x"
+.line	363	gettabup     r12    u2   k27 ; k27 = "int_to_string"
+.line	363	move         r13    r6
+.line	363	call         r12     2     2
+.line	363	concat       r11   r11   r12
+.line	363	settable     r10   k25   r11 ; k25 = "caption"
+.line	365	self         r10    r3    k0 ; k0 = "findWidget"
+.line	365	loadk        r12   k28 ; k28 = "twiste_tickets_w"
+.line	365	call         r10     3     2
+.line	366	self         r11   r10    k0 ; k0 = "findWidget"
+.line	366	loadk        r13   k29 ; k29 = "twiste_tickets_icon_" (truncated)
+.line	366	call         r11     3     2
+.line	367	loadk        r12   k30 ; k30 = "_1_"
+.line	368	gettable     r13    r4   k31 ; k31 = "idx"
+.line	368	le             0   r13   k32 ; k32 = 2
+.line	368	jmp            0   l65
+.line	368	jmp            0   l71
+.label	l65
+.line	369	gettable     r13    r4   k31 ; k31 = "idx"
+.line	369	le             0   r13   k33 ; k33 = 4
+.line	369	jmp            0   l70
+.line	370	loadk        r12   k34 ; k34 = "_2_"
+.line	370	jmp            0   l71
+.label	l70
+.line	372	loadk        r12   k35 ; k35 = "_3_"
+.label	l71
+.line	374	gettabup     r13    u1   k18 ; k18 = "application"
+.line	374	gettable     r13   r13   k19 ; k19 = "resources"
+.line	374	self         r13   r13   k20 ; k20 = "GetDelayedImage"
+.line	374	loadk        r15   k36 ; k36 = "gamedata/art/actions" (truncated)
+.line	374	move         r16   r12
+.line	374	gettable     r17    r0   k37 ; k37 = "_reskin"
+.line	374	loadk        r18   k16 ; k16 = ".nxi"
+.line	374	concat       r15   r15   r18
+.line	374	call         r13     3     2
+.line	374	settable     r11   k17   r13 ; k17 = "image"
+.line	375	self         r13   r11   k21 ; k21 = "setUserString"
+.line	375	loadk        r15   k22 ; k22 = "item_amount"
+.line	375	gettable     r16    r4    k3 ; k3 = "def"
+.line	375	gettable     r16   r16   k38 ; k38 = "tickets"
+.line	375	call         r13     4     1
+.line	376	self         r13   r11   k21 ; k21 = "setUserString"
+.line	376	loadk        r15   k23 ; k23 = "create_fireworks"
+.line	376	loadk        r16   k39 ; k39 = "twiste_tickets"
+.line	376	call         r13     4     1
+.line	377	self         r13   r10    k0 ; k0 = "findWidget"
+.line	377	loadk        r15   k40 ; k40 = "twiste_tickets_value"
+.line	377	call         r13     3     2
+.line	377	loadk        r14   k26 ; k26 = "x"
+.line	377	gettable     r15    r4    k3 ; k3 = "def"
+.line	377	gettable     r15   r15   k38 ; k38 = "tickets"
+.line	377	concat       r14   r14   r15
+.line	377	settable     r13   k25   r14 ; k25 = "caption"
+.line	379	gettabup     r13    u3   k41 ; k41 = "setup_button_click"
+.line	379	move         r14    r8
+.line	383	closure      r15    f0
+.line	379	call         r13     3     1
+.line	385	gettabup     r13    u3   k41 ; k41 = "setup_button_click"
+.line	385	move         r14   r11
+.line	390	closure      r15    f1
+.line	385	call         r13     3     1
+.line	391	return        r0     1
+
+.function	main/f18/f0
+
+.linedefined	379
+.lastlinedefined	383
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	true
+.upvalue	null	8	true
+
+.constant	k0	"on_reward_click"
+.constant	k1	"string_type"
+.constant	k2	"gems"
+
+.line	380	getupval      r0    u0
+.line	380	self          r0    r0    k0 ; k0 = "on_reward_click"
+.line	380	getupval      r2    u1
+.line	380	newtable      r3     0     1
+.line	381	settable      r3    k1    k2 ; k2 = "gems"
+.line	380	call          r0     4     1
+.line	383	return        r0     1
+
+.function	main/f18/f1
+
+.linedefined	385
+.lastlinedefined	390
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	true
+.upvalue	null	11	true
+.upvalue	null	4	false
+.upvalue	null	4	true
+
+.constant	k0	"on_reward_click"
+.constant	k1	"type"
+.constant	k2	"reward_type"
+.constant	k3	"twiste_tickets"
+.constant	k4	"amount"
+.constant	k5	"def"
+.constant	k6	"tickets"
+
+.line	386	getupval      r0    u0
+.line	386	self          r0    r0    k0 ; k0 = "on_reward_click"
+.line	386	getupval      r2    u1
+.line	386	newtable      r3     0     2
+.line	387	gettabup      r4    u2    k2 ; k2 = "reward_type"
+.line	387	gettable      r4    r4    k3 ; k3 = "twiste_tickets"
+.line	387	settable      r3    k1    r4 ; k1 = "type"
+.line	388	gettabup      r4    u3    k5 ; k5 = "def"
+.line	388	gettable      r4    r4    k6 ; k6 = "tickets"
+.line	388	settable      r3    k4    r4 ; k4 = "amount"
+.line	386	call          r0     4     1
+.line	390	return        r0     1
+
+.function	main/f19
+
+.linedefined	393
+.lastlinedefined	413
+.numparams	3
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	8	true
+
+.constant	k0	"rewards_data"
+.constant	k1	"get_localized_price"
+.constant	k2	"def"
+.constant	k3	"donate"
+.constant	k4	"caption"
+.constant	k5	0
+.constant	k6	"slots"
+.constant	k7	"choosen"
+.constant	k8	1
+.constant	k9	"stateSelected"
+.constant	k10	true
+.constant	k11	"setProperty"
+.constant	k12	"TextOutlineColour"
+.constant	k13	"#8b4b00"
+.constant	k14	false
+.constant	k15	"#000000"
+
+.line	394	gettable      r3    r0    k0 ; k0 = "rewards_data"
+.line	394	gettable      r3    r3    r2
+.line	395	getupval      r4    u0
+.line	395	self          r4    r4    k1 ; k1 = "get_localized_price"
+.line	395	gettable      r6    r3    k2 ; k2 = "def"
+.line	395	gettable      r6    r6    k3 ; k3 = "donate"
+.line	395	call          r4     3     2
+.line	396	settable      r1    k4    r4 ; k4 = "caption"
+.line	397	loadk         r5    k5 ; k5 = 0
+.line	398	gettable      r6    r3    k2 ; k2 = "def"
+.line	398	gettable      r6    r6    k6 ; k6 = "slots"
+.line	399	gettable      r7    r0    k7 ; k7 = "choosen"
+.line	399	gettable      r8    r0    k7 ; k7 = "choosen"
+.line	399	gettable      r8    r8    r2
+.line	399	test          r8     1
+.line	399	jmp            0   l18
+.line	399	newtable      r8     0     0
+.label	l18
+.line	399	settable      r7    r2    r8
+.line	401	loadk         r7    k8 ; k8 = 1
+.line	401	move          r8    r6
+.line	401	loadk         r9    k8 ; k8 = 1
+.line	401	forprep       r7   l34
+.label	l23
+.line	402	gettable     r11    r0    k7 ; k7 = "choosen"
+.line	402	gettable     r11   r11    r2
+.line	402	len          r11   r11
+.line	402	lt             0    k5   r11 ; k5 = 0
+.line	402	jmp            0   l34
+.line	402	gettable     r11    r0    k7 ; k7 = "choosen"
+.line	402	gettable     r11   r11    r2
+.line	402	gettable     r11   r11   r10
+.line	402	test         r11     0
+.line	402	jmp            0   l34
+.line	403	add           r5    r5    k8 ; k8 = 1
+.label	l34
+.line	401	forloop       r7   l23
+.line	406	eq             0    r5    r6
+.line	406	jmp            0   l43
+.line	407	settable      r1    k9   k10 ; k10 = true
+.line	408	self          r7    r1   k11 ; k11 = "setProperty"
+.line	408	loadk         r9   k12 ; k12 = "TextOutlineColour"
+.line	408	loadk        r10   k13 ; k13 = "#8b4b00"
+.line	408	call          r7     4     1
+.line	408	jmp            0   l48
+.label	l43
+.line	410	settable      r1    k9   k14 ; k14 = false
+.line	411	self          r7    r1   k11 ; k11 = "setProperty"
+.line	411	loadk         r9   k12 ; k12 = "TextOutlineColour"
+.line	411	loadk        r10   k15 ; k15 = "#000000"
+.line	411	call          r7     4     1
+.label	l48
+.line	413	return        r0     1
+
+.function	main/f20
+
+.linedefined	415
+.lastlinedefined	426
+.numparams	3
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	"rewards_data"
+.constant	k2	"is_available"
+.constant	k3	"model"
+.constant	k4	"twiste_choose"
+.constant	k5	"pack_is_available"
+.constant	k6	"donate_id"
+.constant	k7	"set_unactive_pack"
+.constant	k8	1
+.constant	k9	"findWidget"
+.constant	k10	"container"
+.constant	k11	"getChildCount"
+.constant	k12	"update_reward"
+
+.line	416	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	417	gettable      r4    r0    k1 ; k1 = "rewards_data"
+.line	417	gettable      r4    r4    r2
+.line	418	gettable      r5    r3    k3 ; k3 = "model"
+.line	418	gettable      r5    r5    k4 ; k4 = "twiste_choose"
+.line	418	self          r5    r5    k5 ; k5 = "pack_is_available"
+.line	418	gettable      r7    r4    k6 ; k6 = "donate_id"
+.line	418	call          r5     3     2
+.line	418	settable      r4    k2    r5 ; k2 = "is_available"
+.line	419	gettable      r5    r4    k2 ; k2 = "is_available"
+.line	419	test          r5     1
+.line	419	jmp            0   l16
+.line	420	self          r5    r0    k7 ; k7 = "set_unactive_pack"
+.line	420	move          r7    r1
+.line	420	call          r5     3     1
+.label	l16
+.line	423	loadk         r5    k8 ; k8 = 1
+.line	423	self          r6    r1    k9 ; k9 = "findWidget"
+.line	423	loadk         r8   k10 ; k10 = "container"
+.line	423	call          r6     3     2
+.line	423	self          r6    r6   k11 ; k11 = "getChildCount"
+.line	423	call          r6     2     2
+.line	423	loadk         r7    k8 ; k8 = 1
+.line	423	forprep       r5   l28
+.label	l24
+.line	424	self          r9    r0   k12 ; k12 = "update_reward"
+.line	424	move         r11    r2
+.line	424	move         r12    r8
+.line	424	call          r9     4     1
+.label	l28
+.line	423	forloop       r5   l24
+.line	426	return        r0     1
+
+.function	main/f21
+
+.linedefined	428
+.lastlinedefined	471
+.numparams	4
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	6	true
+.upvalue	null	1	true
+.upvalue	null	3	true
+.upvalue	null	4	true
+
+.constant	k0	"rewards_data"
+.constant	k1	"def"
+.constant	k2	"donate"
+.constant	k3	"instance"
+.constant	k4	"update_buy_btn"
+.constant	k5	"stateSelected"
+.constant	k6	"ipairs"
+.constant	k7	"widgets"
+.constant	k8	"choosen"
+.constant	k9	"advisor"
+.constant	k10	"show_advise"
+.constant	k11	"absoluteRect"
+.constant	k12	"start_thread"
+
+.line	429	gettable      r4    r0    k0 ; k0 = "rewards_data"
+.line	429	gettable      r4    r4    r2
+.line	430	gettable      r5    r4    k1 ; k1 = "def"
+.line	430	gettable      r5    r5    k2 ; k2 = "donate"
+.line	430	test          r5     1
+.line	430	jmp            0    l8
+.line	431	return        r0     1
+.label	l8
+.line	433	gettabup      r5    u0    k3 ; k3 = "instance"
+.line	434	self          r6    r0    k4 ; k4 = "update_buy_btn"
+.line	434	move          r8    r1
+.line	434	move          r9    r2
+.line	434	call          r6     4     1
+.line	435	gettable      r6    r1    k5 ; k5 = "stateSelected"
+.line	435	test          r6     1
+.line	435	jmp            0   l34
+.line	436	gettabup      r6    u1    k6 ; k6 = "ipairs"
+.line	436	gettable      r7    r0    k7 ; k7 = "widgets"
+.line	436	gettable      r7    r7    r2
+.line	436	call          r6     2     4
+.line	436	jmp            0   l31
+.label	l21
+.line	437	gettable     r11    r0    k8 ; k8 = "choosen"
+.line	437	gettable     r11   r11    r2
+.line	437	gettable     r11   r11    r9
+.line	437	test         r11     1
+.line	437	jmp            0   l31
+.line	438	gettable     r11    r5    k9 ; k9 = "advisor"
+.line	438	self         r11   r11   k10 ; k10 = "show_advise"
+.line	438	gettable     r13   r10   k11 ; k11 = "absoluteRect"
+.line	438	call         r11     3     1
+.line	439	return        r0     1
+.label	l31
+.line	436	tforcall      r6     2
+.line	436	tforloop      r8   l21
+.line	441	jmp            0   l37
+.label	l34
+.line	443	self          r6    r0   k12 ; k12 = "start_thread"
+.line	469	closure       r8    f0
+.line	443	call          r6     3     1
+.label	l37
+.line	471	return        r0     1
+
+.function	main/f21/f0
+
+.linedefined	443
+.lastlinedefined	469
+.numparams	0
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	true
+.upvalue	null	2	false
+.upvalue	null	1	false
+.upvalue	null	2	true
+.upvalue	null	3	false
+.upvalue	null	4	true
+.upvalue	null	5	true
+.upvalue	null	4	false
+.upvalue	null	3	true
+.upvalue	null	5	false
+
+.constant	k0	"_lock_close"
+.constant	k1	true
+.constant	k2	"show"
+.constant	k3	"text"
+.constant	k4	"TRSTR"
+.constant	k5	"guild.applying_command"
+.constant	k6	"ipairs"
+.constant	k7	"choosen"
+.constant	k8	"n"
+.constant	k9	"reward_type"
+.constant	k10	"item"
+.constant	k11	"i"
+.constant	k12	"reward_id"
+.constant	k13	"table"
+.constant	k14	"insert"
+.constant	k15	"rewards"
+.constant	k16	"pack_id"
+.constant	k17	"idx"
+.constant	k18	"exec_sync_command"
+.constant	k19	"twiste_choose_rewards_set"
+.constant	k20	"close"
+.constant	k21	"buy_pack_cell"
+.constant	k22	"purchas_item_select"
+.constant	k23	"def"
+.constant	k24	"donate"
+.constant	k25	"findWidget"
+.constant	k26	"container"
+.constant	k27	"update_pack_cell"
+.constant	k28	false
+
+.line	444	settabup      u0    k0    k1 ; k1 = true
+.line	445	gettabup      r0    u1    k2 ; k2 = "show"
+.line	445	newtable      r1     0     1
+.line	445	gettabup      r2    u2    k4 ; k4 = "TRSTR"
+.line	445	gettable      r2    r2    k5 ; k5 = "guild.applying_comma" (truncated)
+.line	445	settable      r1    k3    r2 ; k3 = "text"
+.line	445	call          r0     2     2
+.line	446	newtable      r1     0     0
+.line	447	gettabup      r2    u2    k6 ; k6 = "ipairs"
+.line	447	gettabup      r3    u0    k7 ; k7 = "choosen"
+.line	447	getupval      r4    u3
+.line	447	gettable      r3    r3    r4
+.line	447	call          r2     2     4
+.line	447	jmp            0   l30
+.label	l15
+.line	448	newtable      r7     0     1
+.line	448	gettable      r8    r6    k8 ; k8 = "n"
+.line	448	settable      r7    k8    r8 ; k8 = "n"
+.line	449	gettable      r8    r6    k9 ; k9 = "reward_type"
+.line	449	gettabup      r9    u4    k9 ; k9 = "reward_type"
+.line	449	gettable      r9    r9   k10 ; k10 = "item"
+.line	449	eq             0    r8    r9
+.line	449	jmp            0   l25
+.line	450	gettable      r8    r6   k12 ; k12 = "reward_id"
+.line	450	settable      r7   k11    r8 ; k11 = "i"
+.label	l25
+.line	452	gettabup      r8    u2   k13 ; k13 = "table"
+.line	452	gettable      r8    r8   k14 ; k14 = "insert"
+.line	452	move          r9    r1
+.line	452	move         r10    r7
+.line	452	call          r8     3     1
+.label	l30
+.line	447	tforcall      r2     2
+.line	447	tforloop      r4   l15
+.line	455	newtable      r2     0     2
+.line	456	settable      r2   k15    r1 ; k15 = "rewards"
+.line	457	gettabup      r3    u5   k17 ; k17 = "idx"
+.line	457	settable      r2   k16    r3 ; k16 = "pack_id"
+.line	459	getupval      r3    u6
+.line	459	self          r3    r3   k18 ; k18 = "exec_sync_command"
+.line	459	gettabup      r5    u7   k19 ; k19 = "twiste_choose_reward" (truncated)
+.line	459	move          r6    r2
+.line	459	call          r5     2     0
+.line	459	call          r3     0     3
+.line	460	self          r5    r0   k20 ; k20 = "close"
+.line	460	call          r5     2     1
+.line	461	getupval      r5    u8
+.line	461	settabup      u0   k21    r5 ; k21 = "buy_pack_cell"
+.line	462	test          r3     0
+.line	462	jmp            0   l67
+.line	462	test          r4     0
+.line	462	jmp            0   l67
+.line	463	gettabup      r5    u9   k22 ; k22 = "purchas_item_select"
+.line	463	gettabup      r6    u5   k23 ; k23 = "def"
+.line	463	gettable      r6    r6   k24 ; k24 = "donate"
+.line	463	getupval      r7    u0
+.line	463	getupval      r8    u8
+.line	463	self          r8    r8   k25 ; k25 = "findWidget"
+.line	463	loadk        r10   k26 ; k26 = "container"
+.line	463	call          r8     3     2
+.line	463	loadbool      r9     1     0
+.line	463	call          r5     5     2
+.line	463	test          r5     0
+.line	463	jmp            0   l67
+.line	464	getupval      r5    u0
+.line	464	self          r5    r5   k27 ; k27 = "update_pack_cell"
+.line	464	getupval      r7    u8
+.line	464	getupval      r8    u3
+.line	464	call          r5     4     1
+.label	l67
+.line	468	settabup      u0    k0   k28 ; k28 = false
+.line	469	return        r0     1
+
+.function	main/f22
+
+.linedefined	473
+.lastlinedefined	493
+.numparams	6
+.is_vararg	0
+.maxstacksize	19
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	7	true
+.upvalue	null	0	false
+
+.constant	k0	"buy_pack_cell"
+.constant	k1	"findWidget"
+.constant	k2	"static_rewards"
+.constant	k3	"drop_rewards_widget"
+.constant	k4	"gems_icon_w"
+.constant	k5	"twiste_tickets_icon_w"
+.constant	k6	"container"
+.constant	k7	"getChildCount"
+.constant	k8	1
+.constant	k9	"getChildAt"
+.constant	k10	"full"
+.constant	k11	"drop_rune_rnd"
+.constant	k12	"require"
+.constant	k13	"window.rune.random_rune_modal"
+.constant	k14	"show"
+
+.line	474	gettable      r6    r0    k0 ; k0 = "buy_pack_cell"
+.line	474	self          r6    r6    k1 ; k1 = "findWidget"
+.line	474	loadk         r8    k2 ; k2 = "static_rewards"
+.line	474	call          r6     3     2
+.line	475	gettabup      r7    u0    k3 ; k3 = "drop_rewards_widget"
+.line	475	self          r8    r6    k1 ; k1 = "findWidget"
+.line	475	loadk        r10    k4 ; k4 = "gems_icon_w"
+.line	475	call          r8     3     2
+.line	475	move          r9    r2
+.line	475	call          r7     3     1
+.line	476	gettabup      r7    u0    k3 ; k3 = "drop_rewards_widget"
+.line	476	self          r8    r6    k1 ; k1 = "findWidget"
+.line	476	loadk        r10    k5 ; k5 = "twiste_tickets_icon_" (truncated)
+.line	476	call          r8     3     2
+.line	476	move          r9    r2
+.line	476	call          r7     3     1
+.line	478	self          r7    r1    k1 ; k1 = "findWidget"
+.line	478	loadk         r9    k6 ; k6 = "container"
+.line	478	call          r7     3     2
+.line	479	test          r7     0
+.line	479	jmp            0   l39
+.line	480	self          r8    r7    k7 ; k7 = "getChildCount"
+.line	480	call          r8     2     2
+.line	481	newtable      r9     0     0
+.line	482	loadk        r10    k8 ; k8 = 1
+.line	482	move         r11    r8
+.line	482	loadk        r12    k8 ; k8 = 1
+.line	482	forprep      r10   l38
+.label	l29
+.line	483	self         r14    r7    k9 ; k9 = "getChildAt"
+.line	483	sub          r16   r13    k8 ; k8 = 1
+.line	483	call         r14     3     2
+.line	484	gettabup     r15    u0    k3 ; k3 = "drop_rewards_widget"
+.line	484	self         r16   r14    k1 ; k1 = "findWidget"
+.line	484	loadk        r18   k10 ; k10 = "full"
+.line	484	call         r16     3     2
+.line	484	move         r17    r2
+.line	484	call         r15     3     1
+.label	l38
+.line	482	forloop      r10   l29
+.label	l39
+.line	488	gettable      r8    r5   k11 ; k11 = "drop_rune_rnd"
+.line	488	test          r8     0
+.line	488	jmp            0   l51
+.line	489	gettabup      r8    u1   k12 ; k12 = "require"
+.line	489	loadk         r9   k13 ; k13 = "window.rune.random_r" (truncated)
+.line	489	call          r8     2     2
+.line	490	move          r9    r8
+.line	490	gettable     r10    r5   k11 ; k11 = "drop_rune_rnd"
+.line	490	move         r11    r2
+.line	490	call          r9     3     2
+.line	491	self         r10    r9   k14 ; k14 = "show"
+.line	491	call         r10     2     1
+.label	l51
+.line	493	return        r0     1
+
+.function	main/f23
+
+.linedefined	495
+.lastlinedefined	511
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	false
+.upvalue	null	10	true
+
+.constant	k0	"findWidget"
+.constant	k1	"taken_text"
+.constant	k2	"visible"
+.constant	k3	true
+.constant	k4	"buy_btn"
+.constant	k5	false
+.constant	k6	"vip_points_tb"
+.constant	k7	"choose_decsr_lb"
+.constant	k8	"caption"
+.constant	k9	"TRSTR"
+.constant	k10	"twiste_choose.choose_taken_decsr"
+.constant	k11	"choose_tick"
+.constant	k12	"rewards_panel"
+.constant	k13	"container"
+.constant	k14	"getChildCount"
+.constant	k15	1
+.constant	k16	"getChildAt"
+.constant	k17	"blue_frame"
+.constant	k18	"set_all_disabled_in_widget"
+
+.line	496	self          r2    r1    k0 ; k0 = "findWidget"
+.line	496	loadk         r4    k1 ; k1 = "taken_text"
+.line	496	call          r2     3     2
+.line	496	settable      r2    k2    k3 ; k3 = true
+.line	497	self          r2    r1    k0 ; k0 = "findWidget"
+.line	497	loadk         r4    k4 ; k4 = "buy_btn"
+.line	497	call          r2     3     2
+.line	497	settable      r2    k2    k5 ; k5 = false
+.line	498	self          r2    r1    k0 ; k0 = "findWidget"
+.line	498	loadk         r4    k6 ; k6 = "vip_points_tb"
+.line	498	call          r2     3     2
+.line	498	settable      r2    k2    k5 ; k5 = false
+.line	499	self          r2    r1    k0 ; k0 = "findWidget"
+.line	499	loadk         r4    k7 ; k7 = "choose_decsr_lb"
+.line	499	call          r2     3     2
+.line	499	gettabup      r3    u0    k9 ; k9 = "TRSTR"
+.line	499	gettable      r3    r3   k10 ; k10 = "twiste_choose.choose" (truncated)
+.line	499	settable      r2    k8    r3 ; k8 = "caption"
+.line	500	self          r2    r1    k0 ; k0 = "findWidget"
+.line	500	loadk         r4   k11 ; k11 = "choose_tick"
+.line	500	call          r2     3     2
+.line	500	settable      r2    k2    k3 ; k3 = true
+.line	502	self          r2    r1    k0 ; k0 = "findWidget"
+.line	502	loadk         r4   k12 ; k12 = "rewards_panel"
+.line	502	call          r2     3     2
+.line	503	self          r3    r2    k0 ; k0 = "findWidget"
+.line	503	loadk         r5   k13 ; k13 = "container"
+.line	503	call          r3     3     2
+.line	504	self          r4    r3   k14 ; k14 = "getChildCount"
+.line	504	call          r4     2     2
+.line	505	loadk         r5   k15 ; k15 = 1
+.line	505	move          r6    r4
+.line	505	loadk         r7   k15 ; k15 = 1
+.line	505	forprep       r5   l42
+.label	l35
+.line	506	self          r9    r3   k16 ; k16 = "getChildAt"
+.line	506	sub          r11    r8   k15 ; k15 = 1
+.line	506	call          r9     3     2
+.line	507	self         r10    r9    k0 ; k0 = "findWidget"
+.line	507	loadk        r12   k17 ; k17 = "blue_frame"
+.line	507	call         r10     3     2
+.line	507	settable     r10    k2    k5 ; k5 = false
+.label	l42
+.line	505	forloop       r5   l35
+.line	510	gettabup      r5    u1   k18 ; k18 = "set_all_disabled_in_" (truncated)
+.line	510	move          r6    r2
+.line	510	call          r5     2     1
+.line	511	return        r0     1
+
+.function	main/f24
+
+.linedefined	513
+.lastlinedefined	540
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+.upvalue	null	18	true
+.upvalue	null	7	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"daily_reward_cell"
+.constant	k1	"_video_is_enabled"
+.constant	k2	"instance"
+.constant	k3	"video_ad"
+.constant	k4	"is_enabled"
+.constant	k5	"findWidget"
+.constant	k6	"ad_view_ad"
+.constant	k7	"take_free_bnt"
+.constant	k8	"setup_button_click"
+.constant	k9	"title"
+.constant	k10	"caption"
+.constant	k11	"TRSTR"
+.constant	k12	"twiste_choose.free_reward"
+.constant	k13	"reward_tickets_container"
+.constant	k14	"video_tickets_icon_w"
+.constant	k15	"image"
+.constant	k16	"application"
+.constant	k17	"resources"
+.constant	k18	"GetDelayedImage"
+.constant	k19	"gamedata/art/actions/twiste_choose/ticket_1_"
+.constant	k20	"_reskin"
+.constant	k21	".nxi"
+.constant	k22	"setUserString"
+.constant	k23	"item_amount"
+.constant	k24	1
+.constant	k25	"create_fireworks"
+.constant	k26	"twiste_tickets"
+.constant	k27	"update_daily_reward"
+
+.line	514	settable      r0    k0    r1 ; k0 = "daily_reward_cell"
+.line	515	gettabup      r2    u0    k2 ; k2 = "instance"
+.line	515	gettable      r2    r2    k3 ; k3 = "video_ad"
+.line	515	self          r2    r2    k4 ; k4 = "is_enabled"
+.line	515	getupval      r4    u1
+.line	515	call          r2     3     2
+.line	515	settable      r0    k1    r2 ; k1 = "_video_is_enabled"
+.line	516	self          r2    r1    k5 ; k5 = "findWidget"
+.line	516	loadk         r4    k6 ; k6 = "ad_view_ad"
+.line	516	call          r2     3     2
+.line	517	self          r3    r1    k5 ; k5 = "findWidget"
+.line	517	loadk         r5    k7 ; k7 = "take_free_bnt"
+.line	517	call          r3     3     2
+.line	518	gettabup      r4    u2    k8 ; k8 = "setup_button_click"
+.line	518	move          r5    r2
+.line	520	closure       r6    f0
+.line	518	call          r4     3     1
+.line	521	gettabup      r4    u2    k8 ; k8 = "setup_button_click"
+.line	521	move          r5    r3
+.line	523	closure       r6    f1
+.line	521	call          r4     3     1
+.line	525	self          r4    r1    k5 ; k5 = "findWidget"
+.line	525	loadk         r6    k9 ; k9 = "title"
+.line	525	call          r4     3     2
+.line	525	gettabup      r5    u3   k11 ; k11 = "TRSTR"
+.line	525	gettable      r5    r5   k12 ; k12 = "twiste_choose.free_r" (truncated)
+.line	525	settable      r4   k10    r5 ; k10 = "caption"
+.line	526	self          r4    r1    k5 ; k5 = "findWidget"
+.line	526	loadk         r6   k13 ; k13 = "reward_tickets_conta" (truncated)
+.line	526	call          r4     3     2
+.line	527	self          r5    r4    k5 ; k5 = "findWidget"
+.line	527	loadk         r7   k14 ; k14 = "video_tickets_icon_w"
+.line	527	call          r5     3     2
+.line	528	gettabup      r6    u3   k16 ; k16 = "application"
+.line	528	gettable      r6    r6   k17 ; k17 = "resources"
+.line	528	self          r6    r6   k18 ; k18 = "GetDelayedImage"
+.line	528	loadk         r8   k19 ; k19 = "gamedata/art/actions" (truncated)
+.line	528	gettable      r9    r0   k20 ; k20 = "_reskin"
+.line	528	loadk        r10   k21 ; k21 = ".nxi"
+.line	528	concat        r8    r8   r10
+.line	528	call          r6     3     2
+.line	528	settable      r5   k15    r6 ; k15 = "image"
+.line	529	self          r6    r5   k22 ; k22 = "setUserString"
+.line	529	loadk         r8   k23 ; k23 = "item_amount"
+.line	529	loadk         r9   k24 ; k24 = 1
+.line	529	call          r6     4     1
+.line	530	self          r6    r5   k22 ; k22 = "setUserString"
+.line	530	loadk         r8   k25 ; k25 = "create_fireworks"
+.line	530	loadk         r9   k26 ; k26 = "twiste_tickets"
+.line	530	call          r6     4     1
+.line	532	gettabup      r6    u2    k8 ; k8 = "setup_button_click"
+.line	532	move          r7    r5
+.line	537	closure       r8    f2
+.line	532	call          r6     3     1
+.line	539	self          r6    r0   k27 ; k27 = "update_daily_reward"
+.line	539	call          r6     2     1
+.line	540	return        r0     1
+
+.function	main/f24/f0
+
+.linedefined	518
+.lastlinedefined	520
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"view_video"
+
+.line	519	getupval      r1    u0
+.line	519	self          r1    r1    k0 ; k0 = "view_video"
+.line	519	move          r3    r0
+.line	519	call          r1     3     1
+.line	520	return        r0     1
+
+.function	main/f24/f1
+
+.linedefined	521
+.lastlinedefined	523
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"take_free_reward"
+
+.line	522	getupval      r1    u0
+.line	522	self          r1    r1    k0 ; k0 = "take_free_reward"
+.line	522	move          r3    r0
+.line	522	call          r1     3     1
+.line	523	return        r0     1
+
+.function	main/f24/f2
+
+.linedefined	532
+.lastlinedefined	537
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	true
+.upvalue	null	5	true
+.upvalue	null	4	false
+
+.constant	k0	"on_reward_click"
+.constant	k1	"type"
+.constant	k2	"reward_type"
+.constant	k3	"twiste_tickets"
+.constant	k4	"amount"
+.constant	k5	1
+
+.line	533	getupval      r0    u0
+.line	533	self          r0    r0    k0 ; k0 = "on_reward_click"
+.line	533	getupval      r2    u1
+.line	533	newtable      r3     0     2
+.line	534	gettabup      r4    u2    k2 ; k2 = "reward_type"
+.line	534	gettable      r4    r4    k3 ; k3 = "twiste_tickets"
+.line	534	settable      r3    k1    r4 ; k1 = "type"
+.line	535	settable      r3    k4    k5 ; k5 = 1
+.line	533	call          r0     4     1
+.line	537	return        r0     1
+
+.function	main/f25
+
+.linedefined	542
+.lastlinedefined	579
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"twiste_choose"
+.constant	k3	"free_ticket_ready"
+.constant	k4	"server_time"
+.constant	k5	"daily_reward_cell"
+.constant	k6	"findWidget"
+.constant	k7	"ad_view_ad"
+.constant	k8	"take_free_bnt"
+.constant	k9	"visible"
+.constant	k10	"_video_is_enabled"
+.constant	k11	"stateSelected"
+.constant	k12	"get_free_tickets_count"
+.constant	k13	"count_free_tickets"
+.constant	k14	0
+.constant	k15	1
+.constant	k16	"caption"
+.constant	k17	"x"
+.constant	k18	"top_lable"
+.constant	k19	"TRSTR"
+.constant	k20	"twiste_choose.free.take"
+.constant	k21	"twiste_choose.pack.available_timer"
+.constant	k22	"timer_panel"
+.constant	k23	"video_block"
+.constant	k24	"notification_dot"
+.constant	k25	true
+.constant	k26	"video_progress_bar"
+.constant	k27	"daily_reward_timer"
+.constant	k28	nil
+.constant	k29	"next_free_ticket_at"
+
+.line	543	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	544	gettable      r2    r1    k1 ; k1 = "model"
+.line	544	gettable      r2    r2    k2 ; k2 = "twiste_choose"
+.line	545	self          r3    r2    k3 ; k3 = "free_ticket_ready"
+.line	545	self          r5    r1    k4 ; k4 = "server_time"
+.line	545	call          r5     2     0
+.line	545	call          r3     0     2
+.line	546	gettable      r4    r0    k5 ; k5 = "daily_reward_cell"
+.line	546	self          r4    r4    k6 ; k6 = "findWidget"
+.line	546	loadk         r6    k7 ; k7 = "ad_view_ad"
+.line	546	call          r4     3     2
+.line	547	gettable      r5    r0    k5 ; k5 = "daily_reward_cell"
+.line	547	self          r5    r5    k6 ; k6 = "findWidget"
+.line	547	loadk         r7    k8 ; k8 = "take_free_bnt"
+.line	547	call          r5     3     2
+.line	548	gettable      r6    r0   k10 ; k10 = "_video_is_enabled"
+.line	548	test          r6     0
+.line	548	jmp            0   l20
+.line	548	not           r6    r3
+.label	l20
+.line	548	settable      r4    k9    r6 ; k9 = "visible"
+.line	549	gettable      r6    r4    k9 ; k9 = "visible"
+.line	549	not           r6    r6
+.line	549	settable      r5    k9    r6 ; k9 = "visible"
+.line	550	settable      r5   k11    r3 ; k11 = "stateSelected"
+.line	553	self          r6    r2   k12 ; k12 = "get_free_tickets_cou" (truncated)
+.line	553	self          r8    r1    k4 ; k4 = "server_time"
+.line	553	call          r8     2     0
+.line	553	call          r6     0     2
+.line	554	gettable      r7    r0    k5 ; k5 = "daily_reward_cell"
+.line	554	self          r7    r7    k6 ; k6 = "findWidget"
+.line	554	loadk         r9   k13 ; k13 = "count_free_tickets"
+.line	554	call          r7     3     2
+.line	555	lt             0   k14    r6 ; k14 = 0
+.line	555	jmp            0   l37
+.line	555	test          r6     1
+.line	555	jmp            0   l38
+.label	l37
+.line	555	loadk         r6   k15 ; k15 = 1
+.label	l38
+.line	556	loadk         r8   k17 ; k17 = "x"
+.line	556	move          r9    r6
+.line	556	concat        r8    r8    r9
+.line	556	settable      r7   k16    r8 ; k16 = "caption"
+.line	557	gettable      r8    r0    k5 ; k5 = "daily_reward_cell"
+.line	557	self          r8    r8    k6 ; k6 = "findWidget"
+.line	557	loadk        r10   k18 ; k18 = "top_lable"
+.line	557	call          r8     3     2
+.line	558	test          r3     0
+.line	558	jmp            0   l52
+.line	558	gettabup      r9    u1   k19 ; k19 = "TRSTR"
+.line	558	gettable      r9    r9   k20 ; k20 = "twiste_choose.free.t" (truncated)
+.line	558	test          r9     1
+.line	558	jmp            0   l54
+.label	l52
+.line	558	gettabup      r9    u1   k19 ; k19 = "TRSTR"
+.line	558	gettable      r9    r9   k21 ; k21 = "twiste_choose.pack.a" (truncated)
+.label	l54
+.line	558	settable      r8   k16    r9 ; k16 = "caption"
+.line	559	gettable      r9    r0    k5 ; k5 = "daily_reward_cell"
+.line	559	self          r9    r9    k6 ; k6 = "findWidget"
+.line	559	loadk        r11   k22 ; k22 = "timer_panel"
+.line	559	call          r9     3     2
+.line	560	not          r10    r3
+.line	560	settable      r9    k9   r10 ; k9 = "visible"
+.line	561	gettable     r10    r0    k5 ; k5 = "daily_reward_cell"
+.line	561	self         r10   r10    k6 ; k6 = "findWidget"
+.line	561	loadk        r12   k23 ; k23 = "video_block"
+.line	561	call         r10     3     2
+.line	562	gettable     r11    r4    k9 ; k9 = "visible"
+.line	562	settable     r10    k9   r11 ; k9 = "visible"
+.line	563	self         r11    r5    k6 ; k6 = "findWidget"
+.line	563	loadk        r13   k24 ; k24 = "notification_dot"
+.line	563	call         r11     3     2
+.line	565	gettable     r12    r0   k10 ; k10 = "_video_is_enabled"
+.line	565	test         r12     0
+.line	565	jmp            0   l80
+.line	566	test          r3     0
+.line	566	jmp            0   l77
+.line	567	settable     r11    k9   k25 ; k25 = true
+.line	567	jmp            0   l81
+.label	l77
+.line	569	self         r12    r0   k26 ; k26 = "video_progress_bar"
+.line	569	call         r12     2     1
+.line	570	jmp            0   l81
+.label	l80
+.line	572	settable     r11    k9    r3 ; k9 = "visible"
+.label	l81
+.line	574	test          r3     0
+.line	574	jmp            0   l85
+.line	575	settable      r0   k27   k28 ; k28 = nil
+.line	575	jmp            0   l88
+.label	l85
+.line	577	self         r12    r2   k29 ; k29 = "next_free_ticket_at"
+.line	577	call         r12     2     2
+.line	577	settable      r0   k27   r12 ; k27 = "daily_reward_timer"
+.label	l88
+.line	579	return        r0     1
+
+.function	main/f26
+
+.linedefined	581
+.lastlinedefined	607
+.numparams	1
+.is_vararg	0
+.maxstacksize	20
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+.upvalue	null	18	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"video_ad"
+.constant	k3	"available"
+.constant	k4	"server_time"
+.constant	k5	"twiste_choose"
+.constant	k6	"daily_reward_cell"
+.constant	k7	"findWidget"
+.constant	k8	"video_block"
+.constant	k9	"progress"
+.constant	k10	"progress_label"
+.constant	k11	"descr_view_video"
+.constant	k12	"get_def_video_views_count"
+.constant	k13	"get_video_views_count"
+.constant	k14	"progressRange"
+.constant	k15	"progressPosition"
+.constant	k16	"caption"
+.constant	k17	"/"
+.constant	k18	"lb_1"
+.constant	k19	"x1"
+.constant	k20	"lb_2"
+.constant	k21	"format"
+.constant	k22	"TRSTR"
+.constant	k23	"twiste_choose.pack.video_timer_descr"
+.constant	k24	"video_count"
+.constant	k25	"video_ticket_icon"
+.constant	k26	"image"
+.constant	k27	"images"
+.constant	k28	"icons"
+.constant	k29	"currency"
+.constant	k30	"twiste_tickets_"
+.constant	k31	"_reskin"
+.constant	k32	"center_widgets_in_container_h"
+.constant	k33	0
+
+.line	582	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	583	gettable      r2    r1    k1 ; k1 = "model"
+.line	583	gettable      r2    r2    k2 ; k2 = "video_ad"
+.line	583	getupval      r3    u1
+.line	583	gettable      r2    r2    r3
+.line	584	self          r3    r2    k3 ; k3 = "available"
+.line	584	self          r5    r1    k4 ; k4 = "server_time"
+.line	584	call          r5     2     0
+.line	584	call          r3     0     2
+.line	585	gettable      r4    r1    k1 ; k1 = "model"
+.line	585	gettable      r4    r4    k5 ; k5 = "twiste_choose"
+.line	586	gettable      r5    r0    k6 ; k6 = "daily_reward_cell"
+.line	586	self          r5    r5    k7 ; k7 = "findWidget"
+.line	586	loadk         r7    k8 ; k8 = "video_block"
+.line	586	call          r5     3     2
+.line	587	self          r6    r5    k7 ; k7 = "findWidget"
+.line	587	loadk         r8    k9 ; k9 = "progress"
+.line	587	call          r6     3     2
+.line	588	self          r7    r6    k7 ; k7 = "findWidget"
+.line	588	loadk         r9   k10 ; k10 = "progress_label"
+.line	588	call          r7     3     2
+.line	589	self          r8    r5    k7 ; k7 = "findWidget"
+.line	589	loadk        r10   k11 ; k11 = "descr_view_video"
+.line	589	call          r8     3     2
+.line	590	self          r9    r4   k12 ; k12 = "get_def_video_views_" (truncated)
+.line	590	call          r9     2     2
+.line	591	self         r10    r4   k13 ; k13 = "get_video_views_coun" (truncated)
+.line	591	call         r10     2     2
+.line	592	test          r3     1
+.line	592	jmp            0   l32
+.line	593	move         r10    r9
+.label	l32
+.line	596	settable      r6   k14    r9 ; k14 = "progressRange"
+.line	597	settable      r6   k15   r10 ; k15 = "progressPosition"
+.line	598	move         r11   r10
+.line	598	loadk        r12   k17 ; k17 = "/"
+.line	598	move         r13    r9
+.line	598	concat       r11   r11   r13
+.line	598	settable      r7   k16   r11 ; k16 = "caption"
+.line	600	self         r11    r8    k7 ; k7 = "findWidget"
+.line	600	loadk        r13   k18 ; k18 = "lb_1"
+.line	600	call         r11     3     2
+.line	601	settable     r11   k16   k19 ; k19 = "x1"
+.line	602	self         r12    r8    k7 ; k7 = "findWidget"
+.line	602	loadk        r14   k20 ; k20 = "lb_2"
+.line	602	call         r12     3     2
+.line	603	gettabup     r13    u2   k21 ; k21 = "format"
+.line	603	newtable     r14     1     1
+.line	603	gettabup     r15    u3   k22 ; k22 = "TRSTR"
+.line	603	gettable     r15   r15   k23 ; k23 = "twiste_choose.pack.v" (truncated)
+.line	603	settable     r14   k24    r9 ; k24 = "video_count"
+.line	603	setlist      r14     1     1
+.line	603	call         r13     2     2
+.line	603	settable     r12   k16   r13 ; k16 = "caption"
+.line	604	self         r13    r8    k7 ; k7 = "findWidget"
+.line	604	loadk        r15   k25 ; k25 = "video_ticket_icon"
+.line	604	call         r13     3     2
+.line	605	gettabup     r14    u3   k27 ; k27 = "images"
+.line	605	gettable     r14   r14   k28 ; k28 = "icons"
+.line	605	gettable     r14   r14   k29 ; k29 = "currency"
+.line	605	loadk        r15   k30 ; k30 = "twiste_tickets_"
+.line	605	gettable     r16    r0   k31 ; k31 = "_reskin"
+.line	605	concat       r15   r15   r16
+.line	605	gettable     r14   r14   r15
+.line	605	settable     r13   k26   r14 ; k26 = "image"
+.line	606	gettabup     r14    u4   k32 ; k32 = "center_widgets_in_co" (truncated)
+.line	606	move         r15    r8
+.line	606	newtable     r16     3     0
+.line	606	move         r17   r11
+.line	606	move         r18   r13
+.line	606	move         r19   r12
+.line	606	setlist      r16     3     1
+.line	606	loadk        r17   k33 ; k33 = 0
+.line	606	loadnil      r18     0
+.line	606	call         r14     5     1
+.line	607	return        r0     1
+
+.function	main/f27
+
+.linedefined	609
+.lastlinedefined	621
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+.upvalue	null	18	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"video_ad"
+.constant	k2	"is_available"
+.constant	k3	"application"
+.constant	k4	"stat"
+.constant	k5	"send_event"
+.constant	k6	"option_click"
+.constant	k7	"mechanics"
+.constant	k8	"video_adv"
+.constant	k9	"k1"
+.constant	k10	"show_ad"
+.constant	k11	"show_notification_popup"
+.constant	k12	"TRSTR"
+.constant	k13	"video_offer.not_available"
+
+.line	610	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	611	gettable      r3    r2    k1 ; k1 = "video_ad"
+.line	611	self          r3    r3    k2 ; k2 = "is_available"
+.line	611	getupval      r5    u1
+.line	611	call          r3     3     2
+.line	612	test          r3     0
+.line	612	jmp            0   l23
+.line	613	gettabup      r4    u2    k3 ; k3 = "application"
+.line	613	gettable      r4    r4    k4 ; k4 = "stat"
+.line	613	self          r4    r4    k5 ; k5 = "send_event"
+.line	613	loadk         r6    k6 ; k6 = "option_click"
+.line	613	newtable      r7     0     2
+.line	614	settable      r7    k7    k8 ; k8 = "video_adv"
+.line	615	getupval      r8    u1
+.line	615	settable      r7    k9    r8 ; k9 = "k1"
+.line	613	call          r4     4     1
+.line	617	gettable      r4    r2    k1 ; k1 = "video_ad"
+.line	617	self          r4    r4   k10 ; k10 = "show_ad"
+.line	617	getupval      r6    u1
+.line	617	newtable      r7     0     0
+.line	617	call          r4     4     1
+.line	617	jmp            0   l28
+.label	l23
+.line	619	self          r4    r0   k11 ; k11 = "show_notification_po" (truncated)
+.line	619	move          r6    r1
+.line	619	gettabup      r7    u2   k12 ; k12 = "TRSTR"
+.line	619	gettable      r7    r7   k13 ; k13 = "video_offer.not_avai" (truncated)
+.line	619	call          r4     4     1
+.label	l28
+.line	621	return        r0     1
+
+.function	main/f28
+
+.linedefined	623
+.lastlinedefined	629
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"popup"
+.constant	k1	"require"
+.constant	k2	"ui.notification_popup"
+.constant	k3	"MyGUI"
+.constant	k4	"LayoutManager"
+.constant	k5	"getInstancePtr"
+.constant	k6	"loadLayout"
+.constant	k7	"ui/common/notification_popup.layout"
+.constant	k8	""
+.constant	k9	"root"
+.constant	k10	1
+.constant	k11	"resizable"
+.constant	k12	true
+.constant	k13	"show_on_widget"
+
+.line	624	gettable      r3    r0    k0 ; k0 = "popup"
+.line	624	test          r3     1
+.line	624	jmp            0   l22
+.line	625	gettabup      r3    u0    k1 ; k1 = "require"
+.line	625	loadk         r4    k2 ; k2 = "ui.notification_popu" (truncated)
+.line	625	call          r3     2     2
+.line	626	move          r4    r3
+.line	626	gettabup      r5    u0    k3 ; k3 = "MyGUI"
+.line	626	gettable      r5    r5    k4 ; k4 = "LayoutManager"
+.line	626	gettable      r5    r5    k5 ; k5 = "getInstancePtr"
+.line	626	call          r5     1     2
+.line	626	self          r5    r5    k6 ; k6 = "loadLayout"
+.line	626	loadk         r7    k7 ; k7 = "ui/common/notificati" (truncated)
+.line	626	loadk         r8    k8 ; k8 = ""
+.line	626	gettable      r9    r0    k9 ; k9 = "root"
+.line	626	call          r5     5     2
+.line	626	gettable      r5    r5   k10 ; k10 = 1
+.line	626	newtable      r6     0     1
+.line	626	settable      r6   k11   k12 ; k12 = true
+.line	626	call          r4     3     2
+.line	626	settable      r0    k0    r4 ; k0 = "popup"
+.label	l22
+.line	628	gettable      r3    r0    k0 ; k0 = "popup"
+.line	628	self          r3    r3   k13 ; k13 = "show_on_widget"
+.line	628	move          r5    r1
+.line	628	move          r6    r2
+.line	628	call          r3     4     1
+.line	629	return        r0     1
+
+.function	main/f29
+
+.linedefined	631
+.lastlinedefined	664
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	7	true
+.upvalue	null	16	true
+.upvalue	null	12	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"twiste_choose"
+.constant	k3	"free_ticket_ready"
+.constant	k4	"server_time"
+.constant	k5	"reset_cooldown"
+.constant	k6	"type"
+.constant	k7	"free_ticket"
+.constant	k8	"category"
+.constant	k9	"execute_drop"
+.constant	k10	"daily_reward_cell"
+.constant	k11	"findWidget"
+.constant	k12	"video_tickets_icon_w"
+.constant	k13	"get_locker"
+.constant	k14	"twiste_tickets"
+.constant	k15	"get_diff"
+.constant	k16	1
+.constant	k17	"require"
+.constant	k18	"ui.scene_manager"
+.constant	k19	"current_scene"
+.constant	k20	"drop_resource"
+.constant	k21	"locker"
+.constant	k22	"start_pos"
+.constant	k23	"absolute_center"
+.constant	k24	"count"
+.constant	k25	"mechanics"
+.constant	k26	"twiste_choose_free_ticket"
+.constant	k27	"k3"
+.constant	k28	"user"
+.constant	k29	"get_vip_level"
+.constant	k30	"stat_rewards"
+.constant	k31	"rewards"
+.constant	k32	"daily_reward_timer"
+.constant	k33	"TRSTR"
+.constant	k34	"twiste_choose.pack.available_timer"
+.constant	k35	" "
+.constant	k36	"timediff_tostring"
+.constant	k37	"show_notification_popup"
+.constant	k38	"update_daily_reward"
+
+.line	632	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	633	gettable      r3    r2    k1 ; k1 = "model"
+.line	633	gettable      r3    r3    k2 ; k2 = "twiste_choose"
+.line	634	self          r4    r3    k3 ; k3 = "free_ticket_ready"
+.line	634	self          r6    r2    k4 ; k4 = "server_time"
+.line	634	call          r6     2     0
+.line	634	call          r4     0     2
+.line	635	test          r4     0
+.line	635	jmp            0   l62
+.line	636	gettabup      r5    u1    k5 ; k5 = "reset_cooldown"
+.line	636	newtable      r6     0     2
+.line	636	settable      r6    k6    k7 ; k7 = "free_ticket"
+.line	636	settable      r6    k8    k2 ; k2 = "twiste_choose"
+.line	636	call          r5     2     2
+.line	637	self          r6    r2    k9 ; k9 = "execute_drop"
+.line	637	move          r8    r5
+.line	637	call          r6     3     2
+.line	638	test          r6     0
+.line	638	jmp            0   l81
+.line	639	gettable      r7    r0   k10 ; k10 = "daily_reward_cell"
+.line	639	self          r7    r7   k11 ; k11 = "findWidget"
+.line	639	loadk         r9   k12 ; k12 = "video_tickets_icon_w"
+.line	639	call          r7     3     2
+.line	640	self          r8    r6   k13 ; k13 = "get_locker"
+.line	640	loadk        r10   k14 ; k14 = "twiste_tickets"
+.line	640	call          r8     3     2
+.line	641	test          r8     0
+.line	641	jmp            0   l81
+.line	642	gettable      r9    r8   k15 ; k15 = "get_diff"
+.line	642	test          r9     0
+.line	642	jmp            0   l36
+.line	642	self          r9    r8   k15 ; k15 = "get_diff"
+.line	642	call          r9     2     2
+.line	642	test          r9     1
+.line	642	jmp            0   l37
+.label	l36
+.line	642	loadk         r9   k16 ; k16 = 1
+.label	l37
+.line	643	gettabup     r10    u2   k17 ; k17 = "require"
+.line	643	loadk        r11   k18 ; k18 = "ui.scene_manager"
+.line	643	call         r10     2     2
+.line	644	gettable     r11   r10   k19 ; k19 = "current_scene"
+.line	644	self         r11   r11   k20 ; k20 = "drop_resource"
+.line	644	newtable     r13     0     3
+.line	645	settable     r13   k21    r8 ; k21 = "locker"
+.line	646	gettabup     r14    u3   k23 ; k23 = "absolute_center"
+.line	646	move         r15    r7
+.line	646	call         r14     2     2
+.line	646	settable     r13   k22   r14 ; k22 = "start_pos"
+.line	647	settable     r13   k24    r9 ; k24 = "count"
+.line	644	call         r11     3     1
+.line	649	newtable     r11     0     2
+.line	650	settable     r11   k25   k26 ; k26 = "twiste_choose_free_t" (truncated)
+.line	651	gettable     r12    r2    k1 ; k1 = "model"
+.line	651	gettable     r12   r12   k28 ; k28 = "user"
+.line	651	self         r12   r12   k29 ; k29 = "get_vip_level"
+.line	651	call         r12     2     2
+.line	651	settable     r11   k27   r12 ; k27 = "k3"
+.line	653	gettabup     r12    u4   k30 ; k30 = "stat_rewards"
+.line	653	gettable     r13    r5   k31 ; k31 = "rewards"
+.line	653	move         r14   r11
+.line	653	call         r12     3     1
+.line	655	jmp            0   l81
+.label	l62
+.line	656	gettable      r5    r0   k32 ; k32 = "daily_reward_timer"
+.line	656	test          r5     0
+.line	656	jmp            0   l81
+.line	657	gettabup      r5    u0    k0 ; k0 = "instance"
+.line	658	self          r6    r5    k4 ; k4 = "server_time"
+.line	658	call          r6     2     2
+.line	659	gettable      r7    r0   k32 ; k32 = "daily_reward_timer"
+.line	659	sub           r7    r7    r6
+.line	660	gettabup      r8    u2   k33 ; k33 = "TRSTR"
+.line	660	gettable      r8    r8   k34 ; k34 = "twiste_choose.pack.a" (truncated)
+.line	660	loadk         r9   k35 ; k35 = " "
+.line	660	gettabup     r10    u5   k36 ; k36 = "timediff_tostring"
+.line	660	move         r11    r7
+.line	660	call         r10     2     2
+.line	660	concat        r8    r8   r10
+.line	661	self          r9    r0   k37 ; k37 = "show_notification_po" (truncated)
+.line	661	move         r11    r1
+.line	661	move         r12    r8
+.line	661	call          r9     4     1
+.label	l81
+.line	663	self          r5    r0   k38 ; k38 = "update_daily_reward"
+.line	663	call          r5     2     1
+.line	664	return        r0     1
+
+.function	main/f30
+
+.linedefined	666
+.lastlinedefined	679
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+.upvalue	null	12	true
+
+.constant	k0	"daily_reward_cell"
+.constant	k1	"daily_reward_timer"
+.constant	k2	"findWidget"
+.constant	k3	"timer_panel"
+.constant	k4	"timer"
+.constant	k5	"instance"
+.constant	k6	"server_time"
+.constant	k7	0
+.constant	k8	"update_daily_reward"
+.constant	k9	"caption"
+.constant	k10	"timediff_tostring"
+
+.line	667	gettable      r1    r0    k0 ; k0 = "daily_reward_cell"
+.line	667	test          r1     0
+.line	667	jmp            0   l28
+.line	667	gettable      r1    r0    k1 ; k1 = "daily_reward_timer"
+.line	667	test          r1     0
+.line	667	jmp            0   l28
+.line	668	gettable      r1    r0    k0 ; k0 = "daily_reward_cell"
+.line	668	self          r1    r1    k2 ; k2 = "findWidget"
+.line	668	loadk         r3    k3 ; k3 = "timer_panel"
+.line	668	call          r1     3     2
+.line	669	self          r2    r1    k2 ; k2 = "findWidget"
+.line	669	loadk         r4    k4 ; k4 = "timer"
+.line	669	call          r2     3     2
+.line	670	gettabup      r3    u0    k5 ; k5 = "instance"
+.line	671	self          r4    r3    k6 ; k6 = "server_time"
+.line	671	call          r4     2     2
+.line	672	gettable      r5    r0    k1 ; k1 = "daily_reward_timer"
+.line	672	sub           r5    r5    r4
+.line	673	lt             0    r5    k7 ; k7 = 0
+.line	673	jmp            0   l24
+.line	674	loadk         r5    k7 ; k7 = 0
+.line	675	self          r6    r0    k8 ; k8 = "update_daily_reward"
+.line	675	call          r6     2     1
+.label	l24
+.line	677	gettabup      r6    u1   k10 ; k10 = "timediff_tostring"
+.line	677	move          r7    r5
+.line	677	call          r6     2     2
+.line	677	settable      r2    k9    r6 ; k9 = "caption"
+.label	l28
+.line	679	return        r0     1
+
+.function	main/f31
+
+.linedefined	681
+.lastlinedefined	687
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	2	true
+.upvalue	null	18	true
+
+.constant	k0	"_video_is_enabled"
+.constant	k1	"instance"
+.constant	k2	"daily_reward_cell"
+.constant	k3	"findWidget"
+.constant	k4	"ad_view_ad"
+.constant	k5	"stateSelected"
+.constant	k6	"video_ad"
+.constant	k7	"is_available"
+
+.line	682	gettable      r1    r0    k0 ; k0 = "_video_is_enabled"
+.line	682	test          r1     0
+.line	682	jmp            0   l14
+.line	683	gettabup      r1    u0    k1 ; k1 = "instance"
+.line	684	gettable      r2    r0    k2 ; k2 = "daily_reward_cell"
+.line	684	self          r2    r2    k3 ; k3 = "findWidget"
+.line	684	loadk         r4    k4 ; k4 = "ad_view_ad"
+.line	684	call          r2     3     2
+.line	685	gettable      r3    r1    k6 ; k6 = "video_ad"
+.line	685	self          r3    r3    k7 ; k7 = "is_available"
+.line	685	getupval      r5    u1
+.line	685	call          r3     3     2
+.line	685	settable      r2    k5    r3 ; k5 = "stateSelected"
+.label	l14
+.line	687	return        r0     1
+
+.function	main/f32
+
+.linedefined	689
+.lastlinedefined	695
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	17	true
+
+.constant	k0	"baseclass"
+.constant	k1	"process_events"
+.constant	k2	"video_ad_twiste_choose_reward"
+.constant	k3	"accept_video_ad_reward"
+.constant	k4	"cmd"
+.constant	k5	"drop"
+
+.line	690	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	690	gettable      r2    r2    k1 ; k1 = "process_events"
+.line	690	move          r3    r0
+.line	690	move          r4    r1
+.line	690	call          r2     3     1
+.line	691	gettable      r2    r1    k2 ; k2 = "video_ad_twiste_choo" (truncated)
+.line	691	test          r2     0
+.line	691	jmp            0   l14
+.line	692	gettable      r2    r1    k2 ; k2 = "video_ad_twiste_choo" (truncated)
+.line	693	self          r3    r0    k3 ; k3 = "accept_video_ad_rewa" (truncated)
+.line	693	gettable      r5    r2    k4 ; k4 = "cmd"
+.line	693	gettable      r6    r2    k5 ; k5 = "drop"
+.line	693	call          r3     4     1
+.label	l14
+.line	695	return        r0     1
+
+.function	main/f33
+
+.linedefined	697
+.lastlinedefined	721
+.numparams	3
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+.upvalue	null	18	true
+.upvalue	null	2	true
+.upvalue	null	16	true
+
+.constant	k0	"daily_reward_cell"
+.constant	k1	0
+.constant	k2	"rewards"
+.constant	k3	1
+.constant	k4	"amount"
+.constant	k5	"findWidget"
+.constant	k6	"video_tickets_icon_w"
+.constant	k7	"get_locker"
+.constant	k8	"twiste_tickets"
+.constant	k9	"require"
+.constant	k10	"ui.scene_manager"
+.constant	k11	"current_scene"
+.constant	k12	"drop_resource"
+.constant	k13	"locker"
+.constant	k14	"start_pos"
+.constant	k15	"absolute_center"
+.constant	k16	"count"
+.constant	k17	"mechanics"
+.constant	k18	"video_adv"
+.constant	k19	"k1"
+.constant	k20	"k3"
+.constant	k21	"instance"
+.constant	k22	"model"
+.constant	k23	"user"
+.constant	k24	"get_vip_level"
+.constant	k25	"stat_rewards"
+.constant	k26	"video_progress_bar"
+
+.line	698	test          r2     0
+.line	698	jmp            0   l56
+.line	698	gettable      r3    r0    k0 ; k0 = "daily_reward_cell"
+.line	698	test          r3     0
+.line	698	jmp            0   l56
+.line	699	loadk         r3    k1 ; k1 = 0
+.line	700	gettable      r4    r1    k2 ; k2 = "rewards"
+.line	700	test          r4     0
+.line	700	jmp            0   l20
+.line	700	gettable      r4    r1    k2 ; k2 = "rewards"
+.line	700	gettable      r4    r4    k3 ; k3 = 1
+.line	700	test          r4     0
+.line	700	jmp            0   l20
+.line	701	gettable      r4    r1    k2 ; k2 = "rewards"
+.line	701	gettable      r4    r4    k3 ; k3 = 1
+.line	701	gettable      r4    r4    k4 ; k4 = "amount"
+.line	701	testset       r3    r4     1
+.line	701	jmp            0   l20
+.line	701	loadk         r3    k1 ; k1 = 0
+.label	l20
+.line	703	gettable      r4    r0    k0 ; k0 = "daily_reward_cell"
+.line	703	self          r4    r4    k5 ; k5 = "findWidget"
+.line	703	loadk         r6    k6 ; k6 = "video_tickets_icon_w"
+.line	703	call          r4     3     2
+.line	704	self          r5    r2    k7 ; k7 = "get_locker"
+.line	704	loadk         r7    k8 ; k8 = "twiste_tickets"
+.line	704	call          r5     3     2
+.line	705	test          r5     0
+.line	705	jmp            0   l56
+.line	706	gettabup      r6    u0    k9 ; k9 = "require"
+.line	706	loadk         r7   k10 ; k10 = "ui.scene_manager"
+.line	706	call          r6     2     2
+.line	707	gettable      r7    r6   k11 ; k11 = "current_scene"
+.line	707	self          r7    r7   k12 ; k12 = "drop_resource"
+.line	707	newtable      r9     0     3
+.line	708	settable      r9   k13    r5 ; k13 = "locker"
+.line	709	gettabup     r10    u1   k15 ; k15 = "absolute_center"
+.line	709	move         r11    r4
+.line	709	call         r10     2     2
+.line	709	settable      r9   k14   r10 ; k14 = "start_pos"
+.line	710	settable      r9   k16    r3 ; k16 = "count"
+.line	707	call          r7     3     1
+.line	712	newtable      r7     0     3
+.line	713	settable      r7   k17   k18 ; k18 = "video_adv"
+.line	714	getupval      r8    u2
+.line	714	settable      r7   k19    r8 ; k19 = "k1"
+.line	715	gettabup      r8    u3   k21 ; k21 = "instance"
+.line	715	gettable      r8    r8   k22 ; k22 = "model"
+.line	715	gettable      r8    r8   k23 ; k23 = "user"
+.line	715	self          r8    r8   k24 ; k24 = "get_vip_level"
+.line	715	call          r8     2     2
+.line	715	settable      r7   k20    r8 ; k20 = "k3"
+.line	717	gettabup      r8    u4   k25 ; k25 = "stat_rewards"
+.line	717	gettable      r9    r1    k2 ; k2 = "rewards"
+.line	717	move         r10    r7
+.line	717	call          r8     3     1
+.label	l56
+.line	720	self          r3    r0   k26 ; k26 = "video_progress_bar"
+.line	720	call          r3     2     1
+.line	721	return        r0     1
+
+.function	main/f34
+
+.linedefined	723
+.lastlinedefined	735
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/actions/twiste_choose/modal_packs.lua"
+
+.upvalue	null	13	true
+.upvalue	null	14	true
+.upvalue	null	0	false
+
+.constant	k0	"get_reward_info"
+.constant	k1	"title"
+.constant	k2	"notification_popup"
+.constant	k3	"MyGUI"
+.constant	k4	"LayoutManager"
+.constant	k5	"getInstancePtr"
+.constant	k6	"loadLayout"
+.constant	k7	"ui/common/baloon_title.layout"
+.constant	k8	""
+.constant	k9	"root"
+.constant	k10	1
+.constant	k11	"show_on_widget"
+
+.line	724	test          r1     1
+.line	724	jmp            0    l4
+.line	725	return        r0     1
+.label	l4
+.line	727	gettabup      r3    u0    k0 ; k0 = "get_reward_info"
+.line	727	move          r4    r2
+.line	727	call          r3     2     2
+.line	728	test          r3     0
+.line	728	jmp            0   l33
+.line	728	gettable      r4    r3    k1 ; k1 = "title"
+.line	728	test          r4     0
+.line	728	jmp            0   l33
+.line	729	gettable      r4    r0    k2 ; k2 = "notification_popup"
+.line	729	test          r4     1
+.line	729	jmp            0   l28
+.line	730	getupval      r4    u1
+.line	731	gettabup      r5    u2    k3 ; k3 = "MyGUI"
+.line	731	gettable      r5    r5    k4 ; k4 = "LayoutManager"
+.line	731	gettable      r5    r5    k5 ; k5 = "getInstancePtr"
+.line	731	call          r5     1     2
+.line	731	self          r5    r5    k6 ; k6 = "loadLayout"
+.line	731	loadk         r7    k7 ; k7 = "ui/common/baloon_tit" (truncated)
+.line	731	loadk         r8    k8 ; k8 = ""
+.line	731	gettable      r9    r0    k9 ; k9 = "root"
+.line	731	call          r5     5     2
+.line	731	gettable      r5    r5   k10 ; k10 = 1
+.line	730	call          r4     2     2
+.line	731	settable      r0    k2    r4 ; k2 = "notification_popup"
+.label	l28
+.line	733	gettable      r4    r0    k2 ; k2 = "notification_popup"
+.line	733	self          r4    r4   k11 ; k11 = "show_on_widget"
+.line	733	move          r6    r1
+.line	733	gettable      r7    r3    k1 ; k1 = "title"
+.line	733	call          r4     4     1
+.label	l33
+.line	735	return        r0     1
+

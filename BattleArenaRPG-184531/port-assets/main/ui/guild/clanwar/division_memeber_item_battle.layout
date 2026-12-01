@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 228 35" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="MultistateWidget" skin="nx_common_panel_mult" style="Overlapped" position="0 0 228 35" name="bg">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="3 1 35 35">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_player_cell_35" position="0 0 35 35" name="user_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="40 10 80 14" name="user_name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="120 3 50 28" name="attacks_info">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#382c18" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="174 6 50 23" align="Right Top" name="rating_panel">
+				<Property key="Colour" value="#969696" />
+				<Widget type="TextBox" skin="nx_label_h4" position="3 4 44 14" name="rating" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

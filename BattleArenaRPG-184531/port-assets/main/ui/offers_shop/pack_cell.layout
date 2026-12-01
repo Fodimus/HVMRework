@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 97 30">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="XButton" style="Overlapped" skin="PanelEmpty" position="0 0 97 30" name="pack_base">
+			<Property key="CancelScroll" value="false" />
+			<Widget type="MultistateWidget" skin="nx_offer_shop_pack_button_bg" position="0 0 97 30" name="multistate">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Multistate" value="1" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="5 4 87 22" name="pack_name">
+				<Property key="WordWrap" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="2 2 14 14" name="image">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="85 1 11 11" name="notification">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

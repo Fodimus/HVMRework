@@ -1,0 +1,168 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/actions/depths_chaos/common/window_back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="50 14 380 280" align="Center">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="65 0 248 30" style="Overlapped" name="title_back">
+				<Property key="Colour" value="#D3D3D3" />
+				<OverrideType value="DelayedImageWidget" />
+				<Widget type="TextWidget" skin="nx_label_h1_autosize" position="0 6 248 16" name="wnd_caption">
+					<Property key="Caption" value="#{depths_chaos.battle_shop.caption}" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="13 7 55 26" name="depths_chaos_coins_label">
+				<Widget type="TextBox" skin="nx_label_h2_autosize" position="4 4 30 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="35 4 16 20" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="depths_chaos_coins" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="12 40 115 202" name="buff_1" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 115 202">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextWidget" skin="nx_label_h2_autosize" position="7 2 101 24" name="name" style="Overlapped" />
+					<Widget type="Widget" skin="nx_common_panel_line" position="6 28 103 128">
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 -25 103 123" name="glow">
+							<Property key="InheritsPick" value="true" />
+							<OverrideType value="DelayedImageWidget" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 -25 103 123" name="spark">
+							<Property key="InheritsPick" value="true" />
+							<OverrideType value="DelayedImageWidget" />
+						</Widget>
+						<Widget type="Widget" skin="he_cell_relic_62" position="24 6 54 54" name="cell" style="Overlapped">
+							<Property key="NeedMouse" value="false" />
+							<Property key="InheritsPick" value="true" />
+							<UserString key="image_scale" value="0.5" />
+							<UserString key="dnt_destroy" value="true" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_label_h4_autosize" position="6 70 91 32" name="description">
+							<Property key="WordWrap" value="true" />
+							<Property key="TextAlign" value="Top HCenter" />
+						</Widget>
+					</Widget>
+					<Widget type="XButton" skin="nx_common_gray_gold_button" position="17 162 81 26" style="Overlapped" name="choose">
+						<Property key="StateSelected" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h2" position="0 2 60 20" name="choose_lb">
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="60 4 16 16" name="coins_icon">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Image" value="icons.currency.depths_chaos_coins" />
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4_ol" position="17 188 81 10" name="purchased_lb">
+						<Property key="TextAlign" value="HCenter VCenter" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="132 40 115 202" name="buff_2" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 115 202" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextWidget" skin="nx_label_h2_autosize" position="7 2 101 24" name="name" style="Overlapped" />
+					<Widget type="Widget" skin="nx_common_panel_line" position="5 28 105 128">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="10 5 83 103" name="glow">
+							<Property key="InheritsPick" value="true" />
+							<OverrideType value="DelayedImageWidget" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 0 105 123" name="spark">
+							<Property key="InheritsPick" value="true" />
+							<OverrideType value="DelayedImageWidget" />
+						</Widget>
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 105 128" name="hero_scene_w">
+							<Property key="NeedMouse" value="true" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="Widget" skin="nx_small_hero_cell_with_level" position="21 34 61 59" name="cell" style="Overlapped">
+							<Property key="NeedMouse" value="false" />
+							<Property key="InheritsPick" value="true" />
+							<UserString key="image_scale" value="0.5" />
+							<UserString key="dnt_destroy" value="true" />
+						</Widget>
+					</Widget>
+					<Widget type="XButton" skin="nx_common_gray_gold_button" position="17 162 81 26" style="Overlapped" name="choose">
+						<Property key="StateSelected" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h2" position="0 2 60 20" name="choose_lb">
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="60 4 16 16" name="coins_icon">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Image" value="icons.currency.depths_chaos_coins" />
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4_autosize" position="5 152 105 34" name="used_lb">
+						<Property key="WordWrap" value="true" />
+						<Property key="Visible" value="false" />
+						<Property key="Caption" value="#{depths_chaos.old_mercenary_lock_text}" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4_ol" position="17 188 81 10" name="purchased_lb">
+						<Property key="TextAlign" value="HCenter VCenter" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="252 40 115 202" name="buff_3" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 115 202">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextWidget" skin="nx_label_h2_autosize" position="7 2 101 24" name="name" style="Overlapped" />
+					<Widget type="Widget" skin="nx_common_panel_line" position="6 28 103 128">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 -25 103 123" name="glow">
+							<Property key="InheritsPick" value="true" />
+							<OverrideType value="DelayedImageWidget" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 -25 103 123" name="spark">
+							<Property key="InheritsPick" value="true" />
+							<OverrideType value="DelayedImageWidget" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="24 6 54 54" name="cell">
+							<Property key="InheritsPick" value="true" />
+							<OverrideType value="DelayedImageWidget" />
+							<UserString key="image_scale" value="0.5" />
+							<UserString key="dnt_destroy" value="true" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_label_h4_autosize" position="6 70 91 32" name="description">
+							<Property key="WordWrap" value="true" />
+							<Property key="TextAlign" value="Top HCenter" />
+						</Widget>
+					</Widget>
+					<Widget type="XButton" skin="nx_common_gray_gold_button" position="17 162 81 26" style="Overlapped" name="choose">
+						<Property key="StateSelected" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h2" position="0 2 60 20" name="choose_lb">
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="60 4 16 16" name="coins_icon">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Image" value="icons.currency.depths_chaos_coins" />
+						</Widget>
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4_ol" position="17 188 81 10" name="purchased_lb">
+						<Property key="TextAlign" value="HCenter VCenter" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="132 254 115 26" name="do_win" style="Overlapped" align="Left Bottom">
+				<Property key="Caption" value="#{depths_chaos.exit_choose_btn}" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="10 268 46 48" style="Overlapped" align="Bottom Left" name="drop_target_depths_chaos_items">
+			<UserString key="EndDropSound" value="ash_poof_01" />
+			<Widget type="XButton" skin="nx_common_big_gold_button" position="0 0 46 48" name="inventory" align="Bottom Left" style="Overlapped">
+				<Widget type="Widget" skin="depths_chaos_icon_items" position="9 4 28 28">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="Caption" value="#{items.name.hero_event}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

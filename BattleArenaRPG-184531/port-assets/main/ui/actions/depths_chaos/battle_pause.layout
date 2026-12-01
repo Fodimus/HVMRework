@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 292 73" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="0 0 292 30" name="wnd_caption" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="8 3 26 26" name="point_quality_img">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_red_button" position="12 35 118 28" align="Left Bottom" name="retire">
+			<Property key="Caption" value="#{battle.pause.retire}" />
+			<Property key="StateSelected" value="true" />
+		</Widget>
+		<Widget type="Button" skin="nx_common_green_button" position="162 35 118 28" align="Left Bottom" name="continue">
+			<Property key="Caption" value="#{battle.pause.continue}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="12 36 268 56" name="debuffs_panel">
+			<Property key="Visible" value="false" />
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="0 0 272 20" align="HCenter Top" name="debuffs_caption">
+				<Property key="Caption" value="#{depths_chaos.pause_window.debuffs}" />
+				<Property key="WordWrap" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="12 36 268 55" name="buffs_panel">
+			<Property key="Visible" value="false" />
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="0 0 272 20" align="HCenter Top" name="buffs_caption">
+				<Property key="Caption" value="#{depths_chaos.pause_window.buffs}" />
+				<Property key="WordWrap" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

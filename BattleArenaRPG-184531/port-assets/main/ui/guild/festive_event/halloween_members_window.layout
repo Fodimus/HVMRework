@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="festive_halloween_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 468 284">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#9323b3" />
+		</Widget>
+		<Widget type="MultistateWidget" skin="halloween_panel_mult" position="13 36 455 44" name="user_panel">
+			<Property key="Visible" value="false" />
+			<Widget type="Widget" skin="nx_player_cell_35" position="6 4 35 35" name="user_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="52 9 100 14" name="user_name" align="HStretch Top">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4_blue" position="52 21 100 14" name="user_role">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="active_color" value="#0fe7ff" />
+				<UserString key="disable_color" value="#BBBBBB" />
+			</Widget>
+			<Widget type="Widget" skin="halloween_dark_panel" position="200 9 105 26" align="Top Left" name="rating_blog">
+				<Widget type="TextBox" skin="nx_label_h4" position="12 7 45 12" name="rating_text">
+					<Property key="TextAlign" value="Right VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="60 7 40 12" name="user_rating">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="314 8 136 28" name="find" style="Overlapped">
+				<Property key="Caption" value="#{top.find_yourself}" />
+			</Widget>
+		</Widget>
+		<Widget type="ScrollList" skin="nx_common_v_list" position="8 36 472 274" name="member_list">
+			<Property key="ItemSize" value="36" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 150 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

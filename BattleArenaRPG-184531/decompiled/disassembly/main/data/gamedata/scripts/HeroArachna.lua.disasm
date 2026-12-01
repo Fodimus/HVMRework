@@ -1,0 +1,1142 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	24
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.battle.area"
+.constant	k2	"model.battle.buffs.fear"
+.constant	k3	"HeroArachna"
+.constant	k4	"sp2_goal"
+.constant	k5	"HeroArachna_sp2_goal"
+.constant	k6	"sp3_scythe"
+.constant	k7	"HeroArachna_sp3_scythe"
+.constant	k8	"sp3_scythe_effect"
+.constant	k9	"HeroArachna#animation_HeroArachna_sp3_scythe"
+.constant	k10	"pasv_goal"
+.constant	k11	"Mantikora_explosion"
+.constant	k12	"HeroArachna_epic_1"
+.constant	k13	"HeroArachna_epic_1_sp2_goal"
+.constant	k14	"HeroArachna_epic_1_sp3_scythe"
+.constant	k15	"HeroArachna_epic_1#animation_HeroArachna_epic_1_sp3_scythe"
+.constant	k16	"HeroArachna_epic_1_sp3_goal"
+.constant	k17	"HeroArachna_epic_2"
+.constant	k18	"HeroArachna_epic_2_sp2_goal"
+.constant	k19	"HeroArachna_epic_2_sp3_scythe"
+.constant	k20	"HeroArachna_epic_2#animation_HeroArachna_epic_2_sp3_scythe"
+.constant	k21	"HeroArachna_epic_2_sp3_goal"
+.constant	k22	"HeroArachna_epic_3"
+.constant	k23	"HeroArachna_epic_3_sp2_goal"
+.constant	k24	"HeroArachna_epic_3_sp3_scythe"
+.constant	k25	"HeroArachna_epic_3#animation_HeroArachna_epic_3_sp3_scythe"
+.constant	k26	"HeroArachna_epic_3_sp3_goal"
+.constant	k27	"HeroArachna_epic_4"
+.constant	k28	"HeroArachna_epic_4_sp2_goal"
+.constant	k29	"HeroArachna_epic_4_sp3_scythe"
+.constant	k30	"HeroArachna_epic_4#animation_HeroArachna_epic_4_sp3_scythe"
+.constant	k31	"HeroArachna_epic_4_sp3_goal"
+.constant	k32	"HeroArachna_heroic_1"
+.constant	k33	"HeroArachna_heroic_1_sp2_goal"
+.constant	k34	"HeroArachna_heroic_1_sp3_scythe"
+.constant	k35	"HeroArachna_heroic_1#animation_HeroArachna_heroic_1_sp3_scythe"
+.constant	k36	"HeroArachna_heroic_1_sp3_goal"
+.constant	k37	"HeroArachna_heroic_2"
+.constant	k38	"HeroArachna_heroic_2_sp2_goal"
+.constant	k39	"HeroArachna_heroic_2_sp3_scythe"
+.constant	k40	"HeroArachna_heroic_2#animation_HeroArachna_heroic_2_sp3_scythe"
+.constant	k41	"HeroArachna_heroic_2_sp3_goal"
+.constant	k42	3001
+.constant	k43	"model.battle.buffs.retract"
+.constant	k44	"hero"
+.constant	k45	"reset"
+.constant	k46	"override_method"
+.constant	k47	"skills"
+.constant	k48	"HeroArachna_ult"
+.constant	k49	"take_effect_on"
+.constant	k50	"HeroArachna_atk2"
+.constant	k51	"register_additional_effect"
+.constant	k52	"Defs"
+.constant	k53	"effects"
+.constant	k54	"by_name"
+.constant	k55	"def"
+.constant	k56	"skelet"
+.constant	k57	"take_effect_at"
+.constant	k58	"HeroArachna_atk3"
+.constant	k59	"sp3_goal"
+.constant	k60	"power"
+.constant	k61	"HeroArachna_pasv"
+.constant	k62	"HeroArachna_pasv2"
+.constant	k63	"HeroJackVlad_sp3"
+.constant	k64	"create_buff"
+
+.line	8	gettabup      r0    u0    k0 ; k0 = "require"
+.line	8	loadk         r1    k1 ; k1 = "model.battle.area"
+.line	8	call          r0     2     2
+.line	9	gettabup      r1    u0    k0 ; k0 = "require"
+.line	9	loadk         r2    k2 ; k2 = "model.battle.buffs.f" (truncated)
+.line	9	call          r1     2     2
+.line	11	newtable      r2     0     7
+.line	12	newtable      r3     0     4
+.line	13	settable      r3    k4    k5 ; k5 = "HeroArachna_sp2_goal"
+.line	14	settable      r3    k6    k7 ; k7 = "HeroArachna_sp3_scyt" (truncated)
+.line	15	settable      r3    k8    k9 ; k9 = "HeroArachna#animatio" (truncated)
+.line	16	settable      r3   k10   k11 ; k11 = "Mantikora_explosion"
+.line	17	settable      r2    k3    r3 ; k3 = "HeroArachna"
+.line	18	newtable      r3     0     4
+.line	19	settable      r3    k4   k13 ; k13 = "HeroArachna_epic_1_s" (truncated)
+.line	20	settable      r3    k6   k14 ; k14 = "HeroArachna_epic_1_s" (truncated)
+.line	21	settable      r3    k8   k15 ; k15 = "HeroArachna_epic_1#a" (truncated)
+.line	22	settable      r3   k10   k16 ; k16 = "HeroArachna_epic_1_s" (truncated)
+.line	23	settable      r2   k12    r3 ; k12 = "HeroArachna_epic_1"
+.line	24	newtable      r3     0     4
+.line	25	settable      r3    k4   k18 ; k18 = "HeroArachna_epic_2_s" (truncated)
+.line	26	settable      r3    k6   k19 ; k19 = "HeroArachna_epic_2_s" (truncated)
+.line	27	settable      r3    k8   k20 ; k20 = "HeroArachna_epic_2#a" (truncated)
+.line	28	settable      r3   k10   k21 ; k21 = "HeroArachna_epic_2_s" (truncated)
+.line	29	settable      r2   k17    r3 ; k17 = "HeroArachna_epic_2"
+.line	30	newtable      r3     0     4
+.line	31	settable      r3    k4   k23 ; k23 = "HeroArachna_epic_3_s" (truncated)
+.line	32	settable      r3    k6   k24 ; k24 = "HeroArachna_epic_3_s" (truncated)
+.line	33	settable      r3    k8   k25 ; k25 = "HeroArachna_epic_3#a" (truncated)
+.line	34	settable      r3   k10   k26 ; k26 = "HeroArachna_epic_3_s" (truncated)
+.line	35	settable      r2   k22    r3 ; k22 = "HeroArachna_epic_3"
+.line	36	newtable      r3     0     4
+.line	37	settable      r3    k4   k28 ; k28 = "HeroArachna_epic_4_s" (truncated)
+.line	38	settable      r3    k6   k29 ; k29 = "HeroArachna_epic_4_s" (truncated)
+.line	39	settable      r3    k8   k30 ; k30 = "HeroArachna_epic_4#a" (truncated)
+.line	40	settable      r3   k10   k31 ; k31 = "HeroArachna_epic_4_s" (truncated)
+.line	41	settable      r2   k27    r3 ; k27 = "HeroArachna_epic_4"
+.line	42	newtable      r3     0     4
+.line	43	settable      r3    k4   k33 ; k33 = "HeroArachna_heroic_1" (truncated)
+.line	44	settable      r3    k6   k34 ; k34 = "HeroArachna_heroic_1" (truncated)
+.line	45	settable      r3    k8   k35 ; k35 = "HeroArachna_heroic_1" (truncated)
+.line	46	settable      r3   k10   k36 ; k36 = "HeroArachna_heroic_1" (truncated)
+.line	47	settable      r2   k32    r3 ; k32 = "HeroArachna_heroic_1"
+.line	48	newtable      r3     0     4
+.line	49	settable      r3    k4   k38 ; k38 = "HeroArachna_heroic_2" (truncated)
+.line	50	settable      r3    k6   k39 ; k39 = "HeroArachna_heroic_2" (truncated)
+.line	51	settable      r3    k8   k40 ; k40 = "HeroArachna_heroic_2" (truncated)
+.line	52	settable      r3   k10   k41 ; k41 = "HeroArachna_heroic_2" (truncated)
+.line	53	settable      r2   k37    r3 ; k37 = "HeroArachna_heroic_2"
+.line	76	closure       r3    f0
+.line	102	closure       r4    f1
+.line	117	closure       r5    f2
+.line	147	closure       r6    f3
+.line	159	closure       r7    f4
+.line	174	closure       r8    f5
+.line	176	loadk         r9   k42 ; k42 = 3001
+.line	177	gettabup     r10    u0    k0 ; k0 = "require"
+.line	177	loadk        r11   k43 ; k43 = "model.battle.buffs.r" (truncated)
+.line	177	call         r10     2     2
+.line	184	closure      r11    f6
+.line	206	closure      r12    f7
+.line	254	closure      r13    f8
+.line	265	closure      r14    f9
+.line	278	closure      r15   f10
+.line	280	gettabup     r16    u0   k44 ; k44 = "hero"
+.line	280	gettabup     r17    u0   k46 ; k46 = "override_method"
+.line	280	gettabup     r18    u0   k44 ; k44 = "hero"
+.line	280	gettable     r18   r18   k45 ; k45 = "reset"
+.line	280	move         r19    r3
+.line	280	call         r17     3     2
+.line	280	settable     r16   k45   r17 ; k45 = "reset"
+.line	282	gettabup     r16    u0   k44 ; k44 = "hero"
+.line	282	gettable     r16   r16   k47 ; k47 = "skills"
+.line	282	gettable     r16   r16   k48 ; k48 = "HeroArachna_ult"
+.line	283	test         r16     0
+.line	283	jmp            0   l82
+.line	284	gettabup     r17    u0   k46 ; k46 = "override_method"
+.line	284	gettable     r18   r16   k49 ; k49 = "take_effect_on"
+.line	284	move         r19    r4
+.line	284	call         r17     3     2
+.line	284	settable     r16   k49   r17 ; k49 = "take_effect_on"
+.label	l82
+.line	287	gettabup     r17    u0   k44 ; k44 = "hero"
+.line	287	gettable     r17   r17   k47 ; k47 = "skills"
+.line	287	gettable     r17   r17   k50 ; k50 = "HeroArachna_atk2"
+.line	288	test         r17     0
+.line	288	jmp            0  l108
+.line	289	self         r18   r17   k51 ; k51 = "register_additional_" (truncated)
+.line	289	gettabup     r20    u0   k52 ; k52 = "Defs"
+.line	289	gettable     r20   r20   k53 ; k53 = "effects"
+.line	289	gettable     r20   r20   k54 ; k54 = "by_name"
+.line	289	gettabup     r21    u0   k44 ; k44 = "hero"
+.line	289	gettable     r21   r21   k55 ; k55 = "def"
+.line	289	gettable     r21   r21   k56 ; k56 = "skelet"
+.line	289	gettable     r21    r2   r21
+.line	289	gettable     r21   r21    k4 ; k4 = "sp2_goal"
+.line	289	gettable     r20   r20   r21
+.line	289	call         r18     3     1
+.line	290	gettabup     r18    u0   k46 ; k46 = "override_method"
+.line	290	gettable     r19   r17   k49 ; k49 = "take_effect_on"
+.line	290	move         r20    r5
+.line	290	call         r18     3     2
+.line	290	settable     r17   k49   r18 ; k49 = "take_effect_on"
+.line	291	gettabup     r18    u0   k46 ; k46 = "override_method"
+.line	291	gettable     r19   r17   k57 ; k57 = "take_effect_at"
+.line	291	move         r20    r6
+.line	291	call         r18     3     2
+.line	291	settable     r17   k57   r18 ; k57 = "take_effect_at"
+.label	l108
+.line	294	gettabup     r18    u0   k44 ; k44 = "hero"
+.line	294	gettable     r18   r18   k47 ; k47 = "skills"
+.line	294	gettable     r18   r18   k58 ; k58 = "HeroArachna_atk3"
+.line	295	test         r18     0
+.line	295	jmp            0  l145
+.line	296	self         r19   r18   k51 ; k51 = "register_additional_" (truncated)
+.line	296	gettabup     r21    u0   k52 ; k52 = "Defs"
+.line	296	gettable     r21   r21   k53 ; k53 = "effects"
+.line	296	gettable     r21   r21   k54 ; k54 = "by_name"
+.line	296	gettabup     r22    u0   k44 ; k44 = "hero"
+.line	296	gettable     r22   r22   k55 ; k55 = "def"
+.line	296	gettable     r22   r22   k56 ; k56 = "skelet"
+.line	296	gettable     r22    r2   r22
+.line	296	gettable     r22   r22   k59 ; k59 = "sp3_goal"
+.line	296	gettable     r21   r21   r22
+.line	296	call         r19     3     1
+.line	297	self         r19   r18   k51 ; k51 = "register_additional_" (truncated)
+.line	297	gettabup     r21    u0   k52 ; k52 = "Defs"
+.line	297	gettable     r21   r21   k53 ; k53 = "effects"
+.line	297	gettable     r21   r21   k54 ; k54 = "by_name"
+.line	297	gettabup     r22    u0   k44 ; k44 = "hero"
+.line	297	gettable     r22   r22   k55 ; k55 = "def"
+.line	297	gettable     r22   r22   k56 ; k56 = "skelet"
+.line	297	gettable     r22    r2   r22
+.line	297	gettable     r22   r22    k6 ; k6 = "sp3_scythe"
+.line	297	gettable     r21   r21   r22
+.line	297	call         r19     3     1
+.line	298	gettabup     r19    u0   k46 ; k46 = "override_method"
+.line	298	gettable     r20   r16   k60 ; k60 = "power"
+.line	298	move         r21   r14
+.line	298	call         r19     3     2
+.line	298	settable     r18   k60   r19 ; k60 = "power"
+.line	299	gettabup     r19    u0   k46 ; k46 = "override_method"
+.line	299	gettable     r20   r18   k49 ; k49 = "take_effect_on"
+.line	299	move         r21   r13
+.line	299	call         r19     3     2
+.line	299	settable     r18   k57   r19 ; k57 = "take_effect_at"
+.label	l145
+.line	302	gettabup     r19    u0   k44 ; k44 = "hero"
+.line	302	gettable     r19   r19   k47 ; k47 = "skills"
+.line	302	gettable     r19   r19   k61 ; k61 = "HeroArachna_pasv"
+.line	303	test         r19     0
+.line	303	jmp            0  l161
+.line	304	self         r20   r19   k51 ; k51 = "register_additional_" (truncated)
+.line	304	gettabup     r22    u0   k52 ; k52 = "Defs"
+.line	304	gettable     r22   r22   k53 ; k53 = "effects"
+.line	304	gettable     r22   r22   k54 ; k54 = "by_name"
+.line	304	gettabup     r23    u0   k44 ; k44 = "hero"
+.line	304	gettable     r23   r23   k55 ; k55 = "def"
+.line	304	gettable     r23   r23   k56 ; k56 = "skelet"
+.line	304	gettable     r23    r2   r23
+.line	304	gettable     r23   r23   k10 ; k10 = "pasv_goal"
+.line	304	gettable     r22   r22   r23
+.line	304	call         r20     3     1
+.label	l161
+.line	307	gettabup     r20    u0   k44 ; k44 = "hero"
+.line	307	gettable     r20   r20   k47 ; k47 = "skills"
+.line	307	gettable     r20   r20   k62 ; k62 = "HeroArachna_pasv2"
+.line	308	test         r20     0
+.line	308	jmp            0  l177
+.line	309	self         r21   r20   k51 ; k51 = "register_additional_" (truncated)
+.line	309	gettabup     r23    u0   k52 ; k52 = "Defs"
+.line	309	gettable     r23   r23   k53 ; k53 = "effects"
+.line	309	gettable     r23   r23   k54 ; k54 = "by_name"
+.line	309	gettable     r23   r23   k63 ; k63 = "HeroJackVlad_sp3"
+.line	309	call         r21     3     1
+.line	310	gettabup     r21    u0   k46 ; k46 = "override_method"
+.line	310	gettable     r22   r16   k64 ; k64 = "create_buff"
+.line	310	move         r23   r15
+.line	310	call         r21     3     2
+.line	310	settable     r16   k64   r21 ; k64 = "create_buff"
+.label	l177
+.line	311	return        r0     1
+
+.function	main/f0
+
+.linedefined	56
+.lastlinedefined	76
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"def"
+.constant	k1	"skelet"
+.constant	k2	"skills"
+.constant	k3	"HeroArachna_atk2"
+.constant	k4	"HeroArachna_pasv"
+.constant	k5	"common"
+.constant	k6	"wraptable"
+.constant	k7	"impact_effect"
+.constant	k8	"Defs"
+.constant	k9	"effects"
+.constant	k10	"by_name"
+.constant	k11	"sp2_goal"
+.constant	k12	"impact_effect_name"
+.constant	k13	"point_effect"
+.constant	k14	"pasv_goal"
+.constant	k15	"point_effect_name"
+
+.line	57	move          r2    r0
+.line	57	move          r3    r1
+.line	57	call          r2     2     1
+.line	59	gettable      r2    r1    k0 ; k0 = "def"
+.line	59	gettable      r2    r2    k1 ; k1 = "skelet"
+.line	60	gettable      r3    r1    k2 ; k2 = "skills"
+.line	60	gettable      r3    r3    k3 ; k3 = "HeroArachna_atk2"
+.line	61	gettable      r4    r1    k2 ; k2 = "skills"
+.line	61	gettable      r4    r4    k4 ; k4 = "HeroArachna_pasv"
+.line	63	test          r3     0
+.line	63	jmp            0   l28
+.line	64	gettabup      r5    u0    k5 ; k5 = "common"
+.line	64	gettable      r5    r5    k6 ; k6 = "wraptable"
+.line	64	gettable      r6    r3    k0 ; k0 = "def"
+.line	64	newtable      r7     0     2
+.line	65	gettabup      r8    u0    k8 ; k8 = "Defs"
+.line	65	gettable      r8    r8    k9 ; k9 = "effects"
+.line	65	gettable      r8    r8   k10 ; k10 = "by_name"
+.line	65	gettabup      r9    u1    r2
+.line	65	gettable      r9    r9   k11 ; k11 = "sp2_goal"
+.line	65	gettable      r8    r8    r9
+.line	65	settable      r7    k7    r8 ; k7 = "impact_effect"
+.line	66	gettabup      r8    u1    r2
+.line	66	gettable      r8    r8   k11 ; k11 = "sp2_goal"
+.line	66	settable      r7   k12    r8 ; k12 = "impact_effect_name"
+.line	64	call          r5     3     2
+.line	67	settable      r3    k0    r5 ; k0 = "def"
+.label	l28
+.line	70	test          r4     0
+.line	70	jmp            0   l46
+.line	71	gettabup      r5    u0    k5 ; k5 = "common"
+.line	71	gettable      r5    r5    k6 ; k6 = "wraptable"
+.line	71	gettable      r6    r4    k0 ; k0 = "def"
+.line	71	newtable      r7     0     2
+.line	72	gettabup      r8    u0    k8 ; k8 = "Defs"
+.line	72	gettable      r8    r8    k9 ; k9 = "effects"
+.line	72	gettable      r8    r8   k10 ; k10 = "by_name"
+.line	72	gettabup      r9    u1    r2
+.line	72	gettable      r9    r9   k14 ; k14 = "pasv_goal"
+.line	72	gettable      r8    r8    r9
+.line	72	settable      r7   k13    r8 ; k13 = "point_effect"
+.line	73	gettabup      r8    u1    r2
+.line	73	gettable      r8    r8   k14 ; k14 = "pasv_goal"
+.line	73	settable      r7   k15    r8 ; k15 = "point_effect_name"
+.line	71	call          r5     3     2
+.line	74	settable      r4    k0    r5 ; k0 = "def"
+.label	l46
+.line	76	return        r0     1
+
+.function	main/f1
+
+.linedefined	80
+.lastlinedefined	102
+.numparams	4
+.is_vararg	0
+.maxstacksize	17
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"is_alive"
+.constant	k1	"Defs"
+.constant	k2	"buffs"
+.constant	k3	"by_id"
+.constant	k4	"def"
+.constant	k5	"script_args"
+.constant	k6	1
+.constant	k7	"Buff"
+.constant	k8	"create"
+.constant	k9	"unit"
+.constant	k10	"add_buff"
+.constant	k11	"skills"
+.constant	k12	"HeroArachna_pasv2"
+.constant	k13	"check_add_buff"
+.constant	k14	"battle"
+.constant	k15	"rand"
+.constant	k16	"level"
+.constant	k17	"direction"
+.constant	k18	"take_effect_on"
+
+.line	81	move          r4    r0
+.line	81	move          r5    r1
+.line	81	move          r6    r2
+.line	81	move          r7    r3
+.line	81	call          r4     4     3
+.line	82	test          r4     0
+.line	82	jmp            0   l69
+.line	83	test          r2     0
+.line	83	jmp            0   l69
+.line	83	self          r6    r2    k0 ; k0 = "is_alive"
+.line	83	call          r6     2     2
+.line	83	test          r6     0
+.line	83	jmp            0   l69
+.line	84	gettabup      r6    u0    k1 ; k1 = "Defs"
+.line	84	gettable      r6    r6    k2 ; k2 = "buffs"
+.line	84	gettable      r6    r6    k3 ; k3 = "by_id"
+.line	84	gettable      r7    r1    k4 ; k4 = "def"
+.line	84	gettable      r7    r7    k5 ; k5 = "script_args"
+.line	84	gettable      r7    r7    k6 ; k6 = 1
+.line	84	gettable      r6    r6    r7
+.line	85	gettabup      r7    u0    k7 ; k7 = "Buff"
+.line	85	gettable      r7    r7    k8 ; k8 = "create"
+.line	85	move          r8    r6
+.line	85	move          r9    r2
+.line	85	gettable     r10    r1    k9 ; k9 = "unit"
+.line	85	call          r7     4     2
+.line	86	self          r8    r2   k10 ; k10 = "add_buff"
+.line	86	move         r10    r7
+.line	86	gettable     r11    r1    k9 ; k9 = "unit"
+.line	86	call          r8     4     1
+.line	88	gettable      r8    r1    k9 ; k9 = "unit"
+.line	88	gettable      r8    r8   k11 ; k11 = "skills"
+.line	88	gettable      r8    r8   k12 ; k12 = "HeroArachna_pasv2"
+.line	89	test          r8     0
+.line	89	jmp            0   l69
+.line	90	gettabup      r9    u0    k1 ; k1 = "Defs"
+.line	90	gettable      r9    r9    k2 ; k2 = "buffs"
+.line	90	gettable      r9    r9    k3 ; k3 = "by_id"
+.line	90	gettable     r10    r8    k4 ; k4 = "def"
+.line	90	gettable     r10   r10    k5 ; k5 = "script_args"
+.line	90	gettable     r10   r10    k6 ; k6 = 1
+.line	90	gettable      r9    r9   r10
+.line	91	gettabup     r10    u0    k7 ; k7 = "Buff"
+.line	91	gettable     r10   r10   k13 ; k13 = "check_add_buff"
+.line	91	gettable     r11    r1    k9 ; k9 = "unit"
+.line	91	gettable     r11   r11   k14 ; k14 = "battle"
+.line	91	gettable     r11   r11   k15 ; k15 = "rand"
+.line	91	move         r12    r9
+.line	91	gettable     r13    r8   k16 ; k16 = "level"
+.line	91	move         r14    r2
+.line	91	call         r10     5     3
+.line	92	test         r10     0
+.line	92	jmp            0   l69
+.line	93	gettabup     r12    u1    k8 ; k8 = "create"
+.line	93	move         r13    r9
+.line	93	move         r14    r2
+.line	93	gettable     r15    r1    k9 ; k9 = "unit"
+.line	93	gettable     r16    r2   k17 ; k17 = "direction"
+.line	93	call         r12     5     2
+.line	94	self         r13    r2   k10 ; k10 = "add_buff"
+.line	94	move         r15   r12
+.line	94	gettable     r16    r1    k9 ; k9 = "unit"
+.line	94	call         r13     4     2
+.line	94	test         r13     0
+.line	94	jmp            0   l69
+.line	95	self         r13    r8   k18 ; k18 = "take_effect_on"
+.line	95	move         r15    r2
+.line	95	call         r13     3     1
+.label	l69
+.line	101	move          r6    r4
+.line	101	move          r7    r5
+.line	101	return        r6     3
+.line	102	return        r0     1
+
+.function	main/f2
+
+.linedefined	106
+.lastlinedefined	117
+.numparams	3
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"is_alive"
+.constant	k1	"Defs"
+.constant	k2	"buffs"
+.constant	k3	"by_id"
+.constant	k4	"def"
+.constant	k5	"script_args"
+.constant	k6	1
+.constant	k7	"Buff"
+.constant	k8	"check_add_buff"
+.constant	k9	"unit"
+.constant	k10	"battle"
+.constant	k11	"rand"
+.constant	k12	"level"
+.constant	k13	"create"
+.constant	k14	"add_buff"
+
+.line	107	move          r3    r0
+.line	107	move          r4    r1
+.line	107	move          r5    r2
+.line	107	call          r3     3     3
+.line	108	test          r3     0
+.line	108	jmp            0   l39
+.line	108	self          r5    r2    k0 ; k0 = "is_alive"
+.line	108	call          r5     2     2
+.line	108	test          r5     0
+.line	108	jmp            0   l39
+.line	109	gettabup      r5    u0    k1 ; k1 = "Defs"
+.line	109	gettable      r5    r5    k2 ; k2 = "buffs"
+.line	109	gettable      r5    r5    k3 ; k3 = "by_id"
+.line	109	gettable      r6    r1    k4 ; k4 = "def"
+.line	109	gettable      r6    r6    k5 ; k5 = "script_args"
+.line	109	gettable      r6    r6    k6 ; k6 = 1
+.line	109	gettable      r5    r5    r6
+.line	110	gettabup      r6    u0    k7 ; k7 = "Buff"
+.line	110	gettable      r6    r6    k8 ; k8 = "check_add_buff"
+.line	110	gettable      r7    r1    k9 ; k9 = "unit"
+.line	110	gettable      r7    r7   k10 ; k10 = "battle"
+.line	110	gettable      r7    r7   k11 ; k11 = "rand"
+.line	110	move          r8    r5
+.line	110	gettable      r9    r1   k12 ; k12 = "level"
+.line	110	move         r10    r2
+.line	110	call          r6     5     3
+.line	111	test          r6     0
+.line	111	jmp            0   l39
+.line	112	gettabup      r8    u0    k7 ; k7 = "Buff"
+.line	112	gettable      r8    r8   k13 ; k13 = "create"
+.line	112	move          r9    r5
+.line	112	move         r10    r2
+.line	112	gettable     r11    r1    k9 ; k9 = "unit"
+.line	112	call          r8     4     2
+.line	113	self          r9    r2   k14 ; k14 = "add_buff"
+.line	113	move         r11    r8
+.line	113	gettable     r12    r1    k9 ; k9 = "unit"
+.line	113	call          r9     4     1
+.label	l39
+.line	116	move          r5    r3
+.line	116	move          r6    r4
+.line	116	return        r5     3
+.line	117	return        r0     1
+
+.function	main/f3
+
+.linedefined	119
+.lastlinedefined	147
+.numparams	4
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"attack_counter"
+.constant	k1	1
+.constant	k2	"select_force_target"
+.constant	k3	"take_effect_on"
+.constant	k4	"unit"
+.constant	k5	"battle"
+.constant	k6	"foreach_alive_unit"
+.constant	k7	"affected_camp"
+.constant	k8	"table"
+.constant	k9	"insert"
+.constant	k10	"sort"
+.constant	k11	0
+.constant	k12	"def"
+.constant	k13	"script_args"
+.constant	k14	2
+
+.line	120	gettable      r4    r1    k0 ; k0 = "attack_counter"
+.line	120	add           r4    r4    k1 ; k1 = 1
+.line	120	settable      r1    k0    r4 ; k0 = "attack_counter"
+.line	121	newtable      r4     0     0
+.line	123	self          r5    r1    k2 ; k2 = "select_force_target"
+.line	123	call          r5     2     2
+.line	124	test          r5     0
+.line	124	jmp            0   l14
+.line	125	self          r6    r1    k3 ; k3 = "take_effect_on"
+.line	125	move          r8    r5
+.line	125	gettable      r9    r1    k4 ; k4 = "unit"
+.line	125	call          r6     4     1
+.line	126	return        r0     1
+.label	l14
+.line	129	gettable      r6    r1    k4 ; k4 = "unit"
+.line	129	gettable      r6    r6    k5 ; k5 = "battle"
+.line	129	self          r6    r6    k6 ; k6 = "foreach_alive_unit"
+.line	129	self          r8    r1    k7 ; k7 = "affected_camp"
+.line	129	call          r8     2     0
+.line	129	call          r6     0     4
+.line	129	jmp            0   l26
+.label	l21
+.line	130	gettabup     r10    u0    k8 ; k8 = "table"
+.line	130	gettable     r10   r10    k9 ; k9 = "insert"
+.line	130	move         r11    r4
+.line	130	move         r12    r9
+.line	130	call         r10     3     1
+.label	l26
+.line	129	tforcall      r6     1
+.line	129	tforloop      r8   l21
+.line	133	gettabup      r6    u0    k8 ; k8 = "table"
+.line	133	gettable      r6    r6   k10 ; k10 = "sort"
+.line	133	move          r7    r4
+.line	133	closure       r8    f0
+.line	133	call          r6     3     1
+.line	135	len           r6    r4
+.line	135	eq             0    r6   k11 ; k11 = 0
+.line	135	jmp            0   l37
+.line	136	return        r0     1
+.label	l37
+.line	139	gettable      r6    r1   k12 ; k12 = "def"
+.line	139	gettable      r6    r6   k13 ; k13 = "script_args"
+.line	139	gettable      r6    r6   k14 ; k14 = 2
+.line	139	test          r6     1
+.line	139	jmp            0   l43
+.line	139	loadk         r6    k1 ; k1 = 1
+.label	l43
+.line	140	len           r7    r4
+.line	140	lt             0    r7    r6
+.line	140	jmp            0   l47
+.line	141	len           r6    r4
+.label	l47
+.line	144	loadk         r7    k1 ; k1 = 1
+.line	144	move          r8    r6
+.line	144	loadk         r9    k1 ; k1 = 1
+.line	144	forprep       r7   l55
+.label	l51
+.line	145	self         r11    r1    k3 ; k3 = "take_effect_on"
+.line	145	gettable     r13    r4   r10
+.line	145	gettable     r14    r1    k4 ; k4 = "unit"
+.line	145	call         r11     4     1
+.label	l55
+.line	144	forloop       r7   l51
+.line	147	return        r0     1
+
+.function	main/f3/f0
+
+.linedefined	133
+.lastlinedefined	133
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.constant	k0	"hp"
+.constant	k1	"attribs"
+.constant	k2	"HP"
+
+.line	133	gettable      r2    r0    k0 ; k0 = "hp"
+.line	133	gettable      r3    r0    k1 ; k1 = "attribs"
+.line	133	gettable      r3    r3    k2 ; k2 = "HP"
+.line	133	div           r2    r2    r3
+.line	133	gettable      r3    r1    k0 ; k0 = "hp"
+.line	133	gettable      r4    r1    k1 ; k1 = "attribs"
+.line	133	gettable      r4    r4    k2 ; k2 = "HP"
+.line	133	div           r3    r3    r4
+.line	133	lt             1    r2    r3
+.line	133	jmp            0   l12
+.line	133	loadbool      r2     0     1
+.label	l12
+.line	133	loadbool      r2     1     0
+.line	133	return        r2     2
+.line	133	return        r0     1
+
+.function	main/f4
+
+.linedefined	151
+.lastlinedefined	159
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.constant	k0	"caster"
+.constant	k1	"skills"
+.constant	k2	"HeroArachna_pasv"
+.constant	k3	"take_effect_at"
+.constant	k4	"end_x"
+.constant	k5	0
+
+.line	152	gettable      r2    r1    k0 ; k0 = "caster"
+.line	153	gettable      r3    r2    k1 ; k1 = "skills"
+.line	153	gettable      r3    r3    k2 ; k2 = "HeroArachna_pasv"
+.line	154	test          r3     0
+.line	154	jmp            0   l13
+.line	155	self          r4    r3    k3 ; k3 = "take_effect_at"
+.line	155	newtable      r6     2     0
+.line	155	gettable      r7    r1    k4 ; k4 = "end_x"
+.line	155	loadk         r8    k5 ; k5 = 0
+.line	155	setlist       r6     2     1
+.line	155	move          r7    r2
+.line	155	call          r4     4     1
+.label	l13
+.line	158	move          r4    r0
+.line	158	move          r5    r1
+.line	158	call          r4     2     1
+.line	159	return        r0     1
+
+.function	main/f5
+
+.linedefined	161
+.lastlinedefined	174
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"common"
+.constant	k1	"is_element_in_table"
+.constant	k2	"skill_atk3_affected_units"
+.constant	k3	"skill"
+.constant	k4	"take_effect_on"
+.constant	k5	"is_alive"
+.constant	k6	"table"
+.constant	k7	"insert"
+.constant	k8	"hurt"
+
+.line	162	move          r3    r0
+.line	162	move          r4    r1
+.line	162	move          r5    r2
+.line	162	call          r3     3     2
+.line	163	test          r3     0
+.line	163	jmp            0   l31
+.line	164	gettabup      r4    u0    k0 ; k0 = "common"
+.line	164	gettable      r4    r4    k1 ; k1 = "is_element_in_table"
+.line	164	gettable      r5    r1    k2 ; k2 = "skill_atk3_affected_" (truncated)
+.line	164	move          r6    r2
+.line	164	call          r4     3     2
+.line	165	test          r4     1
+.line	165	jmp            0   l31
+.line	166	gettable      r5    r1    k3 ; k3 = "skill"
+.line	166	self          r5    r5    k4 ; k4 = "take_effect_on"
+.line	166	move          r7    r2
+.line	166	call          r5     3     2
+.line	167	test          r5     0
+.line	167	jmp            0   l31
+.line	167	self          r6    r2    k5 ; k5 = "is_alive"
+.line	167	call          r6     2     2
+.line	167	test          r6     0
+.line	167	jmp            0   l31
+.line	168	gettabup      r6    u0    k6 ; k6 = "table"
+.line	168	gettable      r6    r6    k7 ; k7 = "insert"
+.line	168	gettable      r7    r1    k2 ; k2 = "skill_atk3_affected_" (truncated)
+.line	168	move          r8    r2
+.line	168	call          r6     3     1
+.line	169	self          r6    r2    k8 ; k8 = "hurt"
+.line	169	call          r6     2     1
+.label	l31
+.line	173	return        r3     2
+.line	174	return        r0     1
+
+.function	main/f6
+
+.linedefined	179
+.lastlinedefined	184
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.constant	k0	"unit"
+.constant	k1	"walk_velocity"
+.constant	k2	1
+.constant	k3	"force_velocity"
+.constant	k4	2
+.constant	k5	0
+.constant	k6	"update_velocity"
+
+.line	180	gettable      r3    r1    k0 ; k0 = "unit"
+.line	181	gettable      r4    r3    k1 ; k1 = "walk_velocity"
+.line	181	gettable      r5    r1    k3 ; k3 = "force_velocity"
+.line	181	settable      r4    k2    r5 ; k2 = 1
+.line	182	gettable      r4    r3    k1 ; k1 = "walk_velocity"
+.line	182	settable      r4    k4    k5 ; k5 = 0
+.line	183	self          r4    r3    k6 ; k6 = "update_velocity"
+.line	183	call          r4     2     1
+.line	184	return        r0     1
+
+.function	main/f7
+
+.linedefined	186
+.lastlinedefined	206
+.numparams	3
+.is_vararg	0
+.maxstacksize	19
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.upvalue	null	0	false
+.upvalue	null	9	true
+.upvalue	null	10	true
+.upvalue	null	11	true
+
+.constant	k0	"ipairs"
+.constant	k1	"skill_atk3_affected_units"
+.constant	k2	"is_stable"
+.constant	k3	"def"
+.constant	k4	"no_retraction"
+.constant	k5	"buff_effects"
+.constant	k6	"immoblilize"
+.constant	k7	"unit"
+.constant	k8	"Defs"
+.constant	k9	"buffs"
+.constant	k10	"by_id"
+.constant	k11	"end_x"
+.constant	k12	"position"
+.constant	k13	2
+.constant	k14	"create"
+.constant	k15	100
+.constant	k16	"do_retraction"
+.constant	k17	"override_method"
+.constant	k18	"force_velocity"
+.constant	k19	"velocity"
+.constant	k20	1
+.constant	k21	"add_buff"
+.constant	k22	"reflection"
+.constant	k23	"terminate"
+
+.line	187	gettabup      r3    u0    k0 ; k0 = "ipairs"
+.line	187	gettable      r4    r1    k1 ; k1 = "skill_atk3_affected_" (truncated)
+.line	187	call          r3     2     4
+.line	187	jmp            0   l48
+.label	l5
+.line	188	self          r8    r7    k2 ; k2 = "is_stable"
+.line	188	call          r8     2     2
+.line	188	test          r8     1
+.line	188	jmp            0   l48
+.line	188	gettable      r8    r7    k3 ; k3 = "def"
+.line	188	gettable      r8    r8    k4 ; k4 = "no_retraction"
+.line	188	test          r8     1
+.line	188	jmp            0   l48
+.line	188	gettable      r8    r7    k5 ; k5 = "buff_effects"
+.line	188	gettable      r8    r8    k6 ; k6 = "immoblilize"
+.line	188	test          r8     1
+.line	188	jmp            0   l48
+.line	189	gettable      r8    r1    k7 ; k7 = "unit"
+.line	190	gettabup      r9    u0    k8 ; k8 = "Defs"
+.line	190	gettable      r9    r9    k9 ; k9 = "buffs"
+.line	190	gettable      r9    r9   k10 ; k10 = "by_id"
+.line	190	getupval     r10    u1
+.line	190	gettable      r9    r9   r10
+.line	191	newtable     r10     2     0
+.line	191	gettable     r11    r1   k11 ; k11 = "end_x"
+.line	191	gettable     r12    r7   k12 ; k12 = "position"
+.line	191	gettable     r12   r12   k13 ; k13 = 2
+.line	191	setlist      r10     2     1
+.line	192	gettabup     r11    u2   k14 ; k14 = "create"
+.line	192	move         r12    r9
+.line	192	move         r13    r7
+.line	192	move         r14    r8
+.line	192	loadk        r15   k15 ; k15 = 100
+.line	192	loadnil      r16     1
+.line	192	move         r18   r10
+.line	192	call         r11     8     2
+.line	193	gettabup     r12    u0   k17 ; k17 = "override_method"
+.line	193	gettable     r13   r11   k16 ; k16 = "do_retraction"
+.line	193	getupval     r14    u3
+.line	193	call         r12     3     2
+.line	193	settable     r11   k16   r12 ; k16 = "do_retraction"
+.line	194	gettable     r12    r1   k19 ; k19 = "velocity"
+.line	194	gettable     r12   r12   k20 ; k20 = 1
+.line	194	settable     r11   k18   r12 ; k18 = "force_velocity"
+.line	195	self         r12    r7   k21 ; k21 = "add_buff"
+.line	195	move         r14   r11
+.line	195	move         r15    r8
+.line	195	call         r12     4     1
+.label	l48
+.line	187	tforcall      r3     2
+.line	187	tforloop      r5    l5
+.line	199	move          r3    r0
+.line	199	move          r4    r1
+.line	199	move          r5    r2
+.line	199	call          r3     3     1
+.line	201	gettable      r3    r1   k22 ; k22 = "reflection"
+.line	201	test          r3     1
+.line	201	jmp            0   l62
+.line	201	gettable      r3    r1   k12 ; k12 = "position"
+.line	201	gettable      r3    r3   k20 ; k20 = 1
+.line	201	gettable      r4    r1   k11 ; k11 = "end_x"
+.line	201	lt             1    r4    r3
+.line	201	jmp            0   l70
+.label	l62
+.line	202	gettable      r3    r1   k22 ; k22 = "reflection"
+.line	202	test          r3     0
+.line	202	jmp            0   l73
+.line	202	gettable      r3    r1   k12 ; k12 = "position"
+.line	202	gettable      r3    r3   k20 ; k20 = 1
+.line	202	gettable      r4    r1   k11 ; k11 = "end_x"
+.line	202	lt             0    r3    r4
+.line	202	jmp            0   l73
+.label	l70
+.line	203	self          r3    r1   k23 ; k23 = "terminate"
+.line	203	call          r3     2     1
+.line	204	return        r0     1
+.label	l73
+.line	206	return        r0     1
+
+.function	main/f8
+
+.linedefined	208
+.lastlinedefined	254
+.numparams	4
+.is_vararg	0
+.maxstacksize	17
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	12	true
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"unit"
+.constant	k1	"def"
+.constant	k2	"script_args"
+.constant	k3	1
+.constant	k4	"get_jump_borders"
+.constant	k5	"position"
+.constant	k6	2
+.constant	k7	"direction"
+.constant	k8	"maxX"
+.constant	k9	50
+.constant	k10	"minX"
+.constant	k11	"affected_camp"
+.constant	k12	"opp_camp"
+.constant	k13	40
+.constant	k14	"effect_scale"
+.constant	k15	0.14
+.constant	k16	"effect"
+.constant	k17	"skelet"
+.constant	k18	"sp3_scythe_effect"
+.constant	k19	"interval"
+.constant	k20	0.1
+.constant	k21	"time"
+.constant	k22	10
+.constant	k23	"z"
+.constant	k24	"reflection"
+.constant	k25	-1
+.constant	k26	"caster"
+.constant	k27	"velocity"
+.constant	k28	0
+.constant	k29	"end_x"
+.constant	k30	"aoe"
+.constant	k31	100
+.constant	k32	"skill"
+.constant	k33	"step"
+.constant	k34	"skill_atk3_affected_units"
+.constant	k35	"create"
+.constant	k36	"update"
+.constant	k37	"override_method"
+.constant	k38	"take_effect_on"
+.constant	k39	"skills"
+.constant	k40	"HeroArachna_pasv"
+.constant	k41	"terminate"
+.constant	k42	"battle"
+.constant	k43	"add_area"
+
+.line	209	gettable      r4    r1    k0 ; k0 = "unit"
+.line	210	gettable      r5    r1    k1 ; k1 = "def"
+.line	210	gettable      r5    r5    k2 ; k2 = "script_args"
+.line	210	gettable      r5    r5    k3 ; k3 = 1
+.line	211	self          r6    r4    k4 ; k4 = "get_jump_borders"
+.line	211	call          r6     2     2
+.line	212	newtable      r7     2     0
+.line	212	gettable      r8    r4    k5 ; k5 = "position"
+.line	212	gettable      r8    r8    k3 ; k3 = 1
+.line	212	gettable      r9    r4    k5 ; k5 = "position"
+.line	212	gettable      r9    r9    k6 ; k6 = 2
+.line	212	setlist       r7     2     1
+.line	213	gettable      r8    r4    k7 ; k7 = "direction"
+.line	213	mul           r8    r8    r5
+.line	213	gettable      r9    r7    k3 ; k3 = 1
+.line	213	add           r8    r8    r9
+.line	214	gettable      r9    r6    k8 ; k8 = "maxX"
+.line	214	sub           r9    r9    k9 ; k9 = 50
+.line	214	lt             0    r9    r8
+.line	214	jmp            0   l23
+.line	215	gettable      r9    r6    k8 ; k8 = "maxX"
+.line	215	sub           r8    r9    k9 ; k9 = 50
+.label	l23
+.line	217	gettable      r9    r6   k10 ; k10 = "minX"
+.line	217	lt             0    r8    r9
+.line	217	jmp            0   l27
+.line	218	gettable      r8    r6   k10 ; k10 = "minX"
+.label	l27
+.line	221	newtable      r9     0     0
+.line	222	gettable     r10    r4   k12 ; k12 = "opp_camp"
+.line	222	settable      r9   k11   r10 ; k11 = "affected_camp"
+.line	223	newtable     r10     2     0
+.line	223	gettable     r11    r7    k3 ; k3 = 1
+.line	223	gettable     r12    r4    k5 ; k5 = "position"
+.line	223	gettable     r12   r12    k6 ; k6 = 2
+.line	223	sub          r12   r12   k13 ; k13 = 40
+.line	223	setlist      r10     2     1
+.line	223	settable      r9    k5   r10 ; k5 = "position"
+.line	224	settable      r9   k14   k15 ; k15 = 0.14
+.line	225	gettable     r10    r4    k1 ; k1 = "def"
+.line	225	gettable     r10   r10   k17 ; k17 = "skelet"
+.line	225	gettabup     r10    u0   r10
+.line	225	gettable     r10   r10   k18 ; k18 = "sp3_scythe_effect"
+.line	225	settable      r9   k16   r10 ; k16 = "effect"
+.line	226	settable      r9   k19   k20 ; k20 = 0.1
+.line	227	settable      r9   k21   k22 ; k22 = 10
+.line	228	settable      r9   k23    k3 ; k3 = 1
+.line	230	gettable     r10    r4    k7 ; k7 = "direction"
+.line	230	eq             1   r10   k25 ; k25 = -1
+.line	230	jmp            0   l50
+.line	230	loadbool     r10     0     1
+.label	l50
+.line	230	loadbool     r10     1     0
+.line	230	settable      r9   k24   r10 ; k24 = "reflection"
+.line	231	gettable     r10    r7    k3 ; k3 = 1
+.line	231	sub          r10    r8   r10
+.line	233	newtable     r11     0     8
+.line	234	settable     r11   k26    r4 ; k26 = "caster"
+.line	235	gettable     r12    r4    k7 ; k7 = "direction"
+.line	235	settable     r11    k7   r12 ; k7 = "direction"
+.line	236	newtable     r12     2     0
+.line	236	move         r13   r10
+.line	236	loadk        r14   k28 ; k28 = 0
+.line	236	setlist      r12     2     1
+.line	236	settable     r11   k27   r12 ; k27 = "velocity"
+.line	237	settable     r11   k29    r8 ; k29 = "end_x"
+.line	238	settable     r11   k30   k31 ; k31 = 100
+.line	239	settable     r11   k32    r1 ; k32 = "skill"
+.line	240	settable     r11   k33   k28 ; k28 = 0
+.line	241	newtable     r12     0     0
+.line	241	settable     r11   k34   r12 ; k34 = "skill_atk3_affected_" (truncated)
+.line	244	gettabup     r12    u1   k35 ; k35 = "create"
+.line	244	move         r13    r4
+.line	244	move         r14    r9
+.line	244	move         r15   r11
+.line	244	call         r12     4     2
+.line	245	gettabup     r13    u2   k37 ; k37 = "override_method"
+.line	245	gettable     r14   r12   k36 ; k36 = "update"
+.line	245	getupval     r15    u3
+.line	245	call         r13     3     2
+.line	245	settable     r12   k36   r13 ; k36 = "update"
+.line	246	gettabup     r13    u2   k37 ; k37 = "override_method"
+.line	246	gettable     r14   r12   k38 ; k38 = "take_effect_on"
+.line	246	getupval     r15    u4
+.line	246	call         r13     3     2
+.line	246	settable     r12   k38   r13 ; k38 = "take_effect_on"
+.line	248	gettable     r13    r4   k39 ; k39 = "skills"
+.line	248	gettable     r13   r13   k40 ; k40 = "HeroArachna_pasv"
+.line	249	test         r13     0
+.line	249	jmp            0   l93
+.line	250	gettabup     r14    u2   k37 ; k37 = "override_method"
+.line	250	gettable     r15   r12   k41 ; k41 = "terminate"
+.line	250	getupval     r16    u5
+.line	250	call         r14     3     2
+.line	250	settable     r12   k41   r14 ; k41 = "terminate"
+.label	l93
+.line	253	gettable     r14    r4   k42 ; k42 = "battle"
+.line	253	self         r14   r14   k43 ; k43 = "add_area"
+.line	253	move         r16   r12
+.line	253	call         r14     3     1
+.line	254	return        r0     1
+
+.function	main/f9
+
+.linedefined	256
+.lastlinedefined	265
+.numparams	4
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	1
+.constant	k1	"def"
+.constant	k2	"role"
+.constant	k3	"Constants"
+.constant	k4	"unit_role"
+.constant	k5	"doctor"
+.constant	k6	"script_args"
+.constant	k7	3
+.constant	k8	"killer"
+.constant	k9	2
+
+.line	257	loadk         r4    k0 ; k0 = 1
+.line	258	move          r5    r0
+.line	258	move          r6    r1
+.line	258	call          r5     2     2
+.line	259	gettable      r6    r3    k1 ; k1 = "def"
+.line	259	gettable      r6    r6    k2 ; k2 = "role"
+.line	259	gettabup      r7    u0    k3 ; k3 = "Constants"
+.line	259	gettable      r7    r7    k4 ; k4 = "unit_role"
+.line	259	gettable      r7    r7    k5 ; k5 = "doctor"
+.line	259	eq             0    r6    r7
+.line	259	jmp            0   l16
+.line	260	gettable      r6    r1    k1 ; k1 = "def"
+.line	260	gettable      r6    r6    k6 ; k6 = "script_args"
+.line	260	gettable      r4    r6    k7 ; k7 = 3
+.line	260	jmp            0   l26
+.label	l16
+.line	261	gettable      r6    r3    k1 ; k1 = "def"
+.line	261	gettable      r6    r6    k2 ; k2 = "role"
+.line	261	gettabup      r7    u0    k3 ; k3 = "Constants"
+.line	261	gettable      r7    r7    k4 ; k4 = "unit_role"
+.line	261	gettable      r7    r7    k8 ; k8 = "killer"
+.line	261	eq             0    r6    r7
+.line	261	jmp            0   l26
+.line	262	gettable      r6    r1    k1 ; k1 = "def"
+.line	262	gettable      r6    r6    k6 ; k6 = "script_args"
+.line	262	gettable      r4    r6    k9 ; k9 = 2
+.label	l26
+.line	264	mul           r6    r5    r4
+.line	264	return        r6     2
+.line	265	return        r0     1
+
+.function	main/f10
+
+.linedefined	269
+.lastlinedefined	278
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/gamedata/scripts/HeroArachna.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"unit"
+.constant	k1	"skills"
+.constant	k2	"HeroArachna_pasv2"
+.constant	k3	"buff_def"
+.constant	k4	"common"
+.constant	k5	"wraptable"
+.constant	k6	"HEALTH_SUPPLY"
+.constant	k7	"def"
+.constant	k8	"script_args"
+.constant	k9	2
+
+.line	270	gettable      r3    r1    k0 ; k0 = "unit"
+.line	270	gettable      r3    r3    k1 ; k1 = "skills"
+.line	270	gettable      r3    r3    k2 ; k2 = "HeroArachna_pasv2"
+.line	271	gettable      r4    r1    k3 ; k3 = "buff_def"
+.line	272	gettabup      r5    u0    k4 ; k4 = "common"
+.line	272	gettable      r5    r5    k5 ; k5 = "wraptable"
+.line	272	move          r6    r4
+.line	272	newtable      r7     0     1
+.line	273	gettable      r8    r1    k3 ; k3 = "buff_def"
+.line	273	gettable      r8    r8    k6 ; k6 = "HEALTH_SUPPLY"
+.line	273	gettable      r9    r3    k7 ; k7 = "def"
+.line	273	gettable      r9    r9    k8 ; k8 = "script_args"
+.line	273	gettable      r9    r9    k9 ; k9 = 2
+.line	273	add           r8    r8    r9
+.line	273	settable      r7    k6    r8 ; k6 = "HEALTH_SUPPLY"
+.line	272	call          r5     3     2
+.line	274	settable      r1    k3    r5 ; k3 = "buff_def"
+.line	275	move          r5    r0
+.line	275	move          r6    r1
+.line	275	move          r7    r2
+.line	275	call          r5     3     2
+.line	276	settable      r1    k3    r4 ; k3 = "buff_def"
+.line	277	return        r5     2
+.line	278	return        r0     1
+

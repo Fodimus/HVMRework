@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 144 108">
+		<Widget type="XButton" skin="nx_common_blue_panel_push_btn" style="Overlapped" position="4 4 140 104" align="Stretch" name="button">
+			<Property key="CancelScroll" value="false" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 1 132 14" name="name">
+				<Property key="WordWrap" value="true" />
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{cyber_item}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="50 30 47 47" name="item_container">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="false" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="3 3 41 41" align="Stretch" name="icon">
+					<Property key="InheritsState" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="0 30 43 14" name="x_value" align="Right">
+					<Property key="TextAlign" value="Right VCenter" />
+					<Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="84 31 11 11" name="notification">
+				<Property key="InheritsAlpha" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="18 80 120 22" name="price">
+				<UserString key="MaxWidth" value="120" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_shop_strike_line" position="94 784 22 13" name="line_strike" style="Overlapped">
+				<UserString key="LineBorder" value="2" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_gold" position="6 84 132 14" name="problem_label">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{collection.disable_reason}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 148 112" name="item_fade">
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

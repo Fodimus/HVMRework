@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="116 8 246 304" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{inventory.category.equipment}" />
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 219 56">
+			<Widget type="ItemWidget" style="Overlapped" skin="nx_item_51x46" position="6 6 51 46" name="item_container" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="70 6 130 16" name="item_label">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="70 22 70 14" name="item_count_label">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{inventory.sell.available}" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="140 22 60 14" name="item_count_animate" style="Overlapped">
+				<Widget type="TextWidget" skin="nx_label_h3_blue" position="0 0 60 14" name="item_count">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="70 36 130 14" name="needs_level">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 105 219 145">
+			<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="6 6 208 133" name="improve_list">
+				<Property key="CanvasSize" value="200 114" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="22 258 96 28" style="Overlapped" name="equip">
+			<Property key="Caption" value="#{EQUIP}" />
+			<Property key="StateSelected" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="22 258 96 28" style="Overlapped" name="enchant">
+			<Property key="Caption" value="#{ENCHANT}" />
+			<Property key="StateSelected" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" position="128 258 96 28" style="Overlapped" name="recipe">
+			<Property key="Caption" value="#{RECIPE}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="299 258 96 28" style="Overlapped" name="craft">
+			<Property key="Caption" value="#{CRAFT}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="238 41 213 209" name="recipe_window">
+			<Widget type="Widget" skin="nx_common_panel_line" position="6 6 198 26" name="hex">
+				<Property key="Depth" value="8" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

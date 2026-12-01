@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="nx_common_highlight_cell" position="5 0 460 38" style="Overlapped" name="cell" align="Top Left">
+		<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="0 1 460 36" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h1" position="4 0 24 36" name="index">
+				<Property key="TextAlign" value="Right" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="ng_guild_icon_mini" position="53 1 28 34" name="icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="87 10 100 14" name="name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="170 13 60 12" name="reward_label">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Caption" value="#{challenge.reward}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="198 0 120 36" name="reward_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="310 5 44 28" name="down">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="22 3 20 22" name="down_league">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.challenge.league_2" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="12 8 13 16">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.arrow_down" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="310 5 44 28" name="up">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="22 3 20 22" name="up_league">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.challenge.league_2" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_green_array_up" position="12 5 13 16">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="350 5 75 26" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 7 55 12" name="points">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="55 5 15 15" name="task_icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.currency.guild_activity_points" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="ng_common_info" position="430 10 27 20" name="info" style="Overlapped" />
+		</Widget>
+	</Widget>
+</MyGUI>

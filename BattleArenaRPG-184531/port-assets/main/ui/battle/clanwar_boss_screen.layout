@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Stretch">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 1 150 120" align="Left Top" name="hero" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="330 1 150 120" align="Right Top" name="opponent">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="ProgressBar" skin="nx_common_progress" position="430 44 48 12" align="Right Top" name="opponent_hp_progress" style="Overlapped">
+			<Property key="Colour" value="#f56168" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="ng_label_autosize" position="2 1 44 10" name="progress_label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_7_ol" />
+				<Property key="TextOutlineColour" value="#38270a" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="154 5 40 26" name="souls_panel">
+			<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="4 3 32 20" name="player_souls" align="Top Left">
+				<Widget type="TextWidget" skin="nx_label_text11" position="1 3 11 12" name="label">
+					<Property key="TextAlign" value="Right VCenter" />
+					<Property key="Caption" value="0" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" style="Overlapped" position="14 2 16 16" name="icon">
+					<Property key="Image" value="icons.boss_soul" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="176 5 128 26" name="timer_container" align="HCenter Top">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="34 4 20 16" name="icon_time">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="56 0 40 26" name="time">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="176 33 128 26" name="rating_container" align="HCenter Top">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 0 128 26" name="common_panel">
+				<Property key="Visible" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="0 -2 128 26" name="rating">
+				<Property key="TextAlign" value="HCenter VCenter" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

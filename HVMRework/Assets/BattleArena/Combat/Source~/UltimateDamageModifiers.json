@@ -1,0 +1,853 @@
+{
+  "verified_date": "2026-12-01",
+  "sources_sha256": {
+    "game-tables/live-balance/units.json": "a6626ec589f48f2c9d23511041bd7874f5775ffa7d2618b0ac583fcc74555a73",
+    "game-tables/live-balance/skills.json": "01e7cf898d95c25039a4816c63c4acec8149effc0b06513ecfcf0b3822701486",
+    "game-tables/live-balance/skill_slots.json": "b56b9c689684f403e8e3349237ab2a5d15adb45cad10abf5db49d09567c16bdb",
+    "game-tables/live-balance/localization-ru.json": "ba8f93b27ba753af9194f11f1d2d637f417fcceb28f0bf3e833b4fbb5d97ba73",
+    "game-tables/schemas.json": "097e4458fcd69c6543bba3d8d00c563fb41d037ee46f29db80bdf232f9ca5a0e",
+    "game-tables/updates/animations.json": "c5c7d396606c55742ea4feb7d0a440d21f3b7aacf80480b7da263984be626a29"
+  },
+  "unit_role_in_published_order_1based": [
+    "undefined",
+    "tank",
+    "killer",
+    "support",
+    "doctor"
+  ],
+  "assignments": [
+    {
+      "unit_id": 616,
+      "unit_ru": "Звездный лорд",
+      "slot_1based": 5,
+      "unlock": 12,
+      "unlock_monster": 12,
+      "initial_level": 61,
+      "parent": {
+        "id": 6160,
+        "name": "HeroGeneral_ult",
+        "active_type": 1,
+        "manual": true,
+        "damage_type": 1,
+        "base_value": 50,
+        "plus_attr": "PHYSICAL_DAMAGE",
+        "plus_mul": 0.9,
+        "script_args": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1,
+        "target_select_type": 0,
+        "min_range": 0,
+        "max_range": 300,
+        "aoe_origin": "self",
+        "aoe_form": "circle",
+        "aoe_radius": 300,
+        "actions": [
+          "ult"
+        ],
+        "track_type": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_speed_xy": 0,
+        "impact_effect_name": "HeroCyberSoldier_Sp3_Charge"
+      },
+      "parent_ru": "Кристаллический взрыв",
+      "modifier": {
+        "id": 6165,
+        "name": "HeroGeneral_pasv2",
+        "active_type": 1,
+        "manual": false,
+        "damage_type": 1,
+        "base_value": 10,
+        "plus_attr": "PHYSICAL_DAMAGE",
+        "plus_mul": 1,
+        "script_args": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1
+      },
+      "modifier_ru": "Импульсный взрыв",
+      "description_ru": "#ad42f4Тип: пассивная#ffffff\nНаносит дополнительный урон с игнорированием физической брони и магического сопротивления при применении способности \"Кристаллический взрыв\".",
+      "growths": [
+        {
+          "field": "base_value",
+          "mul": 1,
+          "value": 300,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": false
+        }
+      ],
+      "parent_description_ru": "#fc3e30Тип: физическая#ffffff\nСоздает взрыв, наносящий урон противникам вокруг себя."
+    },
+    {
+      "unit_id": 649,
+      "unit_ru": "Одинокий рейнджер",
+      "slot_1based": 5,
+      "unlock": 12,
+      "unlock_monster": 12,
+      "initial_level": 61,
+      "parent": {
+        "id": 6490,
+        "name": "HeroCowboy_ult",
+        "active_type": 1,
+        "manual": true,
+        "damage_type": 1,
+        "base_value": 10,
+        "plus_attr": "PHYSICAL_DAMAGE",
+        "plus_mul": 1,
+        "script_args": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1,
+        "target_select_type": 4,
+        "min_range": 0,
+        "max_range": 800,
+        "aoe_origin": "self",
+        "aoe_form": "halfcircle",
+        "aoe_radius": 800,
+        "actions": [
+          "ult"
+        ],
+        "track_type": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_speed_xy": 0,
+        "impact_effect_name": "hit_snd_blow_stick_3"
+      },
+      "parent_ru": "Шквальный огонь",
+      "modifier": {
+        "id": 6495,
+        "name": "HeroCowboy_pasv2",
+        "active_type": 1,
+        "manual": false,
+        "damage_type": 1,
+        "base_value": 10,
+        "plus_attr": "PHYSICAL_DAMAGE",
+        "plus_mul": 0,
+        "script_args": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 6
+      },
+      "modifier_ru": "Последнее родео",
+      "description_ru": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает урон способности “Шквальный огонь” и добавляет урон, игнорирующий броню и сопротивление магии. ",
+      "growths": [
+        {
+          "field": "base_value",
+          "mul": 1,
+          "value": 350,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": false
+        },
+        {
+          "field": "script_arg1",
+          "mul": 1,
+          "value": 300,
+          "descr_type": "increase_ability_holy_damage",
+          "compare_with_null": false
+        }
+      ],
+      "parent_description_ru": "#fc3e30Тип: физическая#ffffff\nНаносит урон всем противникам перед собой. "
+    },
+    {
+      "unit_id": 653,
+      "unit_ru": "Звездный самурай",
+      "slot_1based": 5,
+      "unlock": 12,
+      "unlock_monster": 12,
+      "initial_level": 61,
+      "parent": {
+        "id": 6530,
+        "name": "HeroSwordMaster_ult",
+        "active_type": 1,
+        "manual": true,
+        "damage_type": 2,
+        "base_value": 10,
+        "plus_attr": "MAGIC_STRENGTH",
+        "plus_mul": 0.3,
+        "script_args": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1,
+        "target_select_type": 4,
+        "min_range": 0,
+        "max_range": 800,
+        "aoe_origin": "self",
+        "aoe_form": "halfcircle",
+        "aoe_radius": 200,
+        "actions": [
+          "ult"
+        ],
+        "track_type": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_speed_xy": 0,
+        "buff_id": 0,
+        "impact_effect_name": "hit_snd_magic_dmg_1"
+      },
+      "parent_ru": "Загадочная шляпа",
+      "modifier": {
+        "id": 6535,
+        "name": "HeroSwordMaster_pasv2",
+        "active_type": 1,
+        "manual": false,
+        "damage_type": 4,
+        "base_value": 0,
+        "plus_attr": "MAGIC_STRENGTH",
+        "plus_mul": 0,
+        "script_args": [
+          10,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1
+      },
+      "modifier_ru": "Круговерть",
+      "description_ru": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает урон способности “Загадочная шляпа” и добавляет урон, игнорирующий броню и сопротивление магии.",
+      "growths": [
+        {
+          "field": "script_arg1",
+          "mul": 1,
+          "value": 370,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": false
+        },
+        {
+          "field": "base_value",
+          "mul": 1,
+          "value": 270,
+          "descr_type": "increase_ability_holy_damage",
+          "compare_with_null": true
+        }
+      ],
+      "parent_description_ru": "#0fe7ffТип: магическая#ffffff\nПревращается в шляпу, пролетает по всему полю боя, наносит урон противникам и возвращается на свое место."
+    },
+    {
+      "unit_id": 686,
+      "unit_ru": "Стальная хищница",
+      "slot_1based": 5,
+      "unlock": 12,
+      "unlock_monster": 12,
+      "initial_level": 61,
+      "parent": {
+        "id": 6860,
+        "name": "HeroArcher_ult",
+        "active_type": 1,
+        "manual": true,
+        "damage_type": 1,
+        "base_value": 30,
+        "plus_attr": "PHYSICAL_DAMAGE",
+        "plus_mul": 1.5,
+        "script_args": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 2,
+        "target_select_type": 0,
+        "min_range": 0,
+        "max_range": 800,
+        "aoe_origin": "",
+        "aoe_form": "",
+        "actions": [
+          "ult"
+        ],
+        "track_type": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_speed_xy": 0,
+        "buff_id": 0,
+        "impact_effect_name": "HeroArcher_sp1_goal"
+      },
+      "parent_ru": "Град стрел",
+      "modifier": {
+        "id": 6865,
+        "name": "HeroArcher_pasv2",
+        "active_type": 1,
+        "manual": false,
+        "damage_type": 4,
+        "base_value": 100,
+        "plus_attr": "PHYSICAL_DAMAGE",
+        "plus_mul": 3,
+        "script_args": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1
+      },
+      "modifier_ru": "Глаз сокола",
+      "description_ru": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает урон способности “Град стрел” и добавляет ей урон, игнорирующий броню и сопротивление магии. ",
+      "growths": [
+        {
+          "field": "base_value",
+          "mul": 1,
+          "value": 500,
+          "descr_type": "increase_ability_holy_damage",
+          "compare_with_null": false
+        },
+        {
+          "field": "script_arg1",
+          "mul": 1,
+          "value": 600,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": false
+        }
+      ],
+      "parent_description_ru": "#fc3e30Тип: физическая#ffffff\nСовершает 5 выстрелов и наносит урон героям или случайным противникам. "
+    },
+    {
+      "unit_id": 692,
+      "unit_ru": "Черная фурия",
+      "slot_1based": 5,
+      "unlock": 12,
+      "unlock_monster": 12,
+      "initial_level": 61,
+      "parent": {
+        "id": 6920,
+        "name": "HeroWitch_ult",
+        "active_type": 1,
+        "manual": true,
+        "damage_type": 2,
+        "base_value": 10,
+        "plus_attr": "MAGIC_STRENGTH",
+        "plus_mul": 0.8,
+        "script_args": [
+          773,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1,
+        "target_select_type": 0,
+        "min_range": 0,
+        "max_range": 800,
+        "aoe_origin": "self",
+        "aoe_form": "circle",
+        "aoe_radius": 800,
+        "actions": [
+          "ult"
+        ],
+        "track_type": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_speed_xy": 0,
+        "impact_effect_name": "HeroWitch_sp1_goal"
+      },
+      "parent_ru": "Чародейский круг",
+      "modifier": {
+        "id": 6925,
+        "name": "HeroWitch_pasv2",
+        "active_type": 1,
+        "manual": false,
+        "damage_type": 4,
+        "base_value": 10,
+        "plus_attr": "MAGIC_STRENGTH",
+        "plus_mul": 1.3,
+        "script_args": [
+          10,
+          50,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1
+      },
+      "modifier_ru": "Лунный пепел",
+      "description_ru": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает урон способности “Чародейский круг”, а также дополнительно наносит урон, игнорирующий броню и сопротивление магии, противникам, у которых менее 50% здоровья.",
+      "growths": [
+        {
+          "field": "base_value",
+          "mul": 1,
+          "value": 450,
+          "descr_type": "increase_ability_holy_damage",
+          "compare_with_null": false
+        },
+        {
+          "field": "script_arg1",
+          "mul": 1,
+          "value": 490,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": false
+        }
+      ],
+      "parent_description_ru": "#0fe7ffТип: магическая#ffffff\nНаносит урон всем противникам. Если противник умирает, то временно заставляет остальных бежать в страхе. "
+    },
+    {
+      "unit_id": 697,
+      "unit_ru": "Бесстрашная душа",
+      "slot_1based": 5,
+      "unlock": 12,
+      "unlock_monster": 12,
+      "initial_level": 61,
+      "parent": {
+        "id": 6970,
+        "name": "HeroEnchantress_ult",
+        "active_type": 1,
+        "manual": true,
+        "damage_type": 2,
+        "base_value": 100,
+        "plus_attr": "MAGIC_STRENGTH",
+        "plus_mul": 1,
+        "script_args": [
+          786,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 2,
+        "target_select_type": 1,
+        "min_range": 0,
+        "max_range": 800,
+        "aoe_origin": "",
+        "aoe_form": "",
+        "actions": [
+          "ult"
+        ],
+        "track_type": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_speed_xy": 0,
+        "impact_effect_name": "HeroEnchantress_sp1_goal"
+      },
+      "parent_ru": "Магический залп",
+      "modifier": {
+        "id": 6975,
+        "name": "HeroEnchantress_pasv2",
+        "active_type": 1,
+        "manual": false,
+        "damage_type": 4,
+        "base_value": 100,
+        "plus_attr": "MAGIC_STRENGTH",
+        "plus_mul": 5,
+        "script_args": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1
+      },
+      "modifier_ru": "Чародейский арсенал",
+      "description_ru": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает урон способности “Магический залп, а также добавляет ей урон, игнорирующий броню и сопротивление магии.",
+      "growths": [
+        {
+          "field": "base_value",
+          "mul": 1,
+          "value": 500,
+          "descr_type": "increase_ability_holy_damage",
+          "compare_with_null": true
+        },
+        {
+          "field": "script_arg1",
+          "mul": 1,
+          "value": 600,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": true
+        }
+      ],
+      "parent_description_ru": "#0fe7ffТип: магическая#ffffff\nСовершает 5 выстрелов по противникам перед собой. Каждый 2-й выстрел наносит критический урон. "
+    },
+    {
+      "unit_id": 699,
+      "unit_ru": "Робер Эпинэ",
+      "slot_1based": 5,
+      "unlock": 12,
+      "unlock_monster": 12,
+      "initial_level": 61,
+      "parent": {
+        "id": 6990,
+        "name": "HeroRober_ult",
+        "active_type": 1,
+        "manual": true,
+        "damage_type": 2,
+        "base_value": 10,
+        "plus_attr": "MAGIC_STRENGTH",
+        "plus_mul": 2,
+        "script_args": [
+          0.6,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 2,
+        "target_select_type": 0,
+        "min_range": 0,
+        "max_range": 800,
+        "aoe_origin": "self",
+        "aoe_form": "circle",
+        "aoe_radius": 800,
+        "actions": [
+          "ult"
+        ],
+        "track_type": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_speed_xy": 0,
+        "buff_id": 788,
+        "impact_effect_name": "HeroRober_sp1_goal"
+      },
+      "parent_ru": "Штормовой приговор",
+      "modifier": {
+        "id": 6995,
+        "name": "HeroRober_pasv2",
+        "active_type": 1,
+        "manual": false,
+        "damage_type": 4,
+        "base_value": 1000,
+        "plus_attr": "MAGIC_STRENGTH",
+        "plus_mul": 1.5,
+        "script_args": [
+          1000,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1
+      },
+      "modifier_ru": "Обжигающее клеймо",
+      "description_ru": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает урон способности “Штормовой приговор”, а также позволяет дополнительно наносить противникам с ролью целитель урон, игнорирующий броню и сопротивление магии. ",
+      "growths": [
+        {
+          "field": "base_value",
+          "mul": 1,
+          "value": 350,
+          "descr_type": "increase_ability_holy_damage",
+          "compare_with_null": false
+        },
+        {
+          "field": "script_arg1",
+          "mul": 1,
+          "value": 500,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": false
+        }
+      ],
+      "parent_description_ru": "#24CF3FТип: универсальная, магическая#ffffff\nНаносит урон всем противникам и временно снижает их сопротивление магии. "
+    },
+    {
+      "unit_id": 719,
+      "unit_ru": "Рунный кузнец",
+      "slot_1based": 5,
+      "unlock": 12,
+      "unlock_monster": 12,
+      "initial_level": 61,
+      "parent": {
+        "id": 7190,
+        "name": "HeroRuneSmith_ult",
+        "active_type": 1,
+        "manual": true,
+        "damage_type": 1,
+        "base_value": 10,
+        "plus_attr": "PHYSICAL_DAMAGE",
+        "plus_mul": 0.7,
+        "script_args": [
+          7,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1,
+        "target_select_type": 0,
+        "min_range": 0,
+        "max_range": 800,
+        "aoe_origin": "self",
+        "aoe_form": "circle",
+        "aoe_radius": 600,
+        "actions": [
+          "ult"
+        ],
+        "track_type": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_speed_xy": 0,
+        "buff_id": 6,
+        "impact_effect_name": "hit"
+      },
+      "parent_ru": "Громовой раскол",
+      "modifier": {
+        "id": 7195,
+        "name": "HeroRuneSmith_pasv2",
+        "active_type": 1,
+        "manual": false,
+        "damage_type": 1,
+        "base_value": 0,
+        "plus_attr": "PHYSICAL_DAMAGE",
+        "plus_mul": 10,
+        "script_args": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1
+      },
+      "modifier_ru": "Боевой раж",
+      "description_ru": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает урон способности «Громовой раскол» и дополнительно наносит урон, игнорирующий броню и сопротивление магии.",
+      "growths": [
+        {
+          "field": "base_value",
+          "mul": 1,
+          "value": 550,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": false
+        },
+        {
+          "field": "script_arg1",
+          "mul": 1,
+          "value": 450,
+          "descr_type": "do_ability_holy_damage",
+          "compare_with_null": true
+        }
+      ],
+      "parent_description_ru": "#fc3e30Тип: физическая#ffffff\nНаносит урон всем противникам в радиусе и может временно оглушить их."
+    },
+    {
+      "unit_id": 720,
+      "unit_ru": "Имперский канонир",
+      "slot_1based": 5,
+      "unlock": 12,
+      "unlock_monster": 12,
+      "initial_level": 61,
+      "parent": {
+        "id": 7200,
+        "name": "HeroCannoneer_ult",
+        "active_type": 1,
+        "manual": true,
+        "damage_type": 1,
+        "base_value": 10,
+        "plus_attr": "PHYSICAL_DAMAGE",
+        "plus_mul": 1,
+        "script_args": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1,
+        "target_select_type": 4,
+        "min_range": 0,
+        "max_range": 800,
+        "aoe_origin": "self",
+        "aoe_form": "circle",
+        "aoe_radius": 800,
+        "actions": [
+          "ult"
+        ],
+        "track_type": 0,
+        "tile_art": "",
+        "tile_distance": 0,
+        "tile_speed_xy": 0,
+        "impact_effect_name": "HeroCannoneer_sp1_goal"
+      },
+      "parent_ru": "Орудийный залп",
+      "modifier": {
+        "id": 7205,
+        "name": "HeroCannoneer_pasv2",
+        "active_type": 1,
+        "manual": false,
+        "damage_type": 1,
+        "base_value": 0,
+        "plus_attr": "PHYSICAL_DAMAGE",
+        "plus_mul": 12,
+        "script_args": [
+          300,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "crit": 100,
+        "target_camp": -1,
+        "affected_camp": -1,
+        "target_type": 1
+      },
+      "modifier_ru": "Полный заряд",
+      "description_ru": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает урон способности «Орудийный залп» и дополнительно наносит урон, игнорирующий броню и сопротивление магии.",
+      "growths": [
+        {
+          "field": "base_value",
+          "mul": 1,
+          "value": 700,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": false
+        },
+        {
+          "field": "script_arg1",
+          "mul": 1,
+          "value": 650,
+          "descr_type": "increase_ability_holy_damage",
+          "compare_with_null": false
+        }
+      ],
+      "parent_description_ru": "#fc3e30Тип: физическая#ffffff\nНаносит урон всем противникам перед собой и отбрасывает их назад."
+    }
+  ],
+  "port_policy_ru": "Один подтвержденный контакт родительской способности. Один бросок крита и множитель урона волны родителя. Дополнительный канал проходит через броню и сопротивление; школьная невосприимчивость и физический щит действуют на весь родительский контакт. Одно округление, одно списание здоровья и связанное с ним начисление энергии и вампиризма. Проверка порога здоровья проводится до удара.",
+  "enchantress_volley": {
+    "id": 6970,
+    "clip": "HeroEnchantress/ult",
+    "published_animation": {
+      "duration": 3.333,
+      "events": [
+        {
+          "time": 1.1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "time": 1.433,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "time": 1.766,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "time": 2.1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "time": 2.433,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    "forced_critical_shots_1based": [
+      2,
+      4
+    ],
+    "normal_critical_chance_shots_1based": [
+      1,
+      3,
+      5
+    ],
+    "source_timing": "game-tables/updates/animations.json",
+    "port_policy": "One target per shot (unit selector). Reserve the first random target at cast; later marks select a live enemy at random in the forward half of the caster’s battlefield side, allowing repeats within 800. If the first target becomes invalid, choose again. Each cast starts its own ordinal series; an empty impact marker still occupies its ordinal position. Forced criticals use the same multiplier as normal criticals and consume no critical RNG. The untyped script_args[1]=786 has no separately confirmed additional debuff."
+  }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Stretch" style="Overlapped" name="perks_root">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="6 226 82 26" name="level_block">
+			<Widget type="ProgressBar" skin="nx_common_progress" position="21 6 60 14" name="exp_progress">
+				<Property key="Colour" value="#1a8bc8ff" />
+				<Widget type="TextBox" skin="ng_label_autosize" position="0 1 60 12" name="label">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_7_ol" />
+					<Property key="TextOutlineColour" value="#38270a" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="0 0 24 26" name="level_label">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

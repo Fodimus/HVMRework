@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel_light" position="0 0 80 94" name="back">
+		<Property key="Colour" value="#5f8296" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextWidget" skin="nx_label_h3" position="5 0 70 14" name="day_number">
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="Top Center" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 14 80 80">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="XButton" skin="PanelEmpty" position="2 0 80 76" style="Overlapped" name="item_bg">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="Widget" skin="nx_common_blue_panel_push" position="2 0 72 76" name="item_bg_unavailable" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_gold_button" position="2 0 72 78" name="item_bg_open">
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsState" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_light" position="2 0 72 76" name="item_bg_opened">
+					<Property key="InheritsPick" value="false" />
+					<Property key="Colour" value="#307192" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text8_autosize" position="4 2 66 16" name="item_name" style="Overlapped">
+					<Property key="WordWrap" value="true" />
+					<Property key="TextAlign" value="Top Center" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="8 15 60 60" name="reward" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="dnt_destroy" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_choose_tick" position="30 25 33 25" name="check" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

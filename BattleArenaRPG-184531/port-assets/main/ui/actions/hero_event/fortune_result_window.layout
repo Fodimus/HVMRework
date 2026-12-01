@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 142 150" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="0 0 142 30" name="wnd_caption" />
+		<Widget type="Widget" skin="nx_action_black_bg" position="0 26 142 124" />
+		<Widget type="Widget" skin="nx_action_black_bg" position="0 26 142 124" />
+		<Widget type="TextWidget" skin="nx_label_h2_autosize" position="4 30 134 20" name="title">
+			<Property key="WordWrap" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="40 55 62 62" name="reward_container" style="Overlapped" />
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="21 120 100 24" style="Overlapped" align="Center" name="OK">
+			<Property key="StateSelected" value="true" />
+			<Property key="Caption" value="#{alert.reward_accept}" />
+		</Widget>
+	</Widget>
+</MyGUI>

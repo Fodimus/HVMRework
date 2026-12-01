@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 84 56">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="ItemWidget" skin="nx_relic_40" name="item_cell" position="22 0 40 40" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="ng_hero_info_icon_stretch_plus_outline" position="34 12 20 20" name="plus" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="ng_label_autosize" position="10 36 64 18" name="relic_empty">
+			<Property key="TextOutlineColour" value="#382c18" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="HCenter Top" />
+			<Property key="Caption" value="#{inventory.relic.empty}" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="ng_label_autosize" position="7 38 70 18" name="relic_name">
+			<Property key="TextOutlineColour" value="#382c18" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="HCenter Top" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

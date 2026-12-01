@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="5 0 467 271" align="Top Left">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 452 54" align="Top HCenter" name="events_placeholder">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 452 54" name="chest_cell_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 452 54" name="raid_cell_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 452 54" name="challenge_cell_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 452 54" name="boss_cell_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 452 54" name="clanwar_cell_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 452 54" name="festive_cell_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 452 54" name="depths_chaos_event_cell_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="ChatView" skin="nx_chat_list" position="0 55 467 185" name="scroll_w">
+			<Property key="CanvasSize" value="460 1024" />
+			<Property key="ScrollBounds" value="0" />
+			<UserString key="HintPosition_top_item_request" value="234 0" />
+			<UserString key="HintPosition_bottom_item_request" value="234 185" />
+			<UserString key="HintPosition_scroll_to_last" value="234 185" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="202 90 64 64" style="Overlapped" align="Center" name="busy" />
+		<Widget type="TextBox" skin="nx_label_h2" position="0 0 467 240" name="empty_message">
+			<Property key="Caption" value="#{guild.no_chat_messages}" />
+		</Widget>
+		<Widget type="TextInput" skin="ng_chat_msg_edit" position="0 0 1 1" name="message_edit">
+			<UserString key="accept_button" value="send" />
+			<Property key="MaxTextLength" value="500" />
+		</Widget>
+		<Widget type="Widget" position="134 243 142 28" name="request_filter" style="Overlapped">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="ng_settings_checkbox" position="0 4 21 17" name="request_filter_checkbox">
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="21 1 120 24" name="request_filter_label">
+				<Property key="Caption" value="#{guild.chat_filter_requests_only}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="0 243 120 28" style="Overlapped" name="ask_button">
+			<Property key="Caption" value="#{chat.ask_button}" />
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_dot" position="107 1 11 11">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="normal pushed highlighted" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="292 243 80 28" style="Overlapped" name="post_button">
+			<Property key="Caption" value="#{chat.post_button}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="373 243 80 28" style="Overlapped" name="duel_button">
+			<Widget type="TextWidget" skin="nx_label_h3" position="27 5 50 16" name="duel_label">
+				<Property key="Caption" value="#{chat.duel_open}" />
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="TextOutlineColour" value="#131618" />
+				<Property key="FontName" value="ng_main_10_ol" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="ng_common_icon_mini_battle" style="Overlapped" position="4 2 22 22" name="icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

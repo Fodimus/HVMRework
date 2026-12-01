@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 473 286">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="4 0 465 282" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="6 2 454 280" style="Overlapped" align="Stretch" name="members">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="6 6 83 26" style="Overlapped" align="Stretch" name="results_btn">
+				<Property key="Caption" value="#{tournament.result.caption}" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="6 38 84 29" name="phase_panel" align="Left Top">
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="4 2 76 22" name="label">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Left" />
+					<Property key="WordWrap" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="6 73 84 26" style="Overlapped" name="attacks_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" position="4 0 78 26" align="Left Top" name="attacks_widget">
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="$0 2 22 22" style="Overlapped" name="blades_animation">
+						<Property key="NeedMouse" value="false" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_text10_autosize" position="0 0 78 24" name="attacks_label">
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+						<Property key="TextAlign" value="Center" />
+						<Property key="WordWrap" value="false" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="336 2 126 40" align="Stretch" name="advisor">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 4 104 31" align="Stretch" name="advisor_panel">
+					<Widget type="TextWidget" skin="nx_label_text10_autosize" position="6 1 81 26" name="advisor_label">
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="0 0 0 0.5" />
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_gold_button" position="4 2 77 26" style="Overlapped" name="finish_tournament_btn">
+						<Property key="Caption" value="#{tournament.finish_bnt}" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="4 32 96 16" name="finish_point_label">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Left Top" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="88 0 40 40" name="tournament_icon">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="4 32 96 16" name="absent_label">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextColour" value="#ff0000" />
+					<Property key="TextOutlineColour" value="#ffffff" />
+					<Property key="TextAlign" value="Center Center" />
+					<Property key="Caption" value="#{tournament.timer_loose.badge}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="429 43 80 163" align="Stretch">
+				<Widget type="Widget" skin="PanelEmpty" position="18 11 12 152" align="Stretch" name="progress_bar" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 80 163" name="progress_rewards" align="Top Left" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_busy" position="200 109 64 64" style="Overlapped" align="Center" name="busy_indicator" />
+		</Widget>
+	</Widget>
+</MyGUI>

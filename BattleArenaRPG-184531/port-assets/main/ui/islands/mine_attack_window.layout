@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 319" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextBox" skin="nx_label_h1" position="105 2 349 26">
+			<Property key="Caption" value="#{islands.attack.name}" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="5 4 105 26" name="add_attackpoints_label_button">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Widget type="TextBox" skin="nx_label_h2" position="26 2 54 20" name="label">
+				<UserString key="skin" value="nx_common_panel_line" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_attackpoints_button" style="Overlapped">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="80 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="attackpoints" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="10 34 158 275">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="2 2 154 14" name="player_name" align="Top Left">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_player_cell_76" position="40 20 76 76" align="Left Top" name="player" />
+			<Widget type="TextBox" skin="nx_label_h2" position="8 93 142 14" name="player_squad" align="Top Left">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="8 110 142 14" name="player_rating" align="Top Left">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="10 128 138 26">
+				<Widget type="TextBox" skin="nx_label_h2" position="0 0 138 26" name="loot" align="Top Left">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="SelectableWidget" skin="PanelEmpty" position="10 160 138 40" name="chest_block" align="Top Left">
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="0 -5 80 14" name="chest_lbl">
+					<Property key="Caption" value="#{tower.victory_rewards}" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_bg" position="0 10 108 14" align="Top HStretch" name="progress" align="Stretch" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 30 30" style="Overlapped" name="chests_container" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="false" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="10 192 138 20" name="time_progress">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#ffb733" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 0 138 20" name="lost_time">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="10 214 138 32" align="Bottom HCenter" name="find_enemy" style="Overlapped" />
+			<Widget type="Widget" skin="PanelEmpty" position="10 247 138 26" align="Bottom HCenter" name="filter_panel" style="Overlapped" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="170 34 300 275" name="slots">
+			<UserString key="Step" value="92" />
+		</Widget>
+	</Widget>
+</MyGUI>

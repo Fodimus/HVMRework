@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="nx_relic_nano_mask" size="25 25" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 25 25" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="77 350 25 25" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="0 0 25 25" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="77 350 25 25" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 25 25" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_relic_nano_frame" size="27 27" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 27 27" align="Stretch">
+			<State name="normal" offset="359 447 27 27" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_relic_micro_frame" size="32 32" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 32 32" align="Stretch">
+			<State name="normal" offset="292 455 32 32" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_relic_loot_frame" size="37 37" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 37 37" align="Stretch">
+			<State name="normal" offset="472 211 37 37" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_relic_medium_frame" size="46 46" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 46 46" align="Stretch">
+			<State name="normal" offset="201 355 46 46" />
+		</BasisSkin>
+	</Resource>
+</MyGUI>

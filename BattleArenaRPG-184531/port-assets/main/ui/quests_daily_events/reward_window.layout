@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 330 206" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="6 30 318 170" align="Stretch" />
+		<Widget type="TextBox" skin="nx_label_h1_gold" position="13 41 304 20" name="name" />
+		<Widget type="TextBox" skin="nx_label_h1" position="13 65 304 20" name="event_compliting_label">
+			<Property key="Caption" value="#{award}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="40 96 250 60" align="Stretch" name="container" />
+		<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="115 165 100 28" align="HCenter Bottom" name="ok">
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

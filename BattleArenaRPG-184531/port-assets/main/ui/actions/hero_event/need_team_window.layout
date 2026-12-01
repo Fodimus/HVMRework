@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="4 17 300 165" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{hero_event.need_team.title}" />
+		<Widget type="Widget" skin="nx_common_panel" position="10 35 280 85" align="Stretch">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 10 268 69" name="label_descr">
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="153 125 120 28" name="continue" style="Overlapped">
+			<Property key="Caption" value="#{hero_event.set_team}" />
+		</Widget>
+	</Widget>
+</MyGUI>

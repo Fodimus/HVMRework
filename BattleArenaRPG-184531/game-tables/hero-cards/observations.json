@@ -1,0 +1,205 @@
+{
+  "source": "https://yandex.ru/games/app/battle-arena-rpg-onlain-184531",
+  "capturedOn": "2026-11-30",
+  "section": "Параметры героя → Основные параметры",
+  "valueScope": "Отображённые значения для указанного уровня, числа звёзд и экипировки. В строках основной синий показатель и зелёная прибавка переписаны отдельно. Здоровье в шапке передано точно как показано.",
+  "blankBonus": "null означает отсутствие отдельной зелёной подписи в строке.",
+  "skillCoefficientScope": "Описание начального навыка передано в состоянии уровня 1. В трёх открытых подсказках не показаны численные множители урона или лечения. Текст гарантии оглушения приведён дословно.",
+  "heroes": [
+    {
+      "name": "Стрела",
+      "level": 2,
+      "stars": 1,
+      "rank": "Белый",
+      "equipment": [],
+      "power": 129,
+      "healthHeader": 511,
+      "stats": {
+        "Сила": {
+          "value": 19,
+          "greenBonus": null
+        },
+        "Интеллект": {
+          "value": 17,
+          "greenBonus": null
+        },
+        "Ловкость": {
+          "value": 29,
+          "greenBonus": null
+        },
+        "Физ. атака": {
+          "value": 58,
+          "greenBonus": null
+        },
+        "Маг. сила": {
+          "value": 42,
+          "greenBonus": null
+        },
+        "Броня": {
+          "value": 3,
+          "greenBonus": null
+        },
+        "Сопр. магии": {
+          "value": 2,
+          "greenBonus": null
+        },
+        "Физ. крит": {
+          "value": 12,
+          "greenBonus": null
+        },
+        "Маг. крит": {
+          "value": 0,
+          "greenBonus": null
+        },
+        "Здоровье": {
+          "value": 511,
+          "greenBonus": 1
+        }
+      },
+      "skill": {
+        "name": "Ледяные стрелы",
+        "level": 1,
+        "type": "физическая",
+        "description": "Выпускает несколько ледяных стрел, которые наносят физический урон противникам.",
+        "numericText": null,
+        "evidence": "arrow-skill.png"
+      },
+      "evidence": "arrow-details.png",
+      "contextEvidence": "arrow-overview.png",
+      "unitId": 2,
+      "unitKey": "HeroArrow"
+    },
+    {
+      "name": "Гром",
+      "level": 2,
+      "stars": 1,
+      "rank": "Белый",
+      "equipment": [
+        "Руна завоевателя"
+      ],
+      "power": 111,
+      "healthHeader": 725,
+      "stats": {
+        "Сила": {
+          "value": 28,
+          "greenBonus": 3
+        },
+        "Интеллект": {
+          "value": 20,
+          "greenBonus": null
+        },
+        "Ловкость": {
+          "value": 16,
+          "greenBonus": null
+        },
+        "Физ. атака": {
+          "value": 56,
+          "greenBonus": 3
+        },
+        "Маг. сила": {
+          "value": 49,
+          "greenBonus": null
+        },
+        "Броня": {
+          "value": 4,
+          "greenBonus": null
+        },
+        "Сопр. магии": {
+          "value": 2,
+          "greenBonus": null
+        },
+        "Физ. крит": {
+          "value": 6,
+          "greenBonus": null
+        },
+        "Маг. крит": {
+          "value": 0,
+          "greenBonus": null
+        },
+        "Здоровье": {
+          "value": 671,
+          "greenBonus": 55
+        }
+      },
+      "skill": {
+        "name": "Шаровая молния",
+        "level": 1,
+        "type": "магическая",
+        "description": "Создает молнию, которая наносит магический урон противникам и может оглушить их.",
+        "numericText": "Оглушение точно будет применяться к противникам уровня 1 и ниже.",
+        "evidence": "thunder-skill.png"
+      },
+      "evidence": "thunder-details.png",
+      "equipmentEvidence": "thunder-rune.png",
+      "powerBeforeEquipment": {
+        "value": 107,
+        "evidence": "thunder-before-equipment.png"
+      },
+      "unitId": 1,
+      "unitKey": "HeroThunder"
+    },
+    {
+      "name": "Жрица леса",
+      "level": 2,
+      "stars": 1,
+      "rank": "Белый",
+      "equipment": [],
+      "power": 109,
+      "healthHeader": 479,
+      "stats": {
+        "Сила": {
+          "value": 17,
+          "greenBonus": null
+        },
+        "Интеллект": {
+          "value": 19,
+          "greenBonus": null
+        },
+        "Ловкость": {
+          "value": 21,
+          "greenBonus": null
+        },
+        "Физ. атака": {
+          "value": 56,
+          "greenBonus": null
+        },
+        "Маг. сила": {
+          "value": 46,
+          "greenBonus": null
+        },
+        "Броня": {
+          "value": 4,
+          "greenBonus": 1
+        },
+        "Сопр. магии": {
+          "value": 2,
+          "greenBonus": null
+        },
+        "Физ. крит": {
+          "value": 8,
+          "greenBonus": null
+        },
+        "Маг. крит": {
+          "value": 0,
+          "greenBonus": null
+        },
+        "Здоровье": {
+          "value": 479,
+          "greenBonus": null
+        }
+      },
+      "skill": {
+        "name": "Прилив жизни",
+        "level": 1,
+        "type": "исцеление",
+        "description": "Использует силу леса и восполняет здоровье всем союзникам рядом.",
+        "numericText": null,
+        "evidence": "priestess-skill.png"
+      },
+      "evidence": "priestess-details.png",
+      "contextEvidence": "priestess-equipped.png",
+      "unitId": 45,
+      "unitKey": "HeroForestPriestess"
+    }
+  ]
+}

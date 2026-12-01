@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 436 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{season_battle.rewards_list}" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 424 282" align="Stretch" />
+		<Widget type="Widget" skin="nx_common_panel" position="12 36 412 270" align="Stretch" />
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="12 38 424 268" name="area" style="Overlapped">
+			<Property key="CanvasSize" value="412 256" />
+			<Widget type="Widget" skin="titan_scroll_list" position="2 0 410 40" align="Top Left" name="titan_exp_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="titan_scroll_list" position="2 0 410 40" align="Top Left" name="titan_spark_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="titan_scroll_list" position="2 0 410 40" align="Top Left" name="titan_equip_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="titan_scroll_list" position="2 0 410 40" align="Top Left" name="titan_fragment_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="titan_scroll_list" position="2 0 410 40" align="Top Left" name="elemental_stone_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,871 @@
+{
+  "schema": "Dedicated critical abilities and related assignments, v14",
+  "sources": [
+    "game-tables/live-balance/skills.json",
+    "game-tables/live-balance/skill_slots.json",
+    "game-tables/live-balance/localization-ru.json",
+    "game-tables/updates/effects.json",
+    "Unity CombatTimings.json and shipped skeleton visual timelines"
+  ],
+  "owners": [
+    {
+      "id": 550,
+      "name": "Дикая кошка",
+      "rig": "HeroCatSpy",
+      "assignments": [
+        {
+          "id": 5500,
+          "name": "Тройной выстрел",
+          "description": "#fc3e30Тип: физическая#ffffff\nНаносит мощный урон по случайным противникам.",
+          "skill": {
+            "id": 5500,
+            "name": "HeroCatSpy_ult",
+            "target_type": 2,
+            "target_optional_type": 0,
+            "target_select_type": 1,
+            "target_select_visual": 0,
+            "active_type": 1,
+            "min_range": 0,
+            "max_range": 800,
+            "actions": [
+              "ult"
+            ],
+            "track_type": 0,
+            "cost_mp": 1000,
+            "gain_mp": 0,
+            "affected_camp": -1,
+            "aim_target": false,
+            "aoe_origin": "",
+            "aoe_form": "",
+            "base_value": 20,
+            "cd": 0,
+            "chain_effect": "",
+            "chain_gap": 0,
+            "chain_jumps": 0,
+            "crit": 100,
+            "damage_type": 1,
+            "global_cd": 3,
+            "impact_effect_name": "explosion",
+            "impact_effect": {
+              "name": "explosion"
+            },
+            "init_cd": 0,
+            "knock_back": 0,
+            "knock_up": 0,
+            "launch_effect_name": "",
+            "manual": true,
+            "passive_attr": "PHYSICAL_DAMAGE",
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "PHYSICAL_DAMAGE",
+            "plus_mul": 1,
+            "point_effect_name": "",
+            "script_args": [
+              3,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "target_camp": -1,
+            "tile_art": "",
+            "tile_distance": 0,
+            "tile_gravity": 0,
+            "tile_height": 0,
+            "tile_piercing": false,
+            "tile_speed_xy": 0,
+            "tile_speed_z": 0,
+            "x_shift": 0,
+            "chain_y_scale": 0,
+            "chain_length": 0,
+            "affect_mp": false,
+            "vampirev_p": 0,
+            "outside_screen": false,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "cost_mp_select": []
+          },
+          "slot": {
+            "basic_growth": 0,
+            "growths": [
+              {
+                "field": "base_value",
+                "mul": 1,
+                "value": 50,
+                "descr_type": "increase_ability_damage",
+                "compare_with_null": false
+              }
+            ],
+            "skill_id": 5500,
+            "skill": {
+              "id": 5500,
+              "name": "HeroCatSpy_ult"
+            },
+            "priority": 1,
+            "unlock": 1,
+            "unlock_monster": 1,
+            "init_level": 1,
+            "icon": "5500",
+            "subordinate_to": 0
+          },
+          "actionClips": [
+            {
+              "name": "ult",
+              "duration": 4,
+              "times": [
+                1.9,
+                2.366666,
+                2.866666
+              ]
+            }
+          ]
+        },
+        {
+          "id": 5502,
+          "name": "Пробивающий патрон",
+          "description": "#fc3e30Тип: физическая#ffffff\nС высокой вероятностью нанесет критический урон противнику с наибольшим текущим запасом здоровья.",
+          "skill": {
+            "id": 5502,
+            "name": "HeroCatSpy_atk2",
+            "target_type": 5,
+            "target_optional_type": 0,
+            "target_select_type": 0,
+            "target_select_visual": 0,
+            "active_type": 1,
+            "min_range": 0,
+            "max_range": 300,
+            "actions": [
+              "atk2"
+            ],
+            "track_type": 0,
+            "cost_mp": 0,
+            "gain_mp": 150,
+            "affected_camp": -1,
+            "aim_target": false,
+            "aoe_origin": "",
+            "aoe_form": "",
+            "base_value": 10,
+            "cd": 5,
+            "chain_effect": "",
+            "chain_gap": 0,
+            "chain_jumps": 0,
+            "crit": 100,
+            "damage_type": 1,
+            "global_cd": 3,
+            "impact_effect_name": "explosion",
+            "impact_effect": {
+              "name": "explosion"
+            },
+            "init_cd": 6,
+            "knock_back": 0,
+            "knock_up": 0,
+            "launch_effect_name": "",
+            "manual": false,
+            "passive_attr": "PHYSICAL_DAMAGE",
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "PHYSICAL_DAMAGE",
+            "plus_mul": 1,
+            "point_effect_name": "",
+            "script_args": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "target_camp": -1,
+            "tile_art": "",
+            "tile_distance": 0,
+            "tile_gravity": 0,
+            "tile_height": 0,
+            "tile_piercing": false,
+            "tile_speed_xy": 0,
+            "tile_speed_z": 0,
+            "x_shift": 0,
+            "chain_y_scale": 0,
+            "chain_length": 0,
+            "affect_mp": false,
+            "vampirev_p": 0,
+            "outside_screen": false,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "cost_mp_select": []
+          },
+          "slot": {
+            "basic_growth": 0,
+            "growths": [
+              {
+                "field": "base_value",
+                "mul": 1,
+                "value": 30,
+                "descr_type": "increase_ability_damage",
+                "compare_with_null": false
+              }
+            ],
+            "skill_id": 5502,
+            "skill": {
+              "id": 5502,
+              "name": "HeroCatSpy_atk2"
+            },
+            "priority": 1,
+            "unlock": 2,
+            "unlock_monster": 2,
+            "init_level": 1,
+            "icon": "5502",
+            "subordinate_to": 0
+          },
+          "actionClips": [
+            {
+              "name": "atk2",
+              "duration": 1.6666666,
+              "times": [
+                1.0333333
+              ]
+            }
+          ]
+        },
+        {
+          "id": 5504,
+          "name": "В яблочко",
+          "description": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает точность героя.",
+          "skill": {
+            "id": 5504,
+            "name": "HeroCatSpy_pasv",
+            "target_type": 0,
+            "target_optional_type": 0,
+            "target_select_type": 0,
+            "target_select_visual": 0,
+            "active_type": 2,
+            "min_range": 0,
+            "max_range": 0,
+            "actions": [],
+            "track_type": 0,
+            "cost_mp": 0,
+            "gain_mp": 0,
+            "affected_camp": 1,
+            "aim_target": false,
+            "aoe_origin": "",
+            "aoe_form": "",
+            "base_value": 10,
+            "cd": 0,
+            "chain_effect": "",
+            "chain_gap": 0,
+            "chain_jumps": 0,
+            "crit": 100,
+            "damage_type": 0,
+            "global_cd": 0,
+            "impact_effect_name": "",
+            "init_cd": 0,
+            "knock_back": 0,
+            "knock_up": 0,
+            "launch_effect_name": "",
+            "manual": false,
+            "passive_attr": "HIT",
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "HIT",
+            "plus_mul": 1,
+            "point_effect_name": "",
+            "script_args": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "target_camp": 1,
+            "tile_art": "",
+            "tile_distance": 0,
+            "tile_gravity": 0,
+            "tile_height": 0,
+            "tile_piercing": false,
+            "tile_speed_xy": 0,
+            "tile_speed_z": 0,
+            "x_shift": 0,
+            "chain_y_scale": 0,
+            "chain_length": 0,
+            "affect_mp": false,
+            "vampirev_p": 0,
+            "outside_screen": false,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "cost_mp_select": []
+          },
+          "slot": {
+            "basic_growth": 0,
+            "growths": [
+              {
+                "field": "base_value",
+                "mul": 1,
+                "value": 0.9,
+                "descr_type": "increase_hit",
+                "compare_with_null": false
+              }
+            ],
+            "skill_id": 5504,
+            "skill": {
+              "id": 5504,
+              "name": "HeroCatSpy_pasv"
+            },
+            "priority": 1,
+            "unlock": 7,
+            "unlock_monster": 7,
+            "init_level": 41,
+            "icon": "5504",
+            "subordinate_to": 0
+          },
+          "actionClips": []
+        },
+        {
+          "id": 5505,
+          "name": "Разрывная пуля",
+          "description": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, увеличивающая физический урон героя. Дополнительно, до 3 раз за бой, увеличивает урон способности “Тройной выстрел“, если этой способностью был убит противник.",
+          "skill": {
+            "id": 5505,
+            "name": "HeroCatSpy_pasv2",
+            "target_type": 0,
+            "target_optional_type": 0,
+            "target_select_type": 0,
+            "target_select_visual": 0,
+            "active_type": 2,
+            "min_range": 0,
+            "max_range": 0,
+            "actions": [],
+            "track_type": 0,
+            "cost_mp": 0,
+            "gain_mp": 0,
+            "affected_camp": 1,
+            "aim_target": false,
+            "aoe_origin": "",
+            "aoe_form": "",
+            "base_value": 10,
+            "cd": 0,
+            "chain_effect": "",
+            "chain_gap": 0,
+            "chain_jumps": 0,
+            "crit": 100,
+            "damage_type": 0,
+            "global_cd": 0,
+            "impact_effect_name": "",
+            "init_cd": 0,
+            "knock_back": 0,
+            "knock_up": 0,
+            "launch_effect_name": "",
+            "manual": false,
+            "passive_attr": "PHYSICAL_DAMAGE",
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "PHYSICAL_DAMAGE",
+            "plus_mul": 1,
+            "point_effect_name": "",
+            "script_args": [
+              20,
+              30,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "target_camp": -1,
+            "tile_art": "",
+            "tile_distance": 0,
+            "tile_gravity": 0,
+            "tile_height": 0,
+            "tile_piercing": false,
+            "tile_speed_xy": 0,
+            "tile_speed_z": 0,
+            "x_shift": 0,
+            "chain_y_scale": 0,
+            "chain_length": 0,
+            "affect_mp": false,
+            "vampirev_p": 0,
+            "outside_screen": false,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "cost_mp_select": []
+          },
+          "slot": {
+            "basic_growth": 0,
+            "growths": [
+              {
+                "field": "base_value",
+                "mul": 1,
+                "value": 30,
+                "descr_type": "increase_hero_physical_damage",
+                "compare_with_null": false
+              },
+              {
+                "field": "script_arg1",
+                "mul": 1,
+                "value": 50,
+                "descr_type": "increase_ability_damage",
+                "compare_with_null": false
+              }
+            ],
+            "skill_id": 5505,
+            "skill": {
+              "id": 5505,
+              "name": "HeroCatSpy_pasv2"
+            },
+            "priority": 1,
+            "unlock": 12,
+            "unlock_monster": 12,
+            "init_level": 61,
+            "icon": "5505",
+            "subordinate_to": 0
+          },
+          "actionClips": []
+        }
+      ]
+    },
+    {
+      "id": 582,
+      "name": "Алая жрица",
+      "rig": "HeroFire",
+      "assignments": [
+        {
+          "id": 5820,
+          "name": "Расплата",
+          "description": "#fc3e30Тип: физическая#ffffff\nНаносит мощный урон противнику с ролью танк или случайному. Восстанавливает часть здоровья нескольким союзникам в зависимости от нанесенного урона.",
+          "skill": {
+            "id": 5820,
+            "name": "HeroFire_ult",
+            "target_type": 16,
+            "target_optional_type": 0,
+            "target_select_type": 1,
+            "target_select_visual": 0,
+            "active_type": 1,
+            "min_range": 0,
+            "max_range": 800,
+            "actions": [
+              "ult"
+            ],
+            "track_type": 0,
+            "cost_mp": 1000,
+            "gain_mp": 0,
+            "buff_id": 0,
+            "affected_camp": -1,
+            "aim_target": false,
+            "aoe_origin": "",
+            "aoe_form": "",
+            "base_value": 10,
+            "cd": 3,
+            "chain_effect": "",
+            "chain_gap": 0,
+            "chain_jumps": 0,
+            "crit": 100,
+            "damage_type": 1,
+            "global_cd": 0,
+            "impact_effect_name": "Flame_sp1",
+            "impact_effect": {
+              "name": "Flame_sp1"
+            },
+            "init_cd": 3,
+            "knock_back": 0,
+            "knock_up": 0,
+            "launch_effect_name": "",
+            "manual": true,
+            "passive_attr": "PHYSICAL_DAMAGE",
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "PHYSICAL_DAMAGE",
+            "plus_mul": 3,
+            "point_effect_name": "",
+            "script_args": [
+              2,
+              40,
+              10,
+              0,
+              0,
+              1,
+              0
+            ],
+            "target_camp": -1,
+            "tile_art": "",
+            "tile_distance": 0,
+            "tile_gravity": 0,
+            "tile_height": 0,
+            "tile_piercing": false,
+            "tile_speed_xy": 0,
+            "tile_speed_z": 0,
+            "x_shift": 0,
+            "chain_y_scale": 0,
+            "chain_length": 0,
+            "affect_mp": false,
+            "vampirev_p": 0,
+            "outside_screen": false,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "cost_mp_select": []
+          },
+          "slot": {
+            "basic_growth": 182,
+            "growths": [
+              {
+                "field": "base_value",
+                "mul": 1,
+                "value": 30,
+                "descr_type": "increase_ability_damage",
+                "compare_with_null": false
+              }
+            ],
+            "skill_id": 5820,
+            "skill": {
+              "id": 5820,
+              "name": "HeroFire_ult"
+            },
+            "priority": 3,
+            "unlock": 1,
+            "unlock_monster": 1,
+            "init_level": 1,
+            "icon": "5820",
+            "subordinate_to": 0
+          },
+          "actionClips": [
+            {
+              "name": "ult",
+              "duration": 3.66666,
+              "times": [
+                1.66666
+              ]
+            }
+          ]
+        },
+        {
+          "id": 5823,
+          "name": "Воспламенение",
+          "description": "#fc3e30Тип: физическая#ffffff\nБросает в противника с наименьшим здоровьем огненный снаряд, который всегда наносит критический урон.",
+          "skill": {
+            "id": 5823,
+            "name": "HeroFire_atk3",
+            "target_type": 7,
+            "target_optional_type": 0,
+            "target_select_type": 0,
+            "target_select_visual": 0,
+            "active_type": 1,
+            "min_range": 0,
+            "max_range": 600,
+            "actions": [
+              "atk3"
+            ],
+            "track_type": 1,
+            "cost_mp": 0,
+            "gain_mp": 290,
+            "buff_id": 0,
+            "affected_camp": -1,
+            "aim_target": false,
+            "aoe_origin": "",
+            "aoe_form": "",
+            "base_value": 10,
+            "cd": 6,
+            "chain_effect": "",
+            "chain_gap": 0,
+            "chain_jumps": 0,
+            "crit": 100,
+            "damage_type": 1,
+            "global_cd": 3,
+            "impact_effect_name": "Flame_hit",
+            "impact_effect": {
+              "name": "Flame_hit"
+            },
+            "init_cd": 6,
+            "knock_back": 0,
+            "knock_up": 0,
+            "launch_effect_name": "",
+            "manual": false,
+            "passive_attr": "PHYSICAL_DAMAGE",
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "PHYSICAL_DAMAGE",
+            "plus_mul": 1,
+            "point_effect_name": "",
+            "script_args": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "target_camp": -1,
+            "tile_art": "animation_Flame_fireball",
+            "tile_distance": 0,
+            "tile_gravity": 0,
+            "tile_height": 0,
+            "tile_piercing": false,
+            "tile_speed_xy": 500,
+            "tile_speed_z": 0,
+            "tile_min_gap": 120,
+            "x_shift": 0,
+            "chain_y_scale": 0,
+            "chain_length": 0,
+            "affect_mp": false,
+            "vampirev_p": 200,
+            "outside_screen": false,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "cost_mp_select": []
+          },
+          "slot": {
+            "basic_growth": 10,
+            "growths": [
+              {
+                "field": "base_value",
+                "mul": 1,
+                "value": 20,
+                "descr_type": "increase_ability_damage",
+                "compare_with_null": false
+              }
+            ],
+            "skill_id": 5823,
+            "skill": {
+              "id": 5823,
+              "name": "HeroFire_atk3"
+            },
+            "priority": 2,
+            "unlock": 4,
+            "unlock_monster": 4,
+            "init_level": 21,
+            "icon": "5823",
+            "subordinate_to": 0
+          },
+          "actionClips": [
+            {
+              "name": "atk3",
+              "duration": 1.33333,
+              "times": [
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "id": 5824,
+          "name": "Зеленый огонь",
+          "description": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает физическую атаку героя.",
+          "skill": {
+            "id": 5824,
+            "name": "HeroFire_pasv",
+            "target_type": 0,
+            "target_optional_type": 0,
+            "target_select_type": 0,
+            "target_select_visual": 0,
+            "active_type": 2,
+            "min_range": 0,
+            "max_range": 0,
+            "actions": [],
+            "track_type": 0,
+            "cost_mp": 0,
+            "gain_mp": 0,
+            "buff_id": 0,
+            "affected_camp": 0,
+            "aim_target": false,
+            "aoe_origin": "",
+            "aoe_form": "",
+            "base_value": 3,
+            "cd": 0,
+            "chain_effect": "",
+            "chain_gap": 0,
+            "chain_jumps": 0,
+            "crit": 100,
+            "damage_type": 0,
+            "global_cd": 0,
+            "impact_effect_name": "",
+            "init_cd": 0,
+            "knock_back": 0,
+            "knock_up": 0,
+            "launch_effect_name": "",
+            "manual": false,
+            "passive_attr": "PHYSICAL_DAMAGE",
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "PHYSICAL_DAMAGE",
+            "plus_mul": 0,
+            "point_effect_name": "",
+            "script_args": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "target_camp": 0,
+            "tile_art": "",
+            "tile_distance": 0,
+            "tile_gravity": 0,
+            "tile_height": 0,
+            "tile_piercing": false,
+            "tile_speed_xy": 0,
+            "tile_speed_z": 0,
+            "x_shift": 0,
+            "chain_y_scale": 0,
+            "chain_length": 0,
+            "affect_mp": false,
+            "vampirev_p": 0,
+            "outside_screen": false,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "cost_mp_select": []
+          },
+          "slot": {
+            "basic_growth": 0,
+            "growths": [
+              {
+                "field": "PHYSICAL_DAMAGE",
+                "mul": 1,
+                "value": 50,
+                "descr_type": "increase_physical_damage",
+                "compare_with_null": false
+              }
+            ],
+            "skill_id": 5824,
+            "skill": {
+              "id": 5824,
+              "name": "HeroFire_pasv"
+            },
+            "priority": 0,
+            "unlock": 7,
+            "unlock_monster": 7,
+            "init_level": 41,
+            "icon": "5824",
+            "subordinate_to": 0
+          },
+          "actionClips": []
+        },
+        {
+          "id": 5825,
+          "name": "Очищение огнем",
+          "description": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает урон от способности “Расплата”, а также уменьшает физическую броню противника до конца боя. Не более 1 раза за бой для каждого противника.",
+          "skill": {
+            "id": 5825,
+            "name": "HeroFire_pasv2",
+            "target_type": 6,
+            "target_optional_type": 0,
+            "target_select_type": 0,
+            "target_select_visual": 0,
+            "active_type": 1,
+            "min_range": 0,
+            "max_range": 0,
+            "actions": [],
+            "track_type": 0,
+            "cost_mp": 0,
+            "gain_mp": 0,
+            "affected_camp": -1,
+            "aim_target": false,
+            "aoe_origin": "",
+            "aoe_form": "",
+            "base_value": 10,
+            "cd": 999,
+            "chain_effect": "",
+            "chain_gap": 0,
+            "chain_jumps": 0,
+            "crit": 100,
+            "damage_type": 0,
+            "global_cd": 0,
+            "impact_effect_name": "",
+            "init_cd": 999,
+            "knock_back": 0,
+            "knock_up": 0,
+            "launch_effect_name": "",
+            "manual": false,
+            "passive_attr": "MAGIC_STRENGTH",
+            "passive_1_base": 0,
+            "passive_2_base": 0,
+            "plus_attr": "MAGIC_STRENGTH",
+            "plus_mul": 1.6,
+            "point_effect_name": "",
+            "script_args": [
+              1,
+              30,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "target_camp": 0,
+            "tile_art": "",
+            "tile_distance": 0,
+            "tile_gravity": 0,
+            "tile_height": 0,
+            "tile_piercing": false,
+            "tile_speed_xy": 0,
+            "tile_speed_z": 0,
+            "x_shift": 0,
+            "chain_y_scale": 0,
+            "chain_length": 0,
+            "affect_mp": false,
+            "vampirev_p": 0,
+            "outside_screen": false,
+            "aura_tag": "",
+            "aura_coeff": 1,
+            "cost_mp_select": []
+          },
+          "slot": {
+            "basic_growth": 0,
+            "growths": [
+              {
+                "field": "base_value",
+                "mul": 1,
+                "value": 260,
+                "descr_type": "increase_ability_damage",
+                "compare_with_null": true
+              }
+            ],
+            "skill_id": 5825,
+            "skill": {
+              "id": 5825,
+              "name": "HeroFire_pasv2"
+            },
+            "priority": 0,
+            "unlock": 12,
+            "unlock_monster": 12,
+            "init_level": 61,
+            "icon": "5825",
+            "subordinate_to": 0
+          },
+          "actionClips": []
+        }
+      ]
+    }
+  ],
+  "contactEffects": [
+    {
+      "name": "explosion",
+      "animations": [
+        {
+          "scale": 0.09,
+          "name": "effects_common#animation_explosion",
+          "z": 0,
+          "slot": "effects_centre"
+        }
+      ]
+    },
+    {
+      "name": "Flame_hit",
+      "animations": [
+        {
+          "scale": 0.09,
+          "name": "HeroFlame#animation_Flame_hit",
+          "z": 0,
+          "slot": "effects_bottom"
+        }
+      ],
+      "sound": {
+        "name": "snd_plamya_dmg",
+        "volume": 50
+      }
+    }
+  ]
+}

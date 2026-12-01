@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 336 96" name="root" align="Top Left">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextBox" skin="nx_label_h2" position="0 0 336 20" name="raid_number" align="Top HCenter">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="0 20 336 76" align="Stretch">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 336 76" align="Stretch" name="resources_panel">
+				<Widget type="TextBox" skin="nx_label_h3" position="10 3 45 20" name="energy" align="Bottom HCenter">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="90 3 60 20" name="reward_label" align="Bottom HCenter">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="160 3 45 20" name="gold" align="Bottom HCenter">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="210 3 45 20" name="exp" align="Bottom HCenter">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ScrollList" skin="nx_common_h_list_no_cache" position="6 20 324 56" name="loot_list" align="Top HCenter">
+				<Property key="ItemSize" value="51" />
+				<Property key="Centered" value="true" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="6 20 324 56" name="no_drop_label" align="Top HCenter">
+				<Property key="Caption" value="#{map.stage_raid_reward.no_drop}" />
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="4 17 300 165" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{spaceport.retries}" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 4 70 26" name="action_timer">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="3 3 18 18" name="image_timer">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.action_green_icon" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="3 2 18 18" name="action_notification_text" style="Overlapped">
+				<Property key="Caption" value="#{+1}" />
+				<Property key="TextOutlineColour" value="#3d583d" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="24 1 36 24" name="timer_caption">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{OK}" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="10 35 280 85">
+			<Widget type="TextBox" skin="nx_label_h2" position="0 10 280 24" name="next_reset_label">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="0 35 280 24" name="paid_reset_label">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="60 58 160 16" align="Top HStretch" name="progress" align="Stretch">
+				<Property key="Colour" value="#e49313" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 1 160 14" align="HStretch HCenter" name="progress_label">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="90 125 120 28" name="buy" style="Overlapped" />
+	</Widget>
+</MyGUI>

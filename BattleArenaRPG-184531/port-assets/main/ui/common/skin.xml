@@ -1,0 +1,373 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="ng_common_image_keep_aspect" size="16 16">
+		<BasisSkin type="KeepAspectSkin" offset="0 0 16 16" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_image_keep_aspect_centered" size="16 16">
+		<BasisSkin type="KeepAspectSkin" offset="0 0 16 16" align="Center" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_image" size="16 16">
+		<BasisSkin type="MainSkin" offset="0 0 16 16" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_scene_all" size="64 64">
+		<BasisSkin type="CopySubSkin" offset="0 0 22 22" align="Left Top" />
+		<BasisSkin type="CopySubSkin" offset="22 0 20 22" align="HStretch Top" />
+		<BasisSkin type="CopySubSkin" offset="42 0 22 22" align="Right Top" />
+		<BasisSkin type="CopySubSkin" offset="42 22 22 20" align="Right VStretch" />
+		<BasisSkin type="CopySubSkin" offset="42 42 22 22" align="Right Bottom" />
+		<BasisSkin type="CopySubSkin" offset="22 42 20 22" align="HStretch Bottom" />
+		<BasisSkin type="CopySubSkin" offset="0 42 22 22" align="Left Bottom" />
+		<BasisSkin type="CopySubSkin" offset="0 22 22 20" align="Left VStretch" />
+		<BasisSkin type="CopySubSkin" offset="22 22 20 20" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_icon_plus" size="11 11" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 11 11" align="Center">
+			<State name="normal" offset="499 350 11 11" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_icon_minus" size="11 11" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<BasisSkin type="SubSkin" offset="0 0 11 11" align="Center">
+			<State name="normal" offset="499 362 11 11" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_object" size="16 16">
+		<BasisSkin type="ObjectSubSkin" offset="0 0 16 16" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_icon" size="16 16">
+		<BasisSkin type="KeepAspectSkin" offset="0 0 16 16" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_hp_bg_red" size="12 11" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 6 11" align="Left VStretch">
+			<State name="normal" offset="422 467 6 11" />
+			<State name="disabled" offset="422 456 6 11" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 0 0 11" align="Stretch">
+			<State name="normal" offset="428 467 0 11" />
+			<State name="disabled" offset="428 456 0 11" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 0 6 11" align="Right VStretch">
+			<State name="normal" offset="428 467 6 11" />
+			<State name="disabled" offset="428 456 6 11" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_hp_fill" size="12 11" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 6 11" align="Left VStretch">
+			<State name="normal" offset="422 478 6 11" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 0 0 11" align="Stretch">
+			<State name="normal" offset="428 478 0 11" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="6 0 6 11" align="Right VStretch">
+			<State name="normal" offset="428 478 6 11" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_hp_bg_mini" size="9 7" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 4 7" align="Left VStretch">
+			<State name="normal" offset="98 259 4 7" />
+			<State name="disabled" offset="98 252 4 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 0 1 7" align="Stretch">
+			<State name="normal" offset="102 259 1 7" />
+			<State name="disabled" offset="102 252 1 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 4 7" align="Right VStretch">
+			<State name="normal" offset="103 259 4 7" />
+			<State name="disabled" offset="103 252 4 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_mp_bg_mini" size="9 7" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 4 7" align="Left VStretch">
+			<State name="normal" offset="98 266 4 7" />
+			<State name="disabled" offset="98 252 4 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 0 1 7" align="Stretch">
+			<State name="normal" offset="102 266 1 7" />
+			<State name="disabled" offset="102 252 1 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 4 7" align="Right VStretch">
+			<State name="normal" offset="103 266 4 7" />
+			<State name="disabled" offset="103 252 4 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_progress_fill_mini" size="9 7" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 4 7" align="Left VStretch">
+			<State name="normal" offset="98 245 4 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="4 0 1 7" align="Stretch">
+			<State name="normal" offset="102 245 1 7" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 4 7" align="Right VStretch">
+			<State name="normal" offset="103 245 4 7" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_light" size="30 30" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 30 30" align="Stretch">
+			<State name="normal" offset="326 481 30 30" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_power_icon" size="17 20" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 17 20" align="Stretch">
+			<State name="normal" offset="493 448 17 20" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_big_plus" size="25 25" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 25 25">
+			<State name="normal" offset="201 477 25 25" />
+			<State name="disabled" offset="226 477 25 25" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_big_plus_disabled" size="25 25" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 25 25">
+			<State name="normal" offset="226 477 25 25" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_icon_next" size="38 33" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 38 33" align="Left Top">
+			<State name="normal" offset="292 255 38 33" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_up_button_with_text" size="30 30">
+		<BasisSkin type="AutoSizeText" offset="10 6 10 14" align="Stretch">
+			<State name="normal" colour="#881e19" shift="0" />
+			<State name="pushed" colour="#52120f" shift="0" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_gold_arrow_mini_up" size="23 23" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 23 23">
+			<State name="normal" offset="109 404 23 23" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_gold_arrow_mini_down" size="23 23" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 23 23">
+			<State name="normal" offset="109 427 23 23" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_gold_arrow_mini_left" size="23 23" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 23 23">
+			<State name="normal" offset="109 450 23 23" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_gold_arrow_mini_right" size="23 23" texture="ui/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 23 23">
+			<State name="normal" offset="109 473 23 23" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_icon_battle" size="37 36" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 37 36" align="Stretch">
+			<State name="normal" offset="253 255 37 36" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_icon_mini_battle" size="25 25" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 25 25" align="Stretch">
+			<State name="normal" offset="173 303 25 25" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_glow" size="32 32" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 32 32" align="Stretch">
+			<State name="normal" offset="253 438 32 32" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_glow_strong" size="32 32" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 15 15" align="Left Top">
+			<State name="normal" offset="253 404 15 15" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 15 15 2" align="Left VStretch">
+			<State name="normal" offset="253 419 15 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 17 15 15" align="Left Bottom">
+			<State name="normal" offset="253 421 15 15" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 0 2 15" align="Top HStretch">
+			<State name="normal" offset="268 404 2 15" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 15 2 2" align="VStretch HStretch">
+			<State name="normal" offset="268 419 2 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="15 17 2 15" align="Bottom HStretch">
+			<State name="normal" offset="268 421 2 15" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="17 0 15 15" align="Right Top">
+			<State name="normal" offset="270 404 15 15" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="17 15 15 2" align="Right VStretch">
+			<State name="normal" offset="270 419 15 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="17 17 15 15" align="Right Bottom">
+			<State name="normal" offset="270 421 15 15" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_fade_up_down_16" size="16 16">
+		<BasisSkin type="CopySubSkin" offset="0 0 16 4" align="HStretch Top" />
+		<BasisSkin type="CopySubSkin" offset="0 4 16 8" align="HStretch VStretch" />
+		<BasisSkin type="CopySubSkin" offset="0 12 16 4" align="HStretch Bottom" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_fade_left_right_16" size="16 16">
+		<BasisSkin type="CopySubSkin" offset="0 0 4 16" align="Left VStretch" />
+		<BasisSkin type="CopySubSkin" offset="4 0 8 16" align="HStretch VStretch" />
+		<BasisSkin type="CopySubSkin" offset="12 0 4 16" align="Right VStretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_fade_up_down_32" size="32 32">
+		<BasisSkin type="CopySubSkin" offset="0 0 32 8" align="HStretch Top" />
+		<BasisSkin type="CopySubSkin" offset="0 8 32 16" align="HStretch VStretch" />
+		<BasisSkin type="CopySubSkin" offset="0 24 32 8" align="HStretch Bottom" />
+	</Resource>
+	<Resource type="ResourceSkin" name="TextBoxAutoWidthSkin" size="16 16">
+		<BasisSkin type="AutoWidthText" offset="0 0 16 16" align="Stretch">
+			<State name="normal" colour="#ffffff" />
+			<State name="disabled" colour="#969696" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="TextBoxAutosizeSkin" size="16 16">
+		<BasisSkin type="AutoSizeText" offset="0 0 16 16" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_vip_label_skin" size="64 64" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskText" offset="0 0 64 64" align="Stretch" />
+		<BasisSkin type="MaskSetSubSkin" offset="0 0 64 64" align="VStretch HStretch">
+			<State name="normal" offset="109 338 64 64" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_info" size="25 20" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 25 20" align="Left Top">
+			<State name="normal" offset="307 56 25 20" />
+			<State name="highlighted" offset="333 56 25 20" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="6 0 11 16" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="Caption" value="i" />
+		<Property key="FontName" value="ng_main_13" />
+		<Property key="TextColour" value="1 1 1" />
+		<Property key="TextShadowColour" value="0 0 0 0.7" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_info_small" size="25 20" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 25 20" align="Stretch">
+			<State name="normal" offset="307 56 25 20" />
+			<State name="highlighted" offset="333 56 25 20" />
+		</BasisSkin>
+		<BasisSkin type="AutoSizeText" offset="7 1 11 14" align="HStretch VStretch" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="Caption" value="i" />
+		<Property key="FontName" value="ng_main_12" />
+		<Property key="TextColour" value="1 1 1" />
+		<Property key="TextShadowColour" value="0 0 0 0.7" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_fade_6_up_down" size="32 32">
+		<BasisSkin type="CopySubSkin" offset="0 0 32 6" align="HStretch Top" />
+		<BasisSkin type="CopySubSkin" offset="0 6 32 20" align="Stretch" />
+		<BasisSkin type="CopySubSkin" offset="0 26 32 6" align="HStretch Bottom" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_plus_red" size="12 12" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 12 12" align="Center">
+			<State name="normal" offset="460 137 12 12" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_minus_red" size="12 12" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 12 12" align="Center">
+			<State name="normal" offset="460 149 12 12" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_root_4" size="159 88" texture="ui/common/roots.nxi" atlas="skip" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 159 88" align="Left Top">
+			<State name="normal" offset="0 0 159 88" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_root_3" size="139 88" texture="ui/common/roots.nxi" atlas="skip" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 139 88" align="Left Top">
+			<State name="normal" offset="159 0 139 88" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_root_2" size="71 88" texture="ui/common/roots.nxi" atlas="skip" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 71 88" align="Left Top">
+			<State name="normal" offset="298 0 71 88" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_arrow_right" size="38 26" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 38 26" align="Left Top">
+			<State name="normal" offset="369 163 38 26" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_arrow_down" size="24 10" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 24 10" align="Left Top">
+			<State name="normal" offset="407 178 24 10" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_arrow_up" size="24 10" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 24 10" align="Left Top">
+			<State name="normal" offset="407 165 24 10" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_image_skin" size="16 16">
+		<BasisSkin type="MainSkin" offset="0 0 16 16" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_delayed_image_skin" size="16 16">
+		<BasisSkin type="MainSkin" offset="0 0 16 16" align="Stretch" skip="DelayedMainSkin" />
+		<BasisSkinCheck type="DelayedMainSkin" offset="0 0 16 16" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_delayed_image_skin_busy" size="16 16">
+		<BasisSkin type="MainSkin" offset="0 0 16 16" align="Stretch" skip="DelayedMainSkin" />
+		<BasisSkinCheck type="DelayedMainSkin" offset="0 0 16 16" align="Stretch" />
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 16 16" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_item_minus_button" size="27 28" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 27 28" align="Stretch">
+			<State name="normal" offset="77 320 27 28" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_item_ok_button" size="27 28" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 27 28" align="Left Top">
+			<State name="normal" offset="77 292 27 28" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_battle_dialog_bg" size="12 12" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 5 5" align="Left Top">
+			<State name="normal" offset="398 79 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 5 5 2" align="Left VStretch">
+			<State name="normal" offset="398 84 5 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 7 5 5" align="Left Bottom">
+			<State name="normal" offset="398 86 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 0 2 5" align="HStretch Top">
+			<State name="normal" offset="403 79 2 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 5 2 2" align="HStretch VStretch">
+			<State name="normal" offset="403 84 2 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="5 7 2 5" align="HStretch Bottom">
+			<State name="normal" offset="403 86 2 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 0 5 5" align="Right Top">
+			<State name="normal" offset="405 79 5 5" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 5 5 2" align="Right VStretch">
+			<State name="normal" offset="405 84 5 2" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="7 7 5 5" align="Right Bottom">
+			<State name="normal" offset="405 86 5 5" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_common_edit_pen" size="14 13" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 14 13" align="Stretch">
+			<State name="normal" offset="109 498 14 13" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_team_level_up_panel" size="276 101" texture="ui/common/level_panel.nxi" atlas="skip" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 276 101" align="Stretch">
+			<State name="normal" offset="0 0 276 101" />
+		</BasisSkin>
+	</Resource>
+</MyGUI>

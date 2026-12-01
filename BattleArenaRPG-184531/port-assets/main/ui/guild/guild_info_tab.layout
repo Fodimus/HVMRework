@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 467 271" align="Top Left">
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 454 85">
+			<Widget type="Widget" skin="ng_guild_icon" position="20 5 62 75" name="icon" />
+			<Widget type="TextBox" skin="nx_label_h1" position="90 7 150 16" name="name">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="90 25 150 45" name="description" />
+			<Widget type="TextWidget" skin="nx_label_h4" position="248 11 40 12" name="flag_caption">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="289 11 40 12" name="region_caption">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="248 27 140 12" name="min_rating">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="248 43 140 12" name="type">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="248 59 140 12" name="member_count">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="370 10 78 28" name="enter">
+				<Property key="Caption" value="#{guild.join_button}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="0 89 454 36" name="expedition_start" />
+		<Widget type="XScrollList" skin="nx_common_v_list" position="0 127 467 144" name="member_list">
+			<Property key="ItemSize" value="37" />
+		</Widget>
+	</Widget>
+</MyGUI>

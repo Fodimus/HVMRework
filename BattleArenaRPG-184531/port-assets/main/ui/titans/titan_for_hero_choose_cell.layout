@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="0 0 73 73" align="Top Left">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_hero_cell_with_level" position="0 0 73 73" name="hero_cell">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="40 40 33 25" name="hero_choose_tick" style="Overlapped">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_hero_cell_placeholder" position="8 6 62 62" name="free_cell">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 6 50 50">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{titan.patronage_skill.free}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

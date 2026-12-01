@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="nx_common_highlight_cell" position="0 0 446 38" style="Overlapped" name="root">
+		<Property key="InheritsPick" value="true" />
+		<Property key="Origin" value="223 19" />
+		<Widget type="MultistateWidget" skin="nx_common_panel_mult" position="0 0 446 38" name="self_selected_bg" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 446 38" name="content" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h1" position="4 0 14 36" name="index">
+					<Property key="TextAlign" value="Right VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="25 2 45 35" name="player">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="nx_player_cell_35" position="0 0 35 35" name="player_icon">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="67 12 180 14" name="user_name" align="HStretch Top">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="67 18 180 12" name="guild_name">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<UserString key="active_color" value="#0fe7ff" />
+					<UserString key="disable_color" value="#BBBBBB" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="67 19 180 12" name="win_panel">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="253 0 40 36" name="reward_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="299 6 65 26" align="Top Left" name="points_panel">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#969696" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 7 43 12" name="points">
+						<Property key="TextAlign" value="Right VCenter" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="45 4 18 18" name="points_icon">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="370 9 70 20" name="status">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />/&gt;
+                    <Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_gold_button" position="370 6 70 28" style="Overlapped" align="Top Left" name="atk">
+					<Property key="Caption" value="#{bastion.active.atk}" />
+					<Property key="Visible" value="false" />
+					<Property key="StateSelected" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

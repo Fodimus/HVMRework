@@ -1,0 +1,1008 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	7
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.defs"
+.constant	k3	"model.constants"
+.constant	k4	"class"
+.constant	k5	"model.actions.timetable_base"
+.constant	k6	"name"
+.constant	k7	"money_box"
+.constant	k8	604800
+.constant	k9	3
+.constant	k10	"get_local_time"
+.constant	k11	"is_active"
+.constant	k12	"is_completed"
+.constant	k13	"need_start"
+.constant	k14	"start"
+.constant	k15	"get_action_level"
+.constant	k16	"can_take_reward"
+.constant	k17	"get_exchange_rate"
+.constant	k18	"get_current_buy_point"
+.constant	k19	"get_next_buy_point"
+.constant	k20	"set_buy_point"
+.constant	k21	"exchange_energy"
+.constant	k22	"get_bonus_gems"
+.constant	k23	"get_level"
+.constant	k24	"get_max_level"
+.constant	k25	"do_purchase"
+.constant	k26	"get_period_price"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.defs"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.constants"
+.line	3	call          r2     2     2
+.line	5	gettable      r3    r0    k4 ; k4 = "class"
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.actions.timeta" (truncated)
+.line	5	call          r4     2     0
+.line	5	call          r3     0     2
+.line	6	settable      r3    k6    k7 ; k7 = "money_box"
+.line	8	loadk         r4    k8 ; k8 = 604800
+.line	9	loadk         r5    k9 ; k9 = 3
+.line	15	closure       r6    f0
+.line	11	settable      r3   k10    r6 ; k10 = "get_local_time"
+.line	23	closure       r6    f1
+.line	17	settable      r3   k11    r6 ; k11 = "is_active"
+.line	31	closure       r6    f2
+.line	25	settable      r3   k12    r6 ; k12 = "is_completed"
+.line	40	closure       r6    f3
+.line	33	settable      r3   k13    r6 ; k13 = "need_start"
+.line	53	closure       r6    f4
+.line	42	settable      r3   k14    r6 ; k14 = "start"
+.line	85	closure       r6    f5
+.line	55	settable      r3   k15    r6 ; k15 = "get_action_level"
+.line	89	closure       r6    f6
+.line	87	settable      r3   k16    r6 ; k16 = "can_take_reward"
+.line	94	closure       r6    f7
+.line	91	settable      r3   k17    r6 ; k17 = "get_exchange_rate"
+.line	107	closure       r6    f8
+.line	96	settable      r3   k18    r6 ; k18 = "get_current_buy_poin" (truncated)
+.line	121	closure       r6    f9
+.line	109	settable      r3   k19    r6 ; k19 = "get_next_buy_point"
+.line	129	closure       r6   f10
+.line	123	settable      r3   k20    r6 ; k20 = "set_buy_point"
+.line	142	closure       r6   f11
+.line	131	settable      r3   k21    r6 ; k21 = "exchange_energy"
+.line	157	closure       r6   f12
+.line	144	settable      r3   k22    r6 ; k22 = "get_bonus_gems"
+.line	161	closure       r6   f13
+.line	159	settable      r3   k23    r6 ; k23 = "get_level"
+.line	171	closure       r6   f14
+.line	163	settable      r3   k24    r6 ; k24 = "get_max_level"
+.line	202	closure       r6   f15
+.line	173	settable      r3   k25    r6 ; k25 = "do_purchase"
+.line	228	closure       r6   f16
+.line	204	settable      r3   k26    r6 ; k26 = "get_period_price"
+.line	230	return        r3     2
+.line	230	return        r0     1
+
+.function	main/f0
+
+.linedefined	11
+.lastlinedefined	15
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"action_settings"
+.constant	k1	"money_box_is_global_time"
+.constant	k2	0
+.constant	k3	"root"
+.constant	k4	"user"
+.constant	k5	"stats"
+.constant	k6	"tz"
+
+.line	12	gettabup      r2    u0    k0 ; k0 = "action_settings"
+.line	12	gettable      r2    r2    k1 ; k1 = "money_box_is_global_" (truncated)
+.line	13	test          r2     0
+.line	13	jmp            0    l8
+.line	13	loadk         r3    k2 ; k2 = 0
+.line	13	test          r3     1
+.line	13	jmp            0   l12
+.label	l8
+.line	13	gettable      r3    r0    k3 ; k3 = "root"
+.line	13	gettable      r3    r3    k4 ; k4 = "user"
+.line	13	gettable      r3    r3    k5 ; k5 = "stats"
+.line	13	gettable      r3    r3    k6 ; k6 = "tz"
+.label	l12
+.line	14	add           r4    r1    r3
+.line	14	move          r5    r3
+.line	14	return        r4     3
+.line	15	return        r0     1
+
+.function	main/f1
+
+.linedefined	17
+.lastlinedefined	23
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"baseclass"
+.constant	k1	"get_info"
+.constant	k2	"active"
+.constant	k3	"level"
+.constant	k4	0
+.constant	k5	"started_at"
+.constant	k6	"start_at"
+.constant	k7	"is_completed"
+
+.line	18	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	18	gettable      r2    r2    k1 ; k1 = "get_info"
+.line	18	move          r3    r0
+.line	18	move          r4    r1
+.line	18	call          r2     3     2
+.line	19	gettable      r3    r2    k2 ; k2 = "active"
+.line	19	test          r3     0
+.line	19	jmp            0   l24
+.line	20	gettable      r3    r0    k3 ; k3 = "level"
+.line	20	lt             0    k4    r3 ; k4 = 0
+.line	20	jmp            0   l21
+.line	20	gettable      r3    r0    k5 ; k5 = "started_at"
+.line	20	gettable      r4    r2    k6 ; k6 = "start_at"
+.line	20	eq             0    r3    r4
+.line	20	jmp            0   l21
+.line	20	self          r3    r0    k7 ; k7 = "is_completed"
+.line	20	move          r5    r1
+.line	20	call          r3     3     2
+.line	20	not           r3    r3
+.line	20	jmp            0   l23
+.label	l21
+.line	20	loadbool      r3     0     1
+.line	20	loadbool      r3     1     0
+.label	l23
+.line	20	return        r3     2
+.label	l24
+.line	22	loadbool      r3     0     0
+.line	22	return        r3     2
+.line	23	return        r0     1
+
+.function	main/f2
+
+.linedefined	25
+.lastlinedefined	31
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	5	true
+
+.constant	k0	"money_box_levels"
+.constant	k1	"by_id"
+.constant	k2	"level"
+.constant	k3	"root"
+.constant	k4	"donate"
+.constant	k5	"donate_id"
+.constant	k6	"last_purchased_at"
+.constant	k7	"started_at"
+.constant	k8	"buys_count"
+
+.line	26	gettabup      r1    u0    k0 ; k0 = "money_box_levels"
+.line	26	gettable      r1    r1    k1 ; k1 = "by_id"
+.line	26	gettable      r2    r0    k2 ; k2 = "level"
+.line	26	gettable      r1    r1    r2
+.line	27	test          r1     0
+.line	27	jmp            0   l22
+.line	28	gettable      r2    r0    k3 ; k3 = "root"
+.line	28	gettable      r2    r2    k4 ; k4 = "donate"
+.line	28	gettable      r3    r1    k5 ; k5 = "donate_id"
+.line	28	gettable      r2    r2    r3
+.line	28	gettable      r2    r2    k6 ; k6 = "last_purchased_at"
+.line	28	gettable      r3    r0    k7 ; k7 = "started_at"
+.line	28	lt             1    r3    r2
+.line	28	jmp            0   l20
+.line	28	gettable      r2    r0    k8 ; k8 = "buys_count"
+.line	28	getupval      r3    u1
+.line	28	le             1    r3    r2
+.line	28	jmp            0   l20
+.line	28	loadbool      r2     0     1
+.label	l20
+.line	28	loadbool      r2     1     0
+.line	28	return        r2     2
+.label	l22
+.line	30	loadbool      r2     0     0
+.line	30	return        r2     2
+.line	31	return        r0     1
+
+.function	main/f3
+
+.linedefined	33
+.lastlinedefined	40
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"baseclass"
+.constant	k1	"get_info"
+.constant	k2	"active"
+.constant	k3	"started_at"
+.constant	k4	"start_at"
+.constant	k5	"next_start"
+
+.line	34	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	34	gettable      r2    r2    k1 ; k1 = "get_info"
+.line	34	move          r3    r0
+.line	34	move          r4    r1
+.line	34	call          r2     3     2
+.line	35	gettable      r3    r2    k2 ; k2 = "active"
+.line	35	test          r3     0
+.line	35	jmp            0   l18
+.line	36	gettable      r3    r0    k3 ; k3 = "started_at"
+.line	36	gettable      r4    r2    k4 ; k4 = "start_at"
+.line	36	eq             0    r3    r4
+.line	36	jmp            0   l14
+.line	36	loadbool      r3     0     1
+.label	l14
+.line	36	loadbool      r3     1     0
+.line	36	loadnil       r4     0
+.line	36	return        r3     3
+.line	36	jmp            0   l21
+.label	l18
+.line	38	loadbool      r3     0     0
+.line	38	gettable      r4    r2    k5 ; k5 = "next_start"
+.line	38	return        r3     3
+.label	l21
+.line	40	return        r0     1
+
+.function	main/f4
+
+.linedefined	42
+.lastlinedefined	53
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"exec_time"
+.constant	k1	"baseclass"
+.constant	k2	"get_info"
+.constant	k3	"need_start"
+.constant	k4	"throw"
+.constant	k5	"not need start action"
+.constant	k6	"started_at"
+.constant	k7	"start_at"
+.constant	k8	"gems"
+.constant	k9	0
+.constant	k10	"buy_point"
+.constant	k11	"level"
+.constant	k12	"get_action_level"
+.constant	k13	"buys_count"
+
+.line	43	gettable      r3    r1    k0 ; k0 = "exec_time"
+.line	44	gettabup      r4    u0    k1 ; k1 = "baseclass"
+.line	44	gettable      r4    r4    k2 ; k2 = "get_info"
+.line	44	move          r5    r0
+.line	44	move          r6    r3
+.line	44	call          r4     3     2
+.line	45	self          r5    r0    k3 ; k3 = "need_start"
+.line	45	move          r7    r3
+.line	45	call          r5     3     2
+.line	45	test          r5     1
+.line	45	jmp            0   l15
+.line	46	gettable      r5    r2    k4 ; k4 = "throw"
+.line	46	loadk         r6    k5 ; k5 = "not need start actio" (truncated)
+.line	46	call          r5     2     1
+.label	l15
+.line	48	gettable      r5    r4    k7 ; k7 = "start_at"
+.line	48	settable      r0    k6    r5 ; k6 = "started_at"
+.line	49	settable      r0    k8    k9 ; k9 = 0
+.line	50	settable      r0   k10    k9 ; k9 = 0
+.line	51	self          r5    r0   k12 ; k12 = "get_action_level"
+.line	51	move          r7    r1
+.line	51	call          r5     3     2
+.line	51	settable      r0   k11    r5 ; k11 = "level"
+.line	52	settable      r0   k13    k9 ; k9 = 0
+.line	53	return        r0     1
+
+.function	main/f5
+
+.linedefined	55
+.lastlinedefined	85
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"user"
+.constant	k2	"stats"
+.constant	k3	"vip_level"
+.constant	k4	"action_settings"
+.constant	k5	"money_box_variants"
+.constant	k6	"ipairs"
+.constant	k7	"money_box_levels"
+.constant	k8	"by_id"
+.constant	k9	"price_to"
+.constant	k10	"price_from"
+.constant	k11	"get_period_price"
+.constant	k12	"id"
+.constant	k13	"min_vip_level"
+.constant	k14	"max_vip_level"
+.constant	k15	1
+
+.line	56	gettable      r2    r0    k0 ; k0 = "root"
+.line	56	gettable      r2    r2    k1 ; k1 = "user"
+.line	56	gettable      r2    r2    k2 ; k2 = "stats"
+.line	56	gettable      r2    r2    k3 ; k3 = "vip_level"
+.line	57	gettabup      r3    u0    k4 ; k4 = "action_settings"
+.line	57	gettable      r3    r3    k5 ; k5 = "money_box_variants"
+.line	57	test          r3     1
+.line	57	jmp            0   l10
+.line	57	newtable      r3     0     0
+.label	l10
+.line	58	gettabup      r4    u1    k6 ; k6 = "ipairs"
+.line	58	move          r5    r3
+.line	58	call          r4     2     4
+.line	58	jmp            0   l65
+.label	l14
+.line	59	gettabup      r9    u0    k7 ; k7 = "money_box_levels"
+.line	59	gettable      r9    r9    k8 ; k8 = "by_id"
+.line	59	gettable      r9    r9    r8
+.line	60	test          r9     0
+.line	60	jmp            0   l65
+.line	61	gettable     r10    r9    k9 ; k9 = "price_to"
+.line	61	test         r10     1
+.line	61	jmp            0   l25
+.line	61	gettable     r10    r9   k10 ; k10 = "price_from"
+.line	61	test         r10     0
+.line	61	jmp            0   l51
+.label	l25
+.line	62	self         r10    r0   k11 ; k11 = "get_period_price"
+.line	62	move         r12    r1
+.line	62	call         r10     3     2
+.line	63	test         r10     1
+.line	63	jmp            0   l36
+.line	63	gettable     r11    r9   k10 ; k10 = "price_from"
+.line	63	test         r11     1
+.line	63	jmp            0   l36
+.line	64	gettable     r11    r9   k12 ; k12 = "id"
+.line	64	return       r11     2
+.line	64	jmp            0   l65
+.label	l36
+.line	66	gettable     r11    r9   k10 ; k10 = "price_from"
+.line	66	test         r11     0
+.line	66	jmp            0   l42
+.line	66	gettable     r11    r9   k10 ; k10 = "price_from"
+.line	66	le             0   r11   r10
+.line	66	jmp            0   l65
+.label	l42
+.line	66	gettable     r11    r9    k9 ; k9 = "price_to"
+.line	66	test         r11     0
+.line	66	jmp            0   l48
+.line	66	gettable     r11    r9    k9 ; k9 = "price_to"
+.line	66	lt             0   r10   r11
+.line	66	jmp            0   l65
+.label	l48
+.line	67	gettable     r11    r9   k12 ; k12 = "id"
+.line	67	return       r11     2
+.line	69	jmp            0   l65
+.label	l51
+.line	71	gettable     r10    r9   k13 ; k13 = "min_vip_level"
+.line	71	test         r10     0
+.line	71	jmp            0   l57
+.line	71	gettable     r10    r9   k13 ; k13 = "min_vip_level"
+.line	71	le             0   r10    r2
+.line	71	jmp            0   l65
+.label	l57
+.line	71	gettable     r10    r9   k14 ; k14 = "max_vip_level"
+.line	71	test         r10     0
+.line	71	jmp            0   l63
+.line	71	gettable     r10    r9   k14 ; k14 = "max_vip_level"
+.line	71	le             0    r2   r10
+.line	71	jmp            0   l65
+.label	l63
+.line	72	gettable     r10    r9   k12 ; k12 = "id"
+.line	72	return       r10     2
+.label	l65
+.line	58	tforcall      r4     2
+.line	58	tforloop      r6   l14
+.line	78	gettabup      r4    u1    k6 ; k6 = "ipairs"
+.line	78	move          r5    r3
+.line	78	call          r4     2     4
+.line	78	jmp            0   l78
+.label	l71
+.line	79	gettabup      r9    u0    k7 ; k7 = "money_box_levels"
+.line	79	gettable      r9    r9    k8 ; k8 = "by_id"
+.line	79	gettable      r9    r9    r8
+.line	80	test          r9     0
+.line	80	jmp            0   l78
+.line	81	gettable     r10    r9   k12 ; k12 = "id"
+.line	81	return       r10     2
+.label	l78
+.line	78	tforcall      r4     2
+.line	78	tforloop      r6   l71
+.line	84	gettabup      r4    u0    k7 ; k7 = "money_box_levels"
+.line	84	gettable      r4    r4    k8 ; k8 = "by_id"
+.line	84	gettable      r4    r4   k15 ; k15 = 1
+.line	84	gettable      r4    r4   k12 ; k12 = "id"
+.line	84	return        r4     2
+.line	85	return        r0     1
+
+.function	main/f6
+
+.linedefined	87
+.lastlinedefined	89
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.constant	k0	"get_current_buy_point"
+.constant	k1	0
+
+.line	88	self          r1    r0    k0 ; k0 = "get_current_buy_poin" (truncated)
+.line	88	call          r1     2     2
+.line	88	eq             0    r1    k1 ; k1 = 0
+.line	88	jmp            0    l6
+.line	88	loadbool      r1     0     1
+.label	l6
+.line	88	loadbool      r1     1     0
+.line	88	return        r1     2
+.line	89	return        r0     1
+
+.function	main/f7
+
+.linedefined	91
+.lastlinedefined	94
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"money_box_levels"
+.constant	k1	"by_id"
+.constant	k2	"level"
+.constant	k3	"coeff"
+.constant	k4	0
+
+.line	92	gettabup      r1    u0    k0 ; k0 = "money_box_levels"
+.line	92	gettable      r1    r1    k1 ; k1 = "by_id"
+.line	92	gettable      r2    r0    k2 ; k2 = "level"
+.line	92	gettable      r1    r1    r2
+.line	93	test          r1     0
+.line	93	jmp            0   l10
+.line	93	gettable      r2    r1    k3 ; k3 = "coeff"
+.line	93	test          r2     1
+.line	93	jmp            0   l11
+.label	l10
+.line	93	loadk         r2    k4 ; k4 = 0
+.label	l11
+.line	93	return        r2     2
+.line	94	return        r0     1
+
+.function	main/f8
+
+.linedefined	96
+.lastlinedefined	107
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	0
+.constant	k1	"money_box_levels"
+.constant	k2	"by_id"
+.constant	k3	"level"
+.constant	k4	"ipairs"
+.constant	k5	"points"
+.constant	k6	"by_num_sorted"
+.constant	k7	"gems"
+.constant	k8	"num"
+
+.line	97	loadk         r1    k0 ; k0 = 0
+.line	98	gettabup      r2    u0    k1 ; k1 = "money_box_levels"
+.line	98	gettable      r2    r2    k2 ; k2 = "by_id"
+.line	98	gettable      r3    r0    k3 ; k3 = "level"
+.line	98	gettable      r2    r2    r3
+.line	99	test          r2     0
+.line	99	jmp            0   l20
+.line	100	gettabup      r3    u1    k4 ; k4 = "ipairs"
+.line	100	gettable      r4    r2    k5 ; k5 = "points"
+.line	100	gettable      r4    r4    k6 ; k6 = "by_num_sorted"
+.line	100	call          r3     2     4
+.line	100	jmp            0   l18
+.label	l13
+.line	101	gettable      r8    r0    k7 ; k7 = "gems"
+.line	101	gettable      r9    r7    k7 ; k7 = "gems"
+.line	101	le             0    r9    r8
+.line	101	jmp            0   l18
+.line	102	gettable      r1    r7    k8 ; k8 = "num"
+.label	l18
+.line	100	tforcall      r3     2
+.line	100	tforloop      r5   l13
+.label	l20
+.line	106	return        r1     2
+.line	107	return        r0     1
+
+.function	main/f9
+
+.linedefined	109
+.lastlinedefined	121
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	0
+.constant	k1	"money_box_levels"
+.constant	k2	"by_id"
+.constant	k3	"level"
+.constant	k4	"ipairs"
+.constant	k5	"points"
+.constant	k6	"by_num_sorted"
+.constant	k7	"gems"
+.constant	k8	"num"
+
+.line	110	loadk         r1    k0 ; k0 = 0
+.line	111	gettabup      r2    u0    k1 ; k1 = "money_box_levels"
+.line	111	gettable      r2    r2    k2 ; k2 = "by_id"
+.line	111	gettable      r3    r0    k3 ; k3 = "level"
+.line	111	gettable      r2    r2    r3
+.line	112	test          r2     0
+.line	112	jmp            0   l21
+.line	113	gettabup      r3    u1    k4 ; k4 = "ipairs"
+.line	113	gettable      r4    r2    k5 ; k5 = "points"
+.line	113	gettable      r4    r4    k6 ; k6 = "by_num_sorted"
+.line	113	call          r3     2     4
+.line	113	jmp            0   l19
+.label	l13
+.line	114	gettable      r8    r0    k7 ; k7 = "gems"
+.line	114	gettable      r9    r7    k7 ; k7 = "gems"
+.line	114	lt             0    r8    r9
+.line	114	jmp            0   l19
+.line	115	gettable      r1    r7    k8 ; k8 = "num"
+.line	115	jmp            0   l21
+.label	l19
+.line	113	tforcall      r3     2
+.line	113	tforloop      r5   l13
+.label	l21
+.line	120	return        r1     2
+.line	121	return        r0     1
+
+.function	main/f10
+
+.linedefined	123
+.lastlinedefined	129
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.constant	k0	"get_current_buy_point"
+.constant	k1	0
+.constant	k2	"throw"
+.constant	k3	"buy point not found"
+.constant	k4	"buy_point"
+
+.line	124	self          r2    r0    k0 ; k0 = "get_current_buy_poin" (truncated)
+.line	124	call          r2     2     2
+.line	125	eq             0    r2    k1 ; k1 = 0
+.line	125	jmp            0    l8
+.line	126	gettable      r3    r1    k2 ; k2 = "throw"
+.line	126	loadk         r4    k3 ; k3 = "buy point not found"
+.line	126	call          r3     2     1
+.label	l8
+.line	128	settable      r0    k4    r2 ; k4 = "buy_point"
+.line	129	return        r0     1
+
+.function	main/f11
+
+.linedefined	131
+.lastlinedefined	142
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"is_active"
+.constant	k1	"money_box_levels"
+.constant	k2	"by_id"
+.constant	k3	"level"
+.constant	k4	"points"
+.constant	k5	"by_num_sorted"
+.constant	k6	"coeff"
+.constant	k7	0
+.constant	k8	"gems"
+.constant	k9	"math"
+.constant	k10	"min"
+
+.line	132	self          r3    r0    k0 ; k0 = "is_active"
+.line	132	move          r5    r2
+.line	132	call          r3     3     2
+.line	132	test          r3     0
+.line	132	jmp            0   l32
+.line	133	gettabup      r3    u0    k1 ; k1 = "money_box_levels"
+.line	133	gettable      r3    r3    k2 ; k2 = "by_id"
+.line	133	gettable      r4    r0    k3 ; k3 = "level"
+.line	133	gettable      r3    r3    r4
+.line	134	test          r3     0
+.line	134	jmp            0   l32
+.line	135	gettable      r4    r3    k4 ; k4 = "points"
+.line	135	gettable      r4    r4    k5 ; k5 = "by_num_sorted"
+.line	135	gettable      r5    r3    k4 ; k4 = "points"
+.line	135	gettable      r5    r5    k5 ; k5 = "by_num_sorted"
+.line	135	len           r5    r5
+.line	135	gettable      r4    r4    r5
+.line	136	test          r4     0
+.line	136	jmp            0   l32
+.line	137	gettable      r5    r3    k6 ; k6 = "coeff"
+.line	137	test          r5     1
+.line	137	jmp            0   l24
+.line	137	loadk         r5    k7 ; k7 = 0
+.label	l24
+.line	138	gettabup      r6    u1    k9 ; k9 = "math"
+.line	138	gettable      r6    r6   k10 ; k10 = "min"
+.line	138	gettable      r7    r0    k8 ; k8 = "gems"
+.line	138	mul           r8    r1    r5
+.line	138	add           r7    r7    r8
+.line	138	gettable      r8    r4    k8 ; k8 = "gems"
+.line	138	call          r6     3     2
+.line	138	settable      r0    k8    r6 ; k8 = "gems"
+.label	l32
+.line	142	return        r0     1
+
+.function	main/f12
+
+.linedefined	144
+.lastlinedefined	157
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"money_box_levels"
+.constant	k1	"by_id"
+.constant	k2	"level"
+.constant	k3	"points"
+.constant	k4	"by_num"
+.constant	k5	"buy_point"
+.constant	k6	"buys_count"
+.constant	k7	1
+.constant	k8	"bonus_gems_1"
+.constant	k9	2
+.constant	k10	"bonus_gems_2"
+
+.line	145	gettabup      r1    u0    k0 ; k0 = "money_box_levels"
+.line	145	gettable      r1    r1    k1 ; k1 = "by_id"
+.line	145	gettable      r2    r0    k2 ; k2 = "level"
+.line	145	gettable      r1    r1    r2
+.line	146	test          r1     0
+.line	146	jmp            0   l24
+.line	147	gettable      r2    r1    k3 ; k3 = "points"
+.line	147	gettable      r2    r2    k4 ; k4 = "by_num"
+.line	147	gettable      r3    r0    k5 ; k5 = "buy_point"
+.line	147	gettable      r2    r2    r3
+.line	148	test          r2     0
+.line	148	jmp            0   l24
+.line	149	gettable      r3    r0    k6 ; k6 = "buys_count"
+.line	149	eq             0    r3    k7 ; k7 = 1
+.line	149	jmp            0   l19
+.line	150	gettable      r3    r2    k8 ; k8 = "bonus_gems_1"
+.line	150	return        r3     2
+.line	150	jmp            0   l24
+.label	l19
+.line	151	gettable      r3    r0    k6 ; k6 = "buys_count"
+.line	151	eq             0    r3    k9 ; k9 = 2
+.line	151	jmp            0   l24
+.line	152	gettable      r3    r2   k10 ; k10 = "bonus_gems_2"
+.line	152	return        r3     2
+.label	l24
+.line	156	loadnil       r2     0
+.line	156	return        r2     2
+.line	157	return        r0     1
+
+.function	main/f13
+
+.linedefined	159
+.lastlinedefined	161
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"buys_count"
+.constant	k1	1
+
+.line	160	gettable      r1    r0    k0 ; k0 = "buys_count"
+.line	160	getupval      r2    u0
+.line	160	lt             0    r1    r2
+.line	160	jmp            0    l9
+.line	160	gettable      r1    r0    k0 ; k0 = "buys_count"
+.line	160	add           r1    r1    k1 ; k1 = 1
+.line	160	test          r1     1
+.line	160	jmp            0   l10
+.label	l9
+.line	160	getupval      r1    u0
+.label	l10
+.line	160	return        r1     2
+.line	161	return        r0     1
+
+.function	main/f14
+
+.linedefined	163
+.lastlinedefined	171
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	5	true
+.upvalue	null	0	true
+
+.constant	k0	"action_settings"
+.constant	k1	"money_box_variants"
+.constant	k2	1
+.constant	k3	"is_element_in_table"
+.constant	k4	"level"
+
+.line	164	gettabup      r1    u0    k0 ; k0 = "action_settings"
+.line	164	gettable      r1    r1    k1 ; k1 = "money_box_variants"
+.line	164	test          r1     1
+.line	164	jmp            0    l6
+.line	164	newtable      r1     0     0
+.label	l6
+.line	165	loadk         r2    k2 ; k2 = 1
+.line	165	getupval      r3    u1
+.line	165	loadk         r4    k2 ; k2 = 1
+.line	165	forprep       r2   l18
+.label	l10
+.line	166	gettabup      r6    u2    k3 ; k3 = "is_element_in_table"
+.line	166	move          r7    r1
+.line	166	gettable      r8    r0    k4 ; k4 = "level"
+.line	166	add           r8    r8    k2 ; k2 = 1
+.line	166	call          r6     3     2
+.line	166	test          r6     1
+.line	166	jmp            0   l18
+.line	167	return        r5     2
+.label	l18
+.line	165	forloop       r2   l10
+.line	170	getupval      r2    u1
+.line	170	return        r2     2
+.line	171	return        r0     1
+
+.function	main/f15
+
+.linedefined	173
+.lastlinedefined	202
+.numparams	4
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	5	true
+
+.constant	k0	"buy_point"
+.constant	k1	0
+.constant	k2	"throw"
+.constant	k3	"not buy point for purchase"
+.constant	k4	"money_box_levels"
+.constant	k5	"by_id"
+.constant	k6	"level"
+.constant	k7	"points"
+.constant	k8	"by_num"
+.constant	k9	"gems"
+.constant	k10	"get_bonus_gems"
+.constant	k11	"table"
+.constant	k12	"insert"
+.constant	k13	"rewards"
+.constant	k14	"type"
+.constant	k15	"extra_reward_type"
+.constant	k16	"amount"
+.constant	k17	"buys_count"
+.constant	k18	1
+.constant	k19	"ipairs"
+.constant	k20	"action_settings"
+.constant	k21	"money_box_variants"
+
+.line	174	gettable      r4    r0    k0 ; k0 = "buy_point"
+.line	174	eq             0    r4    k1 ; k1 = 0
+.line	174	jmp            0    l7
+.line	175	gettable      r4    r2    k2 ; k2 = "throw"
+.line	175	loadk         r5    k3 ; k3 = "not buy point for pu" (truncated)
+.line	175	call          r4     2     1
+.label	l7
+.line	177	gettabup      r4    u0    k4 ; k4 = "money_box_levels"
+.line	177	gettable      r4    r4    k5 ; k5 = "by_id"
+.line	177	gettable      r5    r0    k6 ; k6 = "level"
+.line	177	gettable      r4    r4    r5
+.line	178	test          r4     0
+.line	178	jmp            0   l58
+.line	179	gettable      r5    r4    k7 ; k7 = "points"
+.line	179	gettable      r5    r5    k8 ; k8 = "by_num"
+.line	179	gettable      r6    r0    k0 ; k0 = "buy_point"
+.line	179	gettable      r5    r5    r6
+.line	180	test          r5     0
+.line	180	jmp            0   l58
+.line	181	gettable      r6    r5    k9 ; k9 = "gems"
+.line	182	self          r7    r0   k10 ; k10 = "get_bonus_gems"
+.line	182	call          r7     2     2
+.line	183	test          r7     0
+.line	183	jmp            0   l25
+.line	184	add           r6    r6    r7
+.label	l25
+.line	186	gettabup      r8    u1   k11 ; k11 = "table"
+.line	186	gettable      r8    r8   k12 ; k12 = "insert"
+.line	186	gettable      r9    r2   k13 ; k13 = "rewards"
+.line	186	newtable     r10     0     2
+.line	186	gettabup     r11    u2   k15 ; k15 = "extra_reward_type"
+.line	186	gettable     r11   r11    k9 ; k9 = "gems"
+.line	186	settable     r10   k14   r11 ; k14 = "type"
+.line	186	settable     r10   k16    r6 ; k16 = "amount"
+.line	186	call          r8     3     1
+.line	188	gettable      r8    r0   k17 ; k17 = "buys_count"
+.line	188	getupval      r9    u3
+.line	188	lt             0    r8    r9
+.line	188	jmp            0   l58
+.line	189	gettable      r8    r0   k17 ; k17 = "buys_count"
+.line	189	add           r8    r8   k18 ; k18 = 1
+.line	189	settable      r0   k17    r8 ; k17 = "buys_count"
+.line	190	settable      r0    k9    k1 ; k1 = 0
+.line	191	settable      r0    k0    k1 ; k1 = 0
+.line	193	gettabup      r8    u1   k19 ; k19 = "ipairs"
+.line	193	gettabup      r9    u0   k20 ; k20 = "action_settings"
+.line	193	gettable      r9    r9   k21 ; k21 = "money_box_variants"
+.line	193	call          r8     2     4
+.line	193	jmp            0   l56
+.label	l48
+.line	194	gettable     r13    r0    k6 ; k6 = "level"
+.line	194	add          r13   r13   k18 ; k18 = 1
+.line	194	eq             0   r12   r13
+.line	194	jmp            0   l56
+.line	195	gettable     r13    r0    k6 ; k6 = "level"
+.line	195	add          r13   r13   k18 ; k18 = 1
+.line	195	settable      r0    k6   r13 ; k6 = "level"
+.line	195	jmp            0   l58
+.label	l56
+.line	193	tforcall      r8     2
+.line	193	tforloop     r10   l48
+.label	l58
+.line	202	return        r0     1
+
+.function	main/f16
+
+.linedefined	204
+.lastlinedefined	228
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.upvalue	null	4	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"exec_time"
+.constant	k1	"pairs"
+.constant	k2	"ds"
+.constant	k3	"donate"
+.constant	k4	"last_purchased_at"
+.constant	k5	"by_id"
+.constant	k6	"id"
+.constant	k7	"table"
+.constant	k8	"insert"
+.constant	k9	"price"
+.constant	k10	"sort"
+.constant	k11	1
+
+.line	205	loadnil       r2     0
+.line	208	getupval      r3    u0
+.line	209	gettable      r4    r1    k0 ; k0 = "exec_time"
+.line	210	newtable      r5     0     0
+.line	211	gettabup      r6    u1    k1 ; k1 = "pairs"
+.line	211	gettable      r7    r1    k2 ; k2 = "ds"
+.line	211	gettable      r7    r7    k3 ; k3 = "donate"
+.line	211	call          r6     2     4
+.line	211	jmp            0   l25
+.label	l10
+.line	212	gettable     r11   r10    k4 ; k4 = "last_purchased_at"
+.line	212	sub          r12    r4    r3
+.line	212	lt             0   r12   r11
+.line	212	jmp            0   l25
+.line	213	gettabup     r11    u2    k3 ; k3 = "donate"
+.line	213	gettable     r11   r11    k5 ; k5 = "by_id"
+.line	213	gettable     r12   r10    k6 ; k6 = "id"
+.line	213	gettable     r11   r11   r12
+.line	214	gettabup     r12    u1    k7 ; k7 = "table"
+.line	214	gettable     r12   r12    k8 ; k8 = "insert"
+.line	214	move         r13    r5
+.line	214	newtable     r14     0     1
+.line	215	gettable     r15   r11    k9 ; k9 = "price"
+.line	215	settable     r14    k9   r15 ; k9 = "price"
+.line	214	call         r12     3     1
+.label	l25
+.line	211	tforcall      r6     2
+.line	211	tforloop      r8   l10
+.line	219	gettabup      r6    u1    k7 ; k7 = "table"
+.line	219	gettable      r6    r6   k10 ; k10 = "sort"
+.line	219	move          r7    r5
+.line	221	closure       r8    f0
+.line	219	call          r6     3     1
+.line	223	gettable      r6    r5   k11 ; k11 = 1
+.line	223	test          r6     0
+.line	223	jmp            0   l37
+.line	224	gettable      r6    r5   k11 ; k11 = 1
+.line	224	gettable      r2    r6    k9 ; k9 = "price"
+.label	l37
+.line	227	return        r2     2
+.line	228	return        r0     1
+
+.function	main/f16/f0
+
+.linedefined	219
+.lastlinedefined	221
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/actions/money_box.lua"
+
+.constant	k0	"price"
+
+.line	220	gettable      r2    r0    k0 ; k0 = "price"
+.line	220	gettable      r3    r1    k0 ; k0 = "price"
+.line	220	lt             1    r3    r2
+.line	220	jmp            0    l6
+.line	220	loadbool      r2     0     1
+.label	l6
+.line	220	loadbool      r2     1     0
+.line	220	return        r2     2
+.line	221	return        r0     1
+

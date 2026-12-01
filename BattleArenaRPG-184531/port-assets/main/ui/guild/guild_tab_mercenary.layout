@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="5 0 467 271" align="Top Left">
+		<Widget type="XButton" skin="nx_common_blue_button" position="20 0 80 28" style="Overlapped" name="rules">
+			<Property key="Caption" value="#{mercenary.rules}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="102 1 250 26">
+			<Widget type="TextBox" skin="nx_label_h3" position="4 0 150 25">
+				<Property key="Caption" value="#{mercenary.sended_heroes}" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="156 0 62 25" name="send_count">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="354 0 80 28" style="Overlapped" name="all_heroes">
+			<Property key="Caption" value="#{mercenary.all_mercenaries}" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="0 34 467 239" name="hero_list" />
+	</Widget>
+</MyGUI>

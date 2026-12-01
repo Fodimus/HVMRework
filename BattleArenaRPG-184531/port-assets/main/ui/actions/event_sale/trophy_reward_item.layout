@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 32 32" name="Root" style="Overlapped">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 32 32" style="Overlapped" name="reward_container">
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 32 32" style="Overlapped" name="container">
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 2 32 32" style="Overlapped" name="item_animation">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 32 32" name="reward" style="Overlapped" />
+				<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="-2 19 32 10" name="x_value" style="Overlapped" align="Bottom HStretch">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Right Bottom" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="16 1 15 11" name="tick" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

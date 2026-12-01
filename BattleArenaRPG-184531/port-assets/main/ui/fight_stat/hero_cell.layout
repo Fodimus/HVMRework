@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 207 39" layer="Overlapped" align="Top Left">
+		<Widget type="Widget" skin="nx_mini_hero_cell_with_level" position="0 0 39 39" name="hero_cell" />
+		<Widget type="Widget" skin="nx_common_panel" position="40 0 167 35" layer="Overlapped" align="Top Left">
+			<Widget type="ProgressBar" skin="nx_common_progress" position="5 4 157 13" name="damage_done">
+				<Property key="Colour" value="#61c7fd" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 2 157 9" name="damage_done_label">
+					<Property key="FontName" value="ng_main_7_ol" />
+					<Property key="TextColour" value="#FFFFFF" />
+					<Property key="TextOutlineColour" value="0 0 0 .5" />
+				</Widget>
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="5 18 157 13" name="damage_taken">
+				<Property key="Colour" value="#d2171f" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 2 157 9" name="damage_taken_label">
+					<Property key="FontName" value="ng_main_7_ol" />
+					<Property key="TextColour" value="#FFFFFF" />
+					<Property key="TextOutlineColour" value="0 0 0 .5" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{action.event_sale.title}" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 4 90 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="32 0 38 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" style="Overlapped" skin="nx_common_panel_line" name="credits_panel" position="367 5 80 24">
+			<Widget type="TextBox" skin="nx_label_h2" position="5 1 70 22" name="credits_balance">
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+		</Widget>
+		<Widget type="MaskImageWidget" skin="nx_common_blue_panel_mask" position="4 30 472 286" align="Stretch" name="bg" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="BattleBackgroundWidget" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="5 37 155 253" name="anim_scene_w" style="Overlapped">
+			<Property key="NeedMouse" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="8 25 126 60" name="quantum_converter_container" style="Overlapped">
+			<Widget type="Widget" skin="nx_action_dark_bg" position="7 8 119 45" name="quantum_converter_bg">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="51 15 73 30" name="quantum_converter_name">
+				<Property key="TextAlign" value="Left" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_action_dark_bg" position="140 32 326 68" style="Overlapped">
+			<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="0 0 326 68" name="trophy" style="Overlapped">
+				<Widget type="TextBox" skin="nx_label_h2_autosize" position="5 2 316 22" name="title_counter" align="Stretch">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="5 31 316 50" name="trophy_rewards">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="5 39 300 15" name="progress" style="Overlapped">
+					<Property key="Colour" value="#31d217" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="140 99 338 215" name="area" style="Overlapped">
+			<Property key="CanvasSize" value="330 434" />
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="gems_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="pet_quantum_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="universal_quantum_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="pets_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="relic_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="avatar_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="energy_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list_with_btn" position="0 0 331 150" align="Top Left" name="sii_pack_container" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="pair_chest_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="converter_stone_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="item_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="skin_coins_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="free_price_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list" position="0 0 338 150" align="Top Left" name="skin_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="nx_event_sale_list_with_btn" position="0 0 331 150" align="Top Left" name="hpr_pack_container" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

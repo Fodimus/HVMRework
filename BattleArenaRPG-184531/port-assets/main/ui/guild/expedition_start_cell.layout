@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 467 36" align="Stretch">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 467 36" name="bg" align="HStretch Top">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="8 0 200 14" name="header" align="Top Left">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="Caption" value="#{guild_expedition.raids_header}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="8 18 459 30" name="expedition_closed" align="HStretch">
+			<Widget type="TextWidget" skin="ng_label_autosize" position="0 5 213 25" name="rules" align="Top Left">
+				<Property key="TextAlign" value="Left Top" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="213 0 150 28" align="HStretch VCenter">
+				<Widget type="ProgressBar" skin="nx_common_progress" position="17 6 127 14" align="Top HStretch" name="activity_progress">
+					<Property key="Colour" value="#8236e0" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 1 127 11" align="HStretch VCenter" name="activity_progress_label">
+						<Property key="TextAlign" value="Center" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="6 4 20 20" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.currency.guild_activity_points" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_blue_button" position="154 0 80 28" style="Overlapped" name="btn_rules">
+				<Property key="Caption" value="#{guild_expedition.rules}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="8 18 288 32" name="expedition_opened">
+			<Property key="Visible" value="false" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 0 200 30">
+				<Widget type="TextBox" skin="nx_label_h2" position="8 4 120 22">
+					<Property key="Caption" value="#{guild_activity_rating_points}" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="112 4 60 22" align="HStretch VCenter" name="activity_points_label">
+					<Property key="TextAlign" value="Right VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="176 5 20 20" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.currency.guild_activity_points" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="379 18 80 28" style="Overlapped" name="btn_start" align="Right VCenter">
+			<Property key="Caption" value="#{guild_expedition.name}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 326 179" layer="Modal" name="Root">
+		<Property key="Caption" value="#{DUST_RETURN}" />
+		<Widget type="Widget" skin="nx_common_panel" position="6 30 314 143" />
+		<Widget type="TextWidget" skin="nx_label_h2" position="13 41 300 20">
+			<Property key="Caption" value="#{DUST_RETURN_DESCR}" />
+		</Widget>
+		<Widget type="ScrollList" skin="nx_common_h_list" position="13 74 300 44" name="container">
+			<Property key="ItemSize" value="50" />
+			<Property key="Centered" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="103 138 120 28" name="ok">
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

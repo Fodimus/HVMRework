@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_panel_vip_dark_bg" position="0 0 60 80" align="Stretch">
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" style="Overlapped" position="9 6 40 41" name="shadow_chest">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="2 50 56 30" align="Stretch">
+			<Property key="Caption" value="#{champion_privilege.arena_chest.need_activate}" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextColour" value="#ffea70" />
+		</Widget>
+	</Widget>
+</MyGUI>

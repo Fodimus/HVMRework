@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 428 56" align="Top Left" style="Overlapped" name="root">
+		<Property key="InheritsPick" value="true" />
+		<Property key="Origin" value="208 28" />
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 428 56" align="Top Left" name="bg">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 428 56" align="Top Left" name="content">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_icon_action" position="4 6 54 46" name="daily_event_image">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="62 5 160 16" name="name">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<UserString key="MaxWidht" value="160" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4_blue" position="62 20 258 16" name="text">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="false" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="62 38 254 15" name="reward_lable">
+					<Property key="Caption" value="#{collection.rewards}" />
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="120 34 210 22" align="Top Left" name="rewards_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="415 3 11 11" name="notification">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="332 18 90 20" align="Top HStretch" name="progress">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="ng_label_autosize" position="4 0 80 20" align="Center" name="progress_label">
+						<Property key="FontName" value="ng_main_12" />
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+					<Property key="Colour" value="#fe7100" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="334 18 88 20" name="status">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />/&gt;
+                    <Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="334 16 88 28" style="Overlapped" align="Top Left" name="button">
+					<Property key="Caption" value="#{GET}" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

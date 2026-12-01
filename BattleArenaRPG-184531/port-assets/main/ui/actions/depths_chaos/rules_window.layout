@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="90 4 300 26">
+			<Property key="Caption" value="#{mercenary.rules}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 30 474 284">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_light" position="0 0 468 284">
+				<Widget type="Widget" skin="nx_common_panel_light" position="4 4 460 276">
+					<Property key="Colour" value="#052c40" />
+				</Widget>
+			</Widget>
+			<Widget type="ScrollList" skin="nx_common_v_list" position="6 6 468 272" name="scroll_area">
+				<Property key="CanvasSize" value="468 212" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 50 50" name="scene_battle" style="Overlapped" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 50 50" name="scene_bonfire" style="Overlapped" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 50 50" name="scene_buff" style="Overlapped" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 50 50" name="scene_mercenary" style="Overlapped" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 50 50" name="scene_shop" style="Overlapped" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 50 50" name="scene_arena" style="Overlapped" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="160 0 50 50" name="scene_boss" style="Overlapped" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="240 0 50 50" name="scene_main_boss" style="Overlapped" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="135 0 50 50" name="scene_crystal" style="Overlapped" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="185 0 50 50" name="scene_chest" style="Overlapped" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="275 0 50 50" name="scene_entrance" style="Overlapped" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

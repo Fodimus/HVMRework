@@ -1,0 +1,2 @@
+field({name = "id", type = "integer"})
+field({name = "count", type = "number"})

@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 168 90" style="Overlapped">
+		<Property key="InheritsPick" value="false" />
+		<Property key="Origin" value="84 45" />
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 168 90" style="Overlapped" name="normal_root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="fortune_red_main_item" position="0 0 168 90" name="multistate_root">
+				<Property key="Multistate" value="1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 168 90" style="Overlapped" name="active_root">
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="fortune_red_main_item" position="0 0 168 90" name="multistate_root">
+				<Property key="Multistate" value="2" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="20 -30 128 128" name="itme_glow" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="52 2 60 60" name="reward_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="4 62 160 24" name="lable" style="Overlapped">
+			<Property key="FontName" value="ng_main_12_ol" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextOutlineColour" value="#191919" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="140 2 26 20" name="tick" style="Overlapped" />
+	</Widget>
+</MyGUI>

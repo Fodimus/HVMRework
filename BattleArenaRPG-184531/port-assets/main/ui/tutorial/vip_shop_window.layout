@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="8 0 465 314" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{vip_shop.name}" />
+		<Widget type="Widget" style="Overlapped" skin="nx_common_panel_line" name="credits_panel" align="Right Top" position="345 5 80 24">
+			<Widget type="TextBox" skin="nx_label_h2" position="5 1 70 22" name="credits_balance">
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="13 34 452 274" name="item_list">
+			<Property key="CanvasSize" value="440 300" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="13 40 452 210" name="empty_message">
+			<Property key="Caption" value="#{vip_shop.iap_disabled}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="ng_hero_info_pink_panel" position="35 4 112 16" name="special_label">
+		<Property key="Visible" value="false" />
+		<Widget type="TextWidget" skin="nx_label_h3_ol" position="4 1 104 9">
+			<Property key="Caption" value="#{hero_info.special}" />
+			<Property key="TextAlign" value="Top" />
+			<Property key="TextOutlineColour" value="#710d30" />
+		</Widget>
+	</Widget>
+	<Widget type="XButton" skin="PanelEmpty" position="35 4 112 21" name="special_label_btn" />
+	<Widget type="Widget" skin="PanelEmpty" position="0 10 184 28" name="evolution_panel">
+		<Widget type="Widget" skin="PanelEmpty" position="10 1 160 26" name="evolution_line">
+			<Widget type="ProgressBar" skin="nx_common_progress" position="20 3 135 18" align="Top HStretch" name="evo_progress">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h3" position="0 1 154 16" align="Top HCenter" name="evo_progress_label" />
+				<Property key="Colour" value="#fe7100" />
+			</Widget>
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="10 0 26 26" name="sphere_icon">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.loot.icon_sphere" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button_add" position="155 1 25 26" style="Overlapped" name="get_herostone" />
+	</Widget>
+</MyGUI>

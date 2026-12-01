@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 37 37" style="Overlapped" align="Left Top">
+		<Widget type="TextWidget" skin="nx_label_h4" position="0 0 37 11" name="descr" align="Top Left">
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 4 37 33" name="glow">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 13 26 22" name="icon">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+	</Widget>
+</MyGUI>

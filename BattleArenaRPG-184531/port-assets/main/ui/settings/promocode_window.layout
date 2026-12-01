@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 250 145" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{promocode.enter.header}" />
+		<Widget type="Widget" skin="nx_common_panel" position="3 30 244 110">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h4" position="3 10 238 15" name="txt_hint">
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="47 32 150 26">
+				<Widget type="TextEdit" skin="ng_settings_name_edit" position="10 0 133 24" name="txt_edit">
+					<Property key="TextAlign" value="VCenter Center" />
+					<Property key="TextColour" value="#ffffff" />
+					<Property key="TextShadowColour" value="#0b2a3a" />
+					<Property key="MaxTextLength" value="14" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="77 71 90 26" style="Overlapped" name="btn_enter">
+				<Property key="Caption" value="#{Apply}" />
+				<Property key="NeedKey" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

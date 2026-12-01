@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 467 271" align="Top Left">
+		<Widget type="ChatView" skin="nx_chat_list" position="0 0 467 235" name="scroll_w">
+			<Property key="CanvasSize" value="460 1024" />
+			<Property key="ScrollBounds" value="0" />
+			<UserString key="HintPosition_scroll_to_last" value="230 233" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="202 90 64 64" style="Overlapped" align="Center" name="busy" />
+		<Widget type="TextBox" skin="nx_label_h2" position="0 0 454 240" name="empty_message">
+			<Property key="Caption" value="#{guild.no_chat_messages}" />
+		</Widget>
+		<Widget type="TextInput" skin="ng_chat_msg_edit" position="0 0 1 1" name="message_edit">
+			<UserString key="accept_button" value="send" />
+			<Property key="MaxTextLength" value="500" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 237 230 28" name="language_panel">&gt;
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 1 150 26" name="language_hex">
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="0 0 150 24" name="language_label">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="150 0 80 28" name="change_language" style="Overlapped">
+				<Property key="Caption" value="#{settings.change}" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="250 237 120 28" name="messages_left" />
+		<Widget type="Widget" skin="PanelEmpty" position="373 237 80 28" name="post_button_bg">&gt;
+			<Widget type="XButton" skin="nx_common_gold_button" position="0 0 80 28" style="Overlapped" name="post_button">
+				<Property key="Caption" value="#{chat.post_button}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

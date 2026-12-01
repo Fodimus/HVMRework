@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="PanelEmpty" position="0 0 107 130" align="Left Top" name="element_cell" style="Overlapped">
+		<Property key="CancelScroll" value="false" />
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="36 -13 61 21" name="best_buy_icon" align="Stretch" style="Overlapped">
+			<Property key="Visible" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3" position="66 -16 25 25" name="hit_caption" style="Overlapped">
+			<Property key="Visible" value="true" />
+			<Property key="TextAlign" value="VCenter" />
+		</Widget>
+		<Widget type="MultistateWidget" skin="nx_common_panel_mult" position="0 0 107 130" name="element_bg" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="96 0 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="ng_vip_shop_yellow_border_panel_s" position="0 -1 108 133" name="element_best_buy_bg">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3_ol" position="3 5 101 14" name="element_name_tb" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 22 97 74" name="main_container">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="ng_label_autosize" position="21 4 76 14" name="gems_all_tb">
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_14_ns" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="5 6 87 10" name="free_tb" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="5 22 87 10" name="vip_points_tb">
+				<Property key="TextColour" value="#ffea70" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h5" position="10 30 77 40" name="subscribe_descr_tb">
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 97 74" name="hot">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="2 1 20 21">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="hot_count">
+						<Property key="Caption" value="x5" />
+						<Property key="TextOutlineColour" value="#710d30" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_gold_button" position="10 10 77 54" name="get_reward_btn">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="4 30 69 14" name="day_gems_take">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{take}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="15 16 78 14" name="drop_container">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="0 0 78 14" name="day_gems">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+					<UserString key="dnt_destroy" value="true" />
+					<UserString key="create_fireworks" value="gems" />
+					<UserString key="item_amount" value="10" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 32 97 40" name="next_gems_progress">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h5" position="13 2 67 12">
+					<Property key="Caption" value="#{vip_shop.next_reward_after}" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="10 16 77 16" name="progress">
+					<Property key="Colour" value="#e49313" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h3" position="2 1 73 14" name="progress_label">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="2 18 32 32" name="card_icon">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="18 98 70 28" name="price_tb" style="Overlapped" align="HCenter Top" />
+		<Widget type="TextWidget" skin="nx_label_h3" position="8 101 90 20" name="subscribe_days_left">
+			<Property key="TextColour" value="#ffea70" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="10 98 86 28" name="upgrade_btn" style="Overlapped" align="HCenter Top">
+			<Property key="Visible" value="true" />
+			<Property key="Caption" value="#{subscribe.upgrade}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 460 38" style="Overlapped" name="cell" align="Top Left">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="MultistateWidget" skin="halloween_panel_mult" style="Overlapped" position="0 0 460 38" name="self_selected_bg">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h1" position="4 1 12 36" name="index">
+				<Property key="TextAlign" value="Right" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="ng_guild_icon_mini" position="20 1 28 34" name="icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="52 10 118 14" name="name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="230 1 102 36" name="reward_container" />
+			<Widget type="Widget" skin="halloween_dark_panel" position="336 6 90 26" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h4" position="4 7 40 12" name="points_caption">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="45 7 45 12" name="points">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="ng_common_info" position="430 10 27 20" name="info" style="Overlapped" />
+		</Widget>
+	</Widget>
+</MyGUI>

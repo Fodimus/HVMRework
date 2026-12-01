@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 226 36" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="0 0 226 36" name="element_bg">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 226 36">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="6 1 55 35">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_player_cell_35" position="0 0 35 35" name="user_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="42 10 80 14" name="user_name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="124 10 96 14" name="defend">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Caption" value="#{clanwar.wnd.defender_msg}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="ng_settings_checkbox" position="200 9 21 17" name="box" />
+		</Widget>
+	</Widget>
+</MyGUI>

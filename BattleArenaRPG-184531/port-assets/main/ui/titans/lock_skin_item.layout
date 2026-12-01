@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 178 54" name="bg">
+		<Widget type="Widget" skin="nx_common_blue_panel_active_frame" position="0 0 178 54" align="Stretch" name="bg_frame">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="MaskImageWidget" skin="nx_hero_cell_with_skin_ava" position="2 2 50 50" align="Top Left" name="icon">
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="54 2 97 12" name="name">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="54 12 97 12" name="skin_type">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="54 25 117 0" name="hero_desc_attribs">
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3" position="54 22 65 16" name="skin_id">
+			<Property key="TextAlign" value="VCenter Left" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="154 4 20 15" name="tick">
+			<Property key="NeedMouse" value="false" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="ng_hero_info_lock" position="154 0 22 22" name="lock">
+			<Property key="NeedMouse" value="false" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

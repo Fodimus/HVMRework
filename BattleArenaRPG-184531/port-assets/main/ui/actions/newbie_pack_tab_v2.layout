@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="PanelEmpty" style="Overlapped" position="0 0 70 48">
+		<Widget type="Widget" skin="PanelEmpty" position="0 4 56 44">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MultistateWidget" skin="tab_blue_av2" position="0 0 56 44" name="multistate">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Multistate" value="1" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="9 28 46 12" name="pack_name">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextOutlineColour" value="#191919" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="g_check_glow_av2" position="50 0 20 20" name="check" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="44 4 11 11" name="notification" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

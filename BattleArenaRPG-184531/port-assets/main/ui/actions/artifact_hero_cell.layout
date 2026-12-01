@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 45 40" style="Overlapped" align="Left Top">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="ItemWidget" skin="nx_item_38x33" style="Overlapped" position="0 0 38 33" name="item_container">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_item_small_text" style="Overlapped" position="15 20 28 11" name="x_value" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="25 2 11 11" style="Overlapped" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="10 10 30 21" name="already_got" style="Overlapped">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

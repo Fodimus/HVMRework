@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" style="Overlapped" position="0 0 178 80" name="bg">
+		<Widget type="Widget" skin="nx_common_blue_panel_active_frame" position="0 0 178 80" align="Stretch" name="bg_frame">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="154 4 20 15" name="tick">
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="ng_hero_info_lock" position="154 0 22 22" name="lock">
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="164 2 11 11" align="Right Top" name="notification">
+			<Property key="InheritsColour" value="false" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="MaskImageWidget" skin="nx_hero_cell_with_skin_ava" position="2 2 50 50" style="Overlapped" name="icon">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_text10_autosize" position="54 3 97 10" name="name">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="54 13 97 12" name="skin_type">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="54 26 117 0" name="hero_desc_attribs">
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="49 54 80 16" name="max_upgrade">
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_ol" position="5 50 109 12" name="cost_header">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="Caption" value="#{hero_skin.cost}" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_ol" position="5 63 109 10" name="cost">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="115 57 60 19" style="Overlapped" name="upgrade">
+			<UserString key="PressSound" value="" />
+			<Property key="Caption" value="#{hero_skin.upgrade_skin}" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="10 57 158 12" name="locked_text">
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="10 57 100 19" name="available_timer">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="115 57 60 19" style="Overlapped" name="unlock">
+			<UserString key="PressSound" value="" />
+			<Property key="Caption" value="#{hero_skin.unlock_skin}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="115 57 60 19" style="Overlapped" name="get_in_action">
+			<UserString key="PressSound" value="" />
+			<Property key="Caption" value="#{hero_skin.unlock_skin}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

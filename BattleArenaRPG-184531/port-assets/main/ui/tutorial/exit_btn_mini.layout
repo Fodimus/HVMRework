@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="PanelEmpty" position="128 250 64 64" name="exit" align="Bottom Left" style="Overlapped">
+		<Property key="Visible" value="false" />
+		<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="0 0 64 64" name="event_frame" style="Overlapped">
+			<Property key="Multistate" value="1" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="5 5 54 54" name="event_icon" style="Overlapped">
+				<OverrideType value="DelayedMaskImageWidget" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4_ol" position="6 46 52 14" name="event_title" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextColour" value="#ffdc73" />
+		</Widget>
+	</Widget>
+</MyGUI>

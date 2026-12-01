@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 440 230" layer="SystemModal" name="_Main" align="Center">
+		<Property key="Caption" value="#{battle.pause.header}" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="25 110 390 26" />
+		<Widget type="Widget" skin="PanelEmpty" position="25 60 385 107" name="heroes_widget" />
+		<Widget type="XButton" skin="nx_common_gray_red_button" position="100 175 118 28" name="retire">
+			<Property key="Caption" value="#{battle.pause.retire}" />
+			<Property key="StateSelected" value="true" />
+		</Widget>
+		<Widget type="Button" skin="nx_common_green_button" position="220 175 118 28" name="continue">
+			<Property key="Caption" value="#{battle.pause.continue}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,2928 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	29
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"client.context"
+.constant	k3	"model.defs"
+.constant	k4	"ui.string"
+.constant	k5	"utils.animation"
+.constant	k6	"ui.utils"
+.constant	k7	"client.utils"
+.constant	k8	"ui.anim.money_get"
+.constant	k9	"window.treasure.cards_controller"
+.constant	k10	"window.treasure.rewards_controller"
+.constant	k11	"ui.rewards_fill"
+.constant	k12	"model.constants"
+.constant	k13	"ui.actions"
+.constant	k14	"ui.anim.icon"
+.constant	k15	"ui.rewards_info_popup"
+.constant	k16	"ui.widgets.scroll_h"
+.constant	k17	"class"
+.constant	k18	"ui.tab_page_base"
+.constant	k19	"name"
+.constant	k20	"treasure"
+.constant	k21	204
+.constant	k22	156
+.constant	k23	41
+.constant	k24	60
+.constant	k25	"_init"
+.constant	k26	"on_show"
+.constant	k27	"update_state"
+.constant	k28	"update_gui"
+.constant	k29	"on_show_modal"
+.constant	k30	"update_current_state"
+.constant	k31	"on_update_network_state"
+.constant	k32	"get_need_notification"
+.constant	k33	"drop_reward"
+.constant	k34	"drop_final_reward"
+.constant	k35	"on_start_click"
+.constant	k36	"on_complete_click"
+.constant	k37	"update_data_wnd"
+.constant	k38	"on_start"
+.constant	k39	"fill_trophy_road"
+.constant	k40	"add_anim"
+.constant	k41	"create_trophy_road"
+.constant	k42	"update_trophy_road"
+.constant	k43	"fill_tropy_road_icons"
+.constant	k44	"fill_trophy_reward"
+.constant	k45	"fill_progress"
+.constant	k46	"trophy_reward_click"
+.constant	k47	65
+.constant	k48	16
+.constant	k49	45
+.constant	k50	54
+.constant	k51	66
+.constant	k52	92
+.constant	k53	88
+.constant	k54	130
+.constant	k55	167
+.constant	k56	22
+.constant	k57	"fill_road"
+.constant	k58	"update_road"
+.constant	k59	"update_road_scroll"
+.constant	k60	"road_scroll_animated"
+.constant	k61	"fill_final_reward"
+.constant	k62	"setup_button"
+.constant	k63	"update_button"
+.constant	k64	"init_cards"
+.constant	k65	"update_cards"
+.constant	k66	"init_rewards"
+.constant	k67	"update_rewards"
+.constant	k68	"draw_rewards"
+.constant	k69	"update"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "client.context"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "ui.string"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "utils.animation"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "ui.utils"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "client.utils"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "ui.anim.money_get"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "window.treasure.card" (truncated)
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "window.treasure.rewa" (truncated)
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "ui.rewards_fill"
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "model.constants"
+.line	12	call         r11     2     2
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "ui.actions"
+.line	13	call         r12     2     2
+.line	14	gettabup     r13    u0    k0 ; k0 = "require"
+.line	14	loadk        r14   k14 ; k14 = "ui.anim.icon"
+.line	14	call         r13     2     2
+.line	15	gettabup     r14    u0    k0 ; k0 = "require"
+.line	15	loadk        r15   k15 ; k15 = "ui.rewards_info_popu" (truncated)
+.line	15	call         r14     2     2
+.line	16	gettabup     r15    u0    k0 ; k0 = "require"
+.line	16	loadk        r16   k16 ; k16 = "ui.widgets.scroll_h"
+.line	16	call         r15     2     2
+.line	18	gettable     r16    r0   k17 ; k17 = "class"
+.line	18	gettabup     r17    u0    k0 ; k0 = "require"
+.line	18	loadk        r18   k18 ; k18 = "ui.tab_page_base"
+.line	18	call         r17     2     0
+.line	18	call         r16     0     2
+.line	19	settable     r16   k19   k20 ; k20 = "treasure"
+.line	21	loadk        r17   k21 ; k21 = 204
+.line	22	loadk        r18   k22 ; k22 = 156
+.line	23	loadk        r19   k23 ; k23 = 41
+.line	24	loadk        r20   k24 ; k24 = 60
+.line	28	closure      r21    f0
+.line	26	settable     r16   k25   r21 ; k25 = "_init"
+.line	46	closure      r21    f1
+.line	30	settable     r16   k26   r21 ; k26 = "on_show"
+.line	55	closure      r21    f2
+.line	48	settable     r16   k27   r21 ; k27 = "update_state"
+.line	69	closure      r21    f3
+.line	57	settable     r16   k28   r21 ; k28 = "update_gui"
+.line	74	closure      r21    f4
+.line	71	settable     r16   k29   r21 ; k29 = "on_show_modal"
+.line	80	closure      r21    f5
+.line	76	settable     r16   k30   r21 ; k30 = "update_current_state"
+.line	84	closure      r21    f6
+.line	82	settable     r16   k31   r21 ; k31 = "on_update_network_st" (truncated)
+.line	90	closure      r21    f7
+.line	86	settable     r16   k32   r21 ; k32 = "get_need_notificatio" (truncated)
+.line	117	closure      r21    f8
+.line	92	settable     r16   k33   r21 ; k33 = "drop_reward"
+.line	146	closure      r21    f9
+.line	119	settable     r16   k34   r21 ; k34 = "drop_final_reward"
+.line	169	closure      r21   f10
+.line	148	settable     r16   k35   r21 ; k35 = "on_start_click"
+.line	177	closure      r21   f11
+.line	171	settable     r16   k36   r21 ; k36 = "on_complete_click"
+.line	182	closure      r21   f12
+.line	179	settable     r16   k37   r21 ; k37 = "update_data_wnd"
+.line	186	closure      r21   f13
+.line	184	settable     r16   k38   r21 ; k38 = "on_start"
+.line	193	closure      r21   f14
+.line	190	settable     r16   k39   r21 ; k39 = "fill_trophy_road"
+.line	219	closure      r21   f15
+.line	195	settable     r16   k40   r21 ; k40 = "add_anim"
+.line	234	closure      r21   f16
+.line	221	settable     r16   k41   r21 ; k41 = "create_trophy_road"
+.line	262	closure      r21   f17
+.line	236	settable     r16   k42   r21 ; k42 = "update_trophy_road"
+.line	319	closure      r21   f18
+.line	264	settable     r16   k43   r21 ; k43 = "fill_tropy_road_icon" (truncated)
+.line	346	closure      r21   f19
+.line	321	settable     r16   k44   r21 ; k44 = "fill_trophy_reward"
+.line	388	closure      r21   f20
+.line	348	settable     r16   k45   r21 ; k45 = "fill_progress"
+.line	411	closure      r21   f21
+.line	390	settable     r16   k46   r21 ; k46 = "trophy_reward_click"
+.line	416	newtable     r21     5     0
+.line	416	newtable     r22     2     0
+.line	417	loadk        r23   k47 ; k47 = 65
+.line	417	loadk        r24   k48 ; k48 = 16
+.line	417	setlist      r22     2     1
+.line	417	newtable     r23     2     0
+.line	418	loadk        r24   k49 ; k49 = 45
+.line	418	loadk        r25   k50 ; k50 = 54
+.line	418	setlist      r23     2     1
+.line	418	newtable     r24     2     0
+.line	419	loadk        r25   k51 ; k51 = 66
+.line	419	loadk        r26   k52 ; k52 = 92
+.line	419	setlist      r24     2     1
+.line	419	newtable     r25     2     0
+.line	420	loadk        r26   k53 ; k53 = 88
+.line	420	loadk        r27   k54 ; k54 = 130
+.line	420	setlist      r25     2     1
+.line	420	newtable     r26     2     0
+.line	421	loadk        r27   k24 ; k24 = 60
+.line	421	loadk        r28   k55 ; k55 = 167
+.line	421	setlist      r26     2     1
+.line	422	setlist      r21     5     1
+.line	424	newtable     r22     5     0
+.line	425	loadk        r23   k56 ; k56 = 22
+.line	426	loadk        r24   k56 ; k56 = 22
+.line	427	loadk        r25   k56 ; k56 = 22
+.line	428	loadk        r26   k56 ; k56 = 22
+.line	430	loadk        r27   k56 ; k56 = 22
+.line	430	setlist      r22     5     1
+.line	516	closure      r23   f22
+.line	432	settable     r16   k57   r23 ; k57 = "fill_road"
+.line	530	closure      r23   f23
+.line	518	settable     r16   k58   r23 ; k58 = "update_road"
+.line	544	closure      r23   f24
+.line	532	settable     r16   k59   r23 ; k59 = "update_road_scroll"
+.line	565	closure      r23   f25
+.line	546	settable     r16   k60   r23 ; k60 = "road_scroll_animated"
+.line	578	closure      r23   f26
+.line	567	settable     r16   k61   r23 ; k61 = "fill_final_reward"
+.line	597	closure      r23   f27
+.line	583	settable     r16   k62   r23 ; k62 = "setup_button"
+.line	628	closure      r23   f28
+.line	599	settable     r16   k63   r23 ; k63 = "update_button"
+.line	640	closure      r23   f29
+.line	633	settable     r16   k64   r23 ; k64 = "init_cards"
+.line	651	closure      r23   f30
+.line	642	settable     r16   k65   r23 ; k65 = "update_cards"
+.line	667	closure      r23   f31
+.line	656	settable     r16   k66   r23 ; k66 = "init_rewards"
+.line	671	closure      r23   f32
+.line	669	settable     r16   k67   r23 ; k67 = "update_rewards"
+.line	675	closure      r23   f33
+.line	673	settable     r16   k68   r23 ; k68 = "draw_rewards"
+.line	681	closure      r23   f34
+.line	677	settable     r16   k69   r23 ; k69 = "update"
+.line	683	return       r16     2
+.line	683	return        r0     1
+
+.function	main/f0
+
+.linedefined	26
+.lastlinedefined	28
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	16	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"ui/treasure/treasure_tab.layout"
+
+.line	27	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	27	gettable      r2    r2    k1 ; k1 = "_init"
+.line	27	move          r3    r0
+.line	27	move          r4    r1
+.line	27	loadk         r5    k2 ; k2 = "ui/treasure/treasure" (truncated)
+.line	27	call          r2     4     1
+.line	28	return        r0     1
+
+.function	main/f1
+
+.linedefined	30
+.lastlinedefined	46
+.numparams	1
+.is_vararg	1
+.maxstacksize	4
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	16	true
+
+.constant	k0	"container"
+.constant	k1	"window"
+.constant	k2	"root"
+.constant	k3	"findWidget"
+.constant	k4	"window_content"
+.constant	k5	"thread"
+.constant	k6	"baseclass"
+.constant	k7	"on_show"
+.constant	k8	"_season"
+.constant	k9	"_reskin"
+.constant	k10	"_reskin_icon"
+.constant	k11	"_reskin_text"
+.constant	k12	"sb_popup"
+.constant	k13	"popup"
+.constant	k14	"_model"
+.constant	k15	"fill_trophy_road"
+.constant	k16	"fill_road"
+.constant	k17	"init_cards"
+.constant	k18	"init_rewards"
+.constant	k19	"setup_button"
+
+.line	31	gettable      r1    r0    k1 ; k1 = "window"
+.line	31	gettable      r1    r1    k2 ; k2 = "root"
+.line	31	self          r1    r1    k3 ; k3 = "findWidget"
+.line	31	loadk         r3    k4 ; k4 = "window_content"
+.line	31	call          r1     3     2
+.line	31	settable      r0    k0    r1 ; k0 = "container"
+.line	32	gettable      r1    r0    k1 ; k1 = "window"
+.line	32	gettable      r1    r1    k5 ; k5 = "thread"
+.line	32	settable      r0    k5    r1 ; k5 = "thread"
+.line	33	gettabup      r1    u0    k6 ; k6 = "baseclass"
+.line	33	gettable      r1    r1    k7 ; k7 = "on_show"
+.line	33	move          r2    r0
+.line	33	vararg        r3     0
+.line	33	call          r1     0     1
+.line	34	gettable      r1    r0    k1 ; k1 = "window"
+.line	34	gettable      r1    r1    k8 ; k8 = "_season"
+.line	34	settable      r0    k8    r1 ; k8 = "_season"
+.line	35	gettable      r1    r0    k1 ; k1 = "window"
+.line	35	gettable      r1    r1    k9 ; k9 = "_reskin"
+.line	35	settable      r0    k9    r1 ; k9 = "_reskin"
+.line	36	gettable      r1    r0    k1 ; k1 = "window"
+.line	36	gettable      r1    r1   k10 ; k10 = "_reskin_icon"
+.line	36	settable      r0   k10    r1 ; k10 = "_reskin_icon"
+.line	37	gettable      r1    r0    k1 ; k1 = "window"
+.line	37	gettable      r1    r1   k11 ; k11 = "_reskin_text"
+.line	37	settable      r0   k11    r1 ; k11 = "_reskin_text"
+.line	38	gettable      r1    r0    k1 ; k1 = "window"
+.line	38	gettable      r1    r1   k12 ; k12 = "sb_popup"
+.line	38	settable      r0   k12    r1 ; k12 = "sb_popup"
+.line	39	gettable      r1    r0    k1 ; k1 = "window"
+.line	39	gettable      r1    r1   k13 ; k13 = "popup"
+.line	39	settable      r0   k13    r1 ; k13 = "popup"
+.line	40	gettable      r1    r0    k1 ; k1 = "window"
+.line	40	gettable      r1    r1   k14 ; k14 = "_model"
+.line	40	settable      r0   k14    r1 ; k14 = "_model"
+.line	41	self          r1    r0   k15 ; k15 = "fill_trophy_road"
+.line	41	call          r1     2     1
+.line	42	self          r1    r0   k16 ; k16 = "fill_road"
+.line	42	call          r1     2     1
+.line	43	self          r1    r0   k17 ; k17 = "init_cards"
+.line	43	call          r1     2     1
+.line	44	self          r1    r0   k18 ; k18 = "init_rewards"
+.line	44	call          r1     2     1
+.line	45	self          r1    r0   k19 ; k19 = "setup_button"
+.line	45	call          r1     2     1
+.line	46	return        r0     1
+
+.function	main/f2
+
+.linedefined	48
+.lastlinedefined	55
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.constant	k0	"_state"
+.constant	k1	"update_button"
+.constant	k2	"update_gui"
+.constant	k3	"update_cards"
+.constant	k4	"update_road"
+.constant	k5	"update_rewards"
+
+.line	49	settable      r0    k0    r1 ; k0 = "_state"
+.line	50	self          r2    r0    k1 ; k1 = "update_button"
+.line	50	call          r2     2     1
+.line	51	self          r2    r0    k2 ; k2 = "update_gui"
+.line	51	call          r2     2     1
+.line	52	self          r2    r0    k3 ; k3 = "update_cards"
+.line	52	call          r2     2     1
+.line	53	self          r2    r0    k4 ; k4 = "update_road"
+.line	53	call          r2     2     1
+.line	54	self          r2    r0    k5 ; k5 = "update_rewards"
+.line	54	call          r2     2     1
+.line	55	return        r0     1
+
+.function	main/f3
+
+.linedefined	57
+.lastlinedefined	69
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"none_state_info"
+.constant	k3	"visible"
+.constant	k4	false
+.constant	k5	"active_state_info"
+.constant	k6	"_state"
+.constant	k7	"window"
+.constant	k8	"s_none"
+.constant	k9	"rewards_controller"
+.constant	k10	"reset"
+.constant	k11	true
+.constant	k12	"info"
+.constant	k13	"caption"
+.constant	k14	"TRSTR"
+.constant	k15	"treasure.none_state.info_"
+.constant	k16	"_reskin_text"
+
+.line	58	gettable      r1    r0    k0 ; k0 = "root"
+.line	58	self          r1    r1    k1 ; k1 = "findWidget"
+.line	58	loadk         r3    k2 ; k2 = "none_state_info"
+.line	58	call          r1     3     2
+.line	59	settable      r1    k3    k4 ; k4 = false
+.line	60	gettable      r2    r0    k0 ; k0 = "root"
+.line	60	self          r2    r2    k1 ; k1 = "findWidget"
+.line	60	loadk         r4    k5 ; k5 = "active_state_info"
+.line	60	call          r2     3     2
+.line	61	settable      r2    k3    k4 ; k4 = false
+.line	62	gettable      r3    r0    k6 ; k6 = "_state"
+.line	62	gettable      r4    r0    k7 ; k7 = "window"
+.line	62	gettable      r4    r4    k8 ; k8 = "s_none"
+.line	62	eq             0    r3    r4
+.line	62	jmp            0   l30
+.line	63	gettable      r3    r0    k9 ; k9 = "rewards_controller"
+.line	63	self          r3    r3   k10 ; k10 = "reset"
+.line	63	call          r3     2     1
+.line	64	settable      r1    k3   k11 ; k11 = true
+.line	65	self          r3    r1    k1 ; k1 = "findWidget"
+.line	65	loadk         r5   k12 ; k12 = "info"
+.line	65	call          r3     3     2
+.line	65	gettabup      r4    u0   k14 ; k14 = "TRSTR"
+.line	65	loadk         r5   k15 ; k15 = "treasure.none_state." (truncated)
+.line	65	gettable      r6    r0   k16 ; k16 = "_reskin_text"
+.line	65	concat        r5    r5    r6
+.line	65	gettable      r4    r4    r5
+.line	65	settable      r3   k13    r4 ; k13 = "caption"
+.line	65	jmp            0   l31
+.label	l30
+.line	67	settable      r2    k3   k11 ; k11 = true
+.label	l31
+.line	69	return        r0     1
+
+.function	main/f4
+
+.linedefined	71
+.lastlinedefined	74
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.constant	k0	"update_trophy_road"
+.constant	k1	"update_button"
+
+.line	72	self          r1    r0    k0 ; k0 = "update_trophy_road"
+.line	72	call          r1     2     1
+.line	73	self          r1    r0    k1 ; k1 = "update_button"
+.line	73	call          r1     2     1
+.line	74	return        r0     1
+
+.function	main/f5
+
+.linedefined	76
+.lastlinedefined	80
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.constant	k0	"update_button"
+.constant	k1	"update_gui"
+.constant	k2	"update_cards"
+
+.line	77	self          r2    r0    k0 ; k0 = "update_button"
+.line	77	call          r2     2     1
+.line	78	self          r2    r0    k1 ; k1 = "update_gui"
+.line	78	call          r2     2     1
+.line	79	self          r2    r0    k2 ; k2 = "update_cards"
+.line	79	call          r2     2     1
+.line	80	return        r0     1
+
+.function	main/f6
+
+.linedefined	82
+.lastlinedefined	84
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.constant	k0	"update_button"
+
+.line	83	self          r1    r0    k0 ; k0 = "update_button"
+.line	83	call          r1     2     1
+.line	84	return        r0     1
+
+.function	main/f7
+
+.linedefined	86
+.lastlinedefined	90
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"treasure"
+.constant	k4	"is_ready"
+.constant	k5	"has_avail_trophy_reward"
+
+.line	87	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	87	self          r1    r1    k1 ; k1 = "server_time"
+.line	87	call          r1     2     2
+.line	88	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	88	gettable      r2    r2    k2 ; k2 = "model"
+.line	88	gettable      r2    r2    k3 ; k3 = "treasure"
+.line	89	self          r3    r2    k4 ; k4 = "is_ready"
+.line	89	call          r3     2     2
+.line	89	test          r3     1
+.line	89	jmp            0   l14
+.line	89	self          r3    r2    k5 ; k5 = "has_avail_trophy_rew" (truncated)
+.line	89	move          r5    r1
+.line	89	call          r3     3     2
+.label	l14
+.line	89	return        r3     2
+.line	90	return        r0     1
+
+.function	main/f8
+
+.linedefined	92
+.lastlinedefined	117
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+.upvalue	null	5	true
+
+.constant	k0	"_model"
+.constant	k1	"have_black_spot"
+.constant	k2	"cards_controller"
+.constant	k3	"get_drop_data"
+.constant	k4	"ui_event_sound"
+.constant	k5	"get_item"
+.constant	k6	"anim_drop_to"
+.constant	k7	"rewards_controller"
+.constant	k8	"get_drop_position"
+.constant	k9	0.5
+.constant	k10	"play"
+.constant	k11	"modal"
+.constant	k12	"window"
+.constant	k13	"icon"
+.constant	k14	"drop_reward"
+.constant	k15	"start_pos"
+.constant	k16	"absolute_center"
+.constant	k17	"end_pos"
+.constant	k18	"time"
+.constant	k19	"end_scale"
+.constant	k20	0.75
+.constant	k21	"delta"
+.constant	k22	0
+.constant	k23	"on_end"
+.constant	k24	"draw_rewards"
+
+.line	93	gettable      r1    r0    k0 ; k0 = "_model"
+.line	93	self          r1    r1    k1 ; k1 = "have_black_spot"
+.line	93	call          r1     2     2
+.line	93	test          r1     0
+.line	93	jmp            0    l7
+.line	94	return        r0     1
+.label	l7
+.line	96	gettable      r1    r0    k2 ; k2 = "cards_controller"
+.line	96	self          r1    r1    k3 ; k3 = "get_drop_data"
+.line	96	call          r1     2     3
+.line	97	test          r1     0
+.line	97	jmp            0   l43
+.line	98	gettabup      r3    u0    k4 ; k4 = "ui_event_sound"
+.line	98	loadk         r4    k5 ; k5 = "get_item"
+.line	98	call          r3     2     1
+.line	99	gettable      r3    r1    k6 ; k6 = "anim_drop_to"
+.line	100	gettable      r4    r0    k7 ; k7 = "rewards_controller"
+.line	100	self          r4    r4    k8 ; k8 = "get_drop_position"
+.line	100	move          r6    r3
+.line	100	call          r4     3     2
+.line	101	loadk         r5    k9 ; k9 = 0.5
+.line	102	gettabup      r6    u1   k10 ; k10 = "play"
+.line	102	newtable      r7     0     8
+.line	103	gettable      r8    r0   k12 ; k12 = "window"
+.line	103	settable      r7   k11    r8 ; k11 = "modal"
+.line	104	gettable      r8    r1   k14 ; k14 = "drop_reward"
+.line	104	settable      r7   k13    r8 ; k13 = "icon"
+.line	105	gettabup      r8    u2   k16 ; k16 = "absolute_center"
+.line	105	move          r9    r2
+.line	105	call          r8     2     2
+.line	105	settable      r7   k15    r8 ; k15 = "start_pos"
+.line	106	settable      r7   k17    r4 ; k17 = "end_pos"
+.line	107	settable      r7   k18    r5 ; k18 = "time"
+.line	108	settable      r7   k19   k20 ; k20 = 0.75
+.line	109	newtable      r8     2     0
+.line	109	loadk         r9   k22 ; k22 = 0
+.line	109	loadk        r10   k22 ; k22 = 0
+.line	109	setlist       r8     2     1
+.line	109	settable      r7   k21    r8 ; k21 = "delta"
+.line	112	closure       r8    f0
+.line	112	settable      r7   k23    r8 ; k23 = "on_end"
+.line	102	call          r6     2     1
+.line	113	jmp            0   l46
+.label	l43
+.line	115	gettable      r3    r0    k7 ; k7 = "rewards_controller"
+.line	115	self          r3    r3   k24 ; k24 = "draw_rewards"
+.line	115	call          r3     2     1
+.label	l46
+.line	117	return        r0     1
+
+.function	main/f8/f0
+
+.linedefined	110
+.lastlinedefined	112
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"update_rewards"
+
+.line	111	getupval      r0    u0
+.line	111	self          r0    r0    k0 ; k0 = "update_rewards"
+.line	111	call          r0     2     1
+.line	112	return        r0     1
+
+.function	main/f9
+
+.linedefined	119
+.lastlinedefined	146
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	11	true
+.upvalue	null	5	true
+.upvalue	null	7	true
+
+.constant	k0	"_model"
+.constant	k1	"have_black_spot"
+.constant	k2	"root"
+.constant	k3	"findWidget"
+.constant	k4	"road_content"
+.constant	k5	"final_reward"
+.constant	k6	"get_final_reward"
+.constant	k7	"string_type"
+.constant	k8	"reward_type"
+.constant	k9	"_tostring"
+.constant	k10	"type"
+.constant	k11	"widget_to_sprite"
+.constant	k12	"id"
+.constant	k13	"_"
+.constant	k14	"rewards_controller"
+.constant	k15	"get_drop_position"
+.constant	k16	0.5
+.constant	k17	"play"
+.constant	k18	"modal"
+.constant	k19	"window"
+.constant	k20	"icon"
+.constant	k21	"start_pos"
+.constant	k22	"absolute_center"
+.constant	k23	"end_pos"
+.constant	k24	"time"
+.constant	k25	"end_scale"
+.constant	k26	0.75
+.constant	k27	"delta"
+.constant	k28	0
+.constant	k29	"on_end"
+
+.line	120	gettable      r2    r0    k0 ; k0 = "_model"
+.line	120	self          r2    r2    k1 ; k1 = "have_black_spot"
+.line	120	call          r2     2     2
+.line	120	test          r2     0
+.line	120	jmp            0    l7
+.line	121	return        r0     1
+.label	l7
+.line	123	gettable      r2    r0    k2 ; k2 = "root"
+.line	123	self          r2    r2    k3 ; k3 = "findWidget"
+.line	123	loadk         r4    k4 ; k4 = "road_content"
+.line	123	call          r2     3     2
+.line	123	self          r2    r2    k3 ; k3 = "findWidget"
+.line	123	loadk         r4    k5 ; k5 = "final_reward"
+.line	123	call          r2     3     2
+.line	124	gettable      r3    r0    k0 ; k0 = "_model"
+.line	124	self          r3    r3    k6 ; k6 = "get_final_reward"
+.line	124	call          r3     2     2
+.line	125	gettabup      r4    u0    k8 ; k8 = "reward_type"
+.line	125	gettable      r4    r4    k9 ; k9 = "_tostring"
+.line	125	gettable      r5    r3   k10 ; k10 = "type"
+.line	125	gettable      r4    r4    r5
+.line	125	settable      r3    k7    r4 ; k7 = "string_type"
+.line	126	gettabup      r4    u1   k11 ; k11 = "widget_to_sprite"
+.line	126	move          r5    r2
+.line	126	call          r4     2     2
+.line	127	gettable      r5    r3    k7 ; k7 = "string_type"
+.line	128	gettable      r6    r3   k12 ; k12 = "id"
+.line	128	test          r6     0
+.line	128	jmp            0   l33
+.line	129	move          r6    r5
+.line	129	loadk         r7   k13 ; k13 = "_"
+.line	129	gettable      r8    r3   k12 ; k12 = "id"
+.line	129	concat        r5    r6    r8
+.label	l33
+.line	131	gettable      r6    r0   k14 ; k14 = "rewards_controller"
+.line	131	self          r6    r6   k15 ; k15 = "get_drop_position"
+.line	131	move          r8    r5
+.line	131	call          r6     3     2
+.line	132	loadk         r7   k16 ; k16 = 0.5
+.line	133	gettabup      r8    u2   k17 ; k17 = "play"
+.line	133	newtable      r9     0     8
+.line	134	gettable     r10    r0   k19 ; k19 = "window"
+.line	134	settable      r9   k18   r10 ; k18 = "modal"
+.line	135	settable      r9   k20    r4 ; k20 = "icon"
+.line	136	gettabup     r10    u1   k22 ; k22 = "absolute_center"
+.line	136	move         r11    r2
+.line	136	call         r10     2     2
+.line	136	settable      r9   k21   r10 ; k21 = "start_pos"
+.line	137	settable      r9   k23    r6 ; k23 = "end_pos"
+.line	138	settable      r9   k24    r7 ; k24 = "time"
+.line	139	settable      r9   k25   k26 ; k26 = 0.75
+.line	140	newtable     r10     2     0
+.line	140	loadk        r11   k28 ; k28 = 0
+.line	140	loadk        r12   k28 ; k28 = 0
+.line	140	setlist      r10     2     1
+.line	140	settable      r9   k27   r10 ; k27 = "delta"
+.line	144	closure      r10    f0
+.line	144	settable      r9   k29   r10 ; k29 = "on_end"
+.line	133	call          r8     2     1
+.line	146	return        r0     1
+
+.function	main/f9/f0
+
+.linedefined	141
+.lastlinedefined	144
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	true
+.upvalue	null	1	true
+
+.constant	k0	"update_rewards"
+.constant	k1	"try_complete"
+
+.line	142	getupval      r0    u0
+.line	142	self          r0    r0    k0 ; k0 = "update_rewards"
+.line	142	call          r0     2     1
+.line	143	getupval      r0    u1
+.line	143	self          r0    r0    k1 ; k1 = "try_complete"
+.line	143	call          r0     2     1
+.line	144	return        r0     1
+
+.function	main/f10
+
+.linedefined	148
+.lastlinedefined	169
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	12	true
+
+.constant	k0	"window"
+.constant	k1	"check_click"
+.constant	k2	"instance"
+.constant	k3	"server_time"
+.constant	k4	"_model"
+.constant	k5	"get_attempts"
+.constant	k6	0
+.constant	k7	"root"
+.constant	k8	"findWidget"
+.constant	k9	"attempts_panel"
+.constant	k10	"add_treasure_attempts"
+.constant	k11	"drop_target"
+.constant	k12	"icon"
+.constant	k13	"on_end"
+.constant	k14	"stateSelected"
+.constant	k15	false
+.constant	k16	"try_start"
+
+.line	149	gettable      r2    r0    k0 ; k0 = "window"
+.line	149	self          r2    r2    k1 ; k1 = "check_click"
+.line	149	move          r4    r1
+.line	149	call          r2     3     2
+.line	149	test          r2     1
+.line	149	jmp            0    l8
+.line	150	return        r0     1
+.label	l8
+.line	152	gettabup      r2    u0    k2 ; k2 = "instance"
+.line	152	self          r2    r2    k3 ; k3 = "server_time"
+.line	152	call          r2     2     2
+.line	153	gettable      r3    r0    k4 ; k4 = "_model"
+.line	153	self          r3    r3    k5 ; k5 = "get_attempts"
+.line	153	move          r5    r2
+.line	153	call          r3     3     3
+.line	154	le             0    r3    k6 ; k6 = 0
+.line	154	jmp            0   l32
+.line	155	gettable      r5    r0    k0 ; k0 = "window"
+.line	155	gettable      r5    r5    k7 ; k7 = "root"
+.line	155	self          r5    r5    k8 ; k8 = "findWidget"
+.line	155	loadk         r7    k9 ; k9 = "attempts_panel"
+.line	155	call          r5     3     2
+.line	156	gettabup      r6    u1   k10 ; k10 = "add_treasure_attempt" (truncated)
+.line	156	newtable      r7     0     2
+.line	157	self          r8    r5    k8 ; k8 = "findWidget"
+.line	157	loadk        r10   k12 ; k12 = "icon"
+.line	157	call          r8     3     2
+.line	157	settable      r7   k11    r8 ; k11 = "drop_target"
+.line	163	closure       r8    f0
+.line	163	settable      r7   k13    r8 ; k13 = "on_end"
+.line	156	call          r6     2     1
+.line	165	return        r0     1
+.label	l32
+.line	167	settable      r1   k14   k15 ; k15 = false
+.line	168	gettable      r5    r0    k0 ; k0 = "window"
+.line	168	self          r5    r5   k16 ; k16 = "try_start"
+.line	168	move          r7    r0
+.line	168	call          r5     3     1
+.line	169	return        r0     1
+
+.function	main/f10/f0
+
+.linedefined	161
+.lastlinedefined	163
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"window"
+.constant	k1	"update_attempts_panel"
+
+.line	162	gettabup      r0    u0    k0 ; k0 = "window"
+.line	162	self          r0    r0    k1 ; k1 = "update_attempts_pane" (truncated)
+.line	162	call          r0     2     1
+.line	163	return        r0     1
+
+.function	main/f11
+
+.linedefined	171
+.lastlinedefined	177
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.constant	k0	"window"
+.constant	k1	"check_click"
+.constant	k2	"stateSelected"
+.constant	k3	false
+.constant	k4	"try_complete"
+
+.line	172	gettable      r2    r0    k0 ; k0 = "window"
+.line	172	self          r2    r2    k1 ; k1 = "check_click"
+.line	172	move          r4    r1
+.line	172	call          r2     3     2
+.line	172	test          r2     1
+.line	172	jmp            0    l8
+.line	173	return        r0     1
+.label	l8
+.line	175	settable      r1    k2    k3 ; k3 = false
+.line	176	gettable      r2    r0    k0 ; k0 = "window"
+.line	176	self          r2    r2    k4 ; k4 = "try_complete"
+.line	176	move          r4    r0
+.line	176	call          r2     3     1
+.line	177	return        r0     1
+
+.function	main/f12
+
+.linedefined	179
+.lastlinedefined	182
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.constant	k0	"_model"
+.constant	k1	"window"
+.constant	k2	"_season"
+
+.line	180	gettable      r1    r0    k1 ; k1 = "window"
+.line	180	gettable      r1    r1    k0 ; k0 = "_model"
+.line	180	settable      r0    k0    r1 ; k0 = "_model"
+.line	181	gettable      r1    r0    k1 ; k1 = "window"
+.line	181	gettable      r1    r1    k2 ; k2 = "_season"
+.line	181	settable      r0    k2    r1 ; k2 = "_season"
+.line	182	return        r0     1
+
+.function	main/f13
+
+.linedefined	184
+.lastlinedefined	186
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.constant	k0	"rewards_controller"
+.constant	k1	"reset"
+
+.line	185	gettable      r1    r0    k0 ; k0 = "rewards_controller"
+.line	185	self          r1    r1    k1 ; k1 = "reset"
+.line	185	call          r1     2     1
+.line	186	return        r0     1
+
+.function	main/f14
+
+.linedefined	190
+.lastlinedefined	193
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.constant	k0	"create_trophy_road"
+.constant	k1	"update_trophy_road"
+
+.line	191	self          r1    r0    k0 ; k0 = "create_trophy_road"
+.line	191	call          r1     2     1
+.line	192	self          r1    r0    k1 ; k1 = "update_trophy_road"
+.line	192	call          r1     2     1
+.line	193	return        r0     1
+
+.function	main/f15
+
+.linedefined	195
+.lastlinedefined	219
+.numparams	3
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	13	true
+.upvalue	null	0	false
+.upvalue	null	4	true
+
+.constant	k0	"Thread"
+.constant	k1	"Clear"
+.constant	k2	"need_pulse"
+.constant	k3	"pulse_widget"
+.constant	k4	1.1
+.constant	k5	2
+.constant	k6	"no_bliss"
+.constant	k7	"findWidget"
+.constant	k8	"reward_animation"
+.constant	k9	"inheritsPick"
+.constant	k10	true
+.constant	k11	"Sandbox"
+.constant	k12	"ContainerBlend"
+.constant	k13	"GetTransformModificator"
+.constant	k14	"width"
+.constant	k15	"height"
+.constant	k16	"Translate"
+.constant	k17	"Vector2f"
+.constant	k18	0.5
+.constant	k19	"load_skeleton_animation"
+.constant	k20	"skelet"
+.constant	k21	"name"
+.constant	k22	"scale"
+.constant	k23	"AddThread"
+.constant	k24	"controller"
+.constant	k25	"StartAnimation"
+.constant	k26	"Loop"
+.constant	k27	"object"
+.constant	k28	"AddObject"
+.constant	k29	"container"
+
+.line	196	test          r2     0
+.line	196	jmp            0   l15
+.line	197	gettable      r3    r2    k0 ; k0 = "Thread"
+.line	197	self          r3    r3    k1 ; k1 = "Clear"
+.line	197	call          r3     2     1
+.line	198	gettable      r3    r1    k2 ; k2 = "need_pulse"
+.line	198	test          r3     0
+.line	198	jmp            0   l15
+.line	199	gettabup      r3    u0    k3 ; k3 = "pulse_widget"
+.line	199	move          r4    r2
+.line	199	loadnil       r5     0
+.line	199	loadk         r6    k4 ; k4 = 1.1
+.line	199	loadk         r7    k5 ; k5 = 2
+.line	199	call          r3     5     1
+.label	l15
+.line	202	gettable      r3    r1    k6 ; k6 = "no_bliss"
+.line	202	test          r3     1
+.line	202	jmp            0   l55
+.line	203	self          r3    r0    k7 ; k7 = "findWidget"
+.line	203	loadk         r5    k8 ; k8 = "reward_animation"
+.line	203	call          r3     3     2
+.line	204	settable      r3    k9   k10 ; k10 = true
+.line	205	gettabup      r4    u1   k11 ; k11 = "Sandbox"
+.line	205	gettable      r4    r4   k12 ; k12 = "ContainerBlend"
+.line	205	call          r4     1     2
+.line	206	self          r5    r4   k13 ; k13 = "GetTransformModifica" (truncated)
+.line	206	call          r5     2     2
+.line	207	gettable      r6    r3   k14 ; k14 = "width"
+.line	208	gettable      r7    r3   k15 ; k15 = "height"
+.line	209	gettabup      r8    u1   k11 ; k11 = "Sandbox"
+.line	209	gettable      r8    r8   k17 ; k17 = "Vector2f"
+.line	209	mul           r9    r6   k18 ; k18 = 0.5
+.line	209	mul          r10    r7   k18 ; k18 = 0.5
+.line	209	call          r8     3     2
+.line	209	settable      r5   k16    r8 ; k16 = "Translate"
+.line	210	gettabup      r8    u2   k19 ; k19 = "load_skeleton_animat" (truncated)
+.line	210	newtable      r9     0     2
+.line	211	gettable     r10    r1   k21 ; k21 = "name"
+.line	211	settable      r9   k20   r10 ; k20 = "skelet"
+.line	212	gettable     r10    r1   k22 ; k22 = "scale"
+.line	212	settable      r9   k22   r10 ; k22 = "scale"
+.line	210	call          r8     2     2
+.line	214	gettable      r9    r0    k0 ; k0 = "Thread"
+.line	214	self          r9    r9   k23 ; k23 = "AddThread"
+.line	214	gettable     r11    r8   k24 ; k24 = "controller"
+.line	214	call          r9     3     1
+.line	215	gettable      r9    r8   k24 ; k24 = "controller"
+.line	215	self          r9    r9   k25 ; k25 = "StartAnimation"
+.line	215	loadk        r11   k26 ; k26 = "Loop"
+.line	215	loadbool     r12     1     0
+.line	215	call          r9     4     1
+.line	216	settable      r3   k27    r4 ; k27 = "object"
+.line	217	self          r9    r4   k28 ; k28 = "AddObject"
+.line	217	gettable     r11    r8   k29 ; k29 = "container"
+.line	217	call          r9     3     1
+.label	l55
+.line	219	return        r0     1
+
+.function	main/f16
+
+.linedefined	221
+.lastlinedefined	234
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	5	true
+.upvalue	null	16	true
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"trophy_bg"
+.constant	k3	"image"
+.constant	k4	"get_treasure_image"
+.constant	k5	"_reskin"
+.constant	k6	"reward"
+.constant	k7	"icon_pass"
+.constant	k8	"_reskin_icon"
+.constant	k9	"reward_container"
+.constant	k10	"name"
+.constant	k11	"/images/animations/legend_item_back.nxa"
+.constant	k12	"scale"
+.constant	k13	0.4
+.constant	k14	"need_pulse"
+.constant	k15	false
+.constant	k16	"reward_animation"
+.constant	k17	"object"
+.constant	k18	nil
+.constant	k19	"add_anim"
+
+.line	222	gettable      r1    r0    k0 ; k0 = "root"
+.line	222	self          r1    r1    k1 ; k1 = "findWidget"
+.line	222	loadk         r3    k2 ; k2 = "trophy_bg"
+.line	222	call          r1     3     2
+.line	222	gettabup      r2    u0    k4 ; k4 = "get_treasure_image"
+.line	222	loadk         r3    k2 ; k2 = "trophy_bg"
+.line	222	gettable      r4    r0    k5 ; k5 = "_reskin"
+.line	222	call          r2     3     2
+.line	222	settable      r1    k3    r2 ; k3 = "image"
+.line	223	gettable      r1    r0    k0 ; k0 = "root"
+.line	223	self          r1    r1    k1 ; k1 = "findWidget"
+.line	223	loadk         r3    k6 ; k6 = "reward"
+.line	223	call          r1     3     2
+.line	223	gettabup      r2    u0    k4 ; k4 = "get_treasure_image"
+.line	223	loadk         r3    k7 ; k7 = "icon_pass"
+.line	223	gettable      r4    r0    k8 ; k8 = "_reskin_icon"
+.line	223	call          r2     3     2
+.line	223	settable      r1    k3    r2 ; k3 = "image"
+.line	225	gettable      r1    r0    k0 ; k0 = "root"
+.line	225	self          r1    r1    k1 ; k1 = "findWidget"
+.line	225	loadk         r3    k9 ; k9 = "reward_container"
+.line	225	call          r1     3     2
+.line	226	newtable      r2     0     3
+.line	227	settable      r2   k10   k11 ; k11 = "/images/animations/l" (truncated)
+.line	228	settable      r2   k12   k13 ; k13 = 0.4
+.line	229	settable      r2   k14   k15 ; k15 = false
+.line	231	gettable      r3    r0    k0 ; k0 = "root"
+.line	231	self          r3    r3    k1 ; k1 = "findWidget"
+.line	231	loadk         r5   k16 ; k16 = "reward_animation"
+.line	231	call          r3     3     2
+.line	232	settable      r3   k17   k18 ; k18 = nil
+.line	233	gettabup      r4    u1   k19 ; k19 = "add_anim"
+.line	233	move          r5    r1
+.line	233	move          r6    r2
+.line	233	call          r4     3     1
+.line	234	return        r0     1
+
+.function	main/f17
+
+.linedefined	236
+.lastlinedefined	262
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	5	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"_model"
+.constant	k3	"get_progress_for_next_reward"
+.constant	k4	0
+.constant	k5	"root"
+.constant	k6	"findWidget"
+.constant	k7	"title"
+.constant	k8	"caption"
+.constant	k9	"format"
+.constant	k10	"TRSTR"
+.constant	k11	"treasure.trophy_counter_title"
+.constant	k12	"count"
+.constant	k13	"treasure.trophy_final_title"
+.constant	k14	"activate"
+.constant	k15	"have_pass"
+.constant	k16	"changeWidgetSkin"
+.constant	k17	"nx_common_green_button"
+.constant	k18	"collection.rewards"
+.constant	k19	"nx_common_gold_button"
+.constant	k20	"ACTIVATE"
+.constant	k21	"setup_button_click"
+.constant	k22	"fill_tropy_road_icons"
+
+.line	237	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	237	self          r1    r1    k1 ; k1 = "server_time"
+.line	237	call          r1     2     2
+.line	238	gettable      r2    r0    k2 ; k2 = "_model"
+.line	238	self          r2    r2    k3 ; k3 = "get_progress_for_nex" (truncated)
+.line	238	call          r2     2     2
+.line	239	lt             0    k4    r2 ; k4 = 0
+.line	239	jmp            0   l22
+.line	240	gettable      r3    r0    k5 ; k5 = "root"
+.line	240	self          r3    r3    k6 ; k6 = "findWidget"
+.line	240	loadk         r5    k7 ; k7 = "title"
+.line	240	call          r3     3     2
+.line	240	gettabup      r4    u1    k9 ; k9 = "format"
+.line	240	newtable      r5     1     1
+.line	241	gettabup      r6    u2   k10 ; k10 = "TRSTR"
+.line	241	gettable      r6    r6   k11 ; k11 = "treasure.trophy_coun" (truncated)
+.line	242	settable      r5   k12    r2 ; k12 = "count"
+.line	243	setlist       r5     1     1
+.line	240	call          r4     2     2
+.line	243	settable      r3    k8    r4 ; k8 = "caption"
+.line	243	jmp            0   l29
+.label	l22
+.line	245	gettable      r3    r0    k5 ; k5 = "root"
+.line	245	self          r3    r3    k6 ; k6 = "findWidget"
+.line	245	loadk         r5    k7 ; k7 = "title"
+.line	245	call          r3     3     2
+.line	245	gettabup      r4    u2   k10 ; k10 = "TRSTR"
+.line	245	gettable      r4    r4   k13 ; k13 = "treasure.trophy_fina" (truncated)
+.line	245	settable      r3    k8    r4 ; k8 = "caption"
+.label	l29
+.line	248	gettable      r3    r0    k5 ; k5 = "root"
+.line	248	self          r3    r3    k6 ; k6 = "findWidget"
+.line	248	loadk         r5   k14 ; k14 = "activate"
+.line	248	call          r3     3     2
+.line	249	gettable      r4    r0    k2 ; k2 = "_model"
+.line	249	self          r4    r4   k15 ; k15 = "have_pass"
+.line	249	move          r6    r1
+.line	249	call          r4     3     2
+.line	249	test          r4     0
+.line	249	jmp            0   l46
+.line	250	self          r4    r3   k16 ; k16 = "changeWidgetSkin"
+.line	250	loadk         r6   k17 ; k17 = "nx_common_green_butt" (truncated)
+.line	250	call          r4     3     1
+.line	251	gettabup      r4    u2   k10 ; k10 = "TRSTR"
+.line	251	gettable      r4    r4   k18 ; k18 = "collection.rewards"
+.line	251	settable      r3    k8    r4 ; k8 = "caption"
+.line	251	jmp            0   l52
+.label	l46
+.line	253	self          r4    r3   k16 ; k16 = "changeWidgetSkin"
+.line	253	loadk         r6   k19 ; k19 = "nx_common_gold_butto" (truncated)
+.line	253	call          r4     3     1
+.line	254	gettabup      r4    u2   k10 ; k10 = "TRSTR"
+.line	254	gettable      r4    r4   k20 ; k20 = "ACTIVATE"
+.line	254	settable      r3    k8    r4 ; k8 = "caption"
+.label	l52
+.line	257	gettabup      r4    u3   k21 ; k21 = "setup_button_click"
+.line	257	move          r5    r3
+.line	259	closure       r6    f0
+.line	257	call          r4     3     1
+.line	261	self          r4    r0   k22 ; k22 = "fill_tropy_road_icon" (truncated)
+.line	261	call          r4     2     1
+.line	262	return        r0     1
+
+.function	main/f17/f0
+
+.linedefined	257
+.lastlinedefined	259
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"window"
+.constant	k1	"show_pass_modal"
+
+.line	258	gettabup      r0    u0    k0 ; k0 = "window"
+.line	258	self          r0    r0    k1 ; k1 = "show_pass_modal"
+.line	258	call          r0     2     1
+.line	259	return        r0     1
+
+.function	main/f18
+
+.linedefined	264
+.lastlinedefined	319
+.numparams	1
+.is_vararg	0
+.maxstacksize	22
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	false
+.upvalue	null	11	true
+
+.constant	k0	"_model"
+.constant	k1	"get_max_trophy_progress"
+.constant	k2	"get_trophy_rewards"
+.constant	k3	0
+.constant	k4	"pairs"
+.constant	k5	"by_id_sorted"
+.constant	k6	"item_id"
+.constant	k7	"id"
+.constant	k8	"string_type"
+.constant	k9	"extra_reward_type"
+.constant	k10	"_tostring"
+.constant	k11	"reward_type"
+.constant	k12	"type"
+.constant	k13	"reward_id"
+.constant	k14	"amount"
+.constant	k15	"reward_amount"
+.constant	k16	"tag"
+.constant	k17	"reward_tag"
+.constant	k18	"is_donate"
+.constant	k19	"progress"
+.constant	k20	"progress_target"
+.constant	k21	"variants"
+.constant	k22	"reward_variants"
+.constant	k23	"none"
+.constant	k24	""
+.constant	k25	"chest_type"
+.constant	k26	"table"
+.constant	k27	"insert"
+.constant	k28	"root"
+.constant	k29	"findWidget"
+.constant	k30	"trophy_rewards"
+.constant	k31	"destroyAllChilds"
+.constant	k32	"width"
+.constant	k33	40
+.constant	k34	1
+.constant	k35	"math"
+.constant	k36	"floor"
+.constant	k37	"ipairs"
+.constant	k38	"MyGUI"
+.constant	k39	"LayoutManager"
+.constant	k40	"getInstancePtr"
+.constant	k41	"loadLayout"
+.constant	k42	"ui/treasure/reward_empty.layout"
+.constant	k43	"position"
+.constant	k44	"IntPoint"
+.constant	k45	"fill_trophy_reward"
+.constant	k46	"x_coord"
+.constant	k47	2
+.constant	k48	4
+.constant	k49	5
+.constant	k50	"fill_progress"
+
+.line	265	gettable      r1    r0    k0 ; k0 = "_model"
+.line	265	self          r1    r1    k1 ; k1 = "get_max_trophy_progr" (truncated)
+.line	265	call          r1     2     2
+.line	266	newtable      r2     0     0
+.line	267	newtable      r3     0     0
+.line	268	gettable      r4    r0    k0 ; k0 = "_model"
+.line	268	self          r4    r4    k2 ; k2 = "get_trophy_rewards"
+.line	268	call          r4     2     2
+.line	269	test          r4     0
+.line	269	jmp            0   l14
+.line	269	len           r5    r4
+.line	269	eq             0    r5    k3 ; k3 = 0
+.line	269	jmp            0   l15
+.label	l14
+.line	270	return        r0     1
+.label	l15
+.line	272	gettabup      r5    u0    k4 ; k4 = "pairs"
+.line	272	gettable      r6    r4    k5 ; k5 = "by_id_sorted"
+.line	272	call          r5     2     4
+.line	272	jmp            0   l66
+.label	l19
+.line	273	newtable     r10     0     9
+.line	274	gettable     r11    r9    k7 ; k7 = "id"
+.line	274	settable     r10    k6   r11 ; k6 = "item_id"
+.line	275	gettabup     r11    u1    k9 ; k9 = "extra_reward_type"
+.line	275	gettable     r11   r11   k10 ; k10 = "_tostring"
+.line	275	gettable     r12    r9   k11 ; k11 = "reward_type"
+.line	275	gettable     r11   r11   r12
+.line	275	settable     r10    k8   r11 ; k8 = "string_type"
+.line	276	gettable     r11    r9   k11 ; k11 = "reward_type"
+.line	276	settable     r10   k12   r11 ; k12 = "type"
+.line	277	gettable     r11    r9   k13 ; k13 = "reward_id"
+.line	277	settable     r10    k7   r11 ; k7 = "id"
+.line	278	gettable     r11    r9   k15 ; k15 = "reward_amount"
+.line	278	settable     r10   k14   r11 ; k14 = "amount"
+.line	279	gettable     r11    r9   k17 ; k17 = "reward_tag"
+.line	279	settable     r10   k16   r11 ; k16 = "tag"
+.line	280	gettable     r11    r9   k18 ; k18 = "is_donate"
+.line	280	settable     r10   k18   r11 ; k18 = "is_donate"
+.line	281	gettable     r11    r9   k20 ; k20 = "progress_target"
+.line	281	settable     r10   k19   r11 ; k19 = "progress"
+.line	282	gettable     r11    r9   k22 ; k22 = "reward_variants"
+.line	282	settable     r10   k21   r11 ; k21 = "variants"
+.line	284	gettable     r11   r10    k8 ; k8 = "string_type"
+.line	284	eq             0   r11   k23 ; k23 = "none"
+.line	284	jmp            0   l52
+.line	284	gettable     r11    r9   k17 ; k17 = "reward_tag"
+.line	284	test         r11     0
+.line	284	jmp            0   l52
+.line	284	gettable     r11    r9   k17 ; k17 = "reward_tag"
+.line	284	eq             1   r11   k24 ; k24 = ""
+.line	284	jmp            0   l52
+.line	285	gettable     r11    r9   k17 ; k17 = "reward_tag"
+.line	285	settable     r10   k25   r11 ; k25 = "chest_type"
+.label	l52
+.line	287	gettable     r11    r9   k20 ; k20 = "progress_target"
+.line	287	eq             0   r11    r1
+.line	287	jmp            0   l61
+.line	288	gettabup     r11    u0   k26 ; k26 = "table"
+.line	288	gettable     r11   r11   k27 ; k27 = "insert"
+.line	288	move         r12    r3
+.line	288	move         r13   r10
+.line	288	call         r11     3     1
+.line	288	jmp            0   l66
+.label	l61
+.line	290	gettabup     r11    u0   k26 ; k26 = "table"
+.line	290	gettable     r11   r11   k27 ; k27 = "insert"
+.line	290	move         r12    r2
+.line	290	move         r13   r10
+.line	290	call         r11     3     1
+.label	l66
+.line	272	tforcall      r5     2
+.line	272	tforloop      r7   l19
+.line	293	gettable      r5    r0   k28 ; k28 = "root"
+.line	293	self          r5    r5   k29 ; k29 = "findWidget"
+.line	293	loadk         r7   k30 ; k30 = "trophy_rewards"
+.line	293	call          r5     3     2
+.line	294	self          r6    r5   k31 ; k31 = "destroyAllChilds"
+.line	294	call          r6     2     1
+.line	296	gettable      r6    r0   k28 ; k28 = "root"
+.line	296	self          r6    r6   k29 ; k29 = "findWidget"
+.line	296	loadk         r8   k19 ; k19 = "progress"
+.line	296	call          r6     3     2
+.line	296	gettable      r6    r6   k32 ; k32 = "width"
+.line	297	loadk         r7   k33 ; k33 = 40
+.line	298	len           r8    r2
+.line	298	add           r8    r8   k34 ; k34 = 1
+.line	298	mul           r8    r8    r7
+.line	298	sub           r8    r6    r8
+.line	299	gettabup      r9    u0   k35 ; k35 = "math"
+.line	299	gettable      r9    r9   k36 ; k36 = "floor"
+.line	299	len          r10    r2
+.line	299	add          r10   r10   k34 ; k34 = 1
+.line	299	div          r10    r8   r10
+.line	299	call          r9     2     2
+.line	300	loadk        r10    k3 ; k3 = 0
+.line	301	gettabup     r11    u0   k37 ; k37 = "ipairs"
+.line	301	move         r12    r2
+.line	301	call         r11     2     4
+.line	301	jmp            0  l120
+.label	l95
+.line	302	add          r16   r10    r9
+.line	303	gettabup     r17    u0   k38 ; k38 = "MyGUI"
+.line	303	gettable     r17   r17   k39 ; k39 = "LayoutManager"
+.line	303	gettable     r17   r17   k40 ; k40 = "getInstancePtr"
+.line	303	call         r17     1     2
+.line	303	self         r17   r17   k41 ; k41 = "loadLayout"
+.line	303	loadk        r19   k42 ; k42 = "ui/treasure/reward_e" (truncated)
+.line	303	loadk        r20   k24 ; k24 = ""
+.line	303	move         r21    r5
+.line	303	call         r17     5     2
+.line	303	gettable     r17   r17   k34 ; k34 = 1
+.line	304	gettabup     r18    u0   k38 ; k38 = "MyGUI"
+.line	304	gettable     r18   r18   k44 ; k44 = "IntPoint"
+.line	304	move         r19   r16
+.line	304	loadk        r20    k3 ; k3 = 0
+.line	304	call         r18     3     2
+.line	304	settable     r17   k43   r18 ; k43 = "position"
+.line	305	self         r18    r0   k45 ; k45 = "fill_trophy_reward"
+.line	305	move         r20   r17
+.line	305	move         r21   r15
+.line	305	call         r18     4     1
+.line	306	div          r18    r7   k47 ; k47 = 2
+.line	306	add          r18   r16   r18
+.line	306	settable     r15   k46   r18 ; k46 = "x_coord"
+.line	307	add          r10   r16    r7
+.label	l120
+.line	301	tforcall     r11     2
+.line	301	tforloop     r13   l95
+.line	309	add          r11   r10    r9
+.line	309	sub          r10   r11   k48 ; k48 = 4
+.line	310	gettabup     r11    u0   k37 ; k37 = "ipairs"
+.line	310	move         r12    r3
+.line	310	call         r11     2     4
+.line	310	jmp            0  l154
+.label	l128
+.line	311	move         r16   r10
+.line	312	gettabup     r17    u0   k38 ; k38 = "MyGUI"
+.line	312	gettable     r17   r17   k39 ; k39 = "LayoutManager"
+.line	312	gettable     r17   r17   k40 ; k40 = "getInstancePtr"
+.line	312	call         r17     1     2
+.line	312	self         r17   r17   k41 ; k41 = "loadLayout"
+.line	312	loadk        r19   k42 ; k42 = "ui/treasure/reward_e" (truncated)
+.line	312	loadk        r20   k24 ; k24 = ""
+.line	312	move         r21    r5
+.line	312	call         r17     5     2
+.line	312	gettable     r17   r17   k34 ; k34 = 1
+.line	313	gettabup     r18    u0   k38 ; k38 = "MyGUI"
+.line	313	gettable     r18   r18   k44 ; k44 = "IntPoint"
+.line	313	move         r19   r16
+.line	313	loadk        r20    k3 ; k3 = 0
+.line	313	call         r18     3     2
+.line	313	settable     r17   k43   r18 ; k43 = "position"
+.line	314	self         r18    r0   k45 ; k45 = "fill_trophy_reward"
+.line	314	move         r20   r17
+.line	314	move         r21   r15
+.line	314	call         r18     4     1
+.line	315	div          r18    r7   k47 ; k47 = 2
+.line	315	sub          r18    r6   r18
+.line	315	settable     r15   k46   r18 ; k46 = "x_coord"
+.line	316	add          r18   r10    r7
+.line	316	sub          r10   r18   k49 ; k49 = 5
+.label	l154
+.line	310	tforcall     r11     2
+.line	310	tforloop     r13  l128
+.line	318	self         r11    r0   k50 ; k50 = "fill_progress"
+.line	318	move         r13    r2
+.line	318	move         r14    r1
+.line	318	gettable     r15    r3   k34 ; k34 = 1
+.line	318	call         r11     5     1
+.line	319	return        r0     1
+
+.function	main/f19
+
+.linedefined	321
+.lastlinedefined	346
+.numparams	3
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	10	true
+.upvalue	null	16	true
+.upvalue	null	5	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"is_small"
+.constant	k3	true
+.constant	k4	"is_donate"
+.constant	k5	"reskin"
+.constant	k6	"_reskin_icon"
+.constant	k7	"disabled"
+.constant	k8	"_model"
+.constant	k9	"is_trophy_taken"
+.constant	k10	"item_id"
+.constant	k11	"is_trophy_reward_avail"
+.constant	k12	"name"
+.constant	k13	"/images/animations/legend_item_back.nxa"
+.constant	k14	"scale"
+.constant	k15	0.34
+.constant	k16	"need_pulse"
+.constant	k17	"fill_event_reward"
+.constant	k18	"no_bliss"
+.constant	k19	"findWidget"
+.constant	k20	"reward_animation"
+.constant	k21	"object"
+.constant	k22	nil
+.constant	k23	"add_anim"
+.constant	k24	"setup_button_click"
+
+.line	322	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	322	self          r3    r3    k1 ; k1 = "server_time"
+.line	322	call          r3     2     2
+.line	323	newtable      r4     0     3
+.line	324	settable      r4    k2    k3 ; k3 = true
+.line	325	gettable      r5    r2    k4 ; k4 = "is_donate"
+.line	325	settable      r4    k4    r5 ; k4 = "is_donate"
+.line	326	gettable      r5    r0    k6 ; k6 = "_reskin_icon"
+.line	326	settable      r4    k5    r5 ; k5 = "reskin"
+.line	328	gettable      r5    r0    k8 ; k8 = "_model"
+.line	328	self          r5    r5    k9 ; k9 = "is_trophy_taken"
+.line	328	gettable      r7    r2   k10 ; k10 = "item_id"
+.line	328	call          r5     3     2
+.line	328	settable      r4    k7    r5 ; k7 = "disabled"
+.line	329	gettable      r5    r0    k8 ; k8 = "_model"
+.line	329	self          r5    r5   k11 ; k11 = "is_trophy_reward_ava" (truncated)
+.line	329	gettable      r7    r2   k10 ; k10 = "item_id"
+.line	329	move          r8    r3
+.line	329	call          r5     4     2
+.line	330	newtable      r6     0     3
+.line	331	settable      r6   k12   k13 ; k13 = "/images/animations/l" (truncated)
+.line	332	settable      r6   k14   k15 ; k15 = 0.34
+.line	333	settable      r6   k16    r5 ; k16 = "need_pulse"
+.line	336	gettabup      r7    u1   k17 ; k17 = "fill_event_reward"
+.line	336	move          r8    r1
+.line	336	move          r9    r2
+.line	336	move         r10    r4
+.line	336	call          r7     4     3
+.line	337	test          r7     0
+.line	337	jmp            0   l55
+.line	338	gettable      r9    r2    k4 ; k4 = "is_donate"
+.line	338	test          r9     0
+.line	338	jmp            0   l40
+.line	338	gettable      r9    r2    k4 ; k4 = "is_donate"
+.line	338	test          r9     0
+.line	338	jmp            0   l41
+.line	338	not           r9    r5
+.line	338	jmp            0   l41
+.line	338	loadbool      r9     0     1
+.label	l40
+.line	338	loadbool      r9     1     0
+.label	l41
+.line	338	settable      r6   k18    r9 ; k18 = "no_bliss"
+.line	339	self          r9    r7   k19 ; k19 = "findWidget"
+.line	339	loadk        r11   k20 ; k20 = "reward_animation"
+.line	339	call          r9     3     2
+.line	340	settable      r9   k21   k22 ; k22 = nil
+.line	341	gettabup     r10    u2   k23 ; k23 = "add_anim"
+.line	341	move         r11    r7
+.line	341	move         r12    r6
+.line	341	move         r13    r7
+.line	341	call         r10     4     1
+.line	342	gettabup     r10    u3   k24 ; k24 = "setup_button_click"
+.line	342	move         r11    r1
+.line	344	closure      r12    f0
+.line	342	call         r10     3     1
+.label	l55
+.line	346	return        r0     1
+
+.function	main/f19/f0
+
+.linedefined	342
+.lastlinedefined	344
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	true
+.upvalue	null	8	true
+.upvalue	null	2	true
+
+.constant	k0	"trophy_reward_click"
+
+.line	343	getupval      r1    u0
+.line	343	self          r1    r1    k0 ; k0 = "trophy_reward_click"
+.line	343	getupval      r3    u1
+.line	343	getupval      r4    u2
+.line	343	call          r1     4     1
+.line	344	return        r0     1
+
+.function	main/f20
+
+.linedefined	348
+.lastlinedefined	388
+.numparams	4
+.is_vararg	0
+.maxstacksize	22
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"progress"
+.constant	k3	"width"
+.constant	k4	"_model"
+.constant	k5	"state"
+.constant	k6	"save_scores"
+.constant	k7	"progressRange"
+.constant	k8	0
+.constant	k9	"progressPosition"
+.constant	k10	"ipairs"
+.constant	k11	"x_coord"
+
+.line	349	gettable      r4    r0    k0 ; k0 = "root"
+.line	349	self          r4    r4    k1 ; k1 = "findWidget"
+.line	349	loadk         r6    k2 ; k2 = "progress"
+.line	349	call          r4     3     2
+.line	349	gettable      r4    r4    k3 ; k3 = "width"
+.line	350	div           r5    r4    r2
+.line	351	gettable      r6    r0    k0 ; k0 = "root"
+.line	351	self          r6    r6    k1 ; k1 = "findWidget"
+.line	351	loadk         r8    k2 ; k2 = "progress"
+.line	351	call          r6     3     2
+.line	352	gettable      r7    r0    k4 ; k4 = "_model"
+.line	352	gettable      r7    r7    k5 ; k5 = "state"
+.line	352	gettable      r7    r7    k6 ; k6 = "save_scores"
+.line	353	settable      r6    k7    r2 ; k7 = "progressRange"
+.line	354	eq             0    r7    k8 ; k8 = 0
+.line	354	jmp            0   l19
+.line	355	settable      r6    k9    k8 ; k8 = 0
+.line	355	jmp            0   l89
+.label	l19
+.line	356	le             0    r2    r7
+.line	356	jmp            0   l23
+.line	357	settable      r6    k9    r2 ; k9 = "progressPosition"
+.line	357	jmp            0   l89
+.label	l23
+.line	359	loadnil       r8     0
+.line	360	loadbool      r9     0     0
+.line	361	gettabup     r10    u0   k10 ; k10 = "ipairs"
+.line	361	move         r11    r1
+.line	361	call         r10     2     4
+.line	361	jmp            0   l59
+.label	l29
+.line	362	gettable     r15   r14    k2 ; k2 = "progress"
+.line	362	le             0    r7   r15
+.line	362	jmp            0   l58
+.line	363	test          r8     0
+.line	363	jmp            0   l37
+.line	363	gettable     r15    r8   k11 ; k11 = "x_coord"
+.line	363	test         r15     1
+.line	363	jmp            0   l38
+.label	l37
+.line	363	loadk        r15    k8 ; k8 = 0
+.label	l38
+.line	364	test          r8     0
+.line	364	jmp            0   l43
+.line	364	gettable     r16    r8    k2 ; k2 = "progress"
+.line	364	test         r16     1
+.line	364	jmp            0   l44
+.label	l43
+.line	364	loadk        r16    k8 ; k8 = 0
+.label	l44
+.line	365	gettable     r17   r14    k2 ; k2 = "progress"
+.line	365	sub          r17   r17   r16
+.line	366	gettable     r18   r14   k11 ; k11 = "x_coord"
+.line	366	sub          r18   r18   r15
+.line	366	div          r18   r18    r5
+.line	367	div          r19   r18   r17
+.line	368	sub          r20    r7   r16
+.line	368	mul          r20   r19   r20
+.line	369	div          r21   r15    r5
+.line	369	add          r21   r21   r20
+.line	369	settable      r6    k9   r21 ; k9 = "progressPosition"
+.line	370	loadbool      r9     1     0
+.line	370	jmp            0   l61
+.line	371	jmp            0   l59
+.label	l58
+.line	373	move          r8   r14
+.label	l59
+.line	361	tforcall     r10     2
+.line	361	tforloop     r12   l29
+.label	l61
+.line	376	test          r9     1
+.line	376	jmp            0   l89
+.line	377	gettable     r10    r3    k2 ; k2 = "progress"
+.line	377	le             0    r7   r10
+.line	377	jmp            0   l89
+.line	378	test          r8     0
+.line	378	jmp            0   l71
+.line	378	gettable     r10    r8   k11 ; k11 = "x_coord"
+.line	378	test         r10     1
+.line	378	jmp            0   l72
+.label	l71
+.line	378	loadk        r10    k8 ; k8 = 0
+.label	l72
+.line	379	test          r8     0
+.line	379	jmp            0   l77
+.line	379	gettable     r11    r8    k2 ; k2 = "progress"
+.line	379	test         r11     1
+.line	379	jmp            0   l78
+.label	l77
+.line	379	loadk        r11    k8 ; k8 = 0
+.label	l78
+.line	380	gettable     r12    r3    k2 ; k2 = "progress"
+.line	380	sub          r12   r12   r11
+.line	381	gettable     r13    r3   k11 ; k11 = "x_coord"
+.line	381	sub          r13   r13   r10
+.line	381	div          r13   r13    r5
+.line	382	div          r14   r13   r12
+.line	383	sub          r15    r7   r11
+.line	383	mul          r15   r14   r15
+.line	384	div          r16   r10    r5
+.line	384	add          r16   r16   r15
+.line	384	settable      r6    k9   r16 ; k9 = "progressPosition"
+.label	l89
+.line	388	return        r0     1
+
+.function	main/f21
+
+.linedefined	390
+.lastlinedefined	411
+.numparams	3
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	14	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"_model"
+.constant	k3	"is_trophy_reward_avail"
+.constant	k4	"item_id"
+.constant	k5	"window"
+.constant	k6	"take_trophy_reward"
+.constant	k7	"update_trophy_road"
+.constant	k8	"is_donate"
+.constant	k9	"have_pass"
+.constant	k10	"show_pass_modal"
+.constant	k11	"progress"
+.constant	k12	"state"
+.constant	k13	"save_scores"
+.constant	k14	0
+.constant	k15	"format"
+.constant	k16	"TRSTR"
+.constant	k17	"treasure.trophy_counter_hint"
+.constant	k18	"count"
+.constant	k19	"get_reward_info"
+.constant	k20	"status"
+.constant	k21	"#0fe7ff"
+.constant	k22	"sb_popup"
+.constant	k23	"update_info"
+.constant	k24	"root"
+.constant	k25	"show_on_widget"
+
+.line	391	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	392	self          r4    r3    k1 ; k1 = "server_time"
+.line	392	call          r4     2     2
+.line	393	gettable      r5    r0    k2 ; k2 = "_model"
+.line	393	self          r5    r5    k3 ; k3 = "is_trophy_reward_ava" (truncated)
+.line	393	gettable      r7    r2    k4 ; k4 = "item_id"
+.line	393	move          r8    r4
+.line	393	call          r5     4     2
+.line	393	test          r5     0
+.line	393	jmp            0   l19
+.line	394	gettable      r5    r0    k5 ; k5 = "window"
+.line	394	self          r5    r5    k6 ; k6 = "take_trophy_reward"
+.line	394	move          r7    r1
+.line	394	gettable      r8    r2    k4 ; k4 = "item_id"
+.line	394	call          r5     4     1
+.line	395	self          r5    r0    k7 ; k7 = "update_trophy_road"
+.line	395	call          r5     2     1
+.line	395	jmp            0   l66
+.label	l19
+.line	396	gettable      r5    r2    k8 ; k8 = "is_donate"
+.line	396	test          r5     0
+.line	396	jmp            0   l32
+.line	396	gettable      r5    r0    k2 ; k2 = "_model"
+.line	396	self          r5    r5    k9 ; k9 = "have_pass"
+.line	396	move          r7    r4
+.line	396	call          r5     3     2
+.line	396	test          r5     1
+.line	396	jmp            0   l32
+.line	397	gettable      r5    r0    k5 ; k5 = "window"
+.line	397	self          r5    r5   k10 ; k10 = "show_pass_modal"
+.line	397	call          r5     2     1
+.line	397	jmp            0   l66
+.label	l32
+.line	399	gettable      r5    r2   k11 ; k11 = "progress"
+.line	399	gettable      r6    r0    k2 ; k2 = "_model"
+.line	399	gettable      r6    r6   k12 ; k12 = "state"
+.line	399	gettable      r6    r6   k13 ; k13 = "save_scores"
+.line	399	sub           r5    r5    r6
+.line	400	loadnil       r6     0
+.line	401	lt             0   k14    r5 ; k14 = 0
+.line	401	jmp            0   l48
+.line	402	gettabup      r7    u1   k15 ; k15 = "format"
+.line	402	newtable      r8     1     1
+.line	402	gettabup      r9    u2   k16 ; k16 = "TRSTR"
+.line	402	gettable      r9    r9   k17 ; k17 = "treasure.trophy_coun" (truncated)
+.line	402	settable      r8   k18    r5 ; k18 = "count"
+.line	402	setlist       r8     1     1
+.line	402	call          r7     2     2
+.line	402	move          r6    r7
+.label	l48
+.line	404	gettabup      r7    u3   k19 ; k19 = "get_reward_info"
+.line	404	move          r8    r2
+.line	404	call          r7     2     2
+.line	405	test          r6     0
+.line	405	jmp            0   l57
+.line	406	loadk         r8   k21 ; k21 = "#0fe7ff"
+.line	406	move          r9    r6
+.line	406	concat        r8    r8    r9
+.line	406	settable      r7   k20    r8 ; k20 = "status"
+.label	l57
+.line	408	gettable      r8    r0   k22 ; k22 = "sb_popup"
+.line	408	self          r8    r8   k23 ; k23 = "update_info"
+.line	408	move         r10    r7
+.line	408	call          r8     3     1
+.line	409	gettable      r8    r0   k22 ; k22 = "sb_popup"
+.line	409	gettable      r8    r8   k24 ; k24 = "root"
+.line	409	self          r8    r8   k25 ; k25 = "show_on_widget"
+.line	409	move         r10    r1
+.line	409	call          r8     3     1
+.label	l66
+.line	411	return        r0     1
+
+.function	main/f22
+
+.linedefined	432
+.lastlinedefined	516
+.numparams	1
+.is_vararg	0
+.maxstacksize	36
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	2	true
+.upvalue	null	5	true
+.upvalue	null	19	true
+.upvalue	null	20	true
+.upvalue	null	0	false
+.upvalue	null	17	true
+.upvalue	null	10	true
+.upvalue	null	18	true
+.upvalue	null	21	true
+.upvalue	null	4	true
+.upvalue	null	0	true
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"road_content"
+.constant	k3	"_road_scroll"
+.constant	k4	"scroll_list"
+.constant	k5	"treasure_levels"
+.constant	k6	"by_id_sorted"
+.constant	k7	1
+.constant	k8	"get_treasure_image"
+.constant	k9	"road_bg_"
+.constant	k10	"_reskin"
+.constant	k11	"canvasSize"
+.constant	k12	"MyGUI"
+.constant	k13	"IntSize"
+.constant	k14	"width"
+.constant	k15	"road_bg_container"
+.constant	k16	"road_anim_container"
+.constant	k17	"road_scores_container"
+.constant	k18	"size"
+.constant	k19	"create_image_widget"
+.constant	k20	"w"
+.constant	k21	"h"
+.constant	k22	"position"
+.constant	k23	"IntPoint"
+.constant	k24	0
+.constant	k25	"image"
+.constant	k26	"math"
+.constant	k27	"random"
+.constant	k28	"levels_skeletons"
+.constant	k29	"levels_widgets"
+.constant	k30	20
+.constant	k31	5
+.constant	k32	2
+.constant	k33	"createWidgetS"
+.constant	k34	"WidgetStyle"
+.constant	k35	"Overlapped"
+.constant	k36	"SceneObjectWidget"
+.constant	k37	"ng_common_object"
+.constant	k38	"IntCoord"
+.constant	k39	"Align"
+.constant	k40	""
+.constant	k41	"load_skeleton_animation"
+.constant	k42	"skelet"
+.constant	k43	"/images/animations/treasure_road_point.nxa"
+.constant	k44	"scale"
+.constant	k45	0.5
+.constant	k46	"Sandbox"
+.constant	k47	"ContainerBlend"
+.constant	k48	"GetTransformModificator"
+.constant	k49	"Translate"
+.constant	k50	"Vector2f"
+.constant	k51	"height"
+.constant	k52	"AddObject"
+.constant	k53	"container"
+.constant	k54	"thread"
+.constant	k55	"AddThread"
+.constant	k56	"controller"
+.constant	k57	"object"
+.constant	k58	"new"
+.constant	k59	"TextBox"
+.constant	k60	"Font"
+.constant	k61	"fonts"
+.constant	k62	"main_12_ol"
+.constant	k63	"FontAlign"
+.constant	k64	"ALIGN_CENTER"
+.constant	k65	"TextDrawAttributes"
+.constant	k66	"SetPassColor"
+.constant	k67	"Outline"
+.constant	k68	"Color"
+.constant	k69	0.75
+.constant	k70	"Shadow"
+.constant	k71	"DrawAttributes"
+.constant	k72	"Text"
+.constant	k73	"Pos"
+.constant	k74	-7
+.constant	k75	"update_road"
+.constant	k76	"fill_final_reward"
+
+.line	433	gettable      r1    r0    k0 ; k0 = "root"
+.line	433	self          r1    r1    k1 ; k1 = "findWidget"
+.line	433	loadk         r3    k2 ; k2 = "road_content"
+.line	433	call          r1     3     2
+.line	434	gettable      r2    r0    k3 ; k3 = "_road_scroll"
+.line	434	test          r2     1
+.line	434	jmp            0  l231
+.line	435	self          r2    r1    k1 ; k1 = "findWidget"
+.line	435	loadk         r4    k4 ; k4 = "scroll_list"
+.line	435	call          r2     3     2
+.line	435	settable      r0    k3    r2 ; k3 = "_road_scroll"
+.line	436	gettabup      r2    u0    k5 ; k5 = "treasure_levels"
+.line	436	gettable      r2    r2    k6 ; k6 = "by_id_sorted"
+.line	436	len           r2    r2
+.line	437	newtable      r3     0     0
+.line	438	loadk         r4    k7 ; k7 = 1
+.label	l17
+.line	439	test          r4     0
+.line	439	jmp            0   l32
+.line	440	gettabup      r5    u1    k8 ; k8 = "get_treasure_image"
+.line	440	loadk         r6    k9 ; k9 = "road_bg_"
+.line	440	move          r7    r4
+.line	440	concat        r6    r6    r7
+.line	440	gettable      r7    r0   k10 ; k10 = "_reskin"
+.line	440	call          r5     3     2
+.line	441	test          r5     0
+.line	441	jmp            0   l30
+.line	442	settable      r3    r4    r5
+.line	443	add           r4    r4    k7 ; k7 = 1
+.line	443	jmp            0   l17
+.label	l30
+.line	445	loadnil       r4     0
+.line	446	jmp            0   l17
+.label	l32
+.line	448	getupval      r5    u2
+.line	449	mul           r6    r2    r5
+.line	449	getupval      r7    u3
+.line	449	add           r6    r6    r7
+.line	450	gettable      r7    r0    k3 ; k3 = "_road_scroll"
+.line	450	gettabup      r8    u4   k12 ; k12 = "MyGUI"
+.line	450	gettable      r8    r8   k13 ; k13 = "IntSize"
+.line	450	gettable      r9    r0    k3 ; k3 = "_road_scroll"
+.line	450	gettable      r9    r9   k14 ; k14 = "width"
+.line	450	move         r10    r6
+.line	450	call          r8     3     2
+.line	450	settable      r7   k11    r8 ; k11 = "canvasSize"
+.line	451	gettable      r7    r0    k3 ; k3 = "_road_scroll"
+.line	451	self          r7    r7    k1 ; k1 = "findWidget"
+.line	451	loadk         r9   k15 ; k15 = "road_bg_container"
+.line	451	call          r7     3     2
+.line	452	gettable      r8    r0    k3 ; k3 = "_road_scroll"
+.line	452	self          r8    r8    k1 ; k1 = "findWidget"
+.line	452	loadk        r10   k16 ; k16 = "road_anim_container"
+.line	452	call          r8     3     2
+.line	453	gettable      r9    r0    k3 ; k3 = "_road_scroll"
+.line	453	self          r9    r9    k1 ; k1 = "findWidget"
+.line	453	loadk        r11   k17 ; k17 = "road_scores_containe" (truncated)
+.line	453	call          r9     3     2
+.line	454	gettabup     r10    u4   k12 ; k12 = "MyGUI"
+.line	454	gettable     r10   r10   k13 ; k13 = "IntSize"
+.line	454	gettable     r11    r0    k3 ; k3 = "_road_scroll"
+.line	454	gettable     r11   r11   k14 ; k14 = "width"
+.line	454	move         r12    r6
+.line	454	call         r10     3     2
+.line	454	settable      r7   k18   r10 ; k18 = "size"
+.line	455	gettabup     r10    u4   k12 ; k12 = "MyGUI"
+.line	455	gettable     r10   r10   k13 ; k13 = "IntSize"
+.line	455	gettable     r11    r0    k3 ; k3 = "_road_scroll"
+.line	455	gettable     r11   r11   k14 ; k14 = "width"
+.line	455	move         r12    r6
+.line	455	call         r10     3     2
+.line	455	settable      r8   k18   r10 ; k18 = "size"
+.line	456	gettabup     r10    u4   k12 ; k12 = "MyGUI"
+.line	456	gettable     r10   r10   k13 ; k13 = "IntSize"
+.line	456	gettable     r11    r0    k3 ; k3 = "_road_scroll"
+.line	456	gettable     r11   r11   k14 ; k14 = "width"
+.line	456	move         r12    r6
+.line	456	call         r10     3     2
+.line	456	settable      r9   k18   r10 ; k18 = "size"
+.line	458	getupval     r10    u5
+.line	458	sub          r10    r6   r10
+.line	459	len          r11    r3
+.label	l80
+.line	460	getupval     r12    u5
+.line	460	unm          r12   r12
+.line	460	lt             0   r12   r10
+.line	460	jmp            0  l108
+.line	461	gettabup     r12    u6   k19 ; k19 = "create_image_widget"
+.line	461	move         r13    r7
+.line	461	newtable     r14     0     2
+.line	461	getupval     r15    u7
+.line	461	settable     r14   k20   r15 ; k20 = "w"
+.line	461	getupval     r15    u5
+.line	461	settable     r14   k21   r15 ; k21 = "h"
+.line	461	call         r12     3     2
+.line	462	gettabup     r13    u4   k12 ; k12 = "MyGUI"
+.line	462	gettable     r13   r13   k23 ; k23 = "IntPoint"
+.line	462	loadk        r14   k24 ; k24 = 0
+.line	462	move         r15   r10
+.line	462	call         r13     3     2
+.line	462	settable     r12   k22   r13 ; k22 = "position"
+.line	463	gettabup     r13    u4   k26 ; k26 = "math"
+.line	463	gettable     r13   r13   k27 ; k27 = "random"
+.line	463	loadk        r14    k7 ; k7 = 1
+.line	463	move         r15   r11
+.line	463	call         r13     3     2
+.line	463	gettable     r13    r3   r13
+.line	463	settable     r12   k25   r13 ; k25 = "image"
+.line	464	getupval     r13    u5
+.line	464	sub          r10   r10   r13
+.line	464	jmp            0   l80
+.label	l108
+.line	468	newtable     r12     0     0
+.line	468	settable      r0   k28   r12 ; k28 = "levels_skeletons"
+.line	469	newtable     r12     0     0
+.line	469	settable      r0   k29   r12 ; k29 = "levels_widgets"
+.line	470	loadk        r12   k30 ; k30 = 20
+.line	471	move         r10    r6
+.line	472	loadk        r13   k24 ; k24 = 0
+.line	473	loadk        r14    k7 ; k7 = 1
+.line	473	move         r15    r2
+.line	473	loadk        r16    k7 ; k7 = 1
+.line	473	forprep      r14  l230
+.label	l119
+.line	474	add          r13   r13    k7 ; k7 = 1
+.line	475	lt             0   k31   r13 ; k31 = 5
+.line	475	jmp            0  l125
+.line	476	sub          r13   r13   k31 ; k31 = 5
+.line	477	getupval     r18    u5
+.line	477	sub          r10   r10   r18
+.label	l125
+.line	479	mod          r18   r17   k31 ; k31 = 5
+.line	480	eq             0   r18   k24 ; k24 = 0
+.line	480	jmp            0  l129
+.line	481	loadk        r18   k31 ; k31 = 5
+.label	l129
+.line	483	gettabup     r19    u8   r18
+.line	484	gettable     r20   r19    k7 ; k7 = 1
+.line	485	gettable     r21   r19   k32 ; k32 = 2
+.line	485	sub          r21   r10   r21
+.line	485	sub          r21   r21   r12
+.line	486	self         r22    r8   k33 ; k33 = "createWidgetS"
+.line	486	gettabup     r24    u4   k12 ; k12 = "MyGUI"
+.line	486	gettable     r24   r24   k34 ; k34 = "WidgetStyle"
+.line	486	gettable     r24   r24   k35 ; k35 = "Overlapped"
+.line	486	loadk        r25   k36 ; k36 = "SceneObjectWidget"
+.line	486	loadk        r26   k37 ; k37 = "ng_common_object"
+.line	486	gettabup     r27    u4   k12 ; k12 = "MyGUI"
+.line	486	gettable     r27   r27   k38 ; k38 = "IntCoord"
+.line	486	move         r28   r20
+.line	486	move         r29   r21
+.line	486	move         r30   r12
+.line	486	move         r31   r12
+.line	486	call         r27     5     2
+.line	486	gettabup     r28    u4   k12 ; k12 = "MyGUI"
+.line	486	gettable     r28   r28   k39 ; k39 = "Align"
+.line	486	call         r28     1     2
+.line	486	loadk        r29   k40 ; k40 = ""
+.line	486	call         r22     8     2
+.line	487	gettabup     r23    u9   k41 ; k41 = "load_skeleton_animat" (truncated)
+.line	487	newtable     r24     0     2
+.line	488	settable     r24   k42   k43 ; k43 = "/images/animations/t" (truncated)
+.line	489	settable     r24   k44   k45 ; k45 = 0.5
+.line	487	call         r23     2     2
+.line	491	gettabup     r24    u4   k46 ; k46 = "Sandbox"
+.line	491	gettable     r24   r24   k47 ; k47 = "ContainerBlend"
+.line	491	call         r24     1     2
+.line	492	self         r25   r24   k48 ; k48 = "GetTransformModifica" (truncated)
+.line	492	call         r25     2     2
+.line	493	gettabup     r26    u4   k46 ; k46 = "Sandbox"
+.line	493	gettable     r26   r26   k50 ; k50 = "Vector2f"
+.line	493	gettable     r27   r22   k14 ; k14 = "width"
+.line	493	div          r27   r27   k32 ; k32 = 2
+.line	493	gettable     r28   r22   k51 ; k51 = "height"
+.line	493	div          r28   r28   k32 ; k32 = 2
+.line	493	call         r26     3     2
+.line	493	settable     r25   k49   r26 ; k49 = "Translate"
+.line	494	self         r26   r24   k52 ; k52 = "AddObject"
+.line	494	gettable     r28   r23   k53 ; k53 = "container"
+.line	494	call         r26     3     1
+.line	495	gettable     r26    r0   k54 ; k54 = "thread"
+.line	495	self         r26   r26   k55 ; k55 = "AddThread"
+.line	495	gettable     r28   r23   k56 ; k56 = "controller"
+.line	495	call         r26     3     1
+.line	496	gettable     r26    r0   k28 ; k28 = "levels_skeletons"
+.line	496	settable     r26   r17   r23
+.line	497	gettable     r26    r0   k29 ; k29 = "levels_widgets"
+.line	497	settable     r26   r17   r22
+.line	498	settable     r22   k57   r24 ; k57 = "object"
+.line	500	gettabup     r26   u10   k58 ; k58 = "new"
+.line	500	newtable     r27     1     2
+.line	500	gettabup     r28    u4   k46 ; k46 = "Sandbox"
+.line	500	gettable     r28   r28   k59 ; k59 = "TextBox"
+.line	500	call         r28     1     2
+.line	501	gettabup     r29    u4   k61 ; k61 = "fonts"
+.line	501	gettable     r29   r29   k62 ; k62 = "main_12_ol"
+.line	501	settable     r27   k60   r29 ; k60 = "Font"
+.line	502	gettabup     r29    u4   k46 ; k46 = "Sandbox"
+.line	502	gettable     r29   r29   k63 ; k63 = "FontAlign"
+.line	502	gettable     r29   r29   k64 ; k64 = "ALIGN_CENTER"
+.line	502	settable     r27   k39   r29 ; k39 = "Align"
+.line	503	setlist      r27     1     1
+.line	500	call         r26     2     2
+.line	504	gettabup     r27    u4   k46 ; k46 = "Sandbox"
+.line	504	gettable     r27   r27   k65 ; k65 = "TextDrawAttributes"
+.line	504	call         r27     1     2
+.line	505	self         r28   r27   k66 ; k66 = "SetPassColor"
+.line	505	loadk        r30   k67 ; k67 = "Outline"
+.line	505	gettabup     r31    u4   k46 ; k46 = "Sandbox"
+.line	505	gettable     r31   r31   k68 ; k68 = "Color"
+.line	505	loadk        r32   k24 ; k24 = 0
+.line	505	loadk        r33   k24 ; k24 = 0
+.line	505	loadk        r34   k24 ; k24 = 0
+.line	505	loadk        r35   k69 ; k69 = 0.75
+.line	505	call         r31     5     0
+.line	505	call         r28     0     1
+.line	506	self         r28   r27   k66 ; k66 = "SetPassColor"
+.line	506	loadk        r30   k70 ; k70 = "Shadow"
+.line	506	gettabup     r31    u4   k46 ; k46 = "Sandbox"
+.line	506	gettable     r31   r31   k68 ; k68 = "Color"
+.line	506	loadk        r32   k24 ; k24 = 0
+.line	506	loadk        r33   k24 ; k24 = 0
+.line	506	loadk        r34   k24 ; k24 = 0
+.line	506	loadk        r35   k69 ; k69 = 0.75
+.line	506	call         r31     5     0
+.line	506	call         r28     0     1
+.line	507	settable     r26   k71   r27 ; k71 = "DrawAttributes"
+.line	508	settable     r26   k72   r17 ; k72 = "Text"
+.line	509	gettabup     r28    u4   k46 ; k46 = "Sandbox"
+.line	509	gettable     r28   r28   k50 ; k50 = "Vector2f"
+.line	509	loadk        r29   k24 ; k24 = 0
+.line	509	loadk        r30   k74 ; k74 = -7
+.line	509	call         r28     3     2
+.line	509	settable     r26   k73   r28 ; k73 = "Pos"
+.line	510	self         r28   r24   k52 ; k52 = "AddObject"
+.line	510	move         r30   r26
+.line	510	call         r28     3     1
+.label	l230
+.line	473	forloop      r14  l119
+.label	l231
+.line	514	self          r2    r0   k75 ; k75 = "update_road"
+.line	514	call          r2     2     1
+.line	515	self          r2    r0   k76 ; k76 = "fill_final_reward"
+.line	515	call          r2     2     1
+.line	516	return        r0     1
+
+.function	main/f23
+
+.linedefined	518
+.lastlinedefined	530
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"_model"
+.constant	k1	"state"
+.constant	k2	"level"
+.constant	k3	"ipairs"
+.constant	k4	"levels_skeletons"
+.constant	k5	"controller"
+.constant	k6	"StartAnimation"
+.constant	k7	"2_idle"
+.constant	k8	0
+.constant	k9	"1_idle"
+.constant	k10	"0_idle"
+.constant	k11	"update_road_scroll"
+
+.line	519	gettable      r2    r0    k0 ; k0 = "_model"
+.line	519	gettable      r2    r2    k1 ; k1 = "state"
+.line	519	gettable      r2    r2    k2 ; k2 = "level"
+.line	520	gettabup      r3    u0    k3 ; k3 = "ipairs"
+.line	520	gettable      r4    r0    k4 ; k4 = "levels_skeletons"
+.line	520	call          r3     2     4
+.line	520	jmp            0   l29
+.label	l8
+.line	521	lt             0    r6    r2
+.line	521	jmp            0   l16
+.line	522	gettable      r8    r7    k5 ; k5 = "controller"
+.line	522	self          r8    r8    k6 ; k6 = "StartAnimation"
+.line	522	loadk        r10    k7 ; k7 = "2_idle"
+.line	522	loadk        r11    k8 ; k8 = 0
+.line	522	call          r8     4     1
+.line	522	jmp            0   l29
+.label	l16
+.line	523	eq             0    r6    r2
+.line	523	jmp            0   l24
+.line	524	gettable      r8    r7    k5 ; k5 = "controller"
+.line	524	self          r8    r8    k6 ; k6 = "StartAnimation"
+.line	524	loadk        r10    k9 ; k9 = "1_idle"
+.line	524	loadk        r11    k8 ; k8 = 0
+.line	524	call          r8     4     1
+.line	524	jmp            0   l29
+.label	l24
+.line	526	gettable      r8    r7    k5 ; k5 = "controller"
+.line	526	self          r8    r8    k6 ; k6 = "StartAnimation"
+.line	526	loadk        r10   k10 ; k10 = "0_idle"
+.line	526	loadk        r11    k8 ; k8 = 0
+.line	526	call          r8     4     1
+.label	l29
+.line	520	tforcall      r3     2
+.line	520	tforloop      r5    l8
+.line	529	self          r3    r0   k11 ; k11 = "update_road_scroll"
+.line	529	move          r5    r1
+.line	529	call          r3     3     1
+.line	530	return        r0     1
+
+.function	main/f24
+
+.linedefined	532
+.lastlinedefined	544
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	2	true
+.upvalue	null	19	true
+.upvalue	null	20	true
+
+.constant	k0	"_model"
+.constant	k1	"state"
+.constant	k2	"level"
+.constant	k3	"treasure_levels"
+.constant	k4	"by_id_sorted"
+.constant	k5	0
+.constant	k6	"road_scroll_animated"
+.constant	k7	"_road_scroll"
+.constant	k8	"scroll"
+
+.line	533	gettable      r2    r0    k0 ; k0 = "_model"
+.line	533	gettable      r2    r2    k1 ; k1 = "state"
+.line	533	gettable      r2    r2    k2 ; k2 = "level"
+.line	534	gettabup      r3    u0    k3 ; k3 = "treasure_levels"
+.line	534	gettable      r3    r3    k4 ; k4 = "by_id_sorted"
+.line	534	len           r3    r3
+.line	535	sub           r4    r3    r2
+.line	535	getupval      r5    u1
+.line	535	mul           r4    r4    r5
+.line	535	getupval      r5    u2
+.line	535	sub           r4    r4    r5
+.line	536	lt             0    r4    k5 ; k5 = 0
+.line	536	jmp            0   l15
+.line	537	loadk         r4    k5 ; k5 = 0
+.label	l15
+.line	539	test          r1     0
+.line	539	jmp            0   l21
+.line	540	self          r5    r0    k6 ; k6 = "road_scroll_animated"
+.line	540	move          r7    r4
+.line	540	call          r5     3     1
+.line	540	jmp            0   l23
+.label	l21
+.line	542	gettable      r5    r0    k7 ; k7 = "_road_scroll"
+.line	542	settable      r5    k8    r4 ; k8 = "scroll"
+.label	l23
+.line	544	return        r0     1
+
+.function	main/f25
+
+.linedefined	546
+.lastlinedefined	565
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"_road_scroll"
+.constant	k1	"math"
+.constant	k2	"abs"
+.constant	k3	"scroll"
+.constant	k4	500
+.constant	k5	1
+.constant	k6	2
+.constant	k7	-1
+.constant	k8	0
+.constant	k9	"coroutine"
+.constant	k10	"yield"
+
+.line	547	gettable      r2    r0    k0 ; k0 = "_road_scroll"
+.line	548	gettabup      r3    u0    k1 ; k1 = "math"
+.line	548	gettable      r3    r3    k2 ; k2 = "abs"
+.line	548	gettable      r4    r2    k3 ; k3 = "scroll"
+.line	548	sub           r4    r1    r4
+.line	548	call          r3     2     2
+.line	549	lt             0    r3    k4 ; k4 = 500
+.line	549	jmp            0   l12
+.line	549	loadk         r4    k5 ; k5 = 1
+.line	549	test          r4     1
+.line	549	jmp            0   l13
+.label	l12
+.line	549	loadk         r4    k6 ; k6 = 2
+.label	l13
+.line	550	div           r5    r3    r4
+.line	551	gettable      r6    r2    k3 ; k3 = "scroll"
+.line	551	lt             0    r6    r1
+.line	551	jmp            0   l20
+.line	551	loadk         r6    k5 ; k5 = 1
+.line	551	test          r6     1
+.line	551	jmp            0   l21
+.label	l20
+.line	551	loadk         r6    k7 ; k7 = -1
+.label	l21
+.line	552	loadk         r7    k8 ; k8 = 0
+.label	l22
+.line	553	lt             0    r7    r4
+.line	553	jmp            0   l47
+.line	554	gettabup      r8    u0    k9 ; k9 = "coroutine"
+.line	554	gettable      r8    r8   k10 ; k10 = "yield"
+.line	554	call          r8     1     2
+.line	555	add           r7    r7    r8
+.line	556	mul           r9    r8    r5
+.line	557	gettable     r10    r2    k3 ; k3 = "scroll"
+.line	557	mul          r11    r9    r6
+.line	557	add          r10   r10   r11
+.line	557	settable      r2    k3   r10 ; k3 = "scroll"
+.line	558	lt             0    k8    r6 ; k8 = 0
+.line	558	jmp            0   l40
+.line	558	gettable     r10    r2    k3 ; k3 = "scroll"
+.line	558	lt             0    r1   r10
+.line	558	jmp            0   l40
+.line	559	settable      r2    k3    r1 ; k3 = "scroll"
+.line	559	jmp            0   l22
+.label	l40
+.line	560	lt             0    r6    k8 ; k8 = 0
+.line	560	jmp            0   l22
+.line	560	gettable     r10    r2    k3 ; k3 = "scroll"
+.line	560	lt             0   r10    r1
+.line	560	jmp            0   l22
+.line	561	settable      r2    k3    r1 ; k3 = "scroll"
+.line	562	jmp            0   l22
+.label	l47
+.line	564	settable      r2    k3    r1 ; k3 = "scroll"
+.line	565	return        r0     1
+
+.function	main/f26
+
+.linedefined	567
+.lastlinedefined	578
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	11	true
+.upvalue	null	10	true
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"road_content"
+.constant	k3	"final_reward"
+.constant	k4	"_model"
+.constant	k5	"get_final_reward"
+.constant	k6	"string_type"
+.constant	k7	"reward_type"
+.constant	k8	"_tostring"
+.constant	k9	"_season"
+.constant	k10	"final_reward_type"
+.constant	k11	"fill_event_reward"
+.constant	k12	"is_small"
+.constant	k13	true
+.constant	k14	"reskin"
+.constant	k15	"reskin_icon"
+.constant	k16	"eventMouseButtonPressed"
+
+.line	568	gettable      r1    r0    k0 ; k0 = "root"
+.line	568	self          r1    r1    k1 ; k1 = "findWidget"
+.line	568	loadk         r3    k2 ; k2 = "road_content"
+.line	568	call          r1     3     2
+.line	568	self          r1    r1    k1 ; k1 = "findWidget"
+.line	568	loadk         r3    k3 ; k3 = "final_reward"
+.line	568	call          r1     3     2
+.line	569	gettable      r2    r0    k4 ; k4 = "_model"
+.line	569	self          r2    r2    k5 ; k5 = "get_final_reward"
+.line	569	call          r2     2     2
+.line	570	gettabup      r3    u0    k7 ; k7 = "reward_type"
+.line	570	gettable      r3    r3    k8 ; k8 = "_tostring"
+.line	570	gettable      r4    r0    k9 ; k9 = "_season"
+.line	570	gettable      r4    r4   k10 ; k10 = "final_reward_type"
+.line	570	gettable      r3    r3    r4
+.line	570	settable      r2    k6    r3 ; k6 = "string_type"
+.line	571	gettabup      r3    u1   k11 ; k11 = "fill_event_reward"
+.line	571	move          r4    r1
+.line	571	move          r5    r2
+.line	571	newtable      r6     0     2
+.line	572	settable      r6   k12   k13 ; k13 = true
+.line	573	gettable      r7    r0   k15 ; k15 = "reskin_icon"
+.line	573	settable      r6   k14    r7 ; k14 = "reskin"
+.line	571	call          r3     4     1
+.line	575	self          r3    r1   k16 ; k16 = "eventMouseButtonPres" (truncated)
+.line	577	closure       r5    f0
+.line	575	call          r3     3     1
+.line	578	return        r0     1
+
+.function	main/f26/f0
+
+.linedefined	575
+.lastlinedefined	577
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	true
+.upvalue	null	2	false
+
+.constant	k0	"popup"
+.constant	k1	"show_on_widget"
+.constant	k2	"TRSTR"
+.constant	k3	"treasure.road.final_reward.descr"
+
+.line	576	gettabup      r1    u0    k0 ; k0 = "popup"
+.line	576	self          r1    r1    k1 ; k1 = "show_on_widget"
+.line	576	move          r3    r0
+.line	576	gettabup      r4    u1    k2 ; k2 = "TRSTR"
+.line	576	gettable      r4    r4    k3 ; k3 = "treasure.road.final_" (truncated)
+.line	576	call          r1     4     1
+.line	577	return        r0     1
+
+.function	main/f27
+
+.linedefined	583
+.lastlinedefined	597
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"buttons_setup"
+.constant	k1	true
+.constant	k2	"root"
+.constant	k3	"findWidget"
+.constant	k4	"start_bnt"
+.constant	k5	"setup_button_click"
+.constant	k6	"complete_bnt"
+.constant	k7	"update_button"
+
+.line	584	gettable      r1    r0    k0 ; k0 = "buttons_setup"
+.line	584	test          r1     1
+.line	584	jmp            0   l21
+.line	585	settable      r0    k0    k1 ; k1 = true
+.line	586	gettable      r1    r0    k2 ; k2 = "root"
+.line	586	self          r1    r1    k3 ; k3 = "findWidget"
+.line	586	loadk         r3    k4 ; k4 = "start_bnt"
+.line	586	call          r1     3     2
+.line	587	gettabup      r2    u0    k5 ; k5 = "setup_button_click"
+.line	587	move          r3    r1
+.line	589	closure       r4    f0
+.line	587	call          r2     3     1
+.line	590	gettable      r2    r0    k2 ; k2 = "root"
+.line	590	self          r2    r2    k3 ; k3 = "findWidget"
+.line	590	loadk         r4    k6 ; k6 = "complete_bnt"
+.line	590	call          r2     3     2
+.line	591	gettabup      r3    u0    k5 ; k5 = "setup_button_click"
+.line	591	move          r4    r2
+.line	593	closure       r5    f1
+.line	591	call          r3     3     1
+.label	l21
+.line	596	self          r1    r0    k7 ; k7 = "update_button"
+.line	596	call          r1     2     1
+.line	597	return        r0     1
+
+.function	main/f27/f0
+
+.linedefined	587
+.lastlinedefined	589
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"on_start_click"
+
+.line	588	getupval      r1    u0
+.line	588	self          r1    r1    k0 ; k0 = "on_start_click"
+.line	588	move          r3    r0
+.line	588	call          r1     3     1
+.line	589	return        r0     1
+
+.function	main/f27/f1
+
+.linedefined	591
+.lastlinedefined	593
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"on_complete_click"
+
+.line	592	getupval      r1    u0
+.line	592	self          r1    r1    k0 ; k0 = "on_complete_click"
+.line	592	move          r3    r0
+.line	592	call          r1     3     1
+.line	593	return        r0     1
+
+.function	main/f28
+
+.linedefined	599
+.lastlinedefined	628
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	6	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	5	true
+
+.constant	k0	"window"
+.constant	k1	"is_online"
+.constant	k2	"root"
+.constant	k3	"findWidget"
+.constant	k4	"start_bnt"
+.constant	k5	"visible"
+.constant	k6	"_state"
+.constant	k7	"s_none"
+.constant	k8	"attempts_btn_lb"
+.constant	k9	"instance"
+.constant	k10	"server_time"
+.constant	k11	"_model"
+.constant	k12	"get_attempts"
+.constant	k13	1
+.constant	k14	"colors"
+.constant	k15	"insufficient"
+.constant	k16	""
+.constant	k17	"caption"
+.constant	k18	"format"
+.constant	k19	"TRSTR"
+.constant	k20	"treasure.s_none.to_play"
+.constant	k21	"amount"
+.constant	k22	"#ffffff"
+.constant	k23	"attempts_icon"
+.constant	k24	"image"
+.constant	k25	"get_treasure_image"
+.constant	k26	"attempts"
+.constant	k27	"_reskin_icon"
+.constant	k28	"center_widgets_in_container_h"
+.constant	k29	0
+.constant	k30	"stateSelected"
+.constant	k31	"complete_bnt"
+.constant	k32	"state"
+.constant	k33	"level"
+.constant	k34	"s_active"
+.constant	k35	"s_ready"
+.constant	k36	true
+.constant	k37	false
+
+.line	600	gettable      r1    r0    k0 ; k0 = "window"
+.line	600	gettable      r1    r1    k1 ; k1 = "is_online"
+.line	602	gettable      r2    r0    k2 ; k2 = "root"
+.line	602	self          r2    r2    k3 ; k3 = "findWidget"
+.line	602	loadk         r4    k4 ; k4 = "start_bnt"
+.line	602	call          r2     3     2
+.line	603	gettable      r3    r0    k6 ; k6 = "_state"
+.line	603	gettable      r4    r0    k0 ; k0 = "window"
+.line	603	gettable      r4    r4    k7 ; k7 = "s_none"
+.line	603	eq             1    r3    r4
+.line	603	jmp            0   l13
+.line	603	loadbool      r3     0     1
+.label	l13
+.line	603	loadbool      r3     1     0
+.line	603	settable      r2    k5    r3 ; k5 = "visible"
+.line	604	gettable      r3    r2    k5 ; k5 = "visible"
+.line	604	test          r3     0
+.line	604	jmp            0   l64
+.line	605	self          r3    r2    k3 ; k3 = "findWidget"
+.line	605	loadk         r5    k8 ; k8 = "attempts_btn_lb"
+.line	605	call          r3     3     2
+.line	606	gettabup      r4    u0    k9 ; k9 = "instance"
+.line	606	self          r4    r4   k10 ; k10 = "server_time"
+.line	606	call          r4     2     2
+.line	607	gettable      r5    r0   k11 ; k11 = "_model"
+.line	607	self          r5    r5   k12 ; k12 = "get_attempts"
+.line	607	move          r7    r4
+.line	607	call          r5     3     3
+.line	608	lt             0    r5   k13 ; k13 = 1
+.line	608	jmp            0   l34
+.line	608	gettabup      r7    u1   k14 ; k14 = "colors"
+.line	608	gettable      r7    r7   k15 ; k15 = "insufficient"
+.line	608	test          r7     1
+.line	608	jmp            0   l35
+.label	l34
+.line	608	loadk         r7   k16 ; k16 = ""
+.label	l35
+.line	609	gettabup      r8    u2   k18 ; k18 = "format"
+.line	609	newtable      r9     1     1
+.line	610	gettabup     r10    u3   k19 ; k19 = "TRSTR"
+.line	610	gettable     r10   r10   k20 ; k20 = "treasure.s_none.to_p" (truncated)
+.line	611	move         r11    r7
+.line	611	loadk        r12   k13 ; k13 = 1
+.line	611	loadk        r13   k22 ; k22 = "#ffffff"
+.line	611	concat       r11   r11   r13
+.line	611	settable      r9   k21   r11 ; k21 = "amount"
+.line	612	setlist       r9     1     1
+.line	609	call          r8     2     2
+.line	612	settable      r3   k17    r8 ; k17 = "caption"
+.line	613	self          r8    r2    k3 ; k3 = "findWidget"
+.line	613	loadk        r10   k23 ; k23 = "attempts_icon"
+.line	613	call          r8     3     2
+.line	614	gettabup      r9    u4   k25 ; k25 = "get_treasure_image"
+.line	614	loadk        r10   k26 ; k26 = "attempts"
+.line	614	gettable     r11    r0   k27 ; k27 = "_reskin_icon"
+.line	614	call          r9     3     2
+.line	614	settable      r8   k24    r9 ; k24 = "image"
+.line	615	gettabup      r9    u4   k28 ; k28 = "center_widgets_in_co" (truncated)
+.line	615	move         r10    r2
+.line	615	newtable     r11     2     0
+.line	615	move         r12    r3
+.line	615	move         r13    r8
+.line	615	setlist      r11     2     1
+.line	615	loadk        r12   k29 ; k29 = 0
+.line	615	call          r9     4     1
+.line	616	settable      r2   k30    r1 ; k30 = "stateSelected"
+.label	l64
+.line	619	gettable      r3    r0    k2 ; k2 = "root"
+.line	619	self          r3    r3    k3 ; k3 = "findWidget"
+.line	619	loadk         r5   k31 ; k31 = "complete_bnt"
+.line	619	call          r3     3     2
+.line	620	gettable      r4    r0   k11 ; k11 = "_model"
+.line	620	gettable      r4    r4   k32 ; k32 = "state"
+.line	620	gettable      r4    r4   k33 ; k33 = "level"
+.line	620	lt             0   k13    r4 ; k13 = 1
+.line	620	jmp            0   l85
+.line	620	gettable      r4    r0    k6 ; k6 = "_state"
+.line	620	gettable      r5    r0    k0 ; k0 = "window"
+.line	620	gettable      r5    r5   k34 ; k34 = "s_active"
+.line	620	eq             1    r4    r5
+.line	620	jmp            0   l83
+.line	620	gettable      r4    r0    k6 ; k6 = "_state"
+.line	620	gettable      r5    r0    k0 ; k0 = "window"
+.line	620	gettable      r5    r5   k35 ; k35 = "s_ready"
+.line	620	eq             0    r4    r5
+.line	620	jmp            0   l85
+.label	l83
+.line	621	settable      r3    k5   k36 ; k36 = true
+.line	621	jmp            0   l86
+.label	l85
+.line	623	settable      r3    k5   k37 ; k37 = false
+.label	l86
+.line	625	gettable      r4    r3    k5 ; k5 = "visible"
+.line	625	test          r4     0
+.line	625	jmp            0   l90
+.line	626	settable      r3   k30    r1 ; k30 = "stateSelected"
+.label	l90
+.line	628	return        r0     1
+
+.function	main/f29
+
+.linedefined	633
+.lastlinedefined	640
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	8	true
+
+.constant	k0	"cards_controller"
+.constant	k1	"root"
+.constant	k2	"findWidget"
+.constant	k3	"cards_container"
+.constant	k4	"tap_catch"
+.constant	k5	"_season"
+.constant	k6	"create_cards"
+.constant	k7	"update_cards"
+
+.line	634	gettable      r1    r0    k0 ; k0 = "cards_controller"
+.line	634	test          r1     1
+.line	634	jmp            0   l21
+.line	635	gettable      r1    r0    k1 ; k1 = "root"
+.line	635	self          r1    r1    k2 ; k2 = "findWidget"
+.line	635	loadk         r3    k3 ; k3 = "cards_container"
+.line	635	call          r1     3     2
+.line	636	getupval      r2    u0
+.line	636	move          r3    r0
+.line	636	move          r4    r1
+.line	636	gettable      r5    r0    k1 ; k1 = "root"
+.line	636	self          r5    r5    k2 ; k2 = "findWidget"
+.line	636	loadk         r7    k4 ; k4 = "tap_catch"
+.line	636	call          r5     3     2
+.line	636	gettable      r6    r0    k5 ; k5 = "_season"
+.line	636	call          r2     5     2
+.line	636	settable      r0    k0    r2 ; k0 = "cards_controller"
+.line	637	gettable      r2    r0    k0 ; k0 = "cards_controller"
+.line	637	self          r2    r2    k6 ; k6 = "create_cards"
+.line	637	call          r2     2     1
+.label	l21
+.line	639	self          r1    r0    k7 ; k7 = "update_cards"
+.line	639	call          r1     2     1
+.line	640	return        r0     1
+
+.function	main/f30
+
+.linedefined	642
+.lastlinedefined	651
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"cards_controller"
+.constant	k1	"root"
+.constant	k2	"findWidget"
+.constant	k3	"test_card"
+.constant	k4	"image"
+.constant	k5	"get_treasure_image"
+.constant	k6	"card_face"
+.constant	k7	"_reskin"
+.constant	k8	"visible"
+.constant	k9	false
+.constant	k10	"setup"
+.constant	k11	"update_state"
+.constant	k12	"fill_state"
+
+.line	643	gettable      r1    r0    k0 ; k0 = "cards_controller"
+.line	643	test          r1     1
+.line	643	jmp            0    l5
+.line	644	return        r0     1
+.label	l5
+.line	646	gettable      r1    r0    k1 ; k1 = "root"
+.line	646	self          r1    r1    k2 ; k2 = "findWidget"
+.line	646	loadk         r3    k3 ; k3 = "test_card"
+.line	646	call          r1     3     2
+.line	646	gettabup      r2    u0    k5 ; k5 = "get_treasure_image"
+.line	646	loadk         r3    k6 ; k6 = "card_face"
+.line	646	gettable      r4    r0    k7 ; k7 = "_reskin"
+.line	646	call          r2     3     2
+.line	646	settable      r1    k4    r2 ; k4 = "image"
+.line	647	gettable      r1    r0    k1 ; k1 = "root"
+.line	647	self          r1    r1    k2 ; k2 = "findWidget"
+.line	647	loadk         r3    k3 ; k3 = "test_card"
+.line	647	call          r1     3     2
+.line	647	settable      r1    k8    k9 ; k9 = false
+.line	648	gettable      r1    r0    k0 ; k0 = "cards_controller"
+.line	648	self          r1    r1   k10 ; k10 = "setup"
+.line	648	call          r1     2     1
+.line	649	gettable      r1    r0    k0 ; k0 = "cards_controller"
+.line	649	self          r1    r1   k11 ; k11 = "update_state"
+.line	649	call          r1     2     1
+.line	650	gettable      r1    r0    k0 ; k0 = "cards_controller"
+.line	650	self          r1    r1   k12 ; k12 = "fill_state"
+.line	650	call          r1     2     1
+.line	651	return        r0     1
+
+.function	main/f31
+
+.linedefined	656
+.lastlinedefined	667
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.upvalue	null	15	true
+.upvalue	null	9	true
+
+.constant	k0	"rewards_controller"
+.constant	k1	"_scroll_widget"
+.constant	k2	"scroll"
+.constant	k3	"root"
+.constant	k4	"findWidget"
+.constant	k5	"active_state_info"
+.constant	k6	"rewards_scroll_list"
+.constant	k7	"left"
+.constant	k8	"left_arrow"
+.constant	k9	"right"
+.constant	k10	"right_arrow"
+.constant	k11	"step"
+.constant	k12	20
+.constant	k13	"is_small"
+.constant	k14	true
+.constant	k15	"fill_rewards"
+
+.line	657	gettable      r1    r0    k0 ; k0 = "rewards_controller"
+.line	657	test          r1     1
+.line	657	jmp            0   l49
+.line	658	getupval      r1    u0
+.line	658	newtable      r2     0     4
+.line	659	gettable      r3    r0    k3 ; k3 = "root"
+.line	659	self          r3    r3    k4 ; k4 = "findWidget"
+.line	659	loadk         r5    k5 ; k5 = "active_state_info"
+.line	659	call          r3     3     2
+.line	659	self          r3    r3    k4 ; k4 = "findWidget"
+.line	659	loadk         r5    k6 ; k6 = "rewards_scroll_list"
+.line	659	call          r3     3     2
+.line	659	settable      r2    k2    r3 ; k2 = "scroll"
+.line	660	gettable      r3    r0    k3 ; k3 = "root"
+.line	660	self          r3    r3    k4 ; k4 = "findWidget"
+.line	660	loadk         r5    k5 ; k5 = "active_state_info"
+.line	660	call          r3     3     2
+.line	660	self          r3    r3    k4 ; k4 = "findWidget"
+.line	660	loadk         r5    k8 ; k8 = "left_arrow"
+.line	660	call          r3     3     2
+.line	660	settable      r2    k7    r3 ; k7 = "left"
+.line	661	gettable      r3    r0    k3 ; k3 = "root"
+.line	661	self          r3    r3    k4 ; k4 = "findWidget"
+.line	661	loadk         r5    k5 ; k5 = "active_state_info"
+.line	661	call          r3     3     2
+.line	661	self          r3    r3    k4 ; k4 = "findWidget"
+.line	661	loadk         r5   k10 ; k10 = "right_arrow"
+.line	661	call          r3     3     2
+.line	661	settable      r2    k9    r3 ; k9 = "right"
+.line	662	settable      r2   k11   k12 ; k12 = 20
+.line	658	call          r1     2     2
+.line	663	settable      r0    k1    r1 ; k1 = "_scroll_widget"
+.line	664	getupval      r1    u1
+.line	664	move          r2    r0
+.line	664	newtable      r3     0     1
+.line	664	settable      r3   k13   k14 ; k14 = true
+.line	664	call          r1     3     2
+.line	664	settable      r0    k0    r1 ; k0 = "rewards_controller"
+.line	665	gettable      r1    r0    k0 ; k0 = "rewards_controller"
+.line	665	self          r1    r1   k15 ; k15 = "fill_rewards"
+.line	665	gettable      r3    r0    k3 ; k3 = "root"
+.line	665	self          r3    r3    k4 ; k4 = "findWidget"
+.line	665	loadk         r5    k5 ; k5 = "active_state_info"
+.line	665	call          r3     3     2
+.line	665	self          r3    r3    k4 ; k4 = "findWidget"
+.line	665	loadk         r5    k6 ; k6 = "rewards_scroll_list"
+.line	665	call          r3     3     0
+.line	665	call          r1     0     1
+.label	l49
+.line	667	return        r0     1
+
+.function	main/f32
+
+.linedefined	669
+.lastlinedefined	671
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.constant	k0	"rewards_controller"
+.constant	k1	"update_rewards"
+
+.line	670	gettable      r1    r0    k0 ; k0 = "rewards_controller"
+.line	670	self          r1    r1    k1 ; k1 = "update_rewards"
+.line	670	call          r1     2     1
+.line	671	return        r0     1
+
+.function	main/f33
+
+.linedefined	673
+.lastlinedefined	675
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.constant	k0	"rewards_controller"
+.constant	k1	"draw_rewards"
+
+.line	674	gettable      r1    r0    k0 ; k0 = "rewards_controller"
+.line	674	self          r1    r1    k1 ; k1 = "draw_rewards"
+.line	674	call          r1     2     1
+.line	675	return        r0     1
+
+.function	main/f34
+
+.linedefined	677
+.lastlinedefined	681
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/treasure/treasure_tab.lua"
+
+.constant	k0	"_scroll_widget"
+.constant	k1	"update"
+
+.line	678	gettable      r2    r0    k0 ; k0 = "_scroll_widget"
+.line	678	test          r2     0
+.line	678	jmp            0    l7
+.line	679	gettable      r2    r0    k0 ; k0 = "_scroll_widget"
+.line	679	self          r2    r2    k1 ; k1 = "update"
+.line	679	call          r2     2     1
+.label	l7
+.line	681	return        r0     1
+

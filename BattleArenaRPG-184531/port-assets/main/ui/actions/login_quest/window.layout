@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="images/scenes/hero_info/back_hero" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 480 320" name="background_obj" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Depth" value="1" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 4 70 26" name="timer_panel" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="ng_label_autosize" position="22 1 42 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h1" position="120 5 240 24" name="title">
+				<Property key="TextColour" value="#fbcc0f" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="Caption" value="#{level_up.login}" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="120 30 240 18" name="hero_name">
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="120 48 240 18" name="skin_name">
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="90 46 300 155" name="hero_scene">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Depth" value="2" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_ol" position="90 194 300 22" name="description">
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="Caption" value="#{level_up.rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="85 214 310 50" align="HCenter VCenter" style="Overlapped" name="rewards_back">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 5 310 40" name="rewards_container" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_list_v_gradient" position="0 0 310 50" align="Stretch" name="list_gradient">
+					<Property key="InheritsPick" value="false" />
+					<Property key="NeedMouse" value="false" />
+					<Widget type="Widget" skin="nx_stroke_gradient" position="0 -1 310 11" align="Top HStretch" name="stroke_gradient_up" />
+					<Widget type="Widget" skin="nx_stroke_gradient" position="0 47 310 11" align="Bottom HStretch" name="stroke_gradient_down" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="172 274 136 32" name="action_btn" style="Overlapped">
+				<Property key="Caption" value="#{social.connect}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

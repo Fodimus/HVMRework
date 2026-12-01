@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 24 24" name="Root" style="Overlapped">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 24 24" name="reward_animation">
+			<Property key="Depth" value="1" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="ItemWidget" skin="item_23x21" position="0 1 23 21" name="reward_stone" style="Overlapped">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ItemWidget" skin="item_23x21" position="0 1 23 21" name="reward_item" style="Overlapped">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ItemWidget" skin="nx_relic_29" position="0 0 24 24" name="reward_relic" style="Overlapped">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_rune_32" position="-1 -2 24 24" name="reward_rune" style="Overlapped">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_clanwar_perk_20" position="0 0 24 24" name="reward_clanwar_perk" style="Overlapped">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="MaskImageWidget" skin="nx_hero_cell_with_skin_ava_24" position="0 0 24 24" align="Overlapped" name="reward_skin">
+			<Property key="InheritsState" value="false" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="MaskImageWidget" skin="titan_cell_with_skin_ava_24" position="0 0 24 24" align="Overlapped" name="reward_titan_skin">
+			<Property key="InheritsState" value="false" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="1 1 22 22" name="reward_icon" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ImageWidget" skin="nx_season_reward_skin_chest_24" position="1 0 23 24" align="Overlapped" name="skin_chest">
+			<Property key="InheritsState" value="false" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="2 16 20 8" name="x_value" align="Bottom HStretch" style="Overlapped">
+			<Property key="FontName" value="ng_main_8_ol" />
+			<Property key="TextOutlineColour" value="#000000" />
+			<Property key="TextAlign" value="Right Bottom" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="choose_tick_mini" position="6 5 14 12" name="tick" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="12 0 12 12" name="pass_badge" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+	</Widget>
+</MyGUI>

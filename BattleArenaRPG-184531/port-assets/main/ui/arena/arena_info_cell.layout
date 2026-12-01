@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 220 233" name="bg">
+		<Widget type="TextWidget" skin="nx_label_h2" position="6 6 208 16" name="name" />
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="60 25 100 100" syle="Overlapped" name="image" />
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="60 25 100 100" align="Left VCenter" name="icon" style="Overlapped" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 130 230 100" name="info_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 0 208 20">
+				<Property key="Caption" value="#{arena_info.common_caption}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="12 20 100 14">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{arena_info.level_label}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="150 20 60 14" name="level">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="12 35 100 14">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{arena_info.coins_reward_label}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="150 35 60 14" name="get_coins">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="12 50 100 14" name="rating_label">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{arena_info.min_rating_label}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="150 50 60 14" name="rating">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_blue_button" position="60 69 100 28" style="Overlapped" name="details">
+				<Property key="Caption" value="#{arena_info.details_cation}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

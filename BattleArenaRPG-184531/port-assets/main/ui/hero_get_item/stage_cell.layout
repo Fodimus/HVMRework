@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel_line" position="0 0 196 52" align="Top Left" name="root">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 196 52" align="Stretch" name="root_stage">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 14 63 16" name="chapter_number">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="6 30 63 14" name="stage_name">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="73 0 37 52" name="hardness_1">
+				<Widget type="TextWidget" skin="nx_label_h3" position="0 2 37 12">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{battle.hardness.1}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="0 17 37 31" name="go" style="Overlapped">
+					<Widget type="Widget" skin="nx_common_blades" position="6 4 24 20" name="icon">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="113 0 37 52" name="hardness_2">
+				<Widget type="TextWidget" skin="nx_label_h3" position="0 2 37 12">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{battle.hardness.2}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="0 17 37 31" name="go" style="Overlapped">
+					<Widget type="Widget" skin="nx_common_blades" position="6 4 24 20" name="icon">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="153 0 37 52" name="hardness_3">
+				<Widget type="TextWidget" skin="nx_label_h3" position="0 2 37 12">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{battle.hardness.3}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="0 17 37 31" name="go" style="Overlapped">
+					<Widget type="Widget" skin="nx_common_blades" position="6 4 24 20" name="icon">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 196 52" align="Stretch" name="root_exercise">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 2 140 16" name="chapter_number">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="6 18 140 14" name="stage_name">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4_blue" position="6 32 140 14" name="stage_progress">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="153 11 37 31" name="go" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_blades" position="6 4 24 20" name="icon">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="84 5 68 26">
+				<Widget type="Widget" skin="nx_common_star" position="5 2 16 15" name="star_1">
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_star" position="25 2 16 15" name="star_2">
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_star" position="45 2 16 15" name="star_3">
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 196 52" align="Stretch" name="root_chest">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 11 60 30" name="stage_name">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{chests.chests}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="113 10 78 31" name="chest_go" style="Overlapped">
+				<Property key="Caption" value="#{GO_TO}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 196 52" align="Stretch" name="root_shop">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 2 140 16" name="name">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="6 18 140 14" name="count">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="6 32 140 14" name="price">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="153 11 37 31" name="shop_go" style="Overlapped">
+				<Property key="Caption" value="#{GO_TO}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

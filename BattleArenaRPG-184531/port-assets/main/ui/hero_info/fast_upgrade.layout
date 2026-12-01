@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 362 195" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{item_info.fast_upgrade}" />
+		<Widget type="Widget" skin="PanelEmpty" position="13 30 336 136" align="Top Left" name="main_panel">
+			<Widget type="Widget" skin="nx_common_background_mask" position="0 0 336 30">
+				<Property key="Colour" value="#132330" />
+				<Widget type="TextWidget" skin="nx_label_text10" position="5 2 326 26" name="item_info">
+					<Property key="Caption" value="#{item_info.info}" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_gold" position="0 30 336 20" name="item_info_cost">
+				<Property key="Caption" value="#{item_info.upgrade_info}" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="0 46 336 20" name="gold" />
+			<Widget type="Widget" skin="nx_common_background_mask" position="0 66 336 64" name="list">
+				<Property key="Colour" value="#132330" />
+				<Widget type="XScrollList" skin="nx_common_v_list" position="10 6 324 58" name="loot_list">
+					<Property key="SubItemsCount" value="5" />
+					<Property key="ItemSize" value="51" />
+					<Property key="ContentMargins" value="2 2 2 2" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="136 162 90 28" name="ok">
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

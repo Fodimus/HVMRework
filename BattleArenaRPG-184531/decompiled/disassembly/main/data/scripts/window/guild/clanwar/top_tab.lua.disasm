@@ -1,0 +1,1780 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	17
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"client.context"
+.constant	k3	"ui.utils"
+.constant	k4	"ui.string"
+.constant	k5	"model.defs"
+.constant	k6	"ui.rewards_fill"
+.constant	k7	"ui.notification_popup"
+.constant	k8	"window.top.player_tab"
+.constant	k9	"model.constants"
+.constant	k10	"ui.message_box"
+.constant	k11	"ui.guild_cell"
+.constant	k12	"window.guild.guild_info"
+.constant	k13	"window.guild.clanwar.group_history_modal"
+.constant	k14	"class"
+.constant	k15	"name"
+.constant	k16	"clanwar_top_tab"
+.constant	k17	"_init"
+.constant	k18	"configure_tabs"
+.constant	k19	"on_show"
+.constant	k20	"fill_top_panel"
+.constant	k21	"update_timer"
+.constant	k22	"get_top"
+.constant	k23	"on_data_loaded"
+.constant	k24	"setup_header"
+.constant	k25	"load_data"
+.constant	k26	"setup_list"
+.constant	k27	"on_delegate_create"
+.constant	k28	"try_do_attack"
+.constant	k29	"update_cell"
+.constant	k30	"get_rewards"
+.constant	k31	"fill_list_rewards"
+.constant	k32	"fill_element_layout"
+.constant	k33	"on_close"
+.constant	k34	"resize_tab"
+.constant	k35	"show_popup"
+.constant	k36	"process_events"
+.constant	k37	"on_element_click"
+.constant	k38	"on_results_MouseButtonClick"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "client.context"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "ui.utils"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "ui.string"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.defs"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "ui.rewards_fill"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "ui.notification_popu" (truncated)
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "window.top.player_ta" (truncated)
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "model.constants"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "ui.message_box"
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "ui.guild_cell"
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "window.guild.guild_i" (truncated)
+.line	12	call         r11     2     2
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "window.guild.clanwar" (truncated)
+.line	13	call         r12     2     2
+.line	15	gettable     r13    r0   k14 ; k14 = "class"
+.line	15	move         r14    r7
+.line	15	call         r13     2     2
+.line	16	settable     r13   k15   k16 ; k16 = "clanwar_top_tab"
+.line	24	closure      r14    f0
+.line	30	closure      r15    f1
+.line	26	settable     r13   k17   r15 ; k17 = "_init"
+.line	33	closure      r15    f2
+.line	32	settable     r13   k18   r15 ; k18 = "configure_tabs"
+.line	49	closure      r15    f3
+.line	35	settable     r13   k19   r15 ; k19 = "on_show"
+.line	75	closure      r15    f4
+.line	51	settable     r13   k20   r15 ; k20 = "fill_top_panel"
+.line	78	closure      r15    f5
+.line	77	settable     r13   k21   r15 ; k21 = "update_timer"
+.line	88	closure      r15    f6
+.line	80	settable     r13   k22   r15 ; k22 = "get_top"
+.line	92	closure      r15    f7
+.line	90	settable     r13   k23   r15 ; k23 = "on_data_loaded"
+.line	95	closure      r15    f8
+.line	94	settable     r13   k24   r15 ; k24 = "setup_header"
+.line	102	closure      r15    f9
+.line	124	closure      r16   f10
+.line	104	settable     r13   k25   r16 ; k25 = "load_data"
+.line	131	closure      r16   f11
+.line	126	settable     r13   k26   r16 ; k26 = "setup_list"
+.line	172	closure      r16   f12
+.line	133	settable     r13   k27   r16 ; k27 = "on_delegate_create"
+.line	259	closure      r16   f13
+.line	174	settable     r13   k28   r16 ; k28 = "try_do_attack"
+.line	318	closure      r16   f14
+.line	261	settable     r13   k29   r16 ; k29 = "update_cell"
+.line	326	closure      r16   f15
+.line	320	settable     r13   k30   r16 ; k30 = "get_rewards"
+.line	374	closure      r16   f16
+.line	328	settable     r13   k31   r16 ; k31 = "fill_list_rewards"
+.line	390	closure      r16   f17
+.line	376	settable     r13   k32   r16 ; k32 = "fill_element_layout"
+.line	399	closure      r16   f18
+.line	395	settable     r13   k33   r16 ; k33 = "on_close"
+.line	402	closure      r16   f19
+.line	401	settable     r13   k34   r16 ; k34 = "resize_tab"
+.line	406	closure      r16   f20
+.line	404	settable     r13   k35   r16 ; k35 = "show_popup"
+.line	410	closure      r16   f21
+.line	408	settable     r13   k36   r16 ; k36 = "process_events"
+.line	415	closure      r16   f22
+.line	412	settable     r13   k37   r16 ; k37 = "on_element_click"
+.line	420	closure      r16   f23
+.line	417	settable     r13   k38   r16 ; k38 = "on_results_MouseButt" (truncated)
+.line	422	return       r13     2
+.line	422	return        r0     1
+
+.function	main/f0
+
+.linedefined	18
+.lastlinedefined	24
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"type"
+.constant	k1	"delay_cup"
+.constant	k2	"TRSTR"
+.constant	k3	"tournament.top.cup_popup"
+
+.line	19	gettable      r1    r0    k0 ; k0 = "type"
+.line	19	eq             0    r1    k1 ; k1 = "delay_cup"
+.line	19	jmp            0    l8
+.line	20	gettabup      r1    u0    k2 ; k2 = "TRSTR"
+.line	20	gettable      r1    r1    k3 ; k3 = "tournament.top.cup_p" (truncated)
+.line	20	return        r1     2
+.line	20	jmp            0   l12
+.label	l8
+.line	22	gettabup      r1    u0    k2 ; k2 = "TRSTR"
+.line	22	gettable      r2    r0    k0 ; k0 = "type"
+.line	22	gettable      r1    r1    r2
+.line	22	return        r1     2
+.label	l12
+.line	24	return        r0     1
+
+.function	main/f1
+
+.linedefined	26
+.lastlinedefined	30
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	13	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"ui/guild/clanwar/top_tab.layout"
+.constant	k3	"element_layout"
+.constant	k4	"ui/guild/clanwar/top_squad_cell.layout"
+.constant	k5	"time"
+.constant	k6	0
+
+.line	27	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	27	gettable      r2    r2    k1 ; k1 = "_init"
+.line	27	move          r3    r0
+.line	27	move          r4    r1
+.line	27	loadk         r5    k2 ; k2 = "ui/guild/clanwar/top" (truncated)
+.line	27	call          r2     4     1
+.line	28	settable      r0    k3    k4 ; k4 = "ui/guild/clanwar/top" (truncated)
+.line	29	settable      r0    k5    k6 ; k6 = 0
+.line	30	return        r0     1
+
+.function	main/f2
+
+.linedefined	32
+.lastlinedefined	33
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.line	33	return        r0     1
+
+.function	main/f3
+
+.linedefined	35
+.lastlinedefined	49
+.numparams	1
+.is_vararg	1
+.maxstacksize	9
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	13	true
+.upvalue	null	1	true
+.upvalue	null	6	true
+.upvalue	null	0	false
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show"
+.constant	k2	"season"
+.constant	k3	"window"
+.constant	k4	"season_def"
+.constant	k5	"instance"
+.constant	k6	"clanwar"
+.constant	k7	"action_update"
+.constant	k8	"phase"
+.constant	k9	"fill_top_panel"
+.constant	k10	"all_rewards_popup"
+.constant	k11	"popup"
+.constant	k12	"MyGUI"
+.constant	k13	"LayoutManager"
+.constant	k14	"getInstancePtr"
+.constant	k15	"loadLayout"
+.constant	k16	"ui/common/notification_popup.layout"
+.constant	k17	""
+.constant	k18	"root"
+.constant	k19	1
+.constant	k20	"resizable"
+.constant	k21	true
+.constant	k22	"setup_list"
+.constant	k23	"fill_data"
+
+.line	36	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	36	gettable      r1    r1    k1 ; k1 = "on_show"
+.line	36	move          r2    r0
+.line	36	call          r1     2     1
+.line	38	gettable      r1    r0    k3 ; k3 = "window"
+.line	38	gettable      r1    r1    k4 ; k4 = "season_def"
+.line	38	settable      r0    k2    r1 ; k2 = "season"
+.line	39	gettabup      r1    u1    k5 ; k5 = "instance"
+.line	40	gettable      r2    r1    k6 ; k6 = "clanwar"
+.line	40	self          r2    r2    k7 ; k7 = "action_update"
+.line	40	call          r2     2     2
+.line	41	gettable      r3    r2    k8 ; k8 = "phase"
+.line	41	test          r3     1
+.line	41	jmp            0   l16
+.line	42	return        r0     1
+.label	l16
+.line	44	self          r3    r0    k9 ; k9 = "fill_top_panel"
+.line	44	call          r3     2     1
+.line	45	gettable      r3    r0    k3 ; k3 = "window"
+.line	45	gettable      r3    r3   k10 ; k10 = "all_rewards_popup"
+.line	45	settable      r0   k10    r3 ; k10 = "all_rewards_popup"
+.line	46	getupval      r3    u2
+.line	46	gettabup      r4    u3   k12 ; k12 = "MyGUI"
+.line	46	gettable      r4    r4   k13 ; k13 = "LayoutManager"
+.line	46	gettable      r4    r4   k14 ; k14 = "getInstancePtr"
+.line	46	call          r4     1     2
+.line	46	self          r4    r4   k15 ; k15 = "loadLayout"
+.line	46	loadk         r6   k16 ; k16 = "ui/common/notificati" (truncated)
+.line	46	loadk         r7   k17 ; k17 = ""
+.line	46	gettable      r8    r0   k18 ; k18 = "root"
+.line	46	call          r4     5     2
+.line	46	gettable      r4    r4   k19 ; k19 = 1
+.line	46	newtable      r5     0     1
+.line	46	settable      r5   k20   k21 ; k21 = true
+.line	46	call          r3     3     2
+.line	46	settable      r0   k11    r3 ; k11 = "popup"
+.line	47	self          r3    r0   k22 ; k22 = "setup_list"
+.line	47	call          r3     2     1
+.line	48	self          r3    r0   k23 ; k23 = "fill_data"
+.line	48	call          r3     2     1
+.line	49	return        r0     1
+
+.function	main/f4
+
+.linedefined	51
+.lastlinedefined	75
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	4	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	8	true
+
+.constant	k0	"instance"
+.constant	k1	"guild"
+.constant	k2	"model"
+.constant	k3	"clanwar"
+.constant	k4	"root"
+.constant	k5	"findWidget"
+.constant	k6	"phase_lb"
+.constant	k7	"action_update"
+.constant	k8	"clanwar_settings"
+.constant	k9	"battles_count"
+.constant	k10	"phase"
+.constant	k11	"caption"
+.constant	k12	"format"
+.constant	k13	"TRSTR"
+.constant	k14	"bastion.phase_format"
+.constant	k15	"total_phases"
+.constant	k16	"info_lb"
+.constant	k17	"clanwar.top_tab.info_text_3"
+.constant	k18	"has_enemy_for_phase"
+.constant	k19	"my_role"
+.constant	k20	"guild_member_role"
+.constant	k21	"commander"
+.constant	k22	"clanwar.top_tab.info_text_1"
+.constant	k23	"clanwar.top_tab.info_text_2"
+
+.line	52	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	53	gettable      r2    r1    k1 ; k1 = "guild"
+.line	53	gettable      r2    r2    k2 ; k2 = "model"
+.line	53	gettable      r2    r2    k3 ; k3 = "clanwar"
+.line	54	gettable      r3    r0    k4 ; k4 = "root"
+.line	54	self          r3    r3    k5 ; k5 = "findWidget"
+.line	54	loadk         r5    k6 ; k6 = "phase_lb"
+.line	54	call          r3     3     2
+.line	55	gettable      r4    r1    k3 ; k3 = "clanwar"
+.line	55	self          r4    r4    k7 ; k7 = "action_update"
+.line	55	call          r4     2     2
+.line	56	gettabup      r5    u1    k8 ; k8 = "clanwar_settings"
+.line	56	gettable      r5    r5    k9 ; k9 = "battles_count"
+.line	57	gettable      r6    r4   k10 ; k10 = "phase"
+.line	57	test          r6     1
+.line	57	jmp            0   l18
+.line	57	move          r6    r5
+.label	l18
+.line	58	gettabup      r7    u2   k12 ; k12 = "format"
+.line	58	newtable      r8     1     2
+.line	59	gettabup      r9    u3   k13 ; k13 = "TRSTR"
+.line	59	gettable      r9    r9   k14 ; k14 = "bastion.phase_format"
+.line	60	settable      r8   k10    r6 ; k10 = "phase"
+.line	61	settable      r8   k15    r5 ; k15 = "total_phases"
+.line	62	setlist       r8     1     1
+.line	58	call          r7     2     2
+.line	62	settable      r3   k11    r7 ; k11 = "caption"
+.line	64	gettable      r7    r0    k4 ; k4 = "root"
+.line	64	self          r7    r7    k5 ; k5 = "findWidget"
+.line	64	loadk         r9   k16 ; k16 = "info_lb"
+.line	64	call          r7     3     2
+.line	65	gettabup      r8    u3   k13 ; k13 = "TRSTR"
+.line	65	gettable      r8    r8   k17 ; k17 = "clanwar.top_tab.info" (truncated)
+.line	66	self          r9    r2   k18 ; k18 = "has_enemy_for_phase"
+.line	66	move         r11    r6
+.line	66	call          r9     3     2
+.line	66	test          r9     1
+.line	66	jmp            0   l50
+.line	67	gettable      r9    r1    k3 ; k3 = "clanwar"
+.line	67	self          r9    r9   k19 ; k19 = "my_role"
+.line	67	call          r9     2     2
+.line	68	gettabup     r10    u4   k20 ; k20 = "guild_member_role"
+.line	68	gettable     r10   r10   k21 ; k21 = "commander"
+.line	68	eq             0    r9   r10
+.line	68	jmp            0   l48
+.line	69	gettabup     r10    u3   k13 ; k13 = "TRSTR"
+.line	69	gettable      r8   r10   k22 ; k22 = "clanwar.top_tab.info" (truncated)
+.line	69	jmp            0   l50
+.label	l48
+.line	71	gettabup     r10    u3   k13 ; k13 = "TRSTR"
+.line	71	gettable      r8   r10   k23 ; k23 = "clanwar.top_tab.info" (truncated)
+.label	l50
+.line	74	settable      r7   k11    r8 ; k11 = "caption"
+.line	75	return        r0     1
+
+.function	main/f5
+
+.linedefined	77
+.lastlinedefined	78
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.line	78	return        r0     1
+
+.function	main/f6
+
+.linedefined	80
+.lastlinedefined	88
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"clanwar"
+.constant	k2	"get_group_top"
+.constant	k3	"log"
+.constant	k4	"info"
+.constant	k5	"not res in get_clanwar_group"
+
+.line	81	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	81	gettable      r1    r1    k1 ; k1 = "clanwar"
+.line	81	self          r1    r1    k2 ; k2 = "get_group_top"
+.line	81	call          r1     2     3
+.line	82	test          r1     1
+.line	82	jmp            0   l14
+.line	83	gettabup      r3    u1    k3 ; k3 = "log"
+.line	83	gettable      r3    r3    k4 ; k4 = "info"
+.line	83	loadk         r4    k5 ; k5 = "not res in get_clanw" (truncated)
+.line	83	move          r5    r2
+.line	83	call          r3     3     1
+.line	84	loadnil       r3     0
+.line	84	return        r3     2
+.label	l14
+.line	87	return        r2     2
+.line	88	return        r0     1
+
+.function	main/f7
+
+.linedefined	90
+.lastlinedefined	92
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	13	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_data_loaded"
+
+.line	91	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	91	gettable      r1    r1    k1 ; k1 = "on_data_loaded"
+.line	91	move          r2    r0
+.line	91	call          r1     2     1
+.line	92	return        r0     1
+
+.function	main/f8
+
+.linedefined	94
+.lastlinedefined	95
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.line	95	return        r0     1
+
+.function	main/f9
+
+.linedefined	97
+.lastlinedefined	102
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.constant	k0	"name"
+.constant	k1	""
+.constant	k2	"badge"
+.constant	k3	"scores"
+.constant	k4	0
+.constant	k5	"place"
+
+.line	98	gettable      r1    r0    k0 ; k0 = "name"
+.line	98	test          r1     1
+.line	98	jmp            0    l5
+.line	98	loadk         r1    k1 ; k1 = ""
+.label	l5
+.line	98	settable      r0    k0    r1 ; k0 = "name"
+.line	99	gettable      r1    r0    k2 ; k2 = "badge"
+.line	99	test          r1     1
+.line	99	jmp            0   l10
+.line	99	newtable      r1     0     0
+.label	l10
+.line	99	settable      r0    k2    r1 ; k2 = "badge"
+.line	100	gettable      r1    r0    k3 ; k3 = "scores"
+.line	100	test          r1     1
+.line	100	jmp            0   l15
+.line	100	loadk         r1    k4 ; k4 = 0
+.label	l15
+.line	100	settable      r0    k3    r1 ; k3 = "scores"
+.line	101	gettable      r1    r0    k5 ; k5 = "place"
+.line	101	test          r1     1
+.line	101	jmp            0   l20
+.line	101	loadk         r1    k4 ; k4 = 0
+.label	l20
+.line	101	settable      r0    k5    r1 ; k5 = "place"
+.line	102	return        r0     1
+
+.function	main/f10
+
+.linedefined	104
+.lastlinedefined	124
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	15	true
+
+.constant	k0	"top_data"
+.constant	k1	"get_top"
+.constant	k2	"elements"
+.constant	k3	"ipairs"
+.constant	k4	"league"
+.constant	k5	"squad_id"
+.constant	k6	"instance"
+.constant	k7	"guild"
+.constant	k8	"id"
+.constant	k9	"self_index"
+
+.line	105	self          r1    r0    k1 ; k1 = "get_top"
+.line	105	call          r1     2     2
+.line	105	settable      r0    k0    r1 ; k0 = "top_data"
+.line	106	gettable      r1    r0    k0 ; k0 = "top_data"
+.line	106	test          r1     1
+.line	106	jmp            0    l9
+.line	107	loadbool      r1     0     0
+.line	107	return        r1     2
+.label	l9
+.line	110	gettable      r1    r0    k0 ; k0 = "top_data"
+.line	111	newtable      r2     0     0
+.line	111	settable      r0    k2    r2 ; k2 = "elements"
+.line	113	gettabup      r2    u0    k3 ; k3 = "ipairs"
+.line	113	move          r3    r1
+.line	113	call          r2     2     4
+.line	113	jmp            0   l37
+.label	l16
+.line	114	gettable      r7    r0    k4 ; k4 = "league"
+.line	114	test          r7     1
+.line	114	jmp            0   l20
+.line	114	gettable      r7    r6    k4 ; k4 = "league"
+.label	l20
+.line	114	settable      r0    k4    r7 ; k4 = "league"
+.line	115	gettable      r7    r6    k5 ; k5 = "squad_id"
+.line	115	gettabup      r8    u1    k6 ; k6 = "instance"
+.line	115	gettable      r8    r8    k7 ; k7 = "guild"
+.line	115	gettable      r8    r8    k8 ; k8 = "id"
+.line	115	eq             1    r7    r8
+.line	115	jmp            0   l28
+.line	115	loadbool      r7     0     1
+.label	l28
+.line	115	loadbool      r7     1     0
+.line	116	getupval      r8    u2
+.line	116	move          r9    r6
+.line	116	call          r8     2     1
+.line	117	gettable      r8    r0    k2 ; k2 = "elements"
+.line	117	settable      r8    r5    r6
+.line	118	test          r7     0
+.line	118	jmp            0   l37
+.line	119	settable      r0    k9    r5 ; k9 = "self_index"
+.label	l37
+.line	113	tforcall      r2     2
+.line	113	tforloop      r4   l16
+.line	123	loadbool      r2     1     0
+.line	123	return        r2     2
+.line	124	return        r0     1
+
+.function	main/f11
+
+.linedefined	126
+.lastlinedefined	131
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	13	true
+
+.constant	k0	"season"
+.constant	k1	"baseclass"
+.constant	k2	"setup_list"
+
+.line	127	gettable      r1    r0    k0 ; k0 = "season"
+.line	127	test          r1     1
+.line	127	jmp            0    l5
+.line	128	return        r0     1
+.label	l5
+.line	130	gettabup      r1    u0    k1 ; k1 = "baseclass"
+.line	130	gettable      r1    r1    k1 ; k1 = "baseclass"
+.line	130	gettable      r1    r1    k2 ; k2 = "setup_list"
+.line	130	move          r2    r0
+.line	130	call          r1     2     1
+.line	131	return        r0     1
+
+.function	main/f12
+
+.linedefined	133
+.lastlinedefined	172
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"findWidget"
+.constant	k1	"do_preview"
+.constant	k2	"do_attack"
+.constant	k3	"eventMouseButtonClick"
+
+.line	134	self          r4    r2    k0 ; k0 = "findWidget"
+.line	134	loadk         r6    k1 ; k1 = "do_preview"
+.line	134	call          r4     3     2
+.line	135	self          r5    r2    k0 ; k0 = "findWidget"
+.line	135	loadk         r7    k2 ; k2 = "do_attack"
+.line	135	call          r5     3     2
+.line	137	self          r6    r4    k3 ; k3 = "eventMouseButtonClic" (truncated)
+.line	163	closure       r8    f0
+.line	137	call          r6     3     1
+.line	165	self          r6    r5    k3 ; k3 = "eventMouseButtonClic" (truncated)
+.line	171	closure       r8    f1
+.line	165	call          r6     3     1
+.line	172	return        r0     1
+
+.function	main/f12/f0
+
+.linedefined	137
+.lastlinedefined	163
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	1	false
+
+.constant	k0	"list"
+.constant	k1	"getIndexByWidget"
+.constant	k2	"getItemData"
+.constant	k3	"instance"
+.constant	k4	"squad_id"
+.constant	k5	"guild"
+.constant	k6	"id"
+.constant	k7	"clanwar"
+.constant	k8	"show_my_scene"
+.constant	k9	"action_update"
+.constant	k10	"phase"
+.constant	k11	"get_enemy"
+.constant	k12	"show_enemy_scene"
+.constant	k13	"model"
+.constant	k14	"old_opponent"
+.constant	k15	"show_popup"
+.constant	k16	"TRSTR"
+.constant	k17	"clanwar.already_attacked"
+.constant	k18	1
+.constant	k19	"place"
+.constant	k20	"self_index"
+.constant	k21	"show_preview_scene"
+
+.line	138	gettabup      r1    u0    k0 ; k0 = "list"
+.line	138	self          r1    r1    k1 ; k1 = "getIndexByWidget"
+.line	138	getupval      r3    u1
+.line	138	call          r1     3     2
+.line	139	getupval      r2    u0
+.line	139	self          r2    r2    k2 ; k2 = "getItemData"
+.line	139	move          r4    r1
+.line	139	call          r2     3     2
+.line	140	test          r2     0
+.line	140	jmp            0   l72
+.line	141	gettabup      r3    u2    k3 ; k3 = "instance"
+.line	142	gettable      r4    r2    k4 ; k4 = "squad_id"
+.line	142	gettable      r5    r3    k5 ; k5 = "guild"
+.line	142	gettable      r5    r5    k6 ; k6 = "id"
+.line	142	eq             0    r4    r5
+.line	142	jmp            0   l21
+.line	143	gettable      r4    r3    k7 ; k7 = "clanwar"
+.line	143	self          r4    r4    k8 ; k8 = "show_my_scene"
+.line	143	call          r4     2     1
+.line	143	jmp            0   l72
+.label	l21
+.line	145	gettable      r4    r3    k7 ; k7 = "clanwar"
+.line	145	self          r4    r4    k9 ; k9 = "action_update"
+.line	145	call          r4     2     2
+.line	146	gettable      r5    r4   k10 ; k10 = "phase"
+.line	146	test          r5     1
+.line	146	jmp            0   l28
+.line	147	return        r0     1
+.label	l28
+.line	149	gettable      r5    r3    k7 ; k7 = "clanwar"
+.line	149	self          r5    r5   k11 ; k11 = "get_enemy"
+.line	149	gettable      r7    r4   k10 ; k10 = "phase"
+.line	149	call          r5     3     2
+.line	150	test          r5     0
+.line	150	jmp            0   l41
+.line	150	gettable      r6    r2    k4 ; k4 = "squad_id"
+.line	150	eq             0    r5    r6
+.line	150	jmp            0   l41
+.line	151	gettable      r6    r3    k7 ; k7 = "clanwar"
+.line	151	self          r6    r6   k12 ; k12 = "show_enemy_scene"
+.line	151	call          r6     2     1
+.line	151	jmp            0   l72
+.label	l41
+.line	153	gettable      r6    r3    k5 ; k5 = "guild"
+.line	153	gettable      r6    r6   k13 ; k13 = "model"
+.line	153	gettable      r6    r6    k7 ; k7 = "clanwar"
+.line	153	self          r6    r6   k14 ; k14 = "old_opponent"
+.line	153	gettable      r8    r2    k4 ; k4 = "squad_id"
+.line	153	call          r6     3     2
+.line	154	test          r6     0
+.line	154	jmp            0   l56
+.line	155	getupval      r7    u3
+.line	155	self          r7    r7   k15 ; k15 = "show_popup"
+.line	155	move          r9    r0
+.line	155	gettabup     r10    u4   k16 ; k16 = "TRSTR"
+.line	155	gettable     r10   r10   k17 ; k17 = "clanwar.already_atta" (truncated)
+.line	155	call          r7     4     1
+.line	155	jmp            0   l72
+.label	l56
+.line	157	gettable      r7    r4   k10 ; k10 = "phase"
+.line	157	lt             0   k18    r7 ; k18 = 1
+.line	157	jmp            0   l63
+.line	157	gettable      r7    r2   k19 ; k19 = "place"
+.line	157	gettabup      r8    u3   k20 ; k20 = "self_index"
+.line	157	lt             1    r8    r7
+.line	157	jmp            0   l66
+.label	l63
+.line	157	loadbool      r7     0     0
+.line	157	jmp            0   l67
+.line	157	loadbool      r7     0     1
+.label	l66
+.line	157	loadbool      r7     1     0
+.label	l67
+.line	158	gettable      r8    r3    k7 ; k7 = "clanwar"
+.line	158	self          r8    r8   k21 ; k21 = "show_preview_scene"
+.line	158	gettable     r10    r2    k4 ; k4 = "squad_id"
+.line	158	move         r11    r7
+.line	158	call          r8     4     1
+.label	l72
+.line	163	return        r0     1
+
+.function	main/f12/f1
+
+.linedefined	165
+.lastlinedefined	171
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	2	true
+.upvalue	null	0	true
+
+.constant	k0	"list"
+.constant	k1	"getIndexByWidget"
+.constant	k2	"getItemData"
+.constant	k3	"try_do_attack"
+
+.line	166	gettabup      r1    u0    k0 ; k0 = "list"
+.line	166	self          r1    r1    k1 ; k1 = "getIndexByWidget"
+.line	166	getupval      r3    u1
+.line	166	call          r1     3     2
+.line	167	getupval      r2    u0
+.line	167	self          r2    r2    k2 ; k2 = "getItemData"
+.line	167	move          r4    r1
+.line	167	call          r2     3     2
+.line	168	test          r2     0
+.line	168	jmp            0   l16
+.line	169	getupval      r3    u2
+.line	169	self          r3    r3    k3 ; k3 = "try_do_attack"
+.line	169	getupval      r5    u1
+.line	169	move          r6    r2
+.line	169	call          r3     4     1
+.label	l16
+.line	171	return        r0     1
+
+.function	main/f13
+
+.linedefined	174
+.lastlinedefined	259
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	8	true
+.upvalue	null	9	true
+
+.constant	k0	"_wait_approve"
+.constant	k1	"show_popup"
+.constant	k2	"TRSTR"
+.constant	k3	"clanwar.wait_approve"
+.constant	k4	"instance"
+.constant	k5	"clanwar"
+.constant	k6	"my_role"
+.constant	k7	"guild_member_role"
+.constant	k8	"commander"
+.constant	k9	"clanwar.approve_alert.only_commander"
+.constant	k10	"guild"
+.constant	k11	"model"
+.constant	k12	"clanwar_approved"
+.constant	k13	"server_time"
+.constant	k14	"action_update"
+.constant	k15	"state"
+.constant	k16	"clanwar_state"
+.constant	k17	"battle"
+.constant	k18	"clanwar.choose_oponenent_alert.battle_state"
+.constant	k19	"has_enemy_for_phase"
+.constant	k20	"phase"
+.constant	k21	"clanwar.choose_oponenent_alert.have_oponenent"
+.constant	k22	"old_opponent"
+.constant	k23	"squad_id"
+.constant	k24	"clanwar.already_attacked"
+.constant	k25	"window"
+.constant	k26	"start_thread"
+
+.line	175	gettable      r3    r0    k0 ; k0 = "_wait_approve"
+.line	175	test          r3     0
+.line	175	jmp            0   l10
+.line	176	self          r3    r0    k1 ; k1 = "show_popup"
+.line	176	move          r5    r1
+.line	176	gettabup      r6    u0    k2 ; k2 = "TRSTR"
+.line	176	gettable      r6    r6    k3 ; k3 = "clanwar.wait_approve"
+.line	176	call          r3     4     1
+.line	177	return        r0     1
+.label	l10
+.line	179	gettabup      r3    u1    k4 ; k4 = "instance"
+.line	180	gettable      r4    r3    k5 ; k5 = "clanwar"
+.line	180	self          r4    r4    k6 ; k6 = "my_role"
+.line	180	call          r4     2     2
+.line	181	gettabup      r5    u2    k7 ; k7 = "guild_member_role"
+.line	181	gettable      r5    r5    k8 ; k8 = "commander"
+.line	181	eq             1    r4    r5
+.line	181	jmp            0   l24
+.line	182	self          r5    r0    k1 ; k1 = "show_popup"
+.line	182	move          r7    r1
+.line	182	gettabup      r8    u0    k2 ; k2 = "TRSTR"
+.line	182	gettable      r8    r8    k9 ; k9 = "clanwar.approve_aler" (truncated)
+.line	182	call          r5     4     1
+.line	183	return        r0     1
+.label	l24
+.line	185	gettable      r5    r3   k10 ; k10 = "guild"
+.line	185	gettable      r5    r5   k11 ; k11 = "model"
+.line	185	gettable      r5    r5    k5 ; k5 = "clanwar"
+.line	185	self          r5    r5   k12 ; k12 = "clanwar_approved"
+.line	185	self          r7    r3   k13 ; k13 = "server_time"
+.line	185	call          r7     2     0
+.line	185	call          r5     0     2
+.line	185	test          r5     1
+.line	185	jmp            0   l34
+.line	186	return        r0     1
+.label	l34
+.line	189	gettable      r5    r3    k5 ; k5 = "clanwar"
+.line	189	self          r5    r5   k14 ; k14 = "action_update"
+.line	189	call          r5     2     2
+.line	190	gettable      r6    r5   k15 ; k15 = "state"
+.line	190	gettabup      r7    u2   k16 ; k16 = "clanwar_state"
+.line	190	gettable      r7    r7   k17 ; k17 = "battle"
+.line	190	eq             1    r6    r7
+.line	190	jmp            0   l48
+.line	191	self          r6    r0    k1 ; k1 = "show_popup"
+.line	191	move          r8    r1
+.line	191	gettabup      r9    u0    k2 ; k2 = "TRSTR"
+.line	191	gettable      r9    r9   k18 ; k18 = "clanwar.choose_opone" (truncated)
+.line	191	call          r6     4     1
+.line	192	return        r0     1
+.label	l48
+.line	195	gettable      r6    r3   k10 ; k10 = "guild"
+.line	195	gettable      r6    r6   k11 ; k11 = "model"
+.line	195	gettable      r6    r6    k5 ; k5 = "clanwar"
+.line	195	self          r6    r6   k19 ; k19 = "has_enemy_for_phase"
+.line	195	gettable      r8    r5   k20 ; k20 = "phase"
+.line	195	call          r6     3     2
+.line	195	test          r6     0
+.line	195	jmp            0   l62
+.line	196	self          r6    r0    k1 ; k1 = "show_popup"
+.line	196	move          r8    r1
+.line	196	gettabup      r9    u0    k2 ; k2 = "TRSTR"
+.line	196	gettable      r9    r9   k21 ; k21 = "clanwar.choose_opone" (truncated)
+.line	196	call          r6     4     1
+.line	197	return        r0     1
+.label	l62
+.line	200	gettable      r6    r3   k10 ; k10 = "guild"
+.line	200	gettable      r6    r6   k11 ; k11 = "model"
+.line	200	gettable      r6    r6    k5 ; k5 = "clanwar"
+.line	200	self          r6    r6   k22 ; k22 = "old_opponent"
+.line	200	gettable      r8    r2   k23 ; k23 = "squad_id"
+.line	200	call          r6     3     2
+.line	200	test          r6     0
+.line	200	jmp            0   l76
+.line	201	self          r6    r0    k1 ; k1 = "show_popup"
+.line	201	move          r8    r1
+.line	201	gettabup      r9    u0    k2 ; k2 = "TRSTR"
+.line	201	gettable      r9    r9   k24 ; k24 = "clanwar.already_atta" (truncated)
+.line	201	call          r6     4     1
+.line	202	return        r0     1
+.label	l76
+.line	205	gettable      r6    r0   k25 ; k25 = "window"
+.line	205	self          r6    r6   k26 ; k26 = "start_thread"
+.line	258	closure       r8    f0
+.line	205	call          r6     3     1
+.line	259	return        r0     1
+
+.function	main/f13/f0
+
+.linedefined	205
+.lastlinedefined	258
+.numparams	0
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	3	true
+.upvalue	null	3	false
+.upvalue	null	0	false
+.upvalue	null	5	true
+.upvalue	null	0	true
+.upvalue	null	1	true
+.upvalue	null	2	true
+
+.constant	k0	"guild"
+.constant	k1	"model"
+.constant	k2	"clanwar"
+.constant	k3	"is_wait_oponent"
+.constant	k4	"show_and_wait"
+.constant	k5	"caption"
+.constant	k6	"TRSTR"
+.constant	k7	"clanwar.choose_opponent.mb.title"
+.constant	k8	"text"
+.constant	k9	"clanwar.wait_oponent.mb.text"
+.constant	k10	"ok"
+.constant	k11	"red"
+.constant	k12	true
+.constant	k13	"chat.item_send"
+.constant	k14	"cancel"
+.constant	k15	"CANCEL"
+.constant	k16	"clanwar.choose_opponent.mb.text"
+.constant	k17	"spaceport.choose"
+.constant	k18	"has_enemy_for_phase"
+.constant	k19	"phase"
+.constant	k20	"show_popup"
+.constant	k21	"clanwar.choose_oponenent_alert.have_oponenent"
+.constant	k22	"_wait_approve"
+.constant	k23	1
+.constant	k24	"place"
+.constant	k25	"self_index"
+.constant	k26	"elements"
+.constant	k27	"scores"
+.constant	k28	0
+.constant	k29	"try_clanwar_choose_opponent"
+.constant	k30	"squad_id"
+.constant	k31	nil
+.constant	k32	"fill_top_panel"
+.constant	k33	"root"
+.constant	k34	"findWidget"
+.constant	k35	"scroll_w"
+.constant	k36	"updateData"
+
+.line	206	gettabup      r0    u0    k0 ; k0 = "guild"
+.line	206	gettable      r0    r0    k1 ; k1 = "model"
+.line	206	gettable      r0    r0    k2 ; k2 = "clanwar"
+.line	206	self          r0    r0    k3 ; k3 = "is_wait_oponent"
+.line	206	call          r0     2     2
+.line	206	test          r0     0
+.line	206	jmp            0   l31
+.line	207	gettabup      r0    u1    k4 ; k4 = "show_and_wait"
+.line	207	newtable      r1     0     4
+.line	208	gettabup      r2    u2    k6 ; k6 = "TRSTR"
+.line	208	gettable      r2    r2    k7 ; k7 = "clanwar.choose_oppon" (truncated)
+.line	208	settable      r1    k5    r2 ; k5 = "caption"
+.line	209	gettabup      r2    u2    k6 ; k6 = "TRSTR"
+.line	209	gettable      r2    r2    k9 ; k9 = "clanwar.wait_oponent" (truncated)
+.line	209	settable      r1    k8    r2 ; k8 = "text"
+.line	210	newtable      r2     0     2
+.line	211	settable      r2   k11   k12 ; k12 = true
+.line	212	gettabup      r3    u2    k6 ; k6 = "TRSTR"
+.line	212	gettable      r3    r3   k13 ; k13 = "chat.item_send"
+.line	212	settable      r2    k8    r3 ; k8 = "text"
+.line	213	settable      r1   k10    r2 ; k10 = "ok"
+.line	214	newtable      r2     0     1
+.line	215	gettabup      r3    u2    k6 ; k6 = "TRSTR"
+.line	215	gettable      r3    r3   k15 ; k15 = "CANCEL"
+.line	215	settable      r2    k8    r3 ; k8 = "text"
+.line	216	settable      r1   k14    r2 ; k14 = "cancel"
+.line	207	call          r0     2     2
+.line	218	eq             1    r0   k10 ; k10 = "ok"
+.line	218	jmp            0   l31
+.line	219	return        r0     1
+.label	l31
+.line	223	gettabup      r0    u1    k4 ; k4 = "show_and_wait"
+.line	223	newtable      r1     0     4
+.line	224	gettabup      r2    u2    k6 ; k6 = "TRSTR"
+.line	224	gettable      r2    r2    k7 ; k7 = "clanwar.choose_oppon" (truncated)
+.line	224	settable      r1    k5    r2 ; k5 = "caption"
+.line	225	gettabup      r2    u2    k6 ; k6 = "TRSTR"
+.line	225	gettable      r2    r2   k16 ; k16 = "clanwar.choose_oppon" (truncated)
+.line	225	settable      r1    k8    r2 ; k8 = "text"
+.line	226	newtable      r2     0     1
+.line	227	gettabup      r3    u2    k6 ; k6 = "TRSTR"
+.line	227	gettable      r3    r3   k17 ; k17 = "spaceport.choose"
+.line	227	settable      r2    k8    r3 ; k8 = "text"
+.line	228	settable      r1   k10    r2 ; k10 = "ok"
+.line	229	newtable      r2     0     2
+.line	230	settable      r2   k11   k12 ; k12 = true
+.line	231	gettabup      r3    u2    k6 ; k6 = "TRSTR"
+.line	231	gettable      r3    r3   k15 ; k15 = "CANCEL"
+.line	231	settable      r2    k8    r3 ; k8 = "text"
+.line	232	settable      r1   k14    r2 ; k14 = "cancel"
+.line	223	call          r0     2     2
+.line	234	eq             1    r0   k10 ; k10 = "ok"
+.line	234	jmp            0   l54
+.line	235	return        r0     1
+.label	l54
+.line	238	gettabup      r1    u0    k0 ; k0 = "guild"
+.line	238	gettable      r1    r1    k1 ; k1 = "model"
+.line	238	gettable      r1    r1    k2 ; k2 = "clanwar"
+.line	238	self          r1    r1   k18 ; k18 = "has_enemy_for_phase"
+.line	238	gettabup      r3    u3   k19 ; k19 = "phase"
+.line	238	call          r1     3     2
+.line	238	test          r1     0
+.line	238	jmp            0   l69
+.line	239	getupval      r1    u4
+.line	239	self          r1    r1   k20 ; k20 = "show_popup"
+.line	239	getupval      r3    u5
+.line	239	gettabup      r4    u2    k6 ; k6 = "TRSTR"
+.line	239	gettable      r4    r4   k21 ; k21 = "clanwar.choose_opone" (truncated)
+.line	239	call          r1     4     1
+.line	240	return        r0     1
+.label	l69
+.line	243	settabup      u4   k22   k12 ; k12 = true
+.line	244	gettabup      r1    u3   k19 ; k19 = "phase"
+.line	244	lt             0   k23    r1 ; k23 = 1
+.line	244	jmp            0   l77
+.line	244	gettabup      r1    u6   k24 ; k24 = "place"
+.line	244	gettabup      r2    u4   k25 ; k25 = "self_index"
+.line	244	lt             1    r1    r2
+.line	244	jmp            0   l80
+.label	l77
+.line	244	loadbool      r1     0     0
+.line	244	jmp            0   l81
+.line	244	loadbool      r1     0     1
+.label	l80
+.line	244	loadbool      r1     1     0
+.label	l81
+.line	245	gettabup      r2    u4   k26 ; k26 = "elements"
+.line	245	gettabup      r3    u4   k25 ; k25 = "self_index"
+.line	245	gettable      r2    r2    r3
+.line	246	gettabup      r3    u6   k27 ; k27 = "scores"
+.line	246	eq             0    r3   k28 ; k28 = 0
+.line	246	jmp            0   l94
+.line	246	testset       r3    r2     1
+.line	246	jmp            0   l90
+.line	246	newtable      r3     0     0
+.label	l90
+.line	246	gettable      r3    r3   k27 ; k27 = "scores"
+.line	246	eq             0    r3   k28 ; k28 = 0
+.line	246	jmp            0   l94
+.line	247	loadbool      r1     0     0
+.label	l94
+.line	249	gettabup      r3    u0    k2 ; k2 = "clanwar"
+.line	249	self          r3    r3   k29 ; k29 = "try_clanwar_choose_o" (truncated)
+.line	249	gettabup      r5    u6   k30 ; k30 = "squad_id"
+.line	249	move          r6    r1
+.line	249	call          r3     4     2
+.line	249	move          r0    r3
+.line	250	settabup      u4   k22   k31 ; k31 = nil
+.line	251	test          r0     0
+.line	251	jmp            0  l114
+.line	252	getupval      r3    u4
+.line	252	self          r3    r3   k32 ; k32 = "fill_top_panel"
+.line	252	call          r3     2     1
+.line	253	gettabup      r3    u4   k33 ; k33 = "root"
+.line	253	self          r3    r3   k34 ; k34 = "findWidget"
+.line	253	loadk         r5   k35 ; k35 = "scroll_w"
+.line	253	call          r3     3     2
+.line	254	test          r3     0
+.line	254	jmp            0  l114
+.line	255	self          r4    r3   k36 ; k36 = "updateData"
+.line	255	call          r4     2     1
+.label	l114
+.line	258	return        r0     1
+
+.function	main/f14
+
+.linedefined	261
+.lastlinedefined	318
+.numparams	3
+.is_vararg	0
+.maxstacksize	22
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	2	true
+.upvalue	null	10	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	3	true
+.upvalue	null	8	true
+
+.constant	k0	"instance"
+.constant	k1	"squad_id"
+.constant	k2	"guild"
+.constant	k3	"id"
+.constant	k4	"findWidget"
+.constant	k5	"self_selected_bg"
+.constant	k6	"setup_top_element_bg"
+.constant	k7	"fill_layout"
+.constant	k8	"tonumber"
+.constant	k9	"place"
+.constant	k10	"index"
+.constant	k11	"points"
+.constant	k12	"scores"
+.constant	k13	0
+.constant	k14	"caption"
+.constant	k15	"iif"
+.constant	k16	"-"
+.constant	k17	"int_to_string"
+.constant	k18	"do_preview"
+.constant	k19	"change_button_skin"
+.constant	k20	"nx_common_blue_button"
+.constant	k21	"do_attack"
+.constant	k22	"model"
+.constant	k23	"clanwar"
+.constant	k24	"my_role"
+.constant	k25	"guild_member_role"
+.constant	k26	"commander"
+.constant	k27	"action_update"
+.constant	k28	"phase"
+.constant	k29	"TRSTR"
+.constant	k30	"clanwar.preview_btn"
+.constant	k31	"size"
+.constant	k32	"MyGUI"
+.constant	k33	"IntSize"
+.constant	k34	44
+.constant	k35	28
+.constant	k36	"get_enemy"
+.constant	k37	"old_opponent"
+.constant	k38	"visible"
+.constant	k39	false
+.constant	k40	90
+.constant	k41	"clanwar.defend_map_btn"
+.constant	k42	"nx_common_gray_button"
+.constant	k43	"nx_common_green_button"
+.constant	k44	"clanwar.choose_for_attack"
+.constant	k45	true
+.constant	k46	"position"
+.constant	k47	"IntPoint"
+.constant	k48	364
+.constant	k49	"top"
+
+.line	262	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	263	gettable      r4    r2    k1 ; k1 = "squad_id"
+.line	263	gettable      r5    r3    k2 ; k2 = "guild"
+.line	263	gettable      r5    r5    k3 ; k3 = "id"
+.line	263	eq             1    r4    r5
+.line	263	jmp            0    l8
+.line	263	loadbool      r4     0     1
+.label	l8
+.line	263	loadbool      r4     1     0
+.line	264	self          r5    r1    k4 ; k4 = "findWidget"
+.line	264	loadk         r7    k5 ; k5 = "self_selected_bg"
+.line	264	call          r5     3     2
+.line	265	gettabup      r6    u1    k6 ; k6 = "setup_top_element_bg"
+.line	265	move          r7    r5
+.line	265	move          r8    r4
+.line	265	call          r6     3     1
+.line	266	gettabup      r6    u2    k7 ; k7 = "fill_layout"
+.line	266	move          r7    r1
+.line	266	move          r8    r2
+.line	266	move          r9    r4
+.line	266	call          r6     4     1
+.line	268	gettabup      r6    u3    k8 ; k8 = "tonumber"
+.line	268	gettable      r7    r2    k9 ; k9 = "place"
+.line	268	call          r6     2     2
+.line	269	self          r7    r1    k4 ; k4 = "findWidget"
+.line	269	loadk         r9   k10 ; k10 = "index"
+.line	269	call          r7     3     2
+.line	270	self          r8    r1    k4 ; k4 = "findWidget"
+.line	270	loadk        r10   k11 ; k11 = "points"
+.line	270	call          r8     3     2
+.line	271	gettabup      r9    u3    k8 ; k8 = "tonumber"
+.line	271	gettable     r10    r2   k12 ; k12 = "scores"
+.line	271	call          r9     2     2
+.line	271	eq             0    r9   k13 ; k13 = 0
+.line	271	jmp            0   l36
+.line	271	loadbool      r9     0     1
+.label	l36
+.line	271	loadbool      r9     1     0
+.line	273	gettabup     r10    u4   k15 ; k15 = "iif"
+.line	273	testset      r11    r6     0
+.line	273	jmp            0   l41
+.line	273	move         r11    r9
+.label	l41
+.line	273	gettable     r12    r2    k9 ; k9 = "place"
+.line	273	loadk        r13   k16 ; k16 = "-"
+.line	273	call         r10     4     2
+.line	273	settable      r7   k14   r10 ; k14 = "caption"
+.line	274	gettabup     r10    u5   k17 ; k17 = "int_to_string"
+.line	274	gettable     r11    r2   k12 ; k12 = "scores"
+.line	274	test         r11     1
+.line	274	jmp            0   l50
+.line	274	loadk        r11   k13 ; k13 = 0
+.label	l50
+.line	274	call         r10     2     2
+.line	274	settable      r8   k14   r10 ; k14 = "caption"
+.line	276	self         r10    r1    k4 ; k4 = "findWidget"
+.line	276	loadk        r12   k18 ; k18 = "do_preview"
+.line	276	call         r10     3     2
+.line	277	gettabup     r11    u1   k19 ; k19 = "change_button_skin"
+.line	277	move         r12   r10
+.line	277	loadk        r13   k20 ; k20 = "nx_common_blue_butto" (truncated)
+.line	277	call         r11     3     1
+.line	278	self         r11    r1    k4 ; k4 = "findWidget"
+.line	278	loadk        r13   k21 ; k21 = "do_attack"
+.line	278	call         r11     3     2
+.line	279	gettable     r12    r3    k2 ; k2 = "guild"
+.line	279	gettable     r12   r12   k22 ; k22 = "model"
+.line	280	gettable     r13    r3   k23 ; k23 = "clanwar"
+.line	280	self         r13   r13   k24 ; k24 = "my_role"
+.line	280	call         r13     2     2
+.line	281	gettabup     r14    u6   k25 ; k25 = "guild_member_role"
+.line	281	gettable     r14   r14   k26 ; k26 = "commander"
+.line	281	eq             1   r13   r14
+.line	281	jmp            0   l72
+.line	281	loadbool     r14     0     1
+.label	l72
+.line	281	loadbool     r14     1     0
+.line	282	gettable     r15    r3   k23 ; k23 = "clanwar"
+.line	282	self         r15   r15   k27 ; k27 = "action_update"
+.line	282	call         r15     2     2
+.line	283	gettable     r16   r15   k28 ; k28 = "phase"
+.line	284	gettabup     r17    u3   k29 ; k29 = "TRSTR"
+.line	284	gettable     r17   r17   k30 ; k30 = "clanwar.preview_btn"
+.line	284	settable     r10   k14   r17 ; k14 = "caption"
+.line	285	gettabup     r17    u3   k32 ; k32 = "MyGUI"
+.line	285	gettable     r17   r17   k33 ; k33 = "IntSize"
+.line	285	loadk        r18   k34 ; k34 = 44
+.line	285	loadk        r19   k35 ; k35 = 28
+.line	285	call         r17     3     2
+.line	285	settable     r10   k31   r17 ; k31 = "size"
+.line	286	gettable     r17    r3   k23 ; k23 = "clanwar"
+.line	286	self         r17   r17   k36 ; k36 = "get_enemy"
+.line	286	move         r19   r16
+.line	286	call         r17     3     2
+.line	287	gettable     r18   r12   k23 ; k23 = "clanwar"
+.line	287	self         r18   r18   k37 ; k37 = "old_opponent"
+.line	287	gettable     r20    r2    k1 ; k1 = "squad_id"
+.line	287	call         r18     3     2
+.line	288	test          r4     0
+.line	288	jmp            0  l107
+.line	289	settable     r11   k38   k39 ; k39 = false
+.line	290	gettabup     r19    u3   k32 ; k32 = "MyGUI"
+.line	290	gettable     r19   r19   k33 ; k33 = "IntSize"
+.line	290	loadk        r20   k40 ; k40 = 90
+.line	290	loadk        r21   k35 ; k35 = 28
+.line	290	call         r19     3     2
+.line	290	settable     r10   k31   r19 ; k31 = "size"
+.line	291	gettabup     r19    u3   k29 ; k29 = "TRSTR"
+.line	291	gettable     r19   r19   k41 ; k41 = "clanwar.defend_map_b" (truncated)
+.line	291	settable     r10   k14   r19 ; k14 = "caption"
+.line	291	jmp            0  l187
+.label	l107
+.line	292	test         r14     0
+.line	292	jmp            0  l156
+.line	293	test         r18     0
+.line	293	jmp            0  l128
+.line	293	test         r17     0
+.line	293	jmp            0  l116
+.line	293	gettable     r19    r2    k1 ; k1 = "squad_id"
+.line	293	eq             1   r17   r19
+.line	293	jmp            0  l128
+.label	l116
+.line	294	settable     r11   k38   k39 ; k39 = false
+.line	295	gettabup     r19    u1   k19 ; k19 = "change_button_skin"
+.line	295	move         r20   r10
+.line	295	loadk        r21   k42 ; k42 = "nx_common_gray_butto" (truncated)
+.line	295	call         r19     3     1
+.line	296	gettabup     r19    u3   k32 ; k32 = "MyGUI"
+.line	296	gettable     r19   r19   k33 ; k33 = "IntSize"
+.line	296	loadk        r20   k40 ; k40 = 90
+.line	296	loadk        r21   k35 ; k35 = 28
+.line	296	call         r19     3     2
+.line	296	settable     r10   k31   r19 ; k31 = "size"
+.line	296	jmp            0  l187
+.label	l128
+.line	297	test         r17     0
+.line	297	jmp            0  l148
+.line	298	settable     r11   k38   k39 ; k39 = false
+.line	299	gettabup     r19    u3   k32 ; k32 = "MyGUI"
+.line	299	gettable     r19   r19   k33 ; k33 = "IntSize"
+.line	299	loadk        r20   k40 ; k40 = 90
+.line	299	loadk        r21   k35 ; k35 = 28
+.line	299	call         r19     3     2
+.line	299	settable     r10   k31   r19 ; k31 = "size"
+.line	300	gettable     r19    r2    k1 ; k1 = "squad_id"
+.line	300	eq             0   r17   r19
+.line	300	jmp            0  l187
+.line	301	gettabup     r19    u1   k19 ; k19 = "change_button_skin"
+.line	301	move         r20   r10
+.line	301	loadk        r21   k43 ; k43 = "nx_common_green_butt" (truncated)
+.line	301	call         r19     3     1
+.line	302	gettabup     r19    u3   k29 ; k29 = "TRSTR"
+.line	302	gettable     r19   r19   k44 ; k44 = "clanwar.choose_for_a" (truncated)
+.line	302	settable     r10   k14   r19 ; k14 = "caption"
+.line	303	jmp            0  l187
+.label	l148
+.line	305	settable     r11   k38   k45 ; k45 = true
+.line	306	gettabup     r19    u3   k32 ; k32 = "MyGUI"
+.line	306	gettable     r19   r19   k47 ; k47 = "IntPoint"
+.line	306	loadk        r20   k48 ; k48 = 364
+.line	306	gettable     r21   r10   k49 ; k49 = "top"
+.line	306	call         r19     3     2
+.line	306	settable     r10   k46   r19 ; k46 = "position"
+.line	307	jmp            0  l187
+.label	l156
+.line	309	test         r18     0
+.line	309	jmp            0  l168
+.line	309	test         r17     0
+.line	309	jmp            0  l163
+.line	309	gettable     r19    r2    k1 ; k1 = "squad_id"
+.line	309	eq             1   r17   r19
+.line	309	jmp            0  l168
+.label	l163
+.line	310	gettabup     r19    u1   k19 ; k19 = "change_button_skin"
+.line	310	move         r20   r10
+.line	310	loadk        r21   k42 ; k42 = "nx_common_gray_butto" (truncated)
+.line	310	call         r19     3     1
+.line	310	jmp            0  l180
+.label	l168
+.line	311	test         r17     0
+.line	311	jmp            0  l180
+.line	311	gettable     r19    r2    k1 ; k1 = "squad_id"
+.line	311	eq             0   r17   r19
+.line	311	jmp            0  l180
+.line	312	gettabup     r19    u1   k19 ; k19 = "change_button_skin"
+.line	312	move         r20   r10
+.line	312	loadk        r21   k43 ; k43 = "nx_common_green_butt" (truncated)
+.line	312	call         r19     3     1
+.line	313	gettabup     r19    u3   k29 ; k29 = "TRSTR"
+.line	313	gettable     r19   r19   k44 ; k44 = "clanwar.choose_for_a" (truncated)
+.line	313	settable     r10   k14   r19 ; k14 = "caption"
+.label	l180
+.line	315	settable     r11   k38   k39 ; k39 = false
+.line	316	gettabup     r19    u3   k32 ; k32 = "MyGUI"
+.line	316	gettable     r19   r19   k33 ; k33 = "IntSize"
+.line	316	loadk        r20   k40 ; k40 = 90
+.line	316	loadk        r21   k35 ; k35 = 28
+.line	316	call         r19     3     2
+.line	316	settable     r10   k31   r19 ; k31 = "size"
+.label	l187
+.line	318	return        r0     1
+
+.function	main/f15
+
+.linedefined	320
+.lastlinedefined	326
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.constant	k0	"league"
+.constant	k1	"season"
+.constant	k2	"top_rewards"
+.constant	k3	"leagues"
+.constant	k4	"by_league"
+.constant	k5	"places"
+
+.line	321	gettable      r2    r0    k0 ; k0 = "league"
+.line	321	test          r2     1
+.line	321	jmp            0    l6
+.line	322	loadnil       r2     0
+.line	322	return        r2     2
+.label	l6
+.line	324	gettable      r2    r0    k1 ; k1 = "season"
+.line	324	gettable      r2    r2    k2 ; k2 = "top_rewards"
+.line	324	gettable      r2    r2    k3 ; k3 = "leagues"
+.line	324	gettable      r2    r2    k4 ; k4 = "by_league"
+.line	324	gettable      r3    r0    k0 ; k0 = "league"
+.line	324	gettable      r2    r2    r3
+.line	325	gettable      r3    r2    k5 ; k5 = "places"
+.line	325	gettable      r3    r3    r1
+.line	325	return        r3     2
+.line	326	return        r0     1
+
+.function	main/f16
+
+.linedefined	328
+.lastlinedefined	374
+.numparams	4
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	8	true
+.upvalue	null	4	true
+.upvalue	null	0	true
+.upvalue	null	14	true
+.upvalue	null	5	true
+
+.constant	k0	"findWidget"
+.constant	k1	"reward_container"
+.constant	k2	"destroyAllChilds"
+.constant	k3	"visible"
+.constant	k4	true
+.constant	k5	"chest_id"
+.constant	k6	0
+.constant	k7	"instance"
+.constant	k8	"ds"
+.constant	k9	"pair_chests"
+.constant	k10	"get_quantums_configuration"
+.constant	k11	"table"
+.constant	k12	"insert"
+.constant	k13	"type"
+.constant	k14	"extra_reward_type"
+.constant	k15	"pair_chest"
+.constant	k16	"count"
+.constant	k17	"id"
+.constant	k18	"ipairs"
+.constant	k19	"rewards"
+.constant	k20	"model"
+.constant	k21	"clanwar_road"
+.constant	k22	"get_current_progress"
+.constant	k23	"clanwar_settings"
+.constant	k24	"min_points"
+.constant	k25	"format"
+.constant	k26	"TRSTR"
+.constant	k27	"clanwar.min_points"
+.constant	k28	"all_rewards"
+.constant	k29	"popup"
+.constant	k30	"all_rewards_popup"
+.constant	k31	"info_text"
+.constant	k32	"place"
+.constant	k33	3
+.constant	k34	"delay_cup"
+.constant	k35	"league"
+.constant	k36	"event"
+.constant	k37	"folder"
+.constant	k38	"clanwars"
+.constant	k39	"reskin"
+.constant	k40	"get_popup_text"
+.constant	k41	"fill_reawrds_with_cup"
+
+.line	329	self          r4    r1    k0 ; k0 = "findWidget"
+.line	329	loadk         r6    k1 ; k1 = "reward_container"
+.line	329	call          r4     3     2
+.line	330	self          r5    r4    k2 ; k2 = "destroyAllChilds"
+.line	330	call          r5     2     1
+.line	331	settable      r4    k3    k4 ; k4 = true
+.line	333	newtable      r5     0     0
+.line	335	newtable      r6     0     0
+.line	336	gettable      r7    r2    k5 ; k5 = "chest_id"
+.line	336	test          r7     0
+.line	336	jmp            0   l34
+.line	336	gettable      r7    r2    k5 ; k5 = "chest_id"
+.line	336	eq             1    r7    k6 ; k6 = 0
+.line	336	jmp            0   l34
+.line	337	gettabup      r7    u0    k7 ; k7 = "instance"
+.line	337	gettable      r7    r7    k8 ; k8 = "ds"
+.line	337	gettable      r7    r7    k9 ; k9 = "pair_chests"
+.line	337	gettable      r8    r2    k5 ; k5 = "chest_id"
+.line	337	gettable      r7    r7    r8
+.line	337	self          r7    r7   k10 ; k10 = "get_quantums_configu" (truncated)
+.line	337	call          r7     2     4
+.line	338	gettabup     r10    u1   k11 ; k11 = "table"
+.line	338	gettable     r10   r10   k12 ; k12 = "insert"
+.line	338	move         r11    r6
+.line	338	newtable     r12     0     3
+.line	338	gettabup     r13    u2   k14 ; k14 = "extra_reward_type"
+.line	338	gettable     r13   r13   k15 ; k15 = "pair_chest"
+.line	338	settable     r12   k13   r13 ; k13 = "type"
+.line	338	mul          r13    r7    r8
+.line	338	settable     r12   k16   r13 ; k16 = "count"
+.line	338	gettable     r13    r2    k5 ; k5 = "chest_id"
+.line	338	settable     r12   k17   r13 ; k17 = "id"
+.line	338	call         r10     3     1
+.label	l34
+.line	340	gettabup      r7    u1   k18 ; k18 = "ipairs"
+.line	340	gettable      r8    r2   k19 ; k19 = "rewards"
+.line	340	test          r8     1
+.line	340	jmp            0   l39
+.line	340	newtable      r8     0     0
+.label	l39
+.line	340	call          r7     2     4
+.line	340	jmp            0   l46
+.label	l41
+.line	341	gettabup     r12    u1   k11 ; k11 = "table"
+.line	341	gettable     r12   r12   k12 ; k12 = "insert"
+.line	341	move         r13    r6
+.line	341	move         r14   r11
+.line	341	call         r12     3     1
+.label	l46
+.line	340	tforcall      r7     2
+.line	340	tforloop      r9   l41
+.line	344	len           r7    r6
+.line	344	lt             0    k6    r7 ; k6 = 0
+.line	344	jmp            0   l83
+.line	345	loadnil       r7     0
+.line	346	test          r3     0
+.line	346	jmp            0   l73
+.line	347	gettabup      r8    u0    k7 ; k7 = "instance"
+.line	347	gettable      r8    r8   k20 ; k20 = "model"
+.line	347	gettable      r8    r8   k21 ; k21 = "clanwar_road"
+.line	347	self          r8    r8   k22 ; k22 = "get_current_progress"
+.line	347	call          r8     2     2
+.line	348	gettabup      r9    u3   k23 ; k23 = "clanwar_settings"
+.line	348	gettable      r9    r9   k24 ; k24 = "min_points"
+.line	348	lt             0    r8    r9
+.line	348	jmp            0   l73
+.line	349	gettabup      r9    u4   k25 ; k25 = "format"
+.line	349	newtable     r10     1     1
+.line	349	gettabup     r11    u1   k26 ; k26 = "TRSTR"
+.line	349	gettable     r11   r11   k27 ; k27 = "clanwar.min_points"
+.line	349	gettabup     r12    u3   k23 ; k23 = "clanwar_settings"
+.line	349	gettable     r12   r12   k24 ; k24 = "min_points"
+.line	349	settable     r10   k16   r12 ; k16 = "count"
+.line	349	setlist      r10     1     1
+.line	349	call          r9     2     2
+.line	349	move          r7    r9
+.label	l73
+.line	352	gettabup      r8    u1   k11 ; k11 = "table"
+.line	352	gettable      r8    r8   k12 ; k12 = "insert"
+.line	352	move          r9    r5
+.line	352	newtable     r10     0     4
+.line	352	settable     r10   k13   k28 ; k28 = "all_rewards"
+.line	352	settable     r10   k19    r6 ; k19 = "rewards"
+.line	352	gettable     r11    r0   k30 ; k30 = "all_rewards_popup"
+.line	352	settable     r10   k29   r11 ; k29 = "popup"
+.line	352	settable     r10   k31    r7 ; k31 = "info_text"
+.line	352	call          r8     3     1
+.label	l83
+.line	355	gettable      r7    r2   k32 ; k32 = "place"
+.line	356	test          r7     0
+.line	356	jmp            0  l105
+.line	356	le             0    r7   k33 ; k33 = 3
+.line	356	jmp            0  l105
+.line	357	gettabup      r8    u1   k11 ; k11 = "table"
+.line	357	gettable      r8    r8   k12 ; k12 = "insert"
+.line	357	move          r9    r5
+.line	357	newtable     r10     0     4
+.line	358	settable     r10   k13   k34 ; k34 = "delay_cup"
+.line	359	settable     r10   k32    r7 ; k32 = "place"
+.line	360	gettable     r11    r0   k35 ; k35 = "league"
+.line	360	test         r11     1
+.line	360	jmp            0   l98
+.line	360	loadk        r11    k6 ; k6 = 0
+.label	l98
+.line	360	settable     r10   k35   r11 ; k35 = "league"
+.line	361	newtable     r11     0     2
+.line	362	settable     r11   k37   k38 ; k38 = "clanwars"
+.line	363	gettable     r12    r0   k39 ; k39 = "reskin"
+.line	363	settable     r11   k39   r12 ; k39 = "reskin"
+.line	364	settable     r10   k36   r11 ; k36 = "event"
+.line	357	call          r8     3     1
+.label	l105
+.line	368	newtable      r8     0     2
+.line	369	gettable      r9    r0   k29 ; k29 = "popup"
+.line	369	settable      r8   k29    r9 ; k29 = "popup"
+.line	370	getupval      r9    u5
+.line	370	settable      r8   k40    r9 ; k40 = "get_popup_text"
+.line	373	gettabup      r9    u6   k41 ; k41 = "fill_reawrds_with_cu" (truncated)
+.line	373	move         r10    r4
+.line	373	move         r11    r5
+.line	373	move         r12    r8
+.line	373	call          r9     4     1
+.line	374	return        r0     1
+
+.function	main/f17
+
+.linedefined	376
+.lastlinedefined	390
+.numparams	4
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"update_cell"
+.constant	k1	"tonumber"
+.constant	k2	"place"
+.constant	k3	"scores"
+.constant	k4	0
+.constant	k5	"get_rewards"
+.constant	k6	"squad_id"
+.constant	k7	"instance"
+.constant	k8	"guild"
+.constant	k9	"id"
+.constant	k10	"fill_list_rewards"
+.constant	k11	"findWidget"
+.constant	k12	"reward_container"
+.constant	k13	"visible"
+.constant	k14	false
+.constant	k15	"updateChilds"
+
+.line	377	self          r4    r0    k0 ; k0 = "update_cell"
+.line	377	move          r6    r1
+.line	377	move          r7    r2
+.line	377	call          r4     4     1
+.line	379	gettabup      r4    u0    k1 ; k1 = "tonumber"
+.line	379	gettable      r5    r2    k2 ; k2 = "place"
+.line	379	call          r4     2     2
+.line	380	gettabup      r5    u0    k1 ; k1 = "tonumber"
+.line	380	gettable      r6    r2    k3 ; k3 = "scores"
+.line	380	call          r5     2     2
+.line	380	eq             0    r5    k4 ; k4 = 0
+.line	380	jmp            0   l14
+.line	380	loadbool      r5     0     1
+.label	l14
+.line	380	loadbool      r5     1     0
+.line	381	self          r6    r0    k5 ; k5 = "get_rewards"
+.line	381	move          r8    r4
+.line	381	call          r6     3     2
+.line	382	test          r6     0
+.line	382	jmp            0   l36
+.line	382	test          r5     0
+.line	382	jmp            0   l36
+.line	383	gettable      r7    r2    k6 ; k6 = "squad_id"
+.line	383	gettabup      r8    u1    k7 ; k7 = "instance"
+.line	383	gettable      r8    r8    k8 ; k8 = "guild"
+.line	383	gettable      r8    r8    k9 ; k9 = "id"
+.line	383	eq             1    r7    r8
+.line	383	jmp            0   l29
+.line	383	loadbool      r7     0     1
+.label	l29
+.line	383	loadbool      r7     1     0
+.line	384	self          r8    r0   k10 ; k10 = "fill_list_rewards"
+.line	384	move         r10    r1
+.line	384	move         r11    r6
+.line	384	move         r12    r7
+.line	384	call          r8     5     1
+.line	384	jmp            0   l40
+.label	l36
+.line	386	self          r7    r1   k11 ; k11 = "findWidget"
+.line	386	loadk         r9   k12 ; k12 = "reward_container"
+.line	386	call          r7     3     2
+.line	386	settable      r7   k13   k14 ; k14 = false
+.label	l40
+.line	389	self          r7    r1   k15 ; k15 = "updateChilds"
+.line	389	call          r7     2     1
+.line	390	return        r0     1
+
+.function	main/f18
+
+.linedefined	395
+.lastlinedefined	399
+.numparams	1
+.is_vararg	1
+.maxstacksize	3
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.constant	k0	"popup"
+.constant	k1	"close"
+
+.line	396	gettable      r1    r0    k0 ; k0 = "popup"
+.line	396	test          r1     0
+.line	396	jmp            0    l7
+.line	397	gettable      r1    r0    k0 ; k0 = "popup"
+.line	397	self          r1    r1    k1 ; k1 = "close"
+.line	397	call          r1     2     1
+.label	l7
+.line	399	return        r0     1
+
+.function	main/f19
+
+.linedefined	401
+.lastlinedefined	402
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.line	402	return        r0     1
+
+.function	main/f20
+
+.linedefined	404
+.lastlinedefined	406
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.constant	k0	"window"
+.constant	k1	"show_popup"
+
+.line	405	gettable      r3    r0    k0 ; k0 = "window"
+.line	405	self          r3    r3    k1 ; k1 = "show_popup"
+.line	405	move          r5    r1
+.line	405	move          r6    r2
+.line	405	call          r3     4     1
+.line	406	return        r0     1
+
+.function	main/f21
+
+.linedefined	408
+.lastlinedefined	410
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.constant	k0	"fill_top_panel"
+
+.line	409	self          r2    r0    k0 ; k0 = "fill_top_panel"
+.line	409	call          r2     2     1
+.line	410	return        r0     1
+
+.function	main/f22
+
+.linedefined	412
+.lastlinedefined	415
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	11	true
+
+.constant	k0	"squad_id"
+.constant	k1	"show"
+
+.line	413	getupval      r2    u0
+.line	413	gettable      r3    r1    k0 ; k0 = "squad_id"
+.line	413	call          r2     2     2
+.line	414	self          r3    r2    k1 ; k1 = "show"
+.line	414	call          r3     2     1
+.line	415	return        r0     1
+
+.function	main/f23
+
+.linedefined	417
+.lastlinedefined	420
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/guild/clanwar/top_tab.lua"
+
+.upvalue	null	12	true
+
+.constant	k0	"show"
+
+.line	418	getupval      r2    u0
+.line	418	call          r2     1     2
+.line	419	self          r3    r2    k0 ; k0 = "show"
+.line	419	call          r3     2     1
+.line	420	return        r0     1
+

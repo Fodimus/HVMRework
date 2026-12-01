@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextBox" skin="nx_label_h1" position="30 2 420 26" name="wnd_caption">
+			<Property key="Caption" value="#{clanwar.wnd.choose_defenders}" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="246 28 234 258" name="division_list">
+			<Property key="ItemSize" value="38" />
+			<Property key="SubItemsCount" value="1" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 236 286">
+			<Widget type="AnimatedWidget" skin="nx_common_busy" position="86 93 64 64" style="Overlapped" name="busy" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="10 32 238 284" name="team_list">
+			<Property key="ItemSize" value="56" />
+			<Property key="SubItemsCount" value="1" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="12 36 224 274" name="empty_message">
+			<Property key="Caption" value="#{clanwar.wnd.defender.no_ready_alert}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="318 288 90 28" name="setup" style="Overlapped">
+			<Property key="Caption" value="#{clanwar.approve}" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

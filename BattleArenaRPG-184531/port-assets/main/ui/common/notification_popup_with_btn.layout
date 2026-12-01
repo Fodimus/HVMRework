@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="ClickCatchWidget" skin="nx_nocaption_window" position="250 102 200 100" name="notification_popup" style="Popup" layer="ToolTip">
+		<UserString key="ShowSound" value="tap_gui" />
+		<Property key="InheritsPick" value="true" />
+		<Property key="Visible" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="20 20 160 60" align="Stretch" name="content">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="ng_label" position="0 0 160 60" name="descr" align="Stretch">
+				<Property key="WordWrap" value="true" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextColour" value="#FFFFF3" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="60 82 80 28" name="button" align="Bottom" style="Overlapped" />
+	</Widget>
+</MyGUI>

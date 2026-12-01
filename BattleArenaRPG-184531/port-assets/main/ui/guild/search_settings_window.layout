@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 373 252" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{guild.additional_search_parameters}" />
+		<Widget type="TextWidget" skin="nx_label_h3" position="13 41 121 28">
+			<Property key="Caption" value="#{guild.region}" />
+			<Property key="TextAlign" value="Right VCenter" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="140 42 120 26">
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="0 6 120 11" name="guild_region">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="262 41 98 28" style="Overlapped" name="change_region">
+			<Property key="Caption" value="#{guild.change}" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3" position="13 75 121 28">
+			<Property key="Caption" value="#{guild.members} #{guild.from}" />
+			<Property key="TextAlign" value="Right VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_minus" position="140 75 28 28" style="Overlapped" name="min_members_minus" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="170 76 30 26">
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="0 0 30 26" name="guild_min_members" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_plus" position="202 75 28 28" style="Overlapped" name="min_members_plus" />
+		<Widget type="TextWidget" skin="nx_label_h3" position="230 75 20 28">
+			<Property key="Caption" value="#{guild.to}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_minus" position="250 75 28 28" style="Overlapped" name="max_members_minus" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="280 76 30 26">
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="0 0 30 26" name="guild_max_members" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_plus" position="312 75 28 28" style="Overlapped" name="max_members_plus" />
+		<Widget type="TextWidget" skin="nx_label_h3" position="13 109 121 28">
+			<Property key="Caption" value="#{guild.type}" />
+			<Property key="TextAlign" value="Right VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_left" position="140 109 28 28" style="Overlapped" name="type_prev" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="170 110 140 26">
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="0 7 140 11" name="guild_type" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_right" position="310 109 28 28" style="Overlapped" name="type_next" />
+		<Widget type="TextWidget" skin="nx_label_h3" position="13 143 121 28">
+			<Property key="Caption" value="#{guild.minimum_rating}" />
+			<Property key="TextAlign" value="Right VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_minus" position="140 143 28 28" style="Overlapped" name="min_fame_minus" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="170 144 140 26">
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="4 7 132 11" name="min_fame" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_plus" position="310 143 28 28" style="Overlapped" name="min_fame_plus" />
+		<Widget type="TextWidget" skin="nx_label_h3" position="13 177 121 28">
+			<Property key="Caption" value="#{guild.guild_rating}" />
+			<Property key="TextAlign" value="Right VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_minus" position="140 177 28 28" style="Overlapped" name="guild_fame_minus" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="170 176 140 26">
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="4 7 132 11" name="guild_fame" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_plus" position="310 177 28 28" style="Overlapped" name="guild_fame_plus" />
+		<Widget type="XButton" skin="nx_common_green_button" position="136 211 100 28" style="Overlapped" name="search">
+			<Property key="Caption" value="#{guild.search}" />
+		</Widget>
+	</Widget>
+</MyGUI>

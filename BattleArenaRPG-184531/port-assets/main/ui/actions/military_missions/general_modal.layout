@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="Widget" skin="nx_common_panel_line" style="Overlapped" position="4 5 90 26" name="progress_panel" align="Left Top">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="TextBox" skin="nx_label_h2" position="5 0 80 24" name="progress_counter">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 20 480 280" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h1_gold" position="50 4 380 18" name="window_title">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextColour" value="#ffcd32" />
+				<Property key="TextOutlineColour" value="#382c18" />
+				<Property key="Caption" value="#{military_missions.wnd_title}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 28 220 24" name="tabs_panel" align="HStretch Top">
+				<Widget type="XButton" skin="purp_tab_button" position="6 0 102 24" name="goto_quests" style="Overlapped">
+					<Property key="Caption" value="#{military_missions.quests}" />
+				</Widget>
+				<Widget type="XButton" skin="purp_tab_button" position="110 0 102 24" name="goto_rewards" style="Overlapped">
+					<Property key="Caption" value="#{military_missions.rewards}" />
+					<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 102 24" name="drop_target_rewards" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<UserString key="EndDropSound" value="ash_poof_01" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="purp_cell_gold_frame" position="0 50 480 230">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 480 230" name="page" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

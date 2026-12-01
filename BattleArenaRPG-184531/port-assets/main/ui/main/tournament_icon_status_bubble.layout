@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" style="Overlapped" position="0 0 18 18" align="Stretch" name="Root">
+		<Property key="NeedMouse" value="false" />
+		<Widget type="Widget" skin="nx_relic_nano_mask" position="0 0 18 18" name="frame" align="Stretch">
+			<Property key="Colour" value="#d1ab00" />
+		</Widget>
+		<Widget type="MaskImageWidget" skin="nx_relic_nano_mask" position="1 1 16 16" name="background" align="Stretch">
+			<Property key="Colour" value="#030b2c" />
+			<Widget type="Widget" skin="ng_alerts_glow_blue" position="-5 -5 26 26" name="circular_gradient" align="Stretch">
+				<Property key="Colour" value="#ddffaa" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="1 0 16 17" name="status_text" style="Overlapped">
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_14_ol" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="2 4 13 10" name="check_mark" style="Overlapped">
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

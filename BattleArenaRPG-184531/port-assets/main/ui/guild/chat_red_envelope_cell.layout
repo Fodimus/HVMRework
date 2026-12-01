@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 455 44" align="Stretch" name="content">
+		<UserString key="MessageType" value="red_envelope" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel_fill" position="0 1 455 42" align="Stretch" name="bg">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_player_cell_35" position="4 5 35 35" name="user_icon">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="41 7 116 9" align="Left Top" name="name_role_container">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 0 79 9" align="Left Top" name="user_name_label">
+				<UserString key="MaxWidth" value="176" />
+				<Property key="FontName" value="ng_main_8_ol" />
+				<Property key="TextAlign" value="Left Bottom" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h6_blue" position="81 0 35 9" align="Right Top" name="role_label">
+				<Property key="TextAlign" value="Left Bottom" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text10_autosize" position="41 17 119 11" align="Left VStretch" name="message_text" />
+		<Widget type="TextWidget" skin="nx_label_h6_blue" position="41 29 100 9" align="Left Bottom" name="time_label">
+			<Property key="TextAlign" value="Left Bottom" />
+		</Widget>
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="170 0 229 51" align="Right Top" name="item_panel">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="17 25 105 19" align="Left Top">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ProgressBar" skin="nx_common_progress" position="3 2 99 13" name="items_progress">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#ffb733" />
+				<UserString key="NormalColour" value="#ffb733" />
+				<UserString key="DisabledColour" value="#555555" />
+				<Widget type="TextBox" skin="nx_label_h5" position="5 1 94 11" name="progress_label" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 16 46 44" align="Left Top" name="item_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h5" position="22 15 105 11" align="Left Bottom" name="second_timer_lable" />
+		<Widget type="TextWidget" skin="nx_label_h6" position="22 8 105 16" align="Left Bottom" name="reason_label" />
+		<Widget type="XButton" skin="nx_common_green_button" position="129 17 100 28" name="take_red_envelope" style="Overlapped">
+			<UserString key="OriginSkin" value="nx_common_green_button" />
+			<Property key="Caption" value="#{chat.red_envelope_get}" />
+		</Widget>
+		<Widget type="Widget" skin="ng_common_icon" position="170 0 16 16" align="Left Top" name="item_container_gems">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_mercenary_window" position="4 5 448 301" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_light_sq" position="8 33 433 222" name="bg_w">
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="8 48 440 248" name="content">
+			<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="0 0 440 200" name="area" style="Overlapped">
+				<Property key="CanvasSize" value="430 200" />
+				<Widget type="XScrollList" skin="nx_common_v_list_no_cache" position="10 0 430 200" align="Left Top" name="pets_list">
+					<Property key="ItemSize" value="62" />
+					<Property key="SubItemsCount" value="6" />
+					<Property key="ManualScroll" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="SmallScrollEnabled" value="false" />
+					<Property key="NeedWheel" value="false" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3_ol" position="10 0 420 20" align="Left Top" name="separator">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="XScrollList" skin="nx_common_v_list_no_cache" position="10 0 430 200" align="Left Top" name="not_available_pets_list">
+					<Property key="ItemSize" value="62" />
+					<Property key="SubItemsCount" value="6" />
+					<Property key="ManualScroll" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="SmallScrollEnabled" value="false" />
+					<Property key="NeedWheel" value="false" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="10 40 437 33" align="Left Top" name="empty_message">
+					<Property key="Caption" value="#{pets.no_pets}" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="8 258 433 34" name="bg_w_2">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 433 34" name="info_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h2" position="10 7 413 20" align="Left Top" name="need_pet_lb">
+					<Property key="Caption" value="#{pets.choose.need_pet}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_gold_button" position="176 4 80 28" name="ok_bnt" style="Overlapped">
+					<Property key="Caption" value="#{pets.choose.add}" />
+					<Property key="StateSelected" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

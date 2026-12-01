@@ -1,0 +1,593 @@
+[
+    {
+        "id": 1,
+        "name": "citadel",
+        "class": "model.map.city_game_building",
+        "visual": "map.citadel_building",
+        "animation": "citadel",
+        "on_click": "(require 'ui.scene_manager'):present('CampaignScene')",
+        "unlock": [
+            "chapter"
+        ],
+        "position": {
+            "x": 1264,
+            "y": 225
+        },
+        "origin": {
+            "x": 132,
+            "y": 307
+        },
+        "order": 1
+    },
+    {
+        "id": 2,
+        "name": "arena",
+        "class": "model.map.city_game_building",
+        "visual": "map.arena_building",
+        "animation": "arena",
+        "dynamic": true,
+        "on_click": "local sm = require 'ui.scene_manager' local s = sm:get_scene('ArenaScene') s.last_result = nil sm:present('ArenaScene')",
+        "unlock": [
+            "pvp"
+        ],
+        "position": {
+            "x": 1515,
+            "y": 125
+        },
+        "origin": {
+            "x": 112,
+            "y": 280
+        }
+    },
+    {
+        "id": 3,
+        "name": "spaceport",
+        "class": "model.map.city_game_building",
+        "visual": "map.spaceport_building",
+        "animation": "spaceport",
+        "on_click": "(require 'ui.scene_manager'):present('SpaceportScene')",
+        "unlock": [
+            "spaceport"
+        ],
+        "position": {
+            "x": 1660,
+            "y": 442
+        },
+        "origin": {
+            "x": 132,
+            "y": 185
+        }
+    },
+    {
+        "id": 4,
+        "name": "arsenal",
+        "class": "model.map.city_game_building",
+        "visual": "map.arsenal_building",
+        "animation": "arsenal1",
+        "on_click": "(require'window.chest.chests_modal')():show()",
+        "unlock": [
+            "chests"
+        ],
+        "position": {
+            "x": 1101,
+            "y": 65
+        },
+        "origin": {
+            "x": 78,
+            "y": 200
+        }
+    },
+    {
+        "id": 5,
+        "name": "enhance",
+        "class": "model.map.city_game_building",
+        "visual": "map.game_building",
+        "animation": "enchanting",
+        "on_click": "(require'window.enchantment.choose_hero_modal')():show()",
+        "unlock": [
+            "enhance"
+        ],
+        "position": {
+            "x": 661,
+            "y": 72
+        },
+        "origin": {
+            "x": 104,
+            "y": 178
+        }
+    },
+    {
+        "id": 6,
+        "name": "headquarters",
+        "class": "model.map.city_game_building",
+        "visual": "map.guild_building",
+        "animation": "guild",
+        "dynamic": true,
+        "on_click": "(require 'window.guild.guild_modal').show_window()",
+        "unlock": [
+            "guild"
+        ],
+        "position": {
+            "x": 1056,
+            "y": 338
+        },
+        "origin": {
+            "x": 83,
+            "y": 165
+        }
+    },
+    {
+        "id": 7,
+        "name": "timeportal",
+        "exercises_group": 1,
+        "class": "model.map.city_game_building",
+        "visual": "map.portal_building",
+        "animation": "timeportal",
+        "mask": "timeportal_mask",
+        "mask_offset": {"x": 3, "y": 0},
+        "ol_on_mask": true,
+        "on_click": "(require 'ui.scene_manager'):present('PortalMapSceneTime')",
+        "unlock": [
+            "island_items"
+        ],
+        "position": {
+            "x": 733,
+            "y": 403
+        },
+        "origin": {
+            "x": 52,
+            "y": 134
+        },
+        "order": 3
+    },
+    {
+        "id": 14,
+        "name": "trial_portal",
+        "exercises_group": 2,
+        "class": "model.map.city_game_building",
+        "visual": "map.portal_building",
+        "animation": "trial_portal",
+        "mask": "trial_portal_mask",
+        "mask_offset": {"x": 3, "y": 0},
+        "ol_on_mask": true,
+        "on_click": "(require 'ui.scene_manager'):present('PortalMapSceneTrial')",
+        "unlock": [
+            "island_resources"
+        ],
+        "position": {
+            "x": 572,
+            "y": 340
+        },
+        "origin": {
+            "x": 54,
+            "y": 130
+        },
+        "order": 2
+    },
+    {
+        "id": 15,
+        "name": "bosses_portal",
+        "exercises_group": 3,
+        "class": "model.map.city_game_building",
+        "visual": "map.portal_building",
+        "animation": "bosses_portal",
+        "mask": "bosses_portal_mask",
+        "mask_offset": {"x": 3, "y": 0},
+        "ol_on_mask": true,
+        "on_click": "(require 'ui.scene_manager'):present('PortalMapSceneBosses')",
+        "unlock": [
+            "island_guardian"
+        ],
+        "position": {
+            "x": 506,
+            "y": 154
+        },
+        "origin": {
+            "x": 80,
+            "y": 140
+        }
+    },
+    {
+        "id": 8,
+        "name": "tower",
+        "class": "model.map.city_game_building",
+        "visual": "map.tower_building",
+        "image": "tower",
+        "on_click": "(require 'ui.scene_manager'):present('IslandsScene')",
+        "unlock": [
+            "islands"
+        ],
+        "position": {
+            "x": 1813,
+            "y": 108
+        },
+        "origin": {
+            "x": 80,
+            "y": 234
+        }
+    },
+    {
+        "id": 9,
+        "name": "market",
+        "class": "model.map.city_game_building",
+        "visual": "map.market_building",
+        "animation": "market",
+        "on_click": "(require'window.shop.shop_market_modal')():show()",
+        "unlock": [
+            "market"
+        ],
+        "position": {
+            "x": 872,
+            "y": 476
+        },
+        "origin": {
+            "x": 95,
+            "y": 137
+        }
+    },
+    {
+        "id": 10,
+        "name": "trade_ship",
+        "category": "trade_ship",
+        "class": "model.map.city_game_building",
+        "visual": "map.special_shop_building",
+        "animation": "schip01",
+        "dynamic": true,
+        "on_click": "(require'window.shop.shop_special_modal').check_and_show('trade_ship')",
+        "unlock": [
+            "trade_ship"
+        ],
+        "position": {
+            "x": 506,
+            "y": 485
+        },
+        "origin": {
+            "x": 45,
+            "y": 104
+        }
+    },
+    {
+        "id": 11,
+        "name": "pirate_ship",
+        "category": "pirate_ship",
+        "class": "model.map.city_game_building",
+        "visual": "map.special_shop_building",
+        "animation": "schip02",
+        "dynamic": true,
+        "on_click": "(require'window.shop.shop_special_modal').check_and_show('pirate_ship')",
+        "unlock": [
+            "pirate_ship"
+        ],
+        "position": {
+            "x": 726,
+            "y": 558
+        },
+        "origin": {
+            "x": 44,
+            "y": 111
+        }
+    },
+    {
+        "id": 12,
+        "name": "waterfall1",
+        "category": "waterfall1",
+        "visual": "map.environment_building",
+        "animation": "waterfall1",
+        "on_click": "",
+        "unlock": [
+            "never"
+        ],
+        "position": {
+            "x": 1619,
+            "y": 208
+        },
+        "origin": {
+            "x": 50,
+            "y": 87
+        },
+        "order": -1
+    },
+    {
+        "id": 13,
+        "name": "waterfall2",
+        "category": "waterfall2",
+        "visual": "map.environment_building",
+        "animation": "waterfall2",
+        "on_click": "",
+        "unlock": [
+            "never"
+        ],
+        "position": {
+            "x": 395,
+            "y": 416
+        },
+        "origin": {
+            "x": 2,
+            "y": 87
+        },
+        "order": -1
+    },
+    {
+        "id": 16,
+        "name": "relic",
+        "class": "model.map.city_game_building",
+        "visual": "map.relic_building",
+        "animation": "relic",
+        "on_click": "(require'window.relic.relic_modal')():show()",
+        "unlock": [
+            "relic"
+        ],
+        "position": {
+            "x": 2034,
+            "y": 177
+        },
+        "origin": {
+            "x": 58,
+            "y": 172
+        }
+    },
+    {
+        "id": 17,
+        "name": "island_ship",
+        "category": "airship",
+        "visual": "map.island_ship_building",
+        "animation": "island_ship",
+        "on_click": "",
+        "is_environment": true,
+        "unlock": [
+            "islands"
+        ],
+        "position": {
+            "x": 1699,
+            "y": 80
+        },
+        "origin": {
+            "x": 10,
+            "y": 10
+        },
+        "order": -1
+    },
+    {
+        "id": 18,
+        "name": "tournament",
+        "class": "model.map.city_game_building",
+        "visual": "map.tournament_building",
+        "animation": "tournament",
+        "on_click": "(require'window.tournament.tournament_building_controller')():on_tournament_click()",
+        "unlock": [
+            "tournament"
+        ],
+        "position": {
+            "x": 2218,
+            "y": 160
+        },
+        "origin": {
+            "x": 96,
+            "y": 220
+        }
+    },
+    {
+        "id": 19,
+        "name": "dungeon",
+        "class": "model.map.city_game_building",
+        "visual": "map.dungeon_building",
+        "animation": "dungeon",
+        "on_click": "(require'window.dungeon.dungeon_building_controller')():on_dungeon_enter()",
+        "unlock": [
+            "dungeon"
+        ],
+        "position": {
+            "x": 936,
+            "y": 64
+        },
+        "origin": {
+            "x": 66,
+            "y": 140
+        }
+    },
+    {
+        "id": 21,
+        "name": "money_box",
+        "category": "money_box",
+        "class": "model.map.city_game_building",
+        "visual": "map.money_box_building",
+        "animation": "money_box",
+        "ol_on_mask": true,
+        "mask": "money_box_mask",
+        "mask_offset": {"x": -65, "y": -63},
+        "scale": 0.45,
+        "unlock": [],
+        "position": {
+            "x": 1356,
+            "y": 180
+        },
+        "origin": {
+            "x": 7,
+            "y": 32
+        }
+    },
+    {
+        "id": 22,
+        "name": "assignments",
+        "class": "model.map.city_game_building",
+        "visual": "map.assignments_building",
+        "animation": "assignments",
+        "dynamic": true,
+        "on_click": "(require 'ui.scene_manager'):present('AssignmentsScene')",
+        "scale": 0.68,
+        "unlock": [
+            "assignments"
+        ],
+        "position": {
+            "x": 2406,
+            "y": 288
+        },
+        "origin": {
+            "x": 100,
+            "y": 214
+        }
+    },
+    {
+        "id": 23,
+        "name": "bastion",
+        "class": "model.map.city_game_building",
+        "visual": "map.bastion_building",
+        "animation": "bastion",
+        "dynamic": true,
+        "on_click": "(require'window.bastion.building_controller')():on_bastion_click()",
+        "scale": 0.56,
+        "unlock": [
+            "bastion"
+        ],
+        "position": {
+            "x": 2206,
+            "y": 450
+        },
+        "origin": {
+            "x": 100,
+            "y": 224
+        }
+    },
+    {
+        "id": 24,
+        "name": "paragon",
+        "class": "model.map.city_game_building",
+        "visual": "map.paragon_building",
+        "animation": "paragon",
+        "dynamic": true,
+        "on_click": "(require 'ui.scene_manager'):present('ParagonScene')",
+        "unlock": [
+            "paragon"
+        ],
+        "position": {
+            "x": 1446,
+            "y": 518
+        },
+        "origin": {
+            "x": 94,
+            "y": 140
+        },
+        "order": 2
+    },
+    {
+        "id": 25,
+        "name": "start_offer",
+        "category": "start_offer",
+        "class": "model.map.city_game_building",
+        "visual": "map.start_offer_building",
+        "animation": "start_offer_box",
+        "scale": 0.25,
+        "unlock": [],
+        "position": {
+            "x": 696,
+            "y": 273
+        },
+        "origin": {
+            "x": 50,
+            "y": 110
+        }
+    },
+    {
+        "id": 26,
+        "name": "money_box_newbie",
+        "category": "money_box_newbie",
+        "class": "model.map.city_game_building",
+        "visual": "map.money_box_newbie_building",
+        "animation": "money_box_newbie",
+        "ol_on_mask": true,
+        "mask": "money_box_mask",
+        "mask_offset": {"x": -65, "y": -63},
+        "scale": 0.45,
+        "unlock": [],
+        "position": {
+            "x": 749,
+            "y": 346
+        },
+        "origin": {
+            "x": 7,
+            "y": 32
+        }
+    },
+    {
+        "id": 27,
+        "name": "stone_box",
+        "category": "stone_box",
+        "class": "model.map.city_game_building",
+        "visual": "map.stone_box_building",
+        "animation": "stone_box",
+        "ol_on_mask": true,
+        "mask": "money_box_mask",
+        "mask_offset": {"x": -65, "y": -63},
+        "scale": 0.45,
+        "unlock": [],
+        "position": {
+            "x": 1356,
+            "y": 180
+        },
+        "origin": {
+            "x": 7,
+            "y": 32
+        }
+    },
+    {
+        "id": 28,
+        "name": "titans",
+        "class": "model.map.city_game_building",
+        "visual": "map.titans.main_map_building",
+        "animation": "titans",
+        "dynamic": true,
+        "on_click": "(require 'ui.scene_manager'):present('TitansHomeScene')",
+        "unlock": [
+            "titans"
+        ],
+        "position": {
+            "x": 936,
+            "y": 408
+        },
+        "origin": {
+            "x": 20,
+            "y": 16
+        },
+        "order": 1
+    },
+    {
+        "id": 29,
+        "name": "festive_event",
+        "category": "festive_event",
+        "class": "model.map.city_game_building",
+        "visual": "map.festive_building",
+        "animation": "festive",
+        "scale": 1.0,
+        "unlock": [],
+        "mask": "festive",
+        "position": {
+            "x": 1182,
+            "y": 532
+        },
+        "origin": {
+            "x": 76,
+            "y": 130
+        },
+        "order": 1
+    },
+    {
+        "id": 30,
+        "name": "depths_chaos",
+        "class": "model.map.city_game_building",
+        "visual": "map.depths_chaos",
+        "animation": "depths_chaos",
+        "mask": "depths_chaos_mask",
+        "mask_offset": {"x": 0, "y": 0},
+        "ol_on_mask": true,
+        "on_click": "(require'window.actions.depths_chaos.building_controller')():on_building_click()",
+        "unlock": [],
+        "position": {
+            "x": 1950,
+            "y": 364
+        },
+        "origin": {
+            "x": 90,
+            "y": 250
+        }
+    }
+]

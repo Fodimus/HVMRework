@@ -1,0 +1,2336 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	12
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.constants"
+.constant	k2	"utils.common"
+.constant	k3	"model.defs"
+.constant	k4	"model.random"
+.constant	k5	"model.battle.unit"
+.constant	k6	"model.drop_with_arena"
+.constant	k7	"utils.time"
+.constant	k8	"model.chest_drop"
+.constant	k9	"model.hero"
+.constant	k10	"model.player_limits_class"
+.constant	k11	"get_opponent_def"
+.constant	k12	"get_last_oppponent"
+.constant	k13	"set_oppponent"
+.constant	k14	"on_win"
+.constant	k15	"save_opponent"
+.constant	k16	"dump_opponent_info"
+.constant	k17	"get_level_def"
+.constant	k18	"get_level"
+.constant	k19	"set_resurrect_time"
+.constant	k20	"get_resurrect_time"
+.constant	k21	"find_opponent"
+.constant	k22	"get_exceptions"
+.constant	k23	"get_all_loot"
+.constant	k24	"is_hero_available"
+.constant	k25	"is_boss_battle"
+.constant	k26	"get_saved_squad"
+.constant	k27	"calc_opp_level"
+.constant	k28	"calc_opp_star"
+.constant	k29	"get_bot_proto"
+.constant	k30	"get_bot_config"
+.constant	k31	"get_boss_config"
+.constant	k32	"create_bot_equip"
+.constant	k33	"generate_final_rewards"
+.constant	k34	"get_reward_amount"
+.constant	k35	"drop_reward"
+.constant	k36	"take_reward"
+.constant	k37	"get_rewards"
+.constant	k38	"restart"
+.constant	k39	"level_up"
+.constant	k40	"seed_up"
+.constant	k41	"has_rewards"
+.constant	k42	"get_chest_price"
+.constant	k43	"need_reset"
+.constant	k44	"get_take_coins"
+.constant	k45	"save_coins"
+.constant	k46	"process_login"
+.constant	k47	"get_resets"
+.constant	k48	"get_reset_cost"
+.constant	k49	"reset"
+.constant	k50	"get_progress_taken"
+.constant	k51	"can_take_progress_reward"
+.constant	k52	"find_next_progress_reward"
+.constant	k53	"get_next_progress_reward"
+.constant	k54	"set_progress_reward"
+.constant	k55	"take_progress_reward"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "model.constants"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "utils.common"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.random"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.battle.unit"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "model.drop_with_aren" (truncated)
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "utils.time"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "model.chest_drop"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "model.hero"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "model.player_limits_" (truncated)
+.line	10	call          r9     2     2
+.line	12	newtable     r10     0     0
+.line	17	closure      r11    f0
+.line	14	settable     r10   k11   r11 ; k11 = "get_opponent_def"
+.line	25	closure      r11    f1
+.line	19	settable     r10   k12   r11 ; k12 = "get_last_oppponent"
+.line	29	closure      r11    f2
+.line	27	settable     r10   k13   r11 ; k13 = "set_oppponent"
+.line	34	closure      r11    f3
+.line	31	settable     r10   k14   r11 ; k14 = "on_win"
+.line	55	closure      r11    f4
+.line	36	settable     r10   k15   r11 ; k15 = "save_opponent"
+.line	65	closure      r11    f5
+.line	57	settable     r10   k16   r11 ; k16 = "dump_opponent_info"
+.line	75	closure      r11    f6
+.line	67	settable     r10   k17   r11 ; k17 = "get_level_def"
+.line	83	closure      r11    f7
+.line	77	settable     r10   k18   r11 ; k18 = "get_level"
+.line	100	closure      r11    f8
+.line	85	settable     r10   k19   r11 ; k19 = "set_resurrect_time"
+.line	104	closure      r11    f9
+.line	102	settable     r10   k20   r11 ; k20 = "get_resurrect_time"
+.line	143	closure      r11   f10
+.line	106	settable     r10   k21   r11 ; k21 = "find_opponent"
+.line	154	closure      r11   f11
+.line	145	settable     r10   k22   r11 ; k22 = "get_exceptions"
+.line	159	closure      r11   f12
+.line	156	settable     r10   k23   r11 ; k23 = "get_all_loot"
+.line	163	closure      r11   f13
+.line	161	settable     r10   k24   r11 ; k24 = "is_hero_available"
+.line	172	closure      r11   f14
+.line	165	settable     r10   k25   r11 ; k25 = "is_boss_battle"
+.line	180	closure      r11   f15
+.line	174	settable     r10   k26   r11 ; k26 = "get_saved_squad"
+.line	195	closure      r11   f16
+.line	182	settable     r10   k27   r11 ; k27 = "calc_opp_level"
+.line	210	closure      r11   f17
+.line	197	settable     r10   k28   r11 ; k28 = "calc_opp_star"
+.line	222	closure      r11   f18
+.line	212	settable     r10   k29   r11 ; k29 = "get_bot_proto"
+.line	233	closure      r11   f19
+.line	224	settable     r10   k30   r11 ; k30 = "get_bot_config"
+.line	245	closure      r11   f20
+.line	235	settable     r10   k31   r11 ; k31 = "get_boss_config"
+.line	268	closure      r11   f21
+.line	247	settable     r10   k32   r11 ; k32 = "create_bot_equip"
+.line	293	closure      r11   f22
+.line	270	settable     r10   k33   r11 ; k33 = "generate_final_rewar" (truncated)
+.line	310	closure      r11   f23
+.line	295	settable     r10   k34   r11 ; k34 = "get_reward_amount"
+.line	329	closure      r11   f24
+.line	312	settable     r10   k35   r11 ; k35 = "drop_reward"
+.line	333	closure      r11   f25
+.line	331	settable     r10   k36   r11 ; k36 = "take_reward"
+.line	345	closure      r11   f26
+.line	335	settable     r10   k37   r11 ; k37 = "get_rewards"
+.line	365	closure      r11   f27
+.line	347	settable     r10   k38   r11 ; k38 = "restart"
+.line	376	closure      r11   f28
+.line	367	settable     r10   k39   r11 ; k39 = "level_up"
+.line	384	closure      r11   f29
+.line	378	settable     r10   k40   r11 ; k40 = "seed_up"
+.line	389	closure      r11   f30
+.line	386	settable     r10   k41   r11 ; k41 = "has_rewards"
+.line	394	closure      r11   f31
+.line	391	settable     r10   k42   r11 ; k42 = "get_chest_price"
+.line	400	closure      r11   f32
+.line	396	settable     r10   k43   r11 ; k43 = "need_reset"
+.line	408	closure      r11   f33
+.line	402	settable     r10   k44   r11 ; k44 = "get_take_coins"
+.line	413	closure      r11   f34
+.line	410	settable     r10   k45   r11 ; k45 = "save_coins"
+.line	422	closure      r11   f35
+.line	415	settable     r10   k46   r11 ; k46 = "process_login"
+.line	430	closure      r11   f36
+.line	424	settable     r10   k47   r11 ; k47 = "get_resets"
+.line	436	closure      r11   f37
+.line	432	settable     r10   k48   r11 ; k48 = "get_reset_cost"
+.line	448	closure      r11   f38
+.line	438	settable     r10   k49   r11 ; k49 = "reset"
+.line	454	closure      r11   f39
+.line	452	settable     r10   k50   r11 ; k50 = "get_progress_taken"
+.line	468	closure      r11   f40
+.line	456	settable     r10   k51   r11 ; k51 = "can_take_progress_re" (truncated)
+.line	477	closure      r11   f41
+.line	470	settable     r10   k52   r11 ; k52 = "find_next_progress_r" (truncated)
+.line	485	closure      r11   f42
+.line	479	settable     r10   k53   r11 ; k53 = "get_next_progress_re" (truncated)
+.line	489	closure      r11   f43
+.line	487	settable     r10   k54   r11 ; k54 = "set_progress_reward"
+.line	529	closure      r11   f44
+.line	491	settable     r10   k55   r11 ; k55 = "take_progress_reward"
+.line	531	return       r10     2
+.line	531	return        r0     1
+
+.function	main/f0
+
+.linedefined	14
+.lastlinedefined	17
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"get_last_oppponent"
+.constant	k1	"find_opponent"
+
+.line	15	self          r1    r0    k0 ; k0 = "get_last_oppponent"
+.line	15	call          r1     2     2
+.line	16	testset       r2    r1     1
+.line	16	jmp            0    l7
+.line	16	self          r2    r0    k1 ; k1 = "find_opponent"
+.line	16	call          r2     2     2
+.label	l7
+.line	16	return        r2     2
+.line	17	return        r0     1
+
+.function	main/f1
+
+.linedefined	19
+.lastlinedefined	25
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"battle"
+.constant	k1	"opp_id"
+.constant	k2	0
+.constant	k3	"dungeon_opponents"
+.constant	k4	"by_number"
+
+.line	20	gettable      r1    r0    k0 ; k0 = "battle"
+.line	20	gettable      r1    r1    k1 ; k1 = "opp_id"
+.line	21	eq             0    r1    k2 ; k2 = 0
+.line	21	jmp            0    l7
+.line	22	loadnil       r2     0
+.line	22	return        r2     2
+.label	l7
+.line	24	gettabup      r2    u0    k3 ; k3 = "dungeon_opponents"
+.line	24	gettable      r2    r2    k4 ; k4 = "by_number"
+.line	24	gettable      r2    r2    r1
+.line	24	return        r2     2
+.line	25	return        r0     1
+
+.function	main/f2
+
+.linedefined	27
+.lastlinedefined	29
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"battle"
+.constant	k1	"opp_id"
+
+.line	28	gettable      r2    r0    k0 ; k0 = "battle"
+.line	28	settable      r2    k1    r1 ; k1 = "opp_id"
+.line	29	return        r0     1
+
+.function	main/f3
+
+.linedefined	31
+.lastlinedefined	34
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"save_opponent"
+.constant	k1	"generate_final_rewards"
+
+.line	32	self          r2    r0    k0 ; k0 = "save_opponent"
+.line	32	call          r2     2     1
+.line	33	self          r2    r0    k1 ; k1 = "generate_final_rewar" (truncated)
+.line	33	move          r4    r1
+.line	33	call          r2     3     1
+.line	34	return        r0     1
+
+.function	main/f4
+
+.linedefined	36
+.lastlinedefined	55
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"battle"
+.constant	k1	"opp_id"
+.constant	k2	0
+.constant	k3	"opp_exceptions"
+.constant	k4	1
+.constant	k5	"tostring"
+.constant	k6	"string"
+.constant	k7	"gmatch"
+.constant	k8	"([^;]+)"
+.constant	k9	"dungeon_settings"
+.constant	k10	"exceptions_count"
+.constant	k11	";"
+
+.line	37	gettable      r1    r0    k0 ; k0 = "battle"
+.line	37	gettable      r1    r1    k1 ; k1 = "opp_id"
+.line	38	test          r1     0
+.line	38	jmp            0    l7
+.line	38	eq             0    r1    k2 ; k2 = 0
+.line	38	jmp            0    l8
+.label	l7
+.line	39	return        r0     1
+.label	l8
+.line	41	gettable      r2    r0    k0 ; k0 = "battle"
+.line	41	gettable      r2    r2    k3 ; k3 = "opp_exceptions"
+.line	41	eq             0    r2    k2 ; k2 = 0
+.line	41	jmp            0   l15
+.line	42	gettable      r2    r0    k0 ; k0 = "battle"
+.line	42	settable      r2    k3    r1 ; k3 = "opp_exceptions"
+.line	42	jmp            0   l41
+.label	l15
+.line	44	loadk         r2    k4 ; k4 = 1
+.line	45	gettabup      r3    u0    k5 ; k5 = "tostring"
+.line	45	move          r4    r1
+.line	45	call          r3     2     2
+.line	46	gettabup      r4    u0    k6 ; k6 = "string"
+.line	46	gettable      r4    r4    k7 ; k7 = "gmatch"
+.line	46	gettabup      r5    u0    k5 ; k5 = "tostring"
+.line	46	gettable      r6    r0    k0 ; k0 = "battle"
+.line	46	gettable      r6    r6    k3 ; k3 = "opp_exceptions"
+.line	46	call          r5     2     2
+.line	46	loadk         r6    k8 ; k8 = "([^;]+)"
+.line	46	call          r4     3     4
+.line	46	jmp            0   l37
+.label	l28
+.line	47	gettabup      r8    u1    k9 ; k9 = "dungeon_settings"
+.line	47	gettable      r8    r8   k10 ; k10 = "exceptions_count"
+.line	47	le             1    r8    r2
+.line	47	jmp            0   l39
+.line	50	move          r8    r3
+.line	50	loadk         r9   k11 ; k11 = ";"
+.line	50	move         r10    r7
+.line	50	concat        r3    r8   r10
+.line	51	add           r2    r2    k4 ; k4 = 1
+.label	l37
+.line	46	tforcall      r4     1
+.line	46	tforloop      r6   l28
+.label	l39
+.line	53	gettable      r4    r0    k0 ; k0 = "battle"
+.line	53	settable      r4    k3    r3 ; k3 = "opp_exceptions"
+.label	l41
+.line	55	return        r0     1
+
+.function	main/f5
+
+.linedefined	57
+.lastlinedefined	65
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"pairs"
+.constant	k1	"copy"
+.constant	k2	"max_hp"
+.constant	k3	"root"
+.constant	k4	"dungeon_opponents"
+.constant	k5	"id"
+.constant	k6	"get_max_hp"
+.constant	k7	"table"
+.constant	k8	"insert"
+
+.line	58	newtable      r2     0     0
+.line	59	gettabup      r3    u0    k0 ; k0 = "pairs"
+.line	59	move          r4    r1
+.line	59	call          r3     2     4
+.line	59	jmp            0   l22
+.label	l6
+.line	60	gettabup      r8    u1    k1 ; k1 = "copy"
+.line	60	move          r9    r7
+.line	60	call          r8     2     2
+.line	61	gettable      r9    r0    k3 ; k3 = "root"
+.line	61	gettable      r9    r9    k4 ; k4 = "dungeon_opponents"
+.line	61	gettable     r10    r8    k5 ; k5 = "id"
+.line	61	gettable      r9    r9   r10
+.line	61	self          r9    r9    k6 ; k6 = "get_max_hp"
+.line	61	move         r11    r7
+.line	61	call          r9     3     2
+.line	61	settable      r8    k2    r9 ; k2 = "max_hp"
+.line	62	gettabup      r9    u0    k7 ; k7 = "table"
+.line	62	gettable      r9    r9    k8 ; k8 = "insert"
+.line	62	move         r10    r2
+.line	62	move         r11    r8
+.line	62	call          r9     3     1
+.label	l22
+.line	59	tforcall      r3     2
+.line	59	tforloop      r5    l6
+.line	64	return        r2     2
+.line	65	return        r0     1
+
+.function	main/f6
+
+.linedefined	67
+.lastlinedefined	75
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"get_level"
+.constant	k1	"dungeon_levels"
+.constant	k2	"by_level_from_sorted"
+.constant	k3	"ipairs"
+.constant	k4	"level_from"
+.constant	k5	"level_to"
+
+.line	68	self          r1    r0    k0 ; k0 = "get_level"
+.line	68	call          r1     2     2
+.line	69	gettabup      r2    u0    k1 ; k1 = "dungeon_levels"
+.line	69	gettable      r2    r2    k2 ; k2 = "by_level_from_sorted"
+.line	70	gettabup      r3    u1    k3 ; k3 = "ipairs"
+.line	70	move          r4    r2
+.line	70	call          r3     2     4
+.line	70	jmp            0   l19
+.label	l9
+.line	71	gettable      r8    r7    k4 ; k4 = "level_from"
+.line	71	le             0    r8    r1
+.line	71	jmp            0   l19
+.line	71	gettable      r8    r7    k5 ; k5 = "level_to"
+.line	71	test          r8     0
+.line	71	jmp            0   l18
+.line	71	gettable      r8    r7    k5 ; k5 = "level_to"
+.line	71	le             0    r1    r8
+.line	71	jmp            0   l19
+.label	l18
+.line	72	return        r7     2
+.label	l19
+.line	70	tforcall      r3     2
+.line	70	tforloop      r5    l9
+.line	75	return        r0     1
+
+.function	main/f7
+
+.linedefined	77
+.lastlinedefined	83
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"info"
+.constant	k1	"level"
+.constant	k2	0
+.constant	k3	1
+
+.line	78	gettable      r1    r0    k0 ; k0 = "info"
+.line	78	gettable      r1    r1    k1 ; k1 = "level"
+.line	79	eq             0    r1    k2 ; k2 = 0
+.line	79	jmp            0    l7
+.line	80	loadk         r2    k3 ; k3 = 1
+.line	80	return        r2     2
+.label	l7
+.line	82	return        r1     2
+.line	83	return        r0     1
+
+.function	main/f8
+
+.linedefined	85
+.lastlinedefined	100
+.numparams	3
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"info"
+.constant	k1	"next_resurrect_at"
+.constant	k2	"get_begin_of_local_day"
+.constant	k3	0
+.constant	k4	86400
+.constant	k5	"need_reset"
+.constant	k6	"root"
+.constant	k7	"dungeon_opponents"
+.constant	k8	"pairs"
+.constant	k9	"revival"
+.constant	k10	"dungeon_heroes"
+.constant	k11	"reset"
+.constant	k12	"battle"
+.constant	k13	"take_coins"
+
+.line	86	gettable      r3    r0    k0 ; k0 = "info"
+.line	86	gettable      r3    r3    k1 ; k1 = "next_resurrect_at"
+.line	87	self          r4    r1    k2 ; k2 = "get_begin_of_local_d" (truncated)
+.line	87	loadk         r6    k3 ; k3 = 0
+.line	87	add           r7    r2    k4 ; k4 = 86400
+.line	87	call          r4     4     2
+.line	88	lt             0    r4    r3
+.line	88	jmp            0   l10
+.line	89	move          r4    r3
+.label	l10
+.line	91	self          r5    r0    k5 ; k5 = "need_reset"
+.line	91	call          r5     2     2
+.line	91	test          r5     0
+.line	91	jmp            0   l32
+.line	92	gettable      r5    r0    k6 ; k6 = "root"
+.line	92	gettable      r5    r5    k7 ; k7 = "dungeon_opponents"
+.line	93	gettabup      r6    u0    k8 ; k8 = "pairs"
+.line	93	testset       r7    r5     1
+.line	93	jmp            0   l20
+.line	93	newtable      r7     0     0
+.label	l20
+.line	93	call          r6     2     4
+.line	93	jmp            0   l24
+.label	l22
+.line	94	self         r11   r10    k9 ; k9 = "revival"
+.line	94	call         r11     2     1
+.label	l24
+.line	93	tforcall      r6     2
+.line	93	tforloop      r8   l22
+.line	96	gettable      r6    r0    k6 ; k6 = "root"
+.line	96	gettable      r6    r6   k10 ; k10 = "dungeon_heroes"
+.line	96	self          r6    r6   k11 ; k11 = "reset"
+.line	96	call          r6     2     1
+.line	97	gettable      r6    r0   k12 ; k12 = "battle"
+.line	97	settable      r6   k13    k3 ; k3 = 0
+.label	l32
+.line	99	gettable      r5    r0    k0 ; k0 = "info"
+.line	99	settable      r5    k1    r4 ; k1 = "next_resurrect_at"
+.line	100	return        r0     1
+
+.function	main/f9
+
+.linedefined	102
+.lastlinedefined	104
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"info"
+.constant	k1	"next_resurrect_at"
+
+.line	103	gettable      r1    r0    k0 ; k0 = "info"
+.line	103	gettable      r1    r1    k1 ; k1 = "next_resurrect_at"
+.line	103	return        r1     2
+.line	104	return        r0     1
+
+.function	main/f10
+
+.linedefined	106
+.lastlinedefined	143
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	2	true
+.upvalue	null	3	true
+
+.constant	k0	"get_level_def"
+.constant	k1	"opp_teams"
+.constant	k2	"get_exceptions"
+.constant	k3	0
+.constant	k4	1
+.constant	k5	-1
+.constant	k6	true
+.constant	k7	"table"
+.constant	k8	"insert"
+.constant	k9	"is_element_in_table"
+.constant	k10	"dungeon_opponents"
+.constant	k11	"by_number"
+.constant	k12	"info"
+.constant	k13	"seed"
+.constant	k14	"random"
+
+.line	107	self          r1    r0    k0 ; k0 = "get_level_def"
+.line	107	call          r1     2     2
+.line	108	gettable      r2    r1    k1 ; k1 = "opp_teams"
+.line	109	self          r3    r0    k2 ; k2 = "get_exceptions"
+.line	109	call          r3     2     2
+.line	110	test          r3     0
+.line	110	jmp            0   l64
+.line	110	len           r4    r3
+.line	110	lt             0    k3    r4 ; k3 = 0
+.line	110	jmp            0   l64
+.line	111	newtable      r4     0     0
+.line	111	newtable      r5     0     0
+.line	112	len           r6    r3
+.line	112	loadk         r7    k4 ; k4 = 1
+.line	112	loadk         r8    k5 ; k5 = -1
+.line	112	forprep       r6   l19
+.label	l17
+.line	113	gettable     r10    r3    r9
+.line	113	settable      r4   r10    k6 ; k6 = true
+.label	l19
+.line	112	forloop       r6   l17
+.line	115	loadk         r6    k4 ; k4 = 1
+.line	115	len           r7    r2
+.line	115	loadk         r8    k4 ; k4 = 1
+.line	115	forprep       r6   l36
+.label	l24
+.line	116	gettable     r10    r2    r9
+.line	116	gettable     r10    r4   r10
+.line	116	test         r10     0
+.line	116	jmp            0   l29
+.line	116	jmp            0   l36
+.label	l29
+.line	118	gettable     r10    r2    r9
+.line	118	settable      r4   r10    k6 ; k6 = true
+.line	119	gettabup     r10    u0    k7 ; k7 = "table"
+.line	119	gettable     r10   r10    k8 ; k8 = "insert"
+.line	119	move         r11    r5
+.line	119	gettable     r12    r2    r9
+.line	119	call         r10     3     1
+.label	l36
+.line	115	forloop       r6   l24
+.line	122	len           r6    r5
+.line	122	lt             0    k3    r6 ; k3 = 0
+.line	122	jmp            0   l42
+.line	123	move          r2    r5
+.line	123	jmp            0   l64
+.label	l42
+.line	127	len           r6    r3
+.line	127	gettable      r6    r3    r6
+.line	128	len           r7    r3
+.line	128	loadk         r8    k4 ; k4 = 1
+.line	128	loadk         r9    k5 ; k5 = -1
+.line	128	forprep       r7   l59
+.label	l48
+.line	129	gettable     r11    r3   r10
+.line	130	gettabup     r12    u1    k9 ; k9 = "is_element_in_table"
+.line	130	move         r13    r2
+.line	130	move         r14   r11
+.line	130	call         r12     3     2
+.line	130	test         r12     0
+.line	130	jmp            0   l59
+.line	131	gettabup     r12    u2   k10 ; k10 = "dungeon_opponents"
+.line	131	gettable     r12   r12   k11 ; k11 = "by_number"
+.line	131	gettable     r12   r12   r11
+.line	131	return       r12     2
+.label	l59
+.line	128	forloop       r7   l48
+.line	134	gettabup      r7    u2   k10 ; k10 = "dungeon_opponents"
+.line	134	gettable      r7    r7   k11 ; k11 = "by_number"
+.line	134	gettable      r7    r7    r6
+.line	134	return        r7     2
+.label	l64
+.line	138	gettable      r4    r0   k12 ; k12 = "info"
+.line	138	gettable      r4    r4   k13 ; k13 = "seed"
+.line	139	getupval      r5    u3
+.line	139	move          r6    r4
+.line	139	call          r5     2     2
+.line	140	self          r6    r5   k14 ; k14 = "random"
+.line	140	loadk         r8    k4 ; k4 = 1
+.line	140	len           r9    r2
+.line	140	call          r6     4     2
+.line	141	gettable      r7    r2    r6
+.line	142	gettabup      r8    u2   k10 ; k10 = "dungeon_opponents"
+.line	142	gettable      r8    r8   k11 ; k11 = "by_number"
+.line	142	gettable      r8    r8    r7
+.line	142	return        r8     2
+.line	143	return        r0     1
+
+.function	main/f11
+
+.linedefined	145
+.lastlinedefined	154
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"battle"
+.constant	k1	"opp_exceptions"
+.constant	k2	0
+.constant	k3	"dungeon_settings"
+.constant	k4	"exceptions_count"
+.constant	k5	"string"
+.constant	k6	"gmatch"
+.constant	k7	"tostring"
+.constant	k8	"([^;]+)"
+.constant	k9	"table"
+.constant	k10	"insert"
+.constant	k11	"tonumber"
+
+.line	146	gettable      r1    r0    k0 ; k0 = "battle"
+.line	146	gettable      r1    r1    k1 ; k1 = "opp_exceptions"
+.line	146	eq             1    r1    k2 ; k2 = 0
+.line	146	jmp            0    l9
+.line	146	gettabup      r1    u0    k3 ; k3 = "dungeon_settings"
+.line	146	gettable      r1    r1    k4 ; k4 = "exceptions_count"
+.line	146	eq             0    r1    k2 ; k2 = 0
+.line	146	jmp            0   l11
+.label	l9
+.line	147	loadnil       r1     0
+.line	147	return        r1     2
+.label	l11
+.line	149	newtable      r1     0     0
+.line	150	gettabup      r2    u1    k5 ; k5 = "string"
+.line	150	gettable      r2    r2    k6 ; k6 = "gmatch"
+.line	150	gettabup      r3    u1    k7 ; k7 = "tostring"
+.line	150	gettable      r4    r0    k0 ; k0 = "battle"
+.line	150	gettable      r4    r4    k1 ; k1 = "opp_exceptions"
+.line	150	call          r3     2     2
+.line	150	loadk         r4    k8 ; k8 = "([^;]+)"
+.line	150	call          r2     3     4
+.line	150	jmp            0   l28
+.label	l21
+.line	151	gettabup      r6    u1    k9 ; k9 = "table"
+.line	151	gettable      r6    r6   k10 ; k10 = "insert"
+.line	151	move          r7    r1
+.line	151	gettabup      r8    u1   k11 ; k11 = "tonumber"
+.line	151	move          r9    r5
+.line	151	call          r8     2     0
+.line	151	call          r6     0     1
+.label	l28
+.line	150	tforcall      r2     1
+.line	150	tforloop      r4   l21
+.line	153	return        r1     2
+.line	154	return        r0     1
+
+.function	main/f12
+
+.linedefined	156
+.lastlinedefined	159
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"get_level_def"
+.constant	k1	"rewards"
+
+.line	157	self          r1    r0    k0 ; k0 = "get_level_def"
+.line	157	call          r1     2     2
+.line	158	gettable      r2    r1    k1 ; k1 = "rewards"
+.line	158	return        r2     2
+.line	159	return        r0     1
+
+.function	main/f13
+
+.linedefined	161
+.lastlinedefined	163
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"level"
+.constant	k1	"dungeon_settings"
+.constant	k2	"min_hero_level"
+
+.line	162	gettable      r1    r0    k0 ; k0 = "level"
+.line	162	gettabup      r2    u0    k1 ; k1 = "dungeon_settings"
+.line	162	gettable      r2    r2    k2 ; k2 = "min_hero_level"
+.line	162	le             1    r2    r1
+.line	162	jmp            0    l7
+.line	162	loadbool      r1     0     1
+.label	l7
+.line	162	loadbool      r1     1     0
+.line	162	return        r1     2
+.line	163	return        r0     1
+
+.function	main/f14
+
+.linedefined	165
+.lastlinedefined	172
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"get_level_def"
+.constant	k1	"boss_step"
+.constant	k2	0
+.constant	k3	"battle"
+.constant	k4	"battle_num"
+.constant	k5	1
+
+.line	166	self          r1    r0    k0 ; k0 = "get_level_def"
+.line	166	call          r1     2     2
+.line	167	gettable      r2    r1    k1 ; k1 = "boss_step"
+.line	167	eq             0    r2    k2 ; k2 = 0
+.line	167	jmp            0    l8
+.line	168	loadbool      r2     0     0
+.line	168	return        r2     2
+.label	l8
+.line	170	gettable      r2    r0    k3 ; k3 = "battle"
+.line	170	gettable      r2    r2    k4 ; k4 = "battle_num"
+.line	170	add           r2    r2    k5 ; k5 = 1
+.line	171	gettable      r3    r1    k1 ; k1 = "boss_step"
+.line	171	le             1    r3    r2
+.line	171	jmp            0   l15
+.line	171	loadbool      r3     0     1
+.label	l15
+.line	171	loadbool      r3     1     0
+.line	171	return        r3     2
+.line	172	return        r0     1
+
+.function	main/f15
+
+.linedefined	174
+.lastlinedefined	180
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"squad"
+.constant	k2	"dungeon"
+.constant	k3	"dump"
+.constant	k4	"next"
+.constant	k5	"campaign"
+
+.line	175	gettable      r1    r0    k0 ; k0 = "root"
+.line	175	gettable      r1    r1    k1 ; k1 = "squad"
+.line	175	gettable      r1    r1    k2 ; k2 = "dungeon"
+.line	175	self          r1    r1    k3 ; k3 = "dump"
+.line	175	call          r1     2     2
+.line	176	test          r1     0
+.line	176	jmp            0   l13
+.line	176	gettabup      r2    u0    k4 ; k4 = "next"
+.line	176	move          r3    r1
+.line	176	call          r2     2     2
+.line	176	test          r2     1
+.line	176	jmp            0   l19
+.label	l13
+.line	177	gettable      r2    r0    k0 ; k0 = "root"
+.line	177	gettable      r2    r2    k1 ; k1 = "squad"
+.line	177	gettable      r2    r2    k5 ; k5 = "campaign"
+.line	177	self          r2    r2    k3 ; k3 = "dump"
+.line	177	call          r2     2     2
+.line	177	move          r1    r2
+.label	l19
+.line	179	return        r1     2
+.line	180	return        r0     1
+
+.function	main/f16
+
+.linedefined	182
+.lastlinedefined	195
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	1
+.constant	k1	"level_to"
+.constant	k2	"level_from"
+.constant	k3	0
+.constant	k4	"opp_level_from"
+.constant	k5	"opp_level_to"
+.constant	k6	"math"
+.constant	k7	"floor"
+
+.line	183	loadk         r2    k0 ; k0 = 1
+.line	184	gettable      r3    r0    k1 ; k1 = "level_to"
+.line	184	test          r3     0
+.line	184	jmp            0   l14
+.line	185	gettable      r3    r0    k1 ; k1 = "level_to"
+.line	185	gettable      r4    r0    k2 ; k2 = "level_from"
+.line	185	sub           r3    r3    r4
+.line	186	le             0    r3    k3 ; k3 = 0
+.line	186	jmp            0   l11
+.line	187	loadk         r3    k0 ; k0 = 1
+.label	l11
+.line	189	gettable      r4    r0    k2 ; k2 = "level_from"
+.line	189	sub           r4    r1    r4
+.line	189	div           r2    r4    r3
+.label	l14
+.line	191	gettable      r3    r0    k4 ; k4 = "opp_level_from"
+.line	191	test          r3     1
+.line	191	jmp            0   l18
+.line	191	loadk         r3    k0 ; k0 = 1
+.label	l18
+.line	192	gettable      r4    r0    k5 ; k5 = "opp_level_to"
+.line	192	test          r4     1
+.line	192	jmp            0   l22
+.line	192	loadk         r4    k0 ; k0 = 1
+.label	l22
+.line	193	gettabup      r5    u0    k6 ; k6 = "math"
+.line	193	gettable      r5    r5    k7 ; k7 = "floor"
+.line	193	sub           r6    r4    r3
+.line	193	mul           r6    r6    r2
+.line	193	call          r5     2     2
+.line	193	add           r5    r3    r5
+.line	194	return        r5     2
+.line	195	return        r0     1
+
+.function	main/f17
+
+.linedefined	197
+.lastlinedefined	210
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	1
+.constant	k1	"level_to"
+.constant	k2	0
+.constant	k3	"level_from"
+.constant	k4	"opp_star_from"
+.constant	k5	"opp_star_to"
+.constant	k6	"math"
+.constant	k7	"floor"
+.constant	k8	0.5
+
+.line	198	loadk         r2    k0 ; k0 = 1
+.line	199	gettable      r3    r0    k1 ; k1 = "level_to"
+.line	199	test          r3     0
+.line	199	jmp            0   l17
+.line	200	gettable      r3    r0    k1 ; k1 = "level_to"
+.line	200	test          r3     1
+.line	200	jmp            0    l9
+.line	200	loadk         r3    k2 ; k2 = 0
+.label	l9
+.line	200	gettable      r4    r0    k3 ; k3 = "level_from"
+.line	200	sub           r3    r3    r4
+.line	201	le             0    r3    k2 ; k2 = 0
+.line	201	jmp            0   l14
+.line	202	loadk         r3    k0 ; k0 = 1
+.label	l14
+.line	204	gettable      r4    r0    k3 ; k3 = "level_from"
+.line	204	sub           r4    r1    r4
+.line	204	div           r2    r4    r3
+.label	l17
+.line	206	gettable      r3    r0    k4 ; k4 = "opp_star_from"
+.line	206	test          r3     1
+.line	206	jmp            0   l21
+.line	206	loadk         r3    k0 ; k0 = 1
+.label	l21
+.line	207	gettable      r4    r0    k5 ; k5 = "opp_star_to"
+.line	207	test          r4     1
+.line	207	jmp            0   l25
+.line	207	loadk         r4    k0 ; k0 = 1
+.label	l25
+.line	208	gettabup      r5    u0    k6 ; k6 = "math"
+.line	208	gettable      r5    r5    k7 ; k7 = "floor"
+.line	208	sub           r6    r4    r3
+.line	208	mul           r6    r6    r2
+.line	208	add           r6    r6    k8 ; k8 = 0.5
+.line	208	call          r5     2     2
+.line	208	add           r5    r3    r5
+.line	209	return        r5     2
+.line	210	return        r0     1
+
+.function	main/f18
+
+.linedefined	212
+.lastlinedefined	222
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	10	true
+.upvalue	null	8	true
+
+.constant	k0	"get_level_def"
+.constant	k1	"get_level"
+.constant	k2	"level"
+.constant	k3	"calc_opp_level"
+.constant	k4	"stars"
+.constant	k5	"calc_opp_star"
+.constant	k6	"rank"
+.constant	k7	"get_max_rank"
+.constant	k8	"create_bot_equip"
+.constant	k9	"is_monster"
+.constant	k10	true
+
+.line	213	newtable      r2     0     0
+.line	214	self          r3    r0    k0 ; k0 = "get_level_def"
+.line	214	call          r3     2     2
+.line	215	self          r4    r0    k1 ; k1 = "get_level"
+.line	215	call          r4     2     2
+.line	216	gettabup      r5    u0    k3 ; k3 = "calc_opp_level"
+.line	216	move          r6    r3
+.line	216	move          r7    r4
+.line	216	call          r5     3     2
+.line	216	settable      r2    k2    r5 ; k2 = "level"
+.line	217	gettabup      r5    u0    k5 ; k5 = "calc_opp_star"
+.line	217	move          r6    r3
+.line	217	move          r7    r4
+.line	217	call          r5     3     2
+.line	217	settable      r2    k4    r5 ; k4 = "stars"
+.line	218	gettabup      r5    u1    k7 ; k7 = "get_max_rank"
+.line	218	move          r6    r1
+.line	218	gettable      r7    r2    k2 ; k2 = "level"
+.line	218	call          r5     3     2
+.line	218	settable      r2    k6    r5 ; k6 = "rank"
+.line	219	self          r5    r0    k8 ; k8 = "create_bot_equip"
+.line	219	move          r7    r1
+.line	219	move          r8    r2
+.line	219	call          r5     4     1
+.line	220	settable      r2    k9   k10 ; k10 = true
+.line	221	return        r2     2
+.line	222	return        r0     1
+
+.function	main/f19
+
+.linedefined	224
+.lastlinedefined	233
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	4	true
+.upvalue	null	2	true
+
+.constant	k0	"modify"
+.constant	k1	"get_level_def"
+.constant	k2	"dungeon_settings"
+.constant	k3	"battle_hp_mod"
+.constant	k4	1
+.constant	k5	"hp_mod"
+.constant	k6	"pd_mod"
+.constant	k7	"size_mod"
+
+.line	225	gettabup      r1    u0    k0 ; k0 = "modify"
+.line	226	newtable      r2     0     0
+.line	227	self          r3    r0    k1 ; k1 = "get_level_def"
+.line	227	call          r3     2     2
+.line	228	gettabup      r4    u1    k2 ; k2 = "dungeon_settings"
+.line	228	gettable      r4    r4    k3 ; k3 = "battle_hp_mod"
+.line	228	test          r4     1
+.line	228	jmp            0   l10
+.line	228	loadk         r4    k4 ; k4 = 1
+.label	l10
+.line	229	move          r5    r1
+.line	229	move          r6    r4
+.line	229	gettable      r7    r3    k5 ; k5 = "hp_mod"
+.line	229	call          r5     3     2
+.line	229	settable      r2    k5    r5 ; k5 = "hp_mod"
+.line	230	move          r5    r1
+.line	230	loadk         r6    k4 ; k4 = 1
+.line	230	gettable      r7    r3    k6 ; k6 = "pd_mod"
+.line	230	call          r5     3     2
+.line	230	settable      r2    k6    r5 ; k6 = "pd_mod"
+.line	231	settable      r2    k7    k4 ; k4 = 1
+.line	232	return        r2     2
+.line	233	return        r0     1
+
+.function	main/f20
+
+.linedefined	235
+.lastlinedefined	245
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	4	true
+.upvalue	null	2	true
+
+.constant	k0	"modify"
+.constant	k1	"get_level_def"
+.constant	k2	"dungeon_settings"
+.constant	k3	"battle_hp_mod"
+.constant	k4	1
+.constant	k5	"is_boss"
+.constant	k6	true
+.constant	k7	"hp_mod"
+.constant	k8	"dungeon_boss_settings"
+.constant	k9	"boss_hp_mod"
+.constant	k10	"pd_mod"
+.constant	k11	"boss_pd_mod"
+.constant	k12	"size_mod"
+.constant	k13	"boss_size"
+.constant	k14	100
+
+.line	236	gettabup      r1    u0    k0 ; k0 = "modify"
+.line	237	self          r2    r0    k1 ; k1 = "get_level_def"
+.line	237	call          r2     2     2
+.line	238	newtable      r3     0     0
+.line	239	gettabup      r4    u1    k2 ; k2 = "dungeon_settings"
+.line	239	gettable      r4    r4    k3 ; k3 = "battle_hp_mod"
+.line	239	test          r4     1
+.line	239	jmp            0   l10
+.line	239	loadk         r4    k4 ; k4 = 1
+.label	l10
+.line	240	settable      r3    k5    k6 ; k6 = true
+.line	241	move          r5    r1
+.line	241	move          r6    r4
+.line	241	gettable      r7    r2    k7 ; k7 = "hp_mod"
+.line	241	gettabup      r8    u1    k8 ; k8 = "dungeon_boss_setting" (truncated)
+.line	241	gettable      r8    r8    k9 ; k9 = "boss_hp_mod"
+.line	241	add           r7    r7    r8
+.line	241	call          r5     3     2
+.line	241	settable      r3    k7    r5 ; k7 = "hp_mod"
+.line	242	move          r5    r1
+.line	242	loadk         r6    k4 ; k4 = 1
+.line	242	gettable      r7    r2   k10 ; k10 = "pd_mod"
+.line	242	gettabup      r8    u1    k8 ; k8 = "dungeon_boss_setting" (truncated)
+.line	242	gettable      r8    r8   k11 ; k11 = "boss_pd_mod"
+.line	242	add           r7    r7    r8
+.line	242	call          r5     3     2
+.line	242	settable      r3   k10    r5 ; k10 = "pd_mod"
+.line	243	gettabup      r5    u1    k8 ; k8 = "dungeon_boss_setting" (truncated)
+.line	243	gettable      r5    r5   k13 ; k13 = "boss_size"
+.line	243	div           r5    r5   k14 ; k14 = 100
+.line	243	settable      r3   k12    r5 ; k12 = "size_mod"
+.line	244	return        r3     2
+.line	245	return        r0     1
+
+.function	main/f21
+
+.linedefined	247
+.lastlinedefined	268
+.numparams	3
+.is_vararg	0
+.maxstacksize	17
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	2	true
+.upvalue	null	9	true
+.upvalue	null	0	false
+.upvalue	null	8	true
+
+.constant	k0	"hero_equipment_slots"
+.constant	k1	"by_id"
+.constant	k2	"ranks"
+.constant	k3	"rank"
+.constant	k4	1
+.constant	k5	6
+.constant	k6	"equip"
+.constant	k7	"_id"
+.constant	k8	"items"
+.constant	k9	"level"
+.constant	k10	"quality"
+.constant	k11	"get_area_unlock_level"
+.constant	k12	"enhance"
+.constant	k13	"assert"
+.constant	k14	"enchant_levels"
+.constant	k15	"_level"
+.constant	k16	"max_level"
+.constant	k17	0
+.constant	k18	"normalize_equip"
+
+.line	248	newtable      r3     0     0
+.line	249	gettabup      r4    u0    k0 ; k0 = "hero_equipment_slots"
+.line	249	gettable      r4    r4    k1 ; k1 = "by_id"
+.line	249	gettable      r4    r4    r1
+.line	249	gettable      r4    r4    k2 ; k2 = "ranks"
+.line	249	gettable      r5    r2    k3 ; k3 = "rank"
+.line	249	gettable      r4    r4    r5
+.line	250	loadk         r5    k4 ; k4 = 1
+.line	250	loadk         r6    k5 ; k5 = 6
+.line	250	loadk         r7    k4 ; k4 = 1
+.line	250	forprep       r5   l56
+.label	l12
+.line	251	loadk         r9    k6 ; k6 = "equip"
+.line	251	move         r10    r8
+.line	251	loadk        r11    k7 ; k7 = "_id"
+.line	251	concat        r9    r9   r11
+.line	252	gettable     r10    r4    r9
+.line	253	gettabup     r11    u0    k8 ; k8 = "items"
+.line	253	gettable     r11   r11    k1 ; k1 = "by_id"
+.line	253	gettable     r11   r11   r10
+.line	254	gettable     r12   r11    k9 ; k9 = "level"
+.line	254	gettable     r13    r2    k9 ; k9 = "level"
+.line	254	le             0   r12   r13
+.line	254	jmp            0   l51
+.line	255	loadk        r12    k6 ; k6 = "equip"
+.line	255	move         r13    r8
+.line	255	loadk        r14    k7 ; k7 = "_id"
+.line	255	concat       r12   r12   r14
+.line	255	settable      r3   r12   r10
+.line	256	gettable     r12   r11   k10 ; k10 = "quality"
+.line	256	lt             0    k4   r12 ; k4 = 1
+.line	256	jmp            0   l56
+.line	257	gettabup     r12    u1   k11 ; k11 = "get_area_unlock_leve" (truncated)
+.line	257	loadk        r13   k12 ; k12 = "enhance"
+.line	257	call         r12     2     2
+.line	258	gettable     r13    r2    k9 ; k9 = "level"
+.line	258	le             0   r12   r13
+.line	258	jmp            0   l56
+.line	259	gettabup     r13    u2   k13 ; k13 = "assert"
+.line	259	gettabup     r14    u0   k14 ; k14 = "enchant_levels"
+.line	259	gettable     r14   r14    k1 ; k1 = "by_id"
+.line	259	gettable     r15   r11   k10 ; k10 = "quality"
+.line	259	gettable     r14   r14   r15
+.line	259	call         r13     2     2
+.line	260	loadk        r14    k6 ; k6 = "equip"
+.line	260	move         r15    r8
+.line	260	loadk        r16   k15 ; k15 = "_level"
+.line	260	concat       r14   r14   r16
+.line	260	gettable     r15   r13   k16 ; k16 = "max_level"
+.line	260	settable      r3   r14   r15
+.line	262	jmp            0   l56
+.label	l51
+.line	264	loadk        r12    k6 ; k6 = "equip"
+.line	264	move         r13    r8
+.line	264	loadk        r14    k7 ; k7 = "_id"
+.line	264	concat       r12   r12   r14
+.line	264	settable      r3   r12   k17 ; k17 = 0
+.label	l56
+.line	250	forloop       r5   l12
+.line	267	gettabup      r5    u3   k18 ; k18 = "normalize_equip"
+.line	267	move          r6    r1
+.line	267	move          r7    r3
+.line	267	call          r5     3     2
+.line	267	settable      r2    k6    r5 ; k6 = "equip"
+.line	268	return        r0     1
+
+.function	main/f22
+
+.linedefined	270
+.lastlinedefined	293
+.numparams	2
+.is_vararg	0
+.maxstacksize	21
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	1	true
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+
+.constant	k0	"get_all_loot"
+.constant	k1	"copy_table"
+.constant	k2	"dungeon_settings"
+.constant	k3	"rewards_count"
+.constant	k4	"info"
+.constant	k5	"seed"
+.constant	k6	1
+.constant	k7	"random"
+.constant	k8	"id"
+.constant	k9	"table"
+.constant	k10	"remove"
+.constant	k11	"get_reward_amount"
+.constant	k12	"drop_reward"
+.constant	k13	":"
+.constant	k14	";"
+.constant	k15	"rewards"
+
+.line	271	self          r2    r0    k0 ; k0 = "get_all_loot"
+.line	271	call          r2     2     2
+.line	272	gettabup      r3    u0    k1 ; k1 = "copy_table"
+.line	272	move          r4    r2
+.line	272	call          r3     2     2
+.line	273	gettabup      r4    u1    k2 ; k2 = "dungeon_settings"
+.line	273	gettable      r4    r4    k3 ; k3 = "rewards_count"
+.line	274	loadnil       r5     0
+.line	275	getupval      r6    u2
+.line	275	gettable      r7    r0    k4 ; k4 = "info"
+.line	275	gettable      r7    r7    k5 ; k5 = "seed"
+.line	275	call          r6     2     2
+.line	276	loadk         r7    k6 ; k6 = 1
+.line	276	move          r8    r4
+.line	276	loadk         r9    k6 ; k6 = 1
+.line	276	forprep       r7   l50
+.label	l17
+.line	277	loadnil      r11     0
+.line	278	self         r12    r6    k7 ; k7 = "random"
+.line	278	loadk        r14    k6 ; k6 = 1
+.line	278	len          r15    r3
+.line	278	call         r12     4     2
+.line	279	gettable     r13    r3   r12
+.line	279	gettable     r13   r13    k8 ; k8 = "id"
+.line	280	gettabup     r14    u3    k9 ; k9 = "table"
+.line	280	gettable     r14   r14   k10 ; k10 = "remove"
+.line	280	move         r15    r3
+.line	280	move         r16   r12
+.line	280	call         r14     3     1
+.line	281	self         r14    r0   k11 ; k11 = "get_reward_amount"
+.line	281	move         r16   r13
+.line	281	call         r14     3     2
+.line	282	self         r15    r0   k12 ; k12 = "drop_reward"
+.line	282	move         r17    r1
+.line	282	move         r18   r13
+.line	282	call         r15     4     2
+.line	283	move         r16   r13
+.line	283	loadk        r17   k13 ; k13 = ":"
+.line	283	move         r18   r15
+.line	283	loadk        r19   k13 ; k13 = ":"
+.line	283	move         r20   r14
+.line	283	concat       r11   r16   r20
+.line	285	test          r5     1
+.line	285	jmp            0   l46
+.line	286	move          r5   r11
+.line	286	jmp            0   l50
+.label	l46
+.line	288	move         r16    r5
+.line	288	loadk        r17   k14 ; k14 = ";"
+.line	288	move         r18   r11
+.line	288	concat        r5   r16   r18
+.label	l50
+.line	276	forloop       r7   l17
+.line	292	gettable      r7    r0    k4 ; k4 = "info"
+.line	292	settable      r7   k15    r5 ; k15 = "rewards"
+.line	293	return        r0     1
+
+.function	main/f23
+
+.linedefined	295
+.lastlinedefined	310
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"get_all_loot"
+.constant	k1	"by_id"
+.constant	k2	"max_count"
+.constant	k3	0
+.constant	k4	"min_count"
+.constant	k5	"get_level_def"
+.constant	k6	1
+.constant	k7	"level_to"
+.constant	k8	"level_from"
+.constant	k9	"get_level"
+.constant	k10	"is_boss_battle"
+.constant	k11	"dungeon_boss_settings"
+.constant	k12	"drop_increase"
+.constant	k13	100
+.constant	k14	"math"
+.constant	k15	"floor"
+
+.line	296	self          r2    r0    k0 ; k0 = "get_all_loot"
+.line	296	call          r2     2     2
+.line	297	gettable      r3    r2    k1 ; k1 = "by_id"
+.line	297	gettable      r3    r3    r1
+.line	298	gettable      r4    r3    k2 ; k2 = "max_count"
+.line	298	test          r4     1
+.line	298	jmp            0    l9
+.line	298	loadk         r4    k3 ; k3 = 0
+.label	l9
+.line	299	gettable      r5    r3    k4 ; k4 = "min_count"
+.line	299	test          r5     1
+.line	299	jmp            0   l13
+.line	299	loadk         r5    k3 ; k3 = 0
+.label	l13
+.line	300	self          r6    r0    k5 ; k5 = "get_level_def"
+.line	300	call          r6     2     2
+.line	301	loadk         r7    k6 ; k6 = 1
+.line	302	gettable      r8    r6    k7 ; k7 = "level_to"
+.line	302	test          r8     0
+.line	302	jmp            0   l30
+.line	303	gettable      r8    r6    k7 ; k7 = "level_to"
+.line	303	gettable      r9    r6    k8 ; k8 = "level_from"
+.line	303	sub           r8    r8    r9
+.line	303	add           r8    r8    k6 ; k6 = 1
+.line	304	self          r9    r0    k9 ; k9 = "get_level"
+.line	304	call          r9     2     2
+.line	304	gettable     r10    r6    k8 ; k8 = "level_from"
+.line	304	sub           r9    r9   r10
+.line	304	sub           r9    r8    r9
+.line	304	div           r9    r9    r8
+.line	304	sub           r7    k6    r9 ; k6 = 1
+.label	l30
+.line	307	self          r8    r0   k10 ; k10 = "is_boss_battle"
+.line	307	call          r8     2     2
+.line	308	test          r8     0
+.line	308	jmp            0   l39
+.line	308	gettabup      r9    u0   k11 ; k11 = "dungeon_boss_setting" (truncated)
+.line	308	gettable      r9    r9   k12 ; k12 = "drop_increase"
+.line	308	div           r9    r9   k13 ; k13 = 100
+.line	308	test          r9     1
+.line	308	jmp            0   l40
+.label	l39
+.line	308	loadk         r9    k6 ; k6 = 1
+.label	l40
+.line	309	gettabup     r10    u1   k14 ; k14 = "math"
+.line	309	gettable     r10   r10   k15 ; k15 = "floor"
+.line	309	sub          r11    r4    r5
+.line	309	mul          r11   r11    r7
+.line	309	add          r11    r5   r11
+.line	309	mul          r11   r11    r9
+.line	309	tailcall     r10     2
+.line	309	return       r10     0
+.line	310	return        r0     1
+
+.function	main/f24
+
+.linedefined	312
+.lastlinedefined	329
+.numparams	3
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	5	true
+
+.constant	k0	"dungeon_rewards"
+.constant	k1	"by_id"
+.constant	k2	"drop"
+.constant	k3	"by_drop_id"
+.constant	k4	1
+.constant	k5	"info"
+.constant	k6	"seed"
+.constant	k7	"ds"
+.constant	k8	"user"
+.constant	k9	"pvp_arena"
+.constant	k10	"get_current_league"
+.constant	k11	"exec_time"
+.constant	k12	"rand"
+.constant	k13	"at"
+.constant	k14	"level"
+.constant	k15	0
+.constant	k16	"generate"
+.constant	k17	"id"
+
+.line	313	gettabup      r3    u0    k0 ; k0 = "dungeon_rewards"
+.line	313	gettable      r3    r3    k1 ; k1 = "by_id"
+.line	313	gettable      r3    r3    r2
+.line	314	gettable      r4    r3    k2 ; k2 = "drop"
+.line	315	gettable      r5    r4    k3 ; k3 = "by_drop_id"
+.line	315	gettable      r5    r5    k4 ; k4 = 1
+.line	317	getupval      r6    u1
+.line	317	gettable      r7    r0    k5 ; k5 = "info"
+.line	317	gettable      r7    r7    k6 ; k6 = "seed"
+.line	317	call          r6     2     2
+.line	318	gettable      r7    r1    k7 ; k7 = "ds"
+.line	318	gettable      r7    r7    k8 ; k8 = "user"
+.line	318	gettable      r7    r7    k9 ; k9 = "pvp_arena"
+.line	318	self          r7    r7   k10 ; k10 = "get_current_league"
+.line	318	gettable      r9    r1   k11 ; k11 = "exec_time"
+.line	318	call          r7     3     2
+.line	319	newtable      r8     0     3
+.line	320	settable      r8   k12    r6 ; k12 = "rand"
+.line	321	gettable      r9    r1   k11 ; k11 = "exec_time"
+.line	321	settable      r8   k13    r9 ; k13 = "at"
+.line	322	lt             0   k15    r7 ; k15 = 0
+.line	322	jmp            0   l25
+.line	322	testset       r9    r7     1
+.line	322	jmp            0   l26
+.label	l25
+.line	322	loadk         r9    k4 ; k4 = 1
+.label	l26
+.line	322	settable      r8   k14    r9 ; k14 = "level"
+.line	324	newtable      r9     0     0
+.line	325	getupval     r10    u2
+.line	325	move         r11    r8
+.line	325	call         r10     2     2
+.line	326	self         r11   r10   k16 ; k16 = "generate"
+.line	326	move         r13    r9
+.line	326	move         r14    r5
+.line	326	call         r11     4     1
+.line	328	gettable     r11    r9    k4 ; k4 = 1
+.line	328	gettable     r11   r11   k17 ; k17 = "id"
+.line	328	test         r11     1
+.line	328	jmp            0   l40
+.line	328	loadk        r11   k15 ; k15 = 0
+.label	l40
+.line	328	return       r11     2
+.line	329	return        r0     1
+
+.function	main/f25
+
+.linedefined	331
+.lastlinedefined	333
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"info"
+.constant	k1	"take_rewards"
+.constant	k2	1
+
+.line	332	gettable      r1    r0    k0 ; k0 = "info"
+.line	332	gettable      r2    r0    k0 ; k0 = "info"
+.line	332	gettable      r2    r2    k1 ; k1 = "take_rewards"
+.line	332	add           r2    r2    k2 ; k2 = 1
+.line	332	settable      r1    k1    r2 ; k1 = "take_rewards"
+.line	333	return        r0     1
+
+.function	main/f26
+
+.linedefined	335
+.lastlinedefined	345
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"type"
+.constant	k1	"info"
+.constant	k2	"rewards"
+.constant	k3	"number"
+.constant	k4	0
+.constant	k5	"string"
+.constant	k6	"gmatch"
+.constant	k7	"tostring"
+.constant	k8	"([^;]+)"
+.constant	k9	"match"
+.constant	k10	"^([%d_]+):([%d_]+):([%d_]+)"
+.constant	k11	"table"
+.constant	k12	"insert"
+.constant	k13	"id"
+.constant	k14	"tonumber"
+.constant	k15	"item_id"
+.constant	k16	"amount"
+
+.line	336	gettabup      r1    u0    k0 ; k0 = "type"
+.line	336	gettable      r2    r0    k1 ; k1 = "info"
+.line	336	gettable      r2    r2    k2 ; k2 = "rewards"
+.line	336	call          r1     2     2
+.line	336	eq             0    r1    k3 ; k3 = "number"
+.line	336	jmp            0   l13
+.line	336	gettable      r1    r0    k1 ; k1 = "info"
+.line	336	gettable      r1    r1    k2 ; k2 = "rewards"
+.line	336	eq             0    r1    k4 ; k4 = 0
+.line	336	jmp            0   l13
+.line	337	loadnil       r1     0
+.line	337	return        r1     2
+.label	l13
+.line	339	newtable      r1     0     0
+.line	340	gettabup      r2    u0    k5 ; k5 = "string"
+.line	340	gettable      r2    r2    k6 ; k6 = "gmatch"
+.line	340	gettabup      r3    u0    k7 ; k7 = "tostring"
+.line	340	gettable      r4    r0    k1 ; k1 = "info"
+.line	340	gettable      r4    r4    k2 ; k2 = "rewards"
+.line	340	call          r3     2     2
+.line	340	loadk         r4    k8 ; k8 = "([^;]+)"
+.line	340	call          r2     3     4
+.line	340	jmp            0   l45
+.label	l23
+.line	341	gettabup      r6    u0    k5 ; k5 = "string"
+.line	341	gettable      r6    r6    k9 ; k9 = "match"
+.line	341	move          r7    r5
+.line	341	loadk         r8   k10 ; k10 = "^([%d_]+):([%d_]+):(" (truncated)
+.line	341	call          r6     3     4
+.line	342	gettabup      r9    u0   k11 ; k11 = "table"
+.line	342	gettable      r9    r9   k12 ; k12 = "insert"
+.line	342	move         r10    r1
+.line	342	newtable     r11     0     3
+.line	342	gettabup     r12    u0   k14 ; k14 = "tonumber"
+.line	342	move         r13    r6
+.line	342	call         r12     2     2
+.line	342	settable     r11   k13   r12 ; k13 = "id"
+.line	342	gettabup     r12    u0   k14 ; k14 = "tonumber"
+.line	342	move         r13    r7
+.line	342	call         r12     2     2
+.line	342	settable     r11   k15   r12 ; k15 = "item_id"
+.line	342	gettabup     r12    u0   k14 ; k14 = "tonumber"
+.line	342	move         r13    r8
+.line	342	call         r12     2     2
+.line	342	settable     r11   k16   r12 ; k16 = "amount"
+.line	342	call          r9     3     1
+.label	l45
+.line	340	tforcall      r2     1
+.line	340	tforloop      r4   l23
+.line	344	return        r1     2
+.line	345	return        r0     1
+
+.function	main/f27
+
+.linedefined	347
+.lastlinedefined	365
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"battle"
+.constant	k1	"opp_id"
+.constant	k2	0
+.constant	k3	"info"
+.constant	k4	"take_rewards"
+.constant	k5	"rewards"
+.constant	k6	"get_level_def"
+.constant	k7	"level_up"
+.constant	k8	"seed_up"
+.constant	k9	"take_coins"
+.constant	k10	"boss_step"
+.constant	k11	"is_boss_battle"
+.constant	k12	"battle_num"
+.constant	k13	1
+.constant	k14	"root"
+.constant	k15	"dungeon_heroes"
+.constant	k16	"restart"
+
+.line	348	gettable      r3    r0    k0 ; k0 = "battle"
+.line	348	settable      r3    k1    k2 ; k2 = 0
+.line	349	gettable      r3    r0    k3 ; k3 = "info"
+.line	349	settable      r3    k4    k2 ; k2 = 0
+.line	350	gettable      r3    r0    k3 ; k3 = "info"
+.line	350	settable      r3    k5    k2 ; k2 = 0
+.line	351	self          r3    r0    k6 ; k6 = "get_level_def"
+.line	351	call          r3     2     2
+.line	352	self          r4    r0    k7 ; k7 = "level_up"
+.line	352	move          r6    r2
+.line	352	call          r4     3     1
+.line	353	self          r4    r0    k8 ; k8 = "seed_up"
+.line	353	move          r6    r1
+.line	353	call          r4     3     1
+.line	354	gettable      r4    r0    k0 ; k0 = "battle"
+.line	354	settable      r4    k9    k2 ; k2 = 0
+.line	355	gettable      r4    r3   k10 ; k10 = "boss_step"
+.line	355	lt             0    k2    r4 ; k2 = 0
+.line	355	jmp            0   l33
+.line	356	self          r4    r0   k11 ; k11 = "is_boss_battle"
+.line	356	call          r4     2     2
+.line	356	test          r4     0
+.line	356	jmp            0   l27
+.line	357	gettable      r4    r0    k0 ; k0 = "battle"
+.line	357	settable      r4   k12    k2 ; k2 = 0
+.line	357	jmp            0   l35
+.label	l27
+.line	359	gettable      r4    r0    k0 ; k0 = "battle"
+.line	359	gettable      r5    r0    k0 ; k0 = "battle"
+.line	359	gettable      r5    r5   k12 ; k12 = "battle_num"
+.line	359	add           r5    r5   k13 ; k13 = 1
+.line	359	settable      r4   k12    r5 ; k12 = "battle_num"
+.line	360	jmp            0   l35
+.label	l33
+.line	362	gettable      r4    r0    k0 ; k0 = "battle"
+.line	362	settable      r4   k12    k2 ; k2 = 0
+.label	l35
+.line	364	gettable      r4    r0   k14 ; k14 = "root"
+.line	364	gettable      r4    r4   k15 ; k15 = "dungeon_heroes"
+.line	364	self          r4    r4   k16 ; k16 = "restart"
+.line	364	call          r4     2     1
+.line	365	return        r0     1
+
+.function	main/f28
+
+.linedefined	367
+.lastlinedefined	376
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"get_level"
+.constant	k1	"dungeon_settings"
+.constant	k2	"max_level"
+.constant	k3	"add_stat_resources"
+.constant	k4	"dungeon_level"
+.constant	k5	0
+.constant	k6	1
+.constant	k7	"info"
+.constant	k8	"level"
+
+.line	368	self          r2    r0    k0 ; k0 = "get_level"
+.line	368	call          r2     2     2
+.line	369	gettabup      r3    u0    k1 ; k1 = "dungeon_settings"
+.line	369	gettable      r3    r3    k2 ; k2 = "max_level"
+.line	370	gettable      r4    r1    k3 ; k3 = "add_stat_resources"
+.line	370	settable      r4    k4    k5 ; k5 = 0
+.line	371	le             0    r2    r3
+.line	371	jmp            0   l14
+.line	372	add           r4    r2    k6 ; k6 = 1
+.line	373	gettable      r5    r0    k7 ; k7 = "info"
+.line	373	settable      r5    k8    r4 ; k8 = "level"
+.line	374	gettable      r5    r1    k3 ; k3 = "add_stat_resources"
+.line	374	settable      r5    k4    r4 ; k4 = "dungeon_level"
+.label	l14
+.line	376	return        r0     1
+
+.function	main/f29
+
+.linedefined	378
+.lastlinedefined	384
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"info"
+.constant	k1	"seed"
+.constant	k2	0
+.constant	k3	"rand"
+.constant	k4	"rand32"
+.constant	k5	1
+
+.line	379	gettable      r2    r0    k0 ; k0 = "info"
+.line	379	gettable      r2    r2    k1 ; k1 = "seed"
+.line	380	eq             0    r2    k2 ; k2 = 0
+.line	380	jmp            0    l9
+.line	381	gettable      r3    r1    k3 ; k3 = "rand"
+.line	381	self          r3    r3    k4 ; k4 = "rand32"
+.line	381	call          r3     2     2
+.line	381	move          r2    r3
+.label	l9
+.line	383	gettable      r3    r0    k0 ; k0 = "info"
+.line	383	add           r4    r2    k5 ; k5 = 1
+.line	383	settable      r3    k1    r4 ; k1 = "seed"
+.line	384	return        r0     1
+
+.function	main/f30
+
+.linedefined	386
+.lastlinedefined	389
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"get_rewards"
+
+.line	387	self          r1    r0    k0 ; k0 = "get_rewards"
+.line	387	call          r1     2     2
+.line	388	not           r2    r1
+.line	388	not           r2    r2
+.line	388	return        r2     2
+.line	389	return        r0     1
+
+.function	main/f31
+
+.linedefined	391
+.lastlinedefined	394
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"get_level_def"
+.constant	k1	"chest_price"
+.constant	k2	"info"
+.constant	k3	"take_rewards"
+
+.line	392	self          r1    r0    k0 ; k0 = "get_level_def"
+.line	392	call          r1     2     2
+.line	393	gettable      r2    r1    k1 ; k1 = "chest_price"
+.line	393	gettable      r3    r0    k2 ; k2 = "info"
+.line	393	gettable      r3    r3    k3 ; k3 = "take_rewards"
+.line	393	gettable      r2    r2    r3
+.line	393	return        r2     2
+.line	394	return        r0     1
+
+.function	main/f32
+
+.linedefined	396
+.lastlinedefined	400
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"get_resurrect_time"
+.constant	k1	"root"
+.constant	k2	"get_command_exec_time"
+
+.line	397	self          r1    r0    k0 ; k0 = "get_resurrect_time"
+.line	397	call          r1     2     2
+.line	398	gettable      r2    r0    k1 ; k1 = "root"
+.line	398	self          r2    r2    k2 ; k2 = "get_command_exec_tim" (truncated)
+.line	398	call          r2     2     2
+.line	399	le             1    r1    r2
+.line	399	jmp            0    l9
+.line	399	loadbool      r3     0     1
+.label	l9
+.line	399	loadbool      r3     1     0
+.line	399	return        r3     2
+.line	400	return        r0     1
+
+.function	main/f33
+
+.linedefined	402
+.lastlinedefined	408
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"need_reset"
+.constant	k1	0
+.constant	k2	"battle"
+.constant	k3	"take_coins"
+
+.line	403	self          r1    r0    k0 ; k0 = "need_reset"
+.line	403	call          r1     2     2
+.line	403	test          r1     0
+.line	403	jmp            0    l8
+.line	404	loadk         r1    k1 ; k1 = 0
+.line	404	return        r1     2
+.line	404	jmp            0   l11
+.label	l8
+.line	406	gettable      r1    r0    k2 ; k2 = "battle"
+.line	406	gettable      r1    r1    k3 ; k3 = "take_coins"
+.line	406	return        r1     2
+.label	l11
+.line	408	return        r0     1
+
+.function	main/f34
+
+.linedefined	410
+.lastlinedefined	413
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"get_take_coins"
+.constant	k1	"battle"
+.constant	k2	"take_coins"
+
+.line	411	self          r2    r0    k0 ; k0 = "get_take_coins"
+.line	411	call          r2     2     2
+.line	412	gettable      r3    r0    k1 ; k1 = "battle"
+.line	412	add           r4    r2    r1
+.line	412	settable      r3    k2    r4 ; k2 = "take_coins"
+.line	413	return        r0     1
+
+.function	main/f35
+
+.linedefined	415
+.lastlinedefined	422
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"has_rewards"
+.constant	k1	"info"
+.constant	k2	"take_rewards"
+.constant	k3	0
+.constant	k4	"restart"
+
+.line	416	self          r3    r0    k0 ; k0 = "has_rewards"
+.line	416	call          r3     2     2
+.line	416	test          r3     0
+.line	416	jmp            0   l13
+.line	417	gettable      r3    r0    k1 ; k1 = "info"
+.line	417	gettable      r3    r3    k2 ; k2 = "take_rewards"
+.line	418	lt             0    k3    r3 ; k3 = 0
+.line	418	jmp            0   l13
+.line	419	self          r4    r0    k4 ; k4 = "restart"
+.line	419	move          r6    r1
+.line	419	move          r7    r2
+.line	419	call          r4     4     1
+.label	l13
+.line	422	return        r0     1
+
+.function	main/f36
+
+.linedefined	424
+.lastlinedefined	430
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	"is_some_day"
+.constant	k1	"root"
+.constant	k2	"user"
+.constant	k3	"stats"
+.constant	k4	"tz"
+.constant	k5	"info"
+.constant	k6	"last_reset_at"
+.constant	k7	"resets"
+.constant	k8	0
+
+.line	425	gettabup      r2    u0    k0 ; k0 = "is_some_day"
+.line	425	gettable      r3    r0    k1 ; k1 = "root"
+.line	425	gettable      r3    r3    k2 ; k2 = "user"
+.line	425	gettable      r3    r3    k3 ; k3 = "stats"
+.line	425	gettable      r3    r3    k4 ; k4 = "tz"
+.line	425	add           r3    r1    r3
+.line	425	gettable      r4    r0    k5 ; k5 = "info"
+.line	425	gettable      r4    r4    k6 ; k6 = "last_reset_at"
+.line	425	gettable      r5    r0    k1 ; k1 = "root"
+.line	425	gettable      r5    r5    k2 ; k2 = "user"
+.line	425	gettable      r5    r5    k3 ; k3 = "stats"
+.line	425	gettable      r5    r5    k4 ; k4 = "tz"
+.line	425	add           r4    r4    r5
+.line	425	call          r2     3     2
+.line	425	test          r2     0
+.line	425	jmp            0   l21
+.line	426	gettable      r2    r0    k5 ; k5 = "info"
+.line	426	gettable      r2    r2    k7 ; k7 = "resets"
+.line	426	return        r2     2
+.line	426	jmp            0   l23
+.label	l21
+.line	428	loadk         r2    k8 ; k8 = 0
+.line	428	return        r2     2
+.label	l23
+.line	430	return        r0     1
+
+.function	main/f37
+
+.linedefined	432
+.lastlinedefined	436
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"get_resets"
+.constant	k1	"pricing_system"
+.constant	k2	"by_times"
+.constant	k3	1
+.constant	k4	"dungeon_restart"
+
+.line	433	self          r2    r0    k0 ; k0 = "get_resets"
+.line	433	move          r4    r1
+.line	433	call          r2     3     2
+.line	434	gettabup      r3    u0    k1 ; k1 = "pricing_system"
+.line	434	gettable      r3    r3    k2 ; k2 = "by_times"
+.line	434	add           r4    r2    k3 ; k3 = 1
+.line	434	gettable      r3    r3    r4
+.line	434	gettable      r3    r3    k4 ; k4 = "dungeon_restart"
+.line	435	move          r4    r3
+.line	435	move          r5    r2
+.line	435	return        r4     3
+.line	436	return        r0     1
+
+.function	main/f38
+
+.linedefined	438
+.lastlinedefined	448
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"dungeon_opponents"
+.constant	k2	"pairs"
+.constant	k3	"revival"
+.constant	k4	"dungeon_heroes"
+.constant	k5	"reset"
+.constant	k6	"get_resets"
+.constant	k7	"info"
+.constant	k8	"last_reset_at"
+.constant	k9	"resets"
+.constant	k10	1
+.constant	k11	"battle"
+.constant	k12	"take_coins"
+.constant	k13	0
+
+.line	439	gettable      r2    r0    k0 ; k0 = "root"
+.line	439	gettable      r2    r2    k1 ; k1 = "dungeon_opponents"
+.line	440	gettabup      r3    u0    k2 ; k2 = "pairs"
+.line	440	testset       r4    r2     1
+.line	440	jmp            0    l7
+.line	440	newtable      r4     0     0
+.label	l7
+.line	440	call          r3     2     4
+.line	440	jmp            0   l11
+.label	l9
+.line	441	self          r8    r7    k3 ; k3 = "revival"
+.line	441	call          r8     2     1
+.label	l11
+.line	440	tforcall      r3     2
+.line	440	tforloop      r5    l9
+.line	443	gettable      r3    r0    k0 ; k0 = "root"
+.line	443	gettable      r3    r3    k4 ; k4 = "dungeon_heroes"
+.line	443	self          r3    r3    k5 ; k5 = "reset"
+.line	443	call          r3     2     1
+.line	444	self          r3    r0    k6 ; k6 = "get_resets"
+.line	444	move          r5    r1
+.line	444	call          r3     3     2
+.line	445	gettable      r4    r0    k7 ; k7 = "info"
+.line	445	settable      r4    k8    r1 ; k8 = "last_reset_at"
+.line	446	gettable      r4    r0    k7 ; k7 = "info"
+.line	446	add           r5    r3   k10 ; k10 = 1
+.line	446	settable      r4    k9    r5 ; k9 = "resets"
+.line	447	gettable      r4    r0   k11 ; k11 = "battle"
+.line	447	settable      r4   k12   k13 ; k13 = 0
+.line	448	return        r0     1
+
+.function	main/f39
+
+.linedefined	452
+.lastlinedefined	454
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"info"
+.constant	k1	"last_progress_taken"
+
+.line	453	gettable      r1    r0    k0 ; k0 = "info"
+.line	453	gettable      r1    r1    k1 ; k1 = "last_progress_taken"
+.line	453	return        r1     2
+.line	454	return        r0     1
+
+.function	main/f40
+
+.linedefined	456
+.lastlinedefined	468
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"get_progress_taken"
+.constant	k1	"get_level"
+.constant	k2	"ipairs"
+.constant	k3	"dungeon_special_rewards"
+.constant	k4	"by_level_sorted"
+.constant	k5	"level"
+
+.line	457	self          r2    r0    k0 ; k0 = "get_progress_taken"
+.line	457	call          r2     2     2
+.line	458	self          r3    r0    k1 ; k1 = "get_level"
+.line	458	call          r3     2     2
+.line	459	le             1    r3    r1
+.line	459	jmp            0    l9
+.line	459	le             0    r1    r2
+.line	459	jmp            0   l11
+.label	l9
+.line	460	loadbool      r4     0     0
+.line	460	return        r4     2
+.label	l11
+.line	462	gettabup      r4    u0    k2 ; k2 = "ipairs"
+.line	462	gettabup      r5    u1    k3 ; k3 = "dungeon_special_rewa" (truncated)
+.line	462	gettable      r5    r5    k4 ; k4 = "by_level_sorted"
+.line	462	call          r4     2     4
+.line	462	jmp            0   l28
+.label	l16
+.line	463	gettable      r9    r8    k5 ; k5 = "level"
+.line	463	lt             0    r2    r9
+.line	463	jmp            0   l28
+.line	464	gettable      r9    r8    k5 ; k5 = "level"
+.line	464	lt             0    r9    r3
+.line	464	jmp            0   l25
+.line	464	gettable      r9    r8    k5 ; k5 = "level"
+.line	464	eq             1    r9    r1
+.line	464	jmp            0   l26
+.label	l25
+.line	464	loadbool      r9     0     1
+.label	l26
+.line	464	loadbool      r9     1     0
+.line	464	return        r9     2
+.label	l28
+.line	462	tforcall      r4     2
+.line	462	tforloop      r6   l16
+.line	467	loadbool      r4     0     0
+.line	467	return        r4     2
+.line	468	return        r0     1
+
+.function	main/f41
+
+.linedefined	470
+.lastlinedefined	477
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"get_progress_taken"
+.constant	k1	"ipairs"
+.constant	k2	"dungeon_special_rewards"
+.constant	k3	"by_level_sorted"
+.constant	k4	"level"
+
+.line	471	self          r1    r0    k0 ; k0 = "get_progress_taken"
+.line	471	call          r1     2     2
+.line	472	gettabup      r2    u0    k1 ; k1 = "ipairs"
+.line	472	gettabup      r3    u1    k2 ; k2 = "dungeon_special_rewa" (truncated)
+.line	472	gettable      r3    r3    k3 ; k3 = "by_level_sorted"
+.line	472	call          r2     2     4
+.line	472	jmp            0   l12
+.label	l8
+.line	473	gettable      r7    r6    k4 ; k4 = "level"
+.line	473	lt             0    r1    r7
+.line	473	jmp            0   l12
+.line	474	return        r6     2
+.label	l12
+.line	472	tforcall      r2     2
+.line	472	tforloop      r4    l8
+.line	477	return        r0     1
+
+.function	main/f42
+
+.linedefined	479
+.lastlinedefined	485
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"find_next_progress_reward"
+.constant	k1	"get_level"
+.constant	k2	"level"
+
+.line	480	self          r1    r0    k0 ; k0 = "find_next_progress_r" (truncated)
+.line	480	call          r1     2     2
+.line	481	self          r2    r0    k1 ; k1 = "get_level"
+.line	481	call          r2     2     2
+.line	482	test          r1     0
+.line	482	jmp            0   l14
+.line	483	gettable      r3    r1    k2 ; k2 = "level"
+.line	483	lt             0    r3    r2
+.line	483	jmp            0   l12
+.line	483	testset       r3    r1     1
+.line	483	jmp            0   l13
+.label	l12
+.line	483	loadnil       r3     0
+.label	l13
+.line	483	return        r3     2
+.label	l14
+.line	485	return        r0     1
+
+.function	main/f43
+
+.linedefined	487
+.lastlinedefined	489
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/dungeon.lua"
+
+.constant	k0	"info"
+.constant	k1	"last_progress_taken"
+
+.line	488	gettable      r2    r0    k0 ; k0 = "info"
+.line	488	settable      r2    k1    r1 ; k1 = "last_progress_taken"
+.line	489	return        r0     1
+
+.function	main/f44
+
+.linedefined	491
+.lastlinedefined	529
+.numparams	4
+.is_vararg	0
+.maxstacksize	18
+.source	"@shared/scripts/model/dungeon.lua"
+
+.upvalue	null	0	true
+.upvalue	null	2	true
+.upvalue	null	7	true
+.upvalue	null	0	false
+
+.constant	k0	"type"
+.constant	k1	"extra_reward_type"
+.constant	k2	"pair_chest"
+.constant	k3	"ds"
+.constant	k4	"pair_chests"
+.constant	k5	"id"
+.constant	k6	"is_available_to_get_now"
+.constant	k7	"exec_time"
+.constant	k8	"throw"
+.constant	k9	"chest is not available: "
+.constant	k10	"on_chest_got"
+.constant	k11	"is_play_along"
+.constant	k12	"force_checker"
+.constant	k13	"chest_select"
+.constant	k14	"skin_chest"
+.constant	k15	"none"
+.constant	k16	"tag"
+.constant	k17	""
+.constant	k18	"user"
+.constant	k19	"pvp_arena"
+.constant	k20	"get_current_league"
+.constant	k21	1
+.constant	k22	"pvp_arena_leagues"
+.constant	k23	"by_id"
+.constant	k24	"chest_level"
+.constant	k25	"generate"
+.constant	k26	"level"
+.constant	k27	"mechanics"
+.constant	k28	"dungeon"
+.constant	k29	"rewards"
+.constant	k30	"table"
+.constant	k31	"insert"
+.constant	k32	"chests"
+.constant	k33	"ipairs"
+.constant	k34	"chest_rewards"
+.constant	k35	"amount"
+
+.line	492	loadnil       r4     0
+.line	493	gettable      r5    r3    k0 ; k0 = "type"
+.line	493	gettabup      r6    u0    k1 ; k1 = "extra_reward_type"
+.line	493	gettable      r6    r6    k2 ; k2 = "pair_chest"
+.line	493	eq             0    r5    r6
+.line	493	jmp            0   l28
+.line	494	gettable      r5    r2    k3 ; k3 = "ds"
+.line	494	gettable      r5    r5    k4 ; k4 = "pair_chests"
+.line	494	gettable      r6    r3    k5 ; k5 = "id"
+.line	494	gettable      r5    r5    r6
+.line	495	self          r6    r5    k6 ; k6 = "is_available_to_get_" (truncated)
+.line	495	gettable      r8    r2    k7 ; k7 = "exec_time"
+.line	495	call          r6     3     3
+.line	496	test          r6     1
+.line	496	jmp            0   l21
+.line	497	gettable      r8    r1    k8 ; k8 = "throw"
+.line	497	loadk         r9    k9 ; k9 = "chest is not availab" (truncated)
+.line	497	move         r10    r7
+.line	497	concat        r9    r9   r10
+.line	497	call          r8     2     1
+.label	l21
+.line	499	self          r8    r5   k10 ; k10 = "on_chest_got"
+.line	499	gettable     r10    r2    k7 ; k7 = "exec_time"
+.line	499	self         r11    r5   k11 ; k11 = "is_play_along"
+.line	499	call         r11     2     0
+.line	499	call          r8     0     1
+.line	500	settable      r1   k12   k13 ; k13 = "chest_select"
+.line	500	jmp            0  l101
+.label	l28
+.line	501	gettable      r5    r3    k0 ; k0 = "type"
+.line	501	gettabup      r6    u0    k1 ; k1 = "extra_reward_type"
+.line	501	gettable      r6    r6   k14 ; k14 = "skin_chest"
+.line	501	eq             1    r5    r6
+.line	501	jmp            0   l38
+.line	501	gettable      r5    r3    k0 ; k0 = "type"
+.line	501	gettabup      r6    u0    k1 ; k1 = "extra_reward_type"
+.line	501	gettable      r6    r6   k15 ; k15 = "none"
+.line	501	eq             0    r5    r6
+.line	501	jmp            0   l89
+.label	l38
+.line	501	gettable      r5    r3   k16 ; k16 = "tag"
+.line	501	eq             1    r5   k17 ; k17 = ""
+.line	501	jmp            0   l89
+.line	502	gettable      r5    r2    k3 ; k3 = "ds"
+.line	502	gettable      r5    r5   k18 ; k18 = "user"
+.line	502	gettable      r5    r5   k19 ; k19 = "pvp_arena"
+.line	502	self          r5    r5   k20 ; k20 = "get_current_league"
+.line	502	gettable      r7    r2    k7 ; k7 = "exec_time"
+.line	502	call          r5     3     2
+.line	503	loadk         r6   k21 ; k21 = 1
+.line	504	gettabup      r7    u1   k22 ; k22 = "pvp_arena_leagues"
+.line	504	gettable      r7    r7   k23 ; k23 = "by_id"
+.line	504	gettable      r7    r7    r5
+.line	505	test          r7     0
+.line	505	jmp            0   l56
+.line	506	gettable      r8    r7   k24 ; k24 = "chest_level"
+.line	506	testset       r6    r8     1
+.line	506	jmp            0   l56
+.label	l56
+.line	508	gettabup      r8    u2   k25 ; k25 = "generate"
+.line	508	move          r9    r2
+.line	508	newtable     r10     0     3
+.line	508	gettable     r11    r3   k16 ; k16 = "tag"
+.line	508	settable     r10    k0   r11 ; k0 = "type"
+.line	508	settable     r10   k26    r6 ; k26 = "level"
+.line	508	settable     r10   k27   k28 ; k28 = "dungeon"
+.line	508	move         r11    r1
+.line	508	call          r8     4     2
+.line	509	newtable      r9     0     3
+.line	510	gettable     r10    r3   k16 ; k16 = "tag"
+.line	510	settable      r9    k0   r10 ; k0 = "type"
+.line	511	settable      r9   k26    r6 ; k26 = "level"
+.line	512	settable      r9   k29    r8 ; k29 = "rewards"
+.line	514	gettabup     r10    u3   k30 ; k30 = "table"
+.line	514	gettable     r10   r10   k31 ; k31 = "insert"
+.line	514	gettable     r11    r1   k32 ; k32 = "chests"
+.line	514	move         r12    r9
+.line	514	call         r10     3     1
+.line	515	gettabup     r10    u3   k33 ; k33 = "ipairs"
+.line	515	testset      r11    r8     1
+.line	515	jmp            0   l79
+.line	515	newtable     r11     0     0
+.label	l79
+.line	515	call         r10     2     4
+.line	515	jmp            0   l86
+.label	l81
+.line	516	gettabup     r15    u3   k30 ; k30 = "table"
+.line	516	gettable     r15   r15   k31 ; k31 = "insert"
+.line	516	gettable     r16    r1   k34 ; k34 = "chest_rewards"
+.line	516	move         r17   r14
+.line	516	call         r15     3     1
+.label	l86
+.line	515	tforcall     r10     2
+.line	515	tforloop     r12   l81
+.line	517	jmp            0  l101
+.label	l89
+.line	519	newtable      r5     1     0
+.line	519	newtable      r6     0     4
+.line	520	gettable      r7    r3    k5 ; k5 = "id"
+.line	520	settable      r6    k5    r7 ; k5 = "id"
+.line	521	gettable      r7    r3    k0 ; k0 = "type"
+.line	521	settable      r6    k0    r7 ; k0 = "type"
+.line	522	gettable      r7    r3   k35 ; k35 = "amount"
+.line	522	settable      r6   k35    r7 ; k35 = "amount"
+.line	523	gettable      r7    r3   k16 ; k16 = "tag"
+.line	523	settable      r6   k16    r7 ; k16 = "tag"
+.line	524	setlist       r5     1     1
+.line	524	move          r4    r5
+.label	l101
+.line	526	gettabup      r5    u3   k33 ; k33 = "ipairs"
+.line	526	testset       r6    r4     1
+.line	526	jmp            0  l105
+.line	526	newtable      r6     0     0
+.label	l105
+.line	526	call          r5     2     4
+.line	526	jmp            0  l112
+.label	l107
+.line	527	gettabup     r10    u3   k30 ; k30 = "table"
+.line	527	gettable     r10   r10   k31 ; k31 = "insert"
+.line	527	gettable     r11    r1   k29 ; k29 = "rewards"
+.line	527	move         r12    r9
+.line	527	call         r10     3     1
+.label	l112
+.line	526	tforcall      r5     2
+.line	526	tforloop      r7  l107
+.line	529	return        r0     1
+

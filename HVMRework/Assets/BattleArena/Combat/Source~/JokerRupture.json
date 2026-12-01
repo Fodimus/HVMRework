@@ -1,0 +1,272 @@
+{
+  "owner": 578,
+  "name": "Безумец",
+  "skill_rows": [
+    {
+      "id": 5780,
+      "name": "HeroJoker_ult",
+      "target_type": 1,
+      "target_optional_type": 0,
+      "target_select_type": 1,
+      "target_select_visual": 0,
+      "active_type": 1,
+      "min_range": 0,
+      "max_range": 800,
+      "actions": [
+        "ult"
+      ],
+      "track_type": 0,
+      "cost_mp": 1000,
+      "gain_mp": 0,
+      "affected_camp": -1,
+      "aim_target": false,
+      "aoe_origin": "",
+      "aoe_form": "",
+      "base_value": 10,
+      "cd": 0,
+      "chain_effect": "",
+      "chain_gap": 0,
+      "chain_jumps": 0,
+      "crit": 100,
+      "damage_type": 1,
+      "global_cd": 3,
+      "impact_effect_name": "",
+      "init_cd": 3,
+      "knock_back": 0,
+      "knock_up": 0,
+      "launch_effect_name": "",
+      "manual": true,
+      "passive_attr": "PHYSICAL_DAMAGE",
+      "passive_1_base": 0,
+      "passive_2_base": 0,
+      "plus_attr": "PHYSICAL_DAMAGE",
+      "plus_mul": 0.5,
+      "point_effect_name": "",
+      "script_args": [
+        1.3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "target_camp": -1,
+      "tile_art": "",
+      "tile_distance": 0,
+      "tile_gravity": 0,
+      "tile_height": 0,
+      "tile_piercing": false,
+      "tile_speed_xy": 0,
+      "tile_speed_z": 0,
+      "x_shift": 0,
+      "chain_y_scale": 0,
+      "chain_length": 0,
+      "affect_mp": false,
+      "vampirev_p": 0,
+      "outside_screen": false,
+      "aura_tag": "",
+      "aura_coeff": 1,
+      "cost_mp_select": []
+    },
+    {
+      "id": 5785,
+      "name": "HeroJoker_pasv2",
+      "target_type": 6,
+      "target_optional_type": 0,
+      "target_select_type": 0,
+      "target_select_visual": 0,
+      "active_type": 1,
+      "min_range": 0,
+      "max_range": 475,
+      "actions": [],
+      "track_type": 0,
+      "cost_mp": 0,
+      "gain_mp": 90,
+      "affected_camp": -1,
+      "aim_target": false,
+      "aoe_origin": "",
+      "aoe_form": "",
+      "base_value": 3,
+      "cd": 999,
+      "chain_effect": "",
+      "chain_gap": 0,
+      "chain_jumps": 0,
+      "crit": 100,
+      "damage_type": 0,
+      "global_cd": 0,
+      "impact_effect_name": "",
+      "init_cd": 999,
+      "knock_back": 0,
+      "knock_up": 0,
+      "launch_effect_name": "",
+      "manual": false,
+      "passive_attr": "MAGIC_STRENGTH",
+      "passive_1_base": 0,
+      "passive_2_base": 0,
+      "plus_attr": "MAGIC_STRENGTH",
+      "plus_mul": 0,
+      "point_effect_name": "",
+      "script_args": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "target_camp": -1,
+      "tile_art": "",
+      "tile_distance": 0,
+      "tile_gravity": 0,
+      "tile_height": 0,
+      "tile_piercing": false,
+      "tile_speed_xy": 0,
+      "tile_speed_z": 0,
+      "x_shift": 0,
+      "chain_y_scale": 0,
+      "chain_length": 0,
+      "affect_mp": false,
+      "vampirev_p": 0,
+      "outside_screen": false,
+      "aura_tag": "",
+      "aura_coeff": 1,
+      "cost_mp_select": []
+    }
+  ],
+  "slot_rows": [
+    {
+      "basic_growth": 0,
+      "growths": [
+        {
+          "field": "base_value",
+          "mul": 1,
+          "value": 30,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": false
+        }
+      ],
+      "skill_id": 5780,
+      "skill": {
+        "id": 5780,
+        "name": "HeroJoker_ult"
+      },
+      "priority": 1,
+      "unlock": 1,
+      "unlock_monster": 1,
+      "init_level": 1,
+      "icon": "5780",
+      "subordinate_to": 0
+    },
+    {
+      "basic_growth": 0,
+      "growths": [
+        {
+          "field": "base_value",
+          "mul": 1,
+          "value": 150,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": true
+        },
+        {
+          "field": "script_arg1",
+          "mul": 1,
+          "value": 200,
+          "descr_type": "increase_ability_damage",
+          "compare_with_null": true
+        }
+      ],
+      "skill_id": 5785,
+      "skill": {
+        "id": 5785,
+        "name": "HeroJoker_pasv2"
+      },
+      "priority": 1,
+      "unlock": 12,
+      "unlock_monster": 12,
+      "init_level": 61,
+      "icon": "5785",
+      "subordinate_to": 0
+    }
+  ],
+  "strings": {
+    "skill.5780.descr": "#fc3e30Тип: физическая#ffffff\nТелепортируется к случайному противнику и наносит три удара. Противники с ролью танк получают увеличенный урон.",
+    "skill.5780.name": "Разрыв сущности",
+    "skill.5785.descr": "#ad42f4Тип: пассивная#ffffff\nПассивная способность, которая увеличивает урон способности “Разрыв сущности”, а при промахе наносит противнику магический урон.",
+    "skill.5785.name": "Поддержка"
+  },
+  "combat_animation": {
+    "duration": 4.9,
+    "events": [
+      {
+        "time": 1.16,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "time": 2.166666,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "time": 2.666666,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "time": 3.1,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "time": 3.755,
+        "x": 0,
+        "y": 0
+      }
+    ]
+  },
+  "skeleton_sha256": "44608bb797c6c8953473419630b97c4d9d0287ce8fdf9ce420d2201cf64bb527",
+  "visual_events": [
+    {
+      "time": 0.0,
+      "event": "ult_cast",
+      "sound": "snd_accurate_fang_ult_cast"
+    },
+    {
+      "time": 0.1,
+      "event": "ult_cast2",
+      "sound": "snd_healing_1"
+    },
+    {
+      "time": 1.3,
+      "event": "ult_cast2",
+      "sound": "snd_healing_1"
+    },
+    {
+      "time": 2.1667,
+      "event": "ult_dmg",
+      "sound": "snd_blow_sword_2"
+    },
+    {
+      "time": 2.7,
+      "event": "ult_dmg",
+      "sound": "snd_blow_sword_2"
+    },
+    {
+      "time": 3.1,
+      "event": "ult_dmg",
+      "sound": "snd_blow_sword_2"
+    },
+    {
+      "time": 3.1333,
+      "event": "ult_cast2",
+      "sound": "snd_healing_1"
+    },
+    {
+      "time": 3.9333,
+      "event": "ult_cast2",
+      "sound": "snd_healing_1"
+    }
+  ]
+}

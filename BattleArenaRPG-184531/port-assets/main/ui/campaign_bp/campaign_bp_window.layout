@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 480 320" name="map_bg">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="17 15 442 300" align="Center" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 8 80 40" name="star_panel">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="4 8 24 24">
+					<Property key="Image" value="icons.big_star" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="30 14 44 14" name="progress_bar">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#a274c3" />
+					<Widget type="TextBox" skin="nx_label_h4" position="4 0 36 12" name="progress_label">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_bp_gold_frame" position="80 8 190 40">
+				<Widget type="TextWidget" skin="ng_label_autosize" position="4 0 182 40" name="descr">
+					<Property key="TextAlign" value="Center" />
+					<Property key="WordWrap" value="true" />
+					<Property key="FontName" value="ng_main_14" />
+					<Property key="Caption" value="#{campaign_bp.description}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="280 8 120 40" name="pass_panel">
+				<Widget type="Widget" skin="nx_bp_gold_frame" position="0 0 120 40" name="pass_frame">
+					<Widget type="TextWidget" skin="nx_label_h2" position="4 0 72 40" name="descr">
+						<Property key="TextAlign" value="Center" />
+						<Property key="Caption" value="#{campaign_bp.activated}" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="80 4 32 36">
+						<Property key="Image" value="campaign_bp.pass" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="0 0 120 40" style="Overlapped" name="buy_pass">
+					<Widget type="TextWidget" skin="nx_label_h2" position="5 9 70 21" name="purchase_bnt_lb" align="Stretch">
+						<Property key="TextAlign" value="Center" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextColour" value="#ffffff" />
+						<Property key="TextOutlineColour" value="#8b4b00" />
+						<Property key="FontName" value="ng_main_12_ol" />
+						<Property key="Caption" value="#{campaign_bp.activate}" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="80 3 32 36">
+						<Property key="Image" value="campaign_bp.pass" />
+						<Property key="NeedMouse" value="false" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_bp_gold_frame" position="2 254 190 40">
+				<Widget type="TextWidget" skin="ng_label_autosize" position="4 0 182 40">
+					<Property key="TextAlign" value="Center" />
+					<Property key="WordWrap" value="true" />
+					<Property key="FontName" value="ng_main_14" />
+					<Property key="Caption" value="#{campaign_bp.description_2}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="382 272 60 26" name="timer_panel">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 5 16 16">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.clock_battle_icon" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3_blue" position="20 5 60 24" name="timer">
+					<Property key="TextAlign" value="Left Top" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_close" position="417 7 25 26" name="close" align="Right Top" style="Overlapped" />
+			<Widget type="Widget" skin="PanelEmpty" position="00 0 442 300">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="MultistateWidget" skin="cbp_line_1" position="68 142 62 23" name="line_1" />
+				<Widget type="MultistateWidget" skin="cbp_line_2" position="148 136 63 12" name="line_2" />
+				<Widget type="MultistateWidget" skin="cbp_line_3" position="206 142 32 65" name="line_3" />
+				<Widget type="MultistateWidget" skin="cbp_line_4" position="210 210 61 20" name="line_4" />
+				<Widget type="MultistateWidget" skin="cbp_line_5" position="294 212 66 23" name="line_5" />
+				<Widget type="Widget" skin="PanelEmpty" position="30 84 74 100" name="reward_1" />
+				<Widget type="Widget" skin="PanelEmpty" position="110 52 74 100" name="reward_2" />
+				<Widget type="Widget" skin="PanelEmpty" position="188 48 74 100" name="reward_3" />
+				<Widget type="Widget" skin="PanelEmpty" position="167 124 74 100" name="reward_4" />
+				<Widget type="Widget" skin="PanelEmpty" position="248 144 74 100" name="reward_5" />
+				<Widget type="Widget" skin="PanelEmpty" position="332 120 74 100" name="reward_6" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

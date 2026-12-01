@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="Panel_Empty" position="0 0 380 250" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="2 2 376 246">
+			<Property key="Colour" value="#544a80" />
+		</Widget>
+		<Widget type="Widget" skin="cell_gold_frame_w_sh_purp" position="0 0 380 250">
+			<Widget type="TextBox" skin="nx_label_h1" position="0 4 380 24" name="title">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{valor_tree_pass.reward_runes}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+				<Property key="Depth" value="1" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="23 35 335 190" align="Top Left" name="window" />
+			<Widget type="XButton" skin="nx_common_gray_button" position="150 210 80 28" name="ok_bnt" style="Overlapped">
+				<Property key="Caption" value="#{pair_chest.choose}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

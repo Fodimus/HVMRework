@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 242 150" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{REWARDS}" />
+		<Widget type="Widget" skin="nx_common_panel" position="6 30 230 114" />
+		<Widget type="TextBox" skin="nx_label_h2" position="40 50 90 20">
+			<Property key="Caption" value="#{mercenary.rewards.protet}" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2_blue" position="135 50 80 20" name="protect_money">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="40 70 90 20">
+			<Property key="Caption" value="#{mercenary.rewards.hire}" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2_blue" position="135 70 80 20" name="hire_money">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="71 110 100 28" name="ok">
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,1418 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	7
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.defs"
+.constant	k2	"model.constants"
+.constant	k3	"utils.common"
+.constant	k4	"utils.unit_utils"
+.constant	k5	"model.actions.simple"
+.constant	k6	"class"
+.constant	k7	"name"
+.constant	k8	"challenge"
+.constant	k9	"need_start"
+.constant	k10	"start"
+.constant	k11	"send_reward"
+.constant	k12	"check_reward"
+.constant	k13	"accept_goal"
+.constant	k14	"generate_goal"
+.constant	k15	"check_need_goal_update"
+.constant	k16	"set_goal"
+.constant	k17	"get_goal"
+.constant	k18	"get_goal_state_witn_unavailable"
+.constant	k19	"get_goal_state"
+.constant	k20	"update_goal_states"
+.constant	k21	"need_red_dot"
+.constant	k22	"goal_end_at"
+.constant	k23	"get_lost_time"
+.constant	k24	"get_goal_reward"
+.constant	k25	"set_recent_goal_rewards"
+.constant	k26	"was_goal_reward_recently"
+.constant	k27	"generate_reward"
+.constant	k28	"need_send_goal_result"
+.constant	k29	"goal_result"
+.constant	k30	"get_next_start"
+.constant	k31	"get_info"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "model.defs"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.constants"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "utils.common"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "utils.unit_utils"
+.line	4	call          r3     2     2
+.line	7	gettabup      r4    u0    k0 ; k0 = "require"
+.line	7	loadk         r5    k5 ; k5 = "model.actions.simple"
+.line	7	call          r4     2     2
+.line	9	gettable      r5    r2    k6 ; k6 = "class"
+.line	9	move          r6    r4
+.line	9	call          r5     2     2
+.line	10	settable      r5    k7    k8 ; k8 = "challenge"
+.line	20	closure       r6    f0
+.line	13	settable      r5    k9    r6 ; k9 = "need_start"
+.line	25	closure       r6    f1
+.line	22	settable      r5   k10    r6 ; k10 = "start"
+.line	29	closure       r6    f2
+.line	27	settable      r5   k11    r6 ; k11 = "send_reward"
+.line	33	closure       r6    f3
+.line	31	settable      r5   k12    r6 ; k12 = "check_reward"
+.line	37	closure       r6    f4
+.line	35	settable      r5   k13    r6 ; k13 = "accept_goal"
+.line	57	closure       r6    f5
+.line	39	settable      r5   k14    r6 ; k14 = "generate_goal"
+.line	85	closure       r6    f6
+.line	59	settable      r5   k15    r6 ; k15 = "check_need_goal_upda" (truncated)
+.line	90	closure       r6    f7
+.line	87	settable      r5   k16    r6 ; k16 = "set_goal"
+.line	94	closure       r6    f8
+.line	92	settable      r5   k17    r6 ; k17 = "get_goal"
+.line	105	closure       r6    f9
+.line	96	settable      r5   k18    r6 ; k18 = "get_goal_state_witn_" (truncated)
+.line	109	closure       r6   f10
+.line	107	settable      r5   k19    r6 ; k19 = "get_goal_state"
+.line	113	closure       r6   f11
+.line	111	settable      r5   k20    r6 ; k20 = "update_goal_states"
+.line	132	closure       r6   f12
+.line	115	settable      r5   k21    r6 ; k21 = "need_red_dot"
+.line	139	closure       r6   f13
+.line	134	settable      r5   k22    r6 ; k22 = "goal_end_at"
+.line	143	closure       r6   f14
+.line	141	settable      r5   k23    r6 ; k23 = "get_lost_time"
+.line	174	closure       r6   f15
+.line	145	settable      r5   k24    r6 ; k24 = "get_goal_reward"
+.line	191	closure       r6   f16
+.line	176	settable      r5   k25    r6 ; k25 = "set_recent_goal_rewa" (truncated)
+.line	203	closure       r6   f17
+.line	193	settable      r5   k26    r6 ; k26 = "was_goal_reward_rece" (truncated)
+.line	233	closure       r6   f18
+.line	205	settable      r5   k27    r6 ; k27 = "generate_reward"
+.line	243	closure       r6   f19
+.line	235	settable      r5   k28    r6 ; k28 = "need_send_goal_resul" (truncated)
+.line	255	closure       r6   f20
+.line	245	settable      r5   k29    r6 ; k29 = "goal_result"
+.line	281	closure       r6   f21
+.line	257	settable      r5   k30    r6 ; k30 = "get_next_start"
+.line	378	closure       r6   f22
+.line	283	settable      r5   k31    r6 ; k31 = "get_info"
+.line	380	return        r5     2
+.line	380	return        r0     1
+
+.function	main/f0
+
+.linedefined	13
+.lastlinedefined	20
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"parent"
+.constant	k1	"get"
+.constant	k2	"name"
+.constant	k3	"active"
+.constant	k4	"challenge"
+.constant	k5	"id"
+.constant	k6	"action_id"
+
+.line	14	gettable      r2    r0    k0 ; k0 = "parent"
+.line	14	self          r2    r2    k1 ; k1 = "get"
+.line	14	gettabup      r4    u0    k2 ; k2 = "name"
+.line	14	move          r5    r1
+.line	14	call          r2     4     2
+.line	15	gettable      r3    r2    k3 ; k3 = "active"
+.line	15	test          r3     1
+.line	15	jmp            0   l11
+.line	16	loadbool      r3     0     0
+.line	16	return        r3     2
+.label	l11
+.line	18	gettable      r3    r2    k4 ; k4 = "challenge"
+.line	18	gettable      r3    r3    k5 ; k5 = "id"
+.line	19	gettable      r4    r0    k6 ; k6 = "action_id"
+.line	19	eq             0    r4    r3
+.line	19	jmp            0   l17
+.line	19	loadbool      r4     0     1
+.label	l17
+.line	19	loadbool      r4     1     0
+.line	19	return        r4     2
+.line	20	return        r0     1
+
+.function	main/f1
+
+.linedefined	22
+.lastlinedefined	25
+.numparams	3
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.constant	k0	"last_started_at"
+.constant	k1	"action_id"
+
+.line	23	settable      r0    k0    r1 ; k0 = "last_started_at"
+.line	24	settable      r0    k1    r2 ; k1 = "action_id"
+.line	25	return        r0     1
+
+.function	main/f2
+
+.linedefined	27
+.lastlinedefined	29
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.constant	k0	"calculated_action_id"
+
+.line	28	settable      r0    k0    r1 ; k0 = "calculated_action_id"
+.line	29	return        r0     1
+
+.function	main/f3
+
+.linedefined	31
+.lastlinedefined	33
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.constant	k0	"calculated_action_id"
+
+.line	32	gettable      r2    r0    k0 ; k0 = "calculated_action_id"
+.line	32	eq             1    r2    r1
+.line	32	jmp            0    l5
+.line	32	loadbool      r2     0     1
+.label	l5
+.line	32	loadbool      r2     1     0
+.line	32	return        r2     2
+.line	33	return        r0     1
+
+.function	main/f4
+
+.linedefined	35
+.lastlinedefined	37
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"update_goal_states"
+.constant	k1	"challenge_goal_state"
+.constant	k2	"accept"
+
+.line	36	self          r1    r0    k0 ; k0 = "update_goal_states"
+.line	36	gettabup      r3    u0    k1 ; k1 = "challenge_goal_state"
+.line	36	gettable      r3    r3    k2 ; k2 = "accept"
+.line	36	call          r1     3     1
+.line	37	return        r0     1
+
+.function	main/f5
+
+.linedefined	39
+.lastlinedefined	57
+.numparams	3
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+
+.constant	k0	"challenge_goals"
+.constant	k1	"by_id_sorted"
+.constant	k2	"id"
+.constant	k3	0
+.constant	k4	"ipairs"
+.constant	k5	"places_get_from"
+.constant	k6	"places_get_to"
+.constant	k7	"set_goal"
+.constant	k8	"update_goal_states"
+.constant	k9	"challenge_goal_state"
+.constant	k10	"active"
+
+.line	40	gettabup      r3    u0    k0 ; k0 = "challenge_goals"
+.line	40	gettable      r3    r3    k1 ; k1 = "by_id_sorted"
+.line	41	len           r4    r3
+.line	41	gettable      r4    r3    r4
+.line	41	gettable      r4    r4    k2 ; k2 = "id"
+.line	42	test          r1     0
+.line	42	jmp            0   l28
+.line	42	lt             0    k3    r1 ; k3 = 0
+.line	42	jmp            0   l28
+.line	43	gettabup      r5    u1    k4 ; k4 = "ipairs"
+.line	43	move          r6    r3
+.line	43	call          r5     2     4
+.line	43	jmp            0   l26
+.label	l14
+.line	44	gettable     r10    r9    k5 ; k5 = "places_get_from"
+.line	44	le             0   r10    r1
+.line	44	jmp            0   l26
+.line	45	gettable     r10    r9    k6 ; k6 = "places_get_to"
+.line	45	test         r10     1
+.line	45	jmp            0   l22
+.line	46	gettable      r4    r9    k2 ; k2 = "id"
+.line	46	jmp            0   l28
+.label	l22
+.line	49	gettable     r10    r9    k6 ; k6 = "places_get_to"
+.line	49	le             0    r1   r10
+.line	49	jmp            0   l26
+.line	50	gettable      r4    r9    k2 ; k2 = "id"
+.label	l26
+.line	43	tforcall      r5     2
+.line	43	tforloop      r7   l14
+.label	l28
+.line	55	self          r5    r0    k7 ; k7 = "set_goal"
+.line	55	move          r7    r4
+.line	55	move          r8    r2
+.line	55	call          r5     4     1
+.line	56	self          r5    r0    k8 ; k8 = "update_goal_states"
+.line	56	gettabup      r7    u2    k9 ; k9 = "challenge_goal_state"
+.line	56	gettable      r7    r7   k10 ; k10 = "active"
+.line	56	call          r5     3     1
+.line	57	return        r0     1
+
+.function	main/f6
+
+.linedefined	59
+.lastlinedefined	85
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	true
+
+.constant	k0	"get_info"
+.constant	k1	"active"
+.constant	k2	"type"
+.constant	k3	"challenge_type"
+.constant	k4	"user"
+.constant	k5	"end_at"
+.constant	k6	"challenge_settings"
+.constant	k7	"goals_min_timer"
+.constant	k8	"start_at"
+.constant	k9	"last_started_at"
+.constant	k10	"last_goal_started_at"
+.constant	k11	0
+.constant	k12	"get_goal_state"
+.constant	k13	"challenge_goal_state"
+.constant	k14	"accept"
+.constant	k15	"get_lost_time"
+
+.line	60	self          r2    r0    k0 ; k0 = "get_info"
+.line	60	move          r4    r1
+.line	60	call          r2     3     2
+.line	61	gettable      r3    r2    k1 ; k1 = "active"
+.line	61	test          r3     0
+.line	61	jmp            0   l58
+.line	61	gettable      r3    r2    k2 ; k2 = "type"
+.line	61	gettabup      r4    u0    k3 ; k3 = "challenge_type"
+.line	61	gettable      r4    r4    k4 ; k4 = "user"
+.line	61	eq             0    r3    r4
+.line	61	jmp            0   l58
+.line	62	gettable      r3    r2    k5 ; k5 = "end_at"
+.line	62	sub           r3    r3    r1
+.line	62	gettabup      r4    u1    k6 ; k6 = "challenge_settings"
+.line	62	gettable      r4    r4    k7 ; k7 = "goals_min_timer"
+.line	62	le             0    r3    r4
+.line	62	jmp            0   l20
+.line	63	loadbool      r3     0     0
+.line	63	return        r3     2
+.label	l20
+.line	65	gettable      r3    r2    k8 ; k8 = "start_at"
+.line	65	gettable      r4    r0    k9 ; k9 = "last_started_at"
+.line	65	lt             0    r4    r3
+.line	65	jmp            0   l26
+.line	66	loadbool      r3     0     0
+.line	66	return        r3     2
+.label	l26
+.line	68	gettable      r3    r0   k10 ; k10 = "last_goal_started_at"
+.line	68	eq             0    r3   k11 ; k11 = 0
+.line	68	jmp            0   l31
+.line	69	loadbool      r3     1     0
+.line	69	return        r3     2
+.label	l31
+.line	71	gettable      r3    r0   k10 ; k10 = "last_goal_started_at"
+.line	71	lt             0    r1    r3
+.line	71	jmp            0   l36
+.line	72	loadbool      r3     0     0
+.line	72	return        r3     2
+.label	l36
+.line	74	gettable      r3    r0   k10 ; k10 = "last_goal_started_at"
+.line	74	gettable      r4    r2    k8 ; k8 = "start_at"
+.line	74	lt             0    r3    r4
+.line	74	jmp            0   l42
+.line	75	loadbool      r3     1     0
+.line	75	return        r3     2
+.label	l42
+.line	77	self          r3    r0   k12 ; k12 = "get_goal_state"
+.line	77	move          r5    r1
+.line	77	call          r3     3     2
+.line	77	gettabup      r4    u0   k13 ; k13 = "challenge_goal_state"
+.line	77	gettable      r4    r4   k14 ; k14 = "accept"
+.line	77	eq             0    r3    r4
+.line	77	jmp            0   l51
+.line	78	loadbool      r3     0     0
+.line	78	return        r3     2
+.label	l51
+.line	80	self          r3    r0   k15 ; k15 = "get_lost_time"
+.line	80	move          r5    r1
+.line	80	call          r3     3     2
+.line	80	le             0    r3   k11 ; k11 = 0
+.line	80	jmp            0   l58
+.line	81	loadbool      r3     1     0
+.line	81	return        r3     2
+.label	l58
+.line	84	loadbool      r3     0     0
+.line	84	return        r3     2
+.line	85	return        r0     1
+
+.function	main/f7
+
+.linedefined	87
+.lastlinedefined	90
+.numparams	3
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.constant	k0	"goal_id"
+.constant	k1	"last_goal_started_at"
+
+.line	88	settable      r0    k0    r1 ; k0 = "goal_id"
+.line	89	settable      r0    k1    r2 ; k1 = "last_goal_started_at"
+.line	90	return        r0     1
+
+.function	main/f8
+
+.linedefined	92
+.lastlinedefined	94
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"tonumber"
+.constant	k1	"goal_id"
+
+.line	93	gettabup      r1    u0    k0 ; k0 = "tonumber"
+.line	93	gettable      r2    r0    k1 ; k1 = "goal_id"
+.line	93	tailcall      r1     2
+.line	93	return        r1     0
+.line	94	return        r0     1
+
+.function	main/f9
+
+.linedefined	96
+.lastlinedefined	105
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	true
+
+.constant	k0	"goal_state"
+.constant	k1	"challenge_goal_state"
+.constant	k2	"accept"
+.constant	k3	"get_lost_time"
+.constant	k4	0
+.constant	k5	"challenge_settings"
+.constant	k6	"goals_unavailable_time"
+.constant	k7	"unavailable"
+
+.line	97	gettable      r2    r0    k0 ; k0 = "goal_state"
+.line	97	gettabup      r3    u0    k1 ; k1 = "challenge_goal_state"
+.line	97	gettable      r3    r3    k2 ; k2 = "accept"
+.line	97	eq             0    r2    r3
+.line	97	jmp            0    l8
+.line	98	gettable      r2    r0    k0 ; k0 = "goal_state"
+.line	98	return        r2     2
+.label	l8
+.line	100	self          r2    r0    k3 ; k3 = "get_lost_time"
+.line	100	move          r4    r1
+.line	100	call          r2     3     2
+.line	101	lt             0    k4    r2 ; k4 = 0
+.line	101	jmp            0   l20
+.line	101	gettabup      r3    u1    k5 ; k5 = "challenge_settings"
+.line	101	gettable      r3    r3    k6 ; k6 = "goals_unavailable_ti" (truncated)
+.line	101	le             0    r2    r3
+.line	101	jmp            0   l20
+.line	102	gettabup      r3    u0    k1 ; k1 = "challenge_goal_state"
+.line	102	gettable      r3    r3    k7 ; k7 = "unavailable"
+.line	102	return        r3     2
+.label	l20
+.line	104	gettable      r3    r0    k0 ; k0 = "goal_state"
+.line	104	return        r3     2
+.line	105	return        r0     1
+
+.function	main/f10
+
+.linedefined	107
+.lastlinedefined	109
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.constant	k0	"goal_state"
+
+.line	108	gettable      r1    r0    k0 ; k0 = "goal_state"
+.line	108	return        r1     2
+.line	109	return        r0     1
+
+.function	main/f11
+
+.linedefined	111
+.lastlinedefined	113
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.constant	k0	"goal_state"
+
+.line	112	settable      r0    k0    r1 ; k0 = "goal_state"
+.line	113	return        r0     1
+
+.function	main/f12
+
+.linedefined	115
+.lastlinedefined	132
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"get_info"
+.constant	k1	"type"
+.constant	k2	"challenge_type"
+.constant	k3	"user"
+.constant	k4	"check_need_goal_update"
+.constant	k5	"get_goal_state"
+.constant	k6	"challenge_goal_state"
+.constant	k7	"accept"
+.constant	k8	"active"
+.constant	k9	"get_lost_time"
+.constant	k10	0
+
+.line	116	self          r2    r0    k0 ; k0 = "get_info"
+.line	116	move          r4    r1
+.line	116	call          r2     3     2
+.line	117	gettable      r3    r2    k1 ; k1 = "type"
+.line	117	gettabup      r4    u0    k2 ; k2 = "challenge_type"
+.line	117	gettable      r4    r4    k3 ; k3 = "user"
+.line	117	eq             1    r3    r4
+.line	117	jmp            0   l11
+.line	118	loadbool      r3     0     0
+.line	118	return        r3     2
+.label	l11
+.line	120	self          r3    r0    k4 ; k4 = "check_need_goal_upda" (truncated)
+.line	120	move          r5    r1
+.line	120	call          r3     3     2
+.line	120	test          r3     0
+.line	120	jmp            0   l18
+.line	121	loadbool      r3     1     0
+.line	121	return        r3     2
+.label	l18
+.line	123	self          r3    r0    k5 ; k5 = "get_goal_state"
+.line	123	move          r5    r1
+.line	123	call          r3     3     2
+.line	123	gettabup      r4    u0    k6 ; k6 = "challenge_goal_state"
+.line	123	gettable      r4    r4    k7 ; k7 = "accept"
+.line	123	eq             0    r3    r4
+.line	123	jmp            0   l37
+.line	124	gettable      r3    r2    k8 ; k8 = "active"
+.line	124	test          r3     1
+.line	124	jmp            0   l30
+.line	125	loadbool      r3     1     0
+.line	125	return        r3     2
+.label	l30
+.line	127	self          r3    r0    k9 ; k9 = "get_lost_time"
+.line	127	move          r5    r1
+.line	127	call          r3     3     2
+.line	127	lt             0    r3   k10 ; k10 = 0
+.line	127	jmp            0   l37
+.line	128	loadbool      r3     1     0
+.line	128	return        r3     2
+.label	l37
+.line	131	loadbool      r3     0     0
+.line	131	return        r3     2
+.line	132	return        r0     1
+
+.function	main/f13
+
+.linedefined	134
+.lastlinedefined	139
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"get_info"
+.constant	k1	"math"
+.constant	k2	"floor"
+.constant	k3	"last_goal_started_at"
+.constant	k4	"start_at"
+.constant	k5	"challenge_settings"
+.constant	k6	"goals_timer"
+.constant	k7	1
+.constant	k8	"min"
+.constant	k9	"end_at"
+
+.line	135	self          r2    r0    k0 ; k0 = "get_info"
+.line	135	move          r4    r1
+.line	135	call          r2     3     2
+.line	136	gettabup      r3    u0    k1 ; k1 = "math"
+.line	136	gettable      r3    r3    k2 ; k2 = "floor"
+.line	136	gettable      r4    r0    k3 ; k3 = "last_goal_started_at"
+.line	136	gettable      r5    r2    k4 ; k4 = "start_at"
+.line	136	sub           r4    r4    r5
+.line	136	gettabup      r5    u1    k5 ; k5 = "challenge_settings"
+.line	136	gettable      r5    r5    k6 ; k6 = "goals_timer"
+.line	136	div           r4    r4    r5
+.line	136	call          r3     2     2
+.line	137	gettable      r4    r2    k4 ; k4 = "start_at"
+.line	137	add           r5    r3    k7 ; k7 = 1
+.line	137	gettabup      r6    u1    k5 ; k5 = "challenge_settings"
+.line	137	gettable      r6    r6    k6 ; k6 = "goals_timer"
+.line	137	mul           r5    r5    r6
+.line	137	add           r4    r4    r5
+.line	138	gettabup      r5    u0    k1 ; k1 = "math"
+.line	138	gettable      r5    r5    k8 ; k8 = "min"
+.line	138	move          r6    r4
+.line	138	gettable      r7    r2    k9 ; k9 = "end_at"
+.line	138	tailcall      r5     3
+.line	138	return        r5     0
+.line	139	return        r0     1
+
+.function	main/f14
+
+.linedefined	141
+.lastlinedefined	143
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.constant	k0	"goal_end_at"
+
+.line	142	self          r2    r0    k0 ; k0 = "goal_end_at"
+.line	142	move          r4    r1
+.line	142	call          r2     3     2
+.line	142	sub           r2    r2    r1
+.line	142	return        r2     2
+.line	143	return        r0     1
+
+.function	main/f15
+
+.linedefined	145
+.lastlinedefined	174
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	0	true
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"challenge_goals_rewards"
+.constant	k1	"by_league"
+.constant	k2	"places"
+.constant	k3	"get_goal"
+.constant	k4	"goal_reward"
+.constant	k5	"extra_reward_type"
+.constant	k6	"pair_chest"
+.constant	k7	"root"
+.constant	k8	"pair_chests"
+.constant	k9	"chest_id"
+.constant	k10	"get_quantums_configuration"
+.constant	k11	"type"
+.constant	k12	"id"
+.constant	k13	"amount"
+.constant	k14	"ipairs"
+.constant	k15	"rewards"
+.constant	k16	"item"
+.constant	k17	"items"
+.constant	k18	"by_id"
+.constant	k19	"category"
+.constant	k20	"item_category_types"
+.constant	k21	"soul_stone"
+.constant	k22	nil
+.constant	k23	"rune_spark"
+
+.line	146	gettabup      r2    u0    k0 ; k0 = "challenge_goals_rewa" (truncated)
+.line	146	gettable      r2    r2    k1 ; k1 = "by_league"
+.line	146	gettable      r2    r2    r1
+.line	146	gettable      r2    r2    k2 ; k2 = "places"
+.line	146	self          r3    r0    k3 ; k3 = "get_goal"
+.line	146	call          r3     2     2
+.line	146	gettable      r2    r2    r3
+.line	147	gettable      r3    r0    k4 ; k4 = "goal_reward"
+.line	147	gettabup      r4    u1    k5 ; k5 = "extra_reward_type"
+.line	147	gettable      r4    r4    k6 ; k6 = "pair_chest"
+.line	147	eq             0    r3    r4
+.line	147	jmp            0   l29
+.line	148	gettable      r3    r0    k7 ; k7 = "root"
+.line	148	gettable      r3    r3    k8 ; k8 = "pair_chests"
+.line	148	gettable      r4    r2    k9 ; k9 = "chest_id"
+.line	148	gettable      r3    r3    r4
+.line	148	self          r3    r3   k10 ; k10 = "get_quantums_configu" (truncated)
+.line	148	call          r3     2     4
+.line	149	newtable      r6     0     3
+.line	150	gettabup      r7    u1    k5 ; k5 = "extra_reward_type"
+.line	150	gettable      r7    r7    k6 ; k6 = "pair_chest"
+.line	150	settable      r6   k11    r7 ; k11 = "type"
+.line	151	gettable      r7    r2    k9 ; k9 = "chest_id"
+.line	151	settable      r6   k12    r7 ; k12 = "id"
+.line	152	mul           r7    r3    r4
+.line	152	settable      r6   k13    r7 ; k13 = "amount"
+.line	153	return        r6     2
+.line	153	jmp            0   l76
+.label	l29
+.line	155	gettabup      r3    u2   k14 ; k14 = "ipairs"
+.line	155	gettable      r4    r2   k15 ; k15 = "rewards"
+.line	155	call          r3     2     4
+.line	155	jmp            0   l74
+.label	l33
+.line	156	gettable      r8    r7   k11 ; k11 = "type"
+.line	156	gettable      r9    r0    k4 ; k4 = "goal_reward"
+.line	156	eq             0    r8    r9
+.line	156	jmp            0   l38
+.line	157	return        r7     2
+.label	l38
+.line	159	gettable      r8    r7   k11 ; k11 = "type"
+.line	159	gettabup      r9    u1    k5 ; k5 = "extra_reward_type"
+.line	159	gettable      r9    r9   k16 ; k16 = "item"
+.line	159	eq             0    r8    r9
+.line	159	jmp            0   l74
+.line	160	gettabup      r8    u0   k17 ; k17 = "items"
+.line	160	gettable      r8    r8   k18 ; k18 = "by_id"
+.line	160	gettable      r9    r0    k4 ; k4 = "goal_reward"
+.line	160	gettable      r8    r8    r9
+.line	161	test          r8     0
+.line	161	jmp            0   l74
+.line	162	gettable      r9    r8   k19 ; k19 = "category"
+.line	162	gettabup     r10    u1   k20 ; k20 = "item_category_types"
+.line	162	gettable     r10   r10   k21 ; k21 = "soul_stone"
+.line	162	eq             0    r9   r10
+.line	162	jmp            0   l57
+.line	162	gettable      r9    r7   k12 ; k12 = "id"
+.line	162	eq             1    r9   k22 ; k22 = nil
+.line	162	jmp            0   l66
+.label	l57
+.line	163	gettable      r9    r8   k19 ; k19 = "category"
+.line	163	gettabup     r10    u1   k20 ; k20 = "item_category_types"
+.line	163	gettable     r10   r10   k23 ; k23 = "rune_spark"
+.line	163	eq             0    r9   r10
+.line	163	jmp            0   l74
+.line	163	gettable      r9    r7   k12 ; k12 = "id"
+.line	163	gettable     r10    r0    k4 ; k4 = "goal_reward"
+.line	163	eq             0    r9   r10
+.line	163	jmp            0   l74
+.label	l66
+.line	164	newtable      r9     0     3
+.line	165	gettable     r10    r7   k11 ; k11 = "type"
+.line	165	settable      r9   k11   r10 ; k11 = "type"
+.line	166	gettable     r10    r0    k4 ; k4 = "goal_reward"
+.line	166	settable      r9   k12   r10 ; k12 = "id"
+.line	167	gettable     r10    r7   k13 ; k13 = "amount"
+.line	167	settable      r9   k13   r10 ; k13 = "amount"
+.line	168	return        r9     2
+.label	l74
+.line	155	tforcall      r3     2
+.line	155	tforloop      r5   l33
+.label	l76
+.line	174	return        r0     1
+
+.function	main/f16
+
+.linedefined	176
+.lastlinedefined	191
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"recent_goal_rewards"
+.constant	k1	0
+.constant	k2	1
+.constant	k3	"tostring"
+.constant	k4	"string"
+.constant	k5	"gmatch"
+.constant	k6	"([^;]+)"
+.constant	k7	"challenge_settings"
+.constant	k8	"goals_recent_rewards"
+.constant	k9	";"
+
+.line	177	gettable      r2    r0    k0 ; k0 = "recent_goal_rewards"
+.line	177	eq             0    r2    k1 ; k1 = 0
+.line	177	jmp            0    l6
+.line	178	settable      r0    k0    r1 ; k0 = "recent_goal_rewards"
+.line	178	jmp            0   l30
+.label	l6
+.line	180	loadk         r2    k2 ; k2 = 1
+.line	181	gettabup      r3    u0    k3 ; k3 = "tostring"
+.line	181	move          r4    r1
+.line	181	call          r3     2     2
+.line	182	gettabup      r4    u0    k4 ; k4 = "string"
+.line	182	gettable      r4    r4    k5 ; k5 = "gmatch"
+.line	182	gettabup      r5    u0    k3 ; k3 = "tostring"
+.line	182	gettable      r6    r0    k0 ; k0 = "recent_goal_rewards"
+.line	182	call          r5     2     2
+.line	182	loadk         r6    k6 ; k6 = "([^;]+)"
+.line	182	call          r4     3     4
+.line	182	jmp            0   l27
+.label	l18
+.line	183	gettabup      r8    u1    k7 ; k7 = "challenge_settings"
+.line	183	gettable      r8    r8    k8 ; k8 = "goals_recent_rewards"
+.line	183	le             1    r8    r2
+.line	183	jmp            0   l29
+.line	186	move          r8    r3
+.line	186	loadk         r9    k9 ; k9 = ";"
+.line	186	move         r10    r7
+.line	186	concat        r3    r8   r10
+.line	187	add           r2    r2    k2 ; k2 = 1
+.label	l27
+.line	182	tforcall      r4     1
+.line	182	tforloop      r6   l18
+.label	l29
+.line	189	settable      r0    k0    r3 ; k0 = "recent_goal_rewards"
+.label	l30
+.line	191	return        r0     1
+
+.function	main/f17
+
+.linedefined	193
+.lastlinedefined	203
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"recent_goal_rewards"
+.constant	k1	0
+.constant	k2	"challenge_settings"
+.constant	k3	"goals_recent_rewards"
+.constant	k4	"string"
+.constant	k5	"gmatch"
+.constant	k6	"tostring"
+.constant	k7	"([^;]+)"
+
+.line	194	gettable      r2    r0    k0 ; k0 = "recent_goal_rewards"
+.line	194	eq             1    r2    k1 ; k1 = 0
+.line	194	jmp            0    l8
+.line	194	gettabup      r2    u0    k2 ; k2 = "challenge_settings"
+.line	194	gettable      r2    r2    k3 ; k3 = "goals_recent_rewards"
+.line	194	eq             0    r2    k1 ; k1 = 0
+.line	194	jmp            0   l10
+.label	l8
+.line	195	loadbool      r2     0     0
+.line	195	return        r2     2
+.label	l10
+.line	197	gettabup      r2    u1    k4 ; k4 = "string"
+.line	197	gettable      r2    r2    k5 ; k5 = "gmatch"
+.line	197	gettabup      r3    u1    k6 ; k6 = "tostring"
+.line	197	gettable      r4    r0    k0 ; k0 = "recent_goal_rewards"
+.line	197	call          r3     2     2
+.line	197	loadk         r4    k7 ; k7 = "([^;]+)"
+.line	197	call          r2     3     4
+.line	197	jmp            0   l25
+.label	l18
+.line	198	gettabup      r6    u1    k6 ; k6 = "tostring"
+.line	198	move          r7    r1
+.line	198	call          r6     2     2
+.line	198	eq             0    r5    r6
+.line	198	jmp            0   l25
+.line	199	loadbool      r6     1     0
+.line	199	return        r6     2
+.label	l25
+.line	197	tforcall      r2     1
+.line	197	tforloop      r4   l18
+.line	202	loadbool      r2     0     0
+.line	202	return        r2     2
+.line	203	return        r0     1
+
+.function	main/f18
+
+.linedefined	205
+.lastlinedefined	233
+.numparams	3
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	3	true
+
+.constant	k0	"get_goal"
+.constant	k1	"challenge_goals_rewards"
+.constant	k2	"by_league"
+.constant	k3	"places"
+.constant	k4	"root"
+.constant	k5	"get_context"
+.constant	k6	"ipairs"
+.constant	k7	"rewards"
+.constant	k8	"was_goal_reward_recently"
+.constant	k9	"type"
+.constant	k10	"table"
+.constant	k11	"insert"
+.constant	k12	"chest_id"
+.constant	k13	"extra_reward_type"
+.constant	k14	"pair_chest"
+.constant	k15	"rand"
+.constant	k16	"random_element"
+.constant	k17	"item"
+.constant	k18	"id"
+.constant	k19	"goal_reward"
+.constant	k20	"get_hero_variants"
+.constant	k21	"sort"
+.constant	k22	"units"
+.constant	k23	"by_id"
+.constant	k24	"soul_stone_id"
+.constant	k25	"set_recent_goal_rewards"
+
+.line	206	self          r3    r0    k0 ; k0 = "get_goal"
+.line	206	call          r3     2     2
+.line	207	gettabup      r4    u0    k1 ; k1 = "challenge_goals_rewa" (truncated)
+.line	207	gettable      r4    r4    k2 ; k2 = "by_league"
+.line	207	gettable      r4    r4    r1
+.line	207	gettable      r4    r4    k3 ; k3 = "places"
+.line	207	gettable      r4    r4    r3
+.line	208	newtable      r5     0     0
+.line	209	gettable      r6    r0    k4 ; k4 = "root"
+.line	209	self          r6    r6    k5 ; k5 = "get_context"
+.line	209	call          r6     2     2
+.line	211	gettabup      r7    u1    k6 ; k6 = "ipairs"
+.line	211	gettable      r8    r4    k7 ; k7 = "rewards"
+.line	211	call          r7     2     4
+.line	211	jmp            0   l26
+.label	l16
+.line	212	self         r12    r0    k8 ; k8 = "was_goal_reward_rece" (truncated)
+.line	212	gettable     r14   r11    k9 ; k9 = "type"
+.line	212	call         r12     3     2
+.line	212	test         r12     1
+.line	212	jmp            0   l26
+.line	213	gettabup     r12    u1   k10 ; k10 = "table"
+.line	213	gettable     r12   r12   k11 ; k11 = "insert"
+.line	213	move         r13    r5
+.line	213	move         r14   r11
+.line	213	call         r12     3     1
+.label	l26
+.line	211	tforcall      r7     2
+.line	211	tforloop      r9   l16
+.line	216	gettable      r7    r4   k12 ; k12 = "chest_id"
+.line	216	test          r7     0
+.line	216	jmp            0   l45
+.line	216	self          r7    r0    k8 ; k8 = "was_goal_reward_rece" (truncated)
+.line	216	gettabup      r9    u2   k13 ; k13 = "extra_reward_type"
+.line	216	gettable      r9    r9   k14 ; k14 = "pair_chest"
+.line	216	call          r7     3     2
+.line	216	test          r7     1
+.line	216	jmp            0   l45
+.line	217	gettabup      r7    u1   k10 ; k10 = "table"
+.line	217	gettable      r7    r7   k11 ; k11 = "insert"
+.line	217	move          r8    r5
+.line	217	newtable      r9     0     1
+.line	217	gettabup     r10    u2   k13 ; k13 = "extra_reward_type"
+.line	217	gettable     r10   r10   k14 ; k14 = "pair_chest"
+.line	217	settable      r9    k9   r10 ; k9 = "type"
+.line	217	call          r7     3     1
+.label	l45
+.line	219	gettable      r7    r6   k15 ; k15 = "rand"
+.line	219	self          r7    r7   k16 ; k16 = "random_element"
+.line	219	move          r9    r5
+.line	219	call          r7     3     2
+.line	220	gettable      r8    r7    k9 ; k9 = "type"
+.line	220	gettabup      r9    u2   k13 ; k13 = "extra_reward_type"
+.line	220	gettable      r9    r9   k17 ; k17 = "item"
+.line	220	eq             0    r8    r9
+.line	220	jmp            0   l80
+.line	221	gettable      r8    r7   k18 ; k18 = "id"
+.line	221	test          r8     0
+.line	221	jmp            0   l60
+.line	222	gettable      r8    r7   k18 ; k18 = "id"
+.line	222	settable      r0   k19    r8 ; k19 = "goal_reward"
+.line	222	jmp            0   l82
+.label	l60
+.line	224	gettabup      r8    u3   k20 ; k20 = "get_hero_variants"
+.line	224	move          r9    r6
+.line	224	move         r10    r2
+.line	224	loadnil      r11     0
+.line	224	loadbool     r12     0     0
+.line	224	call          r8     5     2
+.line	225	gettabup      r9    u1   k10 ; k10 = "table"
+.line	225	gettable      r9    r9   k21 ; k21 = "sort"
+.line	225	move         r10    r8
+.line	225	call          r9     2     1
+.line	226	gettabup      r9    u0   k22 ; k22 = "units"
+.line	226	gettable      r9    r9   k23 ; k23 = "by_id"
+.line	226	gettable     r10    r6   k15 ; k15 = "rand"
+.line	226	self         r10   r10   k16 ; k16 = "random_element"
+.line	226	move         r12    r8
+.line	226	call         r10     3     2
+.line	226	gettable      r9    r9   r10
+.line	226	gettable      r9    r9   k24 ; k24 = "soul_stone_id"
+.line	227	settable      r0   k19    r9 ; k19 = "goal_reward"
+.line	228	jmp            0   l82
+.label	l80
+.line	230	gettable      r8    r7    k9 ; k9 = "type"
+.line	230	settable      r0   k19    r8 ; k19 = "goal_reward"
+.label	l82
+.line	232	self          r8    r0   k25 ; k25 = "set_recent_goal_rewa" (truncated)
+.line	232	gettable     r10    r7    k9 ; k9 = "type"
+.line	232	call          r8     3     1
+.line	233	return        r0     1
+
+.function	main/f19
+
+.linedefined	235
+.lastlinedefined	243
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"last_goal_started_at"
+.constant	k1	"goal_state"
+.constant	k2	"challenge_goal_state"
+.constant	k3	"accept"
+
+.line	236	gettable      r2    r0    k0 ; k0 = "last_goal_started_at"
+.line	236	lt             0    r1    r2
+.line	236	jmp            0    l5
+.line	237	return        r0     1
+.label	l5
+.line	239	gettable      r2    r0    k1 ; k1 = "goal_state"
+.line	239	gettabup      r3    u0    k2 ; k2 = "challenge_goal_state"
+.line	239	gettable      r3    r3    k3 ; k3 = "accept"
+.line	239	eq             0    r2    r3
+.line	239	jmp            0   l12
+.line	240	loadbool      r2     1     0
+.line	240	return        r2     2
+.label	l12
+.line	242	loadbool      r2     0     0
+.line	242	return        r2     2
+.line	243	return        r0     1
+
+.function	main/f20
+
+.linedefined	245
+.lastlinedefined	255
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	true
+
+.constant	k0	"get_goal"
+.constant	k1	0
+.constant	k2	"challenge_result_state"
+.constant	k3	"lose"
+.constant	k4	"challenge_goals"
+.constant	k5	"by_id"
+.constant	k6	"goal_place_to"
+.constant	k7	"win"
+
+.line	246	self          r2    r0    k0 ; k0 = "get_goal"
+.line	246	call          r2     2     2
+.line	247	eq             0    r1    k1 ; k1 = 0
+.line	247	jmp            0    l8
+.line	248	gettabup      r3    u0    k2 ; k2 = "challenge_result_sta" (truncated)
+.line	248	gettable      r3    r3    k3 ; k3 = "lose"
+.line	248	return        r3     2
+.label	l8
+.line	250	gettabup      r3    u1    k4 ; k4 = "challenge_goals"
+.line	250	gettable      r3    r3    k5 ; k5 = "by_id"
+.line	250	gettable      r3    r3    r2
+.line	250	gettable      r3    r3    k6 ; k6 = "goal_place_to"
+.line	250	le             0    r1    r3
+.line	250	jmp            0   l18
+.line	251	gettabup      r3    u0    k2 ; k2 = "challenge_result_sta" (truncated)
+.line	251	gettable      r3    r3    k7 ; k7 = "win"
+.line	251	return        r3     2
+.line	251	jmp            0   l21
+.label	l18
+.line	253	gettabup      r3    u0    k2 ; k2 = "challenge_result_sta" (truncated)
+.line	253	gettable      r3    r3    k3 ; k3 = "lose"
+.line	253	return        r3     2
+.label	l21
+.line	255	return        r0     1
+
+.function	main/f21
+
+.linedefined	257
+.lastlinedefined	281
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	5	true
+.upvalue	null	0	true
+
+.constant	k0	"get_def"
+.constant	k1	"root"
+.constant	k2	"user"
+.constant	k3	"team"
+.constant	k4	"level"
+.constant	k5	"parent"
+.constant	k6	"get"
+.constant	k7	"name"
+.constant	k8	"start_at"
+.constant	k9	"challenges"
+.constant	k10	"by_id_sorted"
+.constant	k11	1
+.constant	k12	-1
+.constant	k13	"from"
+.constant	k14	"to"
+
+.line	258	self          r2    r0    k0 ; k0 = "get_def"
+.line	258	call          r2     2     2
+.line	259	gettable      r3    r0    k1 ; k1 = "root"
+.line	259	gettable      r3    r3    k2 ; k2 = "user"
+.line	259	gettable      r3    r3    k3 ; k3 = "team"
+.line	259	gettable      r3    r3    k4 ; k4 = "level"
+.line	259	gettable      r4    r2    k4 ; k4 = "level"
+.line	259	lt             0    r3    r4
+.line	259	jmp            0   l12
+.line	260	loadbool      r3     0     0
+.line	260	return        r3     2
+.label	l12
+.line	262	gettable      r3    r0    k5 ; k5 = "parent"
+.line	262	self          r3    r3    k6 ; k6 = "get"
+.line	262	gettabup      r5    u0    k7 ; k7 = "name"
+.line	262	move          r6    r1
+.line	262	call          r3     4     2
+.line	263	gettable      r4    r3    k8 ; k8 = "start_at"
+.line	263	lt             0    r1    r4
+.line	263	jmp            0   l23
+.line	264	gettable      r4    r3    k8 ; k8 = "start_at"
+.line	264	return        r4     2
+.line	264	jmp            0   l45
+.label	l23
+.line	266	gettabup      r4    u1    k9 ; k9 = "challenges"
+.line	266	gettable      r4    r4   k10 ; k10 = "by_id_sorted"
+.line	267	loadnil       r5     0
+.line	268	len           r6    r4
+.line	268	loadk         r7   k11 ; k11 = 1
+.line	268	loadk         r8   k12 ; k12 = -1
+.line	268	forprep       r6   l40
+.label	l30
+.line	269	gettable     r10    r4    r9
+.line	270	gettable     r11   r10   k13 ; k13 = "from"
+.line	270	lt             0    r1   r11
+.line	270	jmp            0   l41
+.line	271	move          r5   r10
+.line	271	jmp            0   l37
+.line	272	jmp            0   l41
+.label	l37
+.line	275	gettable     r11   r10   k14 ; k14 = "to"
+.line	275	lt             1   r11    r1
+.line	275	jmp            0   l41
+.label	l40
+.line	268	forloop       r6   l30
+.label	l41
+.line	279	testset       r6    r5     0
+.line	279	jmp            0   l44
+.line	279	gettable      r6    r5   k13 ; k13 = "from"
+.label	l44
+.line	279	return        r6     2
+.label	l45
+.line	281	return        r0     1
+
+.function	main/f22
+
+.linedefined	283
+.lastlinedefined	378
+.numparams	3
+.is_vararg	0
+.maxstacksize	20
+.source	"@shared/scripts/model/actions/action_challenge.lua"
+
+.upvalue	null	0	true
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"get_def"
+.constant	k1	"root"
+.constant	k2	"user"
+.constant	k3	"team"
+.constant	k4	"level"
+.constant	k5	"without_level_limit"
+.constant	k6	"name"
+.constant	k7	"def"
+.constant	k8	"active"
+.constant	k9	false
+.constant	k10	0
+.constant	k11	"challenges"
+.constant	k12	"by_id_sorted"
+.constant	k13	1
+.constant	k14	-1
+.constant	k15	"from"
+.constant	k16	"to"
+.constant	k17	"start_at"
+.constant	k18	"end_at"
+.constant	k19	"challenge"
+.constant	k20	"state"
+.constant	k21	"challenge_action_state"
+.constant	k22	"type"
+.constant	k23	true
+.constant	k24	"action_id"
+.constant	k25	"id"
+.constant	k26	"settings"
+.constant	k27	"challenge_action_finish_state_len"
+.constant	k28	"announcement"
+.constant	k29	"math"
+.constant	k30	"min"
+.constant	k31	"challenge_finish_restriction"
+.constant	k32	"floor"
+.constant	k33	3
+.constant	k34	"completed_view_time"
+.constant	k35	86400
+.constant	k36	"finished"
+.constant	k37	"anonce"
+.constant	k38	"disabled"
+
+.line	284	self          r3    r0    k0 ; k0 = "get_def"
+.line	284	call          r3     2     2
+.line	285	gettable      r4    r0    k1 ; k1 = "root"
+.line	285	gettable      r4    r4    k2 ; k2 = "user"
+.line	285	gettable      r4    r4    k3 ; k3 = "team"
+.line	285	gettable      r4    r4    k4 ; k4 = "level"
+.line	285	gettable      r5    r3    k4 ; k4 = "level"
+.line	285	lt             0    r4    r5
+.line	285	jmp            0   l22
+.line	285	test          r2     0
+.line	285	jmp            0   l15
+.line	285	gettable      r4    r2    k5 ; k5 = "without_level_limit"
+.line	285	test          r4     1
+.line	285	jmp            0   l22
+.label	l15
+.line	286	newtable      r4     0     3
+.line	286	gettable      r5    r0    k6 ; k6 = "name"
+.line	286	settable      r4    k6    r5 ; k6 = "name"
+.line	286	newtable      r5     0     0
+.line	286	settable      r4    k7    r5 ; k7 = "def"
+.line	286	settable      r4    k8    k9 ; k9 = false
+.line	286	return        r4     2
+.label	l22
+.line	290	loadk         r4   k10 ; k10 = 0
+.line	292	add           r5    r1    r4
+.line	293	gettabup      r6    u0   k11 ; k11 = "challenges"
+.line	293	gettable      r6    r6   k12 ; k12 = "by_id_sorted"
+.line	294	loadnil       r7     0
+.line	295	len           r8    r6
+.line	295	loadk         r9   k13 ; k13 = 1
+.line	295	loadk        r10   k14 ; k14 = -1
+.line	295	forprep       r8  l119
+.label	l31
+.line	296	gettable      r7    r6   r11
+.line	297	gettable     r12    r7   k15 ; k15 = "from"
+.line	297	le             0   r12    r5
+.line	297	jmp            0   l54
+.line	298	gettable     r12    r7   k16 ; k16 = "to"
+.line	298	le             0    r5   r12
+.line	298	jmp            0   l54
+.line	299	newtable     r12     0     8
+.line	300	gettable     r13    r0    k6 ; k6 = "name"
+.line	300	settable     r12    k6   r13 ; k6 = "name"
+.line	301	settable     r12    k7    r3 ; k7 = "def"
+.line	302	gettable     r13    r7   k15 ; k15 = "from"
+.line	302	settable     r12   k17   r13 ; k17 = "start_at"
+.line	303	gettable     r13    r7   k16 ; k16 = "to"
+.line	303	settable     r12   k18   r13 ; k18 = "end_at"
+.line	304	settable     r12   k19    r7 ; k19 = "challenge"
+.line	305	gettabup     r13    u1   k21 ; k21 = "challenge_action_sta" (truncated)
+.line	305	gettable     r13   r13    k8 ; k8 = "active"
+.line	305	settable     r12   k20   r13 ; k20 = "state"
+.line	306	gettable     r13    r7   k22 ; k22 = "type"
+.line	306	settable     r12   k22   r13 ; k22 = "type"
+.line	307	settable     r12    k8   k23 ; k23 = true
+.line	308	return       r12     2
+.label	l54
+.line	310	gettable     r12    r7   k16 ; k16 = "to"
+.line	310	lt             0   r12    r5
+.line	310	jmp            0  l119
+.line	311	gettable     r12    r0   k24 ; k24 = "action_id"
+.line	311	gettable     r13    r7   k25 ; k25 = "id"
+.line	311	eq             0   r12   r13
+.line	311	jmp            0  l120
+.line	312	add          r12   r11   k13 ; k13 = 1
+.line	312	gettable     r12    r6   r12
+.line	313	gettable     r13    r7   k16 ; k16 = "to"
+.line	313	gettabup     r14    u0   k26 ; k26 = "settings"
+.line	313	gettable     r14   r14   k27 ; k27 = "challenge_action_fin" (truncated)
+.line	313	add          r13   r13   r14
+.line	314	gettable     r14    r3   k28 ; k28 = "announcement"
+.line	314	test         r14     1
+.line	314	jmp            0   l71
+.line	314	loadk        r14   k10 ; k10 = 0
+.label	l71
+.line	315	test         r12     0
+.line	315	jmp            0   l86
+.line	315	gettabup     r15    u2   k29 ; k29 = "math"
+.line	315	gettable     r15   r15   k30 ; k30 = "min"
+.line	315	gettabup     r16    u1   k31 ; k31 = "challenge_finish_res" (truncated)
+.line	315	gettabup     r17    u2   k29 ; k29 = "math"
+.line	315	gettable     r17   r17   k32 ; k32 = "floor"
+.line	315	gettable     r18   r12   k15 ; k15 = "from"
+.line	315	gettable     r19    r7   k16 ; k16 = "to"
+.line	315	sub          r18   r18   r19
+.line	315	div          r18   r18   k33 ; k33 = 3
+.line	315	call         r17     2     0
+.line	315	call         r15     0     2
+.line	315	test         r15     1
+.line	315	jmp            0   l87
+.label	l86
+.line	315	loadk        r15   k10 ; k10 = 0
+.label	l87
+.line	316	lt             0    r1   r13
+.line	316	jmp            0  l120
+.line	317	test         r12     0
+.line	317	jmp            0   l99
+.line	318	gettable     r16   r12   k15 ; k15 = "from"
+.line	318	sub          r16   r16   r14
+.line	318	lt             1   r13   r16
+.line	318	jmp            0   l99
+.line	319	gettable     r16    r7   k16 ; k16 = "to"
+.line	319	add          r16   r16   r15
+.line	319	lt             0    r1   r16
+.line	319	jmp            0  l120
+.label	l99
+.line	321	newtable     r16     0     9
+.line	322	gettable     r17    r0    k6 ; k6 = "name"
+.line	322	settable     r16    k6   r17 ; k6 = "name"
+.line	323	settable     r16    k7    r3 ; k7 = "def"
+.line	324	gettable     r17    r7   k15 ; k15 = "from"
+.line	324	settable     r16   k17   r17 ; k17 = "start_at"
+.line	325	gettable     r17    r7   k16 ; k16 = "to"
+.line	325	settable     r16   k18   r17 ; k18 = "end_at"
+.line	326	settable     r16   k19    r7 ; k19 = "challenge"
+.line	327	gettable     r17    r7   k16 ; k16 = "to"
+.line	327	add          r17   r17   k35 ; k35 = 86400
+.line	327	settable     r16   k34   r17 ; k34 = "completed_view_time"
+.line	328	gettabup     r17    u1   k21 ; k21 = "challenge_action_sta" (truncated)
+.line	328	gettable     r17   r17   k36 ; k36 = "finished"
+.line	328	settable     r16   k20   r17 ; k20 = "state"
+.line	329	gettable     r17    r7   k22 ; k22 = "type"
+.line	329	settable     r16   k22   r17 ; k22 = "type"
+.line	330	settable     r16    k8    k9 ; k9 = false
+.line	331	return       r16     2
+.line	334	jmp            0  l120
+.label	l119
+.line	295	forloop       r8   l31
+.label	l120
+.line	340	loadnil       r8     0
+.line	341	len           r9    r6
+.line	341	loadk        r10   k13 ; k13 = 1
+.line	341	loadk        r11   k14 ; k14 = -1
+.line	341	forprep       r9  l135
+.label	l125
+.line	342	gettable     r13    r6   r12
+.line	343	gettable     r14   r13   k15 ; k15 = "from"
+.line	343	lt             0    r5   r14
+.line	343	jmp            0  l136
+.line	344	move          r8   r13
+.line	344	jmp            0  l132
+.line	345	jmp            0  l136
+.label	l132
+.line	348	gettable     r14   r13   k16 ; k16 = "to"
+.line	348	lt             1   r14    r5
+.line	348	jmp            0  l136
+.label	l135
+.line	341	forloop       r9  l125
+.label	l136
+.line	352	test          r8     0
+.line	352	jmp            0  l162
+.line	352	gettable      r9    r3   k28 ; k28 = "announcement"
+.line	352	test          r9     0
+.line	352	jmp            0  l162
+.line	353	gettable      r9    r8   k15 ; k15 = "from"
+.line	353	gettable     r10    r3   k28 ; k28 = "announcement"
+.line	353	sub           r9    r9   r10
+.line	354	le             0    r9    r1
+.line	354	jmp            0  l162
+.line	356	newtable     r10     0     8
+.line	357	gettable     r11    r0    k6 ; k6 = "name"
+.line	357	settable     r10    k6   r11 ; k6 = "name"
+.line	358	settable     r10    k7    r3 ; k7 = "def"
+.line	359	gettabup     r11    u1   k21 ; k21 = "challenge_action_sta" (truncated)
+.line	359	gettable     r11   r11   k37 ; k37 = "anonce"
+.line	359	settable     r10   k20   r11 ; k20 = "state"
+.line	360	gettable     r11    r8   k15 ; k15 = "from"
+.line	360	settable     r10   k17   r11 ; k17 = "start_at"
+.line	361	gettable     r11    r8   k16 ; k16 = "to"
+.line	361	settable     r10   k18   r11 ; k18 = "end_at"
+.line	362	settable     r10   k19    r8 ; k19 = "challenge"
+.line	363	gettable     r11    r8   k22 ; k22 = "type"
+.line	363	settable     r10   k22   r11 ; k22 = "type"
+.line	364	settable     r10    k8    k9 ; k9 = false
+.line	365	return       r10     2
+.label	l162
+.line	368	newtable      r9     0     8
+.line	369	gettable     r10    r0    k6 ; k6 = "name"
+.line	369	settable      r9    k6   r10 ; k6 = "name"
+.line	370	settable      r9    k7    r3 ; k7 = "def"
+.line	371	gettable     r10    r7   k15 ; k15 = "from"
+.line	371	settable      r9   k17   r10 ; k17 = "start_at"
+.line	372	gettable     r10    r7   k16 ; k16 = "to"
+.line	372	settable      r9   k18   r10 ; k18 = "end_at"
+.line	373	settable      r9   k19    r7 ; k19 = "challenge"
+.line	374	gettabup     r10    u1   k21 ; k21 = "challenge_action_sta" (truncated)
+.line	374	gettable     r10   r10   k38 ; k38 = "disabled"
+.line	374	settable      r9   k20   r10 ; k20 = "state"
+.line	375	gettable     r10    r7   k22 ; k22 = "type"
+.line	375	settable      r9   k22   r10 ; k22 = "type"
+.line	376	settable      r9    k8    k9 ; k9 = false
+.line	377	return        r9     2
+.line	378	return        r0     1
+

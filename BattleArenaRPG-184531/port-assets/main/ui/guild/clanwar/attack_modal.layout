@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window_no_close" layer="Modal" position="188 2 290 316" align="Right VStretch" name="attack_modal" style="Overlapped">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="XButton" skin="nx_common_big_pointer_left" position="6 4 15 24" name="prev_button" align="Left Top" style="Overlapped">
+			<UserString key="ClickSound" value="tap_gui" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_big_pointer_right" position="269 4 15 24" name="nex_button" align="Left Top" style="Overlapped">
+			<UserString key="ClickSound" value="tap_gui" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h1" position="30 2 230 26" name="wnd_caption" align="Left Top" />
+		<Widget type="Widget" skin="nx_common_panel" position="6 30 278 250" align="Left VStretch" />
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="113 126 64 64" style="Overlapped" align="Center" name="busy">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="10 33 280 242" name="defenders_list" align="Left VStretch">
+			<Property key="ItemSize" value="60" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="184 284 100 28" name="history" style="Overlapped" align="Bottom Right">
+			<Property key="Caption" value="#{clanwar.history}" />
+		</Widget>
+		<Widget type="TextWidget" skin="ng_label_autosize" position="12 33 266 24" align="Left Top" name="lock_lb">
+			<Property key="FontName" value="ng_main_12_ol" />
+			<Property key="TextColour" value="#ffe21d" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<Property key="Visible" value="false" />
+			<Property key="WordWrap" value="true" />
+			<Property key="Caption" value="#{clanwar.locked_zone.battle}" />
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+	</Widget>
+</MyGUI>

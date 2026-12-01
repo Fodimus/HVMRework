@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 359 239" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 333 57">
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="12 6 309 30" name="boss_info">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 106 333 69" name="enemies_cont">
+			<Widget type="Widget" skin="PanelEmpty" position="100 -1 230 30" align="Top Right" name="auras" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="12 28 309 28">
+				<Widget type="TextBox" skin="nx_label_h4" position="70 0 40 28" name="boss_health_label">
+					<Property key="FontName" value="ng_main_8_ol" />
+					<Property key="TextOutlineColour" value="#38270a" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="120 4 185 20" name="progress">
+					<Property key="Colour" value="#50FF47" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 0 185 20" name="progress_label">
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="15 9 52 52" name="boss_frame">
+				<Property key="Multistate" value="2" />
+				<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="4 4 44 44" name="boss_icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedMaskImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="82 6 130 22" name="boss_level">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 185 359 41" align="Bottom Left" name="bottom_cont">
+			<Widget type="XButton" skin="nx_common_green_button" position="19 7 80 26" name="members" style="Overlapped">
+				<Property key="Caption" value="#{guild_expedition.members}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="124 7 117 26" name="collected_coins_panel">
+				<Widget type="TextWidget" skin="nx_label_h2" position="6 6 105 12" name="collected_coins_lb">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="266 0 80 41" name="fight" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_blades_checked" position="30 9 24 20">
+					<Property key="InheritsState" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

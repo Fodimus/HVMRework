@@ -1,0 +1,434 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	4
+.source	"@shared/scripts/model/squad.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.constants"
+.constant	k2	"model.defs"
+.constant	k3	"clear"
+.constant	k4	"check"
+.constant	k5	"set"
+.constant	k6	"has_mercenary"
+.constant	k7	"remove_mercenary"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "model.constants"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.defs"
+.line	2	call          r1     2     2
+.line	3	newtable      r2     0     0
+.line	7	closure       r3    f0
+.line	5	settable      r2    k3    r3 ; k3 = "clear"
+.line	53	closure       r3    f1
+.line	9	settable      r2    k4    r3 ; k4 = "check"
+.line	72	closure       r3    f2
+.line	55	settable      r2    k5    r3 ; k5 = "set"
+.line	82	closure       r3    f3
+.line	74	settable      r2    k6    r3 ; k6 = "has_mercenary"
+.line	93	closure       r3    f4
+.line	84	settable      r2    k7    r3 ; k7 = "remove_mercenary"
+.line	95	return        r2     2
+.line	95	return        r0     1
+
+.function	main/f0
+
+.linedefined	5
+.lastlinedefined	7
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/scripts/model/squad.lua"
+
+.constant	k0	"root"
+.constant	k1	"get_context"
+.constant	k2	"data_storage"
+.constant	k3	"remove_key"
+.constant	k4	"type_name"
+.constant	k5	"key"
+
+.line	6	gettable      r1    r0    k0 ; k0 = "root"
+.line	6	self          r1    r1    k1 ; k1 = "get_context"
+.line	6	call          r1     2     2
+.line	6	gettable      r1    r1    k2 ; k2 = "data_storage"
+.line	6	self          r1    r1    k3 ; k3 = "remove_key"
+.line	6	gettable      r3    r0    k4 ; k4 = "type_name"
+.line	6	gettable      r4    r0    k5 ; k5 = "key"
+.line	6	call          r1     4     1
+.line	7	return        r0     1
+
+.function	main/f1
+
+.linedefined	9
+.lastlinedefined	53
+.numparams	3
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/scripts/model/squad.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	1	true
+
+.constant	k0	"ipairs"
+.constant	k1	"type"
+.constant	k2	"table"
+.constant	k3	"invalid data type for hero "
+.constant	k4	"id"
+.constant	k5	"not specified id for hero "
+.constant	k6	"not specified type for hero "
+.constant	k7	"dublicated hero id "
+.constant	k8	"unit_type"
+.constant	k9	"hero"
+.constant	k10	"pet"
+.constant	k11	"titan"
+.constant	k12	"units"
+.constant	k13	"by_id"
+.constant	k14	"unknown hero_id"
+.constant	k15	"assert"
+.constant	k16	"mercenary"
+.constant	k17	"type_name"
+.constant	k18	"islands_squad"
+.constant	k19	"root"
+.constant	k20	"mercenaries"
+.constant	k21	"islands"
+.constant	k22	"pve_boss_squad"
+.constant	k23	"pve_boss"
+.constant	k24	"key"
+.constant	k25	"mercenary not allowed for "
+.constant	k26	"is_active"
+.constant	k27	"mercenary must be active for "
+.constant	k28	"only one mercenary allowed for "
+
+.line	10	newtable      r3     0     0
+.line	11	loadbool      r4     0     0
+.line	12	gettabup      r5    u0    k0 ; k0 = "ipairs"
+.line	12	move          r6    r1
+.line	12	call          r5     2     4
+.line	12	jmp            0  l119
+.label	l7
+.line	13	gettabup     r10    u0    k1 ; k1 = "type"
+.line	13	move         r11    r9
+.line	13	call         r10     2     2
+.line	13	eq             1   r10    k2 ; k2 = "table"
+.line	13	jmp            0   l17
+.line	14	move         r10    r2
+.line	14	loadk        r11    k3 ; k3 = "invalid data type fo" (truncated)
+.line	14	move         r12    r8
+.line	14	concat       r11   r11   r12
+.line	14	call         r10     2     1
+.label	l17
+.line	16	gettable     r10    r9    k4 ; k4 = "id"
+.line	16	test         r10     1
+.line	16	jmp            0   l25
+.line	17	move         r10    r2
+.line	17	loadk        r11    k5 ; k5 = "not specified id for" (truncated)
+.line	17	move         r12    r8
+.line	17	concat       r11   r11   r12
+.line	17	call         r10     2     1
+.label	l25
+.line	19	gettable     r10    r9    k1 ; k1 = "type"
+.line	19	test         r10     1
+.line	19	jmp            0   l33
+.line	20	move         r10    r2
+.line	20	loadk        r11    k6 ; k6 = "not specified type f" (truncated)
+.line	20	move         r12    r8
+.line	20	concat       r11   r11   r12
+.line	20	call         r10     2     1
+.label	l33
+.line	22	gettable     r10    r9    k4 ; k4 = "id"
+.line	22	gettable     r10    r3   r10
+.line	22	test         r10     0
+.line	22	jmp            0   l42
+.line	23	move         r10    r2
+.line	23	loadk        r11    k7 ; k7 = "dublicated hero id "
+.line	23	move         r12    r8
+.line	23	concat       r11   r11   r12
+.line	23	call         r10     2     1
+.label	l42
+.line	25	gettable     r10    r9    k4 ; k4 = "id"
+.line	25	settable      r3   r10    r9
+.line	26	gettable     r10    r9    k1 ; k1 = "type"
+.line	26	gettabup     r11    u1    k8 ; k8 = "unit_type"
+.line	26	gettable     r11   r11    k9 ; k9 = "hero"
+.line	26	eq             1   r10   r11
+.line	26	jmp            0   l59
+.line	27	gettable     r10    r9    k1 ; k1 = "type"
+.line	27	gettabup     r11    u1    k8 ; k8 = "unit_type"
+.line	27	gettable     r11   r11   k10 ; k10 = "pet"
+.line	27	eq             1   r10   r11
+.line	27	jmp            0   l59
+.line	28	gettable     r10    r9    k1 ; k1 = "type"
+.line	28	gettabup     r11    u1    k8 ; k8 = "unit_type"
+.line	28	gettable     r11   r11   k11 ; k11 = "titan"
+.line	28	eq             0   r10   r11
+.line	28	jmp            0   l69
+.label	l59
+.line	29	gettabup     r10    u2   k12 ; k12 = "units"
+.line	29	gettable     r10   r10   k13 ; k13 = "by_id"
+.line	29	gettable     r11    r9    k4 ; k4 = "id"
+.line	29	gettable     r10   r10   r11
+.line	29	test         r10     1
+.line	29	jmp            0  l119
+.line	30	move         r10    r2
+.line	30	loadk        r11   k14 ; k14 = "unknown hero_id"
+.line	30	call         r10     2     1
+.line	31	jmp            0  l119
+.label	l69
+.line	32	gettabup     r10    u0   k15 ; k15 = "assert"
+.line	32	gettable     r11    r9    k1 ; k1 = "type"
+.line	32	call         r10     2     2
+.line	32	gettabup     r11    u1    k8 ; k8 = "unit_type"
+.line	32	gettable     r11   r11   k16 ; k16 = "mercenary"
+.line	32	eq             0   r10   r11
+.line	32	jmp            0  l119
+.line	33	loadnil      r10     0
+.line	34	gettable     r11    r0   k17 ; k17 = "type_name"
+.line	34	eq             0   r11   k18 ; k18 = "islands_squad"
+.line	34	jmp            0   l84
+.line	35	gettable     r11    r0   k19 ; k19 = "root"
+.line	35	gettable     r11   r11   k20 ; k20 = "mercenaries"
+.line	35	gettable     r10   r11   k21 ; k21 = "islands"
+.line	35	jmp            0   l95
+.label	l84
+.line	36	gettable     r11    r0   k17 ; k17 = "type_name"
+.line	36	eq             0   r11   k22 ; k22 = "pve_boss_squad"
+.line	36	jmp            0   l91
+.line	37	gettable     r11    r0   k19 ; k19 = "root"
+.line	37	gettable     r11   r11   k20 ; k20 = "mercenaries"
+.line	37	gettable     r10   r11   k23 ; k23 = "pve_boss"
+.line	37	jmp            0   l95
+.label	l91
+.line	39	gettable     r11    r0   k19 ; k19 = "root"
+.line	39	gettable     r11   r11   k20 ; k20 = "mercenaries"
+.line	39	gettable     r12    r0   k24 ; k24 = "key"
+.line	39	gettable     r10   r11   r12
+.label	l95
+.line	41	test         r10     1
+.line	41	jmp            0  l102
+.line	42	move         r11    r2
+.line	42	loadk        r12   k25 ; k25 = "mercenary not allowe" (truncated)
+.line	42	gettable     r13    r0   k24 ; k24 = "key"
+.line	42	concat       r12   r12   r13
+.line	42	call         r11     2     1
+.label	l102
+.line	44	self         r11   r10   k26 ; k26 = "is_active"
+.line	44	call         r11     2     2
+.line	44	test         r11     1
+.line	44	jmp            0  l111
+.line	45	move         r11    r2
+.line	45	loadk        r12   k27 ; k27 = "mercenary must be ac" (truncated)
+.line	45	gettable     r13    r0   k24 ; k24 = "key"
+.line	45	concat       r12   r12   r13
+.line	45	call         r11     2     1
+.label	l111
+.line	47	test          r4     0
+.line	47	jmp            0  l118
+.line	48	move         r11    r2
+.line	48	loadk        r12   k28 ; k28 = "only one mercenary a" (truncated)
+.line	48	gettable     r13    r0   k24 ; k24 = "key"
+.line	48	concat       r12   r12   r13
+.line	48	call         r11     2     1
+.label	l118
+.line	50	loadbool      r4     1     0
+.label	l119
+.line	12	tforcall      r5     2
+.line	12	tforloop      r7    l7
+.line	53	return        r0     1
+
+.function	main/f2
+
+.linedefined	55
+.lastlinedefined	72
+.numparams	3
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/scripts/model/squad.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	1	true
+
+.constant	k0	"clear"
+.constant	k1	"check"
+.constant	k2	"error"
+.constant	k3	"ipairs"
+.constant	k4	"id"
+.constant	k5	"assert"
+.constant	k6	"type"
+.constant	k7	"unit_type"
+.constant	k8	"hero"
+.constant	k9	"pet"
+.constant	k10	"titan"
+.constant	k11	"units"
+.constant	k12	"by_id"
+.constant	k13	"unknown hero_id"
+.constant	k14	"mercenary"
+
+.line	56	self          r3    r0    k0 ; k0 = "clear"
+.line	56	call          r3     2     1
+.line	57	self          r3    r0    k1 ; k1 = "check"
+.line	57	move          r5    r1
+.line	57	testset       r6    r2     1
+.line	57	jmp            0    l8
+.line	57	gettabup      r6    u0    k2 ; k2 = "error"
+.label	l8
+.line	57	call          r3     4     1
+.line	58	newtable      r3     0     0
+.line	59	loadbool      r4     0     0
+.line	60	gettabup      r5    u0    k3 ; k3 = "ipairs"
+.line	60	move          r6    r1
+.line	60	call          r5     2     4
+.line	60	jmp            0   l55
+.label	l15
+.line	61	gettable     r10    r9    k4 ; k4 = "id"
+.line	61	settable      r3   r10    r9
+.line	62	gettabup     r10    u0    k5 ; k5 = "assert"
+.line	62	gettable     r11    r9    k6 ; k6 = "type"
+.line	62	call         r10     2     2
+.line	62	gettabup     r11    u1    k7 ; k7 = "unit_type"
+.line	62	gettable     r11   r11    k8 ; k8 = "hero"
+.line	62	eq             1   r10   r11
+.line	62	jmp            0   l34
+.line	63	gettable     r10    r9    k6 ; k6 = "type"
+.line	63	gettabup     r11    u1    k7 ; k7 = "unit_type"
+.line	63	gettable     r11   r11    k9 ; k9 = "pet"
+.line	63	eq             1   r10   r11
+.line	63	jmp            0   l34
+.line	64	gettable     r10    r9    k6 ; k6 = "type"
+.line	64	gettabup     r11    u1    k7 ; k7 = "unit_type"
+.line	64	gettable     r11   r11   k10 ; k10 = "titan"
+.line	64	eq             0   r10   r11
+.line	64	jmp            0   l46
+.label	l34
+.line	65	gettabup     r10    u0    k5 ; k5 = "assert"
+.line	65	gettabup     r11    u2   k11 ; k11 = "units"
+.line	65	gettable     r11   r11   k12 ; k12 = "by_id"
+.line	65	gettabup     r12    u0    k5 ; k5 = "assert"
+.line	65	gettable     r13    r9    k4 ; k4 = "id"
+.line	65	call         r12     2     2
+.line	65	gettable     r11   r11   r12
+.line	65	loadk        r12   k13 ; k13 = "unknown hero_id"
+.line	65	call         r10     3     1
+.line	66	gettable     r10    r9    k4 ; k4 = "id"
+.line	66	settable      r0    r8   r10
+.line	66	jmp            0   l55
+.label	l46
+.line	67	gettabup     r10    u0    k5 ; k5 = "assert"
+.line	67	gettable     r11    r9    k6 ; k6 = "type"
+.line	67	call         r10     2     2
+.line	67	gettabup     r11    u1    k7 ; k7 = "unit_type"
+.line	67	gettable     r11   r11   k14 ; k14 = "mercenary"
+.line	67	eq             0   r10   r11
+.line	67	jmp            0   l55
+.line	68	loadbool      r4     1     0
+.line	69	settable      r0    r8   k14 ; k14 = "mercenary"
+.label	l55
+.line	60	tforcall      r5     2
+.line	60	tforloop      r7   l15
+.line	72	return        r0     1
+
+.function	main/f3
+
+.linedefined	74
+.lastlinedefined	82
+.numparams	1
+.is_vararg	1
+.maxstacksize	8
+.source	"@shared/scripts/model/squad.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	1
+.constant	k1	6
+.constant	k2	"type"
+.constant	k3	"string"
+.constant	k4	"mercenary"
+
+.line	75	loadk         r1    k0 ; k0 = 1
+.line	75	loadk         r2    k1 ; k1 = 6
+.line	75	loadk         r3    k0 ; k0 = 1
+.line	75	forprep       r1   l15
+.label	l5
+.line	76	gettable      r5    r0    r4
+.line	77	gettabup      r6    u0    k2 ; k2 = "type"
+.line	77	move          r7    r5
+.line	77	call          r6     2     2
+.line	77	eq             0    r6    k3 ; k3 = "string"
+.line	77	jmp            0   l15
+.line	77	eq             0    r5    k4 ; k4 = "mercenary"
+.line	77	jmp            0   l15
+.line	78	loadbool      r6     1     0
+.line	78	return        r6     2
+.label	l15
+.line	75	forloop       r1    l5
+.line	81	loadbool      r1     0     0
+.line	81	return        r1     2
+.line	82	return        r0     1
+
+.function	main/f4
+
+.linedefined	84
+.lastlinedefined	93
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/squad.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"ipairs"
+.constant	k1	"type"
+.constant	k2	"number"
+.constant	k3	"table"
+.constant	k4	"insert"
+.constant	k5	"id"
+.constant	k6	"unit_type"
+.constant	k7	"hero"
+.constant	k8	"set"
+
+.line	86	newtable      r1     0     0
+.line	87	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	87	move          r3    r0
+.line	87	call          r2     2     4
+.line	87	jmp            0   l20
+.label	l6
+.line	88	gettabup      r7    u0    k1 ; k1 = "type"
+.line	88	move          r8    r6
+.line	88	call          r7     2     2
+.line	88	eq             0    r7    k2 ; k2 = "number"
+.line	88	jmp            0   l20
+.line	89	gettabup      r7    u0    k3 ; k3 = "table"
+.line	89	gettable      r7    r7    k4 ; k4 = "insert"
+.line	89	move          r8    r1
+.line	89	newtable      r9     0     2
+.line	89	settable      r9    k5    r6 ; k5 = "id"
+.line	89	gettabup     r10    u1    k6 ; k6 = "unit_type"
+.line	89	gettable     r10   r10    k7 ; k7 = "hero"
+.line	89	settable      r9    k1   r10 ; k1 = "type"
+.line	89	call          r7     3     1
+.label	l20
+.line	87	tforcall      r2     2
+.line	87	tforloop      r4    l6
+.line	92	self          r2    r0    k8 ; k8 = "set"
+.line	92	move          r4    r1
+.line	92	call          r2     3     1
+.line	93	return        r0     1
+

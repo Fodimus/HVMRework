@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_hero_info_window" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 118 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="nx_common_background" position="29 0 60 60" align="Stretch">
+				<Widget type="TextBox" skin="ng_label_autosize" position="150 2 138 26" name="Caption" align="Top Left">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_17_ol" />
+					<Property key="TextColour" value="#ffffff" />
+					<Property key="TextOutlineColour" value="#011b2d" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="29 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_big_pointer_left" position="0 6 29 49" name="Button" align="Left VCenter" style="Overlapped">
+				<UserString key="Event" value="prev" />
+			</Widget>
+			<UserString key="prevClickSound" value="tap_gui" />
+			<Widget type="XButton" skin="nx_common_big_pointer_right" position="89 6 29 49" name="Button" align="Right VCenter" style="Overlapped">
+				<UserString key="Event" value="next" />
+			</Widget>
+			<UserString key="nextClickSound" value="tap_gui" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="hero_selectable_75" version="3.2.0">
+		<Widget type="ItemWidget" skin="PanelEmpty" position="0 0 75 75" align="Center" name="Root">
+			<UserString key="ShowSound" value="get_item" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="SelectionWidget" skin="nx_special_action_mask" position="10 7 62 62" name="normal_selection" align="Stretch" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Origin" value="35 35" />
+				<Property key="Colour" value="#00eadc" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="2 1 73 73" align="Stretch" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="MaskImageWidget" skin="nx_special_action_mask" position="18 18 5 5" name="normal_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="18 18 5 5" name="normal_frame">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+				</Widget>
+				<Widget type="ImageWidget" skin="nx_hero_cell_with_level" position="0 0 73 73" name="icon" align="Stretch">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsColour" value="false" />
+					<Widget type="MaskTextWidget" skin="ng_common_gold_label" style="Overlapped" position="8 30 62 16" name="died">
+						<Property key="Caption" value="#{dead}" />
+						<Property key="TextAlign" value="Center" />
+						<Property key="Visible" value="false" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_info_window_dark_blue" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 118 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="PanelEmpty" position="29 0 60 60" align="Stretch">
+				<Widget type="Widget" skin="nx_hero_info_fill_dark_blue" position="0 0 60 60" align="Stretch" />
+				<Widget type="Widget" skin="nx_common_background_frame" position="0 0 60 60" align="Stretch" />
+				<Widget type="TextBox" skin="ng_label_autosize" position="150 2 138 26" name="Caption" align="Top Left">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_17_ol" />
+					<Property key="TextColour" value="#ffffff" />
+					<Property key="TextOutlineColour" value="#011b2d" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="29 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_big_pointer_left" position="0 6 29 49" name="Button" align="Left VCenter" style="Overlapped">
+				<UserString key="Event" value="prev" />
+			</Widget>
+			<UserString key="prevClickSound" value="tap_gui" />
+			<Widget type="XButton" skin="nx_common_big_pointer_right" position="89 6 29 49" name="Button" align="Right VCenter" style="Overlapped">
+				<UserString key="Event" value="next" />
+			</Widget>
+			<UserString key="nextClickSound" value="tap_gui" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="closed_hero_info_window_dark_blue" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 118 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="PanelEmpty" position="29 0 60 60" align="Stretch">
+				<Widget type="Widget" skin="nx_hero_info_fill_dark_blue" position="0 0 60 60" align="Stretch" />
+				<Widget type="Widget" skin="nx_common_background_frame" position="0 0 60 60" align="Stretch" />
+				<Widget type="TextBox" skin="ng_label_autosize" position="150 2 138 26" name="Caption" align="Top Left">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_17_ol" />
+					<Property key="TextColour" value="#ffffff" />
+					<Property key="TextOutlineColour" value="#011b2d" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="29 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

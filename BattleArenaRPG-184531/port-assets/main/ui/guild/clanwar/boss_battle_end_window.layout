@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_nocaption_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="ng_battle_end_header_gold" position="42 -34 395 160" name="header_font">
+			<Widget type="MaskTextWidget" skin="ng_header_gold_label" position="0 50 395 60" name="header_label">
+				<Property key="Caption" value="#{VICTORY}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 120 220 120" name="player_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="66 38 120 14" name="rating">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="rating" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 64 208 55" name="units_block">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 12 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 6 200 55" name="hero_container" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_power_progress" position="74 101 56 14" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="130 100 30 14" name="power_percent" />
+			<Widget type="TextBox" skin="nx_label_h3" position="162 101 52 12" name="player_power">
+				<Property key="TextAlign" value="Right" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="247 120 220 120" name="opponent_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="35 38 120 14" name="rating">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="Caption" value="rating" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 64 208 55" name="units_block">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 12 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 6 200 55" name="hero_container" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="6 101 52 12" name="opponent_power">
+				<Property key="TextAlign" value="Left" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="59 100 30 14" name="power_percent" />
+			<Widget type="Widget" skin="nx_common_power_progress" position="93 101 56 14" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_blades" position="228 158 24 20" name="versus">
+			<Property key="InheritsState" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="130 246 210 60" name="tournament_container">
+			<Widget type="TextBox" skin="nx_label_h2" position="0 0 210 16" name="tournament_caption">
+				<Property key="TextAlign" value="HCenter VCenter" />
+				<Property key="Caption" value="#{tournament.battle_end.scores}" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="0 16 210 30" name="tournament_scores">
+				<Property key="TextAlign" value="HCenter VCenter" />
+				<Property key="TextOutlineColour" value="#38270a" />
+				<Property key="TextShadowColour" value="#38270a" />
+				<Property key="FontName" value="ng_main_20_ol_sh" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 279 454 28">
+			<Widget type="XButton" skin="nx_common_blue_button" position="0 0 118 28" style="Overlapped" name="statistic">
+				<Property key="Caption" value="#{STATS}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="334 0 118 28" style="Overlapped" name="next">
+				<Property key="Caption" value="#{NEXT}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

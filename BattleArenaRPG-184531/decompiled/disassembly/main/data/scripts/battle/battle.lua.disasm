@@ -1,0 +1,4524 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	21
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"battle.unit"
+.constant	k3	"battle.pet_unit"
+.constant	k4	"battle.titan_unit"
+.constant	k5	"battle.projectile"
+.constant	k6	"battle.chain"
+.constant	k7	"battle.area"
+.constant	k8	"battle.effects_stack"
+.constant	k9	"model.defs"
+.constant	k10	"battle.utils"
+.constant	k11	"battle.loot"
+.constant	k12	"model.constants"
+.constant	k13	"client.utils"
+.constant	k14	"battle.target_selector"
+.constant	k15	"battle.resources_loader"
+.constant	k16	"battle.hero_button"
+.constant	k17	"client.context"
+.constant	k18	"class"
+.constant	k19	"Sandbox"
+.constant	k20	"Vector2f"
+.constant	k21	"_G"
+.constant	k22	"scroll_bg_speed"
+.constant	k23	200
+.constant	k24	"_init"
+.constant	k25	"update_impl"
+.constant	k26	"setup_root_scale"
+.constant	k27	"setup_ui_scale"
+.constant	k28	"setup_scene"
+.constant	k29	"setup_scene_scale"
+.constant	k30	"create_background"
+.constant	k31	"setup_background_scale"
+.constant	k32	"on_screen_resize"
+.constant	k33	"remove_unit"
+.constant	k34	"process_units"
+.constant	k35	"process_effects"
+.constant	k36	"process_tick"
+.constant	k37	"process_load_resources"
+.constant	k38	"update_background"
+.constant	k39	"update"
+.constant	k40	"get_background_file"
+.constant	k41	"load_background"
+.constant	k42	"load_additional_background"
+.constant	k43	"start"
+.constant	k44	"get_preload_resources_config"
+.constant	k45	"do_tick"
+.constant	k46	"add_gold"
+.constant	k47	"add_chest"
+.constant	k48	"find_unit_by_position"
+.constant	k49	"on_touch"
+.constant	k50	"on_touch_move"
+.constant	k51	"on_touch_up"
+.constant	k52	"remove_effects"
+.constant	k53	"remove_units"
+.constant	k54	"store_heroes"
+.constant	k55	"get_screen_step"
+.constant	k56	"move_heroes_forward"
+.constant	k57	"start_next_wave"
+.constant	k58	"on_next_btn"
+.constant	k59	"reset_target"
+.constant	k60	"on_stop_battle"
+.constant	k61	"create_unit_object"
+.constant	k62	"add_unit"
+.constant	k63	"find_unit"
+.constant	k64	"add_effect"
+.constant	k65	"add_projectile"
+.constant	k66	"add_chain_effect"
+.constant	k67	"add_area_effect"
+.constant	k68	"drop_monster_loot"
+.constant	k69	"freeze_begin"
+.constant	k70	"freeze_end"
+.constant	k71	"wave_end"
+.constant	k72	"update_next_button_pos"
+.constant	k73	"show_next_button"
+.constant	k74	"battle_end"
+.constant	k75	"shake_camera_y"
+.constant	k76	"toggle_autoplay"
+.constant	k77	"on_mouse_down"
+.constant	k78	"discard"
+.constant	k79	"need_fade_unit"
+.constant	k80	"activate_use_hero"
+.constant	k81	"deactivate_use_hero"
+.constant	k82	"set_target_select"
+.constant	k83	"get_target_position"
+.constant	k84	"show_soul"
+.constant	k85	"on_unit_die"
+.constant	k86	"get_speedup"
+.constant	k87	"set_speedup"
+.constant	k88	"preload_resources"
+.constant	k89	"resources_loaded"
+.constant	k90	"on_relics_changed"
+.constant	k91	"process_autoplay"
+.constant	k92	"process_speedup"
+.constant	k93	"add_popups_offset"
+.constant	k94	"create_default_background"
+.constant	k95	"get_default_background"
+.constant	k96	"path_thread_speed"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "battle.unit"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "battle.pet_unit"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "battle.titan_unit"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "battle.projectile"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "battle.chain"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "battle.area"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "battle.effects_stack"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "model.defs"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "battle.utils"
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "battle.loot"
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "model.constants"
+.line	12	call         r11     2     2
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "client.utils"
+.line	13	call         r12     2     2
+.line	14	gettabup     r13    u0    k0 ; k0 = "require"
+.line	14	loadk        r14   k14 ; k14 = "battle.target_select" (truncated)
+.line	14	call         r13     2     2
+.line	15	gettabup     r14    u0    k0 ; k0 = "require"
+.line	15	loadk        r15   k15 ; k15 = "battle.resources_loa" (truncated)
+.line	15	call         r14     2     2
+.line	16	gettabup     r15    u0    k0 ; k0 = "require"
+.line	16	loadk        r16   k16 ; k16 = "battle.hero_button"
+.line	16	call         r15     2     2
+.line	17	gettabup     r16    u0    k0 ; k0 = "require"
+.line	17	loadk        r17   k17 ; k17 = "client.context"
+.line	17	call         r16     2     2
+.line	19	gettable     r17    r0   k18 ; k18 = "class"
+.line	19	call         r17     1     2
+.line	21	gettabup     r18    u0   k19 ; k19 = "Sandbox"
+.line	21	gettable     r18   r18   k20 ; k20 = "Vector2f"
+.line	24	gettabup     r19    u0   k21 ; k21 = "_G"
+.line	24	settable     r19   k22   k23 ; k23 = 200
+.line	27	loadbool     r19     1     0
+.line	113	closure      r20    f0
+.line	29	settable     r17   k24   r20 ; k24 = "_init"
+.line	125	closure      r20    f1
+.line	115	settable     r17   k25   r20 ; k25 = "update_impl"
+.line	167	closure      r20    f2
+.line	127	settable     r17   k26   r20 ; k26 = "setup_root_scale"
+.line	181	closure      r20    f3
+.line	169	settable     r17   k27   r20 ; k27 = "setup_ui_scale"
+.line	214	closure      r20    f4
+.line	183	settable     r17   k28   r20 ; k28 = "setup_scene"
+.line	235	closure      r20    f5
+.line	216	settable     r17   k29   r20 ; k29 = "setup_scene_scale"
+.line	263	closure      r20    f6
+.line	237	settable     r17   k30   r20 ; k30 = "create_background"
+.line	282	closure      r20    f7
+.line	265	settable     r17   k31   r20 ; k31 = "setup_background_sca" (truncated)
+.line	294	closure      r20    f8
+.line	284	settable     r17   k32   r20 ; k32 = "on_screen_resize"
+.line	303	closure      r20    f9
+.line	296	settable     r17   k33   r20 ; k33 = "remove_unit"
+.line	309	closure      r20   f10
+.line	305	settable     r17   k34   r20 ; k34 = "process_units"
+.line	329	closure      r20   f11
+.line	311	settable     r17   k35   r20 ; k35 = "process_effects"
+.line	337	closure      r20   f12
+.line	331	settable     r17   k36   r20 ; k36 = "process_tick"
+.line	348	closure      r20   f13
+.line	339	settable     r17   k37   r20 ; k37 = "process_load_resourc" (truncated)
+.line	362	closure      r20   f14
+.line	350	settable     r17   k38   r20 ; k38 = "update_background"
+.line	401	closure      r20   f15
+.line	364	settable     r17   k39   r20 ; k39 = "update"
+.line	407	closure      r20   f16
+.line	403	settable     r17   k40   r20 ; k40 = "get_background_file"
+.line	414	closure      r20   f17
+.line	409	settable     r17   k41   r20 ; k41 = "load_background"
+.line	437	closure      r20   f18
+.line	416	settable     r17   k42   r20 ; k42 = "load_additional_back" (truncated)
+.line	454	closure      r20   f19
+.line	439	settable     r17   k43   r20 ; k43 = "start"
+.line	459	closure      r20   f20
+.line	457	settable     r17   k44   r20 ; k44 = "get_preload_resource" (truncated)
+.line	463	closure      r20   f21
+.line	461	settable     r17   k45   r20 ; k45 = "do_tick"
+.line	472	closure      r20   f22
+.line	465	settable     r17   k46   r20 ; k46 = "add_gold"
+.line	486	closure      r20   f23
+.line	474	settable     r17   k47   r20 ; k47 = "add_chest"
+.line	502	closure      r20   f24
+.line	488	settable     r17   k48   r20 ; k48 = "find_unit_by_positio" (truncated)
+.line	519	closure      r20   f25
+.line	504	settable     r17   k49   r20 ; k49 = "on_touch"
+.line	524	closure      r20   f26
+.line	522	settable     r17   k50   r20 ; k50 = "on_touch_move"
+.line	528	closure      r20   f27
+.line	526	settable     r17   k51   r20 ; k51 = "on_touch_up"
+.line	539	closure      r20   f28
+.line	530	settable     r17   k52   r20 ; k52 = "remove_effects"
+.line	546	closure      r20   f29
+.line	541	settable     r17   k53   r20 ; k53 = "remove_units"
+.line	565	closure      r20   f30
+.line	548	settable     r17   k54   r20 ; k54 = "store_heroes"
+.line	571	closure      r20   f31
+.line	567	settable     r17   k55   r20 ; k55 = "get_screen_step"
+.line	628	closure      r20   f32
+.line	574	settable     r17   k56   r20 ; k56 = "move_heroes_forward"
+.line	643	closure      r20   f33
+.line	630	settable     r17   k57   r20 ; k57 = "start_next_wave"
+.line	663	closure      r20   f34
+.line	646	settable     r17   k58   r20 ; k58 = "on_next_btn"
+.line	674	closure      r20   f35
+.line	665	settable     r17   k59   r20 ; k59 = "reset_target"
+.line	681	closure      r20   f36
+.line	676	settable     r17   k60   r20 ; k60 = "on_stop_battle"
+.line	691	closure      r20   f37
+.line	683	settable     r17   k61   r20 ; k61 = "create_unit_object"
+.line	724	closure      r20   f38
+.line	694	settable     r17   k62   r20 ; k62 = "add_unit"
+.line	730	closure      r20   f39
+.line	728	settable     r17   k63   r20 ; k63 = "find_unit"
+.line	749	closure      r20   f40
+.line	733	settable     r17   k64   r20 ; k64 = "add_effect"
+.line	757	closure      r20   f41
+.line	752	settable     r17   k65   r20 ; k65 = "add_projectile"
+.line	763	closure      r20   f42
+.line	759	settable     r17   k66   r20 ; k66 = "add_chain_effect"
+.line	773	closure      r20   f43
+.line	765	settable     r17   k67   r20 ; k67 = "add_area_effect"
+.line	778	closure      r20   f44
+.line	775	settable     r17   k68   r20 ; k68 = "drop_monster_loot"
+.line	784	closure      r20   f45
+.line	780	settable     r17   k69   r20 ; k69 = "freeze_begin"
+.line	793	closure      r20   f46
+.line	786	settable     r17   k70   r20 ; k70 = "freeze_end"
+.line	811	closure      r20   f47
+.line	795	settable     r17   k71   r20 ; k71 = "wave_end"
+.line	819	closure      r20   f48
+.line	813	settable     r17   k72   r20 ; k72 = "update_next_button_p" (truncated)
+.line	857	closure      r20   f49
+.line	820	settable     r17   k73   r20 ; k73 = "show_next_button"
+.line	877	closure      r20   f50
+.line	859	settable     r17   k74   r20 ; k74 = "battle_end"
+.line	888	closure      r20   f51
+.line	879	settable     r17   k75   r20 ; k75 = "shake_camera_y"
+.line	895	closure      r20   f52
+.line	890	settable     r17   k76   r20 ; k76 = "toggle_autoplay"
+.line	899	closure      r20   f53
+.line	898	settable     r17   k77   r20 ; k77 = "on_mouse_down"
+.line	950	closure      r20   f54
+.line	901	settable     r17   k78   r20 ; k78 = "discard"
+.line	968	closure      r20   f55
+.line	952	settable     r17   k79   r20 ; k79 = "need_fade_unit"
+.line	979	closure      r20   f56
+.line	970	settable     r17   k80   r20 ; k80 = "activate_use_hero"
+.line	992	closure      r20   f57
+.line	981	settable     r17   k81   r20 ; k81 = "deactivate_use_hero"
+.line	1000	closure      r20   f58
+.line	994	settable     r17   k82   r20 ; k82 = "set_target_select"
+.line	1007	closure      r20   f59
+.line	1002	settable     r17   k83   r20 ; k83 = "get_target_position"
+.line	1011	closure      r20   f60
+.line	1009	settable     r17   k84   r20 ; k84 = "show_soul"
+.line	1015	closure      r20   f61
+.line	1013	settable     r17   k85   r20 ; k85 = "on_unit_die"
+.line	1019	closure      r20   f62
+.line	1017	settable     r17   k86   r20 ; k86 = "get_speedup"
+.line	1023	closure      r20   f63
+.line	1021	settable     r17   k87   r20 ; k87 = "set_speedup"
+.line	1039	closure      r20   f64
+.line	1027	settable     r17   k88   r20 ; k88 = "preload_resources"
+.line	1043	closure      r20   f65
+.line	1041	settable     r17   k89   r20 ; k89 = "resources_loaded"
+.line	1049	closure      r20   f66
+.line	1045	settable     r17   k90   r20 ; k90 = "on_relics_changed"
+.line	1065	closure      r20   f67
+.line	1052	settable     r17   k91   r20 ; k91 = "process_autoplay"
+.line	1082	closure      r20   f68
+.line	1067	settable     r17   k92   r20 ; k92 = "process_speedup"
+.line	1086	closure      r20   f69
+.line	1084	settable     r17   k93   r20 ; k93 = "add_popups_offset"
+.line	1106	closure      r20   f70
+.line	1088	settable     r17   k94   r20 ; k94 = "create_default_backg" (truncated)
+.line	1110	closure      r20   f71
+.line	1108	settable     r17   k95   r20 ; k95 = "get_default_backgrou" (truncated)
+.line	1120	closure      r20   f72
+.line	1112	settable     r17   k96   r20 ; k96 = "path_thread_speed"
+.line	1123	return       r17     2
+.line	1123	return        r0     1
+
+.function	main/f0
+
+.linedefined	29
+.lastlinedefined	113
+.numparams	3
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	18	true
+.upvalue	null	0	true
+.upvalue	null	7	true
+.upvalue	null	9	true
+.upvalue	null	16	true
+
+.constant	k0	"width"
+.constant	k1	1024
+.constant	k2	"height"
+.constant	k3	768
+.constant	k4	"delegate"
+.constant	k5	"_target_speed"
+.constant	k6	1
+.constant	k7	"destroyed"
+.constant	k8	false
+.constant	k9	"setup_scene"
+.constant	k10	"inverted"
+.constant	k11	"size"
+.constant	k12	"ui_layer"
+.constant	k13	"Sandbox"
+.constant	k14	"ContainerBlend"
+.constant	k15	"ui_scene"
+.constant	k16	"Container"
+.constant	k17	"root_ui"
+.constant	k18	"setup_root_scale"
+.constant	k19	"root"
+.constant	k20	"GetTransformModificator"
+.constant	k21	"SetTransformModificator"
+.constant	k22	"scene"
+.constant	k23	"set_camera_offset"
+.constant	k24	"model"
+.constant	k25	"setup_ui_scale"
+.constant	k26	"units"
+.constant	k27	"projectiles"
+.constant	k28	"tick_time"
+.constant	k29	0
+.constant	k30	"thread"
+.constant	k31	"ThreadsMgr"
+.constant	k32	"Translate"
+.constant	k33	"main_thread"
+.constant	k34	"create_update_thread"
+.constant	k35	"update_impl"
+.constant	k36	"AddThread"
+.constant	k37	"effects"
+.constant	k38	"complete"
+.constant	k39	"popups"
+.constant	k40	"Popups"
+.constant	k41	"ui_scale"
+.constant	k42	"container"
+.constant	k43	"Order"
+.constant	k44	1000
+.constant	k45	"AddObject"
+.constant	k46	"gold"
+.constant	k47	"autoplay"
+.constant	k48	"create_background"
+.constant	k49	"background_top_anim_container"
+.constant	k50	"screen_scene"
+.constant	k51	"_target_selectors"
+.constant	k52	"_os_platform"
+.constant	k53	"get_platform"
+
+.line	30	newtable      r3     0     2
+.line	30	settable      r3    k0    k1 ; k1 = 1024
+.line	30	settable      r3    k2    k3 ; k3 = 768
+.line	32	settable      r1    k4    r0 ; k4 = "delegate"
+.line	33	settable      r0    k5    k6 ; k6 = 1
+.line	34	settable      r0    k7    k8 ; k8 = false
+.line	36	self          r4    r0    k9 ; k9 = "setup_scene"
+.line	36	call          r4     2     1
+.line	37	settable      r0   k10    r2 ; k10 = "inverted"
+.line	41	settable      r0   k11    r3 ; k11 = "size"
+.line	42	gettabup      r4    u0   k13 ; k13 = "Sandbox"
+.line	42	gettable      r4    r4   k14 ; k14 = "ContainerBlend"
+.line	42	call          r4     1     2
+.line	42	settable      r0   k12    r4 ; k12 = "ui_layer"
+.line	43	gettabup      r4    u0   k13 ; k13 = "Sandbox"
+.line	43	gettable      r4    r4   k16 ; k16 = "Container"
+.line	43	call          r4     1     2
+.line	43	settable      r0   k15    r4 ; k15 = "ui_scene"
+.line	44	gettabup      r4    u0   k13 ; k13 = "Sandbox"
+.line	44	gettable      r4    r4   k16 ; k16 = "Container"
+.line	44	call          r4     1     2
+.line	45	settable      r0   k17    r4 ; k17 = "root_ui"
+.line	47	self          r5    r0   k18 ; k18 = "setup_root_scale"
+.line	47	call          r5     2     2
+.line	49	gettable      r6    r0   k19 ; k19 = "root"
+.line	49	self          r6    r6   k20 ; k20 = "GetTransformModifica" (truncated)
+.line	49	call          r6     2     2
+.line	50	gettable      r7    r0   k12 ; k12 = "ui_layer"
+.line	50	self          r7    r7   k21 ; k21 = "SetTransformModifica" (truncated)
+.line	50	move          r9    r6
+.line	50	call          r7     3     1
+.line	52	gettabup      r7    u0   k13 ; k13 = "Sandbox"
+.line	52	gettable      r7    r7   k16 ; k16 = "Container"
+.line	52	call          r7     1     2
+.line	52	settable      r0   k22    r7 ; k22 = "scene"
+.line	53	gettable      r7    r0   k22 ; k22 = "scene"
+.line	53	self          r7    r7   k20 ; k20 = "GetTransformModifica" (truncated)
+.line	53	call          r7     2     2
+.line	57	closure       r8    f0
+.line	55	settable      r0   k23    r8 ; k23 = "set_camera_offset"
+.line	59	settable      r0   k24    r1 ; k24 = "model"
+.line	61	self          r8    r0   k25 ; k25 = "setup_ui_scale"
+.line	61	move         r10    r5
+.line	61	call          r8     3     1
+.line	64	newtable      r8     0     0
+.line	64	settable      r0   k26    r8 ; k26 = "units"
+.line	65	newtable      r8     0     0
+.line	65	settable      r0   k27    r8 ; k27 = "projectiles"
+.line	67	settable      r0   k28   k29 ; k29 = 0
+.line	68	gettable      r8    r0   k30 ; k30 = "thread"
+.line	68	test          r8     1
+.line	68	jmp            0   l57
+.line	69	gettabup      r8    u0   k13 ; k13 = "Sandbox"
+.line	69	gettable      r8    r8   k31 ; k31 = "ThreadsMgr"
+.line	69	call          r8     1     2
+.line	69	settable      r0   k30    r8 ; k30 = "thread"
+.label	l57
+.line	71	gettable      r8    r0   k22 ; k22 = "scene"
+.line	71	self          r8    r8   k20 ; k20 = "GetTransformModifica" (truncated)
+.line	71	call          r8     2     2
+.line	72	newtable      r9     2     0
+.line	72	loadk        r10   k29 ; k29 = 0
+.line	72	loadk        r11   k29 ; k29 = 0
+.line	72	setlist       r9     2     1
+.line	72	settable      r8   k32    r9 ; k32 = "Translate"
+.line	73	gettabup      r9    u2   k34 ; k34 = "create_update_thread"
+.line	73	gettable     r10    r0   k35 ; k35 = "update_impl"
+.line	73	move         r11    r0
+.line	73	call          r9     3     2
+.line	73	settable      r0   k33    r9 ; k33 = "main_thread"
+.line	75	gettable      r9    r0   k30 ; k30 = "thread"
+.line	75	self          r9    r9   k36 ; k36 = "AddThread"
+.line	75	gettable     r11    r0   k33 ; k33 = "main_thread"
+.line	75	call          r9     3     1
+.line	76	getupval      r9    u3
+.line	76	gettable     r10    r0   k22 ; k22 = "scene"
+.line	76	call          r9     2     2
+.line	76	settable      r0   k37    r9 ; k37 = "effects"
+.line	77	gettable      r9    r0   k37 ; k37 = "effects"
+.line	77	gettable     r10    r0   k10 ; k10 = "inverted"
+.line	77	settable      r9   k10   r10 ; k10 = "inverted"
+.line	78	settable      r0   k38    k8 ; k8 = false
+.line	80	gettabup      r9    u4   k40 ; k40 = "Popups"
+.line	80	gettable     r10    r0   k37 ; k37 = "effects"
+.line	80	gettable     r10   r10   k30 ; k30 = "thread"
+.line	80	gettabup     r11    u0   k13 ; k13 = "Sandbox"
+.line	80	gettable     r11   r11   k16 ; k16 = "Container"
+.line	80	call         r11     1     2
+.line	80	gettable     r12    r0   k10 ; k10 = "inverted"
+.line	80	gettable     r13    r0   k41 ; k41 = "ui_scale"
+.line	80	call          r9     5     2
+.line	80	settable      r0   k39    r9 ; k39 = "popups"
+.line	81	gettable      r9    r0   k39 ; k39 = "popups"
+.line	81	gettable      r9    r9   k42 ; k42 = "container"
+.line	81	settable      r9   k43   k44 ; k44 = 1000
+.line	82	gettable      r9    r0   k15 ; k15 = "ui_scene"
+.line	82	self          r9    r9   k45 ; k45 = "AddObject"
+.line	82	gettable     r11    r0   k39 ; k39 = "popups"
+.line	82	gettable     r11   r11   k42 ; k42 = "container"
+.line	82	call          r9     3     1
+.line	84	settable      r0   k46   k29 ; k29 = 0
+.line	87	settable      r0   k47    k8 ; k8 = false
+.line	97	self          r9    r0   k48 ; k48 = "create_background"
+.line	97	call          r9     2     1
+.line	100	gettable      r9    r0   k19 ; k19 = "root"
+.line	100	self          r9    r9   k45 ; k45 = "AddObject"
+.line	100	gettable     r11    r0   k42 ; k42 = "container"
+.line	100	call          r9     3     1
+.line	101	gettable      r9    r0   k42 ; k42 = "container"
+.line	101	self          r9    r9   k45 ; k45 = "AddObject"
+.line	101	gettable     r11    r0   k22 ; k22 = "scene"
+.line	101	call          r9     3     1
+.line	102	gettable      r9    r0   k49 ; k49 = "background_top_anim_" (truncated)
+.line	102	test          r9     0
+.line	102	jmp            0  l119
+.line	103	gettable      r9    r0   k42 ; k42 = "container"
+.line	103	self          r9    r9   k45 ; k45 = "AddObject"
+.line	103	gettable     r11    r0   k49 ; k49 = "background_top_anim_" (truncated)
+.line	103	call          r9     3     1
+.label	l119
+.line	106	self          r9    r4   k45 ; k45 = "AddObject"
+.line	106	gettable     r11    r0   k15 ; k15 = "ui_scene"
+.line	106	call          r9     3     1
+.line	107	gettable      r9    r0   k12 ; k12 = "ui_layer"
+.line	107	self          r9    r9   k45 ; k45 = "AddObject"
+.line	107	move         r11    r4
+.line	107	call          r9     3     1
+.line	109	gettable      r9    r0   k50 ; k50 = "screen_scene"
+.line	109	self          r9    r9   k45 ; k45 = "AddObject"
+.line	109	gettable     r11    r0   k12 ; k12 = "ui_layer"
+.line	109	call          r9     3     1
+.line	111	newtable      r9     0     0
+.line	111	settable      r0   k51    r9 ; k51 = "_target_selectors"
+.line	112	getupval      r9    u5
+.line	112	self          r9    r9   k53 ; k53 = "get_platform"
+.line	112	call          r9     2     2
+.line	112	settable      r0   k52    r9 ; k52 = "_os_platform"
+.line	113	return        r0     1
+
+.function	main/f0/f0
+
+.linedefined	55
+.lastlinedefined	57
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	7	true
+.upvalue	null	1	false
+
+.constant	k0	"Translate"
+
+.line	56	getupval      r3    u1
+.line	56	move          r4    r1
+.line	56	move          r5    r2
+.line	56	call          r3     3     2
+.line	56	settabup      u0    k0    r3 ; k0 = "Translate"
+.line	57	return        r0     1
+
+.function	main/f1
+
+.linedefined	115
+.lastlinedefined	125
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"destroyed"
+.constant	k1	0
+.constant	k2	"path_thread_speed"
+.constant	k3	"update"
+
+.line	116	gettable      r2    r0    k0 ; k0 = "destroyed"
+.line	116	test          r2     0
+.line	116	jmp            0    l6
+.line	117	loadbool      r2     1     0
+.line	117	return        r2     2
+.label	l6
+.line	119	eq             0    r1    k1 ; k1 = 0
+.line	119	jmp            0   l12
+.line	120	self          r2    r0    k2 ; k2 = "path_thread_speed"
+.line	120	call          r2     2     1
+.line	121	loadbool      r2     0     0
+.line	121	return        r2     2
+.label	l12
+.line	123	self          r2    r0    k3 ; k3 = "update"
+.line	123	move          r4    r1
+.line	123	call          r2     3     1
+.line	124	gettable      r2    r0    k0 ; k0 = "destroyed"
+.line	124	return        r2     2
+.line	125	return        r0     1
+
+.function	main/f2
+
+.linedefined	127
+.lastlinedefined	167
+.numparams	1
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	18	true
+
+.constant	k0	"size"
+.constant	k1	0
+.constant	k2	"inverted"
+.constant	k3	"application"
+.constant	k4	"width"
+.constant	k5	"rect"
+.constant	k6	"x"
+.constant	k7	2
+.constant	k8	"height"
+.constant	k9	"y"
+.constant	k10	"container"
+.constant	k11	"GetTransformModificator"
+.constant	k12	"root_ui"
+.constant	k13	"SetTransformModificator"
+.constant	k14	"Scale"
+.constant	k15	"ScaleX"
+.constant	k16	"vsize"
+.constant	k17	0.5
+.constant	k18	"Translate"
+
+.line	128	gettable      r1    r0    k0 ; k0 = "size"
+.line	128	test          r1     1
+.line	128	jmp            0    l5
+.line	129	return        r0     1
+.label	l5
+.line	131	loadk         r1    k1 ; k1 = 0
+.line	132	gettable      r2    r0    k2 ; k2 = "inverted"
+.line	132	test          r2     0
+.line	132	jmp            0   l12
+.line	133	gettabup      r2    u0    k3 ; k3 = "application"
+.line	133	gettable      r2    r2    k0 ; k0 = "size"
+.line	133	gettable      r1    r2    k4 ; k4 = "width"
+.label	l12
+.line	136	gettabup      r2    u0    k3 ; k3 = "application"
+.line	136	gettable      r2    r2    k0 ; k0 = "size"
+.line	136	gettable      r2    r2    k4 ; k4 = "width"
+.line	136	gettabup      r3    u0    k3 ; k3 = "application"
+.line	136	gettable      r3    r3    k0 ; k0 = "size"
+.line	136	gettable      r3    r3    k5 ; k5 = "rect"
+.line	136	gettable      r3    r3    k6 ; k6 = "x"
+.line	136	mul           r3    k7    r3 ; k7 = 2
+.line	136	sub           r2    r2    r3
+.line	136	gettable      r3    r0    k0 ; k0 = "size"
+.line	136	gettable      r3    r3    k4 ; k4 = "width"
+.line	136	div           r2    r2    r3
+.line	137	gettabup      r3    u0    k3 ; k3 = "application"
+.line	137	gettable      r3    r3    k0 ; k0 = "size"
+.line	137	gettable      r3    r3    k8 ; k8 = "height"
+.line	137	gettabup      r4    u0    k3 ; k3 = "application"
+.line	137	gettable      r4    r4    k0 ; k0 = "size"
+.line	137	gettable      r4    r4    k5 ; k5 = "rect"
+.line	137	gettable      r4    r4    k9 ; k9 = "y"
+.line	137	mul           r4    k7    r4 ; k7 = 2
+.line	137	sub           r3    r3    r4
+.line	137	gettable      r4    r0    k0 ; k0 = "size"
+.line	137	gettable      r4    r4    k8 ; k8 = "height"
+.line	137	div           r3    r3    r4
+.line	138	move          r4    r2
+.line	139	lt             0    r4    r3
+.line	139	jmp            0   l40
+.line	140	move          r4    r3
+.label	l40
+.line	143	gettable      r5    r0   k10 ; k10 = "container"
+.line	143	self          r5    r5   k11 ; k11 = "GetTransformModifica" (truncated)
+.line	143	call          r5     2     2
+.line	144	gettable      r6    r0   k12 ; k12 = "root_ui"
+.line	144	self          r6    r6   k13 ; k13 = "SetTransformModifica" (truncated)
+.line	144	move          r8    r5
+.line	144	call          r6     3     1
+.line	146	settable      r5   k14    r4 ; k14 = "Scale"
+.line	147	move          r6    r4
+.line	149	gettable      r7    r0    k2 ; k2 = "inverted"
+.line	149	test          r7     0
+.line	149	jmp            0   l54
+.line	150	unm           r7    r4
+.line	150	settable      r5   k15    r7 ; k15 = "ScaleX"
+.label	l54
+.line	155	newtable      r7     0     2
+.line	155	gettable      r8    r0    k0 ; k0 = "size"
+.line	155	gettable      r8    r8    k4 ; k4 = "width"
+.line	155	mul           r8    r8    r4
+.line	155	settable      r7    k4    r8 ; k4 = "width"
+.line	155	gettable      r8    r0    k0 ; k0 = "size"
+.line	155	gettable      r8    r8    k8 ; k8 = "height"
+.line	155	mul           r8    r8    r4
+.line	155	settable      r7    k8    r8 ; k8 = "height"
+.line	156	settable      r0   k16    r7 ; k16 = "vsize"
+.line	157	eq             0    r1    k1 ; k1 = 0
+.line	157	jmp            0   l75
+.line	157	gettabup      r8    u0    k3 ; k3 = "application"
+.line	157	gettable      r8    r8    k0 ; k0 = "size"
+.line	157	gettable      r8    r8    k4 ; k4 = "width"
+.line	157	gettable      r9    r7    k4 ; k4 = "width"
+.line	157	sub           r8    r8    r9
+.line	157	mul           r8    r8   k17 ; k17 = 0.5
+.line	157	add           r8    r8    r1
+.line	158	test          r8     1
+.line	158	jmp            0   l81
+.label	l75
+.line	158	gettabup      r8    u0    k3 ; k3 = "application"
+.line	158	gettable      r8    r8    k0 ; k0 = "size"
+.line	158	gettable      r8    r8    k4 ; k4 = "width"
+.line	158	gettable      r9    r7    k4 ; k4 = "width"
+.line	158	add           r8    r8    r9
+.line	158	mul           r8    r8   k17 ; k17 = 0.5
+.label	l81
+.line	160	getupval      r9    u1
+.line	161	move         r10    r8
+.line	162	gettabup     r11    u0    k3 ; k3 = "application"
+.line	162	gettable     r11   r11    k0 ; k0 = "size"
+.line	162	gettable     r11   r11    k8 ; k8 = "height"
+.line	162	gettable     r12    r7    k8 ; k8 = "height"
+.line	162	sub          r11   r11   r12
+.line	162	mul          r11   r11   k17 ; k17 = 0.5
+.line	162	gettabup     r12    u0    k3 ; k3 = "application"
+.line	162	gettable     r12   r12    k0 ; k0 = "size"
+.line	162	gettable     r12   r12    k5 ; k5 = "rect"
+.line	162	gettable     r12   r12    k9 ; k9 = "y"
+.line	162	add          r11   r11   r12
+.line	160	call          r9     3     2
+.line	164	settable      r5   k18    r9 ; k18 = "Translate"
+.line	166	return        r6     2
+.line	167	return        r0     1
+
+.function	main/f3
+
+.linedefined	169
+.lastlinedefined	181
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"scene"
+.constant	k1	"GetTransformModificator"
+.constant	k2	"size"
+.constant	k3	"width"
+.constant	k4	"model"
+.constant	k5	"stage_rect"
+.constant	k6	"maxX"
+.constant	k7	"Scale"
+.constant	k8	"ui_scene"
+.constant	k9	"SetTransformModificator"
+.constant	k10	"ui_scale"
+.constant	k11	1
+
+.line	170	test          r1     0
+.line	170	jmp            0    l6
+.line	170	gettable      r2    r0    k0 ; k0 = "scene"
+.line	170	test          r2     1
+.line	170	jmp            0    l7
+.label	l6
+.line	171	return        r0     1
+.label	l7
+.line	173	gettable      r2    r0    k0 ; k0 = "scene"
+.line	173	self          r2    r2    k1 ; k1 = "GetTransformModifica" (truncated)
+.line	173	call          r2     2     2
+.line	175	gettable      r3    r0    k2 ; k2 = "size"
+.line	175	gettable      r3    r3    k3 ; k3 = "width"
+.line	175	gettable      r4    r0    k4 ; k4 = "model"
+.line	175	gettable      r4    r4    k5 ; k5 = "stage_rect"
+.line	175	gettable      r4    r4    k6 ; k6 = "maxX"
+.line	175	div           r3    r3    r4
+.line	176	settable      r2    k7    r3 ; k7 = "Scale"
+.line	177	gettable      r4    r0    k8 ; k8 = "ui_scene"
+.line	177	self          r4    r4    k9 ; k9 = "SetTransformModifica" (truncated)
+.line	177	move          r6    r2
+.line	177	call          r4     3     1
+.line	179	div           r4   k11    r1 ; k11 = 1
+.line	179	div           r4    r4    r3
+.line	179	settable      r0   k10    r4 ; k10 = "ui_scale"
+.line	181	return        r0     1
+
+.function	main/f4
+
+.linedefined	183
+.lastlinedefined	214
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"screen_scene"
+.constant	k1	"root"
+.constant	k2	"Sandbox"
+.constant	k3	"Container"
+.constant	k4	"container"
+.constant	k5	"ContainerBlend"
+.constant	k6	"application"
+.constant	k7	"app"
+.constant	k8	"GetDistortion"
+.constant	k9	"TargetScale"
+.constant	k10	1
+.constant	k11	"platform"
+.constant	k12	"os"
+.constant	k13	"emscripten"
+.constant	k14	"DoubleBuffered"
+.constant	k15	true
+.constant	k16	"Scene"
+.constant	k17	"shaders"
+.constant	k18	"distortion"
+.constant	k19	"Clone"
+.constant	k20	"distortion_shader"
+.constant	k21	"Shader"
+.constant	k22	"setup_scene_scale"
+.constant	k23	"battle"
+.constant	k24	"DistortionScene"
+.constant	k25	2
+.constant	k26	"FadeShader"
+.constant	k27	"fade"
+.constant	k28	"GetFloatUniform"
+.constant	k29	"scale"
+.constant	k30	"Value"
+.constant	k31	0.2
+.constant	k32	"AddObject"
+
+.line	184	gettable      r1    r0    k0 ; k0 = "screen_scene"
+.line	184	test          r1     1
+.line	184	jmp            0   l53
+.line	186	gettabup      r1    u0    k2 ; k2 = "Sandbox"
+.line	186	gettable      r1    r1    k3 ; k3 = "Container"
+.line	186	call          r1     1     2
+.line	186	settable      r0    k1    r1 ; k1 = "root"
+.line	187	gettabup      r1    u0    k2 ; k2 = "Sandbox"
+.line	187	gettable      r1    r1    k5 ; k5 = "ContainerBlend"
+.line	187	call          r1     1     2
+.line	187	settable      r0    k4    r1 ; k4 = "container"
+.line	188	gettabup      r1    u0    k6 ; k6 = "application"
+.line	188	gettable      r1    r1    k7 ; k7 = "app"
+.line	188	self          r1    r1    k8 ; k8 = "GetDistortion"
+.line	188	call          r1     2     2
+.line	189	settable      r1    k9   k10 ; k10 = 1
+.line	191	gettabup      r2    u0   k11 ; k11 = "platform"
+.line	191	gettable      r2    r2   k12 ; k12 = "os"
+.line	191	eq             0    r2   k13 ; k13 = "emscripten"
+.line	191	jmp            0   l22
+.line	192	settable      r1   k14   k15 ; k15 = true
+.label	l22
+.line	197	gettable      r2    r0    k1 ; k1 = "root"
+.line	197	settable      r1   k16    r2 ; k16 = "Scene"
+.line	198	gettabup      r2    u0   k17 ; k17 = "shaders"
+.line	198	gettable      r2    r2   k18 ; k18 = "distortion"
+.line	198	self          r2    r2   k19 ; k19 = "Clone"
+.line	198	call          r2     2     2
+.line	199	settable      r0   k20    r2 ; k20 = "distortion_shader"
+.line	200	settable      r1   k21    r2 ; k21 = "Shader"
+.line	202	self          r3    r0   k22 ; k22 = "setup_scene_scale"
+.line	202	call          r3     2     1
+.line	204	gettabup      r3    u0   k23 ; k23 = "battle"
+.line	204	gettable      r3    r3   k24 ; k24 = "DistortionScene"
+.line	204	gettable      r3    r3   k25 ; k25 = 2
+.line	204	gettable      r3    r3   k26 ; k26 = "FadeShader"
+.line	204	test          r3     0
+.line	204	jmp            0   l41
+.line	205	gettabup      r3    u0   k17 ; k17 = "shaders"
+.line	205	gettable      r3    r3   k27 ; k27 = "fade"
+.line	205	settable      r1   k26    r3 ; k26 = "FadeShader"
+.label	l41
+.line	209	self          r3    r2   k28 ; k28 = "GetFloatUniform"
+.line	209	loadk         r5   k29 ; k29 = "scale"
+.line	209	call          r3     3     2
+.line	210	settable      r3   k30   k31 ; k31 = 0.2
+.line	211	gettabup      r4    u0    k2 ; k2 = "Sandbox"
+.line	211	gettable      r4    r4    k3 ; k3 = "Container"
+.line	211	call          r4     1     2
+.line	211	settable      r0    k0    r4 ; k0 = "screen_scene"
+.line	212	gettable      r4    r0    k0 ; k0 = "screen_scene"
+.line	212	self          r4    r4   k32 ; k32 = "AddObject"
+.line	212	move          r6    r1
+.line	212	call          r4     3     1
+.label	l53
+.line	214	return        r0     1
+
+.function	main/f5
+
+.linedefined	216
+.lastlinedefined	235
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"width"
+.constant	k1	"application"
+.constant	k2	"size"
+.constant	k3	"scale"
+.constant	k4	"height"
+.constant	k5	"math"
+.constant	k6	"ceil"
+.constant	k7	0.5
+.constant	k8	"app"
+.constant	k9	"GetDistortion"
+.constant	k10	"ConfigureTargets"
+.constant	k11	"distortion_shader"
+.constant	k12	"GetVec2Uniform"
+.constant	k13	"texture_offset"
+.constant	k14	1
+.constant	k15	"Value"
+.constant	k16	"Sandbox"
+.constant	k17	"Vector2f"
+.constant	k18	"DistortionTargetWidth"
+.constant	k19	"DistortionTargetHeight"
+
+.line	217	newtable      r1     0     2
+.line	218	gettabup      r2    u0    k1 ; k1 = "application"
+.line	218	gettable      r2    r2    k2 ; k2 = "size"
+.line	218	gettable      r2    r2    k0 ; k0 = "width"
+.line	218	gettabup      r3    u0    k1 ; k1 = "application"
+.line	218	gettable      r3    r3    k2 ; k2 = "size"
+.line	218	gettable      r3    r3    k3 ; k3 = "scale"
+.line	218	mul           r2    r2    r3
+.line	218	settable      r1    k0    r2 ; k0 = "width"
+.line	219	gettabup      r2    u0    k1 ; k1 = "application"
+.line	219	gettable      r2    r2    k2 ; k2 = "size"
+.line	219	gettable      r2    r2    k4 ; k4 = "height"
+.line	219	gettabup      r3    u0    k1 ; k1 = "application"
+.line	219	gettable      r3    r3    k2 ; k2 = "size"
+.line	219	gettable      r3    r3    k3 ; k3 = "scale"
+.line	219	mul           r2    r2    r3
+.line	219	settable      r1    k4    r2 ; k4 = "height"
+.line	222	newtable      r2     0     2
+.line	223	gettabup      r3    u0    k5 ; k5 = "math"
+.line	223	gettable      r3    r3    k6 ; k6 = "ceil"
+.line	223	gettable      r4    r1    k0 ; k0 = "width"
+.line	223	mul           r4    r4    k7 ; k7 = 0.5
+.line	223	call          r3     2     2
+.line	223	settable      r2    k0    r3 ; k0 = "width"
+.line	224	gettabup      r3    u0    k5 ; k5 = "math"
+.line	224	gettable      r3    r3    k6 ; k6 = "ceil"
+.line	224	gettable      r4    r1    k4 ; k4 = "height"
+.line	224	mul           r4    r4    k7 ; k7 = 0.5
+.line	224	call          r3     2     2
+.line	224	settable      r2    k4    r3 ; k4 = "height"
+.line	226	gettabup      r3    u0    k1 ; k1 = "application"
+.line	226	gettable      r3    r3    k8 ; k8 = "app"
+.line	226	self          r3    r3    k9 ; k9 = "GetDistortion"
+.line	226	call          r3     2     2
+.line	227	self          r4    r3   k10 ; k10 = "ConfigureTargets"
+.line	227	gettable      r6    r1    k0 ; k0 = "width"
+.line	227	gettable      r7    r1    k4 ; k4 = "height"
+.line	227	call          r4     4     1
+.line	229	gettable      r4    r0   k11 ; k11 = "distortion_shader"
+.line	231	self          r5    r4   k12 ; k12 = "GetVec2Uniform"
+.line	231	loadk         r7   k13 ; k13 = "texture_offset"
+.line	231	call          r5     3     2
+.line	232	loadk         r6   k14 ; k14 = 1
+.line	233	gettabup      r7    u0   k16 ; k16 = "Sandbox"
+.line	233	gettable      r7    r7   k17 ; k17 = "Vector2f"
+.line	233	gettable      r8    r3   k18 ; k18 = "DistortionTargetWidt" (truncated)
+.line	233	div           r8    r6    r8
+.line	234	gettable      r9    r3   k19 ; k19 = "DistortionTargetHeig" (truncated)
+.line	234	div           r9    r6    r9
+.line	233	call          r7     3     2
+.line	234	settable      r5   k15    r7 ; k15 = "Value"
+.line	235	return        r0     1
+
+.function	main/f6
+
+.linedefined	237
+.lastlinedefined	263
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	12	true
+
+.constant	k0	"background"
+.constant	k1	"os"
+.constant	k2	"timems"
+.constant	k3	"battle"
+.constant	k4	"Background"
+.constant	k5	"Sandbox"
+.constant	k6	"Fullscreen"
+.constant	k7	false
+.constant	k8	"background_container"
+.constant	k9	"ContainerShader"
+.constant	k10	"Shader"
+.constant	k11	"shaders"
+.constant	k12	"fade"
+.constant	k13	"Clone"
+.constant	k14	"AddObject"
+.constant	k15	"load_background"
+.constant	k16	"create_default_background"
+.constant	k17	"setup_background_scale"
+.constant	k18	"GetFloatUniform"
+.constant	k19	"highligt"
+.constant	k20	"Value"
+.constant	k21	0
+.constant	k22	"GetColorUniform"
+.constant	k23	"fadeColor"
+.constant	k24	"Color"
+.constant	k25	"bg_fader"
+.constant	k26	"updater"
+.constant	k27	2
+.constant	k28	"Enabled"
+.constant	k29	"root"
+.constant	k30	"fade_use_count"
+.constant	k31	"log"
+.constant	k32	"info"
+.constant	k33	"bg load time:"
+
+.line	238	gettable      r1    r0    k0 ; k0 = "background"
+.line	238	test          r1     1
+.line	238	jmp            0   l83
+.line	240	gettabup      r1    u0    k1 ; k1 = "os"
+.line	240	gettable      r1    r1    k2 ; k2 = "timems"
+.line	240	call          r1     1     2
+.line	242	gettabup      r2    u0    k3 ; k3 = "battle"
+.line	242	gettable      r2    r2    k4 ; k4 = "Background"
+.line	242	test          r2     1
+.line	242	jmp            0   l13
+.line	242	gettabup      r2    u0    k5 ; k5 = "Sandbox"
+.line	242	gettable      r2    r2    k4 ; k4 = "Background"
+.label	l13
+.line	242	call          r2     1     2
+.line	243	settable      r2    k6    k7 ; k7 = false
+.line	244	settable      r0    k0    r2 ; k0 = "background"
+.line	245	gettabup      r3    u0    k5 ; k5 = "Sandbox"
+.line	245	gettable      r3    r3    k9 ; k9 = "ContainerShader"
+.line	245	call          r3     1     2
+.line	245	settable      r0    k8    r3 ; k8 = "background_container"
+.line	246	gettable      r3    r0    k8 ; k8 = "background_container"
+.line	246	gettabup      r4    u0   k11 ; k11 = "shaders"
+.line	246	gettable      r4    r4   k12 ; k12 = "fade"
+.line	246	self          r4    r4   k13 ; k13 = "Clone"
+.line	246	call          r4     2     2
+.line	246	settable      r3   k10    r4 ; k10 = "Shader"
+.line	247	gettable      r3    r0    k8 ; k8 = "background_container"
+.line	247	self          r3    r3   k14 ; k14 = "AddObject"
+.line	247	move          r5    r2
+.line	247	call          r3     3     1
+.line	248	self          r3    r0   k15 ; k15 = "load_background"
+.line	248	call          r3     2     1
+.line	249	self          r3    r0   k16 ; k16 = "create_default_backg" (truncated)
+.line	249	call          r3     2     1
+.line	251	self          r3    r0   k17 ; k17 = "setup_background_sca" (truncated)
+.line	251	call          r3     2     1
+.line	253	gettable      r3    r0    k8 ; k8 = "background_container"
+.line	253	gettable      r3    r3   k10 ; k10 = "Shader"
+.line	253	self          r3    r3   k18 ; k18 = "GetFloatUniform"
+.line	253	loadk         r5   k12 ; k12 = "fade"
+.line	253	call          r3     3     2
+.line	254	gettable      r4    r0    k8 ; k8 = "background_container"
+.line	254	gettable      r4    r4   k10 ; k10 = "Shader"
+.line	254	self          r4    r4   k18 ; k18 = "GetFloatUniform"
+.line	254	loadk         r6   k19 ; k19 = "highligt"
+.line	254	call          r4     3     2
+.line	254	settable      r4   k20   k21 ; k21 = 0
+.line	255	gettable      r4    r0    k8 ; k8 = "background_container"
+.line	255	gettable      r4    r4   k10 ; k10 = "Shader"
+.line	255	self          r4    r4   k22 ; k22 = "GetColorUniform"
+.line	255	loadk         r6   k23 ; k23 = "fadeColor"
+.line	255	call          r4     3     2
+.line	255	gettabup      r5    u0    k5 ; k5 = "Sandbox"
+.line	255	gettable      r5    r5   k24 ; k24 = "Color"
+.line	255	loadk         r6   k21 ; k21 = 0
+.line	255	loadk         r7   k21 ; k21 = 0
+.line	255	loadk         r8   k21 ; k21 = 0
+.line	255	loadk         r9   k21 ; k21 = 0
+.line	255	call          r5     5     2
+.line	255	settable      r4   k20    r5 ; k20 = "Value"
+.line	256	gettabup      r4    u1   k26 ; k26 = "updater"
+.line	256	move          r5    r3
+.line	256	loadk         r6   k20 ; k20 = "Value"
+.line	256	loadk         r7   k27 ; k27 = 2
+.line	256	loadk         r8   k21 ; k21 = 0
+.line	256	call          r4     5     2
+.line	256	settable      r0   k25    r4 ; k25 = "bg_fader"
+.line	257	gettable      r4    r0    k8 ; k8 = "background_container"
+.line	257	settable      r4   k28    k7 ; k7 = false
+.line	258	gettable      r4    r0   k29 ; k29 = "root"
+.line	258	self          r4    r4   k14 ; k14 = "AddObject"
+.line	258	gettable      r6    r0    k8 ; k8 = "background_container"
+.line	258	call          r4     3     1
+.line	259	gettable      r4    r0   k25 ; k25 = "bg_fader"
+.line	259	settable      r4   k30   k21 ; k21 = 0
+.line	261	gettabup      r4    u0   k31 ; k31 = "log"
+.line	261	gettable      r4    r4   k32 ; k32 = "info"
+.line	261	loadk         r5   k33 ; k33 = "bg load time:"
+.line	261	gettabup      r6    u0    k1 ; k1 = "os"
+.line	261	gettable      r6    r6    k2 ; k2 = "timems"
+.line	261	call          r6     1     2
+.line	261	sub           r6    r6    r1
+.line	261	call          r4     3     1
+.label	l83
+.line	263	return        r0     1
+
+.function	main/f7
+
+.linedefined	265
+.lastlinedefined	282
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"background"
+.constant	k1	"Height"
+.constant	k2	0
+.constant	k3	"application"
+.constant	k4	"size"
+.constant	k5	"height"
+.constant	k6	"log"
+.constant	k7	"debug"
+.constant	k8	"setup_background_scale:"
+.constant	k9	"width"
+.constant	k10	"Width"
+.constant	k11	"background_container"
+.constant	k12	"GetTransformModificator"
+.constant	k13	"Scale"
+.constant	k14	"ScaleX"
+.constant	k15	"TranslateX"
+
+.line	266	gettable      r1    r0    k0 ; k0 = "background"
+.line	266	gettable      r1    r1    k1 ; k1 = "Height"
+.line	267	eq             1    r1    k2 ; k2 = 0
+.line	267	jmp            0   l52
+.line	268	gettabup      r2    u0    k3 ; k3 = "application"
+.line	268	gettable      r2    r2    k4 ; k4 = "size"
+.line	268	gettable      r2    r2    k5 ; k5 = "height"
+.line	268	div           r2    r2    r1
+.line	269	gettabup      r3    u0    k6 ; k6 = "log"
+.line	269	gettable      r3    r3    k7 ; k7 = "debug"
+.line	269	loadk         r4    k8 ; k8 = "setup_background_sca" (truncated)
+.line	269	move          r5    r2
+.line	269	call          r3     3     1
+.line	270	gettabup      r3    u0    k3 ; k3 = "application"
+.line	270	gettable      r3    r3    k4 ; k4 = "size"
+.line	270	gettable      r3    r3    k9 ; k9 = "width"
+.line	270	gettable      r4    r0    k0 ; k0 = "background"
+.line	270	gettable      r4    r4   k10 ; k10 = "Width"
+.line	270	div           r3    r3    r4
+.line	271	lt             0    r2    r3
+.line	271	jmp            0   l23
+.line	272	move          r2    r3
+.label	l23
+.line	275	gettable      r4    r0   k11 ; k11 = "background_container"
+.line	275	self          r4    r4   k12 ; k12 = "GetTransformModifica" (truncated)
+.line	275	call          r4     2     2
+.line	275	settable      r4   k13    r2 ; k13 = "Scale"
+.line	277	gettable      r4    r0    k0 ; k0 = "background"
+.line	277	gettable      r4    r4   k10 ; k10 = "Width"
+.line	277	gettable      r5    r0   k11 ; k11 = "background_container"
+.line	277	self          r5    r5   k12 ; k12 = "GetTransformModifica" (truncated)
+.line	277	call          r5     2     2
+.line	277	gettable      r5    r5   k14 ; k14 = "ScaleX"
+.line	277	mul           r4    r4    r5
+.line	278	gettable      r5    r0   k11 ; k11 = "background_container"
+.line	278	self          r5    r5   k12 ; k12 = "GetTransformModifica" (truncated)
+.line	278	call          r5     2     2
+.line	278	gettable      r5    r5   k15 ; k15 = "TranslateX"
+.line	278	add           r5    r5    r4
+.line	278	gettabup      r6    u0    k3 ; k3 = "application"
+.line	278	gettable      r6    r6    k4 ; k4 = "size"
+.line	278	gettable      r6    r6    k9 ; k9 = "width"
+.line	278	lt             0    r5    r6
+.line	278	jmp            0   l52
+.line	279	gettable      r5    r0   k11 ; k11 = "background_container"
+.line	279	self          r5    r5   k12 ; k12 = "GetTransformModifica" (truncated)
+.line	279	call          r5     2     2
+.line	279	gettabup      r6    u0    k3 ; k3 = "application"
+.line	279	gettable      r6    r6    k4 ; k4 = "size"
+.line	279	gettable      r6    r6    k9 ; k9 = "width"
+.line	279	sub           r6    r6    r4
+.line	279	settable      r5   k15    r6 ; k15 = "TranslateX"
+.label	l52
+.line	282	return        r0     1
+
+.function	main/f8
+
+.linedefined	284
+.lastlinedefined	294
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"screen_scene"
+.constant	k1	"setup_scene_scale"
+.constant	k2	"background"
+.constant	k3	"setup_background_scale"
+.constant	k4	"setup_root_scale"
+.constant	k5	"setup_ui_scale"
+.constant	k6	"update_next_button_pos"
+
+.line	285	gettable      r1    r0    k0 ; k0 = "screen_scene"
+.line	285	test          r1     0
+.line	285	jmp            0    l6
+.line	286	self          r1    r0    k1 ; k1 = "setup_scene_scale"
+.line	286	call          r1     2     1
+.label	l6
+.line	288	gettable      r1    r0    k2 ; k2 = "background"
+.line	288	test          r1     0
+.line	288	jmp            0   l11
+.line	289	self          r1    r0    k3 ; k3 = "setup_background_sca" (truncated)
+.line	289	call          r1     2     1
+.label	l11
+.line	291	self          r1    r0    k4 ; k4 = "setup_root_scale"
+.line	291	call          r1     2     2
+.line	292	self          r2    r0    k5 ; k5 = "setup_ui_scale"
+.line	292	move          r4    r1
+.line	292	call          r2     3     1
+.line	293	self          r2    r0    k6 ; k6 = "update_next_button_p" (truncated)
+.line	293	call          r2     2     1
+.line	294	return        r0     1
+
+.function	main/f9
+
+.linedefined	296
+.lastlinedefined	303
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"units"
+.constant	k2	nil
+
+.line	297	gettabup      r2    u0    k0 ; k0 = "pairs"
+.line	297	gettable      r3    r0    k1 ; k1 = "units"
+.line	297	call          r2     2     4
+.line	297	jmp            0   l10
+.label	l5
+.line	298	eq             0    r6    r1
+.line	298	jmp            0   l10
+.line	299	gettable      r7    r0    k1 ; k1 = "units"
+.line	299	settable      r7    r5    k2 ; k2 = nil
+.line	300	return        r0     1
+.label	l10
+.line	297	tforcall      r2     2
+.line	297	tforloop      r4    l5
+.line	303	return        r0     1
+
+.function	main/f10
+
+.linedefined	305
+.lastlinedefined	309
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"units"
+.constant	k2	"update"
+
+.line	306	gettabup      r2    u0    k0 ; k0 = "pairs"
+.line	306	gettable      r3    r0    k1 ; k1 = "units"
+.line	306	call          r2     2     4
+.line	306	jmp            0    l8
+.label	l5
+.line	307	self          r7    r6    k2 ; k2 = "update"
+.line	307	move          r9    r1
+.line	307	call          r7     3     1
+.label	l8
+.line	306	tforcall      r2     2
+.line	306	tforloop      r4    l5
+.line	309	return        r0     1
+
+.function	main/f11
+
+.linedefined	311
+.lastlinedefined	329
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"effects"
+.constant	k1	"update"
+.constant	k2	1
+.constant	k3	"projectiles"
+.constant	k4	"is_terminated"
+.constant	k5	"table"
+.constant	k6	"remove"
+.constant	k7	"destroy"
+
+.line	313	gettable      r2    r0    k0 ; k0 = "effects"
+.line	313	self          r2    r2    k1 ; k1 = "update"
+.line	313	move          r4    r1
+.line	313	call          r2     3     1
+.line	314	loadk         r2    k2 ; k2 = 1
+.label	l6
+.line	316	gettable      r3    r0    k3 ; k3 = "projectiles"
+.line	316	gettable      r3    r3    r2
+.line	317	test          r3     0
+.line	317	jmp            0   l27
+.line	320	self          r4    r3    k1 ; k1 = "update"
+.line	320	move          r6    r1
+.line	320	call          r4     3     1
+.line	321	gettable      r4    r3    k4 ; k4 = "is_terminated"
+.line	321	test          r4     0
+.line	321	jmp            0   l25
+.line	322	gettabup      r4    u0    k5 ; k5 = "table"
+.line	322	gettable      r4    r4    k6 ; k6 = "remove"
+.line	322	gettable      r5    r0    k3 ; k3 = "projectiles"
+.line	322	move          r6    r2
+.line	322	call          r4     3     1
+.line	323	self          r4    r3    k7 ; k7 = "destroy"
+.line	323	move          r6    r0
+.line	323	call          r4     3     1
+.line	323	jmp            0    l6
+.label	l25
+.line	325	add           r2    r2    k2 ; k2 = 1
+.line	326	jmp            0    l6
+.label	l27
+.line	329	return        r0     1
+
+.function	main/f12
+
+.linedefined	331
+.lastlinedefined	337
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"tick_time"
+.constant	k1	"model"
+.constant	k2	"tick_interval"
+.constant	k3	"do_tick"
+
+.line	332	gettable      r2    r0    k0 ; k0 = "tick_time"
+.line	332	add           r2    r2    r1
+.line	332	settable      r0    k0    r2 ; k0 = "tick_time"
+.label	l4
+.line	333	gettable      r2    r0    k0 ; k0 = "tick_time"
+.line	333	gettable      r3    r0    k1 ; k1 = "model"
+.line	333	gettable      r3    r3    k2 ; k2 = "tick_interval"
+.line	333	lt             0    r3    r2
+.line	333	jmp            0   l17
+.line	334	self          r2    r0    k3 ; k3 = "do_tick"
+.line	334	call          r2     2     1
+.line	335	gettable      r2    r0    k0 ; k0 = "tick_time"
+.line	335	gettable      r3    r0    k1 ; k1 = "model"
+.line	335	gettable      r3    r3    k2 ; k2 = "tick_interval"
+.line	335	sub           r2    r2    r3
+.line	335	settable      r0    k0    r2 ; k0 = "tick_time"
+.line	335	jmp            0    l4
+.label	l17
+.line	337	return        r0     1
+
+.function	main/f13
+
+.linedefined	339
+.lastlinedefined	348
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"_resources_loader"
+.constant	k1	"process"
+.constant	k2	nil
+
+.line	340	gettable      r2    r0    k0 ; k0 = "_resources_loader"
+.line	340	test          r2     0
+.line	340	jmp            0   l14
+.line	341	gettable      r2    r0    k0 ; k0 = "_resources_loader"
+.line	341	self          r2    r2    k1 ; k1 = "process"
+.line	341	move          r4    r1
+.line	341	call          r2     3     2
+.line	341	test          r2     1
+.line	341	jmp            0   l12
+.line	342	settable      r0    k0    k2 ; k2 = nil
+.line	342	jmp            0   l14
+.label	l12
+.line	344	loadbool      r2     1     0
+.line	344	return        r2     2
+.label	l14
+.line	347	loadbool      r2     0     0
+.line	347	return        r2     2
+.line	348	return        r0     1
+
+.function	main/f14
+
+.linedefined	350
+.lastlinedefined	362
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"battle"
+.constant	k1	"Background"
+.constant	k2	"background"
+.constant	k3	"Update"
+.constant	k4	"_default_bg"
+.constant	k5	"IsReady"
+.constant	k6	"background_container"
+.constant	k7	"RemoveObject"
+.constant	k8	nil
+
+.line	351	gettabup      r2    u0    k0 ; k0 = "battle"
+.line	351	gettable      r2    r2    k1 ; k1 = "Background"
+.line	351	test          r2     0
+.line	351	jmp            0   l12
+.line	352	gettable      r2    r0    k2 ; k2 = "background"
+.line	352	test          r2     0
+.line	352	jmp            0   l12
+.line	353	gettable      r2    r0    k2 ; k2 = "background"
+.line	353	self          r2    r2    k3 ; k3 = "Update"
+.line	353	move          r4    r1
+.line	353	call          r2     3     1
+.label	l12
+.line	356	gettable      r2    r0    k4 ; k4 = "_default_bg"
+.line	356	test          r2     0
+.line	356	jmp            0   l25
+.line	357	gettable      r2    r0    k2 ; k2 = "background"
+.line	357	self          r2    r2    k5 ; k5 = "IsReady"
+.line	357	call          r2     2     2
+.line	357	test          r2     0
+.line	357	jmp            0   l25
+.line	358	gettable      r2    r0    k6 ; k6 = "background_container"
+.line	358	self          r2    r2    k7 ; k7 = "RemoveObject"
+.line	358	gettable      r4    r0    k4 ; k4 = "_default_bg"
+.line	358	call          r2     3     1
+.line	359	settable      r0    k4    k8 ; k8 = nil
+.label	l25
+.line	362	return        r0     1
+
+.function	main/f15
+
+.linedefined	364
+.lastlinedefined	401
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"update_background"
+.constant	k1	"process_load_resources"
+.constant	k2	"active"
+.constant	k3	"model"
+.constant	k4	"is_playing"
+.constant	k5	"complete"
+.constant	k6	"process_tick"
+.constant	k7	"process_units"
+.constant	k8	"process_effects"
+.constant	k9	"process_speedup"
+.constant	k10	"bg_fader"
+.constant	k11	"update"
+.constant	k12	"background_container"
+.constant	k13	"Enabled"
+.constant	k14	"current"
+.constant	k15	0
+.constant	k16	"_target_selector"
+.constant	k17	"destroyed"
+.constant	k18	"_target_units"
+.constant	k19	"find_target"
+.constant	k20	nil
+.constant	k21	"next_timeout"
+.constant	k22	"go_on"
+.constant	k23	"process_autoplay"
+
+.line	365	self          r2    r0    k0 ; k0 = "update_background"
+.line	365	move          r4    r1
+.line	365	call          r2     3     1
+.line	366	self          r2    r0    k1 ; k1 = "process_load_resourc" (truncated)
+.line	366	move          r4    r1
+.line	366	call          r2     3     2
+.line	366	test          r2     0
+.line	366	jmp            0   l10
+.line	367	return        r0     1
+.label	l10
+.line	369	gettable      r2    r0    k2 ; k2 = "active"
+.line	369	test          r2     0
+.line	369	jmp            0   l24
+.line	369	gettable      r2    r0    k3 ; k3 = "model"
+.line	369	self          r2    r2    k4 ; k4 = "is_playing"
+.line	369	call          r2     2     2
+.line	369	test          r2     0
+.line	369	jmp            0   l24
+.line	369	gettable      r2    r0    k5 ; k5 = "complete"
+.line	369	test          r2     1
+.line	369	jmp            0   l24
+.line	370	self          r2    r0    k6 ; k6 = "process_tick"
+.line	370	move          r4    r1
+.line	370	call          r2     3     1
+.label	l24
+.line	372	self          r2    r0    k7 ; k7 = "process_units"
+.line	372	move          r4    r1
+.line	372	call          r2     3     1
+.line	373	self          r2    r0    k8 ; k8 = "process_effects"
+.line	373	move          r4    r1
+.line	373	call          r2     3     1
+.line	374	self          r2    r0    k9 ; k9 = "process_speedup"
+.line	374	move          r4    r1
+.line	374	call          r2     3     1
+.line	376	gettable      r2    r0   k10 ; k10 = "bg_fader"
+.line	376	self          r2    r2   k11 ; k11 = "update"
+.line	376	move          r4    r1
+.line	376	call          r2     3     1
+.line	377	gettable      r2    r0   k12 ; k12 = "background_container"
+.line	377	gettable      r3    r0   k10 ; k10 = "bg_fader"
+.line	377	gettable      r3    r3   k14 ; k14 = "current"
+.line	377	eq             0    r3   k15 ; k15 = 0
+.line	377	jmp            0   l43
+.line	377	loadbool      r3     0     1
+.label	l43
+.line	377	loadbool      r3     1     0
+.line	377	settable      r2   k13    r3 ; k13 = "Enabled"
+.line	379	gettable      r2    r0   k16 ; k16 = "_target_selector"
+.line	379	test          r2     0
+.line	379	jmp            0   l57
+.line	379	gettable      r2    r0   k16 ; k16 = "_target_selector"
+.line	379	gettable      r2    r2   k17 ; k17 = "destroyed"
+.line	379	test          r2     1
+.line	379	jmp            0   l57
+.line	380	gettable      r2    r0   k16 ; k16 = "_target_selector"
+.line	380	self          r2    r2   k19 ; k19 = "find_target"
+.line	380	call          r2     2     2
+.line	380	settable      r0   k18    r2 ; k18 = "_target_units"
+.line	380	jmp            0   l58
+.label	l57
+.line	382	settable      r0   k18   k20 ; k20 = nil
+.label	l58
+.line	385	gettable      r2    r0   k16 ; k16 = "_target_selector"
+.line	385	test          r2     0
+.line	385	jmp            0   l68
+.line	386	gettable      r2    r0   k16 ; k16 = "_target_selector"
+.line	386	self          r2    r2   k11 ; k11 = "update"
+.line	386	move          r4    r1
+.line	386	call          r2     3     2
+.line	386	test          r2     0
+.line	386	jmp            0   l68
+.line	387	settable      r0   k16   k20 ; k20 = nil
+.label	l68
+.line	391	gettable      r2    r0   k21 ; k21 = "next_timeout"
+.line	391	test          r2     0
+.line	391	jmp            0   l79
+.line	392	gettable      r2    r0   k21 ; k21 = "next_timeout"
+.line	392	sub           r2    r2    r1
+.line	392	settable      r0   k21    r2 ; k21 = "next_timeout"
+.line	393	gettable      r2    r0   k21 ; k21 = "next_timeout"
+.line	393	lt             0    r2   k15 ; k15 = 0
+.line	393	jmp            0   l79
+.line	394	self          r2    r0   k22 ; k22 = "go_on"
+.line	394	call          r2     2     1
+.label	l79
+.line	398	gettable      r2    r0    k3 ; k3 = "model"
+.line	398	self          r2    r2    k4 ; k4 = "is_playing"
+.line	398	call          r2     2     2
+.line	398	test          r2     0
+.line	398	jmp            0   l90
+.line	398	gettable      r2    r0    k5 ; k5 = "complete"
+.line	398	test          r2     1
+.line	398	jmp            0   l90
+.line	399	self          r2    r0   k23 ; k23 = "process_autoplay"
+.line	399	move          r4    r1
+.line	399	call          r2     3     1
+.label	l90
+.line	401	return        r0     1
+
+.function	main/f16
+
+.linedefined	403
+.lastlinedefined	407
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"model"
+.constant	k1	"wave_def"
+.constant	k2	"application"
+.constant	k3	"background_file"
+.constant	k4	"gamedata/art/backgrounds/"
+.constant	k5	"bg"
+
+.line	404	gettable      r1    r0    k0 ; k0 = "model"
+.line	404	gettable      r1    r1    k1 ; k1 = "wave_def"
+.line	404	test          r1     0
+.line	404	jmp            0   l14
+.line	405	gettabup      r1    u0    k2 ; k2 = "application"
+.line	405	gettable      r1    r1    k3 ; k3 = "background_file"
+.line	405	loadk         r2    k4 ; k4 = "gamedata/art/backgro" (truncated)
+.line	405	gettable      r3    r0    k0 ; k0 = "model"
+.line	405	gettable      r3    r3    k1 ; k1 = "wave_def"
+.line	405	gettable      r3    r3    k5 ; k5 = "bg"
+.line	405	concat        r2    r2    r3
+.line	405	tailcall      r1     2
+.line	405	return        r1     0
+.label	l14
+.line	407	return        r0     1
+
+.function	main/f17
+
+.linedefined	409
+.lastlinedefined	414
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"get_background_file"
+.constant	k1	"background"
+.constant	k2	"Load"
+.constant	k3	"application"
+.constant	k4	"resources"
+
+.line	410	self          r1    r0    k0 ; k0 = "get_background_file"
+.line	410	call          r1     2     2
+.line	411	test          r1     0
+.line	411	jmp            0   l11
+.line	412	gettable      r2    r0    k1 ; k1 = "background"
+.line	412	self          r2    r2    k2 ; k2 = "Load"
+.line	412	move          r4    r1
+.line	412	gettabup      r5    u0    k3 ; k3 = "application"
+.line	412	gettable      r5    r5    k4 ; k4 = "resources"
+.line	412	call          r2     4     1
+.label	l11
+.line	414	return        r0     1
+
+.function	main/f18
+
+.linedefined	416
+.lastlinedefined	437
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"Sandbox"
+.constant	k1	"Sprite"
+.constant	k2	"ContainerShader"
+.constant	k3	"AddObject"
+.constant	k4	"Shader"
+.constant	k5	"background_container"
+.constant	k6	"application"
+.constant	k7	"resources"
+.constant	k8	"GetDelayedImage"
+.constant	k9	"gamedata/art/tmp/"
+.constant	k10	".nxi"
+.constant	k11	"Texture"
+.constant	k12	"Filtered"
+.constant	k13	true
+.constant	k14	"Image"
+.constant	k15	"Pos"
+.constant	k16	"SetTransformModificator"
+.constant	k17	"GetTransformModificator"
+.constant	k18	"top_root"
+.constant	k19	"ContainerBlend"
+.constant	k20	"root"
+.constant	k21	"screen_scene"
+
+.line	417	gettabup      r3    u0    k0 ; k0 = "Sandbox"
+.line	417	gettable      r3    r3    k1 ; k1 = "Sprite"
+.line	417	call          r3     1     2
+.line	418	gettabup      r4    u0    k0 ; k0 = "Sandbox"
+.line	418	gettable      r4    r4    k2 ; k2 = "ContainerShader"
+.line	418	call          r4     1     2
+.line	419	self          r5    r4    k3 ; k3 = "AddObject"
+.line	419	move          r7    r3
+.line	419	call          r5     3     1
+.line	420	gettable      r5    r0    k5 ; k5 = "background_container"
+.line	420	gettable      r5    r5    k4 ; k4 = "Shader"
+.line	420	settable      r4    k4    r5 ; k4 = "Shader"
+.line	421	gettabup      r5    u0    k6 ; k6 = "application"
+.line	421	gettable      r5    r5    k7 ; k7 = "resources"
+.line	421	self          r5    r5    k8 ; k8 = "GetDelayedImage"
+.line	421	loadk         r7    k9 ; k9 = "gamedata/art/tmp/"
+.line	421	move          r8    r1
+.line	421	loadk         r9   k10 ; k10 = ".nxi"
+.line	421	concat        r7    r7    r9
+.line	421	call          r5     3     2
+.line	422	test          r5     1
+.line	422	jmp            0   l24
+.line	423	return        r0     1
+.label	l24
+.line	425	gettable      r6    r5   k11 ; k11 = "Texture"
+.line	425	settable      r6   k12   k13 ; k13 = true
+.line	426	settable      r3   k14    r5 ; k14 = "Image"
+.line	427	settable      r3   k15    r2 ; k15 = "Pos"
+.line	428	self          r6    r4   k16 ; k16 = "SetTransformModifica" (truncated)
+.line	428	gettable      r8    r0    k5 ; k5 = "background_container"
+.line	428	self          r8    r8   k17 ; k17 = "GetTransformModifica" (truncated)
+.line	428	call          r8     2     0
+.line	428	call          r6     0     1
+.line	430	gettable      r6    r0   k18 ; k18 = "top_root"
+.line	430	test          r6     1
+.line	430	jmp            0   l50
+.line	431	gettabup      r6    u0    k0 ; k0 = "Sandbox"
+.line	431	gettable      r6    r6   k19 ; k19 = "ContainerBlend"
+.line	431	call          r6     1     2
+.line	431	settable      r0   k18    r6 ; k18 = "top_root"
+.line	432	gettable      r6    r0   k18 ; k18 = "top_root"
+.line	432	self          r6    r6   k16 ; k16 = "SetTransformModifica" (truncated)
+.line	432	gettable      r8    r0   k20 ; k20 = "root"
+.line	432	self          r8    r8   k17 ; k17 = "GetTransformModifica" (truncated)
+.line	432	call          r8     2     0
+.line	432	call          r6     0     1
+.line	433	gettable      r6    r0   k21 ; k21 = "screen_scene"
+.line	433	self          r6    r6    k3 ; k3 = "AddObject"
+.line	433	gettable      r8    r0   k18 ; k18 = "top_root"
+.line	433	call          r6     3     1
+.label	l50
+.line	435	gettable      r6    r0   k18 ; k18 = "top_root"
+.line	435	self          r6    r6    k3 ; k3 = "AddObject"
+.line	435	move          r8    r4
+.line	435	call          r6     3     1
+.line	436	return        r4     2
+.line	437	return        r0     1
+
+.function	main/f19
+
+.linedefined	439
+.lastlinedefined	454
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"complete"
+.constant	k1	false
+.constant	k2	"model"
+.constant	k3	"start"
+.constant	k4	"active"
+.constant	k5	true
+.constant	k6	"battle_def"
+.constant	k7	"stages_count"
+.constant	k8	"waves"
+.constant	k9	"stage_current"
+.constant	k10	"wave_id"
+.constant	k11	1
+.constant	k12	"preload_resources"
+.constant	k13	"get_preload_resources_config"
+
+.line	440	settable      r0    k0    k1 ; k1 = false
+.line	442	gettable      r1    r0    k2 ; k2 = "model"
+.line	442	self          r1    r1    k3 ; k3 = "start"
+.line	442	call          r1     2     1
+.line	443	settable      r0    k4    k5 ; k5 = true
+.line	444	gettable      r1    r0    k2 ; k2 = "model"
+.line	444	gettable      r1    r1    k6 ; k6 = "battle_def"
+.line	444	test          r1     0
+.line	444	jmp            0   l22
+.line	445	gettable      r1    r0    k2 ; k2 = "model"
+.line	445	gettable      r1    r1    k6 ; k6 = "battle_def"
+.line	445	gettable      r1    r1    k8 ; k8 = "waves"
+.line	445	len           r1    r1
+.line	445	settable      r0    k7    r1 ; k7 = "stages_count"
+.line	446	gettable      r1    r0    k2 ; k2 = "model"
+.line	446	gettable      r1    r1   k10 ; k10 = "wave_id"
+.line	446	test          r1     1
+.line	446	jmp            0   l20
+.line	446	loadk         r1   k11 ; k11 = 1
+.label	l20
+.line	446	settable      r0    k9    r1 ; k9 = "stage_current"
+.line	446	jmp            0   l24
+.label	l22
+.line	448	settable      r0    k7   k11 ; k11 = 1
+.line	449	settable      r0    k9   k11 ; k11 = 1
+.label	l24
+.line	451	gettable      r1    r0    k9 ; k9 = "stage_current"
+.line	451	eq             0    r1   k11 ; k11 = 1
+.line	451	jmp            0   l31
+.line	452	self          r1    r0   k12 ; k12 = "preload_resources"
+.line	452	self          r3    r0   k13 ; k13 = "get_preload_resource" (truncated)
+.line	452	call          r3     2     0
+.line	452	call          r1     0     1
+.label	l31
+.line	454	return        r0     1
+
+.function	main/f20
+
+.linedefined	457
+.lastlinedefined	459
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"preload_delayed"
+.constant	k1	true
+.constant	k2	"delegate"
+.constant	k3	"ui"
+
+.line	458	loadbool      r1     0     0
+.line	458	newtable      r2     0     2
+.line	458	settable      r2    k0    k1 ; k1 = true
+.line	458	gettable      r3    r0    k3 ; k3 = "ui"
+.line	458	settable      r2    k2    r3 ; k2 = "delegate"
+.line	458	return        r1     3
+.line	459	return        r0     1
+
+.function	main/f21
+
+.linedefined	461
+.lastlinedefined	463
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"model"
+.constant	k1	"do_tick"
+
+.line	462	gettable      r1    r0    k0 ; k0 = "model"
+.line	462	self          r1    r1    k1 ; k1 = "do_tick"
+.line	462	call          r1     2     1
+.line	463	return        r0     1
+
+.function	main/f22
+
+.linedefined	465
+.lastlinedefined	472
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"gold"
+.constant	k1	"ui"
+.constant	k2	"show_gold_drop"
+.constant	k3	"set_gold"
+
+.line	466	gettable      r3    r0    k0 ; k0 = "gold"
+.line	466	add           r3    r3    r1
+.line	466	settable      r0    k0    r3 ; k0 = "gold"
+.line	467	gettable      r3    r0    k1 ; k1 = "ui"
+.line	467	test          r3     0
+.line	467	jmp            0   l19
+.line	467	gettable      r3    r0    k1 ; k1 = "ui"
+.line	467	gettable      r3    r3    k2 ; k2 = "show_gold_drop"
+.line	467	test          r3     0
+.line	467	jmp            0   l19
+.line	467	test          r2     0
+.line	467	jmp            0   l19
+.line	468	gettable      r3    r0    k1 ; k1 = "ui"
+.line	468	self          r3    r3    k2 ; k2 = "show_gold_drop"
+.line	468	move          r5    r2
+.line	468	move          r6    r1
+.line	468	call          r3     4     1
+.line	468	jmp            0   l30
+.label	l19
+.line	469	gettable      r3    r0    k1 ; k1 = "ui"
+.line	469	test          r3     0
+.line	469	jmp            0   l30
+.line	469	gettable      r3    r0    k1 ; k1 = "ui"
+.line	469	gettable      r3    r3    k3 ; k3 = "set_gold"
+.line	469	test          r3     0
+.line	469	jmp            0   l30
+.line	470	gettable      r3    r0    k1 ; k1 = "ui"
+.line	470	self          r3    r3    k3 ; k3 = "set_gold"
+.line	470	gettable      r5    r0    k0 ; k0 = "gold"
+.line	470	call          r3     3     1
+.label	l30
+.line	472	return        r0     1
+
+.function	main/f23
+
+.linedefined	474
+.lastlinedefined	486
+.numparams	4
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	8	true
+.upvalue	null	9	true
+.upvalue	null	10	true
+
+.constant	k0	"items"
+.constant	k1	"by_id"
+.constant	k2	"id"
+.constant	k3	"transform_world"
+.constant	k4	"position"
+.constant	k5	"height"
+.constant	k6	"ui_layer"
+.constant	k7	"GlobalToLocal"
+.constant	k8	"scene"
+.constant	k9	"LocalToGlobal"
+.constant	k10	"drop"
+.constant	k11	0.2
+
+.line	476	gettabup      r4    u0    k0 ; k0 = "items"
+.line	476	gettable      r4    r4    k1 ; k1 = "by_id"
+.line	476	gettable      r5    r2    k2 ; k2 = "id"
+.line	476	gettable      r4    r4    r5
+.line	477	test          r4     1
+.line	477	jmp            0    l8
+.line	478	return        r0     1
+.label	l8
+.line	481	getupval      r5    u1
+.line	481	self          r5    r5    k3 ; k3 = "transform_world"
+.line	481	gettable      r7    r1    k4 ; k4 = "position"
+.line	481	gettable      r8    r1    k5 ; k5 = "height"
+.line	481	call          r5     4     2
+.line	482	gettable      r6    r0    k6 ; k6 = "ui_layer"
+.line	482	self          r6    r6    k7 ; k7 = "GlobalToLocal"
+.line	482	gettable      r8    r0    k8 ; k8 = "scene"
+.line	482	self          r8    r8    k9 ; k9 = "LocalToGlobal"
+.line	482	move         r10    r5
+.line	482	call          r8     3     0
+.line	482	call          r6     0     2
+.line	482	move          r5    r6
+.line	484	getupval      r6    u2
+.line	484	move          r7    r5
+.line	484	gettable      r8    r2    k2 ; k2 = "id"
+.line	484	move          r9    r3
+.line	484	call          r6     4     2
+.line	485	self          r7    r6   k10 ; k10 = "drop"
+.line	485	move          r9    r0
+.line	485	mul          r10    r3   k11 ; k11 = 0.2
+.line	485	call          r7     4     1
+.line	486	return        r0     1
+
+.function	main/f24
+
+.linedefined	488
+.lastlinedefined	502
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"units"
+.constant	k2	"table"
+.constant	k3	"insert"
+.constant	k4	"sort"
+.constant	k5	"check_touch"
+
+.line	489	newtable      r2     0     0
+.line	490	gettabup      r3    u0    k0 ; k0 = "pairs"
+.line	490	gettable      r4    r0    k1 ; k1 = "units"
+.line	490	call          r3     2     4
+.line	490	jmp            0   l11
+.label	l6
+.line	491	gettabup      r8    u0    k2 ; k2 = "table"
+.line	491	gettable      r8    r8    k3 ; k3 = "insert"
+.line	491	move          r9    r2
+.line	491	move         r10    r7
+.line	491	call          r8     3     1
+.label	l11
+.line	490	tforcall      r3     2
+.line	490	tforloop      r5    l6
+.line	493	gettabup      r3    u0    k2 ; k2 = "table"
+.line	493	gettable      r3    r3    k4 ; k4 = "sort"
+.line	493	move          r4    r2
+.line	495	closure       r5    f0
+.line	493	call          r3     3     1
+.line	496	gettabup      r3    u0    k0 ; k0 = "pairs"
+.line	496	move          r4    r2
+.line	496	call          r3     2     4
+.line	496	jmp            0   l28
+.label	l22
+.line	497	self          r8    r7    k5 ; k5 = "check_touch"
+.line	497	move         r10    r1
+.line	497	call          r8     3     2
+.line	497	test          r8     0
+.line	497	jmp            0   l28
+.line	498	return        r7     2
+.label	l28
+.line	496	tforcall      r3     2
+.line	496	tforloop      r5   l22
+.line	501	loadnil       r3     0
+.line	501	return        r3     2
+.line	502	return        r0     1
+
+.function	main/f24/f0
+
+.linedefined	493
+.lastlinedefined	495
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"root"
+.constant	k1	"Order"
+
+.line	494	gettable      r2    r0    k0 ; k0 = "root"
+.line	494	gettable      r2    r2    k1 ; k1 = "Order"
+.line	494	gettable      r3    r1    k0 ; k0 = "root"
+.line	494	gettable      r3    r3    k1 ; k1 = "Order"
+.line	494	lt             1    r3    r2
+.line	494	jmp            0    l8
+.line	494	loadbool      r2     0     1
+.label	l8
+.line	494	loadbool      r2     1     0
+.line	494	return        r2     2
+.line	495	return        r0     1
+
+.function	main/f25
+
+.linedefined	504
+.lastlinedefined	519
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"touch_handler"
+.constant	k1	"find_unit_by_position"
+.constant	k2	"show_hp_bar"
+.constant	k3	"_last_touch_pos"
+.constant	k4	"on_mouse_down"
+
+.line	505	gettable      r2    r0    k0 ; k0 = "touch_handler"
+.line	505	test          r2     0
+.line	505	jmp            0   l10
+.line	506	gettable      r2    r0    k0 ; k0 = "touch_handler"
+.line	506	move          r3    r1
+.line	506	call          r2     2     2
+.line	506	test          r2     0
+.line	506	jmp            0   l10
+.line	507	return        r0     1
+.label	l10
+.line	511	self          r2    r0    k1 ; k1 = "find_unit_by_positio" (truncated)
+.line	511	move          r4    r1
+.line	511	call          r2     3     2
+.line	512	test          r2     0
+.line	512	jmp            0   l17
+.line	513	self          r3    r2    k2 ; k2 = "show_hp_bar"
+.line	513	call          r3     2     1
+.label	l17
+.line	516	settable      r0    k3    r1 ; k3 = "_last_touch_pos"
+.line	518	self          r3    r0    k4 ; k4 = "on_mouse_down"
+.line	518	move          r5    r1
+.line	518	call          r3     3     1
+.line	519	return        r0     1
+
+.function	main/f26
+
+.linedefined	522
+.lastlinedefined	524
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"_last_touch_pos"
+
+.line	523	settable      r0    k0    r1 ; k0 = "_last_touch_pos"
+.line	524	return        r0     1
+
+.function	main/f27
+
+.linedefined	526
+.lastlinedefined	528
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"_last_touch_pos"
+
+.line	527	settable      r0    k0    r1 ; k0 = "_last_touch_pos"
+.line	528	return        r0     1
+
+.function	main/f28
+
+.linedefined	530
+.lastlinedefined	539
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"projectiles"
+.constant	k2	"destroy"
+.constant	k3	"effects"
+.constant	k4	"destroy_all"
+.constant	k5	"pairs"
+.constant	k6	"units"
+
+.line	531	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	531	gettable      r2    r0    k1 ; k1 = "projectiles"
+.line	531	call          r1     2     4
+.line	531	jmp            0    l8
+.label	l5
+.line	532	self          r6    r5    k2 ; k2 = "destroy"
+.line	532	move          r8    r0
+.line	532	call          r6     3     1
+.label	l8
+.line	531	tforcall      r1     2
+.line	531	tforloop      r3    l5
+.line	534	newtable      r1     0     0
+.line	534	settable      r0    k1    r1 ; k1 = "projectiles"
+.line	535	gettable      r1    r0    k3 ; k3 = "effects"
+.line	535	self          r1    r1    k4 ; k4 = "destroy_all"
+.line	535	call          r1     2     1
+.line	536	gettabup      r1    u0    k5 ; k5 = "pairs"
+.line	536	gettable      r2    r0    k6 ; k6 = "units"
+.line	536	call          r1     2     4
+.line	536	jmp            0   l22
+.label	l19
+.line	537	gettable      r6    r5    k3 ; k3 = "effects"
+.line	537	self          r6    r6    k4 ; k4 = "destroy_all"
+.line	537	call          r6     2     1
+.label	l22
+.line	536	tforcall      r1     2
+.line	536	tforloop      r3   l19
+.line	539	return        r0     1
+
+.function	main/f29
+
+.linedefined	541
+.lastlinedefined	546
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"units"
+.constant	k2	"destroy"
+
+.line	542	gettabup      r1    u0    k0 ; k0 = "pairs"
+.line	542	gettable      r2    r0    k1 ; k1 = "units"
+.line	542	call          r1     2     4
+.line	542	jmp            0    l8
+.label	l5
+.line	543	self          r6    r5    k2 ; k2 = "destroy"
+.line	543	loadnil       r8     0
+.line	543	call          r6     3     1
+.label	l8
+.line	542	tforcall      r1     2
+.line	542	tforloop      r3    l5
+.line	545	newtable      r1     0     0
+.line	545	settable      r0    k1    r1 ; k1 = "units"
+.line	546	return        r0     1
+
+.function	main/f30
+
+.linedefined	548
+.lastlinedefined	565
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"units"
+.constant	k2	"model"
+.constant	k3	"is_hero"
+.constant	k4	"is_pet"
+.constant	k5	"is_titan"
+.constant	k6	"is_alive"
+.constant	k7	"log"
+.constant	k8	"debug"
+.constant	k9	"store unit "
+.constant	k10	"unit_id"
+.constant	k11	"thread"
+.constant	k12	"AddThread"
+.constant	k13	"reuse_units"
+.constant	k14	"stored_corpses"
+
+.line	549	newtable      r1     0     0
+.line	550	newtable      r2     0     0
+.line	551	gettabup      r3    u0    k0 ; k0 = "pairs"
+.line	551	gettable      r4    r0    k1 ; k1 = "units"
+.line	551	call          r3     2     4
+.line	551	jmp            0   l46
+.label	l7
+.line	552	gettable      r8    r7    k2 ; k2 = "model"
+.line	552	self          r8    r8    k3 ; k3 = "is_hero"
+.line	552	call          r8     2     2
+.line	552	test          r8     1
+.line	552	jmp            0   l22
+.line	552	gettable      r8    r7    k2 ; k2 = "model"
+.line	552	self          r8    r8    k4 ; k4 = "is_pet"
+.line	552	call          r8     2     2
+.line	552	test          r8     1
+.line	552	jmp            0   l22
+.line	552	gettable      r8    r7    k2 ; k2 = "model"
+.line	552	self          r8    r8    k5 ; k5 = "is_titan"
+.line	552	call          r8     2     2
+.line	552	test          r8     0
+.line	552	jmp            0   l38
+.label	l22
+.line	552	gettable      r8    r7    k2 ; k2 = "model"
+.line	552	self          r8    r8    k6 ; k6 = "is_alive"
+.line	552	call          r8     2     2
+.line	552	test          r8     0
+.line	552	jmp            0   l38
+.line	553	gettabup      r8    u0    k7 ; k7 = "log"
+.line	553	gettable      r8    r8    k8 ; k8 = "debug"
+.line	553	loadk         r9    k9 ; k9 = "store unit "
+.line	553	gettable     r10    r7    k2 ; k2 = "model"
+.line	553	gettable     r10   r10   k10 ; k10 = "unit_id"
+.line	553	concat        r9    r9   r10
+.line	553	call          r8     2     1
+.line	554	gettable      r8    r7    k2 ; k2 = "model"
+.line	554	gettable      r8    r8   k10 ; k10 = "unit_id"
+.line	554	settable      r1    r8    r7
+.line	554	jmp            7   l46
+.label	l38
+.line	556	gettable      r8    r0   k11 ; k11 = "thread"
+.line	556	self          r8    r8   k12 ; k12 = "AddThread"
+.line	558	closure      r10    f0
+.line	556	call          r8     3     1
+.line	559	gettable      r8    r7    k2 ; k2 = "model"
+.line	559	gettable      r8    r8   k10 ; k10 = "unit_id"
+.line	559	settable      r2    r8    r7
+.line	560	jmp            7   l46
+.label	l46
+.line	551	tforcall      r3     2
+.line	551	tforloop      r5    l7
+.line	562	settable      r0   k13    r1 ; k13 = "reuse_units"
+.line	563	settable      r0   k14    r2 ; k14 = "stored_corpses"
+.line	564	newtable      r3     0     0
+.line	564	settable      r0    k1    r3 ; k1 = "units"
+.line	565	return        r0     1
+
+.function	main/f30/f0
+
+.linedefined	556
+.lastlinedefined	558
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	7	true
+.upvalue	null	0	true
+
+.constant	k0	"disapear"
+.constant	k1	"thread"
+
+.line	557	getupval      r0    u0
+.line	557	self          r0    r0    k0 ; k0 = "disapear"
+.line	557	gettabup      r2    u1    k1 ; k1 = "thread"
+.line	557	call          r0     3     1
+.line	558	return        r0     1
+
+.function	main/f31
+
+.linedefined	567
+.lastlinedefined	571
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"background"
+.constant	k1	"Width"
+.constant	k2	"background_container"
+.constant	k3	"GetTransformModificator"
+.constant	k4	"ScaleX"
+.constant	k5	"application"
+.constant	k6	"size"
+.constant	k7	"width"
+.constant	k8	"model"
+.constant	k9	"battle_def"
+.constant	k10	"waves"
+.constant	k11	1
+
+.line	568	gettable      r1    r0    k0 ; k0 = "background"
+.line	568	gettable      r1    r1    k1 ; k1 = "Width"
+.line	568	gettable      r2    r0    k2 ; k2 = "background_container"
+.line	568	self          r2    r2    k3 ; k3 = "GetTransformModifica" (truncated)
+.line	568	call          r2     2     2
+.line	568	gettable      r2    r2    k4 ; k4 = "ScaleX"
+.line	568	mul           r1    r1    r2
+.line	569	gettabup      r2    u0    k5 ; k5 = "application"
+.line	569	gettable      r2    r2    k6 ; k6 = "size"
+.line	569	gettable      r2    r2    k7 ; k7 = "width"
+.line	569	sub           r2    r1    r2
+.line	569	gettable      r3    r0    k8 ; k8 = "model"
+.line	569	gettable      r3    r3    k9 ; k9 = "battle_def"
+.line	569	gettable      r3    r3   k10 ; k10 = "waves"
+.line	569	len           r3    r3
+.line	569	sub           r3    r3   k11 ; k11 = 1
+.line	569	div           r2    r2    r3
+.line	570	return        r2     2
+.line	571	return        r0     1
+
+.function	main/f32
+
+.linedefined	574
+.lastlinedefined	628
+.numparams	2
+.is_vararg	0
+.maxstacksize	18
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	18	true
+
+.constant	k0	"get_screen_step"
+.constant	k1	"size"
+.constant	k2	"width"
+.constant	k3	"model"
+.constant	k4	"stage_rect"
+.constant	k5	"active"
+.constant	k6	true
+.constant	k7	"start_offset"
+.constant	k8	0
+.constant	k9	"_G"
+.constant	k10	"scroll_bg_speed"
+.constant	k11	"set_camera_offset"
+.constant	k12	"pairs"
+.constant	k13	"units"
+.constant	k14	"position"
+.constant	k15	1
+.constant	k16	2
+.constant	k17	"update_position"
+.constant	k18	"stored_corpses"
+.constant	k19	"add_popups_offset"
+.constant	k20	"set_out_of_view"
+.constant	k21	"coroutine"
+.constant	k22	"yield"
+.constant	k23	"background_container"
+.constant	k24	"GetTransformModificator"
+.constant	k25	"TranslateX"
+.constant	k26	"wave_id"
+.constant	k27	"update_hp"
+.constant	k28	"reset_out_of_view"
+
+.line	575	self          r2    r0    k0 ; k0 = "get_screen_step"
+.line	575	call          r2     2     2
+.line	576	gettable      r3    r0    k1 ; k1 = "size"
+.line	576	gettable      r3    r3    k2 ; k2 = "width"
+.line	576	gettable      r4    r0    k3 ; k3 = "model"
+.line	576	gettable      r4    r4    k4 ; k4 = "stage_rect"
+.line	576	gettable      r4    r4    k2 ; k2 = "width"
+.line	576	div           r3    r3    r4
+.line	576	mul           r3    r1    r3
+.line	578	settable      r0    k5    k6 ; k6 = true
+.line	580	gettable      r4    r0    k7 ; k7 = "start_offset"
+.line	580	test          r4     1
+.line	580	jmp            0   l15
+.line	580	loadk         r4    k8 ; k8 = 0
+.label	l15
+.line	582	gettabup      r5    u0    k9 ; k9 = "_G"
+.line	582	gettable      r5    r5   k10 ; k10 = "scroll_bg_speed"
+.line	582	div           r5    r3    r5
+.line	584	loadk         r6    k8 ; k8 = 0
+.line	586	self          r7    r0   k11 ; k11 = "set_camera_offset"
+.line	586	move          r9    r3
+.line	586	loadk        r10    k8 ; k8 = 0
+.line	586	call          r7     4     1
+.line	587	gettabup      r7    u0   k12 ; k12 = "pairs"
+.line	587	gettable      r8    r0   k13 ; k13 = "units"
+.line	587	call          r7     2     4
+.line	587	jmp            0   l36
+.label	l27
+.line	588	gettable     r12   r11    k3 ; k3 = "model"
+.line	588	gettable     r12   r12   k14 ; k14 = "position"
+.line	589	getupval     r13    u1
+.line	589	gettable     r14   r12   k15 ; k15 = 1
+.line	589	gettable     r15   r12   k16 ; k16 = 2
+.line	589	call         r13     3     2
+.line	589	settable     r11   k14   r13 ; k14 = "position"
+.line	590	self         r13   r11   k17 ; k17 = "update_position"
+.line	590	call         r13     2     1
+.label	l36
+.line	587	tforcall      r7     2
+.line	587	tforloop      r9   l27
+.line	593	gettabup      r7    u0   k12 ; k12 = "pairs"
+.line	593	gettable      r8    r0   k18 ; k18 = "stored_corpses"
+.line	593	call          r7     2     4
+.line	593	jmp            0   l52
+.label	l42
+.line	594	gettable     r12   r11    k3 ; k3 = "model"
+.line	594	gettable     r12   r12   k14 ; k14 = "position"
+.line	595	getupval     r13    u1
+.line	595	gettable     r14   r12   k15 ; k15 = 1
+.line	595	sub          r14   r14    r1
+.line	595	gettable     r15   r12   k16 ; k16 = 2
+.line	595	call         r13     3     2
+.line	595	settable     r11   k14   r13 ; k14 = "position"
+.line	596	self         r13   r11   k17 ; k17 = "update_position"
+.line	596	call         r13     2     1
+.label	l52
+.line	593	tforcall      r7     2
+.line	593	tforloop      r9   l42
+.line	599	self          r7    r0   k19 ; k19 = "add_popups_offset"
+.line	599	move          r9    r1
+.line	599	loadk        r10    k8 ; k8 = 0
+.line	599	call          r7     4     1
+.line	600	gettable      r7    r0    k3 ; k3 = "model"
+.line	600	self          r7    r7   k20 ; k20 = "set_out_of_view"
+.line	600	call          r7     2     1
+.line	601	loadbool      r7     0     0
+.label	l62
+.line	603	lt             0    r6    r5
+.line	603	jmp            0  l104
+.line	604	gettabup      r8    u0   k21 ; k21 = "coroutine"
+.line	604	gettable      r8    r8   k22 ; k22 = "yield"
+.line	604	call          r8     1     2
+.line	605	add           r6    r6    r8
+.line	607	div           r9    r6    r5
+.line	609	gettable     r10    r0   k23 ; k23 = "background_container"
+.line	609	self         r10   r10   k24 ; k24 = "GetTransformModifica" (truncated)
+.line	609	call         r10     2     2
+.line	610	gettable     r11    r0    k3 ; k3 = "model"
+.line	610	gettable     r11   r11   k26 ; k26 = "wave_id"
+.line	610	sub          r11   r11   k16 ; k16 = 2
+.line	610	mul          r11    r2   r11
+.line	610	sub          r11    r4   r11
+.line	610	mul          r12    r2    r9
+.line	610	sub          r11   r11   r12
+.line	610	settable     r10   k25   r11 ; k25 = "TranslateX"
+.line	612	self         r10    r0   k11 ; k11 = "set_camera_offset"
+.line	612	mul          r12    r3    r9
+.line	612	sub          r12    r3   r12
+.line	612	loadk        r13    k8 ; k8 = 0
+.line	612	call         r10     4     1
+.line	614	gettabup     r10    u0   k12 ; k12 = "pairs"
+.line	614	gettable     r11    r0   k13 ; k13 = "units"
+.line	614	call         r10     2     4
+.line	614	jmp            0   l92
+.label	l89
+.line	615	self         r15   r14   k27 ; k27 = "update_hp"
+.line	615	move         r17    r8
+.line	615	call         r15     3     1
+.label	l92
+.line	614	tforcall     r10     2
+.line	614	tforloop     r12   l89
+.line	617	div          r10    r5   k16 ; k16 = 2
+.line	617	le             0   r10    r6
+.line	617	jmp            0   l62
+.line	617	test          r7     1
+.line	617	jmp            0   l62
+.line	618	gettable     r10    r0    k3 ; k3 = "model"
+.line	618	self         r10   r10   k28 ; k28 = "reset_out_of_view"
+.line	618	call         r10     2     1
+.line	619	loadbool      r7     1     0
+.line	620	jmp            0   l62
+.label	l104
+.line	624	gettable      r8    r0   k23 ; k23 = "background_container"
+.line	624	self          r8    r8   k24 ; k24 = "GetTransformModifica" (truncated)
+.line	624	call          r8     2     2
+.line	625	gettable      r9    r0    k3 ; k3 = "model"
+.line	625	gettable      r9    r9   k26 ; k26 = "wave_id"
+.line	625	sub           r9    r9   k15 ; k15 = 1
+.line	625	mul           r9    r2    r9
+.line	625	sub           r9    r4    r9
+.line	625	settable      r8   k25    r9 ; k25 = "TranslateX"
+.line	627	self          r8    r0   k11 ; k11 = "set_camera_offset"
+.line	627	loadk        r10    k8 ; k8 = 0
+.line	627	loadk        r11    k8 ; k8 = 0
+.line	627	call          r8     4     1
+.line	628	return        r0     1
+
+.function	main/f33
+
+.linedefined	630
+.lastlinedefined	643
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"log"
+.constant	k1	"debug"
+.constant	k2	"start_next_wave begin"
+.constant	k3	"store_heroes"
+.constant	k4	"model"
+.constant	k5	"setup_next"
+.constant	k6	"start"
+.constant	k7	"ui"
+.constant	k8	"update_auras"
+.constant	k9	"active"
+.constant	k10	false
+.constant	k11	"start_next_wave end"
+
+.line	631	gettabup      r1    u0    k0 ; k0 = "log"
+.line	631	gettable      r1    r1    k1 ; k1 = "debug"
+.line	631	loadk         r2    k2 ; k2 = "start_next_wave begi" (truncated)
+.line	631	call          r1     2     1
+.line	633	self          r1    r0    k3 ; k3 = "store_heroes"
+.line	633	call          r1     2     1
+.line	635	gettable      r1    r0    k4 ; k4 = "model"
+.line	635	self          r1    r1    k5 ; k5 = "setup_next"
+.line	635	call          r1     2     2
+.line	637	self          r2    r0    k6 ; k6 = "start"
+.line	637	call          r2     2     1
+.line	638	gettable      r2    r0    k7 ; k7 = "ui"
+.line	638	self          r2    r2    k8 ; k8 = "update_auras"
+.line	638	call          r2     2     1
+.line	639	settable      r0    k9   k10 ; k10 = false
+.line	641	gettabup      r2    u0    k0 ; k0 = "log"
+.line	641	gettable      r2    r2    k1 ; k1 = "debug"
+.line	641	loadk         r3   k11 ; k11 = "start_next_wave end"
+.line	641	call          r2     2     1
+.line	642	return        r1     2
+.line	643	return        r0     1
+
+.function	main/f34
+
+.linedefined	646
+.lastlinedefined	663
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"go_on"
+.constant	k1	nil
+.constant	k2	"touch_handler"
+.constant	k3	"next_timeout"
+.constant	k4	"ui"
+.constant	k5	"on_hide_next_wave_btn"
+.constant	k6	"remove_effects"
+.constant	k7	"thread"
+.constant	k8	"AddThread"
+
+.line	647	settable      r0    k0    k1 ; k1 = nil
+.line	648	settable      r0    k2    k1 ; k1 = nil
+.line	649	settable      r0    k3    k1 ; k1 = nil
+.line	650	gettable      r1    r0    k4 ; k4 = "ui"
+.line	650	gettable      r1    r1    k5 ; k5 = "on_hide_next_wave_bt" (truncated)
+.line	650	test          r1     0
+.line	650	jmp            0   l11
+.line	651	gettable      r1    r0    k4 ; k4 = "ui"
+.line	651	self          r1    r1    k5 ; k5 = "on_hide_next_wave_bt" (truncated)
+.line	651	call          r1     2     1
+.label	l11
+.line	653	self          r1    r0    k6 ; k6 = "remove_effects"
+.line	653	call          r1     2     1
+.line	654	gettable      r1    r0    k7 ; k7 = "thread"
+.line	654	self          r1    r1    k8 ; k8 = "AddThread"
+.line	662	closure       r3    f0
+.line	654	call          r1     3     1
+.line	663	return        r0     1
+
+.function	main/f34/f0
+
+.linedefined	654
+.lastlinedefined	662
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"is_move_forward"
+.constant	k1	true
+.constant	k2	"start_next_wave"
+.constant	k3	"ui"
+.constant	k4	"show_next_wave"
+.constant	k5	"move_heroes_forward"
+.constant	k6	false
+
+.line	655	settabup      u0    k0    k1 ; k1 = true
+.line	656	getupval      r0    u0
+.line	656	self          r0    r0    k2 ; k2 = "start_next_wave"
+.line	656	call          r0     2     2
+.line	657	gettabup      r1    u0    k3 ; k3 = "ui"
+.line	657	test          r1     0
+.line	657	jmp            0   l11
+.line	658	gettabup      r1    u0    k3 ; k3 = "ui"
+.line	658	self          r1    r1    k4 ; k4 = "show_next_wave"
+.line	658	call          r1     2     1
+.label	l11
+.line	660	getupval      r1    u0
+.line	660	self          r1    r1    k5 ; k5 = "move_heroes_forward"
+.line	660	move          r3    r0
+.line	660	call          r1     3     1
+.line	661	settabup      u0    k0    k6 ; k6 = false
+.line	662	return        r0     1
+
+.function	main/f35
+
+.linedefined	665
+.lastlinedefined	674
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"_target_selector"
+.constant	k1	"deactivate_use_hero"
+.constant	k2	"pairs"
+.constant	k3	"ui"
+.constant	k4	"heroes_buttons"
+.constant	k5	"animate_cancel"
+.constant	k6	"reset_select_manual_target"
+.constant	k7	"stop_animation"
+
+.line	666	gettable      r1    r0    k0 ; k0 = "_target_selector"
+.line	666	test          r1     0
+.line	666	jmp            0   l20
+.line	667	self          r1    r0    k1 ; k1 = "deactivate_use_hero"
+.line	667	call          r1     2     1
+.line	668	gettabup      r1    u0    k2 ; k2 = "pairs"
+.line	668	gettable      r2    r0    k3 ; k3 = "ui"
+.line	668	gettable      r2    r2    k4 ; k4 = "heroes_buttons"
+.line	668	call          r1     2     4
+.line	668	jmp            0   l15
+.label	l11
+.line	669	self          r6    r5    k5 ; k5 = "animate_cancel"
+.line	669	call          r6     2     1
+.line	670	self          r6    r5    k6 ; k6 = "reset_select_manual_" (truncated)
+.line	670	call          r6     2     1
+.label	l15
+.line	668	tforcall      r1     2
+.line	668	tforloop      r3   l11
+.line	672	gettable      r1    r0    k0 ; k0 = "_target_selector"
+.line	672	self          r1    r1    k7 ; k7 = "stop_animation"
+.line	672	call          r1     2     1
+.label	l20
+.line	674	return        r0     1
+
+.function	main/f36
+
+.linedefined	676
+.lastlinedefined	681
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"active"
+.constant	k1	false
+.constant	k2	"remove_effects"
+.constant	k3	"reset_target"
+
+.line	677	settable      r0    k0    k1 ; k1 = false
+.line	678	self          r1    r0    k2 ; k2 = "remove_effects"
+.line	678	call          r1     2     1
+.line	680	self          r1    r0    k3 ; k3 = "reset_target"
+.line	680	call          r1     2     1
+.line	681	return        r0     1
+
+.function	main/f37
+
+.linedefined	683
+.lastlinedefined	691
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	11	true
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	1	true
+
+.constant	k0	"def"
+.constant	k1	"unit_type"
+.constant	k2	"pet"
+.constant	k3	"inverted"
+.constant	k4	"titan"
+
+.line	684	gettable      r2    r1    k0 ; k0 = "def"
+.line	684	gettable      r2    r2    k1 ; k1 = "unit_type"
+.line	684	gettabup      r3    u0    k1 ; k1 = "unit_type"
+.line	684	gettable      r3    r3    k2 ; k2 = "pet"
+.line	684	eq             0    r2    r3
+.line	684	jmp            0   l13
+.line	685	getupval      r2    u1
+.line	685	move          r3    r1
+.line	685	gettable      r4    r0    k3 ; k3 = "inverted"
+.line	685	tailcall      r2     3
+.line	685	return        r2     0
+.line	685	jmp            0   l30
+.label	l13
+.line	686	gettable      r2    r1    k0 ; k0 = "def"
+.line	686	gettable      r2    r2    k1 ; k1 = "unit_type"
+.line	686	gettabup      r3    u0    k1 ; k1 = "unit_type"
+.line	686	gettable      r3    r3    k4 ; k4 = "titan"
+.line	686	eq             0    r2    r3
+.line	686	jmp            0   l25
+.line	687	getupval      r2    u2
+.line	687	move          r3    r1
+.line	687	gettable      r4    r0    k3 ; k3 = "inverted"
+.line	687	tailcall      r2     3
+.line	687	return        r2     0
+.line	687	jmp            0   l30
+.label	l25
+.line	689	getupval      r2    u3
+.line	689	move          r3    r1
+.line	689	gettable      r4    r0    k3 ; k3 = "inverted"
+.line	689	tailcall      r2     3
+.line	689	return        r2     0
+.label	l30
+.line	691	return        r0     1
+
+.function	main/f38
+
+.linedefined	694
+.lastlinedefined	724
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	11	true
+
+.constant	k0	"reuse_units"
+.constant	k1	"unit_id"
+.constant	k2	"create_unit_object"
+.constant	k3	"log"
+.constant	k4	"info"
+.constant	k5	"BSBattle reuse_unit"
+.constant	k6	"def"
+.constant	k7	"id"
+.constant	k8	"self_camp"
+.constant	k9	"BSBattle add_unit"
+.constant	k10	"assert"
+.constant	k11	"units"
+.constant	k12	"delegate"
+.constant	k13	"camp"
+.constant	k14	"right"
+.constant	k15	"set_dir"
+.constant	k16	-1
+.constant	k17	1
+.constant	k18	"is_alive"
+.constant	k19	"put_to_battle"
+.constant	k20	nil
+.constant	k21	"next"
+
+.line	695	gettable      r2    r0    k0 ; k0 = "reuse_units"
+.line	695	test          r2     0
+.line	695	jmp            0    l7
+.line	695	gettable      r2    r0    k0 ; k0 = "reuse_units"
+.line	695	gettable      r3    r1    k1 ; k1 = "unit_id"
+.line	695	gettable      r2    r2    r3
+.label	l7
+.line	696	testset       r3    r2     1
+.line	696	jmp            0   l12
+.line	696	self          r3    r0    k2 ; k2 = "create_unit_object"
+.line	696	move          r5    r1
+.line	696	call          r3     3     2
+.label	l12
+.line	697	test          r2     0
+.line	697	jmp            0   l23
+.line	698	gettabup      r4    u0    k3 ; k3 = "log"
+.line	698	gettable      r4    r4    k4 ; k4 = "info"
+.line	698	loadk         r5    k5 ; k5 = "BSBattle reuse_unit"
+.line	698	gettable      r6    r1    k1 ; k1 = "unit_id"
+.line	698	gettable      r7    r1    k6 ; k6 = "def"
+.line	698	gettable      r7    r7    k7 ; k7 = "id"
+.line	698	gettable      r8    r1    k8 ; k8 = "self_camp"
+.line	698	call          r4     5     1
+.line	698	jmp            0   l31
+.label	l23
+.line	700	gettabup      r4    u0    k3 ; k3 = "log"
+.line	700	gettable      r4    r4    k4 ; k4 = "info"
+.line	700	loadk         r5    k9 ; k9 = "BSBattle add_unit"
+.line	700	gettable      r6    r1    k1 ; k1 = "unit_id"
+.line	700	gettable      r7    r1    k6 ; k6 = "def"
+.line	700	gettable      r7    r7    k7 ; k7 = "id"
+.line	700	gettable      r8    r1    k8 ; k8 = "self_camp"
+.line	700	call          r4     5     1
+.label	l31
+.line	702	gettabup      r4    u0   k10 ; k10 = "assert"
+.line	702	gettable      r5    r0   k11 ; k11 = "units"
+.line	702	gettable      r6    r1    k1 ; k1 = "unit_id"
+.line	702	gettable      r5    r5    r6
+.line	702	not           r5    r5
+.line	702	call          r4     2     1
+.line	703	gettable      r4    r0   k11 ; k11 = "units"
+.line	703	gettable      r5    r1    k1 ; k1 = "unit_id"
+.line	703	settable      r4    r5    r3
+.line	704	settable      r1   k12    r3 ; k12 = "delegate"
+.line	706	gettable      r4    r1    k8 ; k8 = "self_camp"
+.line	706	gettabup      r5    u1   k13 ; k13 = "camp"
+.line	706	gettable      r5    r5   k14 ; k14 = "right"
+.line	706	eq             0    r4    r5
+.line	706	jmp            0   l50
+.line	707	self          r4    r3   k15 ; k15 = "set_dir"
+.line	707	loadk         r6   k16 ; k16 = -1
+.line	707	call          r4     3     1
+.line	707	jmp            0   l53
+.label	l50
+.line	709	self          r4    r3   k15 ; k15 = "set_dir"
+.line	709	loadk         r6   k17 ; k17 = 1
+.line	709	call          r4     3     1
+.label	l53
+.line	711	self          r4    r1   k18 ; k18 = "is_alive"
+.line	711	call          r4     2     2
+.line	711	test          r4     0
+.line	711	jmp            0   l61
+.line	712	self          r4    r3   k19 ; k19 = "put_to_battle"
+.line	712	move          r6    r0
+.line	712	call          r4     3     1
+.line	712	jmp            0   l64
+.label	l61
+.line	715	gettable      r4    r0   k11 ; k11 = "units"
+.line	715	gettable      r5    r1    k1 ; k1 = "unit_id"
+.line	715	settable      r4    r5   k20 ; k20 = nil
+.label	l64
+.line	718	gettable      r4    r0    k0 ; k0 = "reuse_units"
+.line	718	test          r4     0
+.line	718	jmp            0   l81
+.line	718	gettable      r4    r0    k0 ; k0 = "reuse_units"
+.line	718	gettable      r5    r1    k1 ; k1 = "unit_id"
+.line	718	gettable      r4    r4    r5
+.line	718	test          r4     0
+.line	718	jmp            0   l81
+.line	719	gettable      r4    r0    k0 ; k0 = "reuse_units"
+.line	719	gettable      r5    r1    k1 ; k1 = "unit_id"
+.line	719	settable      r4    r5   k20 ; k20 = nil
+.line	720	gettabup      r4    u0   k21 ; k21 = "next"
+.line	720	gettable      r5    r0    k0 ; k0 = "reuse_units"
+.line	720	call          r4     2     2
+.line	720	test          r4     1
+.line	720	jmp            0   l81
+.line	721	settable      r0    k0   k20 ; k20 = nil
+.label	l81
+.line	724	return        r0     1
+
+.function	main/f39
+
+.linedefined	728
+.lastlinedefined	730
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"units"
+
+.line	729	gettable      r2    r0    k0 ; k0 = "units"
+.line	729	gettable      r2    r2    r1
+.line	729	return        r2     2
+.line	730	return        r0     1
+
+.function	main/f40
+
+.linedefined	733
+.lastlinedefined	749
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	9	true
+.upvalue	null	0	false
+
+.constant	k0	"scale"
+.constant	k1	"dir"
+.constant	k2	1
+.constant	k3	2
+.constant	k4	"transform_world"
+.constant	k5	"Sandbox"
+.constant	k6	"Vector2f"
+.constant	k7	"origin"
+.constant	k8	"height"
+.constant	k9	"effects"
+.constant	k10	"add"
+.constant	k11	"def"
+.constant	k12	"container"
+
+.line	734	gettable      r2    r1    k0 ; k0 = "scale"
+.line	735	gettable      r3    r1    k0 ; k0 = "scale"
+.line	735	test          r3     1
+.line	735	jmp            0   l13
+.line	736	newtable      r3     2     0
+.line	736	gettable      r4    r1    k1 ; k1 = "dir"
+.line	736	test          r4     1
+.line	736	jmp            0   l10
+.line	736	loadk         r4    k2 ; k2 = 1
+.label	l10
+.line	736	loadk         r5    k2 ; k2 = 1
+.line	736	setlist       r3     2     1
+.line	736	move          r2    r3
+.label	l13
+.line	740	gettable      r3    r2    k2 ; k2 = 1
+.line	740	test          r3     1
+.line	740	jmp            0   l17
+.line	740	loadk         r3    k2 ; k2 = 1
+.label	l17
+.line	740	settable      r2    k2    r3 ; k2 = 1
+.line	741	gettable      r3    r2    k3 ; k3 = 2
+.line	741	test          r3     1
+.line	741	jmp            0   l22
+.line	741	loadk         r3    k2 ; k2 = 1
+.label	l22
+.line	741	settable      r2    k3    r3 ; k3 = 2
+.line	743	getupval      r3    u0
+.line	743	self          r3    r3    k4 ; k4 = "transform_world"
+.line	744	gettabup      r5    u1    k5 ; k5 = "Sandbox"
+.line	744	gettable      r5    r5    k6 ; k6 = "Vector2f"
+.line	744	gettable      r6    r1    k7 ; k7 = "origin"
+.line	744	gettable      r6    r6    k2 ; k2 = 1
+.line	744	gettable      r7    r1    k7 ; k7 = "origin"
+.line	744	gettable      r7    r7    k3 ; k3 = 2
+.line	744	call          r5     3     2
+.line	744	gettable      r6    r1    k8 ; k8 = "height"
+.line	743	call          r3     4     2
+.line	745	gettable      r4    r0    k9 ; k9 = "effects"
+.line	745	self          r4    r4   k10 ; k10 = "add"
+.line	745	gettable      r6    r1   k11 ; k11 = "def"
+.line	746	move          r7    r3
+.line	747	move          r8    r2
+.line	748	gettable      r9    r1   k12 ; k12 = "container"
+.line	745	tailcall      r4     6
+.line	748	return        r4     0
+.line	749	return        r0     1
+
+.function	main/f41
+
+.linedefined	752
+.lastlinedefined	757
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	4	true
+.upvalue	null	0	false
+
+.constant	k0	"table"
+.constant	k1	"insert"
+.constant	k2	"projectiles"
+.constant	k3	"put_to_battle"
+.constant	k4	"delegate"
+
+.line	753	getupval      r2    u0
+.line	753	move          r3    r1
+.line	753	call          r2     2     2
+.line	754	gettabup      r3    u1    k0 ; k0 = "table"
+.line	754	gettable      r3    r3    k1 ; k1 = "insert"
+.line	754	gettable      r4    r0    k2 ; k2 = "projectiles"
+.line	754	move          r5    r2
+.line	754	call          r3     3     1
+.line	755	self          r3    r2    k3 ; k3 = "put_to_battle"
+.line	755	move          r5    r0
+.line	755	call          r3     3     1
+.line	756	settable      r1    k4    r2 ; k4 = "delegate"
+.line	757	return        r0     1
+
+.function	main/f42
+
+.linedefined	759
+.lastlinedefined	763
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	5	true
+.upvalue	null	0	false
+
+.constant	k0	"table"
+.constant	k1	"insert"
+.constant	k2	"projectiles"
+.constant	k3	"put_to_battle"
+
+.line	760	getupval      r2    u0
+.line	760	move          r3    r1
+.line	760	call          r2     2     2
+.line	761	gettabup      r3    u1    k0 ; k0 = "table"
+.line	761	gettable      r3    r3    k1 ; k1 = "insert"
+.line	761	gettable      r4    r0    k2 ; k2 = "projectiles"
+.line	761	move          r5    r2
+.line	761	call          r3     3     1
+.line	762	self          r3    r2    k3 ; k3 = "put_to_battle"
+.line	762	move          r5    r0
+.line	762	call          r3     3     1
+.line	763	return        r0     1
+
+.function	main/f43
+
+.linedefined	765
+.lastlinedefined	773
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	6	true
+.upvalue	null	0	false
+
+.constant	k0	"effect"
+.constant	k1	"table"
+.constant	k2	"insert"
+.constant	k3	"projectiles"
+.constant	k4	"put_to_battle"
+.constant	k5	"delegate"
+
+.line	766	gettable      r2    r1    k0 ; k0 = "effect"
+.line	766	test          r2     1
+.line	766	jmp            0    l5
+.line	767	return        r0     1
+.label	l5
+.line	769	getupval      r2    u0
+.line	769	move          r3    r1
+.line	769	call          r2     2     2
+.line	770	gettabup      r3    u1    k1 ; k1 = "table"
+.line	770	gettable      r3    r3    k2 ; k2 = "insert"
+.line	770	gettable      r4    r0    k3 ; k3 = "projectiles"
+.line	770	move          r5    r2
+.line	770	call          r3     3     1
+.line	771	self          r3    r2    k4 ; k4 = "put_to_battle"
+.line	771	move          r5    r0
+.line	771	call          r3     3     1
+.line	772	settable      r1    k5    r2 ; k5 = "delegate"
+.line	773	return        r0     1
+
+.function	main/f44
+
+.linedefined	775
+.lastlinedefined	778
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"assert"
+.constant	k1	"units"
+.constant	k2	"id"
+.constant	k3	"add_chest"
+.constant	k4	"itm"
+.constant	k5	"idx"
+
+.line	776	gettabup      r2    u0    k0 ; k0 = "assert"
+.line	776	gettable      r3    r0    k1 ; k1 = "units"
+.line	776	gettable      r4    r1    k2 ; k2 = "id"
+.line	776	gettable      r3    r3    r4
+.line	776	call          r2     2     2
+.line	777	self          r3    r0    k3 ; k3 = "add_chest"
+.line	777	move          r5    r2
+.line	777	gettable      r6    r1    k4 ; k4 = "itm"
+.line	777	gettable      r7    r1    k5 ; k5 = "idx"
+.line	777	call          r3     5     1
+.line	778	return        r0     1
+
+.function	main/f45
+
+.linedefined	780
+.lastlinedefined	784
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"bg_fader"
+.constant	k1	"value"
+.constant	k2	1
+.constant	k3	"fade_use_count"
+.constant	k4	"log"
+.constant	k5	"debug"
+.constant	k6	"freeze_begin"
+
+.line	781	gettable      r1    r0    k0 ; k0 = "bg_fader"
+.line	781	settable      r1    k1    k2 ; k2 = 1
+.line	782	gettable      r1    r0    k0 ; k0 = "bg_fader"
+.line	782	gettable      r2    r0    k0 ; k0 = "bg_fader"
+.line	782	gettable      r2    r2    k3 ; k3 = "fade_use_count"
+.line	782	add           r2    r2    k2 ; k2 = 1
+.line	782	settable      r1    k3    r2 ; k3 = "fade_use_count"
+.line	783	gettabup      r1    u0    k4 ; k4 = "log"
+.line	783	gettable      r1    r1    k5 ; k5 = "debug"
+.line	783	loadk         r2    k6 ; k6 = "freeze_begin"
+.line	783	gettable      r3    r0    k0 ; k0 = "bg_fader"
+.line	783	gettable      r3    r3    k3 ; k3 = "fade_use_count"
+.line	783	call          r1     3     1
+.line	784	return        r0     1
+
+.function	main/f46
+
+.linedefined	786
+.lastlinedefined	793
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"bg_fader"
+.constant	k1	"fade_use_count"
+.constant	k2	1
+.constant	k3	0
+.constant	k4	"value"
+.constant	k5	"log"
+.constant	k6	"debug"
+.constant	k7	"freeze_end"
+
+.line	787	gettable      r1    r0    k0 ; k0 = "bg_fader"
+.line	787	gettable      r2    r0    k0 ; k0 = "bg_fader"
+.line	787	gettable      r2    r2    k1 ; k1 = "fade_use_count"
+.line	787	sub           r2    r2    k2 ; k2 = 1
+.line	787	settable      r1    k1    r2 ; k1 = "fade_use_count"
+.line	788	gettable      r1    r0    k0 ; k0 = "bg_fader"
+.line	788	gettable      r1    r1    k1 ; k1 = "fade_use_count"
+.line	788	lt             0    r1    k3 ; k3 = 0
+.line	788	jmp            0   l12
+.line	789	gettable      r1    r0    k0 ; k0 = "bg_fader"
+.line	789	settable      r1    k1    k3 ; k3 = 0
+.label	l12
+.line	791	gettable      r1    r0    k0 ; k0 = "bg_fader"
+.line	791	gettable      r2    r0    k0 ; k0 = "bg_fader"
+.line	791	gettable      r2    r2    k1 ; k1 = "fade_use_count"
+.line	791	le             0    r2    k3 ; k3 = 0
+.line	791	jmp            0   l20
+.line	791	loadk         r2    k3 ; k3 = 0
+.line	791	test          r2     1
+.line	791	jmp            0   l21
+.label	l20
+.line	791	loadk         r2    k2 ; k2 = 1
+.label	l21
+.line	791	settable      r1    k4    r2 ; k4 = "value"
+.line	792	gettabup      r1    u0    k5 ; k5 = "log"
+.line	792	gettable      r1    r1    k6 ; k6 = "debug"
+.line	792	loadk         r2    k7 ; k7 = "freeze_end"
+.line	792	gettable      r3    r0    k0 ; k0 = "bg_fader"
+.line	792	gettable      r3    r3    k1 ; k1 = "fade_use_count"
+.line	792	call          r1     3     1
+.line	793	return        r0     1
+
+.function	main/f47
+
+.linedefined	795
+.lastlinedefined	811
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"on_stop_battle"
+.constant	k1	"application"
+.constant	k2	"stat"
+.constant	k3	"sent_performance"
+.constant	k4	"battle"
+.constant	k5	"thread"
+.constant	k6	"AddThread"
+
+.line	796	self          r1    r0    k0 ; k0 = "on_stop_battle"
+.line	796	call          r1     2     1
+.line	798	gettabup      r1    u0    k1 ; k1 = "application"
+.line	798	gettable      r1    r1    k2 ; k2 = "stat"
+.line	798	self          r1    r1    k3 ; k3 = "sent_performance"
+.line	798	loadk         r3    k4 ; k4 = "battle"
+.line	798	call          r1     3     1
+.line	800	gettable      r1    r0    k5 ; k5 = "thread"
+.line	800	self          r1    r1    k6 ; k6 = "AddThread"
+.line	809	closure       r3    f0
+.line	800	call          r1     3     1
+.line	811	return        r0     1
+
+.function	main/f47/f0
+
+.linedefined	800
+.lastlinedefined	809
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	true
+
+.constant	k0	"pause"
+.constant	k1	0.5
+.constant	k2	"autoplay"
+.constant	k3	"on_next_btn"
+.constant	k4	"show_next_button"
+
+.line	801	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	801	loadk         r1    k1 ; k1 = 0.5
+.line	801	call          r0     2     1
+.line	802	gettabup      r0    u1    k2 ; k2 = "autoplay"
+.line	802	test          r0     0
+.line	802	jmp            0   l11
+.line	803	getupval      r0    u1
+.line	803	self          r0    r0    k3 ; k3 = "on_next_btn"
+.line	803	call          r0     2     1
+.line	803	jmp            0   l15
+.label	l11
+.line	805	getupval      r0    u1
+.line	805	self          r0    r0    k4 ; k4 = "show_next_button"
+.line	807	closure       r2    f0
+.line	805	call          r0     3     1
+.label	l15
+.line	809	return        r0     1
+
+.function	main/f47/f0/f0
+
+.linedefined	805
+.lastlinedefined	807
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	1	false
+
+.constant	k0	"on_next_btn"
+
+.line	806	getupval      r0    u0
+.line	806	self          r0    r0    k0 ; k0 = "on_next_btn"
+.line	806	call          r0     2     1
+.line	807	return        r0     1
+
+.function	main/f48
+
+.linedefined	813
+.lastlinedefined	819
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"_next_button_cont"
+.constant	k1	"application"
+.constant	k2	"size"
+.constant	k3	"height"
+.constant	k4	2
+.constant	k5	"width"
+.constant	k6	50
+.constant	k7	"Translate"
+
+.line	814	gettable      r1    r0    k0 ; k0 = "_next_button_cont"
+.line	814	test          r1     0
+.line	814	jmp            0   l18
+.line	815	gettabup      r1    u0    k1 ; k1 = "application"
+.line	815	gettable      r1    r1    k2 ; k2 = "size"
+.line	815	gettable      r1    r1    k3 ; k3 = "height"
+.line	815	div           r1    r1    k4 ; k4 = 2
+.line	816	gettabup      r2    u0    k1 ; k1 = "application"
+.line	816	gettable      r2    r2    k2 ; k2 = "size"
+.line	816	gettable      r2    r2    k5 ; k5 = "width"
+.line	816	sub           r2    r2    k6 ; k6 = 50
+.line	817	gettable      r3    r0    k0 ; k0 = "_next_button_cont"
+.line	817	newtable      r4     2     0
+.line	817	move          r5    r2
+.line	817	move          r6    r1
+.line	817	setlist       r4     2     1
+.line	817	settable      r3    k7    r4 ; k7 = "Translate"
+.label	l18
+.line	819	return        r0     1
+
+.function	main/f49
+
+.linedefined	820
+.lastlinedefined	857
+.numparams	2
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"application"
+.constant	k1	"size"
+.constant	k2	"height"
+.constant	k3	2
+.constant	k4	"width"
+.constant	k5	50
+.constant	k6	"Sandbox"
+.constant	k7	"Container"
+.constant	k8	"GetTransformModificator"
+.constant	k9	"Scale"
+.constant	k10	0.5
+.constant	k11	"Translate"
+.constant	k12	"new"
+.constant	k13	"ColorizedSprite"
+.constant	k14	"Image"
+.constant	k15	"images"
+.constant	k16	"battle"
+.constant	k17	"next_fight"
+.constant	k18	"Pos"
+.constant	k19	0
+.constant	k20	"AddObject"
+.constant	k21	"ControllerSpriteAlpha"
+.constant	k22	"Begin"
+.constant	k23	"End"
+.constant	k24	1
+.constant	k25	"Processor"
+.constant	k26	"Controller"
+.constant	k27	"Loop"
+.constant	k28	false
+.constant	k29	"Time"
+.constant	k30	"ControllerBidirect"
+.constant	k31	true
+.constant	k32	0.7
+.constant	k33	"Start"
+.constant	k34	"OnEnd"
+.constant	k35	"ui_layer"
+.constant	k36	"thread"
+.constant	k37	"AddThread"
+.constant	k38	"_next_button_cont"
+.constant	k39	"ui"
+.constant	k40	"on_show_next_wave_btn"
+.constant	k41	"LocalToGlobal"
+.constant	k42	"go_on"
+.constant	k43	"touch_handler"
+.constant	k44	"next_timeout"
+
+.line	821	gettabup      r2    u0    k0 ; k0 = "application"
+.line	821	gettable      r2    r2    k1 ; k1 = "size"
+.line	821	gettable      r2    r2    k2 ; k2 = "height"
+.line	821	div           r2    r2    k3 ; k3 = 2
+.line	822	gettabup      r3    u0    k0 ; k0 = "application"
+.line	822	gettable      r3    r3    k1 ; k1 = "size"
+.line	822	gettable      r3    r3    k4 ; k4 = "width"
+.line	822	sub           r3    r3    k5 ; k5 = 50
+.line	823	gettabup      r4    u0    k6 ; k6 = "Sandbox"
+.line	823	gettable      r4    r4    k7 ; k7 = "Container"
+.line	823	call          r4     1     2
+.line	824	self          r5    r4    k8 ; k8 = "GetTransformModifica" (truncated)
+.line	824	call          r5     2     2
+.line	824	settable      r5    k9   k10 ; k10 = 0.5
+.line	825	self          r5    r4    k8 ; k8 = "GetTransformModifica" (truncated)
+.line	825	call          r5     2     2
+.line	825	newtable      r6     2     0
+.line	825	move          r7    r3
+.line	825	move          r8    r2
+.line	825	setlist       r6     2     1
+.line	825	settable      r5   k11    r6 ; k11 = "Translate"
+.line	826	gettabup      r5    u1   k12 ; k12 = "new"
+.line	826	newtable      r6     1     2
+.line	826	gettabup      r7    u0    k6 ; k6 = "Sandbox"
+.line	826	gettable      r7    r7   k13 ; k13 = "ColorizedSprite"
+.line	826	call          r7     1     2
+.line	826	gettabup      r8    u0   k15 ; k15 = "images"
+.line	826	gettable      r8    r8   k16 ; k16 = "battle"
+.line	826	gettable      r8    r8   k17 ; k17 = "next_fight"
+.line	826	settable      r6   k14    r8 ; k14 = "Image"
+.line	826	newtable      r8     2     0
+.line	826	loadk         r9   k19 ; k19 = 0
+.line	826	loadk        r10   k19 ; k19 = 0
+.line	826	setlist       r8     2     1
+.line	826	settable      r6   k18    r8 ; k18 = "Pos"
+.line	826	setlist       r6     1     1
+.line	826	call          r5     2     2
+.line	827	self          r6    r4   k20 ; k20 = "AddObject"
+.line	827	move          r8    r5
+.line	827	call          r6     3     1
+.line	828	gettabup      r6    u1   k12 ; k12 = "new"
+.line	828	newtable      r7     1     2
+.line	828	gettabup      r8    u0    k6 ; k6 = "Sandbox"
+.line	828	gettable      r8    r8   k21 ; k21 = "ControllerSpriteAlph" (truncated)
+.line	828	move          r9    r5
+.line	828	call          r8     2     2
+.line	828	settable      r7   k22   k19 ; k19 = 0
+.line	828	settable      r7   k23   k24 ; k24 = 1
+.line	828	setlist       r7     1     1
+.line	828	call          r6     2     2
+.line	829	gettabup      r7    u1   k12 ; k12 = "new"
+.line	829	newtable      r8     1     3
+.line	829	gettabup      r9    u0    k6 ; k6 = "Sandbox"
+.line	829	gettable      r9    r9   k25 ; k25 = "Processor"
+.line	829	call          r9     1     2
+.line	829	settable      r8   k26    r6 ; k26 = "Controller"
+.line	830	settable      r8   k27   k28 ; k28 = false
+.line	830	settable      r8   k29   k10 ; k10 = 0.5
+.line	830	setlist       r8     1     1
+.line	829	call          r7     2     2
+.line	831	gettabup      r8    u1   k12 ; k12 = "new"
+.line	831	newtable      r9     1     2
+.line	831	gettabup     r10    u0    k6 ; k6 = "Sandbox"
+.line	831	gettable     r10   r10   k21 ; k21 = "ControllerSpriteAlph" (truncated)
+.line	831	move         r11    r5
+.line	831	call         r10     2     2
+.line	831	settable      r9   k22   k24 ; k24 = 1
+.line	831	settable      r9   k23   k10 ; k10 = 0.5
+.line	831	setlist       r9     1     1
+.line	831	call          r8     2     2
+.line	832	gettabup      r9    u1   k12 ; k12 = "new"
+.line	832	newtable     r10     1     3
+.line	832	gettabup     r11    u0    k6 ; k6 = "Sandbox"
+.line	832	gettable     r11   r11   k25 ; k25 = "Processor"
+.line	832	call         r11     1     2
+.line	832	gettabup     r12    u0    k6 ; k6 = "Sandbox"
+.line	832	gettable     r12   r12   k30 ; k30 = "ControllerBidirect"
+.line	832	move         r13    r8
+.line	832	call         r12     2     2
+.line	832	settable     r10   k26   r12 ; k26 = "Controller"
+.line	833	settable     r10   k27   k31 ; k31 = true
+.line	833	settable     r10   k29   k32 ; k32 = 0.7
+.line	833	setlist      r10     1     1
+.line	832	call          r9     2     2
+.line	834	self         r10    r7   k33 ; k33 = "Start"
+.line	834	call         r10     2     1
+.line	838	closure      r10    f0
+.line	838	settable      r7   k34   r10 ; k34 = "OnEnd"
+.line	839	gettable     r10    r0   k35 ; k35 = "ui_layer"
+.line	839	self         r10   r10   k20 ; k20 = "AddObject"
+.line	839	move         r12    r4
+.line	839	call         r10     3     1
+.line	840	gettable     r10    r0   k36 ; k36 = "thread"
+.line	840	self         r10   r10   k37 ; k37 = "AddThread"
+.line	840	move         r12    r7
+.line	840	call         r10     3     1
+.line	841	settable      r0   k38    r4 ; k38 = "_next_button_cont"
+.line	842	gettable     r10    r0   k39 ; k39 = "ui"
+.line	842	gettable     r10   r10   k40 ; k40 = "on_show_next_wave_bt" (truncated)
+.line	842	test         r10     0
+.line	842	jmp            0  l111
+.line	843	gettable     r10    r0   k39 ; k39 = "ui"
+.line	843	self         r10   r10   k40 ; k40 = "on_show_next_wave_bt" (truncated)
+.line	843	self         r12    r5   k41 ; k41 = "LocalToGlobal"
+.line	843	newtable     r14     2     0
+.line	843	loadk        r15   k19 ; k19 = 0
+.line	843	loadk        r16   k19 ; k19 = 0
+.line	843	setlist      r14     2     1
+.line	843	call         r12     3     0
+.line	843	call         r10     0     1
+.label	l111
+.line	851	closure      r10    f1
+.line	851	settable      r0   k42   r10 ; k42 = "go_on"
+.line	855	closure      r10    f2
+.line	855	settable      r0   k43   r10 ; k43 = "touch_handler"
+.line	856	settable      r0   k44    k3 ; k3 = 2
+.line	857	return        r0     1
+
+.function	main/f49/f0
+
+.linedefined	835
+.lastlinedefined	838
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	9	true
+.upvalue	null	0	true
+
+.constant	k0	"Start"
+.constant	k1	"thread"
+.constant	k2	"AddThread"
+
+.line	836	getupval      r0    u0
+.line	836	self          r0    r0    k0 ; k0 = "Start"
+.line	836	call          r0     2     1
+.line	837	gettabup      r0    u1    k1 ; k1 = "thread"
+.line	837	self          r0    r0    k2 ; k2 = "AddThread"
+.line	837	getupval      r2    u0
+.line	837	call          r0     3     1
+.line	838	return        r0     1
+
+.function	main/f49/f1
+
+.linedefined	845
+.lastlinedefined	851
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	1	true
+.upvalue	null	4	true
+.upvalue	null	0	true
+.upvalue	null	9	true
+
+.constant	k0	"RemoveFromScene"
+.constant	k1	"_next_button_cont"
+.constant	k2	nil
+.constant	k3	"Stop"
+
+.line	847	getupval      r0    u0
+.line	847	call          r0     1     1
+.line	848	getupval      r0    u1
+.line	848	self          r0    r0    k0 ; k0 = "RemoveFromScene"
+.line	848	call          r0     2     1
+.line	849	settabup      u2    k1    k2 ; k2 = nil
+.line	850	getupval      r0    u3
+.line	850	self          r0    r0    k3 ; k3 = "Stop"
+.line	850	call          r0     2     1
+.line	851	return        r0     1
+
+.function	main/f49/f2
+
+.linedefined	852
+.lastlinedefined	855
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"go_on"
+.constant	k1	"ui_event_sound"
+.constant	k2	"tap_gui"
+
+.line	853	gettabup      r1    u0    k0 ; k0 = "go_on"
+.line	853	call          r1     1     1
+.line	854	gettabup      r1    u1    k1 ; k1 = "ui_event_sound"
+.line	854	loadk         r2    k2 ; k2 = "tap_gui"
+.line	854	call          r1     2     1
+.line	855	return        r0     1
+
+.function	main/f50
+
+.linedefined	859
+.lastlinedefined	877
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	true
+.upvalue	null	11	true
+
+.constant	k0	"on_stop_battle"
+.constant	k1	"complete"
+.constant	k2	true
+.constant	k3	"ui"
+.constant	k4	"on_complete"
+.constant	k5	"model"
+.constant	k6	"is_canceled"
+.constant	k7	"thread"
+.constant	k8	"AddThread"
+
+.line	860	self          r2    r0    k0 ; k0 = "on_stop_battle"
+.line	860	call          r2     2     1
+.line	861	settable      r0    k1    k2 ; k2 = true
+.line	864	gettable      r2    r0    k3 ; k3 = "ui"
+.line	864	test          r2     0
+.line	864	jmp            0   l24
+.line	864	gettable      r2    r0    k3 ; k3 = "ui"
+.line	864	gettable      r2    r2    k4 ; k4 = "on_complete"
+.line	864	test          r2     0
+.line	864	jmp            0   l24
+.line	865	gettable      r2    r0    k5 ; k5 = "model"
+.line	865	self          r2    r2    k6 ; k6 = "is_canceled"
+.line	865	call          r2     2     2
+.line	865	test          r2     0
+.line	865	jmp            0   l20
+.line	866	gettable      r2    r0    k3 ; k3 = "ui"
+.line	866	self          r2    r2    k4 ; k4 = "on_complete"
+.line	866	call          r2     2     1
+.line	866	jmp            0   l24
+.label	l20
+.line	868	gettable      r2    r0    k7 ; k7 = "thread"
+.line	868	self          r2    r2    k8 ; k8 = "AddThread"
+.line	874	closure       r4    f0
+.line	868	call          r2     3     1
+.label	l24
+.line	877	return        r0     1
+
+.function	main/f50/f0
+
+.linedefined	868
+.lastlinedefined	874
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	1	false
+.upvalue	null	0	true
+
+.constant	k0	"pause"
+.constant	k1	1
+.constant	k2	"battle_result_code"
+.constant	k3	"win"
+.constant	k4	3
+.constant	k5	"ui"
+.constant	k6	"on_complete"
+
+.line	869	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	869	loadk         r1    k1 ; k1 = 1
+.line	869	call          r0     2     1
+.line	870	getupval      r0    u1
+.line	870	test          r0     0
+.line	870	jmp            0   l15
+.line	870	getupval      r0    u1
+.line	870	gettabup      r1    u2    k2 ; k2 = "battle_result_code"
+.line	870	gettable      r1    r1    k3 ; k3 = "win"
+.line	870	eq             0    r0    r1
+.line	870	jmp            0   l15
+.line	871	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	871	loadk         r1    k4 ; k4 = 3
+.line	871	call          r0     2     1
+.label	l15
+.line	873	gettabup      r0    u3    k5 ; k5 = "ui"
+.line	873	self          r0    r0    k6 ; k6 = "on_complete"
+.line	873	call          r0     2     1
+.line	874	return        r0     1
+
+.function	main/f51
+
+.linedefined	879
+.lastlinedefined	888
+.numparams	4
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"thread"
+.constant	k1	"AddThread"
+
+.line	880	gettable      r4    r0    k0 ; k0 = "thread"
+.line	880	self          r4    r4    k1 ; k1 = "AddThread"
+.line	887	closure       r6    f0
+.line	880	call          r4     3     1
+.line	888	return        r0     1
+
+.function	main/f51/f0
+
+.linedefined	880
+.lastlinedefined	887
+.numparams	0
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	2	true
+.upvalue	null	0	true
+.upvalue	null	3	true
+
+.constant	k0	1
+.constant	k1	"pause"
+.constant	k2	"set_camera_offset"
+.constant	k3	0
+
+.line	881	loadk         r0    k0 ; k0 = 1
+.line	881	getupval      r1    u0
+.line	881	loadk         r2    k0 ; k0 = 1
+.line	881	forprep       r0   l21
+.label	l5
+.line	882	gettabup      r4    u1    k1 ; k1 = "pause"
+.line	882	getupval      r5    u2
+.line	882	call          r4     2     1
+.line	883	getupval      r4    u3
+.line	883	self          r4    r4    k2 ; k2 = "set_camera_offset"
+.line	883	loadk         r6    k3 ; k3 = 0
+.line	883	getupval      r7    u4
+.line	883	call          r4     4     1
+.line	884	gettabup      r4    u1    k1 ; k1 = "pause"
+.line	884	getupval      r5    u2
+.line	884	call          r4     2     1
+.line	885	getupval      r4    u3
+.line	885	self          r4    r4    k2 ; k2 = "set_camera_offset"
+.line	885	loadk         r6    k3 ; k3 = 0
+.line	885	loadk         r7    k3 ; k3 = 0
+.line	885	call          r4     4     1
+.label	l21
+.line	881	forloop       r0    l5
+.line	887	return        r0     1
+
+.function	main/f52
+
+.linedefined	890
+.lastlinedefined	895
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"autoplay"
+.constant	k1	"active"
+.constant	k2	"go_on"
+
+.line	891	gettable      r1    r0    k0 ; k0 = "autoplay"
+.line	891	not           r1    r1
+.line	891	settable      r0    k0    r1 ; k0 = "autoplay"
+.line	892	gettable      r1    r0    k1 ; k1 = "active"
+.line	892	test          r1     1
+.line	892	jmp            0   l12
+.line	892	gettable      r1    r0    k2 ; k2 = "go_on"
+.line	892	test          r1     0
+.line	892	jmp            0   l12
+.line	893	gettable      r1    r0    k2 ; k2 = "go_on"
+.line	893	call          r1     1     1
+.label	l12
+.line	895	return        r0     1
+
+.function	main/f53
+
+.linedefined	898
+.lastlinedefined	899
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.line	899	return        r0     1
+
+.function	main/f54
+
+.linedefined	901
+.lastlinedefined	950
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"background"
+.constant	k1	"Clear"
+.constant	k2	"application"
+.constant	k3	"app"
+.constant	k4	"GetDistortion"
+.constant	k5	"Scene"
+.constant	k6	nil
+.constant	k7	"container"
+.constant	k8	"units"
+.constant	k9	"pairs"
+.constant	k10	"table"
+.constant	k11	"insert"
+.constant	k12	"ipairs"
+.constant	k13	"discard"
+.constant	k14	"effects"
+.constant	k15	"destroy"
+.constant	k16	"model"
+.constant	k17	"delegate"
+.constant	k18	"ui_layer"
+.constant	k19	"ui_scene"
+.constant	k20	"scene"
+.constant	k21	"root"
+.constant	k22	"screen_scene"
+.constant	k23	"_target_selector"
+.constant	k24	"thread"
+.constant	k25	"Update"
+.constant	k26	0
+.constant	k27	"main_thread"
+
+.line	902	gettable      r1    r0    k0 ; k0 = "background"
+.line	902	self          r1    r1    k1 ; k1 = "Clear"
+.line	902	call          r1     2     1
+.line	903	gettabup      r1    u0    k2 ; k2 = "application"
+.line	903	gettable      r1    r1    k3 ; k3 = "app"
+.line	903	self          r1    r1    k4 ; k4 = "GetDistortion"
+.line	903	call          r1     2     2
+.line	903	settable      r1    k5    k6 ; k6 = nil
+.line	904	gettable      r1    r0    k7 ; k7 = "container"
+.line	904	self          r1    r1    k1 ; k1 = "Clear"
+.line	904	call          r1     2     1
+.line	906	newtable      r1     0     0
+.line	907	gettable      r2    r0    k8 ; k8 = "units"
+.line	907	test          r2     0
+.line	907	jmp            0   l27
+.line	908	gettabup      r2    u0    k9 ; k9 = "pairs"
+.line	908	gettable      r3    r0    k8 ; k8 = "units"
+.line	908	call          r2     2     4
+.line	908	jmp            0   l25
+.label	l20
+.line	909	gettabup      r7    u0   k10 ; k10 = "table"
+.line	909	gettable      r7    r7   k11 ; k11 = "insert"
+.line	909	move          r8    r1
+.line	909	move          r9    r6
+.line	909	call          r7     3     1
+.label	l25
+.line	908	tforcall      r2     2
+.line	908	tforloop      r4   l20
+.label	l27
+.line	912	gettabup      r2    u0   k12 ; k12 = "ipairs"
+.line	912	move          r3    r1
+.line	912	call          r2     2     4
+.line	912	jmp            0   l33
+.label	l31
+.line	913	self          r7    r6   k13 ; k13 = "discard"
+.line	913	call          r7     2     1
+.label	l33
+.line	912	tforcall      r2     2
+.line	912	tforloop      r4   l31
+.line	916	newtable      r2     0     0
+.line	916	settable      r0    k8    r2 ; k8 = "units"
+.line	917	gettable      r2    r0   k14 ; k14 = "effects"
+.line	917	test          r2     0
+.line	917	jmp            0   l44
+.line	918	gettable      r2    r0   k14 ; k14 = "effects"
+.line	918	self          r2    r2   k15 ; k15 = "destroy"
+.line	918	call          r2     2     1
+.line	919	settable      r0   k14    k6 ; k6 = nil
+.label	l44
+.line	921	gettable      r2    r0   k16 ; k16 = "model"
+.line	921	test          r2     0
+.line	921	jmp            0   l50
+.line	922	gettable      r2    r0   k16 ; k16 = "model"
+.line	922	settable      r2   k17    k6 ; k6 = nil
+.line	923	settable      r0   k16    k6 ; k6 = nil
+.label	l50
+.line	925	gettable      r2    r0   k18 ; k18 = "ui_layer"
+.line	925	test          r2     0
+.line	925	jmp            0   l56
+.line	926	gettable      r2    r0   k18 ; k18 = "ui_layer"
+.line	926	self          r2    r2    k1 ; k1 = "Clear"
+.line	926	call          r2     2     1
+.label	l56
+.line	928	gettable      r2    r0   k19 ; k19 = "ui_scene"
+.line	928	test          r2     0
+.line	928	jmp            0   l62
+.line	929	gettable      r2    r0   k19 ; k19 = "ui_scene"
+.line	929	self          r2    r2    k1 ; k1 = "Clear"
+.line	929	call          r2     2     1
+.label	l62
+.line	931	gettable      r2    r0   k20 ; k20 = "scene"
+.line	931	test          r2     0
+.line	931	jmp            0   l68
+.line	932	gettable      r2    r0   k20 ; k20 = "scene"
+.line	932	self          r2    r2    k1 ; k1 = "Clear"
+.line	932	call          r2     2     1
+.label	l68
+.line	934	gettable      r2    r0   k21 ; k21 = "root"
+.line	934	test          r2     0
+.line	934	jmp            0   l74
+.line	935	gettable      r2    r0   k21 ; k21 = "root"
+.line	935	self          r2    r2    k1 ; k1 = "Clear"
+.line	935	call          r2     2     1
+.label	l74
+.line	937	gettable      r2    r0   k22 ; k22 = "screen_scene"
+.line	937	test          r2     0
+.line	937	jmp            0   l80
+.line	938	gettable      r2    r0   k22 ; k22 = "screen_scene"
+.line	938	self          r2    r2    k1 ; k1 = "Clear"
+.line	938	call          r2     2     1
+.label	l80
+.line	940	gettable      r2    r0   k23 ; k23 = "_target_selector"
+.line	940	test          r2     0
+.line	940	jmp            0   l87
+.line	941	gettable      r2    r0   k23 ; k23 = "_target_selector"
+.line	941	self          r2    r2   k15 ; k15 = "destroy"
+.line	941	call          r2     2     1
+.line	942	settable      r0   k23    k6 ; k6 = nil
+.label	l87
+.line	944	gettable      r2    r0   k24 ; k24 = "thread"
+.line	944	test          r2     0
+.line	944	jmp            0   l98
+.line	945	gettable      r2    r0   k24 ; k24 = "thread"
+.line	945	self          r2    r2    k1 ; k1 = "Clear"
+.line	945	call          r2     2     1
+.line	946	gettable      r2    r0   k24 ; k24 = "thread"
+.line	946	self          r2    r2   k25 ; k25 = "Update"
+.line	946	loadk         r4   k26 ; k26 = 0
+.line	946	call          r2     3     1
+.line	947	settable      r0   k24    k6 ; k6 = nil
+.label	l98
+.line	949	settable      r0   k27    k6 ; k6 = nil
+.line	950	return        r0     1
+
+.function	main/f55
+
+.linedefined	952
+.lastlinedefined	968
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"_target_units"
+.constant	k1	"_target_selector"
+.constant	k2	"owner"
+.constant	k3	"model"
+.constant	k4	"ipairs"
+
+.line	953	gettable      r2    r0    k0 ; k0 = "_target_units"
+.line	953	test          r2     0
+.line	953	jmp            0   l25
+.line	954	loadbool      r2     1     0
+.line	955	gettable      r3    r0    k1 ; k1 = "_target_selector"
+.line	955	test          r3     0
+.line	955	jmp            0   l14
+.line	956	gettable      r3    r0    k1 ; k1 = "_target_selector"
+.line	956	gettable      r3    r3    k2 ; k2 = "owner"
+.line	956	gettable      r4    r1    k3 ; k3 = "model"
+.line	956	eq             0    r3    r4
+.line	956	jmp            0   l14
+.line	957	loadbool      r2     0     0
+.label	l14
+.line	960	gettabup      r3    u0    k4 ; k4 = "ipairs"
+.line	960	gettable      r4    r0    k0 ; k0 = "_target_units"
+.line	960	call          r3     2     4
+.line	960	jmp            0   l22
+.label	l18
+.line	961	gettable      r8    r1    k3 ; k3 = "model"
+.line	961	eq             0    r8    r7
+.line	961	jmp            0   l22
+.line	962	loadbool      r2     0     0
+.label	l22
+.line	960	tforcall      r3     2
+.line	960	tforloop      r5   l18
+.line	965	return        r2     2
+.label	l25
+.line	967	loadbool      r2     0     0
+.line	967	return        r2     2
+.line	968	return        r0     1
+
+.function	main/f56
+
+.linedefined	970
+.lastlinedefined	979
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	13	true
+
+.constant	k0	"_target_units"
+.constant	k1	nil
+.constant	k2	"_target_selector"
+.constant	k3	"destroy"
+.constant	k4	"put_to_scene"
+.constant	k5	"scene"
+.constant	k6	"freeze_begin"
+
+.line	971	settable      r0    k0    k1 ; k1 = nil
+.line	972	gettable      r3    r0    k2 ; k2 = "_target_selector"
+.line	972	test          r3     0
+.line	972	jmp            0    l8
+.line	973	gettable      r3    r0    k2 ; k2 = "_target_selector"
+.line	973	self          r3    r3    k3 ; k3 = "destroy"
+.line	973	call          r3     2     1
+.label	l8
+.line	975	getupval      r3    u0
+.line	975	move          r4    r0
+.line	975	move          r5    r1
+.line	975	call          r3     3     2
+.line	975	settable      r0    k2    r3 ; k2 = "_target_selector"
+.line	976	gettable      r3    r0    k2 ; k2 = "_target_selector"
+.line	976	self          r3    r3    k4 ; k4 = "put_to_scene"
+.line	976	gettable      r5    r0    k5 ; k5 = "scene"
+.line	976	call          r3     3     1
+.line	978	self          r3    r0    k6 ; k6 = "freeze_begin"
+.line	978	call          r3     2     1
+.line	979	return        r0     1
+
+.function	main/f57
+
+.linedefined	981
+.lastlinedefined	992
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"_target_units"
+.constant	k1	nil
+.constant	k2	"_target_selector"
+.constant	k3	"active"
+.constant	k4	"destroyed"
+.constant	k5	"freeze_end"
+.constant	k6	true
+
+.line	982	loadbool      r1     1     0
+.line	983	settable      r0    k0    k1 ; k1 = nil
+.line	984	gettable      r2    r0    k2 ; k2 = "_target_selector"
+.line	984	test          r2     0
+.line	984	jmp            0   l17
+.line	985	gettable      r2    r0    k2 ; k2 = "_target_selector"
+.line	985	gettable      r2    r2    k3 ; k3 = "active"
+.line	985	not           r1    r2
+.line	986	gettable      r2    r0    k2 ; k2 = "_target_selector"
+.line	986	gettable      r2    r2    k4 ; k4 = "destroyed"
+.line	986	test          r2     1
+.line	986	jmp            0   l15
+.line	987	self          r2    r0    k5 ; k5 = "freeze_end"
+.line	987	call          r2     2     1
+.label	l15
+.line	989	gettable      r2    r0    k2 ; k2 = "_target_selector"
+.line	989	settable      r2    k4    k6 ; k6 = true
+.label	l17
+.line	991	return        r1     2
+.line	992	return        r0     1
+
+.function	main/f58
+
+.linedefined	994
+.lastlinedefined	1000
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"_target_selector"
+.constant	k1	"need_move"
+.constant	k2	"move"
+.constant	k3	"scene"
+.constant	k4	"GlobalToLocal"
+
+.line	995	gettable      r4    r0    k0 ; k0 = "_target_selector"
+.line	995	test          r4     0
+.line	995	jmp            0   l18
+.line	996	test          r3     0
+.line	996	jmp            0   l11
+.line	996	gettable      r4    r0    k0 ; k0 = "_target_selector"
+.line	996	self          r4    r4    k1 ; k1 = "need_move"
+.line	996	call          r4     2     2
+.line	996	test          r4     0
+.line	996	jmp            0   l18
+.label	l11
+.line	997	gettable      r4    r0    k0 ; k0 = "_target_selector"
+.line	997	self          r4    r4    k2 ; k2 = "move"
+.line	997	gettable      r6    r0    k3 ; k3 = "scene"
+.line	997	self          r6    r6    k4 ; k4 = "GlobalToLocal"
+.line	997	move          r8    r2
+.line	997	call          r6     3     0
+.line	997	call          r4     0     1
+.label	l18
+.line	1000	return        r0     1
+
+.function	main/f59
+
+.linedefined	1002
+.lastlinedefined	1007
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"_target_selector"
+.constant	k1	"destroyed"
+.constant	k2	"position"
+
+.line	1003	gettable      r1    r0    k0 ; k0 = "_target_selector"
+.line	1003	test          r1     0
+.line	1003	jmp            0    l8
+.line	1003	gettable      r1    r0    k0 ; k0 = "_target_selector"
+.line	1003	gettable      r1    r1    k1 ; k1 = "destroyed"
+.line	1003	test          r1     0
+.line	1003	jmp            0   l10
+.label	l8
+.line	1004	loadnil       r1     0
+.line	1004	return        r1     2
+.label	l10
+.line	1006	gettable      r1    r0    k0 ; k0 = "_target_selector"
+.line	1006	self          r1    r1    k2 ; k2 = "position"
+.line	1006	tailcall      r1     2
+.line	1006	return        r1     0
+.line	1007	return        r0     1
+
+.function	main/f60
+
+.linedefined	1009
+.lastlinedefined	1011
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.line	1011	return        r0     1
+
+.function	main/f61
+
+.linedefined	1013
+.lastlinedefined	1015
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"ui"
+.constant	k1	"update_auras"
+
+.line	1014	gettable      r2    r0    k0 ; k0 = "ui"
+.line	1014	self          r2    r2    k1 ; k1 = "update_auras"
+.line	1014	call          r2     2     1
+.line	1015	return        r0     1
+
+.function	main/f62
+
+.linedefined	1017
+.lastlinedefined	1019
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"_target_speed"
+
+.line	1018	gettable      r1    r0    k0 ; k0 = "_target_speed"
+.line	1018	return        r1     2
+.line	1019	return        r0     1
+
+.function	main/f63
+
+.linedefined	1021
+.lastlinedefined	1023
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"_target_speed"
+
+.line	1022	settable      r0    k0    r1 ; k0 = "_target_speed"
+.line	1023	return        r0     1
+
+.function	main/f64
+
+.linedefined	1027
+.lastlinedefined	1039
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	14	true
+.upvalue	null	15	true
+.upvalue	null	13	true
+.upvalue	null	19	true
+
+.constant	k0	"preload_resources"
+.constant	k1	"model"
+.constant	k2	"add_delayed_file"
+.constant	k3	"get_background_file"
+.constant	k4	"start_iterate_loader"
+.constant	k5	"_resources_loader"
+.constant	k6	"load"
+
+.line	1028	getupval      r3    u0
+.line	1028	move          r4    r2
+.line	1028	call          r3     2     2
+.line	1029	gettabup      r4    u1    k0 ; k0 = "preload_resources"
+.line	1029	call          r4     1     1
+.line	1030	gettabup      r4    u2    k0 ; k0 = "preload_resources"
+.line	1030	call          r4     1     1
+.line	1031	gettable      r4    r0    k1 ; k1 = "model"
+.line	1031	self          r4    r4    k0 ; k0 = "preload_resources"
+.line	1031	move          r6    r3
+.line	1031	call          r4     3     1
+.line	1032	getupval      r4    u3
+.line	1032	test          r4     0
+.line	1032	jmp            0   l25
+.line	1032	test          r1     1
+.line	1032	jmp            0   l25
+.line	1033	self          r4    r3    k2 ; k2 = "add_delayed_file"
+.line	1033	self          r6    r0    k3 ; k3 = "get_background_file"
+.line	1033	call          r6     2     0
+.line	1033	call          r4     0     1
+.line	1034	self          r4    r3    k4 ; k4 = "start_iterate_loader"
+.line	1034	call          r4     2     1
+.line	1035	settable      r0    k5    r3 ; k5 = "_resources_loader"
+.line	1035	jmp            0   l27
+.label	l25
+.line	1037	self          r4    r3    k6 ; k6 = "load"
+.line	1037	call          r4     2     1
+.label	l27
+.line	1039	return        r0     1
+
+.function	main/f65
+
+.linedefined	1041
+.lastlinedefined	1043
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"_resources_loader"
+
+.line	1042	gettable      r1    r0    k0 ; k0 = "_resources_loader"
+.line	1042	not           r1    r1
+.line	1042	return        r1     2
+.line	1043	return        r0     1
+
+.function	main/f66
+
+.linedefined	1045
+.lastlinedefined	1049
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"units"
+.constant	k2	"update_relic"
+
+.line	1046	gettabup      r1    u0    k0 ; k0 = "pairs"
+.line	1046	gettable      r2    r0    k1 ; k1 = "units"
+.line	1046	call          r1     2     4
+.line	1046	jmp            0    l7
+.label	l5
+.line	1047	self          r6    r5    k2 ; k2 = "update_relic"
+.line	1047	call          r6     2     1
+.label	l7
+.line	1046	tforcall      r1     2
+.line	1046	tforloop      r3    l5
+.line	1049	return        r0     1
+
+.function	main/f67
+
+.linedefined	1052
+.lastlinedefined	1065
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"autoplay"
+.constant	k1	"model"
+.constant	k2	"running"
+.constant	k3	"active"
+.constant	k4	"_autoplay_tick"
+.constant	k5	"tick"
+.constant	k6	"foreach_alive_unit"
+.constant	k7	"player_camp"
+.constant	k8	"can_cast_manual"
+.constant	k9	"log"
+.constant	k10	"debug"
+.constant	k11	"tag"
+.constant	k12	"[autoplay]"
+.constant	k13	"unit cast manual skill"
+.constant	k14	"unit_id"
+.constant	k15	"at"
+.constant	k16	"emmit_cast_manual_skill"
+
+.line	1053	gettable      r2    r0    k0 ; k0 = "autoplay"
+.line	1053	test          r2     0
+.line	1053	jmp            0   l46
+.line	1053	gettable      r2    r0    k1 ; k1 = "model"
+.line	1053	gettable      r2    r2    k2 ; k2 = "running"
+.line	1053	test          r2     0
+.line	1053	jmp            0   l46
+.line	1053	gettable      r2    r0    k3 ; k3 = "active"
+.line	1053	test          r2     0
+.line	1053	jmp            0   l46
+.line	1054	gettable      r2    r0    k4 ; k4 = "_autoplay_tick"
+.line	1054	test          r2     0
+.line	1054	jmp            0   l20
+.line	1054	gettable      r2    r0    k4 ; k4 = "_autoplay_tick"
+.line	1054	gettable      r3    r0    k1 ; k1 = "model"
+.line	1054	gettable      r3    r3    k5 ; k5 = "tick"
+.line	1054	eq             0    r2    r3
+.line	1054	jmp            0   l20
+.line	1055	return        r0     1
+.label	l20
+.line	1057	gettable      r2    r0    k1 ; k1 = "model"
+.line	1057	gettable      r2    r2    k5 ; k5 = "tick"
+.line	1057	settable      r0    k4    r2 ; k4 = "_autoplay_tick"
+.line	1058	gettable      r2    r0    k1 ; k1 = "model"
+.line	1058	self          r2    r2    k6 ; k6 = "foreach_alive_unit"
+.line	1058	gettable      r4    r0    k1 ; k1 = "model"
+.line	1058	gettable      r4    r4    k7 ; k7 = "player_camp"
+.line	1058	call          r2     3     4
+.line	1058	jmp            0   l44
+.label	l29
+.line	1059	gettable      r6    r5    k8 ; k8 = "can_cast_manual"
+.line	1059	test          r6     0
+.line	1059	jmp            0   l44
+.line	1060	gettabup      r6    u0    k9 ; k9 = "log"
+.line	1060	gettable      r6    r6   k10 ; k10 = "debug"
+.line	1060	gettabup      r7    u0   k11 ; k11 = "tag"
+.line	1060	loadk         r8   k12 ; k12 = "[autoplay]"
+.line	1060	loadk         r9   k13 ; k13 = "unit cast manual ski" (truncated)
+.line	1060	gettable     r10    r5   k14 ; k14 = "unit_id"
+.line	1060	loadk        r11   k15 ; k15 = "at"
+.line	1060	gettable     r12    r0    k1 ; k1 = "model"
+.line	1060	gettable     r12   r12    k5 ; k5 = "tick"
+.line	1060	call          r6     7     1
+.line	1061	self          r6    r5   k16 ; k16 = "emmit_cast_manual_sk" (truncated)
+.line	1061	call          r6     2     1
+.label	l44
+.line	1058	tforcall      r2     1
+.line	1058	tforloop      r4   l29
+.label	l46
+.line	1065	return        r0     1
+
+.function	main/f68
+
+.linedefined	1067
+.lastlinedefined	1082
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/battle/battle.lua"
+
+.constant	k0	"thread"
+.constant	k1	"Speed"
+.constant	k2	"_target_speed"
+.constant	k3	0.5
+
+.line	1068	gettable      r2    r0    k0 ; k0 = "thread"
+.line	1068	gettable      r2    r2    k1 ; k1 = "Speed"
+.line	1069	gettable      r3    r0    k2 ; k2 = "_target_speed"
+.line	1069	lt             0    r2    r3
+.line	1069	jmp            0   l15
+.line	1070	mul           r3    r1    k3 ; k3 = 0.5
+.line	1070	add           r2    r2    r3
+.line	1071	gettable      r3    r0    k2 ; k2 = "_target_speed"
+.line	1071	le             0    r3    r2
+.line	1071	jmp            0   l12
+.line	1072	gettable      r2    r0    k2 ; k2 = "_target_speed"
+.label	l12
+.line	1074	gettable      r3    r0    k0 ; k0 = "thread"
+.line	1074	settable      r3    k1    r2 ; k1 = "Speed"
+.line	1074	jmp            0   l25
+.label	l15
+.line	1075	gettable      r3    r0    k2 ; k2 = "_target_speed"
+.line	1075	lt             0    r3    r2
+.line	1075	jmp            0   l25
+.line	1076	sub           r2    r2    r1
+.line	1077	gettable      r3    r0    k2 ; k2 = "_target_speed"
+.line	1077	le             0    r2    r3
+.line	1077	jmp            0   l23
+.line	1078	gettable      r2    r0    k2 ; k2 = "_target_speed"
+.label	l23
+.line	1080	gettable      r3    r0    k0 ; k0 = "thread"
+.line	1080	settable      r3    k1    r2 ; k1 = "Speed"
+.label	l25
+.line	1082	return        r0     1
+
+.function	main/f69
+
+.linedefined	1084
+.lastlinedefined	1086
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	18	true
+
+.constant	k0	"popups"
+.constant	k1	"add_offset"
+
+.line	1085	gettable      r3    r0    k0 ; k0 = "popups"
+.line	1085	self          r3    r3    k1 ; k1 = "add_offset"
+.line	1085	getupval      r5    u0
+.line	1085	unm           r6    r1
+.line	1085	move          r7    r2
+.line	1085	call          r5     3     0
+.line	1085	call          r3     0     1
+.line	1086	return        r0     1
+
+.function	main/f70
+
+.linedefined	1088
+.lastlinedefined	1106
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"battle"
+.constant	k1	"Background"
+.constant	k2	"background"
+.constant	k3	"IsReady"
+.constant	k4	"get_default_background"
+.constant	k5	"Width"
+.constant	k6	"Height"
+.constant	k7	"SetSize"
+.constant	k8	"_default_bg"
+.constant	k9	"new"
+.constant	k10	"Sandbox"
+.constant	k11	"Sprite"
+.constant	k12	"Image"
+.constant	k13	"Pos"
+.constant	k14	0
+.constant	k15	"background_container"
+.constant	k16	"AddObject"
+
+.line	1089	gettabup      r1    u0    k0 ; k0 = "battle"
+.line	1089	gettable      r1    r1    k1 ; k1 = "Background"
+.line	1089	test          r1     1
+.line	1089	jmp            0    l6
+.line	1090	return        r0     1
+.label	l6
+.line	1093	gettable      r1    r0    k2 ; k2 = "background"
+.line	1093	self          r1    r1    k3 ; k3 = "IsReady"
+.line	1093	call          r1     2     2
+.line	1093	test          r1     0
+.line	1093	jmp            0   l12
+.line	1094	return        r0     1
+.label	l12
+.line	1097	self          r1    r0    k4 ; k4 = "get_default_backgrou" (truncated)
+.line	1097	call          r1     2     2
+.line	1098	gettable      r2    r1    k5 ; k5 = "Width"
+.line	1099	gettable      r3    r1    k6 ; k6 = "Height"
+.line	1100	gettable      r4    r0    k2 ; k2 = "background"
+.line	1100	gettable      r4    r4    k6 ; k6 = "Height"
+.line	1101	gettable      r5    r0    k2 ; k2 = "background"
+.line	1101	gettable      r5    r5    k5 ; k5 = "Width"
+.line	1102	self          r6    r1    k7 ; k7 = "SetSize"
+.line	1102	move          r8    r5
+.line	1102	move          r9    r4
+.line	1102	call          r6     4     1
+.line	1103	gettabup      r6    u1    k9 ; k9 = "new"
+.line	1103	newtable      r7     1     2
+.line	1103	gettabup      r8    u0   k10 ; k10 = "Sandbox"
+.line	1103	gettable      r8    r8   k11 ; k11 = "Sprite"
+.line	1103	call          r8     1     2
+.line	1103	settable      r7   k12    r1 ; k12 = "Image"
+.line	1103	newtable      r9     2     0
+.line	1103	loadk        r10   k14 ; k14 = 0
+.line	1103	loadk        r11   k14 ; k14 = 0
+.line	1103	setlist       r9     2     1
+.line	1103	settable      r7   k13    r9 ; k13 = "Pos"
+.line	1103	setlist       r7     1     1
+.line	1103	call          r6     2     2
+.line	1103	settable      r0    k8    r6 ; k8 = "_default_bg"
+.line	1105	gettable      r6    r0   k15 ; k15 = "background_container"
+.line	1105	self          r6    r6   k16 ; k16 = "AddObject"
+.line	1105	gettable      r8    r0    k8 ; k8 = "_default_bg"
+.line	1105	call          r6     3     1
+.line	1106	return        r0     1
+
+.function	main/f71
+
+.linedefined	1108
+.lastlinedefined	1110
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"images"
+.constant	k1	"load_back"
+
+.line	1109	gettabup      r1    u0    k0 ; k0 = "images"
+.line	1109	gettable      r1    r1    k1 ; k1 = "load_back"
+.line	1109	return        r1     2
+.line	1110	return        r0     1
+
+.function	main/f72
+
+.linedefined	1112
+.lastlinedefined	1120
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/battle/battle.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"thread"
+.constant	k1	"Speed"
+.constant	k2	"_os_platform"
+.constant	k3	"winrt"
+.constant	k4	0.1
+.constant	k5	"path_speed"
+.constant	k6	0
+.constant	k7	5
+.constant	k8	1
+.constant	k9	"log"
+.constant	k10	"info"
+.constant	k11	"[BSBattle: path speed]"
+
+.line	1113	gettable      r1    r0    k0 ; k0 = "thread"
+.line	1113	test          r1     1
+.line	1113	jmp            0    l5
+.line	1113	return        r0     1
+.label	l5
+.line	1114	gettable      r1    r0    k0 ; k0 = "thread"
+.line	1114	gettable      r1    r1    k1 ; k1 = "Speed"
+.line	1115	gettable      r2    r0    k2 ; k2 = "_os_platform"
+.line	1115	eq             0    r2    k3 ; k3 = "winrt"
+.line	1115	jmp            0   l34
+.line	1115	lt             0    r1    k4 ; k4 = 0.1
+.line	1115	jmp            0   l34
+.line	1115	gettable      r2    r0    k5 ; k5 = "path_speed"
+.line	1115	test          r2     1
+.line	1115	jmp            0   l16
+.line	1115	loadk         r2    k6 ; k6 = 0
+.label	l16
+.line	1115	lt             0    r2    k7 ; k7 = 5
+.line	1115	jmp            0   l34
+.line	1116	gettable      r2    r0    k0 ; k0 = "thread"
+.line	1116	settable      r2    k1    k8 ; k8 = 1
+.line	1117	gettable      r2    r0    k5 ; k5 = "path_speed"
+.line	1117	test          r2     1
+.line	1117	jmp            0   l24
+.line	1117	loadk         r2    k6 ; k6 = 0
+.label	l24
+.line	1117	add           r2    r2    k8 ; k8 = 1
+.line	1117	settable      r0    k5    r2 ; k5 = "path_speed"
+.line	1118	gettabup      r2    u0    k9 ; k9 = "log"
+.line	1118	gettable      r2    r2   k10 ; k10 = "info"
+.line	1118	loadk         r3   k11 ; k11 = "[BSBattle: path spee" (truncated)
+.line	1118	move          r4    r1
+.line	1118	gettable      r5    r0    k0 ; k0 = "thread"
+.line	1118	gettable      r5    r5    k1 ; k1 = "Speed"
+.line	1118	gettable      r6    r0    k5 ; k5 = "path_speed"
+.line	1118	call          r2     5     1
+.label	l34
+.line	1120	return        r0     1
+

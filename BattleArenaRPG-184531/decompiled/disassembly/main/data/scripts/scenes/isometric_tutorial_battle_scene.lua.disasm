@@ -1,0 +1,4029 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	29
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"client.context"
+.constant	k3	"model.defs"
+.constant	k4	"ui.scene_manager"
+.constant	k5	"scenes.base_battle_scene"
+.constant	k6	"scenes.depths_chaos_battle_scene"
+.constant	k7	"isometric_battle.tutorial.battle"
+.constant	k8	"model.isometric_tutorial.battle.battle"
+.constant	k9	"ui.resource_drop_label"
+.constant	k10	"scenes.stage_battle_scene"
+.constant	k11	"window.isometric_tutor.heroes_info_modal"
+.constant	k12	"window.inventory.modal"
+.constant	k13	"ui.anim.edge_show"
+.constant	k14	"ui.actions"
+.constant	k15	"ui.utils"
+.constant	k16	"ui.player_cell"
+.constant	k17	"battle.scene_loot"
+.constant	k18	"ui.anim.money_get"
+.constant	k19	"client.actions.special_actions"
+.constant	k20	"battle.utils"
+.constant	k21	"window.isometric_tutor.settings_controller"
+.constant	k22	"isometric_battle.tutorial.scene_shadow"
+.constant	k23	"isometric_battle.tutorial.objects_map"
+.constant	k24	"utils.animation"
+.constant	k25	"class"
+.constant	k26	"name"
+.constant	k27	"IsometricTutorialScene"
+.constant	k28	"clear_stack_on_pop_to"
+.constant	k29	true
+.constant	k30	"show_gold_drop"
+.constant	k31	1
+.constant	k32	16
+.constant	k33	"_init"
+.constant	k34	"on_pre_change"
+.constant	k35	"create_battle"
+.constant	k36	"present"
+.constant	k37	"update_auras"
+.constant	k38	"fill_battle"
+.constant	k39	"configure_res_labels"
+.constant	k40	"set_gold"
+.constant	k41	"update_gui"
+.constant	k42	"configure_collectable_lables"
+.constant	k43	"is_autoplay_visible"
+.constant	k44	"is_speedup_visible"
+.constant	k45	"on_autoplay"
+.constant	k46	"update"
+.constant	k47	"allow_cancel_battle"
+.constant	k48	"on_complete"
+.constant	k49	"show_final_window"
+.constant	k50	"update_task_label"
+.constant	k51	"show_task_panel"
+.constant	k52	"hide_task_panel"
+.constant	k53	"play_normal_battle_transition"
+.constant	k54	"finish_normal_battle_transition"
+.constant	k55	"discard"
+.constant	k56	"process_events"
+.constant	k57	"check_level_up"
+.constant	k58	"on_task_label_MouseButtonClick"
+.constant	k59	"check_event_active"
+.constant	k60	"fill_start_cache"
+.constant	k61	"setup_heroes_buttons"
+.constant	k62	"update_crystals_label"
+.constant	k63	"configure_exp_label"
+.constant	k64	"realign_hero_buttons"
+.constant	k65	"set_enable_state_heroes_buttons"
+.constant	k66	"on_key_down"
+.constant	k67	"on_heroes_info_MouseButtonClick"
+.constant	k68	"on_items_MouseButtonClick"
+.constant	k69	"on_grid_MouseButtonClick"
+.constant	k70	"drop_chest_rewards"
+.constant	k71	"show_drop_item"
+.constant	k72	"animate_drop_item"
+.constant	k73	"update_actions"
+.constant	k74	"add_tutor_quest"
+.constant	k75	"on_screen_resize"
+.constant	k76	"hide_user_gui"
+.constant	k77	"setup_shadow"
+.constant	k78	"show_user_gui"
+.constant	k79	"pause_battle"
+.constant	k80	"end_pause_battle"
+.constant	k81	"set_pointer_visible_state"
+.constant	k82	"lock_buttons"
+.constant	k83	"unlock_buttons"
+.constant	k84	"get_point_art"
+.constant	k85	"update_energy_in_time"
+.constant	k86	"show_money_wnd"
+.constant	k87	"on_gold_label_MouseButtonClick"
+.constant	k88	"on_add_gold_button_MouseButtonClick"
+.constant	k89	"show_energy_wnd"
+.constant	k90	"on_energy_label_MouseButtonClick"
+.constant	k91	"on_add_energy_button_MouseButtonClick"
+.constant	k92	"show_gems_wnd"
+.constant	k93	"on_gems_label_MouseButtonClick"
+.constant	k94	"on_add_gems_button_MouseButtonClick"
+.constant	k95	"need_more_energy_for_battle"
+.constant	k96	"on_user_icon_MouseButtonClick"
+.constant	k97	"on_settings_MouseButtonClick"
+.constant	k98	"setup_music"
+.constant	k99	"on_mouse_down"
+.constant	k100	"on_mouse_up"
+.constant	k101	"on_mouse_move"
+.constant	k102	"update_objects_map_hover"
+.constant	k103	"show_modal"
+.constant	k104	"pop_modal"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "client.context"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "ui.scene_manager"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "scenes.base_battle_s" (truncated)
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "scenes.depths_chaos_" (truncated)
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "isometric_battle.tut" (truncated)
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "model.isometric_tuto" (truncated)
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "ui.resource_drop_lab" (truncated)
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "scenes.stage_battle_" (truncated)
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "window.isometric_tut" (truncated)
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "window.inventory.mod" (truncated)
+.line	12	call         r11     2     2
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "ui.anim.edge_show"
+.line	13	call         r12     2     2
+.line	14	gettabup     r13    u0    k0 ; k0 = "require"
+.line	14	loadk        r14   k14 ; k14 = "ui.actions"
+.line	14	call         r13     2     2
+.line	15	gettabup     r14    u0    k0 ; k0 = "require"
+.line	15	loadk        r15   k15 ; k15 = "ui.utils"
+.line	15	call         r14     2     2
+.line	16	gettabup     r15    u0    k0 ; k0 = "require"
+.line	16	loadk        r16   k16 ; k16 = "ui.player_cell"
+.line	16	call         r15     2     2
+.line	17	gettabup     r16    u0    k0 ; k0 = "require"
+.line	17	loadk        r17   k17 ; k17 = "battle.scene_loot"
+.line	17	call         r16     2     2
+.line	18	gettabup     r17    u0    k0 ; k0 = "require"
+.line	18	loadk        r18   k18 ; k18 = "ui.anim.money_get"
+.line	18	call         r17     2     2
+.line	19	gettabup     r18    u0    k0 ; k0 = "require"
+.line	19	loadk        r19   k19 ; k19 = "client.actions.speci" (truncated)
+.line	19	call         r18     2     2
+.line	20	gettabup     r19    u0    k0 ; k0 = "require"
+.line	20	loadk        r20   k20 ; k20 = "battle.utils"
+.line	20	call         r19     2     2
+.line	21	gettabup     r20    u0    k0 ; k0 = "require"
+.line	21	loadk        r21   k21 ; k21 = "window.isometric_tut" (truncated)
+.line	21	call         r20     2     2
+.line	22	gettabup     r21    u0    k0 ; k0 = "require"
+.line	22	loadk        r22   k22 ; k22 = "isometric_battle.tut" (truncated)
+.line	22	call         r21     2     2
+.line	23	gettabup     r22    u0    k0 ; k0 = "require"
+.line	23	loadk        r23   k23 ; k23 = "isometric_battle.tut" (truncated)
+.line	23	call         r22     2     2
+.line	24	gettabup     r23    u0    k0 ; k0 = "require"
+.line	24	loadk        r24   k24 ; k24 = "utils.animation"
+.line	24	call         r23     2     2
+.line	26	gettable     r24    r0   k25 ; k25 = "class"
+.line	26	move         r25    r5
+.line	26	call         r24     2     2
+.line	27	settable     r24   k26   k27 ; k27 = "IsometricTutorialSce" (truncated)
+.line	28	settable     r24   k28   k29 ; k29 = true
+.line	29	gettable     r25    r9   k30 ; k30 = "show_gold_drop"
+.line	29	settable     r24   k30   r25 ; k30 = "show_gold_drop"
+.line	31	loadk        r25   k31 ; k31 = 1
+.line	32	loadk        r26   k32 ; k32 = 16
+.line	46	closure      r27    f0
+.line	34	settable     r24   k33   r27 ; k33 = "_init"
+.line	56	closure      r27    f1
+.line	48	settable     r24   k34   r27 ; k34 = "on_pre_change"
+.line	64	closure      r27    f2
+.line	58	settable     r24   k35   r27 ; k35 = "create_battle"
+.line	96	closure      r27    f3
+.line	66	settable     r24   k36   r27 ; k36 = "present"
+.line	99	closure      r27    f4
+.line	98	settable     r24   k37   r27 ; k37 = "update_auras"
+.line	106	closure      r27    f5
+.line	101	settable     r24   k38   r27 ; k38 = "fill_battle"
+.line	118	closure      r27    f6
+.line	108	settable     r24   k39   r27 ; k39 = "configure_res_labels"
+.line	124	closure      r27    f7
+.line	120	settable     r24   k40   r27 ; k40 = "set_gold"
+.line	171	closure      r27    f8
+.line	126	settable     r24   k41   r27 ; k41 = "update_gui"
+.line	181	closure      r27    f9
+.line	173	settable     r24   k42   r27 ; k42 = "configure_collectabl" (truncated)
+.line	185	closure      r27   f10
+.line	183	settable     r24   k43   r27 ; k43 = "is_autoplay_visible"
+.line	189	closure      r27   f11
+.line	187	settable     r24   k44   r27 ; k44 = "is_speedup_visible"
+.line	192	closure      r27   f12
+.line	191	settable     r24   k45   r27 ; k45 = "on_autoplay"
+.line	214	closure      r27   f13
+.line	194	settable     r24   k46   r27 ; k46 = "update"
+.line	218	closure      r27   f14
+.line	216	settable     r24   k47   r27 ; k47 = "allow_cancel_battle"
+.line	229	closure      r27   f15
+.line	220	settable     r24   k48   r27 ; k48 = "on_complete"
+.line	237	closure      r27   f16
+.line	231	settable     r24   k49   r27 ; k49 = "show_final_window"
+.line	251	closure      r27   f17
+.line	239	settable     r24   k50   r27 ; k50 = "update_task_label"
+.line	265	closure      r27   f18
+.line	253	settable     r24   k51   r27 ; k51 = "show_task_panel"
+.line	281	closure      r27   f19
+.line	267	settable     r24   k52   r27 ; k52 = "hide_task_panel"
+.line	335	closure      r27   f20
+.line	283	settable     r24   k53   r27 ; k53 = "play_normal_battle_t" (truncated)
+.line	351	closure      r27   f21
+.line	337	settable     r24   k54   r27 ; k54 = "finish_normal_battle" (truncated)
+.line	395	closure      r27   f22
+.line	353	settable     r24   k55   r27 ; k55 = "discard"
+.line	405	closure      r27   f23
+.line	397	settable     r24   k56   r27 ; k56 = "process_events"
+.line	422	closure      r27   f24
+.line	407	settable     r24   k57   r27 ; k57 = "check_level_up"
+.line	431	closure      r27   f25
+.line	424	settable     r24   k58   r27 ; k58 = "on_task_label_MouseB" (truncated)
+.line	435	closure      r27   f26
+.line	433	settable     r24   k59   r27 ; k59 = "check_event_active"
+.line	438	closure      r27   f27
+.line	437	settable     r24   k60   r27 ; k60 = "fill_start_cache"
+.line	441	closure      r27   f28
+.line	440	settable     r24   k61   r27 ; k61 = "setup_heroes_buttons"
+.line	444	closure      r27   f29
+.line	443	settable     r24   k62   r27 ; k62 = "update_crystals_labe" (truncated)
+.line	447	closure      r27   f30
+.line	446	settable     r24   k63   r27 ; k63 = "configure_exp_label"
+.line	450	closure      r27   f31
+.line	449	settable     r24   k64   r27 ; k64 = "realign_hero_buttons"
+.line	453	closure      r27   f32
+.line	452	settable     r24   k65   r27 ; k65 = "set_enable_state_her" (truncated)
+.line	475	closure      r27   f33
+.line	455	settable     r24   k66   r27 ; k66 = "on_key_down"
+.line	479	closure      r27   f34
+.line	477	settable     r24   k67   r27 ; k67 = "on_heroes_info_Mouse" (truncated)
+.line	483	closure      r27   f35
+.line	481	settable     r24   k68   r27 ; k68 = "on_items_MouseButton" (truncated)
+.line	488	closure      r27   f36
+.line	485	settable     r24   k69   r27 ; k69 = "on_grid_MouseButtonC" (truncated)
+.line	513	closure      r27   f37
+.line	490	settable     r24   k70   r27 ; k70 = "drop_chest_rewards"
+.line	523	closure      r27   f38
+.line	515	settable     r24   k71   r27 ; k71 = "show_drop_item"
+.line	552	closure      r27   f39
+.line	525	settable     r24   k72   r27 ; k72 = "animate_drop_item"
+.line	634	closure      r27   f40
+.line	554	settable     r24   k73   r27 ; k73 = "update_actions"
+.line	647	closure      r27   f41
+.line	638	settable     r24   k74   r27 ; k74 = "add_tutor_quest"
+.line	652	closure      r27   f42
+.line	669	closure      r28   f43
+.line	654	settable     r24   k75   r28 ; k75 = "on_screen_resize"
+.line	702	closure      r28   f44
+.line	671	settable     r24   k76   r28 ; k76 = "hide_user_gui"
+.line	713	closure      r28   f45
+.line	704	settable     r24   k77   r28 ; k77 = "setup_shadow"
+.line	734	closure      r28   f46
+.line	715	settable     r24   k78   r28 ; k78 = "show_user_gui"
+.line	741	closure      r28   f47
+.line	736	settable     r24   k79   r28 ; k79 = "pause_battle"
+.line	749	closure      r28   f48
+.line	743	settable     r24   k80   r28 ; k80 = "end_pause_battle"
+.line	758	closure      r28   f49
+.line	751	settable     r24   k81   r28 ; k81 = "set_pointer_visible_" (truncated)
+.line	768	closure      r28   f50
+.line	762	settable     r24   k82   r28 ; k82 = "lock_buttons"
+.line	773	closure      r28   f51
+.line	770	settable     r24   k83   r28 ; k83 = "unlock_buttons"
+.line	779	closure      r28   f52
+.line	775	settable     r24   k84   r28 ; k84 = "get_point_art"
+.line	785	closure      r28   f53
+.line	781	settable     r24   k85   r28 ; k85 = "update_energy_in_tim" (truncated)
+.line	790	closure      r28   f54
+.line	787	settable     r24   k86   r28 ; k86 = "show_money_wnd"
+.line	794	closure      r28   f55
+.line	792	settable     r24   k87   r28 ; k87 = "on_gold_label_MouseB" (truncated)
+.line	798	closure      r28   f56
+.line	796	settable     r24   k88   r28 ; k88 = "on_add_gold_button_M" (truncated)
+.line	804	closure      r28   f57
+.line	800	settable     r24   k89   r28 ; k89 = "show_energy_wnd"
+.line	808	closure      r28   f58
+.line	806	settable     r24   k90   r28 ; k90 = "on_energy_label_Mous" (truncated)
+.line	812	closure      r28   f59
+.line	810	settable     r24   k91   r28 ; k91 = "on_add_energy_button" (truncated)
+.line	817	closure      r28   f60
+.line	814	settable     r24   k92   r28 ; k92 = "show_gems_wnd"
+.line	821	closure      r28   f61
+.line	819	settable     r24   k93   r28 ; k93 = "on_gems_label_MouseB" (truncated)
+.line	825	closure      r28   f62
+.line	823	settable     r24   k94   r28 ; k94 = "on_add_gems_button_M" (truncated)
+.line	834	closure      r28   f63
+.line	827	settable     r24   k95   r28 ; k95 = "need_more_energy_for" (truncated)
+.line	838	closure      r28   f64
+.line	836	settable     r24   k96   r28 ; k96 = "on_user_icon_MouseBu" (truncated)
+.line	842	closure      r28   f65
+.line	840	settable     r24   k97   r28 ; k97 = "on_settings_MouseBut" (truncated)
+.line	849	closure      r28   f66
+.line	844	settable     r24   k98   r28 ; k98 = "setup_music"
+.line	856	closure      r28   f67
+.line	851	settable     r24   k99   r28 ; k99 = "on_mouse_down"
+.line	863	closure      r28   f68
+.line	858	settable     r24  k100   r28 ; k100 = "on_mouse_up"
+.line	870	closure      r28   f69
+.line	865	settable     r24  k101   r28 ; k101 = "on_mouse_move"
+.line	903	closure      r28   f70
+.line	872	settable     r24  k102   r28 ; k102 = "update_objects_map_h" (truncated)
+.line	915	closure      r28   f71
+.line	905	settable     r24  k103   r28 ; k103 = "show_modal"
+.line	927	closure      r28   f72
+.line	917	settable     r24  k104   r28 ; k104 = "pop_modal"
+.line	929	return       r24     2
+.line	929	return        r0     1
+
+.function	main/f0
+
+.linedefined	34
+.lastlinedefined	46
+.numparams	1
+.is_vararg	1
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	24	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"_stat_mechanics"
+.constant	k3	"isometric_tutorial"
+.constant	k4	"profile_field"
+.constant	k5	nil
+.constant	k6	"layout"
+.constant	k7	"fullscreen"
+.constant	k8	true
+.constant	k9	"name"
+.constant	k10	"ui/battle/isometric_tutorial_battle_scene.layout"
+.constant	k11	"grid_mod"
+.constant	k12	false
+.constant	k13	"time"
+.constant	k14	0
+.constant	k15	"full_objects_map"
+.constant	k16	"tutor_quests"
+
+.line	35	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	35	gettable      r1    r1    k1 ; k1 = "_init"
+.line	35	move          r2    r0
+.line	35	vararg        r3     0
+.line	35	call          r1     0     1
+.line	36	settable      r0    k2    k3 ; k3 = "isometric_tutorial"
+.line	37	settable      r0    k4    k5 ; k5 = nil
+.line	38	newtable      r1     0     2
+.line	39	settable      r1    k7    k8 ; k8 = true
+.line	40	settable      r1    k9   k10 ; k10 = "ui/battle/isometric_" (truncated)
+.line	41	settable      r0    k6    r1 ; k6 = "layout"
+.line	42	settable      r0   k11   k12 ; k12 = false
+.line	43	settable      r0   k13   k14 ; k14 = 0
+.line	44	settable      r0   k15    k8 ; k8 = true
+.line	45	newtable      r1     0     0
+.line	45	settable      r0   k16    r1 ; k16 = "tutor_quests"
+.line	46	return        r0     1
+
+.function	main/f1
+
+.linedefined	48
+.lastlinedefined	56
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	1	true
+.upvalue	null	3	true
+.upvalue	null	24	true
+
+.constant	k0	"instance"
+.constant	k1	"is_canvas"
+.constant	k2	"current_scene"
+.constant	k3	"_transition_image"
+.constant	k4	"baseclass"
+.constant	k5	"on_pre_change"
+
+.line	49	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	49	self          r1    r1    k1 ; k1 = "is_canvas"
+.line	49	call          r1     2     2
+.line	49	test          r1     1
+.line	49	jmp            0   l18
+.line	50	gettabup      r1    u1    k2 ; k2 = "current_scene"
+.line	50	test          r1     0
+.line	50	jmp            0   l18
+.line	50	gettabup      r1    u1    k2 ; k2 = "current_scene"
+.line	50	gettable      r1    r1    k3 ; k3 = "_transition_image"
+.line	50	test          r1     0
+.line	50	jmp            0   l18
+.line	51	gettabup      r1    u1    k2 ; k2 = "current_scene"
+.line	51	gettable      r1    r1    k3 ; k3 = "_transition_image"
+.line	51	settable      r0    k3    r1 ; k3 = "_transition_image"
+.line	52	loadbool      r1     1     0
+.line	52	return        r1     2
+.label	l18
+.line	55	gettabup      r1    u2    k4 ; k4 = "baseclass"
+.line	55	gettable      r1    r1    k5 ; k5 = "on_pre_change"
+.line	55	move          r2    r0
+.line	55	tailcall      r1     2
+.line	55	return        r1     0
+.line	56	return        r0     1
+
+.function	main/f2
+
+.linedefined	58
+.lastlinedefined	64
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	7	true
+.upvalue	null	1	true
+.upvalue	null	6	true
+
+.constant	k0	"create"
+.constant	k1	"instance"
+.constant	k2	"point_id"
+.constant	k3	"heroes"
+.constant	k4	1
+.constant	k5	"init_left_camp"
+.constant	k6	"id"
+.constant	k7	"level"
+.constant	k8	"rank"
+.constant	k9	"sp"
+.constant	k10	"hp"
+.constant	k11	"battle"
+.constant	k12	"reskin"
+.constant	k13	"player_controller"
+.constant	k14	"set_main_unit"
+.constant	k15	"main_hero"
+
+.line	59	gettabup      r3    u0    k0 ; k0 = "create"
+.line	59	gettabup      r4    u1    k1 ; k1 = "instance"
+.line	59	gettable      r5    r0    k2 ; k2 = "point_id"
+.line	59	move          r6    r1
+.line	59	move          r7    r2
+.line	59	call          r3     5     2
+.line	60	gettable      r4    r2    k3 ; k3 = "heroes"
+.line	60	gettable      r4    r4    k4 ; k4 = 1
+.line	61	self          r5    r3    k5 ; k5 = "init_left_camp"
+.line	61	newtable      r7     1     0
+.line	61	newtable      r8     0     4
+.line	61	gettable      r9    r4    k6 ; k6 = "id"
+.line	61	settable      r8    k6    r9 ; k6 = "id"
+.line	61	gettable      r9    r4    k7 ; k7 = "level"
+.line	61	settable      r8    k7    r9 ; k7 = "level"
+.line	61	gettable      r9    r4    k8 ; k8 = "rank"
+.line	61	settable      r8    k8    r9 ; k8 = "rank"
+.line	61	testset       r9    r2     1
+.line	61	jmp            0   l21
+.line	61	newtable      r9     0     0
+.label	l21
+.line	61	gettable      r9    r9   k10 ; k10 = "hp"
+.line	61	settable      r8    k9    r9 ; k9 = "sp"
+.line	61	setlist       r7     1     1
+.line	61	call          r5     3     1
+.line	62	getupval      r5    u2
+.line	62	move          r6    r3
+.line	62	gettable      r7    r0   k12 ; k12 = "reskin"
+.line	62	gettable      r8    r0   k13 ; k13 = "player_controller"
+.line	62	gettable      r9    r0    k2 ; k2 = "point_id"
+.line	62	call          r5     5     2
+.line	62	settable      r0   k11    r5 ; k11 = "battle"
+.line	63	gettable      r5    r0   k11 ; k11 = "battle"
+.line	63	self          r5    r5   k14 ; k14 = "set_main_unit"
+.line	63	gettable      r7    r3   k15 ; k15 = "main_hero"
+.line	63	call          r5     3     1
+.line	64	return        r0     1
+
+.function	main/f3
+
+.linedefined	66
+.lastlinedefined	96
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	24	true
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	22	true
+
+.constant	k0	"_user_gui_state"
+.constant	k1	nil
+.constant	k2	"_task_label_shown_left"
+.constant	k3	"baseclass"
+.constant	k4	"present"
+.constant	k5	false
+.constant	k6	"gui"
+.constant	k7	"findWidget"
+.constant	k8	"grid"
+.constant	k9	"visible"
+.constant	k10	"instance"
+.constant	k11	"is_developer"
+.constant	k12	"update_gui"
+.constant	k13	"npc_battle_dialog"
+.constant	k14	"require"
+.constant	k15	"battle.battle_dialog_v2"
+.constant	k16	"_Main"
+.constant	k17	"MyGUI"
+.constant	k18	"LayoutManager"
+.constant	k19	"getInstancePtr"
+.constant	k20	"loadLayout"
+.constant	k21	"ui/battle/dialog_battle_2_popup.layout"
+.constant	k22	""
+.constant	k23	1
+.constant	k24	"npc_popup"
+.constant	k25	"battle.dialog_full_popup"
+.constant	k26	"ui/battle/npc_full_popup.layout"
+.constant	k27	"battle"
+.constant	k28	"model"
+.constant	k29	"return_after_battle"
+.constant	k30	"pause"
+.constant	k31	"check_level_up"
+.constant	k32	"_special_actions"
+.constant	k33	"update_actions"
+.constant	k34	"objects_map"
+.constant	k35	"full_objects_map"
+
+.line	67	settable      r0    k0    k1 ; k1 = nil
+.line	68	settable      r0    k2    k1 ; k1 = nil
+.line	69	gettabup      r2    u0    k3 ; k3 = "baseclass"
+.line	69	gettable      r2    r2    k4 ; k4 = "present"
+.line	69	move          r3    r0
+.line	69	move          r4    r1
+.line	69	call          r2     3     2
+.line	69	eq             0    r2    k5 ; k5 = false
+.line	69	jmp            0   l12
+.line	70	loadbool      r2     0     0
+.line	70	return        r2     2
+.label	l12
+.line	72	gettable      r2    r0    k6 ; k6 = "gui"
+.line	72	self          r2    r2    k7 ; k7 = "findWidget"
+.line	72	loadk         r4    k8 ; k8 = "grid"
+.line	72	call          r2     3     2
+.line	73	test          r2     0
+.line	73	jmp            0   l22
+.line	74	gettabup      r3    u1   k10 ; k10 = "instance"
+.line	74	self          r3    r3   k11 ; k11 = "is_developer"
+.line	74	call          r3     2     2
+.line	74	settable      r2    k9    r3 ; k9 = "visible"
+.label	l22
+.line	76	self          r3    r0   k12 ; k12 = "update_gui"
+.line	76	call          r3     2     1
+.line	77	gettable      r3    r0   k13 ; k13 = "npc_battle_dialog"
+.line	77	test          r3     1
+.line	77	jmp            0   l49
+.line	78	gettabup      r3    u2   k14 ; k14 = "require"
+.line	78	loadk         r4   k15 ; k15 = "battle.battle_dialog" (truncated)
+.line	78	call          r3     2     2
+.line	79	gettable      r4    r0    k6 ; k6 = "gui"
+.line	79	self          r4    r4    k7 ; k7 = "findWidget"
+.line	79	loadk         r6   k16 ; k16 = "_Main"
+.line	79	call          r4     3     2
+.line	80	move          r5    r3
+.line	80	gettabup      r6    u2   k17 ; k17 = "MyGUI"
+.line	80	gettable      r6    r6   k18 ; k18 = "LayoutManager"
+.line	80	gettable      r6    r6   k19 ; k19 = "getInstancePtr"
+.line	80	call          r6     1     2
+.line	80	self          r6    r6   k20 ; k20 = "loadLayout"
+.line	80	loadk         r8   k21 ; k21 = "ui/battle/dialog_bat" (truncated)
+.line	80	loadk         r9   k22 ; k22 = ""
+.line	80	move         r10    r4
+.line	80	call          r6     5     2
+.line	80	gettable      r6    r6   k23 ; k23 = 1
+.line	80	move          r7    r0
+.line	80	move          r8    r4
+.line	80	call          r5     4     2
+.line	80	settable      r0   k13    r5 ; k13 = "npc_battle_dialog"
+.label	l49
+.line	82	gettable      r3    r0   k24 ; k24 = "npc_popup"
+.line	82	test          r3     1
+.line	82	jmp            0   l73
+.line	83	gettabup      r3    u2   k14 ; k14 = "require"
+.line	83	loadk         r4   k25 ; k25 = "battle.dialog_full_p" (truncated)
+.line	83	call          r3     2     2
+.line	84	gettable      r4    r0    k6 ; k6 = "gui"
+.line	84	self          r4    r4    k7 ; k7 = "findWidget"
+.line	84	loadk         r6   k16 ; k16 = "_Main"
+.line	84	call          r4     3     2
+.line	85	move          r5    r3
+.line	85	gettabup      r6    u2   k17 ; k17 = "MyGUI"
+.line	85	gettable      r6    r6   k18 ; k18 = "LayoutManager"
+.line	85	gettable      r6    r6   k19 ; k19 = "getInstancePtr"
+.line	85	call          r6     1     2
+.line	85	self          r6    r6   k20 ; k20 = "loadLayout"
+.line	85	loadk         r8   k26 ; k26 = "ui/battle/npc_full_p" (truncated)
+.line	85	loadk         r9   k22 ; k22 = ""
+.line	85	move         r10    r4
+.line	85	call          r6     5     2
+.line	85	gettable      r6    r6   k23 ; k23 = 1
+.line	85	move          r7    r0
+.line	85	call          r5     3     2
+.line	85	settable      r0   k24    r5 ; k24 = "npc_popup"
+.label	l73
+.line	87	gettable      r3    r0   k27 ; k27 = "battle"
+.line	87	test          r3     0
+.line	87	jmp            0   l83
+.line	87	gettable      r3    r0   k27 ; k27 = "battle"
+.line	87	gettable      r3    r3   k28 ; k28 = "model"
+.line	87	test          r3     0
+.line	87	jmp            0   l83
+.line	88	gettable      r3    r0   k27 ; k27 = "battle"
+.line	88	gettable      r3    r3   k28 ; k28 = "model"
+.line	88	settable      r3   k29    k1 ; k1 = nil
+.label	l83
+.line	90	gettable      r3    r0    k6 ; k6 = "gui"
+.line	90	self          r3    r3    k7 ; k7 = "findWidget"
+.line	90	loadk         r5   k30 ; k30 = "pause"
+.line	90	call          r3     3     2
+.line	91	settable      r3    k9    k5 ; k5 = false
+.line	92	self          r4    r0   k31 ; k31 = "check_level_up"
+.line	92	call          r4     2     1
+.line	93	newtable      r4     0     0
+.line	93	settable      r0   k32    r4 ; k32 = "_special_actions"
+.line	94	self          r4    r0   k33 ; k33 = "update_actions"
+.line	94	call          r4     2     1
+.line	95	getupval      r4    u3
+.line	95	gettable      r5    r0   k27 ; k27 = "battle"
+.line	95	gettable      r6    r0   k35 ; k35 = "full_objects_map"
+.line	95	call          r4     3     2
+.line	95	settable      r0   k34    r4 ; k34 = "objects_map"
+.line	96	return        r0     1
+
+.function	main/f4
+
+.linedefined	98
+.lastlinedefined	99
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	99	return        r0     1
+
+.function	main/f5
+
+.linedefined	101
+.lastlinedefined	106
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"isometric_tutorial"
+.constant	k3	"get_battle_def"
+.constant	k4	"create_battle"
+.constant	k5	"battle"
+.constant	k6	"start"
+
+.line	102	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	103	gettable      r3    r2    k1 ; k1 = "model"
+.line	103	gettable      r3    r3    k2 ; k2 = "isometric_tutorial"
+.line	103	gettable      r3    r3    k3 ; k3 = "get_battle_def"
+.line	103	gettable      r4    r2    k1 ; k1 = "model"
+.line	103	call          r3     2     2
+.line	104	self          r4    r0    k4 ; k4 = "create_battle"
+.line	104	move          r6    r3
+.line	104	move          r7    r1
+.line	104	call          r4     4     1
+.line	105	gettable      r4    r0    k5 ; k5 = "battle"
+.line	105	self          r4    r4    k6 ; k6 = "start"
+.line	105	call          r4     2     1
+.line	106	return        r0     1
+
+.function	main/f6
+
+.linedefined	108
+.lastlinedefined	118
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	8	true
+.upvalue	null	13	true
+
+.constant	k0	"gold_value"
+.constant	k1	0
+.constant	k2	"gold_label"
+.constant	k3	"gui"
+.constant	k4	"findWidget"
+.constant	k5	"configure_gold_label"
+.constant	k6	"gems_label"
+.constant	k7	"configure_gems_label"
+.constant	k8	"energy_label"
+.constant	k9	"configure_energy_label"
+.constant	k10	"_exp_label"
+.constant	k11	"exp_label_container"
+.constant	k12	"configure_exp_label"
+.constant	k13	"exp_progress"
+
+.line	109	settable      r0    k0    k1 ; k1 = 0
+.line	110	getupval      r1    u0
+.line	110	gettable      r2    r0    k3 ; k3 = "gui"
+.line	110	self          r2    r2    k4 ; k4 = "findWidget"
+.line	110	loadk         r4    k2 ; k2 = "gold_label"
+.line	110	call          r2     3     2
+.line	110	move          r3    r0
+.line	110	call          r1     3     2
+.line	110	settable      r0    k2    r1 ; k2 = "gold_label"
+.line	111	gettabup      r1    u1    k5 ; k5 = "configure_gold_label"
+.line	111	gettable      r2    r0    k2 ; k2 = "gold_label"
+.line	111	call          r1     2     1
+.line	112	getupval      r1    u0
+.line	112	gettable      r2    r0    k3 ; k3 = "gui"
+.line	112	self          r2    r2    k4 ; k4 = "findWidget"
+.line	112	loadk         r4    k6 ; k6 = "gems_label"
+.line	112	call          r2     3     2
+.line	112	move          r3    r0
+.line	112	call          r1     3     2
+.line	112	settable      r0    k6    r1 ; k6 = "gems_label"
+.line	113	gettabup      r1    u1    k7 ; k7 = "configure_gems_label"
+.line	113	gettable      r2    r0    k6 ; k6 = "gems_label"
+.line	113	call          r1     2     1
+.line	114	getupval      r1    u0
+.line	114	gettable      r2    r0    k3 ; k3 = "gui"
+.line	114	self          r2    r2    k4 ; k4 = "findWidget"
+.line	114	loadk         r4    k8 ; k8 = "energy_label"
+.line	114	call          r2     3     2
+.line	114	move          r3    r0
+.line	114	call          r1     3     2
+.line	114	settable      r0    k8    r1 ; k8 = "energy_label"
+.line	115	gettabup      r1    u1    k9 ; k9 = "configure_energy_lab" (truncated)
+.line	115	gettable      r2    r0    k8 ; k8 = "energy_label"
+.line	115	call          r1     2     1
+.line	116	getupval      r1    u0
+.line	116	gettable      r2    r0    k3 ; k3 = "gui"
+.line	116	self          r2    r2    k4 ; k4 = "findWidget"
+.line	116	loadk         r4   k11 ; k11 = "exp_label_container"
+.line	116	call          r2     3     2
+.line	116	move          r3    r0
+.line	116	call          r1     3     2
+.line	116	settable      r0   k10    r1 ; k10 = "_exp_label"
+.line	117	gettabup      r1    u1   k12 ; k12 = "configure_exp_label"
+.line	117	gettable      r2    r0   k10 ; k10 = "_exp_label"
+.line	117	gettable      r3    r0    k3 ; k3 = "gui"
+.line	117	self          r3    r3    k4 ; k4 = "findWidget"
+.line	117	loadk         r5   k13 ; k13 = "exp_progress"
+.line	117	call          r3     3     0
+.line	117	call          r1     0     1
+.line	118	return        r0     1
+
+.function	main/f7
+
+.linedefined	120
+.lastlinedefined	124
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"gold_value"
+.constant	k1	"gold_label"
+.constant	k2	"update_value"
+.constant	k3	"animate"
+
+.line	121	settable      r0    k0    r1 ; k0 = "gold_value"
+.line	122	gettable      r2    r0    k1 ; k1 = "gold_label"
+.line	122	self          r2    r2    k2 ; k2 = "update_value"
+.line	122	call          r2     2     1
+.line	123	gettable      r2    r0    k1 ; k1 = "gold_label"
+.line	123	self          r2    r2    k3 ; k3 = "animate"
+.line	123	call          r2     2     1
+.line	124	return        r0     1
+
+.function	main/f8
+
+.linedefined	126
+.lastlinedefined	171
+.numparams	1
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	true
+.upvalue	null	26	true
+.upvalue	null	14	true
+.upvalue	null	15	true
+
+.constant	k0	"gui"
+.constant	k1	"instance"
+.constant	k2	"model"
+.constant	k3	"user"
+.constant	k4	"team"
+.constant	k5	"level"
+.constant	k6	"_user_level"
+.constant	k7	"_exp_label"
+.constant	k8	"_root"
+.constant	k9	"findWidget"
+.constant	k10	"user_level_label"
+.constant	k11	"caption"
+.constant	k12	"get_user_name"
+.constant	k13	"_user_name"
+.constant	k14	"user_name_label"
+.constant	k15	"utf8_list"
+.constant	k16	""
+.constant	k17	1
+.constant	k18	3
+.constant	k19	"..."
+.constant	k20	"get_vip_level"
+.constant	k21	0
+.constant	k22	"_user_vip_level"
+.constant	k23	"vip_level"
+.constant	k24	"avatar"
+.constant	k25	"_user_avatar"
+.constant	k26	"get_avatar_image"
+.constant	k27	"set_avatar"
+.constant	k28	"user_icon"
+
+.line	127	gettable      r1    r0    k0 ; k0 = "gui"
+.line	127	test          r1     1
+.line	127	jmp            0    l5
+.line	128	return        r0     1
+.label	l5
+.line	130	gettabup      r1    u0    k1 ; k1 = "instance"
+.line	132	gettable      r2    r1    k2 ; k2 = "model"
+.line	132	gettable      r2    r2    k3 ; k3 = "user"
+.line	132	gettable      r2    r2    k4 ; k4 = "team"
+.line	132	gettable      r2    r2    k5 ; k5 = "level"
+.line	133	gettable      r3    r0    k6 ; k6 = "_user_level"
+.line	133	test          r3     0
+.line	133	jmp            0   l16
+.line	133	gettable      r3    r0    k6 ; k6 = "_user_level"
+.line	133	eq             1    r3    r2
+.line	133	jmp            0   l23
+.label	l16
+.line	134	settable      r0    k6    r2 ; k6 = "_user_level"
+.line	135	gettable      r3    r0    k7 ; k7 = "_exp_label"
+.line	135	gettable      r3    r3    k8 ; k8 = "_root"
+.line	135	self          r3    r3    k9 ; k9 = "findWidget"
+.line	135	loadk         r5   k10 ; k10 = "user_level_label"
+.line	135	call          r3     3     2
+.line	135	settable      r3   k11    r2 ; k11 = "caption"
+.label	l23
+.line	138	self          r3    r1   k12 ; k12 = "get_user_name"
+.line	138	call          r3     2     2
+.line	139	gettable      r4    r0   k13 ; k13 = "_user_name"
+.line	139	test          r4     0
+.line	139	jmp            0   l31
+.line	139	gettable      r4    r0   k13 ; k13 = "_user_name"
+.line	139	eq             1    r4    r3
+.line	139	jmp            0   l58
+.label	l31
+.line	140	gettable      r4    r0    k7 ; k7 = "_exp_label"
+.line	140	gettable      r4    r4    k8 ; k8 = "_root"
+.line	140	self          r4    r4    k9 ; k9 = "findWidget"
+.line	140	loadk         r6   k14 ; k14 = "user_name_label"
+.line	140	call          r4     3     2
+.line	141	settable      r0   k13    r3 ; k13 = "_user_name"
+.line	143	gettabup      r5    u1   k15 ; k15 = "utf8_list"
+.line	143	move          r6    r3
+.line	143	call          r5     2     2
+.line	144	len           r6    r5
+.line	144	getupval      r7    u2
+.line	144	lt             0    r7    r6
+.line	144	jmp            0   l57
+.line	145	loadk         r6   k16 ; k16 = ""
+.line	146	loadk         r7   k17 ; k17 = 1
+.line	146	getupval      r8    u2
+.line	146	sub           r8    r8   k18 ; k18 = 3
+.line	146	loadk         r9   k17 ; k17 = 1
+.line	146	forprep       r7   l53
+.label	l50
+.line	147	move         r11    r6
+.line	147	gettable     r12    r5   r10
+.line	147	concat        r6   r11   r12
+.label	l53
+.line	146	forloop       r7   l50
+.line	149	move          r7    r6
+.line	149	loadk         r8   k19 ; k19 = "..."
+.line	149	concat        r3    r7    r8
+.label	l57
+.line	152	settable      r4   k11    r3 ; k11 = "caption"
+.label	l58
+.line	155	gettable      r4    r1    k2 ; k2 = "model"
+.line	155	gettable      r4    r4    k3 ; k3 = "user"
+.line	155	self          r4    r4   k20 ; k20 = "get_vip_level"
+.line	155	call          r4     2     2
+.line	156	loadk         r5   k21 ; k21 = 0
+.line	157	gettable      r6    r0   k22 ; k22 = "_user_vip_level"
+.line	157	test          r6     0
+.line	157	jmp            0   l69
+.line	157	gettable      r6    r0   k22 ; k22 = "_user_vip_level"
+.line	157	eq             1    r6    r4
+.line	157	jmp            0   l73
+.label	l69
+.line	158	settable      r0   k22    r4 ; k22 = "_user_vip_level"
+.line	160	newtable      r6     0     1
+.line	161	settable      r6   k23    r4 ; k23 = "vip_level"
+.line	162	move          r5    r6
+.label	l73
+.line	165	gettable      r6    r1   k24 ; k24 = "avatar"
+.line	166	gettable      r7    r0   k25 ; k25 = "_user_avatar"
+.line	166	test          r7     0
+.line	166	jmp            0   l80
+.line	166	gettable      r7    r0   k25 ; k25 = "_user_avatar"
+.line	166	eq             1    r7    r6
+.line	166	jmp            0   l93
+.label	l80
+.line	167	settable      r0   k25    r6 ; k25 = "_user_avatar"
+.line	168	gettabup      r7    u3   k26 ; k26 = "get_avatar_image"
+.line	168	move          r8    r6
+.line	168	call          r7     2     2
+.line	169	gettabup      r8    u4   k27 ; k27 = "set_avatar"
+.line	169	gettable      r9    r0    k7 ; k7 = "_exp_label"
+.line	169	gettable      r9    r9    k8 ; k8 = "_root"
+.line	169	self          r9    r9    k9 ; k9 = "findWidget"
+.line	169	loadk        r11   k28 ; k28 = "user_icon"
+.line	169	call          r9     3     2
+.line	169	move         r10    r7
+.line	169	move         r11    r5
+.line	169	call          r8     4     1
+.label	l93
+.line	171	return        r0     1
+
+.function	main/f9
+
+.linedefined	173
+.lastlinedefined	181
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	24	true
+.upvalue	null	0	false
+
+.constant	k0	"task_label"
+.constant	k1	"gui"
+.constant	k2	"findWidget"
+.constant	k3	"icon"
+.constant	k4	"get_point_art"
+.constant	k5	"image"
+.constant	k6	"application"
+.constant	k7	"resources"
+.constant	k8	"GetDelayedImage"
+.constant	k9	"update_task_label"
+
+.line	174	gettable      r1    r0    k1 ; k1 = "gui"
+.line	174	self          r1    r1    k2 ; k2 = "findWidget"
+.line	174	loadk         r3    k0 ; k0 = "task_label"
+.line	174	call          r1     3     2
+.line	174	settable      r0    k0    r1 ; k0 = "task_label"
+.line	175	gettable      r1    r0    k0 ; k0 = "task_label"
+.line	175	test          r1     0
+.line	175	jmp            0   l24
+.line	176	gettable      r1    r0    k0 ; k0 = "task_label"
+.line	176	self          r1    r1    k2 ; k2 = "findWidget"
+.line	176	loadk         r3    k3 ; k3 = "icon"
+.line	176	call          r1     3     2
+.line	177	gettabup      r2    u0    k4 ; k4 = "get_point_art"
+.line	177	call          r2     1     2
+.line	178	gettabup      r3    u1    k6 ; k6 = "application"
+.line	178	gettable      r3    r3    k7 ; k7 = "resources"
+.line	178	self          r3    r3    k8 ; k8 = "GetDelayedImage"
+.line	178	move          r5    r2
+.line	178	call          r3     3     2
+.line	178	settable      r1    k5    r3 ; k5 = "image"
+.line	179	self          r3    r0    k9 ; k9 = "update_task_label"
+.line	179	loadbool      r5     1     0
+.line	179	call          r3     3     1
+.label	l24
+.line	181	return        r0     1
+
+.function	main/f10
+
+.linedefined	183
+.lastlinedefined	185
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	184	loadbool      r1     0     0
+.line	184	return        r1     2
+.line	185	return        r0     1
+
+.function	main/f11
+
+.linedefined	187
+.lastlinedefined	189
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	188	loadbool      r1     0     0
+.line	188	return        r1     2
+.line	189	return        r0     1
+
+.function	main/f12
+
+.linedefined	191
+.lastlinedefined	192
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	192	return        r0     1
+
+.function	main/f13
+
+.linedefined	194
+.lastlinedefined	214
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"update"
+.constant	k1	"update_objects_map_hover"
+.constant	k2	"player_controller"
+.constant	k3	"scene_shadow"
+.constant	k4	"time"
+.constant	k5	0
+.constant	k6	1
+.constant	k7	"update_actions"
+.constant	k8	"update_energy_in_time"
+.constant	k9	"npc_popup"
+
+.line	195	gettabup      r2    u0    k0 ; k0 = "update"
+.line	195	move          r3    r0
+.line	195	move          r4    r1
+.line	195	call          r2     3     1
+.line	196	self          r2    r0    k1 ; k1 = "update_objects_map_h" (truncated)
+.line	196	call          r2     2     1
+.line	198	gettable      r2    r0    k2 ; k2 = "player_controller"
+.line	198	test          r2     0
+.line	198	jmp            0   l14
+.line	199	gettable      r2    r0    k2 ; k2 = "player_controller"
+.line	199	self          r2    r2    k0 ; k0 = "update"
+.line	199	move          r4    r1
+.line	199	call          r2     3     1
+.label	l14
+.line	201	gettable      r2    r0    k3 ; k3 = "scene_shadow"
+.line	201	test          r2     0
+.line	201	jmp            0   l21
+.line	202	gettable      r2    r0    k3 ; k3 = "scene_shadow"
+.line	202	self          r2    r2    k0 ; k0 = "update"
+.line	202	move          r4    r1
+.line	202	call          r2     3     1
+.label	l21
+.line	205	gettable      r2    r0    k4 ; k4 = "time"
+.line	205	sub           r2    r2    r1
+.line	205	settable      r0    k4    r2 ; k4 = "time"
+.line	206	gettable      r2    r0    k4 ; k4 = "time"
+.line	206	lt             0    r2    k5 ; k5 = 0
+.line	206	jmp            0   l34
+.line	207	gettable      r2    r0    k4 ; k4 = "time"
+.line	207	add           r2    r2    k6 ; k6 = 1
+.line	207	settable      r0    k4    r2 ; k4 = "time"
+.line	208	self          r2    r0    k7 ; k7 = "update_actions"
+.line	208	call          r2     2     1
+.line	209	self          r2    r0    k8 ; k8 = "update_energy_in_tim" (truncated)
+.line	209	call          r2     2     1
+.label	l34
+.line	211	gettable      r2    r0    k9 ; k9 = "npc_popup"
+.line	211	test          r2     0
+.line	211	jmp            0   l41
+.line	212	gettable      r2    r0    k9 ; k9 = "npc_popup"
+.line	212	self          r2    r2    k0 ; k0 = "update"
+.line	212	move          r4    r1
+.line	212	call          r2     3     1
+.label	l41
+.line	214	return        r0     1
+
+.function	main/f14
+
+.linedefined	216
+.lastlinedefined	218
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	217	loadbool      r1     0     0
+.line	217	return        r1     2
+.line	218	return        r0     1
+
+.function	main/f15
+
+.linedefined	220
+.lastlinedefined	229
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"gui"
+.constant	k1	"enabled"
+.constant	k2	false
+.constant	k3	"application"
+.constant	k4	"thread"
+.constant	k5	"AddThread"
+
+.line	221	gettable      r1    r0    k0 ; k0 = "gui"
+.line	221	settable      r1    k1    k2 ; k2 = false
+.line	225	gettabup      r1    u0    k3 ; k3 = "application"
+.line	225	gettable      r1    r1    k4 ; k4 = "thread"
+.line	225	self          r1    r1    k5 ; k5 = "AddThread"
+.line	228	closure       r3    f0
+.line	225	call          r1     3     1
+.line	229	return        r0     1
+
+.function	main/f15/f0
+
+.linedefined	225
+.lastlinedefined	228
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"show_final_window"
+
+.line	227	getupval      r0    u0
+.line	227	self          r0    r0    k0 ; k0 = "show_final_window"
+.line	227	call          r0     2     1
+.line	228	return        r0     1
+
+.function	main/f16
+
+.linedefined	231
+.lastlinedefined	237
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"_drop_all_cache"
+.constant	k1	true
+.constant	k2	"current_scene"
+.constant	k3	"pop"
+
+.line	232	settable      r0    k0    k1 ; k1 = true
+.line	234	gettabup      r1    u0    k2 ; k2 = "current_scene"
+.line	234	eq             0    r1    r0
+.line	234	jmp            0    l8
+.line	235	self          r1    r0    k3 ; k3 = "pop"
+.line	235	newtable      r3     0     0
+.line	235	call          r1     3     1
+.label	l8
+.line	237	return        r0     1
+
+.function	main/f17
+
+.linedefined	239
+.lastlinedefined	251
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"task_label"
+.constant	k1	"battle"
+.constant	k2	"model"
+.constant	k3	"nearest_poi"
+.constant	k4	"findWidget"
+.constant	k5	"label"
+.constant	k6	"caption"
+.constant	k7	"TRSTR"
+.constant	k8	"isometric_tutorial.task_"
+.constant	k9	"task_id"
+.constant	k10	".descr"
+.constant	k11	"visible"
+.constant	k12	"show_task_panel"
+
+.line	240	gettable      r2    r0    k0 ; k0 = "task_label"
+.line	240	test          r2     0
+.line	240	jmp            0   l30
+.line	241	gettable      r2    r0    k1 ; k1 = "battle"
+.line	241	gettable      r2    r2    k2 ; k2 = "model"
+.line	241	gettable      r2    r2    k3 ; k3 = "nearest_poi"
+.line	242	test          r2     0
+.line	242	jmp            0   l20
+.line	243	gettable      r3    r0    k0 ; k0 = "task_label"
+.line	243	self          r3    r3    k4 ; k4 = "findWidget"
+.line	243	loadk         r5    k5 ; k5 = "label"
+.line	243	call          r3     3     2
+.line	244	gettabup      r4    u0    k7 ; k7 = "TRSTR"
+.line	244	loadk         r5    k8 ; k8 = "isometric_tutorial.t" (truncated)
+.line	244	gettable      r6    r2    k9 ; k9 = "task_id"
+.line	244	loadk         r7   k10 ; k10 = ".descr"
+.line	244	concat        r5    r5    r7
+.line	244	gettable      r4    r4    r5
+.line	244	settable      r3    k6    r4 ; k6 = "caption"
+.label	l20
+.line	246	gettable      r3    r0    k0 ; k0 = "task_label"
+.line	246	not           r4    r2
+.line	246	not           r4    r4
+.line	246	settable      r3   k11    r4 ; k11 = "visible"
+.line	247	test          r2     0
+.line	247	jmp            0   l30
+.line	247	test          r1     1
+.line	247	jmp            0   l30
+.line	248	self          r3    r0   k12 ; k12 = "show_task_panel"
+.line	248	call          r3     2     1
+.label	l30
+.line	251	return        r0     1
+
+.function	main/f18
+
+.linedefined	253
+.lastlinedefined	265
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+.upvalue	null	12	true
+.upvalue	null	25	true
+
+.constant	k0	"task_label"
+.constant	k1	"task_label_position"
+.constant	k2	"MyGUI"
+.constant	k3	"ControllerManager"
+.constant	k4	"getInstancePtr"
+.constant	k5	"removeItem"
+.constant	k6	"_task_label_shown_left"
+.constant	k7	"position"
+.constant	k8	"IntPoint"
+.constant	k9	"top"
+.constant	k10	"show_drop_left"
+.constant	k11	nil
+.constant	k12	"log"
+.constant	k13	"info"
+.constant	k14	"[isometric_tutorial] not find task_label"
+
+.line	254	gettable      r1    r0    k0 ; k0 = "task_label"
+.line	254	test          r1     0
+.line	254	jmp            0   l30
+.line	255	gettable      r1    r0    k1 ; k1 = "task_label_position"
+.line	255	test          r1     0
+.line	255	jmp            0   l34
+.line	256	gettabup      r1    u0    k2 ; k2 = "MyGUI"
+.line	256	gettable      r1    r1    k3 ; k3 = "ControllerManager"
+.line	256	gettable      r1    r1    k4 ; k4 = "getInstancePtr"
+.line	256	call          r1     1     2
+.line	256	self          r1    r1    k5 ; k5 = "removeItem"
+.line	256	gettable      r3    r0    k0 ; k0 = "task_label"
+.line	256	call          r1     3     1
+.line	257	gettable      r1    r0    k1 ; k1 = "task_label_position"
+.line	257	settable      r0    k6    r1 ; k6 = "_task_label_shown_le" (truncated)
+.line	258	gettable      r1    r0    k0 ; k0 = "task_label"
+.line	258	gettabup      r2    u0    k2 ; k2 = "MyGUI"
+.line	258	gettable      r2    r2    k8 ; k8 = "IntPoint"
+.line	258	gettable      r3    r0    k1 ; k1 = "task_label_position"
+.line	258	gettable      r4    r0    k0 ; k0 = "task_label"
+.line	258	gettable      r4    r4    k9 ; k9 = "top"
+.line	258	call          r2     3     2
+.line	258	settable      r1    k7    r2 ; k7 = "position"
+.line	259	gettabup      r1    u1   k10 ; k10 = "show_drop_left"
+.line	259	gettable      r2    r0    k0 ; k0 = "task_label"
+.line	259	getupval      r3    u2
+.line	259	call          r1     3     1
+.line	260	settable      r0    k1   k11 ; k11 = nil
+.line	261	jmp            0   l34
+.label	l30
+.line	263	gettabup      r1    u0   k12 ; k12 = "log"
+.line	263	gettable      r1    r1   k13 ; k13 = "info"
+.line	263	loadk         r2   k14 ; k14 = "[isometric_tutorial]" (truncated)
+.line	263	call          r1     2     1
+.label	l34
+.line	265	return        r0     1
+
+.function	main/f19
+
+.linedefined	267
+.lastlinedefined	281
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+.upvalue	null	12	true
+.upvalue	null	25	true
+
+.constant	k0	"task_label"
+.constant	k1	"task_label_position"
+.constant	k2	"_task_label_shown_left"
+.constant	k3	"left"
+.constant	k4	"MyGUI"
+.constant	k5	"ControllerManager"
+.constant	k6	"getInstancePtr"
+.constant	k7	"removeItem"
+.constant	k8	"position"
+.constant	k9	"IntPoint"
+.constant	k10	"width"
+.constant	k11	"top"
+.constant	k12	"hide_left"
+.constant	k13	"log"
+.constant	k14	"info"
+.constant	k15	"[isometric_tutorial] not find task_label"
+
+.line	268	gettable      r2    r0    k0 ; k0 = "task_label"
+.line	268	test          r2     0
+.line	268	jmp            0   l38
+.line	269	gettable      r2    r0    k1 ; k1 = "task_label_position"
+.line	269	test          r2     1
+.line	269	jmp            0   l42
+.line	270	gettable      r2    r0    k2 ; k2 = "_task_label_shown_le" (truncated)
+.line	270	test          r2     1
+.line	270	jmp            0   l12
+.line	270	gettable      r2    r0    k0 ; k0 = "task_label"
+.line	270	gettable      r2    r2    k3 ; k3 = "left"
+.label	l12
+.line	270	settable      r0    k1    r2 ; k1 = "task_label_position"
+.line	271	test          r1     0
+.line	271	jmp            0   l33
+.line	272	gettabup      r2    u0    k4 ; k4 = "MyGUI"
+.line	272	gettable      r2    r2    k5 ; k5 = "ControllerManager"
+.line	272	gettable      r2    r2    k6 ; k6 = "getInstancePtr"
+.line	272	call          r2     1     2
+.line	272	self          r2    r2    k7 ; k7 = "removeItem"
+.line	272	gettable      r4    r0    k0 ; k0 = "task_label"
+.line	272	call          r2     3     1
+.line	273	gettable      r2    r0    k0 ; k0 = "task_label"
+.line	273	gettabup      r3    u0    k4 ; k4 = "MyGUI"
+.line	273	gettable      r3    r3    k9 ; k9 = "IntPoint"
+.line	273	gettable      r4    r0    k0 ; k0 = "task_label"
+.line	273	gettable      r4    r4   k10 ; k10 = "width"
+.line	273	unm           r4    r4
+.line	273	gettable      r5    r0    k0 ; k0 = "task_label"
+.line	273	gettable      r5    r5   k11 ; k11 = "top"
+.line	273	call          r3     3     2
+.line	273	settable      r2    k8    r3 ; k8 = "position"
+.line	273	jmp            0   l42
+.label	l33
+.line	275	gettabup      r2    u1   k12 ; k12 = "hide_left"
+.line	275	gettable      r3    r0    k0 ; k0 = "task_label"
+.line	275	getupval      r4    u2
+.line	275	call          r2     3     1
+.line	277	jmp            0   l42
+.label	l38
+.line	279	gettabup      r2    u0   k13 ; k13 = "log"
+.line	279	gettable      r2    r2   k14 ; k14 = "info"
+.line	279	loadk         r3   k15 ; k15 = "[isometric_tutorial]" (truncated)
+.line	279	call          r2     2     1
+.label	l42
+.line	281	return        r0     1
+
+.function	main/f20
+
+.linedefined	283
+.lastlinedefined	335
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+.upvalue	null	23	true
+.upvalue	null	3	true
+.upvalue	null	0	true
+
+.constant	k0	"Sandbox"
+.constant	k1	"ContainerBlend"
+.constant	k2	"Order"
+.constant	k3	1
+.constant	k4	"Translate"
+.constant	k5	"application"
+.constant	k6	"size"
+.constant	k7	"width"
+.constant	k8	2
+.constant	k9	"height"
+.constant	k10	"load_skeleton_animation"
+.constant	k11	"skelet"
+.constant	k12	"/images/animations/tournament_request.nxa"
+.constant	k13	"scale"
+.constant	k14	0.1
+.constant	k15	"transform"
+.constant	k16	-31.4
+.constant	k17	-49.4
+.constant	k18	"AddObject"
+.constant	k19	"container"
+.constant	k20	"GetColorModificator"
+.constant	k21	"Alpha"
+.constant	k22	0
+.constant	k23	"ThreadsMgr"
+.constant	k24	"Speed"
+.constant	k25	"build_sequency"
+.constant	k26	"ControllerAlpha"
+.constant	k27	"Begin"
+.constant	k28	"End"
+.constant	k29	"time"
+.constant	k30	0.2
+.constant	k31	"_normal_battle_transition"
+.constant	k32	"root"
+.constant	k33	"skeleton"
+.constant	k34	"thread"
+.constant	k35	"appeared"
+.constant	k36	"get_effects_scene"
+.constant	k37	"show_fade"
+.constant	k38	"hide_user_gui"
+.constant	k39	"set_pointer_visible_state"
+.constant	k40	"npc_popup"
+.constant	k41	"is_visible"
+.constant	k42	"hide"
+.constant	k43	"pause"
+.constant	k44	0.5
+.constant	k45	"controller"
+.constant	k46	"StartAnimation"
+.constant	k47	"Idle"
+.constant	k48	"OnEnd"
+.constant	k49	"AddThread"
+.constant	k50	"root_thread"
+.constant	k51	"Start"
+.constant	k52	0.77
+.constant	k53	"ui_event_sound"
+.constant	k54	"battle_start"
+.constant	k55	"current_scene"
+.constant	k56	"coroutine"
+.constant	k57	"yield"
+.constant	k58	"finish_normal_battle_transition"
+
+.line	284	gettabup      r1    u0    k0 ; k0 = "Sandbox"
+.line	284	gettable      r1    r1    k1 ; k1 = "ContainerBlend"
+.line	284	call          r1     1     2
+.line	285	settable      r1    k2    k3 ; k3 = 1
+.line	286	newtable      r2     2     0
+.line	286	gettabup      r3    u0    k5 ; k5 = "application"
+.line	286	gettable      r3    r3    k6 ; k6 = "size"
+.line	286	gettable      r3    r3    k7 ; k7 = "width"
+.line	286	div           r3    r3    k8 ; k8 = 2
+.line	286	gettabup      r4    u0    k5 ; k5 = "application"
+.line	286	gettable      r4    r4    k6 ; k6 = "size"
+.line	286	gettable      r4    r4    k9 ; k9 = "height"
+.line	286	div           r4    r4    k8 ; k8 = 2
+.line	286	setlist       r2     2     1
+.line	286	settable      r1    k4    r2 ; k4 = "Translate"
+.line	287	gettabup      r2    u1   k10 ; k10 = "load_skeleton_animat" (truncated)
+.line	287	newtable      r3     0     2
+.line	288	settable      r3   k11   k12 ; k12 = "/images/animations/t" (truncated)
+.line	289	settable      r3   k13   k14 ; k14 = 0.1
+.line	287	call          r2     2     2
+.line	291	gettable      r3    r2   k15 ; k15 = "transform"
+.line	291	newtable      r4     2     0
+.line	291	loadk         r5   k16 ; k16 = -31.4
+.line	291	loadk         r6   k17 ; k17 = -49.4
+.line	291	setlist       r4     2     1
+.line	291	settable      r3    k4    r4 ; k4 = "Translate"
+.line	292	self          r3    r1   k18 ; k18 = "AddObject"
+.line	292	gettable      r5    r2   k19 ; k19 = "container"
+.line	292	call          r3     3     1
+.line	293	gettable      r3    r2   k19 ; k19 = "container"
+.line	293	self          r3    r3   k20 ; k20 = "GetColorModificator"
+.line	293	call          r3     2     2
+.line	294	settable      r3   k21   k22 ; k22 = 0
+.line	295	gettabup      r4    u0    k0 ; k0 = "Sandbox"
+.line	295	gettable      r4    r4   k23 ; k23 = "ThreadsMgr"
+.line	295	call          r4     1     2
+.line	296	settable      r4   k24    k8 ; k8 = 2
+.line	297	gettabup      r5    u1   k25 ; k25 = "build_sequency"
+.line	297	newtable      r6     1     0
+.line	297	newtable      r7     1     1
+.line	298	newtable      r8     1     2
+.line	299	gettabup      r9    u0    k0 ; k0 = "Sandbox"
+.line	299	gettable      r9    r9   k26 ; k26 = "ControllerAlpha"
+.line	299	move         r10    r3
+.line	299	call          r9     2     2
+.line	299	settable      r8   k27   k22 ; k22 = 0
+.line	299	settable      r8   k28    k3 ; k3 = 1
+.line	299	setlist       r8     1     1
+.line	300	settable      r7   k29   k30 ; k30 = 0.2
+.line	301	setlist       r7     1     1
+.line	302	setlist       r6     1     1
+.line	297	call          r5     2     2
+.line	303	newtable      r6     0     4
+.line	304	settable      r6   k32    r1 ; k32 = "root"
+.line	305	settable      r6   k33    r2 ; k33 = "skeleton"
+.line	306	settable      r6   k34    r4 ; k34 = "thread"
+.line	307	settable      r6   k35    r5 ; k35 = "appeared"
+.line	308	settable      r0   k31    r6 ; k31 = "_normal_battle_trans" (truncated)
+.line	309	self          r6    r0   k36 ; k36 = "get_effects_scene"
+.line	309	call          r6     2     2
+.line	309	self          r6    r6   k18 ; k18 = "AddObject"
+.line	309	move          r8    r1
+.line	309	call          r6     3     1
+.line	310	getupval      r6    u2
+.line	310	self          r6    r6   k37 ; k37 = "show_fade"
+.line	310	call          r6     2     1
+.line	311	self          r6    r0   k38 ; k38 = "hide_user_gui"
+.line	311	call          r6     2     1
+.line	312	self          r6    r0   k39 ; k39 = "set_pointer_visible_" (truncated)
+.line	312	loadbool      r8     0     0
+.line	312	call          r6     3     1
+.line	313	gettable      r6    r0   k40 ; k40 = "npc_popup"
+.line	313	test          r6     0
+.line	313	jmp            0   l86
+.line	313	gettable      r6    r0   k40 ; k40 = "npc_popup"
+.line	313	self          r6    r6   k41 ; k41 = "is_visible"
+.line	313	call          r6     2     2
+.line	313	test          r6     0
+.line	313	jmp            0   l86
+.line	314	gettable      r6    r0   k40 ; k40 = "npc_popup"
+.line	314	self          r6    r6   k42 ; k42 = "hide"
+.line	314	call          r6     2     1
+.line	315	gettabup      r6    u3   k43 ; k43 = "pause"
+.line	315	loadk         r7   k44 ; k44 = 0.5
+.line	315	call          r6     2     1
+.label	l86
+.line	318	loadbool      r6     0     0
+.line	319	gettable      r7    r2   k45 ; k45 = "controller"
+.line	319	self          r7    r7   k46 ; k46 = "StartAnimation"
+.line	319	loadk         r9   k47 ; k47 = "Idle"
+.line	319	loadk        r10    k3 ; k3 = 1
+.line	319	call          r7     4     1
+.line	320	gettable      r7    r2   k45 ; k45 = "controller"
+.line	322	closure       r8    f0
+.line	322	settable      r7   k48    r8 ; k48 = "OnEnd"
+.line	323	self          r7    r4   k49 ; k49 = "AddThread"
+.line	323	gettable      r9    r2   k45 ; k45 = "controller"
+.line	323	call          r7     3     1
+.line	324	gettable      r7    r0   k50 ; k50 = "root_thread"
+.line	324	self          r7    r7   k49 ; k49 = "AddThread"
+.line	324	move          r9    r4
+.line	324	call          r7     3     1
+.line	325	self          r7    r5   k51 ; k51 = "Start"
+.line	325	call          r7     2     1
+.line	326	gettable      r7    r0   k50 ; k50 = "root_thread"
+.line	326	self          r7    r7   k49 ; k49 = "AddThread"
+.line	326	move          r9    r5
+.line	326	call          r7     3     1
+.line	327	gettabup      r7    u3   k43 ; k43 = "pause"
+.line	327	loadk         r8   k52 ; k52 = 0.77
+.line	327	call          r7     2     1
+.line	328	gettabup      r7    u0   k53 ; k53 = "ui_event_sound"
+.line	328	loadk         r8   k54 ; k54 = "battle_start"
+.line	328	call          r7     2     1
+.label	l114
+.line	329	test          r6     1
+.line	329	jmp            0  l134
+.line	329	gettabup      r7    u2   k55 ; k55 = "current_scene"
+.line	329	eq             0    r7    r0
+.line	329	jmp            0  l134
+.line	330	gettabup      r7    u0   k56 ; k56 = "coroutine"
+.line	330	gettable      r7    r7   k57 ; k57 = "yield"
+.line	330	call          r7     1     1
+.line	331	newtable      r7     2     0
+.line	331	gettabup      r8    u0    k5 ; k5 = "application"
+.line	331	gettable      r8    r8    k6 ; k6 = "size"
+.line	331	gettable      r8    r8    k7 ; k7 = "width"
+.line	331	div           r8    r8    k8 ; k8 = 2
+.line	331	gettabup      r9    u0    k5 ; k5 = "application"
+.line	331	gettable      r9    r9    k6 ; k6 = "size"
+.line	331	gettable      r9    r9    k9 ; k9 = "height"
+.line	331	div           r9    r9    k8 ; k8 = 2
+.line	331	setlist       r7     2     1
+.line	331	settable      r1    k4    r7 ; k4 = "Translate"
+.line	331	jmp            0  l114
+.label	l134
+.line	333	self          r7    r0   k58 ; k58 = "finish_normal_battle" (truncated)
+.line	333	call          r7     2     1
+.line	334	gettabup      r7    u2   k55 ; k55 = "current_scene"
+.line	334	eq             1    r7    r0
+.line	334	jmp            0  l140
+.line	334	loadbool      r7     0     1
+.label	l140
+.line	334	loadbool      r7     1     0
+.line	334	return        r7     2
+.line	335	return        r0     1
+
+.function	main/f20/f0
+
+.linedefined	320
+.lastlinedefined	322
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	6	true
+
+.line	321	loadbool      r0     1     0
+.line	321	setupval      r0    u0
+.line	322	return        r0     1
+
+.function	main/f21
+
+.linedefined	337
+.lastlinedefined	351
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"_normal_battle_transition"
+.constant	k1	"skeleton"
+.constant	k2	"controller"
+.constant	k3	"OnEnd"
+.constant	k4	nil
+.constant	k5	"root_thread"
+.constant	k6	"RemoveThread"
+.constant	k7	"thread"
+.constant	k8	"Clear"
+.constant	k9	"appeared"
+.constant	k10	"root"
+.constant	k11	"RemoveFromScene"
+.constant	k12	"task_label_position"
+.constant	k13	"hide_fade"
+
+.line	338	gettable      r1    r0    k0 ; k0 = "_normal_battle_trans" (truncated)
+.line	339	test          r1     1
+.line	339	jmp            0    l5
+.line	340	return        r0     1
+.label	l5
+.line	342	gettable      r2    r1    k1 ; k1 = "skeleton"
+.line	342	gettable      r2    r2    k2 ; k2 = "controller"
+.line	342	settable      r2    k3    k4 ; k4 = nil
+.line	343	gettable      r2    r0    k5 ; k5 = "root_thread"
+.line	343	self          r2    r2    k6 ; k6 = "RemoveThread"
+.line	343	gettable      r4    r1    k7 ; k7 = "thread"
+.line	343	call          r2     3     1
+.line	344	gettable      r2    r1    k7 ; k7 = "thread"
+.line	344	self          r2    r2    k8 ; k8 = "Clear"
+.line	344	call          r2     2     1
+.line	345	gettable      r2    r0    k5 ; k5 = "root_thread"
+.line	345	self          r2    r2    k6 ; k6 = "RemoveThread"
+.line	345	gettable      r4    r1    k9 ; k9 = "appeared"
+.line	345	call          r2     3     1
+.line	346	gettable      r2    r1    k9 ; k9 = "appeared"
+.line	346	self          r2    r2    k8 ; k8 = "Clear"
+.line	346	call          r2     2     1
+.line	347	gettable      r2    r1   k10 ; k10 = "root"
+.line	347	self          r2    r2   k11 ; k11 = "RemoveFromScene"
+.line	347	call          r2     2     1
+.line	348	settable      r0    k0    k4 ; k4 = nil
+.line	349	settable      r0   k12    k4 ; k4 = nil
+.line	350	getupval      r2    u0
+.line	350	self          r2    r2   k13 ; k13 = "hide_fade"
+.line	350	call          r2     2     1
+.line	351	return        r0     1
+
+.function	main/f22
+
+.linedefined	353
+.lastlinedefined	395
+.numparams	1
+.is_vararg	1
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+.upvalue	null	24	true
+.upvalue	null	19	true
+
+.constant	k0	"finish_normal_battle_transition"
+.constant	k1	"battle"
+.constant	k2	"_drop_all_cache"
+.constant	k3	"root_thread"
+.constant	k4	"RemoveThread"
+.constant	k5	"thread"
+.constant	k6	"npc_popup"
+.constant	k7	"discard"
+.constant	k8	nil
+.constant	k9	"notification_popup"
+.constant	k10	"is_visible"
+.constant	k11	"hide"
+.constant	k12	"close"
+.constant	k13	"gold_label"
+.constant	k14	"gems_label"
+.constant	k15	"energy_label"
+.constant	k16	"_exp_label"
+.constant	k17	"heroes_buttons"
+.constant	k18	"_user_avatar"
+.constant	k19	"_user_vip_level"
+.constant	k20	"_user_name"
+.constant	k21	"_user_level"
+.constant	k22	"task_label"
+.constant	k23	"MyGUI"
+.constant	k24	"Gui"
+.constant	k25	"getInstancePtr"
+.constant	k26	"destroyWidget"
+.constant	k27	"baseclass"
+.constant	k28	"drop_cache"
+
+.line	354	self          r1    r0    k0 ; k0 = "finish_normal_battle" (truncated)
+.line	354	call          r1     2     1
+.line	355	gettable      r1    r0    k1 ; k1 = "battle"
+.line	355	test          r1     0
+.line	355	jmp            0   l14
+.line	355	gettable      r1    r0    k2 ; k2 = "_drop_all_cache"
+.line	355	test          r1     1
+.line	355	jmp            0   l14
+.line	356	gettable      r1    r0    k3 ; k3 = "root_thread"
+.line	356	self          r1    r1    k4 ; k4 = "RemoveThread"
+.line	356	gettable      r3    r0    k1 ; k1 = "battle"
+.line	356	gettable      r3    r3    k5 ; k5 = "thread"
+.line	356	call          r1     3     1
+.label	l14
+.line	358	gettable      r1    r0    k6 ; k6 = "npc_popup"
+.line	358	test          r1     0
+.line	358	jmp            0   l21
+.line	359	gettable      r1    r0    k6 ; k6 = "npc_popup"
+.line	359	self          r1    r1    k7 ; k7 = "discard"
+.line	359	call          r1     2     1
+.line	360	settable      r0    k6    k8 ; k8 = nil
+.label	l21
+.line	362	gettable      r1    r0    k9 ; k9 = "notification_popup"
+.line	362	test          r1     0
+.line	362	jmp            0   l35
+.line	363	gettable      r1    r0    k9 ; k9 = "notification_popup"
+.line	363	self          r1    r1   k10 ; k10 = "is_visible"
+.line	363	call          r1     2     2
+.line	363	test          r1     0
+.line	363	jmp            0   l32
+.line	364	gettable      r1    r0    k9 ; k9 = "notification_popup"
+.line	364	self          r1    r1   k11 ; k11 = "hide"
+.line	364	call          r1     2     1
+.label	l32
+.line	366	gettable      r1    r0    k9 ; k9 = "notification_popup"
+.line	366	self          r1    r1   k12 ; k12 = "close"
+.line	366	call          r1     2     1
+.label	l35
+.line	368	gettable      r1    r0   k13 ; k13 = "gold_label"
+.line	368	test          r1     0
+.line	368	jmp            0   l42
+.line	369	gettable      r1    r0   k13 ; k13 = "gold_label"
+.line	369	self          r1    r1    k7 ; k7 = "discard"
+.line	369	call          r1     2     1
+.line	370	settable      r0   k13    k8 ; k8 = nil
+.label	l42
+.line	372	gettable      r1    r0   k14 ; k14 = "gems_label"
+.line	372	test          r1     0
+.line	372	jmp            0   l49
+.line	373	gettable      r1    r0   k14 ; k14 = "gems_label"
+.line	373	self          r1    r1    k7 ; k7 = "discard"
+.line	373	call          r1     2     1
+.line	374	settable      r0   k14    k8 ; k8 = nil
+.label	l49
+.line	376	gettable      r1    r0   k15 ; k15 = "energy_label"
+.line	376	test          r1     0
+.line	376	jmp            0   l56
+.line	377	gettable      r1    r0   k15 ; k15 = "energy_label"
+.line	377	self          r1    r1    k7 ; k7 = "discard"
+.line	377	call          r1     2     1
+.line	378	settable      r0   k15    k8 ; k8 = nil
+.label	l56
+.line	380	gettable      r1    r0   k16 ; k16 = "_exp_label"
+.line	380	test          r1     0
+.line	380	jmp            0   l63
+.line	381	gettable      r1    r0   k16 ; k16 = "_exp_label"
+.line	381	self          r1    r1    k7 ; k7 = "discard"
+.line	381	call          r1     2     1
+.line	382	settable      r0   k16    k8 ; k8 = nil
+.label	l63
+.line	384	settable      r0   k17    k8 ; k8 = nil
+.line	385	settable      r0   k18    k8 ; k8 = nil
+.line	386	settable      r0   k19    k8 ; k8 = nil
+.line	387	settable      r0   k20    k8 ; k8 = nil
+.line	388	settable      r0   k21    k8 ; k8 = nil
+.line	389	gettable      r1    r0   k22 ; k22 = "task_label"
+.line	389	test          r1     0
+.line	389	jmp            0   l79
+.line	390	gettabup      r1    u0   k23 ; k23 = "MyGUI"
+.line	390	gettable      r1    r1   k24 ; k24 = "Gui"
+.line	390	gettable      r1    r1   k25 ; k25 = "getInstancePtr"
+.line	390	call          r1     1     2
+.line	390	self          r1    r1   k26 ; k26 = "destroyWidget"
+.line	390	gettable      r3    r0   k22 ; k22 = "task_label"
+.line	390	call          r1     3     1
+.line	391	settable      r0   k22    k8 ; k8 = nil
+.label	l79
+.line	393	gettabup      r1    u1   k27 ; k27 = "baseclass"
+.line	393	gettable      r1    r1    k7 ; k7 = "discard"
+.line	393	move          r2    r0
+.line	393	vararg        r3     0
+.line	393	call          r1     0     1
+.line	394	getupval      r1    u2
+.line	394	self          r1    r1   k28 ; k28 = "drop_cache"
+.line	394	call          r1     2     1
+.line	395	return        r0     1
+
+.function	main/f23
+
+.linedefined	397
+.lastlinedefined	405
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+.upvalue	null	24	true
+
+.constant	k0	"world_change"
+.constant	k1	"require"
+.constant	k2	"isometric_battle.tutorial.world_change"
+.constant	k3	"restart"
+.constant	k4	"baseclass"
+.constant	k5	"process_events"
+.constant	k6	"check_level_up"
+
+.line	398	test          r1     0
+.line	398	jmp            0   l12
+.line	398	gettable      r2    r1    k0 ; k0 = "world_change"
+.line	398	test          r2     0
+.line	398	jmp            0   l12
+.line	399	gettabup      r2    u0    k1 ; k1 = "require"
+.line	399	loadk         r3    k2 ; k2 = "isometric_battle.tut" (truncated)
+.line	399	call          r2     2     2
+.line	400	gettable      r3    r2    k3 ; k3 = "restart"
+.line	400	call          r3     1     1
+.line	401	return        r0     1
+.label	l12
+.line	403	gettabup      r2    u1    k4 ; k4 = "baseclass"
+.line	403	gettable      r2    r2    k4 ; k4 = "baseclass"
+.line	403	gettable      r2    r2    k5 ; k5 = "process_events"
+.line	403	move          r3    r0
+.line	403	move          r4    r1
+.line	403	call          r2     3     1
+.line	404	self          r2    r0    k6 ; k6 = "check_level_up"
+.line	404	call          r2     2     1
+.line	405	return        r0     1
+
+.function	main/f24
+
+.linedefined	407
+.lastlinedefined	422
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"user"
+.constant	k3	"need_level_up"
+.constant	k4	"_level_up_thread"
+.constant	k5	"Sandbox"
+.constant	k6	"LuaThread"
+.constant	k7	"root_thread"
+.constant	k8	"AddThread"
+.constant	k9	true
+
+.line	408	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	409	gettable      r2    r1    k1 ; k1 = "model"
+.line	409	gettable      r2    r2    k2 ; k2 = "user"
+.line	409	self          r2    r2    k3 ; k3 = "need_level_up"
+.line	409	call          r2     2     2
+.line	409	test          r2     0
+.line	409	jmp            0   l21
+.line	410	gettable      r2    r0    k4 ; k4 = "_level_up_thread"
+.line	410	test          r2     1
+.line	410	jmp            0   l20
+.line	411	gettabup      r2    u1    k5 ; k5 = "Sandbox"
+.line	411	gettable      r2    r2    k6 ; k6 = "LuaThread"
+.line	417	closure       r3    f0
+.line	411	call          r2     2     2
+.line	417	settable      r0    k4    r2 ; k4 = "_level_up_thread"
+.line	418	gettable      r2    r0    k7 ; k7 = "root_thread"
+.line	418	self          r2    r2    k8 ; k8 = "AddThread"
+.line	418	gettable      r4    r0    k4 ; k4 = "_level_up_thread"
+.line	418	call          r2     3     1
+.label	l20
+.line	420	settable      r0    k3    k9 ; k9 = true
+.label	l21
+.line	422	return        r0     1
+
+.function	main/f24/f0
+
+.linedefined	411
+.lastlinedefined	417
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	true
+.upvalue	null	1	false
+.upvalue	null	1	true
+
+.constant	k0	"lock_by_tutor_dialog"
+.constant	k1	"coroutine"
+.constant	k2	"yield"
+.constant	k3	"force_checker"
+.constant	k4	"team_level_up"
+.constant	k5	"_level_up_thread"
+.constant	k6	nil
+
+.label	l1
+.line	412	gettabup      r0    u0    k0 ; k0 = "lock_by_tutor_dialog"
+.line	412	test          r0     0
+.line	412	jmp            0    l8
+.line	413	gettabup      r0    u1    k1 ; k1 = "coroutine"
+.line	413	gettable      r0    r0    k2 ; k2 = "yield"
+.line	413	call          r0     1     1
+.line	413	jmp            0    l1
+.label	l8
+.line	415	getupval      r0    u2
+.line	415	self          r0    r0    k3 ; k3 = "force_checker"
+.line	415	loadk         r2    k4 ; k4 = "team_level_up"
+.line	415	call          r0     3     1
+.line	416	settabup      u0    k5    k6 ; k6 = nil
+.line	417	return        r0     1
+
+.function	main/f25
+
+.linedefined	424
+.lastlinedefined	431
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"battle"
+.constant	k1	"model"
+.constant	k2	"nearest_poi"
+.constant	k3	"scene_shadow"
+.constant	k4	"anim_pointer"
+
+.line	425	gettable      r2    r0    k0 ; k0 = "battle"
+.line	425	gettable      r2    r2    k1 ; k1 = "model"
+.line	425	gettable      r2    r2    k2 ; k2 = "nearest_poi"
+.line	426	test          r2     0
+.line	426	jmp            0   l12
+.line	427	gettable      r3    r0    k3 ; k3 = "scene_shadow"
+.line	427	test          r3     0
+.line	427	jmp            0   l12
+.line	428	gettable      r3    r0    k3 ; k3 = "scene_shadow"
+.line	428	self          r3    r3    k4 ; k4 = "anim_pointer"
+.line	428	call          r3     2     1
+.label	l12
+.line	431	return        r0     1
+
+.function	main/f26
+
+.linedefined	433
+.lastlinedefined	435
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	434	loadbool      r1     1     0
+.line	434	return        r1     2
+.line	435	return        r0     1
+
+.function	main/f27
+
+.linedefined	437
+.lastlinedefined	438
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	438	return        r0     1
+
+.function	main/f28
+
+.linedefined	440
+.lastlinedefined	441
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	441	return        r0     1
+
+.function	main/f29
+
+.linedefined	443
+.lastlinedefined	444
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	444	return        r0     1
+
+.function	main/f30
+
+.linedefined	446
+.lastlinedefined	447
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	447	return        r0     1
+
+.function	main/f31
+
+.linedefined	449
+.lastlinedefined	450
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	450	return        r0     1
+
+.function	main/f32
+
+.linedefined	452
+.lastlinedefined	453
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.line	453	return        r0     1
+
+.function	main/f33
+
+.linedefined	455
+.lastlinedefined	475
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"GHL"
+.constant	k1	"Key"
+.constant	k2	"KEY_MINUS"
+.constant	k3	"KeyMod"
+.constant	k4	"KEYMOD_CTRL"
+.constant	k5	"KEYMOD_COMMAND"
+.constant	k6	"battle"
+.constant	k7	"root"
+.constant	k8	"GetTransformModificator"
+.constant	k9	"Scale"
+.constant	k10	0.9
+.constant	k11	"mouse_control"
+.constant	k12	"set_camera_offset"
+.constant	k13	"mouse_position"
+.constant	k14	"x"
+.constant	k15	"y"
+.constant	k16	1.1
+.constant	k17	"KEY_W"
+.constant	k18	nil
+
+.line	456	gettabup      r3    u0    k0 ; k0 = "GHL"
+.line	456	gettable      r3    r3    k1 ; k1 = "Key"
+.line	456	gettable      r3    r3    k2 ; k2 = "KEY_MINUS"
+.line	456	eq             0    r1    r3
+.line	456	jmp            0   l37
+.line	456	gettabup      r3    u0    k0 ; k0 = "GHL"
+.line	456	gettable      r3    r3    k3 ; k3 = "KeyMod"
+.line	456	gettable      r3    r3    k4 ; k4 = "KEYMOD_CTRL"
+.line	456	eq             1    r2    r3
+.line	456	jmp            0   l37
+.line	456	gettabup      r3    u0    k0 ; k0 = "GHL"
+.line	456	gettable      r3    r3    k3 ; k3 = "KeyMod"
+.line	456	gettable      r3    r3    k5 ; k5 = "KEYMOD_COMMAND"
+.line	456	eq             1    r2    r3
+.line	456	jmp            0   l37
+.line	457	gettable      r3    r0    k6 ; k6 = "battle"
+.line	457	gettable      r3    r3    k7 ; k7 = "root"
+.line	457	self          r3    r3    k8 ; k8 = "GetTransformModifica" (truncated)
+.line	457	call          r3     2     2
+.line	458	gettable      r4    r3    k9 ; k9 = "Scale"
+.line	458	mul           r4    r4   k10 ; k10 = 0.9
+.line	458	settable      r3    k9    r4 ; k9 = "Scale"
+.line	459	gettable      r4    r0    k6 ; k6 = "battle"
+.line	459	gettable      r4    r4   k11 ; k11 = "mouse_control"
+.line	459	test          r4     0
+.line	459	jmp            0   l99
+.line	460	gettable      r4    r0    k6 ; k6 = "battle"
+.line	460	self          r4    r4   k12 ; k12 = "set_camera_offset"
+.line	460	gettable      r6    r0    k6 ; k6 = "battle"
+.line	460	gettable      r6    r6   k13 ; k13 = "mouse_position"
+.line	460	gettable      r6    r6   k14 ; k14 = "x"
+.line	460	gettable      r7    r0    k6 ; k6 = "battle"
+.line	460	gettable      r7    r7   k13 ; k13 = "mouse_position"
+.line	460	gettable      r7    r7   k15 ; k15 = "y"
+.line	460	call          r4     4     1
+.line	461	jmp            0   l99
+.label	l37
+.line	462	gettabup      r3    u0    k0 ; k0 = "GHL"
+.line	462	gettable      r3    r3    k1 ; k1 = "Key"
+.line	462	gettable      r3    r3    k2 ; k2 = "KEY_MINUS"
+.line	462	eq             0    r1    r3
+.line	462	jmp            0   l73
+.line	462	gettabup      r3    u0    k0 ; k0 = "GHL"
+.line	462	gettable      r3    r3    k3 ; k3 = "KeyMod"
+.line	462	gettable      r3    r3    k4 ; k4 = "KEYMOD_CTRL"
+.line	462	eq             1    r2    r3
+.line	462	jmp            0   l52
+.line	462	gettabup      r3    u0    k0 ; k0 = "GHL"
+.line	462	gettable      r3    r3    k3 ; k3 = "KeyMod"
+.line	462	gettable      r3    r3    k5 ; k5 = "KEYMOD_COMMAND"
+.line	462	eq             0    r2    r3
+.line	462	jmp            0   l73
+.label	l52
+.line	463	gettable      r3    r0    k6 ; k6 = "battle"
+.line	463	gettable      r3    r3    k7 ; k7 = "root"
+.line	463	self          r3    r3    k8 ; k8 = "GetTransformModifica" (truncated)
+.line	463	call          r3     2     2
+.line	464	gettable      r4    r3    k9 ; k9 = "Scale"
+.line	464	mul           r4    r4   k16 ; k16 = 1.1
+.line	464	settable      r3    k9    r4 ; k9 = "Scale"
+.line	465	gettable      r4    r0    k6 ; k6 = "battle"
+.line	465	gettable      r4    r4   k11 ; k11 = "mouse_control"
+.line	465	test          r4     0
+.line	465	jmp            0   l99
+.line	466	gettable      r4    r0    k6 ; k6 = "battle"
+.line	466	self          r4    r4   k12 ; k12 = "set_camera_offset"
+.line	466	gettable      r6    r0    k6 ; k6 = "battle"
+.line	466	gettable      r6    r6   k13 ; k13 = "mouse_position"
+.line	466	gettable      r6    r6   k14 ; k14 = "x"
+.line	466	gettable      r7    r0    k6 ; k6 = "battle"
+.line	466	gettable      r7    r7   k13 ; k13 = "mouse_position"
+.line	466	gettable      r7    r7   k15 ; k15 = "y"
+.line	466	call          r4     4     1
+.line	467	jmp            0   l99
+.label	l73
+.line	468	gettabup      r3    u0    k0 ; k0 = "GHL"
+.line	468	gettable      r3    r3    k1 ; k1 = "Key"
+.line	468	gettable      r3    r3   k17 ; k17 = "KEY_W"
+.line	468	eq             0    r1    r3
+.line	468	jmp            0   l99
+.line	468	gettabup      r3    u0    k0 ; k0 = "GHL"
+.line	468	gettable      r3    r3    k3 ; k3 = "KeyMod"
+.line	468	gettable      r3    r3    k4 ; k4 = "KEYMOD_CTRL"
+.line	468	eq             1    r2    r3
+.line	468	jmp            0   l88
+.line	468	gettabup      r3    u0    k0 ; k0 = "GHL"
+.line	468	gettable      r3    r3    k3 ; k3 = "KeyMod"
+.line	468	gettable      r3    r3    k5 ; k5 = "KEYMOD_COMMAND"
+.line	468	eq             0    r2    r3
+.line	468	jmp            0   l99
+.label	l88
+.line	470	gettable      r3    r0    k6 ; k6 = "battle"
+.line	470	gettable      r4    r0    k6 ; k6 = "battle"
+.line	470	gettable      r4    r4   k11 ; k11 = "mouse_control"
+.line	470	not           r4    r4
+.line	470	settable      r3   k11    r4 ; k11 = "mouse_control"
+.line	471	gettable      r3    r0    k6 ; k6 = "battle"
+.line	471	gettable      r3    r3   k11 ; k11 = "mouse_control"
+.line	471	test          r3     1
+.line	471	jmp            0   l99
+.line	472	gettable      r3    r0    k6 ; k6 = "battle"
+.line	472	settable      r3   k13   k18 ; k18 = nil
+.label	l99
+.line	475	return        r0     1
+
+.function	main/f34
+
+.linedefined	477
+.lastlinedefined	479
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	10	true
+
+.constant	k0	"show"
+
+.line	478	getupval      r1    u0
+.line	478	call          r1     1     2
+.line	478	self          r1    r1    k0 ; k0 = "show"
+.line	478	call          r1     2     1
+.line	479	return        r0     1
+
+.function	main/f35
+
+.linedefined	481
+.lastlinedefined	483
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	11	true
+
+.constant	k0	"show"
+
+.line	482	getupval      r1    u0
+.line	482	call          r1     1     2
+.line	482	self          r1    r1    k0 ; k0 = "show"
+.line	482	call          r1     2     1
+.line	483	return        r0     1
+
+.function	main/f36
+
+.linedefined	485
+.lastlinedefined	488
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"grid_mod"
+.constant	k1	"battle"
+.constant	k2	"grid_scene"
+.constant	k3	"Visible"
+
+.line	486	gettable      r2    r0    k0 ; k0 = "grid_mod"
+.line	486	not           r2    r2
+.line	486	settable      r0    k0    r2 ; k0 = "grid_mod"
+.line	487	gettable      r2    r0    k1 ; k1 = "battle"
+.line	487	gettable      r2    r2    k2 ; k2 = "grid_scene"
+.line	487	gettable      r3    r0    k0 ; k0 = "grid_mod"
+.line	487	settable      r2    k3    r3 ; k3 = "Visible"
+.line	488	return        r0     1
+
+.function	main/f37
+
+.linedefined	490
+.lastlinedefined	513
+.numparams	5
+.is_vararg	0
+.maxstacksize	21
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	0
+.constant	k1	1
+.constant	k2	2
+.constant	k3	"delegate"
+.constant	k4	"object_to_ui_pos"
+.constant	k5	"ipairs"
+.constant	k6	"start_pos"
+.constant	k7	"drop_resource"
+.constant	k8	0.2
+.constant	k9	"amount"
+.constant	k10	"show_drop_item"
+.constant	k11	"pause"
+
+.line	491	newtable      r5     2     0
+.line	491	loadk         r6    k0 ; k0 = 0
+.line	491	loadk         r7    k0 ; k0 = 0
+.line	491	setlist       r5     2     1
+.line	492	test          r4     0
+.line	492	jmp            0   l13
+.line	493	newtable      r6     2     0
+.line	493	gettable      r7    r4    k1 ; k1 = 1
+.line	493	gettable      r8    r4    k2 ; k2 = 2
+.line	493	setlist       r6     2     1
+.line	493	move          r5    r6
+.line	493	jmp            0   l24
+.label	l13
+.line	495	gettable      r6    r3    k3 ; k3 = "delegate"
+.line	496	test          r6     0
+.line	496	jmp            0   l24
+.line	497	self          r7    r0    k4 ; k4 = "object_to_ui_pos"
+.line	497	move          r9    r6
+.line	497	call          r7     3     2
+.line	498	newtable      r8     2     0
+.line	498	gettable      r9    r7    k1 ; k1 = 1
+.line	498	gettable     r10    r7    k2 ; k2 = 2
+.line	498	setlist       r8     2     1
+.line	498	move          r5    r8
+.label	l24
+.line	501	gettabup      r6    u0    k5 ; k5 = "ipairs"
+.line	501	testset       r7    r1     1
+.line	501	jmp            0   l28
+.line	501	newtable      r7     0     0
+.label	l28
+.line	501	call          r6     2     4
+.line	501	jmp            0   l34
+.label	l30
+.line	502	settable     r10    k6    r5 ; k6 = "start_pos"
+.line	503	self         r11    r0    k7 ; k7 = "drop_resource"
+.line	503	move         r13   r10
+.line	503	call         r11     3     1
+.label	l34
+.line	501	tforcall      r6     2
+.line	501	tforloop      r8   l30
+.line	506	loadk         r6    k8 ; k8 = 0.2
+.line	507	gettabup      r7    u0    k5 ; k5 = "ipairs"
+.line	507	testset       r8    r2     1
+.line	507	jmp            0   l41
+.line	507	newtable      r8     0     0
+.label	l41
+.line	507	call          r7     2     4
+.line	507	jmp            0   l56
+.label	l43
+.line	508	loadk        r12    k1 ; k1 = 1
+.line	508	gettable     r13   r11    k9 ; k9 = "amount"
+.line	508	loadk        r14    k1 ; k1 = 1
+.line	508	forprep      r12   l55
+.label	l47
+.line	509	self         r16    r0   k10 ; k10 = "show_drop_item"
+.line	509	move         r18   r11
+.line	509	move         r19    r5
+.line	509	move         r20   r15
+.line	509	call         r16     5     1
+.line	510	gettabup     r16    u1   k11 ; k11 = "pause"
+.line	510	move         r17    r6
+.line	510	call         r16     2     1
+.label	l55
+.line	508	forloop      r12   l47
+.label	l56
+.line	507	tforcall      r7     2
+.line	507	tforloop      r9   l43
+.line	513	return        r0     1
+
+.function	main/f38
+
+.linedefined	515
+.lastlinedefined	523
+.numparams	4
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	2	true
+.upvalue	null	16	true
+
+.constant	k0	"items"
+.constant	k1	"by_id"
+.constant	k2	"id"
+.constant	k3	"drop"
+.constant	k4	0.2
+
+.line	516	gettabup      r4    u0    k0 ; k0 = "items"
+.line	516	gettable      r4    r4    k1 ; k1 = "by_id"
+.line	516	gettable      r5    r1    k2 ; k2 = "id"
+.line	516	gettable      r4    r4    r5
+.line	517	test          r4     1
+.line	517	jmp            0    l8
+.line	518	return        r0     1
+.label	l8
+.line	521	getupval      r5    u1
+.line	521	move          r6    r2
+.line	521	gettable      r7    r1    k2 ; k2 = "id"
+.line	521	call          r5     3     2
+.line	522	self          r6    r5    k3 ; k3 = "drop"
+.line	522	move          r8    r0
+.line	522	mul           r9    k4    r3 ; k4 = 0.2
+.line	522	loadk        r10    k0 ; k0 = "items"
+.line	522	call          r6     5     1
+.line	523	return        r0     1
+
+.function	main/f39
+
+.linedefined	525
+.lastlinedefined	552
+.numparams	3
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	14	true
+.upvalue	null	17	true
+
+.constant	k0	"object_to_ui"
+.constant	k1	"gui"
+.constant	k2	"findWidget"
+.constant	k3	"get_drop_target"
+.constant	k4	"get_target_pos"
+.constant	k5	"start_drop"
+.constant	k6	"absolute_center"
+.constant	k7	"play"
+.constant	k8	"modal"
+.constant	k9	"count"
+.constant	k10	1
+.constant	k11	"object"
+.constant	k12	"start_pos"
+.constant	k13	"end_pos"
+.constant	k14	"time"
+.constant	k15	"hide_time"
+.constant	k16	0.1
+.constant	k17	"on_end"
+
+.line	526	self          r3    r0    k0 ; k0 = "object_to_ui"
+.line	526	move          r5    r1
+.line	526	call          r3     3     3
+.line	527	gettable      r5    r0    k1 ; k1 = "gui"
+.line	527	self          r5    r5    k2 ; k2 = "findWidget"
+.line	527	move          r7    r2
+.line	527	call          r5     3     2
+.line	528	test          r5     0
+.line	528	jmp            0   l40
+.line	529	gettabup      r6    u0    k3 ; k3 = "get_drop_target"
+.line	529	move          r7    r2
+.line	529	call          r6     2     2
+.line	530	loadnil       r7     0
+.line	531	test          r6     0
+.line	531	jmp            0   l23
+.line	532	self          r8    r6    k4 ; k4 = "get_target_pos"
+.line	532	call          r8     2     2
+.line	532	move          r7    r8
+.line	533	self          r8    r6    k5 ; k5 = "start_drop"
+.line	533	move         r10    r0
+.line	533	call          r8     3     1
+.line	533	jmp            0   l27
+.label	l23
+.line	535	gettabup      r8    u0    k6 ; k6 = "absolute_center"
+.line	535	move          r9    r5
+.line	535	call          r8     2     2
+.line	535	move          r7    r8
+.label	l27
+.line	537	gettabup      r8    u1    k7 ; k7 = "play"
+.line	537	newtable      r9     0     8
+.line	538	settable      r9    k8    r0 ; k8 = "modal"
+.line	539	settable      r9    k9   k10 ; k10 = 1
+.line	540	settable      r9   k11    r3 ; k11 = "object"
+.line	541	settable      r9   k12    r4 ; k12 = "start_pos"
+.line	542	settable      r9   k13    r7 ; k13 = "end_pos"
+.line	543	settable      r9   k14   k10 ; k10 = 1
+.line	544	settable      r9   k15   k16 ; k16 = 0.1
+.line	549	closure      r10    f0
+.line	549	settable      r9   k17   r10 ; k17 = "on_end"
+.line	537	call          r8     2     1
+.line	550	jmp            7   l40
+.label	l40
+.line	552	return        r0     1
+
+.function	main/f39/f0
+
+.linedefined	545
+.lastlinedefined	549
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	"end_drop"
+
+.line	546	getupval      r0    u0
+.line	546	test          r0     0
+.line	546	jmp            0    l7
+.line	547	getupval      r0    u0
+.line	547	self          r0    r0    k0 ; k0 = "end_drop"
+.line	547	call          r0     2     1
+.label	l7
+.line	549	return        r0     1
+
+.function	main/f40
+
+.linedefined	554
+.lastlinedefined	634
+.numparams	1
+.is_vararg	0
+.maxstacksize	19
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	18	true
+
+.constant	k0	"_special_actions"
+.constant	k1	"tutor_pack"
+.constant	k2	"tutor_multy_pack"
+.constant	k3	"instance"
+.constant	k4	"server_time"
+.constant	k5	0
+.constant	k6	"ipairs"
+.constant	k7	"need_show_btn"
+.constant	k8	"create_gui_btn"
+.constant	k9	"actions_place"
+.constant	k10	"gui"
+.constant	k11	"findWidget"
+.constant	k12	"place_area"
+.constant	k13	"update"
+.constant	k14	"get"
+.constant	k15	1
+.constant	k16	"destroy"
+.constant	k17	nil
+.constant	k18	"tutor_quests"
+.constant	k19	-1
+.constant	k20	"model"
+.constant	k21	"is_visible"
+.constant	k22	"name"
+.constant	k23	"class"
+.constant	k24	"icon"
+.constant	k25	"table"
+.constant	k26	"remove"
+.constant	k27	"task_label"
+.constant	k28	"MyGUI"
+.constant	k29	"IntPoint"
+.constant	k30	"parse"
+.constant	k31	"getUserString"
+.constant	k32	"ActionPos"
+.constant	k33	"_task_label_shown_left"
+.constant	k34	"left"
+.constant	k35	"position"
+.constant	k36	"top"
+.constant	k37	"OriginPos"
+.constant	k38	"pairs"
+.constant	k39	"insert"
+.constant	k40	"sort"
+.constant	k41	54
+.constant	k42	"set_pos"
+
+.line	555	gettable      r1    r0    k0 ; k0 = "_special_actions"
+.line	555	test          r1     1
+.line	555	jmp            0    l5
+.line	556	return        r0     1
+.label	l5
+.line	558	newtable      r1     2     0
+.line	559	loadk         r2    k1 ; k1 = "tutor_pack"
+.line	561	loadk         r3    k2 ; k2 = "tutor_multy_pack"
+.line	561	setlist       r1     2     1
+.line	562	gettabup      r2    u0    k3 ; k3 = "instance"
+.line	562	self          r2    r2    k4 ; k4 = "server_time"
+.line	562	call          r2     2     2
+.line	563	loadk         r3    k5 ; k5 = 0
+.line	563	loadk         r4    k5 ; k5 = 0
+.line	564	gettabup      r5    u1    k6 ; k6 = "ipairs"
+.line	564	move          r6    r1
+.line	564	call          r5     2     4
+.line	564	jmp            0   l69
+.label	l18
+.line	565	gettabup     r10    u2    r9
+.line	566	self         r11   r10    k7 ; k7 = "need_show_btn"
+.line	566	call         r11     2     2
+.line	567	gettable     r12    r0    k0 ; k0 = "_special_actions"
+.line	567	gettable     r12   r12    r9
+.line	568	test         r11     0
+.line	568	jmp            0   l49
+.line	568	test         r12     1
+.line	568	jmp            0   l49
+.line	568	gettable     r13   r10    k8 ; k8 = "create_gui_btn"
+.line	568	test         r13     0
+.line	568	jmp            0   l49
+.line	569	loadk        r13    k9 ; k9 = "actions_place"
+.line	570	self         r14   r10    k8 ; k8 = "create_gui_btn"
+.line	570	gettable     r16    r0   k10 ; k10 = "gui"
+.line	570	self         r16   r16   k11 ; k11 = "findWidget"
+.line	570	move         r18   r13
+.line	570	call         r16     3     0
+.line	570	call         r14     0     2
+.line	570	move         r12   r14
+.line	571	settable     r12   k12   r13 ; k12 = "place_area"
+.line	572	self         r14   r12   k13 ; k13 = "update"
+.line	572	self         r16   r10   k14 ; k14 = "get"
+.line	572	call         r16     2     2
+.line	572	move         r17    r2
+.line	572	call         r14     4     1
+.line	573	gettable     r14    r0    k0 ; k0 = "_special_actions"
+.line	573	settable     r14    r9   r12
+.line	574	add           r4    r4   k15 ; k15 = 1
+.line	575	add           r3    r3   k15 ; k15 = 1
+.line	575	jmp            0   l69
+.label	l49
+.line	576	test         r11     1
+.line	576	jmp            0   l59
+.line	576	test         r12     0
+.line	576	jmp            0   l59
+.line	577	self         r13   r12   k16 ; k16 = "destroy"
+.line	577	call         r13     2     1
+.line	578	add           r4    r4   k15 ; k15 = 1
+.line	579	gettable     r13    r0    k0 ; k0 = "_special_actions"
+.line	579	settable     r13    r9   k17 ; k17 = nil
+.line	579	jmp            0   l69
+.label	l59
+.line	580	test         r11     0
+.line	580	jmp            0   l69
+.line	580	test         r12     0
+.line	580	jmp            0   l69
+.line	581	self         r13   r12   k13 ; k13 = "update"
+.line	581	self         r15   r10   k14 ; k14 = "get"
+.line	581	call         r15     2     2
+.line	581	move         r16    r2
+.line	581	call         r13     4     1
+.line	582	add           r3    r3   k15 ; k15 = 1
+.label	l69
+.line	564	tforcall      r5     2
+.line	564	tforloop      r7   l18
+.line	586	gettable      r5    r0   k18 ; k18 = "tutor_quests"
+.line	586	len           r5    r5
+.line	587	move          r6    r5
+.line	587	loadk         r7   k15 ; k15 = 1
+.line	587	loadk         r8   k19 ; k19 = -1
+.line	587	forprep       r6  l134
+.label	l77
+.line	588	gettable     r10    r0   k18 ; k18 = "tutor_quests"
+.line	588	gettable     r10   r10    r9
+.line	589	gettable     r11   r10   k20 ; k20 = "model"
+.line	589	self         r11   r11   k21 ; k21 = "is_visible"
+.line	589	call         r11     2     2
+.line	590	gettable     r12    r0    k0 ; k0 = "_special_actions"
+.line	590	gettable     r13   r10   k22 ; k22 = "name"
+.line	590	gettable     r12   r12   r13
+.line	591	test         r11     0
+.line	591	jmp            0  l109
+.line	591	test         r12     1
+.line	591	jmp            0  l109
+.line	592	loadk        r13    k9 ; k9 = "actions_place"
+.line	593	gettable     r14   r10   k23 ; k23 = "class"
+.line	593	self         r14   r14    k8 ; k8 = "create_gui_btn"
+.line	593	gettable     r16    r0   k10 ; k10 = "gui"
+.line	593	self         r16   r16   k11 ; k11 = "findWidget"
+.line	593	move         r18   r13
+.line	593	call         r16     3     2
+.line	593	gettable     r17   r10   k24 ; k24 = "icon"
+.line	593	call         r14     4     2
+.line	593	move         r12   r14
+.line	594	self         r14   r12   k13 ; k13 = "update"
+.line	594	move         r16   r10
+.line	594	move         r17    r2
+.line	594	call         r14     4     1
+.line	595	gettable     r14    r0    k0 ; k0 = "_special_actions"
+.line	595	gettable     r15   r10   k22 ; k22 = "name"
+.line	595	settable     r14   r15   r12
+.line	596	add           r4    r4   k15 ; k15 = 1
+.line	597	add           r3    r3   k15 ; k15 = 1
+.line	597	jmp            0  l134
+.label	l109
+.line	598	test         r11     1
+.line	598	jmp            0  l125
+.line	598	test         r12     0
+.line	598	jmp            0  l125
+.line	599	self         r13   r12   k16 ; k16 = "destroy"
+.line	599	call         r13     2     1
+.line	600	add           r4    r4   k15 ; k15 = 1
+.line	601	gettable     r13    r0    k0 ; k0 = "_special_actions"
+.line	601	gettable     r14   r10   k22 ; k22 = "name"
+.line	601	settable     r13   r14   k17 ; k17 = nil
+.line	602	gettabup     r13    u1   k25 ; k25 = "table"
+.line	602	gettable     r13   r13   k26 ; k26 = "remove"
+.line	602	gettable     r14    r0   k18 ; k18 = "tutor_quests"
+.line	602	move         r15    r9
+.line	602	call         r13     3     1
+.line	602	jmp            0  l134
+.label	l125
+.line	603	test         r11     0
+.line	603	jmp            0  l134
+.line	603	test         r12     0
+.line	603	jmp            0  l134
+.line	604	self         r13   r12   k13 ; k13 = "update"
+.line	604	move         r15   r10
+.line	604	move         r16    r2
+.line	604	call         r13     4     1
+.line	605	add           r3    r3   k15 ; k15 = 1
+.label	l134
+.line	587	forloop       r6   l77
+.line	609	lt             0    k5    r4 ; k5 = 0
+.line	609	jmp            0  l209
+.line	609	gettable      r6    r0   k27 ; k27 = "task_label"
+.line	609	test          r6     0
+.line	609	jmp            0  l209
+.line	610	lt             0    k5    r3 ; k5 = 0
+.line	610	jmp            0  l160
+.line	611	gettabup      r6    u1   k28 ; k28 = "MyGUI"
+.line	611	gettable      r6    r6   k29 ; k29 = "IntPoint"
+.line	611	gettable      r6    r6   k30 ; k30 = "parse"
+.line	611	gettable      r7    r0   k27 ; k27 = "task_label"
+.line	611	self          r7    r7   k31 ; k31 = "getUserString"
+.line	611	loadk         r9   k32 ; k32 = "ActionPos"
+.line	611	call          r7     3     0
+.line	611	call          r6     0     2
+.line	612	gettable      r7    r6   k34 ; k34 = "left"
+.line	612	settable      r0   k33    r7 ; k33 = "_task_label_shown_le" (truncated)
+.line	613	gettable      r7    r0   k27 ; k27 = "task_label"
+.line	613	gettabup      r8    u1   k28 ; k28 = "MyGUI"
+.line	613	gettable      r8    r8   k29 ; k29 = "IntPoint"
+.line	613	gettable      r9    r6   k34 ; k34 = "left"
+.line	613	gettable     r10    r6   k36 ; k36 = "top"
+.line	613	call          r8     3     2
+.line	613	settable      r7   k35    r8 ; k35 = "position"
+.line	613	jmp            0  l177
+.label	l160
+.line	615	gettabup      r6    u1   k28 ; k28 = "MyGUI"
+.line	615	gettable      r6    r6   k29 ; k29 = "IntPoint"
+.line	615	gettable      r6    r6   k30 ; k30 = "parse"
+.line	615	gettable      r7    r0   k27 ; k27 = "task_label"
+.line	615	self          r7    r7   k31 ; k31 = "getUserString"
+.line	615	loadk         r9   k37 ; k37 = "OriginPos"
+.line	615	call          r7     3     0
+.line	615	call          r6     0     2
+.line	616	gettable      r7    r6   k34 ; k34 = "left"
+.line	616	settable      r0   k33    r7 ; k33 = "_task_label_shown_le" (truncated)
+.line	617	gettable      r7    r0   k27 ; k27 = "task_label"
+.line	617	gettabup      r8    u1   k28 ; k28 = "MyGUI"
+.line	617	gettable      r8    r8   k29 ; k29 = "IntPoint"
+.line	617	gettable      r9    r6   k34 ; k34 = "left"
+.line	617	gettable     r10    r6   k36 ; k36 = "top"
+.line	617	call          r8     3     2
+.line	617	settable      r7   k35    r8 ; k35 = "position"
+.label	l177
+.line	620	newtable      r6     0     0
+.line	621	gettabup      r7    u1   k38 ; k38 = "pairs"
+.line	621	gettable      r8    r0    k0 ; k0 = "_special_actions"
+.line	621	call          r7     2     4
+.line	621	jmp            0  l187
+.label	l182
+.line	622	gettabup     r12    u1   k25 ; k25 = "table"
+.line	622	gettable     r12   r12   k39 ; k39 = "insert"
+.line	622	move         r13    r6
+.line	622	move         r14   r11
+.line	622	call         r12     3     1
+.label	l187
+.line	621	tforcall      r7     2
+.line	621	tforloop      r9  l182
+.line	624	gettabup      r7    u1   k25 ; k25 = "table"
+.line	624	gettable      r7    r7   k40 ; k40 = "sort"
+.line	624	move          r8    r6
+.line	628	closure       r9    f0
+.line	624	call          r7     3     1
+.line	629	gettabup      r7    u1    k6 ; k6 = "ipairs"
+.line	629	move          r8    r6
+.line	629	call          r7     2     4
+.line	629	jmp            0  l207
+.label	l198
+.line	630	gettabup     r12    u1   k28 ; k28 = "MyGUI"
+.line	630	gettable     r12   r12   k29 ; k29 = "IntPoint"
+.line	630	sub          r13   r10   k15 ; k15 = 1
+.line	630	mul          r13   r13   k41 ; k41 = 54
+.line	630	loadk        r14    k5 ; k5 = 0
+.line	630	call         r12     3     2
+.line	631	self         r13   r11   k42 ; k42 = "set_pos"
+.line	631	move         r15   r12
+.line	631	call         r13     3     1
+.label	l207
+.line	629	tforcall      r7     2
+.line	629	tforloop      r9  l198
+.label	l209
+.line	634	return        r0     1
+
+.function	main/f40/f0
+
+.linedefined	624
+.lastlinedefined	628
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"_info"
+.constant	k1	"priority"
+.constant	k2	99
+
+.line	625	gettable      r2    r0    k0 ; k0 = "_info"
+.line	625	test          r2     0
+.line	625	jmp            0    l8
+.line	625	gettable      r2    r0    k0 ; k0 = "_info"
+.line	625	gettable      r2    r2    k1 ; k1 = "priority"
+.line	625	test          r2     1
+.line	625	jmp            0    l9
+.label	l8
+.line	625	loadk         r2    k2 ; k2 = 99
+.label	l9
+.line	626	gettable      r3    r1    k0 ; k0 = "_info"
+.line	626	test          r3     0
+.line	626	jmp            0   l16
+.line	626	gettable      r3    r1    k0 ; k0 = "_info"
+.line	626	gettable      r3    r3    k1 ; k1 = "priority"
+.line	626	test          r3     1
+.line	626	jmp            0   l17
+.label	l16
+.line	626	loadk         r3    k2 ; k2 = 99
+.label	l17
+.line	627	lt             1    r2    r3
+.line	627	jmp            0   l20
+.line	627	loadbool      r4     0     1
+.label	l20
+.line	627	loadbool      r4     1     0
+.line	627	return        r4     2
+.line	628	return        r0     1
+
+.function	main/f41
+
+.linedefined	638
+.lastlinedefined	647
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"table"
+.constant	k1	"insert"
+.constant	k2	"tutor_quests"
+.constant	k3	"name"
+.constant	k4	"quest_"
+.constant	k5	"_class_name"
+.constant	k6	"class"
+.constant	k7	"model"
+.constant	k8	"_quest_model"
+.constant	k9	"icon"
+.constant	k10	"end_at"
+.constant	k11	"update_actions"
+
+.line	639	gettabup      r4    u0    k0 ; k0 = "table"
+.line	639	gettable      r4    r4    k1 ; k1 = "insert"
+.line	639	gettable      r5    r0    k2 ; k2 = "tutor_quests"
+.line	639	newtable      r6     0     5
+.line	640	loadk         r7    k4 ; k4 = "quest_"
+.line	640	gettable      r8    r1    k5 ; k5 = "_class_name"
+.line	640	concat        r7    r7    r8
+.line	640	settable      r6    k3    r7 ; k3 = "name"
+.line	641	settable      r6    k6    r1 ; k6 = "class"
+.line	642	gettable      r7    r1    k8 ; k8 = "_quest_model"
+.line	642	settable      r6    k7    r7 ; k7 = "model"
+.line	643	settable      r6    k9    r2 ; k9 = "icon"
+.line	644	settable      r6   k10    r3 ; k10 = "end_at"
+.line	639	call          r4     3     1
+.line	646	self          r4    r0   k11 ; k11 = "update_actions"
+.line	646	call          r4     2     1
+.line	647	return        r0     1
+
+.function	main/f42
+
+.linedefined	649
+.lastlinedefined	652
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"delegate"
+.constant	k1	"root"
+.constant	k2	"LocalToGlobal"
+.constant	k3	"get_speech_pos"
+
+.line	650	gettable      r1    r0    k0 ; k0 = "delegate"
+.line	650	gettable      r1    r1    k1 ; k1 = "root"
+.line	650	self          r1    r1    k2 ; k2 = "LocalToGlobal"
+.line	650	gettable      r3    r0    k0 ; k0 = "delegate"
+.line	650	self          r3    r3    k3 ; k3 = "get_speech_pos"
+.line	650	call          r3     2     0
+.line	650	call          r1     0     2
+.line	651	return        r1     2
+.line	652	return        r0     1
+
+.function	main/f43
+
+.linedefined	654
+.lastlinedefined	669
+.numparams	1
+.is_vararg	1
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	24	true
+.upvalue	null	27	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_screen_resize"
+.constant	k2	"speeker"
+.constant	k3	"npc_popup"
+.constant	k4	"is_visible"
+.constant	k5	"realign"
+.constant	k6	"scene_shadow"
+.constant	k7	"fader"
+.constant	k8	"hide"
+.constant	k9	"tutor_fader"
+.constant	k10	"_focus"
+.constant	k11	"absoluteRect"
+.constant	k12	"align_hole"
+.constant	k13	"popup"
+.constant	k14	"realign_popup"
+
+.line	655	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	655	gettable      r1    r1    k1 ; k1 = "on_screen_resize"
+.line	655	move          r2    r0
+.line	655	vararg        r3     0
+.line	655	call          r1     0     1
+.line	656	gettable      r1    r0    k2 ; k2 = "speeker"
+.line	656	test          r1     0
+.line	656	jmp            0   l23
+.line	656	gettable      r1    r0    k3 ; k3 = "npc_popup"
+.line	656	test          r1     0
+.line	656	jmp            0   l23
+.line	656	gettable      r1    r0    k3 ; k3 = "npc_popup"
+.line	656	self          r1    r1    k4 ; k4 = "is_visible"
+.line	656	call          r1     2     2
+.line	656	test          r1     0
+.line	656	jmp            0   l23
+.line	657	gettable      r1    r0    k3 ; k3 = "npc_popup"
+.line	657	self          r1    r1    k5 ; k5 = "realign"
+.line	657	getupval      r3    u1
+.line	657	gettable      r4    r0    k2 ; k2 = "speeker"
+.line	657	call          r3     2     0
+.line	657	call          r1     0     1
+.label	l23
+.line	659	gettable      r1    r0    k6 ; k6 = "scene_shadow"
+.line	659	test          r1     0
+.line	659	jmp            0   l34
+.line	659	gettable      r1    r0    k6 ; k6 = "scene_shadow"
+.line	659	gettable      r1    r1    k7 ; k7 = "fader"
+.line	659	test          r1     0
+.line	659	jmp            0   l34
+.line	660	gettable      r1    r0    k6 ; k6 = "scene_shadow"
+.line	660	gettable      r1    r1    k7 ; k7 = "fader"
+.line	660	self          r1    r1    k8 ; k8 = "hide"
+.line	660	call          r1     2     1
+.label	l34
+.line	662	gettable      r1    r0    k9 ; k9 = "tutor_fader"
+.line	662	test          r1     0
+.line	662	jmp            0   l56
+.line	662	gettable      r1    r0    k9 ; k9 = "tutor_fader"
+.line	662	gettable      r1    r1   k10 ; k10 = "_focus"
+.line	662	test          r1     0
+.line	662	jmp            0   l56
+.line	663	gettable      r1    r0    k9 ; k9 = "tutor_fader"
+.line	663	gettable      r1    r1   k10 ; k10 = "_focus"
+.line	663	gettable      r1    r1   k11 ; k11 = "absoluteRect"
+.line	664	gettable      r2    r0    k9 ; k9 = "tutor_fader"
+.line	664	self          r2    r2   k12 ; k12 = "align_hole"
+.line	664	move          r4    r1
+.line	664	call          r2     3     1
+.line	665	gettable      r2    r0    k9 ; k9 = "tutor_fader"
+.line	665	gettable      r2    r2   k13 ; k13 = "popup"
+.line	665	test          r2     0
+.line	665	jmp            0   l56
+.line	666	gettable      r2    r0    k9 ; k9 = "tutor_fader"
+.line	666	self          r2    r2   k14 ; k14 = "realign_popup"
+.line	666	move          r4    r1
+.line	666	call          r2     3     1
+.label	l56
+.line	669	return        r0     1
+
+.function	main/f44
+
+.linedefined	671
+.lastlinedefined	702
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+.upvalue	null	12	true
+.upvalue	null	25	true
+
+.constant	k0	"gui"
+.constant	k1	"findWidget"
+.constant	k2	"bottom_gui"
+.constant	k3	"top_gui"
+.constant	k4	"_user_gui_state"
+.constant	k5	"bottom"
+.constant	k6	"top"
+.constant	k7	"virtual_joystick"
+.constant	k8	"joystick"
+.constant	k9	"_root"
+.constant	k10	"Visible"
+.constant	k11	"hidden"
+.constant	k12	"MyGUI"
+.constant	k13	"ControllerManager"
+.constant	k14	"getInstancePtr"
+.constant	k15	"removeItem"
+.constant	k16	"position"
+.constant	k17	"left"
+.constant	k18	"application"
+.constant	k19	"size"
+.constant	k20	"height"
+.constant	k21	"ui_event_sound"
+.constant	k22	"show_hide_gui"
+.constant	k23	"hide_down"
+.constant	k24	"hide_up"
+.constant	k25	true
+.constant	k26	false
+.constant	k27	"hide_task_panel"
+
+.line	672	gettable      r2    r0    k0 ; k0 = "gui"
+.line	672	self          r2    r2    k1 ; k1 = "findWidget"
+.line	672	loadk         r4    k2 ; k2 = "bottom_gui"
+.line	672	call          r2     3     2
+.line	673	gettable      r3    r0    k0 ; k0 = "gui"
+.line	673	self          r3    r3    k1 ; k1 = "findWidget"
+.line	673	loadk         r5    k3 ; k3 = "top_gui"
+.line	673	call          r3     3     2
+.line	674	gettable      r4    r0    k4 ; k4 = "_user_gui_state"
+.line	674	test          r4     1
+.line	674	jmp            0   l26
+.line	675	newtable      r4     0     2
+.line	676	gettable      r5    r2    k6 ; k6 = "top"
+.line	676	settable      r4    k5    r5 ; k5 = "bottom"
+.line	677	gettable      r5    r3    k6 ; k6 = "top"
+.line	677	settable      r4    k6    r5 ; k6 = "top"
+.line	678	settable      r0    k4    r4 ; k4 = "_user_gui_state"
+.line	679	gettable      r4    r0    k7 ; k7 = "virtual_joystick"
+.line	679	test          r4     0
+.line	679	jmp            0   l26
+.line	680	gettable      r4    r0    k4 ; k4 = "_user_gui_state"
+.line	680	gettable      r5    r0    k7 ; k7 = "virtual_joystick"
+.line	680	gettable      r5    r5    k9 ; k9 = "_root"
+.line	680	gettable      r5    r5   k10 ; k10 = "Visible"
+.line	680	settable      r4    k8    r5 ; k8 = "joystick"
+.label	l26
+.line	683	gettable      r4    r0    k4 ; k4 = "_user_gui_state"
+.line	684	gettable      r5    r4   k11 ; k11 = "hidden"
+.line	684	test          r5     0
+.line	684	jmp            0   l32
+.line	684	test          r1     0
+.line	684	jmp            0   l69
+.label	l32
+.line	685	gettabup      r5    u0   k12 ; k12 = "MyGUI"
+.line	685	gettable      r5    r5   k13 ; k13 = "ControllerManager"
+.line	685	gettable      r5    r5   k14 ; k14 = "getInstancePtr"
+.line	685	call          r5     1     2
+.line	686	self          r6    r5   k15 ; k15 = "removeItem"
+.line	686	move          r8    r2
+.line	686	call          r6     3     1
+.line	687	self          r6    r5   k15 ; k15 = "removeItem"
+.line	687	move          r8    r3
+.line	687	call          r6     3     1
+.line	688	test          r1     0
+.line	688	jmp            0   l58
+.line	689	newtable      r6     2     0
+.line	689	gettable      r7    r2   k17 ; k17 = "left"
+.line	689	gettabup      r8    u0   k18 ; k18 = "application"
+.line	689	gettable      r8    r8   k19 ; k19 = "size"
+.line	689	gettable      r8    r8   k20 ; k20 = "height"
+.line	689	setlist       r6     2     1
+.line	689	settable      r2   k16    r6 ; k16 = "position"
+.line	690	newtable      r6     2     0
+.line	690	gettable      r7    r3   k17 ; k17 = "left"
+.line	690	gettable      r8    r3   k20 ; k20 = "height"
+.line	690	unm           r8    r8
+.line	690	setlist       r6     2     1
+.line	690	settable      r3   k16    r6 ; k16 = "position"
+.line	690	jmp            0   l69
+.label	l58
+.line	692	gettabup      r6    u0   k21 ; k21 = "ui_event_sound"
+.line	692	loadk         r7   k22 ; k22 = "show_hide_gui"
+.line	692	call          r6     2     1
+.line	693	gettabup      r6    u1   k23 ; k23 = "hide_down"
+.line	693	move          r7    r2
+.line	693	getupval      r8    u2
+.line	693	call          r6     3     1
+.line	694	gettabup      r6    u1   k24 ; k24 = "hide_up"
+.line	694	move          r7    r3
+.line	694	getupval      r8    u2
+.line	694	call          r6     3     1
+.label	l69
+.line	697	settable      r4   k11   k25 ; k25 = true
+.line	698	gettable      r5    r0    k7 ; k7 = "virtual_joystick"
+.line	698	test          r5     0
+.line	698	jmp            0   l76
+.line	699	gettable      r5    r0    k7 ; k7 = "virtual_joystick"
+.line	699	gettable      r5    r5    k9 ; k9 = "_root"
+.line	699	settable      r5   k10   k26 ; k26 = false
+.label	l76
+.line	701	self          r5    r0   k27 ; k27 = "hide_task_panel"
+.line	701	move          r7    r1
+.line	701	call          r5     3     1
+.line	702	return        r0     1
+
+.function	main/f45
+
+.linedefined	704
+.lastlinedefined	713
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	21	true
+
+.constant	k0	"scene_shadow"
+.constant	k1	"on_close"
+.constant	k2	"show"
+.constant	k3	"fader"
+.constant	k4	"hide"
+
+.line	705	gettable      r1    r0    k0 ; k0 = "scene_shadow"
+.line	705	test          r1     0
+.line	705	jmp            0    l7
+.line	706	gettable      r1    r0    k0 ; k0 = "scene_shadow"
+.line	706	self          r1    r1    k1 ; k1 = "on_close"
+.line	706	call          r1     2     1
+.label	l7
+.line	708	getupval      r1    u0
+.line	708	move          r2    r0
+.line	708	call          r1     2     2
+.line	708	settable      r0    k0    r1 ; k0 = "scene_shadow"
+.line	709	gettable      r1    r0    k0 ; k0 = "scene_shadow"
+.line	709	self          r1    r1    k2 ; k2 = "show"
+.line	709	call          r1     2     1
+.line	710	gettable      r1    r0    k0 ; k0 = "scene_shadow"
+.line	710	test          r1     0
+.line	710	jmp            0   l25
+.line	710	gettable      r1    r0    k0 ; k0 = "scene_shadow"
+.line	710	gettable      r1    r1    k3 ; k3 = "fader"
+.line	710	test          r1     0
+.line	710	jmp            0   l25
+.line	711	gettable      r1    r0    k0 ; k0 = "scene_shadow"
+.line	711	gettable      r1    r1    k3 ; k3 = "fader"
+.line	711	self          r1    r1    k4 ; k4 = "hide"
+.line	711	call          r1     2     1
+.label	l25
+.line	713	return        r0     1
+
+.function	main/f46
+
+.linedefined	715
+.lastlinedefined	734
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+.upvalue	null	12	true
+.upvalue	null	25	true
+
+.constant	k0	"_user_gui_state"
+.constant	k1	"hidden"
+.constant	k2	"ui_event_sound"
+.constant	k3	"show_hide_gui"
+.constant	k4	"gui"
+.constant	k5	"findWidget"
+.constant	k6	"bottom_gui"
+.constant	k7	"top_gui"
+.constant	k8	"MyGUI"
+.constant	k9	"ControllerManager"
+.constant	k10	"getInstancePtr"
+.constant	k11	"removeItem"
+.constant	k12	"position"
+.constant	k13	"IntPoint"
+.constant	k14	"left"
+.constant	k15	"bottom"
+.constant	k16	"top"
+.constant	k17	"show_drop_up"
+.constant	k18	"show_drop_down"
+.constant	k19	"virtual_joystick"
+.constant	k20	"joystick"
+.constant	k21	nil
+.constant	k22	"_root"
+.constant	k23	"Visible"
+.constant	k24	false
+.constant	k25	"show_task_panel"
+
+.line	716	gettable      r1    r0    k0 ; k0 = "_user_gui_state"
+.line	717	test          r1     0
+.line	717	jmp            0   l59
+.line	717	gettable      r2    r1    k1 ; k1 = "hidden"
+.line	717	test          r2     0
+.line	717	jmp            0   l59
+.line	718	gettabup      r2    u0    k2 ; k2 = "ui_event_sound"
+.line	718	loadk         r3    k3 ; k3 = "show_hide_gui"
+.line	718	call          r2     2     1
+.line	719	gettable      r2    r0    k4 ; k4 = "gui"
+.line	719	self          r2    r2    k5 ; k5 = "findWidget"
+.line	719	loadk         r4    k6 ; k6 = "bottom_gui"
+.line	719	call          r2     3     2
+.line	720	gettable      r3    r0    k4 ; k4 = "gui"
+.line	720	self          r3    r3    k5 ; k5 = "findWidget"
+.line	720	loadk         r5    k7 ; k7 = "top_gui"
+.line	720	call          r3     3     2
+.line	721	gettabup      r4    u0    k8 ; k8 = "MyGUI"
+.line	721	gettable      r4    r4    k9 ; k9 = "ControllerManager"
+.line	721	gettable      r4    r4   k10 ; k10 = "getInstancePtr"
+.line	721	call          r4     1     2
+.line	722	self          r5    r4   k11 ; k11 = "removeItem"
+.line	722	move          r7    r2
+.line	722	call          r5     3     1
+.line	723	self          r5    r4   k11 ; k11 = "removeItem"
+.line	723	move          r7    r3
+.line	723	call          r5     3     1
+.line	724	gettabup      r5    u0    k8 ; k8 = "MyGUI"
+.line	724	gettable      r5    r5   k13 ; k13 = "IntPoint"
+.line	724	gettable      r6    r2   k14 ; k14 = "left"
+.line	724	gettable      r7    r1   k15 ; k15 = "bottom"
+.line	724	call          r5     3     2
+.line	724	settable      r2   k12    r5 ; k12 = "position"
+.line	725	gettabup      r5    u0    k8 ; k8 = "MyGUI"
+.line	725	gettable      r5    r5   k13 ; k13 = "IntPoint"
+.line	725	gettable      r6    r3   k14 ; k14 = "left"
+.line	725	gettable      r7    r1   k16 ; k16 = "top"
+.line	725	call          r5     3     2
+.line	725	settable      r3   k12    r5 ; k12 = "position"
+.line	726	gettabup      r5    u1   k17 ; k17 = "show_drop_up"
+.line	726	move          r6    r2
+.line	726	getupval      r7    u2
+.line	726	call          r5     3     1
+.line	727	gettabup      r5    u1   k18 ; k18 = "show_drop_down"
+.line	727	move          r6    r3
+.line	727	getupval      r7    u2
+.line	727	call          r5     3     1
+.line	728	gettable      r5    r0   k19 ; k19 = "virtual_joystick"
+.line	728	test          r5     0
+.line	728	jmp            0   l58
+.line	728	gettable      r5    r1   k20 ; k20 = "joystick"
+.line	728	eq             1    r5   k21 ; k21 = nil
+.line	728	jmp            0   l58
+.line	729	gettable      r5    r0   k19 ; k19 = "virtual_joystick"
+.line	729	gettable      r5    r5   k22 ; k22 = "_root"
+.line	729	gettable      r6    r1   k20 ; k20 = "joystick"
+.line	729	settable      r5   k23    r6 ; k23 = "Visible"
+.label	l58
+.line	731	settable      r1    k1   k24 ; k24 = false
+.label	l59
+.line	733	self          r2    r0   k25 ; k25 = "show_task_panel"
+.line	733	call          r2     2     1
+.line	734	return        r0     1
+
+.function	main/f47
+
+.linedefined	736
+.lastlinedefined	741
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"_modal_pause_active"
+.constant	k1	"_resume_battle_after_modals"
+.constant	k2	false
+.constant	k3	"battle"
+.constant	k4	"pause_battle"
+
+.line	737	gettable      r1    r0    k0 ; k0 = "_modal_pause_active"
+.line	737	test          r1     0
+.line	737	jmp            0    l5
+.line	738	settable      r0    k1    k2 ; k2 = false
+.label	l5
+.line	740	gettable      r1    r0    k3 ; k3 = "battle"
+.line	740	self          r1    r1    k4 ; k4 = "pause_battle"
+.line	740	call          r1     2     1
+.line	741	return        r0     1
+
+.function	main/f48
+
+.linedefined	743
+.lastlinedefined	749
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"_modal_pause_active"
+.constant	k1	"_resume_battle_after_modals"
+.constant	k2	true
+.constant	k3	"battle"
+.constant	k4	"end_pause_battle"
+
+.line	744	gettable      r1    r0    k0 ; k0 = "_modal_pause_active"
+.line	744	test          r1     0
+.line	744	jmp            0    l6
+.line	745	settable      r0    k1    k2 ; k2 = true
+.line	746	return        r0     1
+.label	l6
+.line	748	gettable      r1    r0    k3 ; k3 = "battle"
+.line	748	self          r1    r1    k4 ; k4 = "end_pause_battle"
+.line	748	call          r1     2     1
+.line	749	return        r0     1
+
+.function	main/f49
+
+.linedefined	751
+.lastlinedefined	758
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"scene_shadow"
+.constant	k1	"_pointer"
+.constant	k2	"root"
+.constant	k3	"Visible"
+
+.line	752	gettable      r2    r0    k0 ; k0 = "scene_shadow"
+.line	752	test          r2     0
+.line	752	jmp            0   l10
+.line	753	gettable      r2    r0    k0 ; k0 = "scene_shadow"
+.line	753	gettable      r2    r2    k1 ; k1 = "_pointer"
+.line	754	test          r2     0
+.line	754	jmp            0   l10
+.line	755	gettable      r3    r2    k2 ; k2 = "root"
+.line	755	settable      r3    k3    r1 ; k3 = "Visible"
+.label	l10
+.line	758	return        r0     1
+
+.function	main/f50
+
+.linedefined	762
+.lastlinedefined	768
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"gui"
+.constant	k1	"findWidget"
+.constant	k2	"add_energy_button"
+.constant	k3	"needMouse"
+.constant	k4	false
+.constant	k5	"items"
+.constant	k6	true
+
+.line	763	gettable      r2    r0    k0 ; k0 = "gui"
+.line	763	self          r2    r2    k1 ; k1 = "findWidget"
+.line	763	loadk         r4    k2 ; k2 = "add_energy_button"
+.line	763	call          r2     3     2
+.line	763	settable      r2    k3    k4 ; k4 = false
+.line	764	gettable      r2    r0    k0 ; k0 = "gui"
+.line	764	self          r2    r2    k1 ; k1 = "findWidget"
+.line	764	loadk         r4    k5 ; k5 = "items"
+.line	764	call          r2     3     2
+.line	764	settable      r2    k3    k4 ; k4 = false
+.line	765	test          r1     0
+.line	765	jmp            0   l18
+.line	766	gettable      r2    r0    k0 ; k0 = "gui"
+.line	766	self          r2    r2    k1 ; k1 = "findWidget"
+.line	766	move          r4    r1
+.line	766	call          r2     3     2
+.line	766	settable      r2    k3    k6 ; k6 = true
+.label	l18
+.line	768	return        r0     1
+
+.function	main/f51
+
+.linedefined	770
+.lastlinedefined	773
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"gui"
+.constant	k1	"findWidget"
+.constant	k2	"add_energy_button"
+.constant	k3	"needMouse"
+.constant	k4	true
+.constant	k5	"items"
+
+.line	771	gettable      r1    r0    k0 ; k0 = "gui"
+.line	771	self          r1    r1    k1 ; k1 = "findWidget"
+.line	771	loadk         r3    k2 ; k2 = "add_energy_button"
+.line	771	call          r1     3     2
+.line	771	settable      r1    k3    k4 ; k4 = true
+.line	772	gettable      r1    r0    k0 ; k0 = "gui"
+.line	772	self          r1    r1    k1 ; k1 = "findWidget"
+.line	772	loadk         r3    k5 ; k5 = "items"
+.line	772	call          r1     3     2
+.line	772	settable      r1    k3    k4 ; k4 = true
+.line	773	return        r0     1
+
+.function	main/f52
+
+.linedefined	775
+.lastlinedefined	779
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"gamedata/art/isometric_tutorial/pointer/pointer_round.nxi"
+.constant	k1	"gamedata/art/isometric_tutorial/pointer/pointer_arrow.nxi"
+
+.line	776	loadk         r0    k0 ; k0 = "gamedata/art/isometr" (truncated)
+.line	777	loadk         r1    k1 ; k1 = "gamedata/art/isometr" (truncated)
+.line	778	move          r2    r0
+.line	778	move          r3    r1
+.line	778	return        r2     3
+.line	779	return        r0     1
+
+.function	main/f53
+
+.linedefined	781
+.lastlinedefined	785
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"energy_label"
+.constant	k1	"update_value"
+
+.line	782	gettable      r1    r0    k0 ; k0 = "energy_label"
+.line	782	test          r1     0
+.line	782	jmp            0    l7
+.line	783	gettable      r1    r0    k0 ; k0 = "energy_label"
+.line	783	self          r1    r1    k1 ; k1 = "update_value"
+.line	783	call          r1     2     1
+.label	l7
+.line	785	return        r0     1
+
+.function	main/f54
+
+.linedefined	787
+.lastlinedefined	790
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"require"
+.constant	k1	"window.isometric_tutor.convert_gems_to_gold_modal"
+.constant	k2	"show"
+
+.line	788	gettabup      r1    u0    k0 ; k0 = "require"
+.line	788	loadk         r2    k1 ; k1 = "window.isometric_tut" (truncated)
+.line	788	call          r1     2     2
+.line	788	newtable      r2     0     0
+.line	788	call          r1     2     2
+.line	789	self          r2    r1    k2 ; k2 = "show"
+.line	789	call          r2     2     1
+.line	790	return        r0     1
+
+.function	main/f55
+
+.linedefined	792
+.lastlinedefined	794
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"show_money_wnd"
+
+.line	793	self          r2    r0    k0 ; k0 = "show_money_wnd"
+.line	793	call          r2     2     1
+.line	794	return        r0     1
+
+.function	main/f56
+
+.linedefined	796
+.lastlinedefined	798
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"show_money_wnd"
+
+.line	797	self          r2    r0    k0 ; k0 = "show_money_wnd"
+.line	797	call          r2     2     1
+.line	798	return        r0     1
+
+.function	main/f57
+
+.linedefined	800
+.lastlinedefined	804
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"require"
+.constant	k1	"window.isometric_tutor.buy_energy"
+.constant	k2	"show"
+
+.line	801	gettabup      r1    u0    k0 ; k0 = "require"
+.line	801	loadk         r2    k1 ; k1 = "window.isometric_tut" (truncated)
+.line	801	call          r1     2     2
+.line	801	newtable      r2     0     0
+.line	801	call          r1     2     2
+.line	802	self          r2    r1    k2 ; k2 = "show"
+.line	802	call          r2     2     1
+.line	803	return        r1     2
+.line	804	return        r0     1
+
+.function	main/f58
+
+.linedefined	806
+.lastlinedefined	808
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"show_energy_wnd"
+
+.line	807	self          r2    r0    k0 ; k0 = "show_energy_wnd"
+.line	807	call          r2     2     1
+.line	808	return        r0     1
+
+.function	main/f59
+
+.linedefined	810
+.lastlinedefined	812
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"show_energy_wnd"
+
+.line	811	self          r2    r0    k0 ; k0 = "show_energy_wnd"
+.line	811	call          r2     2     1
+.line	812	return        r0     1
+
+.function	main/f60
+
+.linedefined	814
+.lastlinedefined	817
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"require"
+.constant	k1	"window.isometric_tutor.vip_shop_modal"
+.constant	k2	"show"
+
+.line	815	gettabup      r1    u0    k0 ; k0 = "require"
+.line	815	loadk         r2    k1 ; k1 = "window.isometric_tut" (truncated)
+.line	815	call          r1     2     2
+.line	816	move          r2    r1
+.line	816	call          r2     1     2
+.line	816	self          r2    r2    k2 ; k2 = "show"
+.line	816	call          r2     2     1
+.line	817	return        r0     1
+
+.function	main/f61
+
+.linedefined	819
+.lastlinedefined	821
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"show_gems_wnd"
+
+.line	820	self          r2    r0    k0 ; k0 = "show_gems_wnd"
+.line	820	call          r2     2     1
+.line	821	return        r0     1
+
+.function	main/f62
+
+.linedefined	823
+.lastlinedefined	825
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"show_gems_wnd"
+
+.line	824	self          r2    r0    k0 ; k0 = "show_gems_wnd"
+.line	824	call          r2     2     1
+.line	825	return        r0     1
+
+.function	main/f63
+
+.linedefined	827
+.lastlinedefined	834
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.constant	k0	"start_thread"
+
+.line	828	self          r2    r0    k0 ; k0 = "start_thread"
+.line	833	closure       r4    f0
+.line	828	call          r2     3     1
+.line	834	return        r0     1
+
+.function	main/f63/f0
+
+.linedefined	828
+.lastlinedefined	833
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"pause_battle"
+.constant	k1	"show_energy_wnd"
+.constant	k2	"wait_close"
+.constant	k3	"end_pause_battle"
+
+.line	829	getupval      r0    u0
+.line	829	self          r0    r0    k0 ; k0 = "pause_battle"
+.line	829	call          r0     2     1
+.line	830	getupval      r0    u0
+.line	830	self          r0    r0    k1 ; k1 = "show_energy_wnd"
+.line	830	call          r0     2     2
+.line	831	self          r1    r0    k2 ; k2 = "wait_close"
+.line	831	call          r1     2     1
+.line	832	getupval      r1    u0
+.line	832	self          r1    r1    k3 ; k3 = "end_pause_battle"
+.line	832	call          r1     2     1
+.line	833	return        r0     1
+
+.function	main/f64
+
+.linedefined	836
+.lastlinedefined	838
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	20	true
+
+.constant	k0	"show_setting_modal"
+
+.line	837	gettabup      r1    u0    k0 ; k0 = "show_setting_modal"
+.line	837	call          r1     1     1
+.line	838	return        r0     1
+
+.function	main/f65
+
+.linedefined	840
+.lastlinedefined	842
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	20	true
+
+.constant	k0	"show_setting_modal"
+
+.line	841	gettabup      r1    u0    k0 ; k0 = "show_setting_modal"
+.line	841	call          r1     1     1
+.line	842	return        r0     1
+
+.function	main/f66
+
+.linedefined	844
+.lastlinedefined	849
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"music_theme"
+.constant	k1	"application"
+.constant	k2	"play_music"
+.constant	k3	"sound/"
+.constant	k4	"iif"
+.constant	k5	"isometric_tutor_theme"
+.constant	k6	"city_music"
+.constant	k7	".mp3"
+
+.line	845	gettable      r2    r0    k0 ; k0 = "music_theme"
+.line	845	eq             1    r2    r1
+.line	845	jmp            0   l17
+.line	846	settable      r0    k0    r1 ; k0 = "music_theme"
+.line	847	gettabup      r2    u0    k1 ; k1 = "application"
+.line	847	self          r2    r2    k2 ; k2 = "play_music"
+.line	847	loadk         r4    k3 ; k3 = "sound/"
+.line	847	gettabup      r5    u1    k4 ; k4 = "iif"
+.line	847	gettable      r6    r0    k0 ; k0 = "music_theme"
+.line	847	loadk         r7    k5 ; k5 = "isometric_tutor_them" (truncated)
+.line	847	loadk         r8    k6 ; k6 = "city_music"
+.line	847	call          r5     4     2
+.line	847	loadk         r6    k7 ; k7 = ".mp3"
+.line	847	concat        r4    r4    r6
+.line	847	loadbool      r5     1     0
+.line	847	call          r2     4     1
+.label	l17
+.line	849	return        r0     1
+
+.function	main/f67
+
+.linedefined	851
+.lastlinedefined	856
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	24	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_mouse_down"
+.constant	k2	"objects_map"
+
+.line	852	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	852	gettable      r2    r2    k1 ; k1 = "on_mouse_down"
+.line	852	move          r3    r0
+.line	852	move          r4    r1
+.line	852	call          r2     3     1
+.line	853	gettable      r2    r0    k2 ; k2 = "objects_map"
+.line	853	test          r2     0
+.line	853	jmp            0   l13
+.line	854	gettable      r2    r0    k2 ; k2 = "objects_map"
+.line	854	self          r2    r2    k1 ; k1 = "on_mouse_down"
+.line	854	move          r4    r1
+.line	854	call          r2     3     1
+.label	l13
+.line	856	return        r0     1
+
+.function	main/f68
+
+.linedefined	858
+.lastlinedefined	863
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	24	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_mouse_up"
+.constant	k2	"objects_map"
+
+.line	859	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	859	gettable      r2    r2    k1 ; k1 = "on_mouse_up"
+.line	859	move          r3    r0
+.line	859	move          r4    r1
+.line	859	call          r2     3     1
+.line	860	gettable      r2    r0    k2 ; k2 = "objects_map"
+.line	860	test          r2     0
+.line	860	jmp            0   l13
+.line	861	gettable      r2    r0    k2 ; k2 = "objects_map"
+.line	861	self          r2    r2    k1 ; k1 = "on_mouse_up"
+.line	861	move          r4    r1
+.line	861	call          r2     3     1
+.label	l13
+.line	863	return        r0     1
+
+.function	main/f69
+
+.linedefined	865
+.lastlinedefined	870
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	24	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_mouse_move"
+.constant	k2	"objects_map"
+
+.line	866	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	866	gettable      r2    r2    k1 ; k1 = "on_mouse_move"
+.line	866	move          r3    r0
+.line	866	move          r4    r1
+.line	866	call          r2     3     1
+.line	867	gettable      r2    r0    k2 ; k2 = "objects_map"
+.line	867	test          r2     0
+.line	867	jmp            0   l13
+.line	868	gettable      r2    r0    k2 ; k2 = "objects_map"
+.line	868	self          r2    r2    k1 ; k1 = "on_mouse_move"
+.line	868	move          r4    r1
+.line	868	call          r2     3     1
+.label	l13
+.line	870	return        r0     1
+
+.function	main/f70
+
+.linedefined	872
+.lastlinedefined	903
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"application"
+.constant	k1	"desktop_ui"
+.constant	k2	"objects_map"
+.constant	k3	"MyGUI"
+.constant	k4	"InputManager"
+.constant	k5	"getInstancePtr"
+.constant	k6	"getMousePosition"
+.constant	k7	"left"
+.constant	k8	0
+.constant	k9	"top"
+.constant	k10	"size"
+.constant	k11	"width"
+.constant	k12	"height"
+.constant	k13	"_objects_map_hover_pos"
+.constant	k14	nil
+.constant	k15	"on_mouse_lost_focus"
+.constant	k16	"math"
+.constant	k17	"abs"
+.constant	k18	"x"
+.constant	k19	15
+.constant	k20	"y"
+.constant	k21	"on_mouse_move_inactive"
+.constant	k22	"Sandbox"
+.constant	k23	"Vector2f"
+
+.line	873	gettabup      r1    u0    k0 ; k0 = "application"
+.line	873	gettable      r1    r1    k1 ; k1 = "desktop_ui"
+.line	873	test          r1     0
+.line	873	jmp            0    l8
+.line	873	gettable      r1    r0    k2 ; k2 = "objects_map"
+.line	873	test          r1     1
+.line	873	jmp            0    l9
+.label	l8
+.line	874	return        r0     1
+.label	l9
+.line	877	gettabup      r1    u0    k3 ; k3 = "MyGUI"
+.line	877	gettable      r1    r1    k4 ; k4 = "InputManager"
+.line	877	gettable      r1    r1    k5 ; k5 = "getInstancePtr"
+.line	877	call          r1     1     2
+.line	877	self          r1    r1    k6 ; k6 = "getMousePosition"
+.line	877	call          r1     2     2
+.line	878	test          r1     1
+.line	878	jmp            0   l18
+.line	879	return        r0     1
+.label	l18
+.line	882	gettable      r2    r1    k7 ; k7 = "left"
+.line	882	lt             1    r2    k8 ; k8 = 0
+.line	882	jmp            0   l36
+.line	882	gettable      r2    r1    k9 ; k9 = "top"
+.line	882	lt             1    r2    k8 ; k8 = 0
+.line	882	jmp            0   l36
+.line	883	gettable      r2    r1    k7 ; k7 = "left"
+.line	883	gettabup      r3    u0    k0 ; k0 = "application"
+.line	883	gettable      r3    r3   k10 ; k10 = "size"
+.line	883	gettable      r3    r3   k11 ; k11 = "width"
+.line	883	le             1    r3    r2
+.line	883	jmp            0   l36
+.line	884	gettable      r2    r1    k9 ; k9 = "top"
+.line	884	gettabup      r3    u0    k0 ; k0 = "application"
+.line	884	gettable      r3    r3   k10 ; k10 = "size"
+.line	884	gettable      r3    r3   k12 ; k12 = "height"
+.line	884	le             0    r3    r2
+.line	884	jmp            0   l44
+.label	l36
+.line	885	gettable      r2    r0   k13 ; k13 = "_objects_map_hover_p" (truncated)
+.line	885	test          r2     0
+.line	885	jmp            0   l43
+.line	886	settable      r0   k13   k14 ; k14 = nil
+.line	887	gettable      r2    r0    k2 ; k2 = "objects_map"
+.line	887	self          r2    r2   k15 ; k15 = "on_mouse_lost_focus"
+.line	887	call          r2     2     1
+.label	l43
+.line	889	return        r0     1
+.label	l44
+.line	892	gettable      r2    r0   k13 ; k13 = "_objects_map_hover_p" (truncated)
+.line	892	test          r2     0
+.line	892	jmp            0   l66
+.line	893	gettabup      r2    u0   k16 ; k16 = "math"
+.line	893	gettable      r2    r2   k17 ; k17 = "abs"
+.line	893	gettable      r3    r0   k13 ; k13 = "_objects_map_hover_p" (truncated)
+.line	893	gettable      r3    r3   k18 ; k18 = "x"
+.line	893	gettable      r4    r1    k7 ; k7 = "left"
+.line	893	sub           r3    r3    r4
+.line	893	call          r2     2     2
+.line	893	lt             0    r2   k19 ; k19 = 15
+.line	893	jmp            0   l66
+.line	894	gettabup      r2    u0   k16 ; k16 = "math"
+.line	894	gettable      r2    r2   k17 ; k17 = "abs"
+.line	894	gettable      r3    r0   k13 ; k13 = "_objects_map_hover_p" (truncated)
+.line	894	gettable      r3    r3   k20 ; k20 = "y"
+.line	894	gettable      r4    r1    k9 ; k9 = "top"
+.line	894	sub           r3    r3    r4
+.line	894	call          r2     2     2
+.line	894	lt             0    r2   k19 ; k19 = 15
+.line	894	jmp            0   l66
+.line	895	return        r0     1
+.label	l66
+.line	898	newtable      r2     0     2
+.line	899	gettable      r3    r1    k7 ; k7 = "left"
+.line	899	settable      r2   k18    r3 ; k18 = "x"
+.line	900	gettable      r3    r1    k9 ; k9 = "top"
+.line	900	settable      r2   k20    r3 ; k20 = "y"
+.line	901	settable      r0   k13    r2 ; k13 = "_objects_map_hover_p" (truncated)
+.line	902	gettable      r2    r0    k2 ; k2 = "objects_map"
+.line	902	self          r2    r2   k21 ; k21 = "on_mouse_move_inacti" (truncated)
+.line	902	gettabup      r4    u0   k22 ; k22 = "Sandbox"
+.line	902	gettable      r4    r4   k23 ; k23 = "Vector2f"
+.line	902	gettable      r5    r1    k7 ; k7 = "left"
+.line	902	gettable      r6    r1    k9 ; k9 = "top"
+.line	902	call          r4     3     0
+.line	902	call          r2     0     1
+.line	903	return        r0     1
+
+.function	main/f71
+
+.linedefined	905
+.lastlinedefined	915
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	24	true
+
+.constant	k0	"npc_popup"
+.constant	k1	"is_visible"
+.constant	k2	"hide"
+.constant	k3	"top_modal"
+.constant	k4	"battle"
+.constant	k5	"_resume_battle_after_modals"
+.constant	k6	"active"
+.constant	k7	"_modal_pause_active"
+.constant	k8	true
+.constant	k9	"pause_battle"
+.constant	k10	"baseclass"
+.constant	k11	"show_modal"
+
+.line	906	gettable      r2    r0    k0 ; k0 = "npc_popup"
+.line	906	test          r2     0
+.line	906	jmp            0   l12
+.line	906	gettable      r2    r0    k0 ; k0 = "npc_popup"
+.line	906	self          r2    r2    k1 ; k1 = "is_visible"
+.line	906	call          r2     2     2
+.line	906	test          r2     0
+.line	906	jmp            0   l12
+.line	907	gettable      r2    r0    k0 ; k0 = "npc_popup"
+.line	907	self          r2    r2    k2 ; k2 = "hide"
+.line	907	call          r2     2     1
+.label	l12
+.line	909	gettable      r2    r0    k3 ; k3 = "top_modal"
+.line	909	test          r2     1
+.line	909	jmp            0   l25
+.line	909	gettable      r2    r0    k4 ; k4 = "battle"
+.line	909	test          r2     0
+.line	909	jmp            0   l25
+.line	910	gettable      r2    r0    k4 ; k4 = "battle"
+.line	910	gettable      r2    r2    k6 ; k6 = "active"
+.line	910	settable      r0    k5    r2 ; k5 = "_resume_battle_after" (truncated)
+.line	911	settable      r0    k7    k8 ; k8 = true
+.line	912	gettable      r2    r0    k4 ; k4 = "battle"
+.line	912	self          r2    r2    k9 ; k9 = "pause_battle"
+.line	912	call          r2     2     1
+.label	l25
+.line	914	gettabup      r2    u0   k10 ; k10 = "baseclass"
+.line	914	gettable      r2    r2   k11 ; k11 = "show_modal"
+.line	914	move          r3    r0
+.line	914	move          r4    r1
+.line	914	call          r2     3     1
+.line	915	return        r0     1
+
+.function	main/f72
+
+.linedefined	917
+.lastlinedefined	927
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/scenes/isometric_tutorial_battle_scene.lua"
+
+.upvalue	null	24	true
+
+.constant	k0	"baseclass"
+.constant	k1	"pop_modal"
+.constant	k2	"top_modal"
+.constant	k3	"_modal_pause_active"
+.constant	k4	"_resume_battle_after_modals"
+.constant	k5	nil
+.constant	k6	"end_pause_battle"
+
+.line	918	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	918	gettable      r2    r2    k1 ; k1 = "pop_modal"
+.line	918	move          r3    r0
+.line	918	move          r4    r1
+.line	918	call          r2     3     1
+.line	919	gettable      r2    r0    k2 ; k2 = "top_modal"
+.line	919	test          r2     1
+.line	919	jmp            0   l19
+.line	919	gettable      r2    r0    k3 ; k3 = "_modal_pause_active"
+.line	919	test          r2     0
+.line	919	jmp            0   l19
+.line	920	gettable      r2    r0    k4 ; k4 = "_resume_battle_after" (truncated)
+.line	921	settable      r0    k3    k5 ; k5 = nil
+.line	922	settable      r0    k4    k5 ; k5 = nil
+.line	923	test          r2     0
+.line	923	jmp            0   l19
+.line	924	self          r3    r0    k6 ; k6 = "end_pause_battle"
+.line	924	call          r3     2     1
+.label	l19
+.line	927	return        r0     1
+

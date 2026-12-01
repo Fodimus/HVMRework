@@ -1,0 +1,1726 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	9
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"ui.tap_helper"
+.constant	k3	"ui.item_cell"
+.constant	k4	"ui.titan_cell"
+.constant	k5	"ui.string"
+.constant	k6	"class"
+.constant	k7	"animation_period"
+.constant	k8	0.5
+.constant	k9	"_init"
+.constant	k10	"reset"
+.constant	k11	"clear_selections"
+.constant	k12	"update_data"
+.constant	k13	"get_current_exp"
+.constant	k14	"create_list_widget"
+.constant	k15	"updateWidget"
+.constant	k16	"onBeginScroll"
+.constant	k17	"update"
+.constant	k18	"use_item"
+.constant	k19	"use_item_minus"
+.constant	k20	"remove_last_item"
+.constant	k21	"get_equip_data"
+.constant	k22	"check_add_item"
+.constant	k23	"use_item_plus"
+.constant	k24	"start_add_exp_animation"
+.constant	k25	"stop_add_exp_animation"
+.constant	k26	"update_add_exp_anim"
+.constant	k27	"minus_enable"
+.constant	k28	"minus_visible"
+.constant	k29	"start_wait_update"
+.constant	k30	"time_update_item"
+.constant	k31	"countable_item"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "ui.tap_helper"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "ui.item_cell"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "ui.titan_cell"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "ui.string"
+.line	5	call          r4     2     2
+.line	8	gettable      r5    r0    k6 ; k6 = "class"
+.line	8	move          r6    r1
+.line	8	call          r5     2     2
+.line	10	settable      r5    k7    k8 ; k8 = 0.5
+.line	21	closure       r6    f0
+.line	12	settable      r5    k9    r6 ; k9 = "_init"
+.line	33	closure       r6    f1
+.line	23	settable      r5   k10    r6 ; k10 = "reset"
+.line	41	closure       r6    f2
+.line	35	settable      r5   k11    r6 ; k11 = "clear_selections"
+.line	48	closure       r6    f3
+.line	43	settable      r5   k12    r6 ; k12 = "update_data"
+.line	52	closure       r6    f4
+.line	50	settable      r5   k13    r6 ; k13 = "get_current_exp"
+.line	73	closure       r6    f5
+.line	55	settable      r5   k14    r6 ; k14 = "create_list_widget"
+.line	94	closure       r6    f6
+.line	75	settable      r5   k15    r6 ; k15 = "updateWidget"
+.line	99	closure       r6    f7
+.line	96	settable      r5   k16    r6 ; k16 = "onBeginScroll"
+.line	119	closure       r6    f8
+.line	102	settable      r5   k17    r6 ; k17 = "update"
+.line	134	closure       r6    f9
+.line	122	settable      r5   k18    r6 ; k18 = "use_item"
+.line	179	closure       r6   f10
+.line	136	settable      r5   k19    r6 ; k19 = "use_item_minus"
+.line	225	closure       r6   f11
+.line	181	settable      r5   k20    r6 ; k20 = "remove_last_item"
+.line	229	closure       r6   f12
+.line	227	settable      r5   k21    r6 ; k21 = "get_equip_data"
+.line	253	closure       r6   f13
+.line	231	settable      r5   k22    r6 ; k22 = "check_add_item"
+.line	317	closure       r6   f14
+.line	255	settable      r5   k23    r6 ; k23 = "use_item_plus"
+.line	338	closure       r6   f15
+.line	320	settable      r5   k24    r6 ; k24 = "start_add_exp_animat" (truncated)
+.line	344	closure       r6   f16
+.line	340	settable      r5   k25    r6 ; k25 = "stop_add_exp_animati" (truncated)
+.line	373	closure       r6   f17
+.line	346	settable      r5   k26    r6 ; k26 = "update_add_exp_anim"
+.line	376	gettable      r6    r0    k6 ; k6 = "class"
+.line	376	call          r6     1     2
+.line	377	loadk         r7    k8 ; k8 = 0.5
+.line	388	closure       r8   f18
+.line	379	settable      r6    k9    r8 ; k9 = "_init"
+.line	392	closure       r8   f19
+.line	390	settable      r6   k27    r8 ; k27 = "minus_enable"
+.line	399	closure       r8   f20
+.line	394	settable      r6   k28    r8 ; k28 = "minus_visible"
+.line	403	closure       r8   f21
+.line	401	settable      r6   k29    r8 ; k29 = "start_wait_update"
+.line	411	closure       r8   f22
+.line	405	settable      r6   k17    r8 ; k17 = "update"
+.line	416	closure       r8   f23
+.line	413	settable      r6   k30    r8 ; k30 = "time_update_item"
+.line	418	settable      r5   k31    r6 ; k31 = "countable_item"
+.line	420	return        r5     2
+.line	420	return        r0     1
+
+.function	main/f0
+
+.linedefined	12
+.lastlinedefined	21
+.numparams	5
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	5	true
+.upvalue	null	0	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"tab"
+.constant	k3	"window"
+.constant	k4	"click_add_sound"
+.constant	k5	"nil_if_empty"
+.constant	k6	"getUserString"
+.constant	k7	"ClickAddSound"
+.constant	k8	"click_remove_sound"
+.constant	k9	"ClickRemoveSound"
+.constant	k10	"_item_type"
+.constant	k11	"reset"
+
+.line	13	gettabup      r5    u0    k0 ; k0 = "baseclass"
+.line	13	gettable      r5    r5    k1 ; k1 = "_init"
+.line	13	move          r6    r0
+.line	13	move          r7    r1
+.line	13	move          r8    r2
+.line	13	call          r5     4     1
+.line	14	settable      r0    k2    r3 ; k2 = "tab"
+.line	15	gettable      r5    r3    k3 ; k3 = "window"
+.line	15	settable      r0    k3    r5 ; k3 = "window"
+.line	17	gettabup      r5    u1    k5 ; k5 = "nil_if_empty"
+.line	17	self          r6    r1    k6 ; k6 = "getUserString"
+.line	17	loadk         r8    k7 ; k7 = "ClickAddSound"
+.line	17	call          r6     3     0
+.line	17	call          r5     0     2
+.line	17	settable      r0    k4    r5 ; k4 = "click_add_sound"
+.line	18	gettabup      r5    u1    k5 ; k5 = "nil_if_empty"
+.line	18	self          r6    r1    k6 ; k6 = "getUserString"
+.line	18	loadk         r8    k9 ; k9 = "ClickRemoveSound"
+.line	18	call          r6     3     0
+.line	18	call          r5     0     2
+.line	18	settable      r0    k8    r5 ; k8 = "click_remove_sound"
+.line	19	settable      r0   k10    r4 ; k10 = "_item_type"
+.line	20	self          r5    r0   k11 ; k11 = "reset"
+.line	20	call          r5     2     1
+.line	21	return        r0     1
+
+.function	main/f1
+
+.linedefined	23
+.lastlinedefined	33
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"exp_to_add_full"
+.constant	k1	0
+.constant	k2	"exp_to_add_current"
+.constant	k3	"exp_to_add_wait"
+.constant	k4	"current_item"
+.constant	k5	nil
+.constant	k6	"exp_to_add_speed"
+.constant	k7	"_exp_to_add_save_dt"
+.constant	k8	"items_stack"
+
+.line	24	settable      r0    k0    k1 ; k1 = 0
+.line	25	settable      r0    k2    k1 ; k1 = 0
+.line	26	settable      r0    k3    k1 ; k1 = 0
+.line	27	settable      r0    k4    k5 ; k5 = nil
+.line	28	settable      r0    k6    k5 ; k5 = nil
+.line	30	settable      r0    k7    k5 ; k5 = nil
+.line	32	newtable      r1     0     0
+.line	32	settable      r0    k8    r1 ; k8 = "items_stack"
+.line	33	return        r0     1
+
+.function	main/f2
+
+.linedefined	35
+.lastlinedefined	41
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"reset"
+.constant	k1	"ipairs"
+.constant	k2	"items"
+.constant	k3	"chosen_count"
+.constant	k4	0
+.constant	k5	"list_w"
+.constant	k6	"redrawAllItems"
+
+.line	36	self          r1    r0    k0 ; k0 = "reset"
+.line	36	call          r1     2     1
+.line	37	gettabup      r1    u0    k1 ; k1 = "ipairs"
+.line	37	gettable      r2    r0    k2 ; k2 = "items"
+.line	37	call          r1     2     4
+.line	37	jmp            0    l8
+.label	l7
+.line	38	settable      r5    k3    k4 ; k4 = 0
+.label	l8
+.line	37	tforcall      r1     2
+.line	37	tforloop      r3    l7
+.line	40	gettable      r1    r0    k5 ; k5 = "list_w"
+.line	40	self          r1    r1    k6 ; k6 = "redrawAllItems"
+.line	40	call          r1     2     1
+.line	41	return        r0     1
+
+.function	main/f3
+
+.linedefined	43
+.lastlinedefined	48
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"reset"
+.constant	k1	"items"
+.constant	k2	"list_w"
+.constant	k3	"updateData"
+
+.line	44	self          r2    r0    k0 ; k0 = "reset"
+.line	44	call          r2     2     1
+.line	46	settable      r0    k1    r1 ; k1 = "items"
+.line	47	gettable      r2    r0    k2 ; k2 = "list_w"
+.line	47	self          r2    r2    k3 ; k3 = "updateData"
+.line	47	call          r2     2     1
+.line	48	return        r0     1
+
+.function	main/f4
+
+.linedefined	50
+.lastlinedefined	52
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"exp_to_add_current"
+
+.line	51	gettable      r1    r0    k0 ; k0 = "exp_to_add_current"
+.line	51	return        r1     2
+.line	52	return        r0     1
+
+.function	main/f5
+
+.linedefined	55
+.lastlinedefined	73
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"MyGUI"
+.constant	k1	"LayoutManager"
+.constant	k2	"getInstancePtr"
+.constant	k3	"loadLayout"
+.constant	k4	"ui/enchantment/item_cell.layout"
+.constant	k5	""
+.constant	k6	1
+.constant	k7	"findWidget"
+.constant	k8	"minus_button"
+.constant	k9	"eventMouseButtonPressed"
+.constant	k10	"eventMouseButtonReleased"
+
+.line	56	gettabup      r2    u0    k0 ; k0 = "MyGUI"
+.line	56	gettable      r2    r2    k1 ; k1 = "LayoutManager"
+.line	56	gettable      r2    r2    k2 ; k2 = "getInstancePtr"
+.line	56	call          r2     1     2
+.line	56	self          r2    r2    k3 ; k3 = "loadLayout"
+.line	56	loadk         r4    k4 ; k4 = "ui/enchantment/item_" (truncated)
+.line	56	loadk         r5    k5 ; k5 = ""
+.line	56	move          r6    r1
+.line	56	call          r2     5     2
+.line	57	test          r2     1
+.line	57	jmp            0   l14
+.line	58	loadnil       r3     0
+.line	58	return        r3     2
+.label	l14
+.line	61	gettable      r3    r2    k6 ; k6 = 1
+.line	63	self          r4    r3    k7 ; k7 = "findWidget"
+.line	63	loadk         r6    k8 ; k8 = "minus_button"
+.line	63	call          r4     3     2
+.line	64	self          r5    r4    k9 ; k9 = "eventMouseButtonPres" (truncated)
+.line	67	closure       r7    f0
+.line	64	call          r5     3     1
+.line	68	self          r5    r4   k10 ; k10 = "eventMouseButtonRele" (truncated)
+.line	70	closure       r7    f1
+.line	68	call          r5     3     1
+.line	72	return        r3     2
+.line	73	return        r0     1
+
+.function	main/f5/f0
+
+.linedefined	64
+.lastlinedefined	67
+.numparams	4
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	0	true
+.upvalue	null	1	true
+
+.constant	k0	"get_item"
+.constant	k1	"is_minus"
+.constant	k2	true
+.constant	k3	"on_mouse_pressed"
+
+.line	65	getupval      r4    u0
+.line	65	self          r4    r4    k0 ; k0 = "get_item"
+.line	65	getupval      r6    u1
+.line	65	call          r4     3     2
+.line	65	settable      r4    k1    k2 ; k2 = true
+.line	66	getupval      r4    u0
+.line	66	self          r4    r4    k3 ; k3 = "on_mouse_pressed"
+.line	66	getupval      r6    u1
+.line	66	call          r4     3     1
+.line	67	return        r0     1
+
+.function	main/f5/f1
+
+.linedefined	68
+.lastlinedefined	70
+.numparams	4
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	0	true
+.upvalue	null	1	true
+
+.constant	k0	"on_mouse_released"
+
+.line	69	getupval      r4    u0
+.line	69	self          r4    r4    k0 ; k0 = "on_mouse_released"
+.line	69	getupval      r6    u1
+.line	69	call          r4     3     1
+.line	70	return        r0     1
+
+.function	main/f6
+
+.linedefined	75
+.lastlinedefined	94
+.numparams	4
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	3	true
+.upvalue	null	4	true
+
+.constant	k0	"update"
+.constant	k1	"findWidget"
+.constant	k2	"cell"
+.constant	k3	"visible"
+.constant	k4	true
+.constant	k5	"fill_item_layout"
+.constant	k6	"item_container"
+.constant	k7	"id"
+.constant	k8	"def"
+.constant	k9	"disabled_by_choosen"
+.constant	k10	"chosen_count"
+.constant	k11	"count"
+.constant	k12	"minus"
+.constant	k13	0
+.constant	k14	"findSkinWidget"
+.constant	k15	"x_value"
+.constant	k16	"caption"
+.constant	k17	"x"
+.constant	k18	"int_to_string"
+.constant	k19	"#43d1ffx"
+.constant	k20	"#ffffff"
+.constant	k21	"add_value"
+.constant	k22	"int_to_string_plus"
+.constant	k23	"enhance_value"
+.constant	k24	1
+.constant	k25	"minus_visible"
+.constant	k26	"minus_enable"
+.constant	k27	"minus_button"
+.constant	k28	"inheritsPick"
+
+.line	76	gettable      r4    r3    k0 ; k0 = "update"
+.line	76	test          r4     1
+.line	76	jmp            0    l5
+.line	76	return        r0     1
+.label	l5
+.line	78	self          r4    r1    k1 ; k1 = "findWidget"
+.line	78	loadk         r6    k2 ; k2 = "cell"
+.line	78	call          r4     3     2
+.line	78	settable      r4    k3    k4 ; k4 = true
+.line	79	gettabup      r4    u0    k5 ; k5 = "fill_item_layout"
+.line	79	self          r5    r1    k1 ; k1 = "findWidget"
+.line	79	loadk         r7    k6 ; k6 = "item_container"
+.line	79	call          r5     3     2
+.line	79	newtable      r6     0     2
+.line	79	gettable      r7    r2    k7 ; k7 = "id"
+.line	79	settable      r6    k7    r7 ; k7 = "id"
+.line	79	gettable      r7    r2    k8 ; k8 = "def"
+.line	79	settable      r6    k8    r7 ; k8 = "def"
+.line	79	gettable      r7    r2    k9 ; k9 = "disabled_by_choosen"
+.line	79	test          r7     1
+.line	79	jmp            0   l27
+.line	79	gettable      r7    r2   k10 ; k10 = "chosen_count"
+.line	79	gettable      r8    r2   k11 ; k11 = "count"
+.line	79	eq             1    r7    r8
+.line	79	jmp            0   l26
+.line	79	loadbool      r7     0     1
+.label	l26
+.line	79	loadbool      r7     1     0
+.label	l27
+.line	79	call          r4     4     1
+.line	80	self          r4    r1    k1 ; k1 = "findWidget"
+.line	80	loadk         r6   k12 ; k12 = "minus"
+.line	80	call          r4     3     2
+.line	81	gettable      r5    r2   k10 ; k10 = "chosen_count"
+.line	81	eq             0    r5   k13 ; k13 = 0
+.line	81	jmp            0   l44
+.line	82	self          r5    r1   k14 ; k14 = "findSkinWidget"
+.line	82	loadk         r7   k15 ; k15 = "x_value"
+.line	82	call          r5     3     2
+.line	82	loadk         r6   k17 ; k17 = "x"
+.line	82	gettabup      r7    u1   k18 ; k18 = "int_to_string"
+.line	82	gettable      r8    r2   k11 ; k11 = "count"
+.line	82	call          r7     2     2
+.line	82	concat        r6    r6    r7
+.line	82	settable      r5   k16    r6 ; k16 = "caption"
+.line	82	jmp            0   l56
+.label	l44
+.line	84	self          r5    r1   k14 ; k14 = "findSkinWidget"
+.line	84	loadk         r7   k15 ; k15 = "x_value"
+.line	84	call          r5     3     2
+.line	84	loadk         r6   k19 ; k19 = "#43d1ffx"
+.line	84	gettabup      r7    u1   k18 ; k18 = "int_to_string"
+.line	84	gettable      r8    r2   k11 ; k11 = "count"
+.line	84	gettable      r9    r2   k10 ; k10 = "chosen_count"
+.line	84	sub           r8    r8    r9
+.line	84	call          r7     2     2
+.line	84	loadk         r8   k20 ; k20 = "#ffffff"
+.line	84	concat        r6    r6    r8
+.line	84	settable      r5   k16    r6 ; k16 = "caption"
+.label	l56
+.line	87	self          r5    r1    k1 ; k1 = "findWidget"
+.line	87	loadk         r7   k21 ; k21 = "add_value"
+.line	87	call          r5     3     2
+.line	87	gettabup      r6    u1   k22 ; k22 = "int_to_string_plus"
+.line	87	gettable      r7    r2    k8 ; k8 = "def"
+.line	87	gettable      r7    r7   k23 ; k23 = "enhance_value"
+.line	87	test          r7     1
+.line	87	jmp            0   l65
+.line	87	loadk         r7   k24 ; k24 = 1
+.label	l65
+.line	87	call          r6     2     2
+.line	87	settable      r5   k16    r6 ; k16 = "caption"
+.line	89	self          r5    r2   k25 ; k25 = "minus_visible"
+.line	89	call          r5     2     2
+.line	90	self          r6    r2   k26 ; k26 = "minus_enable"
+.line	90	call          r6     2     2
+.line	92	settable      r4    k3    r5 ; k3 = "visible"
+.line	93	self          r7    r4    k1 ; k1 = "findWidget"
+.line	93	loadk         r9   k27 ; k27 = "minus_button"
+.line	93	call          r7     3     2
+.line	93	not           r8    r6
+.line	93	settable      r7   k28    r8 ; k28 = "inheritsPick"
+.line	94	return        r0     1
+
+.function	main/f7
+
+.linedefined	96
+.lastlinedefined	99
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"baseclass"
+.constant	k1	"onBeginScroll"
+.constant	k2	"window"
+.constant	k3	"error_msg_popup"
+.constant	k4	"hide"
+
+.line	97	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	97	gettable      r1    r1    k1 ; k1 = "onBeginScroll"
+.line	97	move          r2    r0
+.line	97	call          r1     2     1
+.line	98	gettable      r1    r0    k2 ; k2 = "window"
+.line	98	gettable      r1    r1    k3 ; k3 = "error_msg_popup"
+.line	98	self          r1    r1    k4 ; k4 = "hide"
+.line	98	call          r1     2     1
+.line	99	return        r0     1
+
+.function	main/f8
+
+.linedefined	102
+.lastlinedefined	119
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"baseclass"
+.constant	k1	"update"
+.constant	k2	"current_item"
+.constant	k3	"using"
+.constant	k4	"list_w"
+.constant	k5	"redrawItemAt"
+.constant	k6	"idx"
+.constant	k7	1
+.constant	k8	nil
+.constant	k9	"exp_to_add_speed"
+.constant	k10	"update_add_exp_anim"
+
+.line	103	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	103	gettable      r2    r2    k1 ; k1 = "update"
+.line	103	move          r3    r0
+.line	103	move          r4    r1
+.line	103	call          r2     3     1
+.line	105	loadbool      r2     0     0
+.line	107	gettable      r3    r0    k2 ; k2 = "current_item"
+.line	107	test          r3     0
+.line	107	jmp            0   l26
+.line	107	gettable      r3    r0    k3 ; k3 = "using"
+.line	107	test          r3     1
+.line	107	jmp            0   l26
+.line	108	gettable      r3    r0    k2 ; k2 = "current_item"
+.line	108	self          r3    r3    k1 ; k1 = "update"
+.line	108	move          r5    r1
+.line	108	call          r3     3     2
+.line	108	test          r3     0
+.line	108	jmp            0   l26
+.line	109	gettable      r3    r0    k4 ; k4 = "list_w"
+.line	109	self          r3    r3    k5 ; k5 = "redrawItemAt"
+.line	109	gettable      r5    r0    k2 ; k2 = "current_item"
+.line	109	gettable      r5    r5    k6 ; k6 = "idx"
+.line	109	sub           r5    r5    k7 ; k7 = 1
+.line	109	call          r3     3     1
+.line	110	settable      r0    k2    k8 ; k8 = nil
+.label	l26
+.line	114	gettable      r3    r0    k9 ; k9 = "exp_to_add_speed"
+.line	114	test          r3     0
+.line	114	jmp            0   l33
+.line	115	self          r3    r0   k10 ; k10 = "update_add_exp_anim"
+.line	115	move          r5    r1
+.line	115	call          r3     3     2
+.line	115	move          r2    r3
+.label	l33
+.line	118	return        r2     2
+.line	119	return        r0     1
+
+.function	main/f9
+
+.linedefined	122
+.lastlinedefined	134
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"current_item"
+.constant	k1	"time_update_item"
+.constant	k2	"list_w"
+.constant	k3	"redrawItemAt"
+.constant	k4	"idx"
+.constant	k5	1
+.constant	k6	nil
+.constant	k7	"is_minus"
+.constant	k8	"use_item_minus"
+.constant	k9	"use_item_plus"
+
+.line	123	gettable      r4    r0    k0 ; k0 = "current_item"
+.line	123	test          r4     0
+.line	123	jmp            0   l17
+.line	123	gettable      r4    r0    k0 ; k0 = "current_item"
+.line	123	eq             1    r4    r2
+.line	123	jmp            0   l17
+.line	124	gettable      r4    r0    k0 ; k0 = "current_item"
+.line	124	self          r4    r4    k1 ; k1 = "time_update_item"
+.line	124	call          r4     2     1
+.line	125	gettable      r4    r0    k2 ; k2 = "list_w"
+.line	125	self          r4    r4    k3 ; k3 = "redrawItemAt"
+.line	125	gettable      r6    r0    k0 ; k0 = "current_item"
+.line	125	gettable      r6    r6    k4 ; k4 = "idx"
+.line	125	sub           r6    r6    k5 ; k5 = 1
+.line	125	call          r4     3     1
+.line	126	settable      r0    k0    k6 ; k6 = nil
+.label	l17
+.line	129	gettable      r4    r2    k7 ; k7 = "is_minus"
+.line	129	test          r4     0
+.line	129	jmp            0   l26
+.line	130	self          r4    r0    k8 ; k8 = "use_item_minus"
+.line	130	move          r6    r1
+.line	130	move          r7    r2
+.line	130	move          r8    r3
+.line	130	call          r4     5     1
+.line	130	jmp            0   l31
+.label	l26
+.line	132	self          r4    r0    k9 ; k9 = "use_item_plus"
+.line	132	move          r6    r1
+.line	132	move          r7    r2
+.line	132	move          r8    r3
+.line	132	call          r4     5     1
+.label	l31
+.line	134	return        r0     1
+
+.function	main/f10
+
+.linedefined	136
+.lastlinedefined	179
+.numparams	4
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"current_item"
+.constant	k1	"start_wait_update"
+.constant	k2	"list_w"
+.constant	k3	"redrawItemAt"
+.constant	k4	"idx"
+.constant	k5	1
+.constant	k6	"math"
+.constant	k7	"min"
+.constant	k8	"chosen_count"
+.constant	k9	"wait_count"
+.constant	k10	"step"
+.constant	k11	0
+.constant	k12	"ui_event_sound"
+.constant	k13	"click_remove_sound"
+.constant	k14	"def"
+.constant	k15	"exp_to_add_full"
+.constant	k16	"enhance_value"
+.constant	k17	"table"
+.constant	k18	"remove"
+.constant	k19	"items_stack"
+.constant	k20	"last_indexof"
+.constant	k21	"was_use"
+.constant	k22	"stop_add_exp_animation"
+.constant	k23	"tab"
+.constant	k24	"update_progress"
+.constant	k25	"start_add_exp_animation"
+.constant	k26	"start_fly_item_from_progress"
+.constant	k27	"layout"
+.constant	k28	"findWidget"
+.constant	k29	"item_container"
+.constant	k30	"item_info"
+.constant	k31	"on_end"
+.constant	k32	"force_end"
+.constant	k33	"item_type"
+.constant	k34	"_item_type"
+.constant	k35	"stop_using"
+
+.line	137	settable      r0    k0    r2 ; k0 = "current_item"
+.line	138	gettable      r4    r0    k0 ; k0 = "current_item"
+.line	138	self          r4    r4    k1 ; k1 = "start_wait_update"
+.line	138	call          r4     2     1
+.line	139	gettable      r4    r0    k2 ; k2 = "list_w"
+.line	139	self          r4    r4    k3 ; k3 = "redrawItemAt"
+.line	139	gettable      r6    r2    k4 ; k4 = "idx"
+.line	139	sub           r6    r6    k5 ; k5 = 1
+.line	139	call          r4     3     1
+.line	141	gettabup      r4    u0    k6 ; k6 = "math"
+.line	141	gettable      r4    r4    k7 ; k7 = "min"
+.line	141	gettable      r5    r2    k8 ; k8 = "chosen_count"
+.line	141	gettable      r6    r2    k9 ; k9 = "wait_count"
+.line	141	sub           r5    r5    r6
+.line	141	testset       r6    r3     1
+.line	141	jmp            0   l18
+.line	141	loadk         r6    k5 ; k5 = 1
+.label	l18
+.line	141	call          r4     3     2
+.line	141	move          r3    r4
+.line	142	settable      r2   k10    r3 ; k10 = "step"
+.line	143	lt             0   k11    r3 ; k11 = 0
+.line	143	jmp            0   l73
+.line	144	gettabup      r4    u0   k12 ; k12 = "ui_event_sound"
+.line	144	gettable      r5    r0   k13 ; k13 = "click_remove_sound"
+.line	144	call          r4     2     1
+.line	146	gettable      r4    r2   k14 ; k14 = "def"
+.line	147	gettable      r5    r0   k15 ; k15 = "exp_to_add_full"
+.line	147	gettable      r6    r4   k16 ; k16 = "enhance_value"
+.line	147	test          r6     1
+.line	147	jmp            0   l32
+.line	147	loadk         r6    k5 ; k5 = 1
+.label	l32
+.line	147	mul           r6    r6    r3
+.line	147	sub           r5    r5    r6
+.line	147	settable      r0   k15    r5 ; k15 = "exp_to_add_full"
+.line	148	gettabup      r5    u0   k17 ; k17 = "table"
+.line	148	gettable      r5    r5   k18 ; k18 = "remove"
+.line	148	gettable      r6    r0   k19 ; k19 = "items_stack"
+.line	148	gettabup      r7    u1   k20 ; k20 = "last_indexof"
+.line	148	gettable      r8    r0   k19 ; k19 = "items_stack"
+.line	148	move          r9    r2
+.line	148	call          r7     3     0
+.line	148	call          r5     0     1
+.line	150	gettable      r5    r0   k21 ; k21 = "was_use"
+.line	150	test          r5     0
+.line	150	jmp            0   l52
+.line	151	self          r5    r0   k22 ; k22 = "stop_add_exp_animati" (truncated)
+.line	151	call          r5     2     1
+.line	152	gettable      r5    r0   k23 ; k23 = "tab"
+.line	152	self          r5    r5   k24 ; k24 = "update_progress"
+.line	152	call          r5     2     1
+.line	152	jmp            0   l54
+.label	l52
+.line	154	self          r5    r0   k25 ; k25 = "start_add_exp_animat" (truncated)
+.line	154	call          r5     2     1
+.label	l54
+.line	157	gettable      r5    r2    k9 ; k9 = "wait_count"
+.line	157	add           r5    r5    r3
+.line	157	settable      r2    k9    r5 ; k9 = "wait_count"
+.line	158	gettable      r5    r0   k23 ; k23 = "tab"
+.line	158	self          r5    r5   k26 ; k26 = "start_fly_item_from_" (truncated)
+.line	158	newtable      r7     0     5
+.line	159	self          r8    r1   k28 ; k28 = "findWidget"
+.line	159	loadk        r10   k29 ; k29 = "item_container"
+.line	159	call          r8     3     2
+.line	159	settable      r7   k27    r8 ; k27 = "layout"
+.line	160	settable      r7   k30    r2 ; k30 = "item_info"
+.line	165	closure       r8    f0
+.line	165	settable      r7   k31    r8 ; k31 = "on_end"
+.line	172	closure       r8    f1
+.line	172	settable      r7   k32    r8 ; k32 = "force_end"
+.line	173	gettable      r8    r0   k34 ; k34 = "_item_type"
+.line	173	settable      r7   k33    r8 ; k33 = "item_type"
+.line	158	call          r5     3     1
+.line	174	jmp            0   l76
+.label	l73
+.line	176	self          r4    r0   k35 ; k35 = "stop_using"
+.line	176	call          r4     2     1
+.line	177	return        r0     1
+.label	l76
+.line	179	return        r0     1
+
+.function	main/f10/f0
+
+.linedefined	161
+.lastlinedefined	165
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	0	true
+
+.constant	k0	"wait_count"
+.constant	k1	"chosen_count"
+.constant	k2	"list_w"
+.constant	k3	"redrawItemAt"
+.constant	k4	"idx"
+.constant	k5	1
+
+.line	162	gettabup      r0    u0    k0 ; k0 = "wait_count"
+.line	162	getupval      r1    u1
+.line	162	sub           r0    r0    r1
+.line	162	settabup      u0    k0    r0 ; k0 = "wait_count"
+.line	163	gettabup      r0    u0    k1 ; k1 = "chosen_count"
+.line	163	getupval      r1    u1
+.line	163	sub           r0    r0    r1
+.line	163	settabup      u0    k1    r0 ; k1 = "chosen_count"
+.line	164	gettabup      r0    u2    k2 ; k2 = "list_w"
+.line	164	self          r0    r0    k3 ; k3 = "redrawItemAt"
+.line	164	gettabup      r2    u0    k4 ; k4 = "idx"
+.line	164	sub           r2    r2    k5 ; k5 = 1
+.line	164	call          r0     3     1
+.line	165	return        r0     1
+
+.function	main/f10/f1
+
+.linedefined	166
+.lastlinedefined	172
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	0	true
+
+.constant	k0	"wait_count"
+.constant	k1	"chosen_count"
+.constant	k2	"list_w"
+.constant	k3	"redrawItemAt"
+.constant	k4	"idx"
+.constant	k5	1
+.constant	k6	"stop_add_exp_animation"
+.constant	k7	"tab"
+.constant	k8	"update_progress"
+
+.line	167	gettabup      r0    u0    k0 ; k0 = "wait_count"
+.line	167	getupval      r1    u1
+.line	167	sub           r0    r0    r1
+.line	167	settabup      u0    k0    r0 ; k0 = "wait_count"
+.line	168	gettabup      r0    u0    k1 ; k1 = "chosen_count"
+.line	168	getupval      r1    u1
+.line	168	sub           r0    r0    r1
+.line	168	settabup      u0    k1    r0 ; k1 = "chosen_count"
+.line	169	gettabup      r0    u2    k2 ; k2 = "list_w"
+.line	169	self          r0    r0    k3 ; k3 = "redrawItemAt"
+.line	169	gettabup      r2    u0    k4 ; k4 = "idx"
+.line	169	sub           r2    r2    k5 ; k5 = 1
+.line	169	call          r0     3     1
+.line	170	getupval      r0    u2
+.line	170	self          r0    r0    k6 ; k6 = "stop_add_exp_animati" (truncated)
+.line	170	call          r0     2     1
+.line	171	gettabup      r0    u2    k7 ; k7 = "tab"
+.line	171	self          r0    r0    k8 ; k8 = "update_progress"
+.line	171	call          r0     2     1
+.line	172	return        r0     1
+
+.function	main/f11
+
+.linedefined	181
+.lastlinedefined	225
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"items_stack"
+.constant	k1	0
+.constant	k2	"table"
+.constant	k3	"remove"
+.constant	k4	"step"
+.constant	k5	1
+.constant	k6	"def"
+.constant	k7	"exp_to_add_full"
+.constant	k8	"enhance_value"
+.constant	k9	"start_add_exp_animation"
+.constant	k10	"wait_count"
+.constant	k11	"list_w"
+.constant	k12	"getWidgetByIndex"
+.constant	k13	"idx"
+.constant	k14	"findSkinWidget"
+.constant	k15	"Client"
+.constant	k16	0.5
+.constant	k17	"findWidget"
+.constant	k18	"item_container"
+.constant	k19	"math"
+.constant	k20	"floor"
+.constant	k21	"height"
+.constant	k22	"absoluteTop"
+.constant	k23	"ui_event_sound"
+.constant	k24	"click_remove_sound"
+.constant	k25	"tab"
+.constant	k26	"start_fly_item_from_progress"
+.constant	k27	"layout"
+.constant	k28	"item_info"
+.constant	k29	"start"
+.constant	k30	"on_end"
+.constant	k31	"force_end"
+.constant	k32	"item_type"
+.constant	k33	"_item_type"
+
+.line	182	gettable      r2    r0    k0 ; k0 = "items_stack"
+.line	182	len           r2    r2
+.line	182	eq             0    r2    k1 ; k1 = 0
+.line	182	jmp            0    l6
+.line	182	return        r0     1
+.label	l6
+.line	184	gettabup      r2    u0    k2 ; k2 = "table"
+.line	184	gettable      r2    r2    k3 ; k3 = "remove"
+.line	184	gettable      r3    r0    k0 ; k0 = "items_stack"
+.line	184	call          r2     2     2
+.line	185	gettable      r3    r2    k4 ; k4 = "step"
+.line	185	test          r3     1
+.line	185	jmp            0   l14
+.line	185	loadk         r3    k5 ; k5 = 1
+.label	l14
+.line	186	gettable      r4    r2    k6 ; k6 = "def"
+.line	187	gettable      r5    r0    k7 ; k7 = "exp_to_add_full"
+.line	187	gettable      r6    r4    k8 ; k8 = "enhance_value"
+.line	187	test          r6     1
+.line	187	jmp            0   l20
+.line	187	loadk         r6    k5 ; k5 = 1
+.label	l20
+.line	187	mul           r6    r6    r3
+.line	187	sub           r5    r5    r6
+.line	187	settable      r0    k7    r5 ; k7 = "exp_to_add_full"
+.line	189	self          r5    r0    k9 ; k9 = "start_add_exp_animat" (truncated)
+.line	189	call          r5     2     1
+.line	191	gettable      r5    r2   k10 ; k10 = "wait_count"
+.line	191	add           r5    r5    r3
+.line	191	settable      r2   k10    r5 ; k10 = "wait_count"
+.line	193	gettable      r5    r0   k11 ; k11 = "list_w"
+.line	193	self          r5    r5   k12 ; k12 = "getWidgetByIndex"
+.line	193	gettable      r7    r2   k13 ; k13 = "idx"
+.line	193	sub           r7    r7    k5 ; k5 = 1
+.line	193	call          r5     3     2
+.line	194	gettable      r6    r0   k11 ; k11 = "list_w"
+.line	194	self          r6    r6   k14 ; k14 = "findSkinWidget"
+.line	194	loadk         r8   k15 ; k15 = "Client"
+.line	194	call          r6     3     2
+.line	195	loadk         r7   k16 ; k16 = 0.5
+.line	196	test          r5     0
+.line	196	jmp            0   l64
+.line	197	self          r8    r5   k17 ; k17 = "findWidget"
+.line	197	loadk        r10   k18 ; k18 = "item_container"
+.line	197	call          r8     3     2
+.line	197	move          r5    r8
+.line	199	gettabup      r8    u0   k19 ; k19 = "math"
+.line	199	gettable      r8    r8   k20 ; k20 = "floor"
+.line	199	gettable      r9    r5   k21 ; k21 = "height"
+.line	199	mul           r9    r7    r9
+.line	199	call          r8     2     2
+.line	200	gettable      r9    r5   k22 ; k22 = "absoluteTop"
+.line	200	gettable     r10    r5   k21 ; k21 = "height"
+.line	200	add           r9    r9   r10
+.line	200	gettable     r10    r6   k22 ; k22 = "absoluteTop"
+.line	200	add          r10   r10    r8
+.line	200	lt             1    r9   r10
+.line	200	jmp            0   l63
+.line	201	gettable      r9    r5   k22 ; k22 = "absoluteTop"
+.line	201	gettable     r10    r6   k22 ; k22 = "absoluteTop"
+.line	201	gettable     r11    r6   k21 ; k21 = "height"
+.line	201	add          r10   r10   r11
+.line	201	sub          r10   r10    r8
+.line	201	lt             0   r10    r9
+.line	201	jmp            0   l64
+.label	l63
+.line	202	loadnil       r5     0
+.label	l64
+.line	205	gettabup      r8    u0   k23 ; k23 = "ui_event_sound"
+.line	205	gettable      r9    r0   k24 ; k24 = "click_remove_sound"
+.line	205	call          r8     2     1
+.line	207	gettable      r8    r0   k25 ; k25 = "tab"
+.line	207	self          r8    r8   k26 ; k26 = "start_fly_item_from_" (truncated)
+.line	207	newtable     r10     0     6
+.line	208	settable     r10   k27    r5 ; k27 = "layout"
+.line	209	settable     r10   k28    r2 ; k28 = "item_info"
+.line	210	settable     r10   k29    r1 ; k29 = "start"
+.line	215	closure      r11    f0
+.line	215	settable     r10   k30   r11 ; k30 = "on_end"
+.line	222	closure      r11    f1
+.line	222	settable     r10   k31   r11 ; k31 = "force_end"
+.line	223	gettable     r11    r0   k33 ; k33 = "_item_type"
+.line	223	settable     r10   k32   r11 ; k32 = "item_type"
+.line	207	call          r8     3     1
+.line	225	return        r0     1
+
+.function	main/f11/f0
+
+.linedefined	211
+.lastlinedefined	215
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	0	true
+
+.constant	k0	"wait_count"
+.constant	k1	"chosen_count"
+.constant	k2	"list_w"
+.constant	k3	"redrawItemAt"
+.constant	k4	"idx"
+.constant	k5	1
+
+.line	212	gettabup      r0    u0    k0 ; k0 = "wait_count"
+.line	212	getupval      r1    u1
+.line	212	sub           r0    r0    r1
+.line	212	settabup      u0    k0    r0 ; k0 = "wait_count"
+.line	213	gettabup      r0    u0    k1 ; k1 = "chosen_count"
+.line	213	getupval      r1    u1
+.line	213	sub           r0    r0    r1
+.line	213	settabup      u0    k1    r0 ; k1 = "chosen_count"
+.line	214	gettabup      r0    u2    k2 ; k2 = "list_w"
+.line	214	self          r0    r0    k3 ; k3 = "redrawItemAt"
+.line	214	gettabup      r2    u0    k4 ; k4 = "idx"
+.line	214	sub           r2    r2    k5 ; k5 = 1
+.line	214	call          r0     3     1
+.line	215	return        r0     1
+
+.function	main/f11/f1
+
+.linedefined	216
+.lastlinedefined	222
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	0	true
+
+.constant	k0	"wait_count"
+.constant	k1	"chosen_count"
+.constant	k2	"list_w"
+.constant	k3	"redrawItemAt"
+.constant	k4	"idx"
+.constant	k5	1
+.constant	k6	"stop_add_exp_animation"
+.constant	k7	"tab"
+.constant	k8	"update_progress"
+
+.line	217	gettabup      r0    u0    k0 ; k0 = "wait_count"
+.line	217	getupval      r1    u1
+.line	217	sub           r0    r0    r1
+.line	217	settabup      u0    k0    r0 ; k0 = "wait_count"
+.line	218	gettabup      r0    u0    k1 ; k1 = "chosen_count"
+.line	218	getupval      r1    u1
+.line	218	sub           r0    r0    r1
+.line	218	settabup      u0    k1    r0 ; k1 = "chosen_count"
+.line	219	gettabup      r0    u2    k2 ; k2 = "list_w"
+.line	219	self          r0    r0    k3 ; k3 = "redrawItemAt"
+.line	219	gettabup      r2    u0    k4 ; k4 = "idx"
+.line	219	sub           r2    r2    k5 ; k5 = 1
+.line	219	call          r0     3     1
+.line	220	getupval      r0    u2
+.line	220	self          r0    r0    k6 ; k6 = "stop_add_exp_animati" (truncated)
+.line	220	call          r0     2     1
+.line	221	gettabup      r0    u2    k7 ; k7 = "tab"
+.line	221	self          r0    r0    k8 ; k8 = "update_progress"
+.line	221	call          r0     2     1
+.line	222	return        r0     1
+
+.function	main/f12
+
+.linedefined	227
+.lastlinedefined	229
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"tab"
+.constant	k1	"equipment"
+.constant	k2	"selected_position"
+
+.line	228	gettable      r1    r0    k0 ; k0 = "tab"
+.line	228	gettable      r1    r1    k1 ; k1 = "equipment"
+.line	228	gettable      r2    r0    k0 ; k0 = "tab"
+.line	228	gettable      r2    r2    k2 ; k2 = "selected_position"
+.line	228	gettable      r1    r1    r2
+.line	228	return        r1     2
+.line	229	return        r0     1
+
+.function	main/f13
+
+.linedefined	231
+.lastlinedefined	253
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"tab"
+.constant	k1	"selected_position"
+.constant	k2	-1
+.constant	k3	"stop_using"
+.constant	k4	"show_msg_popup"
+.constant	k5	"TRSTR"
+.constant	k6	"ENCHANTING.SELECT_ITEM_TO_ENCHANT"
+.constant	k7	"list_w"
+.constant	k8	"get_equip_data"
+.constant	k9	"is_target_max"
+.constant	k10	"ENCHANTING.ENCHANTED_TO_MAXIMUM"
+.constant	k11	"exp_to_add_full"
+.constant	k12	"exp_to_add_wait"
+.constant	k13	"ENCHANTING.CAN_BE_ENCHANTED_TO_MAXIMUM"
+
+.line	232	gettable      r2    r0    k0 ; k0 = "tab"
+.line	232	gettable      r2    r2    k1 ; k1 = "selected_position"
+.line	232	eq             0    r2    k2 ; k2 = -1
+.line	232	jmp            0   l16
+.line	233	self          r2    r0    k3 ; k3 = "stop_using"
+.line	233	call          r2     2     1
+.line	234	gettable      r2    r0    k0 ; k0 = "tab"
+.line	234	self          r2    r2    k4 ; k4 = "show_msg_popup"
+.line	234	move          r4    r1
+.line	234	gettabup      r5    u0    k5 ; k5 = "TRSTR"
+.line	234	gettable      r5    r5    k6 ; k6 = "ENCHANTING.SELECT_IT" (truncated)
+.line	234	gettable      r6    r0    k7 ; k7 = "list_w"
+.line	234	call          r2     5     1
+.line	235	loadbool      r2     0     0
+.line	235	return        r2     2
+.label	l16
+.line	238	self          r2    r0    k8 ; k8 = "get_equip_data"
+.line	238	call          r2     2     2
+.line	240	self          r3    r2    k9 ; k9 = "is_target_max"
+.line	240	call          r3     2     2
+.line	240	test          r3     0
+.line	240	jmp            0   l33
+.line	241	self          r3    r0    k3 ; k3 = "stop_using"
+.line	241	call          r3     2     1
+.line	242	gettable      r3    r0    k0 ; k0 = "tab"
+.line	242	self          r3    r3    k4 ; k4 = "show_msg_popup"
+.line	242	move          r5    r1
+.line	242	gettabup      r6    u0    k5 ; k5 = "TRSTR"
+.line	242	gettable      r6    r6   k10 ; k10 = "ENCHANTING.ENCHANTED" (truncated)
+.line	242	gettable      r7    r0    k7 ; k7 = "list_w"
+.line	242	call          r3     5     1
+.line	243	loadbool      r3     0     0
+.line	243	return        r3     2
+.label	l33
+.line	246	self          r3    r2    k9 ; k9 = "is_target_max"
+.line	246	gettable      r5    r0   k11 ; k11 = "exp_to_add_full"
+.line	246	gettable      r6    r0   k12 ; k12 = "exp_to_add_wait"
+.line	246	add           r5    r5    r6
+.line	246	call          r3     3     2
+.line	246	test          r3     0
+.line	246	jmp            0   l51
+.line	247	self          r3    r0    k3 ; k3 = "stop_using"
+.line	247	call          r3     2     1
+.line	248	gettable      r3    r0    k0 ; k0 = "tab"
+.line	248	self          r3    r3    k4 ; k4 = "show_msg_popup"
+.line	248	move          r5    r1
+.line	248	gettabup      r6    u0    k5 ; k5 = "TRSTR"
+.line	248	gettable      r6    r6   k13 ; k13 = "ENCHANTING.CAN_BE_EN" (truncated)
+.line	248	gettable      r7    r0    k7 ; k7 = "list_w"
+.line	248	call          r3     5     1
+.line	249	loadbool      r3     0     0
+.line	249	return        r3     2
+.label	l51
+.line	251	self          r3    r2    k9 ; k9 = "is_target_max"
+.line	251	gettable      r5    r0   k11 ; k11 = "exp_to_add_full"
+.line	251	gettable      r6    r0   k12 ; k12 = "exp_to_add_wait"
+.line	251	add           r5    r5    r6
+.line	251	call          r3     3     3
+.line	252	loadbool      r5     1     0
+.line	252	move          r6    r4
+.line	252	return        r5     3
+.line	253	return        r0     1
+
+.function	main/f14
+
+.linedefined	255
+.lastlinedefined	317
+.numparams	4
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"disabled_by_choosen"
+.constant	k1	"was_use"
+.constant	k2	"chosen_count"
+.constant	k3	"count"
+.constant	k4	"current_item"
+.constant	k5	"start_wait_update"
+.constant	k6	"list_w"
+.constant	k7	"redrawItemAt"
+.constant	k8	"idx"
+.constant	k9	1
+.constant	k10	"stop_using"
+.constant	k11	"tab"
+.constant	k12	"on_stop_using"
+.constant	k13	"check_add_item"
+.constant	k14	"def"
+.constant	k15	"math"
+.constant	k16	"min"
+.constant	k17	"ceil"
+.constant	k18	"enhance_value"
+.constant	k19	"step"
+.constant	k20	0
+.constant	k21	"ui_event_sound"
+.constant	k22	"click_add_sound"
+.constant	k23	"table"
+.constant	k24	"insert"
+.constant	k25	"items_stack"
+.constant	k26	"exp_to_add_wait"
+.constant	k27	"start_fly_to_progress"
+.constant	k28	"layout"
+.constant	k29	"findWidget"
+.constant	k30	"item_container"
+.constant	k31	"item_info"
+.constant	k32	"on_end"
+.constant	k33	"force_end"
+.constant	k34	"item_type"
+.constant	k35	"_item_type"
+
+.line	256	gettable      r4    r2    k0 ; k0 = "disabled_by_choosen"
+.line	256	test          r4     1
+.line	256	jmp            0   l21
+.line	256	gettable      r4    r0    k1 ; k1 = "was_use"
+.line	256	test          r4     1
+.line	256	jmp            0   l11
+.line	256	gettable      r4    r2    k2 ; k2 = "chosen_count"
+.line	256	gettable      r5    r2    k3 ; k3 = "count"
+.line	256	lt             0    r4    r5
+.line	256	jmp            0   l21
+.label	l11
+.line	257	settable      r0    k4    r2 ; k4 = "current_item"
+.line	258	gettable      r4    r0    k4 ; k4 = "current_item"
+.line	258	self          r4    r4    k5 ; k5 = "start_wait_update"
+.line	258	call          r4     2     1
+.line	259	gettable      r4    r0    k6 ; k6 = "list_w"
+.line	259	self          r4    r4    k7 ; k7 = "redrawItemAt"
+.line	259	gettable      r6    r2    k8 ; k8 = "idx"
+.line	259	sub           r6    r6    k9 ; k9 = 1
+.line	259	call          r4     3     1
+.line	259	jmp            0   l29
+.label	l21
+.line	262	self          r4    r0   k10 ; k10 = "stop_using"
+.line	262	call          r4     2     1
+.line	263	gettable      r4    r0   k11 ; k11 = "tab"
+.line	263	self          r4    r4   k12 ; k12 = "on_stop_using"
+.line	263	move          r6    r1
+.line	263	move          r7    r2
+.line	263	call          r4     4     1
+.line	264	return        r0     1
+.label	l29
+.line	267	self          r4    r0   k13 ; k13 = "check_add_item"
+.line	267	move          r6    r1
+.line	267	call          r4     3     3
+.line	268	test          r4     1
+.line	268	jmp            0   l35
+.line	269	return        r0     1
+.label	l35
+.line	272	gettable      r6    r2   k14 ; k14 = "def"
+.line	275	gettabup      r7    u0   k15 ; k15 = "math"
+.line	275	gettable      r7    r7   k16 ; k16 = "min"
+.line	275	gettabup      r8    u0   k15 ; k15 = "math"
+.line	275	gettable      r8    r8   k17 ; k17 = "ceil"
+.line	275	gettable      r9    r6   k18 ; k18 = "enhance_value"
+.line	275	test          r9     1
+.line	275	jmp            0   l44
+.line	275	loadk         r9    k9 ; k9 = 1
+.label	l44
+.line	275	div           r9    r5    r9
+.line	275	call          r8     2     2
+.line	275	gettable      r9    r2    k3 ; k3 = "count"
+.line	275	gettable     r10    r2    k2 ; k2 = "chosen_count"
+.line	275	sub           r9    r9   r10
+.line	275	testset      r10    r3     1
+.line	275	jmp            0   l52
+.line	275	loadk        r10    k9 ; k9 = 1
+.label	l52
+.line	275	call          r7     4     2
+.line	275	move          r3    r7
+.line	276	settable      r2   k19    r3 ; k19 = "step"
+.line	278	lt             0   k20    r3 ; k20 = 0
+.line	278	jmp            0   l99
+.line	279	gettabup      r7    u0   k21 ; k21 = "ui_event_sound"
+.line	279	gettable      r8    r0   k22 ; k22 = "click_add_sound"
+.line	279	call          r7     2     1
+.line	281	gettable      r7    r2    k2 ; k2 = "chosen_count"
+.line	281	add           r7    r7    r3
+.line	281	settable      r2    k2    r7 ; k2 = "chosen_count"
+.line	282	gettabup      r7    u0   k23 ; k23 = "table"
+.line	282	gettable      r7    r7   k24 ; k24 = "insert"
+.line	282	gettable      r8    r0   k25 ; k25 = "items_stack"
+.line	282	move          r9    r2
+.line	282	call          r7     3     1
+.line	283	gettable      r7    r0    k6 ; k6 = "list_w"
+.line	283	self          r7    r7    k7 ; k7 = "redrawItemAt"
+.line	283	gettable      r9    r2    k8 ; k8 = "idx"
+.line	283	sub           r9    r9    k9 ; k9 = 1
+.line	283	call          r7     3     1
+.line	285	gettable      r7    r0    k1 ; k1 = "was_use"
+.line	286	gettable      r8    r6   k18 ; k18 = "enhance_value"
+.line	286	test          r8     1
+.line	286	jmp            0   l78
+.line	286	loadk         r8    k9 ; k9 = 1
+.label	l78
+.line	286	mul           r8    r8    r3
+.line	287	gettable      r9    r0   k26 ; k26 = "exp_to_add_wait"
+.line	287	add           r9    r9    r8
+.line	287	settable      r0   k26    r9 ; k26 = "exp_to_add_wait"
+.line	289	gettable      r9    r0   k11 ; k11 = "tab"
+.line	289	self          r9    r9   k27 ; k27 = "start_fly_to_progres" (truncated)
+.line	289	newtable     r11     0     5
+.line	290	self         r12    r1   k29 ; k29 = "findWidget"
+.line	290	loadk        r14   k30 ; k30 = "item_container"
+.line	290	call         r12     3     2
+.line	290	settable     r11   k28   r12 ; k28 = "layout"
+.line	291	settable     r11   k31    r2 ; k31 = "item_info"
+.line	304	closure      r12    f0
+.line	304	settable     r11   k32   r12 ; k32 = "on_end"
+.line	310	closure      r12    f1
+.line	310	settable     r11   k33   r12 ; k33 = "force_end"
+.line	311	gettable     r12    r0   k35 ; k35 = "_item_type"
+.line	311	settable     r11   k34   r12 ; k34 = "item_type"
+.line	289	call          r9     3     1
+.line	312	jmp            8  l102
+.line	312	jmp            0  l102
+.label	l99
+.line	314	self          r7    r0   k10 ; k10 = "stop_using"
+.line	314	call          r7     2     1
+.line	315	return        r0     1
+.label	l102
+.line	317	return        r0     1
+
+.function	main/f14/f0
+
+.linedefined	292
+.lastlinedefined	304
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	0	true
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"exp_to_add_full"
+.constant	k1	"exp_to_add_wait"
+.constant	k2	"stop_add_exp_animation"
+.constant	k3	"tab"
+.constant	k4	"update_progress"
+.constant	k5	"start_add_exp_animation"
+.constant	k6	"show_added_points"
+
+.line	293	gettabup      r0    u0    k0 ; k0 = "exp_to_add_full"
+.line	293	getupval      r1    u1
+.line	293	add           r0    r0    r1
+.line	293	settabup      u0    k0    r0 ; k0 = "exp_to_add_full"
+.line	294	gettabup      r0    u0    k1 ; k1 = "exp_to_add_wait"
+.line	294	getupval      r1    u1
+.line	294	sub           r0    r0    r1
+.line	294	settabup      u0    k1    r0 ; k1 = "exp_to_add_wait"
+.line	296	getupval      r0    u2
+.line	296	test          r0     0
+.line	296	jmp            0   l19
+.line	297	getupval      r0    u0
+.line	297	self          r0    r0    k2 ; k2 = "stop_add_exp_animati" (truncated)
+.line	297	call          r0     2     1
+.line	298	gettabup      r0    u0    k3 ; k3 = "tab"
+.line	298	self          r0    r0    k4 ; k4 = "update_progress"
+.line	298	call          r0     2     1
+.line	298	jmp            0   l22
+.label	l19
+.line	300	getupval      r0    u0
+.line	300	self          r0    r0    k5 ; k5 = "start_add_exp_animat" (truncated)
+.line	300	call          r0     2     1
+.label	l22
+.line	303	gettabup      r0    u0    k3 ; k3 = "tab"
+.line	303	self          r0    r0    k6 ; k6 = "show_added_points"
+.line	303	getupval      r2    u1
+.line	303	call          r0     3     1
+.line	304	return        r0     1
+
+.function	main/f14/f1
+
+.linedefined	305
+.lastlinedefined	310
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	0	true
+.upvalue	null	8	true
+
+.constant	k0	"exp_to_add_full"
+.constant	k1	"exp_to_add_wait"
+.constant	k2	"stop_add_exp_animation"
+.constant	k3	"tab"
+.constant	k4	"update_progress"
+
+.line	306	gettabup      r0    u0    k0 ; k0 = "exp_to_add_full"
+.line	306	getupval      r1    u1
+.line	306	add           r0    r0    r1
+.line	306	settabup      u0    k0    r0 ; k0 = "exp_to_add_full"
+.line	307	gettabup      r0    u0    k1 ; k1 = "exp_to_add_wait"
+.line	307	getupval      r1    u1
+.line	307	sub           r0    r0    r1
+.line	307	settabup      u0    k1    r0 ; k1 = "exp_to_add_wait"
+.line	308	getupval      r0    u0
+.line	308	self          r0    r0    k2 ; k2 = "stop_add_exp_animati" (truncated)
+.line	308	call          r0     2     1
+.line	309	gettabup      r0    u0    k3 ; k3 = "tab"
+.line	309	self          r0    r0    k4 ; k4 = "update_progress"
+.line	309	call          r0     2     1
+.line	310	return        r0     1
+
+.function	main/f15
+
+.linedefined	320
+.lastlinedefined	338
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"get_equip_data"
+.constant	k1	"exp_to_add_full"
+.constant	k2	"exp_to_add_current"
+.constant	k3	"is_target_max"
+.constant	k4	"item_max_exp"
+.constant	k5	"item_exp"
+.constant	k6	"animation_period"
+.constant	k7	"exp_to_add_speed"
+
+.line	321	self          r1    r0    k0 ; k0 = "get_equip_data"
+.line	321	call          r1     2     2
+.line	323	gettable      r2    r0    k1 ; k1 = "exp_to_add_full"
+.line	323	gettable      r3    r0    k2 ; k2 = "exp_to_add_current"
+.line	323	lt             0    r2    r3
+.line	323	jmp            0   l25
+.line	324	self          r2    r1    k3 ; k3 = "is_target_max"
+.line	324	gettable      r4    r0    k2 ; k2 = "exp_to_add_current"
+.line	324	call          r2     3     2
+.line	324	test          r2     0
+.line	324	jmp            0   l25
+.line	326	self          r2    r1    k3 ; k3 = "is_target_max"
+.line	326	gettable      r4    r0    k1 ; k1 = "exp_to_add_full"
+.line	326	call          r2     3     2
+.line	326	test          r2     0
+.line	326	jmp            0   l21
+.line	327	gettable      r2    r0    k1 ; k1 = "exp_to_add_full"
+.line	327	settable      r0    k2    r2 ; k2 = "exp_to_add_current"
+.line	328	return        r0     1
+.line	328	jmp            0   l25
+.label	l21
+.line	330	gettable      r2    r1    k4 ; k4 = "item_max_exp"
+.line	330	gettable      r3    r1    k5 ; k5 = "item_exp"
+.line	330	sub           r2    r2    r3
+.line	330	settable      r0    k2    r2 ; k2 = "exp_to_add_current"
+.label	l25
+.line	335	gettable      r2    r0    k1 ; k1 = "exp_to_add_full"
+.line	335	gettable      r3    r0    k2 ; k2 = "exp_to_add_current"
+.line	335	sub           r2    r2    r3
+.line	335	gettable      r3    r0    k6 ; k6 = "animation_period"
+.line	335	div           r2    r2    r3
+.line	337	settable      r0    k7    r2 ; k7 = "exp_to_add_speed"
+.line	338	return        r0     1
+
+.function	main/f16
+
+.linedefined	340
+.lastlinedefined	344
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"exp_to_add_speed"
+.constant	k1	nil
+.constant	k2	"exp_to_add_current"
+.constant	k3	"exp_to_add_full"
+.constant	k4	"_exp_to_add_save_dt"
+
+.line	341	settable      r0    k0    k1 ; k1 = nil
+.line	342	gettable      r1    r0    k3 ; k3 = "exp_to_add_full"
+.line	342	settable      r0    k2    r1 ; k2 = "exp_to_add_current"
+.line	343	settable      r0    k4    k1 ; k1 = nil
+.line	344	return        r0     1
+
+.function	main/f17
+
+.linedefined	346
+.lastlinedefined	373
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"_exp_to_add_save_dt"
+.constant	k1	nil
+.constant	k2	"math"
+.constant	k3	"floor"
+.constant	k4	"exp_to_add_current"
+.constant	k5	"exp_to_add_speed"
+.constant	k6	0.5
+.constant	k7	0
+.constant	k8	"get_equip_data"
+.constant	k9	"exp_to_add_full"
+.constant	k10	"is_target_max"
+.constant	k11	"stop_add_exp_animation"
+
+.line	347	gettable      r2    r0    k0 ; k0 = "_exp_to_add_save_dt"
+.line	347	test          r2     0
+.line	347	jmp            0    l7
+.line	348	gettable      r2    r0    k0 ; k0 = "_exp_to_add_save_dt"
+.line	348	add           r1    r1    r2
+.line	349	settable      r0    k0    k1 ; k1 = nil
+.label	l7
+.line	352	gettabup      r2    u0    k2 ; k2 = "math"
+.line	352	gettable      r2    r2    k3 ; k3 = "floor"
+.line	352	gettable      r3    r0    k4 ; k4 = "exp_to_add_current"
+.line	352	gettable      r4    r0    k5 ; k5 = "exp_to_add_speed"
+.line	352	mul           r4    r4    r1
+.line	352	add           r3    r3    r4
+.line	352	add           r3    r3    k6 ; k6 = 0.5
+.line	352	call          r2     2     2
+.line	353	gettable      r3    r0    k4 ; k4 = "exp_to_add_current"
+.line	353	eq             0    r2    r3
+.line	353	jmp            0   l21
+.line	354	settable      r0    k0    r1 ; k0 = "_exp_to_add_save_dt"
+.line	355	loadbool      r3     0     0
+.line	355	return        r3     2
+.label	l21
+.line	357	settable      r0    k4    r2 ; k4 = "exp_to_add_current"
+.line	359	loadnil       r3     0
+.line	360	gettable      r4    r0    k5 ; k5 = "exp_to_add_speed"
+.line	360	lt             0    k7    r4 ; k7 = 0
+.line	360	jmp            0   l40
+.line	361	self          r4    r0    k8 ; k8 = "get_equip_data"
+.line	361	call          r4     2     2
+.line	362	gettable      r5    r0    k4 ; k4 = "exp_to_add_current"
+.line	362	gettable      r6    r0    k9 ; k9 = "exp_to_add_full"
+.line	362	le             1    r6    r5
+.line	362	jmp            0   l38
+.line	363	self          r5    r4   k10 ; k10 = "is_target_max"
+.line	363	gettable      r7    r0    k4 ; k4 = "exp_to_add_current"
+.line	363	call          r5     3     2
+.line	363	move          r3    r5
+.line	363	jmp            0   l46
+.line	363	loadbool      r3     0     1
+.label	l38
+.line	363	loadbool      r3     1     0
+.line	363	jmp            0   l46
+.label	l40
+.line	365	gettable      r4    r0    k4 ; k4 = "exp_to_add_current"
+.line	365	gettable      r5    r0    k9 ; k9 = "exp_to_add_full"
+.line	365	le             1    r4    r5
+.line	365	jmp            0   l45
+.line	365	loadbool      r3     0     1
+.label	l45
+.line	365	loadbool      r3     1     0
+.label	l46
+.line	368	test          r3     0
+.line	368	jmp            0   l50
+.line	369	self          r4    r0   k11 ; k11 = "stop_add_exp_animati" (truncated)
+.line	369	call          r4     2     1
+.label	l50
+.line	372	loadbool      r4     1     0
+.line	372	return        r4     2
+.line	373	return        r0     1
+
+.function	main/f18
+
+.linedefined	379
+.lastlinedefined	388
+.numparams	4
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"id"
+.constant	k1	"def"
+.constant	k2	"chosen_count"
+.constant	k3	0
+.constant	k4	"wait_count"
+.constant	k5	"count"
+.constant	k6	"lock_time"
+.constant	k7	nil
+.constant	k8	"is_minus"
+
+.line	380	settable      r0    k0    r1 ; k0 = "id"
+.line	381	settable      r0    k1    r2 ; k1 = "def"
+.line	382	settable      r0    k2    k3 ; k3 = 0
+.line	383	settable      r0    k4    k3 ; k3 = 0
+.line	384	settable      r0    k5    r3 ; k5 = "count"
+.line	386	settable      r0    k6    k7 ; k7 = nil
+.line	387	settable      r0    k8    k7 ; k7 = nil
+.line	388	return        r0     1
+
+.function	main/f19
+
+.linedefined	390
+.lastlinedefined	392
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"lock_time"
+.constant	k1	"is_minus"
+
+.line	391	gettable      r1    r0    k0 ; k0 = "lock_time"
+.line	391	test          r1     0
+.line	391	jmp            0    l7
+.line	391	gettable      r1    r0    k1 ; k1 = "is_minus"
+.line	391	test          r1     0
+.line	391	jmp            0   l10
+.label	l7
+.line	391	loadbool      r1     1     0
+.line	391	test          r1     1
+.line	391	jmp            0   l11
+.label	l10
+.line	391	loadbool      r1     0     0
+.label	l11
+.line	391	return        r1     2
+.line	392	return        r0     1
+
+.function	main/f20
+
+.linedefined	394
+.lastlinedefined	399
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"is_minus"
+.constant	k1	"lock_time"
+.constant	k2	"chosen_count"
+.constant	k3	0
+
+.line	395	gettable      r1    r0    k0 ; k0 = "is_minus"
+.line	395	test          r1     0
+.line	395	jmp            0    l9
+.line	395	gettable      r1    r0    k1 ; k1 = "lock_time"
+.line	395	test          r1     0
+.line	395	jmp            0    l9
+.line	396	loadbool      r1     1     0
+.line	396	return        r1     2
+.label	l9
+.line	398	gettable      r1    r0    k2 ; k2 = "chosen_count"
+.line	398	lt             1    k3    r1 ; k3 = 0
+.line	398	jmp            0   l13
+.line	398	loadbool      r1     0     1
+.label	l13
+.line	398	loadbool      r1     1     0
+.line	398	return        r1     2
+.line	399	return        r0     1
+
+.function	main/f21
+
+.linedefined	401
+.lastlinedefined	403
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.upvalue	null	7	true
+
+.constant	k0	"lock_time"
+
+.line	402	getupval      r1    u0
+.line	402	settable      r0    k0    r1 ; k0 = "lock_time"
+.line	403	return        r0     1
+
+.function	main/f22
+
+.linedefined	405
+.lastlinedefined	411
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"lock_time"
+.constant	k1	0
+.constant	k2	"time_update_item"
+
+.line	406	gettable      r2    r0    k0 ; k0 = "lock_time"
+.line	406	sub           r2    r2    r1
+.line	406	settable      r0    k0    r2 ; k0 = "lock_time"
+.line	407	gettable      r2    r0    k0 ; k0 = "lock_time"
+.line	407	le             0    r2    k1 ; k1 = 0
+.line	407	jmp            0   l11
+.line	408	self          r2    r0    k2 ; k2 = "time_update_item"
+.line	408	call          r2     2     1
+.line	409	loadbool      r2     1     0
+.line	409	return        r2     2
+.label	l11
+.line	411	return        r0     1
+
+.function	main/f23
+
+.linedefined	413
+.lastlinedefined	416
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/titans/enchantment/list_helper.lua"
+
+.constant	k0	"lock_time"
+.constant	k1	nil
+.constant	k2	"is_minus"
+
+.line	414	settable      r0    k0    k1 ; k1 = nil
+.line	415	settable      r0    k2    k1 ; k1 = nil
+.line	416	return        r0     1
+

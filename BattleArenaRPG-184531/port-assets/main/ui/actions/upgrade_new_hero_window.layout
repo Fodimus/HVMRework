@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window_caption" position="8 9 430 292" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{upgrade_new_hero.name}" />
+		<Widget type="Widget" skin="PanelEmpty" position="6 38 153 241" name="hero_scene_w" style="Overlapped">
+			<Property key="NeedMouse" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="5 38 155 253" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="32 3 20 21" name="x_label_place" style="Overlapped">
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="x_label">
+					<Property key="Caption" value="x5" />
+					<Property key="TextOutlineColour" value="#710d30" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_blue" position="54 3 145 21" name="benefit" style="Overlapped">
+				<Property key="TextOutlineColour" value="#011b2d" />
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{newbie_offer.benefit}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="164 38 261 241" name="pack_panel">
+			<Widget type="TextWidget" skin="nx_label_h3" position="16 8 230 26">
+				<Property key="Caption" value="#{upgrade_new_hero.text}" />
+				<Property key="FontName" value="ng_main_12" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="16 37 230 8" name="vip_points">
+				<Property key="TextColour" value="#ffea70" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="7 51 122 152" name="left_panel">
+				<Widget type="TextWidget" skin="nx_label_h3" position="29 11 64 23" name="item_text">
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_hero_cell_with_level" position="21 38 73 73" name="hero" />
+				<Widget type="Widget" skin="nx_common_panel_line" position="16 116 90 26" name="upgrade_panel">
+					<Widget type="MultistateWidget" skin="nx_hero_rank_frame" position="0 0 90 26" name="upgrade_frame">
+						<Widget type="TextBox" skin="nx_label_h3" position="0 0 90 26" name="upgrade_label" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="132 51 122 152" name="skills_panel">
+				<Widget type="TextWidget" skin="nx_label_h3" position="24 11 74 23">
+					<Property key="Caption" value="#{upgrade_new_hero.max_skills}" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="22 34 165 80" name="skillpoints" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="20 116 82 15" name="level_lb">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h5" position="20 128 82 15" name="max_lb">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="10 210 150 22">
+				<Property key="Caption" value="#{upgrade_new_hero.one_time}" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="WordWrap" value="true" />
+				<Property key="TextAlign" value="Left" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="166 209 87 27" name="buy" />
+		</Widget>
+	</Widget>
+</MyGUI>

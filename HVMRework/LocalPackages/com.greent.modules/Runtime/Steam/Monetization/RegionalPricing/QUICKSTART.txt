@@ -1,0 +1,52 @@
+════════════════════════════════════════
+  RegionalPricing — QUICKSTART
+════════════════════════════════════════
+
+1. Открой SO ConfigLoader → добавь TextAsset с JSON цен под ключом
+   RequestType.RegionPrice для нужных FileSource → "Собрать конфиг".
+
+2. В инсталлере проекта:
+
+  Container.BindInterfacesAndSelfTo<LocalizedPriceManager>().AsSingle();
+  Container.Bind<LocalizedPriceInitializer>().AsSingle();
+  Container.Bind<LocalizedPriceService>().AsSingle();
+
+  // Загрузка цен — выбрать одно:
+  Container.BindInterfacesAndSelfTo<
+      StructureInitializerProxyWithArrayFromConfig<LocalizedPrice>>().AsSingle(); // DEV
+  Container.Bind<LocalizedPriceServerRequest>()
+      .AsSingle().WithArguments("https://your-server.com/api/prices");           // PROD
+
+  // Резолвер региона — выбрать одно:
+  Container.BindInterfacesAndSelfTo<RegionPriceResolver>().AsSingle();           // Steam
+  Container.Bind<SteamRegionRequest>()
+      .AsSingle().WithArguments("https://greent-s.com/steam_auth/shop");
+  Container.BindInterfacesAndSelfTo<DefaultRegionPriceResolver>()
+      .AsSingle().WithArguments("US");                                            // Nutaku/Erolabs
+
+3. В точке входа (Steam):
+
+  steamBridge.InitAuth(user => regionPriceResolver.OnAuth());
+
+  // DEV — подключить к ConfigBatchInitializer:
+  batchInitializer.Add(localizedPriceProxy, RequestType.RegionPrice);
+  // PROD — после OnAuth:
+  localizedPriceServerRequest.Fetch().Subscribe();
+
+4. Показать цену товара в UI:
+
+  // Inject IRegionPriceResolver в свой presenter/view:
+  decimal price = _priceResolver.Prices["paymentId"];  // paymentId из конфига лота
+  priceLabel.text = price.ToString("0.00");
+
+  // Если нужна валюта региона — используй CurrentRegion:
+  string region = _priceResolver.CurrentRegion;  // "DE", "US", "RU", ...
+
+  // Если нужны поинты за покупку:
+  var info = _localizedPriceService.GetByPaymentId("paymentId");
+  if (info != null && info.IsGivingPoints)
+      pointsLabel.text = $"+{info.PointsQty}";
+
+════════════════════════════════════════
+  Подробности → README.txt
+════════════════════════════════════════

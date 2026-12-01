@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 475 211" name="outer">
+		<Widget type="Widget" skin="cyber_back" position="0 0 470 211" name="back" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 470 211" name="back_image">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="112 26 245 184" name="back_image2">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="0 2 470 18" name="all_chips_lb">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{cyber.collect_all_chips}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="16 22 470 211">
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="20 36 470 211" name="lines_scene" style="Overlapped" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 124 47 47" name="chip_1" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 62 47 47" name="chip_2" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 47 47" name="chip_3" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="77 0 47 47" name="chip_4" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="156 0 47 47" name="chip_5" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="232 0 47 47" name="chip_6" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="312 0 47 47" name="chip_7" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="390 0 47 47" name="chip_8" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="390 62 47 47" name="chip_9" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="390 124 47 47" name="chip_10" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="184 62 100 100" name="chest_scene" style="Overlapped" />
+		<Widget type="XButton" skin="ng_common_info" position="272 82 27 20" name="chest_info" style="Overlapped" />
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="190 182 90 26" style="Overlapped" name="open_bnt">
+			<UserString key="PressSound" value="tap_gui" />
+			<Property key="Caption" value="#{chest_info.open}" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

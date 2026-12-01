@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 359 312" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 80 26" name="chances_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="5 5 45 14" name="chances_label">
+				<Property key="Caption" value="#{battle.start.chances}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_blue" position="55 5 20 14" name="chances_val">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button_add" position="83 4 25 26" name="add_chances" style="Overlapped">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 333 57">
+			<Widget type="TextWidget" skin="nx_label_text10" position="6 6 260 30" name="descr_label">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 36 70 15">
+				<Property key="Caption" value="#{battlestart.best_result}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_star" position="80 37 16 15" name="star_1" />
+			<Widget type="Widget" skin="nx_common_star" position="100 37 16 15" name="star_2" />
+			<Widget type="Widget" skin="nx_common_star" position="120 37 16 15" name="star_3" />
+			<Widget type="XButton" skin="nx_common_green_button" position="265 20 60 28" name="squads_button" style="Overlapped">
+				<Property key="Caption" value="#{recommended_squads_islands.best_squads}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 106 333 69" name="enemies_cont">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 6 120 12" name="enemies_cont_text">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{ENEMIES}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="6 28 321 26" />
+			<Widget type="Widget" skin="PanelEmpty" position="6 3 321 65" name="enemies_list" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 181 333 72" name="loot_cont">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 6 120 12">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{trophies}" />
+			</Widget>
+			<Widget type="ScrollArea" skin="nx_common_h_scroll_area" position="6 16 321 52" name="loot_list">
+				<Property key="VisibleHScroll" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 259 359 41" align="Bottom Left" name="bottom_cont">
+			<Widget type="Widget" skin="nx_common_panel_line" position="13 8 248 26" name="collect_stars">
+				<Widget type="TextWidget" skin="nx_label_h3" position="0 0 248 26">
+					<Property key="Caption" value="#{battle.start.collect_stars_for_raid}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 303 41" align="Bottom Left" name="raid_panel">
+				<Widget type="XButton" skin="nx_common_green_button" position="13 7 80 28" style="Overlapped" name="raid_button">
+					<Property key="Caption" value="#{battle.start.single_raid}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="95 7 80 28" style="Overlapped" name="raid_number_button" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="266 0 80 41" name="next" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_blades" position="30 9 24 20">
+					<Property key="InheritsState" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="120 266 120 28" name="buy_exercises" style="Overlapped">
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

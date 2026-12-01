@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_story_event_pass_bg" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 44 44" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_common_background_mask" position="0 0 44 44" align="Stretch">
+				<Property key="Texture" value="ui/story_event/tile.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+			</Widget>
+			<Widget type="Widget" skin="nx_story_pass_bg_border" position="0 0 44 44" align="Stretch" />
+			<Widget type="Widget" skin="nx_story_pass_bg_light" position="0 0 44 44" align="Stretch" />
+		</Widget>
+	</Resource>
+</MyGUI>

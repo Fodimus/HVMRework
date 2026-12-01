@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 2 62 72" align="Top Left" name="hero">
+		<Widget type="Widget" skin="nx_small_hero_cell_with_level" position="0 9 60 58" align="Top Left" name="hero_cell">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="MaskTextWidget" skin="ng_common_gold_label" position="12 2 43 15" name="boss_icon">
+			<Property key="FontName" value="ng_main_14_ol_sh" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{BOSS}" />
+		</Widget>
+		<Widget type="ProgressBar" skin="ng_common_hp_progress_mini" position="8 65 50 7" name="hp_progress">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

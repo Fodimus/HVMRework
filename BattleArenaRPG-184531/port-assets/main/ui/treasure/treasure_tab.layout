@@ -1,0 +1,167 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 470 284" name="outer">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 470 76" name="trophy">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="4 5 462 67" name="trophy_bg">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="10 3 330 17" name="title" align="Top Left">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="371 0 99 76" style="Overlapped" name="reward_container">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="12 2 80 74" style="Overlapped" name="reward_animation">
+					<Property key="Depth" value="1" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="29 9 44 44" name="reward" style="Overlapped">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="371 3 99 17" name="reward_title" align="Top Left" style="Overlapped">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextColour" value="#f9da0c" />
+				<Property key="Caption" value="#{collection.more_rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 30 378 46" name="trophy_rewards">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="8 50 342 15" name="progress" style="Overlapped">
+				<Property key="Colour" value="#eb9d0e" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="384 47 76 24" style="Overlapped" name="activate">
+				<UserString key="PressSound" value="tap_gui" />
+				<Property key="Caption" value="#{ACTIVATE}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="320 76 146 204" name="road_content" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ScrollList" skin="nx_common_v_list" position="0 0 156 204" name="scroll_list" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="CanvasSize" value="10 10" />
+				<Property key="ScrollBounds" value="0" />
+				<Property key="VisibleVScroll" value="false" />
+				<Property key="ManualScroll" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 156 204" name="road_bg_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 156 204" name="road_scores_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 156 204" name="road_anim_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_action_dark_bg" position="0 0 146 60" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 0 146 18">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="TextColour" value="#f9da0c" />
+					<Property key="Caption" value="#{treasure.road.final_reward}" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="53 20 40 40" name="final_reward" style="Overlapped">
+					<UserString key="dnt_destroy" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="4 75 313 205" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 74 98" style="Overlapped" name="test_card">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="4 76 313 200" name="cards_container">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 0 313 18">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{treasure.card.info_title}" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="4 20 74 98" style="Overlapped" name="card_1">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="7 19 60 60" name="reward" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="dnt_destroy" value="true" />
+					<UserString key="image_scale" value="1" />
+				</Widget>
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="81 20 74 98" style="Overlapped" name="card_2">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="7 19 60 60" name="reward" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="dnt_destroy" value="true" />
+					<UserString key="image_scale" value="1" />
+				</Widget>
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="158 20 74 98" style="Overlapped" name="card_3">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="7 19 60 60" name="reward" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="dnt_destroy" value="true" />
+					<UserString key="image_scale" value="1" />
+				</Widget>
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="235 20 74 98" style="Overlapped" name="card_4">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="7 19 60 60" name="reward" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="dnt_destroy" value="true" />
+					<UserString key="image_scale" value="1" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="8 208 304 40" name="none_state_info">
+			<Property key="Colour" value="#969696" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="5 2 294 36" name="info" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="8 188 304 66" name="active_state_info">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="5 2 294 18">
+				<Property key="TextColour" value="#f9da0c" />
+				<Property key="Caption" value="#{season_battle.rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="0 20 304 40">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#969696" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 20 304 46" name="rewards_scroll">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ScrollList" skin="nx_common_h_list" position="12 0 280 46" name="rewards_scroll_list">
+					<Property key="CanvasSize" value="100 46" />
+					<Property key="ScrollBounds" value="2" />
+					<Property key="VisibleHScroll" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="0 0 280 46" name="rewards_container">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_blue_left_scale" position="2 14 12 17" name="left_arrow" />
+				<Widget type="Widget" skin="nx_common_blue_right_scale" position="290 14 12 17" name="right_arrow" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="100 251 120 26" style="Overlapped" name="start_bnt">
+			<Property key="StateSelected" value="false" />
+			<Widget type="TextWidget" skin="ng_label_autosize" position="5 1 80 20" name="attempts_btn_lb">
+				<Property key="Caption" value="#{treasure.s_none.to_play}" />
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="65 2 20 20" name="attempts_icon" style="Overlapped">
+				<OverrideType value="DelayedImageWidget" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="100 251 120 26" style="Overlapped" name="complete_bnt">
+			<Property key="StateSelected" value="false" />
+			<Property key="Caption" value="#{treasure.s_active.complete}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 470 284" style="Overlapped" name="tap_catch">
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

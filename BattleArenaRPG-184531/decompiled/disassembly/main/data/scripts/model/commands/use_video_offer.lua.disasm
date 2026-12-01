@@ -1,0 +1,1121 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	8
+.source	"@shared/scripts/model/commands/use_video_offer.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.commands.base"
+.constant	k3	"model.defs"
+.constant	k4	"model.constants"
+.constant	k5	"model.chest_drop"
+.constant	k6	"class"
+.constant	k7	"chest_type"
+.constant	k8	"video_ad"
+.constant	k9	"_init"
+.constant	k10	"arguments_def"
+.constant	k11	"stage"
+.constant	k12	"type"
+.constant	k13	"number"
+.constant	k14	"table"
+.constant	k15	"video_ad_offers"
+.constant	k16	"key"
+.constant	k17	"optional"
+.constant	k18	true
+.constant	k19	"mechanics"
+.constant	k20	"string"
+.constant	k21	"ads_skip"
+.constant	k22	"boolean"
+.constant	k23	"execute_impl"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.commands.base"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.constants"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.chest_drop"
+.line	5	call          r4     2     2
+.line	7	gettable      r5    r0    k6 ; k6 = "class"
+.line	7	move          r6    r1
+.line	7	call          r5     2     2
+.line	9	settable      r5    k7    k8 ; k8 = "video_ad"
+.line	13	closure       r6    f0
+.line	11	settable      r5    k9    r6 ; k9 = "_init"
+.line	15	newtable      r6     0     3
+.line	16	newtable      r7     0     4
+.line	16	settable      r7   k12   k13 ; k13 = "number"
+.line	16	settable      r7   k14   k15 ; k15 = "video_ad_offers"
+.line	16	settable      r7   k16   k11 ; k11 = "stage"
+.line	16	settable      r7   k17   k18 ; k18 = true
+.line	16	settable      r6   k11    r7 ; k11 = "stage"
+.line	17	newtable      r7     0     4
+.line	17	settable      r7   k12   k20 ; k20 = "string"
+.line	17	settable      r7   k14    k8 ; k8 = "video_ad"
+.line	17	settable      r7   k16   k19 ; k19 = "mechanics"
+.line	17	settable      r7   k17   k18 ; k18 = true
+.line	17	settable      r6   k19    r7 ; k19 = "mechanics"
+.line	18	newtable      r7     0     2
+.line	18	settable      r7   k12   k22 ; k22 = "boolean"
+.line	18	settable      r7   k17   k18 ; k18 = true
+.line	18	settable      r6   k21    r7 ; k21 = "ads_skip"
+.line	19	settable      r5   k10    r6 ; k10 = "arguments_def"
+.line	276	closure       r6    f1
+.line	21	settable      r5   k23    r6 ; k23 = "execute_impl"
+.line	278	return        r5     2
+.line	278	return        r0     1
+
+.function	main/f0
+
+.linedefined	11
+.lastlinedefined	13
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/scripts/model/commands/use_video_offer.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"use_video_offer"
+
+.line	12	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	12	gettable      r2    r2    k1 ; k1 = "_init"
+.line	12	move          r3    r0
+.line	12	loadk         r4    k2 ; k2 = "use_video_offer"
+.line	12	move          r5    r1
+.line	12	call          r2     4     1
+.line	13	return        r0     1
+
+.function	main/f1
+
+.linedefined	21
+.lastlinedefined	276
+.numparams	2
+.is_vararg	0
+.maxstacksize	33
+.source	"@shared/scripts/model/commands/use_video_offer.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	4	true
+.upvalue	null	3	true
+
+.constant	k0	"rewards"
+.constant	k1	"args"
+.constant	k2	"mechanics"
+.constant	k3	"ads_skip"
+.constant	k4	"offer_shop"
+.constant	k5	"stage"
+.constant	k6	"video_ad_offers"
+.constant	k7	"by_stage_sorted"
+.constant	k8	"ds"
+.constant	k9	"video_ad"
+.constant	k10	"progress"
+.constant	k11	1
+.constant	k12	"throw"
+.constant	k13	"wrong stage"
+.constant	k14	"need"
+.constant	k15	"used"
+.constant	k16	"exec_time"
+.constant	k17	"by_stage"
+.constant	k18	"model"
+.constant	k19	"user"
+.constant	k20	"pvp_arena"
+.constant	k21	"get_current_league_level"
+.constant	k22	"get_level_rewards"
+.constant	k23	"ipairs"
+.constant	k24	"table"
+.constant	k25	"insert"
+.constant	k26	"add_item"
+.constant	k27	"get_vip_level_settings"
+.constant	k28	"video_offer_double"
+.constant	k29	2
+.constant	k30	"get_current_league"
+.constant	k31	"pvp_arena_leagues"
+.constant	k32	"by_id"
+.constant	k33	"chest_level"
+.constant	k34	"chest_type"
+.constant	k35	"type"
+.constant	k36	"level"
+.constant	k37	"video_offer"
+.constant	k38	"chest"
+.constant	k39	"count"
+.constant	k40	"generate"
+.constant	k41	"skillpoints"
+.constant	k42	"def"
+.constant	k43	"add_skillpoints"
+.constant	k44	"reward_amount"
+.constant	k45	"attackpoints"
+.constant	k46	"reward_type"
+.constant	k47	"amount"
+.constant	k48	"tournament_tickets"
+.constant	k49	"fortune"
+.constant	k50	"fortune_coins"
+.constant	k51	"cinema"
+.constant	k52	"actions"
+.constant	k53	"add_tickets"
+.constant	k54	"collection"
+.constant	k55	"get_def_video_views_count"
+.constant	k56	"get_video_views_count"
+.constant	k57	"add_video_views_count"
+.constant	k58	"rewards_road"
+.constant	k59	"guild_bp_quest"
+.constant	k60	"guild_bp_daily_quests"
+.constant	k61	"by_id_sorted"
+.constant	k62	"guild_battle_pass_daily_quests"
+.constant	k63	"get"
+.constant	k64	"id"
+.constant	k65	"is_video"
+.constant	k66	"get_info"
+.constant	k67	"progress_target"
+.constant	k68	"emmit_quest_event"
+.constant	k69	"event_view_gbp_video"
+.constant	k70	"bp_quest"
+.constant	k71	"season_daily_quests"
+.constant	k72	"get_visible_quests"
+.constant	k73	"get_progress_target"
+.constant	k74	"event_view_bp_video"
+.constant	k75	"level_up"
+.constant	k76	"team"
+.constant	k77	"team_levels"
+.constant	k78	"by_level"
+.constant	k79	"video_energy"
+.constant	k80	0
+.constant	k81	"level_up_energy"
+.constant	k82	"cyber"
+.constant	k83	"bastion_tickets"
+.constant	k84	"bastion"
+.constant	k85	"get_video_count"
+.constant	k86	"on_video_show"
+.constant	k87	"arena_attack"
+.constant	k88	"titans_arena_attack"
+.constant	k89	"titan_attack"
+.constant	k90	"titans_pve"
+.constant	k91	"festive_event"
+.constant	k92	"hike_event"
+.constant	k93	"hike_event_settings"
+.constant	k94	"video_ad_count"
+.constant	k95	"hike_tickets"
+.constant	k96	"hero_event"
+.constant	k97	"he_attack"
+.constant	k98	"twiste_choose"
+.constant	k99	"twiste_tickets"
+.constant	k100	"depths_chaos_attack"
+.constant	k101	"emmit_event"
+.constant	k102	"name"
+.constant	k103	"show_ad_reward"
+
+.line	23	newtable      r2     0     0
+.line	23	settable      r0    k0    r2 ; k0 = "rewards"
+.line	24	gettable      r2    r0    k1 ; k1 = "args"
+.line	24	gettable      r2    r2    k2 ; k2 = "mechanics"
+.line	25	gettable      r3    r0    k1 ; k1 = "args"
+.line	25	gettable      r3    r3    k3 ; k3 = "ads_skip"
+.line	27	test          r2     0
+.line	27	jmp            0   l11
+.line	27	eq             1    r2    k4 ; k4 = "offer_shop"
+.line	27	jmp            0   l17
+.label	l11
+.line	27	test          r2     1
+.line	27	jmp            0  l137
+.line	27	gettable      r4    r0    k1 ; k1 = "args"
+.line	27	gettable      r4    r4    k5 ; k5 = "stage"
+.line	27	test          r4     0
+.line	27	jmp            0  l137
+.label	l17
+.line	28	gettable      r4    r0    k1 ; k1 = "args"
+.line	28	gettable      r4    r4    k5 ; k5 = "stage"
+.line	29	gettabup      r5    u0    k6 ; k6 = "video_ad_offers"
+.line	29	gettable      r5    r5    k7 ; k7 = "by_stage_sorted"
+.line	29	len           r5    r5
+.line	30	gettable      r6    r1    k8 ; k8 = "ds"
+.line	30	gettable      r6    r6    k9 ; k9 = "video_ad"
+.line	30	gettable      r6    r6    k4 ; k4 = "offer_shop"
+.line	31	gettable      r7    r6   k10 ; k10 = "progress"
+.line	31	mod           r7    r7    r5
+.line	31	add           r7    r7   k11 ; k11 = 1
+.line	32	eq             1    r7    r4
+.line	32	jmp            0   l35
+.line	33	gettable      r8    r0   k12 ; k12 = "throw"
+.line	33	loadk         r9   k13 ; k13 = "wrong stage"
+.line	33	newtable     r10     0     1
+.line	33	settable     r10   k14    r7 ; k14 = "need"
+.line	33	call          r8     3     1
+.label	l35
+.line	35	self          r8    r6   k15 ; k15 = "used"
+.line	35	gettable     r10    r1   k16 ; k16 = "exec_time"
+.line	35	move         r11    r0
+.line	35	call          r8     4     1
+.line	36	mod           r8    r7    r5
+.line	36	settable      r6   k10    r8 ; k10 = "progress"
+.line	38	gettabup      r8    u0    k6 ; k6 = "video_ad_offers"
+.line	38	gettable      r8    r8   k17 ; k17 = "by_stage"
+.line	38	gettable      r8    r8    r4
+.line	39	gettable      r9    r1   k18 ; k18 = "model"
+.line	39	gettable      r9    r9   k19 ; k19 = "user"
+.line	39	gettable      r9    r9   k20 ; k20 = "pvp_arena"
+.line	39	self          r9    r9   k21 ; k21 = "get_current_league_l" (truncated)
+.line	39	gettable     r11    r1   k16 ; k16 = "exec_time"
+.line	39	call          r9     3     3
+.line	40	gettabup     r11    u0   k22 ; k22 = "get_level_rewards"
+.line	40	gettable     r12    r8    k0 ; k0 = "rewards"
+.line	40	move         r13   r10
+.line	40	call         r11     3     2
+.line	41	gettabup     r12    u1   k23 ; k23 = "ipairs"
+.line	41	move         r13   r11
+.line	41	call         r12     2     4
+.line	41	jmp            0   l67
+.label	l58
+.line	42	gettabup     r17    u1   k24 ; k24 = "table"
+.line	42	gettable     r17   r17   k25 ; k25 = "insert"
+.line	42	gettable     r18    r0    k0 ; k0 = "rewards"
+.line	42	move         r19   r11
+.line	42	call         r17     3     1
+.line	43	self         r17    r0   k26 ; k26 = "add_item"
+.line	43	move         r19    r1
+.line	43	move         r20   r16
+.line	43	call         r17     4     1
+.label	l67
+.line	41	tforcall     r12     2
+.line	41	tforloop     r14   l58
+.line	46	gettabup     r12    u0    k6 ; k6 = "video_ad_offers"
+.line	46	gettable     r12   r12    k7 ; k7 = "by_stage_sorted"
+.line	46	len          r12   r12
+.line	46	eq             0    r4   r12
+.line	46	jmp            0  l824
+.line	48	gettable     r12    r1    k8 ; k8 = "ds"
+.line	48	gettable     r12   r12   k19 ; k19 = "user"
+.line	48	self         r12   r12   k27 ; k27 = "get_vip_level_settin" (truncated)
+.line	48	call         r12     2     2
+.line	48	gettable     r12   r12   k28 ; k28 = "video_offer_double"
+.line	48	test         r12     0
+.line	48	jmp            0   l84
+.line	48	loadk        r12   k29 ; k29 = 2
+.line	48	test         r12     1
+.line	48	jmp            0   l85
+.label	l84
+.line	48	loadk        r12   k11 ; k11 = 1
+.label	l85
+.line	49	gettable     r13    r1    k8 ; k8 = "ds"
+.line	49	gettable     r13   r13   k19 ; k19 = "user"
+.line	49	gettable     r13   r13   k20 ; k20 = "pvp_arena"
+.line	49	self         r13   r13   k30 ; k30 = "get_current_league"
+.line	49	gettable     r15    r1   k16 ; k16 = "exec_time"
+.line	49	call         r13     3     2
+.line	50	loadk        r14   k11 ; k11 = 1
+.line	51	gettabup     r15    u0   k31 ; k31 = "pvp_arena_leagues"
+.line	51	gettable     r15   r15   k32 ; k32 = "by_id"
+.line	51	gettable     r15   r15   r13
+.line	52	test         r15     0
+.line	52	jmp            0  l100
+.line	53	gettable     r16   r15   k33 ; k33 = "chest_level"
+.line	53	testset      r14   r16     1
+.line	53	jmp            0  l100
+.label	l100
+.line	56	gettable     r16    r0   k34 ; k34 = "chest_type"
+.line	58	newtable     r17     0     3
+.line	59	settable     r17   k35   r16 ; k35 = "type"
+.line	60	settable     r17   k36   r14 ; k36 = "level"
+.line	61	settable     r17    k2   k37 ; k37 = "video_offer"
+.line	63	newtable     r18     0     3
+.line	64	settable     r18   k35   r16 ; k35 = "type"
+.line	65	settable     r18   k36   r14 ; k36 = "level"
+.line	66	settable     r18   k39   r12 ; k39 = "count"
+.line	67	settable      r0   k38   r18 ; k38 = "chest"
+.line	69	loadk        r18   k11 ; k11 = 1
+.line	69	move         r19   r12
+.line	69	loadk        r20   k11 ; k11 = 1
+.line	69	forprep      r18  l135
+.label	l114
+.line	70	gettabup     r22    u2   k40 ; k40 = "generate"
+.line	70	move         r23    r1
+.line	70	move         r24   r17
+.line	70	move         r25    r0
+.line	70	call         r22     4     2
+.line	71	gettabup     r23    u1   k23 ; k23 = "ipairs"
+.line	71	move         r24   r22
+.line	71	call         r23     2     4
+.line	71	jmp            0  l133
+.label	l123
+.line	72	gettabup     r28    u1   k24 ; k24 = "table"
+.line	72	gettable     r28   r28   k25 ; k25 = "insert"
+.line	72	gettable     r29    r0    k0 ; k0 = "rewards"
+.line	72	move         r30   r27
+.line	72	call         r28     3     1
+.line	73	self         r28    r0   k26 ; k26 = "add_item"
+.line	73	move         r30    r1
+.line	73	move         r31   r27
+.line	73	newtable     r32     0     0
+.line	73	call         r28     5     1
+.label	l133
+.line	71	tforcall     r23     2
+.line	71	tforloop     r25  l123
+.label	l135
+.line	69	forloop      r18  l114
+.line	77	jmp            0  l824
+.label	l137
+.line	78	test          r2     0
+.line	78	jmp            0  l156
+.line	78	eq             0    r2   k41 ; k41 = "skillpoints"
+.line	78	jmp            0  l156
+.line	79	gettable      r4    r1    k8 ; k8 = "ds"
+.line	79	gettable      r4    r4    k9 ; k9 = "video_ad"
+.line	79	gettable      r4    r4   k41 ; k41 = "skillpoints"
+.line	80	self          r5    r4   k15 ; k15 = "used"
+.line	80	gettable      r7    r1   k16 ; k16 = "exec_time"
+.line	80	move          r8    r0
+.line	80	call          r5     4     1
+.line	81	gettable      r5    r4   k42 ; k42 = "def"
+.line	82	gettable      r6    r1    k8 ; k8 = "ds"
+.line	82	gettable      r6    r6   k19 ; k19 = "user"
+.line	82	self          r6    r6   k43 ; k43 = "add_skillpoints"
+.line	82	gettable      r8    r5   k44 ; k44 = "reward_amount"
+.line	82	gettable      r9    r1   k16 ; k16 = "exec_time"
+.line	82	call          r6     4     1
+.line	82	jmp            0  l824
+.label	l156
+.line	83	test          r2     0
+.line	83	jmp            0  l184
+.line	83	eq             0    r2   k45 ; k45 = "attackpoints"
+.line	83	jmp            0  l184
+.line	84	gettable      r4    r1    k8 ; k8 = "ds"
+.line	84	gettable      r4    r4    k9 ; k9 = "video_ad"
+.line	84	gettable      r4    r4   k45 ; k45 = "attackpoints"
+.line	85	self          r5    r4   k15 ; k15 = "used"
+.line	85	gettable      r7    r1   k16 ; k16 = "exec_time"
+.line	85	move          r8    r0
+.line	85	call          r5     4     1
+.line	86	gettable      r5    r4   k42 ; k42 = "def"
+.line	87	newtable      r6     0     2
+.line	88	gettabup      r7    u3   k46 ; k46 = "reward_type"
+.line	88	gettable      r7    r7   k45 ; k45 = "attackpoints"
+.line	88	settable      r6   k35    r7 ; k35 = "type"
+.line	89	gettable      r7    r5   k44 ; k44 = "reward_amount"
+.line	89	settable      r6   k47    r7 ; k47 = "amount"
+.line	91	gettabup      r7    u1   k24 ; k24 = "table"
+.line	91	gettable      r7    r7   k25 ; k25 = "insert"
+.line	91	gettable      r8    r0    k0 ; k0 = "rewards"
+.line	91	move          r9    r6
+.line	91	call          r7     3     1
+.line	92	self          r7    r0   k26 ; k26 = "add_item"
+.line	92	move          r9    r1
+.line	92	move         r10    r6
+.line	92	call          r7     4     1
+.line	92	jmp            0  l824
+.label	l184
+.line	93	test          r2     0
+.line	93	jmp            0  l212
+.line	93	eq             0    r2   k48 ; k48 = "tournament_tickets"
+.line	93	jmp            0  l212
+.line	94	gettable      r4    r1    k8 ; k8 = "ds"
+.line	94	gettable      r4    r4    k9 ; k9 = "video_ad"
+.line	94	gettable      r4    r4   k48 ; k48 = "tournament_tickets"
+.line	95	self          r5    r4   k15 ; k15 = "used"
+.line	95	gettable      r7    r1   k16 ; k16 = "exec_time"
+.line	95	move          r8    r0
+.line	95	call          r5     4     1
+.line	96	gettable      r5    r4   k42 ; k42 = "def"
+.line	97	newtable      r6     0     2
+.line	98	gettabup      r7    u3   k46 ; k46 = "reward_type"
+.line	98	gettable      r7    r7   k48 ; k48 = "tournament_tickets"
+.line	98	settable      r6   k35    r7 ; k35 = "type"
+.line	99	gettable      r7    r5   k44 ; k44 = "reward_amount"
+.line	99	settable      r6   k47    r7 ; k47 = "amount"
+.line	101	gettabup      r7    u1   k24 ; k24 = "table"
+.line	101	gettable      r7    r7   k25 ; k25 = "insert"
+.line	101	gettable      r8    r0    k0 ; k0 = "rewards"
+.line	101	move          r9    r6
+.line	101	call          r7     3     1
+.line	102	self          r7    r0   k26 ; k26 = "add_item"
+.line	102	move          r9    r1
+.line	102	move         r10    r6
+.line	102	call          r7     4     1
+.line	102	jmp            0  l824
+.label	l212
+.line	103	test          r2     0
+.line	103	jmp            0  l240
+.line	103	eq             0    r2   k49 ; k49 = "fortune"
+.line	103	jmp            0  l240
+.line	104	gettable      r4    r1    k8 ; k8 = "ds"
+.line	104	gettable      r4    r4    k9 ; k9 = "video_ad"
+.line	104	gettable      r4    r4   k49 ; k49 = "fortune"
+.line	105	self          r5    r4   k15 ; k15 = "used"
+.line	105	gettable      r7    r1   k16 ; k16 = "exec_time"
+.line	105	move          r8    r0
+.line	105	call          r5     4     1
+.line	106	gettable      r5    r4   k42 ; k42 = "def"
+.line	107	newtable      r6     0     2
+.line	108	gettabup      r7    u3   k46 ; k46 = "reward_type"
+.line	108	gettable      r7    r7   k50 ; k50 = "fortune_coins"
+.line	108	settable      r6   k35    r7 ; k35 = "type"
+.line	109	gettable      r7    r5   k44 ; k44 = "reward_amount"
+.line	109	settable      r6   k47    r7 ; k47 = "amount"
+.line	111	gettabup      r7    u1   k24 ; k24 = "table"
+.line	111	gettable      r7    r7   k25 ; k25 = "insert"
+.line	111	gettable      r8    r0    k0 ; k0 = "rewards"
+.line	111	move          r9    r6
+.line	111	call          r7     3     1
+.line	112	self          r7    r0   k26 ; k26 = "add_item"
+.line	112	move          r9    r1
+.line	112	move         r10    r6
+.line	112	call          r7     4     1
+.line	112	jmp            0  l824
+.label	l240
+.line	113	test          r2     0
+.line	113	jmp            0  l260
+.line	113	eq             0    r2   k51 ; k51 = "cinema"
+.line	113	jmp            0  l260
+.line	114	gettable      r4    r1    k8 ; k8 = "ds"
+.line	114	gettable      r4    r4    k9 ; k9 = "video_ad"
+.line	114	gettable      r4    r4   k51 ; k51 = "cinema"
+.line	115	self          r5    r4   k15 ; k15 = "used"
+.line	115	gettable      r7    r1   k16 ; k16 = "exec_time"
+.line	115	move          r8    r0
+.line	115	call          r5     4     1
+.line	116	gettable      r5    r4   k42 ; k42 = "def"
+.line	117	gettable      r6    r1    k8 ; k8 = "ds"
+.line	117	gettable      r6    r6   k52 ; k52 = "actions"
+.line	117	gettable      r6    r6   k51 ; k51 = "cinema"
+.line	117	self          r6    r6   k53 ; k53 = "add_tickets"
+.line	117	gettable      r8    r5   k44 ; k44 = "reward_amount"
+.line	117	gettable      r9    r1   k16 ; k16 = "exec_time"
+.line	117	call          r6     4     1
+.line	117	jmp            0  l824
+.label	l260
+.line	118	test          r2     0
+.line	118	jmp            0  l292
+.line	118	eq             0    r2   k54 ; k54 = "collection"
+.line	118	jmp            0  l292
+.line	119	gettable      r4    r1    k8 ; k8 = "ds"
+.line	119	gettable      r4    r4   k54 ; k54 = "collection"
+.line	119	self          r4    r4   k55 ; k55 = "get_def_video_views_" (truncated)
+.line	119	call          r4     2     2
+.line	119	gettable      r5    r1    k8 ; k8 = "ds"
+.line	119	gettable      r5    r5   k54 ; k54 = "collection"
+.line	119	self          r5    r5   k56 ; k56 = "get_video_views_coun" (truncated)
+.line	119	call          r5     2     2
+.line	119	sub           r4    r4    r5
+.line	120	test          r3     0
+.line	120	jmp            0  l277
+.line	120	testset       r5    r4     1
+.line	120	jmp            0  l278
+.label	l277
+.line	120	loadk         r5   k11 ; k11 = 1
+.label	l278
+.line	121	gettable      r6    r1    k8 ; k8 = "ds"
+.line	121	gettable      r6    r6    k9 ; k9 = "video_ad"
+.line	121	gettable      r6    r6   k54 ; k54 = "collection"
+.line	122	self          r7    r6   k15 ; k15 = "used"
+.line	122	gettable      r9    r1   k16 ; k16 = "exec_time"
+.line	122	move         r10    r0
+.line	122	move         r11    r5
+.line	122	call          r7     5     1
+.line	123	gettable      r7    r1    k8 ; k8 = "ds"
+.line	123	gettable      r7    r7   k54 ; k54 = "collection"
+.line	123	self          r7    r7   k57 ; k57 = "add_video_views_coun" (truncated)
+.line	123	move          r9    r5
+.line	123	call          r7     3     1
+.line	123	jmp            0  l824
+.label	l292
+.line	124	test          r2     0
+.line	124	jmp            0  l309
+.line	124	eq             0    r2   k58 ; k58 = "rewards_road"
+.line	124	jmp            0  l309
+.line	125	gettable      r4    r1    k8 ; k8 = "ds"
+.line	125	gettable      r4    r4    k9 ; k9 = "video_ad"
+.line	125	gettable      r4    r4   k58 ; k58 = "rewards_road"
+.line	126	self          r5    r4   k15 ; k15 = "used"
+.line	126	gettable      r7    r1   k16 ; k16 = "exec_time"
+.line	126	move          r8    r0
+.line	126	call          r5     4     1
+.line	127	gettable      r5    r1    k8 ; k8 = "ds"
+.line	127	gettable      r5    r5   k52 ; k52 = "actions"
+.line	127	gettable      r5    r5   k58 ; k58 = "rewards_road"
+.line	127	self          r5    r5   k57 ; k57 = "add_video_views_coun" (truncated)
+.line	127	call          r5     2     1
+.line	127	jmp            0  l824
+.label	l309
+.line	128	test          r2     0
+.line	128	jmp            0  l356
+.line	128	eq             0    r2   k59 ; k59 = "guild_bp_quest"
+.line	128	jmp            0  l356
+.line	129	loadk         r4   k11 ; k11 = 1
+.line	130	gettable      r5    r1    k8 ; k8 = "ds"
+.line	130	gettable      r5    r5    k9 ; k9 = "video_ad"
+.line	130	gettable      r5    r5   k59 ; k59 = "guild_bp_quest"
+.line	131	gettabup      r6    u1   k23 ; k23 = "ipairs"
+.line	131	gettabup      r7    u0   k60 ; k60 = "guild_bp_daily_quest" (truncated)
+.line	131	gettable      r7    r7   k61 ; k61 = "by_id_sorted"
+.line	131	call          r6     2     4
+.line	131	jmp            0  l337
+.label	l322
+.line	132	gettable     r11    r1    k8 ; k8 = "ds"
+.line	132	gettable     r11   r11   k62 ; k62 = "guild_battle_pass_da" (truncated)
+.line	132	self         r11   r11   k63 ; k63 = "get"
+.line	132	gettable     r13   r10   k64 ; k64 = "id"
+.line	132	call         r11     3     2
+.line	133	self         r12   r11   k65 ; k65 = "is_video"
+.line	133	call         r12     2     2
+.line	133	test         r12     0
+.line	133	jmp            0  l337
+.line	134	self         r12   r11   k66 ; k66 = "get_info"
+.line	134	gettable     r14    r1   k16 ; k16 = "exec_time"
+.line	134	call         r12     3     2
+.line	135	gettable     r13   r12   k67 ; k67 = "progress_target"
+.line	135	gettable     r14   r12   k10 ; k10 = "progress"
+.line	135	sub           r4   r13   r14
+.label	l337
+.line	131	tforcall      r6     2
+.line	131	tforloop      r8  l322
+.line	139	gettable      r6    r5   k42 ; k42 = "def"
+.line	140	test          r3     0
+.line	140	jmp            0  l344
+.line	140	testset       r7    r4     1
+.line	140	jmp            0  l345
+.label	l344
+.line	140	gettable      r7    r6   k44 ; k44 = "reward_amount"
+.label	l345
+.line	141	self          r8    r5   k15 ; k15 = "used"
+.line	141	gettable     r10    r1   k16 ; k16 = "exec_time"
+.line	141	move         r11    r0
+.line	141	move         r12    r7
+.line	141	call          r8     5     1
+.line	142	self          r8    r0   k68 ; k68 = "emmit_quest_event"
+.line	142	loadk        r10   k69 ; k69 = "event_view_gbp_video"
+.line	142	newtable     r11     0     1
+.line	142	settable     r11   k39    r7 ; k39 = "count"
+.line	142	call          r8     4     1
+.line	142	jmp            0  l824
+.label	l356
+.line	143	test          r2     0
+.line	143	jmp            0  l393
+.line	143	eq             0    r2   k70 ; k70 = "bp_quest"
+.line	143	jmp            0  l393
+.line	144	gettable      r4    r1    k8 ; k8 = "ds"
+.line	144	gettable      r4    r4   k71 ; k71 = "season_daily_quests"
+.line	144	self          r4    r4   k72 ; k72 = "get_visible_quests"
+.line	144	call          r4     2     3
+.line	145	gettable      r6    r1    k8 ; k8 = "ds"
+.line	145	gettable      r6    r6    k9 ; k9 = "video_ad"
+.line	145	gettable      r6    r6   k70 ; k70 = "bp_quest"
+.line	146	gettable      r7    r6   k42 ; k42 = "def"
+.line	147	test          r5     0
+.line	147	jmp            0  l376
+.line	147	self          r8    r5   k73 ; k73 = "get_progress_target"
+.line	147	call          r8     2     2
+.line	147	gettable      r9    r5   k10 ; k10 = "progress"
+.line	147	sub           r8    r8    r9
+.line	147	test          r8     1
+.line	147	jmp            0  l377
+.label	l376
+.line	147	gettable      r8    r7   k44 ; k44 = "reward_amount"
+.label	l377
+.line	148	test          r3     0
+.line	148	jmp            0  l381
+.line	148	testset       r9    r8     1
+.line	148	jmp            0  l382
+.label	l381
+.line	148	gettable      r9    r7   k44 ; k44 = "reward_amount"
+.label	l382
+.line	149	self         r10    r6   k15 ; k15 = "used"
+.line	149	gettable     r12    r1   k16 ; k16 = "exec_time"
+.line	149	move         r13    r0
+.line	149	move         r14    r9
+.line	149	call         r10     5     1
+.line	150	self         r10    r0   k68 ; k68 = "emmit_quest_event"
+.line	150	loadk        r12   k74 ; k74 = "event_view_bp_video"
+.line	150	newtable     r13     0     1
+.line	150	settable     r13   k39    r9 ; k39 = "count"
+.line	150	call         r10     4     1
+.line	150	jmp            0  l824
+.label	l393
+.line	151	test          r2     0
+.line	151	jmp            0  l423
+.line	151	eq             0    r2   k75 ; k75 = "level_up"
+.line	151	jmp            0  l423
+.line	152	gettable      r4    r1    k8 ; k8 = "ds"
+.line	152	gettable      r4    r4   k19 ; k19 = "user"
+.line	152	gettable      r4    r4   k76 ; k76 = "team"
+.line	152	gettable      r4    r4   k36 ; k36 = "level"
+.line	152	add           r4    r4   k11 ; k11 = 1
+.line	153	gettabup      r5    u0   k77 ; k77 = "team_levels"
+.line	153	gettable      r5    r5   k78 ; k78 = "by_level"
+.line	153	gettable      r5    r5    r4
+.line	154	test          r5     0
+.line	154	jmp            0  l824
+.line	154	gettable      r6    r5   k79 ; k79 = "video_energy"
+.line	154	test          r6     0
+.line	154	jmp            0  l824
+.line	154	gettable      r6    r5   k79 ; k79 = "video_energy"
+.line	154	lt             0   k80    r6 ; k80 = 0
+.line	154	jmp            0  l824
+.line	155	gettable      r6    r1    k8 ; k8 = "ds"
+.line	155	gettable      r6    r6    k9 ; k9 = "video_ad"
+.line	155	gettable      r6    r6   k75 ; k75 = "level_up"
+.line	156	self          r7    r6   k15 ; k15 = "used"
+.line	156	gettable      r9    r1   k16 ; k16 = "exec_time"
+.line	156	move         r10    r0
+.line	156	call          r7     4     1
+.line	157	gettable      r7    r5   k79 ; k79 = "video_energy"
+.line	157	settable      r0   k81    r7 ; k81 = "level_up_energy"
+.line	158	jmp            0  l824
+.label	l423
+.line	159	test          r2     0
+.line	159	jmp            0  l455
+.line	159	eq             0    r2   k82 ; k82 = "cyber"
+.line	159	jmp            0  l455
+.line	160	gettable      r4    r1    k8 ; k8 = "ds"
+.line	160	gettable      r4    r4   k82 ; k82 = "cyber"
+.line	160	self          r4    r4   k55 ; k55 = "get_def_video_views_" (truncated)
+.line	160	call          r4     2     2
+.line	160	gettable      r5    r1    k8 ; k8 = "ds"
+.line	160	gettable      r5    r5   k82 ; k82 = "cyber"
+.line	160	self          r5    r5   k56 ; k56 = "get_video_views_coun" (truncated)
+.line	160	call          r5     2     2
+.line	160	sub           r4    r4    r5
+.line	161	test          r3     0
+.line	161	jmp            0  l440
+.line	161	testset       r5    r4     1
+.line	161	jmp            0  l441
+.label	l440
+.line	161	loadk         r5   k11 ; k11 = 1
+.label	l441
+.line	162	gettable      r6    r1    k8 ; k8 = "ds"
+.line	162	gettable      r6    r6    k9 ; k9 = "video_ad"
+.line	162	gettable      r6    r6   k82 ; k82 = "cyber"
+.line	163	self          r7    r6   k15 ; k15 = "used"
+.line	163	gettable      r9    r1   k16 ; k16 = "exec_time"
+.line	163	move         r10    r0
+.line	163	move         r11    r5
+.line	163	call          r7     5     1
+.line	164	gettable      r7    r1    k8 ; k8 = "ds"
+.line	164	gettable      r7    r7   k82 ; k82 = "cyber"
+.line	164	self          r7    r7   k57 ; k57 = "add_video_views_coun" (truncated)
+.line	164	move          r9    r5
+.line	164	call          r7     3     1
+.line	164	jmp            0  l824
+.label	l455
+.line	165	test          r2     0
+.line	165	jmp            0  l500
+.line	165	eq             0    r2   k83 ; k83 = "bastion_tickets"
+.line	165	jmp            0  l500
+.line	166	gettable      r4    r1    k8 ; k8 = "ds"
+.line	166	gettable      r4    r4   k84 ; k84 = "bastion"
+.line	166	self          r4    r4   k55 ; k55 = "get_def_video_views_" (truncated)
+.line	166	call          r4     2     2
+.line	166	gettable      r5    r1    k8 ; k8 = "ds"
+.line	166	gettable      r5    r5   k84 ; k84 = "bastion"
+.line	166	self          r5    r5   k85 ; k85 = "get_video_count"
+.line	166	call          r5     2     2
+.line	166	sub           r4    r4    r5
+.line	167	test          r3     0
+.line	167	jmp            0  l472
+.line	167	testset       r5    r4     1
+.line	167	jmp            0  l473
+.label	l472
+.line	167	loadk         r5   k11 ; k11 = 1
+.label	l473
+.line	168	gettable      r6    r1    k8 ; k8 = "ds"
+.line	168	gettable      r6    r6    k9 ; k9 = "video_ad"
+.line	168	gettable      r6    r6   k83 ; k83 = "bastion_tickets"
+.line	169	self          r7    r6   k15 ; k15 = "used"
+.line	169	gettable      r9    r1   k16 ; k16 = "exec_time"
+.line	169	move         r10    r0
+.line	169	move         r11    r5
+.line	169	call          r7     5     1
+.line	170	gettable      r7    r6   k42 ; k42 = "def"
+.line	171	gettable      r8    r1    k8 ; k8 = "ds"
+.line	171	gettable      r8    r8   k84 ; k84 = "bastion"
+.line	171	self          r8    r8   k86 ; k86 = "on_video_show"
+.line	171	move         r10    r7
+.line	171	move         r11    r5
+.line	171	call          r8     4     2
+.line	172	test          r8     0
+.line	172	jmp            0  l824
+.line	173	gettabup      r9    u1   k24 ; k24 = "table"
+.line	173	gettable      r9    r9   k25 ; k25 = "insert"
+.line	173	gettable     r10    r0    k0 ; k0 = "rewards"
+.line	173	move         r11    r8
+.line	173	call          r9     3     1
+.line	174	self          r9    r0   k26 ; k26 = "add_item"
+.line	174	move         r11    r1
+.line	174	move         r12    r8
+.line	174	call          r9     4     1
+.line	175	jmp            0  l824
+.label	l500
+.line	176	test          r2     0
+.line	176	jmp            0  l528
+.line	176	eq             0    r2   k87 ; k87 = "arena_attack"
+.line	176	jmp            0  l528
+.line	177	gettable      r4    r1    k8 ; k8 = "ds"
+.line	177	gettable      r4    r4    k9 ; k9 = "video_ad"
+.line	177	gettable      r4    r4   k87 ; k87 = "arena_attack"
+.line	178	self          r5    r4   k15 ; k15 = "used"
+.line	178	gettable      r7    r1   k16 ; k16 = "exec_time"
+.line	178	move          r8    r0
+.line	178	call          r5     4     1
+.line	179	gettable      r5    r4   k42 ; k42 = "def"
+.line	180	newtable      r6     0     2
+.line	181	gettabup      r7    u3   k46 ; k46 = "reward_type"
+.line	181	gettable      r7    r7   k87 ; k87 = "arena_attack"
+.line	181	settable      r6   k35    r7 ; k35 = "type"
+.line	182	gettable      r7    r5   k44 ; k44 = "reward_amount"
+.line	182	settable      r6   k47    r7 ; k47 = "amount"
+.line	184	gettabup      r7    u1   k24 ; k24 = "table"
+.line	184	gettable      r7    r7   k25 ; k25 = "insert"
+.line	184	gettable      r8    r0    k0 ; k0 = "rewards"
+.line	184	move          r9    r6
+.line	184	call          r7     3     1
+.line	185	self          r7    r0   k26 ; k26 = "add_item"
+.line	185	move          r9    r1
+.line	185	move         r10    r6
+.line	185	call          r7     4     1
+.line	185	jmp            0  l824
+.label	l528
+.line	186	test          r2     0
+.line	186	jmp            0  l556
+.line	186	eq             0    r2   k88 ; k88 = "titans_arena_attack"
+.line	186	jmp            0  l556
+.line	187	gettable      r4    r1    k8 ; k8 = "ds"
+.line	187	gettable      r4    r4    k9 ; k9 = "video_ad"
+.line	187	gettable      r4    r4   k88 ; k88 = "titans_arena_attack"
+.line	188	self          r5    r4   k15 ; k15 = "used"
+.line	188	gettable      r7    r1   k16 ; k16 = "exec_time"
+.line	188	move          r8    r0
+.line	188	call          r5     4     1
+.line	189	gettable      r5    r4   k42 ; k42 = "def"
+.line	190	newtable      r6     0     2
+.line	191	gettabup      r7    u3   k46 ; k46 = "reward_type"
+.line	191	gettable      r7    r7   k88 ; k88 = "titans_arena_attack"
+.line	191	settable      r6   k35    r7 ; k35 = "type"
+.line	192	gettable      r7    r5   k44 ; k44 = "reward_amount"
+.line	192	settable      r6   k47    r7 ; k47 = "amount"
+.line	194	gettabup      r7    u1   k24 ; k24 = "table"
+.line	194	gettable      r7    r7   k25 ; k25 = "insert"
+.line	194	gettable      r8    r0    k0 ; k0 = "rewards"
+.line	194	move          r9    r6
+.line	194	call          r7     3     1
+.line	195	self          r7    r0   k26 ; k26 = "add_item"
+.line	195	move          r9    r1
+.line	195	move         r10    r6
+.line	195	call          r7     4     1
+.line	195	jmp            0  l824
+.label	l556
+.line	196	test          r2     0
+.line	196	jmp            0  l606
+.line	196	eq             0    r2   k89 ; k89 = "titan_attack"
+.line	196	jmp            0  l606
+.line	197	gettable      r4    r1    k8 ; k8 = "ds"
+.line	197	gettable      r4    r4   k90 ; k90 = "titans_pve"
+.line	197	self          r4    r4   k55 ; k55 = "get_def_video_views_" (truncated)
+.line	197	call          r4     2     2
+.line	197	gettable      r5    r1    k8 ; k8 = "ds"
+.line	197	gettable      r5    r5   k90 ; k90 = "titans_pve"
+.line	197	self          r5    r5   k56 ; k56 = "get_video_views_coun" (truncated)
+.line	197	call          r5     2     2
+.line	197	sub           r4    r4    r5
+.line	198	test          r3     0
+.line	198	jmp            0  l573
+.line	198	testset       r5    r4     1
+.line	198	jmp            0  l574
+.label	l573
+.line	198	loadk         r5   k11 ; k11 = 1
+.label	l574
+.line	199	gettable      r6    r1    k8 ; k8 = "ds"
+.line	199	gettable      r6    r6    k9 ; k9 = "video_ad"
+.line	199	gettable      r6    r6   k89 ; k89 = "titan_attack"
+.line	200	self          r7    r6   k15 ; k15 = "used"
+.line	200	gettable      r9    r1   k16 ; k16 = "exec_time"
+.line	200	move         r10    r0
+.line	200	move         r11    r5
+.line	200	call          r7     5     1
+.line	201	gettable      r7    r6   k42 ; k42 = "def"
+.line	202	gettable      r8    r1    k8 ; k8 = "ds"
+.line	202	gettable      r8    r8   k90 ; k90 = "titans_pve"
+.line	202	self          r8    r8   k57 ; k57 = "add_video_views_coun" (truncated)
+.line	202	move         r10    r5
+.line	202	call          r8     3     2
+.line	203	test          r8     0
+.line	203	jmp            0  l824
+.line	204	newtable      r9     0     2
+.line	205	gettabup     r10    u3   k46 ; k46 = "reward_type"
+.line	205	gettable     r10   r10   k89 ; k89 = "titan_attack"
+.line	205	settable      r9   k35   r10 ; k35 = "type"
+.line	206	gettable     r10    r7   k44 ; k44 = "reward_amount"
+.line	206	settable      r9   k47   r10 ; k47 = "amount"
+.line	208	gettabup     r10    u1   k24 ; k24 = "table"
+.line	208	gettable     r10   r10   k25 ; k25 = "insert"
+.line	208	gettable     r11    r0    k0 ; k0 = "rewards"
+.line	208	move         r12    r9
+.line	208	call         r10     3     1
+.line	209	self         r10    r0   k26 ; k26 = "add_item"
+.line	209	move         r12    r1
+.line	209	move         r13    r9
+.line	209	call         r10     4     1
+.line	210	jmp            0  l824
+.label	l606
+.line	211	test          r2     0
+.line	211	jmp            0  l641
+.line	211	eq             0    r2   k91 ; k91 = "festive_event"
+.line	211	jmp            0  l641
+.line	212	gettable      r4    r1    k8 ; k8 = "ds"
+.line	212	gettable      r4    r4   k52 ; k52 = "actions"
+.line	212	gettable      r4    r4   k91 ; k91 = "festive_event"
+.line	212	self          r4    r4   k55 ; k55 = "get_def_video_views_" (truncated)
+.line	212	call          r4     2     2
+.line	212	gettable      r5    r1    k8 ; k8 = "ds"
+.line	212	gettable      r5    r5   k52 ; k52 = "actions"
+.line	212	gettable      r5    r5   k91 ; k91 = "festive_event"
+.line	212	self          r5    r5   k56 ; k56 = "get_video_views_coun" (truncated)
+.line	212	call          r5     2     2
+.line	212	sub           r4    r4    r5
+.line	213	test          r3     0
+.line	213	jmp            0  l625
+.line	213	testset       r5    r4     1
+.line	213	jmp            0  l626
+.label	l625
+.line	213	loadk         r5   k11 ; k11 = 1
+.label	l626
+.line	214	gettable      r6    r1    k8 ; k8 = "ds"
+.line	214	gettable      r6    r6    k9 ; k9 = "video_ad"
+.line	214	gettable      r6    r6   k91 ; k91 = "festive_event"
+.line	215	self          r7    r6   k15 ; k15 = "used"
+.line	215	gettable      r9    r1   k16 ; k16 = "exec_time"
+.line	215	move         r10    r0
+.line	215	move         r11    r5
+.line	215	call          r7     5     1
+.line	216	gettable      r7    r1    k8 ; k8 = "ds"
+.line	216	gettable      r7    r7   k52 ; k52 = "actions"
+.line	216	gettable      r7    r7   k91 ; k91 = "festive_event"
+.line	216	self          r7    r7   k57 ; k57 = "add_video_views_coun" (truncated)
+.line	216	move          r9    r5
+.line	216	call          r7     3     1
+.line	216	jmp            0  l824
+.label	l641
+.line	217	test          r2     0
+.line	217	jmp            0  l691
+.line	217	eq             0    r2   k92 ; k92 = "hike_event"
+.line	217	jmp            0  l691
+.line	218	gettabup      r4    u0   k93 ; k93 = "hike_event_settings"
+.line	218	gettable      r4    r4   k94 ; k94 = "video_ad_count"
+.line	218	gettable      r5    r1    k8 ; k8 = "ds"
+.line	218	gettable      r5    r5   k52 ; k52 = "actions"
+.line	218	gettable      r5    r5   k92 ; k92 = "hike_event"
+.line	218	self          r5    r5   k56 ; k56 = "get_video_views_coun" (truncated)
+.line	218	call          r5     2     2
+.line	218	sub           r4    r4    r5
+.line	219	test          r3     0
+.line	219	jmp            0  l657
+.line	219	testset       r5    r4     1
+.line	219	jmp            0  l658
+.label	l657
+.line	219	loadk         r5   k11 ; k11 = 1
+.label	l658
+.line	220	gettable      r6    r1    k8 ; k8 = "ds"
+.line	220	gettable      r6    r6    k9 ; k9 = "video_ad"
+.line	220	gettable      r6    r6   k92 ; k92 = "hike_event"
+.line	221	self          r7    r6   k15 ; k15 = "used"
+.line	221	gettable      r9    r1   k16 ; k16 = "exec_time"
+.line	221	move         r10    r0
+.line	221	move         r11    r5
+.line	221	call          r7     5     1
+.line	222	gettable      r7    r6   k42 ; k42 = "def"
+.line	223	gettable      r8    r1    k8 ; k8 = "ds"
+.line	223	gettable      r8    r8   k52 ; k52 = "actions"
+.line	223	gettable      r8    r8   k92 ; k92 = "hike_event"
+.line	223	self          r8    r8   k57 ; k57 = "add_video_views_coun" (truncated)
+.line	223	move         r10    r5
+.line	223	call          r8     3     2
+.line	224	test          r8     0
+.line	224	jmp            0  l824
+.line	225	newtable      r9     0     2
+.line	226	gettabup     r10    u3   k46 ; k46 = "reward_type"
+.line	226	gettable     r10   r10   k95 ; k95 = "hike_tickets"
+.line	226	settable      r9   k35   r10 ; k35 = "type"
+.line	227	gettable     r10    r7   k44 ; k44 = "reward_amount"
+.line	227	settable      r9   k47   r10 ; k47 = "amount"
+.line	229	gettabup     r10    u1   k24 ; k24 = "table"
+.line	229	gettable     r10   r10   k25 ; k25 = "insert"
+.line	229	gettable     r11    r0    k0 ; k0 = "rewards"
+.line	229	move         r12    r9
+.line	229	call         r10     3     1
+.line	230	self         r10    r0   k26 ; k26 = "add_item"
+.line	230	move         r12    r1
+.line	230	move         r13    r9
+.line	230	call         r10     4     1
+.line	231	jmp            0  l824
+.label	l691
+.line	232	test          r2     0
+.line	232	jmp            0  l744
+.line	232	eq             0    r2   k96 ; k96 = "hero_event"
+.line	232	jmp            0  l744
+.line	233	gettable      r4    r1    k8 ; k8 = "ds"
+.line	233	gettable      r4    r4   k52 ; k52 = "actions"
+.line	233	gettable      r4    r4   k96 ; k96 = "hero_event"
+.line	233	self          r4    r4   k55 ; k55 = "get_def_video_views_" (truncated)
+.line	233	call          r4     2     2
+.line	233	gettable      r5    r1    k8 ; k8 = "ds"
+.line	233	gettable      r5    r5   k52 ; k52 = "actions"
+.line	233	gettable      r5    r5   k96 ; k96 = "hero_event"
+.line	233	self          r5    r5   k56 ; k56 = "get_video_views_coun" (truncated)
+.line	233	call          r5     2     2
+.line	233	sub           r4    r4    r5
+.line	234	test          r3     0
+.line	234	jmp            0  l710
+.line	234	testset       r5    r4     1
+.line	234	jmp            0  l711
+.label	l710
+.line	234	loadk         r5   k11 ; k11 = 1
+.label	l711
+.line	235	gettable      r6    r1    k8 ; k8 = "ds"
+.line	235	gettable      r6    r6    k9 ; k9 = "video_ad"
+.line	235	gettable      r6    r6    r2
+.line	236	self          r7    r6   k15 ; k15 = "used"
+.line	236	gettable      r9    r1   k16 ; k16 = "exec_time"
+.line	236	move         r10    r0
+.line	236	move         r11    r5
+.line	236	call          r7     5     1
+.line	237	gettable      r7    r6   k42 ; k42 = "def"
+.line	238	gettable      r8    r1    k8 ; k8 = "ds"
+.line	238	gettable      r8    r8   k52 ; k52 = "actions"
+.line	238	gettable      r8    r8   k96 ; k96 = "hero_event"
+.line	238	self          r8    r8   k57 ; k57 = "add_video_views_coun" (truncated)
+.line	238	move         r10    r5
+.line	238	call          r8     3     2
+.line	239	test          r8     0
+.line	239	jmp            0  l824
+.line	240	newtable      r9     0     2
+.line	241	gettabup     r10    u3   k46 ; k46 = "reward_type"
+.line	241	gettable     r10   r10   k97 ; k97 = "he_attack"
+.line	241	settable      r9   k35   r10 ; k35 = "type"
+.line	242	gettable     r10    r7   k44 ; k44 = "reward_amount"
+.line	242	settable      r9   k47   r10 ; k47 = "amount"
+.line	244	gettabup     r10    u1   k24 ; k24 = "table"
+.line	244	gettable     r10   r10   k25 ; k25 = "insert"
+.line	244	gettable     r11    r0    k0 ; k0 = "rewards"
+.line	244	move         r12    r9
+.line	244	call         r10     3     1
+.line	245	self         r10    r0   k26 ; k26 = "add_item"
+.line	245	move         r12    r1
+.line	245	move         r13    r9
+.line	245	call         r10     4     1
+.line	246	jmp            0  l824
+.label	l744
+.line	247	test          r2     0
+.line	247	jmp            0  l797
+.line	247	eq             0    r2   k98 ; k98 = "twiste_choose"
+.line	247	jmp            0  l797
+.line	248	gettable      r4    r1    k8 ; k8 = "ds"
+.line	248	gettable      r4    r4   k98 ; k98 = "twiste_choose"
+.line	248	self          r4    r4   k55 ; k55 = "get_def_video_views_" (truncated)
+.line	248	call          r4     2     2
+.line	248	gettable      r5    r1    k8 ; k8 = "ds"
+.line	248	gettable      r5    r5   k98 ; k98 = "twiste_choose"
+.line	248	self          r5    r5   k56 ; k56 = "get_video_views_coun" (truncated)
+.line	248	call          r5     2     2
+.line	248	sub           r4    r4    r5
+.line	249	test          r3     0
+.line	249	jmp            0  l761
+.line	249	testset       r5    r4     1
+.line	249	jmp            0  l762
+.label	l761
+.line	249	loadk         r5   k11 ; k11 = 1
+.label	l762
+.line	250	gettable      r6    r1    k8 ; k8 = "ds"
+.line	250	gettable      r6    r6    k9 ; k9 = "video_ad"
+.line	250	gettable      r6    r6   k98 ; k98 = "twiste_choose"
+.line	251	self          r7    r6   k15 ; k15 = "used"
+.line	251	gettable      r9    r1   k16 ; k16 = "exec_time"
+.line	251	move         r10    r0
+.line	251	move         r11    r5
+.line	251	call          r7     5     1
+.line	252	gettable      r7    r6   k42 ; k42 = "def"
+.line	253	gettable      r8    r1    k8 ; k8 = "ds"
+.line	253	gettable      r8    r8   k98 ; k98 = "twiste_choose"
+.line	253	self          r8    r8   k57 ; k57 = "add_video_views_coun" (truncated)
+.line	253	move         r10    r5
+.line	253	call          r8     3     2
+.line	254	test          r8     0
+.line	254	jmp            0  l824
+.line	255	newtable      r9     0     2
+.line	256	gettabup     r10    u3   k46 ; k46 = "reward_type"
+.line	256	gettable     r10   r10   k99 ; k99 = "twiste_tickets"
+.line	256	settable      r9   k35   r10 ; k35 = "type"
+.line	257	gettable     r10    r7   k44 ; k44 = "reward_amount"
+.line	257	test         r10     1
+.line	257	jmp            0  l786
+.line	257	loadk        r10   k11 ; k11 = 1
+.label	l786
+.line	257	settable      r9   k47   r10 ; k47 = "amount"
+.line	259	gettabup     r10    u1   k24 ; k24 = "table"
+.line	259	gettable     r10   r10   k25 ; k25 = "insert"
+.line	259	gettable     r11    r0    k0 ; k0 = "rewards"
+.line	259	move         r12    r9
+.line	259	call         r10     3     1
+.line	260	self         r10    r0   k26 ; k26 = "add_item"
+.line	260	move         r12    r1
+.line	260	move         r13    r9
+.line	260	call         r10     4     1
+.line	261	jmp            0  l824
+.label	l797
+.line	262	test          r2     0
+.line	262	jmp            0  l824
+.line	262	eq             0    r2  k100 ; k100 = "depths_chaos_attack"
+.line	262	jmp            0  l824
+.line	263	gettable      r4    r1    k8 ; k8 = "ds"
+.line	263	gettable      r4    r4    k9 ; k9 = "video_ad"
+.line	263	gettable      r4    r4  k100 ; k100 = "depths_chaos_attack"
+.line	264	self          r5    r4   k15 ; k15 = "used"
+.line	264	gettable      r7    r1   k16 ; k16 = "exec_time"
+.line	264	move          r8    r0
+.line	264	call          r5     4     1
+.line	265	gettable      r5    r4   k42 ; k42 = "def"
+.line	266	newtable      r6     0     2
+.line	267	gettabup      r7    u3   k46 ; k46 = "reward_type"
+.line	267	gettable      r7    r7  k100 ; k100 = "depths_chaos_attack"
+.line	267	settable      r6   k35    r7 ; k35 = "type"
+.line	268	gettable      r7    r5   k44 ; k44 = "reward_amount"
+.line	268	settable      r6   k47    r7 ; k47 = "amount"
+.line	270	gettabup      r7    u1   k24 ; k24 = "table"
+.line	270	gettable      r7    r7   k25 ; k25 = "insert"
+.line	270	gettable      r8    r0    k0 ; k0 = "rewards"
+.line	270	move          r9    r6
+.line	270	call          r7     3     1
+.line	271	self          r7    r0   k26 ; k26 = "add_item"
+.line	271	move          r9    r1
+.line	271	move         r10    r6
+.line	271	call          r7     4     1
+.label	l824
+.line	273	test          r3     1
+.line	273	jmp            0  l830
+.line	274	self          r4    r1  k101 ; k101 = "emmit_event"
+.line	274	newtable      r6     0     1
+.line	274	settable      r6  k102  k103 ; k103 = "show_ad_reward"
+.line	274	call          r4     3     1
+.label	l830
+.line	276	return        r0     1
+

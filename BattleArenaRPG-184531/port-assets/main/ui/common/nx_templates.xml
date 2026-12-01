@@ -1,0 +1,1581 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_common_background" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch">
+				<Property key="Texture" value="ui/common/nx_window_background_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_background_frame" position="0 0 64 64" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_background_clicked" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch">
+				<Property key="Texture" value="ui/common/nx_window_background_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_background_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_background_window" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_common_background_mask_window" position="0 0 64 64" align="Stretch">
+				<Property key="Texture" value="ui/common/nx_window_background_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_background_frame" position="0 0 64 64" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_tab_button" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_tab_button_skin" position="0 0 60 27" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Property key="PressOrigin" value="0.5 1.0" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#131618" />
+			<Property key="NormalColour" value="#22698d" />
+			<Property key="CheckedColour" value="#7bafc7" />
+			<Property key="HighlightedColour" value="#25769f" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_tab_button_rd" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_tab_button_skin" position="0 0 60 27" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Property key="PressOrigin" value="0.5 1.0" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#131618" />
+			<Property key="NormalColour" value="#22698d" />
+			<Property key="CheckedColour" value="#7bafc7" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="44 2 11 11" align="Right Top" name="notification">
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_tab_button_vert_rd" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_tab_button_vert_skin" position="0 0 60 28" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Property key="PressOrigin" value="0.5 1.0" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#131618" />
+			<Property key="NormalColour" value="#22698d" />
+			<Property key="CheckedColour" value="#7bafc7" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="44 2 11 11" align="Right Top" name="notification">
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_button_close" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_red_button" position="0 0 25 26" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_red_cross" position="5 5 15 16" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<UserString key="LE_TargetWidgetType" value="Button" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_button_back" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_blue_button" position="0 0 25 26" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_arrow_back" position="4 4 17 17">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<UserString key="LE_TargetWidgetType" value="Button" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="transparent_button_back" version="3.2.0">
+		<Widget type="XButton" skin="PanelEmpty" position="0 0 25 26" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_arrow_back" position="0 0 25 25">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<UserString key="LE_TargetWidgetType" value="Button" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_button_forward" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_blue_button" position="0 0 25 26" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_arrow_forward" position="4 4 17 17">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<UserString key="LE_TargetWidgetType" value="Button" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_green_button_add" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_green_button" position="0 0 25 26" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_plus" position="7 6 12 13" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<UserString key="LE_TargetWidgetType" value="Button" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="common_green_button_add_small" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_green_button" position="0 0 22 22" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_plus" position="5 4 12 13" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<UserString key="LE_TargetWidgetType" value="Button" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_gray_button_add" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_gray_button" position="0 0 25 26" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_plus" position="7 6 12 13">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<UserString key="LE_TargetWidgetType" value="Button" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_green_button_arrow_up" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_green_button" position="0 0 25 26" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_arrow_up" position="5 5 15 15">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<UserString key="LE_TargetWidgetType" value="Button" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_gray_button_arrow_up" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_gray_button" position="0 0 25 26" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_arrow_up" position="5 5 15 15">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<UserString key="LE_TargetWidgetType" value="Button" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_button_prev" version="3.2.0">
+		<Widget type="Button" skin="nx_common_blue_button" position="0 0 28 28" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_blue_left" position="7 5 12 17" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_button_next" version="3.2.0">
+		<Widget type="Button" skin="nx_common_blue_button" position="0 0 28 28" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_blue_right" position="9 5 12 17" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_button_left" version="3.2.0">
+		<Widget type="Button" skin="nx_common_blue_button" position="0 0 28 28" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_blue_arrow_left" position="5 5 17 17" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_button_right" version="3.2.0">
+		<Widget type="Button" skin="nx_common_blue_button" position="0 0 28 28" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_blue_arrow_right" position="6 5 17 17" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_button_minus" version="3.2.0">
+		<Widget type="Button" skin="nx_common_blue_button" position="0 0 28 28" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_blue_minus" position="6 10 16 6" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_button_plus" version="3.2.0">
+		<Widget type="Button" skin="nx_common_blue_button" position="0 0 28 28" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_blue_plus" position="6 5 16 16" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_gold_button_gear_wheel" version="3.2.0">
+		<Widget type="Button" skin="nx_common_gold_button" position="0 0 16 16" name="Root">
+			<UserString key="PressSound" value="tap_gui" />
+			<Widget type="Widget" skin="nx_common_gear_wheel" position="3 3 10 10" align="Stretch" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_sale_gold_button" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_gold_button" position="0 0 95 35" name="Root">
+			<Widget type="TextBox" skin="nx_label_h3_autosize" position="3 2 89 13" name="old_price" align="Stretch">
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextOutlineColour" value="#131618" />
+				<Property key="FontName" value="ng_main_10_ol" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="3 12 89 20" name="price" align="Stretch">
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextOutlineColour" value="#131618" />
+				<Property key="FontName" value="ng_main_10_ol" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_window" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 60 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="nx_common_background_window" position="0 0 60 60" align="Stretch">
+				<Widget type="TextBox" skin="nx_label_h1" position="6 2 33 26" name="Caption" align="Top HStretch" />
+				<Widget type="Widget" skin="nx_common_panel_light" position="6 30 48 24" align="Stretch" name="client_bg" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="29 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_window_no_close" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 60 60" name="Root">
+			<UserString key="OnBackPressed" value="nil" />
+			<UserString key="OnOutsidePressed" value="nil" />
+			<Widget type="Widget" skin="nx_common_background_window" position="0 0 60 60" align="Stretch">
+				<Widget type="TextBox" skin="nx_label_h1" position="6 2 48 26" name="Caption" align="Top HStretch" />
+				<Widget type="Widget" skin="nx_common_panel_light" position="6 30 48 24" align="Stretch" name="client_bg" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_dark_window" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 60 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="nx_common_background" position="0 0 60 60" align="Stretch">
+				<Widget type="TextBox" skin="nx_label_h1" position="6 2 33 26" name="Caption" align="Top HStretch" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="29 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_dark_window_no_close" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 60 60" name="Root">
+			<UserString key="OnBackPressed" value="nil" />
+			<UserString key="OnOutsidePressed" value="nil" />
+			<Widget type="Widget" skin="nx_common_background" position="0 0 60 60" align="Stretch">
+				<Widget type="TextBox" skin="nx_label_h1" position="6 2 48 26" name="Caption" align="Top HStretch" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_dark_window_close_back" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 60 60" name="Root">
+			<UserString key="OnBackPressed" value="back" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="nx_common_background" position="0 0 60 60" align="Stretch">
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_back" position="6 4 25 26" align="Left Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="back" />
+					<Property key="Depth" value="10" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="29 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_dark_window_caption" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 90 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="nx_common_background" position="0 0 90 60" align="Stretch">
+				<Widget type="TextBox" skin="nx_label_h1" position="36 2 18 26" name="Caption" align="Top HStretch" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 90 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="59 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_nocaption_window" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 60 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="nx_common_background" position="0 0 60 60" align="Stretch">
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_window_left_right" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 118 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="nx_common_background_window" position="29 0 60 60" align="Stretch">
+				<Widget type="TextBox" skin="nx_label_h1" position="6 2 33 26" name="Caption" align="Top HStretch" />
+				<Widget type="Widget" skin="nx_common_panel_light" position="6 30 48 24" align="Stretch" name="client_bg" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="29 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 118 49" name="Buttons" align="HStretch VCenter">
+				<Widget type="XButton" skin="nx_common_big_pointer_left" position="0 6 29 49" name="Button" align="Left VCenter" style="Overlapped">
+					<UserString key="Event" value="prev" />
+				</Widget>
+				<UserString key="prevClickSound" value="tap_gui" />
+				<Widget type="XButton" skin="nx_common_big_pointer_right" position="89 6 29 49" name="Button" align="Right VCenter" style="Overlapped">
+					<UserString key="Event" value="next" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<UserString key="nextClickSound" value="tap_gui" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_dark_window_left_right" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 118 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="nx_common_dark_window" position="29 0 60 60" align="Stretch">
+				<Widget type="TextBox" skin="nx_label_h1" position="6 2 33 26" name="Caption" align="Top HStretch" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="29 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_big_pointer_left" position="0 6 29 49" name="Button" align="Left VCenter" style="Overlapped">
+				<UserString key="Event" value="prev" />
+			</Widget>
+			<UserString key="prevClickSound" value="tap_gui" />
+			<Widget type="XButton" skin="nx_common_big_pointer_right" position="89 6 29 49" name="Button" align="Right VCenter" style="Overlapped">
+				<UserString key="Event" value="next" />
+			</Widget>
+			<UserString key="nextClickSound" value="tap_gui" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_v_scroll" version="3.2.0">
+		<Widget type="ScrollBar" skin="PanelEmpty" position="0 0 8 64" name="Root">
+			<Property key="VerticalAlignment" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 8 64" align="Stretch" name="TrackPlace">
+				<Widget type="Button" skin="nx_common_scroll_bar" position="0 0 8 27" align="Top HStretch" name="Track">
+					<UserString key="MinTrackSize" value="27" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_h_scroll" version="3.2.0">
+		<Widget type="ScrollBar" skin="PanelEmpty" position="0 0 64 8" name="Root">
+			<Property key="VerticalAlignment" value="false" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 64 8" align="Stretch" name="TrackPlace">
+				<Widget type="Button" skin="nx_common_h_scroll_bar" position="0 0 27 8" align="Top HStretch" name="Track">
+					<UserString key="MinTrackSize" value="27" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_v_scroll_area" version="3.2.0">
+		<Widget type="ScrollArea" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Property key="CanvasAlign" value="HStretch Top" />
+			<Property key="CanvasSize" value="56 64" />
+			<Property key="ScrollStartLength" value="#{value_scroll_start_length}" />
+			<Widget type="CachedWidget" skin="nx_common_list_v_fade" position="0 0 56 64" align="Stretch" name="Client" />
+			<Widget type="ScrollBar" skin="nx_common_v_scroll" position="56 6 8 52" align="Right VStretch" name="VScroll">
+				<UserString key="Overlapped" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_h_scroll_area" version="3.2.0">
+		<Widget type="ScrollArea" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Property key="CanvasAlign" value="Left VStretch" />
+			<Property key="CanvasSize" value="64 64" />
+			<Property key="ScrollStartLength" value="#{value_scroll_start_length}" />
+			<Widget type="CachedWidget" skin="nx_common_list_h_fade" position="0 0 64 64" align="Stretch" name="Client" />
+			<Widget type="ScrollBar" skin="nx_common_h_scroll" position="6 56 52 8" align="Bottom HStretch" name="HScroll">
+				<UserString key="Overlapped" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_v_list_no_bar" version="3.2.0">
+		<Widget type="ScrollList" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Property key="ContentMargins" value="0 2 0 2" />
+			<Property key="ItemSize" value="34" />
+			<Property key="VerticalAlignment" value="true" />
+			<Property key="SubItemsCount" value="1" />
+			<Property key="AlignOnCell" value="false" />
+			<Property key="ScrollStartLength" value="#{value_scroll_start_length}" />
+			<Widget type="CachedWidget" skin="nx_common_list_v_fade" position="0 0 56 64" align="Stretch" name="Client">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_v_list" version="3.2.0">
+		<Widget type="ScrollList" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Property key="ContentMargins" value="0 2 0 2" />
+			<Property key="ItemSize" value="34" />
+			<Property key="VerticalAlignment" value="true" />
+			<Property key="SubItemsCount" value="1" />
+			<Property key="AlignOnCell" value="false" />
+			<Property key="ScrollStartLength" value="#{value_scroll_start_length}" />
+			<Widget type="CachedWidget" skin="nx_common_list_v_fade" position="0 0 56 64" align="Stretch" name="Client">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ScrollBar" skin="nx_common_v_scroll" position="56 6 8 52" align="Right VStretch" name="VScroll">
+				<UserString key="Overlapped" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_v_list_no_cache" version="3.2.0">
+		<Widget type="ScrollList" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Property key="ContentMargins" value="0 2 0 2" />
+			<Property key="ItemSize" value="34" />
+			<Property key="VerticalAlignment" value="true" />
+			<Property key="SubItemsCount" value="1" />
+			<Property key="AlignOnCell" value="false" />
+			<Property key="ScrollStartLength" value="#{value_scroll_start_length}" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 56 64" align="Stretch" name="Client">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ScrollBar" skin="nx_common_v_scroll" position="56 6 8 52" align="Right VStretch" name="VScroll">
+				<UserString key="Overlapped" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_v_list_scroll_right" version="3.2.0">
+		<Widget type="ScrollList" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Property key="ContentMargins" value="0 2 0 2" />
+			<Property key="ItemSize" value="34" />
+			<Property key="VerticalAlignment" value="true" />
+			<Property key="SubItemsCount" value="1" />
+			<Property key="AlignOnCell" value="false" />
+			<Property key="ScrollStartLength" value="#{value_scroll_start_length}" />
+			<Widget type="ScrollBar" skin="nx_common_v_scroll" position="0 6 8 52" align="Left VStretch" name="VScroll">
+				<UserString key="Overlapped" value="true" />
+			</Widget>
+			<Widget type="CachedWidget" skin="nx_common_list_v_fade" position="8 0 56 64" align="Stretch" name="Client" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_h_list" version="3.2.0">
+		<Widget type="ScrollList" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Property key="ContentMargins" value="2 0 2 0" />
+			<Property key="ItemSize" value="67" />
+			<Property key="VerticalAlignment" value="false" />
+			<Property key="SubItemsCount" value="1" />
+			<Property key="AlignOnCell" value="false" />
+			<Property key="ScrollStartLength" value="#{value_scroll_start_length}" />
+			<Widget type="CachedWidget" skin="nx_common_list_h_fade" position="0 0 64 64" align="Stretch" name="Client">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ScrollBar" skin="nx_common_h_scroll" position="6 56 52 8" align="Bottom HStretch" name="HScroll">
+				<UserString key="Overlapped" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_h_list_no_bar" version="3.2.0">
+		<Widget type="ScrollList" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Property key="ContentMargins" value="2 0 2 0" />
+			<Property key="ItemSize" value="67" />
+			<Property key="VerticalAlignment" value="false" />
+			<Property key="SubItemsCount" value="1" />
+			<Property key="AlignOnCell" value="false" />
+			<Property key="ScrollStartLength" value="#{value_scroll_start_length}" />
+			<Widget type="CachedWidget" skin="nx_common_list_h_fade" position="0 0 64 64" align="Stretch" name="Client">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_h_list_no_cache" version="3.2.0">
+		<Widget type="ScrollList" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Property key="ContentMargins" value="2 0 2 0" />
+			<Property key="ItemSize" value="67" />
+			<Property key="VerticalAlignment" value="false" />
+			<Property key="SubItemsCount" value="1" />
+			<Property key="AlignOnCell" value="false" />
+			<Property key="ScrollStartLength" value="#{value_scroll_start_length}" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" align="Stretch" name="Client">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ScrollBar" skin="nx_common_h_scroll" position="6 56 52 8" align="Bottom HStretch" name="HScroll">
+				<UserString key="Overlapped" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_heroes_h_list" version="3.2.0">
+		<Widget type="ScrollList" skin="PanelEmpty" position="0 0 20 20" name="Root">
+			<Property key="ItemSize" value="56" />
+			<Property key="VerticalAlignment" value="false" />
+			<Widget type="CachedWidget" skin="ng_common_fade_left_right_16" position="0 0 20 20" align="Stretch" name="Client" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_panel_light" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_panel_fill" position="0 0 60 60" name="Root">
+			<Property key="Colour" value="#7bafc7" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_panel_light_sq" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_panel_fill_sq" position="0 0 60 60" name="Root">
+			<Property key="Colour" value="#7bafc7" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="background_panel_light_sq" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MaskImageWidget" skin="back_panel_light_sq" position="0 0 60 60" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Texture" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_panel_gray" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_panel_fill" position="0 0 60 60" name="Root">
+			<Property key="Colour" value="#333333" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_panel" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskMultiImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch" name="bg">
+				<Property key="InheritsState" value="true" />
+				<Property key="TextureStateNormal" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateDisabled" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateSelected" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_panel_top" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 50" name="Root">
+			<Widget type="MaskMultiImageWidget" skin="nx_common_background_mask_top" position="0 0 64 50" align="Stretch" name="bg">
+				<Property key="InheritsState" value="true" />
+				<Property key="TextureStateNormal" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateDisabled" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateSelected" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame_top" position="0 0 64 50" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_camp_common_panel" version="3.2.0">
+		<Widget type="MultistateWidget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskMultiImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch" name="bg">
+				<Property key="InheritsState" value="true" />
+				<Property key="TextureStateNormal" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateNormal_0" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateNormal_1" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateDisabled" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateDisabled_0" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateDisabled_1" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateSelected" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateSelected_0" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateSelected_1" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_0" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_yellow_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_1 normal_1 disabled_1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_panel_mult" version="3.2.0">
+		<Widget type="MultistateWidget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskMultiImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="TextureStateNormal_0" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateNormal_1" value="ui/common/nx_panel_green_background_pattern.nxi" />
+				<Property key="TextureStateNormal_2" value="ui/common/nx_panel_dark_green_background_pattern.nxi" />
+				<Property key="TextureStateNormal_3" value="ui/common/nx_panel_dark_green_background_pattern.nxi" />
+				<Property key="TextureStateDisabled_0" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateDisabled_1" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateDisabled_2" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateDisabled_3" value="ui/common/nx_panel_dark_green_background_pattern.nxi" />
+				<Property key="TextureStateSelected_0" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateSelected_1" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateSelected_2" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateSelected_3" value="ui/common/nx_panel_dark_green_background_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_0" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_2" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_3" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_panel_ms" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskMultiImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="TextureStateNormal_0" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateSelected_0" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateDisabled_0" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="TextureStateNormal_1" value="ui/common/nx_pattern_gold.nxi" />
+				<Property key="TextureStateDisabled_1" value="ui/common/nx_pattern_passive.nxi" />
+				<Property key="TextureStateSelected_1" value="ui/common/nx_pattern_gold.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected_0 selected_1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_blue_panel_push" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="StateVisibleWidget" skin="PanelEmpty" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal disabled_selected disabled" />
+				<Widget type="MaskImageWidget" skin="nx_common_blue_panel_mask" position="0 0 64 64" align="Stretch">
+					<Property key="Texture" value="ui/common/nx_pattern_active.nxi" />
+					<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_frame_pushed" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_panel_hot" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="selected" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_blue_panel_push_btn" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_empty_button" position="0 0 64 64" name="Root">
+			<Widget type="StateVisibleWidget" skin="PanelEmpty" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal pushed highlighted" />
+				<Widget type="MaskMultiImageWidget" skin="nx_common_blue_panel_mask" position="0 0 64 64" align="Stretch">
+					<Property key="TextureStateNormal" value="ui/common/nx_pattern_active.nxi" />
+					<Property key="TextureStatePushed" value="ui/common/nx_pattern_active.nxi" />
+					<Property key="TextureStateHighlighted" value="ui/common/nx_pattern_highligt.nxi" />
+					<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsState" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_frame_pushed" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal pushed highlighted" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_panel_light" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="disabled" />
+				<Property key="Colour" value="#307192" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_gold_panel_push_btn" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_empty_button" position="0 0 64 64" name="Root">
+			<Widget type="StateVisibleWidget" skin="nx_common_panel_hot" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal pushed highlighted" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_panel_light" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="disabled" />
+				<Property key="Colour" value="#307192" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_gray_panel_flat" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="StateVisibleWidget" skin="PanelEmpty" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal_0 normal_1 selected_0 disabled_selected_0 disabled_selected_1 disabled_0 disabled_1" />
+				<Widget type="MaskMultiImageWidget" skin="nx_common_gray_panel_mask" position="1 1 62 62" align="Stretch">
+					<Property key="TextureStateNormal_0" value="ui/common/nx_gray_pattern_active.nxi" />
+					<Property key="TextureStateNormal_1" value="ui/common/nx_gray_pattern_active.nxi" />
+					<Property key="TextureStateSelected_0" value="ui/common/nx_gray_pattern_active.nxi" />
+					<Property key="TextureStateDisabled_selected_0" value="ui/common/nx_gray_pattern_inactive.nxi" />
+					<Property key="TextureStateDisabled_selected_1" value="ui/common/nx_gray_pattern_inactive.nxi" />
+					<Property key="TextureStateDisabled_0" value="ui/common/nx_gray_pattern_inactive.nxi" />
+					<Property key="TextureStateDisabled_1" value="ui/common/nx_gray_pattern_inactive.nxi" />
+					<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+					<Property key="InheritsState" value="true" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_gray_panel_frame_flat_active" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="selected_0" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_gray_panel_mask" position="1 1 62 62" align="Stretch">
+				<Property key="Colour" value="#ffb400" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="selected_1" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_gray_panel_push" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="StateVisibleWidget" skin="PanelEmpty" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal_0 normal_1 selected_0 disabled_selected_0 disabled_selected_1 disabled_0 disabled_1" />
+				<Widget type="MaskMultiImageWidget" skin="nx_common_gray_panel_mask" position="1 1 62 62" align="Stretch">
+					<Property key="TextureStateNormal_0" value="ui/common/nx_gray_pattern_active.nxi" />
+					<Property key="TextureStateNormal_1" value="ui/common/nx_gray_pattern_active.nxi" />
+					<Property key="TextureStateSelected_0" value="ui/common/nx_gray_pattern_active.nxi" />
+					<Property key="TextureStateDisabled_selected_0" value="ui/common/nx_gray_pattern_inactive.nxi" />
+					<Property key="TextureStateDisabled_selected_1" value="ui/common/nx_gray_pattern_inactive.nxi" />
+					<Property key="TextureStateDisabled_0" value="ui/common/nx_gray_pattern_inactive.nxi" />
+					<Property key="TextureStateDisabled_1" value="ui/common/nx_gray_pattern_inactive.nxi" />
+					<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+					<Property key="InheritsState" value="true" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_gray_panel_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal_0 normal_1 disabled_selected_0 disabled_selected_1 disabled_0 disabled_1" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_gray_panel_frame_active" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="selected_0" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_panel_hot" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="selected_1" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_panel_active" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 64 64" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_common_background_mask" position="0 0 64 64" align="Stretch">
+				<Property key="Texture" value="ui/common/nx_panel_background_pattern.nxi" />
+				<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_blue_panel_active_frame" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>`
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_text7" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_skin_white_blue" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Left Top" />
+			<Property key="FontName" value="ng_main_7" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_text7_autosize" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_autosize" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Left Top" />
+			<Property key="FontName" value="ng_main_7" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_text8" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_skin_white_blue" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Left Top" />
+			<Property key="FontName" value="ng_main_8" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_text10" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_skin_white_blue" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Left Top" />
+			<Property key="FontName" value="ng_main_10" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_text10_autosize" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_autosize" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Left Top" />
+			<Property key="FontName" value="ng_main_10" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_text8_autosize" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_autosize" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Left Top" />
+			<Property key="FontName" value="ng_main_8" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h6" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_skin_white_blue" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_7" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h6_blue" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_7" />
+			<Property key="TextColour" value="#0fe7ff" />
+			<Property key="TextShadowColour" value="#0d3042" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h5" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_skin_white_blue" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_8" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h5_blue" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_8" />
+			<Property key="TextColour" value="#0fe7ff" />
+			<Property key="TextShadowColour" value="#0d3042" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h5_ol" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_8_ol" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h4" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_skin_white_blue" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_10" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h4_ol" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h4_blue" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_10" />
+			<Property key="TextColour" value="#0fe7ff" />
+			<Property key="TextShadowColour" value="#0d3042" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h3" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_11" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h3_autosize" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_autosize" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_11" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h4_autosize" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_autosize" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_10" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h4_underline" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_10" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 14 16 2" align="Bottom HStretch" name="underline">
+				<Widget type="Widget" skin="nx_common_point" position="1 1 15 1" align="Bottom HStretch" name="shadow">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="0 0 0" />
+					<Property key="Alpha" value="0.55" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_point" position="0 0 15 1" align="Bottom HStretch" name="base">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="1 1 1" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_text7_underline" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_7" />
+			<Property key="TextColour" value="#0fe7ff" />
+			<Property key="TextShadowColour" value="#0d3042" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" align="Stretch" name="underline">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedKey" value="false" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_7" />
+				<Property key="TextColour" value="#0fe7ff" />
+				<Property key="TextShadowColour" value="#0d3042" />
+				<UserString key="LE_TargetWidgetType" value="TextBox" />
+				<Property key="Caption" value="__________________" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_text7_clickable" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_7" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="#0d3042" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_text10_clickable" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_10" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" align="Stretch" name="underline">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedKey" value="false" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextColour" value="1 1 1" />
+				<Property key="TextShadowColour" value="#0b2a3a" />
+				<UserString key="LE_TargetWidgetType" value="TextBox" />
+				<Property key="Caption" value="__________________" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_text11" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_skin_white_blue" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="WordWrap" value="true" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_11" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_text11_autosize" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_autosize" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="WordWrap" value="true" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_11" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="#0b2a3a" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h3_gold" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_11_ol" />
+			<Property key="TextColour" value="#ffe21d" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h3_blue" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_11" />
+			<Property key="TextColour" value="#0fe7ff" />
+			<Property key="TextShadowColour" value="#0d3042" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h3_ol" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_11_ol" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h3_ol_autosize" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_autosize" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_11_ol" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h3_olb" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_11_ol" />
+			<Property key="TextOutlineColour" value="#000000" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h2" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_12_ol" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h2_blue" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_12_ol" />
+			<Property key="TextColour" value="#0fe7ff" />
+			<Property key="TextShadowColour" value="#0d3042" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h2_autosize" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_autosize" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_12_ol" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h2_autosize_color" version="3.2.0">
+		<Widget type="Widget" skin="text_autosize" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_12_ol" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h1" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_17_ol" />
+			<Property key="TextColour" value="#ffffff" />
+			<Property key="TextOutlineColour" value="#011b2d" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h1_autosize" version="3.2.0">
+		<Widget type="Widget" skin="nx_text_autosize" position="0 0 18 18" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="WordWrap" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_17_ol" />
+			<Property key="TextColour" value="#ffffff" />
+			<Property key="TextOutlineColour" value="#011b2d" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_label_h1_gold" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutoWidthSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_17_ol" />
+			<Property key="TextColour" value="#ffe21d" />
+			<Property key="TextOutlineColour" value="#382c18" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_icon_chest" version="3.2.0">
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 26 28" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="images.icons.icon_chest_silver" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="7 17 10 10" align="Bottom Left" name="icon_coins">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="TextBoxAutoWidthSkin" position="0 17 26 10" name="x_value" align="Bottom HStretch">
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_blue_panel_push_btn_v2" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_empty_button" position="0 0 64 64" name="Root">
+			<Widget type="StateVisibleWidget" skin="PanelEmpty" position="1 1 62 62" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal pushed highlighted" />
+				<Widget type="MaskMultiImageWidget" skin="nx_common_blue_panel_mask" position="0 0 62 62" align="Stretch">
+					<Property key="TextureStateNormal" value="ui/common/nx_pattern_active.nxi" />
+					<Property key="TextureStatePushed" value="ui/common/nx_pattern_active.nxi" />
+					<Property key="TextureStateHighlighted" value="ui/common/nx_pattern_highligt.nxi" />
+					<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsState" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_frame_pushed" position="1 1 62 62" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal pushed highlighted" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_panel_light" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="disabled" />
+				<Property key="Colour" value="#307192" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="common_progress_track" version="3.2.0">
+		<Widget type="Widget" skin="full_progress_fg_mask" position="0 0 100 12" name="Root">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="common_progress" version="3.2.0">
+		<Widget type="Widget" skin="gray_progress_bg" position="0 0 100 12" name="Root">
+			<Property key="FlowDirection" value="LeftToRight" />
+			<Property key="Range" value="100" />
+			<Property key="RangePosition" value="50" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="8" />
+			<UserString key="TrackSkin" value="common_progress_track" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_progress_track" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_progress_fg_mask" position="0 0 100 12" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 100 12" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_progress" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_progress_bg" position="0 0 100 12" name="Root">
+			<Property key="FlowDirection" value="LeftToRight" />
+			<Property key="Range" value="100" />
+			<Property key="RangePosition" value="50" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="8" />
+			<UserString key="TrackSkin" value="nx_common_progress_track" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_progress_tile" version="3.2.0">
+		<Widget type="Widget" skin="nx_common_progress_bg" position="0 0 100 12" name="Root">
+			<Widget type="StateVisibleWidget" skin="nx_common_progress_track" position="0 0 100 12" align="Stretch">
+				<Property key="VisibleStates" value="normal" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="Colour" value="#e49313" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_checkbutton" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_green_button_cb" position="0 0 50 35" name="Root">
+			<Property key="Caption" value="tratata" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#131618" />
+			<Property key="FontName" value="ng_main_12_ol" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="common_checkbutton_blue" version="3.2.0">
+		<Widget type="XButton" skin="common_blue_button_cb" position="0 0 34 28" name="Root">
+			<Property key="Caption" value="tratata" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#131618" />
+			<Property key="FontName" value="ng_main_12_ol" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="common_checkbutton_green" version="3.2.0">
+		<Widget type="XButton" skin="common_green_auto_button" position="0 0 34 28" name="Root">
+			<Property key="Caption" value="tratata" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#131618" />
+			<Property key="FontName" value="ng_main_12_ol" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="common_checkbutton_frame" version="3.2.0">
+		<Widget type="XButton" skin="common_frame_button" position="0 0 34 28" name="Root" />
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_checkbutton_with_icon" version="3.2.0">
+		<Widget type="XButton" skin="nx_common_green_button_cb" position="0 0 50 50" name="Root">
+			<Property key="Caption" value="tratata" />
+			<Property key="TextAlign" value="Bottom HCenter" />
+			<Property key="TextOutlineColour" value="#131618" />
+			<Property key="FontName" value="ng_main_12_ol" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_highlight_cell" version="3.2.0">
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 100 100" name="Root" style="Overlapped">
+			<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 100 100" name="cell_bg" style="Overlapped" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ScrollMask" skin="nx_common_panel_fill" position="0 0 100 100" name="highligt" align="Stretch" style="Overlapped">
+					<Property key="InheritsState" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="scenes.battle.avatar_highlight_gradient" />
+					<Property key="Active" value="true" />
+					<Property key="Visible" value="false" />
+					<Property key="ScrollAngle" value="0.392" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_camp_highlight_cell" version="3.2.0">
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 100 100" name="Root" style="Overlapped">
+			<Widget type="MultistateWidget" skin="nx_camp_common_panel" position="0 0 100 100" name="cell_bg" style="Overlapped" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ScrollMask" skin="nx_common_panel_fill" position="0 0 100 100" name="highligt" align="Stretch" style="Overlapped">
+					<Property key="InheritsState" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="scenes.battle.avatar_highlight_gradient" />
+					<Property key="Active" value="true" />
+					<Property key="Visible" value="false" />
+					<Property key="ScrollAngle" value="0.392" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_resource_label" version="3.2.0">
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 100 100" name="Root" style="Overlapped">
+			<UserString key="animated" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="0 0 100 100" name="value_label" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_busy" version="3.2.0">
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 64 64" name="Root" style="Overlapped">
+			<UserString key="animated" value="true" />
+			<Property key="Visible" value="false" />
+			<Property key="Origin" value="32 32" />
+			<Widget type="SceneObjectWidget" skin="ng_common_object" name="busy_scene" position="0 0 64 64" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_underline_text_button" version="3.2.0">
+		<Widget type="XButton" skin="PanelEmpty" position="0 0 150 16" name="Root">
+			<Widget type="TextWidget" skin="nx_label_h4_underline" position="0 0 150 16" name="text" align1="Stretch">
+				<Property key="TextAlign" value="VCenter Left" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_power_progress" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 56 14" name="Root">
+			<Widget type="Widget" skin="nx_common_progress_bg" position="0 0 56 14" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 56 14" name="power_progress_fg">
+					<Widget type="Widget" skin="nx_common_progress_fg_power" position="0 0 56 14" align="Left Top">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 56 14" align="Left Top">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="10 0 3 14">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="21 0 3 14">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="32 0 3 14">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="43 0 3 14">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_power_progress_52" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 52 14" name="Root">
+			<Widget type="Widget" skin="nx_common_progress_bg" position="0 0 52 14" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 52 14" name="power_progress_fg">
+					<Widget type="Widget" skin="nx_common_progress_fg_power" position="0 0 52 14" align="Left Top">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 52 14" align="Left Top">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="9 0 3 14">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="19 0 3 14">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="29 0 3 14">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="39 0 3 14">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_power_progress_mini" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 48 12" name="Root">
+			<Widget type="Widget" skin="nx_common_progress_bg" position="0 0 48 12" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 48 12" name="power_progress_fg">
+					<Widget type="Widget" skin="nx_common_progress_fg_power" position="0 0 48 12" align="Left Top">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 48 12" align="Left Top">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="9 0 3 12">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="19 0 3 12">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="29 0 3 12">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="38 0 3 12">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_common_power_progress_40" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 40 12" name="Root">
+			<Widget type="Widget" skin="nx_common_progress_bg" position="0 0 40 12" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 40 10" name="power_progress_fg">
+					<Widget type="Widget" skin="nx_common_progress_fg_power" position="0 0 40 12" align="Left Top">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 40 12" align="Left Top">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="7 0 3 12">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="15 0 3 12">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="23 0 3 12">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_progress_delimiter" position="30 0 3 12">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

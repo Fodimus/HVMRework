@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="nx_common_panel" position="0 0 110 24" style="Overlapped">
+		<Property key="Colour" value="#969696" />
+		<Widget type="MultistateWidget" skin="nx_common_panel_mult" position="0 0 110 24" name="select">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<Property key="Multistate" value="3" />
+			<Property key="Selected" value="true" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="4 4 16 16" name="icon">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text10_autosize" position="25 5 80 16" name="caption" />
+	</Widget>
+</MyGUI>

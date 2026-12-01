@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 370 240" layer="Modal" name="_Main" align="Center">
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="0 30 370 180" name="scroll_w">
+			<Property key="CanvasSize" value="362 156" />
+			<Widget type="Widget" skin="nx_common_panel" position="6 0 358 68" name="main_panel">
+				<Widget type="Widget" skin="nx_player_cell_76" position="29 13 76 76" align="Left Top" name="user_icon" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="265 10 86 86" align="Left Top" name="arena_icon">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="122 11 200 0" align="HStretch Top" name="info_container">
+					<UserString key="MinHeight" value="50" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="122 34 100 28" align="Left Top" style="Overlapped" name="view">
+					<Property key="Caption" value="#{guild.guild_info}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="122 34 100 28" align="Left Top" style="Overlapped" name="invite">
+					<Property key="Caption" value="#{guild.invite}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="7 34 100 28" align="Left Top" style="Overlapped" name="decrease">
+					<Property key="Caption" value="#{guild.decrease}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="113 34 100 28" align="Left Top" style="Overlapped" name="increase">
+					<Property key="Caption" value="#{guild.increase}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_red_button" position="219 34 100 28" align="Left Top" style="Overlapped" name="kick">
+					<Property key="Caption" value="#{guild.kick}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_blue_button" position="219 34 100 28" align="Left Top" style="Overlapped" name="moderator">
+					<Property key="Caption" value="#{chat.moderate}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_red_button" position="219 34 100 28" align="Left Top" style="Overlapped" name="block">
+					<Property key="Caption" value="#{chat.block}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_red_button" position="219 34 100 28" align="Left Top" style="Overlapped" name="complain">
+					<Property key="Caption" value="#{chat.complain}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_red_button" position="219 34 100 28" align="Left Top" style="Overlapped" name="remove_friend">
+					<Property key="Caption" value="#{friend.remove}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="6 100 358 50" name="units_panel">
+				<Widget type="AnimatedWidget" skin="nx_common_busy" position="220 120 64 64" style="Overlapped" align="Center" name="busy" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 358 50" align="Stretch" name="units_panel_content">
+					<Widget type="TextWidget" skin="nx_label_h2" position="5 1 57 14" name="user_name">
+						<Property key="Caption" value="#{hero_info.power}" />
+						<Property key="TextAlign" value="Left Bottom" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_panel_line" position="5 16 57 26" name="power_line">
+						<Widget type="TextBox" skin="ng_label_autosize" position="4 1 32 24" name="power">
+							<Property key="TextAlign" value="Right VCenter" />
+							<Property key="FontName" value="ng_main_11" />
+							<Property key="TextColour" value="#0fe7ff" />
+						</Widget>
+						<Widget type="Widget" skin="ng_common_power_icon" position="38 3 16 20">
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="nx_common_panel_line" position="65 16 258 26" />
+					<Widget type="Widget" skin="PanelEmpty" position="65 8 258 42" name="hero_container" />
+					<Widget type="XButton" skin="nx_arena_copy" position="325 8 29 35" style="Overlapped" name="copy" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="6 160 358 130" name="challenges_panel" />
+		</Widget>
+	</Widget>
+</MyGUI>

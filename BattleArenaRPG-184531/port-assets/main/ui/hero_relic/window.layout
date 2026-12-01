@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="116 8 246 304" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{inventory.category.relic}" />
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 219 70">
+			<Widget type="ItemWidget" style="Overlapped" skin="nx_relic_51" position="6 6 51 51" name="item_container" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="70 6 130 16" name="item_label">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="70 22 130 16" name="item_tag">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 119 219 131">
+			<Widget type="TextWidget" skin="ng_label_autosize" position="6 10 207 111" name="item_desc_label">
+				<Property key="FontName" value="ng_main_12" />
+				<Property key="TextAlign" value="Left Top" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="13 258 219 28" style="Overlapped" name="unequip">
+			<Property key="Caption" value="#{inventory.relic.remove_caption}" />
+		</Widget>
+	</Widget>
+</MyGUI>

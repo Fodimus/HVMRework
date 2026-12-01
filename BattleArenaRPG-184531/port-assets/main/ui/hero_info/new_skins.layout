@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="images/scenes/hero_info/back_hero" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 480 320" name="background_obj" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Depth" value="1" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="184 200 112 53" name="hero_stand">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h1" position="120 5 240 20" name="header" align="Top Left">
+				<Property key="Caption" value="#{hero_skin.unlocked_header}" />
+				<Property key="TextColour" value="#ffea70" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h2" position="120 25 240 20" name="name" align="Top Left" />
+			<Widget type="MaskTextWidget" skin="nx_label_h2" position="120 45 240 20" name="skin_name" align="Top Left" />
+			<Widget type="MaskTextWidget" skin="nx_label_h3" position="120 66 240 20" name="type" align="Top Left" />
+			<Widget type="Widget" skin="PanelEmpty" position="120 110 240 130" name="tap_hero">
+				<Property key="NeedMouse" value="true" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 240 130" name="anim_scene_w" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Depth" value="2" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 240 130" name="hero_scene" align="Top Left" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Depth" value="1" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="120 235 240 0" name="hero_desc_attribs">
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="200 252 80 25" style="Overlapped" name="green_btn">
+				<Property key="Caption" value="#{hero_skin.unlocked_button}" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h4" position="120 285 240 20" name="status" align="Top Left">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_big_pointer_left" position="26 137 29 49" name="prev_button" align="Top Left" style="Overlapped">
+				<UserString key="ClickSound" value="tap_gui" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_big_pointer_right" position="426 137 29 49" name="nex_button" align="Top Left" style="Overlapped">
+				<UserString key="ClickSound" value="tap_gui" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

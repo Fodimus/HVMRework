@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 70 70" name="Root" style="Overlapped">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 70 70" name="reward" />
+		<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="-7 49 70 14" name="x_value" align="Bottom HStretch">
+			<Property key="FontName" value="ng_main_14_ol" />
+			<Property key="TextOutlineColour" value="#000000" />
+			<Property key="TextAlign" value="Right Bottom" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="45 1 22 28" name="pass_badge" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="22 25 25 19" name="tick" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<Property key="Depth" value="100" />
+		</Widget>
+	</Widget>
+</MyGUI>

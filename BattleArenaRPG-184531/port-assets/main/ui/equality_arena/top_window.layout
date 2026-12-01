@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 360 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 117 27" name="goto_daily_top">
+				<Property key="Caption" value="#{eq_arena.daily_top}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="117 0 117 27" name="goto_season_top">
+				<Property key="Caption" value="#{eq_arena.season_top}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 30 474 284" name="window_content" />
+	</Widget>
+</MyGUI>

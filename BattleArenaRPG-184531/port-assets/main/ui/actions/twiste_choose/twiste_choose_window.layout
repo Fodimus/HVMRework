@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="23 0 434 320" name="bg_frame">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h1_gold" position="167 25 146 18" name="title" style="Overlapped">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="TextOutlineColour" value="#38270a" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="fortune_blue_panel_bg" position="50 50 380 32" name="top_panel" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Multistate" value="1" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="4 0 32 32" name="ticket_icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="ng_label_autosize" position="42 0 190 30">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{twiste_choose.wnd.how_get_ticket}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="WordWrap" value="true" />
+					<Property key="TextOutlineColour" value="#38270a" />
+				</Widget>
+				<Widget type="MultistateWidget" skin="fortune_dark_bg" position="242 5 46 22" name="tickets_panel" style="Overlapped">
+					<Property key="Multistate" value="1" />
+					<Widget type="MultistateWidget" skin="frame_panel_av2" position="0 0 46 22" name="stroke_tickets_panel">
+						<Property key="Multistate" value="1" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 2 24 18" name="lb" style="Overlapped">
+						<Property key="TextOutlineColour" value="#191919" />
+						<Property key="TextAlign" value="Right VCenter" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="26 2 18 18" name="icon">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Image" value="icons.currency.twiste_tickets_common" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_animated_gold_button" position="294 5 80 23" style="Overlapped" name="packs_btn">
+					<Property key="TextOutlineColour" value="#191919" />
+					<Property key="Caption" value="#{twiste_choose.name_packs}" />
+					<Widget type="Widget" skin="nx_common_red_dot" position="68 0 11 11" name="notification" style="Overlapped">
+						<Property key="Visible" value="false" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="MultistateWidget" skin="fortune_dark_bg" position="89 82 302 190" name="fortune_panel" style="Overlapped">
+				<Property key="Multistate" value="1" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 4 294 182" name="container" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="23 4 434 320" name="bg_frame_top" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="183 272 114 32" style="Overlapped" name="spin_bnt">
+				<Property key="StateSelected" value="false" />
+				<Widget type="TextWidget" skin="nx_label_h4_ol" position="0 0 114 32" name="lb">
+					<Property key="TextOutlineColour" value="#191919" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 8 16 16" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.currency.twiste_tickets_common" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="ng_settings_checkbox" position="304 279 21 17" name="checkbox" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_label_h4_ol" position="328 279 70 17" name="checkbox_lb" style="Overlapped">
+				<Property key="TextOutlineColour" value="#191919" />
+				<Property key="Caption" value="#{twiste_choose.wnd.multy_lb}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="4 4 70 26" name="timer_panel" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2_blue" position="24 0 38 24" name="timer_lb">
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextOutlineColour" value="#191919" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 4 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

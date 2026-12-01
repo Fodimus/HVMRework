@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 454 74" name="root">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel" position="20 0 414 74" name="background">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 454 74" name="hero_root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_hero_cell_with_level" position="27 0 73 73" name="hero_cell">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h1" position="127 8 200 19" name="hero_name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="127 32 85 18" name="progress">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#ffb733" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 1 85 16" name="lost_time">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="127 53 136 12" name="income">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_red_button" position="316 24 100 28" name="retrieve" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_red_dot" position="87 1 11 11" name="notification" />
+				<Property key="Caption" value="#{mercenary.retrieve}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

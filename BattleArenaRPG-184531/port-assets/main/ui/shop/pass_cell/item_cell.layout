@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 148 98">
+		<Widget type="XButton" skin="nx_common_blue_panel_push_btn_v2" style="Overlapped" position="0 0 148 98" align="Stretch" name="button">
+			<Property key="CancelScroll" value="false" />
+			<Widget type="TextWidget" skin="nx_label_h2_autosize_color" position="6 3 136 22" name="name">
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="ItemWidget" skin="nx_item_51x46" position="48 30 51 46" name="item_container" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="22 70 120 22" name="price">
+				<UserString key="MaxWidth" value="120" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_shop_strike_line" position="98 76 22 13" name="line_strike" style="Overlapped">
+				<UserString key="LineBorder" value="2" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="4 70 64 22" name="reamans_count">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_gold" position="6 76 136 14" name="problem_label" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 18 18" name="action_notification" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.action_green_icon" />
+			<Property key="Visible" value="false" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 0 18 18" name="action_notification_text" style="Overlapped">
+				<Property key="Caption" value="#{%}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 148 98" name="lock_tap">
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 473 320" align="Stretch">
+		<Widget type="Widget" skin="nx_common_panel" position="18 34 437 32" align="Stretch" />
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="20 36 106 26" name="resource_panel" align="Left Top">
+			<Widget type="TextBox" skin="nx_label_h2" position="26 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_currency" style="Overlapped">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="80 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="tournament_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="130 35 330 26" align="Left Top">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{tournament.sale.info_descr}" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" name="items_list" position="15 64 458 218" align="Stretch">
+			<Property key="CanvasSize" value="447 248" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="178 282 105 26" style="Overlapped" name="activate">
+			<UserString key="PressSound" value="tap_gui" />
+			<Property key="Caption" value="#{ACTIVATE}" />
+		</Widget>
+	</Widget>
+</MyGUI>

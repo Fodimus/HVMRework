@@ -1,0 +1,170 @@
+wall_seconds	combat_tick	wave	event	detail
+0.002			opened	
+0.015			initial-wallet	100/30/0/False/0,0,0///2,2,2
+1.129			frame	episode-world
+1.795			pointer-down	WorldChapter1 xy=390,283 hit=WorldChapter1 handler=WorldChapter1
+1.805			button	WorldChapter1
+2.581			frame	episode-region
+3.089			pointer-down	Stage1 xy=1057,581 hit=Stage1 handler=Stage1
+3.091			button	Stage1
+3.765			frame	episode-details
+4.269			pointer-down	EpisodeSelectSquad xy=975,83 hit=EpisodeSelectSquad handler=EpisodeSelectSquad
+4.273			frame	episode-select-pressed
+4.426			button	EpisodeSelectSquad
+5.166			frame	episode-squad
+5.930			pointer-down	Hero2 xy=442,591 hit=Hero2 handler=Hero2
+5.932			button	Hero2
+6.634			pointer-down	Hero1 xy=718,591 hit=Hero1 handler=Hero1
+6.635			button	Hero1
+7.325			pointer-down	Hero45 xy=580,591 hit=Hero45 handler=Hero45
+7.327			button	Hero45
+8.071			frame	episode-squad-ready
+8.574			pointer-down	StartBattle xy=1113,77 hit=StartBattle handler=StartBattle
+8.576			button	StartBattle
+9.074	10	1	wave-visible	1
+9.077	10	1	energy	visible-wave 2=0.0/1000.0 45=0.0/1000.0 1=0.0/1000.0
+9.079	10	1	health	visible-wave 2=511.0/511.0 45=479.0/479.0 1=671.0/671.0
+9.107	10	1	portrait	2/False/0.0/1000.0
+9.109	10	1	portrait	45/False/0.0/1000.0
+9.125	10	1	portrait	1/False/0.0/1000.0
+10.316	50	1	frame	episode-wave-1
+10.318	50	1	energy	approach 2=0.0/1000.0 45=0.0/1000.0 1=0.0/1000.0
+10.319	50	1	health	approach 2=511.0/511.0 45=479.0/479.0 1=671.0/671.0
+10.986	70	1	pointer-down	EpisodePause xy=1308,699 hit=EpisodePause handler=EpisodePause
+10.989	70	1	button	EpisodePause
+11.500	70	1	frame	episode-pause
+12.254	70	1	pointer-down	EpisodeResume xy=819,198 hit=EpisodeResume handler=EpisodeResume
+12.257	70	1	button	EpisodeResume
+12.547	78	1	damage	168->1 slot=3 skill=10182 amount=25.0 hp=646.0
+12.960	91	1	damage	1->168 slot=1 skill=11 amount=39.0 hp=78.0
+13.218	99	1	damage	2->168 slot=1 skill=21 amount=40.0 hp=38.0
+13.350	103	1	damage	45->168 slot=1 skill=451 amount=38.0 hp=0.0
+13.359	103	1	death	45->168 slot=1 skill=451 amount=0.0 hp=0.0
+15.020	153	1	damage	108->2 slot=1 skill=10008 amount=29.0 hp=482.0
+15.023	153	1	damage	108->45 slot=2 skill=10008 amount=28.0 hp=451.0
+15.985	182	1	damage	1->108 slot=2 skill=11 amount=39.0 hp=78.0
+16.350	193	1	damage	2->108 slot=2 skill=21 amount=40.0 hp=38.0
+16.587	200	1	damage	45->108 slot=2 skill=451 amount=38.0 hp=0.0
+16.593	200	1	death	45->108 slot=2 skill=451 amount=0.0 hp=0.0
+16.678	200	2	wave	2
+16.704	200	2	energy	engine-wave 2=355.1/1000.0 45=952.6/1000.0 1=314.7/1000.0
+16.705	200	2	health	engine-wave 2=482.0/511.0 45=451.0/479.0 1=646.0/671.0
+21.003	200	2	wave-visible	2
+21.005	200	2	energy	visible-wave 2=355.1/1000.0 45=952.6/1000.0 1=314.7/1000.0
+21.007	200	2	health	visible-wave 2=482.0/511.0 45=451.0/479.0 1=646.0/671.0
+22.342	240	2	frame	episode-wave-2
+22.344	240	2	energy	approach 2=355.1/1000.0 45=952.6/1000.0 1=314.7/1000.0
+22.345	240	2	health	approach 2=482.0/511.0 45=451.0/479.0 1=646.0/671.0
+23.205	265	2	portrait	45/True/1000.0/1000.0
+23.608	278	2	damage	45->168 slot=1 skill=451 amount=39.0 hp=78.0
+23.645	279	2	damage	2->168 slot=1 skill=21 amount=40.0 hp=38.0
+24.042	291	2	damage	1->168 slot=1 skill=11 amount=38.0 hp=0.0
+24.044	291	2	death	1->168 slot=1 skill=11 amount=0.0 hp=0.0
+24.047	291	2	damage	1->168 slot=2 skill=11 amount=39.0 hp=78.0
+26.112	353	2	damage	108->2 slot=1 skill=10008 amount=29.0 hp=453.0
+26.116	353	2	damage	108->45 slot=2 skill=10008 amount=28.0 hp=423.0
+26.119	353	2	damage	108->1 slot=3 skill=10008 amount=28.0 hp=618.0
+26.609	368	2	damage	45->168 slot=2 skill=451 amount=39.0 hp=39.0
+26.675	370	2	damage	2->168 slot=2 skill=21 amount=39.0 hp=0.0
+26.677	370	2	death	2->168 slot=2 skill=21 amount=0.0 hp=0.0
+26.773	372	2	portrait	2/True/1000.0/1000.0
+26.777	372	2	pointer-down	Ultimate2 xy=494,94 hit=Ultimate2 handler=Ultimate2
+26.779	372	2	button	Ultimate2
+26.832	372	2	ultimate	20
+26.850	375	2	portrait	2/False/0.0/1000.0
+27.411	392	2	pointer-down	Ultimate45 xy=669,94 hit=Ultimate45 handler=Ultimate45
+27.412	392	2	button	Ultimate45
+27.419	392	2	ultimate	450
+27.442	393	2	damage	2->108 slot=3 skill=20 amount=75.0 hp=42.0
+27.461	393	2	portrait	45/False/0.0/1000.0
+27.676	400	2	damage	117->1 slot=3 skill=10019 amount=31.0 hp=587.0
+27.744	402	2	damage	2->108 slot=3 skill=20 amount=42.0 hp=0.0
+27.747	402	2	death	2->108 slot=3 skill=20 amount=0.0 hp=0.0
+28.042	411	2	damage	2->117 slot=4 skill=20 amount=76.0 hp=135.0
+28.379	421	2	damage	2->117 slot=4 skill=20 amount=76.0 hp=59.0
+28.416	422	2	heal	45->2 slot=1 skill=450 amount=47.0 hp=500.0
+28.420	422	2	heal	45->45 slot=2 skill=450 amount=47.0 hp=470.0
+28.423	422	2	heal	45->1 slot=3 skill=450 amount=47.0 hp=634.0
+28.680	430	2	damage	2->117 slot=4 skill=20 amount=59.0 hp=0.0
+28.692	430	2	death	2->117 slot=4 skill=20 amount=0.0 hp=0.0
+28.739	430	2	heal	45->2 slot=1 skill=450 amount=11.0 hp=511.0
+28.742	430	2	heal	45->45 slot=2 skill=450 amount=9.0 hp=479.0
+28.744	430	2	heal	45->1 slot=3 skill=450 amount=37.0 hp=671.0
+28.765	430	3	wave	3
+28.766	430	3	energy	engine-wave 2=600.0/1000.0 45=0.0/1000.0 1=990.2/1000.0
+28.784	430	3	health	engine-wave 2=511.0/511.0 45=479.0/479.0 1=671.0/671.0
+33.096	430	3	wave-visible	3
+33.098	430	3	energy	visible-wave 2=600.0/1000.0 45=0.0/1000.0 1=990.2/1000.0
+33.100	430	3	health	visible-wave 2=511.0/511.0 45=479.0/479.0 1=671.0/671.0
+34.437	470	3	frame	episode-wave-3
+34.439	470	3	energy	approach 2=600.0/1000.0 45=150.0/1000.0 1=990.2/1000.0
+34.441	470	3	health	approach 2=511.0/511.0 45=479.0/479.0 1=671.0/671.0
+34.869	483	3	damage	45->19 slot=1 skill=451 amount=39.0 hp=870.0
+35.236	483	3	dialogue	Вы зашли на нашу территорию
+35.238	483	3	frame	episode-dialog-1
+36.142	483	3	pointer-down	EpisodeDialogNext xy=628,81 hit=EpisodeDialogNext handler=EpisodeDialogNext
+36.143	483	3	button	EpisodeDialogNext
+36.506	483	3	dialogue	Используйте все способности
+36.508	483	3	frame	episode-dialog-2
+37.410	483	3	pointer-down	EpisodeDialogNext xy=628,81 hit=EpisodeDialogNext handler=EpisodeDialogNext
+37.412	483	3	button	EpisodeDialogNext
+37.445	484	3	damage	2->19 slot=1 skill=21 amount=59.0 hp=811.0
+37.812	495	3	damage	19->1 slot=3 skill=191 amount=18.0 hp=653.0
+37.822	495	3	portrait	1/True/1000.0/1000.0
+37.913	498	3	damage	1->19 slot=1 skill=11 amount=39.0 hp=772.0
+39.179	536	3	damage	168->1 slot=3 skill=10182 amount=13.0 hp=640.0
+39.747	553	3	pointer-down	Ultimate1 xy=844,94 hit=Ultimate1 handler=Ultimate1
+39.749	553	3	button	Ultimate1
+39.762	553	3	ultimate	10
+39.789	554	3	portrait	1/False/0.0/1000.0
+40.410	573	3	damage	45->168 slot=2 skill=451 amount=39.0 hp=78.0
+40.444	574	3	damage	2->168 slot=2 skill=21 amount=40.0 hp=38.0
+40.544	577	3	damage	1->19 slot=1 skill=10 amount=134.0 hp=638.0
+40.546	577	3	damage	1->168 slot=2 skill=10 amount=38.0 hp=0.0
+40.571	577	3	death	1->168 slot=2 skill=10 amount=0.0 hp=0.0
+40.592	577	3	damage	1->108 slot=3 skill=10 amount=117.0 hp=0.0
+40.593	577	3	death	1->108 slot=3 skill=10 amount=0.0 hp=0.0
+40.746	583	3	damage	108->2 slot=1 skill=10008 amount=14.0 hp=497.0
+40.748	583	3	damage	108->45 slot=2 skill=10008 amount=14.0 hp=465.0
+40.750	583	3	damage	108->1 slot=3 skill=10008 amount=14.0 hp=626.0
+43.138	654	3	portrait	2/True/1000.0/1000.0
+43.285	659	3	damage	1->19 slot=1 skill=11 amount=39.0 hp=599.0
+43.484	665	3	damage	45->19 slot=1 skill=451 amount=39.0 hp=560.0
+43.513	666	3	damage	2->19 slot=1 skill=21 amount=40.0 hp=520.0
+44.581	698	3	damage	19->1 slot=3 skill=191 amount=18.0 hp=608.0
+46.379	750	3	damage	1->19 slot=1 skill=11 amount=39.0 hp=481.0
+46.654	756	3	damage	45->19 slot=1 skill=451 amount=39.0 hp=442.0
+46.656	757	3	damage	2->19 slot=1 skill=21 amount=40.0 hp=402.0
+47.846	794	3	damage	19->1 slot=3 skill=190 amount=103.0 hp=505.0
+49.612	847	3	damage	45->19 slot=1 skill=451 amount=39.0 hp=363.0
+49.645	848	3	damage	2->19 slot=1 skill=21 amount=40.0 hp=323.0
+50.279	867	3	damage	19->1 slot=3 skill=191 amount=18.0 hp=487.0
+52.644	938	3	damage	45->19 slot=1 skill=451 amount=39.0 hp=284.0
+52.677	939	3	damage	2->19 slot=1 skill=21 amount=40.0 hp=244.0
+52.918	946	3	portrait	1/True/1000.0/1000.0
+53.310	958	3	damage	19->1 slot=3 skill=191 amount=18.0 hp=469.0
+53.376	960	3	damage	1->19 slot=1 skill=11 amount=39.0 hp=205.0
+55.144	1013	3	portrait	45/True/1000.0/1000.0
+55.678	1029	3	damage	45->19 slot=1 skill=451 amount=39.0 hp=166.0
+55.710	1030	3	damage	2->19 slot=1 skill=21 amount=40.0 hp=126.0
+56.409	1051	3	damage	1->19 slot=1 skill=11 amount=39.0 hp=87.0
+56.743	1061	3	damage	19->1 slot=3 skill=191 amount=18.0 hp=451.0
+58.710	1120	3	damage	45->19 slot=1 skill=451 amount=39.0 hp=48.0
+58.745	1121	3	damage	2->19 slot=1 skill=21 amount=40.0 hp=8.0
+59.377	1140	3	damage	19->1 slot=3 skill=191 amount=18.0 hp=433.0
+59.445	1142	3	damage	1->19 slot=1 skill=11 amount=8.0 hp=0.0
+59.453	1142	3	death	1->19 slot=1 skill=11 amount=0.0 hp=0.0
+59.465	1142	3	finished	Victory
+59.479	1142	3	energy	finished 2=1000.0/1000.0 45=1000.0/1000.0 1=1000.0/1000.0
+59.480	1142	3	health	finished 2=497.0/511.0 45=465.0/479.0 1=433.0/671.0
+59.507	1142	3	portrait	2/False/1000.0/1000.0
+59.509	1142	3	portrait	45/False/1000.0/1000.0
+59.510	1142	3	portrait	1/False/1000.0/1000.0
+60.680	1142	3	result-open	
+61.255	1142	3	frame	episode-victory-reveal
+62.621	1142	3	frame	episode-victory
+63.624	1142	3	pointer-down	Next xy=1065,62 hit=Next handler=Next
+63.628	1142	3	frame	episode-next-pressed
+63.779	1142	3	button	Next
+64.836	1142	3	frame	episode-return
+64.838	1142	3	saved	1000/30/0/True/1,1,1/1/1/2,2,2

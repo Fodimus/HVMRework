@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Stretch">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_rune_content_bg" position="12 32 266 272" align="Left Top" />
+		<Widget type="Widget" skin="PanelEmpty" position="12 32 273 270" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h3" position="10 2 250 16" align="Left Top" name="choose_lb">
+				<Property key="Caption" value="#{rune.sell.choose_rune}" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ScrollList" skin="nx_common_v_list" position="6 18 266 250" name="runes_list" align="Left Top">
+				<UserString key="ClickAddSound" value="tap_gui" />
+				<UserString key="ClickRemoveSound" value="tap_gui" />
+				<Property key="CanvasSize" value="266 250" />
+				<Property key="SubItemsCount" value="6" />
+				<UserString key="SubItemsCount" value="6" />
+				<Property key="ItemSize" value="44" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_rune_content_bg" position="284 32 184 272" align="HStretch Top">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 184 80" align="Left Top" name="rune_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="9 2 166 16" align="Left Top" name="rune_name">
+					<Property key="Caption" value="#{rune.sell.choose_rune}" />
+				</Widget>
+				<Widget type="Widget" skin="add_rune_cell_with_minus" position="7 20 51 51" align="Left Top" name="rune_item" style="Overlapped" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="65 30 110 16" align="Left Top" name="rune_count">
+					<Property key="TextAlign" value="Left Top" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_autosize" position="65 46 95 16" align="Left Top" name="rune_price">
+					<Property key="TextAlign" value="Left Top" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="100 42 21 21" name="spark">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="2 96 180 120" align="Left Top" name="all_spark">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="2 2 166 16" align="Left Top" name="rune_name">
+					<Property key="Caption" value="#{rune.sell.take_can_lb}" />
+				</Widget>
+				<Widget type="ItemWidget" skin="nx_item_38x33" position="24 25 38 33" name="spark_1" />
+				<Widget type="ItemWidget" skin="nx_item_38x33" position="71 25 38 33" name="spark_2" />
+				<Widget type="ItemWidget" skin="nx_item_38x33" position="118 25 38 33" name="spark_3" />
+				<Widget type="ItemWidget" skin="nx_item_38x33" position="24 73 38 33" name="spark_4" />
+				<Widget type="ItemWidget" skin="nx_item_38x33" position="71 73 38 33" name="spark_5" />
+				<Widget type="ItemWidget" skin="nx_item_38x33" position="118 73 38 33" name="spark_6" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 80 184 180" align="Left Top" name="result_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="7 4 170 16" align="Left Top" name="rune_name">
+					<Property key="Caption" value="#{rune.sell.take_lb}" />
+				</Widget>
+				<Widget type="ItemWidget" skin="nx_item_44x39" position="70 28 44 39" name="res_spark">
+					<Property key="InheritsPick" value="false" />
+					<UserString key="drop_to" value="titans_items" />
+					<UserString key="dnt_destroy" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="7 76 170 16" align="Left Top">
+					<Property key="Caption" value="#{rune.sell.amount_lb}" />
+				</Widget>
+				<Widget type="TextInput" skin="ng_chat_msg_edit" position="10000 0 1 1" name="message_edit">
+					<Property key="MaxTextLength" value="100" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_minus" position="7 122 28 28" style="Overlapped" name="decrement" />
+				<Widget type="Widget" skin="nx_common_panel_line" position="7 96 170 25" name="count_label_panel">
+					<Widget type="TextBox" skin="nx_label_h3_blue" position="5 0 160 25" name="count">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_plus" position="150 122 28 28" style="Overlapped" name="increment" />
+				<Widget type="ScrollBar" skin="ng_settings_scroll_bar" position="37 123 110 24" name="slider_count">
+					<Property key="Range" value="101" />
+					<Property key="RangePosition" value="50" />
+					<Property key="MoveToClick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="7 238 170 28" style="Overlapped" align="Bottom Right" name="sale_btn">
+				<Property key="Caption" value="#{rune.sell.do_sell}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

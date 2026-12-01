@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_window_with_action" position="-42 0 282 128" layer="Modal" align="Center">
+		<Widget type="Widget" skin="PanelEmpty" position="32 4 176 22" name="caption_cont">
+			<Widget type="TextWidget" skin="ng_label_autosize" position="0 0 170 22" name="wnd_caption">
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_17_ol" />
+				<Property key="TextColour" value="#ffffff" />
+				<Property key="TextOutlineColour" value="#011b2d" />
+				<UserString key="MaxWidth" value="156" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 1 20 20" name="attempts_icon" style="Overlapped">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="10 34 220 53">
+			<Widget type="TextWidget" skin="nx_label_h4" position="0 8 220 15" name="more">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="0 22 220 15" name="full">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="46 4 65 26" name="action_timer">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="3 3 18 18" name="image_timer">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.action_green_icon" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="3 2 18 18" name="action_notification_text" style="Overlapped">
+				<Property key="Caption" value="#{x2}" />
+				<Property key="TextOutlineColour" value="#3d583d" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="24 1 36 24" name="timer_caption">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{OK}" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="80 90 80 28" style="Overlapped" align="Left Bottom" name="buy_button">
+			<Widget type="TextWidget" skin="ng_label_autosize" position="0 2 60 20" name="btn_lb_1">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 3 20 20" name="btn_icon" style="Overlapped">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="0 2 60 20" name="btn_lb_2">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

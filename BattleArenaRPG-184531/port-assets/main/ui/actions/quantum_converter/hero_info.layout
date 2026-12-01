@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 423 280" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{quantum_converter_info.caption}" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="13 41 397 26">
+			<Widget type="TextWidget" skin="nx_label_h3" position="5 0 387 26" name="header">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="13 68 410 205" name="scroll_w">
+			<Property key="ItemSize" value="56" />
+			<Property key="SubItemsCount" value="3" />
+		</Widget>
+	</Widget>
+</MyGUI>

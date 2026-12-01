@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextBox" skin="nx_label_h1" position="86 2 363 26" name="window_caption" align="Top HStretch">
+			<Property key="Caption" value="#{SETUP_TEAM}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ScrollList" skin="nx_heroes_h_list" position="283 36 228 37" name="hero_choose_enemies">
+			<Property key="ItemSize" value="34" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_skin_left_sq" position="4 224 85 37">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#7bafc7" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="4 15 77 20" name="power_panel">
+				<Widget type="Widget" skin="ng_common_power_icon" position="3 2 10 14" />
+				<Widget type="TextBox" skin="nx_label_h3" position="16 2 58 18" name="power_caption">
+					<Property key="TextAlign" value="Left Top" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 256 468 60" align="Bottom HStretch" name="bottom_area">
+			<Widget type="Widget" skin="PanelEmpty" position="5 4 82 52" name="pet_container">
+				<Widget type="Widget" skin="nx_common_panel_line" position="4 14 62 26" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="90 18 286 26" />
+			<Widget type="Widget" skin="PanelEmpty" position="96 0 272 60" name="selected_heroes" />
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="381 8 80 41" name="next" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_blades" position="28 9 24 20">
+					<Property key="InheritsState" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="380 8 86 42" name="auto_block">
+				<Property key="Visible" value="false" />
+				<Widget type="XButton" skin="nx_common_gray_gold_button" position="0 0 54 41" name="auto_next" style="Overlapped">
+					<Widget type="Widget" skin="nx_common_blades" position="15 9 24 20">
+						<Property key="InheritsState" value="true" />
+						<Property key="NeedMouse" value="false" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="54 0 32 42" name="auto_panel">
+					<Widget type="TextBox" skin="nx_label_h3" position="0 0 32 16">
+						<Property key="Caption" value="#{AUTO_PLAY}:" />
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+					<Widget type="Widget" skin="ng_settings_checkbox" position="6 17 21 17" name="auto_status">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

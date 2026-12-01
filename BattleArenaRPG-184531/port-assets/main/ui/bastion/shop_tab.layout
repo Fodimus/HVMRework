@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320">
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 26 468 282">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="6 6 456 32">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 4 102 26" name="resource_panel" align="Left Top">
+					<Widget type="TextBox" skin="nx_label_h2" position="12 2 68 20" name="label">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="VCenter Right" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_currency" style="Overlapped">
+						<UserString key="PressSound" value="" />
+						<UserString key="ClickSound" value="" />
+						<Property key="Visible" value="false" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="82 3 22 18" name="icon">
+						<Property key="InheritsPick" value="true" />
+						<UserString key="resource" value="bastion_soul" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" position="108 4 240 26">
+					<Widget type="TextBox" skin="nx_label_h3" position="0 1 240 24" name="refresh_label">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_green_button" style="Overlapped" position="354 3 102 26" name="refresh">
+					<Property key="Caption" value="#{shop.refresh_for}" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" name="items_list" position="12 68 466 208">
+			<Property key="CanvasSize" value="456 248" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="185 278 110 26" style="Overlapped" name="activate">
+			<UserString key="PressSound" value="tap_gui" />
+			<Property key="Caption" value="#{ACTIVATE}" />
+		</Widget>
+	</Widget>
+</MyGUI>

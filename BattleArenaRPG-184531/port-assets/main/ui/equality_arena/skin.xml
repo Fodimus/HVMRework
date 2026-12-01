@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="eq_arena_step" size="19 10" texture="ui/equality_arena/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 19 10" align="Stretch">
+			<State name="normal" offset="1 145 19 10" texture="ui/equality_arena/atlas.nxi" variant="true" />
+			<State name="normal_1" offset="1 145 19 10" texture="ui/equality_arena/atlas.nxi" variant="true" />
+			<State name="normal_2" offset="1 133 19 10" texture="ui/equality_arena/atlas.nxi" variant="true" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="eq_arena_column" size="30 32" texture="ui/equality_arena/atlas.nxi" variant="true">
+		<Property key="NeedMouse" value="false" />
+		<BasisSkin type="SubSkin" offset="0 0 30 13" align="Left Top">
+			<State name="normal" offset="1 1 30 13" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 13 30 9" align="Stretch">
+			<State name="normal" offset="1 14 30 9" />
+		</BasisSkin>
+		<BasisSkin type="SubSkin" offset="0 22 30 10" align="Right Bottom">
+			<State name="normal" offset="1 23 30 10" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_item_frame_21x19" size="21 19" texture="ui/equality_arena/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 21 19" align="Stretch">
+			<State name="normal" offset="1 35 21 19" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="eq_arena_step_frame_1" size="20 10" texture="ui/equality_arena/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 20 10" align="Stretch">
+			<State name="normal" offset="1 94 20 10" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="eq_arena_step_frame_2" size="20 10" texture="ui/equality_arena/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 20 10" align="Stretch">
+			<State name="normal" offset="1 106 20 10" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="nx_item_mask_15x14" size="15 14" texture="ui/equality_arena/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 15 14" align="Stretch" skip="DelayedKeepAspectOverrideMaskSubSkin">
+			<State name="normal" offset="4 57 15 14" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedKeepAspectOverrideMaskSubSkin" offset="1 1 15 14" align="Stretch" override_mask="busy.item_bg">
+			<State name="normal" offset="4 57 15 14" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 15 14" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="choose_tick_mini" size="16 13" texture="ui/equality_arena/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 16 13" align="Stretch">
+			<State name="normal" offset="1 118 16 13" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="eq_arena_line" size="1 1" texture="ui/equality_arena/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 1 1" align="Stretch">
+			<State name="normal" offset="24 35 1 1" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="eq_arena_selection" size="13 13" texture="ui/equality_arena/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 6 6" align="Top Left">
+			<State name="normal" offset="1 157 6 6" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="6 0 1 6" align="HStretch Top">
+			<State name="normal" offset="7 157 1 6" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="7 0 6 6" align="Right Top">
+			<State name="normal" offset="8 157 6 6" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 6 6 1" align="VStretch Left">
+			<State name="normal" offset="1 163 6 1" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="6 6 1 1" align="HStretch VStretch">
+			<State name="normal" offset="7 163 1 1" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="7 6 6 1" align="Right VStretch">
+			<State name="normal" offset="8 163 6 1" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="0 7 6 6" align="Bottom Left">
+			<State name="normal" offset="1 164 6 6" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="6 7 1 6" align="HStretch Bottom">
+			<State name="normal" offset="7 164 1 6" />
+		</BasisSkin>
+		<BasisSkin type="MaskSubSkin" offset="7 7 6 6" align="Right Bottom">
+			<State name="normal" offset="8 164 6 6" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="icon_help" size="17 17" texture="ui/equality_arena/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 17 17" align="Stretch">
+			<State name="normal" offset="1 75 17 17" />
+		</BasisSkin>
+	</Resource>
+</MyGUI>

@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_player_cell_76" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 76 76" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="16 11 44 44" align="Stretch" name="_icon">
+				<Property key="InheritsState" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44_sq" position="16 11 44 44" align="Stretch" name="_icon_sq">
+				<Property key="InheritsState" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_player_cell_frame_76" align="Stretch" position="0 0 76 76" name="_frame" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_player_level_star" position="47 36 22 23" name="_level" align="Right Top">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_player_cell_76_mirror" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 76 76" name="Root">
+			<UserString key="mirror" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="16 11 44 44" align="Stretch" name="_icon">
+				<Property key="InheritsState" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44_sq" position="16 11 44 44" align="Stretch" name="_icon_sq">
+				<Property key="InheritsState" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_player_cell_frame_76" position="0 0 76 76" name="_frame" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_player_level_star" position="0 40 22 23" name="_level" align="Left Top">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_player_cell_35" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 35 35" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_24" position="6 4 24 25" align="Stretch" name="_icon">
+				<Property key="InheritsState" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_player_cell_frame_35" position="0 0 35 35" name="_frame" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_player_level_star_nano" position="21 20 14 13" name="_level" align="Right Bottom">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_player_cell_30" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 30 30" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_24" position="4 2 24 25" align="Stretch" name="_icon">
+				<Property key="InheritsState" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_player_cell_frame_35" position="0 0 30 30" name="_frame" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_player_cell_30_sq" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 30 30" name="Root">
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44_sq" position="4 3 22 22" align="Stretch" name="_icon">
+				<Property key="InheritsState" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_player_cell_frame_35" position="0 0 30 30" name="_frame" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_player_avatar_50" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 50 50" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="4 4 43 43" name="_icon" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedMouse" value="false" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="0 0 50 50" name="_frame" align="Stretch">
+				<Property key="Multistate" value="0" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_player_avatar_50_sq" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 50 50" name="Root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44_sq" position="6 6 40 40" name="_icon" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedMouse" value="false" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_main_avatar_frame_sq" position="0 0 50 50" name="_frame" align="Stretch">
+				<Property key="Multistate" value="0" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

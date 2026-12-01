@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 452 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="nx_common_panel_line" style="Overlapped" position="4 4 90 26" name="timer_panel">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2_blue" position="32 0 38 24" name="time_left">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="95 4 262 26">
+			<Property key="Caption" value="#{titans_pve.quest_wnd.title}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 440 281" align="Stretch" name="quests_bg" />
+		<Widget type="Widget" skin="PanelEmpty" position="6 30 440 53" align="Stretch" name="top_panel">
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 428 41" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 6 425 41" align="Top Left" name="pass_panel">
+				<Widget type="Widget" skin="PanelEmpty" position="4 3 327 34" name="benefit_container" align="HCenter Top">
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="11 2 30 30" name="icon">
+						<Property key="InheritsPick" value="true" />
+						<OverrideType value="DelayedImageWidget" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h2_autosize" position="58 0 268 34" name="lable">
+						<Property key="WordWrap" value="true" />
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="331 6 92 30" name="purchase_battle_pass" style="Overlapped" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 30 462 293" name="page" align="HCenter Top">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ScrollList" skin="nx_common_v_list" position="6 53 440 222" name="list">
+				<Property key="CanvasSize" value="440 220" />
+				<Property key="ScrollBounds" value="0" />
+				<Property key="ItemSize" value="62" />
+				<Property key="SubItemsCount" value="1" />
+				<Property key="ContentMargins" value="0 2 0 2" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

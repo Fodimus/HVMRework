@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="none" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/actions/bg/hero_deal_black_fr" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_list_v_gradient" position="80 5 320 43" align="Stretch" name="list_gradient">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="false" />
+				<Widget type="Widget" skin="nx_stroke_gradient" position="0 -1 320 11" align="Top HStretch" name="stroke_gradient_up" />
+				<Widget type="Widget" skin="nx_stroke_gradient" position="0 40 320 11" align="Bottom HStretch" name="stroke_gradient_down" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="2 4 90 26" name="timer_panel">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.clock_battle_icon" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="26 1 40 24" name="timer">
+					<Property key="TextAlign" value="Center" />
+					<Property key="TextOutlinexColour" value="#000000" />
+				</Widget>
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h1" position="90 10 300 15" name="header" align="Top Left">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{offer_return.title}" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h1" position="90 30 300 10" name="descr" align="Top Left">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{offer_return.descr}" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="177 50 125 30" name="benefit_panel" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="0 3 20 21" name="x_label_place" style="Overlapped">
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="x_label">
+						<Property key="Caption" value="x7" />
+						<Property key="TextOutlineColour" value="#000000" />
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="25 3 100 21" name="benefit" style="Overlapped">
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{newbie_offer.benefit}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 80 470 230" name="container" align="Top Left" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

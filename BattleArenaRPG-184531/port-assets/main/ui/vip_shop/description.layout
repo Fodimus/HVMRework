@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 358 295" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="PanelEmpty" position="50 6 258 18" align="Left VStretch" name="star_rect" />
+		<Widget type="ScrollList" skin="nx_common_v_list" position="8 30 350 212" name="container">
+			<Property key="ItemSize" value="39" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 246 332 44" name="vip_chest_reward">
+			<Widget type="TextBox" skin="nx_label_h2" position="40 8 110 28" name="open_chest_label">
+				<Property key="Caption" value="#{vip_shop.reward_ready}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="199 8 110 28" style="Overlapped" name="open_chest">
+				<Property key="Caption" value="#{take}" />
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="155 0 44 44" style="Overlapped" name="chest_button" />
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="155 0 44 32" style="Overlapped" name="scene">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<UserString key="DisablePosition" value="275 0" />
+				<UserString key="ActivePosition" value="230 0" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="129 254 100 28" name="close">
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

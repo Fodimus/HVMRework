@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="8 9 400 278" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{hero_skin.special_offer}" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 82 26">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="36 1 30 24" name="timer_caption">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_h_list" position="4 29 392 247" name="scroll_w">
+			<Property key="ScrollBounds" value="0" />
+			<Property key="ItemSize" value="130" />
+		</Widget>
+	</Widget>
+</MyGUI>

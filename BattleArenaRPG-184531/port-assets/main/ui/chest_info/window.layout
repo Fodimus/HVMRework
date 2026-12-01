@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 258 140" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 66 246 68" align="Stretch" name="client_bg" />
+		<Widget type="Widget" skin="PanelEmpty" position="185 50 0 0" name="chest_pos" />
+		<Widget type="Widget" skin="PanelEmpty" position="10 8 140 60" name="header_container">
+			<Widget type="TextWidget" skin="nx_label_h1" position="0 6 140 24" name="chest_name">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="0 36 140 14" name="arena_level">
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="13 81 245 4" align="Stretch" name="item_container">
+			<UserString key="HorizontalSpace" value="16" />
+			<UserString key="VerticalSpace" value="6" />
+			<UserString key="MaxHeight" value="170" />
+			<Property key="CanvasSize" value="232 4" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" align="Bottom HStretch" position="10 90 238 40" name="default_bottom">
+			<Widget type="Widget" skin="nx_common_panel_line" align="Left Top" position="3 6 140 26" name="price_item">
+				<Widget type="TextWidget" skin="nx_label_h3" position="4 4 122 14" name="lost_time" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" style="Overlapped" align="Left Top" position="27 5 90 28" name="offer_btn">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Visible" value="false" />
+				<Property key="Caption" value="#{special_offers.icon_caption}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" align="Left Top" position="145 5 90 28" name="accept">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Caption" value="#{chest_info.open}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" align="Left Top" position="91 10 75 28" name="ok_btn">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Caption" value="#{OK}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" align="Bottom HStretch" position="10 90 238 40" name="ad_bottom">
+			<Property key="Visible" value="false" />
+			<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="69 5 90 28" name="ad_accept">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Caption" value="#{chest_info.open}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" style="Overlapped" align="Right Top" position="163 5 71 28" name="ad_view_ad">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Caption" value="#{icon_camera}#{chest_info.open}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" style="Overlapped" align="Right Top" position="163 5 71 28" name="privileges_bnt">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Visible" value="false" />
+				<Widget type="TextWidget" skin="ng_label_autosize" position="2 3 30 20" name="privileges_bnt_lb">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="32 5 16 16" name="privileges_bnt_icon" style="Overlapped">
+					<OverrideType value="DelayedImageWidget" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

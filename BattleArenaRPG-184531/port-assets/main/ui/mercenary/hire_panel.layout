@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="TextBox" skin="nx_label_h3" position="50 24 380 16" name="hero_requirements">
+		<Property key="Visible" value="false" />
+	</Widget>
+	<Widget type="Widget" skin="nx_common_panel_line" position="13 269 323 26">
+		<Widget type="TextWidget" skin="nx_label_h3" position="0 0 323 26">
+			<Property key="Caption" value="#{hire.only_one_at_time}" />
+		</Widget>
+	</Widget>
+	<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="340 268 120 28" name="choose">
+		<Property key="Caption" value="#{hire.choose}" />
+	</Widget>
+</MyGUI>

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 190" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 93 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="22 1 66 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h1" position="30 2 420 26">
+			<Property key="Caption" value="#{action.clanwar.title}" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="12 32 456 26" name="state_info" />
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="78 144 64 64" style="Overlapped" align="Center" name="busy">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_gold_button" position="80 140 100 28" name="approve" style="Overlapped">
+			<Property key="Caption" value="#{clanwar.approve}" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_gold_button" position="190 140 100 28" name="do_attack" style="Overlapped">
+			<Property key="Caption" value="#{clanwar.attack_guild}" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_gold_button" position="300 110 100 28" name="attack_1" style="Overlapped">
+			<Property key="Caption" value="#{clanwar.attack_btn}" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_gold_button" position="300 140 100 28" name="attack_2" style="Overlapped">
+			<Property key="Caption" value="#{clanwar.attack_btn}" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

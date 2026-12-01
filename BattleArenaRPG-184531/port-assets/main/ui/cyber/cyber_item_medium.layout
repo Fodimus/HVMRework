@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 33 33" name="Root" align="Stretch">
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="2 2 29 29" align="Stretch" name="chip">
+			<Property key="InheritsState" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="2 2 29 29" align="Stretch" name="icon">
+			<Property key="InheritsState" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="0 20 31 10" name="x_value" align="Right Bottom">
+			<Property key="TextAlign" value="Right VCenter" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextOutlineColour" value="#000000" />
+		</Widget>
+	</Widget>
+</MyGUI>

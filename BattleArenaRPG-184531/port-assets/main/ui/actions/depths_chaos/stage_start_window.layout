@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 376 230" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="30 0 316 30" name="wnd_caption" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="8 3 26 26" name="point_quality_img">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 36 350 64" name="rooms_cont">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 4 200 40" name="rooms">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="6 44 338 16" name="poi_quality_lb" />
+			<Widget type="TextWidget" skin="nx_label_h4_autosize" position="6 4 80 40" name="goblin_lb">
+				<Property key="TextAlign" value="Left Top" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 104 350 40" name="auras_panel">
+			<Widget type="Widget" skin="PanelEmpty" position="94 5 250 30" name="team_auras" />
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="6 0 120 40" name="team_auras_lb">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{depths_chaos.point_effects}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 148 350 40" name="rewards_panel">
+			<Widget type="Widget" skin="PanelEmpty" position="100 3 246 35" name="rewards" />
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="6 0 120 40" name="rewards_lb">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{titans_pve.possible_rewards}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="98 182 180 28" name="bottom_cont">
+			<Widget type="XButton" skin="nx_common_button_prev" position="6 0 28 28" style="Overlapped" name="dec_raid" />
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="40 0 100 28" name="do_battle" style="Overlapped">
+				<Widget type="TextWidget" skin="nx_label_h1" position="5 4 90 18" name="do_battle_lb">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_next" position="146 0 28 28" style="Overlapped" name="inc_raid" />
+		</Widget>
+	</Widget>
+</MyGUI>

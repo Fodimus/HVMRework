@@ -1,0 +1,191 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Overlapped" name="_Main" align="Stretch">
+		<Property key="InheritsPick" value="false" />
+		<Property key="CropChilds" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="buttons" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 335 56" name="topgui_place" align="HStretch Top" />
+			<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="6 32 216 54" name="actions_place" align="Left Top">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="offset_between_icons" value="54" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="6 35 50 52" align="Left Top" name="offers_shop_anim" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="XButton" skin="PanelEmpty" style="Overlapped" position="0 0 50 52" align="Left Top" name="offers_shop">
+					<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="0 5 46 46">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="MaskImageWidget" skin="nx_special_action_mask" position="0 0 46 46" align="Stretch" name="icon">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Image" value="icons.offers_shop_icon" />
+						</Widget>
+						<Widget type="Widget" skin="nx_special_action_frame" position="0 0 46 46" align="Stretch" name="frame">
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="Widget" skin="nx_common_red_dot" position="36 0 11 11" name="notification" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Visible" value="false" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_common_button_label" position="0 28 46 20" name="offers_shop_caption" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<Property key="TextAlign" value="Center Bottom" />
+							<Property key="Caption" value="#{special_offers.icon_caption}" />
+						</Widget>
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_image_skin" position="30 0 20 20" align="Stretch" name="add_item" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Image" value="icons.offer_sale" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="6 89 38 38" name="waterfall_bnt" align="Left Top">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="PanelEmpty" style="Overlapped" position="6 101 36 36" align="Left Top" name="video_ad_bnt">
+				<Property key="Visible" value="false" />
+				<Widget type="MaskImageWidget" skin="nx_special_action_mask" position="0 0 36 36" align="Stretch">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.video_ad_icon" />
+				</Widget>
+				<Widget type="Widget" skin="nx_special_action_frame" position="0 0 36 36" align="Stretch">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="60 91 200 36" name="actions_place_second_line" align="Left Top">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="274 4 58 26" align="Top Right">
+				<Widget type="XButton" skin="nx_common_green_button" align="Left Top" style="Overlapped" name="btn_settings_fullscreen" position="0 0 26 26">
+					<Widget type="Widget" skin="nx_main_icon_fullscreen" align="Stretch" position="1 0 25 25">
+						<Property key="InheritsPick" value="true" />
+						<Property key="InheritsState" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" align="Left Top" style="Overlapped" name="btn_settings_sound" position="30 0 26 26">
+					<Widget type="Widget" skin="nx_main_icon_sound" align="Stretch" position="1 0 25 25">
+						<Property key="InheritsPick" value="true" />
+						<Property key="InheritsState" value="true" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_blue_button" align="Right Top" style="Overlapped" name="btn_editor" position="246 4 26 26">
+				<Property key="Caption" value="#{icon_soul}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" align="Right Top" style="Overlapped" name="btn_open_dungeon" position="246 30 26 26">
+				<Property key="Caption" value="#{icon_soul}" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="332 2 146 69" align="Right Top" name="exp_label_container">
+				<UserString key="drop_extra_space" value="20 10 0 10" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 130 32" name="level_block">
+					<Widget type="Widget" skin="nx_common_panel_line" position="14 4 104 24" name="user_name_frame">
+						<Widget type="TextBox" skin="ng_label_autosize" position="15 1 66 10" name="user_name_label">
+							<Property key="InheritsPick" value="true" />
+							<Property key="TextAlign" value="Center" />
+							<Property key="FontName" value="ng_main_7_ol" />
+							<Property key="TextOutlineColour" value="#38270a" />
+						</Widget>
+						<Widget type="ProgressBar" skin="nx_common_progress" position="9 9 68 12" name="exp_progress">
+							<Property key="Colour" value="#a274c3" />
+							<Property key="InheritsPick" value="true" />
+							<Widget type="TextBox" skin="ng_label_autosize" position="2 1 64 10" name="label">
+								<Property key="InheritsPick" value="true" />
+								<Property key="TextAlign" value="Center" />
+								<Property key="FontName" value="ng_main_7_ol" />
+								<Property key="TextOutlineColour" value="#38270a" />
+							</Widget>
+						</Widget>
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 29 31" style="Overlapped" name="icon">
+						<Widget type="TextWidget" skin="nx_player_level_star" position="0 0 29 31" name="user_level_label">
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<UserString key="resource" value="exp" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_main_vip_frame" position="100 36 39 33" name="vip_frame">
+					<Widget type="MaskTextWidget" skin="ng_common_gold_label" position="7 16 23 9" name="vip_level_icon">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="94 0 55 51" name="drop_target_avatars" style="Overlapped">
+					<Widget type="Widget" skin="nx_player_avatar_50" position="0 0 50 50" name="user_icon">
+						<Property key="InheritsPick" value="false" />
+						<Property key="NeedMouse" value="true" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_gold_button_gear_wheel" position="33 2 16 16" style="Overlapped" name="settings" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="294 30 130 138" name="right_actions" align="Top Right">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_main_gui_button" position="429 74 46 46" name="rating" align="Top Right" style="Overlapped">
+				<Property key="Caption" value="#{main.rating}" />
+				<Widget type="Widget" skin="nx_main_icon_rating" position="-2 -6 50 50">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="33 2 11 11" name="notification">
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_main_gui_button" position="429 131 46 46" name="super" align="Top Right" style="Overlapped">
+				<Property key="FontName" value="ng_main_8_ol" />
+				<Property key="Caption" value="#{calendar.reward_today}" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="-2 -6 50 50" name="super_icon">
+					<OverrideType value="DelayedImageWidget" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="33 2 11 11" name="notification" style="Overlapped">
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_main_gui_button" position="429 186 46 46" name="mail" align="Top Right" style="Overlapped">
+				<Property key="Caption" value="#{main.mail}" />
+				<Widget type="Widget" skin="nx_main_icon_mail" position="-2 -6 50 50">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="33 2 11 11" name="notification">
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="PanelEmpty" position="428 247 46 46" name="manual" align="Top Right" style="Overlapped">
+				<Property key="Caption" value="#{wiki.name.main_scene}" />
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="1 -4 45 45" align="Right Top" style="Overlapped">
+					<Property key="Origin" value="23 23" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Depth" value="-1" />
+					<Widget type="SpineWidget" style="Overlapped" skin="PanelEmpty" position="0 0 45 45" name="anim">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Animation" value="images/animations/wiki_icon" />
+						<Property key="Scale" value="0.42" />
+						<Property key="AnimationAlign" value="Center" />
+						<Property key="PlayAnimation" value="Stable" />
+						<Property key="Visible" value="true" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="PanelEmpty" position="285 292 195 24" align="Bottom Right" name="last_message">
+				<Widget type="Widget" skin="nx_common_panel_gray" position="20 0 175 24" align="Stretch" name="open_chat">
+					<Property key="Alpha" value="0.7" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_icon_chat" position="23 7 10 10">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="35 0 158 22" align="Stretch" name="last_message_label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_gray" position="0 0 20 24" align="Top Left" name="hide_message_plate">
+					<Property key="Alpha" value="0.7" />
+				</Widget>
+				<Widget type="XButton" skin="nx_main_arrow_right" position="4 4 11 16" align="Top Left" name="hide_message" style="Overlapped" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

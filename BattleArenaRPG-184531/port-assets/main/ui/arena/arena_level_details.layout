@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_hero_info_window" position="0 0 446 281" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 377 245" />
+		<Widget type="Widget" skin="PanelEmpty" position="13 40 363 230">
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 140 140" syle="Overlapped" name="image" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 140 140" align="Left VCenter" name="icon" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="155 0 213 16">
+				<Property key="Caption" value="#{arena_info.common_caption}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="150 15 213 50" name="info_panel">
+				<Widget type="TextWidget" skin="nx_label_h3" position="12 6 110 14" name="rating_label">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{arena_info.min_rating_label}" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_blue" position="106 7 60 16" name="rating">
+					<Property key="TextAlign" value="Right" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="12 26 110 14">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{arena_info.coins_reward_label}" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3_blue" position="118 25 60 14" name="get_coins">
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="155 65 213 16">
+				<Property key="Caption" value="#{arena_info.request_caption}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="150 80 213 50" name="info_requests_panel">
+				<Widget type="TextWidget" skin="nx_label_h3" position="12 6 120 14">
+					<Property key="Caption" value="#{arena_info.request_label}" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="150 0 27 27" name="request_panel" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="12 30 120 14">
+					<Property key="Caption" value="#{arena_info.donate_label}" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="150 24 27 27" name="donate_panel" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 132 363 20">
+				<Property key="Caption" value="#{arena_info.chests_caption}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="0 152 363 72">
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="9 12 20 20" name="chest1" />
+				<Widget type="Widget" skin="nx_common_panel_line" position="36 5 132 30">
+					<Widget type="ScrollArea" skin="nx_common_h_scroll_area" position="3 0 126 30" name="area1">
+						<Property key="CanvasSize" value="130 30" />
+						<Property key="VisibleHScroll" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 130 30" name="chest_reward1" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="9 43 20 20" name="chest2" />
+				<Widget type="Widget" skin="nx_common_panel_line" position="36 37 132 30">
+					<Widget type="ScrollArea" skin="nx_common_h_scroll_area" position="3 0 126 30" name="area2">
+						<Property key="CanvasSize" value="130 30" />
+						<Property key="VisibleHScroll" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 130 30" name="chest_reward2" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="186 12 20 20" name="chest3" />
+				<Widget type="Widget" skin="nx_common_panel_line" position="213 5 132 30">
+					<Widget type="ScrollArea" skin="nx_common_h_scroll_area" position="3 0 126 30" name="area3">
+						<Property key="CanvasSize" value="130 30" />
+						<Property key="VisibleHScroll" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 130 30" name="chest_reward3" />
+					</Widget>
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="186 43 20 20" name="chest4" />
+				<Widget type="Widget" skin="nx_common_panel_line" position="213 37 132 30">
+					<Widget type="ScrollArea" skin="nx_common_h_scroll_area" position="3 0 126 30" name="area4">
+						<Property key="CanvasSize" value="130 30" />
+						<Property key="VisibleHScroll" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 130 30" name="chest_reward4" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

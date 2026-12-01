@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_nocaption_window" position="0 0 300 200" layer="Info" name="Root">
+		<Widget type="Widget" skin="nx_common_panel" position="6 30 288 164" />
+		<Widget type="TextBox" skin="nx_label_h1" position="0 0 300 30" name="name" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="26 50 62 62" name="element_icon">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text10" position="100 56 170 52" name="descr">
+			<Property key="TextAlign" value="Left Bottom" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="26 120 246 16" name="price">
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_red_button" style="Overlapped" position="60 154 80 28" name="no">
+			<Property key="Caption" value="#{NO}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" style="Overlapped" position="160 154 80 28" name="ok">
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 178 52" name="item_bg">
+		<Widget type="Widget" skin="nx_hero_cell_frame" position="0 0 178 52" align="Stretch" name="legend_frame">
+			<Property key="Visible" value="false" />
+			<Property key="Colour" value="#ffe21d" />
+		</Widget>
+		<Widget type="MaskImageWidget" skin="ng_common_skill_icon" position="3 4 50 44" style="Overlapped" name="icon">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedMaskImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="ng_hero_info_lock" position="34 -2 22 22" name="lock" style="Overlapped" />
+		<Widget type="TextBox" skin="nx_label_h2" position="54 4 106 14" name="name">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="TextOutlineColour" value="#000000" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="55 18 91 12" name="level">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="54 22 116 12" name="requirement">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="55 34 91 12" name="cost">
+			<Property key="Caption" value="100500" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="142 17 35 36" style="Overlapped" name="add">
+			<UserString key="PressSound" value="" />
+			<Widget type="Widget" skin="nx_common_green_button_arrow_up" position="5 5 25 26" name="button_arrow_up">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="112 22 63 26" style="Overlapped" name="resonance_upgrade">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="9 39 39 11" name="resonance_stars" style="Overlapped">
+			<Property key="Visible" value="false" />
+			<Widget type="Widget" skin="nx_common_item_star" position="0 0 11 11" name="resonance_star_1" />
+			<Widget type="Widget" skin="nx_common_item_star" position="7 0 11 11" name="resonance_star_2" />
+			<Widget type="Widget" skin="nx_common_item_star" position="14 0 11 11" name="resonance_star_3" />
+			<Widget type="Widget" skin="nx_common_item_star" position="21 0 11 11" name="resonance_star_4" />
+			<Widget type="Widget" skin="nx_common_item_star" position="28 0 11 11" name="resonance_star_5" />
+		</Widget>
+	</Widget>
+</MyGUI>

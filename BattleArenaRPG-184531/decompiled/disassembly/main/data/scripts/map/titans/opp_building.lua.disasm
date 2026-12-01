@@ -1,0 +1,983 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	9
+.source	"@scripts/map/titans/opp_building.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"client.context"
+.constant	k3	"model.constants"
+.constant	k4	"map.game_building"
+.constant	k5	"model.defs"
+.constant	k6	"client.utils"
+.constant	k7	"class"
+.constant	k8	2
+.constant	k9	"_init"
+.constant	k10	"set_trophy_visible"
+.constant	k11	"add_label"
+.constant	k12	"on_click"
+.constant	k13	"update_visual"
+.constant	k14	"create_trophy_lb"
+.constant	k15	"check_over_lb"
+.constant	k16	"check_touch"
+.constant	k17	"get_name"
+.constant	k18	"attach_opponent"
+.constant	k19	"update_opponent"
+.constant	k20	"update_state"
+.constant	k21	"get_start_animations"
+.constant	k22	"update_animation"
+.constant	k23	"get_animation_for_state"
+.constant	k24	"update_crop_rect"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "client.context"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.constants"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "map.game_building"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.defs"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "client.utils"
+.line	6	call          r5     2     2
+.line	8	gettable      r6    r0    k7 ; k7 = "class"
+.line	8	move          r7    r3
+.line	8	call          r6     2     2
+.line	9	loadk         r7    k8 ; k8 = 2
+.line	19	closure       r8    f0
+.line	11	settable      r6    k9    r8 ; k9 = "_init"
+.line	23	closure       r8    f1
+.line	21	settable      r6   k10    r8 ; k10 = "set_trophy_visible"
+.line	40	closure       r8    f2
+.line	25	settable      r6   k11    r8 ; k11 = "add_label"
+.line	44	closure       r8    f3
+.line	42	settable      r6   k12    r8 ; k12 = "on_click"
+.line	57	closure       r8    f4
+.line	46	settable      r6   k13    r8 ; k13 = "update_visual"
+.line	70	closure       r8    f5
+.line	59	settable      r6   k14    r8 ; k14 = "create_trophy_lb"
+.line	86	closure       r8    f6
+.line	72	settable      r6   k15    r8 ; k15 = "check_over_lb"
+.line	102	closure       r8    f7
+.line	88	settable      r6   k16    r8 ; k16 = "check_touch"
+.line	123	closure       r8    f8
+.line	104	settable      r6   k17    r8 ; k17 = "get_name"
+.line	130	closure       r8    f9
+.line	125	settable      r6   k18    r8 ; k18 = "attach_opponent"
+.line	134	closure       r8   f10
+.line	132	settable      r6   k19    r8 ; k19 = "update_opponent"
+.line	153	closure       r8   f11
+.line	136	settable      r6   k20    r8 ; k20 = "update_state"
+.line	158	closure       r8   f12
+.line	155	settable      r6   k21    r8 ; k21 = "get_start_animations"
+.line	170	closure       r8   f13
+.line	160	settable      r6   k22    r8 ; k22 = "update_animation"
+.line	180	closure       r8   f14
+.line	172	settable      r6   k23    r8 ; k23 = "get_animation_for_st" (truncated)
+.line	190	closure       r8   f15
+.line	182	settable      r6   k24    r8 ; k24 = "update_crop_rect"
+.line	192	return        r6     2
+.line	192	return        r0     1
+
+.function	main/f0
+
+.linedefined	11
+.lastlinedefined	19
+.numparams	1
+.is_vararg	1
+.maxstacksize	5
+.source	"@scripts/map/titans/opp_building.lua"
+
+.upvalue	null	6	true
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"_trophy_container"
+.constant	k3	"Sandbox"
+.constant	k4	"Container"
+.constant	k5	"_container"
+.constant	k6	"AddObject"
+.constant	k7	"GetTransformModificator"
+.constant	k8	"Scale"
+.constant	k9	"Translate"
+.constant	k10	"Vector2f"
+.constant	k11	65
+.constant	k12	-32
+.constant	k13	"_anim_pref"
+.constant	k14	""
+
+.line	12	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	12	gettable      r1    r1    k1 ; k1 = "_init"
+.line	12	move          r2    r0
+.line	12	vararg        r3     0
+.line	12	call          r1     0     1
+.line	13	gettabup      r1    u1    k3 ; k3 = "Sandbox"
+.line	13	gettable      r1    r1    k4 ; k4 = "Container"
+.line	13	call          r1     1     2
+.line	13	settable      r0    k2    r1 ; k2 = "_trophy_container"
+.line	14	gettable      r1    r0    k5 ; k5 = "_container"
+.line	14	self          r1    r1    k6 ; k6 = "AddObject"
+.line	14	gettable      r3    r0    k2 ; k2 = "_trophy_container"
+.line	14	call          r1     3     1
+.line	15	gettable      r1    r0    k2 ; k2 = "_trophy_container"
+.line	15	self          r1    r1    k7 ; k7 = "GetTransformModifica" (truncated)
+.line	15	call          r1     2     2
+.line	16	getupval      r2    u2
+.line	16	settable      r1    k8    r2 ; k8 = "Scale"
+.line	17	gettabup      r2    u1    k3 ; k3 = "Sandbox"
+.line	17	gettable      r2    r2   k10 ; k10 = "Vector2f"
+.line	17	loadk         r3   k11 ; k11 = 65
+.line	17	loadk         r4   k12 ; k12 = -32
+.line	17	call          r2     3     2
+.line	17	settable      r1    k9    r2 ; k9 = "Translate"
+.line	18	settable      r0   k13   k14 ; k14 = ""
+.line	19	return        r0     1
+
+.function	main/f1
+
+.linedefined	21
+.lastlinedefined	23
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/map/titans/opp_building.lua"
+
+.constant	k0	"_trophy_container"
+.constant	k1	"Visible"
+
+.line	22	gettable      r2    r0    k0 ; k0 = "_trophy_container"
+.line	22	settable      r2    k1    r1 ; k1 = "Visible"
+.line	23	return        r0     1
+
+.function	main/f2
+
+.linedefined	25
+.lastlinedefined	40
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/map/titans/opp_building.lua"
+
+.upvalue	null	6	true
+.upvalue	null	1	true
+
+.constant	k0	"baseclass"
+.constant	k1	"add_label"
+.constant	k2	"lbl_bg"
+.constant	k3	"Visible"
+.constant	k4	false
+.constant	k5	"_def"
+.constant	k6	"animation"
+.constant	k7	"common"
+.constant	k8	"security"
+.constant	k9	"lbl"
+.constant	k10	"Size"
+.constant	k11	"w"
+.constant	k12	18
+.constant	k13	"_label"
+.constant	k14	"GetTransformModificator"
+.constant	k15	"Scale"
+.constant	k16	0.88
+.constant	k17	"main_boss"
+.constant	k18	"opponent_id"
+.constant	k19	"instance"
+.constant	k20	"model"
+.constant	k21	"titans_pve_map"
+.constant	k22	"get"
+.constant	k23	"is_completed"
+.constant	k24	"map"
+.constant	k25	"delegate"
+.constant	k26	"complexity"
+.constant	k27	"Translate"
+.constant	k28	"x"
+.constant	k29	"y"
+.constant	k30	12
+
+.line	26	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	26	gettable      r1    r1    k1 ; k1 = "add_label"
+.line	26	move          r2    r0
+.line	26	call          r1     2     1
+.line	27	gettable      r1    r0    k2 ; k2 = "lbl_bg"
+.line	27	settable      r1    k3    k4 ; k4 = false
+.line	28	gettable      r1    r0    k5 ; k5 = "_def"
+.line	28	gettable      r1    r1    k6 ; k6 = "animation"
+.line	28	eq             1    r1    k7 ; k7 = "common"
+.line	28	jmp            0   l15
+.line	28	gettable      r1    r0    k5 ; k5 = "_def"
+.line	28	gettable      r1    r1    k6 ; k6 = "animation"
+.line	28	eq             0    r1    k8 ; k8 = "security"
+.line	28	jmp            0   l30
+.label	l15
+.line	29	gettable      r1    r0    k9 ; k9 = "lbl"
+.line	29	gettable      r1    r1   k10 ; k10 = "Size"
+.line	29	gettable      r1    r1   k11 ; k11 = "w"
+.line	29	lt             0   k12    r1 ; k12 = 18
+.line	29	jmp            0   l60
+.line	30	gettable      r1    r0   k13 ; k13 = "_label"
+.line	30	self          r1    r1   k14 ; k14 = "GetTransformModifica" (truncated)
+.line	30	call          r1     2     2
+.line	30	gettable      r1    r1   k15 ; k15 = "Scale"
+.line	31	gettable      r2    r0   k13 ; k13 = "_label"
+.line	31	self          r2    r2   k14 ; k14 = "GetTransformModifica" (truncated)
+.line	31	call          r2     2     2
+.line	31	mul           r3    r1   k16 ; k16 = 0.88
+.line	31	settable      r2   k15    r3 ; k15 = "Scale"
+.line	32	jmp            0   l60
+.label	l30
+.line	33	gettable      r1    r0    k5 ; k5 = "_def"
+.line	33	gettable      r1    r1    k6 ; k6 = "animation"
+.line	33	eq             0    r1   k17 ; k17 = "main_boss"
+.line	33	jmp            0   l60
+.line	34	gettable      r1    r0    k5 ; k5 = "_def"
+.line	34	gettable      r1    r1   k18 ; k18 = "opponent_id"
+.line	35	gettabup      r2    u1   k19 ; k19 = "instance"
+.line	35	gettable      r2    r2   k20 ; k20 = "model"
+.line	35	gettable      r2    r2   k21 ; k21 = "titans_pve_map"
+.line	35	self          r2    r2   k22 ; k22 = "get"
+.line	35	move          r4    r1
+.line	35	call          r2     3     2
+.line	36	self          r3    r2   k23 ; k23 = "is_completed"
+.line	36	gettable      r5    r0   k24 ; k24 = "map"
+.line	36	gettable      r5    r5   k25 ; k25 = "delegate"
+.line	36	gettable      r5    r5   k26 ; k26 = "complexity"
+.line	36	call          r3     3     2
+.line	36	test          r3     0
+.line	36	jmp            0   l60
+.line	37	gettable      r3    r0   k13 ; k13 = "_label"
+.line	37	newtable      r4     2     0
+.line	37	gettable      r5    r0   k13 ; k13 = "_label"
+.line	37	gettable      r5    r5   k27 ; k27 = "Translate"
+.line	37	gettable      r5    r5   k28 ; k28 = "x"
+.line	37	gettable      r6    r0   k13 ; k13 = "_label"
+.line	37	gettable      r6    r6   k27 ; k27 = "Translate"
+.line	37	gettable      r6    r6   k29 ; k29 = "y"
+.line	37	add           r6    r6   k30 ; k30 = 12
+.line	37	setlist       r4     2     1
+.line	37	settable      r3   k27    r4 ; k27 = "Translate"
+.label	l60
+.line	40	return        r0     1
+
+.function	main/f3
+
+.linedefined	42
+.lastlinedefined	44
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/map/titans/opp_building.lua"
+
+.constant	k0	"map"
+.constant	k1	"delegate"
+.constant	k2	"on_opponent_clicked"
+
+.line	43	gettable      r1    r0    k0 ; k0 = "map"
+.line	43	gettable      r1    r1    k1 ; k1 = "delegate"
+.line	43	self          r1    r1    k2 ; k2 = "on_opponent_clicked"
+.line	43	move          r3    r0
+.line	43	call          r1     3     1
+.line	44	return        r0     1
+
+.function	main/f4
+
+.linedefined	46
+.lastlinedefined	57
+.numparams	1
+.is_vararg	1
+.maxstacksize	8
+.source	"@scripts/map/titans/opp_building.lua"
+
+.upvalue	null	6	true
+.upvalue	null	2	true
+.upvalue	null	1	true
+
+.constant	k0	"baseclass"
+.constant	k1	"update_visual"
+.constant	k2	"_opponent_def"
+.constant	k3	"type"
+.constant	k4	"titans_map_point_type"
+.constant	k5	"double_boss"
+.constant	k6	"create_trophy_lb"
+.constant	k7	"_trophy_lb"
+.constant	k8	"_def"
+.constant	k9	"opponent_id"
+.constant	k10	"instance"
+.constant	k11	"model"
+.constant	k12	"titans_pve_map"
+.constant	k13	"get"
+.constant	k14	"set_trophy_visible"
+.constant	k15	"is_completed"
+.constant	k16	"map"
+.constant	k17	"delegate"
+.constant	k18	"complexity"
+
+.line	47	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	47	gettable      r1    r1    k1 ; k1 = "update_visual"
+.line	47	move          r2    r0
+.line	47	call          r1     2     1
+.line	49	gettable      r1    r0    k2 ; k2 = "_opponent_def"
+.line	49	test          r1     0
+.line	49	jmp            0   l16
+.line	49	gettable      r1    r0    k2 ; k2 = "_opponent_def"
+.line	49	gettable      r1    r1    k3 ; k3 = "type"
+.line	49	gettabup      r2    u1    k4 ; k4 = "titans_map_point_typ" (truncated)
+.line	49	gettable      r2    r2    k5 ; k5 = "double_boss"
+.line	49	eq             0    r1    r2
+.line	49	jmp            0   l16
+.line	50	self          r1    r0    k6 ; k6 = "create_trophy_lb"
+.line	50	call          r1     2     1
+.label	l16
+.line	52	gettable      r1    r0    k7 ; k7 = "_trophy_lb"
+.line	52	test          r1     0
+.line	52	jmp            0   l35
+.line	53	gettable      r1    r0    k8 ; k8 = "_def"
+.line	53	gettable      r1    r1    k9 ; k9 = "opponent_id"
+.line	54	gettabup      r2    u2   k10 ; k10 = "instance"
+.line	54	gettable      r2    r2   k11 ; k11 = "model"
+.line	54	gettable      r2    r2   k12 ; k12 = "titans_pve_map"
+.line	54	self          r2    r2   k13 ; k13 = "get"
+.line	54	move          r4    r1
+.line	54	call          r2     3     2
+.line	55	self          r3    r0   k14 ; k14 = "set_trophy_visible"
+.line	55	self          r5    r2   k15 ; k15 = "is_completed"
+.line	55	gettable      r7    r0   k16 ; k16 = "map"
+.line	55	gettable      r7    r7   k17 ; k17 = "delegate"
+.line	55	gettable      r7    r7   k18 ; k18 = "complexity"
+.line	55	call          r5     3     2
+.line	55	not           r5    r5
+.line	55	call          r3     3     1
+.label	l35
+.line	57	return        r0     1
+
+.function	main/f5
+
+.linedefined	59
+.lastlinedefined	70
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/map/titans/opp_building.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+.upvalue	null	7	true
+
+.constant	k0	"_trophy_lb"
+.constant	k1	"new"
+.constant	k2	"Sandbox"
+.constant	k3	"Sprite"
+.constant	k4	"Image"
+.constant	k5	"images"
+.constant	k6	"icons"
+.constant	k7	"currency"
+.constant	k8	"titan_trophy_big"
+.constant	k9	"Pos"
+.constant	k10	0
+.constant	k11	"_trophy_container"
+.constant	k12	"AddObject"
+.constant	k13	"_trophy_lb_width"
+.constant	k14	"Width"
+.constant	k15	"_trophy_lb_height"
+.constant	k16	"Height"
+
+.line	60	gettable      r1    r0    k0 ; k0 = "_trophy_lb"
+.line	60	test          r1     1
+.line	60	jmp            0   l38
+.line	61	gettabup      r1    u0    k1 ; k1 = "new"
+.line	61	newtable      r2     1     2
+.line	62	gettabup      r3    u1    k2 ; k2 = "Sandbox"
+.line	62	gettable      r3    r3    k3 ; k3 = "Sprite"
+.line	62	call          r3     1     2
+.line	63	gettabup      r4    u1    k5 ; k5 = "images"
+.line	63	gettable      r4    r4    k6 ; k6 = "icons"
+.line	63	gettable      r4    r4    k7 ; k7 = "currency"
+.line	63	gettable      r4    r4    k8 ; k8 = "titan_trophy_big"
+.line	63	settable      r2    k4    r4 ; k4 = "Image"
+.line	64	newtable      r4     2     0
+.line	64	loadk         r5   k10 ; k10 = 0
+.line	64	loadk         r6   k10 ; k10 = 0
+.line	64	setlist       r4     2     1
+.line	64	settable      r2    k9    r4 ; k9 = "Pos"
+.line	65	setlist       r2     1     1
+.line	61	call          r1     2     2
+.line	65	settable      r0    k0    r1 ; k0 = "_trophy_lb"
+.line	66	gettable      r1    r0   k11 ; k11 = "_trophy_container"
+.line	66	self          r1    r1   k12 ; k12 = "AddObject"
+.line	66	gettable      r3    r0    k0 ; k0 = "_trophy_lb"
+.line	66	call          r1     3     1
+.line	67	gettable      r1    r0    k0 ; k0 = "_trophy_lb"
+.line	67	gettable      r1    r1    k4 ; k4 = "Image"
+.line	67	gettable      r1    r1   k14 ; k14 = "Width"
+.line	67	getupval      r2    u2
+.line	67	mul           r1    r1    r2
+.line	67	settable      r0   k13    r1 ; k13 = "_trophy_lb_width"
+.line	68	gettable      r1    r0    k0 ; k0 = "_trophy_lb"
+.line	68	gettable      r1    r1    k4 ; k4 = "Image"
+.line	68	gettable      r1    r1   k16 ; k16 = "Height"
+.line	68	getupval      r2    u2
+.line	68	mul           r1    r1    r2
+.line	68	settable      r0   k15    r1 ; k15 = "_trophy_lb_height"
+.label	l38
+.line	70	return        r0     1
+
+.function	main/f6
+
+.linedefined	72
+.lastlinedefined	86
+.numparams	6
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/map/titans/opp_building.lua"
+
+.constant	k0	"x"
+.constant	k1	0.5
+.constant	k2	"y"
+
+.line	73	gettable      r6    r1    k0 ; k0 = "x"
+.line	73	mul           r7    r2    k1 ; k1 = 0.5
+.line	73	sub           r7    r4    r7
+.line	73	lt             0    r6    r7
+.line	73	jmp            0    l8
+.line	74	loadbool      r6     0     0
+.line	74	return        r6     2
+.label	l8
+.line	76	gettable      r6    r1    k0 ; k0 = "x"
+.line	76	mul           r7    r2    k1 ; k1 = 0.5
+.line	76	add           r7    r4    r7
+.line	76	lt             0    r7    r6
+.line	76	jmp            0   l15
+.line	77	loadbool      r6     0     0
+.line	77	return        r6     2
+.label	l15
+.line	79	gettable      r6    r1    k2 ; k2 = "y"
+.line	79	mul           r7    r3    k1 ; k1 = 0.5
+.line	79	sub           r7    r5    r7
+.line	79	lt             0    r6    r7
+.line	79	jmp            0   l22
+.line	80	loadbool      r6     0     0
+.line	80	return        r6     2
+.label	l22
+.line	82	gettable      r6    r1    k2 ; k2 = "y"
+.line	82	mul           r7    r3    k1 ; k1 = 0.5
+.line	82	add           r7    r5    r7
+.line	82	lt             0    r7    r6
+.line	82	jmp            0   l29
+.line	83	loadbool      r6     0     0
+.line	83	return        r6     2
+.label	l29
+.line	85	loadbool      r6     1     0
+.line	85	return        r6     2
+.line	86	return        r0     1
+
+.function	main/f7
+
+.linedefined	88
+.lastlinedefined	102
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/map/titans/opp_building.lua"
+
+.upvalue	null	6	true
+.upvalue	null	0	false
+
+.constant	k0	"baseclass"
+.constant	k1	"check_touch"
+.constant	k2	"Sandbox"
+.constant	k3	"Vector2f"
+.constant	k4	"x"
+.constant	k5	"y"
+.constant	k6	"_trophy_lb"
+.constant	k7	"_container"
+.constant	k8	"GlobalToLocal"
+.constant	k9	"_trophy_container"
+.constant	k10	"GetTransformModificator"
+.constant	k11	"check_over_lb"
+.constant	k12	"_trophy_lb_width"
+.constant	k13	"_trophy_lb_height"
+.constant	k14	"TranslateX"
+.constant	k15	"TranslateY"
+
+.line	89	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	89	gettable      r2    r2    k1 ; k1 = "check_touch"
+.line	89	move          r3    r0
+.line	89	move          r4    r1
+.line	89	call          r2     3     2
+.line	90	test          r2     0
+.line	90	jmp            0   l10
+.line	91	loadbool      r3     1     0
+.line	91	return        r3     2
+.label	l10
+.line	93	gettabup      r3    u1    k2 ; k2 = "Sandbox"
+.line	93	gettable      r3    r3    k3 ; k3 = "Vector2f"
+.line	93	gettable      r4    r1    k4 ; k4 = "x"
+.line	93	gettable      r5    r1    k5 ; k5 = "y"
+.line	93	call          r3     3     2
+.line	94	gettable      r4    r0    k6 ; k6 = "_trophy_lb"
+.line	94	test          r4     0
+.line	94	jmp            0   l36
+.line	95	gettable      r4    r0    k7 ; k7 = "_container"
+.line	95	self          r4    r4    k8 ; k8 = "GlobalToLocal"
+.line	95	move          r6    r3
+.line	95	call          r4     3     2
+.line	96	gettable      r5    r0    k9 ; k9 = "_trophy_container"
+.line	96	self          r5    r5   k10 ; k10 = "GetTransformModifica" (truncated)
+.line	96	call          r5     2     2
+.line	97	self          r6    r0   k11 ; k11 = "check_over_lb"
+.line	97	move          r8    r4
+.line	97	gettable      r9    r0   k12 ; k12 = "_trophy_lb_width"
+.line	97	gettable     r10    r0   k13 ; k13 = "_trophy_lb_height"
+.line	97	gettable     r11    r5   k14 ; k14 = "TranslateX"
+.line	97	gettable     r12    r5   k15 ; k15 = "TranslateY"
+.line	97	call          r6     7     2
+.line	97	test          r6     0
+.line	97	jmp            0   l36
+.line	98	loadbool      r6     1     0
+.line	98	return        r6     2
+.label	l36
+.line	101	loadbool      r4     0     0
+.line	101	return        r4     2
+.line	102	return        r0     1
+
+.function	main/f8
+
+.linedefined	104
+.lastlinedefined	123
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+.source	"@scripts/map/titans/opp_building.lua"
+
+.upvalue	null	4	true
+.upvalue	null	2	true
+.upvalue	null	1	true
+.upvalue	null	5	true
+.upvalue	null	0	false
+
+.constant	k0	"_def"
+.constant	k1	"opponent_id"
+.constant	k2	"titans_map"
+.constant	k3	"by_id"
+.constant	k4	"type"
+.constant	k5	"titans_map_point_type"
+.constant	k6	"main_boss"
+.constant	k7	""
+.constant	k8	"instance"
+.constant	k9	"model"
+.constant	k10	"titans_pve_map"
+.constant	k11	"get"
+.constant	k12	"is_completed"
+.constant	k13	"map"
+.constant	k14	"delegate"
+.constant	k15	"complexity"
+.constant	k16	"titans_pve"
+.constant	k17	"get_trophy"
+.constant	k18	"titans_settings"
+.constant	k19	"main_boss_attack_price"
+.constant	k20	"colors"
+.constant	k21	"insufficient"
+.constant	k22	"  "
+.constant	k23	"#ffffff/"
+.constant	k24	"TRSTR"
+.constant	k25	"icon_titan_trophy"
+.constant	k26	"lable"
+.constant	k27	"\n"
+
+.line	105	gettable      r2    r0    k0 ; k0 = "_def"
+.line	105	gettable      r2    r2    k1 ; k1 = "opponent_id"
+.line	106	test          r2     0
+.line	106	jmp            0   l58
+.line	107	gettabup      r3    u0    k2 ; k2 = "titans_map"
+.line	107	gettable      r3    r3    k3 ; k3 = "by_id"
+.line	107	gettable      r3    r3    r2
+.line	108	gettable      r4    r3    k4 ; k4 = "type"
+.line	108	gettabup      r5    u1    k5 ; k5 = "titans_map_point_typ" (truncated)
+.line	108	gettable      r5    r5    k6 ; k6 = "main_boss"
+.line	108	eq             0    r4    r5
+.line	108	jmp            0   l56
+.line	109	loadk         r4    k7 ; k7 = ""
+.line	110	gettable      r5    r0    k0 ; k0 = "_def"
+.line	110	gettable      r5    r5    k1 ; k1 = "opponent_id"
+.line	111	gettabup      r6    u2    k8 ; k8 = "instance"
+.line	111	gettable      r6    r6    k9 ; k9 = "model"
+.line	111	gettable      r6    r6   k10 ; k10 = "titans_pve_map"
+.line	111	self          r6    r6   k11 ; k11 = "get"
+.line	111	move          r8    r5
+.line	111	call          r6     3     2
+.line	112	self          r7    r6   k12 ; k12 = "is_completed"
+.line	112	gettable      r9    r0   k13 ; k13 = "map"
+.line	112	gettable      r9    r9   k14 ; k14 = "delegate"
+.line	112	gettable      r9    r9   k15 ; k15 = "complexity"
+.line	112	call          r7     3     2
+.line	112	test          r7     1
+.line	112	jmp            0   l51
+.line	113	gettabup      r7    u2    k8 ; k8 = "instance"
+.line	113	gettable      r7    r7    k9 ; k9 = "model"
+.line	113	gettable      r7    r7   k16 ; k16 = "titans_pve"
+.line	113	self          r7    r7   k17 ; k17 = "get_trophy"
+.line	113	call          r7     2     2
+.line	114	gettabup      r8    u0   k18 ; k18 = "titans_settings"
+.line	114	gettable      r8    r8   k19 ; k19 = "main_boss_attack_pri" (truncated)
+.line	115	lt             0    r7    r8
+.line	115	jmp            0   l42
+.line	115	gettabup      r9    u3   k20 ; k20 = "colors"
+.line	115	gettable      r9    r9   k21 ; k21 = "insufficient"
+.line	115	test          r9     1
+.line	115	jmp            0   l43
+.label	l42
+.line	115	loadk         r9    k7 ; k7 = ""
+.label	l43
+.line	116	loadk        r10   k22 ; k22 = "  "
+.line	116	move         r11    r9
+.line	116	move         r12    r7
+.line	116	loadk        r13   k23 ; k23 = "#ffffff/"
+.line	116	move         r14    r8
+.line	116	gettabup     r15    u4   k24 ; k24 = "TRSTR"
+.line	116	gettable     r15   r15   k25 ; k25 = "icon_titan_trophy"
+.line	116	concat        r4   r10   r15
+.label	l51
+.line	118	gettable      r7    r3   k26 ; k26 = "lable"
+.line	118	loadk         r8   k27 ; k27 = "\n"
+.line	118	move          r9    r4
+.line	118	concat        r7    r7    r9
+.line	118	return        r7     2
+.label	l56
+.line	120	gettable      r4    r3   k26 ; k26 = "lable"
+.line	120	return        r4     2
+.label	l58
+.line	122	loadk         r3    k7 ; k7 = ""
+.line	122	return        r3     2
+.line	123	return        r0     1
+
+.function	main/f9
+
+.linedefined	125
+.lastlinedefined	130
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/map/titans/opp_building.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"_season_id"
+.constant	k1	"_def"
+.constant	k2	"opponent_id"
+.constant	k3	"titans_map"
+.constant	k4	"by_id"
+.constant	k5	"_opponent_def"
+
+.line	126	settable      r0    k0    r1 ; k0 = "_season_id"
+.line	127	gettable      r2    r0    k1 ; k1 = "_def"
+.line	127	gettable      r2    r2    k2 ; k2 = "opponent_id"
+.line	128	gettabup      r3    u0    k3 ; k3 = "titans_map"
+.line	128	gettable      r3    r3    k4 ; k4 = "by_id"
+.line	128	gettable      r3    r3    r2
+.line	129	settable      r0    k5    r3 ; k5 = "_opponent_def"
+.line	130	return        r0     1
+
+.function	main/f10
+
+.linedefined	132
+.lastlinedefined	134
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/map/titans/opp_building.lua"
+
+.constant	k0	"_state"
+.constant	k1	"update_state"
+
+.line	133	self          r1    r0    k1 ; k1 = "update_state"
+.line	133	call          r1     2     2
+.line	133	settable      r0    k0    r1 ; k0 = "_state"
+.line	134	return        r0     1
+
+.function	main/f11
+
+.linedefined	136
+.lastlinedefined	153
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/map/titans/opp_building.lua"
+
+.upvalue	null	1	true
+.upvalue	null	2	true
+
+.constant	k0	"_def"
+.constant	k1	"opponent_id"
+.constant	k2	"instance"
+.constant	k3	"model"
+.constant	k4	"titans_pve_map"
+.constant	k5	"get"
+.constant	k6	"map"
+.constant	k7	"delegate"
+.constant	k8	"complexity"
+.constant	k9	"_anim_pref"
+.constant	k10	""
+.constant	k11	"_opponent_def"
+.constant	k12	"type"
+.constant	k13	"titans_map_point_type"
+.constant	k14	"common"
+.constant	k15	"lock_all"
+.constant	k16	"_hard"
+.constant	k17	"is_completed"
+.constant	k18	"completed"
+.constant	k19	"is_available"
+.constant	k20	"ready"
+.constant	k21	"locked"
+
+.line	137	gettable      r1    r0    k0 ; k0 = "_def"
+.line	137	gettable      r1    r1    k1 ; k1 = "opponent_id"
+.line	138	gettabup      r2    u0    k2 ; k2 = "instance"
+.line	138	gettable      r2    r2    k3 ; k3 = "model"
+.line	138	gettable      r2    r2    k4 ; k4 = "titans_pve_map"
+.line	138	self          r2    r2    k5 ; k5 = "get"
+.line	138	move          r4    r1
+.line	138	call          r2     3     2
+.line	139	gettable      r3    r0    k6 ; k6 = "map"
+.line	139	gettable      r3    r3    k7 ; k7 = "delegate"
+.line	139	gettable      r3    r3    k8 ; k8 = "complexity"
+.line	140	settable      r0    k9   k10 ; k10 = ""
+.line	141	gettable      r4    r0   k11 ; k11 = "_opponent_def"
+.line	141	test          r4     0
+.line	141	jmp            0   l27
+.line	141	gettable      r4    r0   k11 ; k11 = "_opponent_def"
+.line	141	gettable      r4    r4   k12 ; k12 = "type"
+.line	141	gettabup      r5    u1   k13 ; k13 = "titans_map_point_typ" (truncated)
+.line	141	gettable      r5    r5   k14 ; k14 = "common"
+.line	141	eq             0    r4    r5
+.line	141	jmp            0   l27
+.line	142	gettable      r4    r0   k11 ; k11 = "_opponent_def"
+.line	142	gettable      r4    r4   k15 ; k15 = "lock_all"
+.line	142	test          r4     0
+.line	142	jmp            0   l27
+.line	143	settable      r0    k9   k16 ; k16 = "_hard"
+.label	l27
+.line	146	self          r4    r2   k17 ; k17 = "is_completed"
+.line	146	move          r6    r3
+.line	146	call          r4     3     2
+.line	146	test          r4     0
+.line	146	jmp            0   l35
+.line	147	loadk         r4   k18 ; k18 = "completed"
+.line	147	return        r4     2
+.line	147	jmp            0   l45
+.label	l35
+.line	148	self          r4    r2   k19 ; k19 = "is_available"
+.line	148	move          r6    r3
+.line	148	call          r4     3     2
+.line	148	test          r4     0
+.line	148	jmp            0   l43
+.line	149	loadk         r4   k20 ; k20 = "ready"
+.line	149	return        r4     2
+.line	149	jmp            0   l45
+.label	l43
+.line	151	loadk         r4   k21 ; k21 = "locked"
+.line	151	return        r4     2
+.label	l45
+.line	153	return        r0     1
+
+.function	main/f12
+
+.linedefined	155
+.lastlinedefined	158
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/map/titans/opp_building.lua"
+
+.constant	k0	"get_animation_for_state"
+
+.line	156	self          r1    r0    k0 ; k0 = "get_animation_for_st" (truncated)
+.line	156	call          r1     2     2
+.line	157	newtable      r2     1     0
+.line	157	move          r3    r1
+.line	157	setlist       r2     1     1
+.line	157	return        r2     2
+.line	158	return        r0     1
+
+.function	main/f13
+
+.linedefined	160
+.lastlinedefined	170
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/map/titans/opp_building.lua"
+
+.constant	k0	"_skeleton"
+.constant	k1	"get_animation_for_state"
+.constant	k2	"controller"
+.constant	k3	"StartAnimation"
+.constant	k4	0
+.constant	k5	"disable"
+.constant	k6	"disable_hard"
+.constant	k7	"_label"
+.constant	k8	"GetColorModificator"
+.constant	k9	"Color"
+.constant	k10	"#969696"
+.constant	k11	"#ffffff"
+
+.line	161	gettable      r2    r0    k0 ; k0 = "_skeleton"
+.line	161	test          r2     0
+.line	161	jmp            0   l25
+.line	162	self          r2    r0    k1 ; k1 = "get_animation_for_st" (truncated)
+.line	162	call          r2     2     2
+.line	163	gettable      r3    r0    k0 ; k0 = "_skeleton"
+.line	163	gettable      r3    r3    k2 ; k2 = "controller"
+.line	163	self          r3    r3    k3 ; k3 = "StartAnimation"
+.line	163	move          r5    r2
+.line	163	loadk         r6    k4 ; k4 = 0
+.line	163	call          r3     4     1
+.line	164	eq             1    r2    k5 ; k5 = "disable"
+.line	164	jmp            0   l16
+.line	164	eq             0    r2    k6 ; k6 = "disable_hard"
+.line	164	jmp            0   l21
+.label	l16
+.line	165	gettable      r3    r0    k7 ; k7 = "_label"
+.line	165	self          r3    r3    k8 ; k8 = "GetColorModificator"
+.line	165	call          r3     2     2
+.line	165	settable      r3    k9   k10 ; k10 = "#969696"
+.line	165	jmp            0   l25
+.label	l21
+.line	167	gettable      r3    r0    k7 ; k7 = "_label"
+.line	167	self          r3    r3    k8 ; k8 = "GetColorModificator"
+.line	167	call          r3     2     2
+.line	167	settable      r3    k9   k11 ; k11 = "#ffffff"
+.label	l25
+.line	170	return        r0     1
+
+.function	main/f14
+
+.linedefined	172
+.lastlinedefined	180
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/map/titans/opp_building.lua"
+
+.constant	k0	"_state"
+.constant	k1	"completed"
+.constant	k2	"check_idle"
+.constant	k3	"_anim_pref"
+.constant	k4	"ready"
+.constant	k5	"active"
+.constant	k6	"disable"
+
+.line	173	gettable      r1    r0    k0 ; k0 = "_state"
+.line	173	test          r1     0
+.line	173	jmp            0   l12
+.line	173	gettable      r1    r0    k0 ; k0 = "_state"
+.line	173	eq             0    r1    k1 ; k1 = "completed"
+.line	173	jmp            0   l12
+.line	174	loadk         r1    k2 ; k2 = "check_idle"
+.line	174	gettable      r2    r0    k3 ; k3 = "_anim_pref"
+.line	174	concat        r1    r1    r2
+.line	174	return        r1     2
+.line	174	jmp            0   l27
+.label	l12
+.line	175	gettable      r1    r0    k0 ; k0 = "_state"
+.line	175	test          r1     0
+.line	175	jmp            0   l23
+.line	175	gettable      r1    r0    k0 ; k0 = "_state"
+.line	175	eq             0    r1    k4 ; k4 = "ready"
+.line	175	jmp            0   l23
+.line	176	loadk         r1    k5 ; k5 = "active"
+.line	176	gettable      r2    r0    k3 ; k3 = "_anim_pref"
+.line	176	concat        r1    r1    r2
+.line	176	return        r1     2
+.line	176	jmp            0   l27
+.label	l23
+.line	178	loadk         r1    k6 ; k6 = "disable"
+.line	178	gettable      r2    r0    k3 ; k3 = "_anim_pref"
+.line	178	concat        r1    r1    r2
+.line	178	return        r1     2
+.label	l27
+.line	180	return        r0     1
+
+.function	main/f15
+
+.linedefined	182
+.lastlinedefined	190
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/map/titans/opp_building.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"nx"
+.constant	k1	"MapObject"
+.constant	k2	"_container"
+.constant	k3	"get_rect"
+.constant	k4	"map"
+.constant	k5	"scale"
+.constant	k6	"rect"
+.constant	k7	"Sandbox"
+.constant	k8	"Rectf"
+.constant	k9	"x"
+.constant	k10	"bounds"
+.constant	k11	"y"
+.constant	k12	200
+.constant	k13	"width"
+.constant	k14	"height"
+
+.line	183	gettabup      r1    u0    k0 ; k0 = "nx"
+.line	183	gettable      r1    r1    k1 ; k1 = "MapObject"
+.line	183	test          r1     0
+.line	183	jmp            0   l33
+.line	183	gettable      r1    r0    k2 ; k2 = "_container"
+.line	183	test          r1     0
+.line	183	jmp            0   l33
+.line	184	self          r1    r0    k3 ; k3 = "get_rect"
+.line	184	call          r1     2     2
+.line	185	test          r1     0
+.line	185	jmp            0   l33
+.line	186	gettable      r2    r0    k4 ; k4 = "map"
+.line	186	gettable      r2    r2    k5 ; k5 = "scale"
+.line	187	gettable      r3    r0    k2 ; k2 = "_container"
+.line	187	gettabup      r4    u0    k7 ; k7 = "Sandbox"
+.line	187	gettable      r4    r4    k8 ; k8 = "Rectf"
+.line	187	gettable      r5    r1    k9 ; k9 = "x"
+.line	187	mul           r5    r5    r2
+.line	187	gettable      r6    r0    k4 ; k4 = "map"
+.line	187	gettable      r6    r6   k10 ; k10 = "bounds"
+.line	187	mul           r6    r6    r2
+.line	187	sub           r5    r5    r6
+.line	187	gettable      r6    r1   k11 ; k11 = "y"
+.line	187	add           r6    r6   k12 ; k12 = 200
+.line	187	mul           r6    r6    r2
+.line	187	gettable      r7    r1   k13 ; k13 = "width"
+.line	187	mul           r7    r7    r2
+.line	187	gettable      r8    r1   k14 ; k14 = "height"
+.line	187	add           r8    r8   k12 ; k12 = 200
+.line	187	mul           r8    r8    r2
+.line	187	call          r4     5     2
+.line	187	settable      r3    k6    r4 ; k6 = "rect"
+.label	l33
+.line	190	return        r0     1
+

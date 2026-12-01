@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_mercenary_window" version="3.2.0">
+		<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 60 60" name="Root">
+			<UserString key="OnBackPressed" value="close" />
+			<UserString key="OnOutsidePressed" value="close" />
+			<Widget type="Widget" skin="nx_common_background" position="0 0 60 60" align="Stretch">
+				<Widget type="TextBox" skin="nx_label_h1" position="6 2 33 26" name="Caption" align="Top HStretch" />
+				<Widget type="Widget" skin="PanelEmpty" position="6 30 48 24" align="Stretch" name="client_bg" />
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" align="Stretch" name="Client">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="29 4 25 26" align="Right Top" name="Button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<UserString key="Event" value="close" />
+					<Property key="Depth" value="10" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

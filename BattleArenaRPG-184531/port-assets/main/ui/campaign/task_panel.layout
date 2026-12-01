@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="nx_common_panel_line" position="5 31 160 42" align="Top Left" name="task_panel" style="Overlapped">
+		<Property key="InheritsPick" value="false" />
+		<Property key="Visible" value="false" />
+		<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="3 2 35 35" name="boss_frame">
+			<Property key="Multistate" value="2" />
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="2 2 31 31" name="boss_icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="ng_label_autosize" position="44 1 110 36" name="task_descr">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="WordWrap" value="true" />
+			<Property key="FontName" value="ng_main_14_ns" />
+		</Widget>
+		<Widget type="SceneObjectWidget" style="Overlapped" skin="ng_common_object" position="3 2 35 35" name="chest">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

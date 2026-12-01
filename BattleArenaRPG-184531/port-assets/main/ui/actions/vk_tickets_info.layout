@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 240 186" layer="Modal" align="Center">
+		<Widget type="TextBox" skin="nx_label_h1" position="55 0 140 30" name="name">
+			<Property key="Caption" value="#{action.vk_tickets.title}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="10 34 220 118">
+			<Widget type="Widget" skin="nx_icon_action" position="6 14 54 46" name="action_icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="64 0 152 114">
+				<Property key="TextAlign" value="Left" />
+				<Property key="Caption" value="#{vk_tickets.info_description}" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text10_autosize" position="10 154 220 20" align="Center" name="timer_label">
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+	</Widget>
+</MyGUI>

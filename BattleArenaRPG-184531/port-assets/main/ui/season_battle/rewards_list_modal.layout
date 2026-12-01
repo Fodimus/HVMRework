@@ -1,0 +1,136 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 440 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextBox" skin="nx_label_h1" position="6 2 428 26" name="Caption" align="Top HStretch">
+			<Property key="Caption" value="#{season_battle.rewards_list}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 428 253" align="Stretch" name="scrollBg" />
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="6 36 434 243" name="area" align="Stretch">
+			<Property key="CanvasSize" value="424 236" />
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 416 236" align="Top Left" name="unic_hero_container">
+				<Widget type="TextWidget" skin="nx_label_h3" position="6 4 404 14">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.legend_hero}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="4 16 416 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedWheel" value="false" />
+					<Property key="SubItemsCount" value="5" />
+					<Property key="ItemSize" value="88" />
+					<Property key="SmallScrollEnabled" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 416 236" align="Top Left" name="legend_hero_container">
+				<Widget type="TextWidget" skin="nx_label_h3" position="6 4 404 14">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.legend_hero}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="4 16 416 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedWheel" value="false" />
+					<Property key="SubItemsCount" value="5" />
+					<Property key="ItemSize" value="88" />
+					<Property key="SmallScrollEnabled" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 416 236" align="Top Left" name="pet_container">
+				<Widget type="TextWidget" skin="nx_label_h3" position="6 4 404 14">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.pet}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="4 16 416 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedWheel" value="false" />
+					<Property key="SubItemsCount" value="5" />
+					<Property key="ItemSize" value="88" />
+					<Property key="SmallScrollEnabled" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 416 236" align="Top Left" name="special_container">
+				<Widget type="TextWidget" skin="nx_label_h3" position="6 4 404 14">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.unique_rewards}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="4 16 416 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedWheel" value="false" />
+					<Property key="SubItemsCount" value="5" />
+					<Property key="ItemSize" value="88" />
+					<Property key="SmallScrollEnabled" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 416 236" align="Top Left" name="perks_container">
+				<Widget type="TextWidget" skin="nx_label_h3" position="6 4 404 14">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.perks}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="0 16 416 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedWheel" value="false" />
+					<Property key="SubItemsCount" value="5" />
+					<Property key="ItemSize" value="86" />
+					<Property key="SmallScrollEnabled" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="6 0 416 236" align="Top Left" name="resources_container">
+				<Widget type="TextWidget" skin="nx_label_h3" position="6 4 404 14">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.resources}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="0 16 416 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedWheel" value="false" />
+					<Property key="SubItemsCount" value="5" />
+					<Property key="ItemSize" value="86" />
+					<Property key="SmallScrollEnabled" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="6 0 416 236" align="Top Left" name="items_container">
+				<Widget type="TextWidget" skin="nx_label_h3" position="6 4 404 14">
+					<Property key="TextAlign" value="Top Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle.items}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.75" />
+				</Widget>
+				<Widget type="ScrollList" skin="nx_common_v_list_no_cache" position="0 16 416 208" name="list" align="Left Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedWheel" value="false" />
+					<Property key="SubItemsCount" value="5" />
+					<Property key="ItemSize" value="86" />
+					<Property key="SmallScrollEnabled" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" align="Bottom" position="169 288 102 26" name="buy_btn" style="Overlapped">
+			<Property key="Visible" value="false" />
+			<Widget type="TextBox" skin="nx_label_h2" position="6 2 78 20" name="buy_btn_lbl">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect_centered" position="72 3 26 18" align="Top Left" name="buy_btn_icon">
+				<Property key="Image" value="icons.season_battle.golden_pass" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

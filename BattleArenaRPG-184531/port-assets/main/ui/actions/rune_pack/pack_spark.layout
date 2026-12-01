@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_action_bg_blue" position="0 0 140 240" name="cell_root" style="Overlapped">
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="10 50 120 120" name="ornament">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="21 2 105 25" name="benefit_panel">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="0 3 20 21" name="x_label_place" style="Overlapped">
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="x_label">
+					<Property key="TextOutlineColour" value="#710d30" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_blue" position="24 3 66 21" name="benefit" style="Overlapped">
+				<Property key="TextOutlinexColour" value="#011b2d" />
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{newbie_offer.benefit}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_vip_text_bg" position="40 28 58 20" name="gems_container">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Alpha" value="0" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3" position="40 28 58 20" align="Top Left" name="pack_title">
+			<Property key="TextAlign" value="Center" />
+			<Property key="WordWrap" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 50 120 150" name="runes_container">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="8 192 124 14" TextAlign="Center" name="vip_points">
+			<Property key="TextColour" value="#ffea70" />
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="8 208 124 28" name="buy_bnt" style="Overlapped">
+			<Property key="TextOutlineColour" value="#8b4b00" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="8 208 124 28" TextAlign="Center" name="buyed">
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="Caption" value="#{action_skin.bought}" />
+		</Widget>
+	</Widget>
+</MyGUI>

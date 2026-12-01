@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 359 312" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="PanelEmpty" position="5 4 70 26" name="resource_panel">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 70 26" name="common_energy_label">
+				<Widget type="TextBox" skin="nx_label_h2" position="6 4 40 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="48 3 16 20" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="energy" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 333 57">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 6 70 15" name="chapter_label">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_blue" position="80 6 200 15" name="chapter_val">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 21 70 15">
+				<Property key="Caption" value="#{battlestart.complexity}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_blue" position="80 21 70 15" name="hardness_label">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 36 70 15">
+				<Property key="Caption" value="#{battlestart.best_result}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_star" position="80 37 16 15" name="star_1" />
+			<Widget type="Widget" skin="nx_common_star" position="100 37 16 15" name="star_2" />
+			<Widget type="Widget" skin="nx_common_star" position="120 37 16 15" name="star_3" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="166 21 120 15">
+				<Property key="Caption" value="#{battlestart.energy}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_blue" position="240 21 70 15" name="energy_label">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 106 333 69" name="enemies_cont">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 6 120 12">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{ENEMIES}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="6 28 321 26" />
+			<Widget type="Widget" skin="PanelEmpty" position="6 3 321 65" name="enemies_list" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 181 333 72" name="loot_cont">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 6 120 12" name="loot_label">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{trophies}" />
+			</Widget>
+			<Widget type="ScrollArea" skin="nx_common_h_scroll_area" position="6 16 321 52" name="loot_list">
+				<Property key="VisibleHScroll" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 259 359 41" align="Bottom Left" name="bottom_cont">
+			<Widget type="Widget" skin="nx_common_panel_line" position="13 8 248 26" name="collect_stars">
+				<Widget type="TextWidget" skin="nx_label_h3" position="5 0 238 26">
+					<Property key="Caption" value="#{battle.start.collect_stars_for_raid}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 303 41" align="Bottom Left" name="raid_panel">
+				<Widget type="XButton" skin="nx_common_green_button" position="13 7 80 28" style="Overlapped" name="raid_button">
+					<Property key="Caption" value="#{battle.start.single_raid}" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_prev" position="110 7 28 28" style="Overlapped" name="dec_raid" />
+				<Widget type="XButton" skin="nx_common_green_button" position="140 7 80 28" style="Overlapped" name="raid_number_button" />
+				<Widget type="XButton" skin="nx_common_button_next" position="222 7 28 28" style="Overlapped" name="inc_raid" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="266 0 80 41" name="next" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_blades" position="30 9 24 20">
+					<Property key="InheritsState" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

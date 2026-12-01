@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 10 480 318" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="nx_common_panel" position="13 37 233 268" name="bg_1" />
+		<Widget type="XScrollList" skin="nx_common_v_list" position="13 39 240 262" name="items_list">
+			<Property key="SubItemsCount" value="4" />
+			<Property key="ItemSize" value="50" />
+			<Property key="ContentMargins" value="7 6 0 6" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ItemsList" skin="nx_common_v_list" position="13 39 240 262" name="relics_list">
+			<Property key="ContentMargins" value="7 6 0 6" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ItemsList" skin="nx_common_v_list" position="13 39 240 262" name="runes_list">
+			<Property key="ContentMargins" value="7 6 0 6" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="13 39 454 260" name="empty_message">
+			<Property key="Caption" value="#{inventory.empty}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="252 37 215 268" name="bg_2">
+			<Widget type="Widget" skin="PanelEmpty" position="8 8 199 252" name="item_description_panel">
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 199 58">
+					<Widget type="ItemWidget" skin="nx_item_51x46" position="0 0 51 46" name="item" style="Overlapped" />
+					<Widget type="TextWidget" skin="nx_label_h1" position="60 0 136 20" name="item_name">
+						<Property key="TextAlign" value="VCenter Left" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3" position="60 22 80 20" name="item_count_text">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Caption" value="#{inventory.available}" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_blue" position="142 22 54 20" name="item_count">
+						<Property key="TextAlign" value="VCenter Left" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3" position="60 38 136 20" name="item_tag">
+						<Property key="TextAlign" value="VCenter Left" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_blue" position="142 38 54 20" name="item_tag_name">
+						<Property key="TextAlign" value="VCenter Left" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 60 199 122" name="descriptoin_content">
+					<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="0 0 195 122" align="Right VStretch" name="improve_list">
+						<Property key="CanvasSize" value="185 106" />
+						<Property key="ScrollBounds" value="0" />
+					</Widget>
+					<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="0 0 195 122" align="Right VStretch" name="description">
+						<Property key="CanvasSize" value="185 106" />
+						<Property key="ScrollBounds" value="0" />
+						<Widget type="TextWidget" skin="nx_label_text10" position="5 0 190 96" name="description_label" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="0 190 199 28" style="Overlapped" name="item_action">
+					<UserString key="OriginSize" value="199 28" />
+					<UserString key="OriginPos" value="0 190" />
+					<UserString key="CenterSize" value="119 28" />
+					<UserString key="CenterPos" value="40 120" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 226 199 28" name="sell_panel">
+					<Widget type="Widget" skin="nx_common_panel_line" position="0 1 107 26">
+						<Widget type="TextWidget" skin="nx_label_h4" position="4 5 40 15">
+							<Property key="TextAlign" value="VCenter Right" />
+							<Property key="Caption" value="#{inventory.price}" />
+						</Widget>
+						<Widget type="TextWidget" skin="nx_label_h4_blue" position="46 5 58 15" name="item_price">
+							<Property key="TextAlign" value="VCenter Left" />
+						</Widget>
+					</Widget>
+					<Widget type="XButton" skin="nx_common_blue_button" position="109 0 90 28" style="Overlapped" name="sell">
+						<Property key="Caption" value="#{inventory.sell}" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 442 27" name="tabs_panel">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 74 27" name="goto_equip" style="Overlapped">
+				<Property key="Caption" value="#{inventory.category.equipment}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="74 0 74 27" name="goto_stone" style="Overlapped">
+				<Property key="Caption" value="#{inventory.category.stones}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="147 0 73 27" name="goto_thing" style="Overlapped">
+				<Property key="Caption" value="#{inventory.category.things}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="221 0 74 27" name="goto_fragment" style="Overlapped">
+				<Property key="Caption" value="#{inventory.category.fragments}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="368 0 74 27" name="goto_relic" style="Overlapped">
+				<Property key="Caption" value="#{inventory.category.relic}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="294 0 74 27" name="goto_rune" style="Overlapped">
+				<Property key="Caption" value="#{inventory.category.rune}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

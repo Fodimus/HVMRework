@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 282 182" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Property key="Caption" value="#{season_battle_end.title}" />
+		<Widget type="Widget" skin="nx_common_panel" position="11 35 260 100" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 30 260 50" name="bank_panel">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<Widget type="TextBox" skin="nx_label_h2" position="8 0 244 14" align="Top Left">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{season_battle_end.text}" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="20 22 220 26">
+					<Widget type="Widget" skin="PanelEmpty" position="4 2 212 24" name="rewards_container" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 60 260 50" name="rewards_panel">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h2" position="8 0 244 28" align="Top Left">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{season_battle_end.rewards.text}" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" style="Overlapped" position="80 142 120 28" name="take" align="Left Bottom">
+			<Property key="Caption" value="#{alert.reward_accept}" />
+		</Widget>
+	</Widget>
+</MyGUI>

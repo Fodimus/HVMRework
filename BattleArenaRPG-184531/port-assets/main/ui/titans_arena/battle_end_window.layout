@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_nocaption_window" position="0 0 480 260" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="ng_battle_end_header_gold" position="42 -54 395 160" name="header_font">
+			<Widget type="MaskTextWidget" skin="ng_header_gold_label" position="0 50 395 60" name="header_label">
+				<Property key="Caption" value="#{VICTORY}" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_big_star" position="173 39 40 40" style="Overlapped" name="star_1">
+			<UserString key="ShowSound" value="snd_hit_punch_2" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_big_star" position="219 37 40 40" style="Overlapped" name="star_2">
+			<UserString key="ShowSound" value="snd_hit_punch_2" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_big_star" position="265 39 40 40" style="Overlapped" name="star_3">
+			<UserString key="ShowSound" value="snd_hit_punch_2" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 76 220 120" name="player_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="66 38 120 14" name="rating">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="rating" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 64 208 55" name="units_block">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 8 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 0 200 55" name="hero_container" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 100 62 14" name="bonus_atk_block">
+				<Property key="Visible" value="false" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="0 0 62 14" name="bonus_atk_label">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_power_progress" position="74 101 56 14" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="130 100 30 14" name="power_percent" />
+			<Widget type="TextBox" skin="nx_label_h3" position="162 101 52 12" name="player_power">
+				<Property key="TextAlign" value="Right" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="180 30 32 26" style="Overlapped" name="souls_panel">
+				<Widget type="TextWidget" skin="nx_label_text11" position="1 7 10 10" name="souls_label">
+					<Property key="TextAlign" value="Right VCenter" />
+					<Property key="Caption" value="0" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_skin" style="Overlapped" position="12 4 16 16" name="souls_icon">
+					<Property key="Image" value="icons.titan_soul_frame" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="247 76 220 120" name="opponent_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="35 38 120 14" name="rating">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="Caption" value="rating" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="6 64 208 55" name="units_block">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 8 208 26" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 0 200 55" name="hero_container" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="155 100 62 14" name="bonus_atk_block">
+				<Property key="Visible" value="false" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="0 0 62 14" name="bonus_atk_label">
+					<Property key="TextAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="8 30 32 26" style="Overlapped" name="souls_panel">
+				<Widget type="ImageWidget" skin="ng_common_image_skin" style="Overlapped" position="4 4 16 16" name="souls_icon">
+					<Property key="Image" value="icons.titan_soul_frame" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_text11" position="22 7 12 12" name="souls_label">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="0" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="6 101 52 12" name="opponent_power">
+				<Property key="TextAlign" value="Left" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="59 100 30 14" name="power_percent" />
+			<Widget type="Widget" skin="nx_common_power_progress" position="93 101 56 14" name="power_progress">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_blades" position="228 108 24 20" name="versus">
+			<Property key="InheritsState" value="true" />
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 219 454 28">
+			<Widget type="XButton" skin="nx_common_blue_button" position="0 0 118 28" style="Overlapped" name="statistic">
+				<Property key="Caption" value="#{STATS}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="244 0 100 28" style="Overlapped" name="next">
+				<Property key="Caption" value="#{titans_arena.battle_end.return}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="354 0 100 28" style="Overlapped" name="play_again">
+				<Property key="Caption" value="#{titans_arena.do_fight}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="130 217 120 32" name="reward_container">
+			<Widget type="AnimatedWidget" skin="nx_player_level_star" position="6 0 29 31" style="Overlapped" name="exp_container">
+				<Property key="Visible" value="false" />
+				<Widget type="TextBox" skin="nx_label_h2" position="0 0 29 31" name="exp_label" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="43 0 40 31" style="Overlapped" name="road_progress_container">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="-1 -3 36 36" name="road_progress_icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+					<UserString key="drop_to" value="titans_arena_road_progress" />
+					<UserString key="dnt_destroy" value="true" />
+					<UserString key="image_scale" value="0.774" />
+				</Widget>
+				<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="6 19 34 12" name="road_progress_label" style="Overlapped">
+					<Property key="FontName" value="ng_main_12_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+					<Property key="TextAlign" value="Right Bottom" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,164 @@
+{
+  "study": "Fresh isolated guest session, regular Yandex web client, Russian locale. No purchase, paid promotion or profile recharge.",
+  "date": "2026-11-30",
+  "initialStage": {
+    "id": 1,
+    "energyBalance": 30,
+    "energyMaximum": 30,
+    "energyPrice": 0
+  },
+  "tutorialWin": {
+    "waves": 3,
+    "stars": 3,
+    "coinsOnResult": 900,
+    "trophies": [
+      {
+        "id": 101,
+        "count": 1
+      },
+      {
+        "id": 102,
+        "count": 1
+      },
+      {
+        "id": 116,
+        "count": 1
+      }
+    ],
+    "heroLevelsAfter": {
+      "1": 2,
+      "2": 2,
+      "45": 2
+    },
+    "heroExperienceAfter": {
+      "1": "0/10"
+    },
+    "goldAfter": 1000,
+    "energyAfter": 30,
+    "firstTimeHeroEquipment": {
+      "item": 102,
+      "quantityBeforeEquipping": 1,
+      "ThunderPowerBefore": 107,
+      "ThunderPowerAfter": 111
+    },
+    "teamExperienceInferredBeforeRegular": "0/4, from the subsequent +3 and settled 3/4"
+  },
+  "stageSelectAfterTutorial": {
+    "firstStars": 3,
+    "firstReplayPrice": 3,
+    "secondStars": 0,
+    "secondFirstEntryPrice": 3,
+    "secondOpen": true
+  },
+  "comment": "The gold counter before the tutorial was not directly displayed. +900 belongs to the victory presentation; it must not be added on top of the confirmed post-tutorial wallet as a second award.",
+  "ordinaryReplay": {
+    "stageId": 1,
+    "level": 1,
+    "party": [
+      1,
+      2,
+      45
+    ],
+    "stars": 3,
+    "goldOnSettledResult": 292,
+    "goldBefore": 1000,
+    "goldAfter": 1292,
+    "energyBefore": 30,
+    "energyAfter": 27,
+    "teamExperienceAward": 3,
+    "heroExperienceAwardEach": 8,
+    "thunderExperienceAfter": "8/10",
+    "heroLevelAfter": 2,
+    "lootThisRun": [
+      {
+        "itemId": 101,
+        "observedIcon": "green claw"
+      },
+      {
+        "itemId": 185,
+        "observedPopup": "Книга возрождения (свиток)"
+      }
+    ],
+    "limits": "One observation, not a general rule for the full loot pool.",
+    "teamLevelAfter": 1,
+    "teamExperienceAfter": "3/4",
+    "chapter1NormalDropRules": [
+      {
+        "Number": 1,
+        "DropType": 1,
+        "Quality": 1,
+        "Count": 1,
+        "ProbabilityPercent": 20,
+        "Filters": []
+      },
+      {
+        "Number": 2,
+        "DropType": 1,
+        "Quality": 2,
+        "Count": 1,
+        "ProbabilityPercent": 5,
+        "Filters": []
+      },
+      {
+        "Number": 3,
+        "DropType": 3,
+        "Quality": 1,
+        "Count": 1,
+        "ProbabilityPercent": 2,
+        "Filters": []
+      }
+    ],
+    "drop185Context": "185 is quality 2 and a scroll. The stage reward list has 101, 102 and 116, while the normal chapter lists an item of quality 2, probe 5, quantity 1. This is a possible route, not a confirmed attribution for this random roll."
+  },
+  "firstSkillUpgrade": {
+    "unitId": 1,
+    "skillId": 10,
+    "heroLevel": 2,
+    "heroRank": 1,
+    "skillBefore": 1,
+    "skillAfter": 2,
+    "goldBefore": 1000,
+    "goldAfter": 900,
+    "pointsBefore": 10,
+    "pointsAfter": 9,
+    "pointCap": 10,
+    "timerVisibleImmediatelyAfter": "04:58",
+    "afterLabel": "Максимум",
+    "powerBefore": 111,
+    "powerAfter": 115,
+    "uiEffectText": [
+      "Урон +15",
+      "Уровень оглушения +1"
+    ],
+    "scope": "Observed in fresh guest UI. Rank-gated skills with initial levels 21/41/61 were not purchased in this session."
+  },
+  "secondHeroSkillUpgrade": {
+    "unitId": 2,
+    "skillId": 20,
+    "heroLevel": 2,
+    "heroRank": 1,
+    "skillBefore": 1,
+    "skillAfter": 2,
+    "goldBefore": 900,
+    "goldAfter": 800,
+    "pointsBefore": 9,
+    "pointsAfter": 8,
+    "pointCap": 10,
+    "timerBefore": "03:46",
+    "timerAfter": "03:38",
+    "afterLabel": "Максимум",
+    "powerBefore": 129,
+    "powerAfter": 134,
+    "uiEffectText": [
+      "Урон +7"
+    ],
+    "scope": "Upgrading an additional hero deducted from the same pool and did not restart its 5-minute timer.",
+    "naturalRecovery": {
+      "action": "Left card idle",
+      "pointsAfterFirstNaturalTick": 9,
+      "previousBalance": 8,
+      "gold": 800,
+      "nextTimer": "04:36"
+    }
+  }
+}

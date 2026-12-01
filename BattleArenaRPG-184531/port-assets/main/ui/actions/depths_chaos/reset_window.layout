@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="4 17 320 168" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="90 2 140 26">
+			<Property key="Caption" value="#{hero_event.restart}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="5 4 80 26">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 80 26" name="attack_label">
+				<Widget type="TextWidget" skin="nx_label_h2_autosize" position="4 4 54 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="60 5 16 20" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="depths_chaos_attack" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="5 4 80 26">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 80 26" name="gems_label">
+				<Widget type="TextWidget" skin="nx_label_h2_autosize" position="4 4 54 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="60 5 16 20" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="gems" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="10 35 300 92" align="Stretch">
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="5 4 290 66" name="reset_label_descr">
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2_autosize" position="5 74 290 12" name="next_reset_label">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="200 130 100 28" name="restart" style="Overlapped" />
+		<Widget type="XButton" skin="nx_common_gold_button" position="200 130 100 28" name="restart_by_gems" style="Overlapped" />
+		<Widget type="Widget" skin="ng_settings_checkbox" position="10 135 21 17" name="checkbox" style="Overlapped" />
+		<Widget type="TextWidget" skin="nx_label_h4_ol" position="35 135 160 17" name="checkbox_lb" style="Overlapped">
+			<Property key="TextOutlineColour" value="#191919" />
+			<Property key="Caption" value="#{depths_chaos.restart_by_gems}" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+	</Widget>
+</MyGUI>

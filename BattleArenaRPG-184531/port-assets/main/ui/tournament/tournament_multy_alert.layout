@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 240 142" layer="Modal" align="Center">
+		<Widget type="TextBox" skin="nx_label_h1" position="55 0 130 30" name="alert_caption" />
+		<Widget type="Widget" skin="nx_common_panel" position="10 34 220 68">
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="10 4 200 60" name="alert_descr">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="75 106 90 26" name="ok_button" style="Overlapped">
+			<Property key="Caption" value="#{tournament_multy.alert.on}" />
+		</Widget>
+	</Widget>
+</MyGUI>

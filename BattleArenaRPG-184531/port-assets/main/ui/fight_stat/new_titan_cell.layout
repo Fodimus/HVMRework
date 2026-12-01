@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 214 35" layer="Overlapped" align="Top Left">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_new_fight_stat_titan_cell" position="3 0 38 35" name="hero_cell" />
+		<Widget type="Widget" skin="nx_common_panel" position="47 0 164 35" layer="Overlapped" align="Top Left">
+			<Property key="Colour" value="#969696" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="3 2 9 9" align="Top Left">
+				<Property key="Image" value="icons.fight_stat.sword" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="16 2 145 11" name="damage_done">
+				<Property key="Colour" value="#d2171f" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 0 146 9" name="damage_done_label">
+					<Property key="FontName" value="ng_main_8_ol" />
+					<Property key="TextColour" value="#FFFFFF" />
+					<Property key="TextOutlineColour" value="0 0 0 .5" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="3 13 9 9" align="Top Left">
+				<Property key="Image" value="icons.fight_stat.shield" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="16 12 145 11" name="damage_taken">
+				<Property key="Colour" value="#61c7fd" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 0 146 9" name="damage_taken_label">
+					<Property key="FontName" value="ng_main_8_ol" />
+					<Property key="TextColour" value="#FFFFFF" />
+					<Property key="TextOutlineColour" value="0 0 0 .5" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" position="3 23 9 9" align="Top Left">
+				<Property key="Image" value="icons.fight_stat.heal" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="16 22 145 11" name="heal_done">
+				<Property key="Colour" value="#31d217" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 0 146 9" name="heal_done_label">
+					<Property key="FontName" value="ng_main_8_ol" />
+					<Property key="TextColour" value="#FFFFFF" />
+					<Property key="TextOutlineColour" value="0 0 0 .5" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="143 2 20 10" name="killings">
+				<Property key="Visible" value="false" />
+				<Property key="TextAlign" value="Right" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

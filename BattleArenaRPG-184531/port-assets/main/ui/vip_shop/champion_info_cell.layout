@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 401 44" align="Top Left" name="root" style="Overlapped">
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 401 44" name="bg">
+			<Widget type="Widget" skin="nx_common_blue_panel_active_frame" position="0 0 401 44" align="Stretch" name="bg_frame">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="5 4 30 35" name="level_txt">
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="ItemWidget" skin="nx_item_40x35" position="40 4 40 35" name="icon" style="Overlapped" />
+		<Widget type="TextWidget" skin="nx_label_h2" position="90 4 230 35" name="description">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="WordWrap" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="326 4 70 35" name="status">
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+	</Widget>
+</MyGUI>

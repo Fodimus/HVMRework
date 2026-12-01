@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="ClickCatchWidget" position="0 0 118 68" name="root" style="Popup" layer="ToolTip">
+		<UserString key="ShowSound" value="tap_gui" />
+		<UserString key="OriginSize" value="118 68" />
+		<UserString key="PositionalContentOffset" value="3" />
+		<Widget type="TextWidget" skin="ng_label_autosize" position="9 10 100 12" align="Stretch" name="place_taken_label">
+			<Property key="FontName" value="ng_main_10" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="WordWrap" value="false" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="9 24 32 32" name="chest_reward">
+			<Widget type="TextWidget" skin="ng_label_autosize" position="0 22 32 10" align="Stretch" name="chest_amount">
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextAlign" value="Right" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="ng_label_autosize" position="41 24 68 32" align="Stretch" name="other_rewards">
+			<Property key="FontName" value="ng_main_10" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="WordWrap" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

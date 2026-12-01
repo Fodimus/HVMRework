@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_hero_info_window" position="0 0 411 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="3 4 70 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="3 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="22 1 47 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1" position="80 5 195 20" name="title" align="Top">
+			<Property key="TextColour" value="#fbcc0f" />
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="2 31 349 284" align="Stretch">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 349 252" name="main_bg" align="Stretch">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="42 174 265 8" name="sub_bg" align="Stretch" style="Overlapped">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="42 182 265 14" style="Overlapped" align="Top">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{tournament_canceled.alert.text_reward}" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="66 28 216 228" name="sub_bg_light" align="Stretch">
+				<Property key="Visible" value="false" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="74 30 150 160" name="tap_hero">
+				<Property key="NeedMouse" value="true" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 130 160" name="anim_scene_w">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Depth" value="2" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="60 -10 100 160" name="hero_scene" style="Overlapped" align="Top Left">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="5 0 100 120" name="pet_scene" style="Overlapped" align="Top Left">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Depth" value="1" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="10 70 90 16" style="Overlapped" name="pet_name" align="Top">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="TextColour" value="#fbcc0f" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="10 88 90 28" style="Overlapped" name="pet_info" align="Top">
+				<Property key="TextAlign" value="Left Top" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="250 70 90 16" style="Overlapped" name="hero_name" align="Top">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="TextColour" value="#fbcc0f" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="250 88 90 28" style="Overlapped" name="hero_info" align="Top">
+				<Property key="TextAlign" value="Left Top" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="108 7 130 21" style="Overlapped" name="second_title" align="Top">
+				<Property key="TextColour" value="#fbcc0f" />
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="5 4 337 16" style="Overlapped" name="center_title" align="Top">
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="5 20 337 16" style="Overlapped" name="buy_info" align="Top">
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="255 21 20 21" style="Overlapped" name="benefit_bg">
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="x_label">
+					<Property key="TextOutlineColour" value="#710d30" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4_blue" position="275 21 67 21" name="benefit" style="Overlapped">
+				<Property key="TextOutlinexColour" value="#011b2d" />
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 202 336 54" name="rewards_panel" align="Top Left">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="215 260 80 14" TextAlign="Center" name="vip_points">
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="133 254 80 30" style="Overlapped" name="buy">
+				<UserString key="PressSound" value="tap_gui" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 371 303" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{chests.chests}" />
+		<Widget type="XButton" skin="PanelEmpty" position="13 35 111 257" name="chest_b_1" style="Overlapped">
+			<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 111 257" name="chest_1">
+				<Widget type="Widget" skin="PanelEmpty" position="0 25 111 230" name="container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_gold" position="2 3 107 24" name="chest_name_1">
+				<Property key="WordWrap" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="130 35 111 257" name="chest_b_2" style="Overlapped">
+			<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 111 257" name="chest_2">
+				<Widget type="Widget" skin="PanelEmpty" position="0 25 111 230" name="container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_gold" position="2 3 107 24" name="chest_name_2">
+				<Property key="WordWrap" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="247 35 111 257" name="chest_b_3" style="Overlapped">
+			<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 111 257" name="chest_3">
+				<Widget type="Widget" skin="PanelEmpty" position="0 25 111 230" name="container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_gold" position="2 3 107 24" name="chest_name_3">
+				<Property key="WordWrap" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

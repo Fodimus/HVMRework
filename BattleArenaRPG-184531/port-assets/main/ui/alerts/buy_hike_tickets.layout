@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 340 156" layer="Modal" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="0 0 110 64" align="Center" name="offer_panel_1">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 10 36 38" name="icon" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="2 32 43 19" name="x_value" style="Overlapped">
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="48 7 58 13" name="gems_lb" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<UserString key="dnt_destroy" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="48 22 58 13" name="vip_text">
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="47 38 60 23" style="Overlapped" align="Left Bottom" name="buy_btn">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Visible" value="true" />
+				<UserString key="dnt_destroy" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_offers_shop_panel_gold_frame" position="0 68 110 64" align="Center" name="offer_panel_2">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 10 36 38" name="icon" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="TextBoxAutoWidthSkin" position="2 32 43 19" name="x_value" style="Overlapped">
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+				<Property key="TextAlign" value="Right Bottom" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="48 7 58 13" name="gems_lb" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<UserString key="dnt_destroy" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="48 22 58 13" name="vip_text">
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="47 38 60 23" style="Overlapped" align="Left Bottom" name="buy_btn">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Visible" value="true" />
+				<UserString key="dnt_destroy" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_window" position="114 0 224 132" align="Center" name="window">
+			<Widget type="TextWidget" skin="nx_label_h1" position="5 6 186 20" name="window_caption">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="10 34 204 56">
+				<Widget type="TextWidget" skin="nx_label_h4" position="0 4 204 15" name="more">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="0 18 204 15" name="full">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4" position="2 32 200 15" name="get_info">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{hike_tickets.get_info}" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="76 95 72 28" style="Overlapped" align="Left Bottom" name="buy_button" />
+			<Widget type="XButton" skin="nx_common_gold_button" position="150 95 65 28" style="Overlapped" align="Left Bottom" name="ad_view_ad">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Visible" value="true" />
+				<UserString key="dnt_destroy" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="309 4 25 26" align="Right Top" name="button_close" style="Overlapped">
+			<UserString key="PressSound" value="" />
+			<UserString key="ClickSound" value="" />
+			<UserString key="Event" value="close" />
+			<Property key="Depth" value="10" />
+		</Widget>
+	</Widget>
+</MyGUI>

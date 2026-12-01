@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 270 170" layer="Modal" name="window" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="64 6 152 22" name="wnd_caption">
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="5 4 60 26" align="Right Top" name="attack_panel" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 0 60 26" name="attack_bg_panel" style="Overlapped" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 4 31 16" style="Overlapped" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="36 3 18 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="bingo_skip" />
+				<UserString key="icon" value="he_attack" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="10 34 250 86" name="info_panel">
+			<Widget type="TextWidget" skin="nx_label_h2" position="9 4 234 24" name="next_timer_label">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="9 30 234 24" name="full_timer_label">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="9 56 234 24" name="skip_description">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="74 125 120 34" align="HCenter Bottom" name="pass_button">
+			<Property key="Caption" value="Get Pass" />
+			<UserString key="PressSound" value="" />
+			<UserString key="ClickSound" value="" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="178 118 22 22" style="Overlapped" name="pass_icon">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+	</Widget>
+</MyGUI>

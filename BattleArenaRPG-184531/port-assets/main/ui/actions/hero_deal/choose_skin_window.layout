@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 438 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextBox" skin="nx_label_h1" position="30 2 378 26" name="Caption">
+			<Property key="Caption" value="#{hero_skin.tab_name}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 426 284" align="Stretch" />
+		<Widget type="ScrollList" skin="nx_common_v_list" position="12 34 426 274" name="skin_list" align="Stretch">
+			<Property key="SubItemsCount" value="5" />
+			<Property key="ItemSize" value="86" />
+		</Widget>
+	</Widget>
+</MyGUI>

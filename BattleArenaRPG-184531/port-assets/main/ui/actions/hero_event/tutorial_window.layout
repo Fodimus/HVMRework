@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="TextWidget" skin="nx_label_h1" position="0 40 480 18" align="Top HCenter" name="wnd_caption">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="AnimatedWidget" skin="nx_common_panel" style="Overlapped" position="0 86 111 148" name="step_1">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="6 6 99 95" style="Overlapped" name="image">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2_autosize" position="6 104 99 36">
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{he_tutor_wnd.text_1}" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel" style="Overlapped" position="123 86 111 148" name="step_2">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="6 6 99 95" style="Overlapped" name="image">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2_autosize" position="6 104 99 36">
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{he_tutor_wnd.text_2}" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel" style="Overlapped" position="246 86 111 148" name="step_3">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="6 6 99 95" style="Overlapped" name="image">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2_autosize" position="6 104 99 36">
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{he_tutor_wnd.text_3}" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel" style="Overlapped" position="369 86 111 148" name="step_4">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="6 6 99 95" style="Overlapped" name="image">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2_autosize" position="6 104 99 36">
+					<Property key="WordWrap" value="true" />
+					<Property key="Caption" value="#{he_tutor_wnd.text_4}" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="105 196 24 23" name="arrow_1">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 24 23" style="Overlapped" name="image">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="228 196 24 23" name="arrow_2">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 24 23" style="Overlapped" name="image">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="351 196 24 23" name="arrow_3">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 24 23" style="Overlapped" name="image">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="180 240 120 28" name="continue">
+				<Widget type="XButton" skin="nx_common_green_button" position="0 0 120 28" name="continue_btn" style="Overlapped" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

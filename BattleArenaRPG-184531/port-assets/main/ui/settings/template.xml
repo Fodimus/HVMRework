@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="ng_settings_scroll_bar" version="3.2.0">
+		<Widget type="Widget" skin="ng_settings_progress_bg" position="0 0 100 24" name="Root">
+			<Property key="VerticalAlignment" value="false" />
+			<UserString key="LE_TargetWidgetType" value="ScrollBar" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 100 24" align="Stretch" name="TrackPlace">
+				<Widget type="Button" skin="ng_settings_progress_fg" position="0 0 15 24" align="Left VStretch" name="FirstPart">
+					<UserString key="PartAdd" value="20" />
+				</Widget>
+				<Widget type="Button" skin="PanelEmpty" position="15 0 85 24" align="Right VStretch" name="SecondPart">
+					<UserString key="PartAdd" value="20" />
+				</Widget>
+				<Widget type="Button" skin="ng_settings_progress_slider" position="0 0 24 24" align="Left VStretch" name="Track">
+					<UserString key="MinTrackSize" value="0" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_settings_name_edit" version="3.2.0">
+		<Widget type="TextEdit" skin="PanelEmpty" position="0 0 20 20" name="Root">
+			<Widget type="TextBox" skin="TextEditSkin" position="0 0 20 20" align="Stretch" name="Client">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextColour" value="#0fe7ff" />
+				<Property key="TextShadowColour" value="#0d3042" />
+				<UserString key="LE_TargetWidgetType" value="TextBox" />
+			</Widget>
+			<Widget type="TextBox" skin="TextEditSkin" position="0 0 20 20" align="Stretch" name="Placeholder">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextColour" value="0.7 0.7 0.7" />
+				<Property key="TextShadowColour" value="0 0 0 0.7" />
+				<UserString key="LE_TargetWidgetType" value="TextBox" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_settings_checkbox" version="3.2.0">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 21 17" name="Root">
+			<Widget type="Widget" skin="ng_settings_checkbox_bg" position="2 0 17 17" name="bg">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_checkbox_selector" position="0 0 21 17" name="selector">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

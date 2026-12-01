@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="purple_progress_panel" position="216 51 322 37" name="progress_panel">
+		<Widget type="TextWidget" skin="nx_label_text10_autosize" position="7 7 103 22" align="Center VCenter" name="progress_description">
+			<Property key="TextOutlineColour" value="#0A0A0A" />
+			<Property key="TextColour" value="#ffffff" />
+			<Property key="FontName" value="ng_main_14_ol" />
+			<Property key="Caption" value="#{newbie_offer.panel_decr}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 322 37" name="progress_items_container">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="305 1 11 11" name="red_dot" style="Overlapped" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 323 37" style="Overlapped" name="chest_button" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="234 7 28 22" name="purple_arrow" style="Overlapped">
+			<OverrideType value="DelayedImageWidget" />
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="274 -1 39 28" name="scene">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<UserString key="Scale" value="0.25" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="278 7 30 21" name="tick" style="Overlapped">
+			<Property key="Visible" value="false" />
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

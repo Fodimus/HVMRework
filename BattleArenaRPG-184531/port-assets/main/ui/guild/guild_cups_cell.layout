@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 462 44" align="Top HCenter" name="challenge_cup_container">
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 9 354 26">
+			<Widget type="TextBox" skin="nx_label_h2" position="0 -2 354 26" align="Center" name="have_cups">
+				<Property key="Caption" value="#{challenge_guild.info.have_no_cup}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="12 5 346 36" name="cups_panel" align="HStretch Top" />
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="376 8 80 28" style="Overlapped" name="all_cups" align="Right Top">
+			<Property key="Caption" value="#{challenge_guild.info.all_cup}" />
+			<Property key="StateSelected" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

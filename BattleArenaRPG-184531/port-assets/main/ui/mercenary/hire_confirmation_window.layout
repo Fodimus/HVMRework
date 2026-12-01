@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 360 212" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="86 2 188 26">
+			<Property key="Caption" value="#{hire.hire_confirmation}" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" position="6 4 80 26" name="coins_label" style="Overlapped">
+			<Widget type="TextBox" skin="nx_label_h2_autosize" position="4 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" position="60 4 16 16" name="icon" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="gold" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 30 348 144" />
+		<Widget type="Widget" skin="PanelEmpty" position="40 50 280 76" name="cell">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 280 76" name="hero_root">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_hero_cell_with_level" position="2 0 73 73" name="hero_cell">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="75 0 202 74" name="background_select">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h1" position="6 0 180 20" name="hero_name">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h3_blue" position="6 20 82 14">
+						<Property key="TextAlign" value="Left VCenter" />
+						<Property key="Caption" value="#{hero_info.mercenary_owner}" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h3" position="90 20 80 14" name="player_name">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h3_blue" position="6 37 82 14">
+						<Property key="Caption" value="#{hero_info.power}" />
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h3" position="90 37 64 14" name="hero_power">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="Widget" skin="ng_common_power_icon" position="154 35 16 20" name="power_icon" />
+					<Widget type="TextBox" skin="nx_label_h3_blue" position="6 54 82 14">
+						<Property key="Caption" value="#{hero_info.hire_cost}" />
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h3" position="90 54 80 14" name="hero_price">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="140 18 62 56" name="relic_cell">
+						<Property key="Visible" value="false" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="12 140 336 30">
+			<Widget type="TextWidget" skin="nx_label_h3_autosize" position="6 2 324 26" name="msg_text">
+				<Property key="TextColour" value="#ff9999" />
+			</Widget>
+		</Widget>
+		<Widget type="Button" skin="nx_common_red_button" position="60 180 118 28" name="cancel">
+			<Property key="Caption" value="#{hire.cancel}" />
+		</Widget>
+		<Widget type="Button" skin="nx_common_gold_button" position="180 180 118 28" name="confirm">
+			<Property key="Caption" value="#{hire.hire}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="6 256 58 60" style="Overlapped" align="Bottom Left" name="drop_target_titans">
+		<Widget type="XButton" skin="nx_common_big_gold_button" position="0 0 58 60" name="titans" align="Bottom Left" style="Overlapped">
+			<Widget type="Widget" skin="nx_main_icon_titans" position="4 -2 50 50">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="46 1 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4_ol" position="4 36 50 20">
+				<Property key="Caption" value="#{building.titans.name}" />
+				<Property key="TextOutlineColour" value="#131618" />
+			</Widget>
+		</Widget>
+	</Widget>
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="74 268 46 48" style="Overlapped" align="Bottom Left" name="drop_target_titans_items">
+		<UserString key="EndDropSound" value="ash_poof_01" />
+		<Widget type="XButton" skin="nx_common_big_gold_button" position="0 0 46 48" name="titans_items" align="Bottom Left" style="Overlapped">
+			<Widget type="Widget" skin="nx_main_icon_titans_items" position="2 -4 42 42">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="34 1 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4_ol" position="3 25 40 20">
+				<Property key="Caption" value="#{main.titans_items}" />
+				<Property key="TextOutlineColour" value="#131618" />
+			</Widget>
+		</Widget>
+	</Widget>
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="6 40 46 48" style="Overlapped" align="Top Left" name="drop_target_actions">
+		<UserString key="EndDropSound" value="ash_poof_01" />
+		<Property key="Visible" value="false" />
+	</Widget>
+</MyGUI>

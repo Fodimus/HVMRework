@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 350 281" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="13 34 323 34" name="descr_back">
+			<Widget type="TextWidget" skin="nx_label_text8" position="6 2 250 30" name="descr">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="Button" skin="nx_common_green_button" position="258 4 60 26" name="squads_button" style="Overlapped">
+				<Property key="Caption" value="#{recommended_squads_islands.best_squads}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 70 325 68" name="enemy_hex">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 0 90 14" name="enemy_label">
+				<Property key="Caption" value="#{ENEMIES}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="6 28 313 26" />
+			<Widget type="Widget" skin="PanelEmpty" position="6 0 313 65" name="enemies_list" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 140 325 68" name="loot_hex">
+			<Widget type="TextWidget" skin="nx_label_h2" position="6 0 90 14" name="loot_label">
+				<Property key="Caption" value="#{trophies}" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="ScrollList" skin="nx_common_h_list" name="list" position="6 16 313 52">
+				<Property key="ItemSize" value="51" />
+				<Property key="ContentMargins" value="2 0 2 8" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="13 210 325 26" name="opens_panel">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 1 325 25" name="opens_text" />
+		</Widget>
+		<Widget type="Button" skin="nx_common_green_button" position="115 240 120 28" name="continue">
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

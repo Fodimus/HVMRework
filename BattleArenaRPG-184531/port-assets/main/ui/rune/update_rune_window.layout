@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 468 284" name="client_bg_right">
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 4 480 316" name="page" align="Stretch" />
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 420 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_hero_choose_tags_tab_button" position="0 0 140 27" name="goto_level" style="Overlapped">
+				<Property key="Caption" value="#{rune.update.level}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tags_tab_button" position="140 0 140 27" name="goto_rank" style="Overlapped">
+				<Property key="Caption" value="#{rune.update.rank}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_hero_choose_tags_tab_button" position="280 0 140 27" name="goto_sell" style="Overlapped">
+				<Property key="Caption" value="#{rune.update.sell}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

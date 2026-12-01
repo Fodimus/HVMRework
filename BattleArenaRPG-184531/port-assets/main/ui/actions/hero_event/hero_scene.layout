@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 135 170" name="Root" align="Stretch">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" name="hero_scene_click" position="0 -2 135 170" align="Stretch">
+			<Property key="NeedMouse" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="111 22 20 44" name="tag_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 18 135 150" name="hero_container">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 -20 135 130" name="hero_scene" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 104 130 45" name="skill_container">
+					<UserString key="item_width" value="25" />
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 0 130 20" name="skill_label" align="Center">
+						<Property key="Caption" value="#{hero_info.skills}" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="5 4 125 18" name="hero_name" align="Top HCenter" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel_line" position="0 0 110 190" align="Stretch" name="sub_1">
+		<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="3 3 20 21" name="x_label_place" style="Overlapped">
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="x_label">
+				<Property key="Caption" value="x5" />
+				<Property key="TextOutlineColour" value="#710d30" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4_blue" position="25 3 67 21" name="benefit" style="Overlapped">
+			<Property key="TextOutlinexColour" value="#011b2d" />
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="2 24 106 33" name="title" align="Top Center">
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="WordWrap" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="2 56 106 17" name="gems" align="Top Center">
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="30 77 51 46" name="hero_click">
+			<Widget type="ItemWidget" style="Overlapped" skin="nx_item_51x46" position="0 0 51 46" name="hero_container">
+				<Property key="InheritsPick" value="true" />
+				<Property key="NeedMouse" value="false" />
+				<UserString key="dnt_destroy" value="true" />
+				<UserString key="drop_to" value="heroes" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="2 127 106 14" name="stars" align="Top Center">
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 144 110 40" name="progress_container">
+			<Property key="InheritsPick" value="true" />
+			<Property key="NeedMouse" value="false" />
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="0 0 110 14" align="Center" name="tomorrow">
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="18 18 74 16" align="Top HStretch" name="progress" align="Stretch">
+				<Property key="Colour" value="#e49313" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h4" position="0 0 74 16" align="HStretch" name="progress_label">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="5 140 100 40" TextAlign="Center" name="all_rewards">
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="WordWrap" value="true" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="Caption" value="#{newbie_subscription.all_got_desc}" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="0 144 110 14" TextAlign="Center" name="vip_points">
+			<Property key="TextColour" value="#ffea70" />
+			<Property key="TextAlign" value="Center VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="17 160 76 25" style="Overlapped" name="buy">
+			<UserString key="PressSound" value="tap_gui" />
+		</Widget>
+	</Widget>
+</MyGUI>

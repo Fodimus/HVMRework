@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 93 26" name="attempts_panel">
+			<Widget type="TextBox" skin="nx_label_h2" position="26 2 44 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="70 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_attempts" style="Overlapped" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1" position="182 5 265 24" name="treasure_title">
+			<Property key="Caption" value="#{paragon_wnd.title}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" position="100 4 80 28" style="Overlapped" name="rules">
+			<Property key="Caption" value="#{info.expedition_header}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="5 30 470 284">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 470 284" name="window_content">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 150 120" align="Top Right" name="icon">
+		<UserString key="mirror" value="true" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="0 4 120 26" name="user_name_frame" align="Top HStretch">
+			<Widget type="TextWidget" skin="nx_player_level_star_micro" position="2 2 22 22" name="_level">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="30 2 60 20" name="hero_name">
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4_blue" position="30 13 60 8" name="guild_name">
+				<Property key="FontName" value="ng_main_8" />
+				<Property key="TextAlign" value="Right VCenter" />
+				<UserString key="active_color" value="#0fe7ff" />
+				<UserString key="disable_color" value="#BBBBBB" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" style="Overlapped" position="60 32 36 20" name="souls" align="Top Left">
+			<Property key="Visible" value="false" />
+			<Widget type="TextWidget" skin="nx_label_text11" position="4 3 12 12" name="label">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="Caption" value="0" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_skin" style="Overlapped" position="18 3 12 12" name="icon">
+				<Property key="Image" value="icons.soul" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_main_vip_frame" position="106 36 35 33" name="flag" align="Top Right">
+			<Widget type="MaskTextWidget" skin="nx_label_h4" position="9 16 18 9" name="rating_short">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="MultistateWidget" skin="nx_main_avatar_frame" position="98 0 52 52" name="_frame" align="Top Right">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Multistate" value="2" />
+			<Widget type="MaskImageWidget" skin="nx_player_cell_mask_44" position="4 4 44 44" name="_icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="20 1 32 10" name="offline_icon">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.online" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Property key="InheritsPick" value="true" />
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="50 75 100 45" align="Right Top" name="opp_speech" style="Overlapped">
+			<Property key="Origin" value="100 22" />
+			<Property key="Depth" value="-1" />
+			<Property key="Visible" value="false" />
+			<Widget type="Widget" skin="nx_speech_popup_bg_right_center" position="45 0 55 45" name="emoji_bg">
+				<Widget type="SpineWidget" style="Overlapped" skin="PanelEmpty" position="0 0 45 45" name="emoji">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Animation" value="images/animations/emoji" />
+					<Property key="Scale" value="0.5" />
+					<Property key="AnimationAlign" value="Center" />
+					<Property key="PlayAnimation" value="joy" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_speech_popup_bg_right_st_center" position="0 0 100 25" name="text" />
+		</Widget>
+	</Widget>
+</MyGUI>

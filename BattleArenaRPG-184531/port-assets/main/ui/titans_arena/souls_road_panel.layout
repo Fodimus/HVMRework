@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="120 258 240 62" align="Bottom HCenter" name="souls_road_panel" style="Overlapped">
+		<Property key="InheritsPick" value="false" />
+		<Property key="Origin" value="120 31" />
+		<Widget type="TextWidget" skin="nx_label_h4_ol" position="5 2 230 12" name="souls_timer">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextOutlineColour" value="#191919" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 4 220 60">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 220 60" name="rewards_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="0 22 200 15" name="progress">
+				<Property key="Colour" value="#e62705" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 20 24 24" name="soul_icon">
+			<Property key="Image" value="icons.titan_soul_frame" />
+		</Widget>
+	</Widget>
+</MyGUI>

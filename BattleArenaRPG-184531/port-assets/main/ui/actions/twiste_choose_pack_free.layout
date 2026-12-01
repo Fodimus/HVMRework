@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 128 240">
+		<Widget type="Widget" skin="frame_blue_light_av2" position="2 0 124 240" name="blue_frame">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="frame_yellow_light_av2" position="2 0 124 240" name="yellow_frame">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="2 0 124 240">
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="0 3 124 12" name="title">
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="3 18 118 175">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h4_ol" position="4 5 110 30" name="top_lable">
+					<Property key="TextAlign" value="Top HCenter" />
+					<Property key="Caption" value="#{twiste_choose.free.take}" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="29 25 60 26" name="timer_panel">
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Image" value="icons.clock_battle_icon" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4_blue" position="21 0 38 24" name="timer">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="43 52 32 32" name="reward_tickets_container">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 32 32" name="video_tickets_icon_w" style="Overlapped">
+						<OverrideType value="DelayedImageWidget" />
+						<UserString key="dnt_destroy" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h2" position="4 18 28 12" style="Overlapped" name="count_free_tickets">
+							<Property key="TextAlign" value="Right VCenter" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4_ol" position="0 84 118 10">
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="Caption" value="#{twiste_choose.fortune_ticket.one_name}" />
+					<Property key="TextColour" value="#ffe21d" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 122 118 35" name="video_block">
+					<Property key="Visible" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="4 0 110 20" name="descr_view_video">
+						<Widget type="TextBox" skin="nx_label_h4_ol" position="0 0 10 20" name="lb_1">
+							<Property key="TextAlign" value="Right VCenter" />
+							<UserString key="MaxWidth" value="8" />
+						</Widget>
+						<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 1 18 18" name="video_ticket_icon">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Image" value="icons.currency.twiste_tickets_common" />
+						</Widget>
+						<Widget type="TextWidget" skin="ng_label_autosize" position="0 0 80 20" name="lb_2">
+							<Property key="TextAlign" value="Left VCenter" />
+							<Property key="FontName" value="ng_main_10_ol" />
+							<UserString key="MaxWidth" value="78" />
+							<Property key="TextOutlineColour" value="#382c18" />
+						</Widget>
+					</Widget>
+					<Widget type="ProgressBar" skin="nx_common_progress" position="12 20 94 15" align="Top HStretch" name="progress">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextBox" skin="ng_label_autosize" position="0 -1 95 14" align="Center" name="progress_label">
+							<Property key="FontName" value="ng_main_12" />
+							<Property key="TextAlign" value="Center" />
+						</Widget>
+						<Property key="Colour" value="#fe7100" />
+					</Widget>
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="22 198 80 27" style="Overlapped" name="ad_view_ad">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Visible" value="false" />
+				<Property key="Caption" value="#{video_ad.view}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="22 198 80 27" style="Overlapped" name="take_free_bnt">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Visible" value="false" />
+				<Property key="Caption" value="#{take}" />
+				<Widget type="Widget" skin="nx_common_red_dot" position="65 2 11 11" style="Overlapped" name="notification_dot">
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

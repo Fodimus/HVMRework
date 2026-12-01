@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 452 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="4 4 90 26" name="timer_panel">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2_blue" position="32 0 38 24" name="time_left">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="94 5 306 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 102 27" name="goto_quests" style="Overlapped">
+				<Property key="Caption" value="#{guild_bp.daily_quests}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="102 0 102 27" name="goto_rewards" style="Overlapped">
+				<Property key="Caption" value="#{guild_bp.rewards}" />
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 102 27" name="drop_target_rewards" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="EndDropSound" value="ash_poof_01" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="204 0 102 27" name="goto_top" style="Overlapped">
+				<Property key="Caption" value="#{guild_expedition.members}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 440 281" align="Stretch" name="quests_bg" />
+		<Widget type="Widget" skin="PanelEmpty" position="6 30 440 281" align="Stretch" name="rewards_bg">
+			<Widget type="Widget" skin="nx_common_panel_light" position="0 0 440 53" align="Stretch" />
+			<Widget type="Widget" skin="nx_common_panel_light" position="0 54 440 227" align="Stretch">
+				<Property key="Colour" value="#122342" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 30 440 53" align="Stretch" name="top_panel">
+			<Widget type="Widget" skin="nx_common_panel" position="6 6 195 41" align="Top Left" name="info_block">
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="6 2 112 37">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{guild_bp.panel.info}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.5" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_blue_button" position="120 10 71 22" style="Overlapped" name="info">
+					<Property key="Caption" value="#{season_battle.all_rewards}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="204 6 230 41" align="Top Left">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="204 6 227 41" align="Top Left" name="battle_top_text">
+				<Widget type="TextWidget" skin="nx_label_text10_autosize" position="2 2 224 32">
+					<Property key="Caption" value="#{season_battle.top_text}" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="WordWrap" value="true" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.5" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="204 6 227 41" align="Top Left" name="battle_pass_panel">
+				<Widget type="TextWidget" skin="TextBoxAutosizeSkin" position="3 2 123 35" align="Top Left" name="battle_pass_descr">
+					<Property key="NeedKey" value="false" />
+					<Property key="WordWrap" value="true" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.5" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="129 6 96 30" name="purchase_battle_pass" style="Overlapped">
+					<Widget type="TextBox" skin="nx_label_h4" position="6 0 58 28" align="Stretch" name="purchase_battle_pass_label">
+						<Property key="TextAlign" value="Center" />
+						<Property key="FontName" value="ng_main_12_ol" />
+						<Property key="TextOutlineColour" value="#131618" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="60 3 34 22" name="icon_container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 77 462 246" name="page" align="HCenter Top" />
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="194 128 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

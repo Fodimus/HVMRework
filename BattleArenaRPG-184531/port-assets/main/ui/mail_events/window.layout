@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="10 0 480 312" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="PanelEmpty" position="13 36 467 271" name="page" align="HCenter Top" />
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 350 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 100 27" name="goto_mail" style="Overlapped">
+				<Property key="Caption" value="#{mail.mail_box}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="100 0 100 27" name="goto_actions" style="Overlapped">
+				<Property key="Caption" value="#{events.events}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button" position="200 0 150 27" name="goto_chat">
+				<Property key="Caption" value="#{chat.chat}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" position="370 5 75 25" name="rules_btn" style="Overlapped">
+			<Property key="Caption" value="#{islands.rules}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

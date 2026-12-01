@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 336 96" name="root" align="Top Left">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextBox" skin="nx_label_h1" position="0 0 336 20" name="label">
+			<Property key="Caption" value="#{map.stage_raid_reward.raids_ended}" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="0 26 45 20">
+			<Property key="Caption" value="#{BONUS}" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="0 40 336 56">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ScrollList" skin="nx_common_h_list" position="6 6 324 44" name="loot_list">
+				<Property key="ItemSize" value="50" />
+				<Property key="VerticalAlignment" value="false" />
+				<Property key="Centered" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="6 6 324 44" name="no_drop_label">
+				<Property key="Caption" value="#{map.stage_raid_reward.no_drop}" />
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

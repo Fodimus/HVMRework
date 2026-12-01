@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="10 8 423 304" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{item_request.caption}" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="13 41 397 26">
+			<Widget type="TextWidget" skin="nx_label_h3" position="0 0 397 26" name="info_label" />
+		</Widget>
+		<Widget type="ScrollList" skin="nx_common_v_list" position="13 70 410 226" name="items_list">
+			<UserString key="ClickSound" value="tap_gui" />
+			<Property key="ItemSize" value="56" />
+			<Property key="SubItemsCount" value="3" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 290 120" name="rewards_base">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="MultistateWidget" skin="panel_blue_glow" position="0 0 290 120" name="multistate_1">
+			<Property key="Multistate" value="1" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="MultistateWidget" skin="panel_pink_glow" position="0 0 290 120" name="multistate_2">
+			<Property key="Multistate" value="1" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="MultistateWidget" skin="panel_yellow_glow" position="0 0 290 120" name="multistate_3">
+			<Property key="Multistate" value="1" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="info_av2" position="4 0 24 24" name="info" style="Overlapped" />
+		<Widget type="Widget" skin="g_check_glow_av2" position="260 -2 30 30" name="check" style="Overlapped" />
+		<Widget type="Widget" skin="lock_av2" position="260 0 30 30" name="lock" style="Overlapped" />
+		<Widget type="TextWidget" skin="nx_label_h2" position="20 2 250 12" name="day_caption" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#191919" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4_ol" position="20 14 250 12" name="day_state" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextOutlineColour" value="#191919" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="114 45 172 40" name="rewards_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" style="Overlapped" position="20 10 80 80" name="scene">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4_ol" position="20 90 80 24" name="scene_descr">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextOutlineColour" value="#191919" />
+		</Widget>
+	</Widget>
+</MyGUI>

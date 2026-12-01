@@ -1,0 +1,45 @@
+file="font_10_2.png"
+height=24
+description={
+	family=".SF NS Display Condensed",
+	style="Regular",
+	size=10
+}
+metrics={
+	ascender=20,
+	descender=-5,
+	height=24
+}
+texture={
+	file="font_10_2.png",
+	width=256,
+	height=128
+}
+chars={
+	{char="₡",width=11,x=1,y=2,w=20,h=27,ox=-4,oy=20},
+	{char="₢",width=11,x=22,y=3,w=19,h=24,ox=-4,oy=19},
+	{char="₣",width=11,x=42,y=3,w=17,h=24,ox=-3,oy=19},
+	{char="₤",width=11,x=60,y=2,w=19,h=25,ox=-4,oy=20},
+	{char="₥",width=11,x=80,y=3,w=19,h=24,ox=-4,oy=19},
+	{char="₦",width=11,x=100,y=3,w=19,h=24,ox=-4,oy=19},
+	{char="₧",width=11,x=120,y=3,w=19,h=24,ox=-4,oy=19},
+	{char="₨",width=11,x=140,y=3,w=19,h=24,ox=-4,oy=19},
+	{char="₩",width=11,x=160,y=3,w=19,h=24,ox=-4,oy=19},
+	{char="₪",width=11,x=180,y=3,w=19,h=24,ox=-4,oy=19},
+	{char="₫",width=11,x=200,y=1,w=19,h=27,ox=-4,oy=21},
+	{char="€",width=11,x=220,y=3,w=19,h=24,ox=-4,oy=19},
+	{char="₭",width=11,x=1,y=32,w=19,h=24,ox=-4,oy=19},
+	{char="₮",width=11,x=21,y=32,w=19,h=24,ox=-4,oy=19},
+	{char="₱",width=11,x=41,y=32,w=19,h=24,ox=-4,oy=19},
+	{char="₲",width=11,x=61,y=31,w=19,h=27,ox=-4,oy=20},
+	{char="₳",width=11,x=81,y=32,w=19,h=24,ox=-4,oy=19},
+	{char="₴",width=11,x=101,y=32,w=19,h=24,ox=-4,oy=19},
+	{char="₵",width=11,x=121,y=30,w=19,h=28,ox=-4,oy=21},
+	{char="₸",width=11,x=141,y=32,w=18,h=24,ox=-4,oy=19},
+	{char="₹",width=11,x=160,y=32,w=18,h=24,ox=-3,oy=19},
+	{char="₺",width=11,x=179,y=32,w=18,h=24,ox=-4,oy=19},
+	{char="₼",width=11,x=198,y=31,w=19,h=25,ox=-4,oy=20},
+	{char="₽",width=11,x=218,y=32,w=19,h=24,ox=-4,oy=19},
+	{char="₾",width=11,x=1,y=60,w=19,h=25,ox=-4,oy=20},
+	{char="₿",width=11,x=21,y=59,w=17,h=28,ox=-3,oy=21},
+}

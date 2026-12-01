@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="0 0 52 26" name="image" style="Overlapped">
+		<OverrideType value="DelayedImageWidget" />
+		<Widget type="TextWidget" skin="nx_label_h2_autosize" position="6 0 40 14" style="Overlapped" name="count">
+			<Property key="TextOutlineColour" value="#570A25" />
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="TextColour" value="#ffffff" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h5_ol" position="6 12 40 11" style="Overlapped" name="benefit">
+			<Property key="TextOutlineColour" value="#570A25" />
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="TextColour" value="#FDD5D1" />
+			<Property key="Caption" value="#{newbie_offer.benefit_new}" />
+		</Widget>
+	</Widget>
+</MyGUI>

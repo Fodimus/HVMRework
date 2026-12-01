@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 240 156" layer="Modal" align="Center">
+		<Property key="Caption" value="" />
+		<Widget type="Widget" skin="nx_common_panel" position="10 34 220 80">
+			<Widget type="TextWidget" skin="nx_label_h4" position="4 4 212 28" name="text" align="Top HStretch">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="4 36 212 12" name="paid_retries" align="Top HStretch">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="45 52 130 20" align="Top HStretch" name="progress">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h3" position="0 0 130 20" align="Center" name="progress_label" />
+				<Property key="Colour" value="#fe7100" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="80 118 80 28" style="Overlapped" align="Left Bottom" name="buy_button" />
+		<Widget type="XButton" skin="nx_common_gray_gold_button" position="165 118 65 28" style="Overlapped" align="Left Bottom" name="ad_view_ad">
+			<UserString key="PressSound" value="" />
+			<UserString key="ClickSound" value="" />
+			<Property key="Visible" value="false" />
+			<UserString key="dnt_destroy" value="true" />
+			<Property key="StateSelected" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

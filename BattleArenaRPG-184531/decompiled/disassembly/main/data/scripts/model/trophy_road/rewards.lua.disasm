@@ -1,0 +1,405 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	3
+.source	"@shared/scripts/model/trophy_road/rewards.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.defs"
+.constant	k2	"get"
+.constant	k3	"has_available"
+.constant	k4	"reset"
+.constant	k5	"get_list"
+.constant	k6	"get_next_rew"
+.constant	k7	"get_next_show"
+.constant	k8	"arena_is_completed"
+.constant	k9	"get_last_arena_completed"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "model.defs"
+.line	1	call          r0     2     2
+.line	3	newtable      r1     0     0
+.line	7	closure       r2    f0
+.line	5	settable      r1    k2    r2 ; k2 = "get"
+.line	17	closure       r2    f1
+.line	9	settable      r1    k3    r2 ; k3 = "has_available"
+.line	25	closure       r2    f2
+.line	19	settable      r1    k4    r2 ; k4 = "reset"
+.line	36	closure       r2    f3
+.line	27	settable      r1    k5    r2 ; k5 = "get_list"
+.line	48	closure       r2    f4
+.line	38	settable      r1    k6    r2 ; k6 = "get_next_rew"
+.line	64	closure       r2    f5
+.line	50	settable      r1    k7    r2 ; k7 = "get_next_show"
+.line	78	closure       r2    f6
+.line	66	settable      r1    k8    r2 ; k8 = "arena_is_completed"
+.line	90	closure       r2    f7
+.line	80	settable      r1    k9    r2 ; k9 = "get_last_arena_compl" (truncated)
+.line	92	return        r1     2
+.line	92	return        r0     1
+
+.function	main/f0
+
+.linedefined	5
+.lastlinedefined	7
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/scripts/model/trophy_road/rewards.lua"
+
+.line	6	gettable      r2    r0    r1
+.line	6	return        r2     2
+.line	7	return        r0     1
+
+.function	main/f1
+
+.linedefined	9
+.lastlinedefined	17
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/scripts/model/trophy_road/rewards.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"ipairs"
+.constant	k1	"trophy_road_rewards"
+.constant	k2	"by_id_sorted"
+.constant	k3	"get"
+.constant	k4	"id"
+.constant	k5	"is_complete"
+
+.line	10	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	10	gettabup      r2    u1    k1 ; k1 = "trophy_road_rewards"
+.line	10	gettable      r2    r2    k2 ; k2 = "by_id_sorted"
+.line	10	call          r1     2     4
+.line	10	jmp            0   l15
+.label	l6
+.line	11	self          r6    r0    k3 ; k3 = "get"
+.line	11	gettable      r8    r5    k4 ; k4 = "id"
+.line	11	call          r6     3     2
+.line	12	self          r7    r6    k5 ; k5 = "is_complete"
+.line	12	call          r7     2     2
+.line	12	test          r7     0
+.line	12	jmp            0   l15
+.line	13	loadbool      r7     1     0
+.line	13	return        r7     2
+.label	l15
+.line	10	tforcall      r1     2
+.line	10	tforloop      r3    l6
+.line	16	loadbool      r1     0     0
+.line	16	return        r1     2
+.line	17	return        r0     1
+
+.function	main/f2
+
+.linedefined	19
+.lastlinedefined	25
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/scripts/model/trophy_road/rewards.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"is_seasonal"
+.constant	k2	"clear"
+
+.line	20	gettabup      r1    u0    k0 ; k0 = "pairs"
+.line	20	move          r2    r0
+.line	20	call          r1     2     4
+.line	20	jmp            0   l11
+.label	l5
+.line	21	self          r6    r5    k1 ; k1 = "is_seasonal"
+.line	21	call          r6     2     2
+.line	21	test          r6     0
+.line	21	jmp            0   l11
+.line	22	self          r6    r5    k2 ; k2 = "clear"
+.line	22	call          r6     2     1
+.label	l11
+.line	20	tforcall      r1     2
+.line	20	tforloop      r3    l5
+.line	25	return        r0     1
+
+.function	main/f3
+
+.linedefined	27
+.lastlinedefined	36
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/trophy_road/rewards.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"ipairs"
+.constant	k1	"trophy_road_rewards"
+.constant	k2	"by_id_sorted"
+.constant	k3	"get"
+.constant	k4	"id"
+.constant	k5	"can_be_taken"
+.constant	k6	"table"
+.constant	k7	"insert"
+
+.line	28	newtable      r1     0     0
+.line	29	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	29	gettabup      r3    u1    k1 ; k1 = "trophy_road_rewards"
+.line	29	gettable      r3    r3    k2 ; k2 = "by_id_sorted"
+.line	29	call          r2     2     4
+.line	29	jmp            0   l19
+.label	l7
+.line	30	self          r7    r0    k3 ; k3 = "get"
+.line	30	gettable      r9    r6    k4 ; k4 = "id"
+.line	30	call          r7     3     2
+.line	31	self          r8    r7    k5 ; k5 = "can_be_taken"
+.line	31	call          r8     2     2
+.line	31	test          r8     0
+.line	31	jmp            0   l19
+.line	32	gettabup      r8    u0    k6 ; k6 = "table"
+.line	32	gettable      r8    r8    k7 ; k7 = "insert"
+.line	32	move          r9    r1
+.line	32	move         r10    r6
+.line	32	call          r8     3     1
+.label	l19
+.line	29	tforcall      r2     2
+.line	29	tforloop      r4    l7
+.line	35	return        r1     2
+.line	36	return        r0     1
+
+.function	main/f4
+
+.linedefined	38
+.lastlinedefined	48
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/trophy_road/rewards.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"get_list"
+.constant	k1	"ipairs"
+.constant	k2	"get"
+.constant	k3	"id"
+.constant	k4	"rating_target"
+.constant	k5	"is_taken"
+.constant	k6	"is_complete"
+.constant	k7	"trophy_road_rewards"
+.constant	k8	"by_id_sorted"
+
+.line	40	self          r2    r0    k0 ; k0 = "get_list"
+.line	40	call          r2     2     2
+.line	41	gettabup      r3    u0    k1 ; k1 = "ipairs"
+.line	41	move          r4    r2
+.line	41	call          r3     2     4
+.line	41	jmp            0   l26
+.label	l7
+.line	42	self          r8    r0    k2 ; k2 = "get"
+.line	42	gettable     r10    r7    k3 ; k3 = "id"
+.line	42	call          r8     3     2
+.line	43	gettable      r9    r7    k4 ; k4 = "rating_target"
+.line	43	le             0    r1    r9
+.line	43	jmp            0   l17
+.line	43	self          r9    r8    k5 ; k5 = "is_taken"
+.line	43	call          r9     2     2
+.line	43	test          r9     0
+.line	43	jmp            0   l25
+.label	l17
+.line	43	self          r9    r8    k6 ; k6 = "is_complete"
+.line	43	call          r9     2     2
+.line	43	test          r9     0
+.line	43	jmp            0   l26
+.line	43	self          r9    r8    k5 ; k5 = "is_taken"
+.line	43	call          r9     2     2
+.line	43	test          r9     1
+.line	43	jmp            0   l26
+.label	l25
+.line	44	return        r7     2
+.label	l26
+.line	41	tforcall      r3     2
+.line	41	tforloop      r5    l7
+.line	47	gettabup      r3    u1    k7 ; k7 = "trophy_road_rewards"
+.line	47	gettable      r3    r3    k8 ; k8 = "by_id_sorted"
+.line	47	gettabup      r4    u1    k7 ; k7 = "trophy_road_rewards"
+.line	47	gettable      r4    r4    k8 ; k8 = "by_id_sorted"
+.line	47	len           r4    r4
+.line	47	gettable      r3    r3    r4
+.line	47	return        r3     2
+.line	48	return        r0     1
+
+.function	main/f5
+
+.linedefined	50
+.lastlinedefined	64
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/scripts/model/trophy_road/rewards.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"get_next_rew"
+.constant	k1	"get"
+.constant	k2	"id"
+.constant	k3	"is_complete"
+.constant	k4	"get_list"
+.constant	k5	"ipairs"
+.constant	k6	"is_taken"
+
+.line	52	self          r2    r0    k0 ; k0 = "get_next_rew"
+.line	52	move          r4    r1
+.line	52	call          r2     3     2
+.line	53	self          r3    r0    k1 ; k1 = "get"
+.line	53	gettable      r5    r2    k2 ; k2 = "id"
+.line	53	call          r3     3     2
+.line	54	self          r4    r3    k3 ; k3 = "is_complete"
+.line	54	call          r4     2     2
+.line	54	test          r4     1
+.line	54	jmp            0   l12
+.line	55	return        r2     2
+.label	l12
+.line	57	self          r4    r0    k4 ; k4 = "get_list"
+.line	57	call          r4     2     2
+.line	58	gettabup      r5    u0    k5 ; k5 = "ipairs"
+.line	58	move          r6    r4
+.line	58	call          r5     2     4
+.line	58	jmp            0   l30
+.label	l18
+.line	59	self         r10    r0    k1 ; k1 = "get"
+.line	59	gettable     r12    r9    k2 ; k2 = "id"
+.line	59	call         r10     3     2
+.line	60	gettable     r11   r10    k2 ; k2 = "id"
+.line	60	gettable     r12    r2    k2 ; k2 = "id"
+.line	60	lt             0   r12   r11
+.line	60	jmp            0   l30
+.line	60	self         r11   r10    k6 ; k6 = "is_taken"
+.line	60	call         r11     2     2
+.line	60	test         r11     1
+.line	60	jmp            0   l30
+.line	61	return        r9     2
+.label	l30
+.line	58	tforcall      r5     2
+.line	58	tforloop      r7   l18
+.line	64	return        r0     1
+
+.function	main/f6
+
+.linedefined	66
+.lastlinedefined	78
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/scripts/model/trophy_road/rewards.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"pvp_arena_leagues"
+.constant	k1	"by_id"
+.constant	k2	1
+.constant	k3	"ipairs"
+.constant	k4	"trophy_road_rewards"
+.constant	k5	"by_id_sorted"
+.constant	k6	"get"
+.constant	k7	"id"
+.constant	k8	"rating_target"
+.constant	k9	"rating_in"
+.constant	k10	"can_be_taken"
+.constant	k11	"is_taken"
+
+.line	67	gettabup      r2    u0    k0 ; k0 = "pvp_arena_leagues"
+.line	67	gettable      r2    r2    k1 ; k1 = "by_id"
+.line	67	add           r3    r1    k2 ; k2 = 1
+.line	67	gettable      r2    r2    r3
+.line	68	test          r2     1
+.line	68	jmp            0    l9
+.line	69	loadbool      r3     0     0
+.line	69	return        r3     2
+.label	l9
+.line	71	gettabup      r3    u1    k3 ; k3 = "ipairs"
+.line	71	gettabup      r4    u0    k4 ; k4 = "trophy_road_rewards"
+.line	71	gettable      r4    r4    k5 ; k5 = "by_id_sorted"
+.line	71	call          r3     2     4
+.line	71	jmp            0   l31
+.label	l14
+.line	72	self          r8    r0    k6 ; k6 = "get"
+.line	72	gettable     r10    r7    k7 ; k7 = "id"
+.line	72	call          r8     3     2
+.line	73	gettable      r9    r7    k8 ; k8 = "rating_target"
+.line	73	gettable     r10    r2    k9 ; k9 = "rating_in"
+.line	73	le             0    r9   r10
+.line	73	jmp            0   l31
+.line	73	self          r9    r8   k10 ; k10 = "can_be_taken"
+.line	73	call          r9     2     2
+.line	73	test          r9     0
+.line	73	jmp            0   l31
+.line	73	self          r9    r8   k11 ; k11 = "is_taken"
+.line	73	call          r9     2     2
+.line	73	test          r9     1
+.line	73	jmp            0   l31
+.line	74	loadbool      r9     0     0
+.line	74	return        r9     2
+.label	l31
+.line	71	tforcall      r3     2
+.line	71	tforloop      r5   l14
+.line	77	loadbool      r3     1     0
+.line	77	return        r3     2
+.line	78	return        r0     1
+
+.function	main/f7
+
+.linedefined	80
+.lastlinedefined	90
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/scripts/model/trophy_road/rewards.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"pvp_arena_leagues"
+.constant	k1	"by_id_sorted"
+.constant	k2	1
+.constant	k3	-1
+.constant	k4	"arena_is_completed"
+
+.line	81	loadnil       r1     0
+.line	82	gettabup      r2    u0    k0 ; k0 = "pvp_arena_leagues"
+.line	82	gettable      r2    r2    k1 ; k1 = "by_id_sorted"
+.line	82	len           r2    r2
+.line	83	move          r3    r2
+.line	83	loadk         r4    k2 ; k2 = 1
+.line	83	loadk         r5    k3 ; k3 = -1
+.line	83	forprep       r3   l16
+.label	l9
+.line	84	self          r7    r0    k4 ; k4 = "arena_is_completed"
+.line	84	move          r9    r6
+.line	84	call          r7     3     2
+.line	84	test          r7     0
+.line	84	jmp            0   l16
+.line	85	move          r1    r6
+.line	85	jmp            0   l17
+.label	l16
+.line	83	forloop       r3    l9
+.label	l17
+.line	89	return        r1     2
+.line	90	return        r0     1
+

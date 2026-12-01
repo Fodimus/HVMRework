@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="SelectableWidget" skin="nx_common_panel_line" position="4 259 423 58" align="Bottom Left" name="chest_progress_panel">
+		<Property key="InheritsPick" value="false" />
+		<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 423 52" name="drop_target_keys_progress">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="4 0 423 52" name="progress_container">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="ProgressBar" skin="nx_common_progress" position="5 31 390 10" align="Top HStretch" name="progress">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#FEB700" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 5 416 50" style="Overlapped" name="chests_container" align="Top Left">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="ng_label_autosize" position="3 -2 80 20" name="label" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="Caption" value="#{daily_chests.progress}" />
+					<Property key="FontName" value="ng_main_8_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+				</Widget>
+				<Widget type="TextBox" skin="ng_label_autosize" position="3 -2 120 20" name="timer_label" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Right VCenter" />
+					<Property key="Caption" value="#{daily_chests.progress}" />
+					<Property key="FontName" value="ng_main_8_ol" />
+					<Property key="TextOutlineColour" value="#000000" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="0 0 11 11" name="red_dot" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 28 18 18" name="icon" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.island_keys" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

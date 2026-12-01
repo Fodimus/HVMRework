@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="13 37 439 44">
+		<Widget type="Widget" skin="PanelEmpty" position="94 0 190 44" name="current_vip_panel">
+			<Widget type="ProgressBar" skin="nx_common_progress" position="-2 15 192 18" name="current_vip_progress">
+				<Property key="Colour" value="#e49313" />
+				<Widget type="TextBox" skin="nx_label_h3" position="2 1 190 16" name="progress_label" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="2 2 180 14">
+				<Property key="Caption" value="#{vip_info.upgrade_vip_hint}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="6 10 90 26">
+			<Widget type="TextBox" skin="nx_label_h3" position="4 4 52 16" name="current_vip_level_prefix">
+				<Property key="Caption" value="#{vip_info.your_status}" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="ng_common_gold_label" position="58 4 28 16" name="current_vip_level">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="160 8 110 28" name="open_chest_label">
+			<Property key="Caption" value="#{vip_shop.reward_ready}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="319 8 110 28" style="Overlapped" name="open_chest">
+			<Property key="Caption" value="#{take}" />
+			<UserString key="PressSound" value="" />
+			<UserString key="ClickSound" value="" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="97 1 11 11" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="275 0 44 44" style="Overlapped" name="chest_button" />
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="275 0 44 32" style="Overlapped" name="scene">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<UserString key="DisablePosition" value="275 0" />
+			<UserString key="ActivePosition" value="230 0" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="319 8 110 28" style="Overlapped" name="upgrade_vip">
+			<Property key="Caption" value="#{vip_info.upgrade_vip}" />
+			<UserString key="PressSound" value="" />
+			<UserString key="ClickSound" value="" />
+		</Widget>
+	</Widget>
+</MyGUI>

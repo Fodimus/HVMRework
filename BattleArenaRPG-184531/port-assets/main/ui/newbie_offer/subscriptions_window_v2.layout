@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/actions/bg/hero_deal_black_fr" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 400 43" align="Top HCenter" name="header_panel">
+			<Widget type="TextBox" skin="nx_label_h1_gold" position="0 9 400 18" align="Top HStretch" name="Caption">
+				<Property key="Caption" value="#{newbie_subscription.header}" />
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="TextOutlineColour" value="#38270a" />
+			</Widget>
+			<Widget type="TextBox" skin="ng_label_autosize" position="0 26 400 15" align="Top HStretch" name="caption_decr">
+				<Property key="FontName" value="ng_main_14_ol" />
+				<Property key="TextOutlineColour" value="#0A0A0A" />
+				<Property key="TextAlign" value="Center VCenter" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="317 3 66 30" align="Right Top" name="x_label_place">
+				<OverrideType value="DelayedImageWidget" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h1" position="5 1 59 14" style="Overlapped" name="count">
+					<Property key="TextOutlineColour" value="#570A25" />
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="TextColour" value="#ffffff" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4_ol" position="6 14 55 12" style="Overlapped" name="benefit">
+					<Property key="TextOutlineColour" value="#570A25" />
+					<Property key="TextAlign" value="Center VCenter" />
+					<Property key="TextColour" value="#FDD5D1" />
+					<Property key="Caption" value="#{newbie_offer.benefit_new}" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="434 4 25 26" align="Right Top" name="close" style="Overlapped">
+			<UserString key="Event" value="close" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="7 4 57 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="22 1 30 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3_ol" position="36 66 145 16" style="Overlapped" name="hero_state">
+			<Property key="TextOutlineColour" value="#0A0A0A" />
+			<Property key="TextColour" value="#777777" />
+			<Property key="TextAlign" value="VCenter" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="31 40 155 253" name="hero_scene_w" style="Overlapped">
+			<Property key="NeedMouse" value="true" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_h_list" position="215 94 331 220" name="products_scroll">
+			<Property key="ScrollBounds" value="0" />
+			<Property key="ContentMargins" value="2 0 2 0" />
+			<Property key="ItemSize" value="109" />
+			<Property key="ManualScroll" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

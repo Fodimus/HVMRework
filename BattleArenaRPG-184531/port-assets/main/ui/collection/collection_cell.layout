@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="1 0 462 98" align="Stretch" name="bg">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextBox" skin="nx_label_h2" position="10 4 285 15" name="title" align="Top Left">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="312 4 140 15" name="rewards" align="Top Right">
+			<Property key="TextAlign" value="Center VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 45 297 30" name="dark_line" />
+		<Widget type="Widget" skin="PanelEmpty" position="7 27 289 62" name="card_container" />
+		<Widget type="Widget" skin="PanelEmpty" position="326 27 60 66" name="chest_reward" style="Overlapped">
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 58 65" name="chest_scene" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="391 22 70 70" style="Overlapped" name="reward_container">
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 70 70" style="Overlapped" name="container">
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="2 1 66 72" style="Overlapped" name="reward_animation">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 70 72" name="reward" style="Overlapped" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="448 3 11 11" name="notification">
+			<Property key="InheritsAlpha" value="false" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

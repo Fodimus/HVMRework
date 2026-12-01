@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 240 246" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="80 0 80 30">
+			<Property key="Caption" value="#{hero_event.fortune_wnd.caption}" />
+			<Property key="TextColour" value="#ffce23" />
+			<Property key="TextOutlineColour" value="#710d30" />
+		</Widget>
+		<Widget type="Widget" skin="nx_action_black_bg" position="0 26 240 220" />
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="70 78 100 100" name="fortune_scene" style="Overlapped" />
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="-80 120 150 150" name="mimic_scene" style="Overlapped" />
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="202 181 64 64" style="Overlapped" name="busy" />
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="70 220 100 24" style="Overlapped" align="Left Bottom" name="do_roll">
+			<Property key="StateSelected" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 240 246" name="tap_zone" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="124 50 50 50" name="slot_1" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="20 20 10 10" name="target">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="160 100 50 50" name="slot_2" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="20 20 10 10" name="target">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="124 150 50 50" name="slot_3" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="20 20 10 10" name="target">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="66 150 50 50" name="slot_4" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="20 20 10 10" name="target">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="30 100 50 50" name="slot_5" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="20 20 10 10" name="target">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="66 50 50 50" name="slot_6" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<Widget type="Widget" skin="PanelEmpty" position="20 20 10 10" name="target">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

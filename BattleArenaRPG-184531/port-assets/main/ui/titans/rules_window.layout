@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="0 4 480 26" name="wnd_caption" align="Top HStretch">
+			<Property key="Caption" value="#{mercenary.rules}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 30 474 284" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_light" position="0 0 468 284" align="Stretch">
+				<Widget type="Widget" skin="nx_common_panel_light" position="4 4 460 276" align="Stretch">
+					<Property key="Colour" value="#052c40" />
+				</Widget>
+			</Widget>
+			<Widget type="ScrollList" skin="nx_common_v_list" position="6 6 468 272" name="scroll_area" align="Stretch">
+				<Property key="CanvasSize" value="468 212" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

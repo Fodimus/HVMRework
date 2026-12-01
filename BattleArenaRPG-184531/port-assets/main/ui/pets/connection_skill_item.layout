@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 178 52" name="item_bg">
+		<Widget type="MaskImageWidget" skin="ng_common_skill_icon" position="6 4 50 44" style="Overlapped" name="icon">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedMaskImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 4 50 44" name="connect" style="Overlapped">
+			<Property key="InheritsPick" value="false" />
+			<Property key="Visible" value="false" />
+			<Widget type="Widget" skin="ng_hero_info_icon_stretch_plus_outline" position="15 11 24 24">
+				<Property key="InheritsState" value="true" />
+				<Property key="Colour" value="#91ff1c" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_hero_cell_with_level" position="1 0 54 52" name="hero_cell">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="38 2 18 18" name="setup" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_gear" position="3 3 13 13">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="ng_hero_info_lock" position="15 10 32 32" name="lock" style="Overlapped" />
+		<Widget type="TextBox" skin="nx_label_h2" position="58 4 100 14" name="name">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="59 20 85 12" name="level">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="58 22 110 12" name="requirement">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="59 34 85 12" name="cost">
+			<Property key="Caption" value="100500" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="142 17 35 36" style="Overlapped" name="add">
+			<UserString key="PressSound" value="" />
+			<Widget type="Widget" skin="nx_common_green_button_arrow_up" position="5 5 25 26" name="button_arrow_up">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

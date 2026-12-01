@@ -1,0 +1,145 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="70 5 145 24" name="name_space" />
+	<Widget type="TextWidget" skin="nx_label_h1_autosize" position="70 5 145 24" name="hero_name" />
+	<Widget type="Widget" skin="PanelEmpty" position="290 5 160 27" name="tabs_panel" align="HStretch Top">
+		<Widget type="XButton" skin="nx_common_tab_button" position="-1 0 40 27" name="goto_skills" style="Overlapped">
+			<Property key="NormalColour" value="#203F56" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_skill_tab" position="9 5 22 20" name="skills_icon" style="Overlapped" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button" position="37 0 40 27" name="goto_skins" style="Overlapped">
+			<Property key="NormalColour" value="#203F56" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_skin_tab" position="9 5 22 20" name="skins_icon" style="Overlapped" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="24 2 11 11" name="red_dot" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="75 0 40 27" name="goto_info" style="Overlapped">
+			<Property key="NormalColour" value="#203F56" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_params_tab" position="9 5 22 20" name="params_icon" style="Overlapped" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="113 0 40 27" name="goto_rune" style="Overlapped">
+			<Property key="NormalColour" value="#203F56" />
+			<Property key="CheckedColour" value="#307192" />
+			<Property key="HighlightedColour" value="#25769f" />
+			<Widget type="Widget" skin="ng_hero_info_runes_tab" position="9 3 22 20" name="runes_icon" style="Overlapped" />
+		</Widget>
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="5 4 65 26" name="power_line">
+		<Widget type="TextBox" skin="nx_label_h4_autosize" position="21 13 35 10" name="power_percent">
+			<Property key="TextAlign" value="Left" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3_autosize" position="21 2 35 12" name="power">
+			<Property key="TextAlign" value="Left" />
+		</Widget>
+		<Widget type="Widget" skin="ng_common_power_icon" position="2 3 16 20" name="power_icon">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+	<Widget type="Widget" skin="PanelEmpty" position="290 41 190 256" name="panel_info">
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="0 0 190 256" name="info_scroll_area">
+			<Property key="CanvasSize" value="178 118" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 178 122" name="info_back">
+				<Widget type="Widget" skin="nx_common_panel" position="0 2 178 65" name="common_info_back">
+					<Widget type="TextBox" skin="nx_label_h2" position="8 2 170 20" name="common_info_text">
+						<Property key="Caption" value="#{hero_info.common_info}" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_text10" position="8 24 170 14" name="hero_descr_text" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 178 75" name="pet_container">
+					<UserString key="OriginHeight" value="70" />
+					<Widget type="TextBox" skin="nx_label_h2" position="8 0 170 20">
+						<Property key="Caption" value="#{pet_info.owner_tab.name}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button" position="48 31 90 28" name="choose_pet" style="Overlapped">
+						<Property key="Caption" value="#{choose_pet.bnt_caption}" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="8 20 170 50" name="active_pet">
+						<Widget type="Widget" skin="nx_pet_cell_with_level_49" position="52 3 51 49" name="pet_cell">
+							<Property key="NeedMouse" value="false" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Widget type="XButton" skin="nx_common_gold_button" position="90 0 18 18" name="pet_setup" style="Overlapped">
+							<Widget type="Widget" skin="nx_common_gear" position="3 3 13 13">
+								<Property key="InheritsState" value="true" />
+								<Property key="NeedMouse" value="false" />
+							</Widget>
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 42 178 148" name="params_back">
+					<Widget type="Widget" skin="PanelEmpty" position="8 1 178 20" name="hero_descr_params_caption">
+						<Widget type="TextBox" skin="nx_label_h2" position="8 0 170 20">
+							<Property key="Caption" value="#{hero_info.hero_parameters}" />
+						</Widget>
+						<Widget type="XButton" skin="ng_common_info" position="144 2 27 20" name="hero_descr_info" style="Overlapped" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="8 22 178 0" name="hero_desc_attribs" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 106 178 10" name="equip_back">
+					<Widget type="TextBox" skin="nx_label_h2" position="8 0 170 20" name="hero_descr_equip_caption">
+						<Property key="Caption" value="#{hero_info.hero_equip_caption}" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="8 22 178 0" name="hero_descr_equip" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 128 178 50" name="potential_container">
+					<Widget type="TextWidget" skin="nx_label_h2" position="8 0 170 16">
+						<Property key="Caption" value="#{hero_info.potential_wnd.title}" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_gold" position="8 18 90 28" name="potential_lb">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_gray_green_button" position="103 18 70 28" name="do_potential" style="Overlapped">
+						<Property key="Caption" value="#{hero_info.potential.bnt_do}" />
+						<Property key="StateSelected" value="false" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 128 178 80" name="paragon_container">
+					<Widget type="TextWidget" skin="nx_label_h2" position="8 0 170 18">
+						<Property key="Caption" value="#{paragon_wnd.title}" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3" position="8 18 170 14">
+						<Property key="Caption" value="#{paragon.attribs.lb}" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="8 32 90 12" name="hero_paragon_STRENGTH">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="8 44 90 12" name="hero_paragon_INTELLIGENCE">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="8 56 90 12" name="hero_paragon_AGILITY">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button" position="103 42 70 28" name="do_paragon" style="Overlapped">
+						<Property key="Caption" value="#{paragon.bnt_do}" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 0 178 75" name="titan_container">
+					<UserString key="OriginHeight" value="70" />
+					<Widget type="TextBox" skin="nx_label_h2" position="8 0 170 20">
+						<Property key="Caption" value="#{patronage.name}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button" position="48 31 90 28" name="choose_titan" style="Overlapped">
+						<Property key="Caption" value="#{choose_titan.bnt_caption}" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="8 20 161 50" name="active_titan">
+						<Property key="InheritsPick" value="true" />
+						<UserString key="OriginHeight" value="50" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h3_autosize" position="48 31 90 28" name="empty_titan">
+						<Property key="WordWrap" value="true" />
+						<Property key="Caption" value="#{hero_info.no_titans}" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="closed_hero_info_window_dark_blue" position="-29 6 538 310" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="64 5 158 24" name="hero_name" />
+		<Widget type="MaskImageWidget" skin="nx_common_background_mask" position="6 30 274 215" name="client_bg_left_top" style="Overlapped">
+			<OverrideType value="BattleBackgroundWidget" />
+			<Widget type="Widget" skin="nx_big_gradient_hero_bg" position="0 -1 274 90" style="Overlapped" name="bg_gradient" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="86 131 102 46" style="Overlapped" name="hero_stand">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="6 248 274 55" name="client_bg_left_bottom">
+			<Property key="Colour" value="#b0aeae" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 5 270 20" name="hero_panel">
+				<Widget type="TextWidget" skin="ng_label_autosize" position="55 0 160 15" name="hero_info">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 16 270 40" name="evolution_panel" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="284 30 190 274" name="client_bg_right">
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="284 5 196 294" name="right_panel" />
+		<Widget type="Widget" skin="PanelEmpty" name="change_appearance_panel" position="30 40 170 14">
+			<Property key="Visible" value="false" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect_centered" position="0 1 12 12" name="timer_icon">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text10_autosize" position="14 0 130 14" name="timer_caption">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="6 6 58 26" name="tag_container" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

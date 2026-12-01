@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 190 265" name="Root">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 180 30" name="skin_descr_caption">
+			<Widget type="TextWidget" skin="nx_label_h4" position="0 0 150 30" name="skin_descr_caption">
+				<Property key="Caption" value="#{titans_skin.info}" />
+				<Property key="WordWrap" value="true" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="ng_common_info" position="153 5 27 20" name="skin_descr_info" style="Overlapped" />
+		</Widget>
+		<Widget type="ScrollList" skin="nx_common_v_list" position="0 32 190 207" name="skin_list">
+			<Property key="ItemSize" value="83" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="0 244 160 20" name="currency_panel_bg">
+			<Property key="NeedMouse" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 0 160 20">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextBox" skin="nx_label_h4_ol" position="2 0 51 17" name="titans_sign_chaos">
+					<Property key="NeedMouse" value="false" />
+					<Property key="TextAlign" value="Left" />
+					<Property key="Caption" value="100500" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_ol" position="53 0 51 17" name="titans_sign_nature">
+					<Property key="NeedMouse" value="false" />
+					<Property key="TextAlign" value="Left" />
+					<Property key="Caption" value="100500" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_ol" position="106 0 51 17" name="titans_sign_order">
+					<Property key="NeedMouse" value="false" />
+					<Property key="TextAlign" value="Left" />
+					<Property key="Caption" value="100500" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="common_green_button_add_small" position="160 242 22 22" style="Overlapped" name="get_sign" />
+	</Widget>
+</MyGUI>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <DefineConstants>$(DefineConstants);PORT_SERVICE</DefineConstants>
+    <NoWarn>$(NoWarn);0649</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Tools/ArenaReplay/UnityData.cs" Link="UnityData.cs" />
+    <Compile Include="../../Assets/BattleArena/Combat/*.cs" Link="Combat/%(Filename)%(Extension)" />
+    <Compile Include="../../Assets/BattleArena/FighterCatalog.cs;../../Assets/BattleArena/Campaign/CampaignCatalog.cs;../../Assets/BattleArena/Items/ItemCatalog.cs;../../Assets/BattleArena/Items/Enchanting/EquipmentEnchantmentCatalog.cs;../../Assets/BattleArena/Ranks/HeroRankBonuses.cs;../../Assets/BattleArena/Pets/PetCatalog.cs" />
+  </ItemGroup>
+</Project>

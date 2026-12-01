@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="nx_common_highlight_cell" position="5 0 446 38" name="cell" align="Top Left">
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 446 38" name="bg">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="ng_guild_icon_mini" position="5 2 28 34" name="icon">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="36 4 105 12" name="name">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="36 17 60 12" name="place_caption">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="144 5 32 12">
+			<Property key="Caption" value="#{guild.preferred_language}" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="179 5 67 12" name="region_caption">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="144 17 32 12">
+			<Property key="Caption" value="#{guild.type}" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="179 17 67 12" name="type_val">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="249 5 50 12">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="Caption" value="#{guild.min_rating}" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="302 5 33 12" name="min_rating">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="249 17 50 12">
+			<Property key="Caption" value="#{guild.members_count}" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="302 17 33 12" name="member_count">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="338 5 79 26" name="guild_labels">
+			<Property key="Colour" value="#969696" />
+			<Widget type="XButton" skin="PanelEmpty" position="6 4 18 18" name="guild_label_1">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 18 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="PanelEmpty" position="30 4 18 18" name="guild_label_2">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 18 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="PanelEmpty" position="54 4 18 18" name="guild_label_3">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 18 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="ng_common_info_small" position="421 10 20 20" name="info" style="Overlapped" />
+	</Widget>
+</MyGUI>

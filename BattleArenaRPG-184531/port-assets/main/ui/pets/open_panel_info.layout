@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 196 274" name="panel_info">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="0 3 196 265" name="info_scroll_area">
+			<Property key="CanvasSize" value="186 260" />
+			<Widget type="Widget" skin="PanelEmpty" position="5 0 180 252" name="info_back">
+				<Widget type="Widget" skin="nx_common_panel" position="0 2 180 50" name="common_info_back">
+					<Widget type="TextBox" skin="nx_label_h2" position="8 1 170 20" nane="general_info_title">
+						<Property key="Caption" value="#{hero_info.common_info}" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_text10" position="8 22 170 25" name="hero_descr_text" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 56 180 70" name="hero_descr_main_attribs">
+					<Widget type="TextBox" skin="nx_label_h2" position="4 0 172 20" name="hero_descr_params_caption">
+						<Property key="Caption" value="#{pet_info.hero_parameters}" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4" position="8 22 100 14" name="hero_descr_spirit">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4" position="8 36 100 14" name="hero_descr_ingenuity">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="TextBox" skin="nx_label_h4" position="8 50 100 14" name="hero_descr_quickness">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="8 130 170 50" name="paragon_container">
+					<Property key="Visible" value="false" />
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 0 170 20">
+						<Property key="Caption" value="#{paragon_wnd.title}" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h2" position="0 20 70 28" name="hero_paragon_lv">
+						<Property key="TextAlign" value="Left VCenter" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button" position="95 20 70 28" name="do_paragon" style="Overlapped">
+						<Property key="Caption" value="#{paragon.bnt_do}" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="0 126 180 22" name="equip_back">
+					<Widget type="TextBox" skin="nx_label_h2" position="4 2 172 20" name="hero_descr_equip_caption">
+						<Property key="Caption" value="#{hero_info.hero_equip_caption}" />
+					</Widget>
+					<Widget type="Widget" skin="PanelEmpty" position="8 22 164 0" name="hero_descr_equip" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

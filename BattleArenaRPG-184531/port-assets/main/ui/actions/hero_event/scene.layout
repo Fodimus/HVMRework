@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Back" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Property key="InheritsPick" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="buttons" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="6 72 54 110" name="actions_place" align="Left Top">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="offset_between_icons" value="54" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_blue_button" position="60 80 52 26" style="Overlapped" align="Left Top" name="btn_test">
+				<Property key="Caption" value="test mod" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="34 4 140 26" align="Left Top">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 1 80 26" name="attack_panel">
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_attack_button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 34 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="60 4 22 16" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="he_attack" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="80 1 60 26" name="coins_panel">
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_coins_button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="6 2 34 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="40 4 22 16" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="he_coins" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="4 32 170 48" align="Left Top" name="road_container" />
+		<Widget type="XButton" skin="nx_common_main_gui_button" position="429 80 46 46" name="rating" align="Top Right" style="Overlapped">
+			<Property key="Caption" value="#{main.rating}" />
+			<Widget type="Widget" skin="nx_main_icon_rating" position="-2 -6 50 50">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" style="Overlapped" skin="nx_common_blue_button" position="420 5 25 26" name="rules" align="Right Top">
+			<Widget type="Widget" skin="icon_help" position="4 3 17 17">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="178 5 182 52" align="HCenter Top" name="top_buttons">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 110 26">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 26 26" style="Overlapped" name="level_icon">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2_autosize" position="30 -1 20 26" name="level_lb">
+					<Property key="WordWrap" value="false" />
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="50 0 26 26" style="Overlapped" name="step_icon">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2_autosize" position="80 -1 30 26" name="step_lb">
+					<Property key="WordWrap" value="false" />
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="112 0 70 26" name="reset" style="Overlapped">
+				<Property key="Caption" value="#{spaceport.restart}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="227 248 253 68" align="Right Bottom" name="team_panel" style="Overlapped">
+			<UserString key="OriginWidth" value="253" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 10 248 58" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="XButton" skin="nx_common_green_button" position="74 16 110 26" name="setup_team_label" style="Overlapped" align="Stretch">
+					<Property key="Caption" value="#{hero_event.set_team}" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="4 8 240 46" name="units_widget" />
+				<Widget type="TextBox" skin="nx_label_h2_autosize" position="0 14 248 26" name="units_empty_label">
+					<Property key="Caption" value="#{hero_event.all_team_is_dead}" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="213 0 40 20" name="hire_setup" style="Overlapped" align="Right Top">
+				<Widget type="Widget" skin="nx_common_gear" position="11 1 18 18" name="gear">
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 40 20" style="Overlapped" name="drop_target_team_panel">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="56 268 46 48" style="Overlapped" align="Bottom Left" name="drop_target_he_items">
+			<UserString key="EndDropSound" value="ash_poof_01" />
+			<Widget type="XButton" skin="nx_common_big_gold_button" position="0 0 46 48" name="he_items" align="Bottom Left" style="Overlapped">
+				<Widget type="Widget" skin="he_icon_items" position="7 2 32 32">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="34 1 11 11" name="notification">
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Property key="Caption" value="#{items.name.hero_event}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_big_gold_button" position="6 268 46 48" name="shop" align="Bottom Left" style="Overlapped">
+			<Widget type="Widget" skin="he_icon_shop" position="7 2 32 32">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="34 1 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Property key="Caption" value="#{shop.name.hero_event}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 50 50" align="Left Top" name="point_popup">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 256 256" style="Overlapped" name="test_art">
+			<OverrideType value="DelayedImageWidget" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

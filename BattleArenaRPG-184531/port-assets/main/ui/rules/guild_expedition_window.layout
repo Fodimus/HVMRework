@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="44 16 392 310" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel" position="12 36 368 48" name="back_bnt">
+			<Widget type="XButton" skin="nx_top_button" position="10 10 112 28" style="Overlapped" name="rules_first_btn">
+				<Property key="Caption" value="#{info.expedition_rules_bnt_start}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_top_button" position="128 10 112 28" style="Overlapped" name="rules_second_btn">
+				<Property key="Caption" value="#{info.expedition_rules_bnt_passing}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_top_button" position="246 10 112 28" style="Overlapped" name="rules_third_btn">
+				<Property key="Caption" value="#{info.expedition_rules_bnt_rewards}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="12 88 368 208" name="back" />
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="22 94 367 208" name="scroll_text">
+			<Property key="CanvasSize" value="366 190" />
+			<Widget type="TextWidget" skin="nx_label_text10" position="0 2 354 180" align="Left Top" name="text_info" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,237 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" name="_Main" align="Stretch" layer="Modal">
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" name="background" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<UserString key="Background" value="shared/gamedata/art/actions/depths_chaos/common/window_back" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="depths_chaos_guild_members_panel_background" position="0 230 480 110" align="HStretch Bottom">
+			<Property key="NeedMouse" value="false" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="11 10 15 15" align="Top Left">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.clock_battle_icon" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3" position="28 11 105 13" name="timer" align="Top Left">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Left" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="124 7 232 20" name="defeated" align="HStretch Top">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextColour" value="#ffdc73" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="126 28 228 25" name="description" align="HCenter Top">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="WordWrap" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_panel_line" position="357 5 60 26" name="souls" align="Right Top">
+			<Widget type="TextBox" skin="nx_label_h2" position="4 4 33 16" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" position="38 4 18 18" name="icon" align="Right Top" style="Overlapped">
+				<UserString key="resource" value="depths_chaos_souls" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" position="421 5 25 26" name="rules" align="Right Top" style="Overlapped">
+			<Widget type="Widget" skin="icon_help" position="4 3 17 17">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+		<Widget type="TextWidget" skin="nx_label_h2" position="5 45 132 16" name="members_title" align="Top Left">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextOutlineColour" value="#000000" />
+			<Property key="Caption" value="#{depths_chaos_event.your_guild}" />
+		</Widget>
+		<Widget type="Widget" skin="depths_chaos_guild_members_panel_background" position="5 35 132 267" name="members_background" align="Left VStretch">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="ScrollList" skin="nx_common_v_list_no_bar" position="10 60 132 240" name="members" align="Left VStretch">
+			<Property key="CanvasSize" value="132 210" />
+			<Property key="ScrollBounds" value="0" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 60 132 240" name="members_overlay" align="Left VStretch" style="Overlapped">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" name="demon_container" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="129 167 222 95" name="platform" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="129 67 222 154" name="object_scene" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="129 60 222 194" name="demon_panel" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h2" position="0 153 222 18" name="demon_name" align="HCenter Bottom" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="TextColour" value="#ffdc73" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="38 173 146 19" name="health" align="HCenter Bottom" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TrackColour" value="#ff4646" />
+					<Widget type="TextWidget" skin="nx_label_h3" position="0 0 146 19" name="health_text" align="Stretch">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="110 244 260 65" align="HCenter Bottom">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="20 0 220 65" name="damage_road">
+				<Widget type="ProgressBar" skin="common_progress" position="13 37 176 8" name="progress">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TrackColour" value="#ffb733" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 35 17 12" name="damage_icon" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.blades_battle_icon" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="17 26 30 30" name="reward_1" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 30 30" name="container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 -2 30 30" name="reward_animation" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Depth" value="1" />
+						</Widget>
+						<Widget type="XButton" skin="PanelEmpty" position="0 0 30 30" name="reward_container" style="Overlapped" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="49 26 30 30" name="reward_2" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 30 30" name="container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 -2 30 30" name="reward_animation" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Depth" value="1" />
+						</Widget>
+						<Widget type="XButton" skin="PanelEmpty" position="0 0 30 30" name="reward_container" style="Overlapped" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="81 26 30 30" name="reward_3" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 30 30" name="container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 -2 30 30" name="reward_animation" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Depth" value="1" />
+						</Widget>
+						<Widget type="XButton" skin="PanelEmpty" position="0 0 30 30" name="reward_container" style="Overlapped" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="113 26 30 30" name="reward_4" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 30 30" name="container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 -2 30 30" name="reward_animation" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Depth" value="1" />
+						</Widget>
+						<Widget type="XButton" skin="PanelEmpty" position="0 0 30 30" name="reward_container" style="Overlapped" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="145 26 30 30" name="reward_5" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 30 30" name="container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 -2 30 30" name="reward_animation" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Depth" value="1" />
+						</Widget>
+						<Widget type="XButton" skin="PanelEmpty" position="0 0 30 30" name="reward_container" style="Overlapped" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="178 16 40 40" name="reward_6" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 40 40" name="container" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 -2 40 40" name="reward_animation" style="Overlapped">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Depth" value="1" />
+						</Widget>
+						<Widget type="XButton" skin="PanelEmpty" position="0 0 40 40" name="reward_container" style="Overlapped" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_main_gui_button" position="424 49 46 46" name="rating" align="Right Top" style="Overlapped">
+			<Property key="Caption" value="#{main.rating}" />
+			<Widget type="ImageWidget" skin="nx_main_icon_rating" position="-2 -6 50 50" name="rating_icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_main_gui_button" position="424 100 46 46" name="quests" align="Right Top" style="Overlapped">
+			<Property key="Caption" value="#{main.quests}" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="3 1 40 40" name="quest_pass_icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="34 1 11 11" name="notification" style="Overlapped">
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="361 169 102 74" name="object_info" align="Right Bottom" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="29 0 56 56" name="guild_chest_icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="-4 48 110 14" name="guild_reward_title" align="HStretch Bottom">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3" position="366 245 81 17" name="attack_power" align="Right Bottom">
+			<Property key="InheritsPick" value="true" />
+			<Property key="TextAlign" value="Right VCenter" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="459 247 17 12" name="attack_power_icon" align="Right Bottom">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.blades_battle_icon" />
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="351 269 27 35" name="multi_attack" align="Right Bottom">
+			<Widget type="Widget" skin="PanelEmpty" position="3 0 21 17" name="checkbox">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_common_progress_bg" position="2 0 17 17" name="bg">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_checkbox_selector" position="0 0 21 17" name="selector" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="0 18 27 13" name="count">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h3_ol_autosize" position="330 218 134 44" name="join_guild_label" align="Right Bottom">
+			<Property key="InheritsPick" value="true" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{festive_event.cant_join.no_guild}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="381 266 94 37" name="attack" align="Right Bottom" style="Overlapped">
+			<Widget type="TextWidget" skin="nx_label_h2" position="10 7 74 19" name="price_text" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 454 86" align="Top Left" name="main_hex">
+		<UserString key="MinHeight" value="46" />
+		<Widget type="SelectableWidget" skin="PanelEmpty" position="14 10 31 26" align="Top Left" name="letter_icon">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<Widget type="StateVisibleWidget" skin="nx_mail_letter_icon_opened" position="0 0 31 26" align="Bottom Left">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="selected" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_mail_letter_icon_closed" position="0 10 31 16" align="Bottom Left">
+				<Property key="InheritsState" value="true" />
+				<Property key="VisibleStates" value="normal" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_icon_action_square" position="7 7 46 46" name="action_icon">
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_icon_action_square" position="7 7 46 46" name="guild_frame">
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="ng_guild_icon_mini" position="9 6 28 34" name="guild_icon">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_icon_action_square" position="7 7 46 46" name="daily_event_image">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ItemWidget" skin="nx_item_square" position="7 7 46 46" name="item_icon">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="14 10 41 41" name="subscribe_icon">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+			<UserString key="create_fireworks" value="gems" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="6 7 51 46" name="chest_icon" />
+		<Widget type="TextBox" skin="nx_label_h2" position="41 36 15 15" name="chest_amount">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="TextOutlineColour" value="#000000" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="60 8 230 12" name="header">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="348 8 80 12" name="date">
+			<Property key="TextAlign" value="Right VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_text10" position="60 22 352 12" name="content_text" align="HStretch Top">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="60 38 296 12" name="life_period">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="60 54 284 26" align="Bottom Left" name="rewards">
+			<Widget type="TextBox" skin="ng_label" position="4 1 274 24" name="rewards_label">
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="TextColour" value="#BBBBBB" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="438 5 11 11" align="Top Right" name="dot">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_red_button" position="282 53 80 28" align="Bottom Right" style="Overlapped" name="second_button" />
+		<Widget type="XButton" skin="nx_common_gold_button" position="366 53 80 28" align="Bottom Right" style="Overlapped" name="get_button" />
+	</Widget>
+</MyGUI>

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="116 8 256 172" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="30 2 186 26" name="wnd_caption">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{alert_relic_equip_slot.caption}" />
+			<UserString key="MaxWidth" value="186" />
+		</Widget>
+		<Widget type="ItemWidget" skin="nx_relic_29" name="relic_cell" position="0 2 29 29" style="Overlapped" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 244 108">
+			<Property key="Colour" value="#307192" />
+			<Widget type="TextWidget" skin="nx_label_h4_autosize" position="6 14 232 24" name="title_lb">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#382c18" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{relic_socket_alert.equp_text}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4_autosize" position="6 44 232 50" name="descr_label">
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextColour" value="#ffcd32" />
+				<Property key="TextOutlineColour" value="#382c18" />
+				<Property key="WordWrap" value="true" />
+				<Property key="Caption" value="#{relic_socket_alert.destroy_text}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gold_button" position="24 140 208 28" name="accept_btn" style="Overlapped">
+			<Property key="Caption" value="#{clanwar.approve}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 147 234" style="Overlapped" align="Left Top">
+		<Widget type="Widget" skin="nx_common_panel" position="0 5 142 229" style="Overlapped" align="Left Top">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="14 4 116 14" name="level" />
+			<Widget type="TextBox" skin="nx_label_h3" position="14 18 116 14" name="reward">
+				<Property key="Caption" value="#{REWARDS}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="4 34 134 88">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 0 134 88" name="chest_panel" />
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="0 46 134 12">
+					<Property key="Caption" value="#{chest_info.guaranteed}" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3_olb" position="0 63 134 12" name="bonus" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_olb" position="4 126 134 15">
+				<Property key="Caption" value="#{spaceport_level.bonus_for_finish}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="4 148 134 26" />
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="10 145 36 28" align="Center" name="chest_bonus">
+				<Property key="Depth" value="1" />
+			</Widget>
+			<Widget type="Widget" skin="ng_hero_info_icon_plus_outline" position="50 150 13 26" />
+			<Widget type="TextBox" skin="nx_label_h3_olb" position="65 148 50 24" name="bonus_gold" />
+			<Widget type="TextBox" skin="nx_label_h4_blue" position="21 175 100 15" name="opponents_count" />
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="20 194 102 28" name="choose" style="Overlapped">
+				<Property key="Caption" value="#{spaceport.choose}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text8" position="15 192 112 28" name="unavailable_label">
+				<Property key="Caption" value="#{spaceport.alert.higher_level.text}" />
+				<Property key="TextAlign" value="Top VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 18 18" name="action_notification_icon" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Image" value="icons.action_green_icon" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 -1 18 18" name="action_notification_text" style="Overlapped">
+				<Property key="Caption" value="#{x2}" />
+				<Property key="TextOutlineColour" value="#3d583d" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

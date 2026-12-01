@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="PanelEmpty" position="4 10 476 308" align="Top Left" name="window_content" />
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 442 27" align="Top HStretch" name="tabs_panel">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="XButton" skin="nx_common_tab_button" position="0 0 110 27" name="goto_squad" style="Overlapped">
+				<Property key="Caption" value="#{top.best_squads}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button" position="110 0 110 27" name="goto_player" style="Overlapped">
+				<Property key="Caption" value="#{top.best_players}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button" position="220 0 110 27" name="goto_advertisement" style="Overlapped">
+				<Property key="Caption" value="#{top.recruitment}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button" position="330 0 110 27" name="goto_friend" style="Overlapped">
+				<Property key="Caption" value="#{top.friends}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

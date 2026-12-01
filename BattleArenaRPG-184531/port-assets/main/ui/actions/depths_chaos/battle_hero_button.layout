@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 74 74" layer="Overlapped" align="Top Left">
+		<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 74 74" style="Overlapped" name="root">
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="9 4 64 7" name="mp_progress_scene" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="PanelEmpty" style="Overlapped" position="0 14 74 60" name="hero_cell">
+				<Property key="InheritsState" value="true" />
+				<Widget type="MaskImageWidget" skin="nx_hero_cell_mask" position="10 0 56 56" name="hero_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="ScrollMask" skin="PanelEmpty" style="Overlapped" position="0 0 56 56" name="skill_active">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Image" value="scenes.battle.avatar_highlight_gradient" />
+						<Widget type="ImageWidget" skin="ng_common_image" position="3 3 54 54">
+							<Property key="Image" value="scenes.battle.avatar_highlight_mask" />
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+						<Property key="Visible" value="false" />
+					</Widget>
+					<Widget type="MultistateWidget" skin="nx_hero_cell_frame_build" position="0 0 56 56" name="hero_frame" style="Overlapped">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_hero_cell_level_star" position="3 40 20 20" style="Overlapped" name="level_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="50 -1 18 18" name="mercenary_icon">
+					<UserString key="icon" value="icons.currency.gold" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="15 44 46 15" name="hero_stars">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="InheritsState" value="true" />
+					<UserString key="StarsSkin" value="nx_common_hero_star" />
+					<UserString key="StarsSize" value="12 12" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 74 60" name="frame_glow" style="Overlapped">
+					<UserString key="GlowLayout" value="ui/actions/depths_chaos/battle_hero_glow.layout" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="10 0 56 56" name="glow_object" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="48 3 20 20" name="arrow" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="MaskTextWidget" skin="ng_common_gold_label" style="Overlapped" position="10 30 56 16" name="died">
+				<Property key="Caption" value="#{dead}" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" style="Overlapped" position="28 32 20 20" name="died_img">
+				<Property key="Visible" value="false" />
+				<Property key="Image" value="battle.icon_skull" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="MaskImageWidget" skin="nx_item_mask_29x27" position="0 0 30 27" name="skill_icon" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#555555" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_item_frame_29x27" position="0 0 30 27" name="skill_frame" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="hex_progress" skin="PanelEmpty" position="4 2 25 22" name="mp_progress" style="Overlapped">
+				<Property key="Origin" value="11 11" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="radius" value="11" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="2 2 27 24" name="skill_icon_scene" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="10 14 56 56" name="stun_animation" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

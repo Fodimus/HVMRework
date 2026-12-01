@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 420 260" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{relic.shop.get_currency.get_relic_coins}" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="10 30 400 226" name="client_bg_right">
+			<Widget type="Widget" skin="nx_common_panel" position="5 5 390 54">
+				<Widget type="ItemWidget" skin="nx_item_51x46" position="4 5 51 46" align="Top Left" name="relic_coins_cell">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" style="Overlapped" position="60 11 86 34" name="resource_panel" align="Left Top">
+					<Widget type="TextBox" skin="nx_label_h2" position="26 0 56 30" name="label">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="VCenter Right" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="128 8 256 37" name="payment_layout">
+					<Widget type="TextWidget" skin="nx_label_h4" position="0 0 183 15" name="paid_retries">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+					<Widget type="ProgressBar" skin="nx_common_progress" position="27 15 130 20" align="Top HStretch" name="paid_progress">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextBox" skin="nx_label_h3" position="0 0 130 20" align="Center" name="progress_label" />
+						<Property key="Colour" value="#fe7100" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button" position="164 3 92 34" style="Overlapped" align="Left Bottom" name="buy_button" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel" position="5 60 390 160" name="advice_panel">
+				<Widget type="Widget" skin="PanelEmpty" position="5 5 300 26" align="Right Bottom" name="button_boss_block">
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 300 26">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Enabled" value="true" />
+						<Property key="Caption" value="#{relic.shop.get_currency.boss}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_boss">
+						<Property key="Enabled" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="5 36 300 26" align="Right Bottom" name="button_arena_block">
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 300 26" name="advice_pvp">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Enabled" value="true" />
+						<Property key="Caption" value="#{relic.shop.get_currency.arena}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_pvp">
+						<Property key="Enabled" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="5 67 300 26" align="Right Bottom" name="button_spaceport_block">
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 300 26" name="advice_spaceport">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Enabled" value="true" />
+						<Property key="Caption" value="#{relic.shop.get_currency.spaceport}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_spaceport">
+						<Property key="Enabled" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="5 98 300 26" align="Right Bottom" name="button_daily_quest_block">
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 300 26">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Enabled" value="true" />
+						<Property key="Caption" value="#{relic.shop.get_currency.daily_quest}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_daily_quest">
+						<Property key="Enabled" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="5 129 300 26" align="Right Bottom" name="button_buy_chests_block">
+					<Widget type="TextWidget" skin="nx_label_h3_ol" position="30 0 300 26">
+						<Property key="TextAlign" value="VCenter Left" />
+						<Property key="Enabled" value="true" />
+						<Property key="Caption" value="#{relic.shop.get_currency.buy_chests}" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_button_forward" position="0 0 25 26" style="Overlapped" name="button_buy_chests">
+						<Property key="Enabled" value="true" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

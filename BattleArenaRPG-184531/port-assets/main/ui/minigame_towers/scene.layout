@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Back" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<Widget type="AnimatedWidget" skin="nx_action_dark_bg" position="50 5 220 40" style="Overlapped" name="hint">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_text10" position="6 6 208 28">
+				<Property key="Caption" value="#{minigame_tower.hint}" />
+				<Property key="WordWrap" value="true" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

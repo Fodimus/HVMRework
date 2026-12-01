@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 178 52" name="item_bg">
+		<Widget type="MaskImageWidget" skin="ng_common_skill_icon" position="6 4 50 44" style="Overlapped" name="icon">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedMaskImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="ng_hero_info_lock" position="15 10 32 32" name="lock" style="Overlapped" />
+		<Widget type="TextBox" skin="nx_label_h2" position="58 4 100 14" name="name">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="59 20 85 12" name="level">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="58 22 110 12" name="requirement">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="59 34 85 12" name="cost">
+			<Property key="Caption" value="100500" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="142 17 35 36" style="Overlapped" name="add">
+			<UserString key="PressSound" value="" />
+			<Widget type="Widget" skin="nx_common_green_button_arrow_up" position="5 5 25 26" name="button_arrow_up">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

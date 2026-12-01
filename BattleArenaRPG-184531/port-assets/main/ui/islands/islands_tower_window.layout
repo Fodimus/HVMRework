@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="37 10 380 260" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextBox" skin="nx_label_h1" position="0 2 380 26" name="header" />
+		<Widget type="Widget" skin="nx_common_panel" position="12 37 140 119">
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="40 40 100 100" align="Stretch" name="main_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="156 37 212 119">
+			<Widget type="Widget" skin="PanelEmpty" position="10 5 196 14" align="Top Left">
+				<Widget type="TextBox" skin="nx_label_h3" position="5 0 120 14">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="Caption" value="#{islands.tower.level}" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="134 0 20 14" name="level_now">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="174 0 20 14" name="level_up">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_blue_right_scale" position="154 0 9 14" name="level_arroy" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="10 24 196 14" align="Top Left">
+				<Widget type="TextBox" skin="nx_label_h3" position="5 0 120 14">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="Caption" value="#{islands.tower.attack}" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="134 0 20 14" name="attack_now">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="174 0 20 14" name="attack_up">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_blue_right_scale" position="154 0 9 14" name="attack_arroy" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="10 43 196 14" align="Top Left">
+				<Widget type="TextBox" skin="nx_label_h3" position="5 0 120 14">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="Caption" value="#{islands.mine_gold.name}:" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="134 0 20 14" name="mine_gold_now">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="174 0 20 14" name="mine_gold_up">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_blue_right_scale" position="154 0 9 14" name="mine_gold_arroy" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="10 62 196 14" align="Top Left">
+				<Widget type="TextBox" skin="nx_label_h3" position="5 0 120 14">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="Caption" value="#{islands.mine_relic.name}:" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="134 0 20 14" name="mine_relic_now">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="174 0 20 14" name="mine_relic_up">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_blue_right_scale" position="154 0 9 14" name="mine_relic_arroy" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="10 81 196 14" align="Top Left">
+				<Widget type="TextBox" skin="nx_label_h3" position="5 0 120 14">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="Caption" value="#{islands.mine_elixir.name}:" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="134 0 20 14" name="mine_elixir_now">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="174 0 20 14" name="mine_elixir_up">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_blue_right_scale" position="154 0 9 14" name="mine_elixir_arroy" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="10 100 196 14" align="Top Left">
+				<Widget type="TextBox" skin="nx_label_h3" position="5 0 120 14">
+					<Property key="TextAlign" value="VCenter Left" />
+					<Property key="Caption" value="#{islands.tower.shop_count}:" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="134 0 20 14" name="shop_slots_now">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3" position="174 0 20 14" name="shop_slots_up">
+					<Property key="TextAlign" value="VCenter Left" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_blue_right_scale" position="154 0 9 14" name="shop_slots_arroy" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="36 161 308 55" name="upgrade_panel">
+			<Widget type="TextBox" skin="nx_label_h2" position="0 0 308 20">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{islands.tower.upgrade_price}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 25 308 30">
+				<Widget type="Widget" skin="nx_common_panel_line" position="0 0 100 30">
+					<Widget type="TextBox" skin="nx_label_h3" position="5 3 90 24" name="need_gold" align="HStretch Top">
+						<Property key="TextAlign" value="Center" />
+						<Property key="Caption" value="0 #{icon_gold}" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" position="104 0 100 30">
+					<Widget type="TextBox" skin="nx_label_h3" position="5 3 90 24" name="need_relic_coins" align="HStretch Top">
+						<Property key="TextAlign" value="Center" />
+						<Property key="Caption" value="0 #{icon_relic_coins}" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_line" position="208 0 100 30">
+					<Widget type="TextBox" skin="nx_label_h3" position="5 3 90 24" name="need_elixir" align="HStretch Top">
+						<Property key="TextAlign" value="Center" />
+						<Property key="Caption" value="0 #{icon_elixir}" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="145 221 90 28" name="upgrade_button" style="Overlapped">
+			<Property key="Caption" value="#{islands.tower.upgrade}" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="12 175 356 30" name="max_level">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{islands.tower.max_level}" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

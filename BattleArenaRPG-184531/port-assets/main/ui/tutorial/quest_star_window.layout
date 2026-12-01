@@ -1,0 +1,153 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="none" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 480 320" name="background_obj" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Depth" value="1" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 240 320" name="hero_obj" style="Overlapped">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="210 35 240 280">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="tutorial_offer_name_gradient" position="0 0 230 28">
+					<Property key="Alpha" value="0.4" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h1_autosize" position="0 4 230 18" name="wnd_caption">
+					<Property key="Caption" value="#{isometric_quest.line_star_wnd.title}" />
+					<Property key="TextColour" value="#ebd470" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="TextOutlinexColour" value="#000000" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4_autosize" position="10 30 210 12" name="time_limit" style="Overlapped">
+					<Property key="Caption" value="#{isometric_quest.line_star_wnd.time_limit}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#191919" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="82 44 70 20" name="timer_panel" style="Overlapped">
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 1 16 16">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Image" value="icons.clock_battle_icon" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h2_autosize" position="18 0 54 18" name="timer">
+						<Property key="TextAlign" value="Left VCenter" />
+						<Property key="TextColour" value="#f3d296" />
+						<Property key="TextOutlinexColour" value="#000000" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_small_hero_cell_with_level" position="38 74 51 49" name="hero_cell_touch">
+					<Property key="NeedMouse" value="true" />
+					<Property key="InheritsPick" value="false" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4_autosize" position="55 58 120 12" name="hero_name">
+					<Property key="TextColour" value="#ebd470" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#191919" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="ng_hero_info_icon_stretch_plus_outline" position="108 90 16 16" name="plus" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#ebd470" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="140 70 56 56" name="chest_img">
+					<Property key="Image" value="icons.icon_chest_legend" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h4_autosize" position="10 144 210 34" name="progress_descr" style="Overlapped">
+					<Property key="Caption" value="#{isometric_quest.line_star_wnd.descr}" />
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="#191919" />
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="45 179 65 26" name="progress_step_1">
+					<Widget type="Widget" skin="nx_progress_bounds" position="0 5 40 16" name="progress">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="Widget" skin="nx_common_progress_fg_mask" position="0 0 24 16" name="track">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Colour" value="#e49313" />
+							<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 24 16" align="Stretch">
+								<Property key="InheritsPick" value="true" />
+								<Property key="InheritsColour" value="false" />
+							</Widget>
+						</Widget>
+					</Widget>
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="32 0 30 30" style="Overlapped" name="item_animation" />
+					<Widget type="Widget" skin="nx_hex_counter" position="32 0 30 26" style="Overlapped" name="hex_counter_1">
+						<Property key="InheritsPick" value="false" />
+						<Widget type="TextWidget" skin="nx_label_h2_autosize" position="4 2 22 20" name="lable">
+							<Property key="TextOutlinexColour" value="#000000" />
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="green_check_av2" position="30 -2 30 30" name="check" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="97 179 65 26" name="progress_step_2">
+					<Widget type="Widget" skin="nx_progress_bounds" position="0 5 40 16" name="progress">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="Widget" skin="nx_common_progress_fg_mask" position="0 0 24 16" name="track">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Colour" value="#e49313" />
+							<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 24 16" align="Stretch">
+								<Property key="InheritsPick" value="true" />
+								<Property key="InheritsColour" value="false" />
+							</Widget>
+						</Widget>
+					</Widget>
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="32 0 30 30" style="Overlapped" name="item_animation" />
+					<Widget type="Widget" skin="nx_hex_counter" position="32 0 30 26" style="Overlapped" name="hex_counter_2">
+						<Property key="InheritsPick" value="false" />
+						<Widget type="TextWidget" skin="nx_label_h2_autosize" position="4 2 22 20" name="lable">
+							<Property key="TextOutlinexColour" value="#000000" />
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="green_check_av2" position="30 -2 30 30" name="check" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="149 179 65 26" name="progress_step_3">
+					<Widget type="Widget" skin="nx_progress_bounds" position="0 5 40 16" name="progress">
+						<Property key="InheritsPick" value="true" />
+						<Widget type="Widget" skin="nx_common_progress_fg_mask" position="0 0 24 16" name="track">
+							<Property key="InheritsPick" value="true" />
+							<Property key="Colour" value="#e49313" />
+							<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 24 16" align="Stretch">
+								<Property key="InheritsPick" value="true" />
+								<Property key="InheritsColour" value="false" />
+							</Widget>
+						</Widget>
+					</Widget>
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="32 0 30 30" style="Overlapped" name="item_animation" />
+					<Widget type="Widget" skin="nx_hex_counter" position="32 0 30 26" style="Overlapped" name="hex_counter_3">
+						<Property key="InheritsPick" value="false" />
+						<Widget type="TextWidget" skin="nx_label_h2_autosize" position="4 2 22 20" name="lable">
+							<Property key="TextOutlinexColour" value="#000000" />
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="green_check_av2" position="30 -2 30 30" name="check" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_hex_counter" position="25 179 30 26" name="star_hex" style="Overlapped">
+					<Property key="InheritsPick" value="false" />
+					<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="6 4 18 18">
+						<Property key="Image" value="icons.big_star" />
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gray_green_button" position="65 224 100 35" name="go" style="Overlapped">
+					<UserString key="PressSound" value="tap_gui" />
+					<Property key="StateSelected" value="false" />
+					<Property key="Caption" value="#{GO_TO}" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

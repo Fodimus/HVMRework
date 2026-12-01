@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="1 9 391 295" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{action.hero_packs.title}" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 90 26">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="36 1 30 24" name="timer_caption">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="5 32 381 40">
+			<Property key="Depth" value="10" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="5 0 240 40" name="item_buy_info">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="241 0 130 40">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="5 0 90 18">
+					<Property key="Caption" value="#{action.repeat_legend_packs.buy_info}" />
+					<Property key="TextAlign" value="Left Bottom" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="5 18 102 18" name="progress_bar">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#e49313" />
+					<Widget type="TextBox" skin="nx_label_h3" position="13 2 74 14" name="progress_bar_label" />
+				</Widget>
+				<Widget type="ItemWidget" skin="nx_item_38x33_text" position="90 2 41 37" name="legend_item_container" style="Overlapped">
+					<Property key="NeedMouse" value="true" />
+					<Property key="InheritsPick" value="false" />
+					<UserString key="dnt_destroy" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_h_list" position="1 75 250 212" name="scroll_w">
+			<Property key="ScrollBounds" value="0" />
+			<Property key="ContentMargins" value="2 0 2 0" />
+			<Property key="ItemSize" value="120" />
+			<Property key="ManualScroll" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="245 75 140 212" name="hero_scene_w">
+			<Property key="NeedMouse" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="ng_hero_info_icon_stretch_plus_outline" position="116 150 18 18" style="Overlapped">
+			<Property key="TextColour" value="#ffea70" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="ng_hero_info_icon_equal_outline" position="234 150 18 18" style="Overlapped">
+			<Property key="TextColour" value="#ffea70" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

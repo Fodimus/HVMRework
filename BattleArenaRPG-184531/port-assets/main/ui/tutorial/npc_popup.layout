@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="ng_speech_popup_bg_down_center" position="15 0 220 110" name="Root" align="HCenter Bottom" layer="TutorialPopups" style="Popup">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<UserString key="TextOffsets" value="8 10 8 29" />
+		<Widget type="Widget" skin="PanelEmpty" position="20 20 180 77" align="Stretch" name="content">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h4" position="0 0 180 46" name="descr" align="Stretch">
+				<UserString key="NeedResize" value="true" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+				<Property key="TextColour" value="#002536" />
+				<Property key="TextShadowColour" value="0 0 0 0" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="60 54 120 14" name="next" align="Right Bottom">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextColour" value="#002536" />
+				<Property key="TextShadowColour" value="0 0 0 0" />
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="Caption" value="#{tutorial.continue}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="160 54 20 14" name="next_tap" align="Right Bottom">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="40 54 50 20" name="fight" style="Overlapped" align="HCenter Bottom">
+				<Property key="Caption" value="#{tutorial.attack}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

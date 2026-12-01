@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource" version="1.1">
+	<Resource type="ResourceSkin" name="ng_guild_icon_frame" size="62 75" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectSkin" offset="0 0 62 75" align="Stretch">
+			<State name="normal" offset="439 1 62 75" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_guild_icon_frame_1" size="74 85" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectSkin" offset="0 0 74 85" align="Stretch">
+			<State name="normal" offset="1 292 74 85" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_guild_icon_mask" size="64 64" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="1 0 62 64" align="Stretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="109 267 62 64" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="1 0 62 64" align="Stretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="109 267 62 64" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="1 0 62 64" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_guild_icon_mask_1" size="74 85" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="KeepAspectMaskSubSkin" offset="0 0 74 85" align="Stretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="12 396 53 56" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 0 74 85" align="Stretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="12 396 53 56" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 74 85" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_guild_icon_frame_mini" size="28 34" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 28 34" align="Left Top">
+			<State name="normal" offset="77 430 28 34" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_guild_icon_frame_mini_1" size="36 41" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 36 41" align="Stretch">
+			<State name="normal" offset="396 211 36 41" />
+		</BasisSkin>
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_guild_icon_mask_mini" size="28 28" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 28 28" align="Left Top" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="326 316 28 28" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 0 28 28" align="Stretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="326 316 28 28" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 28 28" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_guild_icon_mask_mini_1" size="36 41" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="MaskSubSkin" offset="0 0 36 41" align="Stretch" skip="DelayedOverrideMaskSubSkin">
+			<State name="normal" offset="439 219 27 28" />
+		</BasisSkin>
+		<BasisSkinCheck type="DelayedOverrideMaskSubSkin" offset="0 0 36 41" align="Stretch" override_mask="busy.hero_bg">
+			<State name="normal" offset="439 219 27 28" />
+		</BasisSkinCheck>
+		<BasisSkinCheck type="DelayedBusyDraw" offset="0 0 36 41" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_chat_unread_back" size="27 17" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 27 17" align="Center">
+			<State name="normal" offset="439 290 27 17" />
+		</BasisSkin>
+		<BasisSkin type="SimpleText" offset="0 0 27 17" align="Stretch" />
+	</Resource>
+	<Resource type="ResourceSkin" name="ng_guild_exit" size="20 20" texture="ui/atlas.nxi" variant="true">
+		<BasisSkin type="SubSkin" offset="0 0 20 20" align="Left Top">
+			<State name="normal" offset="404 116 20 20" />
+		</BasisSkin>
+	</Resource>
+</MyGUI>

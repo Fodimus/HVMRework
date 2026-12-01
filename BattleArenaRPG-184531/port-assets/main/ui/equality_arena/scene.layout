@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" layer="Back" name="_Main" align="Stretch">
+		<UserString key="Fullscreen" value="true" />
+		<Property key="InheritsPick" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="36 4 80 28" align="Left Top">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 1 80 26" name="shop_panel">
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_coins_button" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 34 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="60 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="arena_attack" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="4 34 112 50" align="Left Top" name="action_container" style="Overlapped" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="4 84 112 26" align="Left Top" name="timer_panel">
+			<Widget type="TextBox" skin="nx_label_h3" position="4 0 104 24" name="timer">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="120 4 330 58" align="Top HStretch" name="road_container" />
+		<Widget type="XButton" skin="ng_common_info" position="293 60 27 20" align="Top Right" style="Overlapped" name="info" />
+		<Widget type="Widget" skin="PanelEmpty" position="336 207 150 28" align="Right Bottom" name="automode_panel">
+			<Widget type="Widget" skin="nx_common_panel_top" position="0 0 144 22">
+				<Property key="Alpha" value="0.7" />
+				<Property key="CropChilds" value="false" />
+			</Widget>
+			<Widget type="TextBox" skin="ng_settings_checkbox" position="2 4 21 17" name="automode" />
+			<Widget type="TextBox" skin="nx_label_h3_ol" position="25 2 106 20">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{pvp_arena_chests.open_automatically}" />
+			</Widget>
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="84 228 400 90" align="Right Bottom">
+			<Property key="Alpha" value="0.7" />
+			<Property key="CropChilds" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="PanelEmpty" position="90 234 76 80" style="Overlapped" align="Right Bottom" name="souls_chest_button">
+			<Widget type="SelectableWidget" skin="nx_common_blue_panel_push" position="0 0 76 80" name="souls_chest_container">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h2" position="2 0 72 14" name="soul_chest_caption_label">
+					<Property key="Caption" value="#{pvp_arena.star_chest_caption}" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="2 60 72 20" name="soul_chest_take_label">
+					<Property key="Caption" value="#{take}" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="10 64 60 14" align="Top HStretch" name="souls_progress" align="Stretch">
+					<Property key="Colour" value="#e49313" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="nx_label_h4" position="0 0 60 13" align="HStretch HCenter" name="souls_progress_label">
+						<Property key="TextAlign" value="Center" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="2 63 16 16" name="soul_icon">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.soul" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="15 6 46 46" name="scene" align="Stretch">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel_light" position="2 62 72 16" align="Top HStretch" name="cooldown_line">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextWidget" skin="nx_label_h3" position="6 0 60 16" name="soul_chest_cooldown" align="Stretch" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="170 234 308 80" align="Bottom Right" style="Overlapped" layer="Overlapped" name="chests_pace">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 60 82" align="Top Left" name="chest_container1" />
+			<Widget type="Widget" skin="PanelEmpty" position="62 0 60 82" align="Top Left" name="chest_container2" />
+			<Widget type="Widget" skin="PanelEmpty" position="124 0 60 82" align="Top Left" name="chest_container3" />
+			<Widget type="Widget" skin="PanelEmpty" position="186 0 60 82" align="Top Left" name="chest_container4" />
+			<Widget type="Widget" skin="PanelEmpty" position="248 0 60 82" align="Top Left" name="chest_container5" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="336 177 144 30" align="Right Bottom" name="arena_panel">
+			<Widget type="TextWidget" skin="nx_label_h3_autosize" position="4 0 60 28" align="Top Left">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{building.arena.name}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_animated_gold_button" position="68 3 74 24" style="Overlapped" name="goto_arena">
+				<Property key="Caption" value="#{GO_TO}" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 74 24" style="Overlapped" name="arena_animation">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_main_gui_button" position="429 66 46 46" name="rating" align="Top Right" style="Overlapped">
+			<Property key="Caption" value="#{main.rating}" />
+			<Widget type="Widget" skin="nx_main_icon_rating" position="-2 -6 50 50">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="180 210 120 36" align="HCenter VCenter" name="league_panel" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="2 2 32 32" name="league_icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2_autosize" position="34 2 82 16" name="league_name">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_autosize" position="34 16 82 14" name="league_rating">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="170 200 28 100" align="Top Left" name="anim_steps_panel">
+			<Property key="Origin" value="14 50" />
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="2 0 24 24" align="Left Top" name="anim_league">
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 24 24" name="anim_league_icon">
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" position="0 0 28 16" align="Left Top" name="next_step_panel" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 2 20 10" align="Left VStretch" name="next_step_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 0 28 100" align="Left Top" name="steps_panel">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="PanelEmpty" position="4 0 20 100" align="Left VStretch" name="steps_container">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_icon_special_action" position="170 200 34 34" style="Overlapped" name="rewards">
+			<Property key="InheritsPick" value="false" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="21 1 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" style="Overlapped" skin="nx_common_blue_button" position="450 34 25 26" name="rules" align="Right Top">
+			<Widget type="Widget" skin="icon_help" position="4 3 17 17">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

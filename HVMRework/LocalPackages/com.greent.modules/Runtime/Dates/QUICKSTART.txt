@@ -1,0 +1,1371 @@
+# Dates Module - Quick Start Guide
+
+Краткое руководство по интеграции модуля Dates (система свиданий) в Unity проект.
+Все примеры кода и конфигурации собраны в конце документа (секция ПРИМЕРЫ КОДА).
+
+================================================================================
+СОДЕРЖАНИЕ
+================================================================================
+
+1. Что это за модуль
+2. Требования
+3. Установка
+4. Что нужно реализовать
+5. Настройка Zenject
+6. JSON конфигурация свиданий
+7. Локализация фраз
+8. Настройка Addressables
+9. Создание ScriptableObjects
+10. Настройка сцены
+11. Запуск свидания
+12. Troubleshooting
+13. Чек-лист
+--- ПРИМЕРЫ КОДА ---
+
+================================================================================
+1. ЧТО ЭТО ЗА МОДУЛЬ
+================================================================================
+
+Dates Module - независимый модуль для создания и управления диалоговыми сценами
+(свиданиями) с персонажами. Модуль автономен и переносим между проектами.
+
+Основные компоненты:
+- Date - модель свидания (ID, список фраз, состояние: Locked/Unlocked/Complete/Rewarded)
+- DatePhrase - модель фразы (CharacterID, PhraseKey, BackgroundData, IsLeftSpeaker)
+- DateFlowController - контроллер потока диалога (отображение фраз, input, событие OnEnd)
+- DateController - главный контроллер (запуск, завершение, загрузка/выгрузка ресурсов)
+- DateStructureInitializer - инициализатор из JSON конфигурации
+- DateProvider - провайдер свиданий (Get по ID, GetByCharacter)
+
+Namespaces:
+- GreenT.Modules.Dates - основные классы
+- GreenT.Modules.Dates.Extensions - утилиты
+- GreenT.Modules.Dates.Infrastructure - интерфейсы и абстракции
+- GreenT.Modules.Dates.Editor - Editor скрипты
+
+================================================================================
+2. ТРЕБОВАНИЯ
+================================================================================
+
+Зависимые модули GreenT:
+- GreenT.Modules.Saves - система сохранений
+- GreenT.Modules.Configs - система конфигурации
+- GreenT.Modules.Addressables - загрузка ресурсов
+
+Внешние библиотеки:
+- Zenject (DI контейнер)
+- UniRx (Reactive Extensions)
+- DOTween (анимации)
+- Unity Addressables (управление ресурсами)
+- Spine Runtime (опционально, для анимированных фонов)
+
+Unity версия:
+- Минимум: Unity 2020.3+
+- Рекомендуется: Unity 2021.3+ LTS
+
+================================================================================
+3. УСТАНОВКА
+================================================================================
+
+Шаг 1: Скопируйте папку Modules/Dates в ваш проект.
+
+Структура папок:
+  YourProject/Assets/Modules/
+    Saves/          (зависимость)
+    Configs/        (зависимость)
+    Addressables/   (зависимость)
+    Dates/          (новый модуль)
+
+Шаг 2: Убедитесь что доступны namespaces:
+  GreenT.Modules.Saves
+  GreenT.Modules.Configs
+  GreenT.Modules.Addressables
+
+================================================================================
+4. ЧТО НУЖНО РЕАЛИЗОВАТЬ
+================================================================================
+
+Модуль требует реализации 4 компонентов в вашем проекте:
+
+4.1  IDateSoundPlayer
+     Звуковой плеер. Методы:
+     - PlayAudioClip2D(SoundSo soundSo, bool loop) - воспроизвести звук
+     - StopPlayingClip(AudioClip clip) - остановить звук
+     Реализуется как MonoBehaviour с двумя AudioSource (музыка + SFX).
+     См. Пример A1.
+
+4.2  SpeakersView (абстрактный класс)
+     Управление отображением персонажей на экране.
+     Методы:
+     - HasSpeakers(int[,] speakers) - проверка наличия персонажей
+     - InitSpeakers(int[,] speakers) - инициализация (speakers[i,0]=charID, [i,1]=viewID)
+     - ApplySpeaker(int characterId, bool isActive) - выделение говорящего
+     - SetSpeakersViews(IEnumerable<DateCharacterStories> stories) - установка визуалов
+     См. Пример A2.
+
+4.3  PhraseView (абстрактный класс)
+     Отображение текста фразы.
+     Методы:
+     - ApplyPhrase(DatePhrase datePhrase) - показать фразу (анимация печати)
+     - SkipPhraseTyping(Phrase phrase) - пропустить анимацию
+     См. Пример A3.
+
+4.4  OverView (абстрактный класс)
+     Overlay эффекты (вспышки при смене фона).
+     Методы:
+     - StartView() - начать эффект
+     - ApplyView(int characterId, bool isFlash) - применить эффект
+     - EndView(): Tween - завершить эффект
+     См. Пример A4.
+
+4.5  ChoiceView (абстрактный класс, опционально)
+     Отображение вариантов ответа в диалоге.
+     Требуется только если JSON конфиг содержит шаги с choice_count > 0.
+     Свойства:
+     - event Action<int> OnChoiceSelected - вызывается при выборе варианта (индекс 0, 1, ...)
+     Методы:
+     - ShowChoices(string[] choiceKeys) - показать кнопки выбора (ключи локализации)
+     - HideChoices() - скрыть кнопки выбора
+     Текст вариантов из локализации: date.{date_id}.phrase.{step}.choice.{index}
+     Выбор не ведёт к развилкам — после любого ответа диалог продолжается.
+     См. Пример A5.
+
+================================================================================
+5. НАСТРОЙКА ZENJECT
+================================================================================
+
+Создайте MonoInstaller с двумя шагами:
+1. Вызов DateInfrastuctureInstaller.Install(Container) - регистрирует все внутренние сервисы
+2. Bind вашей реализации IDateSoundPlayer
+
+Добавьте ваш Installer в SceneContext сцены:
+1. Создайте GameObject SceneContext (если нет)
+2. Добавьте компонент SceneContext (Zenject)
+3. Добавьте ваш DateModuleInstaller в список Mono Installers
+
+См. Пример B1 (MonoInstaller), B2 (ProjectContext + SceneContext).
+
+================================================================================
+6. JSON КОНФИГУРАЦИЯ СВИДАНИЙ
+================================================================================
+
+Модуль ожидает массив объектов DatePhraseMapper.
+
+Поля DatePhraseMapper:
+  date_id            int      Уникальный ID свидания
+  step               int      Номер шага в диалоге (с 0)
+  characters_visible int[,]   2D массив [characterID, viewID] - видимые персонажи
+  characters_view    int[]    Массив viewID для загрузки
+  character_data     int      ID говорящего персонажа
+  background         string   ID фона (ключ для DateBackgroundData)
+  flash              bool     Триггер эффекта вспышки
+  choice_count       int      Количество вариантов ответа (0 = без выбора, 2 = два варианта)
+
+ВАЖНО: JSON содержит только структурные данные. Тексты фраз хранятся в локализации!
+Тексты вариантов ответа также в локализации: date.{date_id}.phrase.{step}.choice.{index}
+
+Интеграция с ConfigLoader:
+  1. Создайте ScriptableObject: Assets > Create > GreenT/Editor/Config/Config Loader
+  2. Request Type = Walks (enum RequestType = 1)
+  3. Модуль инициализируется автоматически через DateStructureInitializer
+
+См. Пример C1 (простое свидание), C2 (два персонажа), C3 (смена персонажей),
+    C4 (3+ персонажей), C5 (полное свидание 5 шагов), C6 (branching),
+    C7 (динамический фон).
+
+================================================================================
+7. ЛОКАЛИЗАЦИЯ ФРАЗ
+================================================================================
+
+КРИТИЧЕСКИ ВАЖНО: Тексты фраз НЕ хранятся в JSON конфигурации.
+Они загружаются из системы локализации вашего проекта.
+
+Формат ключей (генерируется автоматически):
+  date.{date_id}.phrase.{step} - текст фразы
+  character.name.{character_id} - имя персонажа
+
+Примеры:
+  date.1.phrase.0 - первая фраза свидания 1
+  date.1.phrase.1 - вторая фраза свидания 1
+  date.2.phrase.0 - первая фраза свидания 2
+  character.name.1 - имя персонажа с ID=1
+  character.name.2 - имя персонажа с ID=2
+
+Модуль НЕ содержит собственной системы локализации. Вы должны:
+  1. Использовать свою систему (Unity Localization Package, I2 Localization, кастомную)
+  2. Добавить ключи по форматам:
+     - date.{date_id}.phrase.{step} - для текста фраз
+     - character.name.{character_id} - для имен персонажей
+  3. Подключить локализацию в PhraseView.ApplyPhrase()
+
+Рекомендуемая структура файлов:
+  YourProject/Localization/
+    en/dates.json
+    ru/dates.json
+    fr/dates.json
+
+Best Practices:
+  - Используйте fallback: если ключ не найден, покажите "[MISSING: {key}]"
+  - Группируйте по свиданиям (date_1.json, date_2.json)
+  - Добавляйте комментарии для переводчиков (_comment_date.1.phrase.0)
+  - Создайте Editor скрипт для валидации ключей
+
+См. Пример D1 (локализация EN), D2 (локализация RU), D3 (Unity Localization),
+    D4 (I2 Localization), D5 (кастомная локализация).
+
+================================================================================
+8. НАСТРОЙКА ADDRESSABLES
+================================================================================
+
+Модуль использует labels для загрузки ресурсов:
+
+  Ресурс                      Label Format                          Пример
+  Story (DateCharacterStories) date/{dateId}/story/{characterId}    date/1/story/5
+  Background (DateBackgroundData) date/background/{backgroundId}    date/background/cafe_day
+  Icon (DateIconData)          date/icon/{iconId}                   date/icon/1
+
+Шаги настройки:
+  1. Window > Asset Management > Addressables > Groups
+  2. Создайте группы: Dates_Stories, Dates_Backgrounds, Dates_Icons
+  3. Назначьте labels:
+     - DateCharacterStories: автоматически через OnValidate() (AddressableEditorUtility, группа Dates_Stories)
+     - DateBackgroundData: Context Menu > Assign to bundle
+     - DateIconData: Context Menu > Assign to bundle
+
+Рекомендации по группам:
+  Stories     - Pack Together (все в один бандл)
+  Backgrounds - Pack Separately (lazy loading каждого фона)
+  Icons       - Pack Together
+
+================================================================================
+9. СОЗДАНИЕ SCRIPTABLEOBJECTS
+================================================================================
+
+9.1  DateCharacterStories
+     Меню: Assets > Create > GreenT/SlutSquad/Date/DateStories
+     Поля: characterID, viewId, dateId, animationPrefab, storySprite
+     Addressables: автоматически через OnValidate() — добавляет в группу Dates_Stories
+     с адресом/label date/{dateId}/story/{characterId} (через AddressableEditorUtility)
+
+9.2  DateBackgroundData
+     Меню: Assets > Create > GreenT/SlutSquad/Date/DateBackgroundData
+     Поля: ID (string), StaticBackground (Sprite), AnimatedBackground (Prefab, опционально)
+     После создания: Context Menu > Assign to bundle
+
+9.3  DateIconData
+     Меню: Assets > Create > GreenT/SlutSquad/Date/DateIconData
+     Поля: ID (int), Icon (Sprite), DiaryIcon (Sprite)
+     После создания: Context Menu > Assign to bundle
+
+9.4  SoundSo (опционально)
+     Меню: Assets > Create > SlutSquad/Sound/DatesSounds
+     Поля: Sound (AudioClip)
+
+================================================================================
+10. НАСТРОЙКА СЦЕНЫ
+================================================================================
+
+Иерархия сцены:
+
+  DateScene
+    SceneContext (Zenject)
+    DateWindow (MonoBehaviour)
+      DateFlowController
+        BackgroundView
+        YourSpeakersView
+        YourPhraseView
+        YourOverView
+        YourChoiceView (опционально, если используются choice_count)
+      DateSoundController
+    DateLoadingWindow (MonoBehaviour)
+    YourDateSoundPlayer
+
+DateFlowController должен иметь ссылки в Inspector:
+  SpeakersView  -> YourSpeakersView
+  PhraseView    -> YourPhraseView
+  OverView      -> YourOverView
+  BackgroundView -> BackgroundView (из модуля)
+
+================================================================================
+11. ЗАПУСК СВИДАНИЯ
+================================================================================
+
+Потоки данных:
+
+  Инициализация:
+    ConfigParser > DateStructureInitializer > DateFactory > Date > DateProvider
+
+  Запуск:
+    DateController.StartDate() > DateLoadService.LoadDate() >
+    > Loaders (Story, Background, Icon) > DateFlowController.StartDialogue()
+
+  Завершение:
+    DateFlowController.OnEnd > DateController.CompleteDate() >
+    > Date.SetState(Complete) > DateUnloadService.Unload() > Addressables.Release()
+
+  Сохранение (автоматическое):
+    Date.SetState() > DateSaveRestoreService > ISaver > SaveController
+
+См. Пример E1 (запуск), E2 (разблокировка), E3 (свидания персонажа),
+    E4 (подписка на завершение), E5 (сохранение/загрузка), E6 (условная разблокировка).
+
+================================================================================
+12. TROUBLESHOOTING
+================================================================================
+
+"Date not found"
+  Причина: JSON конфигурация не загружена или неверный date_id.
+  Решение: Проверьте ConfigLoader (RequestType.Walks), JSON файл, DateStructureInitializer.
+
+"Missing localization key character.name.X"
+  Причина: Не добавлен ключ локализации для имени персонажа.
+  Решение: Добавьте в локализацию ключи character.name.{character_id} для всех персонажей из JSON.
+
+Addressables "InvalidKeyException"
+  Причина: Неверный label или ресурс не добавлен в Addressables.
+  Решение: Проверьте labels в Addressables Groups. Для DateCharacterStories — откройте ассет
+  в Inspector (OnValidate автоматически добавит в группу Dates_Stories). Для DateBackgroundData
+  и DateIconData — вызовите Context Menu > Assign to bundle. Проверьте формат labels.
+
+"No View components"
+  Причина: View компоненты не прикреплены к DateFlowController.
+  Решение: Создайте SpeakersView, PhraseView, OverView и прикрепите в Inspector.
+
+Zenject "No binding found"
+  Причина: Интерфейс не привязан.
+  Решение: Проверьте DateModuleInstaller, вызов DateInfrastuctureInstaller.Install(),
+  наличие Installer в SceneContext.
+
+Звук не воспроизводится
+  Причина: IDateSoundPlayer не реализован или не привязан.
+  Решение: Создайте YourDateSoundPlayer на сцене, привяжите через FromComponentInHierarchy().
+
+================================================================================
+13. ЧЕК-ЛИСТ
+================================================================================
+
+  [ ] Скопирован модуль Dates и зависимости (Saves, Configs, Addressables)
+  [ ] Установлены библиотеки: Zenject, UniRx, DOTween, Addressables
+  [ ] Реализован IDateSoundPlayer
+  [ ] Реализованы View: SpeakersView, PhraseView, OverView
+  [ ] Создан DateModuleInstaller с биндингами
+  [ ] Настроен SceneContext с DateModuleInstaller
+  [ ] Создана JSON конфигурация свиданий
+  [ ] Настроен ConfigLoader для RequestType.Walks
+  [ ] Созданы ScriptableObjects: DateCharacterStories, DateBackgroundData, DateIconData
+  [ ] Настроены Addressables labels
+  [ ] Настроена сцена с DateWindow и компонентами
+  [ ] Добавлены ключи локализации:
+      - date.{id}.phrase.{step} - для текстов фраз
+      - character.name.{character_id} - для имен персонажей
+  [ ] Реализован ChoiceView (если используются варианты ответа)
+  [ ] Добавлены ключи локализации для вариантов (date.{id}.phrase.{step}.choice.{index})
+  [ ] Протестирован запуск свидания
+  [ ] Протестировано сохранение/загрузка
+
+
+################################################################################
+################################################################################
+##                                                                            ##
+##                          ПРИМЕРЫ КОДА И КОНФИГОВ                           ##
+##                                                                            ##
+################################################################################
+################################################################################
+
+
+================================================================================
+A. РЕАЛИЗАЦИЯ ИНТЕРФЕЙСОВ
+================================================================================
+
+--- Пример A1: IDateSoundPlayer ---
+
+using UnityEngine;
+using GreenT.Modules.Dates.Infrastructure;
+
+public class YourDateSoundPlayer : MonoBehaviour, IDateSoundPlayer
+{
+    [SerializeField] private AudioSource _musicSource;
+    [SerializeField] private AudioSource _sfxSource;
+
+    public void PlayAudioClip2D(SoundSo soundSo, bool loop)
+    {
+        if (soundSo == null || soundSo.Sound == null) return;
+
+        var source = loop ? _musicSource : _sfxSource;
+        source.clip = soundSo.Sound;
+        source.loop = loop;
+        source.Play();
+    }
+
+    public void StopPlayingClip(AudioClip clip)
+    {
+        if (_musicSource.clip == clip) _musicSource.Stop();
+        if (_sfxSource.clip == clip) _sfxSource.Stop();
+    }
+}
+
+
+--- Пример A2: SpeakersView ---
+
+using System.Collections.Generic;
+using GreenT.Modules.Dates;
+using UnityEngine;
+
+public class YourSpeakersView : SpeakersView
+{
+    [SerializeField] private Transform _leftSpeakerSlot;
+    [SerializeField] private Transform _rightSpeakerSlot;
+
+    private Dictionary<int, GameObject> _loadedCharacters = new Dictionary<int, GameObject>();
+
+    public override bool HasSpeakers(int[,] speakers)
+    {
+        if (speakers == null) return false;
+        for (int i = 0; i < speakers.GetLength(0); i++)
+        {
+            int characterId = speakers[i, 0];
+            if (!_loadedCharacters.ContainsKey(characterId))
+                return false;
+        }
+        return true;
+    }
+
+    public override void InitSpeakers(int[,] speakers)
+    {
+        // speakers[i, 0] = characterID
+        // speakers[i, 1] = viewID (0 = left, 1 = right)
+    }
+
+    public override void ApplySpeaker(int characterId, bool isActive)
+    {
+        if (_loadedCharacters.TryGetValue(characterId, out var character))
+        {
+            var canvasGroup = character.GetComponent<CanvasGroup>();
+            if (canvasGroup != null)
+                canvasGroup.alpha = isActive ? 1f : 0.5f;
+        }
+    }
+
+    public override void SetSpeakersViews(IEnumerable<DateCharacterStories> stories)
+    {
+        foreach (var story in stories)
+        {
+            var instance = Instantiate(story.AnimationPrefab);
+            var slot = story.ViewID == 0 ? _leftSpeakerSlot : _rightSpeakerSlot;
+            instance.transform.SetParent(slot, false);
+            _loadedCharacters[story.CharacterID] = instance;
+        }
+    }
+}
+
+
+--- Пример A3: PhraseView ---
+
+using GreenT.Modules.Dates;
+using TMPro;
+using UnityEngine;
+using DG.Tweening;
+
+public class YourPhraseView : PhraseView
+{
+    [SerializeField] private TextMeshProUGUI _characterNameText;
+    [SerializeField] private TextMeshProUGUI _phraseText;
+    [SerializeField] private float _typingSpeed = 0.05f;
+
+    private Tween _typingTween;
+
+    public override void ApplyPhrase(DatePhrase datePhrase)
+    {
+        _characterNameText.text = GetCharacterName(datePhrase.CharacterID);
+
+        string phraseText = GetLocalizedPhrase(datePhrase.PhraseKey);
+        _phraseText.text = "";
+
+        _typingTween?.Kill();
+        _typingTween = _phraseText.DOText(phraseText, phraseText.Length * _typingSpeed)
+            .SetEase(Ease.Linear);
+    }
+
+    public override void SkipPhraseTyping(Phrase phrase)
+    {
+        _typingTween?.Complete();
+    }
+
+    private string GetCharacterName(int characterId)
+    {
+        return $"Character {characterId}"; // Replace with your localization
+    }
+
+    private string GetLocalizedPhrase(string key)
+    {
+        return key; // Replace with your localization
+    }
+}
+
+
+--- Пример A4: OverView ---
+
+using GreenT.Modules.Dates;
+using UnityEngine;
+using DG.Tweening;
+
+public class YourOverView : OverView
+{
+    [SerializeField] private CanvasGroup _fadePanel;
+
+    public override void StartView()
+    {
+        _fadePanel.alpha = 0f;
+        _fadePanel.gameObject.SetActive(true);
+    }
+
+    public override void ApplyView(int characterId, bool isFlash)
+    {
+        if (isFlash)
+        {
+            _fadePanel.DOFade(1f, 0.1f).OnComplete(() =>
+            {
+                _fadePanel.DOFade(0f, 0.3f);
+            });
+        }
+    }
+
+    public override Tween EndView()
+    {
+        return _fadePanel.DOFade(0f, 0.5f).OnComplete(() =>
+        {
+            _fadePanel.gameObject.SetActive(false);
+        });
+    }
+}
+
+
+--- Пример A5: ChoiceView ---
+
+using System;
+using GreenT.Modules.Dates;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class YourChoiceView : ChoiceView
+{
+    [SerializeField] private GameObject _choicePanel;
+    [SerializeField] private Button _choiceButton0;
+    [SerializeField] private Button _choiceButton1;
+    [SerializeField] private TextMeshProUGUI _choiceText0;
+    [SerializeField] private TextMeshProUGUI _choiceText1;
+
+    public override event Action<int> OnChoiceSelected;
+
+    private void Awake()
+    {
+        _choiceButton0.onClick.AddListener(() => OnChoiceSelected?.Invoke(0));
+        _choiceButton1.onClick.AddListener(() => OnChoiceSelected?.Invoke(1));
+        _choicePanel.SetActive(false);
+    }
+
+    public override void ShowChoices(string[] choiceKeys)
+    {
+        _choiceText0.text = GetLocalizedText(choiceKeys[0]);
+        _choiceText1.text = GetLocalizedText(choiceKeys[1]);
+        _choicePanel.SetActive(true);
+    }
+
+    public override void HideChoices()
+    {
+        _choicePanel.SetActive(false);
+    }
+
+    private string GetLocalizedText(string key)
+    {
+        return key; // Replace with your localization
+    }
+}
+
+
+================================================================================
+B. ZENJECT КОНФИГУРАЦИЯ
+================================================================================
+
+--- Пример B1: MonoInstaller ---
+
+using GreenT.Modules.Dates;
+using GreenT.Modules.Dates.Infrastructure;
+using Zenject;
+
+public class DateModuleInstaller : MonoInstaller
+{
+    public override void InstallBindings()
+    {
+        DateInfrastuctureInstaller.Install(Container);
+
+        Container.Bind<IDateSoundPlayer>()
+            .FromComponentInHierarchy()
+            .AsSingle();
+    }
+}
+
+
+--- Пример B2: ProjectContext + SceneContext ---
+
+// ProjectContext (Shared)
+public class ProjectContextInstaller : MonoInstaller
+{
+    public override void InstallBindings()
+    {
+        DateInfrastuctureInstaller.Install(Container);
+    }
+}
+
+// SceneContext (Per-Scene)
+public class DateSceneInstaller : MonoInstaller
+{
+    public override void InstallBindings()
+    {
+        Container.Bind<IDateSoundPlayer>()
+            .FromComponentInHierarchy()
+            .AsSingle();
+    }
+}
+
+
+================================================================================
+C. JSON КОНФИГУРАЦИЯ СВИДАНИЙ
+================================================================================
+
+--- Пример C1: Простое свидание (один персонаж, 3 шага) ---
+
+[
+  {
+    "date_id": 1,
+    "step": 0,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "cafe_interior",
+    "flash": false
+  },
+  {
+    "date_id": 1,
+    "step": 1,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "cafe_interior",
+    "flash": false
+  },
+  {
+    "date_id": 1,
+    "step": 2,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "cafe_interior",
+    "flash": false
+  }
+]
+
+Персонаж ID=1 слева (viewID=0), фон cafe_interior, без вспышек.
+
+
+--- Пример C2: Два персонажа, смена фонов ---
+
+[
+  {
+    "date_id": 2,
+    "step": 0,
+    "characters_visible": [[1, 0], [2, 1]],
+    "characters_view": [1, 2],
+    "character_data": 1,
+    "background": "park_day",
+    "flash": false
+  },
+  {
+    "date_id": 2,
+    "step": 1,
+    "characters_visible": [[1, 0], [2, 1]],
+    "characters_view": [1, 2],
+    "character_data": 2,
+    "background": "park_day",
+    "flash": false
+  },
+  {
+    "date_id": 2,
+    "step": 2,
+    "characters_visible": [[1, 0], [2, 1]],
+    "characters_view": [1, 2],
+    "character_data": 1,
+    "background": "park_evening",
+    "flash": true
+  },
+  {
+    "date_id": 2,
+    "step": 3,
+    "characters_visible": [[1, 0], [2, 1]],
+    "characters_view": [1, 2],
+    "character_data": 2,
+    "background": "park_evening",
+    "flash": false
+  }
+]
+
+Персонаж 1 слева, 2 справа. Смена говорящего: 1>2>1>2.
+Смена фона park_day > park_evening на шаге 2 с вспышкой.
+
+
+--- Пример C3: Свидание со сменой персонажей ---
+
+[
+  {
+    "date_id": 3,
+    "step": 0,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "restaurant",
+    "flash": false
+  },
+  {
+    "date_id": 3,
+    "step": 1,
+    "characters_visible": [[1, 0], [2, 1]],
+    "characters_view": [1, 2],
+    "character_data": 2,
+    "background": "restaurant",
+    "flash": false
+  },
+  {
+    "date_id": 3,
+    "step": 2,
+    "characters_visible": [[1, 0], [2, 1]],
+    "characters_view": [1, 2],
+    "character_data": 1,
+    "background": "restaurant",
+    "flash": false
+  },
+  {
+    "date_id": 3,
+    "step": 3,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "restaurant",
+    "flash": false
+  }
+]
+
+Шаг 0: только персонаж 1. Шаг 1: персонаж 2 присоединяется.
+Шаг 2: оба. Шаг 3: персонаж 2 уходит.
+
+
+--- Пример C4: Групповое свидание (3+ персонажей) ---
+
+[
+  {
+    "date_id": 4,
+    "step": 0,
+    "characters_visible": [[1, 0], [2, 1], [3, 2]],
+    "characters_view": [1, 2, 3],
+    "character_data": 1,
+    "background": "beach",
+    "flash": false
+  },
+  {
+    "date_id": 4,
+    "step": 1,
+    "characters_visible": [[1, 0], [2, 1], [3, 2]],
+    "characters_view": [1, 2, 3],
+    "character_data": 2,
+    "background": "beach",
+    "flash": false
+  },
+  {
+    "date_id": 4,
+    "step": 2,
+    "characters_visible": [[1, 0], [2, 1], [3, 2]],
+    "characters_view": [1, 2, 3],
+    "character_data": 3,
+    "background": "beach",
+    "flash": false
+  }
+]
+
+3 персонажа: 1-слева(0), 2-центр(1), 3-справа(2).
+ВАЖНО: SpeakersView должен поддерживать 3+ слотов.
+
+
+--- Пример C5: Полное свидание 5 шагов, смена времени суток ---
+
+[
+  {
+    "date_id": 5,
+    "step": 0,
+    "characters_visible": [[5, 0]],
+    "characters_view": [5],
+    "character_data": 5,
+    "background": "alice_room",
+    "flash": false
+  },
+  {
+    "date_id": 5,
+    "step": 1,
+    "characters_visible": [[5, 0]],
+    "characters_view": [5],
+    "character_data": 5,
+    "background": "alice_room",
+    "flash": false
+  },
+  {
+    "date_id": 5,
+    "step": 2,
+    "characters_visible": [[5, 0]],
+    "characters_view": [5],
+    "character_data": 5,
+    "background": "alice_room_evening",
+    "flash": true
+  },
+  {
+    "date_id": 5,
+    "step": 3,
+    "characters_visible": [[5, 0]],
+    "characters_view": [5],
+    "character_data": 5,
+    "background": "alice_room_evening",
+    "flash": false
+  },
+  {
+    "date_id": 5,
+    "step": 4,
+    "characters_visible": [[5, 0]],
+    "characters_view": [5],
+    "character_data": 5,
+    "background": "alice_room_night",
+    "flash": true
+  }
+]
+
+
+--- Пример C6: Branching (выборы в свидании) ---
+
+Модуль не поддерживает branching напрямую. Используйте multiple dates:
+
+[
+  {
+    "date_id": 10,
+    "step": 0,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "forest",
+    "flash": false
+  },
+  {
+    "date_id": 11,
+    "step": 0,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "forest",
+    "flash": false
+  },
+  {
+    "date_id": 12,
+    "step": 0,
+    "characters_visible": [[1, 0]],
+    "characters_view": [1],
+    "character_data": 1,
+    "background": "forest_dark",
+    "flash": false
+  }
+]
+
+Date 10 = начало. Date 11 = ветка A. Date 12 = ветка B.
+Код выбора ветки - см. Пример E7.
+
+
+--- Пример C7: Динамический фон (смена времени суток) ---
+
+[
+  {
+    "date_id": 20,
+    "step": 0,
+    "characters_visible": [[5, 0]],
+    "characters_view": [5],
+    "character_data": 5,
+    "background": "rooftop_morning",
+    "flash": false
+  },
+  {
+    "date_id": 20,
+    "step": 1,
+    "characters_visible": [[5, 0]],
+    "characters_view": [5],
+    "character_data": 5,
+    "background": "rooftop_noon",
+    "flash": true
+  },
+  {
+    "date_id": 20,
+    "step": 2,
+    "characters_visible": [[5, 0]],
+    "characters_view": [5],
+    "character_data": 5,
+    "background": "rooftop_evening",
+    "flash": true
+  },
+  {
+    "date_id": 20,
+    "step": 3,
+    "characters_visible": [[5, 0]],
+    "characters_view": [5],
+    "character_data": 5,
+    "background": "rooftop_night",
+    "flash": true
+  }
+]
+
+Создайте 4 DateBackgroundData: rooftop_morning, rooftop_noon, rooftop_evening, rooftop_night.
+flash: true автоматически срабатывает при смене фона.
+
+
+================================================================================
+D. ЛОКАЛИЗАЦИЯ
+================================================================================
+
+--- Пример D1: Локализация English ---
+
+{
+  "character.name.1": "Alice",
+  "character.name.2": "Bob",
+  "date.1.phrase.0": "Hey! Nice to see you here at the cafe!",
+  "date.1.phrase.1": "Want to grab a coffee? My treat!",
+  "date.1.phrase.2": "This place is really cozy, isn't it? Perfect for a date.",
+  "date.2.phrase.0": "What a beautiful day for a walk in the park!",
+  "date.2.phrase.1": "I agree! The weather is perfect.",
+  "date.2.phrase.2": "Look at those birds! They're so cute.",
+  "date.2.phrase.3": "Yes! I love spending time with you like this.",
+  "date.5.phrase.0": "Welcome to my room! Make yourself comfortable.",
+  "date.5.phrase.1": "We've been talking for hours... time flies when I'm with you.",
+  "date.5.phrase.2": "Wow, it's already evening. The sunset through my window is beautiful.",
+  "date.5.phrase.3": "I'm so happy you're here with me.",
+  "date.5.phrase.4": "The stars are out now... this night feels magical."
+}
+
+
+--- Пример D2: Локализация Russian ---
+
+{
+  "character.name.1": "Алиса",
+  "character.name.2": "Боб",
+  "date.1.phrase.0": "Привет! Рад видеть тебя в кафе!",
+  "date.1.phrase.1": "Хочешь кофе? Я угощаю!",
+  "date.1.phrase.2": "Здесь очень уютно, правда? Отлично подходит для свидания.",
+  "date.2.phrase.0": "Какой прекрасный день для прогулки в парке!",
+  "date.2.phrase.1": "Согласна! Погода идеальная.",
+  "date.2.phrase.2": "Посмотри на этих птиц! Они такие милые.",
+  "date.2.phrase.3": "Да! Мне нравится проводить с тобой время вот так.",
+  "date.5.phrase.0": "Добро пожаловать в мою комнату! Устраивайся поудобнее.",
+  "date.5.phrase.1": "Мы болтаем уже несколько часов... время летит незаметно.",
+  "date.5.phrase.2": "Ух ты, уже вечер. Закат за окном такой красивый.",
+  "date.5.phrase.3": "Я так рада, что ты здесь со мной.",
+  "date.5.phrase.4": "Звёзды уже появились... эта ночь кажется волшебной."
+}
+
+
+--- Пример D3: Интеграция с Unity Localization Package ---
+
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+
+public class YourPhraseView : PhraseView
+{
+    public override void ApplyPhrase(DatePhrase datePhrase)
+    {
+        var localizedString = LocalizationSettings.StringDatabase
+            .GetLocalizedString("Dates", datePhrase.Text);
+
+        _phraseText.text = localizedString;
+    }
+}
+
+
+--- Пример D4: Интеграция с I2 Localization ---
+
+using I2.Loc;
+
+public class YourPhraseView : PhraseView
+{
+    public override void ApplyPhrase(DatePhrase datePhrase)
+    {
+        string localizedText = LocalizationManager.GetTranslation(datePhrase.Text);
+        _phraseText.text = localizedText;
+    }
+}
+
+
+--- Пример D5: Кастомная система локализации ---
+
+public class YourPhraseView : PhraseView
+{
+    [Inject] private ILocalizationService _localization;
+
+    public override void ApplyPhrase(DatePhrase datePhrase)
+    {
+        string localizedText = _localization.GetText(datePhrase.Text);
+        _phraseText.text = localizedText;
+    }
+}
+
+
+--- Пример D6: Локализация с комментариями для переводчиков ---
+
+{
+  "_comment_date.1.phrase.0": "Alice greeting the player at the cafe",
+  "date.1.phrase.0": "Hey! Nice to see you here!",
+
+  "_comment_date.1.phrase.1": "Alice offering coffee, friendly tone",
+  "date.1.phrase.1": "Want to grab a coffee?"
+}
+
+
+================================================================================
+E. ПРИМЕРЫ ИСПОЛЬЗОВАНИЯ (C# код)
+================================================================================
+
+--- Пример E1: Запуск свидания ---
+
+using GreenT.Modules.Dates;
+using UnityEngine;
+using Zenject;
+
+public class DateStarter : MonoBehaviour
+{
+    [Inject] private DateController _dateController;
+    [Inject] private DateProvider _dateProvider;
+
+    public void StartDateWithID(int dateId)
+    {
+        var date = _dateProvider.Get(dateId);
+
+        if (date == null)
+        {
+            Debug.LogError($"Date with ID {dateId} not found!");
+            return;
+        }
+
+        if (date.State.Value != EntityStatus.Unlocked)
+        {
+            Debug.LogWarning($"Date {dateId} is {date.State.Value}, cannot start");
+            return;
+        }
+
+        _dateController.StartDate(date);
+    }
+}
+
+
+--- Пример E2: Разблокировка свидания ---
+
+using GreenT.Modules.Dates;
+using Zenject;
+
+public class DateUnlocker : MonoBehaviour
+{
+    [Inject] private DateProvider _dateProvider;
+    [Inject] private DateUnlockService _unlockService;
+
+    public void UnlockDate(int dateId)
+    {
+        var date = _dateProvider.Get(dateId);
+
+        if (date != null)
+        {
+            _unlockService.Unlock(date);
+            Debug.Log($"Date {dateId} unlocked!");
+        }
+    }
+}
+
+
+--- Пример E3: Получение свиданий персонажа ---
+
+using GreenT.Modules.Dates;
+using Zenject;
+
+public class CharacterDatesList : MonoBehaviour
+{
+    [Inject] private DateProvider _dateProvider;
+
+    public void ShowDatesForCharacter(int characterId)
+    {
+        var dates = _dateProvider.GetByCharacter(characterId);
+
+        foreach (var date in dates)
+        {
+            Debug.Log($"Date {date.ID}: {date.State.Value}");
+        }
+    }
+}
+
+
+--- Пример E4: Подписка на завершение свидания ---
+
+using GreenT.Modules.Dates;
+using UniRx;
+using UnityEngine;
+using Zenject;
+
+public class DateCompletionHandler : MonoBehaviour
+{
+    [Inject] private DateFlowController _flowController;
+
+    void Start()
+    {
+        _flowController.OnEnd
+            .Subscribe(date =>
+            {
+                Debug.Log($"Date {date.ID} completed!");
+                GiveRewards(date);
+            })
+            .AddTo(this);
+    }
+
+    void GiveRewards(Date date)
+    {
+        // Your rewards logic
+    }
+}
+
+
+--- Пример E5: Сохранение/загрузка ---
+
+using GreenT.Modules.Saves;
+using UniRx;
+using UnityEngine;
+using Zenject;
+
+public class DateSaveExample : MonoBehaviour
+{
+    [Inject] private SaveController _saveController;
+
+    // Сохранение происходит автоматически через DateSaveRestoreService.
+    // Ручной вызов:
+
+    public void SaveGame()
+    {
+        _saveController.SaveToLocal();
+        Debug.Log("Game saved!");
+    }
+
+    public void LoadGame()
+    {
+        _saveController.LoadSave()
+            .Subscribe(savedData =>
+            {
+                if (savedData != null)
+                {
+                    _saveController.LoadState(savedData);
+                    Debug.Log("Game loaded!");
+                }
+                else
+                {
+                    Debug.Log("No save found");
+                }
+            });
+    }
+}
+
+
+--- Пример E6: Условная разблокировка ---
+
+using GreenT.Modules.Dates;
+using Zenject;
+
+public class ConditionalDateUnlocker : MonoBehaviour
+{
+    [Inject] private DateProvider _dateProvider;
+    [Inject] private DateUnlockService _unlockService;
+
+    // Разблокировать Date 3 если Date 1 и 2 завершены
+    public void UnlockDate3IfPreviousCompleted()
+    {
+        var date1 = _dateProvider.Get(1);
+        var date2 = _dateProvider.Get(2);
+        var date3 = _dateProvider.Get(3);
+
+        bool date1Completed = date1.State.Value == EntityStatus.Complete ||
+                              date1.State.Value == EntityStatus.Rewarded;
+        bool date2Completed = date2.State.Value == EntityStatus.Complete ||
+                              date2.State.Value == EntityStatus.Rewarded;
+
+        if (date1Completed && date2Completed)
+        {
+            _unlockService.Unlock(date3);
+        }
+    }
+}
+
+
+--- Пример E7: Branching (код выбора ветки) ---
+
+using GreenT.Modules.Dates;
+using Zenject;
+
+public class BranchingDateController : MonoBehaviour
+{
+    [Inject] private DateController _dateController;
+    [Inject] private DateProvider _dateProvider;
+
+    public void OnChoiceSelected(bool helpChoice)
+    {
+        // Date 10 = начало (общее), Date 11 = ветка A, Date 12 = ветка B
+        int nextDateId = helpChoice ? 11 : 12;
+
+        var nextDate = _dateProvider.Get(nextDateId);
+        _dateController.StartDate(nextDate);
+    }
+}
+
+
+--- Пример E8: Валидация конфигурации (Editor скрипт) ---
+
+#if UNITY_EDITOR
+using UnityEditor;
+
+public class DatesValidator
+{
+    [MenuItem("Tools/Dates/Validate Config")]
+    static void ValidateDatesConfig()
+    {
+        // Проверка что все backgrounds существуют
+        // Проверка что все characters_data валидны
+        // Проверка что steps последовательны (0, 1, 2...)
+    }
+
+    [MenuItem("Tools/Dates/Validate Localization")]
+    static void ValidateLocalization()
+    {
+        // Прочитайте все DatePhraseMapper из JSON
+        // Проверьте что для каждого date.{id}.phrase.{step} есть локализация
+        // Выведите отсутствующие ключи
+    }
+}
+#endif
+
+
+================================================================================
+F. ADDRESSABLES СТРУКТУРА
+================================================================================
+
+--- Пример F1: Структура групп Addressables ---
+
+Addressables Groups
+  Dates_Stories
+    DateStory_Alice_1.asset     -> Label: "date/1/story/1"
+    DateStory_Bob_2.asset       -> Label: "date/2/story/2"
+    DateStory_Charlie_3.asset   -> Label: "date/3/story/3"
+
+  Dates_Backgrounds
+    BG_CafeInterior.asset       -> Label: "date/background/cafe_interior"
+    BG_ParkDay.asset            -> Label: "date/background/park_day"
+    BG_ParkEvening.asset        -> Label: "date/background/park_evening"
+    BG_Beach.asset              -> Label: "date/background/beach"
+
+  Dates_Icons
+    Icon_Date1.asset            -> Label: "date/icon/1"
+    Icon_Date2.asset            -> Label: "date/icon/2"
+    Icon_Date3.asset            -> Label: "date/icon/3"
+
+
+--- Пример F2: ScriptableObject YAML (DateCharacterStories) ---
+
+characterID: 1
+viewId: 0
+dateId: 1
+animationPrefab: Assets/Dates/Prefabs/Alice_Animated.prefab
+storySprite: Assets/Dates/Sprites/Alice_Story.png
+
+Addressables: автоматически добавляется в группу Dates_Stories с label date/1/story/1 (через OnValidate > AddressableEditorUtility)
+
+
+--- Пример F3: ScriptableObject YAML (DateBackgroundData) ---
+
+ID: cafe_interior
+StaticBackground: Assets/Dates/Backgrounds/Sprites/cafe_interior.png
+AnimatedBackground: null
+
+Addressables Label: date/background/cafe_interior
+
+
+--- Пример F4: ScriptableObject YAML (DateIconData) ---
+
+ID: 1
+Icon: Assets/Dates/Icons/Sprites/date1_icon.png
+DiaryIcon: Assets/Dates/Icons/Sprites/date1_diary_icon.png
+
+Addressables Label: date/icon/1
+
+
+================================================================================
+G. ПОЛНАЯ СТРУКТУРА ПРОЕКТА
+================================================================================
+
+YourProject/
+  Assets/
+    Modules/
+      Dates/           (модуль)
+      Saves/           (зависимость)
+      Configs/         (зависимость)
+      Addressables/    (зависимость)
+
+    Dates/               (ваши ассеты)
+      Stories/
+        DateStory_Alice_1.asset
+        DateStory_Bob_2.asset
+        DateStory_Charlie_3.asset
+      Backgrounds/
+        BG_Cafe.asset
+        BG_Park.asset
+        BG_Beach.asset
+      Icons/
+        Icon_Date1.asset
+        Icon_Date2.asset
+        Icon_Date3.asset
+      Prefabs/
+        Alice_Animated.prefab
+        Bob_Animated.prefab
+        Charlie_Animated.prefab
+      Sounds/
+        DatesSoundsProvider.asset
+
+    Scripts/
+      Characters/
+        YourCharacter.cs
+        YourCharacterProvider.cs
+      Audio/
+        YourDateSoundPlayer.cs
+      Dates/
+        UI/
+          YourSpeakersView.cs
+          YourPhraseView.cs
+          YourOverView.cs
+      Installers/
+        DateModuleInstaller.cs
+
+    Configs/
+      Dates/
+        dates_config.json
+
+    Localization/
+      en/dates.json
+      ru/dates.json
+
+  Scenes/
+    DateScene.unity
+
+
+================================================================================
+
+Версия модуля: 1.0.0
+Дата: 2026-02-09

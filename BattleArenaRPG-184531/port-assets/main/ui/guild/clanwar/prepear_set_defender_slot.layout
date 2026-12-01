@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 228 54" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 228 54">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#969696" />
+			<Widget type="TextBox" skin="nx_label_h2" position="4 0 220 18" name="caption">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 18 226 36" name="user_team">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_common_panel_line" position="4 6 218 22" align="Right Top">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="6 1 210 35" name="units_container">
+					<Property key="InheritsPick" value="true" />
+					<Property key="NeedMouse" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_yellow_panel_active_frame" position="0 0 228 54" name="active_frame">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="halloween_active_frame" position="0 0 228 54" name="titans_frame">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 86 112" align="Top Left" style="Overlapped" name="root">
+		<Property key="Origin" value="43 56" />
+		<Widget type="XButton" skin="PanelEmpty" position="2 5 80 98" align="Top Left" name="cell_area" style="Overlapped">
+			<Property key="InheritsPick" value="false" />
+			<Property key="CancelScroll" value="false" />
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="0 0 28 24" name="pass_level">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_blue_panel_push" position="0 0 80 98" align="Top Left" name="common_bg">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_hot" position="0 0 80 98" align="Top Left" name="complete_bg">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_light" position="0 0 80 98" align="Top Left" name="taken_bg">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#307192" />
+			</Widget>
+			<Widget type="Widget" skin="nx_icon_action" position="14 8 52 46" name="image">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_choose_tick" position="32 15 33 25" name="tick">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="28 38 24 24" name="clock">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 53 72 22" align="HCenter VCenter" name="reward_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="ProgressBar" skin="nx_common_progress" position="4 75 72 18" name="progress" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Colour" value="#e49313" />
+				<Widget type="TextBox" skin="nx_label_h3" position="0 1 72 16" name="progress_label" align="Stretch">
+					<Property key="TextAlign" value="HCenter VCenter" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="4 75 72 16" name="status" align="Stretch">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />/&gt;
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="0 0 0 0.75" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_red_dot" position="66 3 11 11" name="notification">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

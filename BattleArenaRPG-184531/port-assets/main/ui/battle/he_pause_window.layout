@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 440 198" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{battle.pause.header}" />
+		<Widget type="Widget" skin="PanelEmpty" position="25 40 385 107" name="heroes_widget" />
+		<Widget type="TextWidget" skin="nx_label_h2_autosize" position="20 140 400 14" name="buffs_caption">
+			<Property key="Caption" value="#{hero_event.buffs_in_battle}" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="Top HCenter" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="20 158 400 40" name="tags_widget" />
+		<Widget type="Widget" skin="PanelEmpty" position="20 158 400 40" name="buffs_widget" />
+		<Widget type="XButton" skin="nx_common_gray_red_button" position="160 160 120 28" name="retire" align="Left Bottom">
+			<Property key="Caption" value="#{battle.pause.retire}" />
+			<Property key="StateSelected" value="true" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Button" skin="nx_common_green_button" position="160 160 120 28" name="continue" align="Left Bottom">
+			<Property key="Caption" value="#{battle.pause.continue}" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 132 216" style="Overlapped">
+		<Widget type="Widget" skin="nx_reward_prem_bg_story" position="6 11 116 202">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_glow" position="-6 46 128 128" align="Top Center" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="7 15 102 14" name="title" align="Top Center">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+				<Property key="TextColour" value="#F6BE43" />
+				<Property key="TextOutlineColour" value="#382c18" />
+				<Property key="Caption" value="#{endless_bank}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h4" position="7 32 101 33" name="count_label">
+				<Property key="TextAlign" value="HCenter VCenter" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="26 74 67 67" name="bank_icon">
+				<Property key="InheritsPick" value="false" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" position="57 106 42 42" name="reward" style="Overlapped">
+				<Property key="InheritsPick" value="false" />
+				<UserString key="dnt_destroy" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="5 140 105 18" name="to_reward_left">
+				<Property key="TextAlign" value="HCenter VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button" position="10 163 95 28" style="Overlapped" name="activate">
+				<UserString key="PressSound" value="tap_gui" />
+			</Widget>
+		</Widget>
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="101 4 30 30" name="pass_icon">
+			<Property key="InheritsPick" value="true" />
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+	</Widget>
+</MyGUI>

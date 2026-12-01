@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="10 32 442 27" name="tabs_panel" align="HStretch Top">
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="12 0 50 27" name="goto_filter_element_all" style="Overlapped">
+			<Property key="Caption" value="#{heroes_info.filter_tag_all}" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="86 0 34 27" name="goto_filter_element_time" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 1 24 24" align="Stretch" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="118 0 34 27" name="goto_filter_element_void" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 1 24 24" align="Stretch" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="150 0 34 27" name="goto_filter_element_destiny" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 1 24 24" align="Stretch" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="182 0 34 27" name="goto_filter_element_shadow" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 1 24 24" align="Stretch" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_tab_button_rd" position="214 0 34 27" name="goto_filter_element_sun" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="5 1 24 24" align="Stretch" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+	</Widget>
+	<Widget type="TextWidget" skin="nx_label_h2" position="13 58 447 20" name="filter_tag_name">
+		<Property key="NeedMouse" value="false" />
+		<Property key="InheritsPick" value="true" />
+		<Property key="TextAlign" value="Center" />
+		<Property key="Visible" value="false" />
+		<Property key="Caption" value="#{heroes_info.filter_tag_all}" />
+	</Widget>
+</MyGUI>

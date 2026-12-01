@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 380 290" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1" position="30 0 320 30">
+			<Property key="TextAlign" value="Center" />
+			<Property key="Caption" value="#{treasure.black_spot.caption}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="5 30 370 254">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel" position="5 5 360 244">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="nx_label_h2" position="5 0 350 20" name="info_lable">
+					<Property key="TextAlign" value="Center" />
+					<Property key="Caption" value="#{treasure.black_spot.info_default}" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="5 20 350 116">
+					<Property key="Colour" value="#969696" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="215 30 90 90" name="black_spot" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="5 132 350 20">
+					<Property key="TextAlign" value="Center" />
+					<Property key="TextColour" value="#f9da0c" />
+					<Property key="Caption" value="#{treasure.black_spot.rewards}" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_panel" position="5 150 350 60">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Colour" value="#969696" />
+					<Widget type="ScrollList" skin="nx_common_h_list" position="12 10 326 46" name="rewards_scroll_list">
+						<Property key="CanvasSize" value="100 46" />
+						<Property key="ScrollBounds" value="2" />
+						<Property key="VisibleHScroll" value="false" />
+						<Widget type="Widget" skin="PanelEmpty" position="0 0 326 46" name="rewards_container">
+							<Property key="InheritsPick" value="true" />
+						</Widget>
+					</Widget>
+					<Widget type="Widget" skin="nx_common_blue_left_scale" position="2 24 12 17" name="left_arrow" />
+					<Widget type="Widget" skin="nx_common_blue_right_scale" position="336 24 12 17" name="right_arrow" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 170 50 120" style="Overlapped" name="anim" />
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="130 248 120 26" style="Overlapped" name="proceed_bnt">
+			<Property key="StateSelected" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="none" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="images/scenes/hero_info/back_hero" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="0 0 480 320" name="background_obj" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Property key="Depth" value="1" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin" position="189 184 101 48" name="hero_stand">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h1" position="120 5 240 20" name="header" align="Top Left">
+				<Property key="Caption" value="#{hero_skin.unlock_header}" />
+				<Property key="TextColour" value="#ffea70" />
+			</Widget>
+			<Widget type="MaskTextWidget" skin="nx_label_h2" position="120 25 240 20" name="name" align="Top Left" />
+			<Widget type="MaskTextWidget" skin="nx_label_h2" position="120 45 240 20" name="skin_name" align="Top Left" />
+			<Widget type="MaskTextWidget" skin="nx_label_h3" position="120 66 240 20" name="type" align="Top Left" />
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="120 100 240 120" name="hero_scene" align="Top Left" style="Overlapped">
+				<Property key="Depth" value="9" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="120 235 240 0" name="hero_desc_attribs">
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+			<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="160 254 160 60" name="inapp_card">
+				<Widget type="TextWidget" skin="nx_label_h3_ol" position="3 18 160 14" TextAlign="Center" name="vip_points" TextAlign="Center">
+					<Property key="TextColour" value="#ffea70" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" position="3 18 160 14" TextAlign="Center" name="action_info" TextAlign="Center">
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_gold_button" position="42 36 76 25" style="Overlapped" name="upgrade">
+					<UserString key="PressSound" value="tap_gui" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="450 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

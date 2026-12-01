@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 440 264" layer="Modal" name="_Main" align="Center">
+		<Widget type="TextWidget" skin="nx_label_h1_autosize" position="80 0 280 30">
+			<Property key="Caption" value="#{hero_event.choose_mercenary.caption}" />
+			<Property key="TextColour" value="#ffe21d" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 428 204" />
+		<Widget type="Widget" skin="PanelEmpty" position="5 4 54 26">
+			<Widget type="Widget" skin="nx_common_panel_line" style="Overlapped" position="0 0 54 26" name="reroll_panel">
+				<Widget type="TextBox" skin="nx_label_h2" position="6 4 20 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="Widget" skin="he_icon_reroll" position="28 2 20 20" name="icon">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="12 35 135 194" name="buff_1" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_panel" position="0 0 135 194">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="XButton" skin="nx_common_gray_green_button" position="27 166 81 24" style="Overlapped" align="Left Bottom" name="choose">
+					<Property key="Caption" value="#{hero_event.choose_mercenary.bnt}" />
+					<Property key="StateSelected" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 135 170" name="hero_scene_w">
+					<Property key="NeedMouse" value="true" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_small_hero_cell_with_level" position="37 40 61 59" name="cell" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<UserString key="image_scale" value="0.5" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="152 35 135 194" name="buff_2" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_panel" position="0 0 135 194">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="XButton" skin="nx_common_gray_green_button" position="27 166 81 24" style="Overlapped" align="Left Bottom" name="choose">
+					<Property key="Caption" value="#{hero_event.choose_mercenary.bnt}" />
+					<Property key="StateSelected" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 135 170" name="hero_scene_w">
+					<Property key="NeedMouse" value="true" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_small_hero_cell_with_level" position="37 40 61 59" name="cell" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<UserString key="image_scale" value="0.5" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="293 35 135 194" name="buff_3" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_panel" position="0 0 135 194">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="XButton" skin="nx_common_gray_green_button" position="27 166 81 24" style="Overlapped" align="Left Bottom" name="choose">
+					<Property key="Caption" value="#{hero_event.choose_mercenary.bnt}" />
+					<Property key="StateSelected" value="false" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 135 170" name="hero_scene_w">
+					<Property key="NeedMouse" value="true" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="nx_small_hero_cell_with_level" position="37 40 61 59" name="cell" style="Overlapped">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<UserString key="image_scale" value="0.5" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="he_reroll_btn" position="162 236 115 24" style="Overlapped" align="Left Bottom" name="do_reroll" />
+		<Widget type="XButton" skin="nx_common_green_button" position="162 236 115 24" style="Overlapped" name="do_reroll_by_gems">
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

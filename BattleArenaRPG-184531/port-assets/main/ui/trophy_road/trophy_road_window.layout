@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 230" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="PanelEmpty" position="6 30 468 194" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_common_blue_panel_mask" position="0 0 468 194" align="Stretch" name="scroll_back_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="6 30 468 334" name="scroll_list_root">
+			<Widget type="ScrollList" skin="nx_common_h_list" position="0 10 468 184" name="scroll_list">
+				<Property key="CanvasSize" value="17022 180" />
+				<Property key="ScrollBounds" value="2" />
+				<Property key="ItemSize" value="100" />
+				<Property key="VisibleHScroll" value="false" />
+				<Widget type="Widget" skin="nx_common_progress_bg" position="2 129 464 16" name="progress_bg">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="nx_common_progress_fg_mask" position="0 0 464 16" name="full_progress">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Colour" value="#e49313" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_progress_fg_mask_right" position="100 0 206 20" name="additional_progress">
+						<Property key="InheritsPick" value="true" />
+						<Property key="Colour" value="#905d0c" />
+					</Widget>
+					<Widget type="Widget" skin="nx_common_progress_fg_overlay" position="0 0 464 16" name="progress_overlay">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="ng_common_popup_up_center" position="0 144 100 36" name="rating_popup" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+					<Widget type="TextBox" skin="ng_label_autosize" position="4 7 92 24" name="rating_lable">
+						<Property key="TextAlign" value="Center" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="FontName" value="ng_main_10_ol" />
+						<Property key="TextOutlineColour" value="#000000" />
+					</Widget>
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="ng_common_popup_right_center" position="374 188 100 32" name="go_to_rating" style="Overlapped">
+			<Property key="Visible" value="false" />
+			<Widget type="TextBox" skin="ng_label_autosize" position="4 3 92 24" name="rating_go_to_lable">
+				<Property key="TextAlign" value="Center" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#000000" />
+			</Widget>
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="140 0 200 50" style="Overlapped" name="top_obj">
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 100 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

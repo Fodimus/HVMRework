@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 454 74" name="root">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel" position="20 0 414 74" name="background">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 454 74" name="add_root">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="XButton" skin="nx_common_gold_button" position="33 14 80 48" name="send" style="Overlapped">
+				<Widget type="Widget" skin="nx_common_red_dot" position="67 1 11 11" name="notification" />
+				<Property key="Caption" value="#{mercenary.send}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text10" position="127 13 271 48">
+				<Property key="Caption" value="#{mercenary.send_mercenary_text}" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

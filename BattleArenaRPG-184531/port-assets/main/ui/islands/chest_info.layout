@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 258 106" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 66 246 34" align="Stretch" name="client_bg" />
+		<Widget type="Widget" skin="PanelEmpty" position="185 50 0 0" name="chest_pos" />
+		<Widget type="Widget" skin="PanelEmpty" position="20 8 130 60" name="header_container">
+			<Widget type="TextWidget" skin="nx_label_h1" position="0 6 130 24" name="chest_name">
+				<Property key="TextAlign" value="Right VCenter" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="0 36 130 14" name="arena_level">
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="13 81 240 4" align="Stretch" name="item_container">
+			<UserString key="HorizontalSpace" value="16" />
+			<UserString key="VerticalSpace" value="6" />
+			<UserString key="MaxHeight" value="170" />
+			<Property key="CanvasSize" value="232 4" />
+		</Widget>
+	</Widget>
+</MyGUI>

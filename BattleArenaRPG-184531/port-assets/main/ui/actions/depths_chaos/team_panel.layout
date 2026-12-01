@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 253 46" name="team_panel_root" align="Stretch" style="Overlapped">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 240 46" name="units_widget">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2_autosize" position="0 10 253 26" name="units_empty_label">
+			<Property key="Caption" value="#{hero_event.all_team_is_dead}" />
+			<Property key="Visible" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="64 10 130 26" name="setup_team_label" style="Overlapped" align="Stretch">
+			<Property key="Caption" value="#{hero_event.set_team}" />
+		</Widget>
+	</Widget>
+</MyGUI>

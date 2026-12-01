@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="4 17 300 145" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{hero_event.restart}" />
+		<Widget type="Widget" skin="PanelEmpty" position="5 4 70 26">
+			<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 70 26" name="energy_label">
+				<Widget type="TextBox" skin="nx_label_h2" position="6 4 40 16" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="48 5 16 20" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="energy" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="10 35 280 65" align="Stretch">
+			<Widget type="TextWidget" skin="nx_label_h2" position="0 10 280 24" name="reset_label_descr">
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="0 35 280 24" name="next_reset_label">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="90 105 120 28" name="restart" style="Overlapped" />
+	</Widget>
+</MyGUI>

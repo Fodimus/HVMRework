@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 112 230" align="Top Left">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 112 230">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="7 0 100 15" name="diff_name">
+				<Property key="TextAlign" value="Center" />
+				<Property key="WordWrap" value="true" />
+				<Property key="TextColour" value="#f2ff2f" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="40 18 34 15">
+				<Property key="Caption" value="#{REWARDS}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_action_dark_bg" position="5 34 102 100" name="block_bg">
+				<Widget type="Widget" skin="PanelEmpty" position="30 5 43 40" name="big_reward_container" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="4 50 94 40" name="rewards_container" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_olb" position="10 135 90 12">
+				<Property key="Caption" value="#{spaceport_level.bonus_for_finish}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="34 150 43 41" name="block_road">
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 42 41" name="road_reward_container" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="18 200 76 24" name="pick_btn" style="Overlapped" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="PanelEmpty" position="0 0 107 160" align="Left Top" name="element_cell" style="Overlapped">
+		<Property key="CancelScroll" value="false" />
+		<Widget type="MultistateWidget" skin="nx_common_panel_mult" position="0 0 107 160" name="element_bg" align="Stretch">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_red_dot" position="96 0 11 11" name="notification">
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_ol" position="3 3 101 14" name="element_name_tb" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="3 20 101 104">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="TextWidget" skin="ng_label_autosize" position="15 4 80 14" name="gems_all_tb">
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_14_ns" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="5 6 87 10" name="free_tb" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="15 20 80 14" name="converter_stones">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="5 34 87 10" name="vip_points_tb">
+					<Property key="TextColour" value="#ffea70" />
+				</Widget>
+				<Widget type="XButton" skin="ng_common_info_small" position="82 0 19 15" name="skin_descr_info" style="Overlapped" />
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="19 20 60 60" name="heap_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="12 34 70 60" name="icon_container" style="Overlapped">
+					<Widget type="Widget" skin="PanelEmpty" position="0 14 33 33" align="Top Left" name="item_1_container" style="Overlapped">
+						<UserString key="ClickSound" value="tap_gui" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="TextWidget" skin="nx_label_h4" position="33 24 10 10" name="text_plus">
+						<Property key="Caption" value="+" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+					<Widget type="ItemWidget" skin="nx_item_38x33_text" position="40 15 38 33" align="Top Left" name="item_2_container" style="Overlapped">
+						<UserString key="ClickSound" value="tap_gui" />
+						<UserString key="dnt_destroy" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h5" position="13 30 67 40" name="subscribe_descr_tb">
+					<Property key="WordWrap" value="true" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="0 0 97 74" name="hot">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Widget type="Widget" skin="ng_vip_shop_pink_panel" position="2 1 20 21">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextWidget" skin="nx_label_h2" position="0 0 20 21" name="hot_count">
+							<Property key="Caption" value="x5" />
+							<Property key="TextOutlineColour" value="#710d30" />
+						</Widget>
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_vip_shop_onetime_panel_fill" position="1 83 99 18" align="Right Bottom" name="onetime_panel">
+					<Property key="Alpha" value="0.6" />
+					<Property key="Colour" value="#185b7d" />
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h5" position="3 89 95 5" name="onetime_text">
+					<Property key="Caption" value="#{vip_shop.one_time}" />
+					<Property key="TextOutlineColour" value="#193c4f" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="18 107 70 28" name="old_price_tb">
+				<Property key="Visible" value="false" />
+				<Widget type="TextBox" skin="nx_label_h2" position="0 0 70 28" name="lable">
+					<Property key="TextOutlineColour" value="#131618" />
+					<Property key="TextAlign" value="Center" />
+					<Property key="FontName" value="ng_main_10_ol" />
+				</Widget>
+				<Widget type="Widget" skin="ng_red_cross" position="0 0 70 28" name="cross" style="Overlapped">
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_gold_button" position="18 128 70 28" name="price_tb" style="Overlapped" align="HCenter Top">
+				<Property key="StateSelected" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

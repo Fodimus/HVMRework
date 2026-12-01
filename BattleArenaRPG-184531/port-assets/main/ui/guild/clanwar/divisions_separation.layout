@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="TextBox" skin="nx_label_h1" position="90 2 300 26">
+			<Property key="Caption" value="#{clanwar.wnd.divisions.name}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 30 232 255" name="panel_1">
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="6 32 232 12" name="division_1_name" />
+		<Widget type="XScrollList" skin="nx_common_v_list" position="8 46 236 236" name="division_list_1">
+			<Property key="ItemSize" value="36" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="78 144 64 64" style="Overlapped" align="Center" name="busy_1">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_light" position="242 30 232 255" name="panel_2">
+			<Property key="Colour" value="#307192" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="243 32 232 12" name="division_2_name" />
+		<Widget type="XScrollList" skin="nx_common_v_list" position="244 46 236 236" name="division_list_2">
+			<Property key="ItemSize" value="36" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="338 144 64 64" style="Overlapped" align="Center" name="busy_2">
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="190 288 100 28" name="setup_divisions" style="Overlapped">
+			<Property key="Caption" value="#{clanwar.wnd.set_divisions}" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="190 288 100 28" name="setup_team" style="Overlapped">
+			<Property key="Caption" value="#{clanwar.my_team}" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="190 288 100 28" name="add_users" style="Overlapped">
+			<Property key="Caption" value="#{clanwar.add_users}" />
+			<Property key="StateSelected" value="false" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" position="6 3 80 28" style="Overlapped" name="rules">
+			<Property key="Caption" value="#{mercenary.rules}" />
+		</Widget>
+	</Widget>
+</MyGUI>

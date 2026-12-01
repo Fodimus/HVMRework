@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 476 308">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel" position="13 30 446 76" name="competition_yes">
+			<Widget type="TextBox" skin="nx_label_h1" position="30 8 12 20">
+				<Property key="Caption" value="1." />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h1" position="30 28 12 20">
+				<Property key="Caption" value="2." />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h1" position="30 48 12 20">
+				<Property key="Caption" value="3." />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="42 8 80 20" name="reward_container_1" />
+			<Widget type="Widget" skin="PanelEmpty" position="42 28 80 20" name="reward_container_2" />
+			<Widget type="Widget" skin="PanelEmpty" position="42 48 80 20" name="reward_container_3" />
+			<Widget type="TextBox" skin="nx_label_h1" position="120 10 200 18" name="header">
+				<Property key="Caption" value="#{top.squad_competition}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_text10" position="120 30 200 50">
+				<Property key="Caption" value="#{top.squad_competition_descr}" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_panel_line" position="320 10 120 26">
+				<Widget type="TextWidget" skin="nx_label_h4" position="8 1 68 24">
+					<Property key="Caption" value="#{top.finish_in}" />
+					<Property key="TextAlign" value="Right VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4_blue" position="78 1 50 24" name="time">
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 30 446 44" name="competition_no">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 446 44" name="in_guild_panel">
+				<Widget type="Widget" skin="ng_guild_icon_mini" position="11 2 33 40" name="own_guild_icon">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="52 4 100 14" name="own_guild_name">
+					<Property key="TextAlign" value="Left VCenter" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="52 24 100 14" name="own_guild_rank">
+					<Property key="TextAlign" value="Left" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Caption" value="#{top.own_guild_rank}" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h2" position="180 14 75 14">
+					<Property key="Caption" value="#{top.own_guild_rating_lable}" />
+					<Property key="TextAlign" value="Left VCenter" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h1" position="260 5 30 32" name="own_rating" />
+				<Widget type="Widget" skin="nx_top_arrow_up" position="288 12 15 10" name="arrow">
+					<Property key="NeedMouse" value="false" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h4" position="288 21 15 9" name="rating_diff">
+					<Property key="FontName" value="ng_main_10_ol" />
+					<Property key="TextOutlineColour" value="0 0 0 0.55" />
+					<Property key="InheritsPick" value="true" />
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="8 3 430 38" name="not_in_guild_panel">
+				<Property key="Caption" value="#{top.you_not_in_guild}" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="321 70 134 28" name="find" style="Overlapped">
+			<Property key="Caption" value="#{top.find_squad}" />
+		</Widget>
+		<Widget type="XScrollList" skin="nx_common_v_list" position="8 110 468 187" name="scroll_w">
+			<Property key="ItemSize" value="38" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 150 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

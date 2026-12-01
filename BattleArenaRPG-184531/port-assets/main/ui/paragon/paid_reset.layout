@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="4 17 300 165" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{paragon.restart_title}" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 60 26" name="timer_panel">
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="2 1 56 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="10 35 280 85" align="Stretch">
+			<Widget type="TextBox" skin="nx_label_h2" position="0 10 280 24" name="reset_label_descr">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="0 35 280 24" name="next_reset_label">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="0 60 280 14" name="paid_lable">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="90 125 120 28" name="restart" style="Overlapped" />
+	</Widget>
+</MyGUI>

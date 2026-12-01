@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 115 216" style="Overlapped">
+		<Widget type="Widget" skin="nx_pass_advance_back" position="0 11 115 202" name="advance_back" />
+		<Widget type="Widget" skin="nx_pass_common_back" position="0 11 115 202" name="common_back" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 11 115 202">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_pass_light_back" position="0 -15 115 200" name="common_light" />
+			<Widget type="Widget" skin="nx_pass_light_back1" position="0 0 115 200" name="advance_light" />
+			<Widget type="Widget" skin="nx_pass_light_back2" position="0 0 115 200" name="third_light" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="7 7 101 33" name="title" align="Top Center">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="27 38 60 60" name="pass_icon">
+				<Property key="InheritsPick" value="false" />
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="5 101 105 60" name="rewards_container">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h4" position="5 154 105 12" name="vip_text">
+				<Property key="TextColour" value="#ffea70" />
+				<Property key="TextAlign" value="HCenter VCenter" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="10 168 95 30" style="Overlapped" name="activate">
+				<UserString key="PressSound" value="tap_gui" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_story_pass_bg_border" position="0 11 115 202" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Stretch">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_rune_content_bg" position="12 32 266 272" align="Left Top" />
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="12 32 273 270" name="area" style="Overlapped">
+			<Property key="CanvasSize" value="264 270" />
+			<Widget type="TextBox" skin="nx_label_h3" position="10 2 250 16" align="Left Top" name="choose_lb">
+				<Property key="Caption" value="#{rune.update_lv.choose}" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_runes_list" position="6 18 266 250" align="Top Left" name="runes_list">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3" position="10 2 250 16" align="Left Top" name="separator">
+				<Property key="Caption" value="#{rune.update_lv.max}" />
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_runes_list" position="6 18 266 250" align="Top Left" name="runes_max_list">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_rune_content_bg" position="284 32 184 272" align="HStretch Top">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 184 80" align="Left Top" name="load_panel">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<Widget type="TextWidget" skin="nx_label_h3_blue" position="7 2 170 16" align="Left Top">
+					<Property key="Caption" value="#{rune.update.choose_rune}" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 184 80" align="Left Top" name="active_panel">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<Widget type="TextWidget" skin="nx_label_h2" position="9 2 170 16" align="Left Top" name="rune_name" />
+				<Widget type="TextWidget" skin="nx_label_h3" position="64 21 113 16" align="Left Top" name="rune_lv">
+					<Property key="TextAlign" value="Left Top" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h3" position="64 37 113 16" align="Left Top" name="rune_descr">
+					<Property key="TextAlign" value="Left Top" />
+				</Widget>
+				<Widget type="ProgressBar" skin="nx_common_progress" position="64 54 113 16" name="new_progress" align="Left Top">
+					<Property key="Colour" value="#ffb733" />
+					<Widget type="TextBox" skin="nx_label_h3" position="0 0 113 16" name="progress_label" align="Stretch" />
+				</Widget>
+			</Widget>
+			<Widget type="AnimatedWidget" skin="add_rune_cell_with_minus" position="7 20 51 51" align="Left Top" name="rune_item" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_label_h3" position="7 82 170 16" align="Left Top">
+				<Property key="Caption" value="#{rune.update.descr}" />
+			</Widget>
+			<Widget type="XScrollList" skin="nx_common_v_list_no_bar" position="0 102 190 130" name="loot_list" style="Overlapped">
+				<Property key="CanvasSize" value="184 130" />
+				<UserString key="ClickAddSound" value="tap_gui" />
+				<UserString key="ClickRemoveSound" value="tap_gui" />
+				<Property key="SubItemsCount" value="3" />
+				<Property key="ItemSize" value="60" />
+				<Property key="ManualScroll" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="7 206 170 28" style="Overlapped" align="Bottom Right" name="update_max_btn" />
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="7 238 170 28" style="Overlapped" align="Bottom Right" name="update_btn" />
+		</Widget>
+	</Widget>
+</MyGUI>

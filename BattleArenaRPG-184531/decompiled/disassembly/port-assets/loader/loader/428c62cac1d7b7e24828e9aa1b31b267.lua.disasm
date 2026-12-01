@@ -1,0 +1,4258 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	29
+.source	"@scripts/loader/main.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"loader.remote_files"
+.constant	k2	"loader.protocol"
+.constant	k3	"loader.version"
+.constant	k4	"log"
+.constant	k5	"info"
+.constant	k6	"[version]"
+.constant	k7	"host"
+.constant	k8	"static"
+.constant	k9	"[device]"
+.constant	k10	"name"
+.constant	k11	"platform"
+.constant	k12	"device"
+.constant	k13	"os"
+.constant	k14	"os_name"
+.constant	k15	"net"
+.constant	k16	"op"
+.constant	k17	"net_op"
+.constant	k18	15000
+.constant	k19	60000
+.constant	k20	"is_alpha"
+.constant	k21	"is_prod"
+.constant	k22	"application"
+.constant	k23	"profile"
+.constant	k24	"verbose"
+.constant	k25	"debug"
+.constant	k26	"app"
+.constant	k27	"MailAttachmentsLimit"
+.constant	k28	5242880
+.constant	k29	"SetVerbose"
+.constant	k30	"ApplicationBase"
+.constant	k31	3
+.constant	k32	"SetErrorReportEnabled"
+.constant	k33	"enable error reporting"
+.constant	k34	104857600
+.constant	k35	"SetResourcesVariant"
+.constant	k36	2
+.constant	k37	"_x2"
+.constant	k38	"SetRenderScale"
+.constant	k39	1
+.constant	k40	"render_scale"
+.constant	k41	"resources"
+.constant	k42	"MemoryLimit"
+.constant	k43	41943040
+.constant	k44	"android"
+.constant	k45	"is_amazon_build"
+.constant	k46	"amazon"
+.constant	k47	"is_huawei_build"
+.constant	k48	"huawei"
+.constant	k49	"is_rustore_build"
+.constant	k50	"rustore"
+.constant	k51	"is_samsung_build"
+.constant	k52	"samsung"
+.constant	k53	"exit"
+.constant	k54	"emscripten"
+.constant	k55	"GetCanvasNetwork"
+.constant	k56	""
+.constant	k57	"canvas"
+.constant	k58	"devices"
+.constant	k59	"iPhone10,6"
+.constant	k60	"iPhone11,2"
+.constant	k61	"iPhone11,4"
+.constant	k62	"iPhone11,6"
+.constant	k63	"left"
+.constant	k64	86
+.constant	k65	"bottom"
+.constant	k66	30
+.constant	k67	"iPhone11,8"
+.constant	k68	"iPhone12,1"
+.constant	k69	62
+.constant	k70	22
+.constant	k71	"iPhone12,3"
+.constant	k72	"iPhone12,5"
+.constant	k73	"iPhone13,2"
+.constant	k74	"iPhone13,3"
+.constant	k75	"iPhone13,4"
+.constant	k76	"iPhone14,2"
+.constant	k77	"iPhone14,3"
+.constant	k78	"iPhone14,5"
+.constant	k79	"iPhone14,7"
+.constant	k80	"iPhone14,8"
+.constant	k81	94
+.constant	k82	"iPhone13,1"
+.constant	k83	"iPhone14,4"
+.constant	k84	98
+.constant	k85	29
+.constant	k86	"iPhone15,2"
+.constant	k87	"iPhone15,3"
+.constant	k88	"iPhone15,4"
+.constant	k89	"iPhone15,5"
+.constant	k90	"iPhone16,1"
+.constant	k91	"iPhone16,2"
+.constant	k92	"iPhone17,3"
+.constant	k93	"iPhone17,4"
+.constant	k94	133
+.constant	k95	"iPhone17,1"
+.constant	k96	"iPhone17,2"
+.constant	k97	140
+.constant	k98	"process_resize"
+.constant	k99	"fonts_scale"
+.constant	k100	"loader.scene"
+.constant	k101	"onResize"
+.constant	k102	"vk"
+.constant	k103	"vk_fx"
+.constant	k104	"mailru"
+.constant	k105	"od"
+.constant	k106	"ag"
+.constant	k107	"custom_gdpr_text"
+.constant	k108	"gdpr_text_rustore"
+.constant	k109	"ru_bg"
+.constant	k110	"ru_logo"
+.constant	k111	"present"
+.constant	k112	5
+.constant	k113	10
+.constant	k114	"set_load_text"
+.constant	k115	"parse_backtrace"
+.constant	k116	"timems"
+.constant	k117	"get_start_time"
+.constant	k118	"onSendFeedbackFormStatus"
+.constant	k119	"send_feedback"
+.constant	k120	"onAppStartFromNotification"
+.constant	k121	"check_launch_from_notification"
+.constant	k122	"baha2017"
+.constant	k123	"store_commands"
+.constant	k124	"SetGameGDPRSupported"
+.constant	k125	"gdpr_country_url"
+.constant	k126	"thread"
+.constant	k127	"AddThread"
+.constant	k128	"process_deep_link"
+.constant	k129	"process_short_deep_link"
+.constant	k130	"onOpenURL"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "loader.remote_files"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "loader.protocol"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "loader.version"
+.line	3	call          r2     2     2
+.line	5	gettabup      r3    u0    k4 ; k4 = "log"
+.line	5	gettable      r3    r3    k5 ; k5 = "info"
+.line	5	loadk         r4    k6 ; k6 = "[version]"
+.line	5	loadk         r5    k7 ; k7 = "host"
+.line	5	gettable      r6    r2    k7 ; k7 = "host"
+.line	5	call          r6     1     0
+.line	5	call          r3     0     1
+.line	6	gettabup      r3    u0    k4 ; k4 = "log"
+.line	6	gettable      r3    r3    k5 ; k5 = "info"
+.line	6	loadk         r4    k6 ; k6 = "[version]"
+.line	6	loadk         r5    k8 ; k8 = "static"
+.line	6	gettable      r6    r2    k8 ; k8 = "static"
+.line	6	call          r6     1     0
+.line	6	call          r3     0     1
+.line	7	gettabup      r3    u0    k4 ; k4 = "log"
+.line	7	gettable      r3    r3    k5 ; k5 = "info"
+.line	7	loadk         r4    k9 ; k9 = "[device]"
+.line	7	loadk         r5   k10 ; k10 = "name"
+.line	7	gettabup      r6    u0   k11 ; k11 = "platform"
+.line	7	gettable      r6    r6   k12 ; k12 = "device"
+.line	7	call          r3     4     1
+.line	8	gettabup      r3    u0    k4 ; k4 = "log"
+.line	8	gettable      r3    r3    k5 ; k5 = "info"
+.line	8	loadk         r4    k9 ; k9 = "[device]"
+.line	8	loadk         r5   k13 ; k13 = "os"
+.line	8	gettabup      r6    u0   k11 ; k11 = "platform"
+.line	8	gettable      r6    r6   k14 ; k14 = "os_name"
+.line	8	test          r6     1
+.line	8	jmp            0   l41
+.line	8	gettabup      r6    u0   k11 ; k11 = "platform"
+.line	8	gettable      r6    r6   k13 ; k13 = "os"
+.label	l41
+.line	8	call          r3     4     1
+.line	9	gettabup      r3    u0    k4 ; k4 = "log"
+.line	9	gettable      r3    r3    k5 ; k5 = "info"
+.line	9	loadk         r4    k9 ; k9 = "[device]"
+.line	9	loadk         r5   k15 ; k15 = "net"
+.line	9	gettabup      r6    u0   k11 ; k11 = "platform"
+.line	9	gettable      r6    r6   k15 ; k15 = "net"
+.line	9	call          r3     4     1
+.line	10	gettabup      r3    u0    k4 ; k4 = "log"
+.line	10	gettable      r3    r3    k5 ; k5 = "info"
+.line	10	loadk         r4    k9 ; k9 = "[device]"
+.line	10	loadk         r5   k16 ; k16 = "op"
+.line	10	gettabup      r6    u0   k11 ; k11 = "platform"
+.line	10	gettable      r6    r6   k17 ; k17 = "net_op"
+.line	10	call          r3     4     1
+.line	13	loadk         r3   k18 ; k18 = 15000
+.line	14	loadk         r4   k19 ; k19 = 60000
+.line	16	gettable      r5    r2   k20 ; k20 = "is_alpha"
+.line	16	call          r5     1     2
+.line	16	test          r5     1
+.line	16	jmp            0   l66
+.line	16	gettable      r5    r2   k21 ; k21 = "is_prod"
+.line	16	call          r5     1     2
+.line	16	test          r5     0
+.line	16	jmp            0   l77
+.label	l66
+.line	17	gettabup      r5    u0   k22 ; k22 = "application"
+.line	17	gettable      r5    r5   k23 ; k23 = "profile"
+.line	17	gettable      r5    r5   k24 ; k24 = "verbose"
+.line	17	test          r5     1
+.line	17	jmp            0   l77
+.line	18	gettabup      r5    u0    k4 ; k4 = "log"
+.line	18	closure       r6    f0
+.line	18	settable      r5   k25    r6 ; k25 = "debug"
+.line	19	gettabup      r5    u0    k4 ; k4 = "log"
+.line	19	closure       r6    f1
+.line	19	settable      r5   k24    r6 ; k24 = "verbose"
+.label	l77
+.line	23	gettabup      r5    u0   k22 ; k22 = "application"
+.line	23	gettable      r5    r5   k26 ; k26 = "app"
+.line	23	settable      r5   k27   k28 ; k28 = 5242880
+.line	25	gettabup      r5    u0    k4 ; k4 = "log"
+.line	25	gettable      r5    r5   k29 ; k29 = "SetVerbose"
+.line	25	test          r5     0
+.line	25	jmp            0  l113
+.line	26	gettabup      r5    u0   k22 ; k22 = "application"
+.line	26	gettable      r5    r5   k23 ; k23 = "profile"
+.line	26	gettable      r5    r5   k24 ; k24 = "verbose"
+.line	26	test          r5     0
+.line	26	jmp            0  l113
+.line	27	gettabup      r5    u0    k4 ; k4 = "log"
+.line	27	gettable      r5    r5   k29 ; k29 = "SetVerbose"
+.line	27	loadbool      r6     1     0
+.line	27	call          r5     2     1
+.line	28	gettabup      r5    u0   k30 ; k30 = "ApplicationBase"
+.line	28	test          r5     0
+.line	28	jmp            0  l110
+.line	28	gettabup      r5    u0   k30 ; k30 = "ApplicationBase"
+.line	28	gettable      r5    r5   k31 ; k31 = 3
+.line	28	gettable      r5    r5   k32 ; k32 = "SetErrorReportEnable" (truncated)
+.line	28	test          r5     0
+.line	28	jmp            0  l110
+.line	29	gettabup      r5    u0    k4 ; k4 = "log"
+.line	29	gettable      r5    r5    k5 ; k5 = "info"
+.line	29	loadk         r6   k33 ; k33 = "enable error reporti" (truncated)
+.line	29	call          r5     2     1
+.line	30	gettabup      r5    u0   k22 ; k22 = "application"
+.line	30	gettable      r5    r5   k26 ; k26 = "app"
+.line	30	self          r5    r5   k32 ; k32 = "SetErrorReportEnable" (truncated)
+.line	30	loadbool      r7     1     0
+.line	30	call          r5     3     1
+.label	l110
+.line	32	gettabup      r5    u0   k22 ; k22 = "application"
+.line	32	gettable      r5    r5   k26 ; k26 = "app"
+.line	32	settable      r5   k27   k34 ; k34 = 104857600
+.label	l113
+.line	37	gettabup      r5    u0   k22 ; k22 = "application"
+.line	37	gettable      r5    r5   k26 ; k26 = "app"
+.line	37	self          r5    r5   k35 ; k35 = "SetResourcesVariant"
+.line	37	loadk         r7   k36 ; k36 = 2
+.line	37	loadk         r8   k37 ; k37 = "_x2"
+.line	37	call          r5     4     1
+.line	38	gettabup      r5    u0   k22 ; k22 = "application"
+.line	38	gettable      r5    r5   k26 ; k26 = "app"
+.line	38	self          r5    r5   k38 ; k38 = "SetRenderScale"
+.line	38	loadk         r7   k39 ; k39 = 1
+.line	38	call          r5     3     1
+.line	39	gettabup      r5    u0   k22 ; k22 = "application"
+.line	39	settable      r5   k40   k39 ; k39 = 1
+.line	41	gettabup      r5    u0   k22 ; k22 = "application"
+.line	41	gettable      r5    r5   k41 ; k41 = "resources"
+.line	41	settable      r5   k42   k43 ; k43 = 41943040
+.line	43	gettabup      r5    u0   k11 ; k11 = "platform"
+.line	43	gettable      r5    r5   k13 ; k13 = "os"
+.line	44	gettabup      r6    u0   k11 ; k11 = "platform"
+.line	44	gettable      r6    r6   k13 ; k13 = "os"
+.line	44	eq             0    r6   k44 ; k44 = "android"
+.line	44	jmp            0  l162
+.line	45	gettabup      r6    u0   k22 ; k22 = "application"
+.line	45	gettable      r6    r6   k45 ; k45 = "is_amazon_build"
+.line	45	test          r6     0
+.line	45	jmp            0  l141
+.line	46	loadk         r5   k46 ; k46 = "amazon"
+.line	46	jmp            0  l158
+.label	l141
+.line	47	gettabup      r6    u0   k22 ; k22 = "application"
+.line	47	gettable      r6    r6   k47 ; k47 = "is_huawei_build"
+.line	47	test          r6     0
+.line	47	jmp            0  l147
+.line	48	loadk         r5   k48 ; k48 = "huawei"
+.line	48	jmp            0  l158
+.label	l147
+.line	49	gettabup      r6    u0   k22 ; k22 = "application"
+.line	49	gettable      r6    r6   k49 ; k49 = "is_rustore_build"
+.line	49	test          r6     0
+.line	49	jmp            0  l153
+.line	50	loadk         r5   k50 ; k50 = "rustore"
+.line	50	jmp            0  l158
+.label	l153
+.line	51	gettabup      r6    u0   k22 ; k22 = "application"
+.line	51	gettable      r6    r6   k51 ; k51 = "is_samsung_build"
+.line	51	test          r6     0
+.line	51	jmp            0  l158
+.line	52	loadk         r5   k52 ; k52 = "samsung"
+.label	l158
+.line	54	gettabup      r6    u0   k22 ; k22 = "application"
+.line	56	closure       r7    f2
+.line	56	settable      r6   k53    r7 ; k53 = "exit"
+.line	56	jmp            0  l176
+.label	l162
+.line	57	gettabup      r6    u0   k11 ; k11 = "platform"
+.line	57	gettable      r6    r6   k13 ; k13 = "os"
+.line	57	eq             0    r6   k54 ; k54 = "emscripten"
+.line	57	jmp            0  l176
+.line	58	gettabup      r6    u0   k22 ; k22 = "application"
+.line	58	gettable      r6    r6   k26 ; k26 = "app"
+.line	58	self          r6    r6   k55 ; k55 = "GetCanvasNetwork"
+.line	58	call          r6     2     2
+.line	58	move          r5    r6
+.line	59	test          r5     0
+.line	59	jmp            0  l175
+.line	59	eq             0    r5   k56 ; k56 = ""
+.line	59	jmp            0  l176
+.label	l175
+.line	60	loadk         r5   k57 ; k57 = "canvas"
+.label	l176
+.line	64	newtable      r6     6     0
+.line	64	newtable      r7     0     3
+.line	66	newtable      r8     4     0
+.line	66	loadk         r9   k59 ; k59 = "iPhone10,6"
+.line	66	loadk        r10   k60 ; k60 = "iPhone11,2"
+.line	66	loadk        r11   k61 ; k61 = "iPhone11,4"
+.line	66	loadk        r12   k62 ; k62 = "iPhone11,6"
+.line	66	setlist       r8     4     1
+.line	66	settable      r7   k58    r8 ; k58 = "devices"
+.line	67	settable      r7   k63   k64 ; k64 = 86
+.line	67	settable      r7   k65   k66 ; k66 = 30
+.line	68	newtable      r8     0     3
+.line	70	newtable      r9     2     0
+.line	70	loadk        r10   k67 ; k67 = "iPhone11,8"
+.line	70	loadk        r11   k68 ; k68 = "iPhone12,1"
+.line	70	setlist       r9     2     1
+.line	70	settable      r8   k58    r9 ; k58 = "devices"
+.line	71	settable      r8   k63   k69 ; k69 = 62
+.line	71	settable      r8   k65   k70 ; k70 = 22
+.line	72	newtable      r9     0     3
+.line	74	newtable     r10    10     0
+.line	74	loadk        r11   k71 ; k71 = "iPhone12,3"
+.line	74	loadk        r12   k72 ; k72 = "iPhone12,5"
+.line	74	loadk        r13   k73 ; k73 = "iPhone13,2"
+.line	74	loadk        r14   k74 ; k74 = "iPhone13,3"
+.line	74	loadk        r15   k75 ; k75 = "iPhone13,4"
+.line	74	loadk        r16   k76 ; k76 = "iPhone14,2"
+.line	74	loadk        r17   k77 ; k77 = "iPhone14,3"
+.line	74	loadk        r18   k78 ; k78 = "iPhone14,5"
+.line	74	loadk        r19   k79 ; k79 = "iPhone14,7"
+.line	74	loadk        r20   k80 ; k80 = "iPhone14,8"
+.line	74	setlist      r10    10     1
+.line	74	settable      r9   k58   r10 ; k58 = "devices"
+.line	75	settable      r9   k63   k81 ; k81 = 94
+.line	75	settable      r9   k65   k66 ; k66 = 30
+.line	76	newtable     r10     0     3
+.line	78	newtable     r11     2     0
+.line	78	loadk        r12   k82 ; k82 = "iPhone13,1"
+.line	78	loadk        r13   k83 ; k83 = "iPhone14,4"
+.line	78	setlist      r11     2     1
+.line	78	settable     r10   k58   r11 ; k58 = "devices"
+.line	79	settable     r10   k63   k84 ; k84 = 98
+.line	79	settable     r10   k65   k85 ; k85 = 29
+.line	80	newtable     r11     0     3
+.line	82	newtable     r12     8     0
+.line	82	loadk        r13   k86 ; k86 = "iPhone15,2"
+.line	82	loadk        r14   k87 ; k87 = "iPhone15,3"
+.line	82	loadk        r15   k88 ; k88 = "iPhone15,4"
+.line	82	loadk        r16   k89 ; k89 = "iPhone15,5"
+.line	82	loadk        r17   k90 ; k90 = "iPhone16,1"
+.line	82	loadk        r18   k91 ; k91 = "iPhone16,2"
+.line	82	loadk        r19   k92 ; k92 = "iPhone17,3"
+.line	82	loadk        r20   k93 ; k93 = "iPhone17,4"
+.line	82	setlist      r12     8     1
+.line	82	settable     r11   k58   r12 ; k58 = "devices"
+.line	83	settable     r11   k63   k94 ; k94 = 133
+.line	83	settable     r11   k65   k66 ; k66 = 30
+.line	84	newtable     r12     0     3
+.line	86	newtable     r13     2     0
+.line	86	loadk        r14   k95 ; k95 = "iPhone17,1"
+.line	86	loadk        r15   k96 ; k96 = "iPhone17,2"
+.line	86	setlist      r13     2     1
+.line	86	settable     r12   k58   r13 ; k58 = "devices"
+.line	87	settable     r12   k63   k97 ; k97 = 140
+.line	87	settable     r12   k65   k66 ; k66 = 30
+.line	89	setlist       r6     6     1
+.line	97	closure       r7    f3
+.line	107	closure       r8    f4
+.line	149	closure       r9    f5
+.line	151	gettabup     r10    u0   k22 ; k22 = "application"
+.line	199	closure      r11    f6
+.line	151	settable     r10   k98   r11 ; k98 = "process_resize"
+.line	201	gettabup     r10    u0   k22 ; k22 = "application"
+.line	201	gettable     r10   r10   k98 ; k98 = "process_resize"
+.line	201	call         r10     1     1
+.line	202	gettabup     r10    u0   k22 ; k22 = "application"
+.line	202	gettabup     r11    u0   k22 ; k22 = "application"
+.line	202	gettable     r11   r11   k40 ; k40 = "render_scale"
+.line	202	settable     r10   k99   r11 ; k99 = "fonts_scale"
+.line	204	gettabup     r10    u0    k0 ; k0 = "require"
+.line	204	loadk        r11  k100 ; k100 = "loader.scene"
+.line	204	call         r10     2     2
+.line	207	gettabup     r11    u0   k22 ; k22 = "application"
+.line	212	closure      r12    f7
+.line	212	settable     r11  k101   r12 ; k101 = "onResize"
+.line	214	newtable     r11     6     0
+.line	214	loadk        r12   k50 ; k50 = "rustore"
+.line	214	loadk        r13  k102 ; k102 = "vk"
+.line	214	loadk        r14  k103 ; k103 = "vk_fx"
+.line	214	loadk        r15  k104 ; k104 = "mailru"
+.line	214	loadk        r16  k105 ; k105 = "od"
+.line	214	loadk        r17  k106 ; k106 = "ag"
+.line	214	setlist      r11     6     1
+.line	231	closure      r12    f8
+.line	233	eq             0    r5   k50 ; k50 = "rustore"
+.line	233	jmp            0  l273
+.line	234	settable     r10  k107  k108 ; k108 = "gdpr_text_rustore"
+.label	l273
+.line	236	move         r13   r12
+.line	236	call         r13     1     3
+.line	237	settable     r10  k109   r13 ; k109 = "ru_bg"
+.line	238	settable     r10  k110   r14 ; k110 = "ru_logo"
+.line	239	self         r15   r10  k111 ; k111 = "present"
+.line	239	call         r15     2     1
+.line	241	newtable     r15     3     0
+.line	241	loadk        r16   k39 ; k39 = 1
+.line	241	loadk        r17  k112 ; k112 = 5
+.line	241	loadk        r18  k113 ; k113 = 10
+.line	241	setlist      r15     3     1
+.line	263	closure      r16    f9
+.line	265	self         r17   r10  k114 ; k114 = "set_load_text"
+.line	265	loadk        r19   k56 ; k56 = ""
+.line	265	call         r17     3     1
+.line	278	closure      r17   f10
+.line	293	closure      r18   f11
+.line	295	gettabup     r19    u0   k22 ; k22 = "application"
+.line	316	closure      r20   f12
+.line	295	settable     r19  k115   r20 ; k115 = "parse_backtrace"
+.line	328	closure      r19   f13
+.line	330	gettabup     r20    u0   k13 ; k13 = "os"
+.line	330	gettable     r20   r20  k116 ; k116 = "timems"
+.line	330	call         r20     1     2
+.line	331	gettabup     r21    u0   k22 ; k22 = "application"
+.line	333	closure      r22   f14
+.line	331	settable     r21  k117   r22 ; k117 = "get_start_time"
+.line	360	closure      r21   f15
+.line	362	gettabup     r22    u0   k22 ; k22 = "application"
+.line	393	closure      r23   f16
+.line	362	settable     r22  k118   r23 ; k118 = "onSendFeedbackFormSt" (truncated)
+.line	395	loadbool     r22     1     0
+.line	397	gettabup     r23    u0   k22 ; k22 = "application"
+.line	427	closure      r24   f17
+.line	397	settable     r23  k119   r24 ; k119 = "send_feedback"
+.line	429	gettabup     r23    u0   k22 ; k22 = "application"
+.line	435	closure      r24   f18
+.line	429	settable     r23  k120   r24 ; k120 = "onAppStartFromNotifi" (truncated)
+.line	447	closure      r23   f19
+.line	449	gettabup     r24    u0   k22 ; k22 = "application"
+.line	458	closure      r25   f20
+.line	449	settable     r24  k121   r25 ; k121 = "check_launch_from_no" (truncated)
+.line	460	loadk        r24  k122 ; k122 = "baha2017"
+.line	461	gettabup     r25    u0   k22 ; k22 = "application"
+.line	466	closure      r26   f21
+.line	461	settable     r25  k123   r26 ; k123 = "store_commands"
+.line	469	gettabup     r25    u0   k30 ; k30 = "ApplicationBase"
+.line	469	test         r25     0
+.line	469	jmp            0  l333
+.line	469	gettabup     r25    u0   k30 ; k30 = "ApplicationBase"
+.line	469	gettable     r25   r25   k31 ; k31 = 3
+.line	469	gettable     r25   r25  k124 ; k124 = "SetGameGDPRSupported"
+.line	469	test         r25     0
+.line	469	jmp            0  l333
+.line	470	gettabup     r25    u0   k22 ; k22 = "application"
+.line	470	gettable     r25   r25   k26 ; k26 = "app"
+.line	470	self         r25   r25  k124 ; k124 = "SetGameGDPRSupported"
+.line	470	gettabup     r27    u0   k22 ; k22 = "application"
+.line	470	gettable     r27   r27  k125 ; k125 = "gdpr_country_url"
+.line	470	call         r25     3     1
+.label	l333
+.line	921	closure      r25   f22
+.line	923	gettabup     r26    u0   k22 ; k22 = "application"
+.line	923	gettable     r26   r26  k126 ; k126 = "thread"
+.line	923	self         r26   r26  k127 ; k127 = "AddThread"
+.line	935	closure      r28   f23
+.line	923	call         r26     3     1
+.line	946	closure      r26   f24
+.line	948	gettabup     r27    u0   k22 ; k22 = "application"
+.line	966	closure      r28   f25
+.line	948	settable     r27  k128   r28 ; k128 = "process_deep_link"
+.line	968	gettabup     r27    u0   k22 ; k22 = "application"
+.line	970	closure      r28   f26
+.line	968	settable     r27  k129   r28 ; k129 = "process_short_deep_l" (truncated)
+.line	972	gettabup     r27    u0   k22 ; k22 = "application"
+.line	1034	closure      r28   f27
+.line	1034	settable     r27  k130   r28 ; k130 = "onOpenURL"
+.line	1034	return        r0     1
+
+.function	main/f0
+
+.linedefined	18
+.lastlinedefined	18
+.numparams	0
+.is_vararg	1
+.maxstacksize	2
+.source	"@scripts/loader/main.lua"
+
+.line	18	return        r0     1
+
+.function	main/f1
+
+.linedefined	19
+.lastlinedefined	19
+.numparams	0
+.is_vararg	1
+.maxstacksize	2
+.source	"@scripts/loader/main.lua"
+
+.line	19	return        r0     1
+
+.function	main/f2
+
+.linedefined	54
+.lastlinedefined	56
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"application"
+.constant	k1	"app"
+.constant	k2	"Exit"
+
+.line	55	gettabup      r0    u0    k0 ; k0 = "application"
+.line	55	gettable      r0    r0    k1 ; k1 = "app"
+.line	55	self          r0    r0    k2 ; k2 = "Exit"
+.line	55	call          r0     2     1
+.line	56	return        r0     1
+
+.function	main/f3
+
+.linedefined	91
+.lastlinedefined	97
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+
+.line	92	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	92	move          r3    r0
+.line	92	call          r2     2     4
+.line	92	jmp            0   l13
+.label	l5
+.line	93	move          r7    r1
+.line	93	move          r8    r6
+.line	93	call          r7     2     2
+.line	93	test          r7     0
+.line	93	jmp            0   l13
+.line	94	move          r7    r5
+.line	94	move          r8    r6
+.line	94	return        r7     3
+.label	l13
+.line	92	tforcall      r2     2
+.line	92	tforloop      r4    l5
+.line	97	return        r0     1
+
+.function	main/f4
+
+.linedefined	99
+.lastlinedefined	107
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+
+.line	100	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	100	move          r3    r0
+.line	100	call          r2     2     4
+.line	100	jmp            0    l9
+.label	l5
+.line	101	eq             0    r6    r1
+.line	101	jmp            0    l9
+.line	102	loadbool      r7     1     0
+.line	102	return        r7     2
+.label	l9
+.line	100	tforcall      r2     2
+.line	100	tforloop      r4    l5
+.line	106	loadbool      r2     0     0
+.line	106	return        r2     2
+.line	107	return        r0     1
+
+.function	main/f5
+
+.linedefined	109
+.lastlinedefined	149
+.numparams	0
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	7	true
+.upvalue	null	6	true
+.upvalue	null	8	true
+
+.constant	k0	"Sandbox"
+.constant	k1	"Rectf"
+.constant	k2	0
+.constant	k3	"application"
+.constant	k4	"size"
+.constant	k5	"width"
+.constant	k6	"height"
+.constant	k7	"borders_disabled"
+.constant	k8	"borders"
+.constant	k9	"left"
+.constant	k10	"top"
+.constant	k11	"right"
+.constant	k12	"bottom"
+.constant	k13	"log"
+.constant	k14	"info"
+.constant	k15	"[loader]"
+.constant	k16	"borders:"
+.constant	k17	"found iPhone borders, hack it"
+.constant	k18	"new borders:"
+.constant	k19	"x"
+.constant	k20	"scale"
+.constant	k21	"y"
+.constant	k22	"w"
+.constant	k23	"h"
+.constant	k24	"rect"
+
+.line	111	gettabup      r0    u0    k0 ; k0 = "Sandbox"
+.line	111	gettable      r0    r0    k1 ; k1 = "Rectf"
+.line	112	loadk         r1    k2 ; k2 = 0
+.line	113	loadk         r2    k2 ; k2 = 0
+.line	114	gettabup      r3    u0    k3 ; k3 = "application"
+.line	114	gettable      r3    r3    k4 ; k4 = "size"
+.line	114	gettable      r3    r3    k5 ; k5 = "width"
+.line	115	gettabup      r4    u0    k3 ; k3 = "application"
+.line	115	gettable      r4    r4    k4 ; k4 = "size"
+.line	116	gettable      r4    r4    k6 ; k6 = "height"
+.line	111	call          r0     5     2
+.line	118	gettabup      r1    u0    k3 ; k3 = "application"
+.line	118	gettable      r1    r1    k7 ; k7 = "borders_disabled"
+.line	118	test          r1     0
+.line	118	jmp            0   l24
+.line	119	gettabup      r1    u0    k3 ; k3 = "application"
+.line	119	gettable      r1    r1    k4 ; k4 = "size"
+.line	119	newtable      r2     0     4
+.line	119	settable      r2    k9    k2 ; k2 = 0
+.line	119	settable      r2   k10    k2 ; k2 = 0
+.line	119	settable      r2   k11    k2 ; k2 = 0
+.line	119	settable      r2   k12    k2 ; k2 = 0
+.line	119	settable      r1    k8    r2 ; k8 = "borders"
+.label	l24
+.line	122	gettabup      r1    u0    k3 ; k3 = "application"
+.line	122	gettable      r1    r1    k4 ; k4 = "size"
+.line	122	gettable      r1    r1    k8 ; k8 = "borders"
+.line	122	test          r1     0
+.line	122	jmp            0  l155
+.line	123	gettabup      r1    u0   k13 ; k13 = "log"
+.line	123	gettable      r1    r1   k14 ; k14 = "info"
+.line	123	loadk         r2   k15 ; k15 = "[loader]"
+.line	123	loadk         r3   k16 ; k16 = "borders:"
+.line	123	gettabup      r4    u0    k3 ; k3 = "application"
+.line	123	gettable      r4    r4    k4 ; k4 = "size"
+.line	123	gettable      r4    r4    k8 ; k8 = "borders"
+.line	123	gettable      r4    r4    k9 ; k9 = "left"
+.line	123	gettabup      r5    u0    k3 ; k3 = "application"
+.line	123	gettable      r5    r5    k4 ; k4 = "size"
+.line	123	gettable      r5    r5    k8 ; k8 = "borders"
+.line	123	gettable      r5    r5   k11 ; k11 = "right"
+.line	123	gettabup      r6    u0    k3 ; k3 = "application"
+.line	123	gettable      r6    r6    k4 ; k4 = "size"
+.line	123	gettable      r6    r6    k8 ; k8 = "borders"
+.line	123	gettable      r6    r6   k10 ; k10 = "top"
+.line	123	gettabup      r7    u0    k3 ; k3 = "application"
+.line	123	gettable      r7    r7    k4 ; k4 = "size"
+.line	123	gettable      r7    r7    k8 ; k8 = "borders"
+.line	123	gettable      r7    r7   k12 ; k12 = "bottom"
+.line	123	call          r1     7     1
+.line	125	getupval      r1    u1
+.line	125	getupval      r2    u2
+.line	127	closure       r3    f0
+.line	125	call          r1     3     3
+.line	129	test          r2     0
+.line	129	jmp            0  l101
+.line	130	gettabup      r3    u0   k13 ; k13 = "log"
+.line	130	gettable      r3    r3   k14 ; k14 = "info"
+.line	130	loadk         r4   k15 ; k15 = "[loader]"
+.line	130	loadk         r5   k17 ; k17 = "found iPhone borders" (truncated)
+.line	130	call          r3     3     1
+.line	132	gettabup      r3    u0    k3 ; k3 = "application"
+.line	132	gettable      r3    r3    k4 ; k4 = "size"
+.line	132	gettable      r3    r3    k8 ; k8 = "borders"
+.line	132	gettable      r4    r2    k9 ; k9 = "left"
+.line	132	settable      r3    k9    r4 ; k9 = "left"
+.line	133	gettabup      r3    u0    k3 ; k3 = "application"
+.line	133	gettable      r3    r3    k4 ; k4 = "size"
+.line	133	gettable      r3    r3    k8 ; k8 = "borders"
+.line	133	gettable      r4    r2    k9 ; k9 = "left"
+.line	133	settable      r3   k11    r4 ; k11 = "right"
+.line	134	gettabup      r3    u0    k3 ; k3 = "application"
+.line	134	gettable      r3    r3    k4 ; k4 = "size"
+.line	134	gettable      r3    r3    k8 ; k8 = "borders"
+.line	134	settable      r3   k10    k2 ; k2 = 0
+.line	135	gettabup      r3    u0    k3 ; k3 = "application"
+.line	135	gettable      r3    r3    k4 ; k4 = "size"
+.line	135	gettable      r3    r3    k8 ; k8 = "borders"
+.line	135	gettable      r4    r2   k12 ; k12 = "bottom"
+.line	135	settable      r3   k12    r4 ; k12 = "bottom"
+.line	137	gettabup      r3    u0   k13 ; k13 = "log"
+.line	137	gettable      r3    r3   k14 ; k14 = "info"
+.line	137	loadk         r4   k15 ; k15 = "[loader]"
+.line	137	loadk         r5   k18 ; k18 = "new borders:"
+.line	138	gettabup      r6    u0    k3 ; k3 = "application"
+.line	138	gettable      r6    r6    k4 ; k4 = "size"
+.line	138	gettable      r6    r6    k8 ; k8 = "borders"
+.line	138	gettable      r6    r6    k9 ; k9 = "left"
+.line	138	gettabup      r7    u0    k3 ; k3 = "application"
+.line	138	gettable      r7    r7    k4 ; k4 = "size"
+.line	138	gettable      r7    r7    k8 ; k8 = "borders"
+.line	138	gettable      r7    r7   k11 ; k11 = "right"
+.line	139	gettabup      r8    u0    k3 ; k3 = "application"
+.line	139	gettable      r8    r8    k4 ; k4 = "size"
+.line	139	gettable      r8    r8    k8 ; k8 = "borders"
+.line	139	gettable      r8    r8   k10 ; k10 = "top"
+.line	139	gettabup      r9    u0    k3 ; k3 = "application"
+.line	139	gettable      r9    r9    k4 ; k4 = "size"
+.line	139	gettable      r9    r9    k8 ; k8 = "borders"
+.line	139	gettable      r9    r9   k12 ; k12 = "bottom"
+.line	137	call          r3     7     1
+.label	l101
+.line	142	gettabup      r3    u0    k3 ; k3 = "application"
+.line	142	gettable      r3    r3    k4 ; k4 = "size"
+.line	142	gettable      r3    r3    k8 ; k8 = "borders"
+.line	142	gettable      r3    r3    k9 ; k9 = "left"
+.line	142	gettabup      r4    u0    k3 ; k3 = "application"
+.line	142	gettable      r4    r4    k4 ; k4 = "size"
+.line	142	gettable      r4    r4   k20 ; k20 = "scale"
+.line	142	div           r3    r3    r4
+.line	142	settable      r0   k19    r3 ; k19 = "x"
+.line	143	gettabup      r3    u0    k3 ; k3 = "application"
+.line	143	gettable      r3    r3    k4 ; k4 = "size"
+.line	143	gettable      r3    r3    k8 ; k8 = "borders"
+.line	143	gettable      r3    r3   k10 ; k10 = "top"
+.line	143	gettabup      r4    u0    k3 ; k3 = "application"
+.line	143	gettable      r4    r4    k4 ; k4 = "size"
+.line	143	gettable      r4    r4   k20 ; k20 = "scale"
+.line	143	div           r3    r3    r4
+.line	143	settable      r0   k21    r3 ; k21 = "y"
+.line	144	gettabup      r3    u0    k3 ; k3 = "application"
+.line	144	gettable      r3    r3    k4 ; k4 = "size"
+.line	144	gettable      r3    r3    k5 ; k5 = "width"
+.line	144	gettabup      r4    u0    k3 ; k3 = "application"
+.line	144	gettable      r4    r4    k4 ; k4 = "size"
+.line	144	gettable      r4    r4    k8 ; k8 = "borders"
+.line	144	gettable      r4    r4    k9 ; k9 = "left"
+.line	144	gettabup      r5    u0    k3 ; k3 = "application"
+.line	144	gettable      r5    r5    k4 ; k4 = "size"
+.line	144	gettable      r5    r5    k8 ; k8 = "borders"
+.line	144	gettable      r5    r5   k11 ; k11 = "right"
+.line	144	add           r4    r4    r5
+.line	144	gettabup      r5    u0    k3 ; k3 = "application"
+.line	144	gettable      r5    r5    k4 ; k4 = "size"
+.line	144	gettable      r5    r5   k20 ; k20 = "scale"
+.line	144	div           r4    r4    r5
+.line	144	sub           r3    r3    r4
+.line	144	settable      r0   k22    r3 ; k22 = "w"
+.line	145	gettabup      r3    u0    k3 ; k3 = "application"
+.line	145	gettable      r3    r3    k4 ; k4 = "size"
+.line	145	gettable      r3    r3    k6 ; k6 = "height"
+.line	145	gettabup      r4    u0    k3 ; k3 = "application"
+.line	145	gettable      r4    r4    k4 ; k4 = "size"
+.line	145	gettable      r4    r4    k8 ; k8 = "borders"
+.line	145	gettable      r4    r4   k10 ; k10 = "top"
+.line	145	gettabup      r5    u0    k3 ; k3 = "application"
+.line	145	gettable      r5    r5    k4 ; k4 = "size"
+.line	145	gettable      r5    r5    k8 ; k8 = "borders"
+.line	145	gettable      r5    r5   k12 ; k12 = "bottom"
+.line	145	add           r4    r4    r5
+.line	145	gettabup      r5    u0    k3 ; k3 = "application"
+.line	145	gettable      r5    r5    k4 ; k4 = "size"
+.line	145	gettable      r5    r5   k20 ; k20 = "scale"
+.line	145	div           r4    r4    r5
+.line	145	sub           r3    r3    r4
+.line	145	settable      r0   k23    r3 ; k23 = "h"
+.label	l155
+.line	148	gettabup      r1    u0    k3 ; k3 = "application"
+.line	148	gettable      r1    r1    k4 ; k4 = "size"
+.line	148	settable      r1   k24    r0 ; k24 = "rect"
+.line	149	return        r0     1
+
+.function	main/f5/f0
+
+.linedefined	125
+.lastlinedefined	127
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	3	false
+.upvalue	null	0	false
+
+.constant	k0	"devices"
+.constant	k1	"platform"
+.constant	k2	"device"
+.constant	k3	""
+
+.line	126	getupval      r1    u0
+.line	126	gettable      r2    r0    k0 ; k0 = "devices"
+.line	126	gettabup      r3    u1    k1 ; k1 = "platform"
+.line	126	gettable      r3    r3    k2 ; k2 = "device"
+.line	126	test          r3     1
+.line	126	jmp            0    l8
+.line	126	loadk         r3    k3 ; k3 = ""
+.label	l8
+.line	126	tailcall      r1     3
+.line	126	return        r1     0
+.line	127	return        r0     1
+
+.function	main/f6
+
+.linedefined	151
+.lastlinedefined	199
+.numparams	0
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	9	true
+
+.constant	k0	"log"
+.constant	k1	"info"
+.constant	k2	"[loader]"
+.constant	k3	"screen_size"
+.constant	k4	"application"
+.constant	k5	"size"
+.constant	k6	"width"
+.constant	k7	"x"
+.constant	k8	"height"
+.constant	k9	"resize_blocked"
+.constant	k10	"resize blocked"
+.constant	k11	"rect"
+.constant	k12	"w"
+.constant	k13	"h"
+.constant	k14	"render_scale"
+.constant	k15	480
+.constant	k16	320
+.constant	k17	1.7777777777777777
+.constant	k18	"use 538 width to calculate scale"
+.constant	k19	538
+.constant	k20	1
+.constant	k21	1.2
+.constant	k22	2
+.constant	k23	2.2
+.constant	k24	"scale"
+.constant	k25	"chage render_scale"
+.constant	k26	"app"
+.constant	k27	"SetRenderScale"
+.constant	k28	"Sandbox"
+.constant	k29	"mygui"
+.constant	k30	"RenderManager"
+.constant	k31	"getInstancePtr"
+.constant	k32	"RTScale"
+
+.line	152	gettabup      r0    u0    k0 ; k0 = "log"
+.line	152	gettable      r0    r0    k1 ; k1 = "info"
+.line	152	loadk         r1    k2 ; k2 = "[loader]"
+.line	152	loadk         r2    k3 ; k3 = "screen_size"
+.line	152	gettabup      r3    u0    k4 ; k4 = "application"
+.line	152	gettable      r3    r3    k5 ; k5 = "size"
+.line	152	gettable      r3    r3    k6 ; k6 = "width"
+.line	152	loadk         r4    k7 ; k7 = "x"
+.line	152	gettabup      r5    u0    k4 ; k4 = "application"
+.line	152	gettable      r5    r5    k5 ; k5 = "size"
+.line	152	gettable      r5    r5    k8 ; k8 = "height"
+.line	152	concat        r3    r3    r5
+.line	152	call          r0     4     1
+.line	154	gettabup      r0    u0    k4 ; k4 = "application"
+.line	154	gettable      r0    r0    k9 ; k9 = "resize_blocked"
+.line	154	test          r0     0
+.line	154	jmp            0   l24
+.line	155	gettabup      r0    u0    k0 ; k0 = "log"
+.line	155	gettable      r0    r0    k1 ; k1 = "info"
+.line	155	loadk         r1    k2 ; k2 = "[loader]"
+.line	155	loadk         r2   k10 ; k10 = "resize blocked"
+.line	155	call          r0     3     1
+.line	156	return        r0     1
+.label	l24
+.line	159	getupval      r0    u1
+.line	159	call          r0     1     1
+.line	161	gettabup      r0    u0    k4 ; k4 = "application"
+.line	161	gettable      r0    r0    k5 ; k5 = "size"
+.line	161	gettable      r0    r0   k11 ; k11 = "rect"
+.line	161	gettable      r0    r0   k12 ; k12 = "w"
+.line	162	gettabup      r1    u0    k4 ; k4 = "application"
+.line	162	gettable      r1    r1    k5 ; k5 = "size"
+.line	162	gettable      r1    r1   k11 ; k11 = "rect"
+.line	162	gettable      r1    r1   k13 ; k13 = "h"
+.line	165	gettabup      r2    u0    k4 ; k4 = "application"
+.line	165	gettable      r2    r2   k14 ; k14 = "render_scale"
+.line	165	mul           r2    r0    r2
+.line	165	div           r2    r2   k15 ; k15 = 480
+.line	166	gettabup      r3    u0    k4 ; k4 = "application"
+.line	166	gettable      r3    r3   k14 ; k14 = "render_scale"
+.line	166	mul           r3    r1    r3
+.line	166	div           r3    r3   k16 ; k16 = 320
+.line	168	gettabup      r4    u0    k4 ; k4 = "application"
+.line	168	gettable      r4    r4   k14 ; k14 = "render_scale"
+.line	168	mul           r4    r0    r4
+.line	168	lt             0   k15    r4 ; k15 = 480
+.line	168	jmp            0   l59
+.line	169	div           r4    r0    r1
+.line	169	lt             0    r4   k17 ; k17 = 1.7777777777777777
+.line	169	jmp            0   l59
+.line	170	gettabup      r4    u0    k0 ; k0 = "log"
+.line	170	gettable      r4    r4    k1 ; k1 = "info"
+.line	170	loadk         r5    k2 ; k2 = "[loader]"
+.line	170	loadk         r6   k18 ; k18 = "use 538 width to cal" (truncated)
+.line	170	call          r4     3     1
+.line	171	gettabup      r4    u0    k4 ; k4 = "application"
+.line	171	gettable      r4    r4   k14 ; k14 = "render_scale"
+.line	171	mul           r4    r0    r4
+.line	171	div           r2    r4   k19 ; k19 = 538
+.label	l59
+.line	176	move          r4    r2
+.line	177	lt             0    r3    r4
+.line	177	jmp            0   l63
+.line	178	move          r4    r3
+.label	l63
+.line	182	lt             0   k20    r4 ; k20 = 1
+.line	182	jmp            0   l68
+.line	182	lt             0    r4   k21 ; k21 = 1.2
+.line	182	jmp            0   l68
+.line	183	loadk         r4   k20 ; k20 = 1
+.label	l68
+.line	186	lt             0   k22    r4 ; k22 = 2
+.line	186	jmp            0   l73
+.line	186	lt             0    r4   k23 ; k23 = 2.2
+.line	186	jmp            0   l73
+.line	187	loadk         r4   k22 ; k22 = 2
+.label	l73
+.line	190	gettabup      r5    u0    k0 ; k0 = "log"
+.line	190	gettable      r5    r5    k1 ; k1 = "info"
+.line	190	loadk         r6    k2 ; k2 = "[loader]"
+.line	190	loadk         r7   k24 ; k24 = "scale"
+.line	190	move          r8    r4
+.line	190	move          r9    r2
+.line	190	move         r10    r3
+.line	190	call          r5     6     1
+.line	191	gettabup      r5    u0    k4 ; k4 = "application"
+.line	191	gettable      r5    r5   k14 ; k14 = "render_scale"
+.line	191	eq             1    r5    r4
+.line	191	jmp            0  l106
+.line	192	gettabup      r5    u0    k4 ; k4 = "application"
+.line	192	settable      r5   k14    r4 ; k14 = "render_scale"
+.line	193	gettabup      r5    u0    k0 ; k0 = "log"
+.line	193	gettable      r5    r5    k1 ; k1 = "info"
+.line	193	loadk         r6    k2 ; k2 = "[loader]"
+.line	193	loadk         r7   k25 ; k25 = "chage render_scale"
+.line	193	move          r8    r4
+.line	193	call          r5     4     1
+.line	194	gettabup      r5    u0    k4 ; k4 = "application"
+.line	194	gettable      r5    r5   k26 ; k26 = "app"
+.line	194	self          r5    r5   k27 ; k27 = "SetRenderScale"
+.line	194	move          r7    r4
+.line	194	call          r5     3     1
+.line	195	gettabup      r5    u0   k28 ; k28 = "Sandbox"
+.line	195	gettable      r5    r5   k29 ; k29 = "mygui"
+.line	195	gettable      r5    r5   k30 ; k30 = "RenderManager"
+.line	195	gettable      r5    r5   k31 ; k31 = "getInstancePtr"
+.line	195	call          r5     1     2
+.line	195	settable      r5   k32    r4 ; k32 = "RTScale"
+.line	196	getupval      r5    u1
+.line	196	call          r5     1     1
+.label	l106
+.line	199	return        r0     1
+
+.function	main/f7
+
+.linedefined	207
+.lastlinedefined	212
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	10	true
+
+.constant	k0	"application"
+.constant	k1	"process_resize"
+.constant	k2	"on_resize"
+
+.line	208	gettabup      r0    u0    k0 ; k0 = "application"
+.line	208	gettable      r0    r0    k1 ; k1 = "process_resize"
+.line	208	call          r0     1     1
+.line	210	getupval      r0    u1
+.line	210	self          r0    r0    k2 ; k2 = "on_resize"
+.line	210	call          r0     2     1
+.line	212	return        r0     1
+
+.function	main/f8
+
+.linedefined	216
+.lastlinedefined	231
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	5	true
+.upvalue	null	8	true
+.upvalue	null	11	true
+
+.constant	k0	"platform"
+.constant	k1	"os"
+.constant	k2	"emscripten"
+.constant	k3	"yandex"
+.constant	k4	"esprit"
+.constant	k5	"application"
+.constant	k6	"app"
+.constant	k7	"GetCanvasEnv"
+.constant	k8	"ru_loader"
+.constant	k9	"true"
+
+.line	217	gettabup      r0    u0    k0 ; k0 = "platform"
+.line	217	gettable      r0    r0    k1 ; k1 = "os"
+.line	217	eq             0    r0    k2 ; k2 = "emscripten"
+.line	217	jmp            0   l28
+.line	217	getupval      r0    u1
+.line	217	eq             1    r0    k3 ; k3 = "yandex"
+.line	217	jmp            0   l11
+.line	217	getupval      r0    u1
+.line	217	eq             0    r0    k4 ; k4 = "esprit"
+.line	217	jmp            0   l28
+.label	l11
+.line	218	gettabup      r0    u0    k5 ; k5 = "application"
+.line	218	gettable      r0    r0    k6 ; k6 = "app"
+.line	218	self          r0    r0    k7 ; k7 = "GetCanvasEnv"
+.line	218	loadk         r2    k8 ; k8 = "ru_loader"
+.line	218	call          r0     3     2
+.line	219	test          r0     0
+.line	219	jmp            0   l28
+.line	219	eq             0    r0    k9 ; k9 = "true"
+.line	219	jmp            0   l28
+.line	220	loadbool      r1     1     0
+.line	221	getupval      r2    u1
+.line	221	eq             0    r2    k3 ; k3 = "yandex"
+.line	221	jmp            0   l25
+.line	222	loadnil       r1     0
+.label	l25
+.line	224	loadbool      r2     1     0
+.line	224	move          r3    r1
+.line	224	return        r2     3
+.label	l28
+.line	227	getupval      r0    u2
+.line	227	getupval      r1    u3
+.line	227	getupval      r2    u1
+.line	227	call          r0     3     2
+.line	227	test          r0     0
+.line	227	jmp            0   l37
+.line	228	loadbool      r0     1     0
+.line	228	loadbool      r1     1     0
+.line	228	return        r0     3
+.label	l37
+.line	230	loadnil       r0     1
+.line	230	return        r0     3
+.line	231	return        r0     1
+
+.function	main/f9
+
+.linedefined	243
+.lastlinedefined	263
+.numparams	0
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"application"
+.constant	k1	"app"
+.constant	k2	"CallExtension"
+.constant	k3	"get_adv_id"
+.constant	k4	""
+.constant	k5	"log"
+.constant	k6	"info"
+.constant	k7	"[uid] not found adv_id"
+.constant	k8	"generate_guid"
+.constant	k9	"[uid] found adv_id"
+.constant	k10	"[uid] fallback generation"
+.constant	k11	"string"
+.constant	k12	"format"
+.constant	k13	"%04x-%04x-%04x-%04x"
+.constant	k14	"math"
+.constant	k15	"random"
+.constant	k16	2164260864
+.constant	k17	"profile"
+.constant	k18	"user_id"
+
+.line	244	gettabup      r0    u0    k0 ; k0 = "application"
+.line	244	gettable      r0    r0    k1 ; k1 = "app"
+.line	244	self          r0    r0    k2 ; k2 = "CallExtension"
+.line	244	loadk         r2    k3 ; k3 = "get_adv_id"
+.line	244	loadk         r3    k4 ; k4 = ""
+.line	244	call          r0     4     3
+.line	245	test          r0     0
+.line	245	jmp            0   l11
+.line	245	eq             0    r0    k4 ; k4 = ""
+.line	245	jmp            0   l26
+.label	l11
+.line	246	gettabup      r2    u0    k5 ; k5 = "log"
+.line	246	gettable      r2    r2    k6 ; k6 = "info"
+.line	246	loadk         r3    k7 ; k7 = "[uid] not found adv_" (truncated)
+.line	246	move          r4    r0
+.line	246	move          r5    r1
+.line	246	call          r2     4     1
+.line	247	gettabup      r2    u0    k0 ; k0 = "application"
+.line	247	gettable      r2    r2    k1 ; k1 = "app"
+.line	247	self          r2    r2    k2 ; k2 = "CallExtension"
+.line	247	loadk         r4    k8 ; k8 = "generate_guid"
+.line	247	loadk         r5    k4 ; k4 = ""
+.line	247	call          r2     4     3
+.line	247	move          r1    r3
+.line	247	move          r0    r2
+.line	247	jmp            0   l31
+.label	l26
+.line	249	gettabup      r2    u0    k5 ; k5 = "log"
+.line	249	gettable      r2    r2    k6 ; k6 = "info"
+.line	249	loadk         r3    k9 ; k9 = "[uid] found adv_id"
+.line	249	move          r4    r0
+.line	249	call          r2     3     1
+.label	l31
+.line	251	test          r0     0
+.line	251	jmp            0   l35
+.line	251	eq             0    r0    k4 ; k4 = ""
+.line	251	jmp            0   l60
+.label	l35
+.line	252	gettabup      r2    u0    k5 ; k5 = "log"
+.line	252	gettable      r2    r2    k6 ; k6 = "info"
+.line	252	loadk         r3   k10 ; k10 = "[uid] fallback gener" (truncated)
+.line	252	call          r2     2     1
+.line	254	gettabup      r2    u0   k11 ; k11 = "string"
+.line	254	gettable      r2    r2   k12 ; k12 = "format"
+.line	255	loadk         r3   k13 ; k13 = "%04x-%04x-%04x-%04x"
+.line	255	gettabup      r4    u0   k14 ; k14 = "math"
+.line	255	gettable      r4    r4   k15 ; k15 = "random"
+.line	255	loadk         r5   k16 ; k16 = 2164260864
+.line	255	call          r4     2     2
+.line	256	gettabup      r5    u0   k14 ; k14 = "math"
+.line	256	gettable      r5    r5   k15 ; k15 = "random"
+.line	256	loadk         r6   k16 ; k16 = 2164260864
+.line	256	call          r5     2     2
+.line	257	gettabup      r6    u0   k14 ; k14 = "math"
+.line	257	gettable      r6    r6   k15 ; k15 = "random"
+.line	257	loadk         r7   k16 ; k16 = 2164260864
+.line	257	call          r6     2     2
+.line	258	gettabup      r7    u0   k14 ; k14 = "math"
+.line	258	gettable      r7    r7   k15 ; k15 = "random"
+.line	258	loadk         r8   k16 ; k16 = 2164260864
+.line	258	call          r7     2     0
+.line	254	call          r2     0     2
+.line	258	move          r0    r2
+.label	l60
+.line	261	gettabup      r2    u0    k0 ; k0 = "application"
+.line	261	gettable      r2    r2   k17 ; k17 = "profile"
+.line	261	settable      r2   k18    r0 ; k18 = "user_id"
+.line	262	return        r0     2
+.line	263	return        r0     1
+
+.function	main/f10
+
+.linedefined	267
+.lastlinedefined	278
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"string"
+.constant	k1	"match"
+.constant	k2	"([^:]+):(%d+): in function '(.+)'"
+.constant	k3	"tonumber"
+.constant	k4	"([^:]+):(%d+): in function <(.+)>"
+
+.line	268	gettabup      r1    u0    k0 ; k0 = "string"
+.line	268	gettable      r1    r1    k1 ; k1 = "match"
+.line	268	move          r2    r0
+.line	268	loadk         r3    k2 ; k2 = "([^:]+):(%d+): in fu" (truncated)
+.line	268	call          r1     3     4
+.line	269	test          r1     0
+.line	269	jmp            0   l15
+.line	270	move          r4    r1
+.line	270	gettabup      r5    u0    k3 ; k3 = "tonumber"
+.line	270	move          r6    r2
+.line	270	call          r5     2     2
+.line	270	move          r6    r3
+.line	270	return        r4     4
+.line	270	jmp            0   l28
+.label	l15
+.line	272	gettabup      r4    u0    k0 ; k0 = "string"
+.line	272	gettable      r4    r4    k1 ; k1 = "match"
+.line	272	move          r5    r0
+.line	272	loadk         r6    k4 ; k4 = "([^:]+):(%d+): in fu" (truncated)
+.line	272	call          r4     3     4
+.line	273	test          r4     0
+.line	273	jmp            0   l28
+.line	274	move          r7    r4
+.line	274	gettabup      r8    u0    k3 ; k3 = "tonumber"
+.line	274	move          r9    r5
+.line	274	call          r8     2     2
+.line	274	move          r9    r6
+.line	274	return        r7     4
+.label	l28
+.line	277	loadnil       r4     0
+.line	277	return        r4     2
+.line	278	return        r0     1
+
+.function	main/f11
+
+.linedefined	280
+.lastlinedefined	293
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"unknown"
+.constant	k1	"type"
+.constant	k2	"string"
+.constant	k3	"table"
+.constant	k4	"error"
+.constant	k5	"code"
+.constant	k6	" "
+.constant	k7	"tostring"
+
+.line	281	loadk         r1    k0 ; k0 = "unknown"
+.line	282	gettabup      r2    u0    k1 ; k1 = "type"
+.line	282	move          r3    r0
+.line	282	call          r2     2     2
+.line	282	eq             0    r2    k2 ; k2 = "string"
+.line	282	jmp            0    l9
+.line	283	return        r0     2
+.line	283	jmp            0   l27
+.label	l9
+.line	284	gettabup      r2    u0    k1 ; k1 = "type"
+.line	284	move          r3    r0
+.line	284	call          r2     2     2
+.line	284	eq             0    r2    k3 ; k3 = "table"
+.line	284	jmp            0   l27
+.line	285	gettable      r2    r0    k4 ; k4 = "error"
+.line	285	test          r2     0
+.line	285	jmp            0   l18
+.line	286	gettable      r1    r0    k4 ; k4 = "error"
+.label	l18
+.line	288	gettable      r2    r0    k5 ; k5 = "code"
+.line	288	test          r2     0
+.line	288	jmp            0   l27
+.line	289	move          r2    r1
+.line	289	loadk         r3    k6 ; k6 = " "
+.line	289	gettabup      r4    u0    k7 ; k7 = "tostring"
+.line	289	gettable      r5    r0    k5 ; k5 = "code"
+.line	289	call          r4     2     2
+.line	289	concat        r1    r2    r4
+.label	l27
+.line	292	return        r1     2
+.line	293	return        r0     1
+
+.function	main/f12
+
+.linedefined	295
+.lastlinedefined	316
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	17	true
+
+.constant	k0	"type"
+.constant	k1	"string"
+.constant	k2	0
+.constant	k3	"match"
+.constant	k4	"%s*([^\n]*)\n?(.*)"
+.constant	k5	"table"
+.constant	k6	"insert"
+.constant	k7	"^%[C%]: (.*)"
+.constant	k8	"C"
+.constant	k9	"log"
+.constant	k10	"info"
+.constant	k11	"not parsed line"
+
+.line	296	newtable      r1     0     0
+.label	l2
+.line	298	test          r0     0
+.line	298	jmp            0   l67
+.line	298	gettabup      r2    u0    k0 ; k0 = "type"
+.line	298	move          r3    r0
+.line	298	call          r2     2     2
+.line	298	eq             0    r2    k1 ; k1 = "string"
+.line	298	jmp            0   l67
+.line	298	len           r2    r0
+.line	298	eq             1    r2    k2 ; k2 = 0
+.line	298	jmp            0   l67
+.line	299	gettabup      r2    u0    k1 ; k1 = "string"
+.line	299	gettable      r2    r2    k3 ; k3 = "match"
+.line	299	move          r3    r0
+.line	299	loadk         r4    k4 ; k4 = "%s*([^\n]*)\n?(.*)"
+.line	299	call          r2     3     3
+.line	300	move          r0    r3
+.line	301	gettabup      r4    u0    k0 ; k0 = "type"
+.line	301	move          r5    r2
+.line	301	call          r4     2     2
+.line	301	eq             0    r4    k1 ; k1 = "string"
+.line	301	jmp            0    l2
+.line	302	getupval      r4    u1
+.line	302	move          r5    r2
+.line	302	call          r4     2     4
+.line	303	gettabup      r7    u0    k0 ; k0 = "type"
+.line	303	move          r8    r4
+.line	303	call          r7     2     2
+.line	303	eq             0    r7    k1 ; k1 = "string"
+.line	303	jmp            0   l41
+.line	304	gettabup      r7    u0    k5 ; k5 = "table"
+.line	304	gettable      r7    r7    k6 ; k6 = "insert"
+.line	304	move          r8    r1
+.line	304	newtable      r9     3     0
+.line	304	move         r10    r4
+.line	304	move         r11    r5
+.line	304	move         r12    r6
+.line	304	setlist       r9     3     1
+.line	304	call          r7     3     1
+.line	304	jmp            0    l2
+.label	l41
+.line	306	gettabup      r7    u0    k1 ; k1 = "string"
+.line	306	gettable      r7    r7    k3 ; k3 = "match"
+.line	306	move          r8    r2
+.line	306	loadk         r9    k7 ; k7 = "^%[C%]: (.*)"
+.line	306	call          r7     3     2
+.line	307	gettabup      r8    u0    k0 ; k0 = "type"
+.line	307	move          r9    r7
+.line	307	call          r8     2     2
+.line	307	eq             0    r8    k1 ; k1 = "string"
+.line	307	jmp            0   l61
+.line	308	gettabup      r8    u0    k5 ; k5 = "table"
+.line	308	gettable      r8    r8    k6 ; k6 = "insert"
+.line	308	move          r9    r1
+.line	308	newtable     r10     3     0
+.line	308	loadk        r11    k8 ; k8 = "C"
+.line	308	loadk        r12    k2 ; k2 = 0
+.line	308	move         r13    r7
+.line	308	setlist      r10     3     1
+.line	308	call          r8     3     1
+.line	308	jmp            0    l2
+.label	l61
+.line	310	gettabup      r8    u0    k9 ; k9 = "log"
+.line	310	gettable      r8    r8   k10 ; k10 = "info"
+.line	310	loadk         r9   k11 ; k11 = "not parsed line"
+.line	310	move         r10    r2
+.line	310	call          r8     3     1
+.line	313	jmp            0    l2
+.label	l67
+.line	315	return        r1     2
+.line	316	return        r0     1
+
+.function	main/f13
+
+.linedefined	318
+.lastlinedefined	328
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"log"
+.constant	k1	"error"
+.constant	k2	"process_loader_error: "
+.constant	k3	"tostring"
+.constant	k4	"application"
+.constant	k5	"stat"
+.constant	k6	"parse_backtrace"
+.constant	k7	"report_error"
+.constant	k8	"preloader_error"
+.constant	k9	"debug"
+.constant	k10	"traceback"
+.constant	k11	2
+
+.line	319	gettabup      r1    u0    k0 ; k0 = "log"
+.line	319	gettable      r1    r1    k1 ; k1 = "error"
+.line	319	loadk         r2    k2 ; k2 = "process_loader_error" (truncated)
+.line	319	gettabup      r3    u0    k3 ; k3 = "tostring"
+.line	319	move          r4    r0
+.line	319	call          r3     2     2
+.line	319	concat        r2    r2    r3
+.line	319	call          r1     2     1
+.line	320	gettabup      r1    u0    k4 ; k4 = "application"
+.line	320	gettable      r1    r1    k5 ; k5 = "stat"
+.line	320	test          r1     0
+.line	320	jmp            0   l31
+.line	320	gettabup      r1    u0    k4 ; k4 = "application"
+.line	320	gettable      r1    r1    k6 ; k6 = "parse_backtrace"
+.line	320	test          r1     0
+.line	320	jmp            0   l31
+.line	321	gettabup      r1    u0    k4 ; k4 = "application"
+.line	321	gettable      r1    r1    k5 ; k5 = "stat"
+.line	321	self          r1    r1    k7 ; k7 = "report_error"
+.line	322	loadk         r3    k8 ; k8 = "preloader_error"
+.line	323	move          r4    r0
+.line	324	gettabup      r5    u0    k4 ; k4 = "application"
+.line	324	gettable      r5    r5    k6 ; k6 = "parse_backtrace"
+.line	324	gettabup      r6    u0    k9 ; k9 = "debug"
+.line	324	gettable      r6    r6   k10 ; k10 = "traceback"
+.line	324	loadnil       r7     0
+.line	324	loadk         r8   k11 ; k11 = 2
+.line	324	call          r6     3     0
+.line	324	call          r5     0     0
+.line	321	call          r1     0     1
+.label	l31
+.line	327	gettabup      r1    u0    k9 ; k9 = "debug"
+.line	327	gettable      r1    r1   k10 ; k10 = "traceback"
+.line	327	move          r2    r0
+.line	327	loadk         r3   k11 ; k11 = 2
+.line	327	tailcall      r1     3
+.line	327	return        r1     0
+.line	328	return        r0     1
+
+.function	main/f14
+
+.linedefined	331
+.lastlinedefined	333
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	20	true
+
+.constant	k0	"math"
+.constant	k1	"floor"
+.constant	k2	"os"
+.constant	k3	"timems"
+
+.line	332	gettabup      r0    u0    k0 ; k0 = "math"
+.line	332	gettable      r0    r0    k1 ; k1 = "floor"
+.line	332	gettabup      r1    u0    k2 ; k2 = "os"
+.line	332	gettable      r1    r1    k3 ; k3 = "timems"
+.line	332	call          r1     1     2
+.line	332	getupval      r2    u1
+.line	332	sub           r1    r1    r2
+.line	332	tailcall      r0     2
+.line	332	return        r0     0
+.line	333	return        r0     1
+
+.function	main/f15
+
+.linedefined	335
+.lastlinedefined	360
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	10	true
+
+.constant	k0	"package"
+.constant	k1	"loaded"
+.constant	k2	"client.context"
+.constant	k3	"instance"
+.constant	k4	nil
+.constant	k5	"application"
+.constant	k6	"thread"
+.constant	k7	"Clear"
+.constant	k8	"scene"
+.constant	k9	"MyGUI"
+.constant	k10	"Gui"
+.constant	k11	"getInstancePtr"
+.constant	k12	"destroyAllChildWidget"
+.constant	k13	"stat"
+.constant	k14	"send_event"
+.constant	k15	"app_start"
+.constant	k16	"k1"
+.constant	k17	"app_start_seq"
+.constant	k18	"count"
+.constant	k19	"get_start_time"
+.constant	k20	"k2"
+.constant	k21	"start_error"
+.constant	k22	"AddThread"
+
+.line	337	gettabup      r1    u0    k0 ; k0 = "package"
+.line	337	gettable      r1    r1    k1 ; k1 = "loaded"
+.line	337	gettable      r1    r1    k2 ; k2 = "client.context"
+.line	337	test          r1     0
+.line	337	jmp            0   l10
+.line	338	gettabup      r1    u0    k0 ; k0 = "package"
+.line	338	gettable      r1    r1    k1 ; k1 = "loaded"
+.line	338	gettable      r1    r1    k2 ; k2 = "client.context"
+.line	338	settable      r1    k3    k4 ; k4 = nil
+.label	l10
+.line	340	gettabup      r1    u0    k5 ; k5 = "application"
+.line	340	gettable      r1    r1    k6 ; k6 = "thread"
+.line	340	self          r1    r1    k7 ; k7 = "Clear"
+.line	340	call          r1     2     1
+.line	341	gettabup      r1    u0    k5 ; k5 = "application"
+.line	341	gettable      r1    r1    k8 ; k8 = "scene"
+.line	341	self          r1    r1    k7 ; k7 = "Clear"
+.line	341	call          r1     2     1
+.line	342	gettabup      r1    u0    k9 ; k9 = "MyGUI"
+.line	342	gettable      r1    r1   k10 ; k10 = "Gui"
+.line	342	gettable      r1    r1   k11 ; k11 = "getInstancePtr"
+.line	342	call          r1     1     2
+.line	342	self          r1    r1   k12 ; k12 = "destroyAllChildWidge" (truncated)
+.line	342	call          r1     2     1
+.line	344	gettabup      r1    u0    k5 ; k5 = "application"
+.line	344	gettable      r1    r1   k13 ; k13 = "stat"
+.line	344	self          r1    r1   k14 ; k14 = "send_event"
+.line	344	loadk         r3   k15 ; k15 = "app_start"
+.line	344	newtable      r4     0     3
+.line	345	gettabup      r5    u0    k5 ; k5 = "application"
+.line	345	gettable      r5    r5   k17 ; k17 = "app_start_seq"
+.line	345	settable      r4   k16    r5 ; k16 = "k1"
+.line	346	gettabup      r5    u0    k5 ; k5 = "application"
+.line	346	gettable      r5    r5   k19 ; k19 = "get_start_time"
+.line	346	call          r5     1     2
+.line	346	settable      r4   k18    r5 ; k18 = "count"
+.line	347	settable      r4   k20   k21 ; k21 = "start_error"
+.line	344	call          r1     4     1
+.line	350	gettabup      r1    u0    k5 ; k5 = "application"
+.line	350	gettable      r1    r1    k6 ; k6 = "thread"
+.line	350	self          r1    r1   k22 ; k22 = "AddThread"
+.line	358	closure       r3    f0
+.line	350	call          r1     3     1
+.line	360	return        r0     1
+
+.function	main/f15/f0
+
+.linedefined	350
+.lastlinedefined	358
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	false
+
+.constant	k0	"present"
+.constant	k1	"show_error"
+.constant	k2	"text"
+.constant	k3	"TRSTR"
+.constant	k4	"application_error"
+.constant	k5	"button"
+.constant	k6	"try_again"
+.constant	k7	"feedback"
+.constant	k8	"log"
+.constant	k9	"debug"
+.constant	k10	"restart app"
+.constant	k11	"application"
+.constant	k12	"app"
+.constant	k13	"Restart"
+
+.line	351	getupval      r0    u0
+.line	351	self          r0    r0    k0 ; k0 = "present"
+.line	351	call          r0     2     1
+.line	352	getupval      r0    u0
+.line	352	self          r0    r0    k1 ; k1 = "show_error"
+.line	352	newtable      r2     0     3
+.line	353	gettabup      r3    u1    k3 ; k3 = "TRSTR"
+.line	353	gettable      r3    r3    k4 ; k4 = "application_error"
+.line	353	settable      r2    k2    r3 ; k2 = "text"
+.line	354	gettabup      r3    u1    k3 ; k3 = "TRSTR"
+.line	354	gettable      r3    r3    k6 ; k6 = "try_again"
+.line	354	settable      r2    k5    r3 ; k5 = "button"
+.line	355	gettabup      r3    u1    k3 ; k3 = "TRSTR"
+.line	355	gettable      r3    r3    k7 ; k7 = "feedback"
+.line	355	settable      r2    k7    r3 ; k7 = "feedback"
+.line	352	call          r0     3     1
+.line	356	gettabup      r0    u1    k8 ; k8 = "log"
+.line	356	gettable      r0    r0    k9 ; k9 = "debug"
+.line	356	loadk         r1   k10 ; k10 = "restart app"
+.line	356	call          r0     2     1
+.line	357	gettabup      r0    u1   k11 ; k11 = "application"
+.line	357	gettable      r0    r0   k12 ; k12 = "app"
+.line	357	self          r0    r0   k13 ; k13 = "Restart"
+.line	357	call          r0     2     1
+.line	358	return        r0     1
+
+.function	main/f16
+
+.linedefined	362
+.lastlinedefined	393
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"log"
+.constant	k1	"info"
+.constant	k2	"onSendFeedbackFormStatus"
+.constant	k3	"title"
+.constant	k4	""
+.constant	k5	"text"
+.constant	k6	"TRSTR"
+.constant	k7	"feedback_form_sended"
+.constant	k8	"btn"
+.constant	k9	"ok"
+.constant	k10	"on_cancel"
+.constant	k11	"on_close"
+.constant	k12	"application"
+.constant	k13	"app"
+.constant	k14	"ShowPopup"
+.constant	k15	"string"
+.constant	k16	"gsub"
+.constant	k17	"feedback_form_failed"
+.constant	k18	"%${text}"
+
+.line	363	gettabup      r2    u0    k0 ; k0 = "log"
+.line	363	gettable      r2    r2    k1 ; k1 = "info"
+.line	363	loadk         r3    k2 ; k2 = "onSendFeedbackFormSt" (truncated)
+.line	363	move          r4    r0
+.line	363	call          r2     3     1
+.line	364	test          r0     0
+.line	364	jmp            0   l26
+.line	365	newtable      r2     0     3
+.line	366	settable      r2    k3    k4 ; k4 = ""
+.line	367	gettabup      r3    u0    k6 ; k6 = "TRSTR"
+.line	367	gettable      r3    r3    k7 ; k7 = "feedback_form_sended"
+.line	367	settable      r2    k5    r3 ; k5 = "text"
+.line	368	gettabup      r3    u0    k6 ; k6 = "TRSTR"
+.line	368	gettable      r3    r3    k9 ; k9 = "ok"
+.line	368	settable      r2    k8    r3 ; k8 = "btn"
+.line	373	closure       r3    f0
+.line	370	settable      r2   k10    r3 ; k10 = "on_cancel"
+.line	376	closure       r3    f1
+.line	374	settable      r2   k11    r3 ; k11 = "on_close"
+.line	377	gettabup      r3    u0   k12 ; k12 = "application"
+.line	377	gettable      r3    r3   k13 ; k13 = "app"
+.line	377	self          r3    r3   k14 ; k14 = "ShowPopup"
+.line	377	move          r5    r2
+.line	377	call          r3     3     1
+.line	377	jmp            0   l50
+.label	l26
+.line	379	newtable      r2     0     3
+.line	380	settable      r2    k3    k4 ; k4 = ""
+.line	381	gettabup      r3    u0   k15 ; k15 = "string"
+.line	381	gettable      r3    r3   k16 ; k16 = "gsub"
+.line	381	gettabup      r4    u0    k6 ; k6 = "TRSTR"
+.line	381	gettable      r4    r4   k17 ; k17 = "feedback_form_failed"
+.line	381	loadk         r5   k18 ; k18 = "%${text}"
+.line	381	testset       r6    r1     1
+.line	381	jmp            0   l36
+.line	381	loadk         r6    k4 ; k4 = ""
+.label	l36
+.line	381	call          r3     4     2
+.line	381	settable      r2    k5    r3 ; k5 = "text"
+.line	382	gettabup      r3    u0    k6 ; k6 = "TRSTR"
+.line	382	gettable      r3    r3    k9 ; k9 = "ok"
+.line	382	settable      r2    k8    r3 ; k8 = "btn"
+.line	387	closure       r3    f2
+.line	384	settable      r2   k10    r3 ; k10 = "on_cancel"
+.line	390	closure       r3    f3
+.line	388	settable      r2   k11    r3 ; k11 = "on_close"
+.line	391	gettabup      r3    u0   k12 ; k12 = "application"
+.line	391	gettable      r3    r3   k13 ; k13 = "app"
+.line	391	self          r3    r3   k14 ; k14 = "ShowPopup"
+.line	391	move          r5    r2
+.line	391	call          r3     3     1
+.label	l50
+.line	393	return        r0     1
+
+.function	main/f16/f0
+
+.linedefined	370
+.lastlinedefined	373
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"log"
+.constant	k1	"debug"
+.constant	k2	"system_popup cancel"
+.constant	k3	"complete"
+.constant	k4	true
+
+.line	371	gettabup      r1    u0    k0 ; k0 = "log"
+.line	371	gettable      r1    r1    k1 ; k1 = "debug"
+.line	371	loadk         r2    k2 ; k2 = "system_popup cancel"
+.line	371	call          r1     2     1
+.line	372	settable      r0    k3    k4 ; k4 = true
+.line	373	return        r0     1
+
+.function	main/f16/f1
+
+.linedefined	374
+.lastlinedefined	376
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/loader/main.lua"
+
+.constant	k0	"complete"
+.constant	k1	true
+
+.line	375	settable      r0    k0    k1 ; k1 = true
+.line	376	return        r0     1
+
+.function	main/f16/f2
+
+.linedefined	384
+.lastlinedefined	387
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"log"
+.constant	k1	"debug"
+.constant	k2	"system_popup cancel"
+.constant	k3	"complete"
+.constant	k4	true
+
+.line	385	gettabup      r1    u0    k0 ; k0 = "log"
+.line	385	gettable      r1    r1    k1 ; k1 = "debug"
+.line	385	loadk         r2    k2 ; k2 = "system_popup cancel"
+.line	385	call          r1     2     1
+.line	386	settable      r0    k3    k4 ; k4 = true
+.line	387	return        r0     1
+
+.function	main/f16/f3
+
+.linedefined	388
+.lastlinedefined	390
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/loader/main.lua"
+
+.constant	k0	"complete"
+.constant	k1	true
+
+.line	389	settable      r0    k0    k1 ; k1 = true
+.line	390	return        r0     1
+
+.function	main/f17
+
+.linedefined	397
+.lastlinedefined	427
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	22	true
+.upvalue	null	2	true
+.upvalue	null	5	true
+.upvalue	null	1	true
+
+.constant	k0	"TRSTR"
+.constant	k1	"feedback_email"
+.constant	k2	"feedback_subject"
+.constant	k3	" (Loader)"
+.constant	k4	"feedback_body"
+.constant	k5	"user_id"
+.constant	k6	"application"
+.constant	k7	"profile"
+.constant	k8	"user_name"
+.constant	k9	"user_level"
+.constant	k10	"app_version"
+.constant	k11	"host"
+.constant	k12	"static_version"
+.constant	k13	"static"
+.constant	k14	"is_alpha"
+.constant	k15	"alpha"
+.constant	k16	""
+.constant	k17	"platform"
+.constant	k18	"os"
+.constant	k19	"string"
+.constant	k20	"gsub"
+.constant	k21	"%${(.-)}"
+.constant	k22	"emscripten"
+.constant	k23	"app"
+.constant	k24	"CallExtension"
+.constant	k25	"set_feedback_title"
+.constant	k26	"SendFeedback"
+.constant	k27	"email"
+.constant	k28	"subject"
+.constant	k29	"body"
+.constant	k30	"helpdesk_url"
+.constant	k31	"server"
+.constant	k32	"/helpdesk"
+
+.line	398	testset       r1    r0     1
+.line	398	jmp            0    l4
+.line	398	newtable      r1     0     0
+.label	l4
+.line	399	gettabup      r2    u0    k0 ; k0 = "TRSTR"
+.line	399	gettable      r2    r2    k1 ; k1 = "feedback_email"
+.line	400	gettabup      r3    u0    k0 ; k0 = "TRSTR"
+.line	400	gettable      r3    r3    k2 ; k2 = "feedback_subject"
+.line	401	getupval      r4    u1
+.line	401	test          r4     0
+.line	401	jmp            0   l14
+.line	402	move          r4    r3
+.line	402	loadk         r5    k3 ; k3 = " (Loader)"
+.line	402	concat        r3    r4    r5
+.label	l14
+.line	404	gettabup      r4    u0    k0 ; k0 = "TRSTR"
+.line	404	gettable      r4    r4    k4 ; k4 = "feedback_body"
+.line	405	newtable      r5     0     7
+.line	406	gettable      r6    r1    k5 ; k5 = "user_id"
+.line	406	test          r6     1
+.line	406	jmp            0   l23
+.line	406	gettabup      r6    u0    k6 ; k6 = "application"
+.line	406	gettable      r6    r6    k7 ; k7 = "profile"
+.line	406	gettable      r6    r6    k5 ; k5 = "user_id"
+.label	l23
+.line	406	settable      r5    k5    r6 ; k5 = "user_id"
+.line	407	gettable      r6    r1    k8 ; k8 = "user_name"
+.line	407	settable      r5    k8    r6 ; k8 = "user_name"
+.line	408	gettable      r6    r1    k9 ; k9 = "user_level"
+.line	408	settable      r5    k9    r6 ; k9 = "user_level"
+.line	409	gettabup      r6    u2   k11 ; k11 = "host"
+.line	409	call          r6     1     2
+.line	409	settable      r5   k10    r6 ; k10 = "app_version"
+.line	410	gettabup      r6    u2   k13 ; k13 = "static"
+.line	410	call          r6     1     2
+.line	410	settable      r5   k12    r6 ; k12 = "static_version"
+.line	411	gettabup      r6    u2   k14 ; k14 = "is_alpha"
+.line	411	call          r6     1     2
+.line	411	test          r6     0
+.line	411	jmp            0   l41
+.line	411	loadk         r6   k15 ; k15 = "alpha"
+.line	411	test          r6     1
+.line	411	jmp            0   l42
+.label	l41
+.line	411	loadk         r6   k16 ; k16 = ""
+.label	l42
+.line	411	settable      r5   k14    r6 ; k14 = "is_alpha"
+.line	412	getupval      r6    u3
+.line	412	test          r6     1
+.line	412	jmp            0   l48
+.line	412	gettabup      r6    u0   k17 ; k17 = "platform"
+.line	412	gettable      r6    r6   k18 ; k18 = "os"
+.label	l48
+.line	412	settable      r5   k17    r6 ; k17 = "platform"
+.line	414	gettabup      r6    u0   k19 ; k19 = "string"
+.line	414	gettable      r6    r6   k20 ; k20 = "gsub"
+.line	414	move          r7    r4
+.line	414	loadk         r8   k21 ; k21 = "%${(.-)}"
+.line	414	closure       r9    f0
+.line	414	call          r6     4     2
+.line	414	move          r4    r6
+.line	415	gettabup      r6    u0   k17 ; k17 = "platform"
+.line	415	gettable      r6    r6   k18 ; k18 = "os"
+.line	415	eq             0    r6   k22 ; k22 = "emscripten"
+.line	415	jmp            0   l66
+.line	416	gettabup      r6    u0    k6 ; k6 = "application"
+.line	416	gettable      r6    r6   k23 ; k23 = "app"
+.line	416	self          r6    r6   k24 ; k24 = "CallExtension"
+.line	416	loadk         r8   k25 ; k25 = "set_feedback_title"
+.line	416	move          r9    r3
+.line	416	call          r6     4     1
+.label	l66
+.line	418	gettabup      r6    u0    k6 ; k6 = "application"
+.line	418	gettable      r6    r6   k23 ; k23 = "app"
+.line	418	self          r6    r6   k26 ; k26 = "SendFeedback"
+.line	418	newtable      r8     0     6
+.line	419	settable      r8   k27    r2 ; k27 = "email"
+.line	420	settable      r8   k28    r3 ; k28 = "subject"
+.line	421	settable      r8   k29    r4 ; k29 = "body"
+.line	422	gettable      r9    r1    k8 ; k8 = "user_name"
+.line	422	settable      r8    k8    r9 ; k8 = "user_name"
+.line	423	gettable      r9    r5    k5 ; k5 = "user_id"
+.line	423	settable      r8    k5    r9 ; k5 = "user_id"
+.line	424	gettabup      r9    u4   k31 ; k31 = "server"
+.line	424	loadk        r10   k32 ; k32 = "/helpdesk"
+.line	424	concat        r9    r9   r10
+.line	424	settable      r8   k30    r9 ; k30 = "helpdesk_url"
+.line	418	call          r6     3     2
+.line	426	return        r6     2
+.line	427	return        r0     1
+
+.function	main/f17/f0
+
+.linedefined	414
+.lastlinedefined	414
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	""
+
+.line	414	gettabup      r1    u0    r0
+.line	414	test          r1     1
+.line	414	jmp            0    l5
+.line	414	loadk         r1    k0 ; k0 = ""
+.label	l5
+.line	414	return        r1     2
+.line	414	return        r0     1
+
+.function	main/f18
+
+.linedefined	429
+.lastlinedefined	435
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"log"
+.constant	k1	"verbose"
+.constant	k2	"[notifications]"
+.constant	k3	"onAppStartFromNotification"
+.constant	k4	"application"
+.constant	k5	"stat"
+.constant	k6	"send_event"
+.constant	k7	"app_start"
+.constant	k8	"k1"
+.constant	k9	"notification"
+.constant	k10	"k2"
+
+.line	430	gettabup      r1    u0    k0 ; k0 = "log"
+.line	430	gettable      r1    r1    k1 ; k1 = "verbose"
+.line	430	loadk         r2    k2 ; k2 = "[notifications]"
+.line	430	loadk         r3    k3 ; k3 = "onAppStartFromNotifi" (truncated)
+.line	430	move          r4    r0
+.line	430	call          r1     4     1
+.line	431	gettabup      r1    u0    k4 ; k4 = "application"
+.line	431	gettable      r1    r1    k5 ; k5 = "stat"
+.line	431	self          r1    r1    k6 ; k6 = "send_event"
+.line	431	loadk         r3    k7 ; k7 = "app_start"
+.line	431	newtable      r4     0     2
+.line	432	settable      r4    k8    k9 ; k9 = "notification"
+.line	433	settable      r4   k10    r0 ; k10 = "k2"
+.line	431	call          r1     4     1
+.line	435	return        r0     1
+
+.function	main/f19
+
+.linedefined	437
+.lastlinedefined	447
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"application"
+.constant	k1	"app"
+.constant	k2	"GetInstallData"
+.constant	k3	""
+.constant	k4	"json"
+.constant	k5	"decode"
+.constant	k6	"type"
+.constant	k7	"table"
+.constant	k8	"ref"
+.constant	k9	"notif"
+.constant	k10	"fb_ref"
+.constant	k11	"string"
+.constant	k12	"match"
+.constant	k13	"^(.+)_%d+"
+.constant	k14	"onAppStartFromNotification"
+
+.line	438	gettabup      r0    u0    k0 ; k0 = "application"
+.line	438	gettable      r0    r0    k1 ; k1 = "app"
+.line	438	self          r0    r0    k2 ; k2 = "GetInstallData"
+.line	438	call          r0     2     2
+.line	439	eq             1    r0    k3 ; k3 = ""
+.line	439	jmp            0   l33
+.line	440	gettabup      r1    u0    k4 ; k4 = "json"
+.line	440	gettable      r1    r1    k5 ; k5 = "decode"
+.line	440	move          r2    r0
+.line	440	call          r1     2     2
+.line	441	test          r1     0
+.line	441	jmp            0   l33
+.line	441	gettabup      r2    u0    k6 ; k6 = "type"
+.line	441	move          r3    r1
+.line	441	call          r2     2     2
+.line	441	eq             0    r2    k7 ; k7 = "table"
+.line	441	jmp            0   l33
+.line	441	gettable      r2    r1    k8 ; k8 = "ref"
+.line	441	eq             0    r2    k9 ; k9 = "notif"
+.line	441	jmp            0   l33
+.line	441	gettable      r2    r1   k10 ; k10 = "fb_ref"
+.line	441	test          r2     0
+.line	441	jmp            0   l33
+.line	443	gettabup      r2    u0   k11 ; k11 = "string"
+.line	443	gettable      r2    r2   k12 ; k12 = "match"
+.line	443	gettable      r3    r1   k10 ; k10 = "fb_ref"
+.line	443	loadk         r4   k13 ; k13 = "^(.+)_%d+"
+.line	443	call          r2     3     2
+.line	444	gettabup      r3    u0    k0 ; k0 = "application"
+.line	444	gettable      r3    r3   k14 ; k14 = "onAppStartFromNotifi" (truncated)
+.line	444	move          r4    r2
+.line	444	call          r3     2     1
+.label	l33
+.line	447	return        r0     1
+
+.function	main/f20
+
+.linedefined	449
+.lastlinedefined	458
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	23	true
+
+.constant	k0	"platform"
+.constant	k1	"os"
+.constant	k2	"emscripten"
+.constant	k3	"Application"
+.constant	k4	3
+.constant	k5	"GetLaunchNotification"
+.constant	k6	"application"
+.constant	k7	"app"
+.constant	k8	""
+.constant	k9	"onAppStartFromNotification"
+
+.line	450	gettabup      r0    u0    k0 ; k0 = "platform"
+.line	450	gettable      r0    r0    k1 ; k1 = "os"
+.line	450	eq             0    r0    k2 ; k2 = "emscripten"
+.line	450	jmp            0    l8
+.line	451	getupval      r0    u1
+.line	451	call          r0     1     1
+.line	451	jmp            0   l23
+.label	l8
+.line	452	gettabup      r0    u0    k3 ; k3 = "Application"
+.line	452	gettable      r0    r0    k4 ; k4 = 3
+.line	452	gettable      r0    r0    k5 ; k5 = "GetLaunchNotificatio" (truncated)
+.line	452	test          r0     0
+.line	452	jmp            0   l23
+.line	453	gettabup      r0    u0    k6 ; k6 = "application"
+.line	453	gettable      r0    r0    k7 ; k7 = "app"
+.line	453	self          r0    r0    k5 ; k5 = "GetLaunchNotificatio" (truncated)
+.line	453	call          r0     2     2
+.line	454	eq             1    r0    k8 ; k8 = ""
+.line	454	jmp            0   l23
+.line	455	gettabup      r1    u0    k6 ; k6 = "application"
+.line	455	gettable      r1    r1    k9 ; k9 = "onAppStartFromNotifi" (truncated)
+.line	455	move          r2    r0
+.line	455	call          r1     2     1
+.label	l23
+.line	458	return        r0     1
+
+.function	main/f21
+
+.linedefined	461
+.lastlinedefined	466
+.numparams	1
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	24	true
+
+.constant	k0	"log"
+.constant	k1	"info"
+.constant	k2	"save"
+.constant	k3	"data"
+.constant	k4	"commands"
+.constant	k5	"json"
+.constant	k6	"encode"
+.constant	k7	"Sandbox"
+.constant	k8	"utils"
+.constant	k9	"MD5"
+.constant	k10	"application"
+.constant	k11	"app"
+.constant	k12	"StoreProfileFile"
+.constant	k13	"commands.json"
+.constant	k14	"\n["
+.constant	k15	"]"
+
+.line	462	gettabup      r1    u0    k0 ; k0 = "log"
+.line	462	gettable      r1    r1    k1 ; k1 = "info"
+.line	462	loadk         r2    k2 ; k2 = "save"
+.line	462	gettable      r3    r0    k3 ; k3 = "data"
+.line	462	len           r3    r3
+.line	462	loadk         r4    k4 ; k4 = "commands"
+.line	462	call          r1     4     1
+.line	463	gettabup      r1    u0    k5 ; k5 = "json"
+.line	463	gettable      r1    r1    k6 ; k6 = "encode"
+.line	463	move          r2    r0
+.line	463	call          r1     2     2
+.line	464	gettabup      r2    u0    k7 ; k7 = "Sandbox"
+.line	464	gettable      r2    r2    k8 ; k8 = "utils"
+.line	464	gettable      r2    r2    k9 ; k9 = "MD5"
+.line	464	getupval      r3    u1
+.line	464	move          r4    r1
+.line	464	concat        r3    r3    r4
+.line	464	call          r2     2     2
+.line	465	gettabup      r3    u0   k10 ; k10 = "application"
+.line	465	gettable      r3    r3   k11 ; k11 = "app"
+.line	465	self          r3    r3   k12 ; k12 = "StoreProfileFile"
+.line	465	loadk         r5   k13 ; k13 = "commands.json"
+.line	465	move          r6    r1
+.line	465	loadk         r7   k14 ; k14 = "\n["
+.line	465	move          r8    r2
+.line	465	loadk         r9   k15 ; k15 = "]"
+.line	465	concat        r6    r6    r9
+.line	465	call          r3     4     1
+.line	466	return        r0     1
+
+.function	main/f22
+
+.linedefined	473
+.lastlinedefined	921
+.numparams	0
+.is_vararg	0
+.maxstacksize	23
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	10	true
+.upvalue	null	16	true
+.upvalue	null	21	true
+.upvalue	null	5	true
+.upvalue	null	24	true
+.upvalue	null	3	true
+.upvalue	null	18	true
+.upvalue	null	15	true
+.upvalue	null	4	true
+.upvalue	null	0	true
+.upvalue	null	2	true
+.upvalue	null	22	true
+.upvalue	null	19	true
+
+.constant	k0	"ApplicationBase"
+.constant	k1	3
+.constant	k2	"WaitGDPR"
+.constant	k3	"application"
+.constant	k4	"app"
+.constant	k5	"coroutine"
+.constant	k6	"yield"
+.constant	k7	"NeedShowGameGDPR"
+.constant	k8	"show_gdpr"
+.constant	k9	"IsGDPRAccepted"
+.constant	k10	"require"
+.constant	k11	"loader.protocol"
+.constant	k12	"profile"
+.constant	k13	"user_id"
+.constant	k14	"session_id"
+.constant	k15	"second"
+.constant	k16	"first"
+.constant	k17	"platform"
+.constant	k18	"os"
+.constant	k19	"emscripten"
+.constant	k20	"first_start"
+.constant	k21	"app_start_seq"
+.constant	k22	"log"
+.constant	k23	"info"
+.constant	k24	"found stored uid"
+.constant	k25	"new_session"
+.constant	k26	0
+.constant	k27	"pending"
+.constant	k28	"process_logo"
+.constant	k29	20
+.constant	k30	"generate user_id"
+.constant	k31	"need-login"
+.constant	k32	nil
+.constant	k33	"stat"
+.constant	k34	"setup"
+.constant	k35	"unknown"
+.constant	k36	"generate"
+.constant	k37	"get_start_time"
+.constant	k38	"send_event"
+.constant	k39	"app_start"
+.constant	k40	"k1"
+.constant	k41	"count"
+.constant	k42	"k2"
+.constant	k43	"begin"
+.constant	k44	"check_launch_from_notification"
+.constant	k45	"assert"
+.constant	k46	"server"
+.constant	k47	"use_appsflyer"
+.constant	k48	"CallExtension"
+.constant	k49	"appsflyer_init"
+.constant	k50	"didomi_supported"
+.constant	k51	"video_ad_consent_enabled"
+.constant	k52	"video_ad_consent_used"
+.constant	k53	"video_ad_gather_consent"
+.constant	k54	"LoadProfileFile"
+.constant	k55	"commands.json"
+.constant	k56	"string"
+.constant	k57	"match"
+.constant	k58	"^(.+)\n%[(.+)%]$"
+.constant	k59	"Sandbox"
+.constant	k60	"utils"
+.constant	k61	"MD5"
+.constant	k62	"json"
+.constant	k63	"decode"
+.constant	k64	"user_uid"
+.constant	k65	"found commands for user: "
+.constant	k66	"found commands for server: "
+.constant	k67	"data"
+.constant	k68	"found commands with hash: "
+.constant	k69	"warning"
+.constant	k70	"invalid data format"
+.constant	k71	"invalid commands hash: "
+.constant	k72	"invalid commands format"
+.constant	k73	"not found commands"
+.constant	k74	"set_load_text"
+.constant	k75	"TRSTR"
+.constant	k76	"update_check"
+.constant	k77	"process_idle"
+.constant	k78	"load_state"
+.constant	k79	"type"
+.constant	k80	"table"
+.constant	k81	"busy"
+.constant	k82	"show"
+.constant	k83	"failed load state"
+.constant	k84	"error"
+.constant	k85	"http"
+.constant	k86	"code"
+.constant	k87	503
+.constant	k88	"show_complete"
+.constant	k89	"show_error"
+.constant	k90	"caption"
+.constant	k91	"maintance_caption"
+.constant	k92	"text"
+.constant	k93	"maintance_text"
+.constant	k94	"button"
+.constant	k95	"try_again"
+.constant	k96	"network"
+.constant	k97	"device offline"
+.constant	k98	"[loader]"
+.constant	k99	"force show offline message"
+.constant	k100	"get_state_error"
+.constant	k101	"k3"
+.constant	k102	1
+.constant	k103	"is_alternative_server_used"
+.constant	k104	"setup_alternate_server"
+.constant	k105	"Connection failed. Trying alternate server"
+.constant	k106	"using alternate server"
+.constant	k107	"show_system_error"
+.constant	k108	"connect_error"
+.constant	k109	"feedback"
+.constant	k110	"system"
+.constant	k111	"user id changed:"
+.constant	k112	"update_user_id"
+.constant	k113	"user_id_changed"
+.constant	k114	"configs_complete"
+.constant	k115	"update_download_stat"
+.constant	k116	"set_stage_count"
+.constant	k117	"next_stage"
+.constant	k118	"update_stage"
+.constant	k119	"update_size"
+.constant	k120	"update_decode_progress"
+.constant	k121	"on_download_files_error"
+.constant	k122	"version_too_old"
+.constant	k123	"get_state"
+.constant	k124	"world"
+.constant	k125	"user"
+.constant	k126	"tutorial"
+.constant	k127	"intro"
+.constant	k128	100
+.constant	k129	"files"
+.constant	k130	"configure"
+.constant	k131	"remote_files"
+.constant	k132	"localization_files"
+.constant	k133	"locale_files"
+.constant	k134	"configs_cdn"
+.constant	k135	"config_cdn"
+.constant	k136	"configs_cdn_list"
+.constant	k137	"config_cdn_list"
+.constant	k138	"configs_cdn_default"
+.constant	k139	"config_cdn_default"
+.constant	k140	"speed_test_timeout"
+.constant	k141	"speed_test_gap"
+.constant	k142	"test_cdn_speed"
+.constant	k143	"select_configs_cdn"
+.constant	k144	"failed select configs cdn"
+.constant	k145	"restart"
+.constant	k146	"remote_cdn_fail"
+.constant	k147	"Restart"
+.constant	k148	"load_remote_files"
+.constant	k149	"failed update remote files"
+.constant	k150	"remote_files_fail"
+.constant	k151	"state"
+.constant	k152	"start"
+.constant	k153	"set_progress"
+.constant	k154	95
+.constant	k155	"show_version"
+.constant	k156	"host"
+.constant	k157	"/"
+.constant	k158	"static"
+.constant	k159	"Application"
+.constant	k160	"StoreCache"
+.constant	k161	"destroy"
+.constant	k162	"complete"
+.constant	k163	"static_ready"
+.constant	k164	"value"
+.constant	k165	"total_files_size"
+.constant	k166	"count2"
+.constant	k167	"total_files_count"
+.constant	k168	"xpcall"
+.constant	k169	"app start error"
+.constant	k170	"started"
+
+.line	474	gettabup      r0    u0    k0 ; k0 = "ApplicationBase"
+.line	474	test          r0     0
+.line	474	jmp            0   l28
+.line	474	gettabup      r0    u0    k0 ; k0 = "ApplicationBase"
+.line	474	gettable      r0    r0    k1 ; k1 = 3
+.line	474	gettable      r0    r0    k2 ; k2 = "WaitGDPR"
+.line	474	test          r0     0
+.line	474	jmp            0   l28
+.label	l9
+.line	476	gettabup      r0    u0    k3 ; k3 = "application"
+.line	476	gettable      r0    r0    k4 ; k4 = "app"
+.line	476	self          r0    r0    k2 ; k2 = "WaitGDPR"
+.line	476	call          r0     2     2
+.line	476	test          r0     0
+.line	476	jmp            0   l19
+.line	477	gettabup      r0    u0    k5 ; k5 = "coroutine"
+.line	477	gettable      r0    r0    k6 ; k6 = "yield"
+.line	477	call          r0     1     1
+.line	477	jmp            0    l9
+.label	l19
+.line	479	gettabup      r0    u0    k3 ; k3 = "application"
+.line	479	gettable      r0    r0    k4 ; k4 = "app"
+.line	479	self          r0    r0    k7 ; k7 = "NeedShowGameGDPR"
+.line	479	call          r0     2     2
+.line	479	test          r0     0
+.line	479	jmp            0   l28
+.line	480	getupval      r0    u1
+.line	480	self          r0    r0    k8 ; k8 = "show_gdpr"
+.line	480	call          r0     2     1
+.label	l28
+.line	483	gettabup      r0    u0    k3 ; k3 = "application"
+.line	483	gettable      r0    r0    k4 ; k4 = "app"
+.line	483	self          r0    r0    k9 ; k9 = "IsGDPRAccepted"
+.line	483	call          r0     2     2
+.line	483	test          r0     1
+.line	483	jmp            0   l38
+.line	484	gettabup      r0    u0    k5 ; k5 = "coroutine"
+.line	484	gettable      r0    r0    k6 ; k6 = "yield"
+.line	484	call          r0     1     1
+.line	484	jmp            0   l28
+.label	l38
+.line	487	gettabup      r0    u0   k10 ; k10 = "require"
+.line	487	loadk         r1   k11 ; k11 = "loader.protocol"
+.line	487	call          r0     2     2
+.line	488	gettabup      r1    u0    k3 ; k3 = "application"
+.line	488	gettable      r1    r1   k12 ; k12 = "profile"
+.line	488	gettable      r1    r1   k13 ; k13 = "user_id"
+.line	489	gettabup      r2    u0    k3 ; k3 = "application"
+.line	489	gettable      r2    r2   k12 ; k12 = "profile"
+.line	489	gettable      r2    r2   k14 ; k14 = "session_id"
+.line	491	test          r1     0
+.line	491	jmp            0   l52
+.line	491	loadk         r3   k15 ; k15 = "second"
+.line	491	test          r3     1
+.line	491	jmp            0   l53
+.label	l52
+.line	491	loadk         r3   k16 ; k16 = "first"
+.label	l53
+.line	492	gettabup      r4    u0   k17 ; k17 = "platform"
+.line	492	gettable      r4    r4   k18 ; k18 = "os"
+.line	492	eq             0    r4   k19 ; k19 = "emscripten"
+.line	492	jmp            0   l66
+.line	493	gettabup      r4    u0    k3 ; k3 = "application"
+.line	493	gettable      r4    r4   k12 ; k12 = "profile"
+.line	493	gettable      r4    r4   k20 ; k20 = "first_start"
+.line	493	test          r4     0
+.line	493	jmp            0   l65
+.line	493	loadk         r4   k16 ; k16 = "first"
+.line	493	testset       r3    r4     1
+.line	493	jmp            0   l66
+.label	l65
+.line	493	loadk         r3   k15 ; k15 = "second"
+.label	l66
+.line	495	gettabup      r4    u0    k3 ; k3 = "application"
+.line	495	settable      r4   k21    r3 ; k21 = "app_start_seq"
+.line	497	test          r1     1
+.line	497	jmp            0   l74
+.line	498	getupval      r4    u2
+.line	498	call          r4     1     2
+.line	498	move          r1    r4
+.line	498	jmp            0   l79
+.label	l74
+.line	500	gettabup      r4    u0   k22 ; k22 = "log"
+.line	500	gettable      r4    r4   k23 ; k23 = "info"
+.line	500	loadk         r5   k24 ; k24 = "found stored uid"
+.line	500	move          r6    r1
+.line	500	call          r4     3     1
+.label	l79
+.line	502	test          r2     1
+.line	502	jmp            0   l82
+.line	503	loadk         r2   k25 ; k25 = "new_session"
+.label	l82
+.line	507	loadk         r4   k26 ; k26 = 0
+.label	l83
+.line	508	eq             0    r1   k27 ; k27 = "pending"
+.line	508	jmp            0  l102
+.line	509	gettabup      r5    u0    k5 ; k5 = "coroutine"
+.line	509	gettable      r5    r5    k6 ; k6 = "yield"
+.line	509	call          r5     1     2
+.line	509	add           r4    r4    r5
+.line	510	getupval      r5    u1
+.line	510	self          r5    r5   k28 ; k28 = "process_logo"
+.line	510	call          r5     2     1
+.line	511	getupval      r5    u2
+.line	511	call          r5     1     2
+.line	511	move          r1    r5
+.line	512	lt             0   k29    r4 ; k29 = 20
+.line	512	jmp            0   l83
+.line	513	getupval      r5    u3
+.line	513	loadk         r6   k30 ; k30 = "generate user_id"
+.line	513	call          r5     2     1
+.line	514	return        r0     1
+.line	515	jmp            0   l83
+.label	l102
+.line	518	eq             0    r1   k31 ; k31 = "need-login"
+.line	518	jmp            0  l111
+.line	519	gettabup      r5    u0    k3 ; k3 = "application"
+.line	519	gettable      r5    r5   k12 ; k12 = "profile"
+.line	519	settable      r5   k13   k32 ; k32 = nil
+.label	l107
+.line	522	gettabup      r5    u0    k5 ; k5 = "coroutine"
+.line	522	gettable      r5    r5    k6 ; k6 = "yield"
+.line	522	call          r5     1     1
+.line	522	jmp            0  l107
+.label	l111
+.line	526	gettabup      r5    u0    k3 ; k3 = "application"
+.line	526	gettable      r5    r5   k33 ; k33 = "stat"
+.line	526	self          r5    r5   k34 ; k34 = "setup"
+.line	526	move          r7    r1
+.line	526	call          r5     3     1
+.line	527	loadnil       r5     0
+.line	528	eq             1    r1   k35 ; k35 = "unknown"
+.line	528	jmp            0  l121
+.line	528	eq             0    r1   k36 ; k36 = "generate"
+.line	528	jmp            0  l126
+.label	l121
+.line	529	gettabup      r6    u0    k3 ; k3 = "application"
+.line	529	gettable      r6    r6   k37 ; k37 = "get_start_time"
+.line	529	call          r6     1     2
+.line	529	move          r5    r6
+.line	529	jmp            0  l138
+.label	l126
+.line	531	gettabup      r6    u0    k3 ; k3 = "application"
+.line	531	gettable      r6    r6   k33 ; k33 = "stat"
+.line	531	self          r6    r6   k38 ; k38 = "send_event"
+.line	531	loadk         r8   k39 ; k39 = "app_start"
+.line	531	newtable      r9     0     3
+.line	532	settable      r9   k40    r3 ; k40 = "k1"
+.line	533	gettabup     r10    u0    k3 ; k3 = "application"
+.line	533	gettable     r10   r10   k37 ; k37 = "get_start_time"
+.line	533	call         r10     1     2
+.line	533	settable      r9   k41   r10 ; k41 = "count"
+.line	534	settable      r9   k42   k43 ; k43 = "begin"
+.line	531	call          r6     4     1
+.label	l138
+.line	538	gettabup      r6    u0    k3 ; k3 = "application"
+.line	538	gettable      r6    r6   k44 ; k44 = "check_launch_from_no" (truncated)
+.line	538	call          r6     1     1
+.line	539	self          r6    r0   k34 ; k34 = "setup"
+.line	539	newtable      r8     0     4
+.line	541	gettabup      r9    u0   k45 ; k45 = "assert"
+.line	541	move         r10    r1
+.line	541	call          r9     2     2
+.line	541	settable      r8   k13    r9 ; k13 = "user_id"
+.line	542	settable      r8   k14    r2 ; k14 = "session_id"
+.line	543	gettabup      r9    u0    k3 ; k3 = "application"
+.line	543	gettable      r9    r9   k12 ; k12 = "profile"
+.line	543	gettable      r9    r9   k46 ; k46 = "server"
+.line	543	settable      r8   k46    r9 ; k46 = "server"
+.line	544	getupval      r9    u4
+.line	544	settable      r8   k17    r9 ; k17 = "platform"
+.line	539	call          r6     3     1
+.line	547	gettabup      r6    u0    k3 ; k3 = "application"
+.line	547	gettable      r6    r6   k47 ; k47 = "use_appsflyer"
+.line	547	test          r6     0
+.line	547	jmp            0  l165
+.line	548	gettabup      r6    u0    k3 ; k3 = "application"
+.line	548	gettable      r6    r6    k4 ; k4 = "app"
+.line	548	self          r6    r6   k48 ; k48 = "CallExtension"
+.line	548	loadk         r8   k49 ; k49 = "appsflyer_init"
+.line	548	move          r9    r1
+.line	548	call          r6     4     1
+.label	l165
+.line	551	gettabup      r6    u0    k3 ; k3 = "application"
+.line	551	gettable      r6    r6   k50 ; k50 = "didomi_supported"
+.line	551	test          r6     1
+.line	551	jmp            0  l185
+.line	553	gettabup      r6    u0    k3 ; k3 = "application"
+.line	553	gettabup      r7    u0    k3 ; k3 = "application"
+.line	553	gettable      r7    r7    k4 ; k4 = "app"
+.line	553	self          r7    r7   k48 ; k48 = "CallExtension"
+.line	553	loadk         r9   k52 ; k52 = "video_ad_consent_use" (truncated)
+.line	553	call          r7     3     2
+.line	553	settable      r6   k51    r7 ; k51 = "video_ad_consent_ena" (truncated)
+.line	554	gettabup      r6    u0    k3 ; k3 = "application"
+.line	554	gettable      r6    r6   k51 ; k51 = "video_ad_consent_ena" (truncated)
+.line	554	test          r6     0
+.line	554	jmp            0  l185
+.line	555	gettabup      r6    u0    k3 ; k3 = "application"
+.line	555	gettable      r6    r6    k4 ; k4 = "app"
+.line	555	self          r6    r6   k48 ; k48 = "CallExtension"
+.line	555	loadk         r8   k53 ; k53 = "video_ad_gather_cons" (truncated)
+.line	555	call          r6     3     1
+.label	l185
+.line	559	gettabup      r6    u0    k3 ; k3 = "application"
+.line	559	gettable      r6    r6    k4 ; k4 = "app"
+.line	559	self          r6    r6   k54 ; k54 = "LoadProfileFile"
+.line	559	loadk         r8   k55 ; k55 = "commands.json"
+.line	559	call          r6     3     2
+.line	560	test          r6     0
+.line	560	jmp            0  l266
+.line	561	gettabup      r7    u0   k56 ; k56 = "string"
+.line	561	gettable      r7    r7   k57 ; k57 = "match"
+.line	561	move          r8    r6
+.line	561	loadk         r9   k58 ; k58 = "^(.+)\n%[(.+)%]$"
+.line	561	call          r7     3     3
+.line	562	loadnil       r6     0
+.line	563	test          r7     0
+.line	563	jmp            0  l261
+.line	563	test          r8     0
+.line	563	jmp            0  l261
+.line	564	gettabup      r9    u0   k59 ; k59 = "Sandbox"
+.line	564	gettable      r9    r9   k60 ; k60 = "utils"
+.line	564	gettable      r9    r9   k61 ; k61 = "MD5"
+.line	564	getupval     r10    u5
+.line	564	move         r11    r7
+.line	564	concat       r10   r10   r11
+.line	564	call          r9     2     2
+.line	564	eq             0    r9    r8
+.line	564	jmp            0  l255
+.line	565	gettabup      r9    u0   k62 ; k62 = "json"
+.line	565	gettable      r9    r9   k63 ; k63 = "decode"
+.line	565	move         r10    r7
+.line	565	call          r9     2     2
+.line	566	test          r9     0
+.line	566	jmp            0  l250
+.line	567	gettable     r10    r9   k64 ; k64 = "user_uid"
+.line	568	gettable     r11    r9   k46 ; k46 = "server"
+.line	569	gettable     r12    r0   k46 ; k46 = "server"
+.line	570	test         r10     0
+.line	570	jmp            0  l230
+.line	570	eq             1   r10    r1
+.line	570	jmp            0  l230
+.line	571	gettabup     r13    u0   k22 ; k22 = "log"
+.line	571	gettable     r13   r13   k23 ; k23 = "info"
+.line	571	loadk        r14   k65 ; k65 = "found commands for u" (truncated)
+.line	571	move         r15   r10
+.line	571	call         r13     3     1
+.line	571	jmp            0  l270
+.label	l230
+.line	572	test         r11     0
+.line	572	jmp            0  l240
+.line	572	eq             1   r11   r12
+.line	572	jmp            0  l240
+.line	573	gettabup     r13    u0   k22 ; k22 = "log"
+.line	573	gettable     r13   r13   k23 ; k23 = "info"
+.line	573	loadk        r14   k66 ; k66 = "found commands for s" (truncated)
+.line	573	move         r15   r12
+.line	573	call         r13     3     1
+.line	573	jmp            0  l270
+.label	l240
+.line	575	gettable     r13    r9   k67 ; k67 = "data"
+.line	575	testset       r6   r13     1
+.line	575	jmp            0  l244
+.line	575	move          r6    r9
+.label	l244
+.line	576	gettabup     r13    u0   k22 ; k22 = "log"
+.line	576	gettable     r13   r13   k23 ; k23 = "info"
+.line	576	loadk        r14   k68 ; k68 = "found commands with " (truncated)
+.line	576	move         r15    r8
+.line	576	call         r13     3     1
+.line	577	jmp            0  l270
+.label	l250
+.line	579	gettabup     r10    u0   k22 ; k22 = "log"
+.line	579	gettable     r10   r10   k69 ; k69 = "warning"
+.line	579	loadk        r11   k70 ; k70 = "invalid data format"
+.line	579	call         r10     2     1
+.line	580	jmp            0  l270
+.label	l255
+.line	582	gettabup      r9    u0   k22 ; k22 = "log"
+.line	582	gettable      r9    r9   k69 ; k69 = "warning"
+.line	582	loadk        r10   k71 ; k71 = "invalid commands has" (truncated)
+.line	582	move         r11    r8
+.line	582	call          r9     3     1
+.line	583	jmp            0  l270
+.label	l261
+.line	585	gettabup      r9    u0   k22 ; k22 = "log"
+.line	585	gettable      r9    r9   k69 ; k69 = "warning"
+.line	585	loadk        r10   k72 ; k72 = "invalid commands for" (truncated)
+.line	585	call          r9     2     1
+.line	586	jmp            0  l270
+.label	l266
+.line	588	gettabup      r7    u0   k22 ; k22 = "log"
+.line	588	gettable      r7    r7   k23 ; k23 = "info"
+.line	588	loadk         r8   k73 ; k73 = "not found commands"
+.line	588	call          r7     2     1
+.label	l270
+.line	590	loadk         r7   k26 ; k26 = 0
+.line	595	closure       r8    f0
+.line	596	loadbool      r9     0     0
+.line	607	closure      r10    f1
+.label	l274
+.line	612	getupval     r11    u1
+.line	612	self         r11   r11   k74 ; k74 = "set_load_text"
+.line	612	gettabup     r13    u0   k75 ; k75 = "TRSTR"
+.line	612	gettable     r13   r13   k76 ; k76 = "update_check"
+.line	612	call         r11     3     1
+.line	614	loadbool      r9     1     0
+.line	615	settable      r0   k77   r10 ; k77 = "process_idle"
+.line	616	self         r11    r0   k78 ; k78 = "load_state"
+.line	616	move         r13    r6
+.line	616	call         r11     3     3
+.line	617	settable      r0   k77   k32 ; k32 = nil
+.line	618	test         r11     0
+.line	618	jmp            0  l292
+.line	618	gettabup     r13    u0   k79 ; k79 = "type"
+.line	618	move         r14   r11
+.line	618	call         r13     2     2
+.line	618	eq             1   r13   k80 ; k80 = "table"
+.line	618	jmp            0  l445
+.label	l292
+.line	619	gettabup     r13    u1   k81 ; k81 = "busy"
+.line	619	self         r13   r13   k82 ; k82 = "show"
+.line	619	call         r13     2     1
+.line	620	getupval     r13    u7
+.line	620	move         r14   r12
+.line	620	call         r13     2     2
+.line	621	gettabup     r14    u0   k22 ; k22 = "log"
+.line	621	gettable     r14   r14   k69 ; k69 = "warning"
+.line	621	loadk        r15   k83 ; k83 = "failed load state"
+.line	621	move         r16   r13
+.line	621	call         r14     3     1
+.line	622	gettabup     r14    u0   k79 ; k79 = "type"
+.line	622	move         r15   r12
+.line	622	call         r14     2     2
+.line	622	eq             0   r14   k80 ; k80 = "table"
+.line	622	jmp            0  l343
+.line	622	gettable     r14   r12   k84 ; k84 = "error"
+.line	622	test         r14     0
+.line	622	jmp            0  l343
+.line	622	gettable     r14   r12   k84 ; k84 = "error"
+.line	622	eq             0   r14   k85 ; k85 = "http"
+.line	622	jmp            0  l343
+.line	622	gettable     r14   r12   k86 ; k86 = "code"
+.line	622	eq             0   r14   k87 ; k87 = 503
+.line	622	jmp            0  l343
+.label	l317
+.line	623	getupval     r14    u1
+.line	623	self         r14   r14   k88 ; k88 = "show_complete"
+.line	623	call         r14     2     2
+.line	623	test         r14     1
+.line	623	jmp            0  l328
+.line	624	gettabup     r14    u0    k5 ; k5 = "coroutine"
+.line	624	gettable     r14   r14    k6 ; k6 = "yield"
+.line	624	call         r14     1     1
+.line	625	move         r14    r8
+.line	625	call         r14     1     1
+.line	625	jmp            0  l317
+.label	l328
+.line	627	getupval     r14    u1
+.line	627	self         r14   r14   k89 ; k89 = "show_error"
+.line	627	newtable     r16     0     3
+.line	628	gettabup     r17    u0   k75 ; k75 = "TRSTR"
+.line	628	gettable     r17   r17   k91 ; k91 = "maintance_caption"
+.line	628	settable     r16   k90   r17 ; k90 = "caption"
+.line	629	gettabup     r17    u0   k75 ; k75 = "TRSTR"
+.line	629	gettable     r17   r17   k93 ; k93 = "maintance_text"
+.line	629	settable     r16   k92   r17 ; k92 = "text"
+.line	630	gettabup     r17    u0   k75 ; k75 = "TRSTR"
+.line	630	gettable     r17   r17   k95 ; k95 = "try_again"
+.line	630	settable     r16   k94   r17 ; k94 = "button"
+.line	627	call         r14     3     1
+.line	631	loadk         r7   k26 ; k26 = 0
+.line	631	jmp            0  l380
+.label	l343
+.line	633	gettabup     r14    u0   k79 ; k79 = "type"
+.line	633	move         r15   r12
+.line	633	call         r14     2     2
+.line	633	eq             0   r14   k80 ; k80 = "table"
+.line	633	jmp            0  l367
+.line	633	gettable     r14   r12   k84 ; k84 = "error"
+.line	633	test         r14     0
+.line	633	jmp            0  l367
+.line	633	gettable     r14   r12   k84 ; k84 = "error"
+.line	633	eq             0   r14   k96 ; k96 = "network"
+.line	633	jmp            0  l367
+.line	633	gettable     r14   r12   k92 ; k92 = "text"
+.line	633	test         r14     0
+.line	633	jmp            0  l367
+.line	634	gettable     r14   r12   k92 ; k92 = "text"
+.line	634	eq             0   r14   k97 ; k97 = "device offline"
+.line	634	jmp            0  l367
+.line	635	gettabup     r14    u0   k22 ; k22 = "log"
+.line	635	gettable     r14   r14   k23 ; k23 = "info"
+.line	635	loadk        r15   k98 ; k98 = "[loader]"
+.line	635	loadk        r16   k99 ; k99 = "force show offline m" (truncated)
+.line	635	call         r14     3     1
+.line	636	getupval     r14    u8
+.line	636	len           r7   r14
+.label	l367
+.line	639	gettabup     r14    u0    k3 ; k3 = "application"
+.line	639	gettable     r14   r14   k33 ; k33 = "stat"
+.line	639	self         r14   r14   k38 ; k38 = "send_event"
+.line	639	loadk        r16   k39 ; k39 = "app_start"
+.line	639	newtable     r17     0     4
+.line	640	settable     r17   k40    r3 ; k40 = "k1"
+.line	641	gettabup     r18    u0    k3 ; k3 = "application"
+.line	641	gettable     r18   r18   k37 ; k37 = "get_start_time"
+.line	641	call         r18     1     2
+.line	641	settable     r17   k41   r18 ; k41 = "count"
+.line	642	settable     r17   k42  k100 ; k100 = "get_state_error"
+.line	643	settable     r17  k101   r13 ; k101 = "k3"
+.line	639	call         r14     4     1
+.label	l380
+.line	647	add           r7    r7  k102 ; k102 = 1
+.line	648	gettabup     r14    u8    r7
+.line	649	test         r14     0
+.line	649	jmp            0  l400
+.line	649	gettabup     r15    u0    k3 ; k3 = "application"
+.line	649	gettable     r15   r15   k37 ; k37 = "get_start_time"
+.line	649	call         r15     1     2
+.line	649	getupval     r16    u9
+.line	649	lt             0   r15   r16
+.line	649	jmp            0  l400
+.label	l390
+.line	650	lt             0   k26   r14 ; k26 = 0
+.line	650	jmp           12  l274
+.line	651	gettabup     r15    u0    k5 ; k5 = "coroutine"
+.line	651	gettable     r15   r15    k6 ; k6 = "yield"
+.line	651	call         r15     1     2
+.line	651	sub          r14   r14   r15
+.line	652	move         r15    r8
+.line	652	call         r15     1     1
+.line	652	jmp            0  l390
+.line	653	jmp           12  l274
+.label	l400
+.line	655	self         r15    r0  k103 ; k103 = "is_alternative_serve" (truncated)
+.line	655	call         r15     2     2
+.line	655	test         r15     1
+.line	655	jmp            0  l430
+.line	655	self         r15    r0  k104 ; k104 = "setup_alternate_serv" (truncated)
+.line	655	gettabup     r17    u0    k3 ; k3 = "application"
+.line	655	gettable     r17   r17   k12 ; k12 = "profile"
+.line	655	gettable     r17   r17   k46 ; k46 = "server"
+.line	655	call         r15     3     2
+.line	655	test         r15     0
+.line	655	jmp            0  l430
+.line	656	gettabup     r15    u0   k22 ; k22 = "log"
+.line	656	gettable     r15   r15   k69 ; k69 = "warning"
+.line	656	loadk        r16  k105 ; k105 = "Connection failed. T" (truncated)
+.line	656	call         r15     2     1
+.line	658	gettabup     r15    u0    k3 ; k3 = "application"
+.line	658	gettable     r15   r15   k33 ; k33 = "stat"
+.line	658	self         r15   r15   k38 ; k38 = "send_event"
+.line	658	loadk        r17   k39 ; k39 = "app_start"
+.line	658	newtable     r18     0     4
+.line	659	settable     r18   k40    r3 ; k40 = "k1"
+.line	660	gettabup     r19    u0    k3 ; k3 = "application"
+.line	660	gettable     r19   r19   k37 ; k37 = "get_start_time"
+.line	660	call         r19     1     2
+.line	660	settable     r18   k41   r19 ; k41 = "count"
+.line	661	settable     r18   k42  k100 ; k100 = "get_state_error"
+.line	662	settable     r18  k101  k106 ; k106 = "using alternate serv" (truncated)
+.line	658	call         r15     4     1
+.line	665	loadk         r7   k26 ; k26 = 0
+.line	665	jmp           12  l274
+.label	l430
+.line	668	getupval     r15    u1
+.line	668	self         r15   r15  k107 ; k107 = "show_system_error"
+.line	668	newtable     r17     0     3
+.line	669	gettabup     r18    u0   k75 ; k75 = "TRSTR"
+.line	669	gettable     r18   r18  k108 ; k108 = "connect_error"
+.line	669	settable     r17   k92   r18 ; k92 = "text"
+.line	670	gettabup     r18    u0   k75 ; k75 = "TRSTR"
+.line	670	gettable     r18   r18   k95 ; k95 = "try_again"
+.line	670	settable     r17   k94   r18 ; k94 = "button"
+.line	671	gettabup     r18    u0   k75 ; k75 = "TRSTR"
+.line	671	gettable     r18   r18  k109 ; k109 = "feedback"
+.line	671	settable     r17  k109   r18 ; k109 = "feedback"
+.line	668	call         r15     3     1
+.line	672	loadk         r7   k26 ; k26 = 0
+.line	674	jmp           12  l274
+.label	l445
+.line	677	gettable     r13   r11  k110 ; k110 = "system"
+.line	677	test         r13     0
+.line	677	jmp            0  l491
+.line	677	gettable     r13   r11  k110 ; k110 = "system"
+.line	677	gettable     r13   r13   k13 ; k13 = "user_id"
+.line	677	test         r13     0
+.line	677	jmp            0  l491
+.line	678	gettable     r13   r11  k110 ; k110 = "system"
+.line	678	gettable     r13   r13   k13 ; k13 = "user_id"
+.line	678	eq             1   r13    r1
+.line	678	jmp            0  l491
+.line	679	gettable     r13   r11  k110 ; k110 = "system"
+.line	679	gettable      r1   r13   k13 ; k13 = "user_id"
+.line	680	gettabup     r13    u0   k22 ; k22 = "log"
+.line	680	gettable     r13   r13   k23 ; k23 = "info"
+.line	680	loadk        r14  k111 ; k111 = "user id changed:"
+.line	680	move         r15    r1
+.line	680	call         r13     3     1
+.line	681	self         r13    r0  k112 ; k112 = "update_user_id"
+.line	681	move         r15    r1
+.line	681	call         r13     3     1
+.line	682	gettabup     r13    u0    k3 ; k3 = "application"
+.line	682	gettable     r13   r13   k33 ; k33 = "stat"
+.line	682	self         r13   r13   k34 ; k34 = "setup"
+.line	682	move         r15    r1
+.line	682	call         r13     3     1
+.line	683	gettabup     r13    u0    k3 ; k3 = "application"
+.line	683	gettable     r13   r13   k12 ; k12 = "profile"
+.line	683	settable     r13   k13    r1 ; k13 = "user_id"
+.line	684	gettabup     r13    u0    k3 ; k3 = "application"
+.line	684	gettable     r13   r13    k4 ; k4 = "app"
+.line	684	self         r13   r13   k48 ; k48 = "CallExtension"
+.line	684	loadk        r15  k113 ; k113 = "user_id_changed"
+.line	684	move         r16    r1
+.line	684	call         r13     4     1
+.line	686	test          r5     0
+.line	686	jmp            0  l491
+.line	687	gettabup     r13    u0    k3 ; k3 = "application"
+.line	687	gettable     r13   r13   k33 ; k33 = "stat"
+.line	687	self         r13   r13   k38 ; k38 = "send_event"
+.line	687	loadk        r15   k39 ; k39 = "app_start"
+.line	687	newtable     r16     0     3
+.line	688	settable     r16   k40    r3 ; k40 = "k1"
+.line	689	settable     r16   k41    r5 ; k41 = "count"
+.line	690	settable     r16   k42   k43 ; k43 = "begin"
+.line	687	call         r13     4     1
+.label	l491
+.line	695	newtable     r13     0     0
+.line	700	closure      r14    f2
+.line	697	settable     r13  k114   r14 ; k114 = "configs_complete"
+.line	704	closure      r14    f3
+.line	701	settable     r13  k115   r14 ; k115 = "update_download_stat"
+.line	709	closure      r14    f4
+.line	705	settable     r13  k116   r14 ; k116 = "set_stage_count"
+.line	719	closure      r14    f5
+.line	710	settable     r13  k117   r14 ; k117 = "next_stage"
+.line	727	closure      r14    f6
+.line	720	settable     r13  k118   r14 ; k118 = "update_stage"
+.line	745	closure      r14    f7
+.line	729	settable     r13  k119   r14 ; k119 = "update_size"
+.line	752	closure      r14    f8
+.line	747	settable     r13  k120   r14 ; k120 = "update_decode_progre" (truncated)
+.line	759	closure      r14    f9
+.line	754	settable     r13  k121   r14 ; k121 = "on_download_files_er" (truncated)
+.line	774	closure      r14   f10
+.line	761	settable     r13  k122   r14 ; k122 = "version_too_old"
+.line	778	gettabup     r14    u0    k3 ; k3 = "application"
+.line	778	gettable     r14   r14   k33 ; k33 = "stat"
+.line	778	self         r14   r14   k38 ; k38 = "send_event"
+.line	778	loadk        r16   k39 ; k39 = "app_start"
+.line	778	newtable     r17     0     3
+.line	779	settable     r17   k40    r3 ; k40 = "k1"
+.line	780	gettabup     r18    u0    k3 ; k3 = "application"
+.line	780	gettable     r18   r18   k37 ; k37 = "get_start_time"
+.line	780	call         r18     1     2
+.line	780	settable     r17   k41   r18 ; k41 = "count"
+.line	781	settable     r17   k42  k123 ; k123 = "get_state"
+.line	778	call         r14     4     1
+.line	784	loadbool     r14     0     0
+.line	785	gettabup     r15    u0   k17 ; k17 = "platform"
+.line	785	gettable     r15   r15   k18 ; k18 = "os"
+.line	785	eq             0   r15   k19 ; k19 = "emscripten"
+.line	785	jmp            0  l547
+.line	786	loadbool     r14     1     0
+.line	787	gettable     r15   r11  k124 ; k124 = "world"
+.line	787	test         r15     0
+.line	787	jmp            0  l547
+.line	787	gettable     r15   r11  k124 ; k124 = "world"
+.line	787	gettable     r15   r15  k125 ; k125 = "user"
+.line	787	test         r15     0
+.line	787	jmp            0  l547
+.line	787	gettable     r15   r11  k124 ; k124 = "world"
+.line	787	gettable     r15   r15  k125 ; k125 = "user"
+.line	787	gettable     r15   r15  k126 ; k126 = "tutorial"
+.line	787	test         r15     0
+.line	787	jmp            0  l547
+.line	788	gettable     r15   r11  k124 ; k124 = "world"
+.line	788	gettable     r15   r15  k125 ; k125 = "user"
+.line	788	gettable     r15   r15  k126 ; k126 = "tutorial"
+.line	788	gettable     r15   r15  k127 ; k127 = "intro"
+.line	788	le             0  k128   r15 ; k128 = 100
+.line	788	jmp            0  l547
+.line	789	loadbool     r14     0     0
+.label	l547
+.line	794	settabup     u10   k77    r8 ; k77 = "process_idle"
+.line	795	gettable     r15   r11  k110 ; k110 = "system"
+.line	795	test         r15     0
+.line	795	jmp            0  l655
+.line	795	gettable     r15   r11  k110 ; k110 = "system"
+.line	795	gettable     r15   r15  k129 ; k129 = "files"
+.line	795	test         r15     0
+.line	795	jmp            0  l655
+.line	796	getupval     r15   u10
+.line	796	self         r15   r15  k130 ; k130 = "configure"
+.line	796	newtable     r17     0     9
+.line	798	gettable     r18    r0   k46 ; k46 = "server"
+.line	798	settable     r17   k46   r18 ; k46 = "server"
+.line	799	getupval     r18    u4
+.line	799	settable     r17   k17   r18 ; k17 = "platform"
+.line	800	gettable     r18   r11  k110 ; k110 = "system"
+.line	800	gettable     r18   r18  k129 ; k129 = "files"
+.line	800	settable     r17  k131   r18 ; k131 = "remote_files"
+.line	801	gettable     r18   r11  k110 ; k110 = "system"
+.line	801	gettable     r18   r18  k133 ; k133 = "locale_files"
+.line	801	settable     r17  k132   r18 ; k132 = "localization_files"
+.line	802	gettable     r18   r11  k110 ; k110 = "system"
+.line	802	gettable     r18   r18  k135 ; k135 = "config_cdn"
+.line	802	settable     r17  k134   r18 ; k134 = "configs_cdn"
+.line	803	gettable     r18   r11  k110 ; k110 = "system"
+.line	803	gettable     r18   r18  k137 ; k137 = "config_cdn_list"
+.line	803	settable     r17  k136   r18 ; k136 = "configs_cdn_list"
+.line	804	gettable     r18   r11  k110 ; k110 = "system"
+.line	804	gettable     r18   r18  k139 ; k139 = "config_cdn_default"
+.line	804	settable     r17  k138   r18 ; k138 = "configs_cdn_default"
+.line	805	gettable     r18   r11  k110 ; k110 = "system"
+.line	805	gettable     r18   r18  k140 ; k140 = "speed_test_timeout"
+.line	805	settable     r17  k140   r18 ; k140 = "speed_test_timeout"
+.line	806	gettable     r18   r11  k110 ; k110 = "system"
+.line	806	gettable     r18   r18  k141 ; k141 = "speed_test_gap"
+.line	806	settable     r17  k141   r18 ; k141 = "speed_test_gap"
+.line	796	call         r15     3     1
+.line	809	getupval     r15    u1
+.line	809	self         r15   r15   k74 ; k74 = "set_load_text"
+.line	809	gettabup     r17    u0   k75 ; k75 = "TRSTR"
+.line	809	gettable     r17   r17  k142 ; k142 = "test_cdn_speed"
+.line	809	call         r15     3     1
+.line	811	getupval     r15   u10
+.line	811	self         r15   r15  k143 ; k143 = "select_configs_cdn"
+.line	811	move         r17    r3
+.line	811	move         r18   r13
+.line	811	move         r19   r14
+.line	811	call         r15     5     2
+.line	811	test         r15     1
+.line	811	jmp            0  l619
+.line	813	gettabup     r15    u0   k22 ; k22 = "log"
+.line	813	gettable     r15   r15   k84 ; k84 = "error"
+.line	813	loadk        r16  k144 ; k144 = "failed select config" (truncated)
+.line	813	call         r15     2     1
+.line	815	gettabup     r15    u0    k3 ; k3 = "application"
+.line	815	gettable     r15   r15   k33 ; k33 = "stat"
+.line	815	self         r15   r15   k38 ; k38 = "send_event"
+.line	815	loadk        r17   k39 ; k39 = "app_start"
+.line	815	newtable     r18     0     4
+.line	816	settable     r18   k40    r3 ; k40 = "k1"
+.line	817	gettabup     r19    u0    k3 ; k3 = "application"
+.line	817	gettable     r19   r19   k37 ; k37 = "get_start_time"
+.line	817	call         r19     1     2
+.line	817	settable     r18   k41   r19 ; k41 = "count"
+.line	818	settable     r18   k42  k145 ; k145 = "restart"
+.line	819	settable     r18  k101  k146 ; k146 = "remote_cdn_fail"
+.line	815	call         r15     4     1
+.line	822	gettabup     r15    u0    k3 ; k3 = "application"
+.line	822	gettable     r15   r15    k4 ; k4 = "app"
+.line	822	self         r15   r15  k147 ; k147 = "Restart"
+.line	822	call         r15     2     1
+.line	823	return        r0     1
+.label	l619
+.line	826	getupval     r15    u1
+.line	826	self         r15   r15   k74 ; k74 = "set_load_text"
+.line	826	gettabup     r17    u0   k75 ; k75 = "TRSTR"
+.line	826	gettable     r17   r17   k76 ; k76 = "update_check"
+.line	826	call         r15     3     1
+.line	828	getupval     r15   u10
+.line	828	self         r15   r15  k148 ; k148 = "load_remote_files"
+.line	828	move         r17    r3
+.line	828	move         r18   r13
+.line	828	move         r19   r14
+.line	828	call         r15     5     2
+.line	828	test         r15     1
+.line	828	jmp            0  l673
+.line	830	gettabup     r15    u0   k22 ; k22 = "log"
+.line	830	gettable     r15   r15   k84 ; k84 = "error"
+.line	830	loadk        r16  k149 ; k149 = "failed update remote" (truncated)
+.line	830	call         r15     2     1
+.line	832	gettabup     r15    u0    k3 ; k3 = "application"
+.line	832	gettable     r15   r15   k33 ; k33 = "stat"
+.line	832	self         r15   r15   k38 ; k38 = "send_event"
+.line	832	loadk        r17   k39 ; k39 = "app_start"
+.line	832	newtable     r18     0     4
+.line	833	settable     r18   k40    r3 ; k40 = "k1"
+.line	834	gettabup     r19    u0    k3 ; k3 = "application"
+.line	834	gettable     r19   r19   k37 ; k37 = "get_start_time"
+.line	834	call         r19     1     2
+.line	834	settable     r18   k41   r19 ; k41 = "count"
+.line	835	settable     r18   k42  k145 ; k145 = "restart"
+.line	836	settable     r18  k101  k150 ; k150 = "remote_files_fail"
+.line	832	call         r15     4     1
+.line	839	gettabup     r15    u0    k3 ; k3 = "application"
+.line	839	gettable     r15   r15    k4 ; k4 = "app"
+.line	839	self         r15   r15  k147 ; k147 = "Restart"
+.line	839	call         r15     2     1
+.line	840	return        r0     1
+.line	841	jmp            0  l673
+.label	l655
+.line	844	gettabup     r15    u0    k3 ; k3 = "application"
+.line	844	gettable     r15   r15   k33 ; k33 = "stat"
+.line	844	self         r15   r15   k38 ; k38 = "send_event"
+.line	844	loadk        r17   k39 ; k39 = "app_start"
+.line	844	newtable     r18     0     4
+.line	845	settable     r18   k40    r3 ; k40 = "k1"
+.line	846	gettabup     r19    u0    k3 ; k3 = "application"
+.line	846	gettable     r19   r19   k37 ; k37 = "get_start_time"
+.line	846	call         r19     1     2
+.line	846	settable     r18   k41   r19 ; k41 = "count"
+.line	847	settable     r18   k42  k145 ; k145 = "restart"
+.line	848	settable     r18  k101  k151 ; k151 = "state"
+.line	844	call         r15     4     1
+.line	851	gettabup     r15    u0    k3 ; k3 = "application"
+.line	851	gettable     r15   r15    k4 ; k4 = "app"
+.line	851	self         r15   r15  k147 ; k147 = "Restart"
+.line	851	call         r15     2     1
+.line	852	return        r0     1
+.label	l673
+.line	854	settabup     u10   k77   k32 ; k32 = nil
+.label	l674
+.line	856	getupval     r15    u1
+.line	856	self         r15   r15   k88 ; k88 = "show_complete"
+.line	856	call         r15     2     2
+.line	856	test         r15     1
+.line	856	jmp            0  l686
+.line	857	gettabup     r15    u0    k5 ; k5 = "coroutine"
+.line	857	gettable     r15   r15    k6 ; k6 = "yield"
+.line	857	call         r15     1     1
+.line	858	getupval     r15    u1
+.line	858	self         r15   r15   k28 ; k28 = "process_logo"
+.line	858	call         r15     2     1
+.line	858	jmp            0  l674
+.label	l686
+.line	861	getupval     r15    u1
+.line	861	self         r15   r15   k74 ; k74 = "set_load_text"
+.line	861	gettabup     r17    u0   k75 ; k75 = "TRSTR"
+.line	861	gettable     r17   r17  k152 ; k152 = "start"
+.line	861	call         r15     3     1
+.line	862	getupval     r15    u1
+.line	862	self         r15   r15  k153 ; k153 = "set_progress"
+.line	862	loadk        r17  k154 ; k154 = 95
+.line	862	call         r15     3     1
+.line	863	getupval     r15    u1
+.line	863	self         r15   r15  k155 ; k155 = "show_version"
+.line	863	gettabup     r17   u11  k156 ; k156 = "host"
+.line	863	call         r17     1     2
+.line	863	loadk        r18  k157 ; k157 = "/"
+.line	863	gettabup     r19   u11  k158 ; k158 = "static"
+.line	863	call         r19     1     2
+.line	863	concat       r17   r17   r19
+.line	863	call         r15     3     1
+.line	865	gettabup     r15    u0    k5 ; k5 = "coroutine"
+.line	865	gettable     r15   r15    k6 ; k6 = "yield"
+.line	865	call         r15     1     1
+.line	867	gettabup     r15    u0  k159 ; k159 = "Application"
+.line	867	gettable     r15   r15    k1 ; k1 = 3
+.line	867	gettable     r15   r15  k160 ; k160 = "StoreCache"
+.line	867	test         r15     0
+.line	867	jmp            0  l716
+.line	868	gettabup     r15    u0    k3 ; k3 = "application"
+.line	868	gettable     r15   r15    k4 ; k4 = "app"
+.line	868	self         r15   r15  k160 ; k160 = "StoreCache"
+.line	868	call         r15     2     1
+.label	l716
+.line	871	getupval     r15    u1
+.line	871	self         r15   r15  k161 ; k161 = "destroy"
+.line	871	call         r15     2     2
+.line	872	gettabup     r16    u0   k22 ; k22 = "log"
+.line	872	gettable     r16   r16   k23 ; k23 = "info"
+.line	872	loadk        r17   k98 ; k98 = "[loader]"
+.line	872	loadk        r18  k162 ; k162 = "complete"
+.line	872	call         r16     3     1
+.line	875	gettabup     r16    u0    k3 ; k3 = "application"
+.line	875	gettable     r16   r16   k33 ; k33 = "stat"
+.line	875	self         r16   r16   k38 ; k38 = "send_event"
+.line	875	loadk        r18   k39 ; k39 = "app_start"
+.line	875	newtable     r19     0     5
+.line	876	settable     r19   k40    r3 ; k40 = "k1"
+.line	877	gettabup     r20    u0    k3 ; k3 = "application"
+.line	877	gettable     r20   r20   k37 ; k37 = "get_start_time"
+.line	877	call         r20     1     2
+.line	877	settable     r19   k41   r20 ; k41 = "count"
+.line	878	settable     r19   k42  k163 ; k163 = "static_ready"
+.line	879	gettable     r20   r13  k165 ; k165 = "total_files_size"
+.line	879	test         r20     1
+.line	879	jmp            0  l739
+.line	879	loadk        r20   k26 ; k26 = 0
+.label	l739
+.line	879	settable     r19  k164   r20 ; k164 = "value"
+.line	880	gettable     r20   r13  k167 ; k167 = "total_files_count"
+.line	880	test         r20     1
+.line	880	jmp            0  l744
+.line	880	loadk        r20   k26 ; k26 = 0
+.label	l744
+.line	880	settable     r19  k166   r20 ; k166 = "count2"
+.line	875	call         r16     4     1
+.line	883	gettabup     r16    u0  k168 ; k168 = "xpcall"
+.line	901	closure      r17   f11
+.line	901	getupval     r18   u13
+.line	883	call         r16     3     3
+.line	902	test         r16     1
+.line	902	jmp            0  l761
+.line	903	gettabup     r18    u0   k22 ; k22 = "log"
+.line	903	gettable     r18   r18   k84 ; k84 = "error"
+.line	903	loadk        r19  k169 ; k169 = "app start error"
+.line	903	move         r20   r17
+.line	903	call         r18     3     1
+.line	904	getupval     r18    u3
+.line	904	move         r19   r17
+.line	904	call         r18     2     1
+.line	905	return        r0     1
+.label	l761
+.line	908	gettabup     r18    u0    k3 ; k3 = "application"
+.line	908	gettable     r18   r18   k33 ; k33 = "stat"
+.line	908	self         r18   r18   k38 ; k38 = "send_event"
+.line	908	loadk        r20   k39 ; k39 = "app_start"
+.line	908	newtable     r21     0     3
+.line	909	settable     r21   k40    r3 ; k40 = "k1"
+.line	910	gettabup     r22    u0    k3 ; k3 = "application"
+.line	910	gettable     r22   r22   k37 ; k37 = "get_start_time"
+.line	910	call         r22     1     2
+.line	910	settable     r21   k41   r22 ; k41 = "count"
+.line	911	settable     r21   k42  k170 ; k170 = "started"
+.line	908	call         r18     4     1
+.line	915	return        r0     1
+.line	915	jmp           12  l274
+.line	916	jmp           12  l274
+.line	916	jmp            0  l274
+.line	921	return        r0     1
+
+.function	main/f22/f0
+
+.linedefined	591
+.lastlinedefined	595
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	false
+
+.constant	k0	"process_logo"
+.constant	k1	"coroutine"
+.constant	k2	"yield"
+
+.label	l1
+.line	592	getupval      r0    u0
+.line	592	self          r0    r0    k0 ; k0 = "process_logo"
+.line	592	call          r0     2     2
+.line	592	test          r0     1
+.line	592	jmp            0   l10
+.line	593	gettabup      r0    u1    k1 ; k1 = "coroutine"
+.line	593	gettable      r0    r0    k2 ; k2 = "yield"
+.line	593	call          r0     1     1
+.line	593	jmp            0    l1
+.label	l10
+.line	595	return        r0     1
+
+.function	main/f22/f1
+
+.linedefined	597
+.lastlinedefined	607
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	false
+.upvalue	null	9	true
+.upvalue	null	6	false
+
+.constant	k0	"process_logo"
+.constant	k1	"coroutine"
+.constant	k2	"yield"
+.constant	k3	"application"
+.constant	k4	"get_start_time"
+.constant	k5	"logo_full_time"
+.constant	k6	1000
+.constant	k7	"busy"
+.constant	k8	"show"
+
+.label	l1
+.line	598	getupval      r0    u0
+.line	598	self          r0    r0    k0 ; k0 = "process_logo"
+.line	598	call          r0     2     2
+.line	598	test          r0     1
+.line	598	jmp            0   l10
+.line	599	gettabup      r0    u1    k1 ; k1 = "coroutine"
+.line	599	gettable      r0    r0    k2 ; k2 = "yield"
+.line	599	call          r0     1     1
+.line	599	jmp            0    l1
+.label	l10
+.line	601	getupval      r0    u2
+.line	601	test          r0     0
+.line	601	jmp            0   l27
+.line	602	gettabup      r0    u1    k3 ; k3 = "application"
+.line	602	gettable      r0    r0    k4 ; k4 = "get_start_time"
+.line	602	call          r0     1     2
+.line	603	getupval      r1    u3
+.line	603	gettabup      r2    u0    k5 ; k5 = "logo_full_time"
+.line	603	mul           r2    r2    k6 ; k6 = 1000
+.line	603	add           r1    r1    r2
+.line	603	lt             0    r1    r0
+.line	603	jmp            0   l27
+.line	604	gettabup      r0    u0    k7 ; k7 = "busy"
+.line	604	self          r0    r0    k8 ; k8 = "show"
+.line	604	call          r0     2     1
+.line	605	loadbool      r0     0     0
+.line	605	setupval      r0    u2
+.label	l27
+.line	607	return        r0     1
+
+.function	main/f22/f2
+
+.linedefined	697
+.lastlinedefined	700
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	1	false
+
+.constant	k0	"busy"
+.constant	k1	"hide"
+.constant	k2	"reset_progress"
+
+.line	698	gettabup      r1    u0    k0 ; k0 = "busy"
+.line	698	self          r1    r1    k1 ; k1 = "hide"
+.line	698	call          r1     2     1
+.line	699	getupval      r1    u0
+.line	699	self          r1    r1    k2 ; k2 = "reset_progress"
+.line	699	call          r1     2     1
+.line	700	return        r0     1
+
+.function	main/f22/f3
+
+.linedefined	701
+.lastlinedefined	704
+.numparams	3
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	13	true
+
+.constant	k0	"total_files_size"
+.constant	k1	0
+.constant	k2	"total_files_count"
+
+.line	702	testset       r3    r1     1
+.line	702	jmp            0    l4
+.line	702	loadk         r3    k1 ; k1 = 0
+.label	l4
+.line	702	settabup      u0    k0    r3 ; k0 = "total_files_size"
+.line	703	testset       r3    r2     1
+.line	703	jmp            0    l8
+.line	703	loadk         r3    k1 ; k1 = 0
+.label	l8
+.line	703	settabup      u0    k2    r3 ; k2 = "total_files_count"
+.line	704	return        r0     1
+
+.function	main/f22/f4
+
+.linedefined	705
+.lastlinedefined	709
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	13	true
+
+.constant	k0	"stage_count"
+.constant	k1	"stage"
+.constant	k2	nil
+.constant	k3	"next_stage"
+
+.line	706	settabup      u0    k0    r1 ; k0 = "stage_count"
+.line	707	settabup      u0    k1    k2 ; k2 = nil
+.line	708	getupval      r2    u0
+.line	708	self          r2    r2    k3 ; k3 = "next_stage"
+.line	708	call          r2     2     1
+.line	709	return        r0     1
+
+.function	main/f22/f5
+
+.linedefined	710
+.lastlinedefined	719
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	13	true
+
+.constant	k0	"stage_count"
+.constant	k1	"stage"
+.constant	k2	0
+.constant	k3	1
+.constant	k4	"stage_changed"
+.constant	k5	true
+
+.line	711	gettabup      r1    u0    k0 ; k0 = "stage_count"
+.line	711	test          r1     1
+.line	711	jmp            0    l5
+.line	712	return        r0     1
+.label	l5
+.line	714	gettabup      r1    u0    k1 ; k1 = "stage"
+.line	714	test          r1     1
+.line	714	jmp            0    l9
+.line	715	settabup      u0    k1    k2 ; k2 = 0
+.label	l9
+.line	717	gettabup      r1    u0    k1 ; k1 = "stage"
+.line	717	add           r1    r1    k3 ; k3 = 1
+.line	717	settabup      u0    k1    r1 ; k1 = "stage"
+.line	718	settabup      u0    k4    k5 ; k5 = true
+.line	719	return        r0     1
+
+.function	main/f22/f6
+
+.linedefined	720
+.lastlinedefined	727
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	13	true
+.upvalue	null	0	false
+.upvalue	null	1	false
+
+.constant	k0	"stage"
+.constant	k1	"tostring"
+.constant	k2	"/"
+.constant	k3	"stage_count"
+.constant	k4	" "
+.constant	k5	"string"
+.constant	k6	"gsub"
+.constant	k7	"TRSTR"
+.constant	k8	"update_stage"
+.constant	k9	"%${(.-)}"
+.constant	k10	"set_stage_text"
+
+.line	721	gettabup      r3    u0    k0 ; k0 = "stage"
+.line	721	test          r3     1
+.line	721	jmp            0    l5
+.line	722	return        r0     1
+.label	l5
+.line	724	newtable      r3     0     1
+.line	724	gettabup      r4    u1    k1 ; k1 = "tostring"
+.line	724	gettabup      r5    u0    k0 ; k0 = "stage"
+.line	724	call          r4     2     2
+.line	724	loadk         r5    k2 ; k2 = "/"
+.line	724	gettabup      r6    u1    k1 ; k1 = "tostring"
+.line	724	gettabup      r7    u0    k3 ; k3 = "stage_count"
+.line	724	call          r6     2     2
+.line	724	loadk         r7    k4 ; k4 = " "
+.line	724	concat        r4    r4    r7
+.line	724	settable      r3    k0    r4 ; k0 = "stage"
+.line	725	gettabup      r4    u1    k5 ; k5 = "string"
+.line	725	gettable      r4    r4    k6 ; k6 = "gsub"
+.line	725	gettabup      r5    u1    k7 ; k7 = "TRSTR"
+.line	725	gettable      r5    r5    k8 ; k8 = "update_stage"
+.line	725	loadk         r6    k9 ; k9 = "%${(.-)}"
+.line	725	closure       r7    f0
+.line	725	call          r4     4     2
+.line	726	getupval      r5    u2
+.line	726	self          r5    r5   k10 ; k10 = "set_stage_text"
+.line	726	move          r7    r4
+.line	726	call          r5     3     1
+.line	727	return        r0     1
+
+.function	main/f22/f6/f0
+
+.linedefined	725
+.lastlinedefined	725
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	""
+
+.line	725	gettabup      r1    u0    r0
+.line	725	test          r1     1
+.line	725	jmp            0    l5
+.line	725	loadk         r1    k0 ; k0 = ""
+.label	l5
+.line	725	return        r1     2
+.line	725	return        r0     1
+
+.function	main/f22/f7
+
+.linedefined	729
+.lastlinedefined	745
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	13	true
+.upvalue	null	1	false
+.upvalue	null	0	false
+
+.constant	k0	"stage_changed"
+.constant	k1	false
+.constant	k2	"progress_value"
+.constant	k3	0
+.constant	k4	"set_progress"
+.constant	k5	15360
+.constant	k6	"set_load_text"
+.constant	k7	"string"
+.constant	k8	"format"
+.constant	k9	"%0.1f/%0.1fMb"
+.constant	k10	1048576
+.constant	k11	95
+.constant	k12	"stage"
+.constant	k13	"stage_count"
+.constant	k14	100
+.constant	k15	"update_stage"
+
+.line	730	gettabup      r3    u0    k0 ; k0 = "stage_changed"
+.line	730	test          r3     0
+.line	730	jmp            0   l10
+.line	731	settabup      u0    k0    k1 ; k1 = false
+.line	732	settabup      u1    k2    k3 ; k3 = 0
+.line	733	getupval      r3    u1
+.line	733	self          r3    r3    k4 ; k4 = "set_progress"
+.line	733	loadk         r5    k3 ; k3 = 0
+.line	733	call          r3     3     1
+.label	l10
+.line	735	lt             0    k5    r2 ; k5 = 15360
+.line	735	jmp            0   l39
+.line	736	getupval      r3    u1
+.line	736	self          r3    r3    k6 ; k6 = "set_load_text"
+.line	736	gettabup      r5    u2    k7 ; k7 = "string"
+.line	736	gettable      r5    r5    k8 ; k8 = "format"
+.line	736	loadk         r6    k9 ; k9 = "%0.1f/%0.1fMb"
+.line	736	div           r7    r1   k10 ; k10 = 1048576
+.line	736	div           r8    r2   k10 ; k10 = 1048576
+.line	736	call          r5     4     2
+.line	736	loadbool      r6     1     0
+.line	736	call          r3     4     1
+.line	738	loadk         r3   k11 ; k11 = 95
+.line	739	gettabup      r4    u0   k12 ; k12 = "stage"
+.line	739	test          r4     0
+.line	739	jmp            0   l34
+.line	739	gettabup      r4    u0   k13 ; k13 = "stage_count"
+.line	739	test          r4     0
+.line	739	jmp            0   l34
+.line	739	gettabup      r4    u0   k12 ; k12 = "stage"
+.line	739	gettabup      r5    u0   k13 ; k13 = "stage_count"
+.line	739	lt             0    r4    r5
+.line	739	jmp            0   l34
+.line	740	loadk         r3   k14 ; k14 = 100
+.label	l34
+.line	742	getupval      r4    u1
+.line	742	self          r4    r4    k4 ; k4 = "set_progress"
+.line	742	mul           r6    r3    r1
+.line	742	div           r6    r6    r2
+.line	742	call          r4     3     1
+.label	l39
+.line	744	self          r3    r0   k15 ; k15 = "update_stage"
+.line	744	move          r5    r1
+.line	744	move          r6    r2
+.line	744	call          r3     4     1
+.line	745	return        r0     1
+
+.function	main/f22/f8
+
+.linedefined	747
+.lastlinedefined	752
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	false
+
+.constant	k0	0
+.constant	k1	"set_load_text"
+.constant	k2	"TRSTR"
+.constant	k3	"start"
+.constant	k4	"set_progress"
+.constant	k5	100
+
+.line	748	lt             0    k0    r2 ; k0 = 0
+.line	748	jmp            0   l13
+.line	749	getupval      r3    u0
+.line	749	self          r3    r3    k1 ; k1 = "set_load_text"
+.line	749	gettabup      r5    u1    k2 ; k2 = "TRSTR"
+.line	749	gettable      r5    r5    k3 ; k3 = "start"
+.line	749	call          r3     3     1
+.line	750	getupval      r3    u0
+.line	750	self          r3    r3    k4 ; k4 = "set_progress"
+.line	750	mul           r5    k5    r1 ; k5 = 100
+.line	750	div           r5    r5    r2
+.line	750	call          r3     3     1
+.label	l13
+.line	752	return        r0     1
+
+.function	main/f22/f9
+
+.linedefined	754
+.lastlinedefined	759
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	false
+
+.constant	k0	"show_system_error"
+.constant	k1	"text"
+.constant	k2	"TRSTR"
+.constant	k3	"download_error"
+.constant	k4	"button"
+.constant	k5	"try_again"
+.constant	k6	"feedback"
+
+.line	755	getupval      r2    u0
+.line	755	self          r2    r2    k0 ; k0 = "show_system_error"
+.line	755	newtable      r4     0     3
+.line	756	gettabup      r5    u1    k2 ; k2 = "TRSTR"
+.line	756	testset       r6    r1     1
+.line	756	jmp            0    l8
+.line	756	loadk         r6    k3 ; k3 = "download_error"
+.label	l8
+.line	756	gettable      r5    r5    r6
+.line	756	settable      r4    k1    r5 ; k1 = "text"
+.line	757	gettabup      r5    u1    k2 ; k2 = "TRSTR"
+.line	757	gettable      r5    r5    k5 ; k5 = "try_again"
+.line	757	settable      r4    k4    r5 ; k4 = "button"
+.line	758	gettabup      r5    u1    k2 ; k2 = "TRSTR"
+.line	758	gettable      r5    r5    k6 ; k6 = "feedback"
+.line	758	settable      r4    k6    r5 ; k6 = "feedback"
+.line	755	call          r2     3     1
+.line	759	return        r0     1
+
+.function	main/f22/f10
+
+.linedefined	761
+.lastlinedefined	774
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	"show_error"
+.constant	k1	"text"
+.constant	k2	"TRSTR"
+.constant	k3	"version_too_old"
+.constant	k4	"button"
+.constant	k5	"ok"
+.constant	k6	"application"
+.constant	k7	"app"
+.constant	k8	"OpenURL"
+.constant	k9	"stat"
+.constant	k10	"send_event"
+.constant	k11	"app_start"
+.constant	k12	"k1"
+.constant	k13	"count"
+.constant	k14	"get_start_time"
+.constant	k15	"k2"
+.constant	k16	"restart"
+.constant	k17	"k3"
+.constant	k18	"version_low"
+.constant	k19	"Restart"
+
+.line	762	getupval      r2    u0
+.line	762	self          r2    r2    k0 ; k0 = "show_error"
+.line	762	newtable      r4     0     2
+.line	762	gettabup      r5    u1    k2 ; k2 = "TRSTR"
+.line	762	gettable      r5    r5    k3 ; k3 = "version_too_old"
+.line	762	settable      r4    k1    r5 ; k1 = "text"
+.line	762	gettabup      r5    u1    k2 ; k2 = "TRSTR"
+.line	762	gettable      r5    r5    k5 ; k5 = "ok"
+.line	762	settable      r4    k4    r5 ; k4 = "button"
+.line	762	call          r2     3     1
+.line	763	test          r1     0
+.line	763	jmp            0   l18
+.line	763	gettabup      r2    u1    k6 ; k6 = "application"
+.line	763	gettable      r2    r2    k7 ; k7 = "app"
+.line	763	self          r2    r2    k8 ; k8 = "OpenURL"
+.line	763	move          r4    r1
+.line	763	call          r2     3     1
+.label	l18
+.line	766	gettabup      r2    u1    k6 ; k6 = "application"
+.line	766	gettable      r2    r2    k9 ; k9 = "stat"
+.line	766	self          r2    r2   k10 ; k10 = "send_event"
+.line	766	loadk         r4   k11 ; k11 = "app_start"
+.line	766	newtable      r5     0     4
+.line	767	getupval      r6    u2
+.line	767	settable      r5   k12    r6 ; k12 = "k1"
+.line	768	gettabup      r6    u1    k6 ; k6 = "application"
+.line	768	gettable      r6    r6   k14 ; k14 = "get_start_time"
+.line	768	call          r6     1     2
+.line	768	settable      r5   k13    r6 ; k13 = "count"
+.line	769	settable      r5   k15   k16 ; k16 = "restart"
+.line	770	settable      r5   k17   k18 ; k18 = "version_low"
+.line	766	call          r2     4     1
+.line	773	gettabup      r2    u1    k6 ; k6 = "application"
+.line	773	gettable      r2    r2    k7 ; k7 = "app"
+.line	773	self          r2    r2   k19 ; k19 = "Restart"
+.line	773	call          r2     2     1
+.line	774	return        r0     1
+
+.function	main/f22/f11
+
+.linedefined	883
+.lastlinedefined	901
+.numparams	0
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	11	true
+.upvalue	null	15	true
+.upvalue	null	12	false
+.upvalue	null	1	false
+.upvalue	null	3	true
+
+.constant	k0	"dofile"
+.constant	k1	"client/main.lua"
+.constant	k2	"start_game"
+.constant	k3	"present"
+.constant	k4	"show_popup"
+.constant	k5	"log"
+.constant	k6	"debug"
+.constant	k7	"restart app"
+.constant	k8	"application"
+.constant	k9	"stat"
+.constant	k10	"send_event"
+.constant	k11	"app_start"
+.constant	k12	"k1"
+.constant	k13	"count"
+.constant	k14	"get_start_time"
+.constant	k15	"k2"
+.constant	k16	"restart"
+.constant	k17	"k3"
+.constant	k18	"app"
+.constant	k19	"Restart"
+
+.line	884	gettabup      r0    u0    k0 ; k0 = "dofile"
+.line	884	loadk         r1    k1 ; k1 = "client/main.lua"
+.line	884	call          r0     2     1
+.line	885	gettabup      r0    u0    k2 ; k2 = "start_game"
+.line	885	getupval      r1    u1
+.line	885	getupval      r2    u2
+.line	885	call          r0     3     2
+.line	886	test          r0     1
+.line	886	jmp            0   l12
+.line	887	loadbool      r1     0     0
+.line	887	setupval      r1    u3
+.label	l12
+.line	889	test          r0     0
+.line	889	jmp            0   l43
+.line	890	getupval      r1    u4
+.line	890	self          r1    r1    k3 ; k3 = "present"
+.line	890	call          r1     2     1
+.line	891	getupval      r1    u4
+.line	891	self          r1    r1    k4 ; k4 = "show_popup"
+.line	891	move          r3    r0
+.line	891	call          r1     3     1
+.line	892	gettabup      r1    u0    k5 ; k5 = "log"
+.line	892	gettable      r1    r1    k6 ; k6 = "debug"
+.line	892	loadk         r2    k7 ; k7 = "restart app"
+.line	892	call          r1     2     1
+.line	893	gettabup      r1    u0    k8 ; k8 = "application"
+.line	893	gettable      r1    r1    k9 ; k9 = "stat"
+.line	893	self          r1    r1   k10 ; k10 = "send_event"
+.line	893	loadk         r3   k11 ; k11 = "app_start"
+.line	893	newtable      r4     0     4
+.line	894	getupval      r5    u5
+.line	894	settable      r4   k12    r5 ; k12 = "k1"
+.line	895	gettabup      r5    u0    k8 ; k8 = "application"
+.line	895	gettable      r5    r5   k14 ; k14 = "get_start_time"
+.line	895	call          r5     1     2
+.line	895	settable      r4   k13    r5 ; k13 = "count"
+.line	896	settable      r4   k15   k16 ; k16 = "restart"
+.line	897	settable      r4   k17    k2 ; k2 = "start_game"
+.line	893	call          r1     4     1
+.line	899	gettabup      r1    u0    k8 ; k8 = "application"
+.line	899	gettable      r1    r1   k18 ; k18 = "app"
+.line	899	self          r1    r1   k19 ; k19 = "Restart"
+.line	899	call          r1     2     1
+.label	l43
+.line	901	return        r0     1
+
+.function	main/f23
+
+.linedefined	923
+.lastlinedefined	935
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	25	true
+.upvalue	null	19	true
+.upvalue	null	21	true
+
+.constant	k0	"xpcall"
+.constant	k1	"log"
+.constant	k2	"error"
+.constant	k3	"app loader error"
+.constant	k4	"application"
+.constant	k5	"app"
+.constant	k6	"RemoveCached"
+.constant	k7	"loader.nxp"
+.constant	k8	"content.json"
+.constant	k9	"profile"
+.constant	k10	"content_hash"
+.constant	k11	nil
+
+.line	924	gettabup      r0    u0    k0 ; k0 = "xpcall"
+.line	924	getupval      r1    u1
+.line	924	getupval      r2    u2
+.line	924	call          r0     3     3
+.line	925	test          r0     1
+.line	925	jmp            0   l29
+.line	926	gettabup      r2    u0    k1 ; k1 = "log"
+.line	926	gettable      r2    r2    k2 ; k2 = "error"
+.line	926	loadk         r3    k3 ; k3 = "app loader error"
+.line	926	move          r4    r1
+.line	926	call          r2     3     1
+.line	928	gettabup      r2    u0    k4 ; k4 = "application"
+.line	928	gettable      r2    r2    k5 ; k5 = "app"
+.line	928	self          r2    r2    k6 ; k6 = "RemoveCached"
+.line	928	loadk         r4    k7 ; k7 = "loader.nxp"
+.line	928	call          r2     3     1
+.line	929	gettabup      r2    u0    k4 ; k4 = "application"
+.line	929	gettable      r2    r2    k5 ; k5 = "app"
+.line	929	self          r2    r2    k6 ; k6 = "RemoveCached"
+.line	929	loadk         r4    k8 ; k8 = "content.json"
+.line	929	call          r2     3     1
+.line	930	gettabup      r2    u0    k4 ; k4 = "application"
+.line	930	gettable      r2    r2    k9 ; k9 = "profile"
+.line	930	settable      r2   k10   k11 ; k11 = nil
+.line	932	getupval      r2    u3
+.line	932	move          r3    r1
+.line	932	call          r2     2     1
+.line	933	return        r0     1
+.label	l29
+.line	935	return        r0     1
+
+.function	main/f24
+
+.linedefined	937
+.lastlinedefined	946
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"string"
+.constant	k1	"rep"
+.constant	k2	"="
+.constant	k3	"len"
+.constant	k4	4
+.constant	k5	5
+.constant	k6	"gsub"
+.constant	k7	"%-"
+.constant	k8	"+"
+.constant	k9	"_"
+.constant	k10	"/"
+.constant	k11	","
+
+.line	940	move          r1    r0
+.line	940	gettabup      r2    u0    k0 ; k0 = "string"
+.line	940	gettable      r2    r2    k1 ; k1 = "rep"
+.line	940	loadk         r3    k2 ; k2 = "="
+.line	940	self          r4    r0    k3 ; k3 = "len"
+.line	940	call          r4     2     2
+.line	940	mod           r4    r4    k4 ; k4 = 4
+.line	940	sub           r4    k5    r4 ; k5 = 5
+.line	940	call          r2     3     2
+.line	940	concat        r0    r1    r2
+.line	943	self          r1    r0    k6 ; k6 = "gsub"
+.line	943	loadk         r3    k7 ; k7 = "%-"
+.line	943	loadk         r4    k8 ; k8 = "+"
+.line	943	call          r1     4     2
+.line	943	self          r1    r1    k6 ; k6 = "gsub"
+.line	943	loadk         r3    k9 ; k9 = "_"
+.line	943	loadk         r4   k10 ; k10 = "/"
+.line	943	call          r1     4     2
+.line	943	self          r1    r1    k6 ; k6 = "gsub"
+.line	943	loadk         r3   k11 ; k11 = ","
+.line	943	loadk         r4    k2 ; k2 = "="
+.line	943	call          r1     4     2
+.line	943	move          r0    r1
+.line	945	return        r0     2
+.line	946	return        r0     1
+
+.function	main/f25
+
+.linedefined	948
+.lastlinedefined	966
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	26	true
+.upvalue	null	0	false
+
+.constant	k0	"json"
+.constant	k1	"decode"
+.constant	k2	"Sandbox"
+.constant	k3	"utils"
+.constant	k4	"Base64Decode"
+.constant	k5	"application"
+.constant	k6	"profile"
+.constant	k7	"deep_link_action"
+.constant	k8	"stat"
+.constant	k9	"send_event"
+.constant	k10	"app_start"
+.constant	k11	"k1"
+.constant	k12	"seq"
+.constant	k13	"count"
+.constant	k14	"get_start_time"
+.constant	k15	"k2"
+.constant	k16	"k3"
+.constant	k17	"cmd"
+.constant	k18	"invite"
+.constant	k19	"log"
+.constant	k20	"debug"
+.constant	k21	"failed decode:"
+
+.line	949	getupval      r1    u0
+.line	949	move          r2    r0
+.line	949	call          r1     2     2
+.line	950	gettabup      r2    u1    k0 ; k0 = "json"
+.line	950	gettable      r2    r2    k1 ; k1 = "decode"
+.line	950	gettabup      r3    u1    k2 ; k2 = "Sandbox"
+.line	950	gettable      r3    r3    k3 ; k3 = "utils"
+.line	950	gettable      r3    r3    k4 ; k4 = "Base64Decode"
+.line	950	move          r4    r1
+.line	950	call          r3     2     0
+.line	950	call          r2     0     3
+.line	951	test          r2     0
+.line	951	jmp            0   l42
+.line	952	gettabup      r4    u1    k5 ; k5 = "application"
+.line	952	gettable      r4    r4    k6 ; k6 = "profile"
+.line	952	settable      r4    k7    r2 ; k7 = "deep_link_action"
+.line	953	gettabup      r4    u1    k5 ; k5 = "application"
+.line	953	gettable      r4    r4    k8 ; k8 = "stat"
+.line	953	self          r4    r4    k9 ; k9 = "send_event"
+.line	953	loadk         r6   k10 ; k10 = "app_start"
+.line	953	newtable      r7     0     4
+.line	954	gettabup      r8    u1   k12 ; k12 = "seq"
+.line	954	settable      r7   k11    r8 ; k11 = "k1"
+.line	955	gettabup      r8    u1    k5 ; k5 = "application"
+.line	955	gettable      r8    r8   k14 ; k14 = "get_start_time"
+.line	955	call          r8     1     2
+.line	955	settable      r7   k13    r8 ; k13 = "count"
+.line	956	settable      r7   k15    k7 ; k7 = "deep_link_action"
+.line	957	gettable      r8    r2   k17 ; k17 = "cmd"
+.line	957	settable      r7   k16    r8 ; k16 = "k3"
+.line	953	call          r4     4     1
+.line	959	gettabup      r4    u1    k5 ; k5 = "application"
+.line	959	gettable      r4    r4    k8 ; k8 = "stat"
+.line	959	self          r4    r4    k9 ; k9 = "send_event"
+.line	959	loadk         r6   k18 ; k18 = "invite"
+.line	959	newtable      r7     0     2
+.line	960	settable      r7   k11   k10 ; k10 = "app_start"
+.line	961	gettable      r8    r2   k17 ; k17 = "cmd"
+.line	961	settable      r7   k15    r8 ; k15 = "k2"
+.line	959	call          r4     4     1
+.line	962	jmp            0   l47
+.label	l42
+.line	964	gettabup      r4    u1   k19 ; k19 = "log"
+.line	964	gettable      r4    r4   k20 ; k20 = "debug"
+.line	964	loadk         r5   k21 ; k21 = "failed decode:"
+.line	964	move          r6    r3
+.line	964	call          r4     3     1
+.label	l47
+.line	966	return        r0     1
+
+.function	main/f26
+
+.linedefined	968
+.lastlinedefined	970
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"application"
+.constant	k1	"profile"
+.constant	k2	"deep_link_key"
+
+.line	969	gettabup      r1    u0    k0 ; k0 = "application"
+.line	969	gettable      r1    r1    k1 ; k1 = "profile"
+.line	969	settable      r1    k2    r0 ; k2 = "deep_link_key"
+.line	970	return        r0     1
+
+.function	main/f27
+
+.linedefined	972
+.lastlinedefined	1034
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/loader/main.lua"
+
+.upvalue	null	0	false
+.upvalue	null	26	true
+
+.constant	k0	"require"
+.constant	k1	"loader.url"
+.constant	k2	"parse"
+.constant	k3	"log"
+.constant	k4	"info"
+.constant	k5	"open url"
+.constant	k6	"authority"
+.constant	k7	"path"
+.constant	k8	"change_settings"
+.constant	k9	"pairs"
+.constant	k10	"query"
+.constant	k11	"(nil)"
+.constant	k12	"change:"
+.constant	k13	"application"
+.constant	k14	"profile"
+.constant	k15	"stat"
+.constant	k16	"send_event"
+.constant	k17	"app_start"
+.constant	k18	"k1"
+.constant	k19	"seq"
+.constant	k20	"count"
+.constant	k21	"get_start_time"
+.constant	k22	"k2"
+.constant	k23	"restart"
+.constant	k24	"k3"
+.constant	k25	"app"
+.constant	k26	"Restart"
+.constant	k27	"action"
+.constant	k28	"fragment"
+.constant	k29	"process_deep_link"
+.constant	k30	"/invite/friend"
+.constant	k31	"/invite/alliance"
+.constant	k32	"data"
+.constant	k33	"d"
+.constant	k34	"action_short"
+.constant	k35	"process_short_deep_link"
+.constant	k36	""
+.constant	k37	"/"
+.constant	k38	"restored"
+.constant	k39	"nx"
+.constant	k40	"crypto"
+.constant	k41	"decode"
+.constant	k42	"Sandbox"
+.constant	k43	"utils"
+.constant	k44	"Base64Decode"
+.constant	k45	"json"
+.constant	k46	"server"
+.constant	k47	"change server:"
+.constant	k48	"admin_uid"
+.constant	k49	"user_id"
+.constant	k50	"change user_id:"
+
+.line	973	gettabup      r1    u0    k0 ; k0 = "require"
+.line	973	loadk         r2    k1 ; k1 = "loader.url"
+.line	973	call          r1     2     2
+.line	973	gettable      r1    r1    k2 ; k2 = "parse"
+.line	973	move          r2    r0
+.line	973	call          r1     2     2
+.line	974	gettabup      r2    u0    k3 ; k3 = "log"
+.line	974	gettable      r2    r2    k4 ; k4 = "info"
+.line	974	loadk         r3    k5 ; k5 = "open url"
+.line	974	move          r4    r0
+.line	974	call          r2     3     1
+.line	975	gettabup      r2    u0    k3 ; k3 = "log"
+.line	975	gettable      r2    r2    k4 ; k4 = "info"
+.line	975	loadk         r3    k6 ; k6 = "authority"
+.line	975	gettable      r4    r1    k6 ; k6 = "authority"
+.line	975	call          r2     3     1
+.line	976	gettabup      r2    u0    k3 ; k3 = "log"
+.line	976	gettable      r2    r2    k4 ; k4 = "info"
+.line	976	loadk         r3    k7 ; k7 = "path"
+.line	976	gettable      r4    r1    k7 ; k7 = "path"
+.line	976	call          r2     3     1
+.line	977	gettable      r2    r1    k6 ; k6 = "authority"
+.line	977	eq             0    r2    k8 ; k8 = "change_settings"
+.line	977	jmp            0   l67
+.line	978	gettabup      r2    u0    k3 ; k3 = "log"
+.line	978	gettable      r2    r2    k4 ; k4 = "info"
+.line	978	loadk         r3    k8 ; k8 = "change_settings"
+.line	978	call          r2     2     1
+.line	979	gettabup      r2    u0    k9 ; k9 = "pairs"
+.line	979	gettable      r3    r1   k10 ; k10 = "query"
+.line	979	call          r2     2     4
+.line	979	jmp            0   l46
+.label	l33
+.line	980	move          r7    r6
+.line	981	eq             0    r7   k11 ; k11 = "(nil)"
+.line	981	jmp            0   l37
+.line	982	loadnil       r7     0
+.label	l37
+.line	984	gettabup      r8    u0    k3 ; k3 = "log"
+.line	984	gettable      r8    r8    k4 ; k4 = "info"
+.line	984	loadk         r9   k12 ; k12 = "change:"
+.line	984	move         r10    r5
+.line	984	move         r11    r7
+.line	984	call          r8     4     1
+.line	985	gettabup      r8    u0   k13 ; k13 = "application"
+.line	985	gettable      r8    r8   k14 ; k14 = "profile"
+.line	985	settable      r8    r5    r7
+.label	l46
+.line	979	tforcall      r2     2
+.line	979	tforloop      r4   l33
+.line	987	gettabup      r2    u0   k13 ; k13 = "application"
+.line	987	gettable      r2    r2   k15 ; k15 = "stat"
+.line	987	self          r2    r2   k16 ; k16 = "send_event"
+.line	987	loadk         r4   k17 ; k17 = "app_start"
+.line	987	newtable      r5     0     4
+.line	988	gettabup      r6    u0   k19 ; k19 = "seq"
+.line	988	settable      r5   k18    r6 ; k18 = "k1"
+.line	989	gettabup      r6    u0   k13 ; k13 = "application"
+.line	989	gettable      r6    r6   k21 ; k21 = "get_start_time"
+.line	989	call          r6     1     2
+.line	989	settable      r5   k20    r6 ; k20 = "count"
+.line	990	settable      r5   k22   k23 ; k23 = "restart"
+.line	991	settable      r5   k24    k8 ; k8 = "change_settings"
+.line	987	call          r2     4     1
+.line	993	gettabup      r2    u0   k13 ; k13 = "application"
+.line	993	gettable      r2    r2   k25 ; k25 = "app"
+.line	993	self          r2    r2   k26 ; k26 = "Restart"
+.line	993	call          r2     2     1
+.line	993	jmp            0  l211
+.label	l67
+.line	994	gettable      r2    r1    k6 ; k6 = "authority"
+.line	994	eq             0    r2   k27 ; k27 = "action"
+.line	994	jmp            0   l83
+.line	994	gettable      r2    r1   k28 ; k28 = "fragment"
+.line	994	test          r2     0
+.line	994	jmp            0   l83
+.line	995	gettabup      r2    u0    k3 ; k3 = "log"
+.line	995	gettable      r2    r2    k4 ; k4 = "info"
+.line	995	loadk         r3   k27 ; k27 = "action"
+.line	995	gettable      r4    r1   k28 ; k28 = "fragment"
+.line	995	call          r2     3     1
+.line	996	gettabup      r2    u0   k13 ; k13 = "application"
+.line	996	gettable      r2    r2   k29 ; k29 = "process_deep_link"
+.line	996	gettable      r3    r1   k28 ; k28 = "fragment"
+.line	996	call          r2     2     1
+.line	996	jmp            0  l211
+.label	l83
+.line	997	gettable      r2    r1    k7 ; k7 = "path"
+.line	997	eq             1    r2   k30 ; k30 = "/invite/friend"
+.line	997	jmp            0   l89
+.line	998	gettable      r2    r1    k7 ; k7 = "path"
+.line	998	eq             0    r2   k31 ; k31 = "/invite/alliance"
+.line	998	jmp            0  l124
+.label	l89
+.line	998	gettable      r2    r1   k10 ; k10 = "query"
+.line	998	test          r2     0
+.line	998	jmp            0  l124
+.line	999	gettable      r2    r1   k10 ; k10 = "query"
+.line	999	gettable      r2    r2   k32 ; k32 = "data"
+.line	999	test          r2     0
+.line	999	jmp            0  l108
+.line	1000	gettabup      r2    u0    k3 ; k3 = "log"
+.line	1000	gettable      r2    r2    k4 ; k4 = "info"
+.line	1000	loadk         r3   k27 ; k27 = "action"
+.line	1000	gettable      r4    r1   k10 ; k10 = "query"
+.line	1000	gettable      r4    r4   k32 ; k32 = "data"
+.line	1000	call          r2     3     1
+.line	1001	gettabup      r2    u0   k13 ; k13 = "application"
+.line	1001	gettable      r2    r2   k29 ; k29 = "process_deep_link"
+.line	1001	gettable      r3    r1   k10 ; k10 = "query"
+.line	1001	gettable      r3    r3   k32 ; k32 = "data"
+.line	1001	call          r2     2     1
+.line	1001	jmp            0  l211
+.label	l108
+.line	1002	gettable      r2    r1   k10 ; k10 = "query"
+.line	1002	gettable      r2    r2   k33 ; k33 = "d"
+.line	1002	test          r2     0
+.line	1002	jmp            0  l211
+.line	1003	gettabup      r2    u0    k3 ; k3 = "log"
+.line	1003	gettable      r2    r2    k4 ; k4 = "info"
+.line	1003	loadk         r3   k34 ; k34 = "action_short"
+.line	1003	gettable      r4    r1   k10 ; k10 = "query"
+.line	1003	gettable      r4    r4   k33 ; k33 = "d"
+.line	1003	call          r2     3     1
+.line	1004	gettabup      r2    u0   k13 ; k13 = "application"
+.line	1004	gettable      r2    r2   k35 ; k35 = "process_short_deep_l" (truncated)
+.line	1004	gettable      r3    r1   k10 ; k10 = "query"
+.line	1004	gettable      r3    r3   k33 ; k33 = "d"
+.line	1004	call          r2     2     1
+.line	1005	jmp            0  l211
+.label	l124
+.line	1006	gettable      r2    r1    k6 ; k6 = "authority"
+.line	1006	eq             0    r2   k36 ; k36 = ""
+.line	1006	jmp            0  l211
+.line	1006	gettable      r2    r1    k7 ; k7 = "path"
+.line	1006	eq             1    r2   k36 ; k36 = ""
+.line	1006	jmp            0  l133
+.line	1006	gettable      r2    r1    k7 ; k7 = "path"
+.line	1006	eq             0    r2   k37 ; k37 = "/"
+.line	1006	jmp            0  l211
+.label	l133
+.line	1006	gettable      r2    r1   k10 ; k10 = "query"
+.line	1006	gettable      r2    r2   k32 ; k32 = "data"
+.line	1006	test          r2     0
+.line	1006	jmp            0  l211
+.line	1007	getupval      r2    u1
+.line	1007	gettable      r3    r1   k10 ; k10 = "query"
+.line	1007	gettable      r3    r3   k32 ; k32 = "data"
+.line	1007	call          r2     2     2
+.line	1008	gettabup      r3    u0    k3 ; k3 = "log"
+.line	1008	gettable      r3    r3    k4 ; k4 = "info"
+.line	1008	loadk         r4   k38 ; k38 = "restored"
+.line	1008	move          r5    r2
+.line	1008	call          r3     3     1
+.line	1009	gettabup      r3    u0   k39 ; k39 = "nx"
+.line	1009	gettable      r3    r3   k40 ; k40 = "crypto"
+.line	1009	gettable      r3    r3   k41 ; k41 = "decode"
+.line	1009	gettabup      r4    u0   k42 ; k42 = "Sandbox"
+.line	1009	gettable      r4    r4   k43 ; k43 = "utils"
+.line	1009	gettable      r4    r4   k44 ; k44 = "Base64Decode"
+.line	1009	move          r5    r2
+.line	1009	call          r4     2     0
+.line	1009	call          r3     0     2
+.line	1010	gettabup      r4    u0    k3 ; k3 = "log"
+.line	1010	gettable      r4    r4    k4 ; k4 = "info"
+.line	1010	loadk         r5   k32 ; k32 = "data"
+.line	1010	move          r6    r3
+.line	1010	call          r4     3     1
+.line	1011	test          r3     0
+.line	1011	jmp            0  l167
+.line	1012	gettabup      r4    u0   k45 ; k45 = "json"
+.line	1012	gettable      r4    r4   k41 ; k41 = "decode"
+.line	1012	move          r5    r3
+.line	1012	call          r4     2     2
+.line	1012	move          r3    r4
+.label	l167
+.line	1014	test          r3     0
+.line	1014	jmp            0  l211
+.line	1016	gettable      r4    r3   k46 ; k46 = "server"
+.line	1016	test          r4     0
+.line	1016	jmp            0  l181
+.line	1017	gettabup      r4    u0   k13 ; k13 = "application"
+.line	1017	gettable      r4    r4   k14 ; k14 = "profile"
+.line	1017	gettable      r5    r3   k46 ; k46 = "server"
+.line	1017	settable      r4   k46    r5 ; k46 = "server"
+.line	1018	gettabup      r4    u0    k3 ; k3 = "log"
+.line	1018	gettable      r4    r4    k4 ; k4 = "info"
+.line	1018	loadk         r5   k47 ; k47 = "change server:"
+.line	1018	gettable      r6    r3   k46 ; k46 = "server"
+.line	1018	call          r4     3     1
+.label	l181
+.line	1020	gettable      r4    r3   k48 ; k48 = "admin_uid"
+.line	1020	test          r4     0
+.line	1020	jmp            0  l193
+.line	1021	gettabup      r4    u0   k13 ; k13 = "application"
+.line	1021	gettable      r4    r4   k14 ; k14 = "profile"
+.line	1021	gettable      r5    r3   k48 ; k48 = "admin_uid"
+.line	1021	settable      r4   k49    r5 ; k49 = "user_id"
+.line	1022	gettabup      r4    u0    k3 ; k3 = "log"
+.line	1022	gettable      r4    r4    k4 ; k4 = "info"
+.line	1022	loadk         r5   k50 ; k50 = "change user_id:"
+.line	1022	gettable      r6    r3   k48 ; k48 = "admin_uid"
+.line	1022	call          r4     3     1
+.label	l193
+.line	1025	gettabup      r4    u0   k13 ; k13 = "application"
+.line	1025	gettable      r4    r4   k15 ; k15 = "stat"
+.line	1025	self          r4    r4   k16 ; k16 = "send_event"
+.line	1025	loadk         r6   k17 ; k17 = "app_start"
+.line	1025	newtable      r7     0     4
+.line	1026	gettabup      r8    u0   k19 ; k19 = "seq"
+.line	1026	settable      r7   k18    r8 ; k18 = "k1"
+.line	1027	gettabup      r8    u0   k13 ; k13 = "application"
+.line	1027	gettable      r8    r8   k21 ; k21 = "get_start_time"
+.line	1027	call          r8     1     2
+.line	1027	settable      r7   k20    r8 ; k20 = "count"
+.line	1028	settable      r7   k22   k23 ; k23 = "restart"
+.line	1029	settable      r7   k24   k14 ; k14 = "profile"
+.line	1025	call          r4     4     1
+.line	1031	gettabup      r4    u0   k13 ; k13 = "application"
+.line	1031	gettable      r4    r4   k25 ; k25 = "app"
+.line	1031	self          r4    r4   k26 ; k26 = "Restart"
+.line	1031	call          r4     2     1
+.label	l211
+.line	1034	return        r0     1
+

@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 196 274">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel" position="5 5 178 264" />
+		<Widget type="TextBox" skin="nx_label_h2" position="8 8 170 20">
+			<Property key="Caption" value="#{pet_info.owner_tab.name}" />
+		</Widget>
+		<Widget type="TextWidget" skin="ng_label_autosize" position="10 30 168 40" name="descr">
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontName" value="ng_main_10" />
+			<Property key="WordWrap" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 70 168 100" name="lock_container">
+			<Property key="Visible" value="false" />
+			<Widget type="TextWidget" skin="ng_label_autosize" position="0 0 168 40" name="require">
+				<Property key="TextAlign" value="Center" />
+				<Property key="FontName" value="ng_main_10" />
+				<Property key="WordWrap" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 70 168 120" name="unlock_container">
+			<Property key="Visible" value="false" />
+			<Widget type="Widget" skin="nx_hero_cell_with_level" position="47 0 73 73" name="hero_cell">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="44 80 80 28" name="choose_owner" style="Overlapped">
+				<Property key="StateSelected" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

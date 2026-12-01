@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_nocaption_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="ng_battle_end_header_blue" position="42 -54 395 160" name="header">
+			<Widget type="MaskTextWidget" skin="ng_header_blue_label" position="0 50 395 60" name="header_label" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h1" position="80 60 320 40">
+			<Property key="Caption" value="#{battle.end.lose_advice.header}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 100 454 170">
+			<Widget type="XButton" skin="nx_common_button_forward" position="14 12 25 26" style="Overlapped" name="button_lvlup">
+				<Property key="Enabled" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="64 10 280 30" name="advice_lvlup">
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="Enabled" value="false" />
+				<Property key="Caption" value="#{battle.end.lose_advice.lvlup_hero}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_forward" position="14 42 25 26" style="Overlapped" name="button_evolve">
+				<Property key="Enabled" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="64 40 280 30" name="advice_evolve">
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="Enabled" value="false" />
+				<Property key="Caption" value="#{battle.end.lose_advice.evolve_hero}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_forward" position="14 72 25 26" style="Overlapped" name="button_improve">
+				<Property key="Enabled" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="64 70 440 30" name="advice_improve">
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="Enabled" value="false" />
+				<Property key="Caption" value="#{battle.end.lose_advice.improve_skills}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_forward" position="14 102 25 26" style="Overlapped" name="button_wear">
+				<Property key="Enabled" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="64 100 440 30" name="advice_wear">
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="Enabled" value="false" />
+				<Property key="Caption" value="#{battle.end.lose_advice.wear_equip}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_button_forward" position="14 132 25 26" style="Overlapped" name="button_enchant">
+				<Property key="Enabled" value="false" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="64 130 440 30" name="advice_enchant">
+				<Property key="NeedMouse" value="true" />
+				<Property key="InheritsPick" value="false" />
+				<Property key="TextAlign" value="VCenter Left" />
+				<Property key="Enabled" value="false" />
+				<Property key="Caption" value="#{battle.end.lose_advice.improve_equip}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="13 279 454 28">
+			<Widget type="XButton" skin="nx_common_blue_button" position="0 0 118 28" style="Overlapped" name="stats_button">
+				<Property key="Caption" value="#{STATS}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gold_button" position="334 0 118 28" style="Overlapped" name="next">
+				<Property key="Caption" value="#{NEXT}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

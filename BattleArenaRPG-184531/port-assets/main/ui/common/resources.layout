@@ -1,0 +1,636 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 480 32" align="Top HStretch">
+		<Property key="NeedMouse" value="false" />
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="30 5 80 26" name="_resource_label_gold">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<UserString key="skin" value="nx_common_panel_line" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="gold" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="140 5 80 26" name="_resource_label_gems">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="gems" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_energy">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="energy" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_attackpoints">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="attackpoints" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_arena_coins">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="arena_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_spaceport_coins">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="spaceport_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_expedition_coins">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="expedition_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="332 2 144 32" align="Right Top" name="_resource_label_exp">
+			<UserString key="drop_extra_space" value="20 10 0 10" />
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 130 32" name="level_block">
+				<Widget type="Widget" skin="nx_common_panel_line" position="14 4 80 24" name="user_name_frame">
+					<Widget type="ProgressBar" skin="nx_common_progress" position="9 9 68 12" name="exp_progress">
+						<Property key="Colour" value="#a274c3" />
+						<Property key="InheritsPick" value="true" />
+						<Widget type="TextBox" skin="ng_label_autosize" position="2 1 64 10" name="label">
+							<Property key="InheritsPick" value="true" />
+							<Property key="TextAlign" value="Center" />
+							<Property key="FontName" value="ng_main_7_ol" />
+							<Property key="TextOutlineColour" value="#38270a" />
+						</Widget>
+					</Widget>
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" position="0 0 29 31" style="Overlapped" name="icon">
+					<Widget type="TextWidget" skin="nx_player_level_star" position="0 0 29 31" name="user_level_label">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+					<UserString key="resource" value="exp" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_relic_coins">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="relic_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_relic_socket_coins">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="relic_socket_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_elixir">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="elixir" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_tournament_coins">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="tournament_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_tournament_tickets">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="tournament_tickets" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_bastion_tickets">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="bastion_tickets" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_essence">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="57 4 18 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="essence" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_bastion_soul">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="bastion_soul" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="140 5 80 26" name="_resource_label_converter_stone">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="gems" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="140 5 80 26" name="_resource_label_dungeon_coins">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="dungeon_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="110 0 80 26" name="_resource_label_sign_chaos">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="sign_chaos" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="190 0 80 26" name="_resource_label_sign_order">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="sign_order" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="270 0 80 26" name="_resource_label_sign_nature">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="sign_nature" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="350 0 80 26" name="_resource_label_sign_darkness">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="sign_darkness" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="430 0 80 26" name="_resource_label_sign_soul">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="sign_soul" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_fortune_coins">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="fortune_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_excellence_points">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="excellence_points" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_valor_points">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="valor_points" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_synergy">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="synergy" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="250 5 80 26" name="_resource_label_pet_coins">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="pet_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="350 5 80 26" name="_resource_label_pet_fragments">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="pet_fragments" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="450 5 80 26" name="_resource_label_assignments_keys">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="assignments_keys" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="450 5 80 26" name="_resource_label_paragon_mana">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="paragon_mana" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="350 5 80 26" name="_resource_label_paragon_mana2">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="paragon_mana2" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="5 5 68 25" name="_resource_label_hike_tickets">
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 25" style="Overlapped" name="add_currency">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Visible" value="true" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="25 2 22 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="48 3 17 17" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="hike_tickets" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="450 5 80 26" name="_resource_label_arena_attack">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="arena_attack" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" style="Overlapped" skin="nx_common_panel_line" position="450 5 80 26" name="_resource_label_titans_arena_attack">
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="titans_arena_attack" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 80 26" name="_resource_label_elemental_stone_1">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="elemental_stone_1" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="80 0 80 26" name="_resource_label_elemental_stone_2">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="elemental_stone_2" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="160 0 80 26" name="_resource_label_elemental_stone_3">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="elemental_stone_3" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="240 0 80 26" name="_resource_label_elemental_stone_4">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="elemental_stone_4" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="320 0 80 26" name="_resource_label_elemental_stone_5">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="elemental_stone_5" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 80 26" name="_resource_label_titans_coins">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="titans_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 80 26" name="_resource_label_titan_attack">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="titan_attack" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 80 26" name="_resource_label_he_attack">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 3 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="he_attack" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="80 0 80 26" name="_resource_label_he_coins">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="he_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" align="Right Top" position="350 0 80 26" name="_resource_label_twiste_tickets">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="twiste_tickets" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" align="Right Top" position="350 0 80 26" name="_resource_label_bingo_skip">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="bingo_skip" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="350 0 80 26" name="_resource_label_depths_chaos_attack" align="Right Top">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="depths_chaos_attack" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="350 0 80 26" name="_resource_label_depths_chaos_coins" align="Right Top">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="depths_chaos_coins" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="350 0 80 26" name="_resource_label_depths_chaos_coins2" align="Right Top">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="depths_chaos_coins2" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="357 5 60 26" name="_resource_label_depths_chaos_souls" align="Right Top">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="4 4 33 16" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Right VCenter" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="38 4 18 18" name="icon" align="Right Top">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="depths_chaos_souls" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="0 0 80 26" name="_resource_label_titans_sign_chaos">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="titans_sign_chaos" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="80 0 80 26" name="_resource_label_titans_sign_order">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="titans_sign_order" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="160 0 80 26" name="_resource_label_titans_sign_nature">
+			<UserString key="drop_extra_space" value="10 0 10 0" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="NeedMouse" value="true" />
+			<Widget type="TextBox" skin="nx_label_h2" position="1 2 54 20" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="55 4 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="titans_sign_nature" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

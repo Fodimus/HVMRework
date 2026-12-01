@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 10 480 320" layer="Modal" name="_Main" align="Center">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="Widget" skin="PanelEmpty" position="12 36 468 272" name="container" />
+		<Widget type="Widget" skin="PanelEmpty" position="8 5 442 27" name="tabs_panel">
+			<Widget type="XButton" skin="nx_common_tab_button" position="0 0 140 27" name="goto_buffs" style="Overlapped">
+				<Property key="Caption" value="#{depths_chaos.category.buffs}" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_tab_button" position="140 0 140 27" name="goto_units" style="Overlapped">
+				<Property key="Caption" value="#{depths_chaos.category.units}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h1_autosize" position="280 0 170 26">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{depths_chaos.inventory.title}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="nx_common_panel" position="0 0 279 74" layer="Overlapped" align="Top Left" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="TextBox" skin="nx_label_h2" position="6 4 267 14" name="name" align="Top Left">
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="6 18 267 14" name="name_2" align="Top Left">
+			<Property key="TextAlign" value="Center" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 37 229 26" align="Right Top">
+			<Widget type="TextBox" skin="nx_label_h2" position="10 5 210 14" name="heroes_empty" align="Top Left">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Visible" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Caption" value="#{assignments.accepte_task.heroes_empty}" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="10 25 220 50" name="units_container" align="Stretch" />
+		<Widget type="XButton" skin="nx_common_gray_gold_button" position="234 33 40 36" name="setup" style="Overlapped">
+			<Widget type="Widget" skin="nx_common_gear" position="8 7 24 20">
+				<Property key="InheritsState" value="true" />
+				<Property key="NeedMouse" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

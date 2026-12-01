@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_dark_window" position="0 0 258 235" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_light" position="6 66 246 133" align="Stretch" name="client_bg" />
+		<Widget type="Widget" skin="PanelEmpty" position="185 50 0 0" name="chest_pos" />
+		<Widget type="TextWidget" skin="nx_label_h1" position="6 7 129 56">
+			<Property key="TextAlign" value="Right VCenter" />
+			<Property key="WordWrap" value="true" />
+			<Property key="Caption" value="#{collection.chest_info.title}" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="11 71 236 60" align="Stretch">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 3 236 14" name="text" align="Center">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="TextColour" value="#f9da0c" />
+				<Property key="Caption" value="#{collection.chest_info.rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 15 236 45" name="unique_rewards">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="11 134 236 60" align="Stretch">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 3 236 14" name="text" align="Center">
+				<Property key="TextAlign" value="Center VCenter" />
+				<Property key="Caption" value="#{collection.chest_info.random_rewards}" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 15 236 45" name="common_rewards">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="92 202 75 28" style="Overlapped" name="ok_btn">
+			<UserString key="PressSound" value="" />
+			<UserString key="ClickSound" value="" />
+			<Property key="Caption" value="#{OK}" />
+		</Widget>
+	</Widget>
+</MyGUI>

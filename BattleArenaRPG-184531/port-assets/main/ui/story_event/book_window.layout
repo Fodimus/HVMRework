@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Window" skin="PanelEmpty" position="0 0 480 320" layer="Modal" name="_Main" align="Stretch">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="Fullscreen" value="true" />
+		<Widget type="BackgroundWidget" skin="ng_common_object" position="0 0 480 320" align="Stretch" name="background">
+			<UserString key="Background" value="shared/gamedata/art/story_event/bg" />
+			<Property key="Filtered" value="true" />
+			<Property key="Fullscreen" value="true" />
+			<Property key="KeepAspect" value="true" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 480 320" align="Center">
+			<Widget type="Widget" skin="PanelEmpty" position="30 10 166 232" name="book" />
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="30 10 420 281" style="Overlapped" name="book_animation">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_book_pointer_left" position="2 122 28 36" name="prev_button" style="Overlapped" align="VCenter Left">
+				<UserString key="ClickSound" value="tap_gui" />
+			</Widget>
+			<Widget type="MultistateWidget" skin="nx_book_pointer_right" position="450 122 28 36" name="active_button" style="Overlapped" align="VCenter Left">
+				<Property key="Multistate" value="1" />
+			</Widget>
+			<Widget type="XButton" skin="nx_book_pointer_right" position="450 122 28 36" name="nex_button" style="Overlapped" align="VCenter Right">
+				<UserString key="ClickSound" value="tap_gui" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 300 480 20" name="pointer_panel" align="Center Bottom" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_close" position="410 5 25 26" name="close" align="Right Top" style="Overlapped" />
+	</Widget>
+</MyGUI>

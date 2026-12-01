@@ -1,0 +1,849 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	11
+.source	"@scripts/window/titans/shop/shop_purchase_titans_modal.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"window.shop.shop_purchase_modal"
+.constant	k3	"model.defs"
+.constant	k4	"client.context"
+.constant	k5	"client.utils"
+.constant	k6	"ui.titan_cell"
+.constant	k7	"ui.item_cell"
+.constant	k8	"model.constants"
+.constant	k9	"ui.string"
+.constant	k10	"class"
+.constant	k11	"name"
+.constant	k12	"shop_purchase_titan_modal"
+.constant	k13	"parent_visible"
+.constant	k14	true
+.constant	k15	"_init"
+.constant	k16	"get_item_name"
+.constant	k17	"setup_item"
+.constant	k18	"get_current_count"
+.constant	k19	"setup_window"
+.constant	k20	"setup_titans"
+.constant	k21	"fill_titans"
+.constant	k22	"create_info_caption"
+.constant	k23	"fill_info"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "window.shop.shop_pur" (truncated)
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.defs"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "client.context"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "client.utils"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "ui.titan_cell"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "ui.item_cell"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "model.constants"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "ui.string"
+.line	9	call          r8     2     2
+.line	11	gettable      r9    r0   k10 ; k10 = "class"
+.line	11	move         r10    r1
+.line	11	call          r9     2     2
+.line	12	settable      r9   k11   k12 ; k12 = "shop_purchase_titan_" (truncated)
+.line	13	settable      r9   k13   k14 ; k14 = true
+.line	18	closure      r10    f0
+.line	15	settable      r9   k15   r10 ; k15 = "_init"
+.line	22	closure      r10    f1
+.line	20	settable      r9   k16   r10 ; k16 = "get_item_name"
+.line	41	closure      r10    f2
+.line	24	settable      r9   k17   r10 ; k17 = "setup_item"
+.line	49	closure      r10    f3
+.line	43	settable      r9   k18   r10 ; k18 = "get_current_count"
+.line	66	closure      r10    f4
+.line	52	settable      r9   k19   r10 ; k19 = "setup_window"
+.line	93	closure      r10    f5
+.line	68	settable      r9   k20   r10 ; k20 = "setup_titans"
+.line	98	closure      r10    f6
+.line	95	settable      r9   k21   r10 ; k21 = "fill_titans"
+.line	128	closure      r10    f7
+.line	100	settable      r9   k22   r10 ; k22 = "create_info_caption"
+.line	168	closure      r10    f8
+.line	130	settable      r9   k23   r10 ; k23 = "fill_info"
+.line	170	return        r9     2
+.line	170	return        r0     1
+
+.function	main/f0
+
+.linedefined	15
+.lastlinedefined	18
+.numparams	4
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/titans/shop/shop_purchase_titans_modal.lua"
+
+.upvalue	null	9	true
+
+.constant	k0	"res_name"
+.constant	k1	"baseclass"
+.constant	k2	"_init"
+
+.line	16	settable      r0    k0    r3 ; k0 = "res_name"
+.line	17	gettabup      r4    u0    k1 ; k1 = "baseclass"
+.line	17	gettable      r4    r4    k2 ; k2 = "_init"
+.line	17	move          r5    r0
+.line	17	move          r6    r1
+.line	17	move          r7    r2
+.line	17	call          r4     4     1
+.line	18	return        r0     1
+
+.function	main/f1
+
+.linedefined	20
+.lastlinedefined	22
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/titans/shop/shop_purchase_titans_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	4	true
+
+.constant	k0	"res_name"
+.constant	k1	"TRSTR"
+.constant	k2	"get_item_name"
+.constant	k3	"item_data"
+.constant	k4	"get_id"
+
+.line	21	gettable      r1    r0    k0 ; k0 = "res_name"
+.line	21	test          r1     0
+.line	21	jmp            0    l9
+.line	21	gettabup      r1    u0    k1 ; k1 = "TRSTR"
+.line	21	gettable      r2    r0    k0 ; k0 = "res_name"
+.line	21	gettable      r1    r1    r2
+.line	21	test          r1     1
+.line	21	jmp            0   l14
+.label	l9
+.line	21	gettabup      r1    u1    k2 ; k2 = "get_item_name"
+.line	21	gettable      r2    r0    k3 ; k3 = "item_data"
+.line	21	self          r2    r2    k4 ; k4 = "get_id"
+.line	21	call          r2     2     0
+.line	21	call          r1     0     2
+.label	l14
+.line	21	return        r1     2
+.line	22	return        r0     1
+
+.function	main/f2
+
+.linedefined	24
+.lastlinedefined	41
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/titans/shop/shop_purchase_titans_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	6	true
+.upvalue	null	7	true
+.upvalue	null	5	true
+
+.constant	k0	"id"
+.constant	k1	"item_data"
+.constant	k2	"get_id"
+.constant	k3	"amount"
+.constant	k4	"get_amount_per_purchase"
+.constant	k5	"items"
+.constant	k6	"by_id"
+.constant	k7	"titans_items"
+.constant	k8	"res_name"
+.constant	k9	"resource_cell"
+.constant	k10	"root"
+.constant	k11	"findWidget"
+.constant	k12	"item_container"
+.constant	k13	"resource_name"
+.constant	k14	"category"
+.constant	k15	"item_category_types"
+.constant	k16	"titan_equip"
+.constant	k17	"titan_fragment"
+.constant	k18	"fill_item_layout"
+.constant	k19	"fill_layout"
+
+.line	25	newtable      r1     0     2
+.line	26	gettable      r2    r0    k1 ; k1 = "item_data"
+.line	26	self          r2    r2    k2 ; k2 = "get_id"
+.line	26	call          r2     2     2
+.line	26	settable      r1    k0    r2 ; k0 = "id"
+.line	27	gettable      r2    r0    k1 ; k1 = "item_data"
+.line	27	self          r2    r2    k4 ; k4 = "get_amount_per_purch" (truncated)
+.line	27	call          r2     2     2
+.line	27	settable      r1    k3    r2 ; k3 = "amount"
+.line	29	gettabup      r2    u0    k5 ; k5 = "items"
+.line	29	gettable      r2    r2    k6 ; k6 = "by_id"
+.line	29	gettable      r3    r0    k1 ; k1 = "item_data"
+.line	29	self          r3    r3    k2 ; k2 = "get_id"
+.line	29	call          r3     2     2
+.line	29	gettable      r2    r2    r3
+.line	29	test          r2     1
+.line	29	jmp            0   l24
+.line	29	gettabup      r2    u0    k7 ; k7 = "titans_items"
+.line	29	gettable      r2    r2    k6 ; k6 = "by_id"
+.line	29	gettable      r3    r0    k1 ; k1 = "item_data"
+.line	29	self          r3    r3    k2 ; k2 = "get_id"
+.line	29	call          r3     2     2
+.line	29	gettable      r2    r2    r3
+.label	l24
+.line	30	gettable      r3    r0    k8 ; k8 = "res_name"
+.line	30	test          r3     0
+.line	30	jmp            0   l41
+.line	31	gettabup      r3    u1    k9 ; k9 = "resource_cell"
+.line	31	gettable      r4    r0   k10 ; k10 = "root"
+.line	31	self          r4    r4   k11 ; k11 = "findWidget"
+.line	31	loadk         r6   k12 ; k12 = "item_container"
+.line	31	call          r4     3     2
+.line	31	newtable      r5     0     2
+.line	33	gettable      r6    r0    k8 ; k8 = "res_name"
+.line	33	settable      r5   k13    r6 ; k13 = "resource_name"
+.line	34	gettable      r6    r0    k1 ; k1 = "item_data"
+.line	34	self          r6    r6    k4 ; k4 = "get_amount_per_purch" (truncated)
+.line	34	call          r6     2     2
+.line	34	settable      r5    k3    r6 ; k3 = "amount"
+.line	31	call          r3     3     1
+.line	35	jmp            0   l66
+.label	l41
+.line	36	gettable      r3    r2   k14 ; k14 = "category"
+.line	36	gettabup      r4    u2   k15 ; k15 = "item_category_types"
+.line	36	gettable      r4    r4   k16 ; k16 = "titan_equip"
+.line	36	eq             1    r3    r4
+.line	36	jmp            0   l51
+.line	36	gettable      r3    r2   k14 ; k14 = "category"
+.line	36	gettabup      r4    u2   k15 ; k15 = "item_category_types"
+.line	36	gettable      r4    r4   k17 ; k17 = "titan_fragment"
+.line	36	eq             0    r3    r4
+.line	36	jmp            0   l59
+.label	l51
+.line	37	gettabup      r3    u3   k18 ; k18 = "fill_item_layout"
+.line	37	gettable      r4    r0   k10 ; k10 = "root"
+.line	37	self          r4    r4   k11 ; k11 = "findWidget"
+.line	37	loadk         r6   k12 ; k12 = "item_container"
+.line	37	call          r4     3     2
+.line	37	move          r5    r1
+.line	37	call          r3     3     1
+.line	37	jmp            0   l66
+.label	l59
+.line	39	gettabup      r3    u1   k19 ; k19 = "fill_layout"
+.line	39	gettable      r4    r0   k10 ; k10 = "root"
+.line	39	self          r4    r4   k11 ; k11 = "findWidget"
+.line	39	loadk         r6   k12 ; k12 = "item_container"
+.line	39	call          r4     3     2
+.line	39	move          r5    r1
+.line	39	call          r3     3     1
+.label	l66
+.line	41	return        r0     1
+
+.function	main/f3
+
+.linedefined	43
+.lastlinedefined	49
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/titans/shop/shop_purchase_titans_modal.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"res_name"
+.constant	k1	"instance"
+.constant	k2	"model"
+.constant	k3	"user"
+.constant	k4	"resources"
+.constant	k5	"inventory"
+.constant	k6	"get_items_count"
+.constant	k7	"item_data"
+.constant	k8	"get_id"
+
+.line	44	gettable      r1    r0    k0 ; k0 = "res_name"
+.line	44	test          r1     0
+.line	44	jmp            0   l12
+.line	45	gettabup      r1    u0    k1 ; k1 = "instance"
+.line	45	gettable      r1    r1    k2 ; k2 = "model"
+.line	45	gettable      r1    r1    k3 ; k3 = "user"
+.line	45	gettable      r1    r1    k4 ; k4 = "resources"
+.line	45	gettable      r2    r0    k0 ; k0 = "res_name"
+.line	45	gettable      r1    r1    r2
+.line	45	return        r1     2
+.line	45	jmp            0   l21
+.label	l12
+.line	47	gettabup      r1    u0    k1 ; k1 = "instance"
+.line	47	gettable      r1    r1    k2 ; k2 = "model"
+.line	47	gettable      r1    r1    k5 ; k5 = "inventory"
+.line	47	self          r1    r1    k6 ; k6 = "get_items_count"
+.line	47	gettable      r3    r0    k7 ; k7 = "item_data"
+.line	47	self          r3    r3    k8 ; k8 = "get_id"
+.line	47	call          r3     2     0
+.line	47	tailcall      r1     0
+.line	47	return        r1     0
+.label	l21
+.line	49	return        r0     1
+
+.function	main/f4
+
+.linedefined	52
+.lastlinedefined	66
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/titans/shop/shop_purchase_titans_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"root"
+.constant	k1	"caption"
+.constant	k2	"get_item_name"
+.constant	k3	"setup_item"
+.constant	k4	"res_name"
+.constant	k5	1
+.constant	k6	"get_current_count"
+.constant	k7	"TRSTR"
+.constant	k8	"shop.purchase.buy"
+.constant	k9	" "
+.constant	k10	"int_to_string"
+.constant	k11	"item_data"
+.constant	k12	"get_amount_per_purchase"
+.constant	k13	"findWidget"
+.constant	k14	"available"
+.constant	k15	"purchase"
+.constant	k16	"stateSelected"
+.constant	k17	"item_count_limit"
+.constant	k18	"setup_price"
+.constant	k19	"fill_info"
+.constant	k20	"setup_titans"
+
+.line	53	gettable      r1    r0    k0 ; k0 = "root"
+.line	53	self          r2    r0    k2 ; k2 = "get_item_name"
+.line	53	call          r2     2     2
+.line	53	settable      r1    k1    r2 ; k1 = "caption"
+.line	54	self          r1    r0    k3 ; k3 = "setup_item"
+.line	54	call          r1     2     1
+.line	57	gettable      r1    r0    k4 ; k4 = "res_name"
+.line	57	test          r1     0
+.line	57	jmp            0   l13
+.line	57	loadk         r1    k5 ; k5 = 1
+.line	57	test          r1     1
+.line	57	jmp            0   l15
+.label	l13
+.line	57	self          r1    r0    k6 ; k6 = "get_current_count"
+.line	57	call          r1     2     2
+.label	l15
+.line	58	gettabup      r2    u0    k7 ; k7 = "TRSTR"
+.line	58	gettable      r2    r2    k8 ; k8 = "shop.purchase.buy"
+.line	58	loadk         r3    k9 ; k9 = " "
+.line	58	gettabup      r4    u1   k10 ; k10 = "int_to_string"
+.line	58	gettable      r5    r0   k11 ; k11 = "item_data"
+.line	58	self          r5    r5   k12 ; k12 = "get_amount_per_purch" (truncated)
+.line	58	call          r5     2     0
+.line	58	call          r4     0     2
+.line	58	concat        r2    r2    r4
+.line	59	gettable      r3    r0    k0 ; k0 = "root"
+.line	59	self          r3    r3   k13 ; k13 = "findWidget"
+.line	59	loadk         r5   k14 ; k14 = "available"
+.line	59	call          r3     3     2
+.line	59	settable      r3    k1    r2 ; k1 = "caption"
+.line	61	gettable      r3    r0    k0 ; k0 = "root"
+.line	61	self          r3    r3   k13 ; k13 = "findWidget"
+.line	61	loadk         r5   k15 ; k15 = "purchase"
+.line	61	call          r3     3     2
+.line	61	gettabup      r4    u2   k17 ; k17 = "item_count_limit"
+.line	61	lt             1    r1    r4
+.line	61	jmp            0   l37
+.line	61	loadbool      r4     0     1
+.label	l37
+.line	61	loadbool      r4     1     0
+.line	61	settable      r3   k16    r4 ; k16 = "stateSelected"
+.line	62	self          r3    r0   k18 ; k18 = "setup_price"
+.line	62	call          r3     2     1
+.line	64	self          r3    r0   k19 ; k19 = "fill_info"
+.line	64	call          r3     2     1
+.line	65	self          r3    r0   k20 ; k20 = "setup_titans"
+.line	65	call          r3     2     1
+.line	66	return        r0     1
+
+.function	main/f5
+
+.linedefined	68
+.lastlinedefined	93
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/titans/shop/shop_purchase_titans_modal.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"instance"
+.constant	k1	"available"
+.constant	k2	"get_titans_for_item"
+.constant	k3	"item_data"
+.constant	k4	"get_id"
+.constant	k5	0
+.constant	k6	"fill_titans"
+.constant	k7	"root"
+.constant	k8	"findWidget"
+.constant	k9	"need_for_panel"
+.constant	k10	"visible"
+.constant	k11	false
+.constant	k12	"size"
+.constant	k13	"height"
+.constant	k14	15
+.constant	k15	"purchase_panel"
+.constant	k16	"position"
+.constant	k17	"top"
+.constant	k18	"center_root"
+
+.line	69	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	69	gettable      r1    r1    k1 ; k1 = "available"
+.line	69	self          r1    r1    k2 ; k2 = "get_titans_for_item"
+.line	69	gettable      r3    r0    k3 ; k3 = "item_data"
+.line	69	self          r3    r3    k4 ; k4 = "get_id"
+.line	69	call          r3     2     0
+.line	69	call          r1     0     2
+.line	70	test          r1     0
+.line	70	jmp            0   l17
+.line	70	len           r2    r1
+.line	70	lt             0    k5    r2 ; k5 = 0
+.line	70	jmp            0   l17
+.line	71	self          r2    r0    k6 ; k6 = "fill_titans"
+.line	71	move          r4    r1
+.line	71	call          r2     3     1
+.line	71	jmp            0   l43
+.label	l17
+.line	73	gettable      r2    r0    k7 ; k7 = "root"
+.line	73	self          r2    r2    k8 ; k8 = "findWidget"
+.line	73	loadk         r4    k9 ; k9 = "need_for_panel"
+.line	73	call          r2     3     2
+.line	74	settable      r2   k10   k11 ; k11 = false
+.line	76	gettable      r3    r2   k12 ; k12 = "size"
+.line	76	gettable      r3    r3   k13 ; k13 = "height"
+.line	76	add           r3    r3   k14 ; k14 = 15
+.line	79	gettable      r4    r0    k7 ; k7 = "root"
+.line	79	self          r4    r4    k8 ; k8 = "findWidget"
+.line	79	loadk         r6   k15 ; k15 = "purchase_panel"
+.line	79	call          r4     3     2
+.line	80	gettable      r5    r4   k16 ; k16 = "position"
+.line	81	gettable      r6    r5   k17 ; k17 = "top"
+.line	81	sub           r6    r6    r3
+.line	81	settable      r5   k17    r6 ; k17 = "top"
+.line	82	settable      r4   k16    r5 ; k16 = "position"
+.line	86	gettable      r4    r0    k7 ; k7 = "root"
+.line	86	gettable      r4    r4   k12 ; k12 = "size"
+.line	87	gettable      r5    r4   k13 ; k13 = "height"
+.line	87	sub           r5    r5    r3
+.line	87	settable      r4   k13    r5 ; k13 = "height"
+.line	88	gettable      r5    r0    k7 ; k7 = "root"
+.line	88	settable      r5   k12    r4 ; k12 = "size"
+.line	90	self          r5    r0   k18 ; k18 = "center_root"
+.line	90	call          r5     2     1
+.label	l43
+.line	93	return        r0     1
+
+.function	main/f6
+
+.linedefined	95
+.lastlinedefined	98
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/titans/shop/shop_purchase_titans_modal.lua"
+
+.upvalue	null	5	true
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"hero_container"
+.constant	k3	"fill_titans"
+
+.line	96	gettable      r2    r0    k0 ; k0 = "root"
+.line	96	self          r2    r2    k1 ; k1 = "findWidget"
+.line	96	loadk         r4    k2 ; k2 = "hero_container"
+.line	96	call          r2     3     2
+.line	97	gettabup      r3    u0    k3 ; k3 = "fill_titans"
+.line	97	move          r4    r2
+.line	97	move          r5    r1
+.line	97	call          r3     3     1
+.line	98	return        r0     1
+
+.function	main/f7
+
+.linedefined	100
+.lastlinedefined	128
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/titans/shop/shop_purchase_titans_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	7	true
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"improve_list"
+.constant	k3	0
+.constant	k4	"items"
+.constant	k5	"by_id"
+.constant	k6	"item_data"
+.constant	k7	"get_id"
+.constant	k8	"titans_items"
+.constant	k9	"res_name"
+.constant	k10	"category"
+.constant	k11	"item_category_types"
+.constant	k12	"parts"
+.constant	k13	"titan_fragment"
+.constant	k14	"titan_equip"
+.constant	k15	"create_text"
+.constant	k16	4
+.constant	k17	216
+.constant	k18	14
+.constant	k19	"hero_label"
+.constant	k20	"caption"
+.constant	k21	"format"
+.constant	k22	"TRSTR"
+.constant	k23	"titan_equip_upgrade.level_required"
+.constant	k24	"level"
+.constant	k25	" #5cc6ff"
+.constant	k26	"#ffffff"
+.constant	k27	"available_label"
+.constant	k28	"shop.available"
+.constant	k29	"item_amount"
+.constant	k30	"get_titans_fragment_crafts"
+.constant	k31	1
+.constant	k32	"require"
+.constant	k33	"model.titan"
+.constant	k34	"get_max_craft_titans"
+.constant	k35	"#5cc6ff/"
+
+.line	101	gettable      r1    r0    k0 ; k0 = "root"
+.line	101	self          r1    r1    k1 ; k1 = "findWidget"
+.line	101	loadk         r3    k2 ; k2 = "improve_list"
+.line	101	call          r1     3     2
+.line	102	loadk         r2    k3 ; k3 = 0
+.line	103	gettabup      r3    u0    k4 ; k4 = "items"
+.line	103	gettable      r3    r3    k5 ; k5 = "by_id"
+.line	103	gettable      r4    r0    k6 ; k6 = "item_data"
+.line	103	self          r4    r4    k7 ; k7 = "get_id"
+.line	103	call          r4     2     2
+.line	103	gettable      r3    r3    r4
+.line	103	test          r3     1
+.line	103	jmp            0   l20
+.line	103	gettabup      r3    u0    k8 ; k8 = "titans_items"
+.line	103	gettable      r3    r3    k5 ; k5 = "by_id"
+.line	103	gettable      r4    r0    k6 ; k6 = "item_data"
+.line	103	self          r4    r4    k7 ; k7 = "get_id"
+.line	103	call          r4     2     2
+.line	103	gettable      r3    r3    r4
+.label	l20
+.line	104	gettable      r4    r0    k9 ; k9 = "res_name"
+.line	104	test          r4     1
+.line	104	jmp            0   l59
+.line	104	gettable      r4    r3   k10 ; k10 = "category"
+.line	104	gettabup      r5    u1   k11 ; k11 = "item_category_types"
+.line	104	gettable      r5    r5   k12 ; k12 = "parts"
+.line	104	eq             1    r4    r5
+.line	104	jmp            0   l38
+.line	105	gettable      r4    r3   k10 ; k10 = "category"
+.line	105	gettabup      r5    u1   k11 ; k11 = "item_category_types"
+.line	105	gettable      r5    r5   k13 ; k13 = "titan_fragment"
+.line	105	eq             1    r4    r5
+.line	105	jmp            0   l38
+.line	106	gettable      r4    r3   k10 ; k10 = "category"
+.line	106	gettabup      r5    u1   k11 ; k11 = "item_category_types"
+.line	106	gettable      r5    r5   k14 ; k14 = "titan_equip"
+.line	106	eq             0    r4    r5
+.line	106	jmp            0   l59
+.label	l38
+.line	107	self          r4    r0   k15 ; k15 = "create_text"
+.line	107	loadk         r6   k16 ; k16 = 4
+.line	107	move          r7    r2
+.line	107	loadk         r8   k17 ; k17 = 216
+.line	107	loadk         r9   k18 ; k18 = 14
+.line	107	loadk        r10   k19 ; k19 = "hero_label"
+.line	107	move         r11    r1
+.line	107	call          r4     8     2
+.line	108	gettabup      r5    u2   k21 ; k21 = "format"
+.line	108	newtable      r6     1     1
+.line	108	gettabup      r7    u3   k22 ; k22 = "TRSTR"
+.line	108	gettable      r7    r7   k23 ; k23 = "titan_equip_upgrade." (truncated)
+.line	109	loadk         r8   k25 ; k25 = " #5cc6ff"
+.line	109	gettable      r9    r3   k24 ; k24 = "level"
+.line	109	loadk        r10   k26 ; k26 = "#ffffff"
+.line	109	concat        r8    r8   r10
+.line	109	settable      r6   k24    r8 ; k24 = "level"
+.line	110	setlist       r6     1     1
+.line	108	call          r5     2     2
+.line	110	settable      r4   k20    r5 ; k20 = "caption"
+.line	112	add           r2    r2   k18 ; k18 = 14
+.label	l59
+.line	114	self          r4    r0   k15 ; k15 = "create_text"
+.line	114	loadk         r6   k16 ; k16 = 4
+.line	114	move          r7    r2
+.line	114	loadk         r8   k17 ; k17 = 216
+.line	114	loadk         r9   k18 ; k18 = 14
+.line	114	loadk        r10   k27 ; k27 = "available_label"
+.line	114	move         r11    r1
+.line	114	call          r4     8     2
+.line	115	gettabup      r5    u3   k22 ; k22 = "TRSTR"
+.line	115	gettable      r5    r5   k28 ; k28 = "shop.available"
+.line	115	loadk         r6   k25 ; k25 = " #5cc6ff"
+.line	115	gettable      r7    r0   k29 ; k29 = "item_amount"
+.line	115	loadk         r8   k26 ; k26 = "#ffffff"
+.line	115	concat        r5    r5    r8
+.line	115	settable      r4   k20    r5 ; k20 = "caption"
+.line	116	add           r2    r2   k18 ; k18 = 14
+.line	117	gettable      r5    r0    k9 ; k9 = "res_name"
+.line	117	test          r5     1
+.line	117	jmp            0  l106
+.line	117	gettable      r5    r3   k10 ; k10 = "category"
+.line	117	gettabup      r6    u1   k11 ; k11 = "item_category_types"
+.line	117	gettable      r6    r6   k13 ; k13 = "titan_fragment"
+.line	117	eq             0    r5    r6
+.line	117	jmp            0  l106
+.line	118	gettable      r5    r0    k6 ; k6 = "item_data"
+.line	118	self          r5    r5    k7 ; k7 = "get_id"
+.line	118	call          r5     2     2
+.line	119	getupval      r6    u0
+.line	119	self          r6    r6   k30 ; k30 = "get_titans_fragment_" (truncated)
+.line	119	move          r8    r5
+.line	119	call          r6     3     2
+.line	120	test          r6     0
+.line	120	jmp            0  l106
+.line	120	gettable      r7    r6   k31 ; k31 = 1
+.line	120	test          r7     0
+.line	120	jmp            0  l106
+.line	121	gettabup      r7    u3   k32 ; k32 = "require"
+.line	121	loadk         r8   k33 ; k33 = "model.titan"
+.line	121	call          r7     2     2
+.line	122	self          r8    r7   k34 ; k34 = "get_max_craft_titans"
+.line	122	gettable     r10    r6   k31 ; k31 = 1
+.line	122	call          r8     3     2
+.line	123	gettable      r9    r4   k20 ; k20 = "caption"
+.line	123	loadk        r10   k35 ; k35 = "#5cc6ff/"
+.line	123	move         r11    r8
+.line	123	concat        r9    r9   r11
+.line	123	settable      r4   k20    r9 ; k20 = "caption"
+.label	l106
+.line	127	return        r2     2
+.line	128	return        r0     1
+
+.function	main/f8
+
+.linedefined	130
+.lastlinedefined	168
+.numparams	1
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/titans/shop/shop_purchase_titans_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	7	true
+.upvalue	null	0	false
+.upvalue	null	4	true
+
+.constant	k0	"items"
+.constant	k1	"by_id"
+.constant	k2	"item_data"
+.constant	k3	"get_id"
+.constant	k4	"titans_items"
+.constant	k5	"root"
+.constant	k6	"findWidget"
+.constant	k7	"improve_list"
+.constant	k8	"create_info_caption"
+.constant	k9	"res_name"
+.constant	k10	"category"
+.constant	k11	"item_category_types"
+.constant	k12	"titan_equip"
+.constant	k13	"titan_fragment"
+.constant	k14	"createWidget"
+.constant	k15	"TextWidget"
+.constant	k16	"nx_label_text10"
+.constant	k17	"MyGUI"
+.constant	k18	"IntCoord"
+.constant	k19	4
+.constant	k20	216
+.constant	k21	20
+.constant	k22	"Align"
+.constant	k23	"widget_name"
+.constant	k24	"caption"
+.constant	k25	"get_titan_item_descr"
+.constant	k26	"textSize"
+.constant	k27	"height"
+.constant	k28	"size"
+.constant	k29	"IntSize"
+.constant	k30	"width"
+.constant	k31	"get_item_descr"
+.constant	k32	"get_resource_shop_descr"
+.constant	k33	"canvasSize"
+.constant	k34	"math"
+.constant	k35	"max"
+
+.line	131	gettabup      r1    u0    k0 ; k0 = "items"
+.line	131	gettable      r1    r1    k1 ; k1 = "by_id"
+.line	131	gettable      r2    r0    k2 ; k2 = "item_data"
+.line	131	self          r2    r2    k3 ; k3 = "get_id"
+.line	131	call          r2     2     2
+.line	131	gettable      r1    r1    r2
+.line	131	test          r1     1
+.line	131	jmp            0   l15
+.line	131	gettabup      r1    u0    k4 ; k4 = "titans_items"
+.line	131	gettable      r1    r1    k1 ; k1 = "by_id"
+.line	131	gettable      r2    r0    k2 ; k2 = "item_data"
+.line	131	self          r2    r2    k3 ; k3 = "get_id"
+.line	131	call          r2     2     2
+.line	131	gettable      r1    r1    r2
+.label	l15
+.line	134	gettable      r2    r0    k5 ; k5 = "root"
+.line	134	self          r2    r2    k6 ; k6 = "findWidget"
+.line	134	loadk         r4    k7 ; k7 = "improve_list"
+.line	134	call          r2     3     2
+.line	136	self          r3    r0    k8 ; k8 = "create_info_caption"
+.line	136	call          r3     2     2
+.line	139	gettable      r4    r0    k9 ; k9 = "res_name"
+.line	139	test          r4     1
+.line	139	jmp            0   l64
+.line	139	gettable      r4    r1   k10 ; k10 = "category"
+.line	139	gettabup      r5    u1   k11 ; k11 = "item_category_types"
+.line	139	gettable      r5    r5   k12 ; k12 = "titan_equip"
+.line	139	eq             1    r4    r5
+.line	139	jmp            0   l34
+.line	139	gettable      r4    r1   k10 ; k10 = "category"
+.line	139	gettabup      r5    u1   k11 ; k11 = "item_category_types"
+.line	139	gettable      r5    r5   k13 ; k13 = "titan_fragment"
+.line	139	eq             0    r4    r5
+.line	139	jmp            0   l64
+.label	l34
+.line	140	self          r4    r2   k14 ; k14 = "createWidget"
+.line	140	loadk         r6   k15 ; k15 = "TextWidget"
+.line	140	loadk         r7   k16 ; k16 = "nx_label_text10"
+.line	140	gettabup      r8    u2   k17 ; k17 = "MyGUI"
+.line	140	gettable      r8    r8   k18 ; k18 = "IntCoord"
+.line	140	loadk         r9   k19 ; k19 = 4
+.line	140	add          r10    r3   k19 ; k19 = 4
+.line	140	loadk        r11   k20 ; k20 = 216
+.line	140	loadk        r12   k21 ; k21 = 20
+.line	140	call          r8     5     2
+.line	141	gettabup      r9    u2   k17 ; k17 = "MyGUI"
+.line	141	gettable      r9    r9   k22 ; k22 = "Align"
+.line	141	call          r9     1     2
+.line	141	gettabup     r10    u2   k23 ; k23 = "widget_name"
+.line	140	call          r4     7     2
+.line	143	gettabup      r5    u3   k25 ; k25 = "get_titan_item_descr"
+.line	143	gettable      r6    r0    k2 ; k2 = "item_data"
+.line	143	self          r6    r6    k3 ; k3 = "get_id"
+.line	143	call          r6     2     0
+.line	143	call          r5     0     2
+.line	143	settable      r4   k24    r5 ; k24 = "caption"
+.line	145	gettable      r5    r4   k26 ; k26 = "textSize"
+.line	145	gettable      r3    r5   k27 ; k27 = "height"
+.line	146	gettabup      r5    u2   k17 ; k17 = "MyGUI"
+.line	146	gettable      r5    r5   k29 ; k29 = "IntSize"
+.line	146	gettable      r6    r4   k30 ; k30 = "width"
+.line	146	move          r7    r3
+.line	146	call          r5     3     2
+.line	146	settable      r4   k28    r5 ; k28 = "size"
+.line	146	jmp            0  l124
+.label	l64
+.line	147	gettable      r4    r0    k9 ; k9 = "res_name"
+.line	147	test          r4     1
+.line	147	jmp            0   l97
+.line	148	self          r4    r2   k14 ; k14 = "createWidget"
+.line	148	loadk         r6   k15 ; k15 = "TextWidget"
+.line	148	loadk         r7   k16 ; k16 = "nx_label_text10"
+.line	148	gettabup      r8    u2   k17 ; k17 = "MyGUI"
+.line	148	gettable      r8    r8   k18 ; k18 = "IntCoord"
+.line	148	loadk         r9   k19 ; k19 = 4
+.line	148	add          r10    r3   k19 ; k19 = 4
+.line	148	loadk        r11   k20 ; k20 = 216
+.line	148	loadk        r12   k21 ; k21 = 20
+.line	148	call          r8     5     2
+.line	149	gettabup      r9    u2   k17 ; k17 = "MyGUI"
+.line	149	gettable      r9    r9   k22 ; k22 = "Align"
+.line	149	call          r9     1     2
+.line	149	gettabup     r10    u2   k23 ; k23 = "widget_name"
+.line	148	call          r4     7     2
+.line	151	gettabup      r5    u3   k31 ; k31 = "get_item_descr"
+.line	151	gettable      r6    r0    k2 ; k2 = "item_data"
+.line	151	self          r6    r6    k3 ; k3 = "get_id"
+.line	151	call          r6     2     0
+.line	151	call          r5     0     2
+.line	151	settable      r4   k24    r5 ; k24 = "caption"
+.line	153	gettable      r5    r4   k26 ; k26 = "textSize"
+.line	153	gettable      r3    r5   k27 ; k27 = "height"
+.line	154	gettabup      r5    u2   k17 ; k17 = "MyGUI"
+.line	154	gettable      r5    r5   k29 ; k29 = "IntSize"
+.line	154	gettable      r6    r4   k30 ; k30 = "width"
+.line	154	move          r7    r3
+.line	154	call          r5     3     2
+.line	154	settable      r4   k28    r5 ; k28 = "size"
+.line	154	jmp            0  l124
+.label	l97
+.line	156	self          r4    r2   k14 ; k14 = "createWidget"
+.line	156	loadk         r6   k15 ; k15 = "TextWidget"
+.line	156	loadk         r7   k16 ; k16 = "nx_label_text10"
+.line	156	gettabup      r8    u2   k17 ; k17 = "MyGUI"
+.line	156	gettable      r8    r8   k18 ; k18 = "IntCoord"
+.line	156	loadk         r9   k19 ; k19 = 4
+.line	156	add          r10    r3   k19 ; k19 = 4
+.line	156	loadk        r11   k20 ; k20 = 216
+.line	156	loadk        r12   k21 ; k21 = 20
+.line	156	call          r8     5     2
+.line	157	gettabup      r9    u2   k17 ; k17 = "MyGUI"
+.line	157	gettable      r9    r9   k22 ; k22 = "Align"
+.line	157	call          r9     1     2
+.line	157	gettabup     r10    u2   k23 ; k23 = "widget_name"
+.line	156	call          r4     7     2
+.line	159	gettabup      r5    u3   k32 ; k32 = "get_resource_shop_de" (truncated)
+.line	159	gettable      r6    r0    k9 ; k9 = "res_name"
+.line	159	call          r5     2     2
+.line	159	settable      r4   k24    r5 ; k24 = "caption"
+.line	161	gettable      r5    r4   k26 ; k26 = "textSize"
+.line	161	gettable      r3    r5   k27 ; k27 = "height"
+.line	162	gettabup      r5    u2   k17 ; k17 = "MyGUI"
+.line	162	gettable      r5    r5   k29 ; k29 = "IntSize"
+.line	162	gettable      r6    r4   k30 ; k30 = "width"
+.line	162	move          r7    r3
+.line	162	call          r5     3     2
+.line	162	settable      r4   k28    r5 ; k28 = "size"
+.label	l124
+.line	165	gettable      r4    r2   k33 ; k33 = "canvasSize"
+.line	166	gettabup      r5    u2   k34 ; k34 = "math"
+.line	166	gettable      r5    r5   k35 ; k35 = "max"
+.line	166	gettable      r6    r4   k27 ; k27 = "height"
+.line	166	move          r7    r3
+.line	166	call          r5     3     2
+.line	166	settable      r4   k27    r5 ; k27 = "height"
+.line	167	settable      r2   k33    r4 ; k33 = "canvasSize"
+.line	168	return        r0     1
+

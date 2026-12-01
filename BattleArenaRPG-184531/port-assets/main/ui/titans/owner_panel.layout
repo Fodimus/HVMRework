@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="6 248 274 56" name="common_owner_panel">
+		<Widget type="Widget" skin="nx_common_panel" position="0 0 188 56" name="client_bg_left_bottom">
+			<Property key="Colour" value="#b0aeae" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="7 9 174 20" name="hero_stars">
+			<UserString key="StarsSize" value="17 16" />
+			<UserString key="StarsStep" value="18" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="7 24 174 25" name="hero_owner" />
+		<Widget type="Widget" skin="nx_common_panel" position="190 0 84 56" name="relic_place" style="Overlapped">
+			<Property key="Colour" value="#b0aeae" />
+			<Widget type="Widget" skin="PanelEmpty" position="23 9 38 38" name="relic_panel">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

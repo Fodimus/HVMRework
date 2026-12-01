@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="ClickCatchWidget" skin="nx_nocaption_window" position="0 0 260 140" name="notification_popup" style="Popup" layer="ToolTip">
+		<UserString key="ShowSound" value="tap_gui" />
+		<UserString key="OriginSize" value="260 140" />
+		<Property key="Visible" value="false" />
+		<Widget type="Widget" skin="PanelEmpty" position="10 10 240 120" align="Stretch" name="content">
+			<Widget type="TextWidget" skin="nx_label_h4_ol" position="0 10 240 100" name="descr" align="Stretch">
+				<Property key="WordWrap" value="true" />
+				<Property key="TextAlign" value="Center" />
+				<Property key="TextOutlineColour" value="#191919" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

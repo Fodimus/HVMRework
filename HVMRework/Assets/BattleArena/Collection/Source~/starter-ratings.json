@@ -1,0 +1,101 @@
+{
+  "scope": "Three starter kits, collection card and hero parameter dialog. Public live tables, script rating overrides and verification captures. The values recorded from screenshots are regression references only.",
+  "archiveRoot": "BattleArenaRPG-184531",
+  "attributes": "partial-logic/main/data/scripts/model/battle/unit.lua:1116-1196,1680-1727,1970-1990",
+  "activeSkills": "partial-logic/main/data/scripts/model/battle/skill.lua:2549-2937",
+  "skillSlots": "game-tables/live-balance/skill_slots.json",
+  "skillFields": "game-tables/live-balance/skills.json",
+  "animationEvents": "game-tables/updates/animations.json",
+  "heroOverrides": {
+    "20": "decompiled/main/data/gamedata/scripts/HeroArrow.lua:108-126",
+    "450": "decompiled/main/data/gamedata/scripts/HeroForestPriestess.lua:314-319,361-369"
+  },
+  "buffSource": "items-more-buffs.json",
+  "buffSourceSha256": "82befe1907a93ae0448bd25be397642321cdc0c3c968cc1b82858f94700702e3",
+  "buffs": [
+    {
+      "id": 3,
+      "name": "launch",
+      "control_effects": [
+        "stun"
+      ],
+      "time": 0.8,
+      "HEALTH_SUPPLY": 0,
+      "shield_value": 0
+    },
+    {
+      "id": 6,
+      "name": "stun3",
+      "control_effects": [
+        "stun"
+      ],
+      "time": 3,
+      "HEALTH_SUPPLY": 0,
+      "shield_value": 0
+    },
+    {
+      "id": 10,
+      "name": "slow",
+      "control_effects": [],
+      "time": 5,
+      "HEALTH_SUPPLY": 0,
+      "shield_value": 0
+    },
+    {
+      "id": 21,
+      "name": "HeroArrow_atk3",
+      "control_effects": [
+        "silence"
+      ],
+      "time": 4,
+      "HEALTH_SUPPLY": 0,
+      "shield_value": 0
+    },
+    {
+      "id": 32,
+      "name": "HeroForestPriestess_atk3",
+      "control_effects": [
+        "enchanted",
+        "silence"
+      ],
+      "time": 3,
+      "HEALTH_SUPPLY": 0,
+      "shield_value": 0
+    },
+    {
+      "id": 258,
+      "name": "HeroForestPriestess_atk4",
+      "control_effects": [
+        "stun"
+      ],
+      "time": 6,
+      "HEALTH_SUPPLY": 0,
+      "shield_value": 0
+    }
+  ],
+  "originalStartup": "game-tables/hero-cards/observations.json",
+  "trainingCaptures": {
+    "skills-verified-before.png": {
+      "unitId": 1,
+      "skillId": 10,
+      "skillLevel": 1,
+      "power": 111,
+      "sha256": "3fc9c3bfde796436faf3821708f05c63eccba870284af406081df2268efac088"
+    },
+    "skills-verified-after.png": {
+      "unitId": 1,
+      "skillId": 10,
+      "skillLevel": 2,
+      "power": 115,
+      "sha256": "20f9506e997a8cb79cad440cdaca04e67dbc7817a52743ac5f3127d731aec80b"
+    },
+    "skills-arrow-upgrade.png": {
+      "unitId": 2,
+      "skillId": 20,
+      "skillLevel": 2,
+      "power": 134,
+      "sha256": "9ee8a96ad6552b75acf9177836e516adf2e97b77f5b32db1dd6d0c14e4dbc9b4"
+    }
+  },
+  "statDifference": "The source of the extra initial HP point on Thunder and Arrow and armor point on Forest Priestess has not been verified. Owned skins can affect attributes (model/battle/unit.lua:1789-1850), but the archived static table rows do not identify the three bonuses."
+}

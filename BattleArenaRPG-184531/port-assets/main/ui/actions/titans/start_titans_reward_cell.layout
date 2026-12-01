@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="nx_offers_shop_panel_gold_frame" position="0 0 80 150" name="cell_root" style="Overlapped">
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 60 60" name="empty">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_action_green_plus" position="20 12 20 20">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="SceneObjectWidget" skin="ng_common_object" position="10 10 60 80" style="Overlapped" name="item_animation">
+			<Property key="Depth" value="1" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="0 0 80 130" name="full" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="ItemWidget" skin="nx_item_38x33_text" position="21 53 38 33" name="drop_item">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="SceneObjectWidget" skin="ng_common_object" position="10 10 60 100" name="unit_animation" style="Overlapped">
+				<Property key="Depth" value="1" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_autosize" position="4 2 72 12" name="unit_name" style="Overlapped">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" style="Overlapped" skin="nx_titan_cell_with_level_39" position="19 86 39 39" name="titan_cell">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="1 122 78 28" style="Overlapped" name="change_bnt">
+			<Property key="Caption" value="#{relic.replace}" />
+		</Widget>
+	</Widget>
+</MyGUI>

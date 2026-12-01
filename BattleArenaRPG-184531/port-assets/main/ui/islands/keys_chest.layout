@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 60 70" style="Overlapped" name="cell" align="Top Left">
+		<Widget type="Widget" skin="nx_common_progress_delimiter" style="Overlapped" position="8 22 3 14" align="Top" name="delimiter">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="SceneObjectWidget" style="Overlapped" skin="ng_common_object" position="0 2 60 40" align="Right" name="chest">
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_choose_tick" position="1 6 20 14" name="tick" style="Overlapped">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h3" position="-12 28 40 14" name="chest_progress_lbl" align="Top" style="Overlapped">
+			<Property key="InheritsPick" value="true" />
+			<Property key="FontName" value="ng_main_10_ol" />
+			<Property key="TextOutlineColour" value="#000000" />
+		</Widget>
+		<Property key="InheritsPick" value="true" />
+	</Widget>
+</MyGUI>

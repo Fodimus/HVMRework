@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_mercenary_window" position="4 5 473 309" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{mercenary.mercenaries_of_your_guild}" />
+		<Widget type="Widget" skin="nx_common_panel_light" position="8 57 458 244" name="bg_w" />
+		<Widget type="Widget" skin="PanelEmpty" position="8 68 465 226" name="content">
+			<Widget type="XScrollList" skin="nx_common_v_list" position="0 0 465 226" align="Stretch" name="hero_list">
+				<Property key="ItemSize" value="62" />
+				<Property key="SubItemsCount" value="2" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="10 110 437 33" align="Left VCenter" name="empty_message">
+				<Property key="Caption" value="#{guild.no_mercenary}" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 140 64 64" style="Overlapped" align="Center" name="busy" />
+	</Widget>
+</MyGUI>

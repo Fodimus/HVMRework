@@ -1,0 +1,36 @@
+* text=auto
+*.meta text eol=lf
+*.unity text eol=lf
+*.prefab text eol=lf
+*.battlefighters text eol=lf
+*.bytes binary
+*.dll binary
+*.png binary
+*.jpg binary
+*.ogg binary
+*.xlsx binary
+
+# Каталоги восстановления содержат контрольные суммы исходных байтов.
+BattleArenaRPG-184531/** -text
+HVMRework/Assets/**/Source~/** -text
+HVMRework/Tools/Source/** -text
+# Записи прохождений и иллюстрированный справочник.
+*.webm filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.pdf filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.bytes filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.xlsx filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.tga filter=lfs diff=lfs merge=lfs -text
+*.tif filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+*.exr filter=lfs diff=lfs merge=lfs -text
+*.fbx filter=lfs diff=lfs merge=lfs -text
+*.ttf filter=lfs diff=lfs merge=lfs -text
+*.otf filter=lfs diff=lfs merge=lfs -text

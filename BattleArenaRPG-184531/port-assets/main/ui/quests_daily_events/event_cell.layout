@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="SelectableWidget" skin="nx_common_panel" position="0 0 424 56" align="Top Left" name="bg">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_icon_action" position="4 5 54 46" name="daily_event_image">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="ImageBox" skin="ImageBox" position="8 7 50 50" align="Left VCenter" name="quest_image">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h2" position="62 5 268 16" name="name">
+			<Property key="TextAlign" value="Top Left" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4_blue" position="62 21 268 15" name="text">
+			<Property key="TextAlign" value="Top Left" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextWidget" skin="nx_label_h4" position="62 38 54 15" name="reward_lable">
+			<Property key="Caption" value="#{award}" />
+			<Property key="TextAlign" value="Top Left" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="120 32 210 22" align="Top Left" name="award_container">
+			<UserString key="offset" value="x = x + 68" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2_blue" position="342 8 68 15" name="completed_amount" />
+		<Widget type="TextWidget" skin="nx_label_h4" position="342 20 68 16" name="status">
+			<Property key="Caption" value="#{excepted}" />
+			<Property key="WordWrap" value="true" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_red_dot" position="410 3 11 11" name="notification">
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="332 24 88 28" style="Overlapped" align="Top Left" name="button" />
+	</Widget>
+</MyGUI>

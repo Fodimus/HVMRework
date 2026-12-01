@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 328 35" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="MultistateWidget" skin="nx_common_panel_mult" style="Overlapped" position="0 0 328 35" name="bg">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="3 1 35 35">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_player_cell_35" position="0 0 35 35" name="user_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="40 10 120 14" name="user_name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="160 4 80 28" name="send_1" style="Overlapped">
+				<Property key="Caption" value="#{clanwar.send_to_division_1}" />
+				<Property key="StateSelected" value="false" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_gray_green_button" position="244 4 80 28" name="send_2" style="Overlapped">
+				<Property key="Caption" value="#{clanwar.send_to_division_2}" />
+				<Property key="StateSelected" value="false" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

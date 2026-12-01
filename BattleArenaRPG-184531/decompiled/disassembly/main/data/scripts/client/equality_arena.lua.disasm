@@ -1,0 +1,2454 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	12
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"model.commands"
+.constant	k3	"model.constants"
+.constant	k4	"model.defs"
+.constant	k5	"model.battle.hero"
+.constant	k6	"model.hero"
+.constant	k7	"model.pet"
+.constant	k8	"model.battle.pet"
+.constant	k9	"model.random"
+.constant	k10	"class"
+.constant	k11	60
+.constant	k12	"_init"
+.constant	k13	"reset_cache"
+.constant	k14	"get_model"
+.constant	k15	"action_is_active"
+.constant	k16	"process_cmd_result"
+.constant	k17	"path_unit_proto"
+.constant	k18	"add_season_heroes"
+.constant	k19	"get_hero_max_gs_lv"
+.constant	k20	"get_pet_max_gs_lv"
+.constant	k21	"get_pet_gs"
+.constant	k22	"get_hero_gs"
+.constant	k23	"dump_units"
+.constant	k24	"parse_search_result"
+.constant	k25	"create_clone"
+.constant	k26	"find_opponent"
+.constant	k27	"start_battle"
+.constant	k28	"parse_reward"
+.constant	k29	"get_daily_top"
+.constant	k30	"get_season_top"
+.constant	k31	"get_day_reset_lost_timer"
+.constant	k32	"save_current_scene"
+.constant	k33	"try_show_arena_scene"
+.constant	k34	"take_progress_reward"
+.constant	k35	"show_chest_open"
+.constant	k36	"fill_season_bonus_caption"
+.constant	k37	"fill_league_icon_name"
+.constant	k38	"fill_steps_list"
+.constant	k39	"create_pity_opponent"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "model.commands"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.constants"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.defs"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.battle.hero"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "model.hero"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "model.pet"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "model.battle.pet"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "model.random"
+.line	9	call          r8     2     2
+.line	11	gettable      r9    r0   k10 ; k10 = "class"
+.line	11	call          r9     1     2
+.line	12	loadk        r10   k11 ; k11 = 60
+.line	17	closure      r11    f0
+.line	14	settable      r9   k12   r11 ; k12 = "_init"
+.line	26	closure      r11    f1
+.line	19	settable      r9   k13   r11 ; k13 = "reset_cache"
+.line	30	closure      r11    f2
+.line	28	settable      r9   k14   r11 ; k14 = "get_model"
+.line	34	closure      r11    f3
+.line	32	settable      r9   k15   r11 ; k15 = "action_is_active"
+.line	44	closure      r11    f4
+.line	36	settable      r9   k16   r11 ; k16 = "process_cmd_result"
+.line	48	closure      r11    f5
+.line	46	settable      r9   k17   r11 ; k17 = "path_unit_proto"
+.line	68	closure      r11    f6
+.line	50	settable      r9   k18   r11 ; k18 = "add_season_heroes"
+.line	80	closure      r11    f7
+.line	70	settable      r9   k19   r11 ; k19 = "get_hero_max_gs_lv"
+.line	92	closure      r11    f8
+.line	82	settable      r9   k20   r11 ; k20 = "get_pet_max_gs_lv"
+.line	104	closure      r11    f9
+.line	94	settable      r9   k21   r11 ; k21 = "get_pet_gs"
+.line	116	closure      r11   f10
+.line	106	settable      r9   k22   r11 ; k22 = "get_hero_gs"
+.line	134	closure      r11   f11
+.line	118	settable      r9   k23   r11 ; k23 = "dump_units"
+.line	180	closure      r11   f12
+.line	136	settable      r9   k24   r11 ; k24 = "parse_search_result"
+.line	216	closure      r11   f13
+.line	182	settable      r9   k25   r11 ; k25 = "create_clone"
+.line	246	closure      r11   f14
+.line	218	settable      r9   k26   r11 ; k26 = "find_opponent"
+.line	260	closure      r11   f15
+.line	248	settable      r9   k27   r11 ; k27 = "start_battle"
+.line	277	closure      r11   f16
+.line	262	settable      r9   k28   r11 ; k28 = "parse_reward"
+.line	290	closure      r11   f17
+.line	279	settable      r9   k29   r11 ; k29 = "get_daily_top"
+.line	303	closure      r11   f18
+.line	292	settable      r9   k30   r11 ; k30 = "get_season_top"
+.line	347	closure      r11   f19
+.line	305	settable      r9   k31   r11 ; k31 = "get_day_reset_lost_t" (truncated)
+.line	351	closure      r11   f20
+.line	349	settable      r9   k32   r11 ; k32 = "save_current_scene"
+.line	365	closure      r11   f21
+.line	353	settable      r9   k33   r11 ; k33 = "try_show_arena_scene"
+.line	413	closure      r11   f22
+.line	369	settable      r9   k34   r11 ; k34 = "take_progress_reward"
+.line	436	closure      r11   f23
+.line	415	settable      r9   k35   r11 ; k35 = "show_chest_open"
+.line	474	closure      r11   f24
+.line	438	settable      r9   k36   r11 ; k36 = "fill_season_bonus_ca" (truncated)
+.line	484	closure      r11   f25
+.line	476	settable      r9   k37   r11 ; k37 = "fill_league_icon_nam" (truncated)
+.line	510	closure      r11   f26
+.line	486	settable      r9   k38   r11 ; k38 = "fill_steps_list"
+.line	563	closure      r11   f27
+.line	512	settable      r9   k39   r11 ; k39 = "create_pity_opponent"
+.line	565	return        r9     2
+.line	565	return        r0     1
+
+.function	main/f0
+
+.linedefined	14
+.lastlinedefined	17
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/client/equality_arena.lua"
+
+.constant	k0	"_ctx"
+.constant	k1	"reset_cache"
+
+.line	15	settable      r0    k0    r1 ; k0 = "_ctx"
+.line	16	self          r2    r0    k1 ; k1 = "reset_cache"
+.line	16	call          r2     2     1
+.line	17	return        r0     1
+
+.function	main/f1
+
+.linedefined	19
+.lastlinedefined	26
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/client/equality_arena.lua"
+
+.constant	k0	"_caches"
+.constant	k1	"hero_gs"
+.constant	k2	"hero_max_gs"
+.constant	k3	"pets_gs"
+.constant	k4	"pets_max_gs"
+
+.line	20	newtable      r1     0     4
+.line	21	newtable      r2     0     0
+.line	21	settable      r1    k1    r2 ; k1 = "hero_gs"
+.line	22	newtable      r2     0     0
+.line	22	settable      r1    k2    r2 ; k2 = "hero_max_gs"
+.line	23	newtable      r2     0     0
+.line	23	settable      r1    k3    r2 ; k3 = "pets_gs"
+.line	24	newtable      r2     0     0
+.line	24	settable      r1    k4    r2 ; k4 = "pets_max_gs"
+.line	25	settable      r0    k0    r1 ; k0 = "_caches"
+.line	26	return        r0     1
+
+.function	main/f2
+
+.linedefined	28
+.lastlinedefined	30
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/client/equality_arena.lua"
+
+.constant	k0	"_ctx"
+.constant	k1	"model"
+.constant	k2	"equality_arena"
+
+.line	29	gettable      r1    r0    k0 ; k0 = "_ctx"
+.line	29	gettable      r1    r1    k1 ; k1 = "model"
+.line	29	gettable      r1    r1    k2 ; k2 = "equality_arena"
+.line	29	return        r1     2
+.line	30	return        r0     1
+
+.function	main/f3
+
+.linedefined	32
+.lastlinedefined	34
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/client/equality_arena.lua"
+
+.constant	k0	"_ctx"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"equality_arena"
+.constant	k4	"is_active"
+
+.line	33	gettable      r2    r0    k0 ; k0 = "_ctx"
+.line	33	gettable      r2    r2    k1 ; k1 = "model"
+.line	33	gettable      r2    r2    k2 ; k2 = "actions"
+.line	33	gettable      r2    r2    k3 ; k3 = "equality_arena"
+.line	33	self          r2    r2    k4 ; k4 = "is_active"
+.line	33	move          r4    r1
+.line	33	tailcall      r2     3
+.line	33	return        r2     0
+.line	34	return        r0     1
+
+.function	main/f4
+
+.linedefined	36
+.lastlinedefined	44
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"old_equality_arena_league"
+.constant	k1	"new_equality_arena_league"
+.constant	k2	"eq_arena_leagues"
+.constant	k3	"by_id"
+.constant	k4	"max_h_level"
+.constant	k5	"reset_cache"
+
+.line	37	gettable      r2    r1    k0 ; k0 = "old_equality_arena_l" (truncated)
+.line	37	test          r2     0
+.line	37	jmp            0   l21
+.line	37	gettable      r2    r1    k1 ; k1 = "new_equality_arena_l" (truncated)
+.line	37	test          r2     0
+.line	37	jmp            0   l21
+.line	38	gettabup      r2    u0    k2 ; k2 = "eq_arena_leagues"
+.line	38	gettable      r2    r2    k3 ; k3 = "by_id"
+.line	38	gettable      r3    r1    k0 ; k0 = "old_equality_arena_l" (truncated)
+.line	38	gettable      r2    r2    r3
+.line	39	gettabup      r3    u0    k2 ; k2 = "eq_arena_leagues"
+.line	39	gettable      r3    r3    k3 ; k3 = "by_id"
+.line	39	gettable      r4    r1    k1 ; k1 = "new_equality_arena_l" (truncated)
+.line	39	gettable      r3    r3    r4
+.line	40	gettable      r4    r2    k4 ; k4 = "max_h_level"
+.line	40	gettable      r5    r3    k4 ; k4 = "max_h_level"
+.line	40	eq             1    r4    r5
+.line	40	jmp            0   l21
+.line	41	self          r4    r0    k5 ; k5 = "reset_cache"
+.line	41	call          r4     2     1
+.label	l21
+.line	44	return        r0     1
+
+.function	main/f5
+
+.linedefined	46
+.lastlinedefined	48
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/client/equality_arena.lua"
+
+.constant	k0	"get_model"
+.constant	k1	"path_unit_proto"
+
+.line	47	self          r2    r0    k0 ; k0 = "get_model"
+.line	47	call          r2     2     2
+.line	47	self          r2    r2    k1 ; k1 = "path_unit_proto"
+.line	47	move          r4    r1
+.line	47	call          r2     3     1
+.line	48	return        r0     1
+
+.function	main/f6
+
+.linedefined	50
+.lastlinedefined	68
+.numparams	2
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	3	true
+
+.constant	k0	"get_model"
+.constant	k1	"get_season_heroes"
+.constant	k2	"ipairs"
+.constant	k3	"ifind"
+.constant	k4	"table"
+.constant	k5	"insert"
+.constant	k6	"id"
+.constant	k7	"level"
+.constant	k8	1
+.constant	k9	"rank"
+.constant	k10	"stars"
+.constant	k11	"is_season"
+.constant	k12	true
+.constant	k13	"is_locked"
+.constant	k14	"def"
+.constant	k15	"units"
+.constant	k16	"by_id"
+.constant	k17	"extend_list"
+
+.line	51	newtable      r2     0     0
+.line	52	self          r3    r0    k0 ; k0 = "get_model"
+.line	52	call          r3     2     2
+.line	52	self          r3    r3    k1 ; k1 = "get_season_heroes"
+.line	52	call          r3     2     2
+.line	53	gettabup      r4    u0    k2 ; k2 = "ipairs"
+.line	53	move          r5    r3
+.line	53	call          r4     2     4
+.line	53	jmp            0   l32
+.label	l10
+.line	54	gettabup      r9    u1    k3 ; k3 = "ifind"
+.line	54	move         r10    r1
+.line	54	closure      r11    f0
+.line	54	call          r9     3     3
+.line	55	test         r10     1
+.line	55	jmp            8   l32
+.line	56	gettabup     r11    u0    k4 ; k4 = "table"
+.line	56	gettable     r11   r11    k5 ; k5 = "insert"
+.line	56	move         r12    r2
+.line	56	newtable     r13     0     7
+.line	57	settable     r13    k6    r8 ; k6 = "id"
+.line	58	settable     r13    k7    k8 ; k8 = 1
+.line	59	settable     r13    k9    k8 ; k8 = 1
+.line	60	settable     r13   k10    k8 ; k8 = 1
+.line	61	settable     r13   k11   k12 ; k12 = true
+.line	62	settable     r13   k13   k12 ; k12 = true
+.line	63	gettabup     r14    u2   k15 ; k15 = "units"
+.line	63	gettable     r14   r14   k16 ; k16 = "by_id"
+.line	63	gettable     r14   r14    r8
+.line	63	settable     r13   k14   r14 ; k14 = "def"
+.line	56	call         r11     3     1
+.line	65	jmp            8   l32
+.label	l32
+.line	53	tforcall      r4     2
+.line	53	tforloop      r6   l10
+.line	67	gettabup      r4    u1   k17 ; k17 = "extend_list"
+.line	67	move          r5    r1
+.line	67	move          r6    r2
+.line	67	call          r4     3     1
+.line	68	return        r0     1
+
+.function	main/f6/f0
+
+.linedefined	54
+.lastlinedefined	54
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	8	true
+
+.constant	k0	"id"
+
+.line	54	gettable      r1    r0    k0 ; k0 = "id"
+.line	54	getupval      r2    u0
+.line	54	eq             1    r1    r2
+.line	54	jmp            0    l6
+.line	54	loadbool      r1     0     1
+.label	l6
+.line	54	loadbool      r1     1     0
+.line	54	return        r1     2
+.line	54	return        r0     1
+
+.function	main/f7
+
+.linedefined	70
+.lastlinedefined	80
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	5	true
+.upvalue	null	4	true
+
+.constant	k0	"_caches"
+.constant	k1	"hero_max_gs"
+.constant	k2	"get_ideal"
+.constant	k3	"_ctx"
+.constant	k4	"model"
+.constant	k5	"user"
+.constant	k6	"team"
+.constant	k7	"level"
+.constant	k8	"selected_at"
+.constant	k9	"server_time"
+.constant	k10	"gs"
+
+.line	71	gettable      r3    r0    k0 ; k0 = "_caches"
+.line	71	gettable      r3    r3    k1 ; k1 = "hero_max_gs"
+.line	71	gettable      r3    r3    r1
+.line	71	test          r3     0
+.line	71	jmp            0   l10
+.line	72	gettable      r3    r0    k0 ; k0 = "_caches"
+.line	72	gettable      r3    r3    k1 ; k1 = "hero_max_gs"
+.line	72	gettable      r3    r3    r1
+.line	72	return        r3     2
+.label	l10
+.line	74	gettabup      r3    u0    k2 ; k2 = "get_ideal"
+.line	74	move          r4    r1
+.line	74	testset       r5    r2     1
+.line	74	jmp            0   l19
+.line	74	gettable      r5    r0    k3 ; k3 = "_ctx"
+.line	74	gettable      r5    r5    k4 ; k4 = "model"
+.line	74	gettable      r5    r5    k5 ; k5 = "user"
+.line	74	gettable      r5    r5    k6 ; k6 = "team"
+.line	74	gettable      r5    r5    k7 ; k7 = "level"
+.label	l19
+.line	74	call          r3     3     2
+.line	75	gettable      r4    r0    k3 ; k3 = "_ctx"
+.line	75	self          r4    r4    k9 ; k9 = "server_time"
+.line	75	call          r4     2     2
+.line	75	settable      r3    k8    r4 ; k8 = "selected_at"
+.line	76	getupval      r4    u1
+.line	76	move          r5    r3
+.line	76	call          r4     2     2
+.line	77	gettable      r5    r4   k10 ; k10 = "gs"
+.line	78	gettable      r6    r0    k0 ; k0 = "_caches"
+.line	78	gettable      r6    r6    k1 ; k1 = "hero_max_gs"
+.line	78	settable      r6    r1    r5
+.line	79	return        r5     2
+.line	80	return        r0     1
+
+.function	main/f8
+
+.linedefined	82
+.lastlinedefined	92
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	6	true
+.upvalue	null	7	true
+
+.constant	k0	"_caches"
+.constant	k1	"pets_max_gs"
+.constant	k2	"get_ideal"
+.constant	k3	"_ctx"
+.constant	k4	"model"
+.constant	k5	"user"
+.constant	k6	"team"
+.constant	k7	"level"
+.constant	k8	"selected_at"
+.constant	k9	"server_time"
+.constant	k10	"gs"
+
+.line	83	gettable      r3    r0    k0 ; k0 = "_caches"
+.line	83	gettable      r3    r3    k1 ; k1 = "pets_max_gs"
+.line	83	gettable      r3    r3    r1
+.line	83	test          r3     0
+.line	83	jmp            0   l10
+.line	84	gettable      r3    r0    k0 ; k0 = "_caches"
+.line	84	gettable      r3    r3    k1 ; k1 = "pets_max_gs"
+.line	84	gettable      r3    r3    r1
+.line	84	return        r3     2
+.label	l10
+.line	86	gettabup      r3    u0    k2 ; k2 = "get_ideal"
+.line	86	move          r4    r1
+.line	86	testset       r5    r2     1
+.line	86	jmp            0   l19
+.line	86	gettable      r5    r0    k3 ; k3 = "_ctx"
+.line	86	gettable      r5    r5    k4 ; k4 = "model"
+.line	86	gettable      r5    r5    k5 ; k5 = "user"
+.line	86	gettable      r5    r5    k6 ; k6 = "team"
+.line	86	gettable      r5    r5    k7 ; k7 = "level"
+.label	l19
+.line	86	call          r3     3     2
+.line	87	gettable      r4    r0    k3 ; k3 = "_ctx"
+.line	87	self          r4    r4    k9 ; k9 = "server_time"
+.line	87	call          r4     2     2
+.line	87	settable      r3    k8    r4 ; k8 = "selected_at"
+.line	88	getupval      r4    u1
+.line	88	move          r5    r3
+.line	88	call          r4     2     2
+.line	89	gettable      r5    r4   k10 ; k10 = "gs"
+.line	90	gettable      r6    r0    k0 ; k0 = "_caches"
+.line	90	gettable      r6    r6    k1 ; k1 = "pets_max_gs"
+.line	90	settable      r6    r1    r5
+.line	91	return        r5     2
+.line	92	return        r0     1
+
+.function	main/f9
+
+.linedefined	94
+.lastlinedefined	104
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	0	true
+.upvalue	null	7	true
+
+.constant	k0	"_caches"
+.constant	k1	"pets_gs"
+.constant	k2	"id"
+.constant	k3	"copy_table"
+.constant	k4	"selected_at"
+.constant	k5	"_ctx"
+.constant	k6	"server_time"
+.constant	k7	"gs"
+
+.line	95	gettable      r2    r0    k0 ; k0 = "_caches"
+.line	95	gettable      r2    r2    k1 ; k1 = "pets_gs"
+.line	95	gettable      r3    r1    k2 ; k2 = "id"
+.line	95	gettable      r2    r2    r3
+.line	95	test          r2     0
+.line	95	jmp            0   l12
+.line	96	gettable      r2    r0    k0 ; k0 = "_caches"
+.line	96	gettable      r2    r2    k1 ; k1 = "pets_gs"
+.line	96	gettable      r3    r1    k2 ; k2 = "id"
+.line	96	gettable      r2    r2    r3
+.line	96	return        r2     2
+.label	l12
+.line	98	gettabup      r2    u0    k3 ; k3 = "copy_table"
+.line	98	move          r3    r1
+.line	98	call          r2     2     2
+.line	99	gettable      r3    r0    k5 ; k5 = "_ctx"
+.line	99	self          r3    r3    k6 ; k6 = "server_time"
+.line	99	call          r3     2     2
+.line	99	settable      r2    k4    r3 ; k4 = "selected_at"
+.line	100	getupval      r3    u1
+.line	100	move          r4    r2
+.line	100	call          r3     2     2
+.line	101	gettable      r4    r3    k7 ; k7 = "gs"
+.line	102	gettable      r5    r0    k0 ; k0 = "_caches"
+.line	102	gettable      r5    r5    k1 ; k1 = "pets_gs"
+.line	102	gettable      r6    r1    k2 ; k2 = "id"
+.line	102	settable      r5    r6    r4
+.line	103	return        r4     2
+.line	104	return        r0     1
+
+.function	main/f10
+
+.linedefined	106
+.lastlinedefined	116
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	0	true
+.upvalue	null	4	true
+
+.constant	k0	"_caches"
+.constant	k1	"hero_gs"
+.constant	k2	"id"
+.constant	k3	"copy_table"
+.constant	k4	"selected_at"
+.constant	k5	"_ctx"
+.constant	k6	"server_time"
+.constant	k7	"gs"
+
+.line	107	gettable      r2    r0    k0 ; k0 = "_caches"
+.line	107	gettable      r2    r2    k1 ; k1 = "hero_gs"
+.line	107	gettable      r3    r1    k2 ; k2 = "id"
+.line	107	gettable      r2    r2    r3
+.line	107	test          r2     0
+.line	107	jmp            0   l12
+.line	108	gettable      r2    r0    k0 ; k0 = "_caches"
+.line	108	gettable      r2    r2    k1 ; k1 = "hero_gs"
+.line	108	gettable      r3    r1    k2 ; k2 = "id"
+.line	108	gettable      r2    r2    r3
+.line	108	return        r2     2
+.label	l12
+.line	110	gettabup      r2    u0    k3 ; k3 = "copy_table"
+.line	110	move          r3    r1
+.line	110	call          r2     2     2
+.line	111	gettable      r3    r0    k5 ; k5 = "_ctx"
+.line	111	self          r3    r3    k6 ; k6 = "server_time"
+.line	111	call          r3     2     2
+.line	111	settable      r2    k4    r3 ; k4 = "selected_at"
+.line	112	getupval      r3    u1
+.line	112	move          r4    r2
+.line	112	call          r3     2     2
+.line	113	gettable      r4    r3    k7 ; k7 = "gs"
+.line	114	gettable      r5    r0    k0 ; k0 = "_caches"
+.line	114	gettable      r5    r5    k1 ; k1 = "hero_gs"
+.line	114	gettable      r6    r1    k2 ; k2 = "id"
+.line	114	settable      r5    r6    r4
+.line	115	return        r4     2
+.line	116	return        r0     1
+
+.function	main/f11
+
+.linedefined	118
+.lastlinedefined	134
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	2	true
+
+.constant	k0	"_ctx"
+.constant	k1	"model"
+.constant	k2	"squad"
+.constant	k3	"eq_arena"
+.constant	k4	"dump"
+.constant	k5	"pairs"
+.constant	k6	"units"
+.constant	k7	"by_id"
+.constant	k8	"id"
+.constant	k9	"type"
+.constant	k10	"unit_type"
+.constant	k11	"pet"
+.constant	k12	"pets"
+.constant	k13	"heroes"
+.constant	k14	"path_unit_proto"
+.constant	k15	"table"
+.constant	k16	"insert"
+
+.line	119	gettable      r1    r0    k0 ; k0 = "_ctx"
+.line	119	gettable      r1    r1    k1 ; k1 = "model"
+.line	119	gettable      r1    r1    k2 ; k2 = "squad"
+.line	119	gettable      r1    r1    k3 ; k3 = "eq_arena"
+.line	119	self          r1    r1    k4 ; k4 = "dump"
+.line	119	call          r1     2     2
+.line	120	newtable      r2     0     0
+.line	120	newtable      r3     0     0
+.line	121	gettabup      r4    u0    k5 ; k5 = "pairs"
+.line	121	move          r5    r1
+.line	121	call          r4     2     4
+.line	121	jmp            0   l50
+.label	l13
+.line	122	loadnil       r9     0
+.line	123	gettabup     r10    u1    k6 ; k6 = "units"
+.line	123	gettable     r10   r10    k7 ; k7 = "by_id"
+.line	123	gettable     r10   r10    r8
+.line	124	newtable     r11     0     2
+.line	124	settable     r11    k8    r8 ; k8 = "id"
+.line	124	gettable     r12   r10   k10 ; k10 = "unit_type"
+.line	124	settable     r11    k9   r12 ; k9 = "type"
+.line	124	settable      r3    r7   r11
+.line	125	gettable     r11   r10   k10 ; k10 = "unit_type"
+.line	125	gettabup     r12    u2   k10 ; k10 = "unit_type"
+.line	125	gettable     r12   r12   k11 ; k11 = "pet"
+.line	125	eq             0   r11   r12
+.line	125	jmp            0   l35
+.line	126	gettable     r11    r0    k0 ; k0 = "_ctx"
+.line	126	gettable     r11   r11    k1 ; k1 = "model"
+.line	126	gettable     r11   r11   k12 ; k12 = "pets"
+.line	126	gettable     r11   r11    r8
+.line	126	self         r11   r11    k4 ; k4 = "dump"
+.line	126	call         r11     2     2
+.line	126	move          r9   r11
+.line	126	jmp            0   l42
+.label	l35
+.line	128	gettable     r11    r0    k0 ; k0 = "_ctx"
+.line	128	gettable     r11   r11    k1 ; k1 = "model"
+.line	128	gettable     r11   r11   k13 ; k13 = "heroes"
+.line	128	gettable     r11   r11    r8
+.line	128	self         r11   r11    k4 ; k4 = "dump"
+.line	128	call         r11     2     2
+.line	128	move          r9   r11
+.label	l42
+.line	130	self         r11    r0   k14 ; k14 = "path_unit_proto"
+.line	130	move         r13    r9
+.line	130	call         r11     3     1
+.line	131	gettabup     r11    u0   k15 ; k15 = "table"
+.line	131	gettable     r11   r11   k16 ; k16 = "insert"
+.line	131	move         r12    r2
+.line	131	move         r13    r9
+.line	131	call         r11     3     1
+.label	l50
+.line	121	tforcall      r4     2
+.line	121	tforloop      r6   l13
+.line	133	move          r4    r3
+.line	133	move          r5    r2
+.line	133	return        r4     3
+.line	134	return        r0     1
+
+.function	main/f12
+
+.linedefined	136
+.lastlinedefined	180
+.numparams	3
+.is_vararg	0
+.maxstacksize	19
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	"opponent"
+.constant	k1	"require"
+.constant	k2	"client.units_controller"
+.constant	k3	"json"
+.constant	k4	"decode"
+.constant	k5	"team"
+.constant	k6	"get_model"
+.constant	k7	"heroes"
+.constant	k8	"eq_arena_squad"
+.constant	k9	"pairs"
+.constant	k10	"normalize_unit"
+.constant	k11	"tonumber"
+.constant	k12	"path_unit_proto"
+.constant	k13	"table"
+.constant	k14	"insert"
+.constant	k15	1
+.constant	k16	"sort"
+.constant	k17	"user"
+.constant	k18	"uid"
+.constant	k19	"name"
+.constant	k20	"TRSTR"
+.constant	k21	"OPPONENT"
+.constant	k22	"level"
+.constant	k23	"origin_level"
+.constant	k24	"vip_level"
+.constant	k25	0
+.constant	k26	"avatar"
+.constant	k27	"skip_guild_name"
+.constant	k28	true
+.constant	k29	"bot_type"
+.constant	k30	"arena_bot"
+.constant	k31	"offln_bot"
+.constant	k32	"rating"
+.constant	k33	"battle_options"
+.constant	k34	"units"
+.constant	k35	"by_id"
+.constant	k36	"id"
+.constant	k37	"opponent_is_me"
+.constant	k38	"create_clone"
+
+.line	137	loadnil       r3     0
+.line	138	gettable      r4    r1    k0 ; k0 = "opponent"
+.line	138	test          r4     0
+.line	138	jmp            0  l113
+.line	139	gettabup      r4    u0    k1 ; k1 = "require"
+.line	139	loadk         r5    k2 ; k2 = "client.units_control" (truncated)
+.line	139	call          r4     2     2
+.line	140	gettabup      r5    u0    k3 ; k3 = "json"
+.line	140	gettable      r5    r5    k4 ; k4 = "decode"
+.line	140	gettable      r6    r1    k0 ; k0 = "opponent"
+.line	140	gettable      r6    r6    k5 ; k5 = "team"
+.line	140	call          r5     2     2
+.line	140	test          r5     1
+.line	140	jmp            0   l16
+.line	140	newtable      r5     0     0
+.label	l16
+.line	141	newtable      r6     0     0
+.line	142	self          r7    r0    k6 ; k6 = "get_model"
+.line	142	call          r7     2     2
+.line	143	gettable      r8    r5    k7 ; k7 = "heroes"
+.line	143	not           r8    r8
+.line	143	not           r8    r8
+.line	144	gettable      r9    r5    k8 ; k8 = "eq_arena_squad"
+.line	144	test          r9     1
+.line	144	jmp            0   l26
+.line	144	gettable      r9    r5    k7 ; k7 = "heroes"
+.label	l26
+.line	145	gettabup     r10    u0    k9 ; k9 = "pairs"
+.line	145	testset      r11    r9     1
+.line	145	jmp            0   l30
+.line	145	newtable     r11     0     0
+.label	l30
+.line	145	call         r10     2     4
+.line	145	jmp            0   l46
+.label	l32
+.line	146	gettable     r15    r4   k10 ; k10 = "normalize_unit"
+.line	146	gettabup     r16    u0   k11 ; k11 = "tonumber"
+.line	146	move         r17   r13
+.line	146	call         r16     2     2
+.line	146	move         r17   r14
+.line	146	call         r15     3     2
+.line	147	self         r16    r7   k12 ; k12 = "path_unit_proto"
+.line	147	move         r18   r15
+.line	147	call         r16     3     1
+.line	148	gettabup     r16    u0   k13 ; k13 = "table"
+.line	148	gettable     r16   r16   k14 ; k14 = "insert"
+.line	148	move         r17    r6
+.line	148	move         r18   r15
+.line	148	call         r16     3     1
+.label	l46
+.line	145	tforcall     r10     2
+.line	145	tforloop     r12   l32
+.line	150	gettable     r10    r6   k15 ; k15 = 1
+.line	150	test         r10     0
+.line	150	jmp            0  l113
+.line	151	gettabup     r10    u0   k13 ; k13 = "table"
+.line	151	gettable     r10   r10   k16 ; k16 = "sort"
+.line	151	move         r11    r6
+.line	153	closure      r12    f0
+.line	151	call         r10     3     1
+.line	154	newtable     r10     0     4
+.line	155	newtable     r11     0     8
+.line	156	gettable     r12    r1    k0 ; k0 = "opponent"
+.line	156	gettable     r12   r12   k18 ; k18 = "uid"
+.line	156	settable     r11   k18   r12 ; k18 = "uid"
+.line	157	gettabup     r12    u0   k20 ; k20 = "TRSTR"
+.line	157	gettable     r12   r12   k21 ; k21 = "OPPONENT"
+.line	157	settable     r11   k19   r12 ; k19 = "name"
+.line	158	gettable     r12    r1    k0 ; k0 = "opponent"
+.line	158	gettable     r12   r12   k22 ; k22 = "level"
+.line	158	settable     r11   k22   r12 ; k22 = "level"
+.line	159	gettable     r12    r1    k0 ; k0 = "opponent"
+.line	159	gettable     r12   r12   k22 ; k22 = "level"
+.line	159	settable     r11   k23   r12 ; k23 = "origin_level"
+.line	160	gettable     r12    r1    k0 ; k0 = "opponent"
+.line	160	gettable     r12   r12   k24 ; k24 = "vip_level"
+.line	160	test         r12     1
+.line	160	jmp            0   l75
+.line	160	loadk        r12   k25 ; k25 = 0
+.label	l75
+.line	160	settable     r11   k24   r12 ; k24 = "vip_level"
+.line	161	gettable     r12    r1    k0 ; k0 = "opponent"
+.line	161	gettable     r12   r12   k26 ; k26 = "avatar"
+.line	161	settable     r11   k26   r12 ; k26 = "avatar"
+.line	162	settable     r11   k27   k28 ; k28 = true
+.line	163	test          r8     0
+.line	163	jmp            0   l85
+.line	163	loadk        r12   k30 ; k30 = "arena_bot"
+.line	163	test         r12     1
+.line	163	jmp            0   l86
+.label	l85
+.line	163	loadk        r12   k31 ; k31 = "offln_bot"
+.label	l86
+.line	163	settable     r11   k29   r12 ; k29 = "bot_type"
+.line	164	settable     r10   k17   r11 ; k17 = "user"
+.line	165	gettable     r11    r1    k0 ; k0 = "opponent"
+.line	165	gettable     r11   r11   k32 ; k32 = "rating"
+.line	165	test         r11     1
+.line	165	jmp            0   l93
+.line	165	loadk        r11   k25 ; k25 = 0
+.label	l93
+.line	165	settable     r10   k32   r11 ; k32 = "rating"
+.line	166	gettable     r11    r5   k33 ; k33 = "battle_options"
+.line	166	test         r11     1
+.line	166	jmp            0   l98
+.line	166	newtable     r11     0     0
+.label	l98
+.line	166	settable     r10   k33   r11 ; k33 = "battle_options"
+.line	167	settable     r10   k34    r6 ; k34 = "units"
+.line	168	move          r3   r10
+.line	169	gettable     r10    r3   k17 ; k17 = "user"
+.line	169	gettable     r10   r10   k26 ; k26 = "avatar"
+.line	169	test         r10     1
+.line	169	jmp            0  l113
+.line	170	gettable     r10    r6   k15 ; k15 = 1
+.line	171	gettabup     r11    u1   k34 ; k34 = "units"
+.line	171	gettable     r11   r11   k35 ; k35 = "by_id"
+.line	171	gettable     r12   r10   k36 ; k36 = "id"
+.line	171	gettable     r11   r11   r12
+.line	172	gettable     r12    r3   k17 ; k17 = "user"
+.line	172	gettable     r13   r11   k19 ; k19 = "name"
+.line	172	settable     r12   k26   r13 ; k26 = "avatar"
+.label	l113
+.line	176	test          r3     0
+.line	176	jmp            0  l118
+.line	176	gettable      r4    r1   k37 ; k37 = "opponent_is_me"
+.line	176	test          r4     0
+.line	176	jmp            0  l122
+.label	l118
+.line	177	self          r4    r0   k38 ; k38 = "create_clone"
+.line	177	move          r6    r2
+.line	177	call          r4     3     2
+.line	177	move          r3    r4
+.label	l122
+.line	179	return        r3     2
+.line	180	return        r0     1
+
+.function	main/f12/f0
+
+.linedefined	151
+.lastlinedefined	153
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/client/equality_arena.lua"
+
+.constant	k0	"id"
+
+.line	152	gettable      r2    r0    k0 ; k0 = "id"
+.line	152	gettable      r3    r1    k0 ; k0 = "id"
+.line	152	lt             1    r2    r3
+.line	152	jmp            0    l6
+.line	152	loadbool      r2     0     1
+.label	l6
+.line	152	loadbool      r2     1     0
+.line	152	return        r2     2
+.line	153	return        r0     1
+
+.function	main/f13
+
+.linedefined	182
+.lastlinedefined	216
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	8	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"get_model"
+.constant	k1	"_ctx"
+.constant	k2	"get_me"
+.constant	k3	"avatar"
+.constant	k4	"server_time"
+.constant	k5	"random"
+.constant	k6	1
+.constant	k7	"skins"
+.constant	k8	"by_hero_id"
+.constant	k9	"id"
+.constant	k10	"icon"
+.constant	k11	"units"
+.constant	k12	"by_id"
+.constant	k13	"name"
+.constant	k14	"user"
+.constant	k15	"uid"
+.constant	k16	"TRSTR"
+.constant	k17	"OPPONENT"
+.constant	k18	"level"
+.constant	k19	"origin_level"
+.constant	k20	"vip_level"
+.constant	k21	"skip_guild_name"
+.constant	k22	true
+.constant	k23	"bot_type"
+.constant	k24	nil
+.constant	k25	"rating"
+.constant	k26	"get_current_rating"
+.constant	k27	"battle_options"
+.constant	k28	"model"
+.constant	k29	"dump"
+.constant	k30	"copy"
+
+.line	183	self          r2    r0    k0 ; k0 = "get_model"
+.line	183	call          r2     2     2
+.line	184	gettable      r3    r0    k1 ; k1 = "_ctx"
+.line	184	self          r3    r3    k2 ; k2 = "get_me"
+.line	184	call          r3     2     2
+.line	185	gettable      r4    r3    k3 ; k3 = "avatar"
+.line	186	getupval      r5    u0
+.line	186	gettable      r6    r0    k1 ; k1 = "_ctx"
+.line	186	self          r6    r6    k4 ; k4 = "server_time"
+.line	186	call          r6     2     0
+.line	186	call          r5     0     2
+.line	187	self          r6    r5    k5 ; k5 = "random"
+.line	187	loadk         r8    k6 ; k6 = 1
+.line	187	len           r9    r1
+.line	187	call          r6     4     2
+.line	188	gettable      r7    r1    r6
+.line	189	test          r7     0
+.line	189	jmp            0   l37
+.line	190	gettabup      r8    u1    k7 ; k7 = "skins"
+.line	190	gettable      r8    r8    k8 ; k8 = "by_hero_id"
+.line	190	gettable      r9    r7    k9 ; k9 = "id"
+.line	190	gettable      r8    r8    r9
+.line	191	test          r8     0
+.line	191	jmp            0   l32
+.line	192	self          r9    r5    k5 ; k5 = "random"
+.line	192	loadk        r11    k6 ; k6 = 1
+.line	192	len          r12    r8
+.line	192	call          r9     4     2
+.line	193	gettable     r10    r8    r9
+.line	194	gettable      r4   r10   k10 ; k10 = "icon"
+.line	194	jmp            0   l37
+.label	l32
+.line	196	gettabup      r9    u1   k11 ; k11 = "units"
+.line	196	gettable      r9    r9   k12 ; k12 = "by_id"
+.line	196	gettable     r10    r7    k9 ; k9 = "id"
+.line	196	gettable      r9    r9   r10
+.line	197	gettable      r4    r9   k13 ; k13 = "name"
+.label	l37
+.line	200	newtable      r8     0     4
+.line	201	newtable      r9     0     8
+.line	202	gettable     r10    r3   k15 ; k15 = "uid"
+.line	202	settable      r9   k15   r10 ; k15 = "uid"
+.line	203	gettabup     r10    u2   k16 ; k16 = "TRSTR"
+.line	203	gettable     r10   r10   k17 ; k17 = "OPPONENT"
+.line	203	settable      r9   k13   r10 ; k13 = "name"
+.line	204	gettable     r10    r3   k18 ; k18 = "level"
+.line	204	settable      r9   k18   r10 ; k18 = "level"
+.line	205	gettable     r10    r3   k18 ; k18 = "level"
+.line	205	settable      r9   k19   r10 ; k19 = "origin_level"
+.line	206	gettable     r10    r3   k20 ; k20 = "vip_level"
+.line	206	settable      r9   k20   r10 ; k20 = "vip_level"
+.line	207	settable      r9    k3    r4 ; k3 = "avatar"
+.line	208	settable      r9   k21   k22 ; k22 = true
+.line	209	settable      r9   k23   k24 ; k24 = nil
+.line	210	settable      r8   k14    r9 ; k14 = "user"
+.line	211	self          r9    r2   k26 ; k26 = "get_current_rating"
+.line	211	call          r9     2     2
+.line	211	settable      r8   k25    r9 ; k25 = "rating"
+.line	212	gettable      r9    r0    k1 ; k1 = "_ctx"
+.line	212	gettable      r9    r9   k28 ; k28 = "model"
+.line	212	gettable      r9    r9   k27 ; k27 = "battle_options"
+.line	212	self          r9    r9   k29 ; k29 = "dump"
+.line	212	call          r9     2     2
+.line	212	settable      r8   k27    r9 ; k27 = "battle_options"
+.line	213	gettabup      r9    u3   k30 ; k30 = "copy"
+.line	213	move         r10    r1
+.line	213	call          r9     2     2
+.line	213	settable      r8   k11    r9 ; k11 = "units"
+.line	215	return        r8     2
+.line	216	return        r0     1
+
+.function	main/f14
+
+.linedefined	218
+.lastlinedefined	246
+.numparams	3
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	3	true
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"get_model"
+.constant	k1	"need_pity"
+.constant	k2	"create_pity_opponent"
+.constant	k3	"get_current_league"
+.constant	k4	"eq_arena_leagues"
+.constant	k5	"by_id"
+.constant	k6	"_ctx"
+.constant	k7	"model"
+.constant	k8	"user"
+.constant	k9	"pvp_arena"
+.constant	k10	"rating"
+.constant	k11	0
+.constant	k12	"min_pvp_rating"
+.constant	k13	"cmd"
+.constant	k14	"scan"
+.constant	k15	"params"
+.constant	k16	"type"
+.constant	k17	"server_scan_type"
+.constant	k18	"eq_arena"
+.constant	k19	"league"
+.constant	k20	"get_current_rating"
+.constant	k21	"pvp_rating"
+.constant	k22	"last_opponents_ids"
+.constant	k23	"get_last_opponents"
+.constant	k24	"eq_arena_settings"
+.constant	k25	"last_opponents"
+.constant	k26	"at"
+.constant	k27	"math"
+.constant	k28	"floor"
+.constant	k29	"server_time"
+.constant	k30	"exec_server_command"
+.constant	k31	"parse_search_result"
+.constant	k32	"max_h_level"
+.constant	k33	"level"
+
+.line	219	self          r3    r0    k0 ; k0 = "get_model"
+.line	219	call          r3     2     2
+.line	220	self          r4    r3    k1 ; k1 = "need_pity"
+.line	220	call          r4     2     2
+.line	220	test          r4     0
+.line	220	jmp            0   l11
+.line	221	loadbool      r4     1     0
+.line	221	self          r5    r0    k2 ; k2 = "create_pity_opponent"
+.line	221	call          r5     2     0
+.line	221	return        r4     0
+.label	l11
+.line	223	self          r4    r3    k3 ; k3 = "get_current_league"
+.line	223	call          r4     2     2
+.line	224	gettabup      r5    u0    k4 ; k4 = "eq_arena_leagues"
+.line	224	gettable      r5    r5    k5 ; k5 = "by_id"
+.line	224	gettable      r5    r5    r4
+.line	225	gettable      r6    r0    k6 ; k6 = "_ctx"
+.line	225	gettable      r6    r6    k7 ; k7 = "model"
+.line	225	gettable      r6    r6    k8 ; k8 = "user"
+.line	225	gettable      r6    r6    k9 ; k9 = "pvp_arena"
+.line	225	gettable      r6    r6   k10 ; k10 = "rating"
+.line	225	test          r6     1
+.line	225	jmp            0   l24
+.line	225	loadk         r6   k11 ; k11 = 0
+.label	l24
+.line	226	gettable      r7    r5   k12 ; k12 = "min_pvp_rating"
+.line	226	test          r7     0
+.line	226	jmp            0   l31
+.line	226	gettable      r7    r5   k12 ; k12 = "min_pvp_rating"
+.line	226	lt             0    r6    r7
+.line	226	jmp            0   l31
+.line	227	gettable      r6    r5   k12 ; k12 = "min_pvp_rating"
+.label	l31
+.line	229	newtable      r7     0     4
+.line	230	settable      r7   k13   k14 ; k14 = "scan"
+.line	231	newtable      r8     0     4
+.line	232	gettabup      r9    u1   k17 ; k17 = "server_scan_type"
+.line	232	gettable      r9    r9   k18 ; k18 = "eq_arena"
+.line	232	settable      r8   k16    r9 ; k16 = "type"
+.line	233	settable      r8   k19    r4 ; k19 = "league"
+.line	234	self          r9    r3   k20 ; k20 = "get_current_rating"
+.line	234	call          r9     2     2
+.line	234	settable      r8   k10    r9 ; k10 = "rating"
+.line	235	settable      r8   k21    r6 ; k21 = "pvp_rating"
+.line	236	settable      r7   k15    r8 ; k15 = "params"
+.line	237	self          r8    r3   k23 ; k23 = "get_last_opponents"
+.line	237	gettabup     r10    u0   k24 ; k24 = "eq_arena_settings"
+.line	237	gettable     r10   r10   k25 ; k25 = "last_opponents"
+.line	237	call          r8     3     2
+.line	237	settable      r7   k22    r8 ; k22 = "last_opponents_ids"
+.line	238	gettabup      r8    u2   k27 ; k27 = "math"
+.line	238	gettable      r8    r8   k28 ; k28 = "floor"
+.line	238	gettable      r9    r0    k6 ; k6 = "_ctx"
+.line	238	self          r9    r9   k29 ; k29 = "server_time"
+.line	238	call          r9     2     0
+.line	238	call          r8     0     2
+.line	238	settable      r7   k26    r8 ; k26 = "at"
+.line	240	gettable      r8    r0    k6 ; k6 = "_ctx"
+.line	240	self          r8    r8   k30 ; k30 = "exec_server_command"
+.line	240	move         r10    r7
+.line	240	loadnil      r11     0
+.line	240	move         r12    r2
+.line	240	loadbool     r13     1     0
+.line	240	loadbool     r14     1     0
+.line	240	call          r8     7     3
+.line	241	self         r10    r0   k31 ; k31 = "parse_search_result"
+.line	241	move         r12    r9
+.line	241	move         r13    r1
+.line	241	call         r10     4     2
+.line	242	gettable     r11    r5   k32 ; k32 = "max_h_level"
+.line	242	test         r11     0
+.line	242	jmp            0   l78
+.line	242	gettable     r11    r5   k32 ; k32 = "max_h_level"
+.line	242	gettable     r12   r10    k8 ; k8 = "user"
+.line	242	gettable     r12   r12   k33 ; k33 = "level"
+.line	242	lt             0   r11   r12
+.line	242	jmp            0   l78
+.line	243	gettable     r11   r10    k8 ; k8 = "user"
+.line	243	gettable     r12    r5   k32 ; k32 = "max_h_level"
+.line	243	settable     r11   k33   r12 ; k33 = "level"
+.label	l78
+.line	245	move         r11    r8
+.line	245	move         r12   r10
+.line	245	return       r11     3
+.line	246	return        r0     1
+
+.function	main/f15
+
+.linedefined	248
+.lastlinedefined	260
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"start_equality_arena_battle"
+.constant	k1	"heroes"
+.constant	k2	"opponent_rating"
+.constant	k3	"rating"
+.constant	k4	0
+.constant	k5	"opponent_uid"
+.constant	k6	"user"
+.constant	k7	"uid"
+.constant	k8	"_ctx"
+.constant	k9	"execute"
+.constant	k10	"battle_start_at"
+.constant	k11	"battle_id"
+
+.line	249	gettabup      r3    u0    k0 ; k0 = "start_equality_arena" (truncated)
+.line	249	newtable      r4     0     3
+.line	250	settable      r4    k1    r2 ; k1 = "heroes"
+.line	251	gettable      r5    r1    k3 ; k3 = "rating"
+.line	251	test          r5     1
+.line	251	jmp            0    l8
+.line	251	loadk         r5    k4 ; k4 = 0
+.label	l8
+.line	251	settable      r4    k2    r5 ; k2 = "opponent_rating"
+.line	252	gettable      r5    r1    k6 ; k6 = "user"
+.line	252	gettable      r5    r5    k7 ; k7 = "uid"
+.line	252	settable      r4    k5    r5 ; k5 = "opponent_uid"
+.line	249	call          r3     2     2
+.line	254	gettable      r4    r0    k8 ; k8 = "_ctx"
+.line	254	self          r4    r4    k9 ; k9 = "execute"
+.line	254	move          r6    r3
+.line	254	call          r4     3     2
+.line	254	test          r4     0
+.line	254	jmp            0   l26
+.line	255	loadbool      r4     1     0
+.line	255	newtable      r5     0     2
+.line	256	gettable      r6    r3   k10 ; k10 = "battle_start_at"
+.line	256	settable      r5   k10    r6 ; k10 = "battle_start_at"
+.line	257	gettable      r6    r3   k11 ; k11 = "battle_id"
+.line	257	settable      r5   k11    r6 ; k11 = "battle_id"
+.line	258	return        r4     3
+.label	l26
+.line	260	return        r0     1
+
+.function	main/f16
+
+.linedefined	262
+.lastlinedefined	277
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"string_type"
+.constant	k1	"extra_reward_type"
+.constant	k2	"_tostring"
+.constant	k3	"type"
+.constant	k4	"id"
+.constant	k5	"amount"
+.constant	k6	"variants"
+.constant	k7	1
+.constant	k8	"tag"
+.constant	k9	"none"
+.constant	k10	""
+.constant	k11	"chest_type"
+.constant	k12	"skin_chest"
+
+.line	263	newtable      r2     0     6
+.line	264	gettabup      r3    u0    k1 ; k1 = "extra_reward_type"
+.line	264	gettable      r3    r3    k2 ; k2 = "_tostring"
+.line	264	gettable      r4    r1    k3 ; k3 = "type"
+.line	264	gettable      r3    r3    r4
+.line	264	settable      r2    k0    r3 ; k0 = "string_type"
+.line	265	gettable      r3    r1    k3 ; k3 = "type"
+.line	265	settable      r2    k3    r3 ; k3 = "type"
+.line	266	gettable      r3    r1    k4 ; k4 = "id"
+.line	266	settable      r2    k4    r3 ; k4 = "id"
+.line	267	gettable      r3    r1    k5 ; k5 = "amount"
+.line	267	gettable      r4    r1    k6 ; k6 = "variants"
+.line	267	test          r4     1
+.line	267	jmp            0   l16
+.line	267	loadk         r4    k7 ; k7 = 1
+.label	l16
+.line	267	mul           r3    r3    r4
+.line	267	settable      r2    k5    r3 ; k5 = "amount"
+.line	268	gettable      r3    r1    k8 ; k8 = "tag"
+.line	268	settable      r2    k8    r3 ; k8 = "tag"
+.line	269	gettable      r3    r1    k6 ; k6 = "variants"
+.line	269	settable      r2    k6    r3 ; k6 = "variants"
+.line	271	gettable      r3    r2    k0 ; k0 = "string_type"
+.line	271	eq             0    r3    k9 ; k9 = "none"
+.line	271	jmp            0   l34
+.line	271	gettable      r3    r1    k8 ; k8 = "tag"
+.line	271	test          r3     0
+.line	271	jmp            0   l34
+.line	271	gettable      r3    r1    k8 ; k8 = "tag"
+.line	271	eq             1    r3   k10 ; k10 = ""
+.line	271	jmp            0   l34
+.line	272	gettable      r3    r1    k8 ; k8 = "tag"
+.line	272	settable      r2   k11    r3 ; k11 = "chest_type"
+.line	272	jmp            0   l45
+.label	l34
+.line	273	gettable      r3    r2    k0 ; k0 = "string_type"
+.line	273	eq             0    r3   k12 ; k12 = "skin_chest"
+.line	273	jmp            0   l45
+.line	273	gettable      r3    r1    k8 ; k8 = "tag"
+.line	273	test          r3     0
+.line	273	jmp            0   l45
+.line	273	gettable      r3    r1    k8 ; k8 = "tag"
+.line	273	eq             1    r3   k10 ; k10 = ""
+.line	273	jmp            0   l45
+.line	274	gettable      r3    r1    k8 ; k8 = "tag"
+.line	274	settable      r2   k11    r3 ; k11 = "chest_type"
+.label	l45
+.line	276	return        r2     2
+.line	277	return        r0     1
+
+.function	main/f17
+
+.linedefined	279
+.lastlinedefined	290
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"cmd"
+.constant	k1	"get_eq_arena_daily_top"
+.constant	k2	"params"
+.constant	k3	"season"
+.constant	k4	"at"
+.constant	k5	"math"
+.constant	k6	"floor"
+.constant	k7	"_ctx"
+.constant	k8	"server_time"
+.constant	k9	"exec_server_command"
+.constant	k10	"process_server_response"
+.constant	k11	"name"
+
+.line	280	newtable      r2     0     3
+.line	281	settable      r2    k0    k1 ; k1 = "get_eq_arena_daily_t" (truncated)
+.line	282	newtable      r3     0     1
+.line	283	settable      r3    k3    r1 ; k3 = "season"
+.line	284	settable      r2    k2    r3 ; k2 = "params"
+.line	285	gettabup      r3    u0    k5 ; k5 = "math"
+.line	285	gettable      r3    r3    k6 ; k6 = "floor"
+.line	285	gettable      r4    r0    k7 ; k7 = "_ctx"
+.line	285	self          r4    r4    k8 ; k8 = "server_time"
+.line	285	call          r4     2     0
+.line	285	call          r3     0     2
+.line	285	settable      r2    k4    r3 ; k4 = "at"
+.line	287	gettable      r3    r0    k7 ; k7 = "_ctx"
+.line	287	self          r3    r3    k9 ; k9 = "exec_server_command"
+.line	287	move          r5    r2
+.line	287	loadnil       r6     1
+.line	287	loadbool      r8     1     0
+.line	287	call          r3     6     3
+.line	288	gettable      r5    r0    k7 ; k7 = "_ctx"
+.line	288	self          r5    r5   k10 ; k10 = "process_server_respo" (truncated)
+.line	288	newtable      r7     0     1
+.line	288	gettable      r8    r2    k0 ; k0 = "cmd"
+.line	288	settable      r7   k11    r8 ; k11 = "name"
+.line	288	move          r8    r3
+.line	288	move          r9    r4
+.line	288	call          r5     5     3
+.line	288	move          r4    r6
+.line	288	move          r3    r5
+.line	289	move          r5    r3
+.line	289	move          r6    r4
+.line	289	return        r5     3
+.line	290	return        r0     1
+
+.function	main/f18
+
+.linedefined	292
+.lastlinedefined	303
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"cmd"
+.constant	k1	"get_eq_arena_season_top"
+.constant	k2	"params"
+.constant	k3	"season"
+.constant	k4	"at"
+.constant	k5	"math"
+.constant	k6	"floor"
+.constant	k7	"_ctx"
+.constant	k8	"server_time"
+.constant	k9	"exec_server_command"
+.constant	k10	"process_server_response"
+.constant	k11	"name"
+
+.line	293	newtable      r2     0     3
+.line	294	settable      r2    k0    k1 ; k1 = "get_eq_arena_season_" (truncated)
+.line	295	newtable      r3     0     1
+.line	296	settable      r3    k3    r1 ; k3 = "season"
+.line	297	settable      r2    k2    r3 ; k2 = "params"
+.line	298	gettabup      r3    u0    k5 ; k5 = "math"
+.line	298	gettable      r3    r3    k6 ; k6 = "floor"
+.line	298	gettable      r4    r0    k7 ; k7 = "_ctx"
+.line	298	self          r4    r4    k8 ; k8 = "server_time"
+.line	298	call          r4     2     0
+.line	298	call          r3     0     2
+.line	298	settable      r2    k4    r3 ; k4 = "at"
+.line	300	gettable      r3    r0    k7 ; k7 = "_ctx"
+.line	300	self          r3    r3    k9 ; k9 = "exec_server_command"
+.line	300	move          r5    r2
+.line	300	loadnil       r6     1
+.line	300	loadbool      r8     1     0
+.line	300	call          r3     6     3
+.line	301	gettable      r5    r0    k7 ; k7 = "_ctx"
+.line	301	self          r5    r5   k10 ; k10 = "process_server_respo" (truncated)
+.line	301	newtable      r7     0     1
+.line	301	gettable      r8    r2    k0 ; k0 = "cmd"
+.line	301	settable      r7   k11    r8 ; k11 = "name"
+.line	301	move          r8    r3
+.line	301	move          r9    r4
+.line	301	call          r5     5     3
+.line	301	move          r4    r6
+.line	301	move          r3    r5
+.line	302	move          r5    r3
+.line	302	move          r6    r4
+.line	302	return        r5     3
+.line	303	return        r0     1
+
+.function	main/f19
+
+.linedefined	305
+.lastlinedefined	347
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	3	true
+.upvalue	null	10	true
+.upvalue	null	0	false
+
+.constant	k0	"_ctx"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"equality_arena"
+.constant	k4	"get_info"
+.constant	k5	"active"
+.constant	k6	0
+.constant	k7	"start_at"
+.constant	k8	"eq_arena_settings"
+.constant	k9	"reset_daily"
+.constant	k10	"reset_time"
+.constant	k11	"get_begin_of_the_day"
+.constant	k12	86400
+.constant	k13	"get_model"
+.constant	k14	"state"
+.constant	k15	"daily_reset_at"
+.constant	k16	"get_current_rating"
+.constant	k17	"reset_interval"
+.constant	k18	"math"
+.constant	k19	"fmod"
+
+.line	306	gettable      r2    r0    k0 ; k0 = "_ctx"
+.line	306	gettable      r2    r2    k1 ; k1 = "model"
+.line	306	gettable      r2    r2    k2 ; k2 = "actions"
+.line	306	gettable      r2    r2    k3 ; k3 = "equality_arena"
+.line	306	self          r2    r2    k4 ; k4 = "get_info"
+.line	306	move          r4    r1
+.line	306	call          r2     3     2
+.line	307	gettable      r3    r2    k5 ; k5 = "active"
+.line	307	test          r3     1
+.line	307	jmp            0   l14
+.line	308	loadk         r3    k6 ; k6 = 0
+.line	308	loadk         r4    k6 ; k6 = 0
+.line	308	return        r3     3
+.label	l14
+.line	310	gettable      r3    r2    k7 ; k7 = "start_at"
+.line	311	gettabup      r4    u0    k8 ; k8 = "eq_arena_settings"
+.line	311	gettable      r4    r4    k9 ; k9 = "reset_daily"
+.line	311	test          r4     0
+.line	311	jmp            0   l67
+.line	312	gettabup      r4    u0    k8 ; k8 = "eq_arena_settings"
+.line	312	gettable      r4    r4   k10 ; k10 = "reset_time"
+.line	313	gettable      r5    r0    k0 ; k0 = "_ctx"
+.line	313	self          r5    r5   k11 ; k11 = "get_begin_of_the_day"
+.line	313	move          r7    r4
+.line	313	move          r8    r3
+.line	313	call          r5     4     2
+.line	314	le             0    r5    r3
+.line	314	jmp            0   l29
+.line	315	add           r5    r5   k12 ; k12 = 86400
+.label	l29
+.line	318	gettable      r6    r0    k0 ; k0 = "_ctx"
+.line	318	self          r6    r6   k11 ; k11 = "get_begin_of_the_day"
+.line	318	move          r8    r4
+.line	318	move          r9    r1
+.line	318	call          r6     4     2
+.line	319	self          r7    r0   k13 ; k13 = "get_model"
+.line	319	call          r7     2     2
+.line	319	gettable      r7    r7   k14 ; k14 = "state"
+.line	319	gettable      r7    r7   k15 ; k15 = "daily_reset_at"
+.line	320	gettable      r8    r0    k0 ; k0 = "_ctx"
+.line	320	self          r8    r8   k11 ; k11 = "get_begin_of_the_day"
+.line	320	move         r10    r4
+.line	320	move         r11    r7
+.line	320	call          r8     4     2
+.line	321	lt             0    r5    r8
+.line	321	jmp            0   l62
+.line	322	lt             0    r6    r1
+.line	322	jmp            0   l62
+.line	322	lt             0    r8    r6
+.line	322	jmp            0   l62
+.line	322	sub           r9    r1    r6
+.line	322	getupval     r10    u1
+.line	322	le             0    r9   r10
+.line	322	jmp            0   l62
+.line	323	self          r9    r0   k13 ; k13 = "get_model"
+.line	323	call          r9     2     2
+.line	323	self          r9    r9   k16 ; k16 = "get_current_rating"
+.line	323	call          r9     2     2
+.line	323	lt             0    k6    r9 ; k6 = 0
+.line	323	jmp            0   l62
+.line	324	loadk         r9    k6 ; k6 = 0
+.line	324	loadk        r10    k6 ; k6 = 0
+.line	324	return        r9     3
+.label	l62
+.line	328	add           r9    r6   k12 ; k12 = 86400
+.line	328	sub           r9    r9    r1
+.line	328	add          r10    r6   k12 ; k12 = 86400
+.line	328	return        r9     3
+.line	328	jmp            0  l103
+.label	l67
+.line	330	gettabup      r4    u0    k8 ; k8 = "eq_arena_settings"
+.line	330	gettable      r4    r4   k17 ; k17 = "reset_interval"
+.line	331	sub           r5    r1    r3
+.line	332	gettabup      r6    u2   k18 ; k18 = "math"
+.line	332	gettable      r6    r6   k19 ; k19 = "fmod"
+.line	332	move          r7    r5
+.line	332	move          r8    r4
+.line	332	call          r6     3     2
+.line	333	sub           r7    r4    r6
+.line	334	add           r8    r1    r7
+.line	335	self          r9    r0   k13 ; k13 = "get_model"
+.line	335	call          r9     2     2
+.line	335	gettable      r9    r9   k14 ; k14 = "state"
+.line	335	gettable      r9    r9   k15 ; k15 = "daily_reset_at"
+.line	336	lt             0    r9    r3
+.line	336	jmp            0   l84
+.line	337	move          r9    r3
+.label	l84
+.line	339	sub          r10    r8    r9
+.line	340	lt             0    r4   r10
+.line	340	jmp            0  l100
+.line	341	self         r11    r0   k13 ; k13 = "get_model"
+.line	341	call         r11     2     2
+.line	341	self         r11   r11   k16 ; k16 = "get_current_rating"
+.line	341	call         r11     2     2
+.line	341	lt             0    k6   r11 ; k6 = 0
+.line	341	jmp            0  l100
+.line	341	sub          r11    r8    r1
+.line	341	getupval     r12    u1
+.line	341	le             0   r11   r12
+.line	341	jmp            0  l100
+.line	342	loadk        r11    k6 ; k6 = 0
+.line	342	loadk        r12    k6 ; k6 = 0
+.line	342	return       r11     3
+.label	l100
+.line	345	move         r11    r7
+.line	345	move         r12    r8
+.line	345	return       r11     3
+.label	l103
+.line	347	return        r0     1
+
+.function	main/f20
+
+.linedefined	349
+.lastlinedefined	351
+.numparams	2
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/client/equality_arena.lua"
+
+.constant	k0	"last_scene"
+
+.line	350	settable      r0    k0    r1 ; k0 = "last_scene"
+.line	351	return        r0     1
+
+.function	main/f21
+
+.linedefined	353
+.lastlinedefined	365
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"last_scene"
+.constant	k1	"EqualityArenaScene"
+.constant	k2	"_ctx"
+.constant	k3	"server_time"
+.constant	k4	"model"
+.constant	k5	"actions"
+.constant	k6	"get"
+.constant	k7	"equality_arena"
+.constant	k8	"active"
+.constant	k9	"require"
+.constant	k10	"ui.scene_manager"
+.constant	k11	"get_scene"
+.constant	k12	"last_result"
+.constant	k13	nil
+.constant	k14	"present"
+
+.line	354	gettable      r1    r0    k0 ; k0 = "last_scene"
+.line	354	eq             0    r1    k1 ; k1 = "EqualityArenaScene"
+.line	354	jmp            0   l29
+.line	355	gettable      r1    r0    k2 ; k2 = "_ctx"
+.line	355	self          r1    r1    k3 ; k3 = "server_time"
+.line	355	call          r1     2     2
+.line	356	gettable      r2    r0    k2 ; k2 = "_ctx"
+.line	356	gettable      r2    r2    k4 ; k4 = "model"
+.line	356	gettable      r2    r2    k5 ; k5 = "actions"
+.line	356	self          r2    r2    k6 ; k6 = "get"
+.line	356	loadk         r4    k7 ; k7 = "equality_arena"
+.line	356	move          r5    r1
+.line	356	call          r2     4     2
+.line	357	gettable      r3    r2    k8 ; k8 = "active"
+.line	357	test          r3     0
+.line	357	jmp            0   l29
+.line	358	gettabup      r3    u0    k9 ; k9 = "require"
+.line	358	loadk         r4   k10 ; k10 = "ui.scene_manager"
+.line	358	call          r3     2     2
+.line	359	self          r4    r3   k11 ; k11 = "get_scene"
+.line	359	loadk         r6    k1 ; k1 = "EqualityArenaScene"
+.line	359	call          r4     3     2
+.line	360	settable      r4   k12   k13 ; k13 = nil
+.line	361	self          r5    r3   k14 ; k14 = "present"
+.line	361	loadk         r7    k1 ; k1 = "EqualityArenaScene"
+.line	361	call          r5     3     1
+.line	362	loadbool      r5     1     0
+.line	362	return        r5     2
+.label	l29
+.line	365	return        r0     1
+
+.function	main/f22
+
+.linedefined	369
+.lastlinedefined	413
+.numparams	5
+.is_vararg	0
+.maxstacksize	18
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	2	true
+.upvalue	null	0	true
+
+.constant	k0	"require"
+.constant	k1	"ui.utils"
+.constant	k2	"client.utils"
+.constant	k3	"_ctx"
+.constant	k4	"equality_arena_take_progress_reward"
+.constant	k5	"reward_id"
+.constant	k6	"execute_drop"
+.constant	k7	"mechanics"
+.constant	k8	"eq_arena"
+.constant	k9	"k1"
+.constant	k10	"new_league"
+.constant	k11	"k2"
+.constant	k12	"AddThread"
+.constant	k13	"type"
+.constant	k14	"extra_reward_type"
+.constant	k15	"none"
+.constant	k16	"tag"
+.constant	k17	""
+.constant	k18	"skin_chest"
+.constant	k19	"model"
+.constant	k20	"user"
+.constant	k21	"pvp_arena"
+.constant	k22	"get_current_league_level"
+.constant	k23	"server_time"
+.constant	k24	"show_chest_open"
+.constant	k25	"soul_stone_rnd"
+.constant	k26	"legend_soul_stone_rnd"
+.constant	k27	"window.collection.collection_chest_opening_modal"
+.constant	k28	"legend"
+.constant	k29	"scale"
+.constant	k30	0.3
+.constant	k31	"rewards"
+.constant	k32	"show"
+.constant	k33	"rune_rnd"
+.constant	k34	"drop_rune_rnd"
+.constant	k35	0
+.constant	k36	"window.rune.random_rune_modal"
+.constant	k37	"pair_chest"
+.constant	k38	"application"
+.constant	k39	"stat"
+.constant	k40	"send_event"
+.constant	k41	"gain"
+.constant	k42	"merge"
+.constant	k43	"count"
+.constant	k44	1
+.constant	k45	"value"
+.constant	k46	"drop_rewards_widget"
+.constant	k47	"stat_rewards"
+
+.line	370	gettabup      r5    u0    k0 ; k0 = "require"
+.line	370	loadk         r6    k1 ; k1 = "ui.utils"
+.line	370	call          r5     2     2
+.line	371	gettabup      r6    u0    k0 ; k0 = "require"
+.line	371	loadk         r7    k2 ; k2 = "client.utils"
+.line	371	call          r6     2     2
+.line	372	gettable      r7    r0    k3 ; k3 = "_ctx"
+.line	373	gettabup      r8    u1    k4 ; k4 = "equality_arena_take_" (truncated)
+.line	373	newtable      r9     0     1
+.line	373	settable      r9    k5    r1 ; k5 = "reward_id"
+.line	373	call          r8     2     2
+.line	374	self          r9    r7    k6 ; k6 = "execute_drop"
+.line	374	move         r11    r8
+.line	374	call          r9     3     2
+.line	375	test          r9     0
+.line	375	jmp            0  l139
+.line	376	newtable     r10     0     3
+.line	377	settable     r10    k7    k8 ; k8 = "eq_arena"
+.line	378	settable     r10    k9   k10 ; k10 = "new_league"
+.line	379	settable     r10   k11    r1 ; k11 = "k2"
+.line	381	self         r11    r4   k12 ; k12 = "AddThread"
+.line	385	closure      r13    f0
+.line	381	call         r11     3     1
+.line	386	gettable     r11    r2   k13 ; k13 = "type"
+.line	386	gettabup     r12    u2   k14 ; k14 = "extra_reward_type"
+.line	386	gettable     r12   r12   k15 ; k15 = "none"
+.line	386	eq             0   r11   r12
+.line	386	jmp            0   l32
+.line	386	gettable     r11    r2   k16 ; k16 = "tag"
+.line	386	eq             0   r11   k17 ; k17 = ""
+.line	386	jmp            0   l40
+.label	l32
+.line	387	gettable     r11    r2   k13 ; k13 = "type"
+.line	387	gettabup     r12    u2   k14 ; k14 = "extra_reward_type"
+.line	387	gettable     r12   r12   k18 ; k18 = "skin_chest"
+.line	387	eq             0   r11   r12
+.line	387	jmp            0   l56
+.line	387	gettable     r11    r2   k16 ; k16 = "tag"
+.line	387	eq             1   r11   k17 ; k17 = ""
+.line	387	jmp            0   l56
+.label	l40
+.line	388	gettable     r11    r7   k19 ; k19 = "model"
+.line	388	gettable     r11   r11   k20 ; k20 = "user"
+.line	388	gettable     r11   r11   k21 ; k21 = "pvp_arena"
+.line	388	self         r11   r11   k22 ; k22 = "get_current_league_l" (truncated)
+.line	388	self         r13    r7   k23 ; k23 = "server_time"
+.line	388	call         r13     2     0
+.line	388	call         r11     0     3
+.line	389	gettable     r13    r2   k16 ; k16 = "tag"
+.line	389	settable     r10    k9   r13 ; k9 = "k1"
+.line	390	settable     r10   k11   r12 ; k11 = "k2"
+.line	391	self         r13    r0   k24 ; k24 = "show_chest_open"
+.line	391	move         r15    r3
+.line	391	move         r16    r9
+.line	391	move         r17    r8
+.line	391	call         r13     5     1
+.line	391	jmp            0  l135
+.label	l56
+.line	392	gettable     r11    r2   k13 ; k13 = "type"
+.line	392	gettabup     r12    u2   k14 ; k14 = "extra_reward_type"
+.line	392	gettable     r12   r12   k25 ; k25 = "soul_stone_rnd"
+.line	392	eq             0   r11   r12
+.line	392	jmp            0   l67
+.line	393	self         r11    r0   k24 ; k24 = "show_chest_open"
+.line	393	move         r13    r3
+.line	393	move         r14    r9
+.line	393	move         r15    r8
+.line	393	call         r11     5     1
+.line	393	jmp            0  l135
+.label	l67
+.line	394	gettable     r11    r2   k13 ; k13 = "type"
+.line	394	gettabup     r12    u2   k14 ; k14 = "extra_reward_type"
+.line	394	gettable     r12   r12   k26 ; k26 = "legend_soul_stone_rn" (truncated)
+.line	394	eq             0   r11   r12
+.line	394	jmp            0   l89
+.line	395	gettabup     r11    u0    k0 ; k0 = "require"
+.line	395	loadk        r12   k27 ; k27 = "window.collection.co" (truncated)
+.line	395	call         r11     2     2
+.line	396	move         r12   r11
+.line	396	newtable     r13     1     0
+.line	396	newtable     r14     0     2
+.line	396	settable     r14   k13   k28 ; k28 = "legend"
+.line	396	settable     r14   k29   k30 ; k30 = 0.3
+.line	396	setlist      r13     1     1
+.line	396	newtable     r14     1     0
+.line	396	gettable     r15    r8   k31 ; k31 = "rewards"
+.line	396	setlist      r14     1     1
+.line	396	move         r15    r9
+.line	396	call         r12     4     2
+.line	397	self         r13   r12   k32 ; k32 = "show"
+.line	397	call         r13     2     1
+.line	397	jmp            0  l135
+.label	l89
+.line	398	gettable     r11    r2   k13 ; k13 = "type"
+.line	398	gettabup     r12    u2   k14 ; k14 = "extra_reward_type"
+.line	398	gettable     r12   r12   k33 ; k33 = "rune_rnd"
+.line	398	eq             0   r11   r12
+.line	398	jmp            0  l111
+.line	399	gettable     r11    r8   k34 ; k34 = "drop_rune_rnd"
+.line	399	test         r11     0
+.line	399	jmp            0  l135
+.line	399	gettable     r11    r8   k34 ; k34 = "drop_rune_rnd"
+.line	399	len          r11   r11
+.line	399	lt             0   k35   r11 ; k35 = 0
+.line	399	jmp            0  l135
+.line	400	gettabup     r11    u0    k0 ; k0 = "require"
+.line	400	loadk        r12   k36 ; k36 = "window.rune.random_r" (truncated)
+.line	400	call         r11     2     2
+.line	401	move         r12   r11
+.line	401	gettable     r13    r8   k34 ; k34 = "drop_rune_rnd"
+.line	401	move         r14    r9
+.line	401	call         r12     3     2
+.line	402	self         r13   r12   k32 ; k32 = "show"
+.line	402	call         r13     2     1
+.line	403	jmp            0  l135
+.label	l111
+.line	404	gettable     r11    r2   k13 ; k13 = "type"
+.line	404	gettabup     r12    u2   k14 ; k14 = "extra_reward_type"
+.line	404	gettable     r12   r12   k37 ; k37 = "pair_chest"
+.line	404	eq             0   r11   r12
+.line	404	jmp            0  l129
+.line	405	gettabup     r11    u0   k38 ; k38 = "application"
+.line	405	gettable     r11   r11   k39 ; k39 = "stat"
+.line	405	self         r11   r11   k40 ; k40 = "send_event"
+.line	405	loadk        r13   k41 ; k41 = "gain"
+.line	405	gettabup     r14    u3   k42 ; k42 = "merge"
+.line	405	move         r15   r10
+.line	405	newtable     r16     0     3
+.line	405	settable     r16   k43   k44 ; k44 = 1
+.line	405	settable     r16   k45   k44 ; k44 = 1
+.line	405	settable     r16   k13   k37 ; k37 = "pair_chest"
+.line	405	call         r14     3     0
+.line	405	call         r11     0     1
+.line	405	jmp            0  l135
+.label	l129
+.line	407	test          r3     0
+.line	407	jmp            0  l135
+.line	408	gettable     r11    r5   k46 ; k46 = "drop_rewards_widget"
+.line	408	move         r12    r3
+.line	408	move         r13    r9
+.line	408	call         r11     3     1
+.label	l135
+.line	411	gettable     r11    r6   k47 ; k47 = "stat_rewards"
+.line	411	gettable     r12    r8   k31 ; k31 = "rewards"
+.line	411	move         r13   r10
+.line	411	call         r11     3     1
+.label	l139
+.line	413	return        r0     1
+
+.function	main/f22/f0
+
+.linedefined	381
+.lastlinedefined	385
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	8	true
+.upvalue	null	7	true
+
+.constant	k0	"force_checker"
+
+.line	382	gettabup      r0    u0    k0 ; k0 = "force_checker"
+.line	382	test          r0     0
+.line	382	jmp            0    l8
+.line	383	getupval      r0    u1
+.line	383	self          r0    r0    k0 ; k0 = "force_checker"
+.line	383	gettabup      r2    u0    k0 ; k0 = "force_checker"
+.line	383	call          r0     3     1
+.label	l8
+.line	385	return        r0     1
+
+.function	main/f23
+
+.linedefined	415
+.lastlinedefined	436
+.numparams	4
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"absolutePosition"
+.constant	k1	"left"
+.constant	k2	0
+.constant	k3	"top"
+.constant	k4	"ipairs"
+.constant	k5	"chests"
+.constant	k6	"rewards"
+.constant	k7	"scale"
+.constant	k8	0.18
+.constant	k9	"chest_pos"
+.constant	k10	"type"
+.constant	k11	"league"
+.constant	k12	"level"
+.constant	k13	"table"
+.constant	k14	"insert"
+.constant	k15	"require"
+.constant	k16	"window.offers_shop.multy_chest_opening_modal"
+.constant	k17	"show"
+
+.line	416	newtable      r4     0     0
+.line	417	newtable      r5     0     0
+.line	418	newtable      r6     2     0
+.line	419	test          r1     0
+.line	419	jmp            0   l10
+.line	419	gettable      r7    r1    k0 ; k0 = "absolutePosition"
+.line	419	gettable      r7    r7    k1 ; k1 = "left"
+.line	419	test          r7     1
+.line	419	jmp            0   l11
+.label	l10
+.line	419	loadk         r7    k2 ; k2 = 0
+.label	l11
+.line	420	test          r1     0
+.line	420	jmp            0   l17
+.line	420	gettable      r8    r1    k0 ; k0 = "absolutePosition"
+.line	420	gettable      r8    r8    k3 ; k3 = "top"
+.line	420	test          r8     1
+.line	420	jmp            0   l18
+.label	l17
+.line	421	loadk         r8    k2 ; k2 = 0
+.label	l18
+.line	421	setlist       r6     2     1
+.line	422	gettabup      r7    u0    k4 ; k4 = "ipairs"
+.line	422	gettable      r8    r3    k5 ; k5 = "chests"
+.line	422	call          r7     2     4
+.line	422	jmp            0   l41
+.label	l23
+.line	423	gettable     r12   r11    k6 ; k6 = "rewards"
+.line	424	newtable     r13     0     4
+.line	425	settable     r13    k7    k8 ; k8 = 0.18
+.line	426	settable     r13    k9    r6 ; k9 = "chest_pos"
+.line	427	gettable     r14   r11   k10 ; k10 = "type"
+.line	427	settable     r13   k10   r14 ; k10 = "type"
+.line	428	gettable     r14   r11   k12 ; k12 = "level"
+.line	428	settable     r13   k11   r14 ; k11 = "league"
+.line	430	gettabup     r14    u0   k13 ; k13 = "table"
+.line	430	gettable     r14   r14   k14 ; k14 = "insert"
+.line	430	move         r15    r4
+.line	430	move         r16   r13
+.line	430	call         r14     3     1
+.line	431	gettabup     r14    u0   k13 ; k13 = "table"
+.line	431	gettable     r14   r14   k14 ; k14 = "insert"
+.line	431	move         r15    r5
+.line	431	move         r16   r12
+.line	431	call         r14     3     1
+.label	l41
+.line	422	tforcall      r7     2
+.line	422	tforloop      r9   l23
+.line	433	gettabup      r7    u0   k15 ; k15 = "require"
+.line	433	loadk         r8   k16 ; k16 = "window.offers_shop.m" (truncated)
+.line	433	call          r7     2     2
+.line	434	move          r8    r7
+.line	434	move          r9    r4
+.line	434	move         r10    r5
+.line	434	move         r11    r2
+.line	434	call          r8     4     2
+.line	435	self          r9    r8   k17 ; k17 = "show"
+.line	435	call          r9     2     1
+.line	436	return        r0     1
+
+.function	main/f24
+
+.linedefined	438
+.lastlinedefined	474
+.numparams	2
+.is_vararg	0
+.maxstacksize	23
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	0	true
+
+.constant	k0	"get_model"
+.constant	k1	"get_season_bonuses"
+.constant	k2	"ipairs"
+.constant	k3	"eq_arena_buffs"
+.constant	k4	"by_id"
+.constant	k5	"fields"
+.constant	k6	"TRSTR"
+.constant	k7	"ATTR_"
+.constant	k8	", "
+.constant	k9	"full_value"
+.constant	k10	""
+.constant	k11	"%"
+.constant	k12	"format"
+.constant	k13	"_c"
+.constant	k14	"value"
+.constant	k15	"arg"
+.constant	k16	"\n"
+
+.line	439	loadnil       r2     1
+.line	440	self          r4    r0    k0 ; k0 = "get_model"
+.line	440	call          r4     2     2
+.line	440	self          r4    r4    k1 ; k1 = "get_season_bonuses"
+.line	440	call          r4     2     2
+.line	441	gettabup      r5    u0    k2 ; k2 = "ipairs"
+.line	441	move          r6    r4
+.line	441	call          r5     2     4
+.line	441	jmp            0   l81
+.label	l10
+.line	442	loadbool     r10     1     0
+.line	443	gettabup     r11    u1    k3 ; k3 = "eq_arena_buffs"
+.line	443	gettable     r11   r11    k4 ; k4 = "by_id"
+.line	443	gettable     r11   r11    r9
+.line	444	loadnil      r12     0
+.line	445	gettabup     r13    u0    k2 ; k2 = "ipairs"
+.line	445	gettable     r14   r11    k5 ; k5 = "fields"
+.line	445	call         r13     2     4
+.line	445	jmp            0   l36
+.label	l19
+.line	446	test         r12     1
+.line	446	jmp            0   l27
+.line	447	gettabup     r18    u0    k6 ; k6 = "TRSTR"
+.line	447	loadk        r19    k7 ; k7 = "ATTR_"
+.line	447	move         r20   r17
+.line	447	concat       r19   r19   r20
+.line	447	gettable     r12   r18   r19
+.line	447	jmp            0   l36
+.label	l27
+.line	449	loadbool     r10     0     0
+.line	450	move         r18   r12
+.line	450	loadk        r19    k8 ; k8 = ", "
+.line	450	gettabup     r20    u0    k6 ; k6 = "TRSTR"
+.line	450	loadk        r21    k7 ; k7 = "ATTR_"
+.line	450	move         r22   r17
+.line	450	concat       r21   r21   r22
+.line	450	gettable     r20   r20   r21
+.line	450	concat       r12   r18   r20
+.label	l36
+.line	445	tforcall     r13     2
+.line	445	tforloop     r15   l19
+.line	453	gettable     r13   r11    k9 ; k9 = "full_value"
+.line	453	test         r13     0
+.line	453	jmp            0   l44
+.line	453	loadk        r13   k10 ; k10 = ""
+.line	453	test         r13     1
+.line	453	jmp            0   l45
+.label	l44
+.line	453	loadk        r13   k11 ; k11 = "%"
+.label	l45
+.line	454	gettabup     r14    u2   k12 ; k12 = "format"
+.line	454	newtable     r15     1     2
+.line	455	test         r10     0
+.line	455	jmp            0   l53
+.line	455	gettabup     r16    u0    k6 ; k6 = "TRSTR"
+.line	455	gettable     r16   r16    r1
+.line	455	test         r16     1
+.line	455	jmp            0   l58
+.label	l53
+.line	455	gettabup     r16    u0    k6 ; k6 = "TRSTR"
+.line	455	move         r17    r1
+.line	455	loadk        r18   k13 ; k13 = "_c"
+.line	455	concat       r17   r17   r18
+.line	455	gettable     r16   r16   r17
+.label	l58
+.line	456	settable     r15    k5   r12 ; k5 = "fields"
+.line	457	gettable     r17   r11   k15 ; k15 = "arg"
+.line	457	move         r18   r13
+.line	457	concat       r17   r17   r18
+.line	457	settable     r15   k14   r17 ; k14 = "value"
+.line	458	setlist      r15     1     1
+.line	454	call         r14     2     2
+.line	459	test          r2     1
+.line	459	jmp            0   l69
+.line	460	move          r2   r14
+.line	460	jmp            0   l73
+.label	l69
+.line	462	move         r15    r2
+.line	462	loadk        r16   k16 ; k16 = "\n"
+.line	462	move         r17   r14
+.line	462	concat        r2   r15   r17
+.label	l73
+.line	464	test          r3     1
+.line	464	jmp            0   l77
+.line	465	move          r3   r12
+.line	465	jmp            0   l81
+.label	l77
+.line	467	move         r15    r3
+.line	467	loadk        r16    k8 ; k8 = ", "
+.line	467	move         r17   r12
+.line	467	concat        r3   r15   r17
+.label	l81
+.line	441	tforcall      r5     2
+.line	441	tforloop      r7   l10
+.line	470	move          r5    r2
+.line	470	gettabup      r6    u2   k12 ; k12 = "format"
+.line	470	newtable      r7     1     1
+.line	471	gettabup      r8    u0    k6 ; k6 = "TRSTR"
+.line	471	gettable      r8    r8    r1
+.line	472	settable      r7    k5    r3 ; k5 = "fields"
+.line	473	setlist       r7     1     1
+.line	470	call          r6     2     0
+.line	473	return        r5     0
+.line	474	return        r0     1
+
+.function	main/f25
+
+.linedefined	476
+.lastlinedefined	484
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/client/equality_arena.lua"
+
+.constant	k0	"league"
+.constant	k1	"league_rank"
+.constant	k2	"league_"
+.constant	k3	1
+.constant	k4	"_"
+
+.line	477	test          r0     0
+.line	477	jmp            0    l6
+.line	477	gettable      r3    r0    k0 ; k0 = "league"
+.line	477	test          r3     1
+.line	477	jmp            0    l7
+.label	l6
+.line	477	move          r3    r1
+.label	l7
+.line	478	test          r0     0
+.line	478	jmp            0   l12
+.line	478	gettable      r4    r0    k1 ; k1 = "league_rank"
+.line	478	test          r4     1
+.line	478	jmp            0   l13
+.label	l12
+.line	478	move          r4    r2
+.label	l13
+.line	479	loadk         r5    k2 ; k2 = "league_"
+.line	479	move          r6    r3
+.line	479	concat        r5    r5    r6
+.line	480	test          r4     0
+.line	480	jmp            0   l24
+.line	480	lt             0    k3    r3 ; k3 = 1
+.line	480	jmp            0   l24
+.line	481	move          r6    r5
+.line	481	loadk         r7    k4 ; k4 = "_"
+.line	481	move          r8    r4
+.line	481	concat        r5    r6    r8
+.label	l24
+.line	483	return        r5     2
+.line	484	return        r0     1
+
+.function	main/f26
+
+.linedefined	486
+.lastlinedefined	510
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"eq_arena_map"
+.constant	k1	"by_id"
+.constant	k2	"league"
+.constant	k3	"league_rank"
+.constant	k4	0
+.constant	k5	"ipairs"
+.constant	k6	"by_league"
+.constant	k7	6
+.constant	k8	"table"
+.constant	k9	"insert"
+.constant	k10	2
+.constant	k11	"type"
+.constant	k12	"eq_arena_point_type"
+.constant	k13	"gold"
+.constant	k14	"id"
+.constant	k15	1
+
+.line	487	gettabup      r1    u0    k0 ; k0 = "eq_arena_map"
+.line	487	gettable      r1    r1    k1 ; k1 = "by_id"
+.line	487	gettable      r1    r1    r0
+.line	488	gettable      r2    r1    k2 ; k2 = "league"
+.line	489	gettable      r3    r1    k3 ; k3 = "league_rank"
+.line	490	newtable      r4     0     0
+.line	491	loadk         r5    k4 ; k4 = 0
+.line	492	gettabup      r6    u1    k5 ; k5 = "ipairs"
+.line	492	gettabup      r7    u0    k0 ; k0 = "eq_arena_map"
+.line	492	gettable      r7    r7    k6 ; k6 = "by_league"
+.line	492	gettable      r7    r7    r2
+.line	492	call          r6     2     4
+.line	492	jmp            0   l50
+.label	l14
+.line	493	gettable     r11   r10    k3 ; k3 = "league_rank"
+.line	493	eq             0   r11    r3
+.line	493	jmp            0   l50
+.line	494	gettable     r11   r10    k2 ; k2 = "league"
+.line	494	le             0    k7   r11 ; k7 = 6
+.line	494	jmp            0   l26
+.line	495	gettabup     r11    u1    k8 ; k8 = "table"
+.line	495	gettable     r11   r11    k9 ; k9 = "insert"
+.line	495	move         r12    r4
+.line	495	move         r13   r10
+.line	495	call         r11     3     1
+.line	495	jmp            0   l50
+.label	l26
+.line	496	lt             0    r5   k10 ; k10 = 2
+.line	496	jmp            0   l50
+.line	497	gettable     r11   r10   k11 ; k11 = "type"
+.line	497	gettabup     r12    u2   k12 ; k12 = "eq_arena_point_type"
+.line	497	gettable     r12   r12   k13 ; k13 = "gold"
+.line	497	eq             0   r11   r12
+.line	497	jmp            0   l39
+.line	497	gettable     r11   r10   k14 ; k14 = "id"
+.line	497	lt             0   r11    r0
+.line	497	jmp            0   l39
+.line	498	newtable     r11     0     0
+.line	498	move          r4   r11
+.line	499	loadk         r5    k4 ; k4 = 0
+.label	l39
+.line	501	gettabup     r11    u1    k8 ; k8 = "table"
+.line	501	gettable     r11   r11    k9 ; k9 = "insert"
+.line	501	move         r12    r4
+.line	501	move         r13   r10
+.line	501	call         r11     3     1
+.line	502	gettable     r11   r10   k11 ; k11 = "type"
+.line	502	gettabup     r12    u2   k12 ; k12 = "eq_arena_point_type"
+.line	502	gettable     r12   r12   k13 ; k13 = "gold"
+.line	502	eq             0   r11   r12
+.line	502	jmp            0   l50
+.line	503	add           r5    r5   k15 ; k15 = 1
+.label	l50
+.line	492	tforcall      r6     2
+.line	492	tforloop      r8   l14
+.line	509	return        r4     2
+.line	510	return        r0     1
+
+.function	main/f27
+
+.linedefined	512
+.lastlinedefined	563
+.numparams	1
+.is_vararg	0
+.maxstacksize	24
+.source	"@scripts/client/equality_arena.lua"
+
+.upvalue	null	8	true
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	5	true
+.upvalue	null	6	true
+
+.constant	k0	"_ctx"
+.constant	k1	"server_time"
+.constant	k2	"require"
+.constant	k3	"utils.unit_utils"
+.constant	k4	"get_model"
+.constant	k5	"get_current_league"
+.constant	k6	"eq_arena_leagues"
+.constant	k7	"by_id"
+.constant	k8	"max_h_level"
+.constant	k9	"model"
+.constant	k10	"user"
+.constant	k11	"team"
+.constant	k12	"level"
+.constant	k13	"eq_arena_pity"
+.constant	k14	"by_league_id"
+.constant	k15	"arena_from"
+.constant	k16	"arena_to"
+.constant	k17	1
+.constant	k18	"ipairs"
+.constant	k19	"_heroes_by_league"
+.constant	k20	"is_unit_active"
+.constant	k21	"is_premium"
+.constant	k22	"id"
+.constant	k23	"table"
+.constant	k24	"insert"
+.constant	k25	5
+.constant	k26	"random"
+.constant	k27	"remove"
+.constant	k28	"get_ideal"
+.constant	k29	"stars"
+.constant	k30	"stars_min"
+.constant	k31	"stars_max"
+.constant	k32	"selected_at"
+.constant	k33	"pets"
+.constant	k34	"_pets_by_league"
+.constant	k35	"random_element"
+.constant	k36	"create_clone"
+.constant	k37	"bot_type"
+.constant	k38	"weak_bot"
+
+.line	513	getupval      r1    u0
+.line	513	gettable      r2    r0    k0 ; k0 = "_ctx"
+.line	513	self          r2    r2    k1 ; k1 = "server_time"
+.line	513	call          r2     2     0
+.line	513	call          r1     0     2
+.line	514	gettabup      r2    u1    k2 ; k2 = "require"
+.line	514	loadk         r3    k3 ; k3 = "utils.unit_utils"
+.line	514	call          r2     2     2
+.line	515	self          r3    r0    k4 ; k4 = "get_model"
+.line	515	call          r3     2     2
+.line	516	self          r4    r3    k5 ; k5 = "get_current_league"
+.line	516	call          r4     2     2
+.line	517	gettabup      r5    u2    k6 ; k6 = "eq_arena_leagues"
+.line	517	gettable      r5    r5    k7 ; k7 = "by_id"
+.line	517	gettable      r5    r5    r4
+.line	518	gettable      r6    r5    k8 ; k8 = "max_h_level"
+.line	518	test          r6     1
+.line	518	jmp            0   l24
+.line	518	gettable      r6    r0    k0 ; k0 = "_ctx"
+.line	518	gettable      r6    r6    k9 ; k9 = "model"
+.line	518	gettable      r6    r6   k10 ; k10 = "user"
+.line	518	gettable      r6    r6   k11 ; k11 = "team"
+.line	518	gettable      r6    r6   k12 ; k12 = "level"
+.label	l24
+.line	519	gettabup      r7    u2   k13 ; k13 = "eq_arena_pity"
+.line	519	gettable      r7    r7   k14 ; k14 = "by_league_id"
+.line	519	gettable      r7    r7    r4
+.line	520	newtable      r8     0     0
+.line	520	newtable      r9     0     0
+.line	521	gettable     r10    r0    k0 ; k0 = "_ctx"
+.line	521	self         r10   r10    k1 ; k1 = "server_time"
+.line	521	call         r10     2     2
+.line	522	gettable     r11    r7   k15 ; k15 = "arena_from"
+.line	522	gettable     r12    r7   k16 ; k16 = "arena_to"
+.line	522	loadk        r13   k17 ; k17 = 1
+.line	522	forprep      r11   l62
+.label	l36
+.line	523	gettabup     r15    u1   k18 ; k18 = "ipairs"
+.line	523	gettabup     r16    u2   k19 ; k19 = "_heroes_by_league"
+.line	523	gettable     r16   r16   r14
+.line	523	test         r16     1
+.line	523	jmp            0   l42
+.line	523	newtable     r16     0     0
+.label	l42
+.line	523	call         r15     2     4
+.line	523	jmp            0   l60
+.label	l44
+.line	524	gettable     r20    r2   k20 ; k20 = "is_unit_active"
+.line	524	move         r21   r19
+.line	524	move         r22   r10
+.line	524	call         r20     3     2
+.line	524	test         r20     0
+.line	524	jmp            0   l60
+.line	524	gettable     r20    r2   k21 ; k21 = "is_premium"
+.line	524	gettable     r21   r19   k22 ; k22 = "id"
+.line	524	call         r20     2     2
+.line	524	test         r20     1
+.line	524	jmp            0   l60
+.line	525	gettabup     r20    u1   k23 ; k23 = "table"
+.line	525	gettable     r20   r20   k24 ; k24 = "insert"
+.line	525	move         r21    r8
+.line	525	move         r22   r19
+.line	525	call         r20     3     1
+.label	l60
+.line	523	tforcall     r15     2
+.line	523	tforloop     r17   l44
+.label	l62
+.line	522	forloop      r11   l36
+.line	529	loadk        r11   k17 ; k17 = 1
+.line	529	loadk        r12   k25 ; k25 = 5
+.line	529	loadk        r13   k17 ; k17 = 1
+.line	529	forprep      r11   l95
+.label	l67
+.line	530	gettable     r15    r8   k17 ; k17 = 1
+.line	530	test         r15     0
+.line	530	jmp            0   l96
+.line	533	self         r15    r1   k26 ; k26 = "random"
+.line	533	loadk        r17   k17 ; k17 = 1
+.line	533	len          r18    r8
+.line	533	call         r15     4     2
+.line	534	gettable     r16    r8   r15
+.line	535	gettabup     r17    u1   k23 ; k23 = "table"
+.line	535	gettable     r17   r17   k27 ; k27 = "remove"
+.line	535	move         r18    r8
+.line	535	move         r19   r15
+.line	535	call         r17     3     1
+.line	536	gettabup     r17    u3   k28 ; k28 = "get_ideal"
+.line	536	gettable     r18   r16   k22 ; k22 = "id"
+.line	536	move         r19    r6
+.line	536	call         r17     3     2
+.line	537	self         r18    r1   k26 ; k26 = "random"
+.line	537	gettable     r20    r7   k30 ; k30 = "stars_min"
+.line	537	gettable     r21    r7   k31 ; k31 = "stars_max"
+.line	537	call         r18     4     2
+.line	537	settable     r17   k29   r18 ; k29 = "stars"
+.line	538	settable     r17   k32   r10 ; k32 = "selected_at"
+.line	539	gettabup     r18    u1   k23 ; k23 = "table"
+.line	539	gettable     r18   r18   k24 ; k24 = "insert"
+.line	539	move         r19    r9
+.line	539	move         r20   r17
+.line	539	call         r18     3     1
+.label	l95
+.line	529	forloop      r11   l67
+.label	l96
+.line	541	gettable     r11    r7   k33 ; k33 = "pets"
+.line	541	test         r11     0
+.line	541	jmp            0  l144
+.line	542	newtable     r11     0     0
+.line	543	gettable     r12    r7   k15 ; k15 = "arena_from"
+.line	543	gettable     r13    r7   k16 ; k16 = "arena_to"
+.line	543	loadk        r14   k17 ; k17 = 1
+.line	543	forprep      r12  l125
+.label	l104
+.line	544	gettabup     r16    u1   k18 ; k18 = "ipairs"
+.line	544	gettabup     r17    u2   k34 ; k34 = "_pets_by_league"
+.line	544	gettable     r17   r17   r15
+.line	544	test         r17     1
+.line	544	jmp            0  l110
+.line	544	newtable     r17     0     0
+.label	l110
+.line	544	call         r16     2     4
+.line	544	jmp            0  l123
+.label	l112
+.line	545	gettable     r21    r2   k20 ; k20 = "is_unit_active"
+.line	545	move         r22   r20
+.line	545	move         r23   r10
+.line	545	call         r21     3     2
+.line	545	test         r21     0
+.line	545	jmp            0  l123
+.line	546	gettabup     r21    u1   k23 ; k23 = "table"
+.line	546	gettable     r21   r21   k24 ; k24 = "insert"
+.line	546	move         r22   r11
+.line	546	move         r23   r20
+.line	546	call         r21     3     1
+.label	l123
+.line	544	tforcall     r16     2
+.line	544	tforloop     r18  l112
+.label	l125
+.line	543	forloop      r12  l104
+.line	550	self         r12    r1   k35 ; k35 = "random_element"
+.line	550	move         r14   r11
+.line	550	call         r12     3     2
+.line	551	gettabup     r13    u4   k28 ; k28 = "get_ideal"
+.line	551	gettable     r14   r12   k22 ; k22 = "id"
+.line	551	move         r15    r6
+.line	551	call         r13     3     2
+.line	552	self         r14    r1   k26 ; k26 = "random"
+.line	552	gettable     r16    r7   k30 ; k30 = "stars_min"
+.line	552	gettable     r17    r7   k31 ; k31 = "stars_max"
+.line	552	call         r14     4     2
+.line	552	settable     r13   k29   r14 ; k29 = "stars"
+.line	553	settable     r13   k32   r10 ; k32 = "selected_at"
+.line	554	gettabup     r14    u1   k23 ; k23 = "table"
+.line	554	gettable     r14   r14   k24 ; k24 = "insert"
+.line	554	move         r15    r9
+.line	554	move         r16   r13
+.line	554	call         r14     3     1
+.label	l144
+.line	557	self         r11    r0   k36 ; k36 = "create_clone"
+.line	557	move         r13    r9
+.line	557	call         r11     3     2
+.line	558	gettable     r12   r11   k10 ; k10 = "user"
+.line	558	settable     r12   k37   k38 ; k38 = "weak_bot"
+.line	559	gettable     r12    r5    k8 ; k8 = "max_h_level"
+.line	559	test         r12     0
+.line	559	jmp            0  l160
+.line	559	gettable     r12    r5    k8 ; k8 = "max_h_level"
+.line	559	gettable     r13   r11   k10 ; k10 = "user"
+.line	559	gettable     r13   r13   k12 ; k12 = "level"
+.line	559	lt             0   r12   r13
+.line	559	jmp            0  l160
+.line	560	gettable     r12   r11   k10 ; k10 = "user"
+.line	560	gettable     r13    r5    k8 ; k8 = "max_h_level"
+.line	560	settable     r12   k12   r13 ; k12 = "level"
+.label	l160
+.line	562	return       r11     2
+.line	563	return        r0     1
+

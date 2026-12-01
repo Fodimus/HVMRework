@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 190 266">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="0 2 178 26" name="skillpoints_panel">
+			<Widget type="TextBox" skin="nx_label_h4" position="28 6 148 12" name="skill_points">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 27 28" style="Overlapped" name="get_skill" />
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" position="0 30 190 194" name="skill_area" style="Overlapped">
+			<Property key="CanvasSize" value="178 194" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel_line" position="0 228 180 38" name="elements_panel">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 0 180 38">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 60 18" name="elemental_stone_1">
+					<Widget type="TextBox" skin="nx_label_h4" position="18 3 40 12" name="label">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="VCenter Left" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add" style="Overlapped">
+						<UserString key="PressSound" value="" />
+						<UserString key="ClickSound" value="" />
+						<Property key="Visible" value="false" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_icon" position="2 2 14 14" name="icon">
+						<Property key="InheritsPick" value="true" />
+						<UserString key="resource" value="elemental_stone_1" />
+					</Widget>
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="60 0 60 18" name="elemental_stone_2">
+					<Widget type="TextBox" skin="nx_label_h4" position="18 3 40 12" name="label">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="VCenter Left" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add" style="Overlapped">
+						<UserString key="PressSound" value="" />
+						<UserString key="ClickSound" value="" />
+						<Property key="Visible" value="false" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_icon" position="2 2 14 14" name="icon">
+						<Property key="InheritsPick" value="true" />
+						<UserString key="resource" value="elemental_stone_2" />
+					</Widget>
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="120 0 60 18" name="elemental_stone_3">
+					<Widget type="TextBox" skin="nx_label_h4" position="18 3 40 12" name="label">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="VCenter Left" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add" style="Overlapped">
+						<UserString key="PressSound" value="" />
+						<UserString key="ClickSound" value="" />
+						<Property key="Visible" value="false" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_icon" position="2 2 14 14" name="icon">
+						<Property key="InheritsPick" value="true" />
+						<UserString key="resource" value="elemental_stone_3" />
+					</Widget>
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 18 60 18" name="elemental_stone_4">
+					<Widget type="TextBox" skin="nx_label_h4" position="18 3 40 12" name="label">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="VCenter Left" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add" style="Overlapped">
+						<UserString key="PressSound" value="" />
+						<UserString key="ClickSound" value="" />
+						<Property key="Visible" value="false" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_icon" position="2 2 14 14" name="icon">
+						<Property key="InheritsPick" value="true" />
+						<UserString key="resource" value="elemental_stone_4" />
+					</Widget>
+				</Widget>
+				<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="60 18 60 18" name="elemental_stone_5">
+					<Widget type="TextBox" skin="nx_label_h4" position="18 3 40 12" name="label">
+						<Property key="InheritsPick" value="true" />
+						<Property key="TextAlign" value="VCenter Left" />
+					</Widget>
+					<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add" style="Overlapped">
+						<UserString key="PressSound" value="" />
+						<UserString key="ClickSound" value="" />
+						<Property key="Visible" value="false" />
+					</Widget>
+					<Widget type="ImageWidget" skin="ng_common_icon" position="2 2 14 14" name="icon">
+						<Property key="InheritsPick" value="true" />
+						<UserString key="resource" value="elemental_stone_5" />
+					</Widget>
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button" position="120 19 58 17" style="Overlapped" name="get_elemental">
+					<Property key="Caption" value="#{hero_skin.get_sign}" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

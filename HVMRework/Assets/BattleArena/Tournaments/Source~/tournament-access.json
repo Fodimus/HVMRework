@@ -1,0 +1,119 @@
+{
+  "building_types": [
+    {
+      "id": 18,
+      "name": "tournament",
+      "unlock": [
+        "tournament"
+      ]
+    }
+  ],
+  "team_levels": [
+    {
+      "level": 37,
+      "unlocks": [
+        "tournament"
+      ]
+    }
+  ],
+  "quests_lines": [
+    {
+      "id": 9001,
+      "icon": "empty",
+      "unlock": "tournament",
+      "progress_type": "team_level",
+      "progress_target": 1,
+      "triggers": [
+        {
+          "type": 4,
+          "value": 1
+        }
+      ],
+      "rewards": [
+        {
+          "id": 0,
+          "type": 18,
+          "amount": 5
+        }
+      ],
+      "line_id": 9
+    }
+  ],
+  "quests_daily": [
+    {
+      "id": 301,
+      "icon": "coins_heaps/tournament_tickets.jpg",
+      "unlock": "",
+      "progress_type": "login",
+      "progress_target": 1,
+      "triggers": [
+        {
+          "type": 2,
+          "value": 43200
+        },
+        {
+          "type": 3,
+          "value": 50400
+        },
+        {
+          "type": 4,
+          "value": 37
+        },
+        {
+          "type": 13,
+          "value": 1
+        }
+      ],
+      "rewards": [
+        {
+          "id": 0
+        }
+      ],
+      "group": 7,
+      "chest_point": false,
+      "show_locked": false,
+      "show_time": {
+        "start": 0,
+        "stop": 50400
+      },
+      "window": "inbox",
+      "modificator": [
+        "tournament_pass"
+      ]
+    }
+  ],
+  "reward_type": {
+    "18": "tournament_tickets",
+    "19": "tournament_coins"
+  },
+  "quest_trigger_type": [
+    "vip_level",
+    "daily_time_after",
+    "daily_time_before",
+    "team_level",
+    "vip_level_eq",
+    "vip_level_less",
+    "today_not_complete",
+    "complete_stage",
+    "have_item",
+    "payment_active",
+    "exercise_is_active",
+    "hardness_available",
+    "tournament_available",
+    "quantum_converter_available",
+    "assignments_pass_available",
+    "bastion_available",
+    "start_quest_stage"
+  ],
+  "tournament_battle_state": {
+    "1": "started",
+    "2": "finished",
+    "none": 0
+  },
+  "localization": {
+    "quest.9001.name": "Гладиатор",
+    "quest.9001.descr": "Откройте сражения в Турнирах",
+    "quest.daily.301.name": "Бесплатные билеты Турнира",
+    "quest.daily.301.descr": "Вы можете бесплатно получить билетов турнира: ${tournament_tickets} с ${time_after} до ${time_before}"
+  }
+}

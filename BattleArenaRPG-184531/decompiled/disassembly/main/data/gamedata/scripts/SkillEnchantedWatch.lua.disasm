@@ -1,0 +1,736 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	14
+.source	"@shared/gamedata/scripts/SkillEnchantedWatch.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"relic"
+.constant	k1	"preload_resources"
+.constant	k2	"override_method"
+.constant	k3	"apply_start_change"
+.constant	k4	"deactivate"
+.constant	k5	"reset"
+.constant	k6	"update"
+.constant	k7	"on_die"
+.constant	k8	"stages"
+.constant	k9	"time"
+.constant	k10	0.5
+.constant	k11	"name"
+.constant	k12	"wait"
+.constant	k13	0
+.constant	k14	"activate"
+
+.line	34	closure       r0    f0
+.line	55	closure       r1    f1
+.line	91	closure       r2    f2
+.line	98	closure       r3    f3
+.line	105	closure       r4    f4
+.line	135	closure       r5    f5
+.line	145	closure       r6    f6
+.line	150	closure       r7    f7
+.line	163	closure       r8    f8
+.line	169	closure       r9    f9
+.line	171	gettabup     r10    u0    k0 ; k0 = "relic"
+.line	171	gettabup     r11    u0    k2 ; k2 = "override_method"
+.line	171	gettabup     r12    u0    k0 ; k0 = "relic"
+.line	171	gettable     r12   r12    k1 ; k1 = "preload_resources"
+.line	171	move         r13    r9
+.line	171	call         r11     3     2
+.line	171	settable     r10    k1   r11 ; k1 = "preload_resources"
+.line	172	gettabup     r10    u0    k0 ; k0 = "relic"
+.line	172	gettabup     r11    u0    k2 ; k2 = "override_method"
+.line	172	gettabup     r12    u0    k0 ; k0 = "relic"
+.line	172	gettable     r12   r12    k3 ; k3 = "apply_start_change"
+.line	172	move         r13    r8
+.line	172	call         r11     3     2
+.line	172	settable     r10    k3   r11 ; k3 = "apply_start_change"
+.line	173	gettabup     r10    u0    k0 ; k0 = "relic"
+.line	173	gettabup     r11    u0    k2 ; k2 = "override_method"
+.line	173	gettabup     r12    u0    k0 ; k0 = "relic"
+.line	173	gettable     r12   r12    k4 ; k4 = "deactivate"
+.line	173	move         r13    r4
+.line	173	call         r11     3     2
+.line	173	settable     r10    k4   r11 ; k4 = "deactivate"
+.line	174	gettabup     r10    u0    k0 ; k0 = "relic"
+.line	174	gettabup     r11    u0    k2 ; k2 = "override_method"
+.line	174	gettabup     r12    u0    k0 ; k0 = "relic"
+.line	174	gettable     r12   r12    k5 ; k5 = "reset"
+.line	174	move         r13    r5
+.line	174	call         r11     3     2
+.line	174	settable     r10    k5   r11 ; k5 = "reset"
+.line	175	gettabup     r10    u0    k0 ; k0 = "relic"
+.line	175	gettabup     r11    u0    k2 ; k2 = "override_method"
+.line	175	gettabup     r12    u0    k0 ; k0 = "relic"
+.line	175	gettable     r12   r12    k6 ; k6 = "update"
+.line	175	move         r13    r6
+.line	175	call         r11     3     2
+.line	175	settable     r10    k6   r11 ; k6 = "update"
+.line	176	gettabup     r10    u0    k0 ; k0 = "relic"
+.line	176	gettabup     r11    u0    k2 ; k2 = "override_method"
+.line	176	gettabup     r12    u0    k0 ; k0 = "relic"
+.line	176	gettable     r12   r12    k7 ; k7 = "on_die"
+.line	176	move         r13    r7
+.line	176	call         r11     3     2
+.line	176	settable     r10    k7   r11 ; k7 = "on_die"
+.line	178	gettabup     r10    u0    k0 ; k0 = "relic"
+.line	178	newtable     r11     2     0
+.line	178	newtable     r12     0     2
+.line	179	settable     r12    k9   k10 ; k10 = 0.5
+.line	179	settable     r12   k11   k12 ; k12 = "wait"
+.line	179	newtable     r13     0     2
+.line	180	settable     r13    k9   k13 ; k13 = 0
+.line	180	settable     r13   k11   k14 ; k14 = "activate"
+.line	181	setlist      r11     2     1
+.line	181	settable     r10    k8   r11 ; k8 = "stages"
+.line	181	return        r0     1
+
+.function	main/f0
+
+.linedefined	9
+.lastlinedefined	34
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+.source	"@shared/gamedata/scripts/SkillEnchantedWatch.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"def"
+.constant	k1	"skill"
+.constant	k2	"script_args"
+.constant	k3	"unit"
+.constant	k4	"ipairs"
+.constant	k5	"triggered_units_list"
+.constant	k6	"damage_type"
+.constant	k7	"Constants"
+.constant	k8	"holy"
+.constant	k9	"field"
+.constant	k10	"hp"
+.constant	k11	"source"
+.constant	k12	"amount"
+.constant	k13	"attribs"
+.constant	k14	"HP"
+.constant	k15	2
+.constant	k16	0.01
+.constant	k17	"do_damage"
+.constant	k18	"is_alive"
+.constant	k19	"common"
+.constant	k20	"wraptable"
+.constant	k21	"assert"
+.constant	k22	"Defs"
+.constant	k23	"buffs"
+.constant	k24	"by_id"
+.constant	k25	4
+.constant	k26	"time"
+.constant	k27	1
+.constant	k28	"Buff"
+.constant	k29	"create"
+.constant	k30	"apply_buff"
+.constant	k31	5
+.constant	k32	3
+
+.line	10	gettable      r2    r0    k0 ; k0 = "def"
+.line	10	gettable      r2    r2    k1 ; k1 = "skill"
+.line	10	gettable      r2    r2    k2 ; k2 = "script_args"
+.line	11	gettable      r3    r0    k3 ; k3 = "unit"
+.line	12	gettabup      r4    u0    k4 ; k4 = "ipairs"
+.line	12	gettable      r5    r0    k5 ; k5 = "triggered_units_list"
+.line	12	test          r5     1
+.line	12	jmp            0   l10
+.line	12	newtable      r5     0     0
+.label	l10
+.line	12	call          r4     2     4
+.line	12	jmp            0   l60
+.label	l12
+.line	13	newtable      r9     0     4
+.line	14	gettabup     r10    u0    k7 ; k7 = "Constants"
+.line	14	gettable     r10   r10    k6 ; k6 = "damage_type"
+.line	14	gettable     r10   r10    k8 ; k8 = "holy"
+.line	14	settable      r9    k6   r10 ; k6 = "damage_type"
+.line	15	settable      r9    k9   k10 ; k10 = "hp"
+.line	16	settable      r9   k11    r3 ; k11 = "source"
+.line	17	gettable     r10    r8   k13 ; k13 = "attribs"
+.line	17	gettable     r10   r10   k14 ; k14 = "HP"
+.line	17	gettable     r11    r2   k15 ; k15 = 2
+.line	17	mul          r10   r10   r11
+.line	17	mul          r10   r10   k16 ; k16 = 0.01
+.line	17	settable      r9   k12   r10 ; k12 = "amount"
+.line	20	self         r10    r0   k17 ; k17 = "do_damage"
+.line	20	move         r12    r8
+.line	20	move         r13    r9
+.line	20	call         r10     4     2
+.line	20	test         r10     0
+.line	20	jmp            0   l60
+.line	20	self         r10    r8   k18 ; k18 = "is_alive"
+.line	20	call         r10     2     2
+.line	20	test         r10     0
+.line	20	jmp            0   l60
+.line	20	test          r1     1
+.line	20	jmp            0   l60
+.line	21	gettabup     r10    u0   k19 ; k19 = "common"
+.line	21	gettable     r10   r10   k20 ; k20 = "wraptable"
+.line	21	gettabup     r11    u0   k21 ; k21 = "assert"
+.line	21	gettabup     r12    u0   k22 ; k22 = "Defs"
+.line	21	gettable     r12   r12   k23 ; k23 = "buffs"
+.line	21	gettable     r12   r12   k24 ; k24 = "by_id"
+.line	21	gettable     r13    r2   k25 ; k25 = 4
+.line	21	gettable     r12   r12   r13
+.line	21	call         r11     2     2
+.line	21	newtable     r12     0     1
+.line	22	gettable     r13    r2   k27 ; k27 = 1
+.line	22	settable     r12   k26   r13 ; k26 = "time"
+.line	21	call         r10     3     2
+.line	24	gettabup     r11    u0   k28 ; k28 = "Buff"
+.line	24	gettable     r11   r11   k29 ; k29 = "create"
+.line	24	move         r12   r10
+.line	24	move         r13    r8
+.line	24	move         r14    r3
+.line	24	call         r11     4     2
+.line	25	self         r12    r0   k30 ; k30 = "apply_buff"
+.line	25	move         r14    r8
+.line	25	move         r15   r11
+.line	25	call         r12     4     1
+.label	l60
+.line	12	tforcall      r4     2
+.line	12	tforloop      r6   l12
+.line	28	gettabup      r4    u0   k19 ; k19 = "common"
+.line	28	gettable      r4    r4   k20 ; k20 = "wraptable"
+.line	28	gettabup      r5    u0   k21 ; k21 = "assert"
+.line	28	gettabup      r6    u0   k22 ; k22 = "Defs"
+.line	28	gettable      r6    r6   k23 ; k23 = "buffs"
+.line	28	gettable      r6    r6   k24 ; k24 = "by_id"
+.line	28	gettable      r7    r2   k31 ; k31 = 5
+.line	28	gettable      r6    r6    r7
+.line	28	call          r5     2     2
+.line	28	newtable      r6     0     1
+.line	29	gettable      r7    r2   k32 ; k32 = 3
+.line	29	settable      r6   k26    r7 ; k26 = "time"
+.line	28	call          r4     3     2
+.line	31	gettabup      r5    u0   k28 ; k28 = "Buff"
+.line	31	gettable      r5    r5   k29 ; k29 = "create"
+.line	31	move          r6    r4
+.line	31	move          r7    r3
+.line	31	move          r8    r3
+.line	31	call          r5     4     2
+.line	32	self          r6    r0   k30 ; k30 = "apply_buff"
+.line	32	move          r8    r3
+.line	32	move          r9    r5
+.line	32	call          r6     4     1
+.line	33	newtable      r6     0     0
+.line	33	settable      r0    k5    r6 ; k5 = "triggered_units_list"
+.line	34	return        r0     1
+
+.function	main/f1
+
+.linedefined	37
+.lastlinedefined	55
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/gamedata/scripts/SkillEnchantedWatch.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"target_affected"
+.constant	k1	"ipairs"
+.constant	k2	"SkillEnchantedWatch_valid"
+.constant	k3	"table"
+.constant	k4	"remove"
+.constant	k5	0
+.constant	k6	nil
+.constant	k7	"disabled"
+.constant	k8	true
+.constant	k9	"triggered_units_list"
+
+.line	38	gettable      r1    r0    k0 ; k0 = "target_affected"
+.line	39	test          r1     0
+.line	39	jmp            0   l33
+.line	40	gettabup      r2    u0    k1 ; k1 = "ipairs"
+.line	40	move          r3    r1
+.line	40	call          r2     2     4
+.line	40	jmp            0   l30
+.label	l8
+.line	41	gettabup      r7    u0    k1 ; k1 = "ipairs"
+.line	41	gettable      r8    r6    k2 ; k2 = "SkillEnchantedWatch_" (truncated)
+.line	41	test          r8     1
+.line	41	jmp            0   l13
+.line	41	newtable      r8     0     0
+.label	l13
+.line	41	call          r7     2     4
+.line	41	jmp            0   l23
+.label	l15
+.line	42	eq             0   r11    r0
+.line	42	jmp            0   l23
+.line	43	gettabup     r12    u0    k3 ; k3 = "table"
+.line	43	gettable     r12   r12    k4 ; k4 = "remove"
+.line	43	gettable     r13    r6    k2 ; k2 = "SkillEnchantedWatch_" (truncated)
+.line	43	move         r14   r10
+.line	43	call         r12     3     1
+.line	43	jmp            0   l25
+.label	l23
+.line	41	tforcall      r7     2
+.line	41	tforloop      r9   l15
+.label	l25
+.line	47	gettable      r7    r6    k2 ; k2 = "SkillEnchantedWatch_" (truncated)
+.line	47	len           r7    r7
+.line	47	eq             0    r7    k5 ; k5 = 0
+.line	47	jmp            0   l30
+.line	48	settable      r6    k2    k6 ; k6 = nil
+.label	l30
+.line	40	tforcall      r2     2
+.line	40	tforloop      r4    l8
+.line	51	settable      r0    k0    k6 ; k6 = nil
+.label	l33
+.line	53	settable      r0    k7    k8 ; k8 = true
+.line	54	newtable      r2     0     0
+.line	54	settable      r0    k9    r2 ; k9 = "triggered_units_list"
+.line	55	return        r0     1
+
+.function	main/f2
+
+.linedefined	59
+.lastlinedefined	91
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/gamedata/scripts/SkillEnchantedWatch.lua"
+
+.upvalue	null	1	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"SkillEnchantedWatch_valid"
+.constant	k1	"max_trigger_count"
+.constant	k2	"trigger_timer"
+.constant	k3	"disabled"
+.constant	k4	"active_in_battle"
+.constant	k5	"activate"
+.constant	k6	"trigger_counter"
+.constant	k7	1
+.constant	k8	"trigger_interval"
+.constant	k9	"table"
+.constant	k10	"insert"
+.constant	k11	"triggered_units_list"
+.constant	k12	"buff_effects"
+.constant	k13	"uncontrollable"
+.constant	k14	"is_invulnerable"
+.constant	k15	"is_alive"
+
+.line	60	gettable      r3    r1    k0 ; k0 = "SkillEnchantedWatch_" (truncated)
+.line	60	test          r3     0
+.line	60	jmp            0   l71
+.line	61	gettable      r3    r1    k0 ; k0 = "SkillEnchantedWatch_" (truncated)
+.line	61	gettable      r4    r1    k0 ; k0 = "SkillEnchantedWatch_" (truncated)
+.line	61	len           r4    r4
+.line	61	gettable      r3    r3    r4
+.line	62	gettable      r4    r3    k1 ; k1 = "max_trigger_count"
+.line	62	test          r4     0
+.line	62	jmp            0   l17
+.line	62	gettable      r4    r3    k2 ; k2 = "trigger_timer"
+.line	62	test          r4     1
+.line	62	jmp            0   l17
+.line	62	gettable      r4    r3    k3 ; k3 = "disabled"
+.line	62	test          r4     0
+.line	62	jmp            0   l22
+.label	l17
+.line	63	move          r4    r0
+.line	63	move          r5    r1
+.line	63	move          r6    r2
+.line	63	tailcall      r4     3
+.line	63	return        r4     0
+.label	l22
+.line	66	gettable      r4    r3    k4 ; k4 = "active_in_battle"
+.line	66	test          r4     1
+.line	66	jmp            0   l27
+.line	67	self          r4    r3    k5 ; k5 = "activate"
+.line	67	call          r4     2     1
+.label	l27
+.line	69	gettable      r4    r3    k6 ; k6 = "trigger_counter"
+.line	69	add           r4    r4    k7 ; k7 = 1
+.line	69	settable      r3    k6    r4 ; k6 = "trigger_counter"
+.line	70	gettable      r4    r3    k8 ; k8 = "trigger_interval"
+.line	70	settable      r3    k2    r4 ; k2 = "trigger_timer"
+.line	72	gettable      r4    r3    k6 ; k6 = "trigger_counter"
+.line	72	gettable      r5    r3    k1 ; k1 = "max_trigger_count"
+.line	72	le             0    r5    r4
+.line	72	jmp            0   l39
+.line	73	getupval      r4    u0
+.line	73	move          r5    r3
+.line	73	call          r4     2     1
+.label	l39
+.line	76	gettabup      r4    u1    k9 ; k9 = "table"
+.line	76	gettable      r4    r4   k10 ; k10 = "insert"
+.line	76	gettable      r5    r3   k11 ; k11 = "triggered_units_list"
+.line	76	move          r6    r1
+.line	76	call          r4     3     1
+.line	78	gettable      r4    r1   k12 ; k12 = "buff_effects"
+.line	78	gettable      r4    r4   k13 ; k13 = "uncontrollable"
+.line	78	test          r4     1
+.line	78	jmp            0   l52
+.line	78	self          r4    r1   k14 ; k14 = "is_invulnerable"
+.line	78	call          r4     2     2
+.line	78	test          r4     0
+.line	78	jmp            0   l69
+.label	l52
+.line	79	getupval      r4    u2
+.line	79	move          r5    r3
+.line	79	loadbool      r6     1     0
+.line	79	call          r4     3     1
+.line	80	self          r4    r1   k15 ; k15 = "is_alive"
+.line	80	call          r4     2     2
+.line	80	test          r4     0
+.line	80	jmp            0   l66
+.line	81	move          r4    r0
+.line	81	move          r5    r1
+.line	81	move          r6    r2
+.line	81	tailcall      r4     3
+.line	81	return        r4     0
+.line	81	jmp            0   l71
+.label	l66
+.line	83	loadbool      r4     1     0
+.line	83	return        r4     2
+.line	84	jmp            0   l71
+.label	l69
+.line	86	loadbool      r4     1     0
+.line	86	return        r4     2
+.label	l71
+.line	90	move          r3    r0
+.line	90	move          r4    r1
+.line	90	move          r5    r2
+.line	90	tailcall      r3     3
+.line	90	return        r3     0
+.line	91	return        r0     1
+
+.function	main/f3
+
+.linedefined	93
+.lastlinedefined	98
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/SkillEnchantedWatch.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+
+.constant	k0	"relic"
+.constant	k1	"triggered_units_list"
+.constant	k2	1
+.constant	k3	"battle"
+.constant	k4	"is_finished"
+
+.line	94	move          r3    r0
+.line	94	move          r4    r1
+.line	94	move          r5    r2
+.line	94	call          r3     3     1
+.line	95	gettabup      r3    u0    k0 ; k0 = "relic"
+.line	95	gettable      r3    r3    k1 ; k1 = "triggered_units_list"
+.line	95	test          r3     0
+.line	95	jmp            0   l23
+.line	95	gettabup      r3    u0    k0 ; k0 = "relic"
+.line	95	gettable      r3    r3    k1 ; k1 = "triggered_units_list"
+.line	95	gettable      r3    r3    k2 ; k2 = 1
+.line	95	test          r3     0
+.line	95	jmp            0   l23
+.line	95	gettable      r3    r1    k3 ; k3 = "battle"
+.line	95	self          r3    r3    k4 ; k4 = "is_finished"
+.line	95	call          r3     2     2
+.line	95	test          r3     1
+.line	95	jmp            0   l23
+.line	96	getupval      r3    u1
+.line	96	gettabup      r4    u0    k0 ; k0 = "relic"
+.line	96	loadbool      r5     0     0
+.line	96	call          r3     3     1
+.label	l23
+.line	98	return        r0     1
+
+.function	main/f4
+
+.linedefined	100
+.lastlinedefined	105
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/SkillEnchantedWatch.lua"
+
+.upvalue	null	1	true
+
+.line	101	move          r3    r0
+.line	101	move          r4    r1
+.line	101	move          r5    r2
+.line	101	call          r3     3     1
+.line	102	test          r2     0
+.line	102	jmp            0   l10
+.line	103	getupval      r3    u0
+.line	103	move          r4    r1
+.line	103	call          r3     2     1
+.label	l10
+.line	105	return        r0     1
+
+.function	main/f5
+
+.linedefined	109
+.lastlinedefined	135
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/gamedata/scripts/SkillEnchantedWatch.lua"
+
+.upvalue	null	0	false
+.upvalue	null	2	true
+
+.constant	k0	"disabled"
+.constant	k1	"unit"
+.constant	k2	"relic_setup"
+.constant	k3	"target_affected"
+.constant	k4	true
+.constant	k5	"get_affected_camp"
+.constant	k6	"opp_camp"
+.constant	k7	"ipairs"
+.constant	k8	"def"
+.constant	k9	"unit_type"
+.constant	k10	"Constants"
+.constant	k11	"hero"
+.constant	k12	"config"
+.constant	k13	"is_summoned"
+.constant	k14	"is_boss"
+.constant	k15	"relic_untargetable"
+.constant	k16	"is_ult_interrupted"
+.constant	k17	"override_method"
+.constant	k18	"SkillEnchantedWatch_valid"
+.constant	k19	"table"
+.constant	k20	"insert"
+
+.line	110	move          r2    r0
+.line	110	move          r3    r1
+.line	110	call          r2     2     1
+.line	112	gettable      r2    r1    k0 ; k0 = "disabled"
+.line	112	test          r2     0
+.line	112	jmp            0    l8
+.line	113	return        r0     1
+.label	l8
+.line	116	gettable      r2    r1    k1 ; k1 = "unit"
+.line	118	gettable      r3    r1    k2 ; k2 = "relic_setup"
+.line	118	test          r3     1
+.line	118	jmp            0   l15
+.line	119	newtable      r3     0     0
+.line	119	settable      r1    k3    r3 ; k3 = "target_affected"
+.line	120	settable      r1    k2    k4 ; k4 = true
+.label	l15
+.line	123	self          r3    r2    k5 ; k5 = "get_affected_camp"
+.line	123	gettable      r5    r2    k6 ; k6 = "opp_camp"
+.line	123	call          r3     3     2
+.line	125	gettabup      r4    u0    k7 ; k7 = "ipairs"
+.line	125	move          r5    r3
+.line	125	call          r4     2     4
+.line	125	jmp            0   l61
+.label	l22
+.line	126	gettable      r9    r8    k8 ; k8 = "def"
+.line	126	gettable      r9    r9    k9 ; k9 = "unit_type"
+.line	126	gettabup     r10    u0   k10 ; k10 = "Constants"
+.line	126	gettable     r10   r10    k9 ; k9 = "unit_type"
+.line	126	gettable     r10   r10   k11 ; k11 = "hero"
+.line	126	eq             0    r9   r10
+.line	126	jmp            0   l61
+.line	126	gettable      r9    r8   k12 ; k12 = "config"
+.line	126	gettable      r9    r9   k13 ; k13 = "is_summoned"
+.line	126	test          r9     1
+.line	126	jmp            0   l61
+.line	126	gettable      r9    r8   k12 ; k12 = "config"
+.line	126	gettable      r9    r9   k14 ; k14 = "is_boss"
+.line	126	test          r9     1
+.line	126	jmp            0   l61
+.line	126	gettable      r9    r8   k12 ; k12 = "config"
+.line	126	gettable      r9    r9   k15 ; k15 = "relic_untargetable"
+.line	126	test          r9     1
+.line	126	jmp            0   l61
+.line	127	gettabup      r9    u0   k17 ; k17 = "override_method"
+.line	127	gettable     r10    r8   k16 ; k16 = "is_ult_interrupted"
+.line	127	getupval     r11    u1
+.line	127	call          r9     3     2
+.line	127	settable      r8   k16    r9 ; k16 = "is_ult_interrupted"
+.line	128	gettable      r9    r8   k18 ; k18 = "SkillEnchantedWatch_" (truncated)
+.line	128	test          r9     1
+.line	128	jmp            0   l51
+.line	129	newtable      r9     0     0
+.line	129	settable      r8   k18    r9 ; k18 = "SkillEnchantedWatch_" (truncated)
+.label	l51
+.line	131	gettabup      r9    u0   k19 ; k19 = "table"
+.line	131	gettable      r9    r9   k20 ; k20 = "insert"
+.line	131	gettable     r10    r8   k18 ; k18 = "SkillEnchantedWatch_" (truncated)
+.line	131	move         r11    r1
+.line	131	call          r9     3     1
+.line	132	gettabup      r9    u0   k19 ; k19 = "table"
+.line	132	gettable      r9    r9   k20 ; k20 = "insert"
+.line	132	gettable     r10    r1    k3 ; k3 = "target_affected"
+.line	132	move         r11    r8
+.line	132	call          r9     3     1
+.label	l61
+.line	125	tforcall      r4     2
+.line	125	tforloop      r6   l22
+.line	135	return        r0     1
+
+.function	main/f6
+
+.linedefined	137
+.lastlinedefined	145
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/SkillEnchantedWatch.lua"
+
+.constant	k0	"trigger_timer"
+.constant	k1	0
+.constant	k2	nil
+
+.line	138	move          r3    r0
+.line	138	move          r4    r1
+.line	138	move          r5    r2
+.line	138	call          r3     3     1
+.line	139	gettable      r3    r1    k0 ; k0 = "trigger_timer"
+.line	139	test          r3     0
+.line	139	jmp            0   l15
+.line	140	gettable      r3    r1    k0 ; k0 = "trigger_timer"
+.line	140	sub           r3    r3    r2
+.line	140	settable      r1    k0    r3 ; k0 = "trigger_timer"
+.line	141	gettable      r3    r1    k0 ; k0 = "trigger_timer"
+.line	141	le             0    r3    k1 ; k1 = 0
+.line	141	jmp            0   l15
+.line	142	settable      r1    k0    k2 ; k2 = nil
+.label	l15
+.line	145	return        r0     1
+
+.function	main/f7
+
+.linedefined	147
+.lastlinedefined	150
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/SkillEnchantedWatch.lua"
+
+.upvalue	null	1	true
+
+.line	148	move          r3    r0
+.line	148	move          r4    r1
+.line	148	move          r5    r2
+.line	148	call          r3     3     1
+.line	149	getupval      r3    u0
+.line	149	move          r4    r1
+.line	149	call          r3     2     1
+.line	150	return        r0     1
+
+.function	main/f8
+
+.linedefined	152
+.lastlinedefined	163
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/SkillEnchantedWatch.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	"update_all_time"
+.constant	k1	true
+.constant	k2	"trigger_interval"
+.constant	k3	"def"
+.constant	k4	"skill"
+.constant	k5	"script_args"
+.constant	k6	6
+.constant	k7	25
+.constant	k8	0.1
+.constant	k9	"triggered_units_list"
+.constant	k10	"trigger_counter"
+.constant	k11	0
+.constant	k12	"max_trigger_count"
+.constant	k13	"get_arg0"
+.constant	k14	"unit"
+.constant	k15	"do_delay_damage"
+.constant	k16	"override_method"
+
+.line	153	move          r2    r0
+.line	153	move          r3    r1
+.line	153	call          r2     2     1
+.line	154	settable      r1    k0    k1 ; k1 = true
+.line	155	gettable      r2    r1    k3 ; k3 = "def"
+.line	155	gettable      r2    r2    k4 ; k4 = "skill"
+.line	155	gettable      r2    r2    k5 ; k5 = "script_args"
+.line	155	gettable      r2    r2    k6 ; k6 = 6
+.line	155	test          r2     1
+.line	155	jmp            0   l12
+.line	155	loadk         r2    k7 ; k7 = 25
+.label	l12
+.line	155	mul           r2    r2    k8 ; k8 = 0.1
+.line	155	settable      r1    k2    r2 ; k2 = "trigger_interval"
+.line	156	newtable      r2     0     0
+.line	156	settable      r1    k9    r2 ; k9 = "triggered_units_list"
+.line	157	settable      r1   k10   k11 ; k11 = 0
+.line	158	self          r2    r1   k13 ; k13 = "get_arg0"
+.line	158	call          r2     2     2
+.line	158	settable      r1   k12    r2 ; k12 = "max_trigger_count"
+.line	159	gettable      r2    r1   k14 ; k14 = "unit"
+.line	160	test          r2     0
+.line	160	jmp            0   l28
+.line	161	gettabup      r3    u0   k16 ; k16 = "override_method"
+.line	161	gettable      r4    r2   k15 ; k15 = "do_delay_damage"
+.line	161	getupval      r5    u1
+.line	161	call          r3     3     2
+.line	161	settable      r2   k15    r3 ; k15 = "do_delay_damage"
+.label	l28
+.line	163	return        r0     1
+
+.function	main/f9
+
+.linedefined	165
+.lastlinedefined	169
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/SkillEnchantedWatch.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"unit"
+.constant	k1	"register_additional_effect"
+.constant	k2	"Defs"
+.constant	k3	"effects"
+.constant	k4	"by_name"
+.constant	k5	"stun"
+.constant	k6	"HeroBladesKing_ult"
+
+.line	166	move          r3    r0
+.line	166	move          r4    r1
+.line	166	move          r5    r2
+.line	166	call          r3     3     1
+.line	167	gettable      r3    r1    k0 ; k0 = "unit"
+.line	167	self          r3    r3    k1 ; k1 = "register_additional_" (truncated)
+.line	167	gettabup      r5    u0    k2 ; k2 = "Defs"
+.line	167	gettable      r5    r5    k3 ; k3 = "effects"
+.line	167	gettable      r5    r5    k4 ; k4 = "by_name"
+.line	167	gettable      r5    r5    k5 ; k5 = "stun"
+.line	167	call          r3     3     1
+.line	168	gettable      r3    r1    k0 ; k0 = "unit"
+.line	168	self          r3    r3    k1 ; k1 = "register_additional_" (truncated)
+.line	168	gettabup      r5    u0    k2 ; k2 = "Defs"
+.line	168	gettable      r5    r5    k3 ; k3 = "effects"
+.line	168	gettable      r5    r5    k4 ; k4 = "by_name"
+.line	168	gettable      r5    r5    k6 ; k6 = "HeroBladesKing_ult"
+.line	168	call          r3     3     1
+.line	169	return        r0     1
+

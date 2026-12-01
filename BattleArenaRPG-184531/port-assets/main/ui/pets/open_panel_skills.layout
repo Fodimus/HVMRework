@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 196 274">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 0 90 26" name="skill_panel_bg">
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" style="Overlapped" name="get_skill" />
+			<Widget type="TextBox" skin="nx_label_h4" position="26 6 64 12" name="skill_points">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_panel_line" style="Overlapped" position="100 0 84 26" name="pet_fragments">
+			<Widget type="TextBox" skin="nx_label_h4" position="4 6 56 12" name="label">
+				<Property key="InheritsPick" value="true" />
+				<Property key="TextAlign" value="VCenter Right" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_pet_fragments" style="Overlapped">
+				<UserString key="PressSound" value="" />
+				<UserString key="ClickSound" value="" />
+				<Property key="Visible" value="false" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_icon" position="62 3 22 18" name="icon">
+				<Property key="InheritsPick" value="true" />
+				<UserString key="resource" value="pet_fragments" />
+			</Widget>
+		</Widget>
+		<Widget type="ItemsList" skin="nx_common_v_list" position="5 32 191 226" name="skill_list" style="Overlapped">
+			<Property key="ItemSize" value="56" />
+			<Property key="SubItemsCount" value="1" />
+		</Widget>
+	</Widget>
+</MyGUI>

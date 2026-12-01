@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="nx_item_button" version="3.2.0">
+		<Widget type="XButton" skin="PanelEmpty" position="0 0 51 46" name="Root">
+			<Widget type="ItemWidget" skin="nx_item_51x46" name="item_container" position="0 0 51 46">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_item_button_44" version="3.2.0">
+		<Widget type="XButton" skin="PanelEmpty" position="0 0 44 39" name="Root">
+			<Widget type="ItemWidget" skin="nx_item_51x46" name="item_container" position="0 0 44 39">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Property key="InheritsPick" value="false" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_cell_with_skin_ava" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="PanelEmpty" position="0 0 50 50" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="3 3 45 45" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_hero_skin_ava_icon" position="1 1 16 15" name="hero_ava">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_cell_with_skin_ava_24" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="PanelEmpty" position="0 0 24 24" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="2 2 20 20" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="ImageWidget" skin="nx_hero_skin_ava_icon" position="1 1 10 10" name="hero_ava">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="nx_hero_cell_with_skin_ava_small" version="3.2.0">
+		<Widget type="MaskImageWidget" skin="PanelEmpty" position="0 0 50 50" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsState" value="true" />
+			<Widget type="MaskImageWidget" skin="nx_hero_cell_icon" position="0 0 48 48" align="Stretch" name="hero_icon">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<OverrideType value="DelayedMaskImageWidget" />
+			</Widget>
+			<Widget type="Widget" skin="nx_hero_skin_ava_icon" position="0 0 10 9" name="hero_ava">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

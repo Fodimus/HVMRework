@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="3 0 473 320" layer="Modal" name="_Main" align="Center">
+		<Widget type="Widget" skin="nx_common_panel_line" position="1 5 70 26" name="action_timer" style="Overlapped">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="4 3 18 18" name="image_timer">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.action_green_icon" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h2" position="4 2 18 18" name="action_notification_text" style="Overlapped">
+				<Property key="Caption" value="#{x2}" />
+				<Property key="TextOutlineColour" value="#3d583d" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="24 1 36 24" name="timer_caption">
+				<Property key="TextAlign" value="Center" />
+				<Property key="Caption" value="#{OK}" />
+			</Widget>
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="15 37 222 28" name="resource_panel">
+			<Widget type="Widget" skin="nx_common_panel_line" position="1 1 105 26" name="add_gold_label_button">
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 54 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_gold" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" position="80 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="gold" />
+				</Widget>
+			</Widget>
+			<Widget type="Button" skin="nx_common_panel_line" position="112 1 105 26" name="add_gems_label_button">
+				<Property key="InheritsPick" value="false" />
+				<Property key="NeedMouse" value="true" />
+				<Widget type="TextBox" skin="nx_label_h2" position="26 2 54 20" name="label">
+					<Property key="InheritsPick" value="true" />
+					<Property key="TextAlign" value="VCenter Right" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_green_button_add" position="0 0 25 26" name="add_gems" style="Overlapped">
+					<UserString key="PressSound" value="" />
+					<UserString key="ClickSound" value="" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_icon" style="Overlapped" position="80 4 22 18" name="icon">
+					<Property key="InheritsPick" value="true" />
+					<UserString key="resource" value="gems" />
+				</Widget>
+				<Widget type="Widget" skin="nx_common_red_dot" position="92 0 11 11" name="notification">
+					<Property key="Visible" value="false" />
+				</Widget>
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="238 37 140 28" name="canceled_panel">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 1 140 26">
+				<Widget type="TextBox" skin="nx_label_h3" position="8 1 124 24" name="canceled_label" />
+			</Widget>
+		</Widget>ß
+		<Widget type="Widget" skin="PanelEmpty" position="238 37 140 28" name="refresh_panel">
+			<Widget type="Widget" skin="nx_common_panel_line" position="0 1 140 26">
+				<Widget type="TextBox" skin="nx_label_h3" position="8 1 124 24" name="refresh_label" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" style="Overlapped" position="383 37 75 28" name="refresh">
+			<Property key="Caption" value="#{shop.refresh_for}" />
+		</Widget>
+		<Widget type="ScrollArea" skin="nx_common_v_scroll_area" name="items_list" position="12 64 461 248">
+			<Property key="CanvasSize" value="447 248" />
+		</Widget>
+	</Widget>
+</MyGUI>

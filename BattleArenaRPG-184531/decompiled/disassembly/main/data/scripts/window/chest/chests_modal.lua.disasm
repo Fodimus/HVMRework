@@ -1,0 +1,2200 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	22
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"ui.modal_base"
+.constant	k3	"model.commands"
+.constant	k4	"model.defs"
+.constant	k5	"model.constants"
+.constant	k6	"ui.notification_popup"
+.constant	k7	"client.context"
+.constant	k8	"client.utils"
+.constant	k9	"ui.item_cell"
+.constant	k10	"ui.message_box"
+.constant	k11	"utils.animation"
+.constant	k12	"utils.time"
+.constant	k13	"ui.string"
+.constant	k14	"ui.actions"
+.constant	k15	"ui.utils"
+.constant	k16	"window.chest.chest_opening_modal"
+.constant	k17	"window.chest.chest_info_modal"
+.constant	k18	"ui.anim.chest"
+.constant	k19	"class"
+.constant	k20	"name"
+.constant	k21	"chests"
+.constant	k22	"show_sound"
+.constant	k23	"tap_arsenal"
+.constant	k24	"chest_info_modal"
+.constant	k25	"_init"
+.constant	k26	"on_show"
+.constant	k27	"update_chest_info"
+.constant	k28	"fill_data"
+.constant	k29	"get_cell_layout"
+.constant	k30	"fill_chests"
+.constant	k31	"setup_legend_panel"
+.constant	k32	"show_baloon_popup"
+.constant	k33	"on_chest_click"
+.constant	k34	"get_chest_info"
+.constant	k35	"on_chest_buy1_click"
+.constant	k36	"on_chest_buy_pack_click"
+.constant	k37	"on_chest_open_free_click"
+.constant	k38	"update_chest_visual"
+.constant	k39	"update_chest"
+.constant	k40	"update"
+.constant	k41	"league_update"
+.constant	k42	"update_content"
+.constant	k43	"animate_open"
+.constant	k44	"get_chest"
+.constant	k45	"open_chest"
+.constant	k46	"on_close"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "ui.modal_base"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "model.commands"
+.line	3	call          r2     2     2
+.line	5	gettabup      r3    u0    k0 ; k0 = "require"
+.line	5	loadk         r4    k4 ; k4 = "model.defs"
+.line	5	call          r3     2     2
+.line	6	gettabup      r4    u0    k0 ; k0 = "require"
+.line	6	loadk         r5    k5 ; k5 = "model.constants"
+.line	6	call          r4     2     2
+.line	7	gettabup      r5    u0    k0 ; k0 = "require"
+.line	7	loadk         r6    k6 ; k6 = "ui.notification_popu" (truncated)
+.line	7	call          r5     2     2
+.line	8	gettabup      r6    u0    k0 ; k0 = "require"
+.line	8	loadk         r7    k7 ; k7 = "client.context"
+.line	8	call          r6     2     2
+.line	9	gettabup      r7    u0    k0 ; k0 = "require"
+.line	9	loadk         r8    k8 ; k8 = "client.utils"
+.line	9	call          r7     2     2
+.line	10	gettabup      r8    u0    k0 ; k0 = "require"
+.line	10	loadk         r9    k9 ; k9 = "ui.item_cell"
+.line	10	call          r8     2     2
+.line	11	gettabup      r9    u0    k0 ; k0 = "require"
+.line	11	loadk        r10   k10 ; k10 = "ui.message_box"
+.line	11	call          r9     2     2
+.line	12	gettabup     r10    u0    k0 ; k0 = "require"
+.line	12	loadk        r11   k11 ; k11 = "utils.animation"
+.line	12	call         r10     2     2
+.line	13	gettabup     r11    u0    k0 ; k0 = "require"
+.line	13	loadk        r12   k12 ; k12 = "utils.time"
+.line	13	call         r11     2     2
+.line	14	gettabup     r12    u0    k0 ; k0 = "require"
+.line	14	loadk        r13   k13 ; k13 = "ui.string"
+.line	14	call         r12     2     2
+.line	15	gettabup     r13    u0    k0 ; k0 = "require"
+.line	15	loadk        r14   k14 ; k14 = "ui.actions"
+.line	15	call         r13     2     2
+.line	16	gettabup     r14    u0    k0 ; k0 = "require"
+.line	16	loadk        r15   k15 ; k15 = "ui.utils"
+.line	16	call         r14     2     2
+.line	18	gettabup     r15    u0    k0 ; k0 = "require"
+.line	18	loadk        r16   k16 ; k16 = "window.chest.chest_o" (truncated)
+.line	18	call         r15     2     2
+.line	19	gettabup     r16    u0    k0 ; k0 = "require"
+.line	19	loadk        r17   k17 ; k17 = "window.chest.chest_i" (truncated)
+.line	19	call         r16     2     2
+.line	20	gettabup     r17    u0    k0 ; k0 = "require"
+.line	20	loadk        r18   k18 ; k18 = "ui.anim.chest"
+.line	20	call         r17     2     2
+.line	22	gettable     r18    r0   k19 ; k19 = "class"
+.line	22	move         r19    r1
+.line	22	call         r18     2     2
+.line	23	settable     r18   k20   k21 ; k21 = "chests"
+.line	24	settable     r18   k22   k23 ; k23 = "tap_arsenal"
+.line	25	settable     r18   k24   r16 ; k24 = "chest_info_modal"
+.line	34	closure      r19    f0
+.line	29	settable     r18   k25   r19 ; k25 = "_init"
+.line	42	closure      r19    f1
+.line	36	settable     r18   k26   r19 ; k26 = "on_show"
+.line	55	closure      r19    f2
+.line	44	settable     r18   k27   r19 ; k27 = "update_chest_info"
+.line	91	closure      r19    f3
+.line	57	settable     r18   k28   r19 ; k28 = "fill_data"
+.line	99	closure      r19    f4
+.line	93	settable     r18   k29   r19 ; k29 = "get_cell_layout"
+.line	145	closure      r19    f5
+.line	101	settable     r18   k30   r19 ; k30 = "fill_chests"
+.line	172	closure      r19    f6
+.line	196	closure      r20    f7
+.line	267	closure      r21    f8
+.line	198	settable     r18   k31   r21 ; k31 = "setup_legend_panel"
+.line	275	closure      r21    f9
+.line	269	settable     r18   k32   r21 ; k32 = "show_baloon_popup"
+.line	286	closure      r21   f10
+.line	277	settable     r18   k33   r21 ; k33 = "on_chest_click"
+.line	296	closure      r21   f11
+.line	288	settable     r18   k34   r21 ; k34 = "get_chest_info"
+.line	308	closure      r21   f12
+.line	298	settable     r18   k35   r21 ; k35 = "on_chest_buy1_click"
+.line	320	closure      r21   f13
+.line	310	settable     r18   k36   r21 ; k36 = "on_chest_buy_pack_cl" (truncated)
+.line	326	closure      r21   f14
+.line	322	settable     r18   k37   r21 ; k37 = "on_chest_open_free_c" (truncated)
+.line	403	closure      r21   f15
+.line	329	settable     r18   k38   r21 ; k38 = "update_chest_visual"
+.line	419	closure      r21   f16
+.line	405	settable     r18   k39   r21 ; k39 = "update_chest"
+.line	432	closure      r21   f17
+.line	422	settable     r18   k40   r21 ; k40 = "update"
+.line	449	closure      r21   f18
+.line	434	settable     r18   k41   r21 ; k41 = "league_update"
+.line	456	closure      r21   f19
+.line	451	settable     r18   k42   r21 ; k42 = "update_content"
+.line	479	closure      r21   f20
+.line	458	settable     r18   k43   r21 ; k43 = "animate_open"
+.line	503	closure      r21   f21
+.line	481	settable     r18   k44   r21 ; k44 = "get_chest"
+.line	532	closure      r21   f22
+.line	505	settable     r18   k45   r21 ; k45 = "open_chest"
+.line	539	closure      r21   f23
+.line	534	settable     r18   k46   r21 ; k46 = "on_close"
+.line	542	return       r18     2
+.line	542	return        r0     1
+
+.function	main/f0
+
+.linedefined	29
+.lastlinedefined	34
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	18	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"layout"
+.constant	k3	"ui/chests/window.layout"
+
+.line	31	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	31	gettable      r1    r1    k1 ; k1 = "_init"
+.line	31	move          r2    r0
+.line	31	call          r1     2     1
+.line	32	settable      r0    k2    k3 ; k3 = "ui/chests/window.lay" (truncated)
+.line	34	return        r0     1
+
+.function	main/f1
+
+.linedefined	36
+.lastlinedefined	42
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	18	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show"
+.constant	k2	"fill_data"
+.constant	k3	"fill_chests"
+
+.line	38	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	38	gettable      r1    r1    k1 ; k1 = "on_show"
+.line	38	move          r2    r0
+.line	38	call          r1     2     1
+.line	39	self          r1    r0    k2 ; k2 = "fill_data"
+.line	39	call          r1     2     1
+.line	40	self          r1    r0    k3 ; k3 = "fill_chests"
+.line	40	call          r1     2     1
+.line	42	return        r0     1
+
+.function	main/f2
+
+.linedefined	44
+.lastlinedefined	55
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"dock_chests"
+.constant	k4	"id"
+.constant	k5	"available_today"
+.constant	k6	"max_in_day"
+.constant	k7	"taken_today"
+.constant	k8	"free_available"
+.constant	k9	"cooldown"
+.constant	k10	nil
+
+.line	45	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	45	self          r2    r2    k1 ; k1 = "server_time"
+.line	45	call          r2     2     2
+.line	46	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	46	gettable      r3    r3    k2 ; k2 = "model"
+.line	46	gettable      r3    r3    k3 ; k3 = "dock_chests"
+.line	46	gettable      r4    r1    k4 ; k4 = "id"
+.line	46	gettable      r3    r3    r4
+.line	47	gettable      r4    r1    k6 ; k6 = "max_in_day"
+.line	47	self          r5    r3    k7 ; k7 = "taken_today"
+.line	47	move          r7    r2
+.line	47	call          r5     3     2
+.line	47	sub           r4    r4    r5
+.line	47	settable      r1    k5    r4 ; k5 = "available_today"
+.line	48	self          r4    r3    k8 ; k8 = "free_available"
+.line	48	move          r6    r2
+.line	48	call          r4     3     3
+.line	49	settable      r1    k8    r4 ; k8 = "free_available"
+.line	50	test          r4     1
+.line	50	jmp            0   l23
+.line	51	settable      r1    k9    r5 ; k9 = "cooldown"
+.line	51	jmp            0   l24
+.label	l23
+.line	53	settable      r1    k9   k10 ; k10 = nil
+.label	l24
+.line	55	return        r0     1
+
+.function	main/f3
+
+.linedefined	57
+.lastlinedefined	91
+.numparams	1
+.is_vararg	0
+.maxstacksize	16
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	6	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"league"
+.constant	k3	"model"
+.constant	k4	"user"
+.constant	k5	"pvp_arena"
+.constant	k6	"get_current_league"
+.constant	k7	"pvp_arena_leagues"
+.constant	k8	"by_id"
+.constant	k9	"chest_level"
+.constant	k10	"chests"
+.constant	k11	"dock_chests"
+.constant	k12	"by_id_sorted"
+.constant	k13	105
+.constant	k14	1
+.constant	k15	"ipairs"
+.constant	k16	"disabled"
+.constant	k17	"id"
+.constant	k18	"idx"
+.constant	k19	"def"
+.constant	k20	"type"
+.constant	k21	"chest_type_name"
+.constant	k22	"price"
+.constant	k23	"get_price"
+.constant	k24	"pack_size"
+.constant	k25	"pack_price"
+.constant	k26	"currency"
+.constant	k27	"max_in_day"
+.constant	k28	"window"
+.constant	k29	"update_info"
+.constant	k30	"table"
+.constant	k31	"insert"
+.constant	k32	130
+
+.line	59	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	59	self          r1    r1    k1 ; k1 = "server_time"
+.line	59	call          r1     2     2
+.line	60	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	60	gettable      r2    r2    k3 ; k3 = "model"
+.line	60	gettable      r2    r2    k4 ; k4 = "user"
+.line	60	gettable      r2    r2    k5 ; k5 = "pvp_arena"
+.line	60	self          r2    r2    k6 ; k6 = "get_current_league"
+.line	60	move          r4    r1
+.line	60	call          r2     3     2
+.line	60	settable      r0    k2    r2 ; k2 = "league"
+.line	61	gettabup      r2    u1    k7 ; k7 = "pvp_arena_leagues"
+.line	61	gettable      r2    r2    k8 ; k8 = "by_id"
+.line	61	gettable      r3    r0    k2 ; k2 = "league"
+.line	61	gettable      r2    r2    r3
+.line	62	test          r2     0
+.line	62	jmp            0   l20
+.line	63	gettable      r3    r2    k9 ; k9 = "chest_level"
+.line	63	settable      r0    k9    r3 ; k9 = "chest_level"
+.label	l20
+.line	65	newtable      r3     0     0
+.line	65	settable      r0   k10    r3 ; k10 = "chests"
+.line	66	gettabup      r3    u1   k11 ; k11 = "dock_chests"
+.line	66	gettable      r3    r3   k12 ; k12 = "by_id_sorted"
+.line	68	loadk         r4   k13 ; k13 = 105
+.line	69	loadk         r5   k14 ; k14 = 1
+.line	70	gettabup      r6    u2   k15 ; k15 = "ipairs"
+.line	70	move          r7    r3
+.line	70	call          r6     2     4
+.line	70	jmp            0   l75
+.label	l30
+.line	71	gettable     r11   r10   k16 ; k16 = "disabled"
+.line	71	test         r11     1
+.line	71	jmp            0   l75
+.line	72	newtable     r11     0     2
+.line	72	settable     r11   k17    r9 ; k17 = "id"
+.line	72	settable     r11   k18    r5 ; k18 = "idx"
+.line	73	settable     r11   k19   r10 ; k19 = "def"
+.line	74	gettable     r12   r10   k21 ; k21 = "chest_type_name"
+.line	74	settable     r11   k20   r12 ; k20 = "type"
+.line	75	gettabup     r12    u0    k0 ; k0 = "instance"
+.line	75	gettable     r12   r12    k3 ; k3 = "model"
+.line	75	gettable     r12   r12   k11 ; k11 = "dock_chests"
+.line	75	gettable     r12   r12    r9
+.line	75	self         r12   r12   k23 ; k23 = "get_price"
+.line	75	move         r14    r1
+.line	75	loadbool     r15     0     0
+.line	75	call         r12     4     2
+.line	75	settable     r11   k22   r12 ; k22 = "price"
+.line	76	gettable     r12   r10   k24 ; k24 = "pack_size"
+.line	76	settable     r11   k24   r12 ; k24 = "pack_size"
+.line	77	gettabup     r12    u0    k0 ; k0 = "instance"
+.line	77	gettable     r12   r12    k3 ; k3 = "model"
+.line	77	gettable     r12   r12   k11 ; k11 = "dock_chests"
+.line	77	gettable     r12   r12    r9
+.line	77	self         r12   r12   k23 ; k23 = "get_price"
+.line	77	move         r14    r1
+.line	77	loadbool     r15     1     0
+.line	77	call         r12     4     2
+.line	77	settable     r11   k25   r12 ; k25 = "pack_price"
+.line	78	gettable     r12   r10   k26 ; k26 = "currency"
+.line	78	settable     r11   k26   r12 ; k26 = "currency"
+.line	79	gettable     r12   r10   k27 ; k27 = "max_in_day"
+.line	79	settable     r11   k27   r12 ; k27 = "max_in_day"
+.line	80	settable     r11   k28    r0 ; k28 = "window"
+.line	83	closure      r12    f0
+.line	81	settable     r11   k29   r12 ; k29 = "update_info"
+.line	84	self         r12   r11   k29 ; k29 = "update_info"
+.line	84	call         r12     2     1
+.line	85	gettabup     r12    u2   k30 ; k30 = "table"
+.line	85	gettable     r12   r12   k31 ; k31 = "insert"
+.line	85	gettable     r13    r0   k10 ; k10 = "chests"
+.line	85	move         r14   r11
+.line	85	call         r12     3     1
+.line	86	add           r4    r4   k32 ; k32 = 130
+.line	87	add           r5    r5   k14 ; k14 = 1
+.label	l75
+.line	70	tforcall      r6     2
+.line	70	tforloop      r8   l30
+.line	91	return        r0     1
+
+.function	main/f3/f0
+
+.linedefined	81
+.lastlinedefined	83
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.constant	k0	"window"
+.constant	k1	"update_chest_info"
+
+.line	82	gettable      r1    r0    k0 ; k0 = "window"
+.line	82	self          r1    r1    k1 ; k1 = "update_chest_info"
+.line	82	move          r3    r0
+.line	82	call          r1     3     1
+.line	83	return        r0     1
+
+.function	main/f4
+
+.linedefined	93
+.lastlinedefined	99
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.constant	k0	"type"
+.constant	k1	"legend"
+.constant	k2	"ui/chests/chest_legend_cell.layout"
+.constant	k3	"ui/chests/chest_cell.layout"
+
+.line	94	test          r1     0
+.line	94	jmp            0    l9
+.line	94	gettable      r2    r1    k0 ; k0 = "type"
+.line	94	eq             0    r2    k1 ; k1 = "legend"
+.line	94	jmp            0    l9
+.line	95	loadk         r2    k2 ; k2 = "ui/chests/chest_lege" (truncated)
+.line	95	return        r2     2
+.line	95	jmp            0   l11
+.label	l9
+.line	97	loadk         r2    k3 ; k3 = "ui/chests/chest_cell" (truncated)
+.line	97	return        r2     2
+.label	l11
+.line	99	return        r0     1
+
+.function	main/f5
+
+.linedefined	101
+.lastlinedefined	145
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	17	true
+
+.constant	k0	"ipairs"
+.constant	k1	"chests"
+.constant	k2	"chest_w"
+.constant	k3	"root"
+.constant	k4	"findWidget"
+.constant	k5	"chest_"
+.constant	k6	"container"
+.constant	k7	"MyGUI"
+.constant	k8	"LayoutManager"
+.constant	k9	"getInstancePtr"
+.constant	k10	"loadLayout"
+.constant	k11	"get_cell_layout"
+.constant	k12	""
+.constant	k13	"scene"
+.constant	k14	"object"
+.constant	k15	"load"
+.constant	k16	"type"
+.constant	k17	"widget"
+.constant	k18	"scale"
+.constant	k19	0.6
+.constant	k20	"pos"
+.constant	k21	"width"
+.constant	k22	2
+.constant	k23	"height"
+.constant	k24	17
+.constant	k25	"chest_name_"
+.constant	k26	"caption"
+.constant	k27	"TRSTR"
+.constant	k28	"chest."
+.constant	k29	".name"
+.constant	k30	"chest_b_"
+.constant	k31	"eventMouseButtonClick"
+.constant	k32	"buy_1"
+.constant	k33	"buy_pack"
+.constant	k34	"open_free"
+.constant	k35	"legend"
+.constant	k36	"setup_legend_panel"
+.constant	k37	"update_chest_visual"
+
+.line	103	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	103	gettable      r2    r0    k1 ; k1 = "chests"
+.line	103	call          r1     2     4
+.line	103	jmp            0  l103
+.label	l5
+.line	104	gettable      r6    r0    k3 ; k3 = "root"
+.line	104	self          r6    r6    k4 ; k4 = "findWidget"
+.line	104	loadk         r8    k5 ; k5 = "chest_"
+.line	104	move          r9    r4
+.line	104	concat        r8    r8    r9
+.line	104	call          r6     3     2
+.line	104	settable      r5    k2    r6 ; k2 = "chest_w"
+.line	105	gettable      r6    r5    k2 ; k2 = "chest_w"
+.line	105	self          r6    r6    k4 ; k4 = "findWidget"
+.line	105	loadk         r8    k6 ; k6 = "container"
+.line	105	call          r6     3     2
+.line	106	gettabup      r7    u0    k7 ; k7 = "MyGUI"
+.line	106	gettable      r7    r7    k8 ; k8 = "LayoutManager"
+.line	106	gettable      r7    r7    k9 ; k9 = "getInstancePtr"
+.line	106	call          r7     1     2
+.line	106	self          r7    r7   k10 ; k10 = "loadLayout"
+.line	106	self          r9    r0   k11 ; k11 = "get_cell_layout"
+.line	106	move         r11    r5
+.line	106	call          r9     3     2
+.line	106	loadk        r10   k12 ; k12 = ""
+.line	106	move         r11    r6
+.line	106	call          r7     5     1
+.line	107	gettable      r7    r5    k2 ; k2 = "chest_w"
+.line	107	self          r7    r7    k4 ; k4 = "findWidget"
+.line	107	loadk         r9   k13 ; k13 = "scene"
+.line	107	call          r7     3     2
+.line	109	getupval      r8    u1
+.line	109	call          r8     1     2
+.line	109	settable      r5   k14    r8 ; k14 = "object"
+.line	111	gettable      r8    r5   k14 ; k14 = "object"
+.line	111	self          r8    r8   k15 ; k15 = "load"
+.line	111	newtable     r10     0     4
+.line	112	gettable     r11    r5   k16 ; k16 = "type"
+.line	112	settable     r10   k16   r11 ; k16 = "type"
+.line	113	settable     r10   k17    r7 ; k17 = "widget"
+.line	114	settable     r10   k18   k19 ; k19 = 0.6
+.line	115	newtable     r11     2     0
+.line	115	gettable     r12    r7   k21 ; k21 = "width"
+.line	115	div          r12   r12   k22 ; k22 = 2
+.line	115	gettable     r13    r7   k23 ; k23 = "height"
+.line	115	div          r13   r13   k22 ; k22 = 2
+.line	115	sub          r13   r13   k24 ; k24 = 17
+.line	115	setlist      r11     2     1
+.line	115	settable     r10   k20   r11 ; k20 = "pos"
+.line	111	call          r8     3     1
+.line	118	gettable      r8    r0    k3 ; k3 = "root"
+.line	118	self          r8    r8    k4 ; k4 = "findWidget"
+.line	118	loadk        r10   k25 ; k25 = "chest_name_"
+.line	118	move         r11    r4
+.line	118	concat       r10   r10   r11
+.line	118	call          r8     3     2
+.line	119	gettabup      r9    u0   k27 ; k27 = "TRSTR"
+.line	119	loadk        r10   k28 ; k28 = "chest."
+.line	119	gettable     r11    r5   k16 ; k16 = "type"
+.line	119	loadk        r12   k29 ; k29 = ".name"
+.line	119	concat       r10   r10   r12
+.line	119	gettable      r9    r9   r10
+.line	119	settable      r8   k26    r9 ; k26 = "caption"
+.line	121	gettable      r9    r0    k3 ; k3 = "root"
+.line	121	self          r9    r9    k4 ; k4 = "findWidget"
+.line	121	loadk        r11   k30 ; k30 = "chest_b_"
+.line	121	move         r12    r4
+.line	121	concat       r11   r11   r12
+.line	121	call          r9     3     2
+.line	122	self         r10    r9   k31 ; k31 = "eventMouseButtonClic" (truncated)
+.line	124	closure      r12    f0
+.line	122	call         r10     3     1
+.line	125	gettable     r10    r5    k2 ; k2 = "chest_w"
+.line	125	self         r10   r10    k4 ; k4 = "findWidget"
+.line	125	loadk        r12   k32 ; k32 = "buy_1"
+.line	125	call         r10     3     2
+.line	126	self         r11   r10   k31 ; k31 = "eventMouseButtonClic" (truncated)
+.line	128	closure      r13    f1
+.line	126	call         r11     3     1
+.line	129	gettable     r11    r5    k2 ; k2 = "chest_w"
+.line	129	self         r11   r11    k4 ; k4 = "findWidget"
+.line	129	loadk        r13   k33 ; k33 = "buy_pack"
+.line	129	call         r11     3     2
+.line	130	self         r12   r11   k31 ; k31 = "eventMouseButtonClic" (truncated)
+.line	132	closure      r14    f2
+.line	130	call         r12     3     1
+.line	133	gettable     r12    r5    k2 ; k2 = "chest_w"
+.line	133	self         r12   r12    k4 ; k4 = "findWidget"
+.line	133	loadk        r14   k34 ; k34 = "open_free"
+.line	133	call         r12     3     2
+.line	133	self         r12   r12   k31 ; k31 = "eventMouseButtonClic" (truncated)
+.line	135	closure      r14    f3
+.line	133	call         r12     3     1
+.line	137	gettable     r12    r5   k16 ; k16 = "type"
+.line	137	eq             0   r12   k35 ; k35 = "legend"
+.line	137	jmp            0   l99
+.line	138	self         r12    r0   k36 ; k36 = "setup_legend_panel"
+.line	138	move         r14    r5
+.line	138	call         r12     3     1
+.label	l99
+.line	141	self         r12    r0   k37 ; k37 = "update_chest_visual"
+.line	141	move         r14    r5
+.line	141	call         r12     3     1
+.line	141	jmp            5  l103
+.label	l103
+.line	103	tforcall      r1     2
+.line	103	tforloop      r3    l5
+.line	145	return        r0     1
+
+.function	main/f5/f0
+
+.linedefined	122
+.lastlinedefined	124
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	5	true
+
+.constant	k0	"on_chest_click"
+
+.line	123	getupval      r0    u0
+.line	123	self          r0    r0    k0 ; k0 = "on_chest_click"
+.line	123	getupval      r2    u1
+.line	123	call          r0     3     1
+.line	124	return        r0     1
+
+.function	main/f5/f1
+
+.linedefined	126
+.lastlinedefined	128
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	5	true
+
+.constant	k0	"on_chest_buy1_click"
+
+.line	127	getupval      r0    u0
+.line	127	self          r0    r0    k0 ; k0 = "on_chest_buy1_click"
+.line	127	getupval      r2    u1
+.line	127	call          r0     3     1
+.line	128	return        r0     1
+
+.function	main/f5/f2
+
+.linedefined	130
+.lastlinedefined	132
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	5	true
+
+.constant	k0	"on_chest_buy_pack_click"
+
+.line	131	getupval      r0    u0
+.line	131	self          r0    r0    k0 ; k0 = "on_chest_buy_pack_cl" (truncated)
+.line	131	getupval      r2    u1
+.line	131	call          r0     3     1
+.line	132	return        r0     1
+
+.function	main/f5/f3
+
+.linedefined	133
+.lastlinedefined	135
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	5	true
+
+.constant	k0	"on_chest_open_free_click"
+
+.line	134	getupval      r0    u0
+.line	134	self          r0    r0    k0 ; k0 = "on_chest_open_free_c" (truncated)
+.line	134	getupval      r2    u1
+.line	134	call          r0     3     1
+.line	135	return        r0     1
+
+.function	main/f6
+
+.linedefined	147
+.lastlinedefined	172
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	3	true
+.upvalue	null	7	true
+.upvalue	null	0	false
+
+.constant	k0	"units"
+.constant	k1	"by_id"
+.constant	k2	"soul_stone_id"
+.constant	k3	"items"
+.constant	k4	"get_item_icon"
+.constant	k5	"Width"
+.constant	k6	"Height"
+.constant	k7	"images"
+.constant	k8	"scenes"
+.constant	k9	"ui"
+.constant	k10	"hero_mask"
+.constant	k11	"math"
+.constant	k12	"fmod"
+.constant	k13	"SetTextureRect"
+.constant	k14	0.5
+.constant	k15	"SetSize"
+.constant	k16	"sprite"
+.constant	k17	"Sandbox"
+.constant	k18	"SpriteWithMask"
+.constant	k19	"frame"
+.constant	k20	"Sprite"
+.constant	k21	"container"
+.constant	k22	"ContainerBlend"
+.constant	k23	"AddObject"
+.constant	k24	"GetTransformModificator"
+.constant	k25	"Translate"
+.constant	k26	2
+.constant	k27	0
+.constant	k28	"Image"
+.constant	k29	"Mask"
+.constant	k30	"hero_lg_frame"
+
+.line	148	gettabup      r1    u0    k0 ; k0 = "units"
+.line	148	gettable      r1    r1    k1 ; k1 = "by_id"
+.line	148	gettable      r1    r1    r0
+.line	148	gettable      r1    r1    k2 ; k2 = "soul_stone_id"
+.line	149	gettabup      r2    u0    k3 ; k3 = "items"
+.line	149	gettable      r2    r2    k1 ; k1 = "by_id"
+.line	149	gettable      r2    r2    r1
+.line	150	gettabup      r3    u1    k4 ; k4 = "get_item_icon"
+.line	150	move          r4    r2
+.line	150	call          r3     2     2
+.line	151	gettable      r4    r3    k5 ; k5 = "Width"
+.line	152	gettable      r5    r3    k6 ; k6 = "Height"
+.line	153	gettabup      r6    u2    k7 ; k7 = "images"
+.line	153	gettable      r6    r6    k8 ; k8 = "scenes"
+.line	153	gettable      r6    r6    k9 ; k9 = "ui"
+.line	153	gettable      r6    r6   k10 ; k10 = "hero_mask"
+.line	154	gettabup      r7    u2   k11 ; k11 = "math"
+.line	154	gettable      r7    r7   k12 ; k12 = "fmod"
+.line	154	move          r8    r4
+.line	154	gettable      r9    r6    k5 ; k5 = "Width"
+.line	154	call          r7     3     2
+.line	155	gettabup      r8    u2   k11 ; k11 = "math"
+.line	155	gettable      r8    r8   k12 ; k12 = "fmod"
+.line	155	move          r9    r5
+.line	155	gettable     r10    r6    k6 ; k6 = "Height"
+.line	155	call          r8     3     2
+.line	156	self          r9    r3   k13 ; k13 = "SetTextureRect"
+.line	156	mul          r11    r7   k14 ; k14 = 0.5
+.line	156	mul          r12    r8   k14 ; k14 = 0.5
+.line	156	sub          r13    r4    r7
+.line	156	sub          r14    r5    r8
+.line	156	call          r9     6     1
+.line	157	self          r9    r3   k15 ; k15 = "SetSize"
+.line	157	gettable     r11    r6    k5 ; k5 = "Width"
+.line	157	gettable     r12    r6    k6 ; k6 = "Height"
+.line	157	call          r9     4     1
+.line	158	newtable      r9     0     3
+.line	159	gettabup     r10    u2   k17 ; k17 = "Sandbox"
+.line	159	gettable     r10   r10   k18 ; k18 = "SpriteWithMask"
+.line	159	call         r10     1     2
+.line	159	settable      r9   k16   r10 ; k16 = "sprite"
+.line	160	gettabup     r10    u2   k17 ; k17 = "Sandbox"
+.line	160	gettable     r10   r10   k20 ; k20 = "Sprite"
+.line	160	call         r10     1     2
+.line	160	settable      r9   k19   r10 ; k19 = "frame"
+.line	161	gettabup     r10    u2   k17 ; k17 = "Sandbox"
+.line	161	gettable     r10   r10   k22 ; k22 = "ContainerBlend"
+.line	161	call         r10     1     2
+.line	161	settable      r9   k21   r10 ; k21 = "container"
+.line	163	gettable     r10    r9   k21 ; k21 = "container"
+.line	163	self         r10   r10   k23 ; k23 = "AddObject"
+.line	163	gettable     r12    r9   k16 ; k16 = "sprite"
+.line	163	call         r10     3     1
+.line	164	gettable     r10    r9   k21 ; k21 = "container"
+.line	164	self         r10   r10   k23 ; k23 = "AddObject"
+.line	164	gettable     r12    r9   k19 ; k19 = "frame"
+.line	164	call         r10     3     1
+.line	165	gettable     r10    r9   k21 ; k21 = "container"
+.line	165	self         r10   r10   k24 ; k24 = "GetTransformModifica" (truncated)
+.line	165	call         r10     2     2
+.line	166	newtable     r11     2     0
+.line	166	gettable     r12    r6    k5 ; k5 = "Width"
+.line	166	unm          r12   r12
+.line	166	div          r12   r12   k26 ; k26 = 2
+.line	166	loadk        r13   k27 ; k27 = 0
+.line	166	setlist      r11     2     1
+.line	166	settable     r10   k25   r11 ; k25 = "Translate"
+.line	168	gettable     r11    r9   k16 ; k16 = "sprite"
+.line	168	settable     r11   k28    r3 ; k28 = "Image"
+.line	169	gettable     r11    r9   k16 ; k16 = "sprite"
+.line	169	settable     r11   k29    r6 ; k29 = "Mask"
+.line	170	gettable     r11    r9   k19 ; k19 = "frame"
+.line	170	gettabup     r12    u2    k7 ; k7 = "images"
+.line	170	gettable     r12   r12    k8 ; k8 = "scenes"
+.line	170	gettable     r12   r12    k9 ; k9 = "ui"
+.line	170	gettable     r12   r12   k30 ; k30 = "hero_lg_frame"
+.line	170	settable     r11   k28   r12 ; k28 = "Image"
+.line	171	gettable     r11    r9   k21 ; k21 = "container"
+.line	171	return       r11     2
+.line	172	return        r0     1
+
+.function	main/f7
+
+.linedefined	174
+.lastlinedefined	196
+.numparams	4
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.constant	k0	"animation"
+.constant	k1	"object"
+.constant	k2	"RemoveAttachement"
+.constant	k3	"New"
+.constant	k4	"Last"
+.constant	k5	"hero_index"
+.constant	k6	3
+.constant	k7	"SetAttachement"
+.constant	k8	"_legend_conts"
+.constant	k9	"controller"
+.constant	k10	"StartAnimation"
+.constant	k11	"In"
+.constant	k12	1
+.constant	k13	"AddAnimation"
+.constant	k14	"Out"
+
+.line	175	gettable      r4    r1    k0 ; k0 = "animation"
+.line	176	gettable      r5    r4    k1 ; k1 = "object"
+.line	176	self          r5    r5    k2 ; k2 = "RemoveAttachement"
+.line	176	loadk         r7    k3 ; k3 = "New"
+.line	176	call          r5     3     1
+.line	177	gettable      r5    r4    k1 ; k1 = "object"
+.line	177	self          r5    r5    k2 ; k2 = "RemoveAttachement"
+.line	177	loadk         r7    k4 ; k4 = "Last"
+.line	177	call          r5     3     1
+.line	179	gettable      r5    r1    k5 ; k5 = "hero_index"
+.line	180	loadnil       r6     0
+.line	181	test          r5     0
+.line	181	jmp            0   l35
+.line	182	add           r6    r5    k6 ; k6 = 3
+.line	183	lt             0    r2    r6
+.line	183	jmp            0   l18
+.line	184	sub           r6    r6    r2
+.label	l18
+.line	186	gettable      r7    r4    k1 ; k1 = "object"
+.line	186	self          r7    r7    k7 ; k7 = "SetAttachement"
+.line	186	loadk         r9    k4 ; k4 = "Last"
+.line	186	gettable     r10    r0    k8 ; k8 = "_legend_conts"
+.line	186	gettable     r10   r10    r5
+.line	186	call          r7     4     1
+.line	187	gettable      r7    r4    k9 ; k9 = "controller"
+.line	187	self          r7    r7   k10 ; k10 = "StartAnimation"
+.line	187	loadk         r9   k11 ; k11 = "In"
+.line	187	loadk        r10   k12 ; k12 = 1
+.line	187	call          r7     4     1
+.line	188	gettable      r7    r4    k9 ; k9 = "controller"
+.line	188	self          r7    r7   k13 ; k13 = "AddAnimation"
+.line	188	loadk         r9   k14 ; k14 = "Out"
+.line	188	loadk        r10   k12 ; k12 = 1
+.line	188	call          r7     4     1
+.line	188	jmp            0   l41
+.label	l35
+.line	190	move          r6    r3
+.line	191	gettable      r7    r4    k9 ; k9 = "controller"
+.line	191	self          r7    r7   k10 ; k10 = "StartAnimation"
+.line	191	loadk         r9   k14 ; k14 = "Out"
+.line	191	loadk        r10   k12 ; k12 = 1
+.line	191	call          r7     4     1
+.label	l41
+.line	193	gettable      r7    r4    k1 ; k1 = "object"
+.line	193	self          r7    r7    k7 ; k7 = "SetAttachement"
+.line	193	loadk         r9    k3 ; k3 = "New"
+.line	193	gettable     r10    r0    k8 ; k8 = "_legend_conts"
+.line	193	gettable     r10   r10    r6
+.line	193	call          r7     4     1
+.line	195	settable      r1    k5    r6 ; k5 = "hero_index"
+.line	196	return        r0     1
+
+.function	main/f8
+
+.linedefined	198
+.lastlinedefined	267
+.numparams	2
+.is_vararg	0
+.maxstacksize	17
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	6	true
+.upvalue	null	0	false
+.upvalue	null	19	true
+.upvalue	null	10	true
+.upvalue	null	7	true
+.upvalue	null	3	true
+.upvalue	null	20	true
+.upvalue	null	0	true
+
+.constant	k0	"chest_w"
+.constant	k1	"findWidget"
+.constant	k2	"level"
+.constant	k3	"visible"
+.constant	k4	false
+.constant	k5	"legend_panel"
+.constant	k6	"container"
+.constant	k7	"instance"
+.constant	k8	"server_time"
+.constant	k9	"require"
+.constant	k10	"utils.unit_utils"
+.constant	k11	"get_legend_list"
+.constant	k12	"next"
+.constant	k13	"skeletons"
+.constant	k14	"_legend_conts"
+.constant	k15	"ipairs"
+.constant	k16	1
+.constant	k17	3
+.constant	k18	"load_skeleton_animation"
+.constant	k19	"skelet"
+.constant	k20	"/images/animations/unknown_hero.nxa"
+.constant	k21	"scale"
+.constant	k22	0.4
+.constant	k23	"legend_container_"
+.constant	k24	"Sandbox"
+.constant	k25	"Container"
+.constant	k26	"object"
+.constant	k27	"Translate"
+.constant	k28	"width"
+.constant	k29	2
+.constant	k30	"height"
+.constant	k31	"thread"
+.constant	k32	"AddThread"
+.constant	k33	"controller"
+.constant	k34	"AddObject"
+.constant	k35	"animation"
+.constant	k36	"eventMouseButtonPressed"
+.constant	k37	"_legend_animate_thread"
+.constant	k38	"LuaThread"
+
+.line	199	gettable      r2    r1    k0 ; k0 = "chest_w"
+.line	199	self          r2    r2    k1 ; k1 = "findWidget"
+.line	199	loadk         r4    k2 ; k2 = "level"
+.line	199	call          r2     3     2
+.line	199	settable      r2    k3    k4 ; k4 = false
+.line	200	gettable      r2    r1    k0 ; k0 = "chest_w"
+.line	200	self          r2    r2    k1 ; k1 = "findWidget"
+.line	200	loadk         r4    k5 ; k5 = "legend_panel"
+.line	200	call          r2     3     2
+.line	201	test          r2     0
+.line	201	jmp            0   l95
+.line	202	self          r3    r2    k1 ; k1 = "findWidget"
+.line	202	loadk         r5    k6 ; k6 = "container"
+.line	202	call          r3     3     2
+.line	203	gettabup      r4    u0    k7 ; k7 = "instance"
+.line	203	self          r4    r4    k8 ; k8 = "server_time"
+.line	203	call          r4     2     2
+.line	204	gettabup      r5    u1    k9 ; k9 = "require"
+.line	204	loadk         r6   k10 ; k10 = "utils.unit_utils"
+.line	204	call          r5     2     2
+.line	205	gettable      r6    r5   k11 ; k11 = "get_legend_list"
+.line	205	move          r7    r4
+.line	205	call          r6     2     2
+.line	206	test          r6     0
+.line	206	jmp            0   l31
+.line	206	gettabup      r7    u1   k12 ; k12 = "next"
+.line	206	move          r8    r6
+.line	206	call          r7     2     2
+.line	206	test          r7     1
+.line	206	jmp            0   l33
+.label	l31
+.line	207	settable      r2    k3    k4 ; k4 = false
+.line	207	jmp            4   l95
+.label	l33
+.line	209	newtable      r7     0     0
+.line	209	settable      r0   k13    r7 ; k13 = "skeletons"
+.line	210	newtable      r7     0     0
+.line	210	settable      r0   k14    r7 ; k14 = "_legend_conts"
+.line	212	gettabup      r7    u1   k15 ; k15 = "ipairs"
+.line	212	move          r8    r6
+.line	212	call          r7     2     4
+.line	212	jmp            0   l46
+.label	l41
+.line	213	gettable     r12    r0   k14 ; k14 = "_legend_conts"
+.line	213	getupval     r13    u2
+.line	213	move         r14   r11
+.line	213	call         r13     2     2
+.line	213	settable     r12   r10   r13
+.label	l46
+.line	212	tforcall      r7     2
+.line	212	tforloop      r9   l41
+.line	216	loadk         r7   k16 ; k16 = 1
+.line	216	loadk         r8   k17 ; k17 = 3
+.line	216	loadk         r9   k16 ; k16 = 1
+.line	216	forprep       r7   l88
+.label	l52
+.line	217	gettabup     r11    u3   k18 ; k18 = "load_skeleton_animat" (truncated)
+.line	217	newtable     r12     0     2
+.line	218	settable     r12   k19   k20 ; k20 = "/images/animations/u" (truncated)
+.line	219	settable     r12   k21   k22 ; k22 = 0.4
+.line	217	call         r11     2     2
+.line	221	self         r12    r2    k1 ; k1 = "findWidget"
+.line	221	loadk        r14   k23 ; k23 = "legend_container_"
+.line	221	move         r15   r10
+.line	221	concat       r14   r14   r15
+.line	221	call         r12     3     2
+.line	222	gettabup     r13    u1   k24 ; k24 = "Sandbox"
+.line	222	gettable     r13   r13   k25 ; k25 = "Container"
+.line	222	call         r13     1     2
+.line	223	settable     r12   k26   r13 ; k26 = "object"
+.line	224	newtable     r14     2     0
+.line	224	gettable     r15   r12   k28 ; k28 = "width"
+.line	224	div          r15   r15   k29 ; k29 = 2
+.line	224	gettable     r16   r12   k30 ; k30 = "height"
+.line	224	div          r16   r16   k29 ; k29 = 2
+.line	224	setlist      r14     2     1
+.line	224	settable     r13   k27   r14 ; k27 = "Translate"
+.line	225	gettable     r14    r0   k31 ; k31 = "thread"
+.line	225	self         r14   r14   k32 ; k32 = "AddThread"
+.line	225	gettable     r16   r11   k33 ; k33 = "controller"
+.line	225	call         r14     3     1
+.line	226	self         r14   r13   k34 ; k34 = "AddObject"
+.line	226	gettable     r16   r11    k6 ; k6 = "container"
+.line	226	call         r14     3     1
+.line	228	gettable     r14    r0   k13 ; k13 = "skeletons"
+.line	228	newtable     r15     0     1
+.line	229	settable     r15   k35   r11 ; k35 = "animation"
+.line	230	settable     r14   r10   r15
+.line	232	self         r14   r12   k36 ; k36 = "eventMouseButtonPres" (truncated)
+.line	241	closure      r16    f0
+.line	232	call         r14     3     1
+.line	241	jmp           11   l88
+.label	l88
+.line	216	forloop       r7   l52
+.line	244	gettabup      r7    u1   k24 ; k24 = "Sandbox"
+.line	244	gettable      r7    r7   k38 ; k38 = "LuaThread"
+.line	264	closure       r8    f1
+.line	244	call          r7     2     2
+.line	264	settable      r0   k37    r7 ; k37 = "_legend_animate_thre" (truncated)
+.line	265	jmp            4   l95
+.label	l95
+.line	267	return        r0     1
+
+.function	main/f8/f0
+
+.linedefined	232
+.lastlinedefined	241
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	4	false
+.upvalue	null	1	false
+.upvalue	null	0	true
+.upvalue	null	10	true
+.upvalue	null	6	true
+.upvalue	null	5	false
+
+.constant	k0	"get_legend_hero_color"
+.constant	k1	"TRSTR"
+.constant	k2	"chest.legend.legend_hero"
+.constant	k3	"#ffffff\n"
+.constant	k4	"skeletons"
+.constant	k5	"hero_index"
+.constant	k6	"units"
+.constant	k7	"by_id"
+.constant	k8	"soul_stone_id"
+.constant	k9	"show_baloon_popup"
+.constant	k10	"get_item_name"
+
+.line	233	gettabup      r1    u0    k0 ; k0 = "get_legend_hero_colo" (truncated)
+.line	233	call          r1     1     2
+.line	234	move          r2    r1
+.line	234	gettabup      r3    u1    k1 ; k1 = "TRSTR"
+.line	234	gettable      r3    r3    k2 ; k2 = "chest.legend.legend_" (truncated)
+.line	234	loadk         r4    k3 ; k3 = "#ffffff\n"
+.line	234	concat        r2    r2    r4
+.line	235	gettabup      r3    u2    k4 ; k4 = "skeletons"
+.line	235	getupval      r4    u3
+.line	235	gettable      r3    r3    r4
+.line	236	test          r3     0
+.line	236	jmp            0   l31
+.line	236	gettable      r4    r3    k5 ; k5 = "hero_index"
+.line	236	test          r4     0
+.line	236	jmp            0   l31
+.line	237	gettable      r4    r3    k5 ; k5 = "hero_index"
+.line	237	gettabup      r4    u4    r4
+.line	238	gettabup      r5    u5    k6 ; k6 = "units"
+.line	238	gettable      r5    r5    k7 ; k7 = "by_id"
+.line	238	gettable      r5    r5    r4
+.line	238	gettable      r5    r5    k8 ; k8 = "soul_stone_id"
+.line	239	getupval      r6    u2
+.line	239	self          r6    r6    k9 ; k9 = "show_baloon_popup"
+.line	239	move          r8    r0
+.line	239	move          r9    r2
+.line	239	gettabup     r10    u0   k10 ; k10 = "get_item_name"
+.line	239	move         r11    r5
+.line	239	call         r10     2     2
+.line	239	concat        r9    r9   r10
+.line	239	call          r6     4     1
+.label	l31
+.line	241	return        r0     1
+
+.function	main/f8/f1
+
+.linedefined	244
+.lastlinedefined	264
+.numparams	0
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	5	false
+.upvalue	null	1	false
+.upvalue	null	0	true
+.upvalue	null	6	false
+.upvalue	null	6	true
+.upvalue	null	7	false
+
+.constant	k0	"settings"
+.constant	k1	"legend_chest_hero_anim"
+.constant	k2	0.2
+.constant	k3	"coroutine"
+.constant	k4	"yield"
+.constant	k5	"item_popup"
+.constant	k6	"hide"
+.constant	k7	-3
+.constant	k8	"ipairs"
+.constant	k9	"skeletons"
+.constant	k10	"pause"
+
+.line	245	gettabup      r0    u0    k0 ; k0 = "settings"
+.line	245	gettable      r0    r0    k1 ; k1 = "legend_chest_hero_an" (truncated)
+.line	246	loadk         r1    k2 ; k2 = 0.2
+.line	247	move          r2    r0
+.line	248	loadbool      r3     0     0
+.label	l6
+.line	251	gettabup      r4    u1    k3 ; k3 = "coroutine"
+.line	251	gettable      r4    r4    k4 ; k4 = "yield"
+.line	251	call          r4     1     2
+.line	252	add           r2    r2    r4
+.line	253	le             0    r0    r2
+.line	253	jmp            0    l6
+.line	254	gettabup      r5    u2    k5 ; k5 = "item_popup"
+.line	254	test          r5     0
+.line	254	jmp            0   l18
+.line	255	gettabup      r5    u2    k5 ; k5 = "item_popup"
+.line	255	self          r5    r5    k6 ; k6 = "hide"
+.line	255	call          r5     2     1
+.label	l18
+.line	257	mul           r2    k7    r1 ; k7 = -3
+.line	258	gettabup      r5    u1    k8 ; k8 = "ipairs"
+.line	258	gettabup      r6    u2    k9 ; k9 = "skeletons"
+.line	258	call          r5     2     4
+.line	258	jmp            0   l33
+.label	l23
+.line	259	getupval     r10    u3
+.line	259	getupval     r11    u2
+.line	259	move         r12    r9
+.line	259	getupval     r13    u4
+.line	259	len          r13   r13
+.line	259	move         r14    r8
+.line	259	call         r10     5     1
+.line	260	gettabup     r10    u5   k10 ; k10 = "pause"
+.line	260	move         r11    r1
+.line	260	call         r10     2     1
+.label	l33
+.line	258	tforcall      r5     2
+.line	258	tforloop      r7   l23
+.line	262	jmp            0    l6
+.line	264	return        r0     1
+
+.function	main/f9
+
+.linedefined	269
+.lastlinedefined	275
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	5	true
+.upvalue	null	0	false
+
+.constant	k0	"item_popup"
+.constant	k1	"MyGUI"
+.constant	k2	"LayoutManager"
+.constant	k3	"getInstancePtr"
+.constant	k4	"loadLayout"
+.constant	k5	"ui/common/baloon_title.layout"
+.constant	k6	""
+.constant	k7	"root"
+.constant	k8	1
+.constant	k9	"show_on_widget"
+
+.line	270	gettable      r3    r0    k0 ; k0 = "item_popup"
+.line	270	test          r3     1
+.line	270	jmp            0   l17
+.line	271	getupval      r3    u0
+.line	272	gettabup      r4    u1    k1 ; k1 = "MyGUI"
+.line	272	gettable      r4    r4    k2 ; k2 = "LayoutManager"
+.line	272	gettable      r4    r4    k3 ; k3 = "getInstancePtr"
+.line	272	call          r4     1     2
+.line	272	self          r4    r4    k4 ; k4 = "loadLayout"
+.line	272	loadk         r6    k5 ; k5 = "ui/common/baloon_tit" (truncated)
+.line	272	loadk         r7    k6 ; k6 = ""
+.line	272	gettable      r8    r0    k7 ; k7 = "root"
+.line	272	call          r4     5     2
+.line	272	gettable      r4    r4    k8 ; k8 = 1
+.line	271	call          r3     2     2
+.line	272	settable      r0    k0    r3 ; k0 = "item_popup"
+.label	l17
+.line	274	gettable      r3    r0    k0 ; k0 = "item_popup"
+.line	274	self          r3    r3    k9 ; k9 = "show_on_widget"
+.line	274	move          r5    r1
+.line	274	move          r6    r2
+.line	274	call          r3     4     1
+.line	275	return        r0     1
+
+.function	main/f10
+
+.linedefined	277
+.lastlinedefined	286
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.constant	k0	"get_chest_info"
+.constant	k1	"show"
+.constant	k2	"thread"
+.constant	k3	"AddThread"
+
+.line	278	self          r2    r0    k0 ; k0 = "get_chest_info"
+.line	278	move          r4    r1
+.line	278	call          r2     3     2
+.line	279	self          r3    r2    k1 ; k1 = "show"
+.line	279	call          r3     2     1
+.line	280	gettable      r3    r0    k2 ; k2 = "thread"
+.line	280	self          r3    r3    k3 ; k3 = "AddThread"
+.line	285	closure       r5    f0
+.line	280	call          r3     3     1
+.line	286	return        r0     1
+
+.function	main/f10/f0
+
+.linedefined	280
+.lastlinedefined	285
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	true
+.upvalue	null	1	true
+
+.constant	k0	"wait_close"
+.constant	k1	"accepted"
+.constant	k2	"get_chest"
+
+.line	281	getupval      r0    u0
+.line	281	self          r0    r0    k0 ; k0 = "wait_close"
+.line	281	call          r0     2     1
+.line	282	gettabup      r0    u0    k1 ; k1 = "accepted"
+.line	282	test          r0     0
+.line	282	jmp            0   l11
+.line	283	getupval      r0    u1
+.line	283	self          r0    r0    k2 ; k2 = "get_chest"
+.line	283	getupval      r2    u2
+.line	283	call          r0     3     1
+.label	l11
+.line	285	return        r0     1
+
+.function	main/f11
+
+.linedefined	288
+.lastlinedefined	296
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"type"
+.constant	k1	"legend"
+.constant	k2	"require"
+.constant	k3	"window.chest.legend_chest_info_modal"
+.constant	k4	"def"
+.constant	k5	"chest_info_modal"
+
+.line	289	loadnil       r2     0
+.line	290	test          r1     0
+.line	290	jmp            0   l14
+.line	290	gettable      r3    r1    k0 ; k0 = "type"
+.line	290	eq             0    r3    k1 ; k1 = "legend"
+.line	290	jmp            0   l14
+.line	291	gettabup      r3    u0    k2 ; k2 = "require"
+.line	291	loadk         r4    k3 ; k3 = "window.chest.legend_" (truncated)
+.line	291	call          r3     2     2
+.line	291	gettable      r4    r1    k4 ; k4 = "def"
+.line	291	call          r3     2     2
+.line	291	move          r2    r3
+.line	291	jmp            0   l18
+.label	l14
+.line	293	gettable      r3    r0    k5 ; k5 = "chest_info_modal"
+.line	293	gettable      r4    r1    k4 ; k4 = "def"
+.line	293	call          r3     2     2
+.line	293	move          r2    r3
+.label	l18
+.line	295	return        r2     2
+.line	296	return        r0     1
+
+.function	main/f12
+
+.linedefined	298
+.lastlinedefined	308
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.constant	k0	"get_chest"
+
+.line	307	self          r2    r0    k0 ; k0 = "get_chest"
+.line	307	move          r4    r1
+.line	307	call          r2     3     1
+.line	308	return        r0     1
+
+.function	main/f13
+
+.linedefined	310
+.lastlinedefined	320
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.constant	k0	"get_chest"
+
+.line	319	self          r2    r0    k0 ; k0 = "get_chest"
+.line	319	move          r4    r1
+.line	319	loadbool      r5     1     0
+.line	319	call          r2     4     1
+.line	320	return        r0     1
+
+.function	main/f14
+
+.linedefined	322
+.lastlinedefined	326
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.constant	k0	"free_available"
+.constant	k1	"get_chest"
+
+.line	323	gettable      r2    r1    k0 ; k0 = "free_available"
+.line	323	test          r2     0
+.line	323	jmp            0    l8
+.line	324	self          r2    r0    k1 ; k1 = "get_chest"
+.line	324	move          r4    r1
+.line	324	loadbool      r5     0     0
+.line	324	call          r2     4     1
+.label	l8
+.line	326	return        r0     1
+
+.function	main/f15
+
+.linedefined	329
+.lastlinedefined	403
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	6	true
+.upvalue	null	4	true
+.upvalue	null	14	true
+.upvalue	null	0	false
+.upvalue	null	7	true
+.upvalue	null	11	true
+
+.constant	k0	"idx"
+.constant	k1	"chest_w"
+.constant	k2	"findWidget"
+.constant	k3	"free_caption"
+.constant	k4	"free_count"
+.constant	k5	"buy_1"
+.constant	k6	"buy_caption"
+.constant	k7	"buy_pack"
+.constant	k8	"pack_caption"
+.constant	k9	"open_free"
+.constant	k10	"instance"
+.constant	k11	"model"
+.constant	k12	"user"
+.constant	k13	"resources"
+.constant	k14	"currency"
+.constant	k15	"_tostring"
+.constant	k16	"level"
+.constant	k17	"caption"
+.constant	k18	"format_chest_level"
+.constant	k19	"chest_level"
+.constant	k20	"selected"
+.constant	k21	"free_available"
+.constant	k22	"max_in_day"
+.constant	k23	1
+.constant	k24	"available_today"
+.constant	k25	"/"
+.constant	k26	"TRSTR"
+.constant	k27	"chests.free"
+.constant	k28	"visible"
+.constant	k29	false
+.constant	k30	"object"
+.constant	k31	"play"
+.constant	k32	"chest_ready"
+.constant	k33	true
+.constant	k34	"configure_purchase_button"
+.constant	k35	"price"
+.constant	k36	"pack_price"
+.constant	k37	0
+.constant	k38	"chests.buy"
+.constant	k39	" 10x"
+.constant	k40	"position"
+.constant	k41	2
+.constant	k42	134
+.constant	k43	16
+.constant	k44	148
+.constant	k45	182
+.constant	k46	197
+.constant	k47	"chests.free_after"
+.constant	k48	"timediff_tostring"
+.constant	k49	"cooldown"
+.constant	k50	"static"
+
+.line	330	gettable      r2    r1    k0 ; k0 = "idx"
+.line	331	gettable      r3    r1    k1 ; k1 = "chest_w"
+.line	333	self          r4    r3    k2 ; k2 = "findWidget"
+.line	333	loadk         r6    k3 ; k3 = "free_caption"
+.line	333	call          r4     3     2
+.line	334	self          r5    r3    k2 ; k2 = "findWidget"
+.line	334	loadk         r7    k4 ; k4 = "free_count"
+.line	334	call          r5     3     2
+.line	336	self          r6    r3    k2 ; k2 = "findWidget"
+.line	336	loadk         r8    k5 ; k5 = "buy_1"
+.line	336	call          r6     3     2
+.line	337	self          r7    r3    k2 ; k2 = "findWidget"
+.line	337	loadk         r9    k6 ; k6 = "buy_caption"
+.line	337	call          r7     3     2
+.line	338	self          r8    r3    k2 ; k2 = "findWidget"
+.line	338	loadk        r10    k7 ; k7 = "buy_pack"
+.line	338	call          r8     3     2
+.line	339	self          r9    r3    k2 ; k2 = "findWidget"
+.line	339	loadk        r11    k8 ; k8 = "pack_caption"
+.line	339	call          r9     3     2
+.line	340	self         r10    r3    k2 ; k2 = "findWidget"
+.line	340	loadk        r12    k9 ; k9 = "open_free"
+.line	340	call         r10     3     2
+.line	342	gettabup     r11    u0   k10 ; k10 = "instance"
+.line	342	gettable     r11   r11   k11 ; k11 = "model"
+.line	342	gettable     r11   r11   k12 ; k12 = "user"
+.line	342	gettable     r11   r11   k13 ; k13 = "resources"
+.line	342	gettabup     r12    u1   k14 ; k14 = "currency"
+.line	342	gettable     r12   r12   k15 ; k15 = "_tostring"
+.line	342	gettable     r13    r1   k14 ; k14 = "currency"
+.line	342	gettable     r12   r12   r13
+.line	342	gettable     r11   r11   r12
+.line	344	self         r12    r3    k2 ; k2 = "findWidget"
+.line	344	loadk        r14   k16 ; k16 = "level"
+.line	344	call         r12     3     2
+.line	344	gettabup     r13    u2   k18 ; k18 = "format_chest_level"
+.line	344	gettable     r14    r0   k19 ; k19 = "chest_level"
+.line	344	call         r13     2     2
+.line	344	settable     r12   k17   r13 ; k17 = "caption"
+.line	347	gettable     r12    r1   k21 ; k21 = "free_available"
+.line	347	settable      r3   k20   r12 ; k20 = "selected"
+.line	349	gettable     r12    r1   k21 ; k21 = "free_available"
+.line	349	test         r12     0
+.line	349	jmp            0   l70
+.line	351	gettable     r12    r1   k22 ; k22 = "max_in_day"
+.line	351	lt             0   k23   r12 ; k23 = 1
+.line	351	jmp            0   l54
+.line	352	gettable     r12    r1   k24 ; k24 = "available_today"
+.line	352	loadk        r13   k25 ; k25 = "/"
+.line	352	gettable     r14    r1   k22 ; k22 = "max_in_day"
+.line	352	concat       r12   r12   r14
+.line	352	settable      r5   k17   r12 ; k17 = "caption"
+.line	352	jmp            0   l56
+.label	l54
+.line	354	gettable     r12    r1   k24 ; k24 = "available_today"
+.line	354	settable      r5   k17   r12 ; k17 = "caption"
+.label	l56
+.line	357	gettabup     r12    u3   k26 ; k26 = "TRSTR"
+.line	357	gettable     r12   r12   k27 ; k27 = "chests.free"
+.line	357	settable      r4   k17   r12 ; k17 = "caption"
+.line	359	settable      r7   k28   k29 ; k29 = false
+.line	360	settable      r6   k28   k29 ; k29 = false
+.line	362	settable      r8   k28   k29 ; k29 = false
+.line	363	settable      r9   k28   k29 ; k29 = false
+.line	365	gettable     r12    r1   k30 ; k30 = "object"
+.line	365	self         r12   r12   k31 ; k31 = "play"
+.line	365	loadk        r14   k32 ; k32 = "chest_ready"
+.line	365	loadbool     r15     1     0
+.line	365	call         r12     4     1
+.line	367	settable     r10   k28   k33 ; k33 = true
+.line	367	jmp            0  l131
+.label	l70
+.line	370	gettabup     r12    u4   k34 ; k34 = "configure_purchase_b" (truncated)
+.line	370	move         r13    r6
+.line	370	gettable     r14    r1   k35 ; k35 = "price"
+.line	370	gettable     r15    r1   k14 ; k14 = "currency"
+.line	370	call         r12     4     1
+.line	372	gettable     r12    r1   k36 ; k36 = "pack_price"
+.line	372	test         r12     0
+.line	372	jmp            0  l104
+.line	372	gettable     r12    r1   k36 ; k36 = "pack_price"
+.line	372	lt             0   k37   r12 ; k37 = 0
+.line	372	jmp            0  l104
+.line	373	gettabup     r12    u4   k34 ; k34 = "configure_purchase_b" (truncated)
+.line	373	move         r13    r8
+.line	373	gettable     r14    r1   k36 ; k36 = "pack_price"
+.line	373	gettable     r15    r1   k14 ; k14 = "currency"
+.line	373	call         r12     4     1
+.line	375	settable      r8   k28   k33 ; k33 = true
+.line	376	settable      r9   k28   k33 ; k33 = true
+.line	378	gettabup     r12    u3   k26 ; k26 = "TRSTR"
+.line	378	gettable     r12   r12   k38 ; k38 = "chests.buy"
+.line	378	loadk        r13   k39 ; k39 = " 10x"
+.line	378	concat       r12   r12   r13
+.line	378	settable      r9   k17   r12 ; k17 = "caption"
+.line	380	newtable     r12     2     0
+.line	380	loadk        r13   k41 ; k41 = 2
+.line	380	loadk        r14   k42 ; k42 = 134
+.line	380	setlist      r12     2     1
+.line	380	settable      r7   k40   r12 ; k40 = "position"
+.line	381	newtable     r12     2     0
+.line	381	loadk        r13   k43 ; k43 = 16
+.line	381	loadk        r14   k44 ; k44 = 148
+.line	381	setlist      r12     2     1
+.line	381	settable      r6   k40   r12 ; k40 = "position"
+.line	381	jmp            0  l116
+.label	l104
+.line	383	settable      r8   k28   k29 ; k29 = false
+.line	384	settable      r9   k28   k29 ; k29 = false
+.line	386	newtable     r12     2     0
+.line	386	loadk        r13   k41 ; k41 = 2
+.line	386	loadk        r14   k45 ; k45 = 182
+.line	386	setlist      r12     2     1
+.line	386	settable      r7   k40   r12 ; k40 = "position"
+.line	387	newtable     r12     2     0
+.line	387	loadk        r13   k43 ; k43 = 16
+.line	387	loadk        r14   k46 ; k46 = 197
+.line	387	setlist      r12     2     1
+.line	387	settable      r6   k40   r12 ; k40 = "position"
+.label	l116
+.line	391	gettabup     r12    u3   k26 ; k26 = "TRSTR"
+.line	391	gettable     r12   r12   k47 ; k47 = "chests.free_after"
+.line	391	settable      r4   k17   r12 ; k17 = "caption"
+.line	392	gettabup     r12    u5   k48 ; k48 = "timediff_tostring"
+.line	392	gettable     r13    r1   k49 ; k49 = "cooldown"
+.line	392	call         r12     2     2
+.line	392	settable      r5   k17   r12 ; k17 = "caption"
+.line	394	settable      r6   k28   k33 ; k33 = true
+.line	395	settable      r7   k28   k33 ; k33 = true
+.line	397	gettable     r12    r1   k30 ; k30 = "object"
+.line	397	self         r12   r12   k31 ; k31 = "play"
+.line	397	loadk        r14   k50 ; k50 = "static"
+.line	397	loadbool     r15     1     0
+.line	397	call         r12     4     1
+.line	399	settable     r10   k28   k29 ; k29 = false
+.label	l131
+.line	403	return        r0     1
+
+.function	main/f16
+
+.linedefined	405
+.lastlinedefined	419
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	6	true
+.upvalue	null	11	true
+
+.constant	k0	"cooldown"
+.constant	k1	"instance"
+.constant	k2	"server_time"
+.constant	k3	"model"
+.constant	k4	"dock_chests"
+.constant	k5	"id"
+.constant	k6	"free_available"
+.constant	k7	"update_chest_info"
+.constant	k8	"update_chest_visual"
+.constant	k9	"chest_w"
+.constant	k10	"findWidget"
+.constant	k11	"free_count"
+.constant	k12	"caption"
+.constant	k13	"timediff_tostring"
+
+.line	406	gettable      r2    r1    k0 ; k0 = "cooldown"
+.line	406	test          r2     0
+.line	406	jmp            0   l35
+.line	408	gettabup      r2    u0    k1 ; k1 = "instance"
+.line	408	self          r2    r2    k2 ; k2 = "server_time"
+.line	408	call          r2     2     2
+.line	409	gettabup      r3    u0    k1 ; k1 = "instance"
+.line	409	gettable      r3    r3    k3 ; k3 = "model"
+.line	409	gettable      r3    r3    k4 ; k4 = "dock_chests"
+.line	409	gettable      r4    r1    k5 ; k5 = "id"
+.line	409	gettable      r3    r3    r4
+.line	409	self          r3    r3    k6 ; k6 = "free_available"
+.line	409	move          r5    r2
+.line	409	call          r3     3     3
+.line	410	gettable      r5    r1    k0 ; k0 = "cooldown"
+.line	410	eq             1    r5    r4
+.line	410	jmp            0   l35
+.line	411	self          r5    r0    k7 ; k7 = "update_chest_info"
+.line	411	move          r7    r1
+.line	411	call          r5     3     1
+.line	412	test          r3     0
+.line	412	jmp            0   l27
+.line	413	self          r5    r0    k8 ; k8 = "update_chest_visual"
+.line	413	move          r7    r1
+.line	413	call          r5     3     1
+.line	413	jmp            0   l35
+.label	l27
+.line	415	gettable      r5    r1    k9 ; k9 = "chest_w"
+.line	415	self          r5    r5   k10 ; k10 = "findWidget"
+.line	415	loadk         r7   k11 ; k11 = "free_count"
+.line	415	call          r5     3     2
+.line	415	gettabup      r6    u1   k13 ; k13 = "timediff_tostring"
+.line	415	gettable      r7    r1    k0 ; k0 = "cooldown"
+.line	415	call          r6     2     2
+.line	415	settable      r5   k12    r6 ; k12 = "caption"
+.label	l35
+.line	419	return        r0     1
+
+.function	main/f17
+
+.linedefined	422
+.lastlinedefined	432
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	18	true
+.upvalue	null	0	false
+
+.constant	k0	"baseclass"
+.constant	k1	"update"
+.constant	k2	"_legend_animate_thread"
+.constant	k3	"Update"
+.constant	k4	"ipairs"
+.constant	k5	"chests"
+.constant	k6	"update_chest"
+.constant	k7	"league_update"
+
+.line	423	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	423	gettable      r2    r2    k1 ; k1 = "update"
+.line	423	move          r3    r0
+.line	423	move          r4    r1
+.line	423	call          r2     3     1
+.line	424	gettable      r2    r0    k2 ; k2 = "_legend_animate_thre" (truncated)
+.line	424	test          r2     0
+.line	424	jmp            0   l13
+.line	425	gettable      r2    r0    k2 ; k2 = "_legend_animate_thre" (truncated)
+.line	425	self          r2    r2    k3 ; k3 = "Update"
+.line	425	move          r4    r1
+.line	425	call          r2     3     1
+.label	l13
+.line	427	gettabup      r2    u1    k4 ; k4 = "ipairs"
+.line	427	gettable      r3    r0    k5 ; k5 = "chests"
+.line	427	call          r2     2     4
+.line	427	jmp            0   l20
+.label	l17
+.line	428	self          r7    r0    k6 ; k6 = "update_chest"
+.line	428	move          r9    r6
+.line	428	call          r7     3     1
+.label	l20
+.line	427	tforcall      r2     2
+.line	427	tforloop      r4   l17
+.line	431	self          r2    r0    k7 ; k7 = "league_update"
+.line	431	call          r2     2     1
+.line	432	return        r0     1
+
+.function	main/f18
+
+.linedefined	434
+.lastlinedefined	449
+.numparams	1
+.is_vararg	1
+.maxstacksize	13
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	6	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"user"
+.constant	k4	"pvp_arena"
+.constant	k5	"get_current_league"
+.constant	k6	"league"
+.constant	k7	"pvp_arena_leagues"
+.constant	k8	"by_id"
+.constant	k9	"chest_level"
+.constant	k10	"ipairs"
+.constant	k11	"chests"
+.constant	k12	"price"
+.constant	k13	"dock_chests"
+.constant	k14	"id"
+.constant	k15	"get_price"
+.constant	k16	"pack_price"
+.constant	k17	"update_chest_visual"
+
+.line	435	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	435	self          r1    r1    k1 ; k1 = "server_time"
+.line	435	call          r1     2     2
+.line	436	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	436	gettable      r2    r2    k2 ; k2 = "model"
+.line	436	gettable      r2    r2    k3 ; k3 = "user"
+.line	436	gettable      r2    r2    k4 ; k4 = "pvp_arena"
+.line	436	self          r2    r2    k5 ; k5 = "get_current_league"
+.line	436	move          r4    r1
+.line	436	call          r2     3     2
+.line	437	gettable      r3    r0    k6 ; k6 = "league"
+.line	437	eq             1    r2    r3
+.line	437	jmp            0   l52
+.line	438	settable      r0    k6    r2 ; k6 = "league"
+.line	439	gettabup      r3    u1    k7 ; k7 = "pvp_arena_leagues"
+.line	439	gettable      r3    r3    k8 ; k8 = "by_id"
+.line	439	gettable      r4    r0    k6 ; k6 = "league"
+.line	439	gettable      r3    r3    r4
+.line	440	test          r3     0
+.line	440	jmp            0   l23
+.line	441	gettable      r4    r3    k9 ; k9 = "chest_level"
+.line	441	settable      r0    k9    r4 ; k9 = "chest_level"
+.label	l23
+.line	443	gettabup      r4    u2   k10 ; k10 = "ipairs"
+.line	443	gettable      r5    r0   k11 ; k11 = "chests"
+.line	443	call          r4     2     4
+.line	443	jmp            0   l50
+.label	l27
+.line	444	gettabup      r9    u0    k0 ; k0 = "instance"
+.line	444	gettable      r9    r9    k2 ; k2 = "model"
+.line	444	gettable      r9    r9   k13 ; k13 = "dock_chests"
+.line	444	gettabup     r10    u2   k14 ; k14 = "id"
+.line	444	gettable      r9    r9   r10
+.line	444	self          r9    r9   k15 ; k15 = "get_price"
+.line	444	move         r11    r1
+.line	444	loadbool     r12     0     0
+.line	444	call          r9     4     2
+.line	444	settable      r8   k12    r9 ; k12 = "price"
+.line	445	gettabup      r9    u0    k0 ; k0 = "instance"
+.line	445	gettable      r9    r9    k2 ; k2 = "model"
+.line	445	gettable      r9    r9   k13 ; k13 = "dock_chests"
+.line	445	gettabup     r10    u2   k14 ; k14 = "id"
+.line	445	gettable      r9    r9   r10
+.line	445	self          r9    r9   k15 ; k15 = "get_price"
+.line	445	move         r11    r1
+.line	445	loadbool     r12     1     0
+.line	445	call          r9     4     2
+.line	445	settable      r8   k16    r9 ; k16 = "pack_price"
+.line	446	self          r9    r0   k17 ; k17 = "update_chest_visual"
+.line	446	move         r11    r8
+.line	446	call          r9     3     1
+.label	l50
+.line	443	tforcall      r4     2
+.line	443	tforloop      r6   l27
+.label	l52
+.line	449	return        r0     1
+
+.function	main/f19
+
+.linedefined	451
+.lastlinedefined	456
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"chests"
+.constant	k2	"update_chest_info"
+.constant	k3	"update_chest_visual"
+
+.line	452	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	452	gettable      r2    r0    k1 ; k1 = "chests"
+.line	452	call          r1     2     4
+.line	452	jmp            0   l11
+.label	l5
+.line	453	self          r6    r0    k2 ; k2 = "update_chest_info"
+.line	453	move          r8    r5
+.line	453	call          r6     3     1
+.line	454	self          r6    r0    k3 ; k3 = "update_chest_visual"
+.line	454	move          r8    r5
+.line	454	call          r6     3     1
+.label	l11
+.line	452	tforcall      r1     2
+.line	452	tforloop      r3    l5
+.line	456	return        r0     1
+
+.function	main/f20
+
+.linedefined	458
+.lastlinedefined	479
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	6	true
+.upvalue	null	15	true
+
+.constant	k0	"chest_pos"
+.constant	k1	"object"
+.constant	k2	"get_absolute_position"
+.constant	k3	"scale"
+.constant	k4	"get_scale"
+.constant	k5	"league"
+.constant	k6	"instance"
+.constant	k7	"model"
+.constant	k8	"user"
+.constant	k9	"pvp_arena"
+.constant	k10	"get_current_league"
+.constant	k11	"server_time"
+.constant	k12	"multiple_chests"
+.constant	k13	1
+.constant	k14	"pack_size"
+.constant	k15	"pack_price"
+.constant	k16	"price"
+.constant	k17	"id"
+.constant	k18	"currency"
+.constant	k19	"type"
+.constant	k20	"hide"
+.constant	k21	"show"
+.constant	k22	"wait_close"
+
+.line	459	newtable      r4     0    10
+.line	460	gettable      r5    r1    k1 ; k1 = "object"
+.line	460	self          r5    r5    k2 ; k2 = "get_absolute_positio" (truncated)
+.line	460	call          r5     2     2
+.line	460	settable      r4    k0    r5 ; k0 = "chest_pos"
+.line	461	gettable      r5    r1    k1 ; k1 = "object"
+.line	461	self          r5    r5    k4 ; k4 = "get_scale"
+.line	461	call          r5     2     2
+.line	461	settable      r4    k3    r5 ; k3 = "scale"
+.line	463	gettabup      r5    u0    k6 ; k6 = "instance"
+.line	463	gettable      r5    r5    k7 ; k7 = "model"
+.line	463	gettable      r5    r5    k8 ; k8 = "user"
+.line	463	gettable      r5    r5    k9 ; k9 = "pvp_arena"
+.line	463	self          r5    r5   k10 ; k10 = "get_current_league"
+.line	463	gettabup      r7    u0    k6 ; k6 = "instance"
+.line	463	self          r7    r7   k11 ; k11 = "server_time"
+.line	463	call          r7     2     0
+.line	463	call          r5     0     2
+.line	463	settable      r4    k5    r5 ; k5 = "league"
+.line	465	len           r5    r2
+.line	465	lt             0   k13    r5 ; k13 = 1
+.line	465	jmp            0   l25
+.line	465	gettable      r5    r1   k14 ; k14 = "pack_size"
+.line	465	jmp            0   l27
+.label	l25
+.line	465	loadbool      r5     0     1
+.line	465	loadbool      r5     1     0
+.label	l27
+.line	465	settable      r4   k12    r5 ; k12 = "multiple_chests"
+.line	466	gettable      r5    r1   k15 ; k15 = "pack_price"
+.line	466	settable      r4   k15    r5 ; k15 = "pack_price"
+.line	467	gettable      r5    r1   k14 ; k14 = "pack_size"
+.line	467	settable      r4   k14    r5 ; k14 = "pack_size"
+.line	468	gettable      r5    r1   k16 ; k16 = "price"
+.line	468	settable      r4   k16    r5 ; k16 = "price"
+.line	470	gettable      r5    r1   k17 ; k17 = "id"
+.line	470	settable      r4   k17    r5 ; k17 = "id"
+.line	471	gettable      r5    r1   k18 ; k18 = "currency"
+.line	471	settable      r4   k18    r5 ; k18 = "currency"
+.line	472	gettable      r5    r1   k19 ; k19 = "type"
+.line	472	settable      r4   k19    r5 ; k19 = "type"
+.line	474	gettable      r5    r1    k1 ; k1 = "object"
+.line	474	self          r5    r5   k20 ; k20 = "hide"
+.line	474	call          r5     2     1
+.line	475	getupval      r5    u1
+.line	475	move          r6    r4
+.line	475	move          r7    r2
+.line	475	move          r8    r3
+.line	475	call          r5     4     2
+.line	476	self          r6    r5   k21 ; k21 = "show"
+.line	476	call          r6     2     1
+.line	477	self          r6    r5   k22 ; k22 = "wait_close"
+.line	477	call          r6     2     1
+.line	478	gettable      r6    r1    k1 ; k1 = "object"
+.line	478	self          r6    r6   k21 ; k21 = "show"
+.line	478	call          r6     2     1
+.line	479	return        r0     1
+
+.function	main/f21
+
+.linedefined	481
+.lastlinedefined	503
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	4	true
+.upvalue	null	6	true
+.upvalue	null	13	true
+
+.constant	k0	"currency"
+.constant	k1	"_tostring"
+.constant	k2	"instance"
+.constant	k3	"model"
+.constant	k4	"user"
+.constant	k5	"resources"
+.constant	k6	"free_available"
+.constant	k7	"price"
+.constant	k8	"pack_price"
+.constant	k9	"need_more_"
+.constant	k10	"cost"
+.constant	k11	"wait_callback"
+.constant	k12	"open_chest"
+
+.line	482	gettabup      r3    u0    k0 ; k0 = "currency"
+.line	482	gettable      r3    r3    k1 ; k1 = "_tostring"
+.line	482	gettable      r4    r1    k0 ; k0 = "currency"
+.line	482	gettable      r3    r3    r4
+.line	483	gettabup      r4    u1    k2 ; k2 = "instance"
+.line	483	gettable      r4    r4    k3 ; k3 = "model"
+.line	483	gettable      r4    r4    k4 ; k4 = "user"
+.line	483	gettable      r4    r4    k5 ; k5 = "resources"
+.line	483	gettable      r4    r4    r3
+.line	492	closure       r5    f0
+.line	494	test          r2     1
+.line	494	jmp            0   l19
+.line	494	gettable      r6    r1    k6 ; k6 = "free_available"
+.line	494	test          r6     1
+.line	494	jmp            0   l19
+.line	494	gettable      r6    r1    k7 ; k7 = "price"
+.line	494	lt             1    r4    r6
+.line	494	jmp            0   l24
+.label	l19
+.line	495	test          r2     0
+.line	495	jmp            0   l39
+.line	495	gettable      r6    r1    k8 ; k8 = "pack_price"
+.line	495	lt             0    r4    r6
+.line	495	jmp            0   l39
+.label	l24
+.line	496	loadk         r6    k9 ; k9 = "need_more_"
+.line	496	move          r7    r3
+.line	496	concat        r6    r6    r7
+.line	496	gettabup      r6    u2    r6
+.line	496	newtable      r7     0     2
+.line	497	test          r2     0
+.line	497	jmp            0   l34
+.line	497	gettable      r8    r1    k8 ; k8 = "pack_price"
+.line	497	test          r8     1
+.line	497	jmp            0   l35
+.label	l34
+.line	497	gettable      r8    r1    k7 ; k7 = "price"
+.label	l35
+.line	497	settable      r7   k10    r8 ; k10 = "cost"
+.line	498	settable      r7   k11    r5 ; k11 = "wait_callback"
+.line	496	call          r6     2     1
+.line	499	jmp            0   l43
+.label	l39
+.line	501	self          r6    r0   k12 ; k12 = "open_chest"
+.line	501	move          r8    r1
+.line	501	move          r9    r2
+.line	501	call          r6     4     1
+.label	l43
+.line	503	return        r0     1
+
+.function	main/f21/f0
+
+.linedefined	485
+.lastlinedefined	492
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	1	false
+.upvalue	null	3	true
+.upvalue	null	2	true
+.upvalue	null	1	true
+.upvalue	null	0	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"user"
+.constant	k3	"resources"
+.constant	k4	"free_available"
+.constant	k5	"price"
+.constant	k6	"pack_price"
+.constant	k7	"open_chest"
+
+.line	486	gettabup      r0    u0    k0 ; k0 = "instance"
+.line	486	gettable      r0    r0    k1 ; k1 = "model"
+.line	486	gettable      r0    r0    k2 ; k2 = "user"
+.line	486	gettable      r0    r0    k3 ; k3 = "resources"
+.line	486	getupval      r1    u1
+.line	486	gettable      r0    r0    r1
+.line	488	getupval      r1    u2
+.line	488	test          r1     1
+.line	488	jmp            0   l16
+.line	488	gettabup      r1    u3    k4 ; k4 = "free_available"
+.line	488	test          r1     1
+.line	488	jmp            0   l22
+.line	488	gettabup      r1    u3    k5 ; k5 = "price"
+.line	488	le             1    r1    r0
+.line	488	jmp            0   l22
+.label	l16
+.line	489	getupval      r1    u2
+.line	489	test          r1     0
+.line	489	jmp            0   l27
+.line	489	gettabup      r1    u3    k6 ; k6 = "pack_price"
+.line	489	le             0    r1    r0
+.line	489	jmp            0   l27
+.label	l22
+.line	490	getupval      r1    u4
+.line	490	self          r1    r1    k7 ; k7 = "open_chest"
+.line	490	getupval      r3    u3
+.line	490	getupval      r4    u2
+.line	490	call          r1     4     1
+.label	l27
+.line	492	return        r0     1
+
+.function	main/f22
+
+.linedefined	505
+.lastlinedefined	532
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	6	true
+.upvalue	null	15	true
+.upvalue	null	13	true
+
+.constant	k0	"free_available"
+.constant	k1	"open_dock_chest"
+.constant	k2	"chest_id"
+.constant	k3	"id"
+.constant	k4	"multi"
+.constant	k5	"instance"
+.constant	k6	"checkers_queue"
+.constant	k7	"lock"
+.constant	k8	"execute_drop"
+.constant	k9	"send_stat"
+.constant	k10	"dock_chest"
+.constant	k11	"start_thread"
+.constant	k12	"unlock"
+
+.line	506	gettable      r3    r1    k0 ; k0 = "free_available"
+.line	508	gettabup      r4    u0    k1 ; k1 = "open_dock_chest"
+.line	508	newtable      r5     0     2
+.line	509	gettable      r6    r1    k3 ; k3 = "id"
+.line	509	settable      r5    k2    r6 ; k2 = "chest_id"
+.line	510	testset       r6    r2     1
+.line	510	jmp            0    l9
+.line	510	loadbool      r6     0     0
+.label	l9
+.line	510	settable      r5    k4    r6 ; k4 = "multi"
+.line	508	call          r4     2     2
+.line	513	gettabup      r5    u1    k5 ; k5 = "instance"
+.line	513	gettable      r5    r5    k6 ; k6 = "checkers_queue"
+.line	513	self          r5    r5    k7 ; k7 = "lock"
+.line	513	call          r5     2     1
+.line	514	gettabup      r5    u1    k5 ; k5 = "instance"
+.line	514	self          r5    r5    k8 ; k8 = "execute_drop"
+.line	514	move          r7    r4
+.line	514	call          r5     3     2
+.line	515	test          r5     0
+.line	515	jmp            0   l29
+.line	516	gettabup      r6    u2    k9 ; k9 = "send_stat"
+.line	516	move          r7    r4
+.line	516	loadk         r8   k10 ; k10 = "dock_chest"
+.line	516	call          r6     3     1
+.line	518	self          r6    r0   k11 ; k11 = "start_thread"
+.line	527	closure       r8    f0
+.line	518	call          r6     3     1
+.line	527	jmp            0   l33
+.label	l29
+.line	530	gettabup      r6    u1    k5 ; k5 = "instance"
+.line	530	gettable      r6    r6    k6 ; k6 = "checkers_queue"
+.line	530	self          r6    r6   k12 ; k12 = "unlock"
+.line	530	call          r6     2     1
+.label	l33
+.line	532	return        r0     1
+
+.function	main/f22/f0
+
+.linedefined	518
+.lastlinedefined	527
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	1	true
+.upvalue	null	4	true
+.upvalue	null	5	true
+.upvalue	null	1	false
+.upvalue	null	3	true
+.upvalue	null	3	false
+
+.constant	k0	"animate_open"
+.constant	k1	"rewards"
+.constant	k2	"instance"
+.constant	k3	"checkers_queue"
+.constant	k4	"unlock"
+.constant	k5	"update_content"
+.constant	k6	"idx"
+.constant	k7	3
+.constant	k8	"mark_positive_review_case"
+.constant	k9	"open_free_hero_chest"
+.constant	k10	"check_notifications_enabled"
+
+.line	519	getupval      r0    u0
+.line	519	self          r0    r0    k0 ; k0 = "animate_open"
+.line	519	getupval      r2    u1
+.line	519	gettabup      r3    u2    k1 ; k1 = "rewards"
+.line	519	getupval      r4    u3
+.line	519	call          r0     5     1
+.line	520	gettabup      r0    u4    k2 ; k2 = "instance"
+.line	520	gettable      r0    r0    k3 ; k3 = "checkers_queue"
+.line	520	self          r0    r0    k4 ; k4 = "unlock"
+.line	520	call          r0     2     1
+.line	521	getupval      r0    u0
+.line	521	self          r0    r0    k5 ; k5 = "update_content"
+.line	521	call          r0     2     1
+.line	522	gettabup      r0    u1    k6 ; k6 = "idx"
+.line	522	eq             0    r0    k7 ; k7 = 3
+.line	522	jmp            0   l27
+.line	522	getupval      r0    u5
+.line	522	test          r0     0
+.line	522	jmp            0   l27
+.line	523	gettabup      r0    u6    k8 ; k8 = "mark_positive_review" (truncated)
+.line	523	loadk         r1    k9 ; k9 = "open_free_hero_chest"
+.line	523	call          r0     2     2
+.line	523	test          r0     1
+.line	523	jmp            0   l27
+.line	524	gettabup      r0    u6   k10 ; k10 = "check_notifications_" (truncated)
+.line	524	call          r0     1     1
+.label	l27
+.line	527	return        r0     1
+
+.function	main/f23
+
+.linedefined	534
+.lastlinedefined	539
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/chest/chests_modal.lua"
+
+.upvalue	null	18	true
+
+.constant	k0	"item_popup"
+.constant	k1	"close"
+.constant	k2	"baseclass"
+.constant	k3	"on_close"
+
+.line	535	gettable      r1    r0    k0 ; k0 = "item_popup"
+.line	535	test          r1     0
+.line	535	jmp            0    l7
+.line	536	gettable      r1    r0    k0 ; k0 = "item_popup"
+.line	536	self          r1    r1    k1 ; k1 = "close"
+.line	536	call          r1     2     1
+.label	l7
+.line	538	gettabup      r1    u0    k2 ; k2 = "baseclass"
+.line	538	gettable      r1    r1    k3 ; k3 = "on_close"
+.line	538	move          r2    r0
+.line	538	call          r1     2     1
+.line	539	return        r0     1
+

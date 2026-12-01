@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 480 320" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{tournament.tournament_tab}" />
+		<Widget type="Widget" skin="PanelEmpty" position="0 4 480 316" name="window_content" align="Stretch" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="5 4 85 26" name="timer_panel">
+			<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+				<Property key="InheritsPick" value="true" />
+				<Property key="Image" value="icons.clock_battle_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="22 1 58 24" name="timer">
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_blue_button" position="90 4 85 26" name="btn_rules" style="Overlapped">
+			<Property key="Caption" value="#{tournament.rules}" />
+		</Widget>
+		<Widget type="Widget" skin="PanelEmpty" position="175 5 300 27" name="tabs_panel" align="HStretch Top">
+			<Widget type="XButton" skin="nx_common_tab_button_rd" position="0 0 90 27" name="goto_tournament">
+				<Property key="Caption" value="#{tournament.tournament_tab}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

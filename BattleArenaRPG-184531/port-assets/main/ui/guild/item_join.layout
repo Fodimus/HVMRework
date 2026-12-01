@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" style="Overlapped" position="0 0 454 34" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="SelectableWidget" skin="nx_common_panel" position="0 1 454 32" name="bg">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="Widget" skin="ng_guild_icon_mini" position="9 -1 28 34" name="icon">
+			<Property key="NeedMouse" value="false" />
+			<Property key="InheritsPick" value="true" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h2" position="45 0 97 34" name="name">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="144 5 30 26" align="Top Right" name="challenge_cups">
+			<Property key="InheritsPick" value="true" />
+			<Property key="Colour" value="#969696" />
+			<Property key="Visible" value="false" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="182 5 32 12">
+			<Property key="Caption" value="#{guild.preferred_language}" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="217 5 67 12" name="region_caption">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="182 17 32 12">
+			<Property key="Caption" value="#{guild.type}" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="217 17 67 12" name="type_val">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="291 5 50 12">
+			<Property key="TextAlign" value="Left VCenter" />
+			<Property key="Caption" value="#{guild.min_rating}" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="344 5 33 12" name="min_rating">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4" position="291 17 50 12">
+			<Property key="Caption" value="#{guild.members_count}" />
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="TextBox" skin="nx_label_h4_blue" position="344 17 33 12" name="member_count">
+			<Property key="TextAlign" value="Left VCenter" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_gray_green_button" position="380 4 70 28" name="join" style="Overlapped">
+			<Property key="StateSelected" value="true" />
+		</Widget>
+	</Widget>
+</MyGUI>

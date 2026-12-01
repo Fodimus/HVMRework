@@ -1,0 +1,1358 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	32
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"model.battle.area"
+.constant	k2	5019
+.constant	k3	"model.battle.buffs.defend"
+.constant	k4	"HeroSlayer"
+.constant	k5	"atk_bullet"
+.constant	k6	"animation_HeroSlayer_atk_bullet"
+.constant	k7	"atk_bullet_scale"
+.constant	k8	nil
+.constant	k9	"sp2_area"
+.constant	k10	"HeroWanderer#animation_HeroWanderer_sp3_tornado"
+.constant	k11	"sp2_area_effect"
+.constant	k12	"HeroWanderer_sp3_tornado"
+.constant	k13	"HeroSlayer_rare_1"
+.constant	k14	"HeroSlayer_epic_1"
+.constant	k15	"HeroSlayer_epic_2"
+.constant	k16	"HeroWanderer_epic_5#animation_HeroWanderer_epic_5_sp3_tornado"
+.constant	k17	"HeroWanderer_epic_5_sp3_tornado"
+.constant	k18	"HeroSlayer_epic_3"
+.constant	k19	"animation_HeroSlayer_epic_3_atk_bullet"
+.constant	k20	0.2
+.constant	k21	"HeroSlayer_epic_4"
+.constant	k22	"animation_HeroSlayer_epic_4_atk_bullet"
+.constant	k23	"HeroSlayer_epic_4#animation_HeroSlayer_epic_4_sp2_tornado"
+.constant	k24	"HeroSlayer_epic_4_sp2_tornado"
+.constant	k25	"HeroSlayer_epic_5"
+.constant	k26	"HeroSlayer_epic_5#animation_HeroSlayer_epic_5_sp2_tornado"
+.constant	k27	"HeroSlayer_epic_5_sp2_tornado"
+.constant	k28	"HeroSlayer_epic_6"
+.constant	k29	"animation_HeroSlayer_epic_6_atk_bullet"
+.constant	k30	"HeroSlayer_heroic_1"
+.constant	k31	"HeroSlayer_heroic_1#animation_HeroSlayer_heroic_1_sp2_tornado"
+.constant	k32	"HeroSlayer_heroic_1_sp2_tornado"
+.constant	k33	"HeroSlayer_epic_7"
+.constant	k34	"HeroSlayer_epic_8"
+.constant	k35	"HeroSlayer_epic_9"
+.constant	k36	"HeroSlayer_heroic_2"
+.constant	k37	"HeroSlayer_epic_10"
+.constant	k38	"HeroSlayer_epic_11"
+.constant	k39	"HeroSlayer_epic_12"
+.constant	k40	"animation_HeroSlayer_epic_12_atk_bullet"
+.constant	k41	"HeroSlayer_heroic_3"
+.constant	k42	"hero"
+.constant	k43	"reset"
+.constant	k44	"override_method"
+.constant	k45	"skills"
+.constant	k46	"HeroSlayer_atk"
+.constant	k47	"preload_resources"
+.constant	k48	"HeroSlayer_ult"
+.constant	k49	"calc_events_multiplier"
+.constant	k50	"register_additional_buff"
+.constant	k51	"start"
+.constant	k52	"finish"
+.constant	k53	"take_effect_at"
+.constant	k54	"take_effect_on"
+.constant	k55	"select_target"
+.constant	k56	"HeroSlayer_atk2"
+.constant	k57	"register_additional_effect"
+.constant	k58	"Defs"
+.constant	k59	"effects"
+.constant	k60	"by_name"
+.constant	k61	"def"
+.constant	k62	"skelet"
+.constant	k63	"HeroSlayer_atk3"
+.constant	k64	"target_list"
+.constant	k65	"power"
+.constant	k66	"HeroSlayer_pasv2"
+
+.line	10	gettabup      r0    u0    k0 ; k0 = "require"
+.line	10	loadk         r1    k1 ; k1 = "model.battle.area"
+.line	10	call          r0     2     2
+.line	11	loadk         r1    k2 ; k2 = 5019
+.line	12	gettabup      r2    u0    k0 ; k0 = "require"
+.line	12	loadk         r3    k3 ; k3 = "model.battle.buffs.d" (truncated)
+.line	12	call          r2     2     2
+.line	14	newtable      r3     0    17
+.line	15	newtable      r4     0     4
+.line	16	settable      r4    k5    k6 ; k6 = "animation_HeroSlayer" (truncated)
+.line	17	settable      r4    k7    k8 ; k8 = nil
+.line	18	settable      r4    k9   k10 ; k10 = "HeroWanderer#animati" (truncated)
+.line	19	settable      r4   k11   k12 ; k12 = "HeroWanderer_sp3_tor" (truncated)
+.line	20	settable      r3    k4    r4 ; k4 = "HeroSlayer"
+.line	21	newtable      r4     0     4
+.line	22	settable      r4    k5    k6 ; k6 = "animation_HeroSlayer" (truncated)
+.line	23	settable      r4    k7    k8 ; k8 = nil
+.line	24	settable      r4    k9   k10 ; k10 = "HeroWanderer#animati" (truncated)
+.line	25	settable      r4   k11   k12 ; k12 = "HeroWanderer_sp3_tor" (truncated)
+.line	26	settable      r3   k13    r4 ; k13 = "HeroSlayer_rare_1"
+.line	27	newtable      r4     0     4
+.line	28	settable      r4    k5    k6 ; k6 = "animation_HeroSlayer" (truncated)
+.line	29	settable      r4    k7    k8 ; k8 = nil
+.line	30	settable      r4    k9   k10 ; k10 = "HeroWanderer#animati" (truncated)
+.line	31	settable      r4   k11   k12 ; k12 = "HeroWanderer_sp3_tor" (truncated)
+.line	32	settable      r3   k14    r4 ; k14 = "HeroSlayer_epic_1"
+.line	33	newtable      r4     0     4
+.line	34	settable      r4    k5    k6 ; k6 = "animation_HeroSlayer" (truncated)
+.line	35	settable      r4    k7    k8 ; k8 = nil
+.line	36	settable      r4    k9   k16 ; k16 = "HeroWanderer_epic_5#" (truncated)
+.line	37	settable      r4   k11   k17 ; k17 = "HeroWanderer_epic_5_" (truncated)
+.line	38	settable      r3   k15    r4 ; k15 = "HeroSlayer_epic_2"
+.line	39	newtable      r4     0     4
+.line	40	settable      r4    k5   k19 ; k19 = "animation_HeroSlayer" (truncated)
+.line	41	settable      r4    k7   k20 ; k20 = 0.2
+.line	42	settable      r4    k9   k10 ; k10 = "HeroWanderer#animati" (truncated)
+.line	43	settable      r4   k11   k12 ; k12 = "HeroWanderer_sp3_tor" (truncated)
+.line	44	settable      r3   k18    r4 ; k18 = "HeroSlayer_epic_3"
+.line	45	newtable      r4     0     4
+.line	46	settable      r4    k5   k22 ; k22 = "animation_HeroSlayer" (truncated)
+.line	47	settable      r4    k7   k20 ; k20 = 0.2
+.line	48	settable      r4    k9   k23 ; k23 = "HeroSlayer_epic_4#an" (truncated)
+.line	49	settable      r4   k11   k24 ; k24 = "HeroSlayer_epic_4_sp" (truncated)
+.line	50	settable      r3   k21    r4 ; k21 = "HeroSlayer_epic_4"
+.line	51	newtable      r4     0     4
+.line	52	settable      r4    k5    k6 ; k6 = "animation_HeroSlayer" (truncated)
+.line	53	settable      r4    k7    k8 ; k8 = nil
+.line	54	settable      r4    k9   k26 ; k26 = "HeroSlayer_epic_5#an" (truncated)
+.line	55	settable      r4   k11   k27 ; k27 = "HeroSlayer_epic_5_sp" (truncated)
+.line	56	settable      r3   k25    r4 ; k25 = "HeroSlayer_epic_5"
+.line	57	newtable      r4     0     4
+.line	58	settable      r4    k5   k29 ; k29 = "animation_HeroSlayer" (truncated)
+.line	59	settable      r4    k7   k20 ; k20 = 0.2
+.line	60	settable      r4    k9   k23 ; k23 = "HeroSlayer_epic_4#an" (truncated)
+.line	61	settable      r4   k11   k24 ; k24 = "HeroSlayer_epic_4_sp" (truncated)
+.line	62	settable      r3   k28    r4 ; k28 = "HeroSlayer_epic_6"
+.line	63	newtable      r4     0     4
+.line	64	settable      r4    k5    k6 ; k6 = "animation_HeroSlayer" (truncated)
+.line	65	settable      r4    k7    k8 ; k8 = nil
+.line	66	settable      r4    k9   k31 ; k31 = "HeroSlayer_heroic_1#" (truncated)
+.line	67	settable      r4   k11   k32 ; k32 = "HeroSlayer_heroic_1_" (truncated)
+.line	68	settable      r3   k30    r4 ; k30 = "HeroSlayer_heroic_1"
+.line	69	newtable      r4     0     4
+.line	70	settable      r4    k5   k22 ; k22 = "animation_HeroSlayer" (truncated)
+.line	71	settable      r4    k7   k20 ; k20 = 0.2
+.line	72	settable      r4    k9   k23 ; k23 = "HeroSlayer_epic_4#an" (truncated)
+.line	73	settable      r4   k11   k24 ; k24 = "HeroSlayer_epic_4_sp" (truncated)
+.line	74	settable      r3   k33    r4 ; k33 = "HeroSlayer_epic_7"
+.line	75	newtable      r4     0     4
+.line	76	settable      r4    k5    k6 ; k6 = "animation_HeroSlayer" (truncated)
+.line	77	settable      r4    k7    k8 ; k8 = nil
+.line	78	settable      r4    k9   k23 ; k23 = "HeroSlayer_epic_4#an" (truncated)
+.line	79	settable      r4   k11   k24 ; k24 = "HeroSlayer_epic_4_sp" (truncated)
+.line	80	settable      r3   k34    r4 ; k34 = "HeroSlayer_epic_8"
+.line	81	newtable      r4     0     4
+.line	82	settable      r4    k5    k6 ; k6 = "animation_HeroSlayer" (truncated)
+.line	83	settable      r4    k7    k8 ; k8 = nil
+.line	84	settable      r4    k9   k10 ; k10 = "HeroWanderer#animati" (truncated)
+.line	85	settable      r4   k11   k12 ; k12 = "HeroWanderer_sp3_tor" (truncated)
+.line	86	settable      r3   k35    r4 ; k35 = "HeroSlayer_epic_9"
+.line	87	newtable      r4     0     4
+.line	88	settable      r4    k5   k22 ; k22 = "animation_HeroSlayer" (truncated)
+.line	89	settable      r4    k7   k20 ; k20 = 0.2
+.line	90	settable      r4    k9   k23 ; k23 = "HeroSlayer_epic_4#an" (truncated)
+.line	91	settable      r4   k11   k24 ; k24 = "HeroSlayer_epic_4_sp" (truncated)
+.line	92	settable      r3   k36    r4 ; k36 = "HeroSlayer_heroic_2"
+.line	93	newtable      r4     0     4
+.line	94	settable      r4    k5   k22 ; k22 = "animation_HeroSlayer" (truncated)
+.line	95	settable      r4    k7   k20 ; k20 = 0.2
+.line	96	settable      r4    k9   k16 ; k16 = "HeroWanderer_epic_5#" (truncated)
+.line	97	settable      r4   k11   k17 ; k17 = "HeroWanderer_epic_5_" (truncated)
+.line	98	settable      r3   k37    r4 ; k37 = "HeroSlayer_epic_10"
+.line	99	newtable      r4     0     4
+.line	100	settable      r4    k5    k6 ; k6 = "animation_HeroSlayer" (truncated)
+.line	101	settable      r4    k7    k8 ; k8 = nil
+.line	102	settable      r4    k9   k10 ; k10 = "HeroWanderer#animati" (truncated)
+.line	103	settable      r4   k11   k12 ; k12 = "HeroWanderer_sp3_tor" (truncated)
+.line	104	settable      r3   k38    r4 ; k38 = "HeroSlayer_epic_11"
+.line	105	newtable      r4     0     4
+.line	106	settable      r4    k5   k40 ; k40 = "animation_HeroSlayer" (truncated)
+.line	107	settable      r4    k7    k8 ; k8 = nil
+.line	108	settable      r4    k9   k10 ; k10 = "HeroWanderer#animati" (truncated)
+.line	109	settable      r4   k11   k12 ; k12 = "HeroWanderer_sp3_tor" (truncated)
+.line	110	settable      r3   k39    r4 ; k39 = "HeroSlayer_epic_12"
+.line	111	newtable      r4     0     4
+.line	112	settable      r4    k5   k22 ; k22 = "animation_HeroSlayer" (truncated)
+.line	113	settable      r4    k7   k20 ; k20 = 0.2
+.line	114	settable      r4    k9   k23 ; k23 = "HeroSlayer_epic_4#an" (truncated)
+.line	115	settable      r4   k11   k24 ; k24 = "HeroSlayer_epic_4_sp" (truncated)
+.line	116	settable      r3   k41    r4 ; k41 = "HeroSlayer_heroic_3"
+.line	128	closure       r4    f0
+.line	138	closure       r5    f1
+.line	142	closure       r6    f2
+.line	154	closure       r7    f3
+.line	176	closure       r8    f4
+.line	181	closure       r9    f5
+.line	188	closure      r10    f6
+.line	194	closure      r11    f7
+.line	210	closure      r12    f8
+.line	221	closure      r13    f9
+.line	266	closure      r14   f10
+.line	272	closure      r15   f11
+.line	285	closure      r16   f12
+.line	308	closure      r17   f13
+.line	313	closure      r18   f14
+.line	343	closure      r19   f15
+.line	353	closure      r20   f16
+.line	357	closure      r21   f17
+.line	370	closure      r22   f18
+.line	372	gettabup     r23    u0   k42 ; k42 = "hero"
+.line	372	gettabup     r24    u0   k44 ; k44 = "override_method"
+.line	372	gettabup     r25    u0   k42 ; k42 = "hero"
+.line	372	gettable     r25   r25   k43 ; k43 = "reset"
+.line	372	move         r26   r22
+.line	372	call         r24     3     2
+.line	372	settable     r23   k43   r24 ; k43 = "reset"
+.line	378	closure      r23   f19
+.line	380	gettabup     r24    u0   k42 ; k42 = "hero"
+.line	380	gettable     r24   r24   k45 ; k45 = "skills"
+.line	380	gettable     r24   r24   k46 ; k46 = "HeroSlayer_atk"
+.line	381	test         r24     0
+.line	381	jmp            0  l148
+.line	383	gettabup     r25    u0   k44 ; k44 = "override_method"
+.line	383	gettable     r26   r24   k47 ; k47 = "preload_resources"
+.line	383	move         r27   r23
+.line	383	call         r25     3     2
+.line	383	settable     r24   k47   r25 ; k47 = "preload_resources"
+.label	l148
+.line	386	gettabup     r25    u0   k42 ; k42 = "hero"
+.line	386	gettable     r25   r25   k45 ; k45 = "skills"
+.line	386	gettable     r25   r25   k48 ; k48 = "HeroSlayer_ult"
+.line	387	test         r25     0
+.line	387	jmp            0  l186
+.line	388	gettabup     r26    u0   k44 ; k44 = "override_method"
+.line	388	gettable     r27   r25   k49 ; k49 = "calc_events_multipli" (truncated)
+.line	388	move         r28    r6
+.line	388	call         r26     3     2
+.line	388	settable     r25   k49   r26 ; k49 = "calc_events_multipli" (truncated)
+.line	389	self         r26   r25   k50 ; k50 = "register_additional_" (truncated)
+.line	389	move         r28    r1
+.line	389	call         r26     3     1
+.line	390	gettabup     r26    u0   k44 ; k44 = "override_method"
+.line	390	gettable     r27   r25   k51 ; k51 = "start"
+.line	390	move         r28    r7
+.line	390	call         r26     3     2
+.line	390	settable     r25   k51   r26 ; k51 = "start"
+.line	391	gettabup     r26    u0   k44 ; k44 = "override_method"
+.line	391	gettable     r27   r25   k52 ; k52 = "finish"
+.line	391	move         r28    r9
+.line	391	call         r26     3     2
+.line	391	settable     r25   k52   r26 ; k52 = "finish"
+.line	392	gettabup     r26    u0   k44 ; k44 = "override_method"
+.line	392	gettable     r27   r25   k53 ; k53 = "take_effect_at"
+.line	392	move         r28    r8
+.line	392	call         r26     3     2
+.line	392	settable     r25   k53   r26 ; k53 = "take_effect_at"
+.line	393	gettabup     r26    u0   k44 ; k44 = "override_method"
+.line	393	gettable     r27   r25   k54 ; k54 = "take_effect_on"
+.line	393	move         r28    r5
+.line	393	call         r26     3     2
+.line	393	settable     r25   k54   r26 ; k54 = "take_effect_on"
+.line	394	gettabup     r26    u0   k44 ; k44 = "override_method"
+.line	394	gettable     r27   r25   k55 ; k55 = "select_target"
+.line	394	move         r28   r10
+.line	394	call         r26     3     2
+.line	394	settable     r25   k55   r26 ; k55 = "select_target"
+.label	l186
+.line	397	gettabup     r26    u0   k42 ; k42 = "hero"
+.line	397	gettable     r26   r26   k45 ; k45 = "skills"
+.line	397	gettable     r26   r26   k56 ; k56 = "HeroSlayer_atk2"
+.line	398	test         r26     0
+.line	398	jmp            0  l212
+.line	399	self         r27   r26   k57 ; k57 = "register_additional_" (truncated)
+.line	399	gettabup     r29    u0   k58 ; k58 = "Defs"
+.line	399	gettable     r29   r29   k59 ; k59 = "effects"
+.line	399	gettable     r29   r29   k60 ; k60 = "by_name"
+.line	399	gettabup     r30    u0   k42 ; k42 = "hero"
+.line	399	gettable     r30   r30   k61 ; k61 = "def"
+.line	399	gettable     r30   r30   k62 ; k62 = "skelet"
+.line	399	gettable     r30    r3   r30
+.line	399	gettable     r30   r30   k11 ; k11 = "sp2_area_effect"
+.line	399	gettable     r29   r29   r30
+.line	399	call         r27     3     1
+.line	400	gettabup     r27    u0   k44 ; k44 = "override_method"
+.line	400	gettable     r28   r26   k49 ; k49 = "calc_events_multipli" (truncated)
+.line	400	move         r29   r11
+.line	400	call         r27     3     2
+.line	400	settable     r26   k49   r27 ; k49 = "calc_events_multipli" (truncated)
+.line	401	gettabup     r27    u0   k44 ; k44 = "override_method"
+.line	401	gettable     r28   r26   k53 ; k53 = "take_effect_at"
+.line	401	move         r29   r14
+.line	401	call         r27     3     2
+.line	401	settable     r26   k53   r27 ; k53 = "take_effect_at"
+.label	l212
+.line	404	gettabup     r27    u0   k42 ; k42 = "hero"
+.line	404	gettable     r27   r27   k45 ; k45 = "skills"
+.line	404	gettable     r27   r27   k63 ; k63 = "HeroSlayer_atk3"
+.line	405	test         r27     0
+.line	405	jmp            0  l252
+.line	406	newtable     r28     0     0
+.line	406	settable     r27   k64   r28 ; k64 = "target_list"
+.line	407	gettabup     r28    u0   k44 ; k44 = "override_method"
+.line	407	gettable     r29   r27   k49 ; k49 = "calc_events_multipli" (truncated)
+.line	407	move         r30   r15
+.line	407	call         r28     3     2
+.line	407	settable     r27   k49   r28 ; k49 = "calc_events_multipli" (truncated)
+.line	408	self         r28   r27   k50 ; k50 = "register_additional_" (truncated)
+.line	408	move         r30    r1
+.line	408	call         r28     3     1
+.line	409	gettabup     r28    u0   k44 ; k44 = "override_method"
+.line	409	gettable     r29   r27   k51 ; k51 = "start"
+.line	409	move         r30   r16
+.line	409	call         r28     3     2
+.line	409	settable     r27   k51   r28 ; k51 = "start"
+.line	410	gettabup     r28    u0   k44 ; k44 = "override_method"
+.line	410	gettable     r29   r27   k52 ; k52 = "finish"
+.line	410	move         r30   r18
+.line	410	call         r28     3     2
+.line	410	settable     r27   k52   r28 ; k52 = "finish"
+.line	411	gettabup     r28    u0   k44 ; k44 = "override_method"
+.line	411	gettable     r29   r27   k65 ; k65 = "power"
+.line	411	move         r30   r20
+.line	411	call         r28     3     2
+.line	411	settable     r27   k65   r28 ; k65 = "power"
+.line	412	gettabup     r28    u0   k44 ; k44 = "override_method"
+.line	412	gettable     r29   r27   k53 ; k53 = "take_effect_at"
+.line	412	move         r30   r17
+.line	412	call         r28     3     2
+.line	412	settable     r27   k53   r28 ; k53 = "take_effect_at"
+.line	413	gettabup     r28    u0   k44 ; k44 = "override_method"
+.line	413	gettable     r29   r27   k55 ; k55 = "select_target"
+.line	413	move         r30   r19
+.line	413	call         r28     3     2
+.line	413	settable     r27   k55   r28 ; k55 = "select_target"
+.label	l252
+.line	416	gettabup     r28    u0   k42 ; k42 = "hero"
+.line	416	gettable     r28   r28   k45 ; k45 = "skills"
+.line	416	gettable     r28   r28   k66 ; k66 = "HeroSlayer_pasv2"
+.line	417	test         r28     0
+.line	417	jmp            0  l267
+.line	418	gettabup     r29    u0   k44 ; k44 = "override_method"
+.line	418	gettable     r30   r28   k49 ; k49 = "calc_events_multipli" (truncated)
+.line	418	move         r31   r21
+.line	418	call         r29     3     2
+.line	418	settable     r28   k49   r29 ; k49 = "calc_events_multipli" (truncated)
+.line	419	gettabup     r29    u0   k44 ; k44 = "override_method"
+.line	419	gettable     r30   r25   k65 ; k65 = "power"
+.line	419	move         r31    r4
+.line	419	call         r29     3     2
+.line	419	settable     r25   k65   r29 ; k65 = "power"
+.label	l267
+.line	420	return        r0     1
+
+.function	main/f0
+
+.linedefined	121
+.lastlinedefined	128
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.constant	k0	"unit"
+.constant	k1	"skills"
+.constant	k2	"HeroSlayer_pasv2"
+.constant	k3	"def"
+.constant	k4	"base_value"
+
+.line	122	move          r4    r0
+.line	122	move          r5    r1
+.line	122	move          r6    r2
+.line	122	move          r7    r3
+.line	122	call          r4     4     3
+.line	123	gettable      r6    r1    k0 ; k0 = "unit"
+.line	123	gettable      r6    r6    k1 ; k1 = "skills"
+.line	123	gettable      r6    r6    k2 ; k2 = "HeroSlayer_pasv2"
+.line	124	test          r6     0
+.line	124	jmp            0   l14
+.line	125	gettable      r7    r6    k3 ; k3 = "def"
+.line	125	gettable      r7    r7    k4 ; k4 = "base_value"
+.line	125	add           r4    r4    r7
+.label	l14
+.line	127	move          r7    r4
+.line	127	move          r8    r5
+.line	127	return        r7     3
+.line	128	return        r0     1
+
+.function	main/f1
+
+.linedefined	130
+.lastlinedefined	138
+.numparams	4
+.is_vararg	0
+.maxstacksize	12
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"unit"
+.constant	k1	"skills"
+.constant	k2	"HeroSlayer_pasv2"
+.constant	k3	"target"
+.constant	k4	"take_damage"
+.constant	k5	"amount"
+.constant	k6	"def"
+.constant	k7	"script_args"
+.constant	k8	1
+.constant	k9	"damage_type"
+.constant	k10	"Constants"
+.constant	k11	"holy"
+.constant	k12	"field"
+.constant	k13	"hp"
+.constant	k14	"source"
+
+.line	131	move          r4    r0
+.line	131	move          r5    r1
+.line	131	move          r6    r2
+.line	131	move          r7    r3
+.line	131	call          r4     4     3
+.line	132	gettable      r6    r1    k0 ; k0 = "unit"
+.line	132	gettable      r6    r6    k1 ; k1 = "skills"
+.line	132	gettable      r6    r6    k2 ; k2 = "HeroSlayer_pasv2"
+.line	133	testset       r7    r4     0
+.line	133	jmp            0   l18
+.line	133	gettable      r7    r1    k3 ; k3 = "target"
+.line	133	eq             1    r2    r7
+.line	133	jmp            0   l17
+.line	133	move          r7    r6
+.line	133	jmp            0   l18
+.line	133	loadbool      r7     0     1
+.label	l17
+.line	133	loadbool      r7     1     0
+.label	l18
+.line	134	test          r7     0
+.line	134	jmp            0   l34
+.line	135	self          r8    r2    k4 ; k4 = "take_damage"
+.line	135	newtable     r10     0     4
+.line	135	gettable     r11    r1    k6 ; k6 = "def"
+.line	135	gettable     r11   r11    k7 ; k7 = "script_args"
+.line	135	gettable     r11   r11    k8 ; k8 = 1
+.line	135	settable     r10    k5   r11 ; k5 = "amount"
+.line	135	gettabup     r11    u0   k10 ; k10 = "Constants"
+.line	135	gettable     r11   r11    k9 ; k9 = "damage_type"
+.line	135	gettable     r11   r11   k11 ; k11 = "holy"
+.line	135	settable     r10    k9   r11 ; k9 = "damage_type"
+.line	135	settable     r10   k12   k13 ; k13 = "hp"
+.line	135	gettable     r11    r1    k0 ; k0 = "unit"
+.line	135	settable     r10   k14   r11 ; k14 = "source"
+.line	135	call          r8     3     1
+.label	l34
+.line	137	move          r8    r4
+.line	137	move          r9    r5
+.line	137	return        r8     3
+.line	138	return        r0     1
+
+.function	main/f2
+
+.linedefined	140
+.lastlinedefined	142
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.constant	k0	1
+
+.line	141	loadk         r2    k0 ; k0 = 1
+.line	141	return        r2     2
+.line	142	return        r0     1
+
+.function	main/f3
+
+.linedefined	144
+.lastlinedefined	154
+.numparams	4
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	2	true
+
+.constant	k0	"affected_units"
+.constant	k1	"attack_counter"
+.constant	k2	0
+.constant	k3	"unit"
+.constant	k4	"Defs"
+.constant	k5	"buffs"
+.constant	k6	"by_id"
+.constant	k7	"create"
+.constant	k8	"add_buff"
+.constant	k9	"orig_position"
+.constant	k10	"position"
+.constant	k11	1
+.constant	k12	2
+.constant	k13	"init_dir"
+.constant	k14	"direction"
+
+.line	145	move          r4    r0
+.line	145	move          r5    r1
+.line	145	move          r6    r2
+.line	145	move          r7    r3
+.line	145	call          r4     4     1
+.line	146	newtable      r4     0     0
+.line	146	settable      r1    k0    r4 ; k0 = "affected_units"
+.line	147	settable      r1    k1    k2 ; k2 = 0
+.line	148	gettable      r4    r1    k3 ; k3 = "unit"
+.line	149	gettabup      r5    u0    k4 ; k4 = "Defs"
+.line	149	gettable      r5    r5    k5 ; k5 = "buffs"
+.line	149	gettable      r5    r5    k6 ; k6 = "by_id"
+.line	149	getupval      r6    u1
+.line	149	gettable      r5    r5    r6
+.line	150	gettabup      r6    u2    k7 ; k7 = "create"
+.line	150	move          r7    r5
+.line	150	move          r8    r4
+.line	150	move          r9    r4
+.line	150	call          r6     4     2
+.line	151	self          r7    r4    k8 ; k8 = "add_buff"
+.line	151	move          r9    r6
+.line	151	move         r10    r4
+.line	151	call          r7     4     1
+.line	152	newtable      r7     2     0
+.line	152	gettable      r8    r4   k10 ; k10 = "position"
+.line	152	gettable      r8    r8   k11 ; k11 = 1
+.line	152	gettable      r9    r4   k10 ; k10 = "position"
+.line	152	gettable      r9    r9   k12 ; k12 = 2
+.line	152	setlist       r7     2     1
+.line	152	settable      r4    k9    r7 ; k9 = "orig_position"
+.line	153	gettable      r7    r4   k14 ; k14 = "direction"
+.line	153	settable      r1   k13    r7 ; k13 = "init_dir"
+.line	154	return        r0     1
+
+.function	main/f4
+
+.linedefined	156
+.lastlinedefined	176
+.numparams	4
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.constant	k0	"unit"
+.constant	k1	"target"
+.constant	k2	"attack_counter"
+.constant	k3	1
+.constant	k4	"set_position_near_target"
+.constant	k5	65
+.constant	k6	100
+.constant	k7	3
+.constant	k8	"direction"
+.constant	k9	"init_dir"
+.constant	k10	"position"
+.constant	k11	"orig_position"
+.constant	k12	nil
+
+.line	157	gettable      r4    r1    k0 ; k0 = "unit"
+.line	158	gettable      r5    r1    k1 ; k1 = "target"
+.line	159	gettable      r6    r1    k2 ; k2 = "attack_counter"
+.line	161	eq             0    r6    k3 ; k3 = 1
+.line	161	jmp            0   l15
+.line	162	test          r5     0
+.line	162	jmp            0   l35
+.line	163	self          r7    r4    k4 ; k4 = "set_position_near_ta" (truncated)
+.line	163	move          r9    r5
+.line	163	loadk        r10    k5 ; k5 = 65
+.line	163	loadk        r11    k3 ; k3 = 1
+.line	163	loadk        r12    k6 ; k6 = 100
+.line	163	call          r7     6     1
+.line	164	jmp            0   l35
+.label	l15
+.line	165	eq             0    r6    k7 ; k7 = 3
+.line	165	jmp            0   l26
+.line	166	gettable      r7    r1    k9 ; k9 = "init_dir"
+.line	166	test          r7     1
+.line	166	jmp            0   l21
+.line	166	gettable      r7    r4    k8 ; k8 = "direction"
+.label	l21
+.line	166	settable      r4    k8    r7 ; k8 = "direction"
+.line	167	gettable      r7    r4   k11 ; k11 = "orig_position"
+.line	167	settable      r4   k10    r7 ; k10 = "position"
+.line	168	settable      r1    k9   k12 ; k12 = nil
+.line	168	jmp            0   l35
+.label	l26
+.line	170	loadnil       r7     0
+.line	171	test          r5     0
+.line	171	jmp            0   l30
+.line	172	gettable      r7    r5   k10 ; k10 = "position"
+.label	l30
+.line	174	move          r8    r0
+.line	174	move          r9    r1
+.line	174	move         r10    r7
+.line	174	move         r11    r3
+.line	174	call          r8     4     1
+.label	l35
+.line	176	return        r0     1
+
+.function	main/f5
+
+.linedefined	178
+.lastlinedefined	181
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"unit"
+.constant	k1	"remove_buff_by_id"
+
+.line	179	gettable      r2    r1    k0 ; k0 = "unit"
+.line	179	self          r2    r2    k1 ; k1 = "remove_buff_by_id"
+.line	179	getupval      r4    u0
+.line	179	call          r2     3     1
+.line	180	move          r2    r0
+.line	180	move          r3    r1
+.line	180	call          r2     2     1
+.line	181	return        r0     1
+
+.function	main/f6
+
+.linedefined	183
+.lastlinedefined	188
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.constant	k0	"attack_counter"
+.constant	k1	1
+.constant	k2	"target"
+
+.line	184	gettable      r3    r1    k0 ; k0 = "attack_counter"
+.line	184	le             0    k1    r3 ; k1 = 1
+.line	184	jmp            0    l6
+.line	185	gettable      r3    r1    k2 ; k2 = "target"
+.line	185	return        r3     2
+.label	l6
+.line	187	move          r3    r0
+.line	187	move          r4    r1
+.line	187	move          r5    r2
+.line	187	tailcall      r3     3
+.line	187	return        r3     0
+.line	188	return        r0     1
+
+.function	main/f7
+
+.linedefined	192
+.lastlinedefined	194
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.constant	k0	4
+
+.line	193	loadk         r2    k0 ; k0 = 4
+.line	193	return        r2     2
+.line	194	return        r0     1
+
+.function	main/f8
+
+.linedefined	196
+.lastlinedefined	210
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"skill_atk2_affected_units"
+.constant	k1	"take_damage"
+.constant	k2	"damage"
+.constant	k3	"hurt"
+.constant	k4	"add_effect"
+.constant	k5	"def"
+.constant	k6	"Defs"
+.constant	k7	"effects"
+.constant	k8	"by_name"
+.constant	k9	"hit_snd_magic_dmg_3"
+.constant	k10	true
+
+.line	197	move          r3    r0
+.line	197	move          r4    r1
+.line	197	move          r5    r2
+.line	197	call          r3     3     2
+.line	198	test          r3     0
+.line	198	jmp            0   l28
+.line	199	gettable      r4    r1    k0 ; k0 = "skill_atk2_affected_" (truncated)
+.line	199	gettable      r4    r4    r2
+.line	200	test          r4     1
+.line	200	jmp            0   l28
+.line	201	self          r5    r2    k1 ; k1 = "take_damage"
+.line	201	gettable      r7    r1    k2 ; k2 = "damage"
+.line	201	call          r5     3     2
+.line	202	test          r5     0
+.line	202	jmp            0   l28
+.line	203	self          r6    r2    k3 ; k3 = "hurt"
+.line	203	call          r6     2     1
+.line	204	self          r6    r2    k4 ; k4 = "add_effect"
+.line	204	newtable      r8     0     1
+.line	204	gettabup      r9    u0    k6 ; k6 = "Defs"
+.line	204	gettable      r9    r9    k7 ; k7 = "effects"
+.line	204	gettable      r9    r9    k8 ; k8 = "by_name"
+.line	204	gettable      r9    r9    k9 ; k9 = "hit_snd_magic_dmg_3"
+.line	204	settable      r8    k5    r9 ; k5 = "def"
+.line	204	call          r6     3     1
+.line	205	gettable      r6    r1    k0 ; k0 = "skill_atk2_affected_" (truncated)
+.line	205	settable      r6    r2   k10 ; k10 = true
+.label	l28
+.line	209	return        r3     2
+.line	210	return        r0     1
+
+.function	main/f9
+
+.linedefined	212
+.lastlinedefined	221
+.numparams	3
+.is_vararg	0
+.maxstacksize	6
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.constant	k0	"reflection"
+.constant	k1	"position"
+.constant	k2	1
+.constant	k3	"end_x"
+.constant	k4	"terminate"
+
+.line	213	move          r3    r0
+.line	213	move          r4    r1
+.line	213	move          r5    r2
+.line	213	call          r3     3     1
+.line	215	gettable      r3    r1    k0 ; k0 = "reflection"
+.line	215	test          r3     1
+.line	215	jmp            0   l13
+.line	215	gettable      r3    r1    k1 ; k1 = "position"
+.line	215	gettable      r3    r3    k2 ; k2 = 1
+.line	215	gettable      r4    r1    k3 ; k3 = "end_x"
+.line	215	lt             1    r4    r3
+.line	215	jmp            0   l21
+.label	l13
+.line	216	gettable      r3    r1    k0 ; k0 = "reflection"
+.line	216	test          r3     0
+.line	216	jmp            0   l24
+.line	216	gettable      r3    r1    k1 ; k1 = "position"
+.line	216	gettable      r3    r3    k2 ; k2 = 1
+.line	216	gettable      r4    r1    k3 ; k3 = "end_x"
+.line	216	lt             0    r3    r4
+.line	216	jmp            0   l24
+.label	l21
+.line	217	self          r3    r1    k4 ; k4 = "terminate"
+.line	217	call          r3     2     1
+.line	218	return        r0     1
+.label	l24
+.line	221	return        r0     1
+
+.function	main/f10
+
+.linedefined	223
+.lastlinedefined	266
+.numparams	4
+.is_vararg	0
+.maxstacksize	15
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+.upvalue	null	0	true
+.upvalue	null	13	true
+.upvalue	null	12	true
+
+.constant	k0	"unit"
+.constant	k1	"def"
+.constant	k2	"script_args"
+.constant	k3	2
+.constant	k4	"common"
+.constant	k5	"copy"
+.constant	k6	"position"
+.constant	k7	"direction"
+.constant	k8	1
+.constant	k9	"affected_camp"
+.constant	k10	"opp_camp"
+.constant	k11	"effect_scale"
+.constant	k12	0.14
+.constant	k13	"effect"
+.constant	k14	"skelet"
+.constant	k15	"sp2_area"
+.constant	k16	"interval"
+.constant	k17	0.1
+.constant	k18	"time"
+.constant	k19	10
+.constant	k20	"z"
+.constant	k21	"reflection"
+.constant	k22	-1
+.constant	k23	"damage_type"
+.constant	k24	"Constants"
+.constant	k25	"magic"
+.constant	k26	"field"
+.constant	k27	"hp"
+.constant	k28	"amount"
+.constant	k29	"source"
+.constant	k30	"caster"
+.constant	k31	"velocity"
+.constant	k32	400
+.constant	k33	0
+.constant	k34	"end_x"
+.constant	k35	"aoe"
+.constant	k36	80
+.constant	k37	"step"
+.constant	k38	"skill_atk2_affected_units"
+.constant	k39	"damage"
+.constant	k40	"create"
+.constant	k41	"update"
+.constant	k42	"override_method"
+.constant	k43	"take_effect_on"
+.constant	k44	"battle"
+.constant	k45	"add_area"
+
+.line	224	move          r4    r0
+.line	224	move          r5    r1
+.line	224	move          r6    r2
+.line	224	move          r7    r3
+.line	224	call          r4     4     1
+.line	226	gettable      r4    r1    k0 ; k0 = "unit"
+.line	227	gettable      r5    r1    k1 ; k1 = "def"
+.line	227	gettable      r5    r5    k2 ; k2 = "script_args"
+.line	227	gettable      r5    r5    k3 ; k3 = 2
+.line	229	gettabup      r6    u0    k4 ; k4 = "common"
+.line	229	gettable      r6    r6    k5 ; k5 = "copy"
+.line	229	gettable      r7    r4    k6 ; k6 = "position"
+.line	229	call          r6     2     2
+.line	230	gettable      r7    r4    k7 ; k7 = "direction"
+.line	230	mul           r7    r7    r5
+.line	230	gettable      r8    r6    k8 ; k8 = 1
+.line	230	add           r7    r7    r8
+.line	232	newtable      r8     0     0
+.line	233	gettable      r9    r4   k10 ; k10 = "opp_camp"
+.line	233	settable      r8    k9    r9 ; k9 = "affected_camp"
+.line	234	settable      r8    k6    r6 ; k6 = "position"
+.line	235	settable      r8   k11   k12 ; k12 = 0.14
+.line	236	gettable      r9    r1    k0 ; k0 = "unit"
+.line	236	gettable      r9    r9    k1 ; k1 = "def"
+.line	236	gettable      r9    r9   k14 ; k14 = "skelet"
+.line	236	gettabup      r9    u1    r9
+.line	236	gettable      r9    r9   k15 ; k15 = "sp2_area"
+.line	236	settable      r8   k13    r9 ; k13 = "effect"
+.line	237	settable      r8   k16   k17 ; k17 = 0.1
+.line	238	settable      r8   k18   k19 ; k19 = 10
+.line	239	settable      r8   k20    k8 ; k8 = 1
+.line	241	gettable      r9    r4    k7 ; k7 = "direction"
+.line	241	eq             1    r9   k22 ; k22 = -1
+.line	241	jmp            0   l36
+.line	241	loadbool      r9     0     1
+.label	l36
+.line	241	loadbool      r9     1     0
+.line	241	settable      r8   k21    r9 ; k21 = "reflection"
+.line	244	newtable      r9     0     4
+.line	245	gettabup     r10    u0   k24 ; k24 = "Constants"
+.line	245	gettable     r10   r10   k23 ; k23 = "damage_type"
+.line	245	gettable     r10   r10   k25 ; k25 = "magic"
+.line	245	settable      r9   k23   r10 ; k23 = "damage_type"
+.line	246	settable      r9   k26   k27 ; k27 = "hp"
+.line	247	gettable     r10    r1    k1 ; k1 = "def"
+.line	247	gettable     r10   r10    k2 ; k2 = "script_args"
+.line	247	gettable     r10   r10    k8 ; k8 = 1
+.line	247	settable      r9   k28   r10 ; k28 = "amount"
+.line	248	settable      r9   k29    r4 ; k29 = "source"
+.line	251	newtable     r10     0     8
+.line	252	settable     r10   k30    r4 ; k30 = "caster"
+.line	253	gettable     r11    r1    k0 ; k0 = "unit"
+.line	253	gettable     r11   r11    k7 ; k7 = "direction"
+.line	253	settable     r10    k7   r11 ; k7 = "direction"
+.line	254	newtable     r11     2     0
+.line	254	gettable     r12    r1    k0 ; k0 = "unit"
+.line	254	gettable     r12   r12    k7 ; k7 = "direction"
+.line	254	mul          r12   r12   k32 ; k32 = 400
+.line	254	loadk        r13   k33 ; k33 = 0
+.line	254	setlist      r11     2     1
+.line	254	settable     r10   k31   r11 ; k31 = "velocity"
+.line	255	settable     r10   k34    r7 ; k34 = "end_x"
+.line	256	settable     r10   k35   k36 ; k36 = 80
+.line	257	settable     r10   k37   k33 ; k33 = 0
+.line	258	newtable     r11     0     0
+.line	258	settable     r10   k38   r11 ; k38 = "skill_atk2_affected_" (truncated)
+.line	259	settable     r10   k39    r9 ; k39 = "damage"
+.line	262	gettabup     r11    u2   k40 ; k40 = "create"
+.line	262	move         r12    r4
+.line	262	move         r13    r8
+.line	262	move         r14   r10
+.line	262	call         r11     4     2
+.line	263	gettabup     r12    u0   k42 ; k42 = "override_method"
+.line	263	gettable     r13   r11   k41 ; k41 = "update"
+.line	263	getupval     r14    u3
+.line	263	call         r12     3     2
+.line	263	settable     r11   k41   r12 ; k41 = "update"
+.line	264	gettabup     r12    u0   k42 ; k42 = "override_method"
+.line	264	gettable     r13   r11   k43 ; k43 = "take_effect_on"
+.line	264	getupval     r14    u4
+.line	264	call         r12     3     2
+.line	264	settable     r11   k43   r12 ; k43 = "take_effect_on"
+.line	265	gettable     r12    r4   k44 ; k44 = "battle"
+.line	265	self         r12   r12   k45 ; k45 = "add_area"
+.line	265	move         r14   r11
+.line	265	call         r12     3     1
+.line	266	return        r0     1
+
+.function	main/f11
+
+.linedefined	270
+.lastlinedefined	272
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.constant	k0	2
+
+.line	271	loadk         r2    k0 ; k0 = 2
+.line	271	return        r2     2
+.line	272	return        r0     1
+
+.function	main/f12
+
+.linedefined	274
+.lastlinedefined	285
+.numparams	4
+.is_vararg	0
+.maxstacksize	11
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	2	true
+
+.constant	k0	"affected_units"
+.constant	k1	"target_list"
+.constant	k2	"attack_counter"
+.constant	k3	0
+.constant	k4	"unit"
+.constant	k5	"Defs"
+.constant	k6	"buffs"
+.constant	k7	"by_id"
+.constant	k8	"create"
+.constant	k9	"add_buff"
+.constant	k10	"orig_position"
+.constant	k11	"position"
+.constant	k12	1
+.constant	k13	2
+.constant	k14	"init_dir"
+.constant	k15	"direction"
+
+.line	275	move          r4    r0
+.line	275	move          r5    r1
+.line	275	move          r6    r2
+.line	275	move          r7    r3
+.line	275	call          r4     4     1
+.line	276	newtable      r4     0     0
+.line	276	settable      r1    k0    r4 ; k0 = "affected_units"
+.line	277	newtable      r4     0     0
+.line	277	settable      r1    k1    r4 ; k1 = "target_list"
+.line	278	settable      r1    k2    k3 ; k3 = 0
+.line	279	gettable      r4    r1    k4 ; k4 = "unit"
+.line	280	gettabup      r5    u0    k5 ; k5 = "Defs"
+.line	280	gettable      r5    r5    k6 ; k6 = "buffs"
+.line	280	gettable      r5    r5    k7 ; k7 = "by_id"
+.line	280	getupval      r6    u1
+.line	280	gettable      r5    r5    r6
+.line	281	gettabup      r6    u2    k8 ; k8 = "create"
+.line	281	move          r7    r5
+.line	281	move          r8    r4
+.line	281	move          r9    r4
+.line	281	call          r6     4     2
+.line	282	self          r7    r4    k9 ; k9 = "add_buff"
+.line	282	move          r9    r6
+.line	282	move         r10    r4
+.line	282	call          r7     4     1
+.line	283	newtable      r7     2     0
+.line	283	gettable      r8    r4   k11 ; k11 = "position"
+.line	283	gettable      r8    r8   k12 ; k12 = 1
+.line	283	gettable      r9    r4   k11 ; k11 = "position"
+.line	283	gettable      r9    r9   k13 ; k13 = 2
+.line	283	setlist       r7     2     1
+.line	283	settable      r4   k10    r7 ; k10 = "orig_position"
+.line	284	gettable      r7    r4   k15 ; k15 = "direction"
+.line	284	settable      r1   k14    r7 ; k14 = "init_dir"
+.line	285	return        r0     1
+
+.function	main/f13
+
+.linedefined	287
+.lastlinedefined	308
+.numparams	4
+.is_vararg	0
+.maxstacksize	13
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.constant	k0	"unit"
+.constant	k1	"target"
+.constant	k2	"attack_counter"
+.constant	k3	1
+.constant	k4	3
+.constant	k5	"set_position_near_target"
+.constant	k6	65
+.constant	k7	100
+.constant	k8	5
+.constant	k9	"direction"
+.constant	k10	"init_dir"
+.constant	k11	"position"
+.constant	k12	"orig_position"
+.constant	k13	nil
+
+.line	288	gettable      r4    r1    k0 ; k0 = "unit"
+.line	289	gettable      r5    r1    k1 ; k1 = "target"
+.line	290	gettable      r6    r1    k2 ; k2 = "attack_counter"
+.line	292	eq             1    r6    k3 ; k3 = 1
+.line	292	jmp            0    l8
+.line	292	eq             0    r6    k4 ; k4 = 3
+.line	292	jmp            0   l17
+.label	l8
+.line	293	test          r5     0
+.line	293	jmp            0   l38
+.line	294	self          r7    r4    k5 ; k5 = "set_position_near_ta" (truncated)
+.line	294	move          r9    r5
+.line	294	loadk        r10    k6 ; k6 = 65
+.line	294	loadk        r11    k3 ; k3 = 1
+.line	294	loadk        r12    k7 ; k7 = 100
+.line	294	call          r7     6     1
+.line	295	jmp            0   l38
+.label	l17
+.line	296	eq             0    r6    k8 ; k8 = 5
+.line	296	jmp            0   l28
+.line	297	gettable      r7    r1   k10 ; k10 = "init_dir"
+.line	297	test          r7     1
+.line	297	jmp            0   l23
+.line	297	gettable      r7    r4    k9 ; k9 = "direction"
+.label	l23
+.line	297	settable      r4    k9    r7 ; k9 = "direction"
+.line	298	gettable      r7    r4   k12 ; k12 = "orig_position"
+.line	298	settable      r4   k11    r7 ; k11 = "position"
+.line	299	settable      r1   k10   k13 ; k13 = nil
+.line	299	jmp            0   l38
+.label	l28
+.line	301	loadnil       r7     0
+.line	302	test          r5     0
+.line	302	jmp            0   l32
+.line	303	gettable      r7    r5   k11 ; k11 = "position"
+.label	l32
+.line	305	move          r8    r0
+.line	305	move          r9    r1
+.line	305	move         r10    r7
+.line	305	move         r11    r3
+.line	305	call          r8     4     2
+.line	306	settable      r1    k1   k13 ; k13 = nil
+.label	l38
+.line	308	return        r0     1
+
+.function	main/f14
+
+.linedefined	310
+.lastlinedefined	313
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.upvalue	null	1	true
+
+.constant	k0	"unit"
+.constant	k1	"remove_buff_by_id"
+
+.line	311	gettable      r2    r1    k0 ; k0 = "unit"
+.line	311	self          r2    r2    k1 ; k1 = "remove_buff_by_id"
+.line	311	getupval      r4    u0
+.line	311	call          r2     3     1
+.line	312	move          r2    r0
+.line	312	move          r3    r1
+.line	312	call          r2     2     1
+.line	313	return        r0     1
+
+.function	main/f15
+
+.linedefined	315
+.lastlinedefined	343
+.numparams	3
+.is_vararg	0
+.maxstacksize	14
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"attack_counter"
+.constant	k1	2
+.constant	k2	0
+.constant	k3	"target"
+.constant	k4	"unit"
+.constant	k5	"get_affected_camp"
+.constant	k6	"affected_camp"
+.constant	k7	"ipairs"
+.constant	k8	"buff_effects"
+.constant	k9	"untargetable"
+.constant	k10	"Engine"
+.constant	k11	"calc_distance_linear"
+.constant	k12	"position"
+.constant	k13	"affected_units"
+.constant	k14	"table"
+.constant	k15	"insert"
+.constant	k16	"target_list"
+.constant	k17	"time"
+.constant	k18	"distance"
+.constant	k19	"sort"
+.constant	k20	1
+
+.line	316	gettable      r3    r1    k0 ; k0 = "attack_counter"
+.line	316	mod           r3    r3    k1 ; k1 = 2
+.line	316	eq             0    r3    k2 ; k2 = 0
+.line	316	jmp            0    l7
+.line	317	gettable      r3    r1    k3 ; k3 = "target"
+.line	317	return        r3     2
+.label	l7
+.line	320	gettable      r3    r1    k4 ; k4 = "unit"
+.line	320	self          r3    r3    k5 ; k5 = "get_affected_camp"
+.line	320	self          r5    r1    k6 ; k6 = "affected_camp"
+.line	320	call          r5     2     0
+.line	320	call          r3     0     2
+.line	321	gettabup      r4    u0    k7 ; k7 = "ipairs"
+.line	321	move          r5    r3
+.line	321	call          r4     2     4
+.line	321	jmp            0   l42
+.label	l16
+.line	322	gettable      r9    r1    k4 ; k4 = "unit"
+.line	322	eq             1    r8    r9
+.line	322	jmp            0   l42
+.line	322	gettable      r9    r8    k8 ; k8 = "buff_effects"
+.line	322	gettable      r9    r9    k9 ; k9 = "untargetable"
+.line	322	test          r9     1
+.line	322	jmp            0   l42
+.line	323	gettabup      r9    u0   k10 ; k10 = "Engine"
+.line	323	gettable      r9    r9   k11 ; k11 = "calc_distance_linear"
+.line	323	gettable     r10    r8   k12 ; k12 = "position"
+.line	323	gettable     r11    r1    k4 ; k4 = "unit"
+.line	323	gettable     r11   r11   k12 ; k12 = "position"
+.line	323	call          r9     3     2
+.line	324	gettable     r10    r1   k13 ; k13 = "affected_units"
+.line	324	gettable     r10   r10    r8
+.line	324	test         r10     1
+.line	324	jmp            0   l34
+.line	324	loadk        r10    k2 ; k2 = 0
+.label	l34
+.line	325	gettabup     r11    u0   k14 ; k14 = "table"
+.line	325	gettable     r11   r11   k15 ; k15 = "insert"
+.line	325	gettable     r12    r1   k16 ; k16 = "target_list"
+.line	325	newtable     r13     0     3
+.line	325	settable     r13   k17   r10 ; k17 = "time"
+.line	325	settable     r13   k18    r9 ; k18 = "distance"
+.line	325	settable     r13    k4    r8 ; k4 = "unit"
+.line	325	call         r11     3     1
+.label	l42
+.line	321	tforcall      r4     2
+.line	321	tforloop      r6   l16
+.line	329	gettabup      r4    u0   k14 ; k14 = "table"
+.line	329	gettable      r4    r4   k19 ; k19 = "sort"
+.line	329	gettable      r5    r1   k16 ; k16 = "target_list"
+.line	334	closure       r6    f0
+.line	329	call          r4     3     1
+.line	336	gettable      r4    r1   k16 ; k16 = "target_list"
+.line	336	gettable      r4    r4   k20 ; k20 = 1
+.line	337	test          r4     0
+.line	337	jmp            0   l67
+.line	338	gettable      r5    r1   k13 ; k13 = "affected_units"
+.line	338	gettable      r6    r4    k4 ; k4 = "unit"
+.line	338	gettable      r7    r1   k13 ; k13 = "affected_units"
+.line	338	gettable      r8    r4    k4 ; k4 = "unit"
+.line	338	gettable      r7    r7    r8
+.line	338	test          r7     1
+.line	338	jmp            0   l61
+.line	338	loadk         r7    k2 ; k2 = 0
+.label	l61
+.line	338	add           r7    r7   k20 ; k20 = 1
+.line	338	settable      r5    r6    r7
+.line	339	gettable      r5    r4    k4 ; k4 = "unit"
+.line	339	settable      r1    k3    r5 ; k3 = "target"
+.line	340	gettable      r5    r1    k3 ; k3 = "target"
+.line	340	return        r5     2
+.label	l67
+.line	342	gettable      r5    r1    k3 ; k3 = "target"
+.line	342	return        r5     2
+.line	343	return        r0     1
+
+.function	main/f15/f0
+
+.linedefined	329
+.lastlinedefined	334
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.constant	k0	"time"
+.constant	k1	"distance"
+
+.line	330	gettable      r2    r0    k0 ; k0 = "time"
+.line	330	gettable      r3    r1    k0 ; k0 = "time"
+.line	330	eq             0    r2    r3
+.line	330	jmp            0   l12
+.line	331	gettable      r2    r0    k1 ; k1 = "distance"
+.line	331	gettable      r3    r1    k1 ; k1 = "distance"
+.line	331	lt             1    r2    r3
+.line	331	jmp            0   l10
+.line	331	loadbool      r2     0     1
+.label	l10
+.line	331	loadbool      r2     1     0
+.line	331	return        r2     2
+.label	l12
+.line	333	gettable      r2    r0    k0 ; k0 = "time"
+.line	333	gettable      r3    r1    k0 ; k0 = "time"
+.line	333	lt             1    r2    r3
+.line	333	jmp            0   l17
+.line	333	loadbool      r2     0     1
+.label	l17
+.line	333	loadbool      r2     1     0
+.line	333	return        r2     2
+.line	334	return        r0     1
+
+.function	main/f16
+
+.linedefined	345
+.lastlinedefined	353
+.numparams	4
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.constant	k0	"attack_counter"
+.constant	k1	2
+.constant	k2	"def"
+.constant	k3	"script_args"
+.constant	k4	1
+
+.line	346	move          r4    r0
+.line	346	move          r5    r1
+.line	346	move          r6    r2
+.line	346	move          r7    r3
+.line	346	call          r4     4     3
+.line	348	gettable      r6    r1    k0 ; k0 = "attack_counter"
+.line	348	lt             0    k1    r6 ; k1 = 2
+.line	348	jmp            0   l13
+.line	349	gettable      r6    r1    k2 ; k2 = "def"
+.line	349	gettable      r6    r6    k3 ; k3 = "script_args"
+.line	349	gettable      r6    r6    k4 ; k4 = 1
+.line	349	mul           r4    r4    r6
+.label	l13
+.line	352	move          r6    r4
+.line	352	move          r7    r5
+.line	352	return        r6     3
+.line	353	return        r0     1
+
+.function	main/f17
+
+.linedefined	355
+.lastlinedefined	357
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.constant	k0	1
+
+.line	356	loadk         r2    k0 ; k0 = 1
+.line	356	return        r2     2
+.line	357	return        r0     1
+
+.function	main/f18
+
+.linedefined	359
+.lastlinedefined	370
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.upvalue	null	0	false
+.upvalue	null	3	true
+
+.constant	k0	"def"
+.constant	k1	"skelet"
+.constant	k2	"skills"
+.constant	k3	"HeroSlayer_atk"
+.constant	k4	"common"
+.constant	k5	"wraptable"
+.constant	k6	"tile_art"
+.constant	k7	"atk_bullet"
+.constant	k8	"scale"
+.constant	k9	"atk_bullet_scale"
+
+.line	360	move          r2    r0
+.line	360	move          r3    r1
+.line	360	call          r2     2     1
+.line	361	gettable      r2    r1    k0 ; k0 = "def"
+.line	361	gettable      r2    r2    k1 ; k1 = "skelet"
+.line	362	gettable      r3    r1    k2 ; k2 = "skills"
+.line	362	gettable      r3    r3    k3 ; k3 = "HeroSlayer_atk"
+.line	364	test          r3     0
+.line	364	jmp            0   l22
+.line	365	gettabup      r4    u0    k4 ; k4 = "common"
+.line	365	gettable      r4    r4    k5 ; k5 = "wraptable"
+.line	365	gettable      r5    r3    k0 ; k0 = "def"
+.line	365	newtable      r6     0     2
+.line	366	gettabup      r7    u1    r2
+.line	366	gettable      r7    r7    k7 ; k7 = "atk_bullet"
+.line	366	settable      r6    k6    r7 ; k6 = "tile_art"
+.line	367	gettabup      r7    u1    r2
+.line	367	gettable      r7    r7    k9 ; k9 = "atk_bullet_scale"
+.line	367	settable      r6    k8    r7 ; k8 = "scale"
+.line	365	call          r4     3     2
+.line	368	settable      r3    k0    r4 ; k0 = "def"
+.label	l22
+.line	370	return        r0     1
+
+.function	main/f19
+
+.linedefined	374
+.lastlinedefined	378
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+.source	"@shared/gamedata/scripts/HeroSlayer.lua"
+
+.upvalue	null	3	true
+
+.constant	k0	"unit"
+.constant	k1	"def"
+.constant	k2	"skelet"
+.constant	k3	"load_art"
+.constant	k4	"atk_bullet"
+
+.line	375	move          r3    r0
+.line	375	move          r4    r1
+.line	375	move          r5    r2
+.line	375	call          r3     3     1
+.line	376	gettable      r3    r1    k0 ; k0 = "unit"
+.line	376	gettable      r3    r3    k1 ; k1 = "def"
+.line	376	gettable      r3    r3    k2 ; k2 = "skelet"
+.line	377	self          r4    r2    k3 ; k3 = "load_art"
+.line	377	gettabup      r6    u0    r3
+.line	377	gettable      r6    r6    k4 ; k4 = "atk_bullet"
+.line	377	call          r4     3     1
+.line	378	return        r0     1
+

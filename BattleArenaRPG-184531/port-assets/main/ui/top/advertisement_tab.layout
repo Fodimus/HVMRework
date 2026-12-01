@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="Widget" skin="PanelEmpty" position="0 0 476 308">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="XScrollList" skin="nx_common_v_list" position="8 28 468 270" name="scroll_w">
+			<Property key="ItemSize" value="38" />
+		</Widget>
+		<Widget type="AnimatedWidget" skin="nx_common_busy" position="204 150 64 64" style="Overlapped" align="Center" name="busy" />
+		<Widget type="XButton" skin="nx_common_green_button" position="185 270 110 28" name="send" style="Overlapped">
+			<Property key="Caption" value="#{commander_message.send}" />
+			<Property key="InheritsPick" value="false" />
+			<Property key="Visible" value="false" />
+		</Widget>
+	</Widget>
+</MyGUI>

@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="AnimatedWidget" skin="PanelEmpty" style="Overlapped" position="0 0 228 35" name="cell">
+		<Property key="InheritsPick" value="true" />
+		<Widget type="MultistateWidget" skin="nx_common_panel_mult" style="Overlapped" position="0 0 228 35" name="bg">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="PanelEmpty" position="3 1 35 35">
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Widget type="Widget" skin="nx_player_cell_35" position="0 0 35 35" name="user_icon" />
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h2" position="40 10 80 14" name="user_name">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="130 5 74 24" name="war_leader">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{clanwar.wnd.divisions_war_leader}" />
+				<Property key="WordWrap" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="Visible" value="false" />
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#382c18" />
+			</Widget>
+			<Widget type="TextWidget" skin="ng_label_autosize" position="130 5 74 24" name="status_lb">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="FontName" value="ng_main_12_ol" />
+				<Property key="TextOutlineColour" value="#382c18" />
+			</Widget>
+			<Widget type="XButton" skin="nx_common_big_pointer_right" position="210 5 15 25" name="move" align="Top Left" style="Overlapped">
+				<UserString key="ClickSound" value="tap_gui" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

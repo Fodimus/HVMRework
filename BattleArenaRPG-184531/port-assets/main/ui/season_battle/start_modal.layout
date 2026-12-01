@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="PanelEmpty" position="0 0 400 310" style="Overlapped" layer="Modal" align="Center" name="_Main">
+		<UserString key="OnBackPressed" value="close" />
+		<UserString key="OnOutsidePressed" value="close" />
+		<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="0 0 400 310" align="Stretch" name="background">
+			<OverrideType value="DelayedImageWidget" />
+		</Widget>
+		<Widget type="Widget" skin="action_hero_deal_frame_2" position="0 0 400 310" align="Stretch" style="Overlapped" name="content">
+			<Widget type="Widget" skin="PanelEmpty" position="0 0 400 44" align="Top HStretch" name="header_container">
+				<Widget type="Widget" skin="nx_header_gradient" position="3 3 393 37" align="HCenter VCenter" name="header_line" />
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="7 6 32 32" style="Overlapped" name="item_animation">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="7 6 32 32" align="Left VCenter" style="Overlapped" name="season_icon">
+					<Property key="Image" value="icons.season_battle.golden_pass" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h1" position="3 3 393 37" align="Stretch" name="header_text">
+					<Property key="Caption" value="#{action.season_battle.anonce.title}" />
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+				<Widget type="XButton" skin="nx_common_button_close" position="365 7 25 26" align="Right VCenter" style="Overlapped" name="close">
+					<UserString key="Event" value="close" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="4 44 70 26" name="timer_panel">
+				<Widget type="ImageWidget" skin="ng_common_image_keep_aspect" position="5 5 16 16">
+					<Property key="InheritsPick" value="true" />
+					<Property key="Image" value="icons.clock_battle_icon" />
+				</Widget>
+				<Widget type="TextBox" skin="nx_label_h3_blue" position="22 0 38 24" name="timer_label">
+					<Property key="TextAlign" value="Center" />
+				</Widget>
+			</Widget>
+			<Widget type="TextBox" skin="nx_label_h3_ol_autosize" position="75 189 241 11" align="Left Top" name="text">
+				<Property key="Caption" value="#{season_battle.pass.reward_header}" />
+				<Property key="TextAlign" value="Center" />
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="108 40 206 190" name="hero_container">
+				<Property key="Visible" value="false" />
+				<Widget type="MaskTextWidget" skin="nx_label_h3" position="10 9 185 15" name="hero_name" align="Top Center">
+					<Property key="TextAlign" value="Center VCenter" />
+				</Widget>
+				<Widget type="SceneObjectWidget" skin="ng_common_object" position="80 73 32 32" style="Overlapped" name="item_animation">
+					<Property key="Depth" value="1" />
+				</Widget>
+				<Widget type="Widget" skin="PanelEmpty" position="7 24 193 137" name="tap_hero" style="Overlapped">
+					<Property key="NeedMouse" value="true" />
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="21 22 144 127" name="anim_scene_w">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Depth" value="2" />
+					</Widget>
+					<Widget type="SceneObjectWidget" skin="ng_common_object" position="21 22 144 127" align="Top Left" name="hero_scene">
+						<Property key="NeedMouse" value="false" />
+						<Property key="InheritsPick" value="true" />
+						<Property key="Depth" value="1" />
+					</Widget>
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="7 98 193 104" align="Stretch" name="platform_glow">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+				<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="44 124 111 52" align="Stretch" name="hero_platform">
+					<OverrideType value="DelayedImageWidget" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="43 201 310 50" align="HCenter VCenter" style="Overlapped" name="list_container">
+				<Property key="InheritsPick" value="true" />
+				<Widget type="XScrollList" skin="nx_common_h_list" position="0 0 310 50" align="Stretch" name="scroll_list" style="Overlapped">
+					<Property key="VisibleHScroll" value="false" />
+					<Widget type="Widget" skin="PanelEmpty" position="0 0 310 50" name="scroll_content" style="Overlapped">
+						<Property key="InheritsPick" value="true" />
+					</Widget>
+				</Widget>
+				<Widget type="Widget" skin="nx_list_v_gradient" position="0 0 310 50" align="Stretch" name="list_gradient">
+					<Property key="InheritsPick" value="false" />
+					<Property key="NeedMouse" value="false" />
+					<Widget type="Widget" skin="nx_stroke_gradient" position="0 -1 310 11" align="Top HStretch" name="stroke_gradient_up" />
+					<Widget type="Widget" skin="nx_stroke_gradient" position="0 47 310 11" align="Bottom HStretch" name="stroke_gradient_down" />
+				</Widget>
+			</Widget>
+			<Widget type="Widget" skin="PanelEmpty" position="0 257 400 52" align="Bottom HStretch" name="button_container">
+				<Widget type="XButton" skin="nx_common_gold_button" position="152 4 95 30" style="Overlapped" align="Left Top" name="buy_btn" />
+				<Widget type="TextBox" skin="nx_label_h5" position="163 35 74 14" align="Left Top" name="vip_text">
+					<Property key="TextAlign" value="Center" />
+					<Property key="TextColour" value="#ffd700" />
+				</Widget>
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

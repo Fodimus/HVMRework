@@ -1,0 +1,210 @@
+<?xml version="1.0"?>
+<MyGUI type="Resource">
+	<Resource type="ResourceLayout" name="ng_label" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutosizeSkin" position="20 20 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Default" />
+			<Property key="FontName" value="ng_main_12" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="0 0 0 0.7" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_label_autosize" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutosizeSkin" position="0 0 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="NeedKey" value="false" />
+			<Property key="TextAlign" value="Default" />
+			<Property key="FontName" value="ng_main_12" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="0 0 0 0.7" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_label_13" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxSkin" position="20 20 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="NeedKey" value="false" />
+			<Property key="FontName" value="ng_main_13" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="0 0 0 0.7" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_label_14" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxSkin" position="20 20 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="NeedKey" value="false" />
+			<Property key="FontName" value="ng_main_14" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="0 0 0 0.7" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_label_14_autosize" version="3.2.0">
+		<Widget type="Widget" skin="TextBoxAutosizeSkin" position="20 20 16 16" name="Root">
+			<Property key="NeedMouse" value="false" />
+			<Property key="NeedKey" value="false" />
+			<Property key="FontName" value="ng_main_14" />
+			<Property key="TextColour" value="1 1 1" />
+			<Property key="TextShadowColour" value="0 0 0 0.7" />
+			<UserString key="LE_TargetWidgetType" value="TextBox" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_common_hp_progress" version="3.2.0">
+		<Widget type="ProgressBar" skin="ng_common_hp_bg_red" position="0 0 40 11" name="Root">
+			<Property key="TrackColour" value="#50FF47" />
+			<Property key="FlowDirection" value="LeftToRight" />
+			<Property key="Range" value="100" />
+			<Property key="RangePosition" value="50" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="10" />
+			<UserString key="TrackSkin" value="ng_common_hp_fill" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_common_mp_progress" version="3.2.0">
+		<Widget type="ProgressBar" skin="ng_common_hp_bg_red" position="0 0 40 11" name="Root">
+			<Property key="TrackColour" value="#F9F10B" />
+			<Property key="FlowDirection" value="LeftToRight" />
+			<Property key="Range" value="100" />
+			<Property key="RangePosition" value="50" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="10" />
+			<UserString key="TrackSkin" value="ng_common_hp_fill" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_common_hp_progress_mini" version="3.2.0">
+		<Widget type="ProgressBar" skin="ng_common_hp_bg_mini" position="0 0 20 7" name="Root">
+			<Property key="TrackColour" value="#50FF47" />
+			<Property key="FlowDirection" value="LeftToRight" />
+			<Property key="Range" value="100" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="10" />
+			<UserString key="TrackSkin" value="ng_common_progress_fill_mini" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_common_mp_progress_mini" version="3.2.0">
+		<Widget type="ProgressBar" skin="ng_common_mp_bg_mini" position="0 0 20 7" name="Root">
+			<Property key="TrackColour" value="#F9F10B" />
+			<Property key="FlowDirection" value="LeftToRight" />
+			<Property key="Range" value="100" />
+			<UserString key="TrackFill" value="true" />
+			<UserString key="TrackMin" value="10" />
+			<UserString key="TrackSkin" value="ng_common_progress_fill_mini" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_common_gold_label" version="3.2.0">
+		<Widget type="MaskTextWidget" skin="ng_common_vip_label_skin" position="0 0 16 16" name="Root">
+			<Property key="FontName" value="ng_main_13_ol_sh" />
+			<Property key="TextOutlineColour" value="#000400" />
+			<Property key="TextShadowColour" value="#000400" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextureBase" value="ui/common/gold_texture.nxi" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_header_gold_label" version="3.2.0">
+		<Widget type="MaskTextWidget" skin="ng_common_vip_label_skin" position="0 0 20 20" name="Root">
+			<Property key="FontName" value="ng_main_24_ol_sh" />
+			<Property key="TextOutlineColour" value="#38270a" />
+			<Property key="TextShadowColour" value="#38270a" />
+			<Property key="TextEffectColour" value="#ffffff" />
+			<Property key="TextureBase" value="ui/common/gold_texture.nxi" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontHeight" value="32" />
+			<UserString key="LE_TargetWidgetType" value="MaskTextWidget" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_header_blue_label" version="3.2.0">
+		<Widget type="MaskTextWidget" skin="ng_common_vip_label_skin" position="0 0 20 20" name="Root">
+			<Property key="FontName" value="ng_main_24_ol_sh" />
+			<Property key="TextOutlineColour" value="#04305a" />
+			<Property key="TextShadowColour" value="#04305a" />
+			<Property key="TextEffectColour" value="#ffffff" />
+			<Property key="TextureBase" value="ui/common/angle_silver_01.nxi" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontHeight" value="32" />
+			<UserString key="LE_TargetWidgetType" value="MaskTextWidget" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_header_green_label" version="3.2.0">
+		<Widget type="MaskTextWidget" skin="ng_common_vip_label_skin" position="0 0 20 20" name="Root">
+			<Property key="FontName" value="ng_main_24_ol_sh" />
+			<Property key="TextOutlineColour" value="#034501" />
+			<Property key="TextShadowColour" value="#034501" />
+			<Property key="TextEffectColour" value="#ffffff" />
+			<Property key="TextureBase" value="ui/common/angle_green_01.nxi" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="FontHeight" value="32" />
+			<UserString key="LE_TargetWidgetType" value="MaskTextWidget" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_dark_blue_label" version="3.2.0">
+		<Widget type="MaskTextWidget" skin="ng_common_vip_label_skin" position="0 0 16 16" name="Root">
+			<Property key="FontName" value="ng_main_12_bsh" />
+			<Property key="TextShadowColour" value="#00142a" />
+			<Property key="TextAlign" value="Center" />
+			<Property key="TextureBase" value="ui/common/angle_silver_01.nxi" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="ng_checkbox_auto" version="3.2.0">
+		<Widget type="XButton" skin="ng_checkbox_auto_label" position="0 0 25 17" name="Root">
+			<Widget type="Widget" skin="ng_settings_checkbox_bg" position="2 0 17 17" name="bg">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="Widget" skin="nx_common_checkbox_selector_auto" position="0 0 21 17" name="selector">
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+			</Widget>
+			<Property key="TextAlign" value="Left" />
+			<Property key="FontName" value="ng_main_12_ol_new" />
+			<Property key="TextOutlineColour" value="#E49300" />
+		</Widget>
+	</Resource>
+	<Resource type="ResourceLayout" name="multistate_panel_frame" version="3.2.0">
+		<Widget type="MultistateWidget" position="0 0 62 62" name="Root" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="StateVisibleWidget" skin="PanelEmpty" position="0 0 62 62" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal_3 disabled_3" />
+				<Widget type="MaskImageWidget" skin="nx_common_blue_panel_mask" position="0 0 62 62" align="Stretch">
+					<Property key="Texture" value="ui/common/nx_pattern_disable.nxi" />
+					<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="PanelEmpty" position="0 0 62 62" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal_2 disabled_2" />
+				<Widget type="MaskImageWidget" skin="nx_common_blue_panel_mask" position="0 0 62 62" align="Stretch">
+					<Property key="Texture" value="ui/common/nx_pattern_highligt.nxi" />
+					<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_active_frame" position="0 0 62 62" align="Stretch">
+				<Property key="VisibleStates" value="normal_2 disabled_2" />
+				<Property key="NeedMouse" value="false" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsColour" value="false" />
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="PanelEmpty" position="0 0 62 62" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal_1 disabled_1" />
+				<Widget type="MaskImageWidget" skin="nx_common_blue_panel_mask" position="0 0 62 62" align="Stretch">
+					<Property key="Texture" value="ui/common/nx_window_background_pattern.nxi" />
+					<Property key="Shader" value="shaders/pattern_fill.vert;shaders/pattern_fill.frag" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="StateVisibleWidget" skin="nx_common_blue_panel_frame_pushed" position="0 0 62 62" align="Stretch">
+				<Property key="InheritsState" value="true" />
+				<Property key="InheritsPick" value="true" />
+				<Property key="VisibleStates" value="normal_1 disabled_1" />
+			</Widget>
+		</Widget>
+	</Resource>
+</MyGUI>

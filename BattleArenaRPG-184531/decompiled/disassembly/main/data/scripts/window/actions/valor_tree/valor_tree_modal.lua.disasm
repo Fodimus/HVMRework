@@ -1,0 +1,3424 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	32
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"ui.modal_base"
+.constant	k3	"client.context"
+.constant	k4	"model.constants"
+.constant	k5	"model.defs"
+.constant	k6	"utils.animation"
+.constant	k7	"ui.utils"
+.constant	k8	"ui.string"
+.constant	k9	"ui.rewards_fill"
+.constant	k10	"window.season_battle.reward_popup"
+.constant	k11	"window.guild.battle_pass.skin_rnd_reward_popup"
+.constant	k12	"model.commands"
+.constant	k13	"ui.resource_drop_label"
+.constant	k14	"ui.anim.money_get"
+.constant	k15	"client.utils"
+.constant	k16	"class"
+.constant	k17	"name"
+.constant	k18	"valor_tree_modal"
+.constant	k19	"reward_1_1"
+.constant	k20	"id"
+.constant	k21	1
+.constant	k22	"line"
+.constant	k23	"line_0_0"
+.constant	k24	"reward_3_1"
+.constant	k25	2
+.constant	k26	"line_1_1"
+.constant	k27	"reward_2_1"
+.constant	k28	3
+.constant	k29	"line_1_2"
+.constant	k30	"reward_3_2"
+.constant	k31	4
+.constant	k32	"line_1_3"
+.constant	k33	"reward_4_1"
+.constant	k34	5
+.constant	k35	"line_2_2"
+.constant	k36	"reward_5_1"
+.constant	k37	6
+.constant	k38	"line_2_1"
+.constant	k39	"reward_5_2"
+.constant	k40	7
+.constant	k41	"line_2_3"
+.constant	k42	"reward_6_1"
+.constant	k43	8
+.constant	k44	"line_5_1"
+.constant	k45	"reward_6_2"
+.constant	k46	9
+.constant	k47	"lines"
+.constant	k48	"line_5_2"
+.constant	k49	"line_4_1"
+.constant	k50	"line_5_3"
+.constant	k51	"reward_6_3"
+.constant	k52	10
+.constant	k53	"line_5_4"
+.constant	k54	"reward_7_1"
+.constant	k55	11
+.constant	k56	"line_6_1"
+.constant	k57	"line_6_2"
+.constant	k58	"line_6_3"
+.constant	k59	"reward_8_1"
+.constant	k60	12
+.constant	k61	"line_7_1"
+.constant	k62	"next"
+.constant	k63	"line_0_1"
+.constant	k64	0.3
+.constant	k65	0.02
+.constant	k66	"_init"
+.constant	k67	"on_show"
+.constant	k68	"on_show_modal"
+.constant	k69	"get_notcompleted_tree_level"
+.constant	k70	"update"
+.constant	k71	"get_action_info"
+.constant	k72	"update_content"
+.constant	k73	"draw_rewards"
+.constant	k74	"update_rewards"
+.constant	k75	"setup_item"
+.constant	k76	"next_reward_anim"
+.constant	k77	"prev_reward_anim"
+.constant	k78	"alpha_anim_hide"
+.constant	k79	"alpha_anim_show"
+.constant	k80	"add_anim"
+.constant	k81	"update_item"
+.constant	k82	"get_line_state"
+.constant	k83	"click_item"
+.constant	k84	"show_reward_popup"
+.constant	k85	"show_fly_popup"
+.constant	k86	"drop_rewards"
+.constant	k87	"multi_animate_open"
+.constant	k88	"on_close_MouseButtonClick"
+.constant	k89	"on_close"
+.constant	k90	"on_prev_button_MouseButtonClick"
+.constant	k91	"on_nex_button_MouseButtonClick"
+.constant	k92	"set_buttons"
+.constant	k93	"drop_progress"
+.constant	k94	"show_pass"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "ui.modal_base"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "client.context"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "model.constants"
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k0 ; k0 = "require"
+.line	5	loadk         r5    k5 ; k5 = "model.defs"
+.line	5	call          r4     2     2
+.line	6	gettabup      r5    u0    k0 ; k0 = "require"
+.line	6	loadk         r6    k6 ; k6 = "utils.animation"
+.line	6	call          r5     2     2
+.line	7	gettabup      r6    u0    k0 ; k0 = "require"
+.line	7	loadk         r7    k7 ; k7 = "ui.utils"
+.line	7	call          r6     2     2
+.line	8	gettabup      r7    u0    k0 ; k0 = "require"
+.line	8	loadk         r8    k8 ; k8 = "ui.string"
+.line	8	call          r7     2     2
+.line	9	gettabup      r8    u0    k0 ; k0 = "require"
+.line	9	loadk         r9    k9 ; k9 = "ui.rewards_fill"
+.line	9	call          r8     2     2
+.line	10	gettabup      r9    u0    k0 ; k0 = "require"
+.line	10	loadk        r10   k10 ; k10 = "window.season_battle" (truncated)
+.line	10	call          r9     2     2
+.line	11	gettabup     r10    u0    k0 ; k0 = "require"
+.line	11	loadk        r11   k11 ; k11 = "window.guild.battle_" (truncated)
+.line	11	call         r10     2     2
+.line	12	gettabup     r11    u0    k0 ; k0 = "require"
+.line	12	loadk        r12   k12 ; k12 = "model.commands"
+.line	12	call         r11     2     2
+.line	13	gettabup     r12    u0    k0 ; k0 = "require"
+.line	13	loadk        r13   k13 ; k13 = "ui.resource_drop_lab" (truncated)
+.line	13	call         r12     2     2
+.line	14	gettabup     r13    u0    k0 ; k0 = "require"
+.line	14	loadk        r14   k14 ; k14 = "ui.anim.money_get"
+.line	14	call         r13     2     2
+.line	15	gettabup     r14    u0    k0 ; k0 = "require"
+.line	15	loadk        r15   k15 ; k15 = "client.utils"
+.line	15	call         r14     2     2
+.line	17	gettable     r15    r0   k16 ; k16 = "class"
+.line	17	move         r16    r1
+.line	17	call         r15     2     2
+.line	18	settable     r15   k17   k18 ; k18 = "valor_tree_modal"
+.line	20	newtable     r16    12     0
+.line	20	newtable     r17     0     3
+.line	21	settable     r17   k17   k19 ; k19 = "reward_1_1"
+.line	21	settable     r17   k20   k21 ; k21 = 1
+.line	21	settable     r17   k22   k23 ; k23 = "line_0_0"
+.line	21	newtable     r18     0     3
+.line	22	settable     r18   k17   k24 ; k24 = "reward_3_1"
+.line	22	settable     r18   k20   k25 ; k25 = 2
+.line	22	settable     r18   k22   k26 ; k26 = "line_1_1"
+.line	22	newtable     r19     0     3
+.line	24	settable     r19   k17   k27 ; k27 = "reward_2_1"
+.line	24	settable     r19   k20   k28 ; k28 = 3
+.line	24	settable     r19   k22   k29 ; k29 = "line_1_2"
+.line	24	newtable     r20     0     3
+.line	25	settable     r20   k17   k30 ; k30 = "reward_3_2"
+.line	25	settable     r20   k20   k31 ; k31 = 4
+.line	25	settable     r20   k22   k32 ; k32 = "line_1_3"
+.line	25	newtable     r21     0     3
+.line	27	settable     r21   k17   k33 ; k33 = "reward_4_1"
+.line	27	settable     r21   k20   k34 ; k34 = 5
+.line	27	settable     r21   k22   k35 ; k35 = "line_2_2"
+.line	27	newtable     r22     0     3
+.line	29	settable     r22   k17   k36 ; k36 = "reward_5_1"
+.line	29	settable     r22   k20   k37 ; k37 = 6
+.line	29	settable     r22   k22   k38 ; k38 = "line_2_1"
+.line	29	newtable     r23     0     3
+.line	30	settable     r23   k17   k39 ; k39 = "reward_5_2"
+.line	30	settable     r23   k20   k40 ; k40 = 7
+.line	30	settable     r23   k22   k41 ; k41 = "line_2_3"
+.line	30	newtable     r24     0     3
+.line	32	settable     r24   k17   k42 ; k42 = "reward_6_1"
+.line	32	settable     r24   k20   k43 ; k43 = 8
+.line	32	settable     r24   k22   k44 ; k44 = "line_5_1"
+.line	32	newtable     r25     0     3
+.line	33	settable     r25   k17   k45 ; k45 = "reward_6_2"
+.line	33	settable     r25   k20   k46 ; k46 = 9
+.line	33	newtable     r26     3     0
+.line	33	newtable     r27     0     2
+.line	33	settable     r27   k20   k37 ; k37 = 6
+.line	33	settable     r27   k22   k48 ; k48 = "line_5_2"
+.line	33	newtable     r28     0     2
+.line	33	settable     r28   k20   k34 ; k34 = 5
+.line	33	settable     r28   k22   k49 ; k49 = "line_4_1"
+.line	33	newtable     r29     0     2
+.line	33	settable     r29   k20   k40 ; k40 = 7
+.line	33	settable     r29   k22   k50 ; k50 = "line_5_3"
+.line	33	setlist      r26     3     1
+.line	33	settable     r25   k47   r26 ; k47 = "lines"
+.line	33	newtable     r26     0     3
+.line	34	settable     r26   k17   k51 ; k51 = "reward_6_3"
+.line	34	settable     r26   k20   k52 ; k52 = 10
+.line	34	settable     r26   k22   k53 ; k53 = "line_5_4"
+.line	34	newtable     r27     0     3
+.line	36	settable     r27   k17   k54 ; k54 = "reward_7_1"
+.line	36	settable     r27   k20   k55 ; k55 = 11
+.line	36	newtable     r28     3     0
+.line	36	newtable     r29     0     2
+.line	36	settable     r29   k20   k43 ; k43 = 8
+.line	36	settable     r29   k22   k56 ; k56 = "line_6_1"
+.line	36	newtable     r30     0     2
+.line	36	settable     r30   k20   k46 ; k46 = 9
+.line	36	settable     r30   k22   k57 ; k57 = "line_6_2"
+.line	36	newtable     r31     0     2
+.line	36	settable     r31   k20   k52 ; k52 = 10
+.line	36	settable     r31   k22   k58 ; k58 = "line_6_3"
+.line	36	setlist      r28     3     1
+.line	36	settable     r27   k47   r28 ; k47 = "lines"
+.line	36	newtable     r28     0     4
+.line	38	settable     r28   k17   k59 ; k59 = "reward_8_1"
+.line	38	settable     r28   k20   k60 ; k60 = 12
+.line	38	settable     r28   k22   k61 ; k61 = "line_7_1"
+.line	38	newtable     r29     0     2
+.line	38	settable     r29   k20   k21 ; k21 = 1
+.line	38	settable     r29   k22   k63 ; k63 = "line_0_1"
+.line	38	settable     r28   k62   r29 ; k62 = "next"
+.line	39	setlist      r16    12     1
+.line	41	loadk        r17   k64 ; k64 = 0.3
+.line	42	loadk        r18   k65 ; k65 = 0.02
+.line	50	closure      r19    f0
+.line	44	settable     r15   k66   r19 ; k66 = "_init"
+.line	77	closure      r19    f1
+.line	52	settable     r15   k67   r19 ; k67 = "on_show"
+.line	89	closure      r19    f2
+.line	79	settable     r15   k68   r19 ; k68 = "on_show_modal"
+.line	117	closure      r19    f3
+.line	91	settable     r15   k69   r19 ; k69 = "get_notcompleted_tre" (truncated)
+.line	128	closure      r19    f4
+.line	119	settable     r15   k70   r19 ; k70 = "update"
+.line	139	closure      r19    f5
+.line	130	settable     r15   k71   r19 ; k71 = "get_action_info"
+.line	190	closure      r19    f6
+.line	141	settable     r15   k72   r19 ; k72 = "update_content"
+.line	196	closure      r19    f7
+.line	192	settable     r15   k73   r19 ; k73 = "draw_rewards"
+.line	202	closure      r19    f8
+.line	198	settable     r15   k74   r19 ; k74 = "update_rewards"
+.line	224	closure      r19    f9
+.line	204	settable     r15   k75   r19 ; k75 = "setup_item"
+.line	231	closure      r19   f10
+.line	226	settable     r15   k76   r19 ; k76 = "next_reward_anim"
+.line	238	closure      r19   f11
+.line	233	settable     r15   k77   r19 ; k77 = "prev_reward_anim"
+.line	258	closure      r19   f12
+.line	240	settable     r15   k78   r19 ; k78 = "alpha_anim_hide"
+.line	294	closure      r19   f13
+.line	261	settable     r15   k79   r19 ; k79 = "alpha_anim_show"
+.line	326	closure      r19   f14
+.line	296	settable     r15   k80   r19 ; k80 = "add_anim"
+.line	405	closure      r19   f15
+.line	328	settable     r15   k81   r19 ; k81 = "update_item"
+.line	413	closure      r19   f16
+.line	407	settable     r15   k82   r19 ; k82 = "get_line_state"
+.line	468	closure      r19   f17
+.line	415	settable     r15   k83   r19 ; k83 = "click_item"
+.line	484	closure      r19   f18
+.line	470	settable     r15   k84   r19 ; k84 = "show_reward_popup"
+.line	495	closure      r19   f19
+.line	486	settable     r15   k85   r19 ; k85 = "show_fly_popup"
+.line	557	closure      r19   f20
+.line	497	settable     r15   k86   r19 ; k86 = "drop_rewards"
+.line	564	closure      r19   f21
+.line	559	settable     r15   k87   r19 ; k87 = "multi_animate_open"
+.line	568	closure      r19   f22
+.line	566	settable     r15   k88   r19 ; k88 = "on_close_MouseButton" (truncated)
+.line	585	closure      r19   f23
+.line	570	settable     r15   k89   r19 ; k89 = "on_close"
+.line	612	closure      r19   f24
+.line	587	settable     r15   k90   r19 ; k90 = "on_prev_button_Mouse" (truncated)
+.line	639	closure      r19   f25
+.line	614	settable     r15   k91   r19 ; k91 = "on_nex_button_MouseB" (truncated)
+.line	662	closure      r19   f26
+.line	641	settable     r15   k92   r19 ; k92 = "set_buttons"
+.line	681	closure      r19   f27
+.line	664	settable     r15   k93   r19 ; k93 = "drop_progress"
+.line	696	closure      r19   f28
+.line	683	settable     r15   k94   r19 ; k94 = "show_pass"
+.line	698	return       r15     2
+.line	698	return        r0     1
+
+.function	main/f0
+
+.linedefined	44
+.lastlinedefined	50
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	15	true
+
+.constant	k0	"baseclass"
+.constant	k1	"_init"
+.constant	k2	"layout"
+.constant	k3	"ui/valor_tree/valor_tree_window.layout"
+.constant	k4	"_time"
+.constant	k5	0
+.constant	k6	"tree_level"
+.constant	k7	1
+
+.line	45	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	45	gettable      r1    r1    k1 ; k1 = "_init"
+.line	45	move          r2    r0
+.line	45	call          r1     2     1
+.line	46	settable      r0    k2    k3 ; k3 = "ui/valor_tree/valor_" (truncated)
+.line	48	settable      r0    k4    k5 ; k5 = 0
+.line	49	settable      r0    k6    k7 ; k7 = 1
+.line	50	return        r0     1
+
+.function	main/f1
+
+.linedefined	52
+.lastlinedefined	77
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	15	true
+.upvalue	null	9	true
+.upvalue	null	10	true
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	12	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show"
+.constant	k2	"sb_popup"
+.constant	k3	"root"
+.constant	k4	"vip_tree"
+.constant	k5	"skin_rnd_reward_popup"
+.constant	k6	"_action_info"
+.constant	k7	"_rewards"
+.constant	k8	"get_action_info"
+.constant	k9	"instance"
+.constant	k10	"set_user_profile_data"
+.constant	k11	"last_valor_tree_action"
+.constant	k12	"def"
+.constant	k13	"id"
+.constant	k14	"findWidget"
+.constant	k15	"background"
+.constant	k16	"skin"
+.constant	k17	"common"
+.constant	k18	"application"
+.constant	k19	"background_file"
+.constant	k20	"shared/gamedata/art/valor_tree/back"
+.constant	k21	"_"
+.constant	k22	"resource_label"
+.constant	k23	"points_label"
+.constant	k24	"tree_level"
+.constant	k25	"get_notcompleted_tree_level"
+.constant	k26	"update_content"
+.constant	k27	"draw_rewards"
+.constant	k28	"set_buttons"
+.constant	k29	"close"
+.constant	k30	"add_anim"
+
+.line	53	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	53	gettable      r1    r1    k1 ; k1 = "on_show"
+.line	53	move          r2    r0
+.line	53	call          r1     2     1
+.line	55	getupval      r1    u1
+.line	55	gettable      r2    r0    k3 ; k3 = "root"
+.line	55	loadk         r3    k4 ; k4 = "vip_tree"
+.line	55	call          r1     3     2
+.line	55	settable      r0    k2    r1 ; k2 = "sb_popup"
+.line	56	getupval      r1    u2
+.line	56	gettable      r2    r0    k3 ; k3 = "root"
+.line	56	move          r3    r0
+.line	56	loadk         r4    k4 ; k4 = "vip_tree"
+.line	56	call          r1     4     2
+.line	56	settable      r0    k5    r1 ; k5 = "skin_rnd_reward_popu" (truncated)
+.line	57	self          r1    r0    k8 ; k8 = "get_action_info"
+.line	57	call          r1     2     3
+.line	57	settable      r0    k7    r2 ; k7 = "_rewards"
+.line	57	settable      r0    k6    r1 ; k6 = "_action_info"
+.line	58	gettable      r1    r0    k6 ; k6 = "_action_info"
+.line	58	test          r1     0
+.line	58	jmp            0   l70
+.line	59	gettabup      r1    u3    k9 ; k9 = "instance"
+.line	59	self          r1    r1   k10 ; k10 = "set_user_profile_dat" (truncated)
+.line	59	loadk         r3   k11 ; k11 = "last_valor_tree_acti" (truncated)
+.line	59	gettable      r4    r0    k6 ; k6 = "_action_info"
+.line	59	gettable      r4    r4   k12 ; k12 = "def"
+.line	59	gettable      r4    r4   k13 ; k13 = "id"
+.line	59	call          r1     4     1
+.line	60	gettable      r1    r0    k3 ; k3 = "root"
+.line	60	self          r1    r1   k14 ; k14 = "findWidget"
+.line	60	loadk         r3   k15 ; k15 = "background"
+.line	60	call          r1     3     2
+.line	61	gettable      r2    r0    k6 ; k6 = "_action_info"
+.line	61	gettable      r2    r2   k12 ; k12 = "def"
+.line	61	gettable      r2    r2   k16 ; k16 = "skin"
+.line	61	eq             1    r2   k17 ; k17 = "common"
+.line	61	jmp            0   l49
+.line	62	gettabup      r2    u4   k18 ; k18 = "application"
+.line	62	gettable      r2    r2   k19 ; k19 = "background_file"
+.line	62	loadk         r3   k20 ; k20 = "shared/gamedata/art/" (truncated)
+.line	62	loadk         r4   k21 ; k21 = "_"
+.line	62	gettable      r5    r0    k6 ; k6 = "_action_info"
+.line	62	gettable      r5    r5   k12 ; k12 = "def"
+.line	62	gettable      r5    r5   k16 ; k16 = "skin"
+.line	62	concat        r3    r3    r5
+.line	62	call          r2     2     2
+.line	62	settable      r1   k15    r2 ; k15 = "background"
+.label	l49
+.line	65	gettable      r2    r0   k22 ; k22 = "resource_label"
+.line	65	test          r2     1
+.line	65	jmp            0   l60
+.line	66	getupval      r2    u5
+.line	66	gettable      r3    r0    k3 ; k3 = "root"
+.line	66	self          r3    r3   k14 ; k14 = "findWidget"
+.line	66	loadk         r5   k23 ; k23 = "points_label"
+.line	66	call          r3     3     2
+.line	66	move          r4    r0
+.line	66	call          r2     3     2
+.line	66	settable      r0   k22    r2 ; k22 = "resource_label"
+.label	l60
+.line	68	self          r2    r0   k25 ; k25 = "get_notcompleted_tre" (truncated)
+.line	68	call          r2     2     2
+.line	68	settable      r0   k24    r2 ; k24 = "tree_level"
+.line	69	self          r2    r0   k26 ; k26 = "update_content"
+.line	69	call          r2     2     1
+.line	70	self          r2    r0   k27 ; k27 = "draw_rewards"
+.line	70	call          r2     2     1
+.line	71	self          r2    r0   k28 ; k28 = "set_buttons"
+.line	71	call          r2     2     1
+.line	71	jmp            0   l72
+.label	l70
+.line	73	self          r1    r0   k29 ; k29 = "close"
+.line	73	call          r1     2     1
+.label	l72
+.line	76	self          r1    r0   k30 ; k30 = "add_anim"
+.line	76	call          r1     2     1
+.line	77	return        r0     1
+
+.function	main/f2
+
+.linedefined	79
+.lastlinedefined	89
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	15	true
+
+.constant	k0	"baseclass"
+.constant	k1	"on_show_modal"
+.constant	k2	"_action_info"
+.constant	k3	"_rewards"
+.constant	k4	"get_action_info"
+.constant	k5	"set_buttons"
+.constant	k6	"update_content"
+.constant	k7	"update_rewards"
+.constant	k8	"close"
+
+.line	80	gettabup      r1    u0    k0 ; k0 = "baseclass"
+.line	80	gettable      r1    r1    k1 ; k1 = "on_show_modal"
+.line	80	move          r2    r0
+.line	80	call          r1     2     1
+.line	81	self          r1    r0    k4 ; k4 = "get_action_info"
+.line	81	call          r1     2     3
+.line	81	settable      r0    k3    r2 ; k3 = "_rewards"
+.line	81	settable      r0    k2    r1 ; k2 = "_action_info"
+.line	82	self          r1    r0    k5 ; k5 = "set_buttons"
+.line	82	call          r1     2     1
+.line	83	gettable      r1    r0    k2 ; k2 = "_action_info"
+.line	83	test          r1     0
+.line	83	jmp            0   l19
+.line	84	self          r1    r0    k6 ; k6 = "update_content"
+.line	84	call          r1     2     1
+.line	85	self          r1    r0    k7 ; k7 = "update_rewards"
+.line	85	call          r1     2     1
+.line	85	jmp            0   l21
+.label	l19
+.line	87	self          r1    r0    k8 ; k8 = "close"
+.line	87	call          r1     2     1
+.label	l21
+.line	89	return        r0     1
+
+.function	main/f3
+
+.linedefined	91
+.lastlinedefined	117
+.numparams	1
+.is_vararg	0
+.maxstacksize	18
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"valor_tree"
+.constant	k4	"get_completed_rewards"
+.constant	k5	"ipairs"
+.constant	k6	true
+.constant	k7	1
+.constant	k8	"_action_info"
+.constant	k9	"_rewards"
+.constant	k10	"num"
+
+.line	92	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	93	gettable      r2    r1    k1 ; k1 = "model"
+.line	93	gettable      r2    r2    k2 ; k2 = "actions"
+.line	93	gettable      r2    r2    k3 ; k3 = "valor_tree"
+.line	95	self          r3    r2    k4 ; k4 = "get_completed_reward" (truncated)
+.line	95	call          r3     2     2
+.line	96	newtable      r4     0     0
+.line	97	gettabup      r5    u1    k5 ; k5 = "ipairs"
+.line	97	move          r6    r3
+.line	97	call          r5     2     4
+.line	97	jmp            0   l13
+.label	l12
+.line	98	settable      r4    r9    k6 ; k6 = true
+.label	l13
+.line	97	tforcall      r5     2
+.line	97	tforloop      r7   l12
+.line	100	loadk         r5    k7 ; k7 = 1
+.line	101	gettable      r6    r0    k8 ; k8 = "_action_info"
+.line	101	test          r6     0
+.line	101	jmp            0   l41
+.line	102	gettabup      r6    u1    k5 ; k5 = "ipairs"
+.line	102	gettable      r7    r0    k9 ; k9 = "_rewards"
+.line	102	call          r6     2     4
+.line	102	jmp            0   l39
+.label	l23
+.line	103	loadbool     r11     1     0
+.line	104	gettabup     r12    u1    k5 ; k5 = "ipairs"
+.line	104	move         r13   r10
+.line	104	call         r12     2     4
+.line	104	jmp            0   l34
+.label	l28
+.line	105	gettable     r17   r16   k10 ; k10 = "num"
+.line	105	gettable     r17    r4   r17
+.line	105	test         r17     1
+.line	105	jmp            0   l34
+.line	106	loadbool     r11     0     0
+.line	106	jmp            0   l36
+.label	l34
+.line	104	tforcall     r12     2
+.line	104	tforloop     r14   l28
+.label	l36
+.line	110	move          r5    r9
+.line	111	test         r11     0
+.line	111	jmp            0   l41
+.label	l39
+.line	102	tforcall      r6     2
+.line	102	tforloop      r8   l23
+.label	l41
+.line	116	return        r5     2
+.line	117	return        r0     1
+
+.function	main/f4
+
+.linedefined	119
+.lastlinedefined	128
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	15	true
+
+.constant	k0	"baseclass"
+.constant	k1	"update"
+.constant	k2	"_time"
+.constant	k3	1
+.constant	k4	"get_action_info"
+.constant	k5	"close"
+
+.line	120	gettabup      r2    u0    k0 ; k0 = "baseclass"
+.line	120	gettable      r2    r2    k1 ; k1 = "update"
+.line	120	move          r3    r0
+.line	120	move          r4    r1
+.line	120	call          r2     3     1
+.line	121	gettable      r2    r0    k2 ; k2 = "_time"
+.line	121	add           r2    r2    r1
+.line	121	settable      r0    k2    r2 ; k2 = "_time"
+.line	122	gettable      r2    r0    k2 ; k2 = "_time"
+.line	122	lt             0    k3    r2 ; k3 = 1
+.line	122	jmp            0   l21
+.line	123	gettable      r2    r0    k2 ; k2 = "_time"
+.line	123	sub           r2    r2    k3 ; k3 = 1
+.line	123	settable      r0    k2    r2 ; k2 = "_time"
+.line	124	self          r2    r0    k4 ; k4 = "get_action_info"
+.line	124	call          r2     2     2
+.line	124	test          r2     1
+.line	124	jmp            0   l21
+.line	125	self          r2    r0    k5 ; k5 = "close"
+.line	125	call          r2     2     1
+.label	l21
+.line	128	return        r0     1
+
+.function	main/f5
+
+.linedefined	130
+.lastlinedefined	139
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	true
+
+.constant	k0	"instance"
+.constant	k1	"server_time"
+.constant	k2	"model"
+.constant	k3	"actions"
+.constant	k4	"valor_tree"
+.constant	k5	"get_info"
+.constant	k6	"active"
+.constant	k7	"def"
+.constant	k8	"end_at"
+.constant	k9	"get_main_rewards"
+
+.line	131	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	132	self          r2    r1    k1 ; k1 = "server_time"
+.line	132	call          r2     2     2
+.line	133	gettable      r3    r1    k2 ; k2 = "model"
+.line	133	gettable      r3    r3    k3 ; k3 = "actions"
+.line	133	gettable      r3    r3    k4 ; k4 = "valor_tree"
+.line	133	self          r3    r3    k5 ; k5 = "get_info"
+.line	133	move          r5    r2
+.line	133	call          r3     3     2
+.line	134	gettable      r4    r3    k6 ; k6 = "active"
+.line	134	test          r4     0
+.line	134	jmp            0   l28
+.line	134	gettable      r4    r3    k7 ; k7 = "def"
+.line	134	test          r4     0
+.line	134	jmp            0   l28
+.line	134	gettable      r4    r3    k8 ; k8 = "end_at"
+.line	134	lt             0    r2    r4
+.line	134	jmp            0   l28
+.line	135	move          r4    r3
+.line	135	gettable      r5    r1    k2 ; k2 = "model"
+.line	135	gettable      r5    r5    k3 ; k3 = "actions"
+.line	135	gettable      r5    r5    k4 ; k4 = "valor_tree"
+.line	135	self          r5    r5    k9 ; k9 = "get_main_rewards"
+.line	135	move          r7    r2
+.line	135	call          r5     3     0
+.line	135	return        r4     0
+.line	135	jmp            0   l30
+.label	l28
+.line	137	loadnil       r4     0
+.line	137	return        r4     2
+.label	l30
+.line	139	return        r0     1
+
+.function	main/f6
+
+.linedefined	141
+.lastlinedefined	190
+.numparams	1
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	6	true
+.upvalue	null	0	true
+.upvalue	null	4	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"valor_tree"
+.constant	k4	"get_pass"
+.constant	k5	"server_time"
+.constant	k6	"valor_tree/pass_icon_1_"
+.constant	k7	"_action_info"
+.constant	k8	"def"
+.constant	k9	"skin"
+.constant	k10	".nxi"
+.constant	k11	"get_main_rewards"
+.constant	k12	"valor_tree/pass_icon_"
+.constant	k13	"math"
+.constant	k14	"min"
+.constant	k15	"unlocks_level"
+.constant	k16	1
+.constant	k17	"_"
+.constant	k18	"root"
+.constant	k19	"findWidget"
+.constant	k20	"pass_icon"
+.constant	k21	"image"
+.constant	k22	"application"
+.constant	k23	"resources"
+.constant	k24	"GetDelayedImage"
+.constant	k25	"gamedata/art/"
+.constant	k26	"activate"
+.constant	k27	"pass_active"
+.constant	k28	"point_descr"
+.constant	k29	"pass_panel"
+.constant	k30	"visible"
+.constant	k31	false
+.constant	k32	true
+.constant	k33	"caption"
+.constant	k34	"TRSTR"
+.constant	k35	"subscribe.upgrade"
+.constant	k36	"has_all_passes"
+.constant	k37	"size"
+.constant	k38	118
+.constant	k39	"height"
+.constant	k40	"position"
+.constant	k41	76
+.constant	k42	"top"
+.constant	k43	"pass_icon_panel"
+.constant	k44	74
+.constant	k45	"ACTIVATE"
+.constant	k46	"setup_button_click"
+.constant	k47	"points_label"
+
+.line	142	gettabup      r1    u0    k0 ; k0 = "instance"
+.line	143	gettable      r2    r1    k1 ; k1 = "model"
+.line	143	gettable      r2    r2    k2 ; k2 = "actions"
+.line	143	gettable      r2    r2    k3 ; k3 = "valor_tree"
+.line	144	self          r3    r2    k4 ; k4 = "get_pass"
+.line	144	self          r5    r1    k5 ; k5 = "server_time"
+.line	144	call          r5     2     0
+.line	144	call          r3     0     2
+.line	145	loadk         r4    k6 ; k6 = "valor_tree/pass_icon" (truncated)
+.line	145	gettable      r5    r0    k7 ; k7 = "_action_info"
+.line	145	gettable      r5    r5    k8 ; k8 = "def"
+.line	145	gettable      r5    r5    k9 ; k9 = "skin"
+.line	145	loadk         r6   k10 ; k10 = ".nxi"
+.line	145	concat        r4    r4    r6
+.line	146	test          r3     0
+.line	146	jmp            0   l35
+.line	147	self          r5    r2   k11 ; k11 = "get_main_rewards"
+.line	147	self          r7    r1    k5 ; k5 = "server_time"
+.line	147	call          r7     2     0
+.line	147	call          r5     0     2
+.line	148	len           r6    r5
+.line	149	loadk         r7   k12 ; k12 = "valor_tree/pass_icon" (truncated)
+.line	149	gettabup      r8    u1   k13 ; k13 = "math"
+.line	149	gettable      r8    r8   k14 ; k14 = "min"
+.line	149	gettable      r9    r3   k15 ; k15 = "unlocks_level"
+.line	149	add           r9    r9   k16 ; k16 = 1
+.line	149	move         r10    r6
+.line	149	call          r8     3     2
+.line	149	loadk         r9   k17 ; k17 = "_"
+.line	149	gettable     r10    r0    k7 ; k7 = "_action_info"
+.line	149	gettable     r10   r10    k8 ; k8 = "def"
+.line	149	gettable     r10   r10    k9 ; k9 = "skin"
+.line	149	loadk        r11   k10 ; k10 = ".nxi"
+.line	149	concat        r4    r7   r11
+.label	l35
+.line	151	gettable      r5    r0   k18 ; k18 = "root"
+.line	151	self          r5    r5   k19 ; k19 = "findWidget"
+.line	151	loadk         r7   k20 ; k20 = "pass_icon"
+.line	151	call          r5     3     2
+.line	151	gettabup      r6    u1   k22 ; k22 = "application"
+.line	151	gettable      r6    r6   k23 ; k23 = "resources"
+.line	151	self          r6    r6   k24 ; k24 = "GetDelayedImage"
+.line	151	loadk         r8   k25 ; k25 = "gamedata/art/"
+.line	151	move          r9    r4
+.line	151	concat        r8    r8    r9
+.line	151	call          r6     3     2
+.line	151	settable      r5   k21    r6 ; k21 = "image"
+.line	152	gettable      r5    r0   k18 ; k18 = "root"
+.line	152	self          r5    r5   k19 ; k19 = "findWidget"
+.line	152	loadk         r7   k26 ; k26 = "activate"
+.line	152	call          r5     3     2
+.line	153	gettable      r6    r0   k18 ; k18 = "root"
+.line	153	self          r6    r6   k19 ; k19 = "findWidget"
+.line	153	loadk         r8   k27 ; k27 = "pass_active"
+.line	153	call          r6     3     2
+.line	154	gettable      r7    r0   k18 ; k18 = "root"
+.line	154	self          r7    r7   k19 ; k19 = "findWidget"
+.line	154	loadk         r9   k28 ; k28 = "point_descr"
+.line	154	call          r7     3     2
+.line	155	gettable      r8    r0   k18 ; k18 = "root"
+.line	155	self          r8    r8   k19 ; k19 = "findWidget"
+.line	155	loadk        r10   k29 ; k29 = "pass_panel"
+.line	155	call          r8     3     2
+.line	156	settable      r6   k30   k31 ; k31 = false
+.line	158	test          r3     0
+.line	158	jmp            0  l102
+.line	159	settable      r5   k30   k32 ; k32 = true
+.line	160	gettabup      r9    u1   k34 ; k34 = "TRSTR"
+.line	160	gettable      r9    r9   k35 ; k35 = "subscribe.upgrade"
+.line	160	settable      r5   k33    r9 ; k33 = "caption"
+.line	161	self          r9    r2   k36 ; k36 = "has_all_passes"
+.line	161	self         r11    r1    k5 ; k5 = "server_time"
+.line	161	call         r11     2     0
+.line	161	call          r9     0     2
+.line	161	test          r9     0
+.line	161	jmp            0  l106
+.line	162	settable      r6   k30   k32 ; k32 = true
+.line	163	settable      r5   k30   k31 ; k31 = false
+.line	164	settable      r7   k30   k31 ; k31 = false
+.line	165	newtable      r9     2     0
+.line	165	loadk        r10   k38 ; k38 = 118
+.line	165	gettable     r11    r8   k37 ; k37 = "size"
+.line	165	gettable     r11   r11   k39 ; k39 = "height"
+.line	165	setlist       r9     2     1
+.line	165	settable      r8   k37    r9 ; k37 = "size"
+.line	166	newtable      r9     2     0
+.line	166	loadk        r10   k41 ; k41 = 76
+.line	166	gettable     r11    r8   k40 ; k40 = "position"
+.line	166	gettable     r11   r11   k42 ; k42 = "top"
+.line	166	setlist       r9     2     1
+.line	166	settable      r8   k40    r9 ; k40 = "position"
+.line	167	gettable      r9    r0   k18 ; k18 = "root"
+.line	167	self          r9    r9   k19 ; k19 = "findWidget"
+.line	167	loadk        r11   k43 ; k43 = "pass_icon_panel"
+.line	167	call          r9     3     2
+.line	168	newtable     r10     2     0
+.line	168	loadk        r11   k44 ; k44 = 74
+.line	168	gettable     r12    r9   k40 ; k40 = "position"
+.line	168	gettable     r12   r12   k42 ; k42 = "top"
+.line	168	setlist      r10     2     1
+.line	168	settable      r9   k40   r10 ; k40 = "position"
+.line	169	jmp            0  l106
+.label	l102
+.line	171	settable      r5   k30   k32 ; k32 = true
+.line	172	gettabup      r9    u1   k34 ; k34 = "TRSTR"
+.line	172	gettable      r9    r9   k45 ; k45 = "ACTIVATE"
+.line	172	settable      r5   k33    r9 ; k33 = "caption"
+.label	l106
+.line	175	gettabup      r9    u2   k46 ; k46 = "setup_button_click"
+.line	175	move         r10    r5
+.line	179	closure      r11    f0
+.line	175	call          r9     3     1
+.line	181	gettabup      r9    u2   k46 ; k46 = "setup_button_click"
+.line	181	gettable     r10    r0   k18 ; k18 = "root"
+.line	181	self         r10   r10   k19 ; k19 = "findWidget"
+.line	181	loadk        r12   k47 ; k47 = "points_label"
+.line	181	call         r10     3     2
+.line	189	closure      r11    f1
+.line	181	call          r9     3     1
+.line	190	return        r0     1
+
+.function	main/f6/f0
+
+.linedefined	175
+.lastlinedefined	179
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	1	true
+.upvalue	null	0	true
+.upvalue	null	5	true
+
+.constant	k0	"has_all_passes"
+.constant	k1	"server_time"
+.constant	k2	"show_pass"
+
+.line	176	getupval      r0    u0
+.line	176	self          r0    r0    k0 ; k0 = "has_all_passes"
+.line	176	getupval      r2    u1
+.line	176	self          r2    r2    k1 ; k1 = "server_time"
+.line	176	call          r2     2     0
+.line	176	call          r0     0     2
+.line	176	test          r0     1
+.line	176	jmp            0   l13
+.line	177	getupval      r0    u2
+.line	177	self          r0    r0    k2 ; k2 = "show_pass"
+.line	177	getupval      r2    u3
+.line	177	call          r0     3     1
+.label	l13
+.line	179	return        r0     1
+
+.function	main/f6/f1
+
+.linedefined	181
+.lastlinedefined	189
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	true
+.upvalue	null	3	false
+.upvalue	null	4	false
+
+.constant	k0	"color"
+.constant	k1	"#ffffff"
+.constant	k2	"TRSTR"
+.constant	k3	"icon_valor_points_"
+.constant	k4	"_action_info"
+.constant	k5	"def"
+.constant	k6	"skin"
+.constant	k7	"common"
+.constant	k8	"title"
+.constant	k9	"format"
+.constant	k10	"valor_tree.points_description"
+.constant	k11	"point"
+.constant	k12	"valor_tree_settings"
+.constant	k13	"points_vip_price"
+.constant	k14	"point_icon"
+.constant	k15	"sb_popup"
+.constant	k16	"update_info"
+.constant	k17	"root"
+.constant	k18	"show_on_widget"
+
+.line	182	newtable      r1     0     0
+.line	183	settable      r1    k0    k1 ; k1 = "#ffffff"
+.line	184	gettabup      r2    u0    k2 ; k2 = "TRSTR"
+.line	184	loadk         r3    k3 ; k3 = "icon_valor_points_"
+.line	184	gettabup      r4    u1    k4 ; k4 = "_action_info"
+.line	184	gettable      r4    r4    k5 ; k5 = "def"
+.line	184	gettable      r4    r4    k6 ; k6 = "skin"
+.line	184	test          r4     1
+.line	184	jmp            0   l11
+.line	184	loadk         r4    k7 ; k7 = "common"
+.label	l11
+.line	184	concat        r3    r3    r4
+.line	184	gettable      r2    r2    r3
+.line	185	gettabup      r3    u2    k9 ; k9 = "format"
+.line	185	gettabup      r4    u0    k2 ; k2 = "TRSTR"
+.line	185	gettable      r4    r4   k10 ; k10 = "valor_tree.points_de" (truncated)
+.line	185	newtable      r5     0     2
+.line	185	gettabup      r6    u3   k12 ; k12 = "valor_tree_settings"
+.line	185	gettable      r6    r6   k13 ; k13 = "points_vip_price"
+.line	185	settable      r5   k11    r6 ; k11 = "point"
+.line	185	settable      r5   k14    r2 ; k14 = "point_icon"
+.line	185	call          r3     3     2
+.line	185	settable      r1    k8    r3 ; k8 = "title"
+.line	187	gettabup      r3    u1   k15 ; k15 = "sb_popup"
+.line	187	self          r3    r3   k16 ; k16 = "update_info"
+.line	187	move          r5    r1
+.line	187	call          r3     3     1
+.line	188	gettabup      r3    u1   k15 ; k15 = "sb_popup"
+.line	188	gettable      r3    r3   k17 ; k17 = "root"
+.line	188	self          r3    r3   k18 ; k18 = "show_on_widget"
+.line	188	move          r5    r0
+.line	188	call          r3     3     1
+.line	189	return        r0     1
+
+.function	main/f7
+
+.linedefined	192
+.lastlinedefined	196
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	16	true
+
+.constant	k0	"ipairs"
+.constant	k1	"setup_item"
+
+.line	193	gettabup      r2    u0    k0 ; k0 = "ipairs"
+.line	193	getupval      r3    u1
+.line	193	call          r2     2     4
+.line	193	jmp            0    l9
+.label	l5
+.line	194	self          r7    r0    k1 ; k1 = "setup_item"
+.line	194	move          r9    r6
+.line	194	move         r10    r1
+.line	194	call          r7     4     1
+.label	l9
+.line	193	tforcall      r2     2
+.line	193	tforloop      r4    l5
+.line	196	return        r0     1
+
+.function	main/f8
+
+.linedefined	198
+.lastlinedefined	202
+.numparams	1
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	16	true
+
+.constant	k0	"ipairs"
+.constant	k1	"update_item"
+
+.line	199	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	199	getupval      r2    u1
+.line	199	call          r1     2     4
+.line	199	jmp            0    l8
+.label	l5
+.line	200	self          r6    r0    k1 ; k1 = "update_item"
+.line	200	move          r8    r5
+.line	200	call          r6     3     1
+.label	l8
+.line	199	tforcall      r1     2
+.line	199	tforloop      r3    l5
+.line	202	return        r0     1
+
+.function	main/f9
+
+.linedefined	204
+.lastlinedefined	224
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	6	true
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"name"
+.constant	k3	"_rewards"
+.constant	k4	"tree_level"
+.constant	k5	0
+.constant	k6	"next_reward_anim"
+.constant	k7	1
+.constant	k8	"prev_reward_anim"
+.constant	k9	"update_item"
+.constant	k10	"setup_button_click"
+
+.line	205	gettable      r3    r0    k0 ; k0 = "root"
+.line	205	self          r3    r3    k1 ; k1 = "findWidget"
+.line	205	gettable      r5    r1    k2 ; k2 = "name"
+.line	205	call          r3     3     2
+.line	206	gettable      r4    r0    k3 ; k3 = "_rewards"
+.line	206	test          r4     1
+.line	206	jmp            0    l9
+.line	206	newtable      r4     0     0
+.label	l9
+.line	206	gettable      r5    r0    k4 ; k4 = "tree_level"
+.line	206	gettable      r4    r4    r5
+.line	207	test          r4     1
+.line	207	jmp            0   l14
+.line	208	return        r0     1
+.label	l14
+.line	211	test          r2     0
+.line	211	jmp            0   l24
+.line	211	eq             0    r2    k5 ; k5 = 0
+.line	211	jmp            0   l24
+.line	212	self          r5    r0    k6 ; k6 = "next_reward_anim"
+.line	212	move          r7    r3
+.line	212	move          r8    r1
+.line	212	move          r9    r2
+.line	212	call          r5     5     1
+.line	212	jmp            0   l33
+.label	l24
+.line	213	test          r2     0
+.line	213	jmp            0   l33
+.line	213	eq             0    r2    k7 ; k7 = 1
+.line	213	jmp            0   l33
+.line	214	self          r5    r0    k8 ; k8 = "prev_reward_anim"
+.line	214	move          r7    r3
+.line	214	move          r8    r1
+.line	214	move          r9    r2
+.line	214	call          r5     5     1
+.label	l33
+.line	217	self          r5    r0    k9 ; k9 = "update_item"
+.line	217	move          r7    r1
+.line	217	move          r8    r2
+.line	217	call          r5     4     1
+.line	219	gettabup      r5    u0   k10 ; k10 = "setup_button_click"
+.line	219	move          r6    r3
+.line	223	closure       r7    f0
+.line	219	call          r5     3     1
+.line	224	return        r0     1
+
+.function	main/f9/f0
+
+.linedefined	219
+.lastlinedefined	223
+.numparams	0
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	1	true
+.upvalue	null	3	true
+
+.constant	k0	"_rewards"
+.constant	k1	"tree_level"
+.constant	k2	"id"
+.constant	k3	"click_item"
+
+.line	220	gettabup      r0    u0    k0 ; k0 = "_rewards"
+.line	220	test          r0     1
+.line	220	jmp            0    l5
+.line	220	newtable      r0     0     0
+.label	l5
+.line	220	gettabup      r1    u0    k1 ; k1 = "tree_level"
+.line	220	gettable      r0    r0    r1
+.line	221	gettabup      r1    u1    k2 ; k2 = "id"
+.line	221	gettable      r1    r0    r1
+.line	222	getupval      r2    u0
+.line	222	self          r2    r2    k3 ; k3 = "click_item"
+.line	222	getupval      r4    u2
+.line	222	move          r5    r1
+.line	222	call          r2     4     1
+.line	223	return        r0     1
+
+.function	main/f10
+
+.linedefined	226
+.lastlinedefined	231
+.numparams	4
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	18	true
+
+.constant	k0	"thread"
+.constant	k1	"AddThread"
+
+.line	227	gettable      r4    r0    k0 ; k0 = "thread"
+.line	227	self          r4    r4    k1 ; k1 = "AddThread"
+.line	230	closure       r6    f0
+.line	227	call          r4     3     1
+.line	231	return        r0     1
+
+.function	main/f10/f0
+
+.linedefined	227
+.lastlinedefined	230
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	true
+.upvalue	null	0	true
+.upvalue	null	1	true
+.upvalue	null	3	true
+
+.constant	k0	"pause"
+.constant	k1	"id"
+.constant	k2	"alpha_anim_show"
+
+.line	228	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	228	getupval      r1    u1
+.line	228	gettabup      r2    u2    k1 ; k1 = "id"
+.line	228	mul           r1    r1    r2
+.line	228	call          r0     2     1
+.line	229	getupval      r0    u3
+.line	229	self          r0    r0    k2 ; k2 = "alpha_anim_show"
+.line	229	getupval      r2    u4
+.line	229	getupval      r3    u2
+.line	229	getupval      r4    u5
+.line	229	call          r0     5     1
+.line	230	return        r0     1
+
+.function	main/f11
+
+.linedefined	233
+.lastlinedefined	238
+.numparams	4
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	18	true
+.upvalue	null	16	true
+
+.constant	k0	"thread"
+.constant	k1	"AddThread"
+
+.line	234	gettable      r4    r0    k0 ; k0 = "thread"
+.line	234	self          r4    r4    k1 ; k1 = "AddThread"
+.line	237	closure       r6    f0
+.line	234	call          r4     3     1
+.line	238	return        r0     1
+
+.function	main/f11/f0
+
+.linedefined	234
+.lastlinedefined	237
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	1	false
+.upvalue	null	2	false
+.upvalue	null	2	true
+.upvalue	null	0	true
+.upvalue	null	1	true
+.upvalue	null	3	true
+
+.constant	k0	"pause"
+.constant	k1	1
+.constant	k2	"id"
+.constant	k3	"alpha_anim_show"
+
+.line	235	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	235	getupval      r1    u1
+.line	235	getupval      r2    u2
+.line	235	len           r2    r2
+.line	235	add           r2    r2    k1 ; k1 = 1
+.line	235	mul           r1    r1    r2
+.line	235	getupval      r2    u1
+.line	235	gettabup      r3    u3    k2 ; k2 = "id"
+.line	235	mul           r2    r2    r3
+.line	235	sub           r1    r1    r2
+.line	235	call          r0     2     1
+.line	236	getupval      r0    u4
+.line	236	self          r0    r0    k3 ; k3 = "alpha_anim_show"
+.line	236	getupval      r2    u5
+.line	236	getupval      r3    u3
+.line	236	getupval      r4    u6
+.line	236	call          r0     5     1
+.line	237	return        r0     1
+
+.function	main/f12
+
+.linedefined	240
+.lastlinedefined	258
+.numparams	3
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	5	true
+.upvalue	null	17	true
+
+.constant	k0	"findSkinWidget"
+.constant	k1	"x_value"
+.constant	k2	"visible"
+.constant	k3	false
+.constant	k4	"tick"
+.constant	k5	"lines"
+.constant	k6	"pairs"
+.constant	k7	"root"
+.constant	k8	"findWidget"
+.constant	k9	"line"
+.constant	k10	"next"
+.constant	k11	"Sandbox"
+.constant	k12	"ControllerAlpha"
+.constant	k13	"icon"
+.constant	k14	"Color"
+.constant	k15	"build_sequency"
+.constant	k16	"Begin"
+.constant	k17	1
+.constant	k18	"End"
+.constant	k19	0
+.constant	k20	"time"
+.constant	k21	"Start"
+.constant	k22	"thread"
+.constant	k23	"AddThread"
+
+.line	241	self          r3    r1    k0 ; k0 = "findSkinWidget"
+.line	241	loadk         r5    k1 ; k1 = "x_value"
+.line	241	call          r3     3     2
+.line	241	settable      r3    k2    k3 ; k3 = false
+.line	242	self          r3    r1    k0 ; k0 = "findSkinWidget"
+.line	242	loadk         r5    k4 ; k4 = "tick"
+.line	242	call          r3     3     2
+.line	242	settable      r3    k2    k3 ; k3 = false
+.line	243	gettable      r3    r2    k5 ; k5 = "lines"
+.line	243	test          r3     0
+.line	243	jmp            0   l24
+.line	244	gettabup      r3    u0    k6 ; k6 = "pairs"
+.line	244	gettable      r4    r2    k5 ; k5 = "lines"
+.line	244	call          r3     2     4
+.line	244	jmp            0   l21
+.label	l16
+.line	245	gettable      r8    r0    k7 ; k7 = "root"
+.line	245	self          r8    r8    k8 ; k8 = "findWidget"
+.line	245	gettable     r10    r7    k9 ; k9 = "line"
+.line	245	call          r8     3     2
+.line	245	settable      r8    k2    k3 ; k3 = false
+.label	l21
+.line	244	tforcall      r3     2
+.line	244	tforloop      r5   l16
+.line	246	jmp            0   l32
+.label	l24
+.line	247	gettable      r3    r2    k9 ; k9 = "line"
+.line	247	test          r3     0
+.line	247	jmp            0   l32
+.line	248	gettable      r3    r0    k7 ; k7 = "root"
+.line	248	self          r3    r3    k8 ; k8 = "findWidget"
+.line	248	gettable      r5    r2    k9 ; k9 = "line"
+.line	248	call          r3     3     2
+.line	248	settable      r3    k2    k3 ; k3 = false
+.label	l32
+.line	250	gettable      r3    r2   k10 ; k10 = "next"
+.line	250	test          r3     0
+.line	250	jmp            0   l41
+.line	251	gettable      r3    r0    k7 ; k7 = "root"
+.line	251	self          r3    r3    k8 ; k8 = "findWidget"
+.line	251	gettable      r5    r2   k10 ; k10 = "next"
+.line	251	gettable      r5    r5    k9 ; k9 = "line"
+.line	251	call          r3     3     2
+.line	251	settable      r3    k2    k3 ; k3 = false
+.label	l41
+.line	254	gettabup      r3    u0   k11 ; k11 = "Sandbox"
+.line	254	gettable      r3    r3   k12 ; k12 = "ControllerAlpha"
+.line	254	self          r4    r1    k0 ; k0 = "findSkinWidget"
+.line	254	loadk         r6   k13 ; k13 = "icon"
+.line	254	call          r4     3     2
+.line	254	gettable      r4    r4   k14 ; k14 = "Color"
+.line	254	call          r3     2     2
+.line	255	gettabup      r4    u1   k15 ; k15 = "build_sequency"
+.line	255	newtable      r5     1     0
+.line	255	newtable      r6     1     1
+.line	255	newtable      r7     1     2
+.line	255	move          r8    r3
+.line	255	settable      r7   k16   k17 ; k17 = 1
+.line	255	settable      r7   k18   k19 ; k19 = 0
+.line	255	setlist       r7     1     1
+.line	255	getupval      r8    u2
+.line	255	settable      r6   k20    r8 ; k20 = "time"
+.line	255	setlist       r6     1     1
+.line	255	setlist       r5     1     1
+.line	255	call          r4     2     2
+.line	256	self          r5    r4   k21 ; k21 = "Start"
+.line	256	call          r5     2     1
+.line	257	gettable      r5    r0   k22 ; k22 = "thread"
+.line	257	self          r5    r5   k23 ; k23 = "AddThread"
+.line	257	move          r7    r4
+.line	257	call          r5     3     1
+.line	258	return        r0     1
+
+.function	main/f13
+
+.linedefined	261
+.lastlinedefined	294
+.numparams	4
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	5	true
+.upvalue	null	17	true
+.upvalue	null	2	true
+.upvalue	null	16	true
+
+.constant	k0	"Sandbox"
+.constant	k1	"ControllerAlpha"
+.constant	k2	"findSkinWidget"
+.constant	k3	"icon"
+.constant	k4	"Color"
+.constant	k5	"build_sequency"
+.constant	k6	"Begin"
+.constant	k7	0
+.constant	k8	"End"
+.constant	k9	1
+.constant	k10	"time"
+.constant	k11	"Start"
+.constant	k12	"thread"
+.constant	k13	"AddThread"
+.constant	k14	"OnEnd"
+
+.line	262	gettabup      r4    u0    k0 ; k0 = "Sandbox"
+.line	262	gettable      r4    r4    k1 ; k1 = "ControllerAlpha"
+.line	262	self          r5    r1    k2 ; k2 = "findSkinWidget"
+.line	262	loadk         r7    k3 ; k3 = "icon"
+.line	262	call          r5     3     2
+.line	262	gettable      r5    r5    k4 ; k4 = "Color"
+.line	262	call          r4     2     2
+.line	263	gettabup      r5    u1    k5 ; k5 = "build_sequency"
+.line	263	newtable      r6     1     0
+.line	263	newtable      r7     1     1
+.line	263	newtable      r8     1     2
+.line	263	move          r9    r4
+.line	263	settable      r8    k6    k7 ; k7 = 0
+.line	263	settable      r8    k8    k9 ; k9 = 1
+.line	263	setlist       r8     1     1
+.line	263	getupval      r9    u2
+.line	263	settable      r7   k10    r9 ; k10 = "time"
+.line	263	setlist       r7     1     1
+.line	263	setlist       r6     1     1
+.line	263	call          r5     2     2
+.line	264	self          r6    r5   k11 ; k11 = "Start"
+.line	264	call          r6     2     1
+.line	265	gettable      r6    r0   k12 ; k12 = "thread"
+.line	265	self          r6    r6   k13 ; k13 = "AddThread"
+.line	265	move          r8    r5
+.line	265	call          r6     3     1
+.line	293	closure       r6    f0
+.line	293	settable      r5   k14    r6 ; k14 = "OnEnd"
+.line	294	return        r0     1
+
+.function	main/f13/f0
+
+.linedefined	266
+.lastlinedefined	293
+.numparams	0
+.is_vararg	0
+.maxstacksize	12
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	3	false
+.upvalue	null	0	true
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	4	false
+.upvalue	null	3	true
+
+.constant	k0	"instance"
+.constant	k1	"_rewards"
+.constant	k2	"tree_level"
+.constant	k3	"model"
+.constant	k4	"actions"
+.constant	k5	"valor_tree"
+.constant	k6	"get_reward_status"
+.constant	k7	"id"
+.constant	k8	"server_time"
+.constant	k9	"lines"
+.constant	k10	"pairs"
+.constant	k11	"root"
+.constant	k12	"findWidget"
+.constant	k13	"line"
+.constant	k14	"visible"
+.constant	k15	true
+.constant	k16	"next"
+.constant	k17	"completed"
+.constant	k18	"findSkinWidget"
+.constant	k19	"tick"
+.constant	k20	"x_value"
+.constant	k21	0
+.constant	k22	1
+.constant	k23	"prev_button"
+.constant	k24	"needMouse"
+.constant	k25	"nex_button"
+
+.line	267	gettabup      r0    u0    k0 ; k0 = "instance"
+.line	268	gettabup      r1    u1    k1 ; k1 = "_rewards"
+.line	268	test          r1     1
+.line	268	jmp            0    l6
+.line	268	newtable      r1     0     0
+.label	l6
+.line	268	gettabup      r2    u1    k2 ; k2 = "tree_level"
+.line	268	gettable      r1    r1    r2
+.line	269	gettable      r2    r0    k3 ; k3 = "model"
+.line	269	gettable      r2    r2    k4 ; k4 = "actions"
+.line	269	gettable      r2    r2    k5 ; k5 = "valor_tree"
+.line	270	self          r3    r2    k6 ; k6 = "get_reward_status"
+.line	270	gettabup      r5    u2    k7 ; k7 = "id"
+.line	270	gettable      r5    r1    r5
+.line	270	self          r6    r0    k8 ; k8 = "server_time"
+.line	270	call          r6     2     0
+.line	270	call          r3     0     2
+.line	272	gettabup      r4    u2    k9 ; k9 = "lines"
+.line	272	test          r4     0
+.line	272	jmp            0   l32
+.line	273	gettabup      r4    u3   k10 ; k10 = "pairs"
+.line	273	gettabup      r5    u2    k9 ; k9 = "lines"
+.line	273	call          r4     2     4
+.line	273	jmp            0   l29
+.label	l24
+.line	274	gettabup      r9    u1   k11 ; k11 = "root"
+.line	274	self          r9    r9   k12 ; k12 = "findWidget"
+.line	274	gettable     r11    r8   k13 ; k13 = "line"
+.line	274	call          r9     3     2
+.line	274	settable      r9   k14   k15 ; k15 = true
+.label	l29
+.line	273	tforcall      r4     2
+.line	273	tforloop      r6   l24
+.line	275	jmp            0   l40
+.label	l32
+.line	276	gettabup      r4    u2   k13 ; k13 = "line"
+.line	276	test          r4     0
+.line	276	jmp            0   l40
+.line	277	gettabup      r4    u1   k11 ; k11 = "root"
+.line	277	self          r4    r4   k12 ; k12 = "findWidget"
+.line	277	gettabup      r6    u2   k13 ; k13 = "line"
+.line	277	call          r4     3     2
+.line	277	settable      r4   k14   k15 ; k15 = true
+.label	l40
+.line	279	gettabup      r4    u2   k16 ; k16 = "next"
+.line	279	test          r4     0
+.line	279	jmp            0   l56
+.line	280	gettabup      r4    u1   k11 ; k11 = "root"
+.line	280	self          r4    r4   k12 ; k12 = "findWidget"
+.line	280	gettabup      r6    u2   k16 ; k16 = "next"
+.line	280	gettable      r6    r6   k13 ; k13 = "line"
+.line	280	call          r4     3     2
+.line	280	gettabup      r5    u1    k2 ; k2 = "tree_level"
+.line	280	gettabup      r6    u1    k1 ; k1 = "_rewards"
+.line	280	len           r6    r6
+.line	280	lt             1    r5    r6
+.line	280	jmp            0   l54
+.line	280	loadbool      r5     0     1
+.label	l54
+.line	280	loadbool      r5     1     0
+.line	280	settable      r4   k14    r5 ; k14 = "visible"
+.label	l56
+.line	283	eq             0    r3   k17 ; k17 = "completed"
+.line	283	jmp            0   l64
+.line	284	getupval      r4    u4
+.line	284	self          r4    r4   k18 ; k18 = "findSkinWidget"
+.line	284	loadk         r6   k19 ; k19 = "tick"
+.line	284	call          r4     3     2
+.line	284	settable      r4   k14   k15 ; k15 = true
+.line	284	jmp            0   l69
+.label	l64
+.line	286	getupval      r4    u4
+.line	286	self          r4    r4   k18 ; k18 = "findSkinWidget"
+.line	286	loadk         r6   k20 ; k20 = "x_value"
+.line	286	call          r4     3     2
+.line	286	settable      r4   k14   k15 ; k15 = true
+.label	l69
+.line	289	gettabup      r4    u2    k7 ; k7 = "id"
+.line	289	getupval      r5    u5
+.line	289	len           r5    r5
+.line	289	eq             0    r4    r5
+.line	289	jmp            0   l77
+.line	289	getupval      r4    u6
+.line	289	eq             1    r4   k21 ; k21 = 0
+.line	289	jmp            0   l83
+.label	l77
+.line	289	getupval      r4    u6
+.line	289	eq             0    r4   k22 ; k22 = 1
+.line	289	jmp            0   l93
+.line	289	gettabup      r4    u2    k7 ; k7 = "id"
+.line	289	eq             0    r4   k22 ; k22 = 1
+.line	289	jmp            0   l93
+.label	l83
+.line	290	gettabup      r4    u1   k11 ; k11 = "root"
+.line	290	self          r4    r4   k12 ; k12 = "findWidget"
+.line	290	loadk         r6   k23 ; k23 = "prev_button"
+.line	290	call          r4     3     2
+.line	290	settable      r4   k24   k15 ; k15 = true
+.line	291	gettabup      r4    u1   k11 ; k11 = "root"
+.line	291	self          r4    r4   k12 ; k12 = "findWidget"
+.line	291	loadk         r6   k25 ; k25 = "nex_button"
+.line	291	call          r4     3     2
+.line	291	settable      r4   k24   k15 ; k15 = true
+.label	l93
+.line	293	return        r0     1
+
+.function	main/f14
+
+.linedefined	296
+.lastlinedefined	326
+.numparams	1
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	5	true
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"reward_animation"
+.constant	k3	"reward_container"
+.constant	k4	"name"
+.constant	k5	"/images/animations/legend_item_back.nxa"
+.constant	k6	"scale"
+.constant	k7	0.75
+.constant	k8	"object"
+.constant	k9	nil
+.constant	k10	"container"
+.constant	k11	"Thread"
+.constant	k12	"Clear"
+.constant	k13	"inheritsPick"
+.constant	k14	true
+.constant	k15	"Sandbox"
+.constant	k16	"ContainerBlend"
+.constant	k17	"GetTransformModificator"
+.constant	k18	"width"
+.constant	k19	"height"
+.constant	k20	"Translate"
+.constant	k21	"Vector2f"
+.constant	k22	0.5
+.constant	k23	"load_skeleton_animation"
+.constant	k24	"skelet"
+.constant	k25	"AddThread"
+.constant	k26	"controller"
+.constant	k27	"StartAnimation"
+.constant	k28	"Loop"
+.constant	k29	"AddObject"
+
+.line	297	gettable      r1    r0    k0 ; k0 = "root"
+.line	297	self          r1    r1    k1 ; k1 = "findWidget"
+.line	297	loadk         r3    k2 ; k2 = "reward_animation"
+.line	297	call          r1     3     2
+.line	298	test          r1     0
+.line	298	jmp            0   l58
+.line	299	gettable      r2    r0    k0 ; k0 = "root"
+.line	299	self          r2    r2    k1 ; k1 = "findWidget"
+.line	299	loadk         r4    k3 ; k3 = "reward_container"
+.line	299	call          r2     3     2
+.line	300	newtable      r3     0     2
+.line	301	settable      r3    k4    k5 ; k5 = "/images/animations/l" (truncated)
+.line	302	settable      r3    k6    k7 ; k7 = 0.75
+.line	305	settable      r1    k8    k9 ; k9 = nil
+.line	307	self          r4    r2    k1 ; k1 = "findWidget"
+.line	307	loadk         r6   k10 ; k10 = "container"
+.line	307	call          r4     3     2
+.line	308	gettable      r5    r4   k11 ; k11 = "Thread"
+.line	308	self          r5    r5   k12 ; k12 = "Clear"
+.line	308	call          r5     2     1
+.line	310	self          r5    r2    k1 ; k1 = "findWidget"
+.line	310	loadk         r7    k2 ; k2 = "reward_animation"
+.line	310	call          r5     3     2
+.line	311	settable      r5   k13   k14 ; k14 = true
+.line	312	gettabup      r6    u0   k15 ; k15 = "Sandbox"
+.line	312	gettable      r6    r6   k16 ; k16 = "ContainerBlend"
+.line	312	call          r6     1     2
+.line	313	self          r7    r6   k17 ; k17 = "GetTransformModifica" (truncated)
+.line	313	call          r7     2     2
+.line	314	gettable      r8    r5   k18 ; k18 = "width"
+.line	315	gettable      r9    r5   k19 ; k19 = "height"
+.line	316	gettabup     r10    u0   k15 ; k15 = "Sandbox"
+.line	316	gettable     r10   r10   k21 ; k21 = "Vector2f"
+.line	316	mul          r11    r8   k22 ; k22 = 0.5
+.line	316	mul          r12    r9   k22 ; k22 = 0.5
+.line	316	call         r10     3     2
+.line	316	settable      r7   k20   r10 ; k20 = "Translate"
+.line	317	gettabup     r10    u1   k23 ; k23 = "load_skeleton_animat" (truncated)
+.line	317	newtable     r11     0     2
+.line	318	gettable     r12    r3    k4 ; k4 = "name"
+.line	318	settable     r11   k24   r12 ; k24 = "skelet"
+.line	319	gettable     r12    r3    k6 ; k6 = "scale"
+.line	319	settable     r11    k6   r12 ; k6 = "scale"
+.line	317	call         r10     2     2
+.line	321	gettable     r11    r4   k11 ; k11 = "Thread"
+.line	321	self         r11   r11   k25 ; k25 = "AddThread"
+.line	321	gettable     r13   r10   k26 ; k26 = "controller"
+.line	321	call         r11     3     1
+.line	322	gettable     r11   r10   k26 ; k26 = "controller"
+.line	322	self         r11   r11   k27 ; k27 = "StartAnimation"
+.line	322	loadk        r13   k28 ; k28 = "Loop"
+.line	322	loadbool     r14     1     0
+.line	322	call         r11     4     1
+.line	323	settable      r5    k8    r6 ; k8 = "object"
+.line	324	self         r11    r6   k29 ; k29 = "AddObject"
+.line	324	gettable     r13   r10   k10 ; k10 = "container"
+.line	324	call         r11     3     1
+.label	l58
+.line	326	return        r0     1
+
+.function	main/f15
+
+.linedefined	328
+.lastlinedefined	405
+.numparams	3
+.is_vararg	0
+.maxstacksize	23
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	8	true
+.upvalue	null	3	true
+.upvalue	null	4	true
+.upvalue	null	7	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"valor_tree"
+.constant	k4	"_rewards"
+.constant	k5	"tree_level"
+.constant	k6	"id"
+.constant	k7	"root"
+.constant	k8	"findWidget"
+.constant	k9	"name"
+.constant	k10	"get_reward_status"
+.constant	k11	"server_time"
+.constant	k12	"line"
+.constant	k13	"multistate"
+.constant	k14	"get_line_state"
+.constant	k15	"lines"
+.constant	k16	"ipairs"
+.constant	k17	"has_reward"
+.constant	k18	"num"
+.constant	k19	"common"
+.constant	k20	"next"
+.constant	k21	1
+.constant	k22	"fill_vip_tree_reward"
+.constant	k23	"_action_info"
+.constant	k24	"def"
+.constant	k25	"skin"
+.constant	k26	"findSkinWidget"
+.constant	k27	"price_icon"
+.constant	k28	"image"
+.constant	k29	"images"
+.constant	k30	"icons"
+.constant	k31	"currency"
+.constant	k32	"valor_points_"
+.constant	k33	"valor_tree/pass_icon_"
+.constant	k34	"_"
+.constant	k35	".nxi"
+.constant	k36	"lock"
+.constant	k37	"application"
+.constant	k38	"resources"
+.constant	k39	"GetDelayedImage"
+.constant	k40	"gamedata/art/"
+.constant	k41	"x_value"
+.constant	k42	"base"
+.constant	k43	"visible"
+.constant	k44	false
+.constant	k45	"completed"
+.constant	k46	"icon"
+.constant	k47	"shader"
+.constant	k48	"shaders"
+.constant	k49	"grayscaled"
+.constant	k50	"colour"
+.constant	k51	"#555555"
+.constant	k52	true
+.constant	k53	"tick"
+.constant	k54	"available"
+.constant	k55	"price_value"
+.constant	k56	"caption"
+.constant	k57	"#DA5A5A"
+.constant	k58	nil
+.constant	k59	"#ffffff"
+.constant	k60	"type"
+.constant	k61	"extra_reward_type"
+.constant	k62	"pair_chest"
+.constant	k63	"pair_chests"
+.constant	k64	"by_id"
+.constant	k65	"get_quantums_configuration"
+.constant	k66	"legend"
+.constant	k67	"TRSTR"
+.constant	k68	"icon_legend_stone"
+.constant	k69	"icon_stone"
+.constant	k70	"x"
+.constant	k71	"int_to_string"
+.constant	k72	"amount"
+
+.line	329	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	330	gettable      r4    r3    k1 ; k1 = "model"
+.line	330	gettable      r4    r4    k2 ; k2 = "actions"
+.line	330	gettable      r4    r4    k3 ; k3 = "valor_tree"
+.line	331	gettable      r5    r0    k4 ; k4 = "_rewards"
+.line	331	test          r5     1
+.line	331	jmp            0    l9
+.line	331	newtable      r5     0     0
+.label	l9
+.line	331	gettable      r6    r0    k5 ; k5 = "tree_level"
+.line	331	gettable      r5    r5    r6
+.line	332	test          r5     1
+.line	332	jmp            0   l14
+.line	333	return        r0     1
+.label	l14
+.line	335	gettable      r6    r1    k6 ; k6 = "id"
+.line	335	gettable      r6    r5    r6
+.line	336	gettable      r7    r0    k7 ; k7 = "root"
+.line	336	self          r7    r7    k8 ; k8 = "findWidget"
+.line	336	gettable      r9    r1    k9 ; k9 = "name"
+.line	336	call          r7     3     2
+.line	338	self          r8    r4   k10 ; k10 = "get_reward_status"
+.line	338	move         r10    r6
+.line	338	self         r11    r3   k11 ; k11 = "server_time"
+.line	338	call         r11     2     0
+.line	338	call          r8     0     2
+.line	340	gettable      r9    r1   k12 ; k12 = "line"
+.line	340	test          r9     0
+.line	340	jmp            0   l38
+.line	341	gettable      r9    r0    k7 ; k7 = "root"
+.line	341	self          r9    r9    k8 ; k8 = "findWidget"
+.line	341	gettable     r11    r1   k12 ; k12 = "line"
+.line	341	call          r9     3     2
+.line	342	test          r9     0
+.line	342	jmp            0   l38
+.line	343	self         r10    r0   k14 ; k14 = "get_line_state"
+.line	343	move         r12    r8
+.line	343	call         r10     3     2
+.line	343	settable      r9   k13   r10 ; k13 = "multistate"
+.label	l38
+.line	347	gettable      r9    r1   k15 ; k15 = "lines"
+.line	347	test          r9     0
+.line	347	jmp            0   l68
+.line	348	gettabup      r9    u1   k16 ; k16 = "ipairs"
+.line	348	gettable     r10    r1   k15 ; k15 = "lines"
+.line	348	call          r9     2     4
+.line	348	jmp            0   l66
+.label	l45
+.line	349	gettable     r14    r0    k7 ; k7 = "root"
+.line	349	self         r14   r14    k8 ; k8 = "findWidget"
+.line	349	gettable     r16   r13   k12 ; k12 = "line"
+.line	349	call         r14     3     2
+.line	350	gettable     r15   r13    k6 ; k6 = "id"
+.line	350	gettable     r15    r5   r15
+.line	351	gettabup     r16    u0    k0 ; k0 = "instance"
+.line	351	gettable     r16   r16    k1 ; k1 = "model"
+.line	351	gettable     r16   r16    k2 ; k2 = "actions"
+.line	351	gettable     r16   r16    k3 ; k3 = "valor_tree"
+.line	351	self         r16   r16   k17 ; k17 = "has_reward"
+.line	351	gettable     r18   r15   k18 ; k18 = "num"
+.line	351	call         r16     3     2
+.line	352	self         r17    r0   k14 ; k14 = "get_line_state"
+.line	352	test         r16     0
+.line	352	jmp            0   l63
+.line	352	testset      r19    r8     1
+.line	352	jmp            0   l64
+.label	l63
+.line	352	loadk        r19   k19 ; k19 = "common"
+.label	l64
+.line	352	call         r17     3     2
+.line	352	settable     r14   k13   r17 ; k13 = "multistate"
+.label	l66
+.line	348	tforcall      r9     2
+.line	348	tforloop     r11   l45
+.label	l68
+.line	355	gettable      r9    r1   k20 ; k20 = "next"
+.line	355	test          r9     0
+.line	355	jmp            0   l94
+.line	356	gettable      r9    r0    k4 ; k4 = "_rewards"
+.line	356	gettable     r10    r0    k5 ; k5 = "tree_level"
+.line	356	add          r10   r10   k21 ; k21 = 1
+.line	356	gettable      r9    r9   r10
+.line	357	test          r9     0
+.line	357	jmp            0   l94
+.line	358	gettable     r10    r1   k20 ; k20 = "next"
+.line	358	gettable     r10   r10    k6 ; k6 = "id"
+.line	358	gettable     r10    r9   r10
+.line	359	self         r11    r4   k10 ; k10 = "get_reward_status"
+.line	359	move         r13   r10
+.line	359	self         r14    r3   k11 ; k11 = "server_time"
+.line	359	call         r14     2     0
+.line	359	call         r11     0     2
+.line	360	gettable     r12    r0    k7 ; k7 = "root"
+.line	360	self         r12   r12    k8 ; k8 = "findWidget"
+.line	360	gettable     r14    r1   k20 ; k20 = "next"
+.line	360	gettable     r14   r14   k12 ; k12 = "line"
+.line	360	call         r12     3     2
+.line	361	self         r13    r0   k14 ; k14 = "get_line_state"
+.line	361	move         r15   r11
+.line	361	call         r13     3     2
+.line	361	settable     r12   k13   r13 ; k13 = "multistate"
+.label	l94
+.line	365	gettabup      r9    u2   k22 ; k22 = "fill_vip_tree_reward"
+.line	365	move         r10    r7
+.line	365	move         r11    r6
+.line	365	gettable     r12    r0   k23 ; k23 = "_action_info"
+.line	365	gettable     r12   r12   k24 ; k24 = "def"
+.line	365	gettable     r12   r12   k25 ; k25 = "skin"
+.line	365	move         r13    r8
+.line	365	loadk        r14    k3 ; k3 = "valor_tree"
+.line	365	loadbool     r15     1     0
+.line	365	call          r9     7     1
+.line	367	self          r9    r7   k26 ; k26 = "findSkinWidget"
+.line	367	loadk        r11   k27 ; k27 = "price_icon"
+.line	367	call          r9     3     2
+.line	367	gettabup     r10    u1   k29 ; k29 = "images"
+.line	367	gettable     r10   r10   k30 ; k30 = "icons"
+.line	367	gettable     r10   r10   k31 ; k31 = "currency"
+.line	367	loadk        r11   k32 ; k32 = "valor_points_"
+.line	367	gettable     r12    r0   k23 ; k23 = "_action_info"
+.line	367	gettable     r12   r12   k24 ; k24 = "def"
+.line	367	gettable     r12   r12   k25 ; k25 = "skin"
+.line	367	concat       r11   r11   r12
+.line	367	gettable     r10   r10   r11
+.line	367	settable      r9   k28   r10 ; k28 = "image"
+.line	369	loadk         r9   k33 ; k33 = "valor_tree/pass_icon" (truncated)
+.line	369	gettable     r10    r0    k5 ; k5 = "tree_level"
+.line	369	loadk        r11   k34 ; k34 = "_"
+.line	369	gettable     r12    r0   k23 ; k23 = "_action_info"
+.line	369	gettable     r12   r12   k24 ; k24 = "def"
+.line	369	gettable     r12   r12   k25 ; k25 = "skin"
+.line	369	loadk        r13   k35 ; k35 = ".nxi"
+.line	369	concat        r9    r9   r13
+.line	370	self         r10    r7   k26 ; k26 = "findSkinWidget"
+.line	370	loadk        r12   k36 ; k36 = "lock"
+.line	370	call         r10     3     2
+.line	370	gettabup     r11    u1   k37 ; k37 = "application"
+.line	370	gettable     r11   r11   k38 ; k38 = "resources"
+.line	370	self         r11   r11   k39 ; k39 = "GetDelayedImage"
+.line	370	loadk        r13   k40 ; k40 = "gamedata/art/"
+.line	370	move         r14    r9
+.line	370	concat       r13   r13   r14
+.line	370	call         r11     3     2
+.line	370	settable     r10   k28   r11 ; k28 = "image"
+.line	371	self         r10    r7   k26 ; k26 = "findSkinWidget"
+.line	371	loadk        r12   k41 ; k41 = "x_value"
+.line	371	call         r10     3     2
+.line	372	self         r11    r7   k26 ; k26 = "findSkinWidget"
+.line	372	loadk        r13   k42 ; k42 = "base"
+.line	372	call         r11     3     2
+.line	373	settable     r10   k43   k44 ; k44 = false
+.line	375	eq             0    r8   k45 ; k45 = "completed"
+.line	375	jmp            0  l160
+.line	376	self         r12    r7   k26 ; k26 = "findSkinWidget"
+.line	376	loadk        r14   k46 ; k46 = "icon"
+.line	376	call         r12     3     2
+.line	377	gettabup     r13    u1   k48 ; k48 = "shaders"
+.line	377	gettable     r13   r13   k49 ; k49 = "grayscaled"
+.line	377	settable     r12   k47   r13 ; k47 = "shader"
+.line	378	settable     r12   k50   k51 ; k51 = "#555555"
+.line	379	settable     r11   k43   k52 ; k52 = true
+.line	380	test          r2     1
+.line	380	jmp            0  l223
+.line	381	self         r13    r7   k26 ; k26 = "findSkinWidget"
+.line	381	loadk        r15   k53 ; k53 = "tick"
+.line	381	call         r13     3     2
+.line	381	settable     r13   k43   k52 ; k52 = true
+.line	382	jmp            0  l223
+.label	l160
+.line	384	eq             1    r8   k54 ; k54 = "available"
+.line	384	jmp            0  l169
+.line	385	self         r12    r7   k26 ; k26 = "findSkinWidget"
+.line	385	loadk        r14   k55 ; k55 = "price_value"
+.line	385	call         r12     3     2
+.line	386	loadk        r13   k57 ; k57 = "#DA5A5A"
+.line	386	gettable     r14   r12   k56 ; k56 = "caption"
+.line	386	concat       r13   r13   r14
+.line	386	settable     r12   k56   r13 ; k56 = "caption"
+.label	l169
+.line	388	settable     r11   k43   k44 ; k44 = false
+.line	389	self         r12    r7   k26 ; k26 = "findSkinWidget"
+.line	389	loadk        r14   k46 ; k46 = "icon"
+.line	389	call         r12     3     2
+.line	390	settable     r12   k47   k58 ; k58 = nil
+.line	391	settable     r12   k50   k59 ; k59 = "#ffffff"
+.line	392	loadnil      r13     0
+.line	393	gettable     r14    r6   k60 ; k60 = "type"
+.line	393	gettabup     r15    u3   k61 ; k61 = "extra_reward_type"
+.line	393	gettable     r15   r15   k62 ; k62 = "pair_chest"
+.line	393	eq             0   r14   r15
+.line	393	jmp            0  l207
+.line	394	gettabup     r14    u4   k63 ; k63 = "pair_chests"
+.line	394	gettable     r14   r14   k64 ; k64 = "by_id"
+.line	394	gettable     r15    r6    k6 ; k6 = "id"
+.line	394	gettable     r14   r14   r15
+.line	395	gettabup     r15    u0    k0 ; k0 = "instance"
+.line	395	gettable     r15   r15    k1 ; k1 = "model"
+.line	395	gettable     r15   r15   k63 ; k63 = "pair_chests"
+.line	395	gettable     r16    r6    k6 ; k6 = "id"
+.line	395	gettable     r15   r15   r16
+.line	395	self         r15   r15   k65 ; k65 = "get_quantums_configu" (truncated)
+.line	395	call         r15     2     4
+.line	396	gettable     r18   r14   k66 ; k66 = "legend"
+.line	396	test         r18     0
+.line	396	jmp            0  l199
+.line	396	gettabup     r18    u1   k67 ; k67 = "TRSTR"
+.line	396	gettable     r18   r18   k68 ; k68 = "icon_legend_stone"
+.line	396	test         r18     1
+.line	396	jmp            0  l201
+.label	l199
+.line	396	gettabup     r18    u1   k67 ; k67 = "TRSTR"
+.line	396	gettable     r18   r18   k69 ; k69 = "icon_stone"
+.label	l201
+.line	397	move         r19   r18
+.line	397	loadk        r20   k70 ; k70 = "x"
+.line	397	gettabup     r21    u5   k71 ; k71 = "int_to_string"
+.line	397	mul          r22   r15   r16
+.line	397	call         r21     2     2
+.line	397	concat       r13   r19   r21
+.label	l207
+.line	400	test         r13     0
+.line	400	jmp            0  l211
+.line	400	testset      r14   r13     1
+.line	400	jmp            0  l219
+.label	l211
+.line	400	loadk        r14   k70 ; k70 = "x"
+.line	400	gettabup     r15    u5   k71 ; k71 = "int_to_string"
+.line	400	gettable     r16    r6   k72 ; k72 = "amount"
+.line	400	test         r16     1
+.line	400	jmp            0  l217
+.line	400	loadk        r16   k21 ; k21 = 1
+.label	l217
+.line	400	call         r15     2     2
+.line	400	concat       r14   r14   r15
+.label	l219
+.line	400	settable     r10   k56   r14 ; k56 = "caption"
+.line	401	test          r2     1
+.line	401	jmp            0  l223
+.line	402	settable     r10   k43   k52 ; k52 = true
+.label	l223
+.line	405	return        r0     1
+
+.function	main/f16
+
+.linedefined	407
+.lastlinedefined	413
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.constant	k0	"completed"
+.constant	k1	"available"
+.constant	k2	1
+.constant	k3	0
+
+.line	408	eq             1    r1    k0 ; k0 = "completed"
+.line	408	jmp            0    l5
+.line	408	eq             0    r1    k1 ; k1 = "available"
+.line	408	jmp            0    l8
+.label	l5
+.line	409	loadk         r2    k2 ; k2 = 1
+.line	409	return        r2     2
+.line	409	jmp            0   l10
+.label	l8
+.line	411	loadk         r2    k3 ; k3 = 0
+.line	411	return        r2     2
+.label	l10
+.line	413	return        r0     1
+
+.function	main/f17
+
+.linedefined	415
+.lastlinedefined	468
+.numparams	3
+.is_vararg	0
+.maxstacksize	13
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	3	true
+.upvalue	null	0	false
+.upvalue	null	11	true
+.upvalue	null	14	true
+.upvalue	null	7	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"valor_tree"
+.constant	k4	"get_reward_status"
+.constant	k5	"exec_time"
+.constant	k6	"available"
+.constant	k7	"start_thread"
+.constant	k8	"pass_lock"
+.constant	k9	"get_pass"
+.constant	k10	"server_time"
+.constant	k11	"level"
+.constant	k12	"unlocks_level"
+.constant	k13	"show_reward_popup"
+.constant	k14	"show_pass"
+
+.line	416	gettabup      r3    u0    k0 ; k0 = "instance"
+.line	417	gettable      r4    r3    k1 ; k1 = "model"
+.line	417	gettable      r4    r4    k2 ; k2 = "actions"
+.line	417	gettable      r4    r4    k3 ; k3 = "valor_tree"
+.line	418	self          r5    r4    k4 ; k4 = "get_reward_status"
+.line	418	move          r7    r2
+.line	418	gettable      r8    r3    k5 ; k5 = "exec_time"
+.line	418	call          r5     4     2
+.line	420	eq             0    r5    k6 ; k6 = "available"
+.line	420	jmp            0   l15
+.line	421	self          r6    r0    k7 ; k7 = "start_thread"
+.line	455	closure       r8    f0
+.line	421	call          r6     3     1
+.line	455	jmp            0   l45
+.label	l15
+.line	457	gettable      r6    r2    k8 ; k8 = "pass_lock"
+.line	457	test          r6     0
+.line	457	jmp            0   l39
+.line	458	self          r6    r4    k9 ; k9 = "get_pass"
+.line	458	self          r8    r3   k10 ; k10 = "server_time"
+.line	458	call          r8     2     0
+.line	458	call          r6     0     2
+.line	459	test          r6     0
+.line	459	jmp            0   l35
+.line	459	gettable      r7    r2   k11 ; k11 = "level"
+.line	459	gettable      r8    r6   k12 ; k12 = "unlocks_level"
+.line	459	le             0    r7    r8
+.line	459	jmp            0   l35
+.line	460	self          r7    r0   k13 ; k13 = "show_reward_popup"
+.line	460	move          r9    r1
+.line	460	move         r10    r4
+.line	460	move         r11    r2
+.line	460	move         r12    r5
+.line	460	call          r7     6     1
+.line	460	jmp            0   l45
+.label	l35
+.line	462	self          r7    r0   k14 ; k14 = "show_pass"
+.line	462	move          r9    r1
+.line	462	call          r7     3     1
+.line	463	jmp            0   l45
+.label	l39
+.line	465	self          r6    r0   k13 ; k13 = "show_reward_popup"
+.line	465	move          r8    r1
+.line	465	move          r9    r4
+.line	465	move         r10    r2
+.line	465	move         r11    r5
+.line	465	call          r6     6     1
+.label	l45
+.line	468	return        r0     1
+
+.function	main/f17/f0
+
+.linedefined	421
+.lastlinedefined	455
+.numparams	0
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	1	false
+.upvalue	null	2	false
+.upvalue	null	3	false
+.upvalue	null	0	false
+.upvalue	null	4	true
+.upvalue	null	4	false
+.upvalue	null	0	true
+.upvalue	null	5	false
+.upvalue	null	1	true
+
+.constant	k0	"type"
+.constant	k1	"reward_type"
+.constant	k2	"rune"
+.constant	k3	"choose"
+.constant	k4	"require"
+.constant	k5	"window.actions.valor_tree.valor_tree_choose_runes_modal"
+.constant	k6	"show"
+.constant	k7	"wait_close"
+.constant	k8	"chosen_runes_id"
+.constant	k9	"amount"
+.constant	k10	1
+.constant	k11	"valor_tree_buy_reward"
+.constant	k12	"reward_id"
+.constant	k13	"num"
+.constant	k14	"runes_id"
+.constant	k15	"instance"
+.constant	k16	"execute_drop"
+.constant	k17	"application"
+.constant	k18	"stat"
+.constant	k19	"send_event"
+.constant	k20	"spent"
+.constant	k21	"vip_tree_valor"
+.constant	k22	"k1"
+.constant	k23	"k2"
+.constant	k24	"level"
+.constant	k25	"value"
+.constant	k26	"points"
+.constant	k27	"count"
+.constant	k28	"valor_points"
+.constant	k29	"rewards"
+.constant	k30	"stat_rewards"
+.constant	k31	"valor_tree"
+.constant	k32	"mechanics"
+.constant	k33	"show_fly_popup"
+.constant	k34	"#ffffff-"
+.constant	k35	"int_to_string"
+.constant	k36	"root"
+.constant	k37	"findWidget"
+.constant	k38	"points_label"
+.constant	k39	"drop_rewards"
+.constant	k40	"update_rewards"
+
+.line	422	loadnil       r0     0
+.line	423	gettabup      r1    u0    k0 ; k0 = "type"
+.line	423	gettabup      r2    u1    k1 ; k1 = "reward_type"
+.line	423	gettable      r2    r2    k2 ; k2 = "rune"
+.line	423	eq             0    r1    r2
+.line	423	jmp            0   l42
+.line	423	gettabup      r1    u0    k3 ; k3 = "choose"
+.line	423	test          r1     0
+.line	423	jmp            0   l42
+.line	424	gettabup      r1    u2    k4 ; k4 = "require"
+.line	424	loadk         r2    k5 ; k5 = "window.actions.valor" (truncated)
+.line	424	call          r1     2     2
+.line	425	move          r2    r1
+.line	425	getupval      r3    u0
+.line	425	call          r2     2     2
+.line	426	self          r3    r2    k6 ; k6 = "show"
+.line	426	call          r3     2     1
+.line	427	self          r3    r2    k7 ; k7 = "wait_close"
+.line	427	call          r3     2     1
+.line	428	gettable      r3    r2    k8 ; k8 = "chosen_runes_id"
+.line	428	test          r3     0
+.line	428	jmp            0   l40
+.line	428	gettable      r3    r2    k8 ; k8 = "chosen_runes_id"
+.line	428	len           r3    r3
+.line	428	gettabup      r4    u0    k9 ; k9 = "amount"
+.line	428	test          r4     1
+.line	428	jmp            0   l29
+.line	428	loadk         r4   k10 ; k10 = 1
+.label	l29
+.line	428	eq             0    r3    r4
+.line	428	jmp            0   l40
+.line	429	gettabup      r3    u3   k11 ; k11 = "valor_tree_buy_rewar" (truncated)
+.line	429	newtable      r4     0     2
+.line	429	gettabup      r5    u0   k13 ; k13 = "num"
+.line	429	settable      r4   k12    r5 ; k12 = "reward_id"
+.line	429	gettable      r5    r2    k8 ; k8 = "chosen_runes_id"
+.line	429	settable      r4   k14    r5 ; k14 = "runes_id"
+.line	429	call          r3     2     2
+.line	429	move          r0    r3
+.line	429	jmp            0   l48
+.label	l40
+.line	431	return        r0     1
+.line	432	jmp            0   l48
+.label	l42
+.line	434	gettabup      r1    u3   k11 ; k11 = "valor_tree_buy_rewar" (truncated)
+.line	434	newtable      r2     0     1
+.line	434	gettabup      r3    u0   k13 ; k13 = "num"
+.line	434	settable      r2   k12    r3 ; k12 = "reward_id"
+.line	434	call          r1     2     2
+.line	434	move          r0    r1
+.label	l48
+.line	437	gettabup      r1    u4   k15 ; k15 = "instance"
+.line	437	self          r1    r1   k16 ; k16 = "execute_drop"
+.line	437	move          r3    r0
+.line	437	call          r1     3     2
+.line	438	test          r1     0
+.line	438	jmp            0  l104
+.line	439	gettabup      r2    u2   k17 ; k17 = "application"
+.line	439	gettable      r2    r2   k18 ; k18 = "stat"
+.line	439	self          r2    r2   k19 ; k19 = "send_event"
+.line	439	loadk         r4   k20 ; k20 = "spent"
+.line	439	newtable      r5     1     5
+.line	441	loadk         r6   k21 ; k21 = "vip_tree_valor"
+.line	442	gettabup      r7    u0   k13 ; k13 = "num"
+.line	442	settable      r5   k22    r7 ; k22 = "k1"
+.line	443	gettabup      r7    u0   k24 ; k24 = "level"
+.line	443	test          r7     1
+.line	443	jmp            0   l66
+.line	443	loadk         r7   k10 ; k10 = 1
+.label	l66
+.line	443	settable      r5   k23    r7 ; k23 = "k2"
+.line	444	gettabup      r7    u5   k26 ; k26 = "points"
+.line	444	settable      r5   k25    r7 ; k25 = "value"
+.line	445	gettabup      r7    u0   k26 ; k26 = "points"
+.line	445	settable      r5   k27    r7 ; k27 = "count"
+.line	446	settable      r5    k0   k28 ; k28 = "valor_points"
+.line	447	setlist       r5     1     1
+.line	439	call          r2     4     1
+.line	448	gettable      r2    r0   k29 ; k29 = "rewards"
+.line	448	test          r2     0
+.line	448	jmp            0   l83
+.line	449	gettabup      r2    u6   k30 ; k30 = "stat_rewards"
+.line	449	gettable      r3    r0   k29 ; k29 = "rewards"
+.line	449	loadk         r4   k31 ; k31 = "valor_tree"
+.line	449	newtable      r5     0     1
+.line	449	settable      r5   k32   k21 ; k21 = "vip_tree_valor"
+.line	449	call          r2     4     1
+.label	l83
+.line	451	getupval      r2    u7
+.line	451	self          r2    r2   k33 ; k33 = "show_fly_popup"
+.line	451	loadk         r4   k34 ; k34 = "#ffffff-"
+.line	451	gettabup      r5    u8   k35 ; k35 = "int_to_string"
+.line	451	gettabup      r6    u0   k26 ; k26 = "points"
+.line	451	call          r5     2     2
+.line	451	concat        r4    r4    r5
+.line	451	gettabup      r5    u7   k36 ; k36 = "root"
+.line	451	self          r5    r5   k37 ; k37 = "findWidget"
+.line	451	loadk         r7   k38 ; k38 = "points_label"
+.line	451	call          r5     3     0
+.line	451	call          r2     0     1
+.line	452	getupval      r2    u7
+.line	452	self          r2    r2   k39 ; k39 = "drop_rewards"
+.line	452	getupval      r4    u9
+.line	452	move          r5    r1
+.line	452	move          r6    r0
+.line	452	call          r2     5     1
+.line	453	getupval      r2    u7
+.line	453	self          r2    r2   k40 ; k40 = "update_rewards"
+.line	453	call          r2     2     1
+.label	l104
+.line	455	return        r0     1
+
+.function	main/f18
+
+.linedefined	470
+.lastlinedefined	484
+.numparams	5
+.is_vararg	0
+.maxstacksize	15
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	8	true
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	7	true
+
+.constant	k0	"get_vip_tree_reward_info"
+.constant	k1	"_action_info"
+.constant	k2	"def"
+.constant	k3	"skin"
+.constant	k4	"completed"
+.constant	k5	"status"
+.constant	k6	"#0fe7ff"
+.constant	k7	"TRSTR"
+.constant	k8	"season_reward.taken"
+.constant	k9	"not_resource"
+.constant	k10	"points"
+.constant	k11	"format"
+.constant	k12	"season_reward.need_progress"
+.constant	k13	"progress_amount"
+.constant	k14	"#ffffff"
+.constant	k15	"icon_valor_points_"
+.constant	k16	"common"
+.constant	k17	"int_to_string"
+.constant	k18	"vip_tree.need_previous"
+.constant	k19	"sb_popup"
+.constant	k20	"update_info"
+.constant	k21	"root"
+.constant	k22	"show_on_widget"
+
+.line	471	gettabup      r5    u0    k0 ; k0 = "get_vip_tree_reward_" (truncated)
+.line	471	move          r6    r3
+.line	471	move          r7    r4
+.line	471	gettable      r8    r0    k1 ; k1 = "_action_info"
+.line	471	gettable      r8    r8    k2 ; k2 = "def"
+.line	471	gettable      r8    r8    k3 ; k3 = "skin"
+.line	471	call          r5     4     2
+.line	472	eq             0    r4    k4 ; k4 = "completed"
+.line	472	jmp            0   l16
+.line	473	loadk         r6    k6 ; k6 = "#0fe7ff"
+.line	473	gettabup      r7    u1    k7 ; k7 = "TRSTR"
+.line	473	gettable      r7    r7    k8 ; k8 = "season_reward.taken"
+.line	473	concat        r6    r6    r7
+.line	473	settable      r5    k5    r6 ; k5 = "status"
+.line	473	jmp            0   l54
+.label	l16
+.line	474	eq             0    r4    k9 ; k9 = "not_resource"
+.line	474	jmp            0   l47
+.line	475	gettable      r6    r3   k10 ; k10 = "points"
+.line	475	gettable      r7    r2   k10 ; k10 = "points"
+.line	475	sub           r6    r6    r7
+.line	476	loadk         r7    k6 ; k6 = "#0fe7ff"
+.line	476	gettabup      r8    u2   k11 ; k11 = "format"
+.line	476	newtable      r9     1     1
+.line	476	gettabup     r10    u1    k7 ; k7 = "TRSTR"
+.line	476	gettable     r10   r10   k12 ; k12 = "season_reward.need_p" (truncated)
+.line	477	loadk        r11   k14 ; k14 = "#ffffff"
+.line	477	gettabup     r12    u1    k7 ; k7 = "TRSTR"
+.line	477	loadk        r13   k15 ; k15 = "icon_valor_points_"
+.line	477	gettable     r14    r0    k1 ; k1 = "_action_info"
+.line	477	gettable     r14   r14    k2 ; k2 = "def"
+.line	477	gettable     r14   r14    k3 ; k3 = "skin"
+.line	477	test         r14     1
+.line	477	jmp            0   l35
+.line	477	loadk        r14   k16 ; k16 = "common"
+.label	l35
+.line	477	concat       r13   r13   r14
+.line	477	gettable     r12   r12   r13
+.line	477	gettabup     r13    u3   k17 ; k17 = "int_to_string"
+.line	477	move         r14    r6
+.line	477	call         r13     2     2
+.line	477	concat       r11   r11   r13
+.line	477	settable      r9   k13   r11 ; k13 = "progress_amount"
+.line	477	setlist       r9     1     1
+.line	476	call          r8     2     2
+.line	476	concat        r7    r7    r8
+.line	477	settable      r5    k5    r7 ; k5 = "status"
+.line	477	jmp            0   l54
+.label	l47
+.line	478	eq             0    r4   k16 ; k16 = "common"
+.line	478	jmp            0   l54
+.line	479	loadk         r6    k6 ; k6 = "#0fe7ff"
+.line	479	gettabup      r7    u1    k7 ; k7 = "TRSTR"
+.line	479	gettable      r7    r7   k18 ; k18 = "vip_tree.need_previo" (truncated)
+.line	479	concat        r6    r6    r7
+.line	479	settable      r5    k5    r6 ; k5 = "status"
+.label	l54
+.line	482	gettable      r6    r0   k19 ; k19 = "sb_popup"
+.line	482	self          r6    r6   k20 ; k20 = "update_info"
+.line	482	move          r8    r5
+.line	482	call          r6     3     1
+.line	483	gettable      r6    r0   k19 ; k19 = "sb_popup"
+.line	483	gettable      r6    r6   k21 ; k21 = "root"
+.line	483	self          r6    r6   k22 ; k22 = "show_on_widget"
+.line	483	move          r8    r1
+.line	483	call          r6     3     1
+.line	484	return        r0     1
+
+.function	main/f19
+
+.linedefined	486
+.lastlinedefined	495
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	13	true
+
+.constant	k0	"get_effects_scene"
+.constant	k1	"absolutePosition"
+.constant	k2	"left"
+.constant	k3	"size"
+.constant	k4	"width"
+.constant	k5	2
+.constant	k6	"top"
+.constant	k7	"require"
+.constant	k8	"ui.anim.icon"
+.constant	k9	"animate_widget"
+.constant	k10	"findWidget"
+.constant	k11	"icon"
+.constant	k12	1.3
+.constant	k13	"thread"
+.constant	k14	"AddThread"
+
+.line	487	self          r3    r0    k0 ; k0 = "get_effects_scene"
+.line	487	call          r3     2     2
+.line	488	newtable      r4     2     0
+.line	488	gettable      r5    r2    k1 ; k1 = "absolutePosition"
+.line	488	gettable      r5    r5    k2 ; k2 = "left"
+.line	488	gettable      r6    r2    k3 ; k3 = "size"
+.line	488	gettable      r6    r6    k4 ; k4 = "width"
+.line	488	div           r6    r6    k5 ; k5 = 2
+.line	488	add           r5    r5    r6
+.line	488	gettable      r6    r2    k1 ; k1 = "absolutePosition"
+.line	488	gettable      r6    r6    k6 ; k6 = "top"
+.line	488	setlist       r4     2     1
+.line	489	gettabup      r5    u0    k7 ; k7 = "require"
+.line	489	loadk         r6    k8 ; k8 = "ui.anim.icon"
+.line	489	call          r5     2     2
+.line	490	gettable      r6    r5    k9 ; k9 = "animate_widget"
+.line	490	self          r7    r2   k10 ; k10 = "findWidget"
+.line	490	loadk         r9   k11 ; k11 = "icon"
+.line	490	call          r7     3     2
+.line	490	loadnil       r8     0
+.line	490	loadk         r9   k12 ; k12 = 1.3
+.line	490	call          r6     4     1
+.line	492	gettable      r6    r0   k13 ; k13 = "thread"
+.line	492	self          r6    r6   k14 ; k14 = "AddThread"
+.line	494	closure       r8    f0
+.line	492	call          r6     3     1
+.line	495	return        r0     1
+
+.function	main/f19/f0
+
+.linedefined	492
+.lastlinedefined	494
+.numparams	0
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	1	false
+.upvalue	null	0	true
+.upvalue	null	3	true
+.upvalue	null	1	true
+.upvalue	null	4	true
+
+.constant	k0	"number_effect"
+.constant	k1	"thread"
+.constant	k2	10
+
+.line	493	gettabup      r0    u0    k0 ; k0 = "number_effect"
+.line	493	gettabup      r1    u1    k1 ; k1 = "thread"
+.line	493	getupval      r2    u2
+.line	493	loadnil       r3     0
+.line	493	getupval      r4    u3
+.line	493	getupval      r5    u4
+.line	493	loadnil       r6     0
+.line	493	loadk         r7    k2 ; k2 = 10
+.line	493	call          r0     8     1
+.line	494	return        r0     1
+
+.function	main/f20
+
+.linedefined	497
+.lastlinedefined	557
+.numparams	4
+.is_vararg	0
+.maxstacksize	19
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	6	true
+.upvalue	null	2	true
+
+.constant	k0	"gems"
+.constant	k1	"energy"
+.constant	k2	"elixir"
+.constant	k3	"relic_coins"
+.constant	k4	"pet_coins"
+.constant	k5	"pet_fragments"
+.constant	k6	"paragon_mana"
+.constant	k7	"essence"
+.constant	k8	"attackpoints"
+.constant	k9	"sign_chaos"
+.constant	k10	"sign_order"
+.constant	k11	"sign_nature"
+.constant	k12	"sign_darkness"
+.constant	k13	"sign_soul"
+.constant	k14	"ipairs"
+.constant	k15	"get_locker"
+.constant	k16	"locker"
+.constant	k17	"start_pos"
+.constant	k18	"absolute_center"
+.constant	k19	"count"
+.constant	k20	"get_diff"
+.constant	k21	"scene"
+.constant	k22	"drop_resource"
+.constant	k23	"remove_locker"
+.constant	k24	"isUserString"
+.constant	k25	"drop_to"
+.constant	k26	"require"
+.constant	k27	"ui.scene_manager"
+.constant	k28	"current_scene"
+.constant	k29	"findSkinWidget"
+.constant	k30	"icon"
+.constant	k31	"createWidget"
+.constant	k32	"ImageWidget"
+.constant	k33	"ng_common_delayed_image_skin_busy"
+.constant	k34	"MyGUI"
+.constant	k35	"IntCoord"
+.constant	k36	24
+.constant	k37	21
+.constant	k38	26
+.constant	k39	"Align"
+.constant	k40	"Stretch"
+.constant	k41	"WidgetStyle"
+.constant	k42	"Overlapped"
+.constant	k43	""
+.constant	k44	"image"
+.constant	k45	"setUserString"
+.constant	k46	"getUserString"
+.constant	k47	"drop_widget"
+.constant	k48	"chests"
+.constant	k49	0
+.constant	k50	"instance"
+.constant	k51	"checkers_queue"
+.constant	k52	"lock"
+.constant	k53	"rewards"
+.constant	k54	"scale"
+.constant	k55	0.18
+.constant	k56	"chest_pos"
+.constant	k57	"type"
+.constant	k58	"league"
+.constant	k59	"level"
+.constant	k60	"table"
+.constant	k61	"insert"
+.constant	k62	"multi_animate_open"
+.constant	k63	"unlock"
+.constant	k64	"drop_rune_rnd"
+.constant	k65	"window.rune.random_rune_modal"
+.constant	k66	"show"
+.constant	k67	"free"
+
+.line	498	newtable      r4    14     0
+.line	498	loadk         r5    k0 ; k0 = "gems"
+.line	498	loadk         r6    k1 ; k1 = "energy"
+.line	498	loadk         r7    k2 ; k2 = "elixir"
+.line	498	loadk         r8    k3 ; k3 = "relic_coins"
+.line	498	loadk         r9    k4 ; k4 = "pet_coins"
+.line	498	loadk        r10    k5 ; k5 = "pet_fragments"
+.line	498	loadk        r11    k6 ; k6 = "paragon_mana"
+.line	498	loadk        r12    k7 ; k7 = "essence"
+.line	498	loadk        r13    k8 ; k8 = "attackpoints"
+.line	499	loadk        r14    k9 ; k9 = "sign_chaos"
+.line	500	loadk        r15   k10 ; k10 = "sign_order"
+.line	501	loadk        r16   k11 ; k11 = "sign_nature"
+.line	502	loadk        r17   k12 ; k12 = "sign_darkness"
+.line	503	loadk        r18   k13 ; k13 = "sign_soul"
+.line	503	setlist       r4    14     1
+.line	504	test          r2     0
+.line	504	jmp            0   l46
+.line	505	gettabup      r5    u0   k14 ; k14 = "ipairs"
+.line	505	move          r6    r4
+.line	505	call          r5     2     4
+.line	505	jmp            0   l44
+.label	l23
+.line	506	self         r10    r2   k15 ; k15 = "get_locker"
+.line	506	move         r12    r9
+.line	506	call         r10     3     2
+.line	507	test         r10     0
+.line	507	jmp            0   l44
+.line	508	newtable     r11     0     3
+.line	508	settable     r11   k16   r10 ; k16 = "locker"
+.line	508	gettabup     r12    u1   k18 ; k18 = "absolute_center"
+.line	508	move         r13    r1
+.line	508	call         r12     2     2
+.line	508	settable     r11   k17   r12 ; k17 = "start_pos"
+.line	508	self         r12   r10   k20 ; k20 = "get_diff"
+.line	508	call         r12     2     2
+.line	508	settable     r11   k19   r12 ; k19 = "count"
+.line	509	gettable     r12    r0   k21 ; k21 = "scene"
+.line	509	self         r12   r12   k22 ; k22 = "drop_resource"
+.line	509	move         r14   r11
+.line	509	call         r12     3     1
+.line	510	self         r12    r2   k23 ; k23 = "remove_locker"
+.line	510	move         r14   r10
+.line	510	call         r12     3     1
+.label	l44
+.line	505	tforcall      r5     2
+.line	505	tforloop      r7   l23
+.label	l46
+.line	515	self          r5    r1   k24 ; k24 = "isUserString"
+.line	515	loadk         r7   k25 ; k25 = "drop_to"
+.line	515	call          r5     3     2
+.line	515	test          r5     0
+.line	515	jmp            0   l96
+.line	516	gettabup      r5    u0   k26 ; k26 = "require"
+.line	516	loadk         r6   k27 ; k27 = "ui.scene_manager"
+.line	516	call          r5     2     2
+.line	517	gettable      r6    r5   k28 ; k28 = "current_scene"
+.line	518	self          r7    r1   k29 ; k29 = "findSkinWidget"
+.line	518	loadk         r9   k30 ; k30 = "icon"
+.line	518	call          r7     3     2
+.line	519	test          r7     0
+.line	519	jmp            0   l92
+.line	520	self          r8    r1   k31 ; k31 = "createWidget"
+.line	520	loadk        r10   k32 ; k32 = "ImageWidget"
+.line	520	loadk        r11   k33 ; k33 = "ng_common_delayed_im" (truncated)
+.line	521	gettabup     r12    u0   k34 ; k34 = "MyGUI"
+.line	521	gettable     r12   r12   k35 ; k35 = "IntCoord"
+.line	521	loadk        r13   k36 ; k36 = 24
+.line	521	loadk        r14   k37 ; k37 = 21
+.line	521	loadk        r15   k38 ; k38 = 26
+.line	521	loadk        r16   k38 ; k38 = 26
+.line	521	call         r12     5     2
+.line	521	gettabup     r13    u0   k34 ; k34 = "MyGUI"
+.line	521	gettable     r13   r13   k39 ; k39 = "Align"
+.line	521	loadk        r14   k40 ; k40 = "Stretch"
+.line	521	call         r13     2     2
+.line	521	gettabup     r14    u0   k34 ; k34 = "MyGUI"
+.line	521	gettable     r14   r14   k41 ; k41 = "WidgetStyle"
+.line	521	gettable     r14   r14   k42 ; k42 = "Overlapped"
+.line	521	loadk        r15   k43 ; k43 = ""
+.line	520	call          r8     8     2
+.line	522	gettable      r9    r7   k44 ; k44 = "image"
+.line	522	settable      r8   k44    r9 ; k44 = "image"
+.line	523	self          r9    r8   k45 ; k45 = "setUserString"
+.line	523	loadk        r11   k25 ; k25 = "drop_to"
+.line	523	self         r12    r1   k46 ; k46 = "getUserString"
+.line	523	loadk        r14   k25 ; k25 = "drop_to"
+.line	523	call         r12     3     0
+.line	523	call          r9     0     1
+.line	525	gettabup      r9    u1   k47 ; k47 = "drop_widget"
+.line	525	move         r10    r8
+.line	525	move         r11    r6
+.line	525	call          r9     3     1
+.line	525	jmp            0   l96
+.label	l92
+.line	527	gettabup      r8    u1   k47 ; k47 = "drop_widget"
+.line	527	move          r9    r1
+.line	527	move         r10    r6
+.line	527	call          r8     3     1
+.label	l96
+.line	531	gettable      r5    r3   k48 ; k48 = "chests"
+.line	531	test          r5     0
+.line	531	jmp            0  l145
+.line	531	gettable      r5    r3   k48 ; k48 = "chests"
+.line	531	len           r5    r5
+.line	531	lt             0   k49    r5 ; k49 = 0
+.line	531	jmp            0  l145
+.line	532	gettabup      r5    u2   k50 ; k50 = "instance"
+.line	532	gettable      r5    r5   k51 ; k51 = "checkers_queue"
+.line	532	self          r5    r5   k52 ; k52 = "lock"
+.line	532	call          r5     2     1
+.line	533	newtable      r5     0     0
+.line	534	newtable      r6     0     0
+.line	535	gettabup      r7    u0   k14 ; k14 = "ipairs"
+.line	535	gettable      r8    r3   k48 ; k48 = "chests"
+.line	535	call          r7     2     4
+.line	535	jmp            0  l134
+.label	l113
+.line	536	gettable     r12   r11   k53 ; k53 = "rewards"
+.line	537	newtable     r13     0     4
+.line	538	settable     r13   k54   k55 ; k55 = 0.18
+.line	539	gettabup     r14    u1   k18 ; k18 = "absolute_center"
+.line	539	move         r15    r1
+.line	539	call         r14     2     2
+.line	539	settable     r13   k56   r14 ; k56 = "chest_pos"
+.line	540	gettable     r14   r11   k57 ; k57 = "type"
+.line	540	settable     r13   k57   r14 ; k57 = "type"
+.line	541	gettable     r14   r11   k59 ; k59 = "level"
+.line	541	settable     r13   k58   r14 ; k58 = "league"
+.line	543	gettabup     r14    u0   k60 ; k60 = "table"
+.line	543	gettable     r14   r14   k61 ; k61 = "insert"
+.line	543	move         r15    r5
+.line	543	move         r16   r13
+.line	543	call         r14     3     1
+.line	544	gettabup     r14    u0   k60 ; k60 = "table"
+.line	544	gettable     r14   r14   k61 ; k61 = "insert"
+.line	544	move         r15    r6
+.line	544	move         r16   r12
+.line	544	call         r14     3     1
+.label	l134
+.line	535	tforcall      r7     2
+.line	535	tforloop      r9  l113
+.line	546	self          r7    r0   k62 ; k62 = "multi_animate_open"
+.line	546	move          r9    r6
+.line	546	move         r10    r2
+.line	546	move         r11    r5
+.line	546	call          r7     5     1
+.line	547	gettabup      r7    u2   k50 ; k50 = "instance"
+.line	547	gettable      r7    r7   k51 ; k51 = "checkers_queue"
+.line	547	self          r7    r7   k63 ; k63 = "unlock"
+.line	547	call          r7     2     1
+.label	l145
+.line	550	gettable      r5    r3   k64 ; k64 = "drop_rune_rnd"
+.line	550	test          r5     0
+.line	550	jmp            0  l161
+.line	550	gettable      r5    r3   k64 ; k64 = "drop_rune_rnd"
+.line	550	len           r5    r5
+.line	550	lt             0   k49    r5 ; k49 = 0
+.line	550	jmp            0  l161
+.line	551	gettabup      r5    u0   k26 ; k26 = "require"
+.line	551	loadk         r6   k65 ; k65 = "window.rune.random_r" (truncated)
+.line	551	call          r5     2     2
+.line	552	move          r6    r5
+.line	552	gettable      r7    r3   k64 ; k64 = "drop_rune_rnd"
+.line	552	move          r8    r2
+.line	552	call          r6     3     2
+.line	553	self          r7    r6   k66 ; k66 = "show"
+.line	553	call          r7     2     1
+.label	l161
+.line	556	self          r5    r2   k67 ; k67 = "free"
+.line	556	call          r5     2     1
+.line	557	return        r0     1
+
+.function	main/f21
+
+.linedefined	559
+.lastlinedefined	564
+.numparams	4
+.is_vararg	0
+.maxstacksize	9
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+
+.constant	k0	"require"
+.constant	k1	"window.offers_shop.multy_chest_opening_modal"
+.constant	k2	"show"
+.constant	k3	"wait_close"
+
+.line	560	gettabup      r4    u0    k0 ; k0 = "require"
+.line	560	loadk         r5    k1 ; k1 = "window.offers_shop.m" (truncated)
+.line	560	call          r4     2     2
+.line	561	move          r5    r4
+.line	561	move          r6    r3
+.line	561	move          r7    r1
+.line	561	move          r8    r2
+.line	561	call          r5     4     2
+.line	562	self          r6    r5    k2 ; k2 = "show"
+.line	562	call          r6     2     1
+.line	563	self          r6    r5    k3 ; k3 = "wait_close"
+.line	563	call          r6     2     1
+.line	564	return        r0     1
+
+.function	main/f22
+
+.linedefined	566
+.lastlinedefined	568
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.constant	k0	"close"
+
+.line	567	self          r1    r0    k0 ; k0 = "close"
+.line	567	call          r1     2     1
+.line	568	return        r0     1
+
+.function	main/f23
+
+.linedefined	570
+.lastlinedefined	585
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	15	true
+
+.constant	k0	"sb_popup"
+.constant	k1	"close"
+.constant	k2	"skin_rnd_reward_popup"
+.constant	k3	"resource_label"
+.constant	k4	"discard"
+.constant	k5	nil
+.constant	k6	"drop_locker"
+.constant	k7	"free"
+.constant	k8	"baseclass"
+.constant	k9	"on_close"
+
+.line	571	gettable      r1    r0    k0 ; k0 = "sb_popup"
+.line	571	test          r1     0
+.line	571	jmp            0    l7
+.line	572	gettable      r1    r0    k0 ; k0 = "sb_popup"
+.line	572	self          r1    r1    k1 ; k1 = "close"
+.line	572	call          r1     2     1
+.label	l7
+.line	574	gettable      r1    r0    k2 ; k2 = "skin_rnd_reward_popu" (truncated)
+.line	574	test          r1     0
+.line	574	jmp            0   l13
+.line	575	gettable      r1    r0    k2 ; k2 = "skin_rnd_reward_popu" (truncated)
+.line	575	self          r1    r1    k1 ; k1 = "close"
+.line	575	call          r1     2     1
+.label	l13
+.line	577	gettable      r1    r0    k3 ; k3 = "resource_label"
+.line	577	test          r1     0
+.line	577	jmp            0   l20
+.line	578	gettable      r1    r0    k3 ; k3 = "resource_label"
+.line	578	self          r1    r1    k4 ; k4 = "discard"
+.line	578	call          r1     2     1
+.line	579	settable      r0    k3    k5 ; k5 = nil
+.label	l20
+.line	581	gettable      r1    r0    k6 ; k6 = "drop_locker"
+.line	581	test          r1     0
+.line	581	jmp            0   l26
+.line	582	gettable      r1    r0    k6 ; k6 = "drop_locker"
+.line	582	self          r1    r1    k7 ; k7 = "free"
+.line	582	call          r1     2     1
+.label	l26
+.line	584	gettabup      r1    u0    k8 ; k8 = "baseclass"
+.line	584	gettable      r1    r1    k9 ; k9 = "on_close"
+.line	584	move          r2    r0
+.line	584	call          r1     2     1
+.line	585	return        r0     1
+
+.function	main/f24
+
+.linedefined	587
+.lastlinedefined	612
+.numparams	1
+.is_vararg	1
+.maxstacksize	11
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	16	true
+.upvalue	null	0	true
+.upvalue	null	18	true
+.upvalue	null	17	true
+
+.constant	k0	"_rewards"
+.constant	k1	"tree_level"
+.constant	k2	1
+.constant	k3	0
+.constant	k4	"root"
+.constant	k5	"findWidget"
+.constant	k6	"prev_button"
+.constant	k7	"needMouse"
+.constant	k8	false
+.constant	k9	"nex_button"
+.constant	k10	"ipairs"
+.constant	k11	"name"
+.constant	k12	"thread"
+.constant	k13	"AddThread"
+
+.line	588	gettable      r1    r0    k0 ; k0 = "_rewards"
+.line	588	test          r1     1
+.line	588	jmp            0    l5
+.line	589	return        r0     1
+.label	l5
+.line	591	gettable      r1    r0    k1 ; k1 = "tree_level"
+.line	591	sub           r1    r1    k2 ; k2 = 1
+.line	592	le             0    r1    k3 ; k3 = 0
+.line	592	jmp            0   l10
+.line	593	return        r0     1
+.label	l10
+.line	595	settable      r0    k1    r1 ; k1 = "tree_level"
+.line	597	gettable      r2    r0    k4 ; k4 = "root"
+.line	597	self          r2    r2    k5 ; k5 = "findWidget"
+.line	597	loadk         r4    k6 ; k6 = "prev_button"
+.line	597	call          r2     3     2
+.line	597	settable      r2    k7    k8 ; k8 = false
+.line	598	gettable      r2    r0    k4 ; k4 = "root"
+.line	598	self          r2    r2    k5 ; k5 = "findWidget"
+.line	598	loadk         r4    k9 ; k9 = "nex_button"
+.line	598	call          r2     3     2
+.line	598	settable      r2    k7    k8 ; k8 = false
+.line	599	gettabup      r2    u0   k10 ; k10 = "ipairs"
+.line	599	getupval      r3    u1
+.line	599	call          r2     2     4
+.line	599	jmp            0   l35
+.label	l25
+.line	600	gettable      r7    r0    k4 ; k4 = "root"
+.line	600	self          r7    r7    k5 ; k5 = "findWidget"
+.line	600	gettable      r9    r6   k11 ; k11 = "name"
+.line	600	call          r7     3     2
+.line	601	gettable      r8    r0   k12 ; k12 = "thread"
+.line	601	self          r8    r8   k13 ; k13 = "AddThread"
+.line	604	closure      r10    f0
+.line	601	call          r8     3     1
+.line	604	jmp            6   l35
+.line	604	jmp            6   l35
+.label	l35
+.line	599	tforcall      r2     2
+.line	599	tforloop      r4   l25
+.line	606	gettable      r2    r0   k12 ; k12 = "thread"
+.line	606	self          r2    r2   k13 ; k13 = "AddThread"
+.line	611	closure       r4    f1
+.line	606	call          r2     3     1
+.line	612	return        r0     1
+
+.function	main/f24/f0
+
+.linedefined	601
+.lastlinedefined	604
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	false
+.upvalue	null	3	false
+.upvalue	null	1	false
+.upvalue	null	5	true
+.upvalue	null	0	true
+.upvalue	null	7	true
+.upvalue	null	6	true
+
+.constant	k0	"pause"
+.constant	k1	1
+.constant	k2	"alpha_anim_hide"
+
+.line	602	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	602	getupval      r1    u1
+.line	602	getupval      r2    u2
+.line	602	len           r2    r2
+.line	602	add           r2    r2    k1 ; k1 = 1
+.line	602	mul           r1    r1    r2
+.line	602	getupval      r2    u1
+.line	602	getupval      r3    u3
+.line	602	mul           r2    r2    r3
+.line	602	sub           r1    r1    r2
+.line	602	call          r0     2     1
+.line	603	getupval      r0    u4
+.line	603	self          r0    r0    k2 ; k2 = "alpha_anim_hide"
+.line	603	getupval      r2    u5
+.line	603	getupval      r3    u6
+.line	603	call          r0     4     1
+.line	604	return        r0     1
+
+.function	main/f24/f1
+
+.linedefined	606
+.lastlinedefined	611
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	false
+.upvalue	null	3	false
+.upvalue	null	1	false
+.upvalue	null	4	false
+.upvalue	null	0	true
+
+.constant	k0	"pause"
+.constant	k1	1
+.constant	k2	"draw_rewards"
+.constant	k3	"set_buttons"
+
+.line	607	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	607	getupval      r1    u1
+.line	607	getupval      r2    u2
+.line	607	len           r2    r2
+.line	607	add           r2    r2    k1 ; k1 = 1
+.line	607	mul           r1    r1    r2
+.line	607	getupval      r2    u3
+.line	607	add           r1    r1    r2
+.line	607	call          r0     2     1
+.line	608	getupval      r0    u4
+.line	608	self          r0    r0    k2 ; k2 = "draw_rewards"
+.line	608	loadk         r2    k1 ; k1 = 1
+.line	608	call          r0     3     1
+.line	609	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	609	getupval      r1    u1
+.line	609	getupval      r2    u2
+.line	609	len           r2    r2
+.line	609	add           r2    r2    k1 ; k1 = 1
+.line	609	mul           r1    r1    r2
+.line	609	getupval      r2    u3
+.line	609	add           r1    r1    r2
+.line	609	call          r0     2     1
+.line	610	getupval      r0    u4
+.line	610	self          r0    r0    k3 ; k3 = "set_buttons"
+.line	610	call          r0     2     1
+.line	611	return        r0     1
+
+.function	main/f25
+
+.linedefined	614
+.lastlinedefined	639
+.numparams	1
+.is_vararg	1
+.maxstacksize	11
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	false
+.upvalue	null	16	true
+.upvalue	null	0	true
+.upvalue	null	18	true
+.upvalue	null	17	true
+
+.constant	k0	"_rewards"
+.constant	k1	"tree_level"
+.constant	k2	1
+.constant	k3	"root"
+.constant	k4	"findWidget"
+.constant	k5	"prev_button"
+.constant	k6	"needMouse"
+.constant	k7	false
+.constant	k8	"nex_button"
+.constant	k9	"ipairs"
+.constant	k10	"name"
+.constant	k11	"thread"
+.constant	k12	"AddThread"
+
+.line	615	gettable      r1    r0    k0 ; k0 = "_rewards"
+.line	615	test          r1     1
+.line	615	jmp            0    l5
+.line	616	return        r0     1
+.label	l5
+.line	618	gettable      r1    r0    k1 ; k1 = "tree_level"
+.line	618	add           r1    r1    k2 ; k2 = 1
+.line	619	gettable      r2    r0    k0 ; k0 = "_rewards"
+.line	619	len           r2    r2
+.line	619	lt             0    r2    r1
+.line	619	jmp            0   l12
+.line	620	return        r0     1
+.label	l12
+.line	622	settable      r0    k1    r1 ; k1 = "tree_level"
+.line	624	gettable      r2    r0    k3 ; k3 = "root"
+.line	624	self          r2    r2    k4 ; k4 = "findWidget"
+.line	624	loadk         r4    k5 ; k5 = "prev_button"
+.line	624	call          r2     3     2
+.line	624	settable      r2    k6    k7 ; k7 = false
+.line	625	gettable      r2    r0    k3 ; k3 = "root"
+.line	625	self          r2    r2    k4 ; k4 = "findWidget"
+.line	625	loadk         r4    k8 ; k8 = "nex_button"
+.line	625	call          r2     3     2
+.line	625	settable      r2    k6    k7 ; k7 = false
+.line	626	gettabup      r2    u0    k9 ; k9 = "ipairs"
+.line	626	getupval      r3    u1
+.line	626	call          r2     2     4
+.line	626	jmp            0   l37
+.label	l27
+.line	627	gettable      r7    r0    k3 ; k3 = "root"
+.line	627	self          r7    r7    k4 ; k4 = "findWidget"
+.line	627	gettable      r9    r6   k10 ; k10 = "name"
+.line	627	call          r7     3     2
+.line	628	gettable      r8    r0   k11 ; k11 = "thread"
+.line	628	self          r8    r8   k12 ; k12 = "AddThread"
+.line	631	closure      r10    f0
+.line	628	call          r8     3     1
+.line	631	jmp            6   l37
+.line	631	jmp            6   l37
+.label	l37
+.line	626	tforcall      r2     2
+.line	626	tforloop      r4   l27
+.line	633	gettable      r2    r0   k11 ; k11 = "thread"
+.line	633	self          r2    r2   k12 ; k12 = "AddThread"
+.line	638	closure       r4    f1
+.line	633	call          r2     3     1
+.line	639	return        r0     1
+
+.function	main/f25/f0
+
+.linedefined	628
+.lastlinedefined	631
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	false
+.upvalue	null	3	false
+.upvalue	null	6	true
+.upvalue	null	0	true
+.upvalue	null	7	true
+
+.constant	k0	"pause"
+.constant	k1	"id"
+.constant	k2	"alpha_anim_hide"
+
+.line	629	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	629	getupval      r1    u1
+.line	629	gettabup      r2    u2    k1 ; k1 = "id"
+.line	629	mul           r1    r1    r2
+.line	629	call          r0     2     1
+.line	630	getupval      r0    u3
+.line	630	self          r0    r0    k2 ; k2 = "alpha_anim_hide"
+.line	630	getupval      r2    u4
+.line	630	getupval      r3    u2
+.line	630	call          r0     4     1
+.line	631	return        r0     1
+
+.function	main/f25/f1
+
+.linedefined	633
+.lastlinedefined	638
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	false
+.upvalue	null	3	false
+.upvalue	null	1	false
+.upvalue	null	4	false
+.upvalue	null	0	true
+
+.constant	k0	"pause"
+.constant	k1	1
+.constant	k2	"draw_rewards"
+.constant	k3	0
+.constant	k4	"set_buttons"
+
+.line	634	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	634	getupval      r1    u1
+.line	634	getupval      r2    u2
+.line	634	len           r2    r2
+.line	634	add           r2    r2    k1 ; k1 = 1
+.line	634	mul           r1    r1    r2
+.line	634	getupval      r2    u3
+.line	634	add           r1    r1    r2
+.line	634	call          r0     2     1
+.line	635	getupval      r0    u4
+.line	635	self          r0    r0    k2 ; k2 = "draw_rewards"
+.line	635	loadk         r2    k3 ; k3 = 0
+.line	635	call          r0     3     1
+.line	636	gettabup      r0    u0    k0 ; k0 = "pause"
+.line	636	getupval      r1    u1
+.line	636	getupval      r2    u2
+.line	636	len           r2    r2
+.line	636	add           r2    r2    k1 ; k1 = 1
+.line	636	mul           r1    r1    r2
+.line	636	getupval      r2    u3
+.line	636	add           r1    r1    r2
+.line	636	call          r0     2     1
+.line	637	getupval      r0    u4
+.line	637	self          r0    r0    k4 ; k4 = "set_buttons"
+.line	637	call          r0     2     1
+.line	638	return        r0     1
+
+.function	main/f26
+
+.linedefined	641
+.lastlinedefined	662
+.numparams	1
+.is_vararg	0
+.maxstacksize	11
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	true
+.upvalue	null	0	false
+
+.constant	k0	"root"
+.constant	k1	"findWidget"
+.constant	k2	"level"
+.constant	k3	"prev_button"
+.constant	k4	"nex_button"
+.constant	k5	"line_0_0"
+.constant	k6	"line_0_1"
+.constant	k7	"_rewards"
+.constant	k8	1
+.constant	k9	"visible"
+.constant	k10	false
+.constant	k11	"tree_level"
+.constant	k12	"caption"
+.constant	k13	"format"
+.constant	k14	"TRSTR"
+.constant	k15	"valor_tree.level"
+.constant	k16	"max_level"
+
+.line	642	gettable      r1    r0    k0 ; k0 = "root"
+.line	642	self          r1    r1    k1 ; k1 = "findWidget"
+.line	642	loadk         r3    k2 ; k2 = "level"
+.line	642	call          r1     3     2
+.line	643	gettable      r2    r0    k0 ; k0 = "root"
+.line	643	self          r2    r2    k1 ; k1 = "findWidget"
+.line	643	loadk         r4    k3 ; k3 = "prev_button"
+.line	643	call          r2     3     2
+.line	644	gettable      r3    r0    k0 ; k0 = "root"
+.line	644	self          r3    r3    k1 ; k1 = "findWidget"
+.line	644	loadk         r5    k4 ; k4 = "nex_button"
+.line	644	call          r3     3     2
+.line	645	gettable      r4    r0    k0 ; k0 = "root"
+.line	645	self          r4    r4    k1 ; k1 = "findWidget"
+.line	645	loadk         r6    k5 ; k5 = "line_0_0"
+.line	645	call          r4     3     2
+.line	646	gettable      r5    r0    k0 ; k0 = "root"
+.line	646	self          r5    r5    k1 ; k1 = "findWidget"
+.line	646	loadk         r7    k6 ; k6 = "line_0_1"
+.line	646	call          r5     3     2
+.line	647	gettable      r6    r0    k7 ; k7 = "_rewards"
+.line	647	test          r6     0
+.line	647	jmp            0   l28
+.line	647	gettable      r6    r0    k7 ; k7 = "_rewards"
+.line	647	len           r6    r6
+.line	647	le             0    r6    k8 ; k8 = 1
+.line	647	jmp            0   l33
+.label	l28
+.line	648	settable      r2    k9   k10 ; k10 = false
+.line	649	settable      r3    k9   k10 ; k10 = false
+.line	650	settable      r4    k9   k10 ; k10 = false
+.line	651	settable      r5    k9   k10 ; k10 = false
+.line	652	return        r0     1
+.label	l33
+.line	655	gettable      r6    r0    k7 ; k7 = "_rewards"
+.line	655	len           r6    r6
+.line	656	gettable      r7    r0   k11 ; k11 = "tree_level"
+.line	656	lt             1    k8    r7 ; k8 = 1
+.line	656	jmp            0   l39
+.line	656	loadbool      r7     0     1
+.label	l39
+.line	656	loadbool      r7     1     0
+.line	656	settable      r2    k9    r7 ; k9 = "visible"
+.line	657	gettable      r7    r0   k11 ; k11 = "tree_level"
+.line	657	lt             1    r7    r6
+.line	657	jmp            0   l45
+.line	657	loadbool      r7     0     1
+.label	l45
+.line	657	loadbool      r7     1     0
+.line	657	settable      r3    k9    r7 ; k9 = "visible"
+.line	658	gettable      r7    r0   k11 ; k11 = "tree_level"
+.line	658	lt             1    k8    r7 ; k8 = 1
+.line	658	jmp            0   l51
+.line	658	loadbool      r7     0     1
+.label	l51
+.line	658	loadbool      r7     1     0
+.line	658	settable      r4    k9    r7 ; k9 = "visible"
+.line	659	gettable      r7    r0   k11 ; k11 = "tree_level"
+.line	659	lt             1    r7    r6
+.line	659	jmp            0   l57
+.line	659	loadbool      r7     0     1
+.label	l57
+.line	659	loadbool      r7     1     0
+.line	659	settable      r5    k9    r7 ; k9 = "visible"
+.line	661	gettabup      r7    u0   k13 ; k13 = "format"
+.line	661	gettabup      r8    u1   k14 ; k14 = "TRSTR"
+.line	661	gettable      r8    r8   k15 ; k15 = "valor_tree.level"
+.line	661	newtable      r9     0     2
+.line	661	gettable     r10    r0   k11 ; k11 = "tree_level"
+.line	661	settable      r9    k2   r10 ; k2 = "level"
+.line	661	settable      r9   k16    r6 ; k16 = "max_level"
+.line	661	call          r7     3     2
+.line	661	settable      r1   k12    r7 ; k12 = "caption"
+.line	662	return        r0     1
+
+.function	main/f27
+
+.linedefined	664
+.lastlinedefined	681
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	13	true
+.upvalue	null	0	false
+
+.constant	k0	"create_fireworks"
+.constant	k1	"start_pos"
+.constant	k2	"icon"
+.constant	k3	"images"
+.constant	k4	"icons"
+.constant	k5	"currency"
+.constant	k6	"valor_points_"
+.constant	k7	"_action_info"
+.constant	k8	"def"
+.constant	k9	"skin"
+.constant	k10	"modal"
+.constant	k11	"to_label"
+.constant	k12	"resource_label"
+.constant	k13	"count"
+.constant	k14	"skip_sound"
+.constant	k15	true
+.constant	k16	"popup_colour"
+.constant	k17	"#9999ff"
+.constant	k18	"locker"
+.constant	k19	"drop_locker"
+.constant	k20	"on_end"
+
+.line	665	gettabup      r3    u0    k0 ; k0 = "create_fireworks"
+.line	665	newtable      r4     0     9
+.line	666	settable      r4    k1    r1 ; k1 = "start_pos"
+.line	667	gettabup      r5    u1    k3 ; k3 = "images"
+.line	667	gettable      r5    r5    k4 ; k4 = "icons"
+.line	667	gettable      r5    r5    k5 ; k5 = "currency"
+.line	667	loadk         r6    k6 ; k6 = "valor_points_"
+.line	667	gettable      r7    r0    k7 ; k7 = "_action_info"
+.line	667	gettable      r7    r7    k8 ; k8 = "def"
+.line	667	gettable      r7    r7    k9 ; k9 = "skin"
+.line	667	concat        r6    r6    r7
+.line	667	gettable      r5    r5    r6
+.line	667	settable      r4    k2    r5 ; k2 = "icon"
+.line	668	settable      r4   k10    r0 ; k10 = "modal"
+.line	669	gettable      r5    r0   k12 ; k12 = "resource_label"
+.line	669	settable      r4   k11    r5 ; k11 = "to_label"
+.line	670	settable      r4   k13    r2 ; k13 = "count"
+.line	671	settable      r4   k14   k15 ; k15 = true
+.line	672	settable      r4   k16   k17 ; k17 = "#9999ff"
+.line	673	gettable      r5    r0   k19 ; k19 = "drop_locker"
+.line	673	settable      r4   k18    r5 ; k18 = "locker"
+.line	679	closure       r5    f0
+.line	679	settable      r4   k20    r5 ; k20 = "on_end"
+.line	665	call          r3     2     1
+.line	681	return        r0     1
+
+.function	main/f27/f0
+
+.linedefined	674
+.lastlinedefined	679
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"drop_locker"
+.constant	k1	"free"
+.constant	k2	nil
+
+.line	675	gettabup      r0    u0    k0 ; k0 = "drop_locker"
+.line	675	test          r0     0
+.line	675	jmp            0    l8
+.line	676	gettabup      r0    u0    k0 ; k0 = "drop_locker"
+.line	676	self          r0    r0    k1 ; k1 = "free"
+.line	676	call          r0     2     1
+.line	677	settabup      u0    k0    k2 ; k2 = nil
+.label	l8
+.line	679	return        r0     1
+
+.function	main/f28
+
+.linedefined	683
+.lastlinedefined	696
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	2	true
+.upvalue	null	0	false
+.upvalue	null	6	true
+
+.constant	k0	"instance"
+.constant	k1	"model"
+.constant	k2	"actions"
+.constant	k3	"valor_tree"
+.constant	k4	"require"
+.constant	k5	"window.choose_pass.choose_valor_tree_pass_modal"
+.constant	k6	"start_thread"
+
+.line	684	gettabup      r2    u0    k0 ; k0 = "instance"
+.line	684	gettable      r2    r2    k1 ; k1 = "model"
+.line	684	gettable      r2    r2    k2 ; k2 = "actions"
+.line	684	gettable      r2    r2    k3 ; k3 = "valor_tree"
+.line	685	gettabup      r3    u1    k4 ; k4 = "require"
+.line	685	loadk         r4    k5 ; k5 = "window.choose_pass.c" (truncated)
+.line	685	call          r3     2     2
+.line	685	call          r3     1     2
+.line	686	self          r4    r0    k6 ; k6 = "start_thread"
+.line	695	closure       r6    f0
+.line	686	call          r4     3     1
+.line	696	return        r0     1
+
+.function	main/f28/f0
+
+.linedefined	686
+.lastlinedefined	695
+.numparams	0
+.is_vararg	0
+.maxstacksize	6
+.source	"@scripts/window/actions/valor_tree/valor_tree_modal.lua"
+
+.upvalue	null	3	true
+.upvalue	null	0	true
+.upvalue	null	2	false
+.upvalue	null	1	true
+
+.constant	k0	"show"
+.constant	k1	"wait_close"
+.constant	k2	"drop_locker"
+.constant	k3	"get_drop_resources"
+.constant	k4	"accepted"
+.constant	k5	"get_diff"
+.constant	k6	"absolute_center"
+.constant	k7	"drop_progress"
+
+.line	687	getupval      r0    u0
+.line	687	self          r0    r0    k0 ; k0 = "show"
+.line	687	call          r0     2     1
+.line	688	getupval      r0    u0
+.line	688	self          r0    r0    k1 ; k1 = "wait_close"
+.line	688	call          r0     2     1
+.line	689	getupval      r0    u0
+.line	689	self          r0    r0    k3 ; k3 = "get_drop_resources"
+.line	689	call          r0     2     2
+.line	689	settabup      u1    k2    r0 ; k2 = "drop_locker"
+.line	690	gettabup      r0    u0    k4 ; k4 = "accepted"
+.line	690	test          r0     0
+.line	690	jmp            0   l28
+.line	690	gettabup      r0    u1    k2 ; k2 = "drop_locker"
+.line	690	test          r0     0
+.line	690	jmp            0   l28
+.line	691	gettabup      r0    u1    k2 ; k2 = "drop_locker"
+.line	691	self          r0    r0    k5 ; k5 = "get_diff"
+.line	691	call          r0     2     2
+.line	692	gettabup      r1    u2    k6 ; k6 = "absolute_center"
+.line	692	getupval      r2    u3
+.line	692	call          r1     2     2
+.line	693	getupval      r2    u1
+.line	693	self          r2    r2    k7 ; k7 = "drop_progress"
+.line	693	move          r4    r1
+.line	693	move          r5    r0
+.line	693	call          r2     4     1
+.label	l28
+.line	695	return        r0     1
+

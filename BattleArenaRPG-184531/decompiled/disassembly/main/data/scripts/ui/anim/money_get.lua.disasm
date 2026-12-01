@@ -1,0 +1,1471 @@
+.version	5.2
+
+.format	0
+.endianness	LITTLE
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.number_format	float	8
+
+.function	main
+
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	15
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"utils.common"
+.constant	k2	"ui.scene_manager"
+.constant	k3	"utils.load_ui"
+.constant	k4	"utils.animation"
+.constant	k5	0.15
+.constant	k6	1
+.constant	k7	0.1
+.constant	k8	"Sandbox"
+.constant	k9	"Vector2f"
+.constant	k10	"gold"
+.constant	k11	"Color"
+.constant	k12	0.9
+.constant	k13	"gems"
+.constant	k14	0
+.constant	k15	0.5
+.constant	k16	"exp"
+.constant	k17	0.8
+.constant	k18	0.4
+.constant	k19	"energy"
+.constant	k20	0.6
+.constant	k21	0.3
+.constant	k22	"play"
+.constant	k23	"_create"
+.constant	k24	"math"
+.constant	k25	"random"
+.constant	k26	"add_drop_image"
+.constant	k27	"calculation_flight_params"
+.constant	k28	"effect1"
+.constant	k29	"number_effect"
+.constant	k30	"create_fireworks"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "utils.common"
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k0 ; k0 = "require"
+.line	2	loadk         r2    k2 ; k2 = "ui.scene_manager"
+.line	2	call          r1     2     2
+.line	3	gettabup      r2    u0    k0 ; k0 = "require"
+.line	3	loadk         r3    k3 ; k3 = "utils.load_ui"
+.line	3	call          r2     2     2
+.line	4	gettabup      r3    u0    k0 ; k0 = "require"
+.line	4	loadk         r4    k4 ; k4 = "utils.animation"
+.line	4	call          r3     2     2
+.line	6	newtable      r4     0     0
+.line	8	loadk         r5    k5 ; k5 = 0.15
+.line	9	loadk         r6    k6 ; k6 = 1
+.line	10	loadk         r7    k7 ; k7 = 0.1
+.line	12	gettabup      r8    u0    k8 ; k8 = "Sandbox"
+.line	12	gettable      r8    r8    k9 ; k9 = "Vector2f"
+.line	14	newtable      r9     0     4
+.line	15	gettabup     r10    u0    k8 ; k8 = "Sandbox"
+.line	15	gettable     r10   r10   k11 ; k11 = "Color"
+.line	15	loadk        r11    k6 ; k6 = 1
+.line	15	loadk        r12   k12 ; k12 = 0.9
+.line	15	loadk        r13    k7 ; k7 = 0.1
+.line	15	loadk        r14    k6 ; k6 = 1
+.line	15	call         r10     5     2
+.line	15	settable      r9   k10   r10 ; k10 = "gold"
+.line	16	gettabup     r10    u0    k8 ; k8 = "Sandbox"
+.line	16	gettable     r10   r10   k11 ; k11 = "Color"
+.line	16	loadk        r11   k14 ; k14 = 0
+.line	16	loadk        r12    k6 ; k6 = 1
+.line	16	loadk        r13   k15 ; k15 = 0.5
+.line	16	loadk        r14    k6 ; k6 = 1
+.line	16	call         r10     5     2
+.line	16	settable      r9   k13   r10 ; k13 = "gems"
+.line	17	gettabup     r10    u0    k8 ; k8 = "Sandbox"
+.line	17	gettable     r10   r10   k11 ; k11 = "Color"
+.line	17	loadk        r11   k17 ; k17 = 0.8
+.line	17	loadk        r12   k18 ; k18 = 0.4
+.line	17	loadk        r13   k12 ; k12 = 0.9
+.line	17	loadk        r14    k6 ; k6 = 1
+.line	17	call         r10     5     2
+.line	17	settable      r9   k16   r10 ; k16 = "exp"
+.line	18	gettabup     r10    u0    k8 ; k8 = "Sandbox"
+.line	18	gettable     r10   r10   k11 ; k11 = "Color"
+.line	18	loadk        r11    k6 ; k6 = 1
+.line	18	loadk        r12   k20 ; k20 = 0.6
+.line	18	loadk        r13   k21 ; k21 = 0.3
+.line	18	loadk        r14    k6 ; k6 = 1
+.line	18	call         r10     5     2
+.line	18	settable      r9   k19   r10 ; k19 = "energy"
+.line	27	closure      r10    f0
+.line	21	settable      r4   k22   r10 ; k22 = "play"
+.line	45	closure      r10    f1
+.line	146	closure      r11    f2
+.line	47	settable      r4   k23   r11 ; k23 = "_create"
+.line	148	gettabup     r11    u0   k24 ; k24 = "math"
+.line	148	gettable     r11   r11   k25 ; k25 = "random"
+.line	192	closure      r12    f3
+.line	150	settable      r4   k26   r12 ; k26 = "add_drop_image"
+.line	246	closure      r12    f4
+.line	194	settable      r4   k27   r12 ; k27 = "calculation_flight_p" (truncated)
+.line	286	closure      r12    f5
+.line	250	settable      r4   k28   r12 ; k28 = "effect1"
+.line	351	closure      r12    f6
+.line	288	settable      r4   k29   r12 ; k29 = "number_effect"
+.line	355	closure      r12    f7
+.line	353	settable      r4   k30   r12 ; k30 = "create_fireworks"
+.line	357	return        r4     2
+.line	357	return        r0     1
+
+.function	main/f0
+
+.linedefined	21
+.lastlinedefined	27
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"modal"
+.constant	k1	"thread"
+.constant	k2	"_create"
+
+.line	22	gettable      r1    r0    k0 ; k0 = "modal"
+.line	22	gettable      r1    r1    k1 ; k1 = "thread"
+.line	24	gettabup      r2    u0    k2 ; k2 = "_create"
+.line	24	move          r3    r0
+.line	24	call          r2     2     2
+.line	26	return        r2     2
+.line	27	return        r0     1
+
+.function	main/f1
+
+.linedefined	29
+.lastlinedefined	45
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	0	false
+.upvalue	null	8	true
+
+.constant	k0	"to_label"
+.constant	k1	"get_icon_pos"
+.constant	k2	"to_icon"
+.constant	k3	"get_pos"
+.constant	k4	"end_pos"
+.constant	k5	"type"
+.constant	k6	"table"
+.constant	k7	1
+.constant	k8	2
+.constant	k9	0
+
+.line	30	loadnil       r1     0
+.line	31	gettable      r2    r0    k0 ; k0 = "to_label"
+.line	31	test          r2     0
+.line	31	jmp            0   l10
+.line	32	gettable      r2    r0    k0 ; k0 = "to_label"
+.line	32	self          r2    r2    k1 ; k1 = "get_icon_pos"
+.line	32	call          r2     2     2
+.line	32	move          r1    r2
+.line	32	jmp            0   l22
+.label	l10
+.line	33	gettable      r2    r0    k2 ; k2 = "to_icon"
+.line	33	test          r2     0
+.line	33	jmp            0   l18
+.line	34	gettable      r2    r0    k2 ; k2 = "to_icon"
+.line	34	self          r2    r2    k3 ; k3 = "get_pos"
+.line	34	call          r2     2     2
+.line	34	move          r1    r2
+.line	34	jmp            0   l22
+.label	l18
+.line	35	gettable      r2    r0    k4 ; k4 = "end_pos"
+.line	35	test          r2     0
+.line	35	jmp            0   l22
+.line	36	gettable      r1    r0    k4 ; k4 = "end_pos"
+.label	l22
+.line	38	test          r1     0
+.line	38	jmp            0   l35
+.line	39	gettabup      r2    u0    k5 ; k5 = "type"
+.line	39	move          r3    r1
+.line	39	call          r2     2     2
+.line	39	eq             0    r2    k6 ; k6 = "table"
+.line	39	jmp            0   l34
+.line	40	getupval      r2    u1
+.line	40	gettable      r3    r1    k7 ; k7 = 1
+.line	40	gettable      r4    r1    k8 ; k8 = 2
+.line	40	tailcall      r2     3
+.line	40	return        r2     0
+.label	l34
+.line	42	return        r1     2
+.label	l35
+.line	44	getupval      r2    u1
+.line	44	loadk         r3    k9 ; k9 = 0
+.line	44	loadk         r4    k9 ; k9 = 0
+.line	44	tailcall      r2     3
+.line	44	return        r2     0
+.line	45	return        r0     1
+
+.function	main/f2
+
+.linedefined	47
+.lastlinedefined	146
+.numparams	1
+.is_vararg	0
+.maxstacksize	21
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	0	false
+.upvalue	null	0	true
+.upvalue	null	10	true
+.upvalue	null	6	true
+.upvalue	null	7	true
+.upvalue	null	3	true
+
+.constant	k0	"modal"
+.constant	k1	"get_effects_scene"
+.constant	k2	"Sandbox"
+.constant	k3	"Container"
+.constant	k4	"icon"
+.constant	k5	"AddObject"
+.constant	k6	"new"
+.constant	k7	"Sprite"
+.constant	k8	"Image"
+.constant	k9	"GetTransformModificator"
+.constant	k10	"ControllerTranslateMove"
+.constant	k11	"Begin"
+.constant	k12	"start_pos"
+.constant	k13	"End"
+.constant	k14	"Delta"
+.constant	k15	"delta"
+.constant	k16	50
+.constant	k17	-10
+.constant	k18	"Translate"
+.constant	k19	"ControllerAlpha"
+.constant	k20	"GetColorModificator"
+.constant	k21	1
+.constant	k22	0
+.constant	k23	"time"
+.constant	k24	"hide_time"
+.constant	k25	"on_end"
+.constant	k26	"to_icon"
+.constant	k27	"remove_from_scene"
+.constant	k28	"ControllerSinus"
+.constant	k29	"ControllerOffsets"
+.constant	k30	"start_scale"
+.constant	k31	"Scale"
+.constant	k32	"end_scale"
+.constant	k33	"ControllerScale"
+.constant	k34	"table"
+.constant	k35	"insert"
+.constant	k36	"highligt_show"
+.constant	k37	1.5
+.constant	k38	0.2
+.constant	k39	2
+.constant	k40	0.3
+.constant	k41	"object"
+.constant	k42	"build_sequency"
+.constant	k43	"finish"
+.constant	k44	"root_thread"
+.constant	k45	"thread"
+.constant	k46	"application"
+.constant	k47	"delay"
+.constant	k48	"call_delayed"
+
+.line	48	gettable      r1    r0    k0 ; k0 = "modal"
+.line	51	self          r2    r1    k1 ; k1 = "get_effects_scene"
+.line	51	call          r2     2     2
+.line	53	gettabup      r3    u0    k2 ; k2 = "Sandbox"
+.line	53	gettable      r3    r3    k3 ; k3 = "Container"
+.line	53	call          r3     1     2
+.line	54	gettable      r4    r0    k4 ; k4 = "icon"
+.line	54	test          r4     0
+.line	54	jmp            0   l21
+.line	55	self          r4    r3    k5 ; k5 = "AddObject"
+.line	55	gettabup      r6    u1    k6 ; k6 = "new"
+.line	55	newtable      r7     1     1
+.line	55	gettabup      r8    u0    k2 ; k2 = "Sandbox"
+.line	55	gettable      r8    r8    k7 ; k7 = "Sprite"
+.line	55	call          r8     1     2
+.line	55	gettable      r9    r0    k4 ; k4 = "icon"
+.line	55	settable      r7    k8    r9 ; k8 = "Image"
+.line	55	setlist       r7     1     1
+.line	55	call          r6     2     0
+.line	55	call          r4     0     1
+.label	l21
+.line	57	self          r4    r3    k9 ; k9 = "GetTransformModifica" (truncated)
+.line	57	call          r4     2     2
+.line	59	gettabup      r5    u0    k2 ; k2 = "Sandbox"
+.line	59	gettable      r5    r5   k10 ; k10 = "ControllerTranslateM" (truncated)
+.line	59	move          r6    r4
+.line	59	call          r5     2     2
+.line	60	gettable      r6    r0   k12 ; k12 = "start_pos"
+.line	60	settable      r5   k11    r6 ; k11 = "Begin"
+.line	61	getupval      r6    u2
+.line	61	move          r7    r0
+.line	61	call          r6     2     2
+.line	61	settable      r5   k13    r6 ; k13 = "End"
+.line	62	gettable      r6    r0   k15 ; k15 = "delta"
+.line	62	test          r6     1
+.line	62	jmp            0   l40
+.line	62	newtable      r6     2     0
+.line	62	loadk         r7   k16 ; k16 = 50
+.line	62	loadk         r8   k17 ; k17 = -10
+.line	62	setlist       r6     2     1
+.label	l40
+.line	62	settable      r5   k14    r6 ; k14 = "Delta"
+.line	64	gettable      r6    r5   k11 ; k11 = "Begin"
+.line	64	settable      r4   k18    r6 ; k18 = "Translate"
+.line	66	gettabup      r6    u1    k6 ; k6 = "new"
+.line	66	newtable      r7     1     2
+.line	67	gettabup      r8    u0    k2 ; k2 = "Sandbox"
+.line	67	gettable      r8    r8   k19 ; k19 = "ControllerAlpha"
+.line	67	self          r9    r3   k20 ; k20 = "GetColorModificator"
+.line	67	call          r9     2     0
+.line	67	call          r8     0     2
+.line	68	settable      r7   k11   k21 ; k21 = 1
+.line	69	settable      r7   k13   k22 ; k22 = 0
+.line	70	setlist       r7     1     1
+.line	66	call          r6     2     2
+.line	72	loadnil       r7     0
+.line	74	gettable      r8    r0   k23 ; k23 = "time"
+.line	74	test          r8     1
+.line	74	jmp            0   l59
+.line	74	getupval      r8    u3
+.label	l59
+.line	75	gettable      r9    r0   k24 ; k24 = "hide_time"
+.line	75	test          r9     1
+.line	75	jmp            0   l63
+.line	75	getupval      r9    u4
+.label	l63
+.line	77	loadnil      r10     0
+.line	79	gettable     r11    r0   k25 ; k25 = "on_end"
+.line	79	test         r11     0
+.line	79	jmp            0   l69
+.line	80	gettable     r10    r0   k25 ; k25 = "on_end"
+.line	80	jmp            0   l74
+.label	l69
+.line	81	gettable     r11    r0   k26 ; k26 = "to_icon"
+.line	81	test         r11     0
+.line	81	jmp            0   l74
+.line	84	closure      r11    f0
+.line	84	move         r10   r11
+.label	l74
+.line	87	newtable     r11     1     1
+.line	88	settable     r11   k27    r3 ; k27 = "remove_from_scene"
+.line	88	newtable     r12     1     2
+.line	89	newtable     r13     2     0
+.line	90	newtable     r14     0     0
+.line	91	gettabup     r15    u0    k2 ; k2 = "Sandbox"
+.line	91	gettable     r15   r15   k28 ; k28 = "ControllerSinus"
+.line	91	move         r16    r5
+.line	91	call         r15     2     0
+.line	91	setlist      r14     0     1
+.line	91	newtable     r15     1     1
+.line	92	gettabup     r16    u0    k2 ; k2 = "Sandbox"
+.line	92	gettable     r16   r16   k29 ; k29 = "ControllerOffsets"
+.line	92	move         r17    r6
+.line	92	call         r16     2     2
+.line	92	sub          r17    r8    r9
+.line	92	div          r17   r17    r8
+.line	92	settable     r15   k11   r17 ; k11 = "Begin"
+.line	92	setlist      r15     1     1
+.line	93	setlist      r13     2     1
+.line	94	settable     r12   k23    r8 ; k23 = "time"
+.line	95	settable     r12   k25   r10 ; k25 = "on_end"
+.line	96	setlist      r12     1     1
+.line	97	setlist      r11     1     1
+.line	99	gettable     r12    r0   k30 ; k30 = "start_scale"
+.line	99	test         r12     1
+.line	99	jmp            0  l102
+.line	99	loadk        r12   k21 ; k21 = 1
+.label	l102
+.line	100	settable      r4   k31   r12 ; k31 = "Scale"
+.line	102	gettable     r13    r0   k30 ; k30 = "start_scale"
+.line	102	test         r13     1
+.line	102	jmp            0  l109
+.line	102	gettable     r13    r0   k32 ; k32 = "end_scale"
+.line	102	test         r13     0
+.line	102	jmp            0  l130
+.label	l109
+.line	103	test          r7     1
+.line	103	jmp            0  l116
+.line	104	gettabup     r13    u0    k2 ; k2 = "Sandbox"
+.line	104	gettable     r13   r13   k33 ; k33 = "ControllerScale"
+.line	104	move         r14    r4
+.line	104	call         r13     2     2
+.line	104	move          r7   r13
+.label	l116
+.line	106	gettabup     r13    u0   k34 ; k34 = "table"
+.line	106	gettable     r13   r13   k35 ; k35 = "insert"
+.line	106	gettable     r14   r11   k21 ; k21 = 1
+.line	106	gettable     r14   r14   k21 ; k21 = 1
+.line	106	newtable     r15     1     2
+.line	106	move         r16    r7
+.line	106	settable     r15   k11   r12 ; k11 = "Begin"
+.line	106	gettable     r17    r0   k32 ; k32 = "end_scale"
+.line	106	test         r17     1
+.line	106	jmp            0  l127
+.line	106	loadk        r17   k21 ; k21 = 1
+.label	l127
+.line	106	settable     r15   k13   r17 ; k13 = "End"
+.line	106	setlist      r15     1     1
+.line	106	call         r13     3     1
+.label	l130
+.line	110	gettable     r13    r0   k36 ; k36 = "highligt_show"
+.line	110	test         r13     0
+.line	110	jmp            0  l166
+.line	111	gettabup     r13    u0    k2 ; k2 = "Sandbox"
+.line	111	gettable     r13   r13   k33 ; k33 = "ControllerScale"
+.line	111	move         r14    r4
+.line	111	call         r13     2     2
+.line	112	gettabup     r14    u0   k34 ; k34 = "table"
+.line	112	gettable     r14   r14   k35 ; k35 = "insert"
+.line	112	move         r15   r11
+.line	112	loadk        r16   k21 ; k21 = 1
+.line	112	newtable     r17     1     1
+.line	112	newtable     r18     1     2
+.line	112	move         r19    r7
+.line	112	settable     r18   k11   r12 ; k11 = "Begin"
+.line	112	mul          r20   r12   k37 ; k37 = 1.5
+.line	112	settable     r18   k13   r20 ; k13 = "End"
+.line	112	setlist      r18     1     1
+.line	112	settable     r17   k23   k38 ; k38 = 0.2
+.line	112	setlist      r17     1     1
+.line	112	call         r14     4     1
+.line	112	move          r7   r13
+.line	113	gettabup     r13    u0   k34 ; k34 = "table"
+.line	113	gettable     r13   r13   k35 ; k35 = "insert"
+.line	113	move         r14   r11
+.line	113	loadk        r15   k39 ; k39 = 2
+.line	113	newtable     r16     1     1
+.line	113	newtable     r17     1     2
+.line	113	move         r18    r7
+.line	113	mul          r19   r12   k37 ; k37 = 1.5
+.line	113	settable     r17   k11   r19 ; k11 = "Begin"
+.line	113	settable     r17   k13   r12 ; k13 = "End"
+.line	113	setlist      r17     1     1
+.line	113	settable     r16   k23   k40 ; k40 = 0.3
+.line	113	setlist      r16     1     1
+.line	113	call         r13     4     1
+.label	l166
+.line	117	gettable     r13    r0   k41 ; k41 = "object"
+.line	117	test         r13     0
+.line	117	jmp            0  l172
+.line	118	self         r13    r3    k5 ; k5 = "AddObject"
+.line	118	gettable     r15    r0   k41 ; k41 = "object"
+.line	118	call         r13     3     1
+.label	l172
+.line	121	gettabup     r13    u5   k42 ; k42 = "build_sequency"
+.line	121	move         r14   r11
+.line	121	call         r13     2     2
+.line	123	self         r14    r2    k5 ; k5 = "AddObject"
+.line	123	move         r16    r3
+.line	123	call         r14     3     1
+.line	126	newtable     r14     0     1
+.line	130	closure      r15    f1
+.line	130	settable     r14   k43   r15 ; k43 = "finish"
+.line	133	gettable     r15    r1   k44 ; k44 = "root_thread"
+.line	133	test         r15     1
+.line	133	jmp            0  l189
+.line	133	gettable     r15    r1   k45 ; k45 = "thread"
+.line	133	test         r15     1
+.line	133	jmp            0  l189
+.line	133	gettabup     r15    u0   k46 ; k46 = "application"
+.line	133	gettable     r15   r15   k45 ; k45 = "thread"
+.label	l189
+.line	137	closure      r16    f2
+.line	139	gettable     r17    r0   k47 ; k47 = "delay"
+.line	139	test         r17     0
+.line	139	jmp            0  l196
+.line	139	gettable     r17    r0   k47 ; k47 = "delay"
+.line	139	eq             0   r17   k22 ; k22 = 0
+.line	139	jmp            0  l199
+.label	l196
+.line	140	move         r17   r16
+.line	140	call         r17     1     1
+.line	140	jmp            0  l204
+.label	l199
+.line	142	gettabup     r17    u1   k48 ; k48 = "call_delayed"
+.line	142	move         r18   r15
+.line	142	gettable     r19    r0   k47 ; k47 = "delay"
+.line	142	move         r20   r16
+.line	142	call         r17     4     1
+.label	l204
+.line	145	return       r14     2
+.line	146	return        r0     1
+
+.function	main/f2/f0
+
+.linedefined	82
+.lastlinedefined	84
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	0	true
+
+.constant	k0	"to_icon"
+.constant	k1	"animate"
+
+.line	83	gettabup      r0    u0    k0 ; k0 = "to_icon"
+.line	83	self          r0    r0    k1 ; k1 = "animate"
+.line	83	call          r0     2     1
+.line	84	return        r0     1
+
+.function	main/f2/f1
+
+.linedefined	127
+.lastlinedefined	130
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	3	true
+.upvalue	null	13	true
+
+.constant	k0	"RemoveFromScene"
+.constant	k1	"Stop"
+
+.line	128	getupval      r1    u0
+.line	128	self          r1    r1    k0 ; k0 = "RemoveFromScene"
+.line	128	call          r1     2     1
+.line	129	getupval      r1    u1
+.line	129	self          r1    r1    k1 ; k1 = "Stop"
+.line	129	call          r1     2     1
+.line	130	return        r0     1
+
+.function	main/f2/f2
+
+.linedefined	134
+.lastlinedefined	137
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	13	true
+.upvalue	null	15	true
+
+.constant	k0	"Start"
+.constant	k1	"AddThread"
+
+.line	135	getupval      r0    u0
+.line	135	self          r0    r0    k0 ; k0 = "Start"
+.line	135	call          r0     2     1
+.line	136	getupval      r0    u1
+.line	136	self          r0    r0    k1 ; k1 = "AddThread"
+.line	136	getupval      r2    u0
+.line	136	call          r0     3     1
+.line	137	return        r0     1
+
+.function	main/f3
+
+.linedefined	150
+.lastlinedefined	192
+.numparams	4
+.is_vararg	0
+.maxstacksize	19
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	0	false
+.upvalue	null	11	true
+.upvalue	null	8	true
+.upvalue	null	3	true
+.upvalue	null	0	true
+
+.constant	k0	"math"
+.constant	k1	"min"
+.constant	k2	"count"
+.constant	k3	10
+.constant	k4	"to_label"
+.constant	k5	"_resource_name"
+.constant	k6	1
+.constant	k7	"pi"
+.constant	k8	2
+.constant	k9	100
+.constant	k10	20
+.constant	k11	0
+.constant	k12	"rotated"
+.constant	k13	"enable_spin_animation"
+.constant	k14	true
+.constant	k15	"load_skeleton_animation"
+.constant	k16	"skelet"
+.constant	k17	"/images/animations/currency/icon_"
+.constant	k18	".nxa"
+.constant	k19	"thread"
+.constant	k20	"scale"
+.constant	k21	0.2
+.constant	k22	"scene"
+.constant	k23	"mix"
+.constant	k24	"transform"
+.constant	k25	"Translate"
+.constant	k26	"energy"
+.constant	k27	"gems"
+.constant	k28	"container"
+.constant	k29	"GetTransformModificator"
+.constant	k30	"Angle"
+.constant	k31	"table"
+.constant	k32	"insert"
+.constant	k33	"effect"
+.constant	k34	"position"
+.constant	k35	"ispeed"
+.constant	k36	"speed"
+.constant	k37	"gravity"
+.constant	k38	"alpha"
+.constant	k39	"icon"
+.constant	k40	"new"
+.constant	k41	"Sandbox"
+.constant	k42	"ColorizedSprite"
+.constant	k43	"Image"
+.constant	k44	"Pos"
+.constant	k45	"AddObject"
+.constant	k46	"Alpha"
+.constant	k47	"spr"
+.constant	k48	"items"
+
+.line	151	gettabup      r4    u0    k0 ; k0 = "math"
+.line	151	gettable      r4    r4    k1 ; k1 = "min"
+.line	151	gettable      r5    r0    k2 ; k2 = "count"
+.line	151	test          r5     1
+.line	151	jmp            0    l7
+.line	151	loadk         r5    k3 ; k3 = 10
+.label	l7
+.line	151	loadk         r6    k3 ; k3 = 10
+.line	151	call          r4     3     2
+.line	152	gettable      r5    r0    k4 ; k4 = "to_label"
+.line	152	test          r5     0
+.line	152	jmp            0   l14
+.line	152	gettable      r5    r0    k4 ; k4 = "to_label"
+.line	152	gettable      r5    r5    k5 ; k5 = "_resource_name"
+.label	l14
+.line	153	newtable      r6     0     0
+.line	154	loadk         r7    k6 ; k6 = 1
+.line	154	move          r8    r4
+.line	154	loadk         r9    k6 ; k6 = 1
+.line	154	forprep       r7  l111
+.label	l19
+.line	155	getupval     r11    u1
+.line	155	call         r11     1     2
+.line	155	gettabup     r12    u0    k0 ; k0 = "math"
+.line	155	gettable     r12   r12    k7 ; k7 = "pi"
+.line	155	mul          r11   r11   r12
+.line	155	mul          r11   r11    k8 ; k8 = 2
+.line	156	getupval     r12    u1
+.line	156	call         r12     1     2
+.line	156	mul          r12   r12    k9 ; k9 = 100
+.line	156	add          r12   k10   r12 ; k10 = 20
+.line	156	mul          r12   r12    k6 ; k6 = 1
+.line	157	getupval     r13    u2
+.line	157	loadk        r14   k11 ; k11 = 0
+.line	157	move         r15   r12
+.line	157	call         r13     3     2
+.line	157	self         r13   r13   k12 ; k12 = "rotated"
+.line	157	move         r15   r11
+.line	157	call         r13     3     2
+.line	157	move         r12   r13
+.line	158	gettable     r13    r0   k13 ; k13 = "enable_spin_animatio" (truncated)
+.line	158	eq             0   r13   k14 ; k14 = true
+.line	158	jmp            0   l88
+.line	159	gettabup     r13    u3   k15 ; k15 = "load_skeleton_animat" (truncated)
+.line	159	newtable     r14     0     5
+.line	160	loadk        r15   k17 ; k17 = "/images/animations/c" (truncated)
+.line	160	move         r16    r5
+.line	160	getupval     r17    u1
+.line	160	loadk        r18    k8 ; k8 = 2
+.line	160	call         r17     2     2
+.line	160	loadk        r18   k18 ; k18 = ".nxa"
+.line	160	concat       r15   r15   r18
+.line	160	settable     r14   k16   r15 ; k16 = "skelet"
+.line	161	settable     r14   k19    r1 ; k19 = "thread"
+.line	162	getupval     r15    u1
+.line	162	call         r15     1     2
+.line	162	mul          r15   k21   r15 ; k21 = 0.2
+.line	162	add          r15   k21   r15 ; k21 = 0.2
+.line	162	settable     r14   k20   r15 ; k20 = "scale"
+.line	163	settable     r14   k22    r2 ; k22 = "scene"
+.line	164	settable     r14   k23   k11 ; k11 = 0
+.line	159	call         r13     2     2
+.line	166	gettable     r14   r13   k24 ; k24 = "transform"
+.line	166	settable     r14   k25    r3 ; k25 = "Translate"
+.line	167	eq             1    r5   k26 ; k26 = "energy"
+.line	167	jmp            0   l76
+.line	167	eq             1    r5   k27 ; k27 = "gems"
+.line	167	jmp            0   l76
+.line	168	gettable     r14   r13   k28 ; k28 = "container"
+.line	168	self         r14   r14   k29 ; k29 = "GetTransformModifica" (truncated)
+.line	168	call         r14     2     2
+.line	168	gettabup     r15    u0    k0 ; k0 = "math"
+.line	168	gettable     r15   r15    k7 ; k7 = "pi"
+.line	168	mul          r15    k8   r15 ; k8 = 2
+.line	168	getupval     r16    u1
+.line	168	call         r16     1     2
+.line	168	mul          r15   r15   r16
+.line	168	settable     r14   k30   r15 ; k30 = "Angle"
+.label	l76
+.line	170	gettabup     r14    u0   k31 ; k31 = "table"
+.line	170	gettable     r14   r14   k32 ; k32 = "insert"
+.line	170	move         r15    r6
+.line	170	newtable     r16     0     6
+.line	171	settable     r16   k33   r13 ; k33 = "effect"
+.line	172	settable     r16   k34    r3 ; k34 = "position"
+.line	173	settable     r16   k35   r12 ; k35 = "ispeed"
+.line	174	settable     r16   k36   r12 ; k36 = "speed"
+.line	175	settable     r16   k37   k11 ; k11 = 0
+.line	176	settable     r16   k38   k21 ; k21 = 0.2
+.line	170	call         r14     3     1
+.line	177	jmp            0  l111
+.label	l88
+.line	179	gettable     r13    r0   k39 ; k39 = "icon"
+.line	180	gettabup     r14    u4   k40 ; k40 = "new"
+.line	180	newtable     r15     1     2
+.line	180	gettabup     r16    u0   k41 ; k41 = "Sandbox"
+.line	180	gettable     r16   r16   k42 ; k42 = "ColorizedSprite"
+.line	180	call         r16     1     2
+.line	180	settable     r15   k43   r13 ; k43 = "Image"
+.line	180	settable     r15   k44    r3 ; k44 = "Pos"
+.line	180	setlist      r15     1     1
+.line	180	call         r14     2     2
+.line	181	self         r15    r2   k45 ; k45 = "AddObject"
+.line	181	move         r17   r14
+.line	181	call         r15     3     1
+.line	182	settable     r14   k46   k21 ; k21 = 0.2
+.line	183	gettabup     r15    u0   k31 ; k31 = "table"
+.line	183	gettable     r15   r15   k32 ; k32 = "insert"
+.line	183	move         r16    r6
+.line	183	newtable     r17     0     4
+.line	184	settable     r17   k47   r14 ; k47 = "spr"
+.line	185	settable     r17   k35   r12 ; k35 = "ispeed"
+.line	186	settable     r17   k36   r12 ; k36 = "speed"
+.line	187	settable     r17   k37   k11 ; k11 = 0
+.line	183	call         r15     3     1
+.label	l111
+.line	154	forloop       r7   l19
+.line	191	settable      r0   k48    r6 ; k48 = "items"
+.line	192	return        r0     1
+
+.function	main/f4
+
+.linedefined	194
+.lastlinedefined	246
+.numparams	2
+.is_vararg	0
+.maxstacksize	19
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	0	false
+.upvalue	null	10	true
+
+.constant	k0	"coroutine"
+.constant	k1	"yield"
+.constant	k2	"x"
+.constant	k3	"math"
+.constant	k4	"abs"
+.constant	k5	"y"
+.constant	k6	"ipairs"
+.constant	k7	"items"
+.constant	k8	"spr"
+.constant	k9	"effect"
+.constant	k10	"position"
+.constant	k11	"Pos"
+.constant	k12	"alpha"
+.constant	k13	"Alpha"
+.constant	k14	"speed"
+.constant	k15	"min"
+.constant	k16	1.1
+.constant	k17	1
+.constant	k18	"enable_spin_animation"
+.constant	k19	true
+.constant	k20	"start_play"
+.constant	k21	"play_loop"
+.constant	k22	"Loop"
+.constant	k23	"transform"
+.constant	k24	"Translate"
+.constant	k25	"container"
+.constant	k26	"GetColorModificator"
+.constant	k27	25
+.constant	k28	"RemoveFromScene"
+.constant	k29	nil
+.constant	k30	"stop"
+.constant	k31	"to_label"
+.constant	k32	"animate"
+.constant	k33	"locker"
+.constant	k34	"count"
+.constant	k35	"to_icon"
+.constant	k36	"need_sound"
+.constant	k37	false
+.constant	k38	"ui_event_sound"
+.constant	k39	"coin_jingle15"
+.constant	k40	"has_items"
+.constant	k41	"unit"
+.constant	k42	"ispeed"
+.constant	k43	"gravity"
+.constant	k44	30
+.constant	k45	2
+.constant	k46	0.4
+
+.line	195	gettabup      r2    u0    k0 ; k0 = "coroutine"
+.line	195	gettable      r2    r2    k1 ; k1 = "yield"
+.line	195	call          r2     1     2
+.line	196	getupval      r3    u1
+.line	196	move          r4    r0
+.line	196	call          r3     2     2
+.line	197	sub           r4    r3    r1
+.line	198	gettable      r5    r4    k2 ; k2 = "x"
+.line	198	gettabup      r6    u0    k3 ; k3 = "math"
+.line	198	gettable      r6    r6    k4 ; k4 = "abs"
+.line	198	gettable      r7    r4    k2 ; k2 = "x"
+.line	198	call          r6     2     2
+.line	198	div           r5    r5    r6
+.line	199	gettable      r6    r4    k5 ; k5 = "y"
+.line	199	gettabup      r7    u0    k3 ; k3 = "math"
+.line	199	gettable      r7    r7    k4 ; k4 = "abs"
+.line	199	gettable      r8    r4    k5 ; k5 = "y"
+.line	199	call          r7     2     2
+.line	199	div           r6    r6    r7
+.line	200	gettabup      r7    u0    k6 ; k6 = "ipairs"
+.line	200	gettable      r8    r0    k7 ; k7 = "items"
+.line	200	call          r7     2     4
+.line	200	jmp            0  l148
+.label	l24
+.line	201	gettable     r12   r11    k8 ; k8 = "spr"
+.line	201	test         r12     1
+.line	201	jmp            0   l30
+.line	201	gettable     r12   r11    k9 ; k9 = "effect"
+.line	201	test         r12     0
+.line	201	jmp            0  l148
+.label	l30
+.line	202	gettable     r12   r11   k10 ; k10 = "position"
+.line	202	test         r12     1
+.line	202	jmp            0   l35
+.line	202	gettable     r12   r11    k8 ; k8 = "spr"
+.line	202	gettable     r12   r12   k11 ; k11 = "Pos"
+.label	l35
+.line	203	gettable     r13   r11   k12 ; k12 = "alpha"
+.line	203	test         r13     1
+.line	203	jmp            0   l40
+.line	203	gettable     r13   r11    k8 ; k8 = "spr"
+.line	203	gettable     r13   r13   k13 ; k13 = "Alpha"
+.label	l40
+.line	204	sub          r14    r3   r12
+.line	205	gettable     r15   r11   k14 ; k14 = "speed"
+.line	205	mul          r15   r15    r2
+.line	205	add          r12   r12   r15
+.line	206	gettabup     r15    u0    k3 ; k3 = "math"
+.line	206	gettable     r15   r15   k15 ; k15 = "min"
+.line	206	mul          r16   k16    r2 ; k16 = 1.1
+.line	206	add          r16   r13   r16
+.line	206	loadk        r17   k17 ; k17 = 1
+.line	206	call         r15     3     2
+.line	206	move         r13   r15
+.line	207	gettable     r15    r0   k18 ; k18 = "enable_spin_animatio" (truncated)
+.line	207	eq             0   r15   k19 ; k19 = true
+.line	207	jmp            0   l72
+.line	208	gettable     r15    r0   k20 ; k20 = "start_play"
+.line	208	test         r15     1
+.line	208	jmp            0   l61
+.line	209	gettable     r15   r11    k9 ; k9 = "effect"
+.line	209	self         r15   r15   k21 ; k21 = "play_loop"
+.line	209	loadk        r17   k22 ; k22 = "Loop"
+.line	209	call         r15     3     1
+.label	l61
+.line	211	gettable     r15   r11    k9 ; k9 = "effect"
+.line	211	gettable     r15   r15   k23 ; k23 = "transform"
+.line	211	settable     r15   k24   r12 ; k24 = "Translate"
+.line	212	gettable     r15   r11    k9 ; k9 = "effect"
+.line	212	gettable     r15   r15   k25 ; k25 = "container"
+.line	212	self         r15   r15   k26 ; k26 = "GetColorModificator"
+.line	212	call         r15     2     2
+.line	212	settable     r15   k13   r13 ; k13 = "Alpha"
+.line	213	settable     r11   k10   r12 ; k10 = "position"
+.line	214	settable     r11   k12   r13 ; k12 = "alpha"
+.line	214	jmp            0   l76
+.label	l72
+.line	216	gettable     r15   r11    k8 ; k8 = "spr"
+.line	216	settable     r15   k11   r12 ; k11 = "Pos"
+.line	217	gettable     r15   r11    k8 ; k8 = "spr"
+.line	217	settable     r15   k13   r13 ; k13 = "Alpha"
+.label	l76
+.line	220	gettable     r15   r12    k2 ; k2 = "x"
+.line	220	mul          r15    r5   r15
+.line	220	gettable     r16    r3    k2 ; k2 = "x"
+.line	220	mul          r16    r5   r16
+.line	220	add          r16   r16   k27 ; k27 = 25
+.line	220	lt             1   r16   r15
+.line	220	jmp            0   l89
+.line	220	gettable     r15   r12    k5 ; k5 = "y"
+.line	220	mul          r15    r6   r15
+.line	220	gettable     r16    r3    k5 ; k5 = "y"
+.line	220	mul          r16    r6   r16
+.line	220	lt             0   r16   r15
+.line	220	jmp            0  l128
+.label	l89
+.line	221	gettable     r15   r11    k8 ; k8 = "spr"
+.line	221	test         r15     0
+.line	221	jmp            0   l97
+.line	222	gettable     r15   r11    k8 ; k8 = "spr"
+.line	222	self         r15   r15   k28 ; k28 = "RemoveFromScene"
+.line	222	call         r15     2     1
+.line	223	settable     r11    k8   k29 ; k29 = nil
+.line	223	jmp            0  l104
+.label	l97
+.line	224	gettable     r15   r11    k9 ; k9 = "effect"
+.line	224	test         r15     0
+.line	224	jmp            0  l104
+.line	225	gettable     r15   r11    k9 ; k9 = "effect"
+.line	225	self         r15   r15   k30 ; k30 = "stop"
+.line	225	call         r15     2     1
+.line	226	loadnil      r11     0
+.label	l104
+.line	228	gettable     r15    r0   k31 ; k31 = "to_label"
+.line	228	test         r15     0
+.line	228	jmp            0  l114
+.line	229	gettable     r15    r0   k31 ; k31 = "to_label"
+.line	229	self         r15   r15   k32 ; k32 = "animate"
+.line	229	gettable     r17    r0   k33 ; k33 = "locker"
+.line	229	gettable     r18    r0   k34 ; k34 = "count"
+.line	229	div          r18   k17   r18 ; k17 = 1
+.line	229	call         r15     4     1
+.line	229	jmp            0  l120
+.label	l114
+.line	230	gettable     r15    r0   k35 ; k35 = "to_icon"
+.line	230	test         r15     0
+.line	230	jmp            0  l120
+.line	231	gettable     r15    r0   k35 ; k35 = "to_icon"
+.line	231	self         r15   r15   k32 ; k32 = "animate"
+.line	231	call         r15     2     1
+.label	l120
+.line	233	gettable     r15    r0   k36 ; k36 = "need_sound"
+.line	233	test         r15     0
+.line	233	jmp            0  l148
+.line	234	settable      r0   k36   k37 ; k37 = false
+.line	235	gettabup     r15    u0   k38 ; k38 = "ui_event_sound"
+.line	235	loadk        r16   k39 ; k39 = "coin_jingle15"
+.line	235	call         r15     2     1
+.line	236	jmp            0  l148
+.label	l128
+.line	238	settable      r0   k40   k19 ; k19 = true
+.line	239	self         r15   r14   k41 ; k41 = "unit"
+.line	239	call         r15     2     2
+.line	239	move         r14   r15
+.line	240	gettable     r15   r11   k42 ; k42 = "ispeed"
+.line	240	gettable     r16   r11   k42 ; k42 = "ispeed"
+.line	240	mul          r16   r16    r2
+.line	240	sub          r15   r15   r16
+.line	240	settable     r11   k42   r15 ; k42 = "ispeed"
+.line	241	gettable     r15   r11   k43 ; k43 = "gravity"
+.line	241	mul          r16   k44    r2 ; k44 = 30
+.line	241	add          r15   r15   r16
+.line	241	settable     r11   k43   r15 ; k43 = "gravity"
+.line	242	gettable     r15   r11   k42 ; k42 = "ispeed"
+.line	242	gettable     r16   r11   k43 ; k43 = "gravity"
+.line	242	pow          r16   r16   k45 ; k45 = 2
+.line	242	mul          r16   r14   r16
+.line	242	mul          r16   r16   k46 ; k46 = 0.4
+.line	242	add          r15   r15   r16
+.line	242	settable     r11   k14   r15 ; k14 = "speed"
+.label	l148
+.line	200	tforcall      r7     2
+.line	200	tforloop      r9   l24
+.line	246	return        r0     1
+
+.function	main/f5
+
+.linedefined	250
+.lastlinedefined	286
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	8	true
+.upvalue	null	0	false
+.upvalue	null	1	true
+.upvalue	null	4	true
+
+.constant	k0	"enable_spin_animation"
+.constant	k1	false
+.constant	k2	"modal"
+.constant	k3	"start_pos"
+.constant	k4	1
+.constant	k5	2
+.constant	k6	"get_effects_scene"
+.constant	k7	"Sandbox"
+.constant	k8	"Container"
+.constant	k9	"AddObject"
+.constant	k10	"current_scene"
+.constant	k11	"thread"
+.constant	k12	"root_thread"
+.constant	k13	"number_effect"
+.constant	k14	"to_label"
+.constant	k15	"_resource_name"
+.constant	k16	"count"
+.constant	k17	"popup_colour"
+.constant	k18	"add_drop_image"
+.constant	k19	"start_drop"
+.constant	k20	"locker"
+.constant	k21	"AddThread"
+
+.line	251	settable      r0    k0    k1 ; k1 = false
+.line	252	gettable      r1    r0    k2 ; k2 = "modal"
+.line	253	getupval      r2    u0
+.line	253	gettable      r3    r0    k3 ; k3 = "start_pos"
+.line	253	gettable      r3    r3    k4 ; k4 = 1
+.line	253	gettable      r4    r0    k3 ; k3 = "start_pos"
+.line	253	gettable      r4    r4    k5 ; k5 = 2
+.line	253	call          r2     3     2
+.line	254	self          r3    r1    k6 ; k6 = "get_effects_scene"
+.line	254	call          r3     2     2
+.line	255	gettabup      r4    u1    k7 ; k7 = "Sandbox"
+.line	255	gettable      r4    r4    k8 ; k8 = "Container"
+.line	255	call          r4     1     2
+.line	256	self          r5    r3    k9 ; k9 = "AddObject"
+.line	256	move          r7    r4
+.line	256	call          r5     3     1
+.line	257	gettabup      r5    u2   k10 ; k10 = "current_scene"
+.line	258	gettable      r6    r0   k11 ; k11 = "thread"
+.line	258	test          r6     1
+.line	258	jmp            0   l28
+.line	258	gettable      r6    r1   k12 ; k12 = "root_thread"
+.line	258	test          r6     1
+.line	258	jmp            0   l28
+.line	258	gettable      r6    r1   k11 ; k11 = "thread"
+.line	258	test          r6     1
+.line	258	jmp            0   l28
+.line	258	gettable      r6    r5   k12 ; k12 = "root_thread"
+.label	l28
+.line	260	gettabup      r7    u3   k13 ; k13 = "number_effect"
+.line	260	move          r8    r6
+.line	260	move          r9    r3
+.line	260	gettable     r10    r0   k14 ; k14 = "to_label"
+.line	260	test         r10     0
+.line	260	jmp            0   l36
+.line	260	gettable     r10    r0   k14 ; k14 = "to_label"
+.line	260	gettable     r10   r10   k15 ; k15 = "_resource_name"
+.label	l36
+.line	260	gettable     r11    r0   k16 ; k16 = "count"
+.line	260	move         r12    r2
+.line	260	gettable     r13    r0   k17 ; k17 = "popup_colour"
+.line	260	call          r7     7     1
+.line	262	gettabup      r7    u3   k18 ; k18 = "add_drop_image"
+.line	262	move          r8    r0
+.line	262	move          r9    r6
+.line	262	move         r10    r4
+.line	262	move         r11    r2
+.line	262	call          r7     5     1
+.line	264	gettable      r7    r0   k14 ; k14 = "to_label"
+.line	264	test          r7     0
+.line	264	jmp            0   l54
+.line	265	gettable      r7    r0   k14 ; k14 = "to_label"
+.line	265	self          r7    r7   k19 ; k19 = "start_drop"
+.line	265	move          r9    r1
+.line	265	gettable     r10    r0   k20 ; k20 = "locker"
+.line	265	call          r7     4     1
+.label	l54
+.line	268	self          r7    r6   k21 ; k21 = "AddThread"
+.line	285	closure       r9    f0
+.line	268	call          r7     3     1
+.line	286	return        r0     1
+
+.function	main/f5/f0
+
+.linedefined	268
+.lastlinedefined	285
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	0	true
+.upvalue	null	3	false
+.upvalue	null	2	true
+
+.constant	k0	"has_items"
+.constant	k1	true
+.constant	k2	"start_play"
+.constant	k3	false
+.constant	k4	"need_sound"
+.constant	k5	"skip_sound"
+.constant	k6	"calculation_flight_params"
+.constant	k7	"to_label"
+.constant	k8	"end_drop"
+.constant	k9	"locker"
+.constant	k10	"on_end"
+
+.line	269	settabup      u0    k0    k1 ; k1 = true
+.line	270	settabup      u0    k2    k3 ; k3 = false
+.line	271	gettabup      r0    u0    k5 ; k5 = "skip_sound"
+.line	271	not           r0    r0
+.line	271	settabup      u0    k4    r0 ; k4 = "need_sound"
+.label	l6
+.line	272	gettabup      r0    u0    k0 ; k0 = "has_items"
+.line	272	test          r0     0
+.line	272	jmp            0   l19
+.line	273	settabup      u0    k0    k3 ; k3 = false
+.line	274	gettabup      r0    u1    k6 ; k6 = "calculation_flight_p" (truncated)
+.line	274	getupval      r1    u0
+.line	274	getupval      r2    u2
+.line	274	call          r0     3     1
+.line	275	gettabup      r0    u0    k2 ; k2 = "start_play"
+.line	275	test          r0     1
+.line	275	jmp            0    l6
+.line	276	settabup      u0    k2    k1 ; k1 = true
+.line	277	jmp            0    l6
+.label	l19
+.line	279	gettabup      r0    u0    k7 ; k7 = "to_label"
+.line	279	test          r0     0
+.line	279	jmp            0   l26
+.line	280	gettabup      r0    u0    k7 ; k7 = "to_label"
+.line	280	self          r0    r0    k8 ; k8 = "end_drop"
+.line	280	gettabup      r2    u0    k9 ; k9 = "locker"
+.line	280	call          r0     3     1
+.label	l26
+.line	282	gettabup      r0    u0   k10 ; k10 = "on_end"
+.line	282	test          r0     0
+.line	282	jmp            0   l31
+.line	283	gettabup      r0    u0   k10 ; k10 = "on_end"
+.line	283	call          r0     1     1
+.label	l31
+.line	285	return        r0     1
+
+.function	main/f6
+
+.linedefined	288
+.lastlinedefined	351
+.numparams	7
+.is_vararg	0
+.maxstacksize	28
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	0	false
+.upvalue	null	9	true
+.upvalue	null	0	true
+.upvalue	null	3	true
+
+.constant	k0	"type"
+.constant	k1	"table"
+.constant	k2	"Sandbox"
+.constant	k3	"Vector2f"
+.constant	k4	1
+.constant	k5	2
+.constant	k6	"number"
+.constant	k7	"+"
+.constant	k8	"tostring"
+.constant	k9	"Color"
+.constant	k10	0.2
+.constant	k11	0.7
+.constant	k12	"TextDrawAttributes"
+.constant	k13	"SetPassColor"
+.constant	k14	"Outline"
+.constant	k15	0
+.constant	k16	"Main"
+.constant	k17	"Shadow"
+.constant	k18	0.85
+.constant	k19	"new"
+.constant	k20	"TextBox"
+.constant	k21	"Font"
+.constant	k22	"fonts"
+.constant	k23	"main_12_ol"
+.constant	k24	"Text"
+.constant	k25	"DrawAttributes"
+.constant	k26	"Align"
+.constant	k27	"FontAlign"
+.constant	k28	"ALIGN_CENTER"
+.constant	k29	"Pos"
+.constant	k30	"Height"
+.constant	k31	"Baseline"
+.constant	k32	"Container"
+.constant	k33	"AddObject"
+.constant	k34	"Translate"
+.constant	k35	20
+.constant	k36	"build_sequency"
+.constant	k37	"ControllerElastic"
+.constant	k38	"ControllerTranslate"
+.constant	k39	"GetTransformModificator"
+.constant	k40	"Begin"
+.constant	k41	"End"
+.constant	k42	"x"
+.constant	k43	"y"
+.constant	k44	10
+.constant	k45	"Phases"
+.constant	k46	"Hard"
+.constant	k47	6
+.constant	k48	"ControllerScale"
+.constant	k49	"Scale"
+.constant	k50	0.6
+.constant	k51	"ControllerAlpha"
+.constant	k52	"GetColorModificator"
+.constant	k53	0.5
+.constant	k54	"time"
+.constant	k55	"math"
+.constant	k56	"max"
+.constant	k57	80
+.constant	k58	3
+.constant	k59	1.3
+.constant	k60	"on_end"
+.constant	k61	"Start"
+.constant	k62	"AddThread"
+
+.line	289	gettabup      r7    u0    k0 ; k0 = "type"
+.line	289	move          r8    r4
+.line	289	call          r7     2     2
+.line	289	eq             0    r7    k1 ; k1 = "table"
+.line	289	jmp            0   l12
+.line	290	gettabup      r7    u0    k2 ; k2 = "Sandbox"
+.line	290	gettable      r7    r7    k3 ; k3 = "Vector2f"
+.line	290	gettable      r8    r4    k4 ; k4 = 1
+.line	290	gettable      r9    r4    k5 ; k5 = 2
+.line	290	call          r7     3     2
+.line	290	move          r4    r7
+.label	l12
+.line	293	loadnil       r7     0
+.line	294	gettabup      r8    u0    k0 ; k0 = "type"
+.line	294	move          r9    r3
+.line	294	call          r8     2     2
+.line	294	eq             0    r8    k6 ; k6 = "number"
+.line	294	jmp            0   l24
+.line	295	loadk         r8    k7 ; k7 = "+"
+.line	295	gettabup      r9    u0    k8 ; k8 = "tostring"
+.line	295	move         r10    r3
+.line	295	call          r9     2     2
+.line	295	concat        r7    r8    r9
+.line	295	jmp            0   l25
+.label	l24
+.line	297	move          r7    r3
+.label	l25
+.line	300	testset       r8    r5     1
+.line	300	jmp            0   l34
+.line	300	gettabup      r8    u0    k2 ; k2 = "Sandbox"
+.line	300	gettable      r8    r8    k9 ; k9 = "Color"
+.line	300	loadk         r9   k10 ; k10 = 0.2
+.line	300	loadk        r10   k11 ; k11 = 0.7
+.line	300	loadk        r11    k4 ; k4 = 1
+.line	300	loadk        r12    k4 ; k4 = 1
+.line	300	call          r8     5     2
+.label	l34
+.line	301	gettabup      r9    u0    k2 ; k2 = "Sandbox"
+.line	301	gettable      r9    r9   k12 ; k12 = "TextDrawAttributes"
+.line	301	call          r9     1     2
+.line	302	self         r10    r9   k13 ; k13 = "SetPassColor"
+.line	302	loadk        r12   k14 ; k14 = "Outline"
+.line	302	gettabup     r13    u0    k2 ; k2 = "Sandbox"
+.line	302	gettable     r13   r13    k9 ; k9 = "Color"
+.line	302	loadk        r14   k15 ; k15 = 0
+.line	302	loadk        r15   k15 ; k15 = 0
+.line	302	loadk        r16   k15 ; k15 = 0
+.line	302	loadk        r17   k11 ; k11 = 0.7
+.line	302	call         r13     5     0
+.line	302	call         r10     0     1
+.line	303	self         r10    r9   k13 ; k13 = "SetPassColor"
+.line	303	loadk        r12   k16 ; k16 = "Main"
+.line	303	gettabup     r13    u1    r2
+.line	303	test         r13     1
+.line	303	jmp            0   l53
+.line	303	move         r13    r8
+.label	l53
+.line	303	call         r10     4     1
+.line	304	self         r10    r9   k13 ; k13 = "SetPassColor"
+.line	304	loadk        r12   k17 ; k17 = "Shadow"
+.line	304	gettabup     r13    u0    k2 ; k2 = "Sandbox"
+.line	304	gettable     r13   r13    k9 ; k9 = "Color"
+.line	304	loadk        r14   k15 ; k15 = 0
+.line	304	loadk        r15   k15 ; k15 = 0
+.line	304	loadk        r16   k15 ; k15 = 0
+.line	304	loadk        r17   k18 ; k18 = 0.85
+.line	304	call         r13     5     0
+.line	304	call         r10     0     1
+.line	306	gettabup     r10    u2   k19 ; k19 = "new"
+.line	306	newtable     r11     1     5
+.line	306	gettabup     r12    u0    k2 ; k2 = "Sandbox"
+.line	306	gettable     r12   r12   k20 ; k20 = "TextBox"
+.line	306	call         r12     1     2
+.line	307	gettabup     r13    u0   k22 ; k22 = "fonts"
+.line	307	gettable     r13   r13   k23 ; k23 = "main_12_ol"
+.line	307	settable     r11   k21   r13 ; k21 = "Font"
+.line	308	settable     r11   k24    r7 ; k24 = "Text"
+.line	309	settable     r11   k25    r9 ; k25 = "DrawAttributes"
+.line	310	gettabup     r13    u0    k2 ; k2 = "Sandbox"
+.line	310	gettable     r13   r13   k27 ; k27 = "FontAlign"
+.line	310	gettable     r13   r13   k28 ; k28 = "ALIGN_CENTER"
+.line	310	settable     r11   k26   r13 ; k26 = "Align"
+.line	311	newtable     r13     2     0
+.line	311	loadk        r14   k15 ; k15 = 0
+.line	311	gettabup     r15    u0   k22 ; k22 = "fonts"
+.line	311	gettable     r15   r15   k23 ; k23 = "main_12_ol"
+.line	311	gettable     r15   r15   k30 ; k30 = "Height"
+.line	311	div          r15   r15    k5 ; k5 = 2
+.line	311	gettabup     r16    u0   k22 ; k22 = "fonts"
+.line	311	gettable     r16   r16   k23 ; k23 = "main_12_ol"
+.line	311	gettable     r16   r16   k31 ; k31 = "Baseline"
+.line	311	sub          r15   r15   r16
+.line	311	setlist      r13     2     1
+.line	311	settable     r11   k29   r13 ; k29 = "Pos"
+.line	311	setlist      r11     1     1
+.line	306	call         r10     2     2
+.line	312	gettabup     r11    u0    k2 ; k2 = "Sandbox"
+.line	312	gettable     r11   r11   k32 ; k32 = "Container"
+.line	312	call         r11     1     2
+.line	313	self         r12   r11   k33 ; k33 = "AddObject"
+.line	313	move         r14   r10
+.line	313	call         r12     3     1
+.line	314	settable     r11   k34    r4 ; k34 = "Translate"
+.line	315	self         r12    r1   k33 ; k33 = "AddObject"
+.line	315	move         r14   r11
+.line	315	call         r12     3     1
+.line	316	testset      r12    r6     1
+.line	316	jmp            0  l105
+.line	316	loadk        r12   k35 ; k35 = 20
+.label	l105
+.line	317	gettabup     r13    u3   k36 ; k36 = "build_sequency"
+.line	317	newtable     r14     2     0
+.line	317	newtable     r15     1     1
+.line	318	newtable     r16     3     0
+.line	319	newtable     r17     1     2
+.line	320	gettabup     r18    u0    k2 ; k2 = "Sandbox"
+.line	320	gettable     r18   r18   k37 ; k37 = "ControllerElastic"
+.line	320	gettabup     r19    u2   k19 ; k19 = "new"
+.line	320	newtable     r20     1     2
+.line	321	gettabup     r21    u0    k2 ; k2 = "Sandbox"
+.line	321	gettable     r21   r21   k38 ; k38 = "ControllerTranslate"
+.line	321	self         r22   r11   k39 ; k39 = "GetTransformModifica" (truncated)
+.line	321	call         r22     2     0
+.line	321	call         r21     0     2
+.line	322	settable     r20   k40    r4 ; k40 = "Begin"
+.line	323	newtable     r22     2     0
+.line	323	gettable     r23    r4   k42 ; k42 = "x"
+.line	323	gettable     r24    r4   k43 ; k43 = "y"
+.line	323	sub          r24   r24   k44 ; k44 = 10
+.line	323	setlist      r22     2     1
+.line	323	settable     r20   k41   r22 ; k41 = "End"
+.line	324	setlist      r20     1     1
+.line	320	call         r19     2     0
+.line	320	call         r18     0     2
+.line	325	settable     r17   k45   k15 ; k15 = 0
+.line	326	settable     r17   k46   k47 ; k47 = 6
+.line	326	setlist      r17     1     1
+.line	326	newtable     r18     1     2
+.line	327	gettabup     r19    u0    k2 ; k2 = "Sandbox"
+.line	327	gettable     r19   r19   k48 ; k48 = "ControllerScale"
+.line	327	self         r20   r11   k39 ; k39 = "GetTransformModifica" (truncated)
+.line	327	call         r20     2     0
+.line	327	call         r19     0     2
+.line	327	gettable     r20   r11   k49 ; k49 = "Scale"
+.line	327	mul          r20   k50   r20 ; k50 = 0.6
+.line	327	settable     r18   k40   r20 ; k40 = "Begin"
+.line	327	gettable     r20   r11   k49 ; k49 = "Scale"
+.line	327	settable     r18   k41   r20 ; k41 = "End"
+.line	327	setlist      r18     1     1
+.line	327	newtable     r19     1     2
+.line	328	gettabup     r20    u0    k2 ; k2 = "Sandbox"
+.line	328	gettable     r20   r20   k51 ; k51 = "ControllerAlpha"
+.line	328	self         r21   r11   k52 ; k52 = "GetColorModificator"
+.line	328	call         r21     2     0
+.line	328	call         r20     0     2
+.line	328	settable     r19   k40   k53 ; k53 = 0.5
+.line	328	settable     r19   k41    k4 ; k4 = 1
+.line	328	setlist      r19     1     1
+.line	329	setlist      r16     3     1
+.line	330	settable     r15   k54   k53 ; k53 = 0.5
+.line	331	setlist      r15     1     1
+.line	331	newtable     r16     1     2
+.line	332	newtable     r17     2     0
+.line	333	newtable     r18     1     2
+.line	334	gettabup     r19    u0    k2 ; k2 = "Sandbox"
+.line	334	gettable     r19   r19   k37 ; k37 = "ControllerElastic"
+.line	334	gettabup     r20    u2   k19 ; k19 = "new"
+.line	334	newtable     r21     1     2
+.line	335	gettabup     r22    u0    k2 ; k2 = "Sandbox"
+.line	335	gettable     r22   r22   k38 ; k38 = "ControllerTranslate"
+.line	335	self         r23   r11   k39 ; k39 = "GetTransformModifica" (truncated)
+.line	335	call         r23     2     0
+.line	335	call         r22     0     2
+.line	336	newtable     r23     2     0
+.line	336	gettable     r24    r4   k42 ; k42 = "x"
+.line	336	gettable     r25    r4   k43 ; k43 = "y"
+.line	336	sub          r25   r25   k44 ; k44 = 10
+.line	336	setlist      r23     2     1
+.line	336	settable     r21   k40   r23 ; k40 = "Begin"
+.line	337	newtable     r23     1     0
+.line	337	gettable     r24    r4   k42 ; k42 = "x"
+.line	337	gettabup     r25    u0   k55 ; k55 = "math"
+.line	337	gettable     r25   r25   k56 ; k56 = "max"
+.line	337	gettable     r26    r4   k43 ; k43 = "y"
+.line	337	sub          r26   r26   k57 ; k57 = 80
+.line	337	move         r27   r12
+.line	337	call         r25     3     0
+.line	337	setlist      r23     0     1
+.line	337	settable     r21   k41   r23 ; k41 = "End"
+.line	338	setlist      r21     1     1
+.line	334	call         r20     2     0
+.line	334	call         r19     0     2
+.line	339	settable     r18   k45   k15 ; k15 = 0
+.line	340	settable     r18   k46   k58 ; k58 = 3
+.line	340	setlist      r18     1     1
+.line	340	newtable     r19     1     2
+.line	341	gettabup     r20    u0    k2 ; k2 = "Sandbox"
+.line	341	gettable     r20   r20   k51 ; k51 = "ControllerAlpha"
+.line	341	self         r21   r11   k52 ; k52 = "GetColorModificator"
+.line	341	call         r21     2     0
+.line	341	call         r20     0     2
+.line	341	settable     r19   k40    k4 ; k4 = 1
+.line	341	settable     r19   k41   k53 ; k53 = 0.5
+.line	341	setlist      r19     1     1
+.line	342	setlist      r17     2     1
+.line	343	settable     r16   k54   k59 ; k59 = 1.3
+.line	346	closure      r18    f0
+.line	346	settable     r16   k60   r18 ; k60 = "on_end"
+.line	347	setlist      r16     1     1
+.line	348	setlist      r14     2     1
+.line	317	call         r13     2     2
+.line	349	self         r14   r13   k61 ; k61 = "Start"
+.line	349	call         r14     2     1
+.line	350	self         r14    r0   k62 ; k62 = "AddThread"
+.line	350	move         r16   r13
+.line	350	call         r14     3     1
+.line	351	return        r0     1
+
+.function	main/f6/f0
+
+.linedefined	344
+.lastlinedefined	346
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	11	true
+
+.constant	k0	"RemoveFromScene"
+
+.line	345	getupval      r0    u0
+.line	345	self          r0    r0    k0 ; k0 = "RemoveFromScene"
+.line	345	call          r0     2     1
+.line	346	return        r0     1
+
+.function	main/f7
+
+.linedefined	353
+.lastlinedefined	355
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+.source	"@scripts/ui/anim/money_get.lua"
+
+.upvalue	null	4	true
+
+.constant	k0	"effect1"
+
+.line	354	gettabup      r1    u0    k0 ; k0 = "effect1"
+.line	354	move          r2    r0
+.line	354	call          r1     2     1
+.line	355	return        r0     1
+

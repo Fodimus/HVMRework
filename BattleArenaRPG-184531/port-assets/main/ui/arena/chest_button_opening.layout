@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="XButton" skin="PanelEmpty" position="0 0 60 80" style="Overlapped">
+		<Widget type="Widget" skin="nx_common_blue_panel_push" position="0 0 60 80" align="Stretch">
+			<Property key="InheritsPick" value="true" />
+			<Widget type="Widget" skin="nx_common_panel_light" position="1 1 58 18" align="Top HStretch">
+				<Widget type="SpineWidget" skin="PanelEmpty" position="0 0 58 18" align="Stretch" style="Overlapped">
+					<Property key="Animation" value="images/animations/panel" />
+					<Property key="AnimationAlign" value="Stretch" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+				<Widget type="TextWidget" skin="nx_label_h2" align="Stretch" position="15 -1 38 20" name="time" />
+				<Widget type="SpineWidget" skin="PanelEmpty" position="0 2 14 14" align="Stretch" style="Overlapped">
+					<Property key="Animation" value="images/animations/timer" />
+					<Property key="Scale" value="0.11" />
+					<Property key="AnimationAlign" value="Center" />
+					<Property key="InheritsPick" value="true" />
+				</Widget>
+			</Widget>
+			<Widget type="SceneObjectWidget" style="Overlapped" skin="ng_common_object" position="5 0 50 50" align="Stretch" name="scene">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h5" position="4 60 52 16" align="Bottom HStretch" name="chest_state">
+				<Property key="Caption" value="#{pvp_arena.force_open}" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>

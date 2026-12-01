@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<MyGUI type="Layout" version="3.2.0">
+	<Widget type="MissclickWindow" skin="nx_common_window" position="0 0 245 221" layer="Modal" name="_Main" align="Center">
+		<Property key="Caption" value="#{inventory.sell}" />
+		<Widget type="Widget" skin="nx_common_panel" position="13 41 219 56">
+			<Widget type="Widget" skin="nx_rune_51" position="6 3 51 51" name="item_container" style="Overlapped" />
+			<Widget type="TextWidget" skin="nx_label_h2" position="70 6 130 16" name="name">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="70 22 70 14">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{inventory.sell.available}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="140 22 60 14" name="available">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3" position="70 36 70 14">
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="Caption" value="#{inventory.price_one}" />
+			</Widget>
+			<Widget type="TextWidget" skin="nx_label_h3_blue" position="140 36 16 14" name="item_price_one">
+				<Property key="TextAlign" value="Left VCenter" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="154 33 21 21" name="rune_spark">
+				<OverrideType value="DelayedImageWidget" />
+			</Widget>
+		</Widget>
+		<Widget type="Widget" skin="nx_common_panel" position="13 99 219 80" />
+		<Widget type="TextBox" skin="nx_label_h2" position="13 100 219 18" name="choose_sell">
+			<Property key="Caption" value="#{inventory.choose_sell_count}" />
+			<Property key="TextAlign" value="VCenter" />
+		</Widget>
+		<Widget type="TextInput" skin="ng_chat_msg_edit" position="10000 0 1 1" name="message_edit">
+			<Property key="MaxTextLength" value="100" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_minus" position="18 146 28 28" style="Overlapped" name="decrement" />
+		<Widget type="Widget" skin="nx_common_panel_line" position="18 121 208 25" name="count_label_panel">
+			<Widget type="TextBox" skin="nx_label_h3_blue" position="0 0 208 25" name="count">
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+		<Widget type="XButton" skin="nx_common_button_plus" position="198 146 28 28" style="Overlapped" name="increment" />
+		<Widget type="ScrollBar" skin="ng_settings_scroll_bar" position="49 148 147 24" name="slider_count">
+			<Property key="Range" value="101" />
+			<Property key="RangePosition" value="50" />
+			<Property key="MoveToClick" value="true" />
+		</Widget>
+		<Widget type="XButton" skin="nx_common_green_button" position="13 180 219 28" style="Overlapped" name="sell">
+			<Widget type="TextBox" skin="nx_label_h3" position="0 3 100 18" name="sell_lb">
+				<Property key="Caption" value="#{inventory.relic.spray_on}" />
+				<Property key="TextAlign" value="Left VCenter" />
+				<Property key="FontName" value="ng_main_10_ol" />
+				<Property key="TextOutlineColour" value="#131618" />
+			</Widget>
+			<Widget type="ImageWidget" skin="ng_common_delayed_image_skin_busy" position="100 2 21 21" name="sell_rune_spark" style="Overlapped">
+				<OverrideType value="DelayedImageWidget" />
+				<UserString key="dnt_destroy" value="true" />
+				<UserString key="drop_to" value="items" />
+				<Property key="InheritsPick" value="true" />
+			</Widget>
+		</Widget>
+	</Widget>
+</MyGUI>
