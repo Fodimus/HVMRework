@@ -12,7 +12,7 @@ namespace BattleArena
     public sealed partial class CampaignGame
     {
         LocalGuildClient onlineClient;
-        LocalGuildClient OnlineClient => onlineClient ??= new LocalGuildClient(SaveDirectory());
+        LocalGuildClient OnlineClient => onlineClient ??= new LocalGuildClient(profileLocation.Directory);
         GuestIdentity arenaGuest;
         NetworkArenaHistory arenaHistory;
         ArenaTrainingOpponent trainingOpponent;

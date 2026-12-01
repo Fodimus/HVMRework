@@ -35,7 +35,13 @@ namespace BattleArena.Progression
         public int HeroExperienceRequired(int level) =>
             level>=1 && level<=heroThresholds.Length ? heroThresholds[level-1] : 0;
 
+        // Transitional for verification scenarios; the game passes the storage factory from DI.
         public CampaignProgress(CampaignCatalog campaign, string directory)
+            : this(campaign, directory, new BattleArena.Infrastructure.GreenTDocumentStorageFactory())
+        {
+        }
+
+        public CampaignProgress(CampaignCatalog campaign, string directory, BattleArena.Ports.IDocumentStorageFactory storageFactory)
         {
             this.campaign = campaign;
             SkillRules = SkillProgressionRules.Load();
@@ -43,7 +49,7 @@ namespace BattleArena.Progression
                 throw new InvalidDataException("В каталоге отсутствует первый уровень команды.");
             heroThresholds = JsonUtility.FromJson<HeroExperienceTable>(
                 Resources.Load<TextAsset>("BattleArena/HeroExperience").text).thresholds;
-            store = new JourneyStore(directory, () => PlayerJourney.Create(campaign, first.MaxEnergy));
+            store = new JourneyStore(directory, () => PlayerJourney.Create(campaign, first.MaxEnergy), storageFactory);
             Profile = store.Load();
             InitializeChapterAnnouncements();
             RefreshEnergy();

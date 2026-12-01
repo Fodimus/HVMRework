@@ -82,6 +82,16 @@ namespace GreenT.Modules.Localization
         public string TryGetValue(string key)
             => !string.IsNullOrEmpty(key) && Current.TryGetValue(key, out var value) ? value : string.Empty;
 
+        // True once LoadFromConfig succeeded and until Dispose.
+        public bool IsLoaded => !disposed && current != null;
+
+        // Unlike TryGetValue, reports a missing key or an unloaded configuration instead of returning an empty string.
+        public bool TryGetText(string key, out string text)
+        {
+            text = null;
+            return IsLoaded && !string.IsNullOrEmpty(key) && current.TryGetValue(key, out text);
+        }
+
         public void Dispose()
         {
             if (disposed) return;

@@ -3,6 +3,7 @@ using UnityEngine;
 using Zenject;
 using GreenT.Modules.Analytics.Config;
 using GreenT.Modules.Analytics.Infrastructure;
+using GreenT.Modules.Time;
 
 namespace GreenT.Modules.Analytics
 {

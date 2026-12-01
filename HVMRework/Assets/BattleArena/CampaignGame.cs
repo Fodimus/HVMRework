@@ -7,8 +7,10 @@ using BattleArena.Combat;
 using BattleArena.Items;
 using BattleArena.Online;
 using BattleArena.Presentation;
+using BattleArena.Ports;
 using BattleArena.Progression;
 using UnityEngine;
+using Zenject;
 
 namespace BattleArena
 {
@@ -36,6 +38,16 @@ namespace BattleArena
         readonly Dictionary<string, Texture2D> skillIcons = new Dictionary<string, Texture2D>(StringComparer.Ordinal);
         AudioSource sound;
         AudioClip rewardSound;
+        IDocumentStorageFactory storageFactory;
+        IProfileLocation profileLocation;
+
+        // Called by the scene's Zenject SceneContext before Start; the bindings come from the ProjectContext.
+        [Inject]
+        void Construct(IDocumentStorageFactory storageFactory, IProfileLocation profileLocation)
+        {
+            this.storageFactory = storageFactory;
+            this.profileLocation = profileLocation;
+        }
 
         void Start()
         {
@@ -108,7 +120,7 @@ namespace BattleArena
             campaign = CampaignCatalog.Load();
             try
             {
-                progress = new CampaignProgress(campaign, SaveDirectory());
+                progress = new CampaignProgress(campaign, profileLocation.Directory, storageFactory);
                 progress.RecordLoginVisit();
                 if (progress.Profile.Hero(inspectingHero) == null && progress.Profile.heroes.Count > 0)
                     inspectingHero = progress.Profile.heroes[0].unitId;
@@ -140,26 +152,6 @@ namespace BattleArena
                 else ReturnToMap();
             }
             catch (Exception failure) { ShowError(failure); }
-        }
-
-        static string SaveDirectory()
-        {
-            var main = Path.Combine(Application.persistentDataPath, "BattleArena");
-            var args = Environment.GetCommandLineArgs();
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-            // Run verification profiles apart from the player's real save.
-            for (int i = 0; i + 1 < args.Length; i++)
-                if (args[i] == "-arena-verification-profile" && Guid.TryParse(args[i + 1], out var id))
-                    return Path.Combine(Application.temporaryCachePath, "BattleArenaVerification", id.ToString("N"));
-#endif
-            for (int i = 0; i < args.Length; i++)
-                if (args[i] == "-arena-profile")
-                {
-                    if (i + 1 == args.Length || !Guid.TryParse(args[i + 1], out var playerId))
-                        throw new InvalidOperationException("После -arena-profile укажите идентификатор профиля в формате GUID.");
-                    return Path.Combine(Application.persistentDataPath, "BattleArenaProfiles", playerId.ToString("N"));
-                }
-            return main;
         }
 
         void ShowError(Exception error)

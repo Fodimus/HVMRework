@@ -1,0 +1,45 @@
+using BattleArena.Infrastructure;
+using BattleArena.Ports;
+using GreenT.Modules.Currency;
+using GreenT.Modules.Localization;
+using GreenT.Modules.Steam;
+using Zenject;
+using GreenTClockSource = GreenT.Modules.Time.IClock;
+using GreenTSystemClock = GreenT.Modules.Time.SystemClock;
+
+namespace BattleArena.Composition
+{
+    // Binds the game's external ports to their GreenT-backed implementations. The only place that chooses
+    // implementations; tests rebind the same ports (BattleArena.Testing.TestEnvironment).
+    public sealed class InfrastructureInstaller : Installer<EnvironmentKind, InfrastructureInstaller>
+    {
+        public const string InterfaceLanguage = "ru";
+        private readonly EnvironmentKind environment;
+
+        public InfrastructureInstaller(EnvironmentKind environment) => this.environment = environment;
+
+        public override void InstallBindings()
+        {
+            Container.Bind<EnvironmentKind>().FromInstance(environment);
+
+            Container.Bind<GreenTClockSource>().To<GreenTSystemClock>().AsSingle();
+            Container.Bind<IClock>().To<GreenTClock>().AsSingle();
+
+            Container.Bind<IDocumentStorageFactory>().To<GreenTDocumentStorageFactory>().AsSingle();
+            Container.Bind<IProfileLocation>().FromMethod(_ => new CommandLineProfileLocation()).AsSingle();
+
+            LocalizationInstaller.Install(Container, InterfaceLanguage);
+            Container.Bind<ILocalization>().To<GreenTLocalization>().AsSingle();
+
+            CurrencyInstaller.Install(Container);
+
+            if (environment == EnvironmentKind.Development) Container.Bind<IAnalytics>().To<LogAnalytics>().AsSingle();
+            else Container.Bind<IAnalytics>().To<NullAnalytics>().AsSingle();
+
+            // Steamworks.NET is not part of the project, so the GreenT dummy bridge stands in for Steam.
+            Container.Bind<User>().FromInstance(new User());
+            Container.Bind<ISteamBridge>().To<DummySteamBridge>().AsSingle();
+            Container.Bind<IPlatformServices>().To<SteamPlatformServices>().AsSingle();
+        }
+    }
+}

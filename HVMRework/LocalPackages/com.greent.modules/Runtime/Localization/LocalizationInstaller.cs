@@ -9,7 +9,7 @@ namespace GreenT.Modules.Localization
         public override void InstallBindings()
         {
             Container.BindInterfacesAndSelfTo<LocalizationProvider>().AsSingle().WithArguments(initialLanguage);
-            Container.Bind<LocalizationService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<LocalizationService>().AsSingle();
             Container.BindInterfacesAndSelfTo<LocalizationStructureInitializer>().AsSingle();
         }
     }

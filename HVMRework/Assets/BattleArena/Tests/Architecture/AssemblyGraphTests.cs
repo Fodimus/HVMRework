@@ -51,6 +51,30 @@ namespace BattleArena.Tests.Architecture
             Assert.IsEmpty(offenders, string.Join("\n", offenders));
         }
 
+        // Layer rules: Domain <- Application <- Infrastructure <- Composition. Only Composition, the editor
+        // tooling and tests may see Zenject; only Infrastructure and Composition may see GreenT.
+        static readonly Dictionary<string, string[]> Allowed = new Dictionary<string, string[]>
+        {
+            ["BattleArena.Domain"] = new string[0],
+            ["BattleArena.Application"] = new[] { "BattleArena.Domain", "UniTask" },
+            ["BattleArena.Infrastructure"] = new[] { "BattleArena.Domain", "BattleArena.Application", "UniTask", "GreenT.Modules", "GreenT.Modules.Steam" },
+            ["BattleArena.Testing"] = new[] { "BattleArena.Domain", "BattleArena.Application", "Zenject" },
+            ["BattleArena.Composition"] = new[] { "BattleArena.Domain", "BattleArena.Application", "BattleArena.Infrastructure", "Zenject", "UniTask", "GreenT.Modules", "GreenT.Modules.Steam" },
+        };
+
+        [Test]
+        public void LayersReferenceOnlyWhatTheyAreAllowedTo()
+        {
+            var definitions = Definitions();
+            var offenders = new List<string>();
+            foreach (var rule in Allowed)
+            {
+                Assert.IsTrue(definitions.ContainsKey(rule.Key), rule.Key + " is missing.");
+                offenders.AddRange(definitions[rule.Key].references.Except(rule.Value).Select(reference => rule.Key + " -> " + reference));
+            }
+            Assert.IsEmpty(offenders, string.Join("\n", offenders));
+        }
+
         [Test]
         public void NoGameAssemblyReferencesTestAssemblies()
         {

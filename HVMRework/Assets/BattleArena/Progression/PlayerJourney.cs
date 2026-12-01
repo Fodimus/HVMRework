@@ -1,4 +1,5 @@
 using System;
+using BattleArena.Ports;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -178,113 +179,80 @@ namespace BattleArena.Progression
 
     // Each mutation reloads the last committed profile under a lock. Spending energy,
     // recording an attempt and redeeming its rewards can therefore be committed atomically.
+    // Loads, migrates and saves the player profile (campaign-v1.json). The file itself is kept by the storage port
+    // (GreenT Saves in the game): atomic replace, a .bak copy and a cross-process lock.
     public sealed class JourneyStore
     {
-        readonly string path;
+        public const string FileName = "campaign-v1.json";
+        const string UnreadableMessage = "Не удалось прочитать сохранение кампании и его резервную копию.";
+
+        readonly IDocumentStorage<PlayerJourney> storage;
         readonly Func<PlayerJourney> create;
 
+        // Transitional for the verification scenarios that build a store directly; the game passes the storage from DI.
         public JourneyStore(string directory, Func<PlayerJourney> create)
+            : this(directory, create, new BattleArena.Infrastructure.GreenTDocumentStorageFactory())
         {
-            Directory.CreateDirectory(directory);
-            path = Path.Combine(directory, "campaign-v1.json");
+        }
+
+        public JourneyStore(string directory, Func<PlayerJourney> create, IDocumentStorageFactory storageFactory)
+        {
+            storage = storageFactory.Create(directory, FileName, new JourneyFormat(), UnreadableMessage);
             this.create = create;
         }
 
         public PlayerJourney Load() => Change(null);
 
-        public PlayerJourney Change(Action<PlayerJourney> mutation)
+        public PlayerJourney Change(Action<PlayerJourney> mutation) => storage.Transact(transaction =>
         {
-            using (new FileStream(path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
+            var profile = transaction.Read(IsUsable, out var recovered);
+            bool fresh = profile == null;
+            if (fresh) profile = create();
+            bool migrated = profile.version < PlayerJourney.CurrentVersion;
+            if (profile.version == 1)
             {
-                var profile = ReadExisting(out var recovered);
-                bool fresh = profile == null;
-                if (fresh) profile = create();
-                bool migrated = profile.version < PlayerJourney.CurrentVersion;
-                if (profile.version == 1)
-                {
-                    profile.version = 2;
-                    profile.skillPoints = SkillProgressionRules.Load().MaxSkillPoints;
-                    foreach (var hero in profile.heroes) hero.trainedSkills = new List<LearnedSkill>();
-                }
-                if (profile.version == 2)
-                {
-                    profile.claimedCampaignQuests ??= new List<int>();
-                    // The first Windows collection build charged the catalogue price for tutorial Raven.
-                    if (profile.Hero(4) != null && profile.claimedCampaignQuests.Contains(40001))
-                        profile.coins = checked(profile.coins + 600);
-                    CampaignProgress.RestoreTeamLevelRewards(profile);
-                    profile.version = PlayerJourney.CurrentVersion;
-                }
-                mutation?.Invoke(profile);
-                if (fresh || recovered || migrated || mutation != null) Commit(profile, recovered);
-                return profile;
+                profile.version = 2;
+                profile.skillPoints = SkillProgressionRules.Load().MaxSkillPoints;
+                foreach (var hero in profile.heroes) hero.trainedSkills = new List<LearnedSkill>();
             }
-        }
+            if (profile.version == 2)
+            {
+                profile.claimedCampaignQuests ??= new List<int>();
+                // The first Windows collection build charged the catalogue price for tutorial Raven.
+                if (profile.Hero(4) != null && profile.claimedCampaignQuests.Contains(40001))
+                    profile.coins = checked(profile.coins + 600);
+                CampaignProgress.RestoreTeamLevelRewards(profile);
+                profile.version = PlayerJourney.CurrentVersion;
+            }
+            mutation?.Invoke(profile);
+            if (fresh || recovered || migrated || mutation != null) transaction.Commit(profile, keepBackup: !recovered);
+            return profile;
+        });
 
-        PlayerJourney ReadExisting(out bool recovered)
+        static bool IsUsable(PlayerJourney profile)
         {
-            recovered = false;
-            if (File.Exists(path))
-            {
-                if (TryRead(path, out var profile)) return profile;
-            }
-            if (File.Exists(path + ".bak") && TryRead(path + ".bak", out var backup))
-            {
-                recovered = true;
-                return backup;
-            }
-            if (File.Exists(path) || File.Exists(path + ".bak"))
-                throw new InvalidDataException("Не удалось прочитать сохранение кампании и его резервную копию.");
-            return null;
-        }
-
-        static bool TryRead(string file, out PlayerJourney profile)
-        {
-            profile = null;
-            try
-            {
-                string json=File.ReadAllText(file);
-                profile=JsonUtility.FromJson<PlayerJourney>(json);
-                if(profile!=null) BattleArena.Market.GuildExpeditionImport.Read(profile,json);
-            }
-            catch (ArgumentException) { return false; }
-            catch (Newtonsoft.Json.JsonException) { return false; }
-            if (profile == null || profile.version == 0) return false;
+            if (profile.version == 0) return false;
             if (profile.version < 1 || profile.version > PlayerJourney.CurrentVersion) throw new NotSupportedException("Эта версия сохранения требует обновления игры.");
             return profile.teamLevel > 0 && profile.heroes != null && profile.heroes.Count > 0
                 && profile.heroes.All(h => h != null && h.unitId > 0 && h.level > 0)
                 && profile.team != null && profile.items != null && profile.completedStages != null;
         }
 
-        void Commit(PlayerJourney profile, bool recovered)
+        // The profile JSON as JsonUtility writes it, so existing saves and verification fixtures stay readable.
+        sealed class JourneyFormat : IDocumentFormat<PlayerJourney>
         {
-            var temp = path + ".writing";
-            var bytes = Encoding.UTF8.GetBytes(JsonUtility.ToJson(profile));
-            using (var file = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
-            {
-                file.Write(bytes, 0, bytes.Length);
-                file.Flush(true);
-            }
-            if (!File.Exists(path))
-            {
-                File.Move(temp, path);
-                return;
-            }
-            for (int attempt = 0; ; attempt++)
+            public string Serialize(PlayerJourney profile) => JsonUtility.ToJson(profile);
+
+            public PlayerJourney Deserialize(string json)
             {
                 try
                 {
-                    File.Replace(temp, path, recovered ? null : path + ".bak");
-                    return;
+                    var profile = JsonUtility.FromJson<PlayerJourney>(json);
+                    if (profile != null) BattleArena.Market.GuildExpeditionImport.Read(profile, json);
+                    return profile;
                 }
-                catch (IOException error) when (attempt < 4 && Path.DirectorySeparatorChar == '\\' &&
-                    (error.HResult == unchecked((int)0x80070497) || error.HResult == unchecked((int)0x80070020)) &&
-                    File.Exists(temp) && File.Exists(path))
-                {
-                    // Windows can briefly deny deletion of the existing backup or replacement of the save.
-                    // Retry the same flushed bytes while still holding the campaign lock.
-                    System.Threading.Thread.Sleep(15 << attempt);
-                }
+                catch (ArgumentException) { return null; }
+                catch (Newtonsoft.Json.JsonException) { return null; }
             }
         }
     }

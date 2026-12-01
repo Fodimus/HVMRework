@@ -1,6 +1,6 @@
 using System;
 
-namespace GreenT.Modules.Analytics.Infrastructure
+namespace GreenT.Modules.Time
 {
     /// <summary>
     /// Default implementation using system UTC time

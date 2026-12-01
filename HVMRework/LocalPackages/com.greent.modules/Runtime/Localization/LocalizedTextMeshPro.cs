@@ -16,10 +16,10 @@ namespace GreenT.Modules.Localization
 
         bool subscribed;
 
-        private LocalizationService _localizationService;
+        private ILocalizationService _localizationService;
 
         [Inject]
-        public void InnerInit(LocalizationService localizationService)
+        public void InnerInit(ILocalizationService localizationService)
         {
             this._localizationService = localizationService;
         }
