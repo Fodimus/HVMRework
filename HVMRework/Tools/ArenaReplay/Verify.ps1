@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Archive = (Join-Path $PSScriptRoot '../../Docs/Наблюдения/Арена/архив-боёв.json'),
     [string]$EventLog,
     [string]$MineLog,

@@ -30,7 +30,7 @@ class ProcessInfo(ctypes.Structure):
                 ("pid", wintypes.DWORD), ("tid", wintypes.DWORD)]
 
 
-def run_isolated(player, args, desktop):
+def run_isolated(player, args, desktop, timeout_ms=270_000):
     """Keep Unity rendering at full resolution on a private desktop while leaving the active desktop untouched."""
     import _winapi
     user = ctypes.WinDLL("user32", use_last_error=True)
@@ -56,7 +56,7 @@ def run_isolated(player, args, desktop):
             raise ctypes.WinError(ctypes.get_last_error())
         _winapi.CloseHandle(info.thread)
         try:
-            if _winapi.WaitForSingleObject(info.process, 270_000) == _winapi.WAIT_TIMEOUT:
+            if _winapi.WaitForSingleObject(info.process, timeout_ms) == _winapi.WAIT_TIMEOUT:
                 _winapi.TerminateProcess(info.process, 2)
                 raise TimeoutError(f"Unity Player {info.pid} did not finish")
             return _winapi.GetExitCodeProcess(info.process)
