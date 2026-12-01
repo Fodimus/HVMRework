@@ -79,7 +79,7 @@ namespace BattleArena
             OpenRelicWindow(cancel);
             view.ShowSocketConfirm(item,installing,()=>
             {
-                windowOrigins.Remove(Screen.RelicWindow);
+                windowOrigins.Forget(Screen.RelicWindow);
                 try {commit();}
                 catch(InvalidOperationException error){reportError(error.Message);}
             },Back);

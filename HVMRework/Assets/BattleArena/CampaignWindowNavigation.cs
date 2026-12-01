@@ -1,16 +1,16 @@
 using System;
-using System.Collections.Generic;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena
 {
     public sealed partial class CampaignGame
     {
-        readonly Dictionary<Screen, Action> windowOrigins = new();
+        readonly WindowOrigins<Screen> windowOrigins = new WindowOrigins<Screen>();
 
         void RememberWindowOrigin(Screen destination, Action returnTo = null)
         {
             int hero = inspectingHero;
-            windowOrigins[destination] = returnTo ?? (current switch
+            windowOrigins.Remember(destination, returnTo ?? (current switch
             {
                 Screen.Equipment => () => ShowEquipment(hero),
                 Screen.City => ShowCity,
@@ -18,15 +18,9 @@ namespace BattleArena
                 Screen.World => ShowWorldMap,
                 Screen.Campaign => ShowCampaign,
                 _ => (Action)ReturnToMap
-            });
+            }));
         }
 
-        bool TryReturnFromWindow()
-        {
-            if (!windowOrigins.TryGetValue(current, out var restore)) return false;
-            windowOrigins.Remove(current);
-            restore();
-            return true;
-        }
+        bool TryReturnFromWindow() => windowOrigins.TryReturn(current);
     }
 }

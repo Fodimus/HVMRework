@@ -1,4 +1,5 @@
 using System;
+using BattleArena.Presentation.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,24 +22,20 @@ namespace BattleArena.Presentation
             EpisodeModalText(strip.rectTransform, "Maximum", "/ " + maximum, 105, 0, 99, 25, 12, TextAnchor.MiddleLeft, EpisodeIce);
             var slider = QuantitySlider(panel, id + "Slider", top + 27);
             slider.interactable = maximum > 1;
-            long quantity = 0;
-            Button less = null, more = null;
-            less = WindowButton(panel, id + "Minus", "", "QuantityLess", 18, top + 25, 28, 28,
-                () => { if (quantity > 1) Select(quantity - 1); });
-            more = WindowButton(panel, id + "Plus", "", "QuantityMore", 198, top + 25, 28, 28,
-                () => { if (quantity < maximum) Select(quantity + 1); });
-            void Select(long value)
+            var selector = new QuantitySelector(maximum);
+            var less = WindowButton(panel, id + "Minus", "", "QuantityLess", 18, top + 25, 28, 28, selector.Decrease);
+            var more = WindowButton(panel, id + "Plus", "", "QuantityMore", 198, top + 25, 28, 28, selector.Increase);
+            selector.Changed += quantity =>
             {
-                quantity = Math.Min(maximum, Math.Max(1L, value));
-                field.SetTextWithoutNotify(quantity.ToString());
-                less.interactable = quantity > 1;
-                more.interactable = quantity < maximum;
-                slider.SetValueWithoutNotify(maximum > 1 ? (float)((decimal)(quantity - 1) / (maximum - 1)) : 0);
+                field.SetTextWithoutNotify(selector.Text);
+                less.interactable = selector.CanDecrease;
+                more.interactable = selector.CanIncrease;
+                slider.SetValueWithoutNotify(selector.SliderValue);
                 changed(quantity);
-            }
-            field.onEndEdit.AddListener(text => Select(long.TryParse(text, out var entered) ? entered : quantity));
-            slider.onValueChanged.AddListener(value => Select(1 + (long)Math.Round((decimal)value * (maximum - 1))));
-            Select(1);
+            };
+            field.onEndEdit.AddListener(selector.Type);
+            slider.onValueChanged.AddListener(selector.Slide);
+            selector.Select(1);
         }
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -60,7 +61,7 @@ namespace BattleArena.Presentation
             var panel = Area(layer,name+"Window",(Width-width*EpisodeScale)/2,(Height-height*EpisodeScale)/2,width,height);
             panel.localScale = new Vector3(EpisodeScale,EpisodeScale,1);
             EpisodeArt(panel,frame,0,0,width,height).raycastTarget = true;
-            StartCoroutine(RevealWindow(panel.gameObject.AddComponent<CanvasGroup>(),shade));
+            WindowTransitions.Reveal(panel.gameObject.AddComponent<CanvasGroup>(),shade);
             return panel;
         }
 

@@ -26,7 +26,7 @@ namespace BattleArena
 
         void OpenPetBuilding()
         {
-            windowOrigins.Remove(Screen.Pets);
+            windowOrigins.Forget(Screen.Pets);
             current = Screen.Pets;
             petRoom = PetRoom.Map;
             petNotice=""; petId=petPage=petLeague=0;

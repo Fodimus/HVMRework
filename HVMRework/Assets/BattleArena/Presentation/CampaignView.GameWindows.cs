@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using BattleArena.Presentation.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -66,24 +67,8 @@ namespace BattleArena.Presentation
                 EpisodeArt(panel, "Cross", w - 24, 8, 15, 16);
                 EpisodeClick(panel, "Back", w - 29, 4, 25, 26, close, face: face);
             }
-            if (opening) StartCoroutine(RevealWindow(panel.gameObject.AddComponent<CanvasGroup>(), shade));
+            if (opening) WindowTransitions.Reveal(panel.gameObject.AddComponent<CanvasGroup>(), shade);
             return panel;
-        }
-
-        IEnumerator RevealWindow(CanvasGroup panel, Graphic shade)
-        {
-            const float duration = .32f;
-            float start = Time.unscaledTime;
-            var targetShade = shade.color;
-            while (panel && shade)
-            {
-                float time = Mathf.Clamp01((Time.unscaledTime - start) / duration);
-                float remaining = 1 - time;
-                panel.alpha = 1 - remaining * remaining * remaining;
-                shade.color = new Color(targetShade.r, targetShade.g, targetShade.b, targetShade.a * panel.alpha);
-                if (time >= 1) yield break;
-                yield return null;
-            }
         }
 
         RawImage WindowArt(RectTransform parent, string asset, float x, float y, float w, float h)

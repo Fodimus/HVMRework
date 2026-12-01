@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -31,7 +32,7 @@ namespace BattleArena.Presentation
             EpisodeModalText(p,"ShortSquadText","Вы можете добавить в отряд больше героев.\nХотите продолжить без изменений?",12,13,202,35,11);
             WindowButton(p,"CancelShortSquad","Отмена","ShortSquadCancel",23,62,89,28,()=>Close(false));
             WindowButton(p,"AcceptShortSquad","В бой","ShortSquadGo",114,62,89,28,()=>Close(true));
-            StartCoroutine(RevealWindow(p.gameObject.AddComponent<CanvasGroup>(),shade));
+            WindowTransitions.Reveal(p.gameObject.AddComponent<CanvasGroup>(),shade);
         }
     }
 }
