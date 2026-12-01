@@ -1,19 +1,21 @@
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor.AssetImporters;
+using BattleArena.Tables;
 using UnityEngine;
 
 namespace BattleArena.Editor
 {
-    [ScriptedImporter(1, "battlefighters")]
+    [ScriptedImporter(2, "battlefighters")]
     public sealed class FighterCatalogImporter : ScriptedImporter
     {
         public override void OnImportAsset(AssetImportContext context)
         {
-            var catalog = ScriptableObject.CreateInstance<FighterCatalog>();
+            var asset = ScriptableObject.CreateInstance<FighterCatalogAsset>();
             try
             {
-                JsonUtility.FromJsonOverwrite(File.ReadAllText(context.assetPath), catalog);
+                var catalog = JsonUtility.FromJson<FighterCatalog>(File.ReadAllText(context.assetPath));
+                asset.Assign(catalog);
                 var unitIds = new HashSet<int>();
                 var skillIds = new HashSet<int>();
                 foreach (var skill in catalog.Skills)
@@ -33,12 +35,12 @@ namespace BattleArena.Editor
                 }
                 if (unitIds.Count == 0 || skillIds.Count == 0)
                     throw new InvalidDataException("The fighter catalog is empty.");
-                context.AddObjectToAsset("catalog", catalog);
-                context.SetMainObject(catalog);
+                context.AddObjectToAsset("catalog", asset);
+                context.SetMainObject(asset);
             }
             catch
             {
-                DestroyImmediate(catalog);
+                DestroyImmediate(asset);
                 throw;
             }
         }

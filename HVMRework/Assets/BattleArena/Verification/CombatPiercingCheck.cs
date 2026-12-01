@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BattleArena.Combat;
-using UnityEngine;
 
 namespace BattleArena.Verification
 {
@@ -83,7 +82,7 @@ namespace BattleArena.Verification
                         if(e.Kind!=BattleEventKind.Damage) return;
                         Check(shot!=null && e.Projectile==shot && e.Target.CombatEnemySide!=shot.EnemySide,"flight/side "+s.id);
                         Check(contacts.All(h=>h.recipient!=e.Target),"repeat contact "+s.id);
-                        float expected=Mathf.Round(raw*(e.IsCritical?1.5f:1)*100/
+                        float expected=DomainMath.Round(raw*(e.IsCritical?1.5f:1)*100/
                             (100+Math.Max(0,e.Target.GetAttribute("MAGIC_RESISTANCE")-penetration)));
                         Check(Math.Abs(expected-e.Amount)<.01f,"damage "+s.id+" expected "+expected+" actual "+e.Amount);
                         contacts.Add((fight.CurrentTick,e.Target));

@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using BattleArena.Campaign;
 using BattleArena.Combat;
-using UnityEngine;
 
 namespace BattleArena.Verification
 {
@@ -90,7 +89,7 @@ namespace BattleArena.Verification
                     {
                         var target=contact.e.Target;
                         float raw=c.power+c.growth*22+c.mul*actor.GetAttribute(c.skill==52?"PHYSICAL_DAMAGE":"MAGIC_STRENGTH");
-                        float expected=heal?Mathf.Round(raw):Mathf.Round(raw*(contact.e.IsCritical?1.5f:1)*100/
+                        float expected=heal?DomainMath.Round(raw):DomainMath.Round(raw*(contact.e.IsCritical?1.5f:1)*100/
                             (100+Math.Max(0,target.GetAttribute("MAGIC_RESISTANCE")-actor.GetAttribute("IGNORE_MAGIC_RESISTANCE"))));
                         Check(Math.Abs(contact.e.Amount-expected)<.01f,"settled HP "+c.skill+" got "+contact.e.Amount+" expected "+expected);
                         if(c.skill==6913) Check(allies.Contains(target),"healing crossed teams");

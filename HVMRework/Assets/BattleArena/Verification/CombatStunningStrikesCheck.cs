@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BattleArena.Combat;
-using UnityEngine;
 
 namespace BattleArena.Verification
 {
@@ -113,7 +112,7 @@ namespace BattleArena.Verification
                     float power=id==502 ? 30+6*22 : 12+12*22+actor.GetAttribute("PHYSICAL_DAMAGE");
                     var defense=id==502 ? e.Target.Resistance-actor.GetAttribute("IGNORE_MAGIC_RESISTANCE")
                         : e.Target.Armor-actor.GetAttribute("PHYSICAL_ARMOR_PENETRATION");
-                    float expected=Mathf.Round(power*(e.IsCritical?1.5f:1)*100/(100+Math.Max(0,defense)));
+                    float expected=DomainMath.Round(power*(e.IsCritical?1.5f:1)*100/(100+Math.Max(0,defense)));
                     Need(fight.CurrentTick==contact && e.Amount==expected && !hits.ContainsKey(e.Target),"actual damage "+id);
                     hits.Add(e.Target,e.Amount);
                 }

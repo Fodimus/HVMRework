@@ -7,7 +7,8 @@ using BattleArena;
 using BattleArena.Campaign;
 using BattleArena.Combat;
 using BattleArena.Pets;
-using UnityEngine;
+using BattleArena.Server;
+using BattleArena.Tables;
 
 class Program
 {
@@ -63,7 +64,8 @@ class Program
             Console.Error.WriteLine("Pass the Fighters.battlefighters file and an optional output TSV path.");
             return 1;
         }
-        var catalog = JsonUtility.FromJson<FighterCatalog>(File.ReadAllText(args[0]));
+        var catalog = FileGameDataSource.Deserialize<FighterCatalog>(File.ReadAllText(args[0]));
+        GameData.Source = new CoverageTables(catalog, new FileGameDataSource(AppContext.BaseDirectory));
         var companions = CompanionCoverage.Measure(catalog);
         BattleArena.Verification.JokerRuptureCheck.Run(catalog);
         BattleArena.Verification.CombatSingleLinkCheck.Run(catalog);
@@ -142,4 +144,19 @@ class Program
         }
         return 0;
     }
+}
+
+// The fighter catalog comes from the path on the command line; the other tables are copied next to the tool.
+sealed class CoverageTables : IGameDataSource
+{
+    private readonly FighterCatalog fighters;
+    private readonly IGameDataSource files;
+
+    public CoverageTables(FighterCatalog fighters, IGameDataSource files)
+    {
+        this.fighters = fighters;
+        this.files = files;
+    }
+
+    public T Read<T>(string key) where T : class => typeof(T) == typeof(FighterCatalog) ? fighters as T : files.Read<T>(key);
 }

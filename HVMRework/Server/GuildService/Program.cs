@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Http.Features;
 using BattleArena.Guilds;
 using Microsoft.AspNetCore.Authentication;
 
+// Combat and the catalogs read their published tables from the files copied next to the service.
+BattleArena.Tables.GameData.Source = new BattleArena.Server.FileGameDataSource(AppContext.BaseDirectory);
 var builder = WebApplication.CreateBuilder(args);
 int port = builder.Configuration.GetValue("GUILD_SERVICE_PORT", 5184);
 if (port is < 1 or > 65535) throw new InvalidOperationException("Invalid GUILD_SERVICE_PORT.");
