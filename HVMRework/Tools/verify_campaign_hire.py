@@ -30,8 +30,16 @@ class ProcessInfo(ctypes.Structure):
                 ("pid", wintypes.DWORD), ("tid", wintypes.DWORD)]
 
 
-def run_isolated(player, args, desktop, timeout_ms=270_000):
-    """Keep Unity rendering at full resolution on a private desktop while leaving the active desktop untouched."""
+class ProcessMemoryCounters(ctypes.Structure):
+    _fields_ = [("cb", wintypes.DWORD), ("page_faults", wintypes.DWORD), ("peak_working_set", ctypes.c_size_t),
+                ("working_set", ctypes.c_size_t), ("quota_peak_paged", ctypes.c_size_t),
+                ("quota_paged", ctypes.c_size_t), ("quota_peak_nonpaged", ctypes.c_size_t),
+                ("quota_nonpaged", ctypes.c_size_t), ("pagefile", ctypes.c_size_t), ("peak_pagefile", ctypes.c_size_t)]
+
+
+def run_isolated(player, args, desktop, timeout_ms=270_000, stats=None):
+    """Keep Unity rendering at full resolution on a private desktop while leaving the active desktop untouched.
+    When stats is a dict, it receives the Player's peak working set in megabytes."""
     import _winapi
     user = ctypes.WinDLL("user32", use_last_error=True)
     system = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -59,6 +67,13 @@ def run_isolated(player, args, desktop, timeout_ms=270_000):
             if _winapi.WaitForSingleObject(info.process, timeout_ms) == _winapi.WAIT_TIMEOUT:
                 _winapi.TerminateProcess(info.process, 2)
                 raise TimeoutError(f"Unity Player {info.pid} did not finish")
+            if stats is not None:
+                counters = ProcessMemoryCounters()
+                counters.cb = ctypes.sizeof(counters)
+                psapi = ctypes.WinDLL("psapi")
+                psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(ProcessMemoryCounters), wintypes.DWORD]
+                if psapi.GetProcessMemoryInfo(info.process, ctypes.byref(counters), counters.cb):
+                    stats["peakWorkingSetMB"] = round(counters.peak_working_set / 2**20, 1)
             return _winapi.GetExitCodeProcess(info.process)
         finally:
             _winapi.CloseHandle(info.process)

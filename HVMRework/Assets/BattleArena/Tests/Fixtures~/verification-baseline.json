@@ -1,0 +1,1476 @@
+{
+ "player": "Builds/BattleArena-Dev-x64/BattleArena.exe",
+ "modes": 185,
+ "passed": 57,
+ "failed": [
+  "audio-settings",
+  "bag-dose-restore",
+  "bag-relics-sockets-collection",
+  "boss-chest-restore",
+  "boss-raid-locked",
+  "boss-raid-loss",
+  "boss-raid-restore",
+  "boss-raid-resume",
+  "campaign-atlas-restore",
+  "campaign-cold-arrow",
+  "campaign-early-arrows",
+  "campaign-hire-roster",
+  "campaign-interrupt-magic",
+  "campaign-interrupt-physical",
+  "campaign-loan-buy",
+  "campaign-loan-owner",
+  "campaign-loan-owner-pending",
+  "campaign-loan-owner-recover",
+  "campaign-loan-pending",
+  "campaign-loan-recover",
+  "campaign-loan-resume",
+  "campaign-trophy-road",
+  "city-market",
+  "combat-accuracy",
+  "combat-alliance",
+  "combat-allied-auras",
+  "combat-critical",
+  "combat-critical-shots",
+  "combat-death-effects",
+  "combat-enchantress-volley",
+  "combat-energy",
+  "combat-faction",
+  "combat-flipper",
+  "combat-flipper-restore",
+  "combat-healing",
+  "combat-hostile-aura",
+  "combat-jetti",
+  "combat-joker",
+  "combat-knockback",
+  "combat-lifesteal",
+  "combat-nosferatu",
+  "combat-periodic",
+  "combat-periodic-restore",
+  "combat-physical-aura",
+  "combat-piercing",
+  "combat-projectiles",
+  "combat-raven",
+  "combat-raven-wounds",
+  "combat-raven-wounds-restore",
+  "combat-recovery",
+  "combat-role-strikes",
+  "combat-stunning-strikes",
+  "combat-ultimate-bypass",
+  "combat-ultimate-injury",
+  "combat-vampire-touch",
+  "daily-chest-restore",
+  "daily-chest-royal",
+  "daily-chest-royal-restore",
+  "daily-quests",
+  "dungeon-enter",
+  "dungeon-expedition-restore",
+  "dungeon-journal",
+  "dungeon-leaders-compare",
+  "dungeon-leaders-first",
+  "dungeon-leaders-new",
+  "dungeon-leaders-second",
+  "dungeon-locked",
+  "dungeon-loot",
+  "dungeon-reopen",
+  "dungeon-reset",
+  "dungeon-reset-restore",
+  "dungeon-restore",
+  "dungeon-retry",
+  "dungeon-visits",
+  "enchant-equipment",
+  "episode-first-map-resume",
+  "episode-first-map-stage2",
+  "episode-first-map-story",
+  "episode-first-restore",
+  "equipment-craft",
+  "equipment-sources",
+  "equipment-sources-restore",
+  "guardian-island-locked",
+  "guardian-island-restore",
+  "guardian-island-resume",
+  "hero-overview-cold",
+  "hydra-claim",
+  "hydra-enter",
+  "hydra-finish",
+  "hydra-ranking",
+  "hydra-restore",
+  "hydra-start",
+  "ice-summon",
+  "intro-quests",
+  "island-legacy-time",
+  "login-calendar-restore",
+  "merlin-beam",
+  "pet-bombardier",
+  "pet-bombardier-restore",
+  "pet-bowie-aura",
+  "pet-building-open",
+  "pet-building-owner",
+  "pet-building-owner-restore",
+  "pet-building-restore",
+  "pet-cat-aura",
+  "pet-fly-aura",
+  "pet-kotsume-penetration",
+  "pet-lucky-penetration",
+  "pet-magnetic",
+  "pet-octopus",
+  "pet-pixie-aura",
+  "pet-screamer",
+  "portal-locked",
+  "portal-loss",
+  "portal-restore",
+  "portal-resume",
+  "skill-figure-detail",
+  "skill-figures",
+  "stage-autobattle-restore",
+  "team-spirit",
+  "tournament-history-restore",
+  "tournament-next-left",
+  "tournament-restore",
+  "trial-portal-locked",
+  "trial-portal-restore",
+  "trial-portal-resume",
+  "unowned-heroes-restore",
+  "world-navigation-late"
+ ],
+ "suites": [
+  {
+   "suite": "verify_arena_chest_dock.py",
+   "passed": true,
+   "exit": 0,
+   "seconds": 44.7
+  },
+  {
+   "suite": "verify_arena_match_search.py",
+   "passed": true,
+   "exit": 0,
+   "seconds": 74.5
+  },
+  {
+   "suite": "verify_campaign_guild_ui.py",
+   "passed": true,
+   "exit": 0,
+   "seconds": 114.0
+  },
+  {
+   "suite": "verify_campaign_hire.py",
+   "passed": true,
+   "exit": 0,
+   "seconds": 94.1
+  },
+  {
+   "suite": "verify_guild_events.py",
+   "passed": true,
+   "exit": 0,
+   "seconds": 34.7
+  },
+  {
+   "suite": "verify_hydra_ranking.py",
+   "passed": true,
+   "exit": 0,
+   "seconds": 23.9
+  },
+  {
+   "suite": "verify_island_battles.py",
+   "passed": true,
+   "exit": 0,
+   "seconds": 0.4
+  }
+ ],
+ "results": [
+  {
+   "mode": "arena-below-access",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 6.5
+  },
+  {
+   "mode": "arena-early-access",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 14.6
+  },
+  {
+   "mode": "audio-settings",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CitySettings",
+   "seconds": 20.0
+  },
+  {
+   "mode": "bag-dose",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 7.9
+  },
+  {
+   "mode": "bag-dose-pet",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 8.4
+  },
+  {
+   "mode": "bag-dose-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBag",
+   "seconds": 20.8
+  },
+  {
+   "mode": "bag-fragments",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 9.5
+  },
+  {
+   "mode": "bag-item-claw",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 8.8
+  },
+  {
+   "mode": "bag-item-selection",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 9.8
+  },
+  {
+   "mode": "bag-quantum",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 10.9
+  },
+  {
+   "mode": "bag-relics-empty",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 8.8
+  },
+  {
+   "mode": "bag-relics-locked",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 8.4
+  },
+  {
+   "mode": "bag-relics-owned",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 10.2
+  },
+  {
+   "mode": "bag-relics-sockets",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 10.0
+  },
+  {
+   "mode": "bag-relics-sockets-collection",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Sequence contains no elements",
+   "seconds": 7.3
+  },
+  {
+   "mode": "bag-runes",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 10.2
+  },
+  {
+   "mode": "bag-sale",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 8.0
+  },
+  {
+   "mode": "boss-chest-open",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 26.9
+  },
+  {
+   "mode": "boss-chest-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Activities",
+   "seconds": 22.5
+  },
+  {
+   "mode": "boss-raid-enter",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 9.0
+  },
+  {
+   "mode": "boss-raid-locked",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Activities",
+   "seconds": 22.8
+  },
+  {
+   "mode": "boss-raid-loss",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Activities",
+   "seconds": 24.8
+  },
+  {
+   "mode": "boss-raid-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Activities",
+   "seconds": 24.1
+  },
+  {
+   "mode": "boss-raid-resume",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Wrong pending boss attempt or double charge.",
+   "seconds": 20.8
+  },
+  {
+   "mode": "boss-raid-win",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 28.8
+  },
+  {
+   "mode": "campaign-atlas-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Cold player lost chapter 20.",
+   "seconds": 22.0
+  },
+  {
+   "mode": "campaign-atlas-tour",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 10.2
+  },
+  {
+   "mode": "campaign-cold-arrow",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.4
+  },
+  {
+   "mode": "campaign-early-arrows",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.6
+  },
+  {
+   "mode": "campaign-hire-join",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 9.8
+  },
+  {
+   "mode": "campaign-hire-locked",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 8.8
+  },
+  {
+   "mode": "campaign-hire-roster",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.NullReferenceException: Object reference not set to an instance of an object",
+   "seconds": 23.5
+  },
+  {
+   "mode": "campaign-hire-tutorial",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 8.9
+  },
+  {
+   "mode": "campaign-interrupt-magic",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 22.8
+  },
+  {
+   "mode": "campaign-interrupt-physical",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 24.0
+  },
+  {
+   "mode": "campaign-loan-buy",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL campaign-loan-buy InvalidOperationException: No active button HireAlly0",
+   "seconds": 24.7
+  },
+  {
+   "mode": "campaign-loan-owner",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL campaign-loan-owner GuildServiceFailure: Нужен действительный ключ гостевого профиля.",
+   "seconds": 8.6
+  },
+  {
+   "mode": "campaign-loan-owner-pending",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL campaign-loan-owner-pending GuildServiceFailure: Нужен действительный ключ гостевого профиля.",
+   "seconds": 9.5
+  },
+  {
+   "mode": "campaign-loan-owner-recover",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL campaign-loan-owner-recover GuildServiceFailure: Нужен действительный ключ гостевого профиля.",
+   "seconds": 9.4
+  },
+  {
+   "mode": "campaign-loan-pending",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.AggregateException: One or more errors occurred. (Нужен действительный ключ гостевого профиля.) ---> BattleArena.Online.GuildServiceFailure: Нужен действительный ключ гостевого профиля.",
+   "seconds": 8.5
+  },
+  {
+   "mode": "campaign-loan-recover",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Hired portrait is missing its original coin",
+   "seconds": 23.2
+  },
+  {
+   "mode": "campaign-loan-resume",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL campaign-loan-resume FileNotFoundException: Could not find file \"C:\\Users\\evabr\\AppData\\Local\\Temp\\DefaultCompany\\HVMRework\\BattleArenaVerification\\70e0486756aa4d64a062d1a49116457e\\hired-battle-token.txt\"",
+   "seconds": 8.7
+  },
+  {
+   "mode": "campaign-trophy-road",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Close",
+   "seconds": 14.1
+  },
+  {
+   "mode": "city-market",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBuilding9",
+   "seconds": 21.1
+  },
+  {
+   "mode": "combat-accuracy",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBuilding22",
+   "seconds": 25.8
+  },
+  {
+   "mode": "combat-alliance",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBuilding1",
+   "seconds": 25.4
+  },
+  {
+   "mode": "combat-allied-auras",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.1
+  },
+  {
+   "mode": "combat-critical",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBuilding1",
+   "seconds": 24.4
+  },
+  {
+   "mode": "combat-critical-shots",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.9
+  },
+  {
+   "mode": "combat-death-effects",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 25.2
+  },
+  {
+   "mode": "combat-enchantress-volley",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Stage145",
+   "seconds": 22.5
+  },
+  {
+   "mode": "combat-energy",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 24.1
+  },
+  {
+   "mode": "combat-faction",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.NullReferenceException: Object reference not set to an instance of an object",
+   "seconds": 10.5
+  },
+  {
+   "mode": "combat-flipper",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL combat-flipper InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 24.9
+  },
+  {
+   "mode": "combat-flipper-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.IO.FileNotFoundException: Could not find file \"C:\\Users\\evabr\\AppData\\Local\\Temp\\DefaultCompany\\HVMRework\\BattleArenaVerification\\d455bf4045a948ae8f9c366a088b5659\\ritual-wallet.txt\"",
+   "seconds": 8.4
+  },
+  {
+   "mode": "combat-healing",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBuilding1",
+   "seconds": 26.4
+  },
+  {
+   "mode": "combat-hostile-aura",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 24.1
+  },
+  {
+   "mode": "combat-jetti",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL combat-jetti InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 25.7
+  },
+  {
+   "mode": "combat-joker",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Stage112",
+   "seconds": 25.5
+  },
+  {
+   "mode": "combat-knockback",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.4
+  },
+  {
+   "mode": "combat-lifesteal",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBuilding1",
+   "seconds": 24.9
+  },
+  {
+   "mode": "combat-nosferatu",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 22.8
+  },
+  {
+   "mode": "combat-periodic",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Stage107",
+   "seconds": 25.1
+  },
+  {
+   "mode": "combat-periodic-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Periodic campaign result or skill training was lost on restart",
+   "seconds": 7.6
+  },
+  {
+   "mode": "combat-physical-aura",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 22.8
+  },
+  {
+   "mode": "combat-piercing",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL combat-piercing InvalidOperationException: Missing interactive button Stage109",
+   "seconds": 22.3
+  },
+  {
+   "mode": "combat-projectiles",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.2
+  },
+  {
+   "mode": "combat-raven",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.4
+  },
+  {
+   "mode": "combat-raven-wounds",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBuilding1",
+   "seconds": 24.7
+  },
+  {
+   "mode": "combat-raven-wounds-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityHeroes",
+   "seconds": 21.1
+  },
+  {
+   "mode": "combat-recovery",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 24.3
+  },
+  {
+   "mode": "combat-role-strikes",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Role strike verification: independent damage 6602",
+   "seconds": 8.3
+  },
+  {
+   "mode": "combat-stunning-strikes",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 22.7
+  },
+  {
+   "mode": "combat-ultimate-bypass",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Stage145",
+   "seconds": 22.2
+  },
+  {
+   "mode": "combat-ultimate-injury",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Stage120",
+   "seconds": 21.7
+  },
+  {
+   "mode": "combat-vampire-touch",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Stage90",
+   "seconds": 21.8
+  },
+  {
+   "mode": "daily-chest-open",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 12.0
+  },
+  {
+   "mode": "daily-chest-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Saved totals or payouts changed.",
+   "seconds": 8.4
+  },
+  {
+   "mode": "daily-chest-royal",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL daily-chest-royal InvalidOperationException: Expected a bound guest with two earned and opened silver league chests.",
+   "seconds": 26.1
+  },
+  {
+   "mode": "daily-chest-royal-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL daily-chest-royal-restore InvalidOperationException: Expected a bound guest with two earned and opened silver league chests.",
+   "seconds": 7.6
+  },
+  {
+   "mode": "daily-quests",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Stage1",
+   "seconds": 8.9
+  },
+  {
+   "mode": "daily-trials",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 20.8
+  },
+  {
+   "mode": "dungeon-enter",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.NullReferenceException: Object reference not set to an instance of an object",
+   "seconds": 21.4
+  },
+  {
+   "mode": "dungeon-expedition",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 29.6
+  },
+  {
+   "mode": "dungeon-expedition-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL dungeon-expedition-restore InvalidOperationException: Missing interactive button CityBuilding19",
+   "seconds": 22.2
+  },
+  {
+   "mode": "dungeon-journal",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL dungeon-journal InvalidOperationException: Missing interactive button CityQuests",
+   "seconds": 21.8
+  },
+  {
+   "mode": "dungeon-leaders-compare",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Wrong profile for dungeon-leaders-compare",
+   "seconds": 9.0
+  },
+  {
+   "mode": "dungeon-leaders-first",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Wrong profile for dungeon-leaders-first",
+   "seconds": 9.5
+  },
+  {
+   "mode": "dungeon-leaders-new",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL dungeon-leaders-new InvalidOperationException: Missing interactive button CityBuilding19",
+   "seconds": 22.2
+  },
+  {
+   "mode": "dungeon-leaders-second",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Wrong profile for dungeon-leaders-second",
+   "seconds": 8.6
+  },
+  {
+   "mode": "dungeon-locked",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL dungeon-locked InvalidOperationException: Missing interactive button CityBuilding19",
+   "seconds": 22.2
+  },
+  {
+   "mode": "dungeon-loot",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL dungeon-loot InvalidOperationException: Missing interactive button CityBuilding19",
+   "seconds": 21.4
+  },
+  {
+   "mode": "dungeon-reopen",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Resuming charged energy twice",
+   "seconds": 22.0
+  },
+  {
+   "mode": "dungeon-reset",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL dungeon-reset InvalidOperationException: Missing interactive button CityBuilding19",
+   "seconds": 22.7
+  },
+  {
+   "mode": "dungeon-reset-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL dungeon-reset-restore InvalidOperationException: Missing interactive button CityBuilding19",
+   "seconds": 21.8
+  },
+  {
+   "mode": "dungeon-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL dungeon-restore InvalidOperationException: Missing interactive button CityBuilding19",
+   "seconds": 21.9
+  },
+  {
+   "mode": "dungeon-retry",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL dungeon-retry InvalidOperationException: Missing interactive button CityBuilding19",
+   "seconds": 22.2
+  },
+  {
+   "mode": "dungeon-visits",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL dungeon-visits InvalidOperationException: Missing interactive button CityQuests",
+   "seconds": 22.8
+  },
+  {
+   "mode": "enchant-equipment",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBuilding5",
+   "seconds": 22.1
+  },
+  {
+   "mode": "energy-purchase",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 9.4
+  },
+  {
+   "mode": "episode-first-map-book-boundary12",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 13.3
+  },
+  {
+   "mode": "episode-first-map-book-boundary15",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 15.4
+  },
+  {
+   "mode": "episode-first-map-book-complete",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 22.6
+  },
+  {
+   "mode": "episode-first-map-book-expired",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 8.4
+  },
+  {
+   "mode": "episode-first-map-book-track",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 11.9
+  },
+  {
+   "mode": "episode-first-map-resume",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL episode-first-map-resume InvalidOperationException: The dialogue panel or advance control is missing.",
+   "seconds": 21.5
+  },
+  {
+   "mode": "episode-first-map-stage2",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL episode-first-map-stage2 InvalidOperationException: The completed conversation must leave the first chapter open.",
+   "seconds": 21.8
+  },
+  {
+   "mode": "episode-first-map-story",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL episode-first-map-story InvalidOperationException: The map check starts at the first victory equipment prompt.",
+   "seconds": 22.0
+  },
+  {
+   "mode": "episode-first-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.IO.FileNotFoundException: Could not find file \"C:\\Users\\evabr\\AppData\\Local\\Temp\\DefaultCompany\\HVMRework\\BattleArenaVerification\\d4a99fa60f1b4d228d0d40b7b062ec05\\first-episode-wallet.tsv\"",
+   "seconds": 21.8
+  },
+  {
+   "mode": "equipment-craft",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Recipe0",
+   "seconds": 22.8
+  },
+  {
+   "mode": "equipment-sources",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button SlotSource1",
+   "seconds": 22.7
+  },
+  {
+   "mode": "equipment-sources-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.IndexOutOfRangeException: Index was outside the bounds of the array.",
+   "seconds": 8.4
+  },
+  {
+   "mode": "expert-raid",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 8.9
+  },
+  {
+   "mode": "feature-windows",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 11.3
+  },
+  {
+   "mode": "guardian-island",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 26.5
+  },
+  {
+   "mode": "guardian-island-enter",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 7.9
+  },
+  {
+   "mode": "guardian-island-locked",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Activities",
+   "seconds": 21.3
+  },
+  {
+   "mode": "guardian-island-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Activities",
+   "seconds": 21.1
+  },
+  {
+   "mode": "guardian-island-resume",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Guardian ticket was not retained",
+   "seconds": 21.3
+  },
+  {
+   "mode": "hero-appearances",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 11.8
+  },
+  {
+   "mode": "hero-card-interactions",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 16.7
+  },
+  {
+   "mode": "hero-equipment-dialogs",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 9.8
+  },
+  {
+   "mode": "hero-overview-cold",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL hero-overview-cold InvalidOperationException: No active button CityHeroes",
+   "seconds": 20.7
+  },
+  {
+   "mode": "hero-roster-empty",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 9.1
+  },
+  {
+   "mode": "hero-roster-filters",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 10.0
+  },
+  {
+   "mode": "hero-roster-low",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 9.5
+  },
+  {
+   "mode": "hero-sheet-windows",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 13.2
+  },
+  {
+   "mode": "hydra-claim",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing prepared guild guest/profile.",
+   "seconds": 6.6
+  },
+  {
+   "mode": "hydra-enter",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing prepared guild guest/profile.",
+   "seconds": 6.1
+  },
+  {
+   "mode": "hydra-finish",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing prepared guild guest/profile.",
+   "seconds": 6.2
+  },
+  {
+   "mode": "hydra-ranking",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL hydra-ranking InvalidOperationException: No active button GuildHydra",
+   "seconds": 21.8
+  },
+  {
+   "mode": "hydra-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing prepared guild guest/profile.",
+   "seconds": 6.5
+  },
+  {
+   "mode": "hydra-start",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing prepared guild guest/profile.",
+   "seconds": 6.3
+  },
+  {
+   "mode": "ice-summon",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 22.0
+  },
+  {
+   "mode": "intro-quests",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Campaign",
+   "seconds": 7.9
+  },
+  {
+   "mode": "island-catalog",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 12.3
+  },
+  {
+   "mode": "island-legacy-time",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: An unfinished ticket from the v7 standalone player is required.",
+   "seconds": 7.2
+  },
+  {
+   "mode": "login-calendar",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 7.6
+  },
+  {
+   "mode": "login-calendar-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button LoginCalendar",
+   "seconds": 20.9
+  },
+  {
+   "mode": "merlin-beam",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 22.1
+  },
+  {
+   "mode": "pet-bombardier",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 22.7
+  },
+  {
+   "mode": "pet-bombardier-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.IO.FileNotFoundException: Could not find file \"C:\\Users\\evabr\\AppData\\Local\\Temp\\DefaultCompany\\HVMRework\\BattleArenaVerification\\0d10a21c14374a478e7259d69375750c\\pet-mine-entry.json\"",
+   "seconds": 6.9
+  },
+  {
+   "mode": "pet-bowie-aura",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.7
+  },
+  {
+   "mode": "pet-building-locked",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 7.5
+  },
+  {
+   "mode": "pet-building-open",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBuilding22",
+   "seconds": 21.0
+  },
+  {
+   "mode": "pet-building-owner",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBuilding22",
+   "seconds": 24.8
+  },
+  {
+   "mode": "pet-building-owner-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button CityBuilding22",
+   "seconds": 20.9
+  },
+  {
+   "mode": "pet-building-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.IO.FileNotFoundException: Could not find file \"C:\\Users\\evabr\\AppData\\Local\\Temp\\DefaultCompany\\HVMRework\\BattleArenaVerification\\4bff70bbf5e24c6f8a8388f4a42f0c78\\pet-building-proof.json\"",
+   "seconds": 7.3
+  },
+  {
+   "mode": "pet-cat-aura",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 22.9
+  },
+  {
+   "mode": "pet-fly-aura",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 22.9
+  },
+  {
+   "mode": "pet-kotsume-penetration",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL pet-kotsume-penetration InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.3
+  },
+  {
+   "mode": "pet-lucky-penetration",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL pet-lucky-penetration InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.4
+  },
+  {
+   "mode": "pet-magnetic",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.7
+  },
+  {
+   "mode": "pet-octopus",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.9
+  },
+  {
+   "mode": "pet-pixie-aura",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.8
+  },
+  {
+   "mode": "pet-screamer",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 23.5
+  },
+  {
+   "mode": "portal-enter",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 10.7
+  },
+  {
+   "mode": "portal-locked",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Activities",
+   "seconds": 24.0
+  },
+  {
+   "mode": "portal-loss",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Activities",
+   "seconds": 24.8
+  },
+  {
+   "mode": "portal-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Activities",
+   "seconds": 23.5
+  },
+  {
+   "mode": "portal-resume",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: A pending well attempt must survive the process exit.",
+   "seconds": 10.0
+  },
+  {
+   "mode": "skill-figure-detail",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 24.0
+  },
+  {
+   "mode": "skill-figures",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button StartBattle",
+   "seconds": 24.3
+  },
+  {
+   "mode": "stage-autobattle",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 77.1
+  },
+  {
+   "mode": "stage-autobattle-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Stage-one settlement changed or credited twice",
+   "seconds": 8.9
+  },
+  {
+   "mode": "stage-autobattle-series",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 12.1
+  },
+  {
+   "mode": "team-spirit",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Stage1",
+   "seconds": 9.4
+  },
+  {
+   "mode": "titan-collection-locked",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 10.2
+  },
+  {
+   "mode": "tournament-history-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: History verification requires a previously completed tournament on this profile.",
+   "seconds": 8.8
+  },
+  {
+   "mode": "tournament-left",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 68.2
+  },
+  {
+   "mode": "tournament-locked",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 10.6
+  },
+  {
+   "mode": "tournament-next-left",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: This profile needs a completed cup.",
+   "seconds": 9.4
+  },
+  {
+   "mode": "tournament-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Tournament",
+   "seconds": 22.9
+  },
+  {
+   "mode": "tournament-right",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 50.8
+  },
+  {
+   "mode": "trial-portal",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 28.0
+  },
+  {
+   "mode": "trial-portal-city",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 10.9
+  },
+  {
+   "mode": "trial-portal-enter",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 8.9
+  },
+  {
+   "mode": "trial-portal-locked",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Activities",
+   "seconds": 22.1
+  },
+  {
+   "mode": "trial-portal-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Missing interactive button Activities",
+   "seconds": 21.8
+  },
+  {
+   "mode": "trial-portal-resume",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Unstable trial ticket",
+   "seconds": 22.2
+  },
+  {
+   "mode": "unowned-heroes",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 14.0
+  },
+  {
+   "mode": "unowned-heroes-restore",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Fragment-only receipt or post-restart wallet mismatch 3",
+   "seconds": 9.1
+  },
+  {
+   "mode": "workshop-open",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 9.0
+  },
+  {
+   "mode": "world-navigation-late",
+   "passed": false,
+   "exit": 2,
+   "reason": "ARENA_CHECK_FAIL System.InvalidOperationException: Wrong chapter selected from the atlas.",
+   "seconds": 7.8
+  },
+  {
+   "mode": "world-navigation-resume",
+   "passed": true,
+   "exit": 0,
+   "reason": null,
+   "seconds": 7.5
+  }
+ ]
+}

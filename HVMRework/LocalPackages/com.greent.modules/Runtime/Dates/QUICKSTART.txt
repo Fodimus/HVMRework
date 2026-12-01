@@ -228,7 +228,7 @@ Best Practices:
   1. Window > Asset Management > Addressables > Groups
   2. Создайте группы: Dates_Stories, Dates_Backgrounds, Dates_Icons
   3. Назначьте labels:
-     - DateCharacterStories: автоматически через OnValidate() (AddressableEditorUtility, группа Dates_Stories)
+     - DateCharacterStories: автоматически через OnValidate() (AddressablesEditorBridge → AddressableEditorUtility, группа Dates_Stories)
      - DateBackgroundData: Context Menu > Assign to bundle
      - DateIconData: Context Menu > Assign to bundle
 
@@ -245,7 +245,7 @@ Best Practices:
      Меню: Assets > Create > GreenT/SlutSquad/Date/DateStories
      Поля: characterID, viewId, dateId, animationPrefab, storySprite
      Addressables: автоматически через OnValidate() — добавляет в группу Dates_Stories
-     с адресом/label date/{dateId}/story/{characterId} (через AddressableEditorUtility)
+     с адресом/label date/{dateId}/story/{characterId} (через AddressablesEditorBridge → AddressableEditorUtility)
 
 9.2  DateBackgroundData
      Меню: Assets > Create > GreenT/SlutSquad/Date/DateBackgroundData
@@ -1286,7 +1286,7 @@ dateId: 1
 animationPrefab: Assets/Dates/Prefabs/Alice_Animated.prefab
 storySprite: Assets/Dates/Sprites/Alice_Story.png
 
-Addressables: автоматически добавляется в группу Dates_Stories с label date/1/story/1 (через OnValidate > AddressableEditorUtility)
+Addressables: автоматически добавляется в группу Dates_Stories с label date/1/story/1 (через OnValidate > AddressablesEditorBridge > AddressableEditorUtility)
 
 
 --- Пример F3: ScriptableObject YAML (DateBackgroundData) ---

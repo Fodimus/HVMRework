@@ -8,6 +8,11 @@ namespace GreenT.Modules.Addressables
 {
     public static class AddressableEditorUtility
     {
+        [InitializeOnLoadMethod]
+        static void InstallRuntimeBridge() =>
+            AddressablesEditorBridge.AddAssetToGroup = (asset, group, address, label) =>
+                AddAssetToGroup(AssetDatabase.GetAssetPath(asset), group, address, label);
+
         public static AddressableAssetEntry AddAssetToGroup(
             string assetPath,
             string groupName,

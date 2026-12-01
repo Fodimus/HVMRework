@@ -63,15 +63,17 @@ def run_mode(player, mode, port, out, timeout_ms):
             "-arena-service-port", str(port), "-arena-player-check", mode,
             "-arena-verification-profile", profile.name, "-logFile", str(log)]
     started = time.monotonic()
+    stats = {}
     try:
-        status = run_isolated(player, args, "Verify_" + profile.name, timeout_ms)
+        status = run_isolated(player, args, "Verify_" + profile.name, timeout_ms, stats)
     except TimeoutError:
         status = "timeout"
     lines = log.read_text(encoding="utf-8", errors="replace").splitlines() if log.exists() else []
     passed = status == 0 and any(line.startswith("ARENA_CHECK_OK " + mode + " ") for line in lines)
     reason = None if passed else next((line for line in lines if "ARENA_CHECK_FAIL" in line), "no completion receipt")
     return {"mode": mode, "passed": passed, "exit": status, "reason": reason,
-            "seconds": round(time.monotonic() - started, 1), "log": str(log)}
+            "seconds": round(time.monotonic() - started, 1), "peakWorkingSetMB": stats.get("peakWorkingSetMB"),
+            "log": str(log)}
 
 
 def run_suites(player, service, out):
@@ -83,7 +85,7 @@ def run_suites(player, service, out):
         target = out / script.stem
         target.mkdir(exist_ok=True)
         started = time.monotonic()
-        command = [sys.executable, "-I", str(script)]
+        command = [sys.executable, str(script)]  # project scripts import their neighbours
         if out_option:
             command += ["--player", str(player), "--service", str(service), out_option, str(target)]
         process = subprocess.run(command,
@@ -106,13 +108,14 @@ def main():
     parser.add_argument("--discover", action="store_true", help="run every mode found in the sources")
     parser.add_argument("--write-manifest", action="store_true", help="store the passing modes as the manifest")
     parser.add_argument("--skip-suites", action="store_true")
+    parser.add_argument("--suites-only", action="store_true", help="run only the verify_*.py suites")
     args = parser.parse_args()
 
     player = args.player.resolve(strict=True)
     service = args.service.resolve(strict=True)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    modes = args.only or (discover_modes() if args.discover else read_manifest(MANIFEST))
+    modes = [] if args.suites_only else args.only or (discover_modes() if args.discover else read_manifest(MANIFEST))
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]

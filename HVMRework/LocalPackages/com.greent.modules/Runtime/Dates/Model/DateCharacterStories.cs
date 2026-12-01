@@ -30,7 +30,7 @@ namespace GreenT.Modules.Dates
             if (characterID > 0)
             {
                 var label = string.Format(BundleName, _dateId, characterID);
-                AddressableEditorUtility.AddAssetToGroup(this, AddressablesGroup, label, label);
+                AddressablesEditorBridge.Add(this, AddressablesGroup, label, label);
             }
 
             if (animationPrefab == null)
