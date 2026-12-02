@@ -9,8 +9,8 @@ namespace BattleArena.Presentation
     internal sealed class GameWindowsPart
     {
 
-        readonly CampaignView core;
-        internal GameWindowsPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal GameWindowsPart(CampaignCanvas core) => this.core = core;
         internal         static RectTransform OriginOf(RectTransform layer)
         {
             var origin = layer ? layer.Find("WindowOrigin") : null;
@@ -42,7 +42,7 @@ namespace BattleArena.Presentation
             }
             core.Open(route);
             if (!retained) return;
-            var originRoot = CampaignView.Area(core.screen, "WindowOrigin", 0, 0, CampaignView.Width, CampaignView.Height);
+            var originRoot = UiWidgets.Area(core.screen, "WindowOrigin", 0, 0, CampaignCanvas.Width, CampaignCanvas.Height);
             var group = originRoot.gameObject.AddComponent<CanvasGroup>();
             group.interactable = group.blocksRaycasts = false;
             retained.SetParent(originRoot, false);
@@ -58,10 +58,10 @@ namespace BattleArena.Presentation
                 core.screen.Find("ModalShade")?.gameObject.SetActive(false);
             }
             OpenOverScreen(route);
-            var shade = CampaignView.Box(core.screen, "ModalShade", 0, 0, CampaignView.Width, CampaignView.Height, new Color(0, 0, 0, .73f));
-            CampaignView.ActionOn(shade, close, true).transition = Selectable.Transition.None;
-            var panel = CampaignView.Area(core.screen, "Window", (CampaignView.Width - w * FirstEpisodePart.EpisodeScale) / 2,
-                (CampaignView.Height - h * FirstEpisodePart.EpisodeScale) / 2, w, h);
+            var shade = UiWidgets.Box(core.screen, "ModalShade", 0, 0, CampaignCanvas.Width, CampaignCanvas.Height, new Color(0, 0, 0, .73f));
+            UiWidgets.ActionOn(shade, close, true).transition = Selectable.Transition.None;
+            var panel = UiWidgets.Area(core.screen, "Window", (CampaignCanvas.Width - w * FirstEpisodePart.EpisodeScale) / 2,
+                (CampaignCanvas.Height - h * FirstEpisodePart.EpisodeScale) / 2, w, h);
             panel.localScale = new Vector3(FirstEpisodePart.EpisodeScale, FirstEpisodePart.EpisodeScale, 1);
             WindowArt(panel, frame, 0, 0, w, h).raycastTarget = true;
             if (showClose)
@@ -75,7 +75,7 @@ namespace BattleArena.Presentation
         }
 
         internal RawImage WindowArt(RectTransform parent, string asset, float x, float y, float w, float h)
-            => CampaignView.Picture(parent, asset, x, y, w, h, core.Art("Windows/" + asset));
+            => UiWidgets.Picture(parent, asset, x, y, w, h, core.Art("Windows/" + asset));
 
         internal Button WindowButton(RectTransform parent, string id, string caption, string asset,
             float x, float y, float w, float h, Action action, bool enabled = true)

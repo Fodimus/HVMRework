@@ -12,11 +12,11 @@ namespace BattleArena.Presentation
     internal sealed class BagRunesView
     {
 
-        readonly CampaignView core;
-        internal BagRunesView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal BagRunesView(CampaignCanvas core) => this.core = core;
         internal RawImage RunePicture(RectTransform parent,string name,int family,int quality,float x,float y,float size)
         {
-            var image=CampaignView.Picture(parent,name,x,y,size,size,core.Art("Windows/RuneAtlas"));
+            var image=UiWidgets.Picture(parent,name,x,y,size,size,core.Art("Windows/RuneAtlas"));
             image.uvRect=new Rect((quality-1)/8f,(8-family)/8f,1/8f,1/8f);
             return image;
         }
@@ -35,10 +35,10 @@ namespace BattleArena.Presentation
             if(selected==null)
             {
                 core.FirstEpisodePart.EpisodeModalText(window,"Empty","Руны отсутствуют",13,100,454,80,14);
-                if(!string.IsNullOrEmpty(notice)) core.FirstEpisodePart.EpisodeModalText(window,"RuneNotice",notice,16,204,448,28,12,color:CampaignView.Gold);
+                if(!string.IsNullOrEmpty(notice)) core.FirstEpisodePart.EpisodeModalText(window,"RuneNotice",notice,16,204,448,28,12,color:CampaignCanvas.Gold);
                 return;
             }
-            core.BagSaleView.inventoryScroll=core.Scroll(window,"RuneStacks",14,39,231,262,12+(rows.Length+3)/4*54);
+            core.BagSaleView.inventoryScroll=core.UiWidgets.Scroll(window,"RuneStacks",14,39,231,262,12+(rows.Length+3)/4*54);
             for(int i=0;i<rows.Length;i++)
             {
                 var row=rows[i];
@@ -50,7 +50,7 @@ namespace BattleArena.Presentation
                 core.FirstEpisodePart.EpisodeClick(core.BagSaleView.inventoryScroll.content,$"RuneStack{row.group}-{row.quality}-{row.level}",x,y,51,51,()=>select(row));
             }
             core.BagSaleView.inventoryScroll.verticalNormalizedPosition=position;
-            var detail=CampaignView.Area(window,"RuneDetail",260,45,199,252);
+            var detail=UiWidgets.Area(window,"RuneDetail",260,45,199,252);
             RunePicture(detail,"SelectedRune",selected.group,selected.quality,0,0,51);
             RuneBadge(detail,selected,0,0);
             core.FirstEpisodePart.EpisodeModalText(detail,"RuneName",selected.Name,60,-2,138,26,12,TextAnchor.MiddleLeft);
@@ -59,7 +59,7 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeModalText(detail,"Level","Уровень:",60,39,80,16,10,TextAnchor.MiddleLeft);
             core.FirstEpisodePart.EpisodeModalText(detail,"RuneLevel",selected.level.ToString(),142,39,54,16,10,TextAnchor.MiddleLeft,FirstEpisodePart.EpisodeIce);
             core.FirstEpisodePart.EpisodeModalText(detail,"RuneDescription",selected.Description,5,62,185,65,11,TextAnchor.UpperLeft);
-            if(!string.IsNullOrEmpty(notice)) core.FirstEpisodePart.EpisodeModalText(detail,"RuneNotice",notice,4,140,190,38,11,TextAnchor.MiddleLeft,CampaignView.Gold);
+            if(!string.IsNullOrEmpty(notice)) core.FirstEpisodePart.EpisodeModalText(detail,"RuneNotice",notice,4,140,190,38,11,TextAnchor.MiddleLeft,CampaignCanvas.Gold);
             core.GameWindowsPart.WindowButton(detail,"RuneManage","Улучшить","Green",0,190,199,28,manage);
             core.GameWindowsPart.WindowArt(detail,"Price",0,227,107,26);
             core.FirstEpisodePart.EpisodeModalText(detail,"RunePrice",selected.level==1?"Цена  1":"Цена  —",3,227,77,24,11,TextAnchor.MiddleRight);
@@ -79,7 +79,7 @@ namespace BattleArena.Presentation
                 core.GameWindowsPart.WindowButton(panel,"RuneToolsTab"+i,captions[i],i==page?"TabActive":"Tab",8+140*i,5,140,27,()=>changePage(tab));
             }
             core.FirstEpisodePart.EpisodeModalText(panel,"ChooseRune",hints[page],18,35,252,18,11);
-            var list=core.Scroll(panel,"AvailableRunes",16,55,259,246,3+(rows.Length+5)/6*43);
+            var list=core.UiWidgets.Scroll(panel,"AvailableRunes",16,55,259,246,3+(rows.Length+5)/6*43);
             for(int i=0;i<rows.Length;i++)
             {
                 var candidate=rows[i];
@@ -145,7 +145,7 @@ namespace BattleArena.Presentation
         {
             var panel=core.GameWindowsPart.OpenGameWindow("ValorRuneChoice","RuneChoice",380,250,back);
             var chosen=new HashSet<int>();
-            var title=core.FirstEpisodePart.EpisodeModalText(panel,"RuneChoiceTitle","",16,4,344,24,14,color:CampaignView.Gold);
+            var title=core.FirstEpisodePart.EpisodeModalText(panel,"RuneChoiceTitle","",16,4,344,24,14,color:CampaignCanvas.Gold);
             int quality=int.Parse(node.tag);
             var markers=new RawImage[7];
             var borders=new RawImage[7];

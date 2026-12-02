@@ -9,8 +9,8 @@ namespace BattleArena.Presentation
     internal sealed class EpisodeModalPart
     {
 
-        readonly CampaignView core;
-        internal EpisodeModalPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal EpisodeModalPart(CampaignCanvas core) => this.core = core;
         internal Material episodeFocus;
         internal BattleToken focusedSpeaker;
         internal bool focusApplied;
@@ -117,16 +117,16 @@ namespace BattleArena.Presentation
             if (create)
             {
                 var parent = onMap ? core.canvasRect : core.screen;
-                core.EpisodeBattlePart.episodeModal = CampaignView.Area(parent,"EpisodeDialogue",0,0,0,0);
-                CampaignView.Stretch(core.EpisodeBattlePart.episodeModal);
-                var host = CampaignView.Area(core.EpisodeBattlePart.episodeModal,"EpisodeDialogNext",0,0,0,0);
-                CampaignView.Stretch(host);
+                core.EpisodeBattlePart.episodeModal = UiWidgets.Area(parent,"EpisodeDialogue",0,0,0,0);
+                UiWidgets.Stretch(core.EpisodeBattlePart.episodeModal);
+                var host = UiWidgets.Area(core.EpisodeBattlePart.episodeModal,"EpisodeDialogNext",0,0,0,0);
+                UiWidgets.Stretch(host);
                 var hit = host.gameObject.AddComponent<Image>();
                 hit.color = Color.clear;
                 var button = host.gameObject.AddComponent<EpisodeDialogueButton>();
                 button.targetGraphic = hit;
                 button.onClick.AddListener(AdvanceStoryLine);
-                dialogPanel = CampaignView.Area(host,"DialogPanel",0,0,0,0).gameObject.AddComponent<Image>();
+                dialogPanel = UiWidgets.Area(host,"DialogPanel",0,0,0,0).gameObject.AddComponent<Image>();
                 if (!dialogPanelSprite)
                 {
                     var atlas = core.EpisodeBattlePart.EpisodeArt("DialogPanel");
@@ -136,8 +136,8 @@ namespace BattleArena.Presentation
                 dialogPanel.sprite = dialogPanelSprite;
                 dialogPanel.type = Image.Type.Sliced;
                 dialogPanel.raycastTarget = false;
-                dialogLeft = CampaignView.Picture(host,"Speaker"+allyId,0,0,1,1,allyId==1 ? core.EpisodeBattlePart.EpisodeArt("Speaker1") : allyPortrait);
-                dialogRight = CampaignView.Picture(host,"Speaker"+enemyId,0,0,1,1,enemyId==19 ? core.EpisodeBattlePart.EpisodeArt("Speaker19") : enemyPortrait);
+                dialogLeft = UiWidgets.Picture(host,"Speaker"+allyId,0,0,1,1,allyId==1 ? core.EpisodeBattlePart.EpisodeArt("Speaker1") : allyPortrait);
+                dialogRight = UiWidgets.Picture(host,"Speaker"+enemyId,0,0,1,1,enemyId==19 ? core.EpisodeBattlePart.EpisodeArt("Speaker19") : enemyPortrait);
                 core.DialogPortraitsPart.BindDialogPortraits(dialogLeft,dialogRight,boss,allyId,enemyId);
                 dialogTitle = StoryLabel(host,"Speaker");
                 dialogText = StoryLabel(host,"Line");
@@ -163,7 +163,7 @@ namespace BattleArena.Presentation
 
         internal Text StoryLabel(RectTransform parent,string name)
         {
-            var line = core.Label(parent,name,"",0,0,1,1,16,Color.white,TextAnchor.UpperLeft,true);
+            var line = core.UiWidgets.Label(parent,name,"",0,0,1,1,16,Color.white,TextAnchor.UpperLeft,true);
             if(name=="Speaker")
             {
                 var outline = line.gameObject.AddComponent<Outline>();
@@ -247,9 +247,9 @@ namespace BattleArena.Presentation
         public void OpenEpisodePause(CombatCard[] team,System.Action retire=null)
         {
             CloseEpisodeModal();
-            float width=CampaignView.Width/core.EpisodeBattlePart.BattleHudScale, s=core.EpisodeBattlePart.BattleHudScale;
+            float width=CampaignCanvas.Width/core.EpisodeBattlePart.BattleHudScale, s=core.EpisodeBattlePart.BattleHudScale;
             core.EpisodeBattlePart.episodeModal=core.EpisodeBattlePart.EpisodeArea(core.screen,"EpisodePauseWindow",0,0,width,320);
-            var shade=CampaignView.Box(core.EpisodeBattlePart.episodeModal,"Backdrop",0,0,CampaignView.Width,core.screen.rect.height,new Color(0,0,0,.86f));
+            var shade=UiWidgets.Box(core.EpisodeBattlePart.episodeModal,"Backdrop",0,0,CampaignCanvas.Width,core.screen.rect.height,new Color(0,0,0,.86f));
             shade.raycastTarget=true;
             pauseSoundControl=core.EpisodeBattlePart.episodeTop.Find("EpisodeSound") as RectTransform;
             if (pauseSoundControl)
@@ -272,7 +272,7 @@ namespace BattleArena.Presentation
                 core.EpisodeBattlePart.EpisodeImage(window,"Face",x+9,83,52,52,portrait?portrait:c.Portrait);
                 core.EpisodeBattlePart.EpisodeImage(window,"Frame",x+9,83,52,52);
                 core.EpisodeBattlePart.EpisodeImage(window,"BarBack",x+10,72,51,7);
-                CampaignView.Box(window,"Energy",(x+11)*s,74*s,48*s*(c.MaxEnergy>0?Mathf.Clamp01(c.Energy/c.MaxEnergy):0),3*s,new Color32(88,205,70,255));
+                UiWidgets.Box(window,"Energy",(x+11)*s,74*s,48*s*(c.MaxEnergy>0?Mathf.Clamp01(c.Energy/c.MaxEnergy):0),3*s,new Color32(88,205,70,255));
                 var printed=core.EpisodeBattlePart.EpisodeArt("Skill"+c.Id);
                 core.EpisodeBattlePart.EpisodeImage(window,"Skill"+c.Id,x+4,70,13,12,printed ? printed : c.SkillIcon);
                 core.EpisodeBattlePart.EpisodeImage(window,"SkillRing",x+3,69,15,14);

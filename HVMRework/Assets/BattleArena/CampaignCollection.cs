@@ -14,14 +14,14 @@ namespace BattleArena
     internal sealed class CampaignCollection
     {
 
-        readonly CampaignGame core;
-        internal CampaignCollection(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignCollection(CampaignScene core) => this.core = core;
         internal int collectionHero, displayedStars;
         internal string collectionFilter = "";
 
         internal void OpenCollection()
         {
-            core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Collection);
+            core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Collection);
             core.view.CollectionRosterView.ResetRosterPosition();
             collectionFilter = "";
             ShowHeroRoster();
@@ -29,7 +29,7 @@ namespace BattleArena
 
         internal void ShowHeroRoster()
         {
-            core.current = CampaignGameScreen.Collection;
+            core.current = CampaignScreen.Collection;
             var rules = HeroCollectionRules.Load();
             var profile = core.progress.Profile;
             var owned = profile.heroes.ToDictionary(hero => hero.unitId);
@@ -96,7 +96,7 @@ namespace BattleArena
                 if (!items.TryGetItem(rank.ItemIds[slot], out var item)) continue;
                 bool worn = hero.equipment!=null && slot < hero.equipment.Length && hero.equipment[slot] == item.Id;
                 long count = player.GetItemCount(item.Id);
-                gear.Add(new EquipmentCell { Slot = slot, ItemId = item.Id, Name = item.Name, Icon = core.ItemIcon(item), Worn = worn,
+                gear.Add(new EquipmentCell { Slot = slot, ItemId = item.Id, Name = item.Name, Icon = core.HeroCards.ItemIcon(item), Worn = worn,
                     CanInspectEnchant=worn && item.Quality>1 && player.teamLevel>=Items.EquipmentEnchantmentCatalog.Load().OpenLevel,
                     HasSource = !worn && count == 0 && core.CampaignItemSourceScreen.ItemSources.HasItem(item.Id),
                     HasCraftingRecipe = !worn && count == 0 && Items.Crafting.EquipmentCraftingCatalog.Load().TryGetRecipe(item.Id, out _),
@@ -113,8 +113,8 @@ namespace BattleArena
         {
             if (!core.fighters.TryGetFighter(id, out var fighter) ||
                 !HeroCollectionRules.Load().TryGetHero(id, out var entry)) { ShowHeroRoster(); return; }
-            core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.CollectionHero,onReturn);
-            core.current=CampaignGameScreen.CollectionHero;
+            core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.CollectionHero,onReturn);
+            core.current=CampaignScreen.CollectionHero;
             collectionHero=id;
             var profile=core.progress.Profile;
             var hero=profile.Hero(id);
@@ -136,8 +136,8 @@ namespace BattleArena
                 HasRuneTree=fighter.UnitFields.TryGetText("rune_tree",out string runeTree) && !string.IsNullOrEmpty(runeTree),
                 OpenRuneBag=()=>
                 {
-                    if(core.current!=CampaignGameScreen.CollectionHero || collectionHero!=id) return;
-                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Bag,()=>ShowCollectionHero(id,onReturn));
+                    if(core.current!=CampaignScreen.CollectionHero || collectionHero!=id) return;
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Bag,()=>ShowCollectionHero(id,onReturn));
                     core.view.BagSaleView.ResetBagPosition();
                     core.CampaignBag.bagTab=InventoryCategory.Runes;
                     core.CampaignBag.ShowBag(0);
@@ -146,9 +146,9 @@ namespace BattleArena
                 ActiveLook=hero?.HeroProgressHeroAppearanceProgress.CurrentAppearance(looks),CanWearLook=key=>hero!=null && hero.HeroProgressHeroAppearanceProgress.CanWear(looks,key),
                 WearLook=key=>
                 {
-                    if(core.current!=CampaignGameScreen.CollectionHero || collectionHero!=id) return;
+                    if(core.current!=CampaignScreen.CollectionHero || collectionHero!=id) return;
                     try { core.progress.HeroAppearanceProgress.WearHeroAppearance(id,key); ShowCollectionHero(id,onReturn); }
-                    catch(InvalidOperationException error) { core.ShowError(error); }
+                    catch(InvalidOperationException error) { core.CampaignFlow.ShowError(error); }
                 },
                 Status=hero==null ? "Герой не получен" : $"Уровень {hero.level}  ·  Ранг {hero.rank}  ·  {hero.stars} ★",
                 Owned=hero!=null, Skills=core.CampaignSkillDetails.CollectionSkills(fighter), Equipment=ReadEquipment(hero),
@@ -172,22 +172,22 @@ namespace BattleArena
             core.view.CollectionView.ShowCollectionHero(detail, () =>
             {
                 if (hero==null) return;
-                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Equipment, () => ShowCollectionHero(id,onReturn));
-                core.ShowEquipment(id);
+                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Equipment, () => ShowCollectionHero(id,onReturn));
+                core.HeroEquipmentScreen.ShowEquipment(id);
             }, slot =>
             {
-                if (core.current!=CampaignGameScreen.CollectionHero || collectionHero!=id) return;
+                if (core.current!=CampaignScreen.CollectionHero || collectionHero!=id) return;
                 try { core.progress.Equip(id,slot); ShowCollectionHero(id,onReturn); }
-                catch (InvalidOperationException error) { core.ShowError(error); }
+                catch (InvalidOperationException error) { core.CampaignFlow.ShowError(error); }
             },skill=>
             {
-                if(core.current!=CampaignGameScreen.CollectionHero || collectionHero!=id) return;
+                if(core.current!=CampaignScreen.CollectionHero || collectionHero!=id) return;
                 try { core.progress.Train(id,skill.Slot,skill.Level); ShowCollectionHero(id,onReturn); }
-                catch(InvalidOperationException error) { core.ShowError(error); }
+                catch(InvalidOperationException error) { core.CampaignFlow.ShowError(error); }
             },()=>
             {
                 core.inspectingHero=id;
-                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Potions,()=>ShowCollectionHero(id,onReturn));
+                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Potions,()=>ShowCollectionHero(id,onReturn));
                 core.CampaignPotions.OpenHeroExperience();
             });
         }
@@ -228,7 +228,7 @@ namespace BattleArena
                     var defaultPortrait=HeroAppearanceCatalog.Load().LoadDefaultPortrait(id);
                     if(defaultPortrait) return defaultPortrait;
                 }
-                return core.Portrait(id);
+                return core.HeroCards.Portrait(id);
             }
             if(starterPortraits.TryGetValue(id,out var texture)) return texture;
             var catalog=HeroAppearanceCatalog.Load();
@@ -238,13 +238,13 @@ namespace BattleArena
 
         internal void PurchaseHero()
         {
-            if (core.current != CampaignGameScreen.CollectionHero || collectionHero <= 0) return;
+            if (core.current != CampaignScreen.CollectionHero || collectionHero <= 0) return;
             SettleCollectionPurchase(displayedStars);
         }
 
         internal void SelectRosterHero(int id)
         {
-            if (core.current != CampaignGameScreen.Collection) return;
+            if (core.current != CampaignScreen.Collection) return;
             var player=core.progress.Profile;
             if (player.Hero(id)==null && HeroCollectionRules.Load().TryGetSummon(id,out var price) &&
                 player.GetItemCount(price.SoulStoneId)>=price.StonesRequired)
@@ -265,7 +265,7 @@ namespace BattleArena
                 if(core.rewardSound) core.sound.PlayOneShot(core.rewardSound,.45f);
                 core.CampaignHeroDetails.ShowHeroSheet(oldStars==0?HeroSheetMode.Summoned:HeroSheetMode.Evolved,oldStars,price);
             }
-            catch (Exception failure) { core.ShowError(failure); }
+            catch (Exception failure) { core.CampaignFlow.ShowError(failure); }
         }
     }
 }

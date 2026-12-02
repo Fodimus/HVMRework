@@ -489,7 +489,7 @@ internal         static void Install()
                 !checkMode.StartsWith("city-market",StringComparison.Ordinal) &&
                 !checkMode.StartsWith("audio-settings",StringComparison.Ordinal))
             {
-                if (!FindFirstObjectByType<Presentation.CampaignView>()) yield return null;
+                if (!FindFirstObjectByType<Presentation.CampaignCanvas>()) yield return null;
                 if (ButtonNamed("CityBuilding1"))
                 {
                     Click("CityBuilding1");

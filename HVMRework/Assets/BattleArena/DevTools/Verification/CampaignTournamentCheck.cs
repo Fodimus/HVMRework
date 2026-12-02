@@ -159,7 +159,7 @@ namespace BattleArena.Verification
                     yield break;
                 }
                 receipt.guestId = guest.id;
-                var game = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
+                var game = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>();
                 Application.logMessageReceived += core.CampaignArenaCheck.ArenaLog;
                 float oldScale = Time.timeScale;
                 try

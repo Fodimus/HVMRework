@@ -12,7 +12,7 @@ namespace BattleArena.Online
     public sealed class GuildScreenFlow : IDisposable
     {
         internal         readonly Func<HeroProgress,NetworkArenaHero> snapshot;
-        internal         readonly CampaignView view;
+        internal         readonly CampaignCanvas view;
         internal         readonly LocalGuildClient client;
         internal         readonly CampaignProgress progress;
         internal GuildRecruitmentFeed feed;
@@ -26,7 +26,7 @@ namespace BattleArena.Online
         internal bool visible, busy;
         internal int generation, chatRead;
 
-        public GuildScreenFlow(CampaignView view, LocalGuildClient client, CampaignProgress progress,
+        public GuildScreenFlow(CampaignCanvas view, LocalGuildClient client, CampaignProgress progress,
             Func<HeroProgress,NetworkArenaHero> snapshot)
         {
             this.view = view;

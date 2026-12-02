@@ -14,8 +14,8 @@ namespace BattleArena.Presentation
     internal sealed class GuildRecruitmentView
     {
 
-        readonly CampaignView core;
-        internal GuildRecruitmentView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal GuildRecruitmentView(CampaignCanvas core) => this.core = core;
         public  Action GuildRecruitmentRequested;
         public event Action<string[]> GuildPublishRequested;
         internal         readonly List<string> selectedActivities = new List<string>();
@@ -48,7 +48,7 @@ namespace BattleArena.Presentation
         internal void DrawRecruitmentBoard(RectTransform p,GuildRecruitmentFeed feed,bool commander,Action redraw)
         {
             var entries=feed?.entries??Array.Empty<GuildAdvertisement>();
-            var list=core.Scroll(p,"RecruitmentList",13,36,457,commander?229:239,entries.Length*38);
+            var list=core.UiWidgets.Scroll(p,"RecruitmentList",13,36,457,commander?229:239,entries.Length*38);
             if(entries.Length==0) core.FirstEpisodePart.EpisodeModalText(list.content,"EmptyRecruitment","Объявлений пока нет",7,40,438,30,13);
             for(int i=0;i<entries.Length;i++)
             {

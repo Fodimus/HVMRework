@@ -4,7 +4,7 @@ using UnityEngine;
 namespace BattleArena.Ports
 {
     // Transitional access to the container's IAssetProvider for presentation code that is not injected yet
-    // (the CampaignView partials and their static helpers). Stage 6 injects IAssetProvider into each screen
+    // (the CampaignCanvas partials and their static helpers). Stage 6 injects IAssetProvider into each screen
     // and removes this class.
     public static class GameAssets
     {

@@ -54,7 +54,7 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Click("Stage39");
             yield return CampaignPlayerCheck.AwaitButton("StartBattle");
             CampaignPlayerCheck.Click("StartBattle");
-            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(battle != null && !battle.ArenaBattle.IsArena && core.Saved().attempt?.stageId == 39 &&
                 battle.Heroes.Select(f => f.UnitId).SequenceEqual(CampaignPlayerCheck.PhysicalAuraTeam) &&
                 battle.Heroes.All(f => f.PhysicalAttackAuraBonus == 332) && battle.Enemies.All(f => f.PhysicalAttackAuraBonus == 0),

@@ -13,8 +13,8 @@ namespace BattleArena.Presentation
     internal sealed class DialogPortraitsPart
     {
 
-        readonly CampaignView core;
-        internal DialogPortraitsPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal DialogPortraitsPart(CampaignCanvas core) => this.core = core;
         internal         readonly Dictionary<int,DialogPortraitPose> dialogPoses=new Dictionary<int,DialogPortraitPose>();
 
         internal DialogPortraitPose DialogPose(int id)

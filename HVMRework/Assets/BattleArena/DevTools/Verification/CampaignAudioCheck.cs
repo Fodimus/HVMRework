@@ -18,7 +18,7 @@ namespace BattleArena.Verification
         {
             yield return CampaignPlayerCheck.AwaitButton("CitySettings");
             yield return null;
-            var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
+            var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>();
             var channels=game.GetComponents<AudioSource>();
             var song=channels.Single(s=>s.loop);
             var effects=channels.Single(s=>!s.loop);

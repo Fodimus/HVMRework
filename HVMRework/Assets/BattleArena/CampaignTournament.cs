@@ -12,8 +12,8 @@ namespace BattleArena
     internal sealed class CampaignTournament
     {
 
-        readonly CampaignGame core;
-        internal CampaignTournament(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignTournament(CampaignScene core) => this.core = core;
         internal bool tournamentOpen;
         internal NetworkTournament cup;
         internal TournamentRound replayRound;
@@ -26,7 +26,7 @@ namespace BattleArena
             var p = core.progress.Profile;
             var squad = core.progress.TournamentProgress.GetTournamentTeam().Select(id => core.CampaignArena.ArenaCard(id, p.Hero(id).level)).ToArray();
             bool claimable = TournamentUnlocked && p.claimedCampaignQuests?.Contains(rules.OpeningQuest.Id) != true;
-            core.view.TournamentView.ShowTournament(core.ProfileText(), rules, TournamentUnlocked, squad, TournamentTeamEligible, claimable,
+            core.view.TournamentView.ShowTournament(core.CampaignFlow.ProfileText(), rules, TournamentUnlocked, squad, TournamentTeamEligible, claimable,
                 p.tournamentTickets, p.tournamentCoins, core.CampaignArena.arenaGuest, core.CampaignArena.OnlineClient.HasIdentity, cup, core.CampaignArena.arenaBusy, core.CampaignArena.arenaNotice,
                 core.CampaignTournamentHistory.HistoricalCupIds().Any());
         }
@@ -104,8 +104,8 @@ namespace BattleArena
                 string hash = core.battle.ArenaBattle.ArenaStateHash();
                 if (!string.IsNullOrEmpty(replayRound.stateHash) && hash != replayRound.stateHash)
                 {
-                    core.battle.EventRaised -= core.OnBattleEvent;
-                    core.current = CampaignGameScreen.ArenaResult;
+                    core.battle.EventRaised -= core.BattleFlow.OnBattleEvent;
+                    core.current = CampaignScreen.ArenaResult;
                     core.view.ArenaView.ShowArenaOutcome("Повтор", "Запись несовместима", "Состояние боя отличается от сохранённого результата.", true);
                     return;
                 }

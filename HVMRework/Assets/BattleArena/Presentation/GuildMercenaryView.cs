@@ -12,8 +12,8 @@ namespace BattleArena.Presentation
     internal sealed class GuildMercenaryView
     {
 
-        readonly CampaignView core;
-        internal GuildMercenaryView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal GuildMercenaryView(CampaignCanvas core) => this.core = core;
         internal CampPage campPage;
         internal GuildMercenaryCamp camp;
         internal NetworkArenaHero[] campOwned=Array.Empty<NetworkArenaHero>();
@@ -67,7 +67,7 @@ namespace BattleArena.Presentation
             {
                 campPage=CampPage.Alliance;GuildCampRequested?.Invoke();
             });
-            var rows=core.Scroll(p,"CampPositions",10,70,458,201,camp.positions*80);
+            var rows=core.UiWidgets.Scroll(p,"CampPositions",10,70,458,201,camp.positions*80);
             for(int i=1;i<=camp.positions;i++)
             {
                 int slot=i;float y=(i-1)*80+4;
@@ -127,7 +127,7 @@ namespace BattleArena.Presentation
             {
                 var picker=core.GameWindowsPart.OpenGameWindow("Guilds","MercenaryPicker",413,288,back);
                 CampTitle(picker,"Отправьте героев в наемники",413);
-                var list=core.Scroll(picker,"MercenaryCandidates",6,30,400,251,((campOwned.Length+4)/5)*86);
+                var list=core.UiWidgets.Scroll(picker,"MercenaryCandidates",6,30,400,251,((campOwned.Length+4)/5)*86);
                 for(int i=0;i<campOwned.Length;i++)
                 {
                     var h=campOwned[i];float x=3+(i%5)*78,y=(i/5)*86+2;
@@ -151,7 +151,7 @@ namespace BattleArena.Presentation
                 var history=core.GameWindowsPart.OpenGameWindow("Guilds","GuildWindow",480,320,back);
                 CampTitle(history,"Отработанные часы",480);
                 var items=camp.ownHistory??Array.Empty<GuildMercenaryPosting>();
-                var list=core.Scroll(history,"DutyHistory",15,44,450,242,items.Length*33);
+                var list=core.UiWidgets.Scroll(history,"DutyHistory",15,44,450,242,items.Length*33);
                 for(int i=0;i<items.Length;i++) core.FirstEpisodePart.EpisodeModalText(list.content,"Work"+i,
                     CampFace(items[i].hero).Name+"   ·   "+items[i].earnedHours+" ч",8,i*33,426,30,13,TextAnchor.MiddleLeft);
                 return;
@@ -191,7 +191,7 @@ namespace BattleArena.Presentation
                 if(i!=0) core.GameWindowsPart.WindowArt(p,"Tag_"+tag,x+5,32,24,24);
             }
             var entries=CampEntries();
-            var list=core.Scroll(p,"AllCampHeroes",8,68,465,226,((entries.Length+1)/2)*62);
+            var list=core.UiWidgets.Scroll(p,"AllCampHeroes",8,68,465,226,((entries.Length+1)/2)*62);
             if(entries.Length==0 && !busy) core.FirstEpisodePart.EpisodeModalText(list.content,"EmptyCamp","Нет наемников",7,87,430,34,14);
             for(int i=0;i<entries.Length;i++)
             {

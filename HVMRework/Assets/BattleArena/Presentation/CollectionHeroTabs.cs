@@ -6,8 +6,8 @@ namespace BattleArena.Presentation
     internal sealed class CollectionHeroTabs
     {
 
-        readonly CampaignView core;
-        internal CollectionHeroTabs(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal CollectionHeroTabs(CampaignCanvas core) => this.core = core;
         internal RectTransform runeSummary;
 
         internal void ResetOwnedHeroTabs()
@@ -65,7 +65,7 @@ namespace BattleArena.Presentation
 
         internal void DrawOwnedHeroRunes(RectTransform parent,CollectionDetail detail)
         {
-            var tree=CampaignView.Area(parent,"HeroRuneTree",289,35,180,265);
+            var tree=UiWidgets.Area(parent,"HeroRuneTree",289,35,180,265);
             // Group geometry is shared with the unrecruited preview. The exported
             // trees identify each hero's family, but omit its per-socket rank/type rows.
             core.GameWindowsPart.WindowArt(tree,"HeroUnownedRuneTree",0,0,180,265);
@@ -74,9 +74,9 @@ namespace BattleArena.Presentation
             void Open()
             {
                 if(CloseHeroRuneSummary()) return;
-                runeSummary=CampaignView.Area(parent,"HeroRuneSummary",0,0,480,310);
+                runeSummary=UiWidgets.Area(parent,"HeroRuneSummary",0,0,480,310);
                 core.FirstEpisodePart.EpisodeClick(runeSummary,"CloseHeroRuneSummary",0,0,480,310,()=>CloseHeroRuneSummary());
-                var box=CampaignView.Area(runeSummary,"Panel",197,57,260,68);
+                var box=UiWidgets.Area(runeSummary,"Panel",197,57,260,68);
                 core.GameWindowsPart.WindowArt(box,"HeroPlate",0,0,260,68);
                 core.FirstEpisodePart.EpisodeModalText(box,"RuneBonuses", "На герое нет рун",8,4,244,22,12);
                 core.GameWindowsPart.WindowButton(box,"HeroRuneInventory","Руны в рюкзаке","Blue",57,30,146,27,detail.OpenRuneBag);

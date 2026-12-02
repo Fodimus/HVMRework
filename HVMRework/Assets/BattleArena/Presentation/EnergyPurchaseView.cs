@@ -8,28 +8,28 @@ namespace BattleArena.Presentation
     internal sealed class EnergyPurchaseView
     {
 
-        readonly CampaignView core;
-        internal EnergyPurchaseView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal EnergyPurchaseView(CampaignCanvas core) => this.core = core;
         public  Action EnergyWindowRequested, EnergyPurchaseRequested;
         internal Text energyRecoveryLabel;
 
         public void ShowEnergyPurchase(string profile, EnergyPurchaseQuote offer, string notice)
         {
             core.HeroDetailsView.HeroBackdrop("EnergyRefill", "Энергия кампании", profile);
-            var panel = CampaignView.Box(core.screen, "EnergyOffer", 324, 126, 790, 605, CampaignView.Navy).rectTransform;
-            CampaignView.Box(panel, "Rule", 0, 0, 790, 5, CampaignView.Brass);
-            core.Label(panel, "Capacity", $"Энергия   {offer.Energy} / {offer.MaximumEnergy}", 34, 30, 722, 70, 38, CampaignView.Paper,
+            var panel = UiWidgets.Box(core.screen, "EnergyOffer", 324, 126, 790, 605, CampaignCanvas.Navy).rectTransform;
+            UiWidgets.Box(panel, "Rule", 0, 0, 790, 5, CampaignCanvas.Brass);
+            core.UiWidgets.Label(panel, "Capacity", $"Энергия   {offer.Energy} / {offer.MaximumEnergy}", 34, 30, 722, 70, 38, CampaignCanvas.Paper,
                 TextAnchor.MiddleCenter, true);
-            energyRecoveryLabel = core.Label(panel, "Recovery", "", 40, 104, 710, 44, 21, CampaignView.Muted, TextAnchor.MiddleCenter);
-            var details = CampaignView.Box(panel, "PricePanel", 39, 170, 712, 124, CampaignView.PanelLight).rectTransform;
-            core.Label(details, "Wallet", $"Кристаллы   {offer.Gems:N0}", 18, 8, 674, 49, 24, CampaignView.Paper);
-            core.Label(details, "DailyLimit", $"Покупки за сутки · VIP 0     {offer.Purchased} / {EnergyPurchaseQuote.DailyLimit}",
-                18, 64, 674, 47, 22, CampaignView.Muted);
-            core.Label(panel, "DayReset", "Лимит обновляется в 00:00 UTC.", 43, 311, 702, 42, 20, CampaignView.Muted, TextAnchor.MiddleCenter);
+            energyRecoveryLabel = core.UiWidgets.Label(panel, "Recovery", "", 40, 104, 710, 44, 21, CampaignCanvas.Muted, TextAnchor.MiddleCenter);
+            var details = UiWidgets.Box(panel, "PricePanel", 39, 170, 712, 124, CampaignCanvas.PanelLight).rectTransform;
+            core.UiWidgets.Label(details, "Wallet", $"Кристаллы   {offer.Gems:N0}", 18, 8, 674, 49, 24, CampaignCanvas.Paper);
+            core.UiWidgets.Label(details, "DailyLimit", $"Покупки за сутки · VIP 0     {offer.Purchased} / {EnergyPurchaseQuote.DailyLimit}",
+                18, 64, 674, 47, 22, CampaignCanvas.Muted);
+            core.UiWidgets.Label(panel, "DayReset", "Лимит обновляется в 00:00 UTC.", 43, 311, 702, 42, 20, CampaignCanvas.Muted, TextAnchor.MiddleCenter);
             string message = string.IsNullOrEmpty(notice) ? offer.Unavailable : notice;
             if (!string.IsNullOrEmpty(message))
-                core.Label(panel, "Receipt", message, 40, 364, 708, 61, 24, CampaignView.Gold, TextAnchor.MiddleCenter, true);
-            core.ActionButton(panel, "ConfirmEnergyPurchase",
+                core.UiWidgets.Label(panel, "Receipt", message, 40, 364, 708, 61, 24, CampaignCanvas.Gold, TextAnchor.MiddleCenter, true);
+            core.UiWidgets.ActionButton(panel, "ConfirmEnergyPurchase",
                 $"{EnergyPurchaseQuote.Amount} энергии за {EnergyPurchaseQuote.PriceInGems} кристаллов",
                 105, 458, 580, 75, () => EnergyPurchaseRequested?.Invoke(), offer.CanBuy, true);
         }

@@ -10,8 +10,8 @@ namespace BattleArena
     internal sealed class CampaignSkillDetails
     {
 
-        readonly CampaignGame core;
-        internal CampaignSkillDetails(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignSkillDetails(CampaignScene core) => this.core = core;
         internal int skillDetailHero;
 
         internal Texture2D AssignedSkillIcon(SkillAssignment assignment)
@@ -52,9 +52,9 @@ namespace BattleArena
         {
             int heroId = core.current switch
             {
-                CampaignGameScreen.CollectionHero => core.CampaignCollection.collectionHero,
-                CampaignGameScreen.Skills => core.inspectingHero,
-                CampaignGameScreen.SkillDetails => skillDetailHero,
+                CampaignScreen.CollectionHero => core.CampaignCollection.collectionHero,
+                CampaignScreen.Skills => core.inspectingHero,
+                CampaignScreen.SkillDetails => skillDetailHero,
                 _ => 0
             };
             if (heroId == 0) return;
@@ -64,13 +64,13 @@ namespace BattleArena
                 var slot = hero.AssignedSkills[i];
                 if (slot.SkillId != skillId) continue;
                 var info = HeroSkillDetails.Read(hero, i, skill, core.progress.Profile.Hero(heroId), core.progress.SkillRules);
-                if (core.current == CampaignGameScreen.CollectionHero)
-                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.SkillDetails, () => core.CampaignCollection.ShowCollectionHero(heroId));
-                else if (core.current == CampaignGameScreen.Skills)
-                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.SkillDetails, () => core.ShowSkills(heroId));
+                if (core.current == CampaignScreen.CollectionHero)
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.SkillDetails, () => core.CampaignCollection.ShowCollectionHero(heroId));
+                else if (core.current == CampaignScreen.Skills)
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.SkillDetails, () => core.HeroSkillsScreen.ShowSkills(heroId));
                 skillDetailHero = heroId;
-                core.current = CampaignGameScreen.SkillDetails;
-                core.view.IndividualSkillView.ShowIndividualSkill(core.ProfileText(), heroId, hero.DisplayName, core.CampaignCollection.OwnedHeroPortrait(heroId), CollectionSkills(hero),
+                core.current = CampaignScreen.SkillDetails;
+                core.view.IndividualSkillView.ShowIndividualSkill(core.CampaignFlow.ProfileText(), heroId, hero.DisplayName, core.CampaignCollection.OwnedHeroPortrait(heroId), CollectionSkills(hero),
                     AssignedSkillIcon(slot), info);
                 return;
             }

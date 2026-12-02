@@ -15,8 +15,8 @@ namespace BattleArena
     internal sealed class DungeonMarketScreen
     {
 
-        readonly CampaignGame core;
-        internal DungeonMarketScreen(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal DungeonMarketScreen(CampaignScene core) => this.core = core;
         internal         const string DungeonMarketTitle="Магазин Подземелья", DungeonMarketPage="DungeonMarket";
         internal int dungeonMarketGeneration;
         internal bool dungeonMarketConfirming;
@@ -33,7 +33,7 @@ namespace BattleArena
         {
             var stock=core.progress.DungeonMarketProgress.GetDungeonMarket();
             if (stock==null) {core.CampaignDungeon.ShowDungeon(); return;}
-            core.current=CampaignGameScreen.DungeonMarket;
+            core.current=CampaignScreen.DungeonMarket;
             int generation=++dungeonMarketGeneration;
             dungeonMarketConfirming=false;
             var p=core.progress.Profile;
@@ -44,11 +44,11 @@ namespace BattleArena
             {
                 if (!ItemCatalog.Load().TryGetItem(o.item,out var item))
                     throw new InvalidOperationException($"Неизвестный товар Подземелья №{o.item}.");
-                var icon=core.ItemIcon(item);
+                var icon=core.HeroCards.ItemIcon(item);
                 int quantumTarget=0;
                 if (item.Category==4 && HeroCollectionRules.Load().TryGetBySoulStone(item.Id,out var hero))
                 {
-                    icon=core.Portrait(hero.UnitId);
+                    icon=core.HeroCards.Portrait(hero.UnitId);
                     var owned=p.Hero(hero.UnitId);
                     HeroCollectionQuote threshold;
                     bool canGrow=owned==null ? HeroCollectionRules.Load().TryGetSummon(hero.UnitId,out threshold) :
@@ -58,7 +58,7 @@ namespace BattleArena
                 return new CityMarketCard {Offer=o,Name=item.Category==4?$"Кванты «{item.Name}»":item.Name,
                     Icon=icon,Owned=p.GetItemCount(item.Id),Affordable=p.dungeonCoins>=o.total,QuantumTarget=quantumTarget};
             }).ToArray();
-            bool Active() => core.current==CampaignGameScreen.DungeonMarket && generation==dungeonMarketGeneration;
+            bool Active() => core.current==CampaignScreen.DungeonMarket && generation==dungeonMarketGeneration;
             void Confirm(CityMarketCard card)
             {
                 if (!Active()) return;
@@ -99,7 +99,7 @@ namespace BattleArena
 
         internal async UniTask WatchDungeonMarket(int generation,long nextChange, CancellationToken cancel)
         {
-            while (core.current==CampaignGameScreen.DungeonMarket && dungeonMarketGeneration==generation)
+            while (core.current==CampaignScreen.DungeonMarket && dungeonMarketGeneration==generation)
             {
                 if (core.progress.UnixNow>=nextChange) {OpenDungeonMarket();return;}
                 await Frames.Realtime(1, cancel);

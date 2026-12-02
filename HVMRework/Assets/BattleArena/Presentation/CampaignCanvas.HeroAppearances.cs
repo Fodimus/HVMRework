@@ -14,8 +14,8 @@ namespace BattleArena.Presentation
     internal sealed class HeroAppearancesPart
     {
 
-        readonly CampaignView core;
-        internal HeroAppearancesPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal HeroAppearancesPart(CampaignCanvas core) => this.core = core;
         internal RectTransform appearancePage;
         internal Action restoreHeroPage;
 
@@ -43,13 +43,13 @@ namespace BattleArena.Presentation
                     continue;
                 hidden.Add((child,i));
             }
-            var previous=CampaignView.Area(window,"PreviousHeroTab",0,0,width,height);
+            var previous=UiWidgets.Area(window,"PreviousHeroTab",0,0,width,height);
             var group=previous.gameObject.AddComponent<CanvasGroup>();
             group.alpha=0;
             group.interactable=group.blocksRaycasts=false;
             foreach (var saved in hidden) saved.child.SetParent(previous,false);
-            var panel=appearancePage=CampaignView.Area(window,"HeroAppearances",0,0,width,height);
-            CampaignView.Box(panel,"TabInput",0,0,width,height,Color.clear).raycastTarget=true;
+            var panel=appearancePage=UiWidgets.Area(window,"HeroAppearances",0,0,width,height);
+            UiWidgets.Box(panel,"TabInput",0,0,width,height,Color.clear).raycastTarget=true;
             void Close()
             {
                 if (!panel || appearancePage!=panel) return;
@@ -101,7 +101,7 @@ namespace BattleArena.Presentation
             // thumbnail and base preview must always identify the default model.
             var basePortrait=catalog.LoadEquippedPortrait(detail.Id,set.baseKey);
             string worn=string.IsNullOrEmpty(detail.ActiveLook)?set.baseKey:detail.ActiveLook;
-            var list=core.Scroll(panel,"AppearanceList",290,64,180,229,set.Count*83);
+            var list=core.UiWidgets.Scroll(panel,"AppearanceList",290,64,180,229,set.Count*83);
             var selectedFrames=new RawImage[set.Count];
             RectTransform preview=null;
             int selected=-1;
@@ -118,22 +118,22 @@ namespace BattleArena.Presentation
                 }
                 assets.ReleaseMotion();
                 var look=set.At(index);
-                preview=CampaignView.Area(panel,"AppearancePreview",6,30,274,269);
+                preview=UiWidgets.Area(panel,"AppearancePreview",6,30,274,269);
                 if (look.IsBase)
                 {
                     var figure=core.BattleFigureAnimation.Figure(preview,detail.Id,0,false,137,147,96,0);
                     if (figure!=null) core.BattleFigureAnimation.windowFigures.Add(figure);
-                    else CampaignView.Picture(preview,"AppearancePortrait",86,16,102,131,basePortrait);
+                    else UiWidgets.Picture(preview,"AppearancePortrait",86,16,102,131,basePortrait);
                 }
                 else if (catalog.TryGetMotion(look.key,out var clip))
                 {
                     float side=96*clip.sideToHeight;
-                    var image=CampaignView.Picture(preview,"AppearanceIdleSheet",137-side*clip.footX,147-side*clip.footY,side,side,
+                    var image=UiWidgets.Picture(preview,"AppearanceIdleSheet",137-side*clip.footX,147-side*clip.footY,side,side,
                         assets.Motion(clip));
                     AnimateAppearance(image,clip, cancel: core.destroyCancellationToken).Forget();
                 }
                 else
-                    CampaignView.Picture(preview,"AppearancePortrait",81,17,112,143,assets.Portrait(look,basePortrait));
+                    UiWidgets.Picture(preview,"AppearancePortrait",81,17,112,143,assets.Portrait(look,basePortrait));
                 core.FirstEpisodePart.EpisodeModalText(preview,"AppearanceName",look.DisplayName,2,215,270,24,14);
                 bool active=detail.Owned && worn==look.key;
                 if (!active && detail.CanWearLook?.Invoke(look.key)==true && detail.WearLook!=null)
@@ -142,17 +142,17 @@ namespace BattleArena.Presentation
                         Close();
                         detail.WearLook(look.key);
                     });
-                else core.FirstEpisodePart.EpisodeModalText(preview,"AppearanceState",active?"Текущий облик":"Предпросмотр",2,239,270,21,11,color:CampaignView.Muted);
+                else core.FirstEpisodePart.EpisodeModalText(preview,"AppearanceState",active?"Текущий облик":"Предпросмотр",2,239,270,21,11,color:CampaignCanvas.Muted);
             }
             for (int i=0;i<set.Count;i++)
             {
                 int index=i;
                 var look=set.At(i);
-                var row=CampaignView.Area(list.content,"Look"+i,0,83*i,178,80);
+                var row=UiWidgets.Area(list.content,"Look"+i,0,83*i,178,80);
                 core.GameWindowsPart.WindowArt(row,"HeroPlate",0,0,178,80);
                 selectedFrames[i]=core.GameWindowsPart.WindowArt(row,"AppearanceSelection",0,0,178,80);
                 selectedFrames[i].enabled=false;
-                CampaignView.Picture(row,"LookPortrait",3,3,50,50,assets.Portrait(look,basePortrait),true);
+                UiWidgets.Picture(row,"LookPortrait",3,3,50,50,assets.Portrait(look,basePortrait),true);
                 core.FirstEpisodePart.EpisodeArt(row,"HeroFrame",2,2,52,52);
                 core.FirstEpisodePart.EpisodeModalText(row,"Name",look.DisplayName,55,3,103,34,10,TextAnchor.MiddleLeft);
                 if (worn==look.key && detail.Owned)

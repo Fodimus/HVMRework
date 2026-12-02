@@ -9,8 +9,8 @@ namespace BattleArena
     internal sealed class CampaignQuestBattleDialogue
     {
 
-        readonly CampaignGame core;
-        internal CampaignQuestBattleDialogue(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignQuestBattleDialogue(CampaignScene core) => this.core = core;
         internal CampaignBattleDialogue PendingQuestDialogue
         {
             get
@@ -40,10 +40,10 @@ namespace BattleArena
             if (core.CampaignFirstEpisodeBattle.travelSeconds>0 || core.battle.WaveNumber!=story.Wave || core.battle.Status!=BattleStatus.Running) return;
             if (seconds<=0 || !core.battle.ApproachDialoguePositions(seconds))
             {
-                core.PositionBattleActors();
+                core.BattleFlow.PositionBattleActors();
                 return;
             }
-            core.DrawBattle();
+            core.BattleFlow.DrawBattle();
             ShowQuestDialogueLine();
         }
 
@@ -58,9 +58,9 @@ namespace BattleArena
             string token=core.attemptToken;
             core.view.EpisodeBattlePart.EpisodeFrozen=true;
             core.view.EpisodeModalPart.ShowQuestStoryLine(!line.AllySpeaks,line.Text,ally.UnitId,ally.Name,
-                core.Portrait(ally.UnitId),opponent.UnitId,opponent.Name,core.Portrait(opponent.UnitId),()=>
+                core.HeroCards.Portrait(ally.UnitId),opponent.UnitId,opponent.Name,core.HeroCards.Portrait(opponent.UnitId),()=>
             {
-                if (core.current!=CampaignGameScreen.Battle || token!=core.attemptToken || !HasPendingQuestDialogue
+                if (core.current!=CampaignScreen.Battle || token!=core.attemptToken || !HasPendingQuestDialogue
                     || core.progress.Profile.attempt.questDialogueLinesRead!=page) return;
                 core.progress.CampaignQuestBattleDialogueComponent.ReadQuestBattleLine(token,core.stage.Id,page);
                 if (HasPendingQuestDialogue) ShowQuestDialogueLine();

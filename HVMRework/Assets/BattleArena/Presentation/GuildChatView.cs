@@ -14,8 +14,8 @@ namespace BattleArena.Presentation
     internal sealed class GuildChatView
     {
 
-        readonly CampaignView core;
-        internal GuildChatView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal GuildChatView(CampaignCanvas core) => this.core = core;
         internal bool composingGuildChat, guildRequestsOnly;
         internal GuildInfo chatGuild;
         internal string guildChatReader;
@@ -26,11 +26,11 @@ namespace BattleArena.Presentation
         {
             chatGuild=guild;
             guildChatReader=reader;
-            core.GuildView.guildChatList=core.Scroll(p, "Messages", 13, 36, 455, 240, 240);
+            core.GuildView.guildChatList=core.UiWidgets.Scroll(p, "Messages", 13, 36, 455, 240, 240);
             core.GuildView.guildChatStatus=core.FirstEpisodePart.EpisodeModalText(p, "ChatStatus", "", 13, 250, 452, 23, 10);
             UpdateGuildChat(history);
             UpdateChatTimes(core.GuildView.guildChatList, cancel: core.destroyCancellationToken).Forget();
-            var footer=CampaignView.Area(p,"ChatActions",13,279,454,28);
+            var footer=UiWidgets.Area(p,"ChatActions",13,279,454,28);
             void Footer()
             {
                 foreach(RectTransform child in footer) CampaignBattleView.Drop(child);
@@ -111,7 +111,7 @@ namespace BattleArena.Presentation
                 bool own=entry.senderId==guildChatReader;
                 float width=own?442:435;
                 var member=Array.Find(chatGuild.members??Array.Empty<GuildMember>(), m=>m.id==entry.senderId);
-                var row=CampaignView.Area(list.content,"ChatRow"+i,own?13:0,y,width,44);
+                var row=UiWidgets.Area(list.content,"ChatRow"+i,own?13:0,y,width,44);
                 var bg=core.GameWindowsPart.WindowArt(row,"GuildChatRow",0,1,width,42);
                 bg.color=own ? new Color32(0x46,0x7c,0x97,255) : new Color32(0x14,0x3d,0x5d,255);
                 core.GuildMemberView.GuildPublicAvatar(row,4,5,member?.teamLevel??0);

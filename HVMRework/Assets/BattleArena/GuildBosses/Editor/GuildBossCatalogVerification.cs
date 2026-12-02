@@ -82,7 +82,7 @@ namespace BattleArena.GuildBosses.Editor
                 // Inspect the actual idle and attack sheet selected by the normal figure presenter.
                 var host = new GameObject("Guild Hydra figure test", typeof(RectTransform));
                 SceneManager.MoveGameObjectToScene(host, scene);
-                var view = host.AddComponent<CampaignView>();
+                var view = host.AddComponent<CampaignCanvas>();
                 foreach (int level in new[] { 1, 6, 12 })
                 {
                     var row = catalog.Levels[level - 1];

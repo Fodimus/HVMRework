@@ -44,7 +44,7 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Click("Stage39");
             yield return CampaignPlayerCheck.AwaitButton("StartBattle");
             CampaignPlayerCheck.Click("StartBattle");
-            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(battle != null && core.Saved().attempt?.stageId == 39 && battle.Heroes[0].UnitId == 4, "Wrong encounter.");
             var logs = new List<string> {"tick\twave\tevent\tskill\ttargetSlot\ttargetId\tamount"};
             int flockWave = 0, flameWave = 0, flockSlot = 0;

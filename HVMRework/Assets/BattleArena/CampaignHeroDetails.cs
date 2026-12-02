@@ -13,8 +13,8 @@ namespace BattleArena
     internal sealed class CampaignHeroDetails
     {
 
-        readonly CampaignGame core;
-        internal CampaignHeroDetails(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignHeroDetails(CampaignScene core) => this.core = core;
         internal int stageFromStoneSources;
         internal         static readonly CultureInfo StatCulture=CultureInfo.GetCultureInfo("ru-RU");
 
@@ -56,12 +56,12 @@ namespace BattleArena
                 Number(definition.UnitFields.Number(key+to)));
             string summary=mode==HeroSheetMode.Summoned ? "Новый герой" : mode==HeroSheetMode.Evolved ? "Эволюция" : "Параметры героя";
             string price=mode==HeroSheetMode.Details ? "" : $"Потрачено квантов: {paid.StonesRequired}    ·    Золото: {paid.GoldRequired.ToString("N0",StatCulture)}";
-            core.current=CampaignGameScreen.HeroSheet;
+            core.current=CampaignScreen.HeroSheet;
             string bondText=core.progress.Profile.PlayerJourneyPetProgress.TryGetPetBond(hero.unitId,out var bonded,out var pet)
                 ? $"{pet.Name} · связь ур. {bonded.connectionLevel} · {pet.BonusLabel} +{Number(before.BondAmount)}" : "";
             core.view.HeroDetailsView.ShowHeroSheet(new HeroSheetPage
             {
-                Title=summary,HeroName=definition.DisplayName,Profile=core.ProfileText(),Portrait=core.CampaignCollection.OwnedHeroPortrait(core.CampaignCollection.collectionHero),PetBond=bondText,
+                Title=summary,HeroName=definition.DisplayName,Profile=core.CampaignFlow.ProfileText(),Portrait=core.CampaignCollection.OwnedHeroPortrait(core.CampaignCollection.collectionHero),PetBond=bondText,
                 UnitId=hero.unitId,Level=hero.level,Rank=hero.rank,FromStars=from,ToStars=to,Preview=preview,
                 NewHero=mode==HeroSheetMode.Summoned,Evolved=mode==HeroSheetMode.Evolved,
                 HeaderHealth=(int)Math.Floor((mode==HeroSheetMode.Evolved?after:before).RawMaxHealth),
@@ -103,7 +103,7 @@ namespace BattleArena
                     Count=count,Detail=status.Claimable?quest.Description:status.RequirementText,
                     Claimable=status.Claimable,Claimed=status.Claimed,Current=currentIds.Contains(quest.Id)};
             }).OrderBy(r=>r.Claimed).ThenByDescending(r=>r.Claimable).ThenByDescending(r=>r.Current).ToArray();
-            core.current=CampaignGameScreen.StoneSources;
+            core.current=CampaignScreen.StoneSources;
             bool hasQuote=global::BattleArena.Progression.HeroRecruitment.TryGetHeroPurchase(player,core.CampaignCollection.collectionHero,out var quote);
             core.view.HeroDetailsView.ShowStoneSources(entry.Name,core.CampaignCollection.OwnedHeroPortrait(core.CampaignCollection.collectionHero),entry.ClassType,
                 player.GetItemCount(entry.SoulStoneId),hasQuote?quote.StonesRequired:0,HeroStoneOrigins.GetText(core.CampaignCollection.collectionHero),rows);
@@ -111,21 +111,21 @@ namespace BattleArena
 
         internal void ClaimStoneQuest(int id)
         {
-            if(core.current!=CampaignGameScreen.StoneSources) return;
+            if(core.current!=CampaignScreen.StoneSources) return;
             try
             {
                 core.progress.CampaignQuestProgress.ClaimCampaignQuest(id);
                 if(id==40001 && core.CampaignQuestsScreen.OpenEarnedReward()) return;
                 ShowStoneSources();
             }
-            catch(Exception e) { core.ShowError(e); }
+            catch(Exception e) { core.CampaignFlow.ShowError(e); }
         }
 
         internal void VisitStoneStage(int id)
         {
-            if(core.current!=CampaignGameScreen.StoneSources || !core.campaign.TryGetStage(id,out var target) || !core.progress.IsUnlocked(target)) return;
+            if(core.current!=CampaignScreen.StoneSources || !core.campaign.TryGetStage(id,out var target) || !core.progress.IsUnlocked(target)) return;
             stageFromStoneSources=id;
-            core.ShowSquad(id);
+            core.SquadScreen.ShowSquad(id);
         }
     }
 

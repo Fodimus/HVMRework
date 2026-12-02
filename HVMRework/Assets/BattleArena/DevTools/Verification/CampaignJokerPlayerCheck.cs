@@ -50,8 +50,8 @@ namespace BattleArena.Verification
             { CampaignPlayerCheck.Click("NextChapter"); yield return null; }
             yield return CampaignPlayerCheck.AwaitButton("Stage"+CampaignPlayerCheck.JokerStage); CampaignPlayerCheck.Click("Stage"+CampaignPlayerCheck.JokerStage);
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
-            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle!=null,12);
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             var actor=battle.Heroes.Single(h=>h.UnitId==578);
             CampaignPlayerCheck.Require(actor.TryGetAbility(5785,out var support) && support.Level==61,"Missing learned support.");
             var trace=new List<string>{"tick\twave\tevent\tskill\ttarget\tamount\tremaining_hp"};

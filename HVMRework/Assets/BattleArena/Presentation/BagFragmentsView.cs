@@ -9,8 +9,8 @@ namespace BattleArena.Presentation
     internal sealed class BagFragmentsView
     {
 
-        readonly CampaignView core;
-        internal BagFragmentsView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal BagFragmentsView(CampaignCanvas core) => this.core = core;
         public void ShowBagFragments(ItemDefinition fragment, ItemDefinition product, Func<ItemDefinition, Texture2D> icon,
             EquipmentCraftingQuote quote, Action<int> confirm)
         {

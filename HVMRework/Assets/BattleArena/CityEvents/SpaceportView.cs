@@ -12,14 +12,14 @@ namespace BattleArena.Presentation
     internal sealed class SpaceportView
     {
 
-        readonly CampaignView core;
-        internal SpaceportView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal SpaceportView(CampaignCanvas core) => this.core = core;
         internal         static readonly string[] PortTiers={"Норма","Трудный","Эксперт"};
 
         public void ShowSpaceportGate(int level,Action back)
         {
             var p=core.GameWindowsPart.OpenGameWindow("SpaceportGate","Sale",245,183,back);
-            core.FirstEpisodePart.EpisodeModalText(p,"PortTitle","Космопорт",15,4,197,24,14,TextAnchor.MiddleCenter,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(p,"PortTitle","Космопорт",15,4,197,24,14,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
             core.FirstEpisodePart.EpisodeModalText(p,"RequiredLevel",$"Будет доступно на {level} уровне команды.",15,53,215,62,13);
             core.GameWindowsPart.WindowButton(p,"ClosePortGate","Закрыть","Blue",76,132,94,29,back);
         }
@@ -35,18 +35,18 @@ namespace BattleArena.Presentation
                 core.GameWindowsPart.WindowButton(p,"PortTier"+n,PortTiers[n-1],n==tier?"TabActive":"Tab",8+74*(i-1),5,74,27,()=>tab(n));
             }
             var flights=rules.flights.Where(f=>f.spaceport_complexity==tier).ToArray();
-            var area=CampaignView.Area(p,"LevelList",8,41,457,239);
+            var area=UiWidgets.Area(p,"LevelList",8,41,457,239);
             var scroll=area.gameObject.AddComponent<ScrollRect>();
-            var vp=CampaignView.Area(area,"Viewport",0,0,457,239);
+            var vp=UiWidgets.Area(area,"Viewport",0,0,457,239);
             vp.gameObject.AddComponent<Image>().color=Color.clear;vp.gameObject.AddComponent<RectMask2D>();
             scroll.viewport=vp;scroll.horizontal=true;scroll.vertical=false;scroll.scrollSensitivity=38;
             scroll.movementType=ScrollRect.MovementType.Clamped;
-            var body=CampaignView.Area(vp,"Content",0,0,Math.Max(457,146*flights.Length),239);scroll.content=body;
+            var body=UiWidgets.Area(vp,"Content",0,0,Math.Max(457,146*flights.Length),239);scroll.content=body;
             for(int i=0;i<flights.Length;i++)
             {
                 var f=flights[i];float x=i*146;
                 core.CityEventView.EventArt(body,"PortCard"+f.id,"Panel",x,5,142,229);
-                core.FirstEpisodePart.EpisodeModalText(body,"PortLevel"+f.id,"Уровень "+(i+1),x+14,9,116,14,12,TextAnchor.MiddleCenter,CampaignView.Gold);
+                core.FirstEpisodePart.EpisodeModalText(body,"PortLevel"+f.id,"Уровень "+(i+1),x+14,9,116,14,12,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
                 core.FirstEpisodePart.EpisodeModalText(body,"Rewards","Награда",x+14,23,116,14,11);
                 core.CityEventView.EventArt(body,"PrizePanel","nx_common_panel_line",x+4,39,134,88);
                 var chests=f.opponents.GroupBy(o=>o.chest_type_name).ToArray();
@@ -79,9 +79,9 @@ namespace BattleArena.Presentation
             }
             var selected=flights.FirstOrDefault(f=>f.id==preview);
             if(selected==null) return;
-            var block=CampaignView.Box(p,"LevelShade",0,0,473,285,new Color(0,0,0,.64f));block.raycastTarget=true;
+            var block=UiWidgets.Box(p,"LevelShade",0,0,473,285,new Color(0,0,0,.64f));block.raycastTarget=true;
             core.CityEventView.EventArt(p,"PortDetails","Panel",102,66,268,151).raycastTarget=true;
-            core.FirstEpisodePart.EpisodeModalText(p,"FlightTitle","Уровень сложности "+(Array.IndexOf(flights,selected)+1),110,76,252,22,14,TextAnchor.MiddleCenter,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(p,"FlightTitle","Уровень сложности "+(Array.IndexOf(flights,selected)+1),110,76,252,22,14,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
             bool launch=selected.id==max && selected.id!=active && tier<=unlocked;
             string details=selected.id==active?"Текущая экспедиция.":selected.id<max?"Экспедиция пройдена.":
                 "Требуется полностью завершить экспедицию на предыдущем уровне сложности.";
@@ -106,10 +106,10 @@ namespace BattleArena.Presentation
             bool online=false,string status=null,string sourceLabel=null)
         {
             core.Open("Spaceport");
-            var land=core.CityEventView.EventArt(core.screen,"ExpeditionLandscape","Spaceport",0,0,CampaignView.Width,CampaignView.Height);
-            float visible=CampaignView.Width/CampaignView.Height/((float)land.texture.width/land.texture.height);
+            var land=core.CityEventView.EventArt(core.screen,"ExpeditionLandscape","Spaceport",0,0,CampaignCanvas.Width,CampaignCanvas.Height);
+            float visible=CampaignCanvas.Width/CampaignCanvas.Height/((float)land.texture.width/land.texture.height);
             land.uvRect=new Rect(Mathf.Clamp01(offset/26f)*(1-visible),0,visible,1);
-            var p=CampaignView.Area(core.screen,"Expedition",(CampaignView.Width-480*FirstEpisodePart.EpisodeScale)/2,0,480,320);p.localScale=Vector3.one*FirstEpisodePart.EpisodeScale;
+            var p=UiWidgets.Area(core.screen,"Expedition",(CampaignCanvas.Width-480*FirstEpisodePart.EpisodeScale)/2,0,480,320);p.localScale=Vector3.one*FirstEpisodePart.EpisodeScale;
             core.CityEventView.EventArt(p,"CoinsPanel","nx_common_panel_line",27,5,90,26);
             core.CityEventView.EventArt(p,"Currency","icons_currency_spaceport_coins",88,6,22,22);
             core.FirstEpisodePart.EpisodeModalText(p,"PortCurrency",coins.ToString(),35,6,47,23,12,TextAnchor.MiddleRight);
@@ -119,7 +119,7 @@ namespace BattleArena.Presentation
             var closeFace=core.FirstEpisodePart.EpisodeArt(p,"CloseButton",450,5,25,26);
             core.FirstEpisodePart.EpisodeArt(p,"Cross",455,9,15,16);core.FirstEpisodePart.EpisodeClick(p,"Back",450,5,25,26,close,face:closeFace);
             int count=flight.opponents.Length;
-            var bounds=CampaignView.Area(p,"HexMap",15,43,450,201);
+            var bounds=UiWidgets.Area(p,"HexMap",15,43,450,201);
             var borders=bounds.gameObject.AddComponent<SpaceportBorders>();borders.SetMap(territories);
             void Actor(string key,string name,float x,float y,float w,float h)
             {
@@ -136,25 +136,25 @@ namespace BattleArena.Presentation
                 Actor("platform","Platform"+enemy.opponent_id,x-19,y-37,38,66);
                 if(!territories.Cleared[sector]) Actor("flag","EnemyFlag"+enemy.opponent_id,x-7,y-39,22,37);
                 var label=core.FirstEpisodePart.EpisodeModalText(bounds,"EnemyNumber"+enemy.opponent_id,enemy.opponent_id.ToString(),x-9,y-6,18,15,9);
-                label.color=territories.Cleared[sector]?Color.cyan:territories.Reachable[sector]?CampaignView.Gold:Color.white;
+                label.color=territories.Cleared[sector]?Color.cyan:territories.Reachable[sector]?CampaignCanvas.Gold:Color.white;
                 core.FirstEpisodePart.EpisodeClick(bounds,"PortOpponent"+enemy.opponent_id,x-15,y-23,30,34,()=>inspect(enemy.opponent_id));
             }
             core.CityEventView.EventArt(p,"FinalChest","Panel",300,253,175,62);
             int victories=territories.Cleared.Count(c=>c)-1;
-            core.FirstEpisodePart.EpisodeModalText(p,"FinalPrize",$"Секторы: {victories} / {count}",308,258,158,18,12,TextAnchor.MiddleLeft,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(p,"FinalPrize",$"Секторы: {victories} / {count}",308,258,158,18,12,TextAnchor.MiddleLeft,CampaignCanvas.Gold);
             core.FirstEpisodePart.EpisodeModalText(p,"VictoryCondition",$"Бонус: {flight.bonus_gold:N0} золота.",309,277,152,28,10,TextAnchor.MiddleLeft);
             if(selected==0) return;
-            var shade=CampaignView.Box(p,"CandidateShade",0,0,480,320,new Color(0,0,0,.6f));shade.raycastTarget=true;
-            var sheet=CampaignView.Area(p,"OpponentInfo",60.5f,22,359,276);
+            var shade=UiWidgets.Box(p,"CandidateShade",0,0,480,320,new Color(0,0,0,.6f));shade.raycastTarget=true;
+            var sheet=UiWidgets.Area(p,"OpponentInfo",60.5f,22,359,276);
             core.GameWindowsPart.WindowArt(sheet,"PortOpponent",0,0,359,276).raycastTarget=true;
-            core.FirstEpisodePart.EpisodeModalText(sheet,"SectorHeader",(online?"Сетевая экспедиция":"Тренировочный бой")+" · сектор "+selected,15,4,325,27,14,TextAnchor.MiddleCenter,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(sheet,"SectorHeader",(online?"Сетевая экспедиция":"Тренировочный бой")+" · сектор "+selected,15,4,325,27,14,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
             bool accessible=territories.Reachable[selected] && !territories.Cleared[selected];
             bool canFight=accessible && enemies?.Length>0;
             if(canFight)
             {
-                if(avatar) CampaignView.Picture(sheet,"PortTrainer",21,48,64,64,avatar,true);
+                if(avatar) UiWidgets.Picture(sheet,"PortTrainer",21,48,64,64,avatar,true);
                 core.FirstEpisodePart.EpisodeArt(sheet,"HeroFrame",20,47,66,66);
-                core.FirstEpisodePart.EpisodeModalText(sheet,"OpponentStatus",opponentName,90,48,230,17,12,TextAnchor.MiddleLeft,CampaignView.Gold);
+                core.FirstEpisodePart.EpisodeModalText(sheet,"OpponentStatus",opponentName,90,48,230,17,12,TextAnchor.MiddleLeft,CampaignCanvas.Gold);
                 core.FirstEpisodePart.EpisodeModalText(sheet,"OpponentSource",sourceLabel??(online?"Опубликованный отряд игрока":"Отряд тренировочного лагеря"),90,67,243,52,11,TextAnchor.MiddleLeft);
                 core.FirstEpisodePart.EpisodeModalText(sheet,"EnemyCaption","Противники",19,133,145,14,11,TextAnchor.MiddleLeft);
                 core.CityEventView.EventArt(sheet,"EnemyLine","nx_common_panel_line",19,165,321,26);
@@ -162,7 +162,7 @@ namespace BattleArena.Presentation
                 {
                     var card=enemies[i];
                     float x=25+55*i;
-                    CampaignView.Picture(sheet,"PortEnemy"+card.Id,x,151,43,43,card.Portrait,true);
+                    UiWidgets.Picture(sheet,"PortEnemy"+card.Id,x,151,43,43,card.Portrait,true);
                     core.FirstEpisodePart.EpisodeArt(sheet,"HeroFrame",x-1,150,45,45);
                     core.FirstEpisodePart.EpisodeModalText(sheet,"HeroLevel",card.Detail,x-2,195,47,15,9);
                 }
@@ -188,19 +188,19 @@ namespace BattleArena.Presentation
             for(int i=0;i<3;i++) core.FirstEpisodePart.EpisodeArt(p,i<stars?"BigStar":"EmptyStar",173+46*i,i==1?37:39,40,40);
             void Team(int x,string name,FighterCard[] members)
             {
-                core.FirstEpisodePart.EpisodeModalText(p,"TeamName",name,x+4,88,212,27,13,TextAnchor.MiddleCenter,CampaignView.Gold);
+                core.FirstEpisodePart.EpisodeModalText(p,"TeamName",name,x+4,88,212,27,13,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
                 core.CityEventView.EventArt(p,"TeamLine","nx_common_panel_line",x+6,148,208,26);
                 for(int i=0;i<members.Length;i++)
                 {
                     int pos=x+10+i*40;
-                    CampaignView.Picture(p,"Fighter"+members[i].Id,pos,140,36,36,members[i].Portrait,true);
+                    UiWidgets.Picture(p,"Fighter"+members[i].Id,pos,140,36,36,members[i].Portrait,true);
                     core.FirstEpisodePart.EpisodeArt(p,"HeroFrame",pos-1,139,38,38);
                     core.FirstEpisodePart.EpisodeModalText(p,"HeroLevel",members[i].Detail,pos-1,178,38,12,8);
                 }
             }
             Team(13,"Ваш отряд",allies);Team(247,opponent,enemies);
             core.FirstEpisodePart.EpisodeArt(p,"Blades",228,108,24,20);
-            core.FirstEpisodePart.EpisodeModalText(p,"PortResultSector",sector,30,199,420,22,12,TextAnchor.MiddleCenter,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(p,"PortResultSector",sector,30,199,420,22,12,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
             core.FirstEpisodePart.EpisodeModalText(p,"PortResultReward",reward,24,220,432,52,12);
             var next=core.FirstEpisodePart.EpisodeArt(p,"GoldButton",347,279,118,28);
             core.FirstEpisodePart.EpisodeModalText(p,"NextLabel","На карту",347,279,118,27,12);

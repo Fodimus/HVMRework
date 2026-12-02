@@ -16,8 +16,8 @@ namespace BattleArena
     internal sealed class CityMarketScreen
     {
 
-        readonly CampaignGame core;
-        internal CityMarketScreen(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CityMarketScreen(CampaignScene core) => this.core = core;
         internal int marketGeneration;
         internal bool confirmingMarket;
         internal int marketArenaLeague;
@@ -32,7 +32,7 @@ namespace BattleArena
         }
         internal void LeaveCityMarket()
         {
-            bool arena=core.current==CampaignGameScreen.ArenaMarket;
+            bool arena=core.current==CampaignScreen.ArenaMarket;
             if (confirmingMarket) DrawCityMarket(arena ? MarketKind.Arena : MarketKind.City,"");
             else if (arena) core.CampaignArena.OpenArena();
             else core.CampaignNavigation.ShowCity();
@@ -40,7 +40,7 @@ namespace BattleArena
         internal void DrawCityMarket(MarketKind kind,string notice)
         {
             bool isArena=kind==MarketKind.Arena;
-            var marketScreen=isArena ? CampaignGameScreen.ArenaMarket : CampaignGameScreen.CityMarket;
+            var marketScreen=isArena ? CampaignScreen.ArenaMarket : CampaignScreen.CityMarket;
             core.current=marketScreen;
             confirmingMarket=false;
             int generation=++marketGeneration;
@@ -67,9 +67,9 @@ namespace BattleArena
             {
                 if (!ItemCatalog.Load().TryGetItem(offer.item,out var item))
                     throw new InvalidOperationException("Не найден товар "+offer.item);
-                var icon=core.ItemIcon(item);
+                var icon=core.HeroCards.ItemIcon(item);
                 if (!icon && item.Category==4 && HeroCollectionRules.Load().TryGetBySoulStone(item.Id,out var hero))
-                    icon=core.Portrait(hero.UnitId);
+                    icon=core.HeroCards.Portrait(hero.UnitId);
                 return new CityMarketCard { Offer=offer, Name=item.Category==4 ? $"Кванты «{item.Name}»" : item.Name,
                     Owned=profile.GetItemCount(item.Id), Icon=icon,
                     LeagueLocked=offer.requiredArenaLeague>league, Affordable=profile.CityMarketProgressComponent.MarketBalance(offer.currency)>=offer.total };
@@ -103,7 +103,7 @@ namespace BattleArena
             long midnight=(now/86400+1)*86400;
             WatchMarketReset(kind,marketScreen,generation,Math.Min(next,midnight),next<=midnight, cancel: core.destroyCancellationToken).Forget();
         }
-        internal async UniTask WatchMarketReset(MarketKind kind,CampaignGameScreen marketScreen,int generation,long next,bool rotates, CancellationToken cancel)
+        internal async UniTask WatchMarketReset(MarketKind kind,CampaignScreen marketScreen,int generation,long next,bool rotates, CancellationToken cancel)
         {
             while(core.current==marketScreen && generation==marketGeneration)
             {

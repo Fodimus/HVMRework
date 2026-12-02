@@ -11,8 +11,8 @@ namespace BattleArena
     internal sealed class CampaignMercenarySelection
     {
 
-        readonly CampaignGame core;
-        internal CampaignMercenarySelection(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignMercenarySelection(CampaignScene core) => this.core = core;
         internal HirePage hirePage;
         internal int hireRead;
         internal CampaignMercenaryOffer[] availableAllies = Array.Empty<CampaignMercenaryOffer>();
@@ -24,7 +24,7 @@ namespace BattleArena
         internal 
         async UniTaskVoid OpenCampaignHire()
         {
-            if(core.current!=CampaignGameScreen.Squad || !core.CampaignFirstEpisode.episodeTeamVisible || core.CampaignFirstEpisode.episodeTutorial || core.progress.Profile.teamLevel<CampaignGuildHydra.GuildTeamLevel ||
+            if(core.current!=CampaignScreen.Squad || !core.CampaignFirstEpisode.episodeTeamVisible || core.CampaignFirstEpisode.episodeTutorial || core.progress.Profile.teamLevel<CampaignGuildHydra.GuildTeamLevel ||
                 core.progress.Profile.CampaignMercenaryProgressComponent.ActiveCampaignHire!=null || core.progress.Profile.CampaignMercenaryProgressComponent.PendingCampaignHire!=null) return;
             int read=++hireRead;
             hireTag=hireMessage="";
@@ -56,7 +56,7 @@ namespace BattleArena
             }
         }
 
-        internal bool HireRequestCurrent(int read) => core && hireRead==read && core.current==CampaignGameScreen.Squad && core.CampaignFirstEpisode.episodeTeamVisible;
+        internal bool HireRequestCurrent(int read) => core && hireRead==read && core.current==CampaignScreen.Squad && core.CampaignFirstEpisode.episodeTeamVisible;
 
         internal void AskToJoinForHire()
         {
@@ -67,11 +67,11 @@ namespace BattleArena
                 int mission=core.stage.Id;
                 core.view.CampaignHireView.CloseCampaignHireLayers();
                 core.CampaignGuildHydra.ShowGuilds();
-                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Guilds,()=>
+                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Guilds,()=>
                 {
                     core.guilds?.Close();
-                    core.ShowCampaign();
-                    core.ShowSquad(mission);
+                    core.CampaignFlow.ShowCampaign();
+                    core.SquadScreen.ShowSquad(mission);
                     core.CampaignFirstEpisode.episodeTeamVisible=true;
                     core.CampaignFirstEpisode.DrawEpisodeSquad();
                 });
@@ -114,7 +114,7 @@ namespace BattleArena
         {
             waitingForHire=false;
             if(hirePage==HirePage.Confirmation) { hireMessage=message; DrawHireConfirmation(); }
-            else if(core.current==CampaignGameScreen.Squad && core.CampaignFirstEpisode.episodeTeamVisible)
+            else if(core.current==CampaignScreen.Squad && core.CampaignFirstEpisode.episodeTeamVisible)
             {
                 hirePage=HirePage.Unavailable;
                 DrawHireMessage("Наемники вашего альянса",message,null,null);
@@ -127,7 +127,7 @@ namespace BattleArena
             hirePage=HirePage.Closed;
             candidateAlly=null;
             waitingForHire=false;
-            if(core.current==CampaignGameScreen.Squad && core.CampaignFirstEpisode.episodeTeamVisible)
+            if(core.current==CampaignScreen.Squad && core.CampaignFirstEpisode.episodeTeamVisible)
             {
                 core.view.CampaignHireView.CloseCampaignHireLayers();
                 core.CampaignFirstEpisode.DrawEpisodeSquad();
@@ -136,7 +136,7 @@ namespace BattleArena
 
         internal bool ReturnFromHireChild()
         {
-            if(core.current!=CampaignGameScreen.Squad || hirePage==HirePage.Closed) return false;
+            if(core.current!=CampaignScreen.Squad || hirePage==HirePage.Closed) return false;
             if(!waitingForHire)
             {
                 if(hirePage==HirePage.Confirmation) { hireMessage=""; DrawHireRoster(); }

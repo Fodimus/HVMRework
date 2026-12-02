@@ -14,8 +14,8 @@ namespace BattleArena.Presentation
     internal sealed class ProjectilesPart
     {
 
-        readonly CampaignView core;
-        internal ProjectilesPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal ProjectilesPart(CampaignCanvas core) => this.core = core;
         internal         static ProjectileClips projectileClips;
 
         internal 
@@ -44,8 +44,8 @@ namespace BattleArena.Presentation
             var texture=layered?textures[0]:(clip!=null?core.Art("Effects/Projectile"+(clip.textureSkillId>0?clip.textureSkillId:id)):null);
             if (!texture) width=10;
             float height=texture?width*(texture.height/(float)rows)/(texture.width/(float)columns):width;
-            var root=CampaignView.Picture(parent,"Projectile"+id,0,0,width,height,texture?texture:Texture2D.whiteTexture);
-            if (!texture) root.color=CampaignView.Gold;
+            var root=UiWidgets.Picture(parent,"Projectile"+id,0,0,width,height,texture?texture:Texture2D.whiteTexture);
+            if (!texture) root.color=CampaignCanvas.Gold;
             root.rectTransform.pivot=new Vector2(clip?.pivotX>0?clip.pivotX:.5f,.5f);
             var result=new FlightGraphic {Root=root,Images=new[]{root},Columns=texture?columns:1,Rows=texture?rows:1,
                 Frames=texture?(clip.frames>0?clip.frames:columns*rows):1,
@@ -57,8 +57,8 @@ namespace BattleArena.Presentation
                 result.Images=new RawImage[layers.Length];
                 for(int i=0;i<layers.Length;i++)
                 {
-                    var image=CampaignView.Picture(root.rectTransform,$"Layer{i:D2}_{layers[i].mode}",0,0,width,height,textures[i]);
-                    CampaignView.Stretch(image.rectTransform);
+                    var image=UiWidgets.Picture(root.rectTransform,$"Layer{i:D2}_{layers[i].mode}",0,0,width,height,textures[i]);
+                    UiWidgets.Stretch(image.rectTransform);
                     image.material=materials[i];
                     result.Images[i]=image;
                 }
@@ -99,7 +99,7 @@ namespace BattleArena.Presentation
             // this same transform so a landed arrow stays attached to its impact point.
             float origin=core.CampaignBattleView.drawnWave==2 ? 90 : 0;
             float span=core.CampaignBattleView.drawnWave==2 ? 445 : core.CampaignBattleView.drawnWave==3 ? 420 : 355;
-            return new Vector2(CampaignView.Width*.5f+(x-origin)*h/span, -h*.63f+y*h/520f);
+            return new Vector2(CampaignCanvas.Width*.5f+(x-origin)*h/span, -h*.63f+y*h/520f);
         }
 
         internal async UniTask PlayEpisodeFireArrow(BattleProjectile flight,BattleToken source, CancellationToken cancel)
@@ -139,7 +139,7 @@ namespace BattleArena.Presentation
             float size=core.screen.rect.height*.82f;
             // z=-300 in the published point effect: below the fighters, at the
             // actual landing coordinates, even if nobody occupied the blast radius.
-            var fire=CampaignView.Picture(core.CampaignBattleView.companionLayer,"Impact10008",0,0,size,size,sheet);
+            var fire=UiWidgets.Picture(core.CampaignBattleView.companionLayer,"Impact10008",0,0,size,size,sheet);
             fire.rectTransform.pivot=new Vector2(.5f,.5f);
             fire.rectTransform.anchoredPosition=EpisodeWorldGround(worldX,worldY);
             fire.material=GameAssets.Load<Material>("BattleArena/Presentation/Effects/Materials/additive");

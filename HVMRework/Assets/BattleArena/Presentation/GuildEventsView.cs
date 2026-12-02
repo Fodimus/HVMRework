@@ -16,19 +16,19 @@ namespace BattleArena.Presentation
     internal sealed class GuildEventsView
     {
 
-        readonly CampaignView core;
-        internal GuildEventsView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal GuildEventsView(CampaignCanvas core) => this.core = core;
         public Func<bool,Task<HydraState>> ReadGuildEvents;
         public event Action<HydraState,GuildHydraAction> GuildEventSelected;
 
         internal void DrawGuildEvents(RectTransform panel,string guildId,Action recruitment)
         {
-            var cups = CampaignView.Area(panel,"GuildEventCups",13,36,454,44);
+            var cups = UiWidgets.Area(panel,"GuildEventCups",13,36,454,44);
             core.GameWindowsPart.WindowArt(cups,"GuildEventCupsStrip",0,0,454,44);
             core.FirstEpisodePart.EpisodeModalText(cups,"GuildEventNoCups","У альянса пока нет кубков",4,7,354,26,11);
             core.FirstEpisodePart.EpisodeModalText(cups,"GuildEventAllCupsLabel","Все кубки",368,8,80,27,11);
             core.FirstEpisodePart.EpisodeClick(cups,"GuildEventAllCups",368,8,80,28,null,false);
-            var list=CampaignView.Area(panel,"GuildEventList",13,81,454,191);
+            var list=UiWidgets.Area(panel,"GuildEventList",13,81,454,191);
             core.GameWindowsPart.WindowButton(panel,"GuildRecruitTab","Вербовка","Blue",13,277,90,28,recruitment);
             core.GameWindowsPart.WindowButton(panel,"GuildHydra","К Гидре","Green",370,277,97,28,()=>core.GuildHydraView.HydraRequested?.Invoke());
             ReadGuildEventList(list,guildId, cancel: core.destroyCancellationToken).Forget();
@@ -51,7 +51,7 @@ namespace BattleArena.Presentation
                     return;
                 }
                 if(contents) { contents.gameObject.SetActive(false); global::UnityEngine.Object.Destroy(contents.gameObject); }
-                contents=CampaignView.Area(list,"EventCards",0,0,454,191);
+                contents=UiWidgets.Area(list,"EventCards",0,0,454,191);
                 if(fetch.IsCanceled || fetch.IsFaulted)
                 {
                     string message=fetch.Exception?.GetBaseException().Message ?? "Запрос прерван.";
@@ -64,7 +64,7 @@ namespace BattleArena.Presentation
                 var state=fetch.Result;
                 if(state==null || state.guildId!=guildId) return;
                 if(!string.IsNullOrEmpty(state.eventId))
-                    DrawHydraEventCard(CampaignView.Area(contents,"GuildBossEvent",0,4,454,54),state);
+                    DrawHydraEventCard(UiWidgets.Area(contents,"GuildBossEvent",0,4,454,54),state);
                 else contents.name="EmptyEventList";
                 long seconds=state.status=="active" ? state.closesAtUnixSeconds-state.serverTime : 15;
                 float next=Time.realtimeSinceStartup+Math.Max(1,Math.Min(15,seconds));

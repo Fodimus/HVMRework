@@ -22,8 +22,8 @@ namespace BattleArena.Verification
             var ticket=before.attempt;
             CampaignPlayerCheck.Require(ticket!=null && ticket.stageId==id && ticket.islandRulesVersion==0 && CampaignProgress.Pending(before),
                 "An unfinished ticket from the v7 standalone player is required.");
-            var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
-            var stage=(CampaignStage)typeof(CampaignGame).GetField("stage",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(game);
+            var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>();
+            var stage=(CampaignStage)typeof(CampaignScene).GetField("stage",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(game);
             CampaignPlayerCheck.Require(global::System.Object.ReferenceEquals(stage,IslandBattleCatalog.GetLegacyStage(id)) && stage.Waves.Length==3,
                 "An older ticket was restarted with the new island balance.");
             if (!well)

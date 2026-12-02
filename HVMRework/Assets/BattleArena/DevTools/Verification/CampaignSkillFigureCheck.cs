@@ -57,8 +57,8 @@ namespace BattleArena.Verification
             yield return CampaignPlayerCheck.AwaitButton("StartBattle");
             CampaignPlayerCheck.Click("StartBattle");
             yield return null;
-            var game = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
-            var battle = (BattleSession)typeof(CampaignGame).GetField("battle", BindingFlags.NonPublic |
+            var game = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>();
+            var battle = (BattleSession)typeof(CampaignScene).GetField("battle", BindingFlags.NonPublic |
                 BindingFlags.Instance).GetValue(game);
             CampaignPlayerCheck.Require(battle != null && battle.Heroes.Select(h => h.UnitId).SequenceEqual(FigureParty),
                 "Use a fresh verification GUID for skill-figures");

@@ -8,8 +8,8 @@ namespace BattleArena.Presentation
     internal sealed class CampaignHireView
     {
 
-        readonly CampaignView core;
-        internal CampaignHireView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal CampaignHireView(CampaignCanvas core) => this.core = core;
         public void CloseCampaignHireLayers()
         {
             for(var origin=GameWindowsPart.OriginOf(core.screen);origin;origin=GameWindowsPart.OriginOf(origin))
@@ -62,7 +62,7 @@ namespace BattleArena.Presentation
                     x,32,i==0?50:34,27,()=>changeFilter(tag));
                 if(i>0) core.GameWindowsPart.WindowArt(p,"Tag_"+tag,x+5,34,24,24);
             }
-            var list=core.Scroll(p,"HireAllies",8,68,465,195,Math.Max(195,((offers.Length+1)/2)*62));
+            var list=core.UiWidgets.Scroll(p,"HireAllies",8,68,465,195,Math.Max(195,((offers.Length+1)/2)*62));
             if(offers.Length==0) core.FirstEpisodePart.EpisodeModalText(list.content,"HireEmpty","Нет наемников",10,82,437,33,14);
             for(int i=0;i<offers.Length;i++)
             {
@@ -70,14 +70,14 @@ namespace BattleArena.Presentation
                 var hero=offer.hero;
                 var unit=portrait(hero.unitId,hero.level,hero.stars);
                 float x=i%2*226,y=i/2*62;
-                if(offer==chosen) CampaignView.Box(list.content,"HireSelection",x,y,222,59,FirstEpisodePart.EpisodeIce);
+                if(offer==chosen) UiWidgets.Box(list.content,"HireSelection",x,y,222,59,FirstEpisodePart.EpisodeIce);
                 var face=core.GameWindowsPart.WindowArt(list.content,"MercenarySlot",x+57,y+1,164,56);
                 core.FirstEpisodePart.EpisodePortraitCell(list.content,unit,x+2,y+1,55);
                 core.FirstEpisodePart.EpisodeModalText(list.content,"HireHeroName"+i,unit.Name,x+63,y+1,151,18,12,TextAnchor.MiddleLeft);
                 core.FirstEpisodePart.EpisodeModalText(list.content,"HireOwner"+i,offer.ownerName,x+63,y+20,151,16,11,TextAnchor.MiddleLeft,FirstEpisodePart.EpisodeIce).supportRichText=false;
                 string reason=unavailable(offer);
                 core.FirstEpisodePart.EpisodeModalText(list.content,"HireOffer"+i,reason??("Мощь: "+offer.power),x+63,y+36,151,20,10,TextAnchor.MiddleLeft,
-                    reason==null?Color.white:CampaignView.Gold);
+                    reason==null?Color.white:CampaignCanvas.Gold);
                 core.FirstEpisodePart.EpisodeClick(list.content,"HireAlly"+i,x,y,222,60,()=>select(offer),face:face);
             }
             core.GameWindowsPart.WindowArt(p,"Price",13,269,323,26);
@@ -91,7 +91,7 @@ namespace BattleArena.Presentation
         {
             var p=core.GameWindowsPart.OpenGameWindow("CampaignHireConfirmation","CampaignHireConfirm",360,212,cancel,"CampaignHireRoster");
             core.GuildMercenaryView.CampTitle(p,"Подтверждение найма",360);
-            core.FirstEpisodePart.EpisodeModalText(p,"HireGold",gold.ToString(),9,6,55,20,10,TextAnchor.MiddleRight,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(p,"HireGold",gold.ToString(),9,6,55,20,10,TextAnchor.MiddleRight,CampaignCanvas.Gold);
             core.FirstEpisodePart.EpisodeArt(p,"Coin",66,8,16,16);
             core.FirstEpisodePart.EpisodePortraitCell(p,hero,42,50,71);
             core.GameWindowsPart.WindowArt(p,"MercenarySlot",115,50,202,76);

@@ -89,7 +89,7 @@ namespace BattleArena.Verification
             }
             yield return CampaignPlayerCheck.AwaitButton("Stage55"); CampaignPlayerCheck.Click("Stage55");
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(battle!=null && !battle.ArenaBattle.IsArena && core.Saved().attempt?.stageId==55 &&
                 battle.Heroes.Select(h=>h.UnitId).SequenceEqual(CampaignPlayerCheck.AlliedAuraTeam), "Wrong native campaign or allies.");
             var old=global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),AlliedAuraParty(CampaignPlayerCheck.AlliedAuraTeam),AlliedAuraParty(4),

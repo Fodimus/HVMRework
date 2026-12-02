@@ -13,17 +13,17 @@ namespace BattleArena.Presentation
     internal sealed class CampaignProjectileArtCheck
     {
 
-        readonly CampaignView core;
-        internal CampaignProjectileArtCheck(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal CampaignProjectileArtCheck(CampaignCanvas core) => this.core = core;
         // The gallery uses the same hierarchy, material assets, UVs and facing as an actual flight.
         internal void DrawProjectileArtCheck(int[] skills, int frame, bool light, bool mirror)
         {
             core.Open("ProjectileArtCheck");
             var background=light?new Color32(235,237,244,255):new Color32(24,29,39,255);
-            var ink=light?CampaignView.Navy:CampaignView.Paper;
-            CampaignView.Box(core.screen,"Backdrop",0,0,CampaignView.Width,CampaignView.Height,background);
-            core.Label(core.screen,"Title","Снаряды",42,20,1100,76,40,ink,TextAnchor.MiddleLeft,true);
-            CampaignView.Box(core.screen,"Rule",41,104,CampaignView.Width-82,2,CampaignView.Brass);
+            var ink=light?CampaignCanvas.Navy:CampaignCanvas.Paper;
+            UiWidgets.Box(core.screen,"Backdrop",0,0,CampaignCanvas.Width,CampaignCanvas.Height,background);
+            core.UiWidgets.Label(core.screen,"Title","Снаряды",42,20,1100,76,40,ink,TextAnchor.MiddleLeft,true);
+            UiWidgets.Box(core.screen,"Rule",41,104,CampaignCanvas.Width-82,2,CampaignCanvas.Brass);
             for(int i=0;i<skills.Length;i++)
             {
                 var clip=ProjectilesPart.ReadProjectileClip(skills[i]);
@@ -33,7 +33,7 @@ namespace BattleArena.Presentation
                 artObject.Root.rectTransform.anchoredPosition=new Vector2(x,-y)*1.125f;
                 ProjectilesPart.FaceFlight(artObject.Root.rectTransform,new Vector2(mirror?-1:1,0));
                 artObject.SetFrame(skills[i]==21?0:frame);
-                core.Label(core.screen,"Name","№"+skills[i],(x-125)*1.125f,(y+94)*1.125f,250*1.125f,51,
+                core.UiWidgets.Label(core.screen,"Name","№"+skills[i],(x-125)*1.125f,(y+94)*1.125f,250*1.125f,51,
                     27,ink,TextAnchor.MiddleCenter,true);
             }
         }
@@ -130,7 +130,7 @@ namespace BattleArena.Verification
 
         internal IEnumerator ProjectileArtScenario()
         {
-            var view=global::UnityEngine.Object.FindFirstObjectByType<CampaignView>();
+            var view=global::UnityEngine.Object.FindFirstObjectByType<CampaignCanvas>();
             var report=new System.Text.StringBuilder("background\tskill\tbackground_rgb\tvisible_pixels\tmirror_mismatches_gt6\tphase_changes_gt3\n");
             foreach(bool light in new[]{false,true})
             {

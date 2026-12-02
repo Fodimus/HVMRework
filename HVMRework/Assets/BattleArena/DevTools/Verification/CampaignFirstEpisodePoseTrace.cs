@@ -19,7 +19,7 @@ namespace BattleArena.Verification
         // Recording carries on through wave travel and the victory hold, while combat ticks stop.
         internal IEnumerator TraceFirstEpisodePoses(BattleSession session)
         {
-            var view=global::UnityEngine.Object.FindFirstObjectByType<CampaignView>();
+            var view=global::UnityEngine.Object.FindFirstObjectByType<CampaignCanvas>();
             var field=GameObject.Find("Combatants")?.transform;
             if (!field) yield break;
             var previous=new Dictionary<RawImage,(Texture texture,Rect uv,bool frozen)>();

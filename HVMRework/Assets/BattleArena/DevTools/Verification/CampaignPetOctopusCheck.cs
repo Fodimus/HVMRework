@@ -44,7 +44,7 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Click("Back"); yield return null; CampaignPlayerCheck.Click("Back"); yield return CampaignPlayerCheck.AwaitButton("CityBuilding1");
             CampaignPlayerCheck.Click("CityBuilding1"); yield return CampaignPlayerCheck.AwaitButton("WorldChapter"+stage.ChapterId); CampaignPlayerCheck.Click("WorldChapter"+stage.ChapterId);
             yield return CampaignPlayerCheck.AwaitButton("Stage55"); CampaignPlayerCheck.Click("Stage55"); yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var session=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var session=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(session!=null && session.CompanionPart.CampaignPetId==5105 && GameObject.Find("PetCombatName")?.GetComponent<Text>()?.text=="Спрутти",
                 "Normal campaign entry did not show the selected Octopus.");
             var rows=new List<string>{"tick\twave\tevent\tunit\tslot\tskill\thp_before\tdamage\thp_after\tmove_factor\tarmor_delta\tresistance_delta"};

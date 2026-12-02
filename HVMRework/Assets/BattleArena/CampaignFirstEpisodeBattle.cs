@@ -9,10 +9,10 @@ namespace BattleArena
     internal sealed class CampaignFirstEpisodeBattle
     {
 
-        readonly CampaignGame core;
-        internal CampaignFirstEpisodeBattle(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignFirstEpisodeBattle(CampaignScene core) => this.core = core;
         internal         const float WaveHoldSeconds=1.8f, WavePanSeconds=2.1f, WaveFadeSeconds=.26f;
-        internal bool IsCampaignBattle => core.current==CampaignGameScreen.Battle && core.battle!=null && !core.battle.ArenaBattle.IsArena && core.stage!=null &&
+        internal bool IsCampaignBattle => core.current==CampaignScreen.Battle && core.battle!=null && !core.battle.ArenaBattle.IsArena && core.stage!=null &&
             core.progress.Profile.attempt?.Kind==StageAttemptKind.Campaign;
         internal bool IsFirstEpisodeBattle => IsCampaignBattle && core.stage.Id==1;
         internal int episodeSpeed=1,episodeGold,episodeLoot,episodeKills,dialogLine;
@@ -26,14 +26,14 @@ namespace BattleArena
             core.view.EpisodeBattlePart.EpisodePauseRequested+=()=>{
                 if (!IsCampaignBattle || core.view.EpisodeBattlePart.EpisodeFrozen || travelSeconds>0 || episodeVictoryShown) return;
                 core.view.EpisodeBattlePart.EpisodeFrozen=true;
-                core.view.EpisodeModalPart.OpenEpisodePause(core.battle.Heroes.Select(core.Card).ToArray(),IsFirstEpisodeBattle && !core.progress.Profile.introductoryBattleWon
+                core.view.EpisodeModalPart.OpenEpisodePause(core.battle.Heroes.Select(core.BattleFlow.Card).ToArray(),IsFirstEpisodeBattle && !core.progress.Profile.introductoryBattleWon
                     ? null : ()=>
                     {
                         if(!IsCampaignBattle || !core.view.EpisodeBattlePart.EpisodeFrozen || core.settling) return;
                         core.view.EpisodeModalPart.CloseEpisodeModal();
                         core.view.EpisodeBattlePart.EpisodeFrozen=false;
                         core.battle.RetireFromCampaign();
-                        core.Conclude();
+                        core.BattleFlow.Conclude();
                     });
             };
             core.view.EpisodeBattlePart.EpisodeResumeRequested+=()=>{
@@ -77,12 +77,12 @@ namespace BattleArena
         internal void ObserveEpisode(BattleEvent e)
         {
             if(e.Kind==BattleEventKind.Haste && e.Target!=null)
-                core.view.ActorMotionPart.ShowEpisodeLichHaste(core.CampaignArena.IsAlly(e.Target),core.SideIndex(e.Target),e.Amount);
+                core.view.ActorMotionPart.ShowEpisodeLichHaste(core.CampaignArena.IsAlly(e.Target),core.BattleFlow.SideIndex(e.Target),e.Amount);
             if(e.Kind==BattleEventKind.Death && e.Target!=null)
             {
-                core.view.ActorMotionPart.ShowFigureDeath(core.CampaignArena.IsAlly(e.Target),core.SideIndex(e.Target));
+                core.view.ActorMotionPart.ShowFigureDeath(core.CampaignArena.IsAlly(e.Target),core.BattleFlow.SideIndex(e.Target));
                 if(!e.Target.IsEnemy || e.Target.IsSummon) return;
-                if(e.Actor!=null && !e.Actor.IsEnemy) core.view.ActorMotionPart.ShowEpisodeKill(true,core.SideIndex(e.Actor));
+                if(e.Actor!=null && !e.Actor.IsEnemy) core.view.ActorMotionPart.ShowEpisodeKill(true,core.BattleFlow.SideIndex(e.Actor));
                 episodeKills++;
                 if(IsFirstEpisodeBattle && !core.progress.Profile.introductoryBattleWon)
                 {
@@ -136,14 +136,14 @@ namespace BattleArena
                 core.view.EpisodeBattlePart.EpisodeCamera(core.battle.WaveNumber-2+Mathf.SmoothStep(0,1,portion));
                 core.view.EpisodeBattlePart.EpisodeTransition(false,1-Mathf.Clamp01(travelSeconds/WaveFadeSeconds));
                 if(travelSeconds>0) return true;
-                core.DrawBattle();
+                core.BattleFlow.DrawBattle();
                 episodeRevealSeconds=WaveFadeSeconds;
                 return true;
             }
             if(episodeVictorySeconds>0)
             {
                 episodeVictorySeconds=Mathf.Max(0,episodeVictorySeconds-dt);
-                if(episodeVictorySeconds<=0) core.Conclude();
+                if(episodeVictorySeconds<=0) core.BattleFlow.Conclude();
                 return true;
             }
             return false;
@@ -175,7 +175,7 @@ namespace BattleArena
                     if(engaged || core.battle.ArenaBattle.CurrentTick-episodeThirdWaveTick>=5*BattleSession.ArenaTicksPerSecond)
                     {
                         episodeDialoguePending=false;
-                        core.DrawBattle();
+                        core.BattleFlow.DrawBattle();
                         core.view.EpisodeBattlePart.EpisodeFrozen=true;
                         dialogLine=1;
                         core.view.EpisodeModalPart.OpenEpisodeDialog(true);
@@ -189,7 +189,7 @@ namespace BattleArena
             if(core.battle.Status!=BattleStatus.Victory || episodeVictoryShown) return false;
             episodeVictoryShown=true;
             episodeVictorySeconds=1.15f;
-            core.DrawBattle();
+            core.BattleFlow.DrawBattle();
             core.view.ActorMotionPart.ShowBattleCheer();
             return true;
         }

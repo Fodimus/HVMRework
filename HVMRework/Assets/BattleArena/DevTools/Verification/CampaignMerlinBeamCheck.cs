@@ -36,7 +36,7 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Click("Stage39");
             yield return CampaignPlayerCheck.AwaitButton("StartBattle");
             CampaignPlayerCheck.Click("StartBattle");
-            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(battle != null && battle.Heroes[0].UnitId == 516 && core.Saved().attempt?.stageId == 39,
                 "Merlin's squad did not enter stage 39.");
             BattleEvent link = default;

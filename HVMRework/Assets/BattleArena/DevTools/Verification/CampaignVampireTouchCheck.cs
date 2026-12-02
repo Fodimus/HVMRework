@@ -50,7 +50,7 @@ namespace BattleArena.Verification
                 !core.Saved().completedStages.Contains(CampaignPlayerCheck.VampireStage), "Expected fresh Vampire Touch party.");
             yield return CampaignPlayerCheck.AwaitButton("Stage" + CampaignPlayerCheck.VampireStage); CampaignPlayerCheck.Click("Stage" + CampaignPlayerCheck.VampireStage);
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             CampaignPlayerCheck.Require(battle != null && core.Saved().attempt?.stageId == CampaignPlayerCheck.VampireStage,"Ordinary campaign fight did not start.");
             var contacts = new List<VampireDeathContact>();
             var rows = new List<string> { "tick\twave\tevent\tfallen_unit\tfallen_slot\tsource\tskill\trecipient_unit\trecipient_slot\thp_before\thp_gained\thp_after" };

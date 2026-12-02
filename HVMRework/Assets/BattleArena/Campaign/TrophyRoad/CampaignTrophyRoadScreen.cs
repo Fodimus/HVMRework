@@ -8,8 +8,8 @@ namespace BattleArena
     internal sealed class CampaignTrophyRoadScreen
     {
 
-        readonly CampaignGame core;
-        internal CampaignTrophyRoadScreen(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignTrophyRoadScreen(CampaignScene core) => this.core = core;
         internal int trophyPage;
         internal         const int TrophyPageSize = 5;
 
@@ -17,7 +17,7 @@ namespace BattleArena
         {
             core.view.CampaignTrophyRoadView.CampaignTrophiesRequested += () =>
             {
-                if (core.current != CampaignGameScreen.Quests) return;
+                if (core.current != CampaignScreen.Quests) return;
                 var rows = CampaignTrophyRoadCatalog.Load().Milestones;
                 int first = 0;
                 while (first < rows.Count - 1 && core.progress.Profile.CampaignTrophyRoadProgressComponent.HasCampaignTrophy(rows[first].Id)) ++first;
@@ -25,11 +25,11 @@ namespace BattleArena
             };
             core.view.CampaignTrophyRoadView.CampaignTrophyPageRequested += page =>
             {
-                if (core.current == CampaignGameScreen.TrophyRoad) ShowCampaignTrophyRoad(page);
+                if (core.current == CampaignScreen.TrophyRoad) ShowCampaignTrophyRoad(page);
             };
             core.view.CampaignTrophyRoadView.CampaignTrophyClaimRequested += id =>
             {
-                if (core.current != CampaignGameScreen.TrophyRoad) return;
+                if (core.current != CampaignScreen.TrophyRoad) return;
                 try
                 {
                     var paid = core.progress.CampaignTrophyRoadProgress.ClaimCampaignTrophy(id);
@@ -37,7 +37,7 @@ namespace BattleArena
                     ShowCampaignTrophyRoad(trophyPage, paid ? $"Получено · {row.RewardName} × {row.Amount:N0}" : "Награда уже получена");
                 }
                 catch (InvalidOperationException e) { ShowCampaignTrophyRoad(trophyPage, e.Message); }
-                catch (Exception e) { core.ShowError(e); }
+                catch (Exception e) { core.CampaignFlow.ShowError(e); }
             };
         }
 
@@ -57,8 +57,8 @@ namespace BattleArena
                 Milestone = row, Claimed = core.progress.Profile.CampaignTrophyRoadProgressComponent.HasCampaignTrophy(row.Id),
                 Balance = core.progress.Profile.CampaignTrophyRoadProgressComponent.CampaignTrophyBalance(row)
             }).ToArray();
-            core.current = CampaignGameScreen.TrophyRoad;
-            core.view.CampaignTrophyRoadView.ShowCampaignTrophyRoad(core.ProfileText(), stars, ungraded, cards, trophyPage, pages, notice);
+            core.current = CampaignScreen.TrophyRoad;
+            core.view.CampaignTrophyRoadView.ShowCampaignTrophyRoad(core.CampaignFlow.ProfileText(), stars, ungraded, cards, trophyPage, pages, notice);
         }
     }
 }

@@ -47,7 +47,7 @@ namespace BattleArena.Verification
             yield return CampaignPlayerCheck.AwaitButton("CityBuilding1"); CampaignPlayerCheck.Click("CityBuilding1");
             yield return CampaignPlayerCheck.AwaitButton("WorldChapter"+stage.ChapterId); CampaignPlayerCheck.Click("WorldChapter"+stage.ChapterId);
             yield return CampaignPlayerCheck.AwaitButton("Stage55"); CampaignPlayerCheck.Click("Stage55"); yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var fight=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            var fight=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             CampaignPlayerCheck.Require(fight.CompanionPart.CampaignPetId==5105 && fight.Heroes.Single(f=>f.UnitId==2).GetAttribute("DODGE")==25,
                 "Dodge gear or selected Octopus did not reach the campaign.");
             var catalog=FighterCatalog.Load();

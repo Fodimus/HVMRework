@@ -54,8 +54,8 @@ namespace BattleArena.Verification
             yield return CampaignPlayerCheck.AwaitButton("StartBattle");
             var before=core.Saved();
             CampaignPlayerCheck.Click("StartBattle");
-            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
-            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle!=null,12);
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             var entry=core.Saved();
             CampaignPlayerCheck.Require(CampaignProgress.Pending(entry) && entry.attempt.stageId==CampaignPlayerCheck.ScreamerStage && before.energy-entry.energy==stage.EnergyCost &&
                 battle.CompanionPart.CampaignPetId==5104 && battle.Heroes.Count==5 && battle.Heroes.All(h=>h.UnitId!=5104) &&

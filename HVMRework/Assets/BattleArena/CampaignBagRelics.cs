@@ -9,13 +9,13 @@ namespace BattleArena
     internal sealed class CampaignBagRelics
     {
 
-        readonly CampaignGame core;
-        internal CampaignBagRelics(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignBagRelics(CampaignScene core) => this.core = core;
         internal HeroRelicStack choosingRelic;
 
         internal void ShowBagRelics(HeroRelicStack selected, string notice = null)
         {
-            core.current = CampaignGameScreen.Bag;
+            core.current = CampaignScreen.Bag;
             core.CampaignBag.selectedBagItem = 0;
             choosingRelic = null;
             var p = core.progress.Profile;
@@ -36,11 +36,11 @@ namespace BattleArena
             }
             void Choose()
             {
-                core.current=CampaignGameScreen.Bag;
+                core.current=CampaignScreen.Bag;
                 choosingRelic = chosen;
                 var heroes = p.heroes.Where(h => chosen.tag=="any" || core.fighters.TryGetFighter(h.unitId,out var f) && f.HasTag(chosen.tag))
                     .OrderByDescending(h => h.level).ThenBy(h => h.unitId).ToArray();
-                core.view.HeroRelicBagView.ShowRelicRecipients(chosen, heroes, HeroName, core.Portrait,
+                core.view.HeroRelicBagView.ShowRelicRecipients(chosen, heroes, HeroName, core.HeroCards.Portrait,
                     p.HeroRelicProgressComponent.EquippedRelic,(id,slot)=>p.HeroRelicProgressComponent.RelicEquipIssue(chosen,id,slot),(id,slot)=>
                     {
                         if(slot==0){Move(id);return;}
@@ -51,7 +51,7 @@ namespace BattleArena
                         },error=>ShowBagRelics(chosen,error));
                     },()=>ShowBagRelics(chosen));
             }
-            core.view.HeroRelicBagView.ShowRelicInventory(rows, chosen, row => ShowBagRelics(row), HeroName, core.Portrait,
+            core.view.HeroRelicBagView.ShowRelicInventory(rows, chosen, row => ShowBagRelics(row), HeroName, core.HeroCards.Portrait,
                 Choose, () =>
                 {
                     if(chosen.slot==0) Move(0);
@@ -73,8 +73,8 @@ namespace BattleArena
 
         internal void OpenRelicWindow(Action back)
         {
-            core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.RelicWindow,back);
-            core.current=CampaignGameScreen.RelicWindow;
+            core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.RelicWindow,back);
+            core.current=CampaignScreen.RelicWindow;
         }
 
         internal void ConfirmSocket(HeroRelicStack item,bool installing,Action cancel,Action commit,Action<string> reportError)
@@ -82,10 +82,10 @@ namespace BattleArena
             OpenRelicWindow(cancel);
             core.view.HeroRelicSocketView.ShowSocketConfirm(item,installing,()=>
             {
-                core.CampaignWindowNavigation.windowOrigins.Forget(CampaignGameScreen.RelicWindow);
+                core.CampaignWindowNavigation.windowOrigins.Forget(CampaignScreen.RelicWindow);
                 try {commit();}
                 catch(InvalidOperationException error){reportError(error.Message);}
-            },core.Back);
+            },core.CampaignFlow.Back);
         }
 
         internal void ShowRelicSlot(int heroId,int slot,Action origin,string notice=null)
@@ -112,7 +112,7 @@ namespace BattleArena
                             catch(InvalidOperationException e){Failure(e.Message);}
                         }
                         else ConfirmSocket(item,true,Select,()=>{core.progress.HeroRelicProgress.InstallSocketRelic(item,heroId,slot,revision);Redraw();},Failure);
-                    },core.Back);
+                    },core.CampaignFlow.Back);
             }
             OpenRelicWindow(origin);
             if(slot==0)
@@ -120,9 +120,9 @@ namespace BattleArena
                 if(relic==null) Select();
                 else core.view.HeroRelicSocketView.ShowPrimaryRelic(relic,()=>
                 {
-                    try {core.progress.HeroRelicProgress.MoveHeroRelic(relic,0,revision);core.Back();}
-                    catch(InvalidOperationException e){core.ShowError(e);}
-                },core.Back);
+                    try {core.progress.HeroRelicProgress.MoveHeroRelic(relic,0,revision);core.CampaignFlow.Back();}
+                    catch(InvalidOperationException e){core.CampaignFlow.ShowError(e);}
+                },core.CampaignFlow.Back);
                 return;
             }
             var catalog=ItemCatalog.Load();
@@ -130,7 +130,7 @@ namespace BattleArena
                 (catalog.TryGetItem(id,out var core)?core.Name:"Ядро реликвии",p.GetItemCount(id))).ToArray();
             core.view.HeroRelicSocketView.ShowSocketSetup(slot,hero.HeroProgressHeroRelicProgress.RelicSocketQuality(slot),relic,p.relicSocketCoins,cores,Select,
                 ()=>ConfirmSocket(relic,false,Redraw,()=>{core.progress.HeroRelicProgress.RemoveSocketRelic(relic,revision);Redraw();},Failure),
-                core.Back,notice);
+                core.CampaignFlow.Back,notice);
         }
 
     }

@@ -6,8 +6,8 @@ namespace BattleArena
     internal sealed class CampaignAudio
     {
 
-        readonly CampaignGame core;
-        internal CampaignAudio(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignAudio(CampaignScene core) => this.core = core;
         internal BattleAudio audioPlayer;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
         internal BattleAudio AudioForVerification => audioPlayer;
@@ -40,7 +40,7 @@ namespace BattleArena
 
         internal void ShowAudioSettings()
         {
-            core.current=CampaignGameScreen.AudioSettings;
+            core.current=CampaignScreen.AudioSettings;
             core.view.AudioSettingsView.ShowAudioSettings(musicLevel,effectsLevel);
         }
 
@@ -54,7 +54,7 @@ namespace BattleArena
         internal void LateUpdate()
         {
             if (audioPlayer==null || core.progress==null) return;
-            bool fighting=core.current==CampaignGameScreen.Battle || core.current==CampaignGameScreen.ArenaOnline || core.current==CampaignGameScreen.ArenaTraining || core.current==CampaignGameScreen.TournamentReplay;
+            bool fighting=core.current==CampaignScreen.Battle || core.current==CampaignScreen.ArenaOnline || core.current==CampaignScreen.ArenaTraining || core.current==CampaignScreen.TournamentReplay;
             audioPlayer.Tick(fighting ? core.battle : null);
             if (audioDirty && Time.unscaledTime>=audioSaveAt) SaveAudio();
         }

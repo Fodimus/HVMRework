@@ -15,8 +15,8 @@ namespace BattleArena.Presentation
     internal sealed class GuildHydraRankings
     {
 
-        readonly CampaignView core;
-        internal GuildHydraRankings(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal GuildHydraRankings(CampaignCanvas core) => this.core = core;
         public event Action<HydraStanding> HydraRankingGuild;
         public event Action HydraRankingClaim, HydraRankingRefresh;
 
@@ -43,16 +43,16 @@ namespace BattleArena.Presentation
             }
             if (!string.IsNullOrEmpty(state.eventId)) HydraChestStatus(p,state);
             var rows=state.rankings??Array.Empty<HydraStanding>();
-            var scroll=core.Scroll(p,"RankingsList",5,80,470,233,rows.Length*38);
+            var scroll=core.UiWidgets.Scroll(p,"RankingsList",5,80,470,233,rows.Length*38);
             for(int i=0;i<rows.Length;i++)
             {
                 var standing=rows[i];
-                var row=CampaignView.Area(scroll.content,"GuildRank"+i,5,i*38,460,38);
+                var row=UiWidgets.Area(scroll.content,"GuildRank"+i,5,i*38,460,38);
                 var strip=core.GameWindowsPart.WindowArt(row,"HydraRow",0,1,460,36);
                 if (standing.guildId==state.guildId)
                 {
                     strip.color=new Color(.68f,1f,.77f);
-                    CampaignView.Box(row,"OwnGuild",0,3,2,31,new Color(.55f,.86f,.23f));
+                    UiWidgets.Box(row,"OwnGuild",0,3,2,31,new Color(.55f,.86f,.23f));
                 }
                 core.FirstEpisodePart.EpisodeModalText(row,"Rank",standing.place.ToString(),3,1,26,36,15,TextAnchor.MiddleRight);
                 core.GuildView.GuildBadge(row,standing.badgeBackground,standing.badgeEmblem,53,2,28);
@@ -139,7 +139,7 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeModalText(p,"Heading","Правила участия",42,1,308,26,15);
             var text=GuildBossCatalog.Load().ParticipationText;
             var lines=text.Replace("\r","").Split('\n');
-            var scroll=core.Scroll(p,"HydraRulesText",13,41,367,227,lines.Length*34);
+            var scroll=core.UiWidgets.Scroll(p,"HydraRulesText",13,41,367,227,lines.Length*34);
             for(int i=0;i<lines.Length;i++)
                 core.FirstEpisodePart.EpisodeModalText(scroll.content,"HydraRule"+i,lines[i],4,i*34,356,32,11,TextAnchor.MiddleLeft);
         }
@@ -150,11 +150,11 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeModalText(p,"Heading","Участники",90,2,300,26,15);
             var members=(state.members??Array.Empty<HydraMember>()).OrderByDescending(m=>m.souls)
                 .ThenByDescending(m=>m.damage).ThenBy(m=>m.displayName,StringComparer.Ordinal).ToArray();
-            var scroll=core.Scroll(p,"HydraMemberList",8,36,464,274,members.Length*36);
+            var scroll=core.UiWidgets.Scroll(p,"HydraMemberList",8,36,464,274,members.Length*36);
             for(int i=0;i<members.Length;i++)
             {
                 var member=members[i];
-                var row=CampaignView.Area(scroll.content,"HydraParticipant"+i,5,i*36,455,36);
+                var row=UiWidgets.Area(scroll.content,"HydraParticipant"+i,5,i*36,455,36);
                 var face=core.GameWindowsPart.WindowArt(row,"HydraRow",0,1,455,35);
                 if(member.isSelf) face.color=new Color(.68f,1f,.77f);
                 core.FirstEpisodePart.EpisodeModalText(row,"MemberPlace",(i+1).ToString(),4,0,24,36,14,TextAnchor.MiddleRight);
@@ -224,7 +224,7 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeModalText(p,"RosterCount","Участники: "+guild.memberCount,327,82,116,22,11,TextAnchor.MiddleLeft);
             core.FirstEpisodePart.EpisodeModalText(p,"RoundStanding","Гидра  ·  Место "+standing.place+"  ·  Души "+standing.souls,13,127,446,32,12);
             var members=guild.members??Array.Empty<GuildMember>();
-            var scroll=core.Scroll(p,"GuildMemberList",13,164,447,140,members.Length*37);
+            var scroll=core.UiWidgets.Scroll(p,"GuildMemberList",13,164,447,140,members.Length*37);
             for(int i=0;i<members.Length;i++)
             {
                 var member=members[i];

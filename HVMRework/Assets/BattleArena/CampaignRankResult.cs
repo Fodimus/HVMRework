@@ -11,8 +11,8 @@ namespace BattleArena
     internal sealed class CampaignRankResult
     {
 
-        readonly CampaignGame core;
-        internal CampaignRankResult(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignRankResult(CampaignScene core) => this.core = core;
         internal void ShowRankResult(int previousRank,int beforePower)
         {
             var hero=core.progress.Profile.Hero(core.inspectingHero);
@@ -49,7 +49,7 @@ namespace BattleArena
                 if(slot.SkillId!=unit.BasicSkillId && slot.Fields.TryGetNumber("unlock",out var threshold) &&
                     threshold>previousRank && threshold<=hero.rank && core.fighters.TryGetSkill(slot.SkillId,out var skill))
                     unlocked.Add(new HeroSkillLink{SkillId=skill.Id,Name=skill.DisplayName,Icon=core.CampaignSkillDetails.AssignedSkillIcon(slot)});
-            core.current=CampaignGameScreen.RankResult;
+            core.current=CampaignScreen.RankResult;
             int power=(int)Math.Floor(global::BattleArena.Progression.SpaceportNetworkProgress.PortHeroPower(core.progress.Profile,hero));
             var portrait=new EpisodePortrait {Id=hero.unitId,Name=unit.DisplayName,Level=hero.level,
                 Stars=hero.stars,Image=core.CampaignCollection.OwnedHeroPortrait(hero.unitId)};

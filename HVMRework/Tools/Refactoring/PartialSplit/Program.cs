@@ -357,7 +357,7 @@ sealed class Rewriter : CSharpSyntaxRewriter
         if (!IsTargetMember(symbol) || !owner.TryGetValue(symbol, out var memberOwner) || memberOwner == null) return visited;
         if (symbol.IsStatic || symbol is INamedTypeSymbol)
         {
-            // CampaignView.Static -> Component.Static (handled at the parent: replace the whole expression)
+            // CampaignCanvas.Static -> Component.Static (handled at the parent: replace the whole expression)
             return visited;
         }
         // instance access: receiver.Member -> receiver.Component.Member, unless the receiver is already a component.

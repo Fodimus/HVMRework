@@ -9,8 +9,8 @@ namespace BattleArena.Presentation
     internal sealed class GuildEntryView
     {
 
-        readonly CampaignView core;
-        internal GuildEntryView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal GuildEntryView(CampaignCanvas core) => this.core = core;
         internal         static GuildSearchOptions InitialSearch() => new GuildSearchOptions { Region="any",MinMembers=1,MaxMembers=GuildEntryRules.Capacity,Type=-1 };
         internal GuildSearchOptions guildFilters=InitialSearch(),filterDraft;
         internal string guildRegion="any",entryHint="",previewId;
@@ -122,9 +122,9 @@ namespace BattleArena.Presentation
         {
             var group=parent.GetComponent<CanvasGroup>()??parent.gameObject.AddComponent<CanvasGroup>();
             group.interactable=group.blocksRaycasts=false;
-            var shade=CampaignView.Box(core.screen,"EntryShade",0,0,CampaignView.Width,CampaignView.Height,new Color(0,0,0,.67f));
-            CampaignView.ActionOn(shade,back,true).transition=Selectable.Transition.None;
-            var overlay=CampaignView.Area(core.screen,"GuildEntryOverlay",(CampaignView.Width-w*FirstEpisodePart.EpisodeScale)/2,(CampaignView.Height-h*FirstEpisodePart.EpisodeScale)/2,w,h);
+            var shade=UiWidgets.Box(core.screen,"EntryShade",0,0,CampaignCanvas.Width,CampaignCanvas.Height,new Color(0,0,0,.67f));
+            UiWidgets.ActionOn(shade,back,true).transition=Selectable.Transition.None;
+            var overlay=UiWidgets.Area(core.screen,"GuildEntryOverlay",(CampaignCanvas.Width-w*FirstEpisodePart.EpisodeScale)/2,(CampaignCanvas.Height-h*FirstEpisodePart.EpisodeScale)/2,w,h);
             overlay.localScale=new Vector3(FirstEpisodePart.EpisodeScale,FirstEpisodePart.EpisodeScale,1);
             core.GameWindowsPart.WindowArt(overlay,skin,0,0,w,h).raycastTarget=true;
             if(skin!="GuildRegionWindow")
@@ -270,7 +270,7 @@ namespace BattleArena.Presentation
             var rows=results??Array.Empty<GuildInfo>();
             if(search) rows=rows.Where(guildFilters.Matches).ToArray();
             float y=search?72:36;
-            var list=core.Scroll(p,"SearchResults",13,y,467,307-y,rows.Length*34);
+            var list=core.UiWidgets.Scroll(p,"SearchResults",13,y,467,307-y,rows.Length*34);
             if(rows.Length==0) core.FirstEpisodePart.EpisodeModalText(list.content,"Empty","Альянсы не найдены",5,44,444,32,13);
             for(int i=0;i<rows.Length;i++)
             {
@@ -337,14 +337,14 @@ namespace BattleArena.Presentation
         internal void DrawGuildRegions(RectTransform parent,bool search,Action back,Action redraw)
         {
             var popup=EntryOverlay(parent,"GuildRegionWindow",130,130,back);
-            var list=core.Scroll(popup,"GuildRegions",5,5,120,120,28*GuildEntryRules.Regions.Length);
+            var list=core.UiWidgets.Scroll(popup,"GuildRegions",5,5,120,120,28*GuildEntryRules.Regions.Length);
             for(int i=0;i<GuildEntryRules.Regions.Length;i++)
             {
                 string value=GuildEntryRules.Regions[i];
                 var face=core.GameWindowsPart.WindowArt(list.content,"RecruitmentCell",0,28*i,120,28);
                 bool active=(search?filterDraft.Region:guildRegion)==value;
                 core.FirstEpisodePart.EpisodeModalText(list.content,"Language"+i,GuildEntryRules.Language(value),0,28*i,120,28,11,
-                    TextAnchor.MiddleCenter,active?CampaignView.Gold:Color.white);
+                    TextAnchor.MiddleCenter,active?CampaignCanvas.Gold:Color.white);
                 core.FirstEpisodePart.EpisodeClick(list.content,"GuildLanguage"+i,0,28*i,120,28,()=>
                 {
                     if(search) filterDraft.Region=value; else guildRegion=value;
@@ -375,7 +375,7 @@ namespace BattleArena.Presentation
             var members=(g.members??Array.Empty<GuildMember>()).OrderByDescending(m=>m.fame).ToArray();
             core.GameWindowsPart.WindowArt(p,"TabActive",18,115,100,27);
             core.FirstEpisodePart.EpisodeModalText(p,"GuildPublicRatingTab","По рейтингу",18,115,100,27,11);
-            var list=core.Scroll(p,"PublicGuildMembers",13,148,454,155,36*members.Length);
+            var list=core.UiWidgets.Scroll(p,"PublicGuildMembers",13,148,454,155,36*members.Length);
             for(int i=0;i<members.Length;i++)
                 core.GuildMemberView.DrawGuildMemberRow(list.content,members[i],i,i*36,false);
             if(!string.IsNullOrEmpty(message))

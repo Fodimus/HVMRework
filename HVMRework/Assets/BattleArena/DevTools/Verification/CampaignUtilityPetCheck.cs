@@ -102,7 +102,7 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Require(control.Status == BattleStatus.Victory, "Stage without the pet did not finish in victory");
             var baseline = controls.ToLookup(hit => hit.Key);
             yield return core.CampaignDungeonCheck.DungeonPress("StartBattle");
-            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             float bonus = Expected(42);
             CampaignPlayerCheck.Require(fight != null && fight.CompanionPart.CampaignPetId == id && fight.CompanionPart.PetAuraSkillId(false) == id * 10 + 4 &&
                 Math.Abs(fight.CompanionPart.PetAuraStrength(false) - bonus) < .002f, "Wrong companion or aura strength");

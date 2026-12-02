@@ -13,8 +13,8 @@ namespace BattleArena.Presentation
     internal sealed class MerlinBeamPart
     {
 
-        readonly CampaignView core;
-        internal MerlinBeamPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal MerlinBeamPart(CampaignCanvas core) => this.core = core;
 
         internal 
         static readonly BeamClip MerlinClip = new BeamClip {
@@ -58,7 +58,7 @@ namespace BattleArena.Presentation
             if (core.screenType!="Battle" || !core.CampaignBattleView.effects || !core.isActiveAndEnabled || index<0 || index>=targets.Count || amount<=0) return;
             var fighter=targets[index];
             var at=new Vector2(fighter.StartX,fighter.StartY);
-            if (healing) core.CampaignBattleView.FloatAmount(core.CampaignBattleView.effects,at,"+"+Mathf.CeilToInt(amount),CampaignView.HealthGreen,29, cancel: core.destroyCancellationToken).Forget();
+            if (healing) core.CampaignBattleView.FloatAmount(core.CampaignBattleView.effects,at,"+"+Mathf.CeilToInt(amount),CampaignCanvas.HealthGreen,29, cancel: core.destroyCancellationToken).Forget();
             else core.CampaignBattleView.FloatDamage(core.CampaignBattleView.effects,at,amount,critical, cancel: core.destroyCancellationToken).Forget();
         }
 
@@ -84,7 +84,7 @@ namespace BattleArena.Presentation
             if (localAxis.sqrMagnitude<.0001f) return;
             float axisLength=localAxis.magnitude;
             float axisAngle=Mathf.Atan2(localAxis.y,localAxis.x)*Mathf.Rad2Deg;
-            var beam = CampaignView.Picture(layer, sheet.name, 0, 0, 1, 1, sheet);
+            var beam = UiWidgets.Picture(layer, sheet.name, 0, 0, 1, 1, sheet);
             var tr = beam.rectTransform;
             tr.pivot = new Vector2(clip.OriginX,clip.OriginY);
             for (float elapsed = 0; elapsed < clip.Duration; elapsed += Time.deltaTime)

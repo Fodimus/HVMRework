@@ -48,7 +48,7 @@ namespace BattleArena.Verification
                 if (++portraits%8==0) yield return null;
             }
             CampaignPlayerCheck.Require(portraits==477 && assignments==2405 && verifiedIcons.Count==1841,"Incomplete art catalog");
-            var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
+            var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>();
             foreach (int id in new[]{562,1018,562})
             {
                 CampaignPlayerCheck.Require(catalog.TryGetFighter(id,out var unit),"Missing shared-ability unit "+id);

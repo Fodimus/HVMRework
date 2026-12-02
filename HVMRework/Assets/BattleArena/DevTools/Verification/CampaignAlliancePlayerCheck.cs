@@ -74,8 +74,8 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Click("Back"); yield return null; CampaignPlayerCheck.Click("Back");
             yield return CampaignPlayerCheck.AwaitButton("Stage" + CampaignPlayerCheck.AllianceStage); CampaignPlayerCheck.Click("Stage" + CampaignPlayerCheck.AllianceStage);
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            yield return CampaignArenaCheck.ArenaWait(() => global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle != null, 12);
-            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            yield return CampaignArenaCheck.ArenaWait(() => global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle != null, 12);
+            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             foreach (var hero in fight.Heroes)
             {
                 float expectedMagic = hero.UnitId == 645 || hero.UnitId == 516 ? 656 : 246;

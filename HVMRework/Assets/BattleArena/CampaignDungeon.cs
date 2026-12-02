@@ -14,8 +14,8 @@ namespace BattleArena
     internal sealed class CampaignDungeon
     {
 
-        readonly CampaignGame core;
-        internal CampaignDungeon(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignDungeon(CampaignScene core) => this.core = core;
         internal int dungeonMilestonePage;
         internal bool dungeonResetOpen;
         internal DungeonBattleResult dungeonResult;
@@ -49,7 +49,7 @@ namespace BattleArena
 
         internal void DrawDungeonHub(string notice)
         {
-            core.current=CampaignGameScreen.Dungeon;
+            core.current=CampaignScreen.Dungeon;
             dungeonResetOpen=false;
             var p=core.progress.Profile;
             var catalog=DungeonCatalog.Load();
@@ -66,7 +66,7 @@ namespace BattleArena
             core.view.DungeonView.ShowDungeonHub(DungeonWalletText(),p.dungeonCoins,p.DungeonProgressComponent.DungeonFloorNumber,
                 catalog.TryGetFloor(p.DungeonProgressComponent.DungeonFloorNumber,out _),p.dungeon?.floorCleared==true,p.teamLevel>=catalog.RequiredTeamLevel,
                 catalog.RequiredTeamLevel,milestones.Skip(dungeonMilestonePage*3).Take(3).ToArray(),dungeonMilestonePage,pages,notice,
-                p.DungeonProgressComponent.DungeonSelectedTeam.Select(core.Portrait).ToArray());
+                p.DungeonProgressComponent.DungeonSelectedTeam.Select(core.HeroCards.Portrait).ToArray());
         }
 
         internal 
@@ -87,7 +87,7 @@ namespace BattleArena
 
         internal Texture2D DungeonRewardIcon(DungeonReward reward)
         {
-            if (reward.Type==1 && ItemCatalog.Load().TryGetItem(reward.ItemId,out var item)) return core.ItemIcon(item);
+            if (reward.Type==1 && ItemCatalog.Load().TryGetItem(reward.ItemId,out var item)) return core.HeroCards.ItemIcon(item);
             if (reward.Type==9) return GameAssets.Load<Texture2D>("BattleArena/Presentation/Interface/LoginEnergy");
             if (reward.Type==21) return GameAssets.Load<Texture2D>("BattleArena/Presentation/Dungeon/Coin");
             return null;
@@ -100,7 +100,7 @@ namespace BattleArena
                 var texture=GameAssets.Load<Texture2D>("BattleArena/Presentation/Dungeon/"+key);
                 if (texture) return texture;
             }
-            return core.Portrait(fighter.UnitId);
+            return core.HeroCards.Portrait(fighter.UnitId);
         }
 
         internal void ShowDungeonGate()
@@ -128,7 +128,7 @@ namespace BattleArena
                 cards.Add(new DungeonEnemyCard {Name=fighter.DisplayName,Level=enemy.Level,Stars=enemy.Stars,
                     HealthFraction=fraction,Portrait=DungeonGatePortrait(floor.GatePortraits[position],fighter)});
             }
-            core.current=CampaignGameScreen.DungeonGate;
+            core.current=CampaignScreen.DungeonGate;
             core.view.DungeonView.ShowDungeonGate(DungeonWalletText(),p.dungeonCoins,floor.Number,floor.EnergyCost,floor.VictoryCoins,
                 cards.ToArray(),p.energy>=floor.EnergyCost);
         }
@@ -139,11 +139,11 @@ namespace BattleArena
             var catalog=DungeonCatalog.Load();
             if (p.teamLevel<catalog.RequiredTeamLevel || p.dungeon?.floorCleared==true ||
                 !catalog.TryGetFloor(p.DungeonProgressComponent.DungeonFloorNumber,out var floor)) { ShowDungeon(); return; }
-            core.current=CampaignGameScreen.DungeonSquad;
+            core.current=CampaignScreen.DungeonSquad;
             dungeonResetOpen=false;
             core.stage=floor.Stage;
             var team=p.DungeonProgressComponent.DungeonSelectedTeam;
-            var cards=core.SquadCards(p);
+            var cards=core.SquadScreen.SquadCards(p);
             foreach(var hero in cards) hero.Selected=Array.IndexOf(team,hero.Id)>=0;
             var hp=cards.Select(h=>p.DungeonProgressComponent.DungeonHeroHealthFraction(h.Id)).ToArray();
             var mp=cards.Select(h=>p.DungeonProgressComponent.DungeonHeroEnergy(h.Id)).ToArray();
@@ -155,7 +155,7 @@ namespace BattleArena
         internal void ToggleDungeonHero(int id)
         {
             var p=core.progress.Profile;
-            if (core.current!=CampaignGameScreen.DungeonSquad || dungeonResetOpen || p.DungeonProgressComponent.DungeonHeroHealthFraction(id)<=0) return;
+            if (core.current!=CampaignScreen.DungeonSquad || dungeonResetOpen || p.DungeonProgressComponent.DungeonHeroHealthFraction(id)<=0) return;
             var team=p.DungeonProgressComponent.DungeonSelectedTeam.ToList();
             if (!team.Remove(id))
             {
@@ -168,7 +168,7 @@ namespace BattleArena
 
         internal void ShowDungeonReset()
         {
-            if (core.current!=CampaignGameScreen.DungeonSquad || dungeonResetOpen) return;
+            if (core.current!=CampaignScreen.DungeonSquad || dungeonResetOpen) return;
             var p=core.progress.Profile;
             dungeonResetOpen=true;
             int price=core.progress.DungeonProgress.DungeonResetCost;
@@ -178,7 +178,7 @@ namespace BattleArena
 
         internal void ResetDungeonTeam(int floor,int revision,int price)
         {
-            if (core.current!=CampaignGameScreen.DungeonSquad || !dungeonResetOpen) return;
+            if (core.current!=CampaignScreen.DungeonSquad || !dungeonResetOpen) return;
             try { core.progress.DungeonProgress.ResetDungeonFloor(floor,revision,price); ShowDungeonSquad(); }
             catch (InvalidOperationException error) { DrawDungeonHub(error.Message); }
         }
@@ -188,8 +188,8 @@ namespace BattleArena
             int floor=core.progress.Profile.attempt.stageId;
             if (!DungeonCatalog.Load().TryGetBattle(floor,out core.stage))
                 throw new InvalidOperationException("Не найден сохранённый этаж Подземелья.");
-            core.current=CampaignGameScreen.DungeonSquad;
-            core.StartBattle();
+            core.current=CampaignScreen.DungeonSquad;
+            core.BattleFlow.StartBattle();
         }
 
         internal void ConcludeDungeon(bool won)
@@ -202,7 +202,7 @@ namespace BattleArena
                 defenders.Select(f=>f.Health).ToArray(),defenders.Select(f=>f.MaxHealth).ToArray(),
                 allies.Select(f=>f.Health).ToArray(),allies.Select(f=>f.MaxHealth).ToArray(),allies.Select(f=>f.Energy).ToArray());
             if (won && core.CampaignArena.OnlineClient.HasIdentity) core.CampaignDungeonLeaderboard.PublishDungeonVictory().Forget();
-            core.current=CampaignGameScreen.DungeonResult;
+            core.current=CampaignScreen.DungeonResult;
             if (won && core.rewardSound) core.sound.PlayOneShot(core.rewardSound,.5f);
             core.view.DungeonView.ShowDungeonBattleResult(DungeonWalletText(),dungeonResult.floor,dungeonResult.victory,dungeonResult.damage,
                 dungeonResult.progress,dungeonResult.coins,dungeonResult.teamExperience,dungeonResult.returnedEnergy);
@@ -210,7 +210,7 @@ namespace BattleArena
 
         internal void ReturnFromDungeonResult()
         {
-            if (core.current!=CampaignGameScreen.DungeonResult) return;
+            if (core.current!=CampaignScreen.DungeonResult) return;
             if (core.progress.Profile.dungeon?.floorCleared==true) ShowDungeonChests("");
             else ShowDungeonGate();
         }
@@ -233,7 +233,7 @@ namespace BattleArena
                 cards[i].Reward=DungeonRewardLabel(reward);
                 cards[i].Icon=DungeonRewardIcon(reward);
             }
-            core.current=CampaignGameScreen.DungeonChests;
+            core.current=CampaignScreen.DungeonChests;
             string pool=string.Join("   ·   ",floor.ChestPool.Select(DungeonRewardLabel).Distinct());
             core.view.DungeonView.ShowDungeonChestRoom(DungeonWalletText(),p.dungeonCoins,floor.Number,cards,opened,
                 catalog.TryGetFloor(floor.Number+1,out _),pool,notice);
@@ -241,21 +241,21 @@ namespace BattleArena
 
         internal void OpenDungeonChest(int floor,int index,int opened)
         {
-            if (core.current!=CampaignGameScreen.DungeonChests) return;
+            if (core.current!=CampaignScreen.DungeonChests) return;
             try { var reward=core.progress.DungeonProgress.OpenDungeonChest(floor,index,opened); ShowDungeonChests("Получено · "+DungeonRewardLabel(reward)); }
             catch (InvalidOperationException error) { ShowDungeonChests(error.Message); }
         }
 
         internal void AdvanceDungeonFloor(int floor)
         {
-            if (core.current!=CampaignGameScreen.DungeonChests) return;
+            if (core.current!=CampaignScreen.DungeonChests) return;
             try { core.progress.DungeonProgress.AdvanceDungeon(floor); dungeonMilestonePage=Math.Max(0,(floor-1)/3); DrawDungeonHub(""); }
             catch (InvalidOperationException error) { ShowDungeonChests(error.Message); }
         }
 
         internal void ClaimDungeonFloorMilestone(int floor)
         {
-            if (core.current!=CampaignGameScreen.Dungeon) return;
+            if (core.current!=CampaignScreen.Dungeon) return;
             try { var prizes=core.progress.DungeonProgress.ClaimDungeonMilestone(floor); DrawDungeonHub("Получено · "+string.Join(", ",prizes.Select(DungeonRewardLabel))); }
             catch (InvalidOperationException error) { DrawDungeonHub(error.Message); }
         }
@@ -264,13 +264,13 @@ namespace BattleArena
         {
             switch(core.current)
             {
-                case CampaignGameScreen.DungeonLeaders: core.CampaignDungeonLeaderboard.dungeonLeaderboardGeneration++; ShowDungeon(); return true;
-                case CampaignGameScreen.Dungeon: core.CampaignQuestsScreen.ReturnFromDungeonHub(); return true;
-                case CampaignGameScreen.DungeonGate: case CampaignGameScreen.DungeonChests: ShowDungeon(); return true;
-                case CampaignGameScreen.DungeonSquad:
+                case CampaignScreen.DungeonLeaders: core.CampaignDungeonLeaderboard.dungeonLeaderboardGeneration++; ShowDungeon(); return true;
+                case CampaignScreen.Dungeon: core.CampaignQuestsScreen.ReturnFromDungeonHub(); return true;
+                case CampaignScreen.DungeonGate: case CampaignScreen.DungeonChests: ShowDungeon(); return true;
+                case CampaignScreen.DungeonSquad:
                     if (dungeonResetOpen) ShowDungeonSquad(); else ShowDungeonGate();
                     return true;
-                case CampaignGameScreen.DungeonResult: ReturnFromDungeonResult(); return true;
+                case CampaignScreen.DungeonResult: ReturnFromDungeonResult(); return true;
                 default: return false;
             }
         }

@@ -7,11 +7,11 @@ namespace BattleArena
     internal sealed class CampaignBagQuantum
     {
 
-        readonly CampaignGame core;
-        internal CampaignBagQuantum(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignBagQuantum(CampaignScene core) => this.core = core;
         internal void ShowQuantumHeroes(int sourceId)
         {
-            if (core.CampaignBag.selectedBagItem != sourceId || (core.current != CampaignGameScreen.Bag && core.current != CampaignGameScreen.QuantumExchange)) return;
+            if (core.CampaignBag.selectedBagItem != sourceId || (core.current != CampaignScreen.Bag && core.current != CampaignScreen.QuantumExchange)) return;
             var recipients = core.progress.QuantumExchange.GetQuantumRecipients(sourceId);
             var profile = core.progress.Profile;
             long stock = profile.GetItemCount(sourceId);
@@ -21,14 +21,14 @@ namespace BattleArena
                 core.CampaignBag.ShowBag(sourceId);
                 return;
             }
-            core.current = CampaignGameScreen.QuantumHeroes;
-            core.view.BagQuantumView.ShowQuantumHeroes(recipients, core.Portrait, selected =>
+            core.current = CampaignScreen.QuantumHeroes;
+            core.view.BagQuantumView.ShowQuantumHeroes(recipients, core.HeroCards.Portrait, selected =>
             {
-                if (core.current != CampaignGameScreen.QuantumHeroes || !ItemCatalog.Load().TryGetItem(selected.Hero.SoulStoneId, out var product)) return;
-                core.current = CampaignGameScreen.QuantumExchange;
-                core.view.BagQuantumView.ShowQuantumExchange(source, product, selected, stock, core.ItemIcon, quantity =>
+                if (core.current != CampaignScreen.QuantumHeroes || !ItemCatalog.Load().TryGetItem(selected.Hero.SoulStoneId, out var product)) return;
+                core.current = CampaignScreen.QuantumExchange;
+                core.view.BagQuantumView.ShowQuantumExchange(source, product, selected, stock, core.HeroCards.ItemIcon, quantity =>
                 {
-                    if (core.current != CampaignGameScreen.QuantumExchange) return false;
+                    if (core.current != CampaignScreen.QuantumExchange) return false;
                     try
                     {
                         core.progress.QuantumExchange.ExchangeQuantum(sourceId, selected.Hero.UnitId, quantity, stock, revision);

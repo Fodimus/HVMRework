@@ -16,8 +16,8 @@ namespace BattleArena.Presentation
     internal sealed class ArenaChestView
     {
 
-        readonly CampaignView core;
-        internal ArenaChestView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal ArenaChestView(CampaignCanvas core) => this.core = core;
         public event Action<int> ArenaChestSlotRequested;
         public  Action<bool> ArenaChestAutoRequested;
         internal         readonly Text[] dockClocks=new Text[5];
@@ -32,9 +32,9 @@ namespace BattleArena.Presentation
 
         internal Text DrawArenaSoulBar(RectTransform root,NetworkArenaSoulState state,float x,float y,float width,float height,string label)
         {
-            CampaignView.Box(root,"SoulBar",x,y,width,height,new Color32(28,48,65,255));
+            UiWidgets.Box(root,"SoulBar",x,y,width,height,new Color32(28,48,65,255));
             float fill=state.required>0?Mathf.Clamp01(state.progress/(float)state.required):0;
-            if(fill>0) CampaignView.Box(root,"SoulFill",x+1,y+1,(width-2)*fill,height-2,new Color32(206,134,30,255));
+            if(fill>0) UiWidgets.Box(root,"SoulFill",x+1,y+1,(width-2)*fill,height-2,new Color32(206,134,30,255));
             core.ArenaMapView.ArenaArt(root,"Soul",x-4,y-2,height+4,height+4);
             return core.FirstEpisodePart.EpisodeModalText(root,"SoulProgress",label,x+8,y,width-8,height,10);
         }
@@ -42,19 +42,19 @@ namespace BattleArena.Presentation
         public void ShowArenaSoulChest(NetworkArenaSoulState state,long now,string notice,bool busy,Action refresh,Action reserve)
         {
             var root=(RectTransform)core.screen.Find("ArenaMap");
-            float width=CampaignView.Width/FirstEpisodePart.EpisodeScale;
-            var overlay=CampaignView.Area(root,"SoulChestDetail",0,0,width,320);
+            float width=CampaignCanvas.Width/FirstEpisodePart.EpisodeScale;
+            var overlay=UiWidgets.Area(root,"SoulChestDetail",0,0,width,320);
             Action close=()=>core.BackRequested?.Invoke();
-            var shade=CampaignView.Box(overlay,"Shade",0,0,width,320,new Color32(9,17,27,136));
-            CampaignView.ActionOn(shade,close,true).transition=Selectable.Transition.None;
-            var panel=CampaignView.Area(overlay,"SoulPanel",Mathf.Clamp(width-453,4,width-284),59,280,171);
-            CampaignView.Box(panel,"SoulPanelBacking",1,1,278,169,new Color32(29,66,88,254)).raycastTarget=true;
+            var shade=UiWidgets.Box(overlay,"Shade",0,0,width,320,new Color32(9,17,27,136));
+            UiWidgets.ActionOn(shade,close,true).transition=Selectable.Transition.None;
+            var panel=UiWidgets.Area(overlay,"SoulPanel",Mathf.Clamp(width-453,4,width-284),59,280,171);
+            UiWidgets.Box(panel,"SoulPanelBacking",1,1,278,169,new Color32(29,66,88,254)).raycastTarget=true;
             core.ArenaMapView.ArenaArt(panel,"Panel",0,0,280,171).raycastTarget=true;
             core.FirstEpisodePart.EpisodeModalText(panel,"SoulTitle","Сундук душ",24,2,232,18,14);
             var cross=core.FirstEpisodePart.EpisodeArt(panel,"CloseButton",253,3,23,23);
             core.FirstEpisodePart.EpisodeArt(panel,"Cross",258,7,14,15);
             core.FirstEpisodePart.EpisodeClick(panel,"SoulClose",253,3,23,23,close,face:cross);
-            CampaignView.Picture(panel,"SoulChestArt",7,31,68,64,LeagueChestIcon(3));
+            UiWidgets.Picture(panel,"SoulChestArt",7,31,68,64,LeagueChestIcon(3));
             soulClock=null;
             string body=notice;
             if(string.IsNullOrEmpty(body))
@@ -76,7 +76,7 @@ namespace BattleArena.Presentation
                 {
                     var last=state.reserved[held-1];
                     core.FirstEpisodePart.EpisodeModalText(panel,"SoulSealed",$"Запечатано: {held}. Последний сундук — лига {last.level}. Предметы ещё не выданы.",
-                        10,116,260,26,10,TextAnchor.MiddleCenter,CampaignView.Gold);
+                        10,116,260,26,10,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
                 }
                 if(state.progress>=state.required && state.available>0)
                     core.GameWindowsPart.WindowButton(panel,"SoulReserve","Сохранить сундук","Green",116,143,153,24,reserve,!busy);
@@ -118,11 +118,11 @@ namespace BattleArena.Presentation
         }
 
         internal RawImage ChestDockArt(RectTransform root,string name,float x,float y,float w,float h) =>
-            CampaignView.Picture(root,name,x,y,w,h,GameAssets.Load<Texture2D>("BattleArena/ChestDock/"+name));
+            UiWidgets.Picture(root,name,x,y,w,h,GameAssets.Load<Texture2D>("BattleArena/ChestDock/"+name));
 
         internal IllustrationMotionGraphic ChestMotion(RectTransform parent,string name,string art,string motion,float x,float y,float w,float h)
         {
-            var graphic=CampaignView.Area(parent,name,x,y,w,h).gameObject.AddComponent<IllustrationMotionGraphic>();
+            var graphic=UiWidgets.Area(parent,name,x,y,w,h).gameObject.AddComponent<IllustrationMotionGraphic>();
             graphic.raycastTarget=false;
             PlayChestMotion(graphic,art,motion);
             return graphic;
@@ -138,7 +138,7 @@ namespace BattleArena.Presentation
 
         internal void DrawArenaChestSlot(RectTransform dock,NetworkArenaChestState state,int slot,long now,bool enabled)
         {
-            var cell=CampaignView.Area(dock,"ChestSlot"+slot,86+slot*62,6,60,82);
+            var cell=UiWidgets.Area(dock,"ChestSlot"+slot,86+slot*62,6,60,82);
             var status=ArenaChestSlots.Read(state,slot,now);
             var chest=ArenaChestSlots.At(state,slot);
             string skin=status switch { ChestSlotState.Empty=>"Empty",ChestSlotState.Locked=>"Locked",
@@ -154,7 +154,7 @@ namespace BattleArena.Presentation
             if(status==ChestSlotState.Locked)
             {
                 ChestDockArt(cell,"ShadowChest",9,6,40,41);
-                core.FirstEpisodePart.EpisodeModalText(cell,"Privilege","Активируйте\nпривилегии",1,49,58,30,10,TextAnchor.MiddleCenter,CampaignView.Gold);
+                core.FirstEpisodePart.EpisodeModalText(cell,"Privilege","Активируйте\nпривилегии",1,49,58,30,10,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
             }
             else
             {
@@ -163,7 +163,7 @@ namespace BattleArena.Presentation
                 ChestMotion(cell,"ChestModel",ArenaChestSlots.Type(chest.typeId).art,ready?"Ready":"Static",6,top,48,48);
                 if(status==ChestSlotState.Opening)
                 {
-                    var header=CampaignView.Area(cell,"OpeningHeader",1,1,58,18);
+                    var header=UiWidgets.Area(cell,"OpeningHeader",1,1,58,18);
                     header.gameObject.AddComponent<RectMask2D>();
                     ChestDockArt(header,"Empty",0,0,58,18).color=new Color32(96,156,184,255);
                     ChestMotion(header,"PanelGlint","Glint","Loop",0,0,58,18);
@@ -178,7 +178,7 @@ namespace BattleArena.Presentation
                     bool available=status==ChestSlotState.Sealed;
                     if(available) ChestDockArt(cell,"Empty",1,1,58,20).color=new Color32(48,113,146,255);
                     core.FirstEpisodePart.EpisodeModalText(cell,"State",available?"Нажмите, чтобы открыть":"Закрыт",2,1,56,available?18:13,9);
-                    core.FirstEpisodePart.EpisodeModalText(cell,"Duration",ShortChestTime(ArenaChestSlots.Seconds(chest,now)),3,available?19:64,54,13,10,TextAnchor.MiddleCenter,CampaignView.Gold);
+                    core.FirstEpisodePart.EpisodeModalText(cell,"Duration",ShortChestTime(ArenaChestSlots.Seconds(chest,now)),3,available?19:64,54,13,10,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
                     core.FirstEpisodePart.EpisodeModalText(cell,"Level","Уровень "+chest.level,3,available?66:54,54,13,10,TextAnchor.MiddleCenter,FirstEpisodePart.EpisodeIce);
                 }
             }
@@ -196,11 +196,11 @@ namespace BattleArena.Presentation
         internal RectTransform ChestOverlay(string id,string art,int height,Action close)
         {
             var root=(RectTransform)core.screen.Find("ArenaMap");
-            float w=CampaignView.Width/FirstEpisodePart.EpisodeScale;
-            var overlay=CampaignView.Area(root,id,0,0,w,320);
-            var shade=CampaignView.Box(overlay,"Shade",0,0,w,320,new Color32(9,17,27,143));
-            CampaignView.ActionOn(shade,close,true).transition=Selectable.Transition.None;
-            var panel=CampaignView.Area(overlay,"Card",(w-258)/2,(320-height)/2,258,height);
+            float w=CampaignCanvas.Width/FirstEpisodePart.EpisodeScale;
+            var overlay=UiWidgets.Area(root,id,0,0,w,320);
+            var shade=UiWidgets.Box(overlay,"Shade",0,0,w,320,new Color32(9,17,27,143));
+            UiWidgets.ActionOn(shade,close,true).transition=Selectable.Transition.None;
+            var panel=UiWidgets.Area(overlay,"Card",(w-258)/2,(320-height)/2,258,height);
             ChestDockArt(panel,art,0,0,258,height).raycastTarget=true;
             var cross=core.FirstEpisodePart.EpisodeArt(panel,"CloseButton",230,3,25,26);
             core.FirstEpisodePart.EpisodeArt(panel,"Cross",235,7,15,16);
@@ -234,7 +234,7 @@ namespace BattleArena.Presentation
                 x+=65;
             }
             core.FirstEpisodePart.EpisodeModalText(p,"Contents","Случайные предметы",6,94,246,17,11,TextAnchor.MiddleCenter,FirstEpisodePart.EpisodeIce);
-            detailCountdown=core.FirstEpisodePart.EpisodeModalText(p,"ChestTime","",7,114,244,18,11,TextAnchor.MiddleCenter,CampaignView.Gold);
+            detailCountdown=core.FirstEpisodePart.EpisodeModalText(p,"ChestTime","",7,114,244,18,11,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
             detailChest=chest;
             detailState=status;
             detailGems=gems;
@@ -265,20 +265,20 @@ namespace BattleArena.Presentation
         public void ShowChestReceipt(int slot,int type,int level,(string Name,int Amount,Texture2D Icon,ItemDefinition Item)[] items,
             long gold,long gems,long coins,Action close)
         {
-            float w=CampaignView.Width/FirstEpisodePart.EpisodeScale;
+            float w=CampaignCanvas.Width/FirstEpisodePart.EpisodeScale;
             var root=(RectTransform)core.screen.Find("ArenaMap");
-            var overlay=CampaignView.Area(root,"ArenaChestReceipt",0,0,w,320);
+            var overlay=UiWidgets.Area(root,"ArenaChestReceipt",0,0,w,320);
             var background=GameAssets.Load<Texture2D>("BattleArena/ChestDock/Opening");
             float fill=Mathf.Max(w/background.width,320f/background.height);
             float bw=background.width*fill,bh=background.height*fill;
-            CampaignView.Picture(overlay,"OpeningBackdrop",(w-bw)/2,(320-bh)/2,bw,bh,background).raycastTarget=true;
+            UiWidgets.Picture(overlay,"OpeningBackdrop",(w-bw)/2,(320-bh)/2,bw,bh,background).raycastTarget=true;
             float scale=Mathf.Min(1f,w/480f);
-            var p=CampaignView.Area(overlay,"Window",(w-480*scale)/2,(320-320*scale)/2,480,320);
+            var p=UiWidgets.Area(overlay,"Window",(w-480*scale)/2,(320-320*scale)/2,480,320);
             p.localScale=Vector3.one*scale;
             void Wallet(string name,long amount,float x,Texture2D icon)
             {
                 core.ArenaMapView.ArenaArt(overlay,"Panel",x,0,105,26);
-                CampaignView.Picture(overlay,name+"Icon",x+80,4,22,18,icon,true);
+                UiWidgets.Picture(overlay,name+"Icon",x+80,4,22,18,icon,true);
                 core.FirstEpisodePart.EpisodeModalText(overlay,name,amount.ToString("N0"),x+4,2,73,20,12,TextAnchor.MiddleRight);
             }
             Wallet("Gold",gold,0,GameAssets.Load<Texture2D>("BattleArena/ChestDock/gold"));
@@ -293,7 +293,7 @@ namespace BattleArena.Presentation
             var chest=ChestMotion(p,"OpenedChest",art,"Opening",0,0,160,160);
             const int cols=8;
             int rows=(items.Length+cols-1)/cols;
-            var scroll=core.Scroll(p,"ChestLoot",4,118,472,124,Math.Max(124,rows*58));
+            var scroll=core.UiWidgets.Scroll(p,"ChestLoot",4,118,472,124,Math.Max(124,rows*58));
             var tip=core.FirstEpisodePart.EpisodeModalText(p,"RewardLabel","",35,241,300,28,12,TextAnchor.MiddleCenter,FirstEpisodePart.EpisodeIce);
             for(int i=0;i<items.Length;i++)
             {
@@ -301,9 +301,9 @@ namespace BattleArena.Presentation
                 int col=i%cols, row=i/cols;
                 int n=Math.Min(cols,items.Length-row*cols);
                 float x=(472-n*55)/2+col*55, y=row*58;
-                var tile=CampaignView.Area(scroll.content,"Reward"+i,x,y,51,56);
+                var tile=UiWidgets.Area(scroll.content,"Reward"+i,x,y,51,56);
                 if(item.Item!=null) core.BagSaleView.InventoryIcon(tile,0,5,item.Item,item.Icon);
-                else if(item.Icon) CampaignView.Picture(tile,"Icon",0,2,51,51,item.Icon,true);
+                else if(item.Icon) UiWidgets.Picture(tile,"Icon",0,2,51,51,item.Icon,true);
                 core.FirstEpisodePart.EpisodeModalText(tile,"Amount","×"+item.Amount.ToString("N0"),1,36,48,18,11,TextAnchor.MiddleRight);
                 core.FirstEpisodePart.EpisodeClick(tile,"InspectChestReward"+i,0,0,51,56,()=>tip.text=item.Name);
             }

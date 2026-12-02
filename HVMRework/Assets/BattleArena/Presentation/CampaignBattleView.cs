@@ -13,8 +13,8 @@ namespace BattleArena.Presentation
     internal sealed class CampaignBattleView
     {
 
-        readonly CampaignView core;
-        internal CampaignBattleView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal CampaignBattleView(CampaignCanvas core) => this.core = core;
 
         internal readonly List<BattleToken> allied = new List<BattleToken>();
         internal readonly List<BattleToken> hostile = new List<BattleToken>();
@@ -33,12 +33,12 @@ namespace BattleArena.Presentation
         {
             if (card==null) return null;
             string prefix=isAlly ? "Pet" : "EnemyPet";
-            var panel=CampaignView.Box(core.screen,prefix+"CombatPanel",isAlly ? 18 : CampaignView.Width-302,89,284,73,CampaignView.Navy).rectTransform;
-            CampaignView.Picture(panel,"Portrait",5,5,63,63,card.Portrait,true);
-            core.Label(panel,prefix+"CombatName",card.Name,77,3,199,31,20,isAlly ? CampaignView.Gold : CampaignView.Paper,bold:true);
+            var panel=UiWidgets.Box(core.screen,prefix+"CombatPanel",isAlly ? 18 : CampaignCanvas.Width-302,89,284,73,CampaignCanvas.Navy).rectTransform;
+            UiWidgets.Picture(panel,"Portrait",5,5,63,63,card.Portrait,true);
+            core.UiWidgets.Label(panel,prefix+"CombatName",card.Name,77,3,199,31,20,isAlly ? CampaignCanvas.Gold : CampaignCanvas.Paper,bold:true);
             bool twoLines=card.Clock?.Contains("\n")==true;
-            var display=new CompanionDisplay {Clock=core.Label(panel,prefix+"CombatClock","",77,twoLines ? 29 : 34,199,
-                twoLines ? 42 : 32,twoLines ? 15 : 18,CampaignView.Paper)};
+            var display=new CompanionDisplay {Clock=core.UiWidgets.Label(panel,prefix+"CombatClock","",77,twoLines ? 29 : 34,199,
+                twoLines ? 42 : 32,twoLines ? 15 : 18,CampaignCanvas.Paper)};
             core.PetEffectsPart.AddPetFigure(display,card.Id,isAlly,prefix+"Figure");
             return display;
         }
@@ -52,10 +52,10 @@ namespace BattleArena.Presentation
             var plate=card.TargetIndex>=0 && card.TargetIndex<tokens.Count ? tokens[card.TargetIndex].Plate : null;
             if (display.Marker && display.Marker.parent!=plate) { Drop(display.Marker); display.Marker=null; }
             if (display.Marker || !plate) return;
-            display.Marker=CampaignView.Box(plate,isAlly ? "PetMineMarker" : "EnemyPetMineMarker",0,-44,44,44,isAlly ? CampaignView.Gold : CampaignView.HealthRed).rectTransform;
+            display.Marker=UiWidgets.Box(plate,isAlly ? "PetMineMarker" : "EnemyPetMineMarker",0,-44,44,44,isAlly ? CampaignCanvas.Gold : CampaignCanvas.HealthRed).rectTransform;
             var icon=core.Art("Pets/Mine");
-            if (icon) CampaignView.Picture(display.Marker,"Icon",2,2,40,40,icon,true);
-            else core.Label(display.Marker,"Mine","!",2,2,40,40,26,CampaignView.Navy,TextAnchor.MiddleCenter,true);
+            if (icon) UiWidgets.Picture(display.Marker,"Icon",2,2,40,40,icon,true);
+            else core.UiWidgets.Label(display.Marker,"Mine","!",2,2,40,40,26,CampaignCanvas.Navy,TextAnchor.MiddleCenter,true);
         }
 
         public void ShowPetMineBlast(bool targetAllied,int index)
@@ -70,7 +70,7 @@ namespace BattleArena.Presentation
         {
             var layer=effects;
             int wave=drawnWave;
-            var effect=CampaignView.Picture(layer,effectName,0,0,210,148,texture);
+            var effect=UiWidgets.Picture(layer,effectName,0,0,210,148,texture);
             effect.rectTransform.pivot=new Vector2(.5f,.5f);
             effect.rectTransform.anchoredPosition=new Vector2(carrier.StartX,-carrier.StartY);
             const float duration=.6f;
@@ -93,10 +93,10 @@ namespace BattleArena.Presentation
                 core.EpisodeBattlePart.episodeHud = page.CampaignHud || page.ArenaOpponent!=null;
                 core.Open("Battle");
                 battleFieldKey=null;
-                backdropImage=CampaignView.Picture(core.screen,"Battlefield",0,0,CampaignView.Width,CampaignView.Height,null);
-                companionLayer=CampaignView.Area(core.screen,"Companions",0,0,CampaignView.Width,CampaignView.Height);
-                fieldLayer=CampaignView.Area(core.screen,"Combatants",0,0,CampaignView.Width,CampaignView.Height);
-                plateLayer=CampaignView.Area(core.screen,"CombatantStatus",0,0,CampaignView.Width,CampaignView.Height);
+                backdropImage=UiWidgets.Picture(core.screen,"Battlefield",0,0,CampaignCanvas.Width,CampaignCanvas.Height,null);
+                companionLayer=UiWidgets.Area(core.screen,"Companions",0,0,CampaignCanvas.Width,CampaignCanvas.Height);
+                fieldLayer=UiWidgets.Area(core.screen,"Combatants",0,0,CampaignCanvas.Width,CampaignCanvas.Height);
+                plateLayer=UiWidgets.Area(core.screen,"CombatantStatus",0,0,CampaignCanvas.Width,CampaignCanvas.Height);
                 alliedPet=PetDisplay(page.AllyPet,true);
                 hostilePet=PetDisplay(page.EnemyPet,false);
                 if (page.ArenaOpponent!=null)
@@ -109,34 +109,34 @@ namespace BattleArena.Presentation
                 }
                 else
                 {
-                var header=CampaignView.Box(core.screen,"BattleHeader",0,0,CampaignView.Width,75,CampaignView.Navy).rectTransform;
-                CampaignView.Box(header,"Border",0,73,CampaignView.Width,2,CampaignView.Brass);
-                core.Label(header,"Stage",page.StageName,31,7,589,59,32,CampaignView.Paper,TextAnchor.MiddleLeft,true);
-                waveText=core.Label(header,"Wave","",582,10,276,54,25,CampaignView.Gold,TextAnchor.MiddleCenter,true);
-                scoreText=page.Score == null ? null : core.Label(header,"HydraSouls","",864,10,220,54,22,CampaignView.Gold,TextAnchor.MiddleCenter,true);
+                var header=UiWidgets.Box(core.screen,"BattleHeader",0,0,CampaignCanvas.Width,75,CampaignCanvas.Navy).rectTransform;
+                UiWidgets.Box(header,"Border",0,73,CampaignCanvas.Width,2,CampaignCanvas.Brass);
+                core.UiWidgets.Label(header,"Stage",page.StageName,31,7,589,59,32,CampaignCanvas.Paper,TextAnchor.MiddleLeft,true);
+                waveText=core.UiWidgets.Label(header,"Wave","",582,10,276,54,25,CampaignCanvas.Gold,TextAnchor.MiddleCenter,true);
+                scoreText=page.Score == null ? null : core.UiWidgets.Label(header,"HydraSouls","",864,10,220,54,22,CampaignCanvas.Gold,TextAnchor.MiddleCenter,true);
                 bossHealthText=null;
                 if (page.BossHealth != null)
                 {
-                    var status=CampaignView.Box(core.screen,"HydraHealth",CampaignView.Width-285,89,256,44,CampaignView.Navy).rectTransform;
-                    bossHealthText=core.Label(status,"Value","",6,0,244,44,19,CampaignView.Paper,TextAnchor.MiddleCenter,true);
+                    var status=UiWidgets.Box(core.screen,"HydraHealth",CampaignCanvas.Width-285,89,256,44,CampaignCanvas.Navy).rectTransform;
+                    bossHealthText=core.UiWidgets.Label(status,"Value","",6,0,244,44,19,CampaignCanvas.Paper,TextAnchor.MiddleCenter,true);
                 }
-                timerText=core.Label(header,"Timer","",1021,9,382,55,27,CampaignView.Paper,TextAnchor.MiddleRight,true);
+                timerText=core.UiWidgets.Label(header,"Timer","",1021,9,382,55,27,CampaignCanvas.Paper,TextAnchor.MiddleRight,true);
                 if (page.Replay)
-                    core.ActionButton(header,"TournamentReplayExit","К таблице",1008,15,177,42,()=>core.ArenaView.ArenaReturn?.Invoke());
+                    core.UiWidgets.ActionButton(header,"TournamentReplayExit","К таблице",1008,15,177,42,()=>core.ArenaView.ArenaReturn?.Invoke());
                 else if (page.ArenaOpponent != null)
-                    core.ActionButton(header,"ArenaForfeit","Сдаться",1008,15,177,42,()=>core.ArenaView.ArenaForfeit?.Invoke());
-                var hud=CampaignView.Box(core.screen,"BattleControls",0,635,CampaignView.Width,175,CampaignView.Navy).rectTransform;
-                CampaignView.Box(hud,"Border",0,0,CampaignView.Width,3,CampaignView.Brass);
-                actionText=core.Label(hud,"Action","",20,4,1400,40,20,CampaignView.Muted,TextAnchor.MiddleCenter);
-                abilities=CampaignView.Area(hud,"Ultimates",24,45,1392,130);
+                    core.UiWidgets.ActionButton(header,"ArenaForfeit","Сдаться",1008,15,177,42,()=>core.ArenaView.ArenaForfeit?.Invoke());
+                var hud=UiWidgets.Box(core.screen,"BattleControls",0,635,CampaignCanvas.Width,175,CampaignCanvas.Navy).rectTransform;
+                UiWidgets.Box(hud,"Border",0,0,CampaignCanvas.Width,3,CampaignCanvas.Brass);
+                actionText=core.UiWidgets.Label(hud,"Action","",20,4,1400,40,20,CampaignCanvas.Muted,TextAnchor.MiddleCenter);
+                abilities=UiWidgets.Area(hud,"Ultimates",24,45,1392,130);
                 }
-                effects=CampaignView.Area(core.screen,"Feedback",0,0,CampaignView.Width,CampaignView.Height);
+                effects=UiWidgets.Area(core.screen,"Feedback",0,0,CampaignCanvas.Width,CampaignCanvas.Height);
                 allied.Clear();hostile.Clear();
             }
             else if (drawnWave != page.Wave)
             {
                 Drop(effects);
-                effects=CampaignView.Area(core.screen,"Feedback",0,0,CampaignView.Width,CampaignView.Height);
+                effects=UiWidgets.Area(core.screen,"Feedback",0,0,CampaignCanvas.Width,CampaignCanvas.Height);
             }
             string field=string.IsNullOrEmpty(page.BackgroundKey)?"bg_ch_forest":page.BackgroundKey;
             if(battleFieldKey!=field)
@@ -147,7 +147,7 @@ namespace BattleArena.Presentation
                 backdropImage.enabled=tex!=null;
                 if(tex)
                 {
-                    float crop=Mathf.Clamp01(CampaignView.Width/CampaignView.Height*tex.height/tex.width);
+                    float crop=Mathf.Clamp01(CampaignCanvas.Width/CampaignCanvas.Height*tex.height/tex.width);
                     backdropImage.uvRect=new Rect((1-crop)/2,0,crop,1);
                 }
             }
@@ -165,7 +165,7 @@ namespace BattleArena.Presentation
             bool newEnemies = newBattle || drawnWave!=page.Wave || !Matches(hostile,enemies);
             if(newAllies) BuildTeam(allied,allies,true,page.FirstEpisode);
             else if (drawnWave != page.Wave)
-                foreach (var token in allied) token.Figure?.CampaignViewActorMotion.ResetTravel();
+                foreach (var token in allied) token.Figure?.CanvasActorMotion.ResetTravel();
             if(newEnemies) BuildTeam(hostile,enemies,false);
             if(newAllies || newEnemies) core.BattleFigureAnimation.ReleaseUnusedFigureSheets(false);
             drawnWave=page.Wave;
@@ -238,43 +238,43 @@ namespace BattleArena.Presentation
                     float stature=!isAllied && unit.Id==19 ? 1.2f : 1;
                     bodyHeight=core.screen.rect.height*.245f*unit.VisualScale*stature;
                 }
-                var root=CampaignView.Area(fieldLayer,(isAllied?"Ally":"Enemy")+i,centerX-tileWidth/2,top,tileWidth,bodyHeight+49);
-                var visual=CampaignView.Area(root,"Actor",0,0,tileWidth,bodyHeight+49);
+                var root=UiWidgets.Area(fieldLayer,(isAllied?"Ally":"Enemy")+i,centerX-tileWidth/2,top,tileWidth,bodyHeight+49);
+                var visual=UiWidgets.Area(root,"Actor",0,0,tileWidth,bodyHeight+49);
                 var figure=core.BattleFigureAnimation.Figure(visual,unit.Id,unit.FigureForm,!isAllied,tileWidth/2,bodyHeight+45,bodyHeight,i*.23f,
                     firstEpisodeLook || unit.StarterCostume);
                 // Wave opponents are already standing when the camera reaches them.
                 // A separate birth clip belongs to an actual in-battle summon.
-                if (unit.SummonInstance!=0 && unit.Health>0) figure?.CampaignViewActorMotion.PlayReaction("birth");
+                if (unit.SummonInstance!=0 && unit.Health>0) figure?.CanvasActorMotion.PlayReaction("birth");
                 RawImage photo=null;
                 if(figure==null)
                 {
                     float portraitSize = size * unit.VisualScale;
-                    photo=core.Portrait(visual,(tileWidth-portraitSize)/2,40+bodyHeight-baseHeight+size-portraitSize,portraitSize,unit.Portrait);
+                    photo=core.UiWidgets.Portrait(visual,(tileWidth-portraitSize)/2,40+bodyHeight-baseHeight+size-portraitSize,portraitSize,unit.Portrait);
                 }
-                var plate=CampaignView.Area(plateLayer,(isAllied?"AllyStatus":"EnemyStatus")+i,centerX-tileWidth/2,top,tileWidth,40);
-                var banner=CampaignView.Box(plate,"NamePlate",0,0,tileWidth,26,CampaignView.Panel).rectTransform;
-                var title=core.Label(banner,"Name",unit.Name,3,0,tileWidth-6,25,17,CampaignView.Paper,TextAnchor.MiddleCenter,true);
+                var plate=UiWidgets.Area(plateLayer,(isAllied?"AllyStatus":"EnemyStatus")+i,centerX-tileWidth/2,top,tileWidth,40);
+                var banner=UiWidgets.Box(plate,"NamePlate",0,0,tileWidth,26,CampaignCanvas.Panel).rectTransform;
+                var title=core.UiWidgets.Label(banner,"Name",unit.Name,3,0,tileWidth-6,25,17,CampaignCanvas.Paper,TextAnchor.MiddleCenter,true);
                 float barWidth=tileWidth-8;
                 float barTop=26;
-                var hBack=CampaignView.Box(plate,"Health",4,barTop,barWidth,9,CampaignView.Navy).rectTransform;
-                var hp=CampaignView.Box(hBack,"Fill",0,0,barWidth,9,isAllied?CampaignView.HealthGreen:CampaignView.HealthRed).rectTransform;
-                var eBack=CampaignView.Box(plate,"Energy",4,barTop+10,barWidth,4,CampaignView.Navy).rectTransform;
-                var en=CampaignView.Box(eBack,"Fill",0,0,barWidth,4,CampaignView.EnergyBlue).rectTransform;
+                var hBack=UiWidgets.Box(plate,"Health",4,barTop,barWidth,9,CampaignCanvas.Navy).rectTransform;
+                var hp=UiWidgets.Box(hBack,"Fill",0,0,barWidth,9,isAllied?CampaignCanvas.HealthGreen:CampaignCanvas.HealthRed).rectTransform;
+                var eBack=UiWidgets.Box(plate,"Energy",4,barTop+10,barWidth,4,CampaignCanvas.Navy).rectTransform;
+                var en=UiWidgets.Box(eBack,"Fill",0,0,barWidth,4,CampaignCanvas.EnergyBlue).rectTransform;
                 var token=new BattleToken{Id=unit.Id,SummonInstance=unit.SummonInstance,FigureForm=unit.FigureForm,
                     FormationIndex=unit.SummonInstance!=0 ? unit.SummonerIndex : i,
                     Root=root,Actor=visual,Plate=plate,Photo=photo,Figure=figure,Name=title,HpFill=hp,EnergyFill=en,
                     BarWidth=barWidth,StartX=centerX,StartY=top+45+bodyHeight*.48f,LastHealth=unit.Health,BodyHeight=bodyHeight,
                     DesiredX=centerX,Foot=top+45+bodyHeight};
-                token.MovementStatus=core.Label(plate,"PetMovementStatus","",0,41,tileWidth,22,15,CampaignView.Paper,TextAnchor.MiddleCenter,true);
+                token.MovementStatus=core.UiWidgets.Label(plate,"PetMovementStatus","",0,41,tileWidth,22,15,CampaignCanvas.Paper,TextAnchor.MiddleCenter,true);
                 token.MovementStatus.gameObject.AddComponent<Shadow>().effectDistance=new Vector2(1.5f,-1.5f);
                 token.MovementStatus.gameObject.SetActive(false);
-                token.StunStatus=core.Label(plate,"StunStatus","Оглушение",0,-28,tileWidth,26,17,CampaignView.Gold,TextAnchor.MiddleCenter,true);
+                token.StunStatus=core.UiWidgets.Label(plate,"StunStatus","Оглушение",0,-28,tileWidth,26,17,CampaignCanvas.Gold,TextAnchor.MiddleCenter,true);
                 token.StunStatus.gameObject.AddComponent<Shadow>().effectDistance=new Vector2(1.5f,-1.5f);
                 token.StunStatus.gameObject.SetActive(unit.Stunned);
                 if (core.EpisodeBattlePart.episodeHud) core.EpisodeBattlePart.BuildEpisodePlate(token, unit, isAllied);
                 if(isAllied && unit.SummonInstance==0)
                 {
-                    token.Ready=core.Label(plate,"UltimateReady","УЛЬТА ГОТОВА",0,-28,tileWidth,26,15,CampaignView.Gold,TextAnchor.MiddleCenter,true);
+                    token.Ready=core.UiWidgets.Label(plate,"UltimateReady","УЛЬТА ГОТОВА",0,-28,tileWidth,26,15,CampaignCanvas.Gold,TextAnchor.MiddleCenter,true);
                     token.Ready.gameObject.AddComponent<Shadow>().effectDistance=new Vector2(1.5f,-1.5f);
                     if (core.EpisodeBattlePart.episodeHud) core.EpisodeBattlePart.BuildEpisodeCard(token,unit,cards,commandCount);
                     else BuildAbility(token,unit,i,commandCount);
@@ -288,18 +288,18 @@ namespace BattleArena.Presentation
         {
             float w=Mathf.Min(260,1392f/Mathf.Max(count,1))-7;
             float x=(1392-count*(w+7))/2+index*(w+7);
-            var item=CampaignView.Box(abilities,"Ultimate"+card.Id,x,2,w,104,CampaignView.PanelLight);
+            var item=UiWidgets.Box(abilities,"Ultimate"+card.Id,x,2,w,104,CampaignCanvas.PanelLight);
             var host=item.rectTransform;
             float portrait=Mathf.Min(74,w*.31f);
-            core.Portrait(host,3,9,portrait,card.Portrait);
+            core.UiWidgets.Portrait(host,3,9,portrait,card.Portrait);
             float left=portrait+8, texts=Mathf.Max(20,w-left-7);
-            core.Label(host,"Name",card.Name,left,4,texts,30,21,CampaignView.Paper,TextAnchor.MiddleLeft,true);
-            token.AbilityText=core.Label(host,"Skill",card.UltimateName,left,34,texts,29,17,CampaignView.Gold,TextAnchor.MiddleLeft,true);
-            token.HpText=core.Label(host,"Health","",left,64,texts,25,15,CampaignView.Muted);
+            core.UiWidgets.Label(host,"Name",card.Name,left,4,texts,30,21,CampaignCanvas.Paper,TextAnchor.MiddleLeft,true);
+            token.AbilityText=core.UiWidgets.Label(host,"Skill",card.UltimateName,left,34,texts,29,17,CampaignCanvas.Gold,TextAnchor.MiddleLeft,true);
+            token.HpText=core.UiWidgets.Label(host,"Health","",left,64,texts,25,15,CampaignCanvas.Muted);
             token.AbilityWidth=w-12;
-            var meter=CampaignView.Box(host,"Energy",6,94,token.AbilityWidth,5,CampaignView.Navy).rectTransform;
-            token.AbilityEnergy=CampaignView.Box(meter,"Fill",0,0,token.AbilityWidth,5,CampaignView.EnergyBlue).rectTransform;
-            token.Ability=CampaignView.ActionOn(item,()=>core.UltimateRequested?.Invoke(card.Id),card.CanUltimate);
+            var meter=UiWidgets.Box(host,"Energy",6,94,token.AbilityWidth,5,CampaignCanvas.Navy).rectTransform;
+            token.AbilityEnergy=UiWidgets.Box(meter,"Fill",0,0,token.AbilityWidth,5,CampaignCanvas.EnergyBlue).rectTransform;
+            token.Ability=UiWidgets.ActionOn(item,()=>core.UltimateRequested?.Invoke(card.Id),card.CanUltimate);
         }
 
         internal static void Fill(RectTransform rect,float value,float max,float width)
@@ -321,7 +321,7 @@ namespace BattleArena.Presentation
                 if (t.EnergyFill) Fill(t.EnergyFill,c.Energy,c.MaxEnergy,t.BarWidth);
                 t.Figure?.SetAlive(c.Health>0);
                 if(t.Photo) t.Photo.color=c.Health>0?Color.white:new Color32(106,108,115,195);
-                t.Name.color=c.Health>0?CampaignView.Paper:CampaignView.Muted;
+                t.Name.color=c.Health>0?CampaignCanvas.Paper:CampaignCanvas.Muted;
                 if(t.Ability)
                 {
                     t.Ability.interactable=c.CanUltimate && c.Health>0;
@@ -329,9 +329,9 @@ namespace BattleArena.Presentation
                     else
                     {
                     t.Ready.enabled=t.Ability.interactable;
-                    t.Ability.targetGraphic.color=c.CanUltimate?CampaignView.Teal:CampaignView.PanelLight;
+                    t.Ability.targetGraphic.color=c.CanUltimate?CampaignCanvas.Teal:CampaignCanvas.PanelLight;
                     t.AbilityText.text=string.IsNullOrEmpty(c.UltimateName)?"Способность":c.UltimateName;
-                    t.AbilityText.color=c.CanUltimate?CampaignView.Gold:CampaignView.Muted;
+                    t.AbilityText.color=c.CanUltimate?CampaignCanvas.Gold:CampaignCanvas.Muted;
                     t.HpText.text=string.Format("HP  {0} / {1}",Mathf.CeilToInt(c.Health),Mathf.CeilToInt(c.MaxHealth));
                     Fill(t.AbilityEnergy,c.Energy,c.MaxEnergy,t.AbilityWidth);
                     }
@@ -359,7 +359,7 @@ namespace BattleArena.Presentation
             if (core.screenType != "Battle" || index < 0 || index >= team.Count) return;
             var token = team[index];
             // Units in one simulation lane can share an exact coordinate; stagger their footprints.
-            token.Figure?.CampaignViewActorMotion.ObservePosition(worldX,worldY,lift);
+            token.Figure?.CanvasActorMotion.ObservePosition(worldX,worldY,lift);
             // Summons enter beside their owner; the appended roster index is not another formation row.
             float depth = token.FormationIndex / 2;
             token.DesiredX = Mathf.Clamp(720 + worldX * 1.38f + (isAlly ? -1 : 1) * (29 + 43*depth), 103, 1337);
@@ -368,7 +368,7 @@ namespace BattleArena.Presentation
             {
                 float h=core.screen.rect.height;
                 var point=core.ProjectilesPart.EpisodeWorldGround(worldX,worldY);
-                token.DesiredX=Mathf.Clamp(point.x+(isAlly?-1:1)*depth*21,-h*.15f,CampaignView.Width+h*.15f);
+                token.DesiredX=Mathf.Clamp(point.x+(isAlly?-1:1)*depth*21,-h*.15f,CampaignCanvas.Width+h*.15f);
                 token.Foot=Mathf.Clamp(-point.y+depth*4,h*.36f,h*.77f);
             }
             token.LiftPixels = token.BodyHeight * .27f * Mathf.Clamp01(lift);
@@ -396,7 +396,7 @@ namespace BattleArena.Presentation
                         float adjustment=(minimum-b.DisplayX+a.DisplayX)*.5f;
                         if(adjustment<=0) continue;
                         a.DisplayX=Mathf.Max(78,a.DisplayX-adjustment);
-                        b.DisplayX=Mathf.Min(CampaignView.Width-78,b.DisplayX+adjustment);
+                        b.DisplayX=Mathf.Min(CampaignCanvas.Width-78,b.DisplayX+adjustment);
                     }
             visibleTokens.Sort((a,b)=>a.Foot.CompareTo(b.Foot));
             for(int i=0;i<visibleTokens.Count;i++)
@@ -438,7 +438,7 @@ namespace BattleArena.Presentation
                 if(amount>0)
                 {
                     var end=new Vector2(b.StartX,b.Foot-b.BodyHeight);
-                    if(healing) FloatAmount(effects,end,"+"+Mathf.CeilToInt(amount),CampaignView.HealthGreen,25, cancel: core.destroyCancellationToken).Forget();
+                    if(healing) FloatAmount(effects,end,"+"+Mathf.CeilToInt(amount),CampaignCanvas.HealthGreen,25, cancel: core.destroyCancellationToken).Forget();
                     else FloatDamage(effects,end,amount,critical, cancel: core.destroyCancellationToken).Forget();
                 }
                 return;
@@ -451,8 +451,8 @@ namespace BattleArena.Presentation
             var layer=effects;
             var start=new Vector2(a.StartX,a.StartY);
             var end=new Vector2(b.StartX,b.StartY);
-            Color color=healing?CampaignView.HealthGreen:ultimate?CampaignView.Gold:CampaignView.Paper;
-            var shot=CampaignView.Box(layer,"Attack",start.x,start.y,ultimate?31:16,ultimate?10:5,color);
+            Color color=healing?CampaignCanvas.HealthGreen:ultimate?CampaignCanvas.Gold:CampaignCanvas.Paper;
+            var shot=UiWidgets.Box(layer,"Attack",start.x,start.y,ultimate?31:16,ultimate?10:5,color);
             var tr=shot.rectTransform;
             tr.localRotation=Quaternion.Euler(0,0,-Mathf.Atan2(end.y-start.y,end.x-start.x)*Mathf.Rad2Deg);
             float t=0;
@@ -472,7 +472,7 @@ namespace BattleArena.Presentation
         internal UniTask FloatDamage(RectTransform layer,Vector2 target,float amount,bool critical, CancellationToken cancel)
         {
             string value = (critical ? "Крит! −" : "−") + Mathf.CeilToInt(amount);
-            return FloatAmount(layer,target,value,critical ? CampaignView.Gold : core.EpisodeBattlePart.episodeHud ? new Color32(249,87,56,255) : CampaignView.Paper,
+            return FloatAmount(layer,target,value,critical ? CampaignCanvas.Gold : core.EpisodeBattlePart.episodeHud ? new Color32(249,87,56,255) : CampaignCanvas.Paper,
                 core.EpisodeBattlePart.episodeHud ? (critical ? 27 : 23) : (critical ? 34 : 29),critical ? "CriticalDamage" : "Amount", cancel: cancel);
         }
 
@@ -482,7 +482,7 @@ namespace BattleArena.Presentation
             if(core.screenType!="Battle" || !effects || index<0 || index>=group.Count) return;
             var fighter=group[index];
             string label=(delta>0 ? "+" : "−")+Mathf.RoundToInt(Mathf.Abs(delta))+" эн.";
-            FloatAmount(effects,new Vector2(fighter.StartX,fighter.StartY-22),label,CampaignView.EnergyBlue,25, cancel: core.destroyCancellationToken).Forget();
+            FloatAmount(effects,new Vector2(fighter.StartX,fighter.StartY-22),label,CampaignCanvas.EnergyBlue,25, cancel: core.destroyCancellationToken).Forget();
         }
 
         public void ShowResourceGain(bool isAlly,int index,float amount,bool energy,bool lifeSteal)
@@ -493,7 +493,7 @@ namespace BattleArena.Presentation
             string value=amount<.005f ? "<0,01" : amount.ToString("0.##",System.Globalization.CultureInfo.GetCultureInfo("ru-RU"));
             string label=energy ? "RecoveryEnergy" : lifeSteal ? "LifeStealAmount" : "RecoveryHealth";
             FloatAmount(effects,new Vector2(fighter.StartX,fighter.StartY-14),
-                "+"+value+(energy ? " эн." : " HP"),energy ? CampaignView.EnergyBlue : CampaignView.HealthGreen,25,label, cancel: core.destroyCancellationToken).Forget();
+                "+"+value+(energy ? " эн." : " HP"),energy ? CampaignCanvas.EnergyBlue : CampaignCanvas.HealthGreen,25,label, cancel: core.destroyCancellationToken).Forget();
         }
 
         public void ShowPeriodicDamage(bool targetAllied, int index, float amount)
@@ -517,7 +517,7 @@ namespace BattleArena.Presentation
         internal async UniTask FloatAmount(RectTransform layer,Vector2 end,string text,Color color,int fontSize,string labelName="Amount", CancellationToken cancel = default)
         {
             float width=labelName=="CriticalDamage" ? 280 : 146;
-            var number=core.Label(layer,labelName,text,end.x-width/2,end.y-53,width,48,fontSize,color,TextAnchor.MiddleCenter,true);
+            var number=core.UiWidgets.Label(layer,labelName,text,end.x-width/2,end.y-53,width,48,fontSize,color,TextAnchor.MiddleCenter,true);
             float top=FindNumberTop(layer,number,end.x,end.y-53);
             var shadow=number.gameObject.AddComponent<Shadow>();
             shadow.effectDistance=new Vector2(2,-2);

@@ -129,7 +129,7 @@ namespace BattleArena.Verification
                 yield return press("EpisodeSelectSquad",0,null);
                 yield return CampaignPlayerCheck.AwaitButton("StartBattle"); yield return press("StartBattle",0,null);
             }
-            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             CampaignPlayerCheck.Require(battle!=null,"Stage "+stage+" did not start. "+QuestScreenDescription());
             int[] team=initial.team;
             IEnumerator FightUntil(bool stopAtDialogue)

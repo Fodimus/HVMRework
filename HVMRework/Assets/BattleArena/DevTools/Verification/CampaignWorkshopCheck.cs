@@ -44,7 +44,7 @@ namespace BattleArena.Verification
                     global::UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None).Any(t=>t.name=="FreeTimer" && t.text=="Бесплатно · 5/5"),
                     "The free iron offer must display 5/5 and only its free opening button");
                 yield return new WaitForEndOfFrame(); core.Capture("workshop-offers.png");
-                var view=global::UnityEngine.Object.FindFirstObjectByType<Presentation.CampaignView>();
+                var view=global::UnityEngine.Object.FindFirstObjectByType<Presentation.CampaignCanvas>();
                 var cards=WorkshopCatalog.Offers.Select(o=>core.Saved().WorkshopProgressComponent.WorkshopCard(o,opened)).ToArray();
                 var ids=cards.Single(c=>c.Offer.ChestId==45).FeaturedHeroes;
                 int boundary=ids.Length/3;

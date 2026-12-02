@@ -42,7 +42,7 @@ namespace BattleArena.Verification
             yield return new WaitForEndOfFrame();
             core.Capture("ice-01-squad.png");
             CampaignPlayerCheck.Click("StartBattle");
-            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(battle != null && !battle.ArenaBattle.IsArena && core.Saved().attempt?.stageId == 39 &&
                 battle.Heroes.Select(f => f.UnitId).SequenceEqual(CampaignPlayerCheck.IceSummonTeam), "Wrong campaign stage or starting party.");
 

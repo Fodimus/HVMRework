@@ -36,7 +36,7 @@ namespace BattleArena.Verification
             yield return CampaignPlayerCheck.AwaitButton("NextChapter"); CampaignPlayerCheck.Click("NextChapter");
             yield return CampaignPlayerCheck.AwaitButton("Stage39"); CampaignPlayerCheck.Click("Stage39");
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(battle != null && core.Saved().attempt?.stageId == 39, "Wrong projectile fixture");
             var launches = new Dictionary<int, BattleProjectile>();
             var points = new Dictionary<BattleProjectile, Vector2>();

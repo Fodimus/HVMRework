@@ -94,8 +94,8 @@ namespace BattleArena.Verification
             var before=core.Saved();
             CampaignPlayerCheck.Require(before.attempt.token==File.ReadAllText(Path.Combine(core.folder,"hired-battle-token.txt")) &&
                 before.attempt.HasHiredHero && before.energy==27,"Interrupted rental was not restored");
-            var game=UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
-            var battle=(BattleSession)typeof(CampaignGame).GetField("battle",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(game);
+            var game=UnityEngine.Object.FindFirstObjectByType<CampaignScene>();
+            var battle=(BattleSession)typeof(CampaignScene).GetField("battle",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(game);
             CampaignPlayerCheck.Require(battle.Heroes.Single(h=>h.UnitId==CampaignPlayerCheck.LoanUnit).Level==12,"Rental did not use the owner's saved level");
             yield return CampaignPlayerCheck.AwaitButton("EpisodePause");
             var badge=GameObject.Find("Ultimate"+CampaignPlayerCheck.LoanUnit)?.transform.Find("HireCoin")?.GetComponent<RawImage>();

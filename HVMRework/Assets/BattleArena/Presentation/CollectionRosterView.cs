@@ -26,8 +26,8 @@ namespace BattleArena.Presentation
     internal sealed class CollectionRosterView
     {
 
-        readonly CampaignView core;
-        internal CollectionRosterView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal CollectionRosterView(CampaignCanvas core) => this.core = core;
         internal ScrollRect heroRosterScroll;
         internal float rosterPosition = 1;
 
@@ -47,7 +47,7 @@ namespace BattleArena.Presentation
             float top=named?51:31;
             var groups=cards.GroupBy(c=>c.Group).ToArray();
             float height=groups.Sum(g=>(g.Key>=2?25:0)+74*((g.Count()+1)/2));
-            heroRosterScroll=core.Scroll(panel,"Roster",13,top,441,314-top,height);
+            heroRosterScroll=core.UiWidgets.Scroll(panel,"Roster",13,top,441,314-top,height);
             float y=0;
             foreach(var group in groups)
             {
@@ -65,7 +65,7 @@ namespace BattleArena.Presentation
                 int index=0;
                 foreach(var card in group)
                 {
-                    var tile=CampaignView.Area(heroRosterScroll.content,"Plate"+card.Id,(card.Owned?1:0)+217*(index%2),y-2+74*(index/2),214,76);
+                    var tile=UiWidgets.Area(heroRosterScroll.content,"Plate"+card.Id,(card.Owned?1:0)+217*(index%2),y-2+74*(index/2),214,76);
                     DrawRosterCard(tile,card);
                     index++;
                 }
@@ -74,7 +74,7 @@ namespace BattleArena.Presentation
             if(height>heroRosterScroll.viewport.rect.height)
             {
                 float trackHeight=314-top-10;
-                var track=CampaignView.Box(panel,"RosterScrollbar",452,top+5,8,trackHeight,Color.clear);
+                var track=UiWidgets.Box(panel,"RosterScrollbar",452,top+5,8,trackHeight,Color.clear);
                 track.raycastTarget=true;
                 var thumb=core.GameWindowsPart.WindowArt(track.rectTransform,"HeroListThumb",1,0,5,25);
                 thumb.raycastTarget=true;
@@ -138,7 +138,7 @@ namespace BattleArena.Presentation
                     float x=73+(i%6)*21, y=19+(i%2)*12;
                     var mask=core.FirstEpisodePart.EpisodeArt(tile,"ItemMask",x,y,29,27);
                     mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
-                    var gear=CampaignView.Picture(mask.rectTransform,"Gear"+i,0,0,29,27,slot.Icon,true);
+                    var gear=UiWidgets.Picture(mask.rectTransform,"Gear"+i,0,0,29,27,slot.Icon,true);
                     if(!slot.Worn) gear.color=new Color(.22f,.22f,.22f);
                     var frame=core.FirstEpisodePart.EpisodeArt(tile,"ItemFrame",x,y,29,27);
                     if(!slot.Worn) frame.color=new Color32(150,150,150,255);
@@ -151,7 +151,7 @@ namespace BattleArena.Presentation
             }
             else
             {
-                CampaignView.Picture(tile,"Portrait"+card.Id,8,10,62,62,card.Portrait,true).color=new Color32(128,128,128,255);
+                UiWidgets.Picture(tile,"Portrait"+card.Id,8,10,62,62,card.Portrait,true).color=new Color32(128,128,128,255);
                 core.FirstEpisodePart.EpisodeArt(tile,"HeroFrame",7,9,64,64).color=new Color32(150,150,150,255);
             }
             if(card.Threshold>0) DrawRosterQuanta(tile,card);
@@ -175,7 +175,7 @@ namespace BattleArena.Presentation
             float fraction=Mathf.Clamp01((float)card.Stones/card.Threshold);
             if(fraction>0)
             {
-                var clip=CampaignView.Area(tile,"QuantumProgress",x,y,w*fraction,h);
+                var clip=UiWidgets.Area(tile,"QuantumProgress",x,y,w*fraction,h);
                 clip.gameObject.AddComponent<RectMask2D>();
                 core.GameWindowsPart.WindowArt(clip,"RosterFill"+size,0,0,w,h);
             }

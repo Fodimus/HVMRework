@@ -34,8 +34,8 @@ namespace BattleArena.Presentation
     internal sealed class CollectionView
     {
 
-        readonly CampaignView core;
-        internal CollectionView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal CollectionView(CampaignCanvas core) => this.core = core;
         public  Action CollectionRequested, QuestsRequested, CollectionPurchase;
         public  Action<int> CollectionSelected;
         internal         static readonly string[] CollectionTags = { "", "ready", "elf", "robot", "unholy", "dwarf",
@@ -62,7 +62,7 @@ namespace BattleArena.Presentation
             core.HeroEquipmentPart.DrawHeroEquipment(panel,detail.Id,detail.Portrait,detail.Equipment,slot =>
             {
                     if (tooltip) { tooltip.gameObject.SetActive(false); global::UnityEngine.Object.Destroy(tooltip.gameObject); }
-                    tooltip=CampaignView.Area(panel,"SlotInfo",39,151,209,75);
+                    tooltip=UiWidgets.Area(panel,"SlotInfo",39,151,209,75);
                     core.GameWindowsPart.WindowArt(tooltip,"HeroPlate",0,0,209,75).raycastTarget=true;
                     core.FirstEpisodePart.EpisodeModalText(tooltip,"ItemName",slot.Name,5,2,199,19,12);
                     core.FirstEpisodePart.EpisodeModalText(tooltip,"ItemRequirement",slot.Details,5,21,199,17,9);
@@ -80,7 +80,7 @@ namespace BattleArena.Presentation
             }
             core.GameWindowsPart.WindowArt(panel,"Price",78,42,118,17);
             if(detail.NextExperience>0)
-                CampaignView.Box(panel,"ExperienceFill",84,46,106*Mathf.Clamp01((float)detail.Experience/detail.NextExperience),9,new Color32(42,143,211,255));
+                UiWidgets.Box(panel,"ExperienceFill",84,46,106*Mathf.Clamp01((float)detail.Experience/detail.NextExperience),9,new Color32(42,143,211,255));
             core.FirstEpisodePart.EpisodeModalText(panel,"Experience",detail.NextExperience>0?$"{detail.Experience}/{detail.NextExperience}":"Максимум",89,42,101,17,10);
             core.FirstEpisodePart.EpisodeArt(panel,"LevelStar",67,36,30,30);
             core.FirstEpisodePart.EpisodeModalText(panel,"HeroLevel",detail.Level.ToString(),68,37,28,27,11);
@@ -100,7 +100,7 @@ namespace BattleArena.Presentation
             float progressX=relics?14:51,progressW=relics?105:152;
             core.GameWindowsPart.WindowArt(panel,"Price",progressX,275,progressW,18);
             if(detail.RequiredStones>0)
-                CampaignView.Box(panel,"QuantumProgress",progressX+4,279,(progressW-8)*Mathf.Clamp01((float)detail.Stones/detail.RequiredStones),10,new Color32(231,123,20,255));
+                UiWidgets.Box(panel,"QuantumProgress",progressX+4,279,(progressW-8)*Mathf.Clamp01((float)detail.Stones/detail.RequiredStones),10,new Color32(231,123,20,255));
             core.FirstEpisodePart.EpisodeModalText(panel,"Requirements",detail.RequiredStones>0?$"{detail.Stones}/{detail.RequiredStones}":"Максимум",progressX+5,275,progressW-10,18,10);
             if(detail.CanPurchase)
                 core.GameWindowsPart.WindowButton(panel,"PurchaseHero","Эволюция  "+detail.Cost,"Green",relics?12:42,270,relics?126:166,27,()=>CollectionPurchase?.Invoke());
@@ -118,7 +118,7 @@ namespace BattleArena.Presentation
                 if(tabHero!=detail.Id || ownedHeroTab!=tab) core.CollectionOverviewView.heroInfoScrollPosition=1;
                 tabHero=detail.Id;
                 ownedHeroTab=tab;
-                body=CampaignView.Area(window,"HeroTabs",0,0,480,310);
+                body=UiWidgets.Area(window,"HeroTabs",0,0,480,310);
                 core.CollectionHeroTabs.DrawOwnedHeroTabBar(body,detail,tab,next=>
                 {
                     if(next==OwnedHeroTab.Wardrobe) core.HeroAppearancesPart.OpenHeroAppearances(detail);
@@ -134,12 +134,12 @@ namespace BattleArena.Presentation
         internal void DrawCollectionInfo(RectTransform panel,CollectionDetail detail)
         {
             var page=detail.Overview;
-            var scroll=core.Scroll(panel,"HeroInfoList",290,41,180,256,1);
+            var scroll=core.UiWidgets.Scroll(panel,"HeroInfoList",290,41,180,256,1);
             var content=scroll.content;
             float y=2;
             RectTransform Section(string name,string title,float height)
             {
-                var row=CampaignView.Area(content,name,0,y,178,height);
+                var row=UiWidgets.Area(content,name,0,y,178,height);
                 core.GameWindowsPart.WindowArt(row,"HeroSkillRow",0,0,178,height);
                 core.FirstEpisodePart.EpisodeModalText(row,name+"Title",title,8,1,162,18,12);
                 y+=height+4;
@@ -148,7 +148,7 @@ namespace BattleArena.Presentation
             var common=Section("CommonHeading","Общие сведения",65);
             core.FirstEpisodePart.EpisodeModalText(common,"Summary",detail.Summary,8,20,164,43,10,TextAnchor.MiddleLeft);
             var potential=Section("PotentialSection","Потенциал героя",50);
-            core.FirstEpisodePart.EpisodeModalText(potential,"PotentialLevel","Уровень "+page.Potential,8,18,88,28,10,TextAnchor.MiddleLeft,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(potential,"PotentialLevel","Уровень "+page.Potential,8,18,88,28,10,TextAnchor.MiddleLeft,CampaignCanvas.Gold);
             core.GameWindowsPart.WindowButton(potential,"OpenHeroPotential","Увеличить",page.PotentialUnlocked?"Green":"HeroGrayButton",
                 103,18,70,28,()=>
                 {
@@ -190,7 +190,7 @@ namespace BattleArena.Presentation
             foreach(var gear in detail.Equipment)
             {
                 float x=3+gear.Slot*28;
-                var image=CampaignView.Picture(gearRow,"RankItem"+gear.Slot,x,27,26,23,gear.Icon,true);
+                var image=UiWidgets.Picture(gearRow,"RankItem"+gear.Slot,x,27,26,23,gear.Icon,true);
                 if(!gear.Worn) image.color=new Color(.62f,.62f,.62f);
                 core.FirstEpisodePart.EpisodeArt(gearRow,"ItemFrame",x,27,26,23);
             }
@@ -207,13 +207,13 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeModalText(panel,"Gold",detail.Gold.ToString("N0"),393,38,52,24,10,TextAnchor.MiddleRight);
             core.FirstEpisodePart.EpisodeArt(panel,"Coin",447,41,18,18);
             var sorted=detail.Skills.OrderBy(skill=>skill.Basic).ToArray();
-            var skills=core.Scroll(panel,"HeroSkillList",290,65,180,233,sorted.Length*55);
+            var skills=core.UiWidgets.Scroll(panel,"HeroSkillList",290,65,180,233,sorted.Length*55);
             for(int i=0;i<sorted.Length;i++)
             {
                 var skill=sorted[i];
-                var row=CampaignView.Area(skills.content,"SkillRow"+skill.SkillId,0,i*55,178,52);
+                var row=UiWidgets.Area(skills.content,"SkillRow"+skill.SkillId,0,i*55,178,52);
                 core.GameWindowsPart.WindowArt(row,"HeroSkillRow",0,0,178,52);
-                CampaignView.Picture(row,"SkillIcon"+skill.SkillId,3,4,50,44,skill.Icon,true);
+                UiWidgets.Picture(row,"SkillIcon"+skill.SkillId,3,4,50,44,skill.Icon,true);
                 core.FirstEpisodePart.EpisodeModalText(row,"SkillName"+skill.SkillId,skill.Name,55,3,119,16,12,TextAnchor.MiddleLeft);
                 string state=skill.Basic?"Базовая атака":skill.Level>0?"Уровень "+skill.Level:"Требуется ранг "+skill.UnlockRank;
                 core.FirstEpisodePart.EpisodeModalText(row,"TrainingState",state,55,20,113,14,10,TextAnchor.MiddleLeft);

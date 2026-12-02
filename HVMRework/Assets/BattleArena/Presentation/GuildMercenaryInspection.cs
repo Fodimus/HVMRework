@@ -15,8 +15,8 @@ namespace BattleArena.Presentation
     internal sealed class GuildMercenaryInspection
     {
 
-        readonly CampaignView core;
-        internal GuildMercenaryInspection(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal GuildMercenaryInspection(CampaignCanvas core) => this.core = core;
         internal void DrawCampInspection(Action back,Action redraw)
         {
             var offer=core.GuildMercenaryView.campInspected;
@@ -37,7 +37,7 @@ namespace BattleArena.Presentation
             if(figure!=null)
             {
                 core.BattleFigureAnimation.windowFigures.Add(figure);
-                core.FirstEpisodePart.EpisodeClick(p,"GreetMercenary",91,68,105,133,figure.CampaignViewActorMotion.PreviewCheer);
+                core.FirstEpisodePart.EpisodeClick(p,"GreetMercenary",91,68,105,133,figure.CanvasActorMotion.PreviewCheer);
             }
             else core.FirstEpisodePart.EpisodePortraitCell(p,core.GuildMercenaryView.CampFace(hero),99,88,88);
             for(int i=1;definition.UnitFields.TryGetText("tags["+i+"]",out var tag);i++)
@@ -80,7 +80,7 @@ namespace BattleArena.Presentation
                 core.FirstEpisodePart.EpisodeClick(p,"CampNext",480,131,29,49,()=>Move(1),face:next);
             }
             if(core.GuildMercenaryView.campTooltip==null) return;
-            var tip=CampaignView.Area(p,"CampTip",0,0,480,310);
+            var tip=UiWidgets.Area(p,"CampTip",0,0,480,310);
             core.FirstEpisodePart.EpisodeClick(tip,"DismissCampTip",0,0,480,310,back);
             core.GameWindowsPart.WindowArt(tip,"HeroPlate",91,85,299,121);
             core.FirstEpisodePart.EpisodeModalText(tip,"CampTipText",core.GuildMercenaryView.campTooltip,99,92,283,106,12).supportRichText=false;
@@ -98,7 +98,7 @@ namespace BattleArena.Presentation
                 var (x,y)=positions[slot];
                 var mask=core.FirstEpisodePart.EpisodeArt(p,"ItemMask",x,y,44,39);
                 mask.gameObject.AddComponent<UnityEngine.UI.Mask>().showMaskGraphic=false;
-                var icon=CampaignView.Picture(mask.rectTransform,"CampGearIcon"+slot,0,0,44,39,GameAssets.Load<Texture2D>("BattleArena/ItemIcons/"+item.Icon),true);
+                var icon=UiWidgets.Picture(mask.rectTransform,"CampGearIcon"+slot,0,0,44,39,GameAssets.Load<Texture2D>("BattleArena/ItemIcons/"+item.Icon),true);
                 if(worn==0) icon.color=new Color(.32f,.32f,.32f);
                 core.FirstEpisodePart.EpisodeArt(p,"ItemFrame",x,y,44,39);
                 core.FirstEpisodePart.EpisodeClick(p,"CampGear"+slot,x,y,44,39,()=>explain(item.Name,item.Description));
@@ -107,7 +107,7 @@ namespace BattleArena.Presentation
 
         internal void DrawCampSkills(RectTransform p,NetworkArenaHero hero,FighterDefinition definition,FighterCatalog catalog,Action<string,string> explain)
         {
-            var list=core.Scroll(p,"CampSkillList",290,41,184,256,definition.AssignedSkills.Count*53);
+            var list=core.UiWidgets.Scroll(p,"CampSkillList",290,41,184,256,definition.AssignedSkills.Count*53);
             for(int i=0;i<definition.AssignedSkills.Count;i++)
             {
                 var slot=definition.AssignedSkills[i];
@@ -117,9 +117,9 @@ namespace BattleArena.Presentation
                 int learned=basic?1:hero.skills?.FirstOrDefault(s=>s.skillId==slot.SkillId)?.level??(int)slot.Fields.Number("init_level",1);
                 bool locked=!basic && hero.rank<rank;
                 string name=HeroSkillDetails.ReadName(definition,skill);
-                var row=CampaignView.Area(list.content,"CampSkillRow"+slot.SkillId,0,i*53,178,50);
+                var row=UiWidgets.Area(list.content,"CampSkillRow"+slot.SkillId,0,i*53,178,50);
                 core.GameWindowsPart.WindowArt(row,"HeroPlate",0,0,178,50);
-                var icon=CampaignView.Picture(row,"CampSkillIcon"+skill.Id,6,4,50,44,GameAssets.Load<Texture2D>("BattleArena/SkillIcons/"+Path.GetFileNameWithoutExtension(slot.IconPath??"")),true);
+                var icon=UiWidgets.Picture(row,"CampSkillIcon"+skill.Id,6,4,50,44,GameAssets.Load<Texture2D>("BattleArena/SkillIcons/"+Path.GetFileNameWithoutExtension(slot.IconPath??"")),true);
                 if(locked){icon.color=new Color(.48f,.48f,.48f);core.GameWindowsPart.WindowArt(row,"HeroSkillLock",31,0,22,22);}
                 core.FirstEpisodePart.EpisodeModalText(row,"CampSkillName"+skill.Id,name,58,3,117,20,11,TextAnchor.MiddleLeft);
                 var grade=HeroRankStyle.At(rank);
@@ -136,7 +136,7 @@ namespace BattleArena.Presentation
             (string label,string key)[] fields={("Здоровье","HP"),("Сила","STRENGTH"),("Ловкость","AGILITY"),("Интеллект","INTELLIGENCE"),
                 ("Физическая атака","PHYSICAL_DAMAGE"),("Магическая сила","MAGIC_STRENGTH"),("Броня","PHYSICAL_ARMOR"),
                 ("Сопротивление магии","MAGIC_RESISTANCE"),("Критический удар","PHYSICAL_CRIT"),("Магический крит","MAGICAL_CRIT")};
-            var list=core.Scroll(p,"CampStats",290,41,183,256,fields.Length*26);
+            var list=core.UiWidgets.Scroll(p,"CampStats",290,41,183,256,fields.Length*26);
             for(int i=0;i<fields.Length;i++)
             {
                 var field=fields[i];float top=i*26;

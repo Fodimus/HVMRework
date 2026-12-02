@@ -13,8 +13,8 @@ namespace BattleArena
     internal sealed class CampaignBossRaid
     {
 
-        readonly CampaignGame core;
-        internal CampaignBossRaid(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignBossRaid(CampaignScene core) => this.core = core;
         internal void BindBossRaid()
         {
             core.view.BossRaidView.BossRaidRequested += ShowBossRaid;
@@ -23,31 +23,31 @@ namespace BattleArena
 
         internal void ShowBossRaid()
         {
-            core.current = CampaignGameScreen.BossRaid;
+            core.current = CampaignScreen.BossRaid;
             var catalog = BossRaidCatalog.Load();
             var p = core.progress.Profile;
             var cards = catalog.Stages.Select(raid => new BossRaidCard
             {
-                Raid = raid, BossPortrait = core.Portrait(raid.BossUnitId), Wins = p.BossRaidProgressComponent.BossRaidWinCount(raid.Battle.Id),
+                Raid = raid, BossPortrait = core.HeroCards.Portrait(raid.BossUnitId), Wins = p.BossRaidProgressComponent.BossRaidWinCount(raid.Battle.Id),
                 Eligible = catalog.CanEnter(p.teamLevel, raid), Energy = p.energy
             }).ToArray();
             string requestId = Guid.NewGuid().ToString("N");
-            core.view.BossRaidView.ShowBossRaids(core.ProfileText(), cards, p.BossRaidProgressComponent.BossRaidChestCount(4), p.BossRaidProgressComponent.BossRaidChestCount(5),
+            core.view.BossRaidView.ShowBossRaids(core.CampaignFlow.ProfileText(), cards, p.BossRaidProgressComponent.BossRaidChestCount(4), p.BossRaidProgressComponent.BossRaidChestCount(5),
                 type => OpenRaidChest(type,requestId), p.BossRaidChestOpeningComponent.LastBossRaidChestReceipt == null ? null :
                     () => ShowRaidChestLoot(core.progress.Profile.BossRaidChestOpeningComponent.LastBossRaidChestReceipt));
         }
 
         internal void OpenRaidChest(int type,string requestId)
         {
-            if (core.current != CampaignGameScreen.BossRaid) return;
+            if (core.current != CampaignScreen.BossRaid) return;
             try { ShowRaidChestLoot(core.progress.BossRaidChestOpening.OpenBossRaidChest(type,requestId)); }
-            catch (Exception failure) { core.ShowError(failure); }
+            catch (Exception failure) { core.CampaignFlow.ShowError(failure); }
         }
 
         internal void ShowRaidChestLoot(BossRaidChestReceipt receipt)
         {
-            core.current = CampaignGameScreen.BossRaidChest;
-            core.view.BossRaidView.ShowRaidChestLoot(core.ProfileText(),receipt.chestId,core.progress.Profile.gems,ChestLootRows(receipt.rewards),ShowBossRaid);
+            core.current = CampaignScreen.BossRaidChest;
+            core.view.BossRaidView.ShowRaidChestLoot(core.CampaignFlow.ProfileText(),receipt.chestId,core.progress.Profile.gems,ChestLootRows(receipt.rewards),ShowBossRaid);
         }
 
         internal RaidLootRow[] ChestLootRows(IEnumerable<BossRaidChestReward> rewards)
@@ -64,11 +64,11 @@ namespace BattleArena
                         Icon = GameAssets.Load<UnityEngine.Texture2D>("BattleArena/Presentation/Interface/" + art) };
                 }
                 if (reward.type != 1 || !items.TryGetItem(reward.itemId,out var item)) throw new InvalidOperationException("Неизвестная награда сундука " + reward.itemId);
-                var icon = core.ItemIcon(item);
+                var icon = core.HeroCards.ItemIcon(item);
                 if (!icon && item.Category == 4)
                 {
                     var hero = HeroCollectionRules.Load().Heroes.FirstOrDefault(h => h.SoulStoneId == item.Id);
-                    if (hero != null) icon = core.Portrait(hero.UnitId);
+                    if (hero != null) icon = core.HeroCards.Portrait(hero.UnitId);
                 }
                 return new RaidLootRow { Name = item.Category == 4 ? "Кванты · " + item.Name : item.Name,
                     Amount = reward.amount, Icon = icon };
@@ -80,10 +80,10 @@ namespace BattleArena
             var catalog = BossRaidCatalog.Load();
             if (!catalog.TryGetStage(id, out var raid) || !catalog.CanEnter(core.progress.Profile.teamLevel, raid)) return;
             core.stage = raid.Battle;
-            core.current = CampaignGameScreen.BossRaidSquad;
+            core.current = CampaignScreen.BossRaidSquad;
             var p = core.progress.Profile;
-            core.view.CampaignMenuView.ShowSquad(new SquadPage { StageName = $"{core.stage.Name} · уровень {raid.Level}", Profile = core.ProfileText(), Capacity = 5,
-                Boss = core.CampaignArena.ArenaCard(raid.BossUnitId, raid.Level), Fighters = core.SquadCards(p), CanFight = p.team.Length > 0 && p.energy >= core.stage.EnergyCost });
+            core.view.CampaignMenuView.ShowSquad(new SquadPage { StageName = $"{core.stage.Name} · уровень {raid.Level}", Profile = core.CampaignFlow.ProfileText(), Capacity = 5,
+                Boss = core.CampaignArena.ArenaCard(raid.BossUnitId, raid.Level), Fighters = core.SquadScreen.SquadCards(p), CanFight = p.team.Length > 0 && p.energy >= core.stage.EnergyCost });
         }
 
         internal void ResumeBossRaid()
@@ -91,14 +91,14 @@ namespace BattleArena
             if (!BossRaidCatalog.Load().TryGetStage(core.progress.Profile.attempt.stageId, out var raid))
                 throw new InvalidOperationException("Не найден сохранённый бой с боссом.");
             core.stage = raid.Battle;
-            core.current = CampaignGameScreen.BossRaidSquad;
-            core.StartBattle();
+            core.current = CampaignScreen.BossRaidSquad;
+            core.BattleFlow.StartBattle();
         }
 
         internal void ConcludeBossRaid(bool won)
         {
             var prize = core.progress.BossRaidProgress.FinishBossRaid(core.stage.Id, core.attemptToken, won);
-            core.current = CampaignGameScreen.BossRaidResult;
+            core.current = CampaignScreen.BossRaidResult;
             if (won && core.rewardSound) core.sound.PlayOneShot(core.rewardSound, .5f);
             var reward = won ? $"{BossRaidStage.ChestDisplayName(prize.ChestKey)} × 1   ·   Золото +{prize.Gold}\n" +
                 $"Опыт каждого героя +{prize.ExperiencePerHero}" : $"Энергия потрачена: {core.stage.EnergyCost}";

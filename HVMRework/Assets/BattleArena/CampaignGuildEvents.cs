@@ -10,8 +10,8 @@ namespace BattleArena
     internal sealed class CampaignGuildEvents
     {
 
-        readonly CampaignGame core;
-        internal CampaignGuildEvents(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignGuildEvents(CampaignScene core) => this.core = core;
         internal bool guildEventChild;
 
         internal void BindGuildEvents()
@@ -34,13 +34,13 @@ namespace BattleArena
         internal void ReturnToGuildEvents()
         {
             guildEventChild = false;
-            core.current = CampaignGameScreen.HydraHub;
+            core.current = CampaignScreen.HydraHub;
             core.CampaignGuildHydra.ShowGuilds();
         }
 
         internal void OpenGuildEventAction(HydraState state, GuildHydraAction action)
         {
-            if (core.current != CampaignGameScreen.Guilds || state == null || string.IsNullOrEmpty(state.eventId)) return;
+            if (core.current != CampaignScreen.Guilds || state == null || string.IsNullOrEmpty(state.eventId)) return;
             core.guilds?.Close();
             core.CampaignGuildHydra.hydraGeneration++;
             core.CampaignGuildHydra.hydraGuildLookup++;
@@ -49,7 +49,7 @@ namespace BattleArena
             core.CampaignGuildHydra.hydra = state;
             core.CampaignGuildHydra.hydraReadAt = Time.realtimeSinceStartup;
             guildEventChild = true;
-            core.current = CampaignGameScreen.HydraRanking;
+            core.current = CampaignScreen.HydraRanking;
             switch (action)
             {
                 case GuildHydraAction.Group:

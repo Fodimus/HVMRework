@@ -61,8 +61,8 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Click("CityBuilding1"); yield return CampaignPlayerCheck.AwaitButton("WorldChapter"+stage.ChapterId); CampaignPlayerCheck.Click("WorldChapter"+stage.ChapterId);
             yield return CampaignPlayerCheck.AwaitButton("Stage"+CampaignPlayerCheck.CriticalStage); CampaignPlayerCheck.Click("Stage"+CampaignPlayerCheck.CriticalStage); yield return CampaignPlayerCheck.AwaitButton("StartBattle");
             var start=core.Saved(); CampaignPlayerCheck.Click("StartBattle");
-            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
-            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle!=null,12);
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             var siren=battle.Heroes.Single(f=>f.UnitId==5);
             CampaignPlayerCheck.Require(Math.Abs(siren.GetAttribute("PHYSICAL_CRIT")-ownPhysical-601)<.02f &&
                 Math.Abs(siren.GetAttribute("MAGICAL_CRIT")-ownMagic-1377)<.02f,"Roster critical bonuses failed to reach Siren.");

@@ -46,7 +46,7 @@ namespace BattleArena.Verification
             { CampaignPlayerCheck.Click("NextChapter");yield return null; }
             yield return CampaignPlayerCheck.AwaitButton("Stage55");CampaignPlayerCheck.Click("Stage55");
             yield return CampaignPlayerCheck.AwaitButton("StartBattle");CampaignPlayerCheck.Click("StartBattle");
-            var b=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var b=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(b!=null && core.Saved().attempt?.stageId==55,"Missing normal campaign battle");
             var catalog=FighterCatalog.Load();
             var impacts=new List<string>{"tick\twave\tkind\tskill\tactor\ttarget\tattackPenalty\tdefensePenalty\twithout\twith\tactual"};

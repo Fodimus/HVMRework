@@ -47,7 +47,7 @@ namespace BattleArena.Verification
             {CampaignPlayerCheck.Click("NextChapter");yield return null;}
             yield return CampaignPlayerCheck.AwaitButton("Stage107");CampaignPlayerCheck.Click("Stage107");
             yield return CampaignPlayerCheck.AwaitButton("StartBattle");CampaignPlayerCheck.Click("StartBattle");
-            var b=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var b=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(b!=null && core.Saved().attempt?.stageId==107,"Campaign stage 107 did not open");
             var events=new List<string>{"tick\twave\tevent\tskill\tactor\ttarget\tamount"};
             var pending=new List<(BattleEvent impact,int wave,float time)>();

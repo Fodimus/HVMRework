@@ -58,8 +58,8 @@ namespace BattleArena.Verification
             var campaign=CampaignCatalog.Load();CampaignPlayerCheck.Require(campaign.TryGetStage(CampaignPlayerCheck.LifeStealStage,out var stage),"Missing stage 112");
             CampaignPlayerCheck.Click("CityBuilding1");yield return CampaignPlayerCheck.AwaitButton("WorldChapter"+stage.ChapterId);CampaignPlayerCheck.Click("WorldChapter"+stage.ChapterId);
             yield return CampaignPlayerCheck.AwaitButton("Stage112");CampaignPlayerCheck.Click("Stage112");yield return CampaignPlayerCheck.AwaitButton("StartBattle");CampaignPlayerCheck.Click("StartBattle");
-            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
-            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle!=null,12);
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             var lord=battle.Heroes.Single(h=>h.UnitId==19);
             CampaignPlayerCheck.Require(lord.BondPetId==5168 && lord.BondAmount==2 && Math.Abs(lord.GetAttribute("VAMPIREV")-(51+25+2+6.3f+40.3f+32))<.01f,
                 "Rank, equipped helmet, Mortik, and three auras did not reach the owner.");

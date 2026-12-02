@@ -96,7 +96,7 @@ namespace BattleArena.Verification
             Debug.Log("CAMPAIGN_SQUAD_RATINGS order="+string.Join(",",available)+" chosen="+string.Join(",",chosen)+" gs="+value);
             CampaignPlayerCheck.Require(available.SequenceEqual(ids) && chosen.SequenceEqual(new[]{2,45,1}) && value=="371 (29%)",
                 "Incorrect roster order, chosen party or calculated score for the prepared profile: "+value);
-            var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
+            var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>();
             CampaignCatalog.Load().TryGetTeamLevel(profile.teamLevel,out var level);
             var raven=new HeroProgress{unitId=4,rank=1,level=1,stars=1};
             var rated=game.CampaignFirstEpisode.CampaignHeroRating(raven,profile.teamLevel,level.MaxHeroLevel);

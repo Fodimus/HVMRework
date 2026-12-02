@@ -88,8 +88,8 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Click("Skill"+slot); yield return null; VerifyWoundsCard(62);
             CampaignPlayerCheck.Click("Back"); yield return null; CampaignPlayerCheck.Click("Back"); yield return CampaignPlayerCheck.AwaitButton("Stage"+CampaignPlayerCheck.WoundsStage); CampaignPlayerCheck.Click("Stage"+CampaignPlayerCheck.WoundsStage);
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
-            var fight=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle!=null,12);
+            var fight=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             var live=new WoundsObserver(fight,true);
             var comparison=new BattleSession(fighters,campaign,stage,trainedProfile.team,h=>trainedProfile.Hero(h).level,
                 h=>trainedProfile.Hero(h).equipment,h=>trainedProfile.Hero(h).rank,

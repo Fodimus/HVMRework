@@ -8,8 +8,8 @@ namespace BattleArena.Presentation
     internal sealed class BagQuantityInputComponent
     {
 
-        readonly CampaignView core;
-        internal BagQuantityInputComponent(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal BagQuantityInputComponent(CampaignCanvas core) => this.core = core;
         internal void BagQuantityInput(RectTransform panel, string id, float top, long maximum, Action<long> changed)
         {
             var strip = core.GameWindowsPart.WindowArt(panel, "Price", 18, top, 208, 25);

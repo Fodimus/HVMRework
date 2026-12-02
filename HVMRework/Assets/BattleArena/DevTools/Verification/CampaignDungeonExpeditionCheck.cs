@@ -159,8 +159,8 @@ namespace BattleArena.Verification
                 CampaignPlayerCheck.Require(started.attempt.Kind==StageAttemptKind.Dungeon && started.attempt.stageId==floor &&
                     started.attempt.team.SequenceEqual(squad) && started.attempt.energyPaid==definition.EnergyCost &&
                     started.energy==before.energy-definition.EnergyCost,"Entry/price "+floor);
-                var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
-                var fight=(BattleSession)typeof(CampaignGame).GetField("battle",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(game);
+                var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>();
+                var fight=(BattleSession)typeof(CampaignScene).GetField("battle",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(game);
                 CampaignPlayerCheck.Require(fight!=null,"Missing real combat session "+floor);
                 yield return core.CampaignDungeonCheck.DungeonPlayToResult();
                 var end=core.Saved();

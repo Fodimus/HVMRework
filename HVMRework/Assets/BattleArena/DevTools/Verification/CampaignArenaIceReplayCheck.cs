@@ -32,7 +32,7 @@ namespace BattleArena.Verification
             yield return CampaignPlayerCheck.AwaitButton("ArenaPrevious");
             CampaignPlayerCheck.Click("ArenaPrevious");
             yield return CampaignPlayerCheck.AwaitButton("ArenaReturn");
-            var original = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var original = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(original != null && original.ArenaBattle.IsArena && original.ArenaBattle.ArenaResult != ArenaBattleResult.Running &&
                 original.ArenaBattle.ArenaStateHash() == proof.stateHash, "Opening the saved online encounter gave a different result.");
             yield return new WaitForEndOfFrame();

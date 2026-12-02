@@ -12,15 +12,15 @@ namespace BattleArena.Presentation
     internal sealed class BagQuantumView
     {
 
-        readonly CampaignView core;
-        internal BagQuantumView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal BagQuantumView(CampaignCanvas core) => this.core = core;
         public  Action<int> QuantumHeroesRequested;
 
         internal void QuantumBar(RectTransform panel, QuantumRecipient recipient, float x, float y, float width, float height)
         {
             var bar = core.GameWindowsPart.WindowArt(panel, "Price", x, y, width, height).rectTransform;
             float filled = recipient.Required == 0 ? 1 : Mathf.Clamp01((float)recipient.Owned / recipient.Required);
-            CampaignView.Box(bar, "Progress", 2, 2, (width - 4) * filled, height - 4, new Color32(254, 113, 0, 255));
+            UiWidgets.Box(bar, "Progress", 2, 2, (width - 4) * filled, height - 4, new Color32(254, 113, 0, 255));
             bool legend = recipient.Hero.ClassType == 2;
             core.GameWindowsPart.WindowArt(panel, legend ? "LegendQuantumStone" : "QuantumStone", x - 3, y, height, height);
             string count = recipient.Required == 0 ? $"MAX (+{recipient.Owned})" : $"{recipient.Owned}/{recipient.Required}";
@@ -32,7 +32,7 @@ namespace BattleArena.Presentation
             var panel = core.GameWindowsPart.OpenGameWindow("QuantumHeroes", "QuantumHeroes", 426, 280, () => core.BackRequested?.Invoke());
             core.FirstEpisodePart.EpisodeModalText(panel, "Title", "Обмен квантов", 32, 4, 362, 25, 14);
             core.FirstEpisodePart.EpisodeModalText(panel, "Prompt", "Выберите героя, кванты которого хотите получить.", 18, 41, 390, 26, 11);
-            var list = core.Scroll(panel, "QuantumRecipients", 13, 68, 413, 205, 56 * ((recipients.Length + 2) / 3));
+            var list = core.UiWidgets.Scroll(panel, "QuantumRecipients", 13, 68, 413, 205, 56 * ((recipients.Length + 2) / 3));
             if (recipients.Length == 0)
                 core.FirstEpisodePart.EpisodeModalText(panel, "QuantumEmpty", "Нет открытых героев подходящей особенности.", 22, 132, 382, 30, 12);
             for (int i = 0; i < recipients.Length; i++)
@@ -41,7 +41,7 @@ namespace BattleArena.Presentation
                 int id = row.Hero.UnitId;
                 var cell = core.GameWindowsPart.WindowArt(list.content, "QuantumHeroCell", i % 3 * 135, i / 3 * 56, 130, 52);
                 var rect = cell.rectTransform;
-                CampaignView.Picture(rect, "Portrait", 3, 5, 44, 44, portrait(id), true);
+                UiWidgets.Picture(rect, "Portrait", 3, 5, 44, 44, portrait(id), true);
                 core.FirstEpisodePart.EpisodeArt(rect, "HeroFrame", 1, 4, 48, 47);
                 core.FirstEpisodePart.EpisodeModalText(rect, "Level", row.Progress.level.ToString(), 1, 34, 46, 14, 9, TextAnchor.MiddleRight);
                 core.FirstEpisodePart.EpisodeModalText(rect, "HeroName", row.Hero.Name, 52, 3, 71, 26, 10);
@@ -80,7 +80,7 @@ namespace BattleArena.Presentation
 
         internal async UniTask FlyReceivedQuantum(ItemDefinition product, Texture2D icon, Vector3 start, CancellationToken cancel)
         {
-            var reward = CampaignView.Area(core.screen, "ReceivedQuantum", 0, 0, 51, 46);
+            var reward = UiWidgets.Area(core.screen, "ReceivedQuantum", 0, 0, 51, 46);
             reward.pivot = new Vector2(.5f, .5f);
             reward.localScale = Vector3.one * FirstEpisodePart.EpisodeScale;
             reward.position = start;

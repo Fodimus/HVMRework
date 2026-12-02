@@ -9,13 +9,13 @@ namespace BattleArena
     internal sealed class CampaignDefeat
     {
 
-        readonly CampaignGame core;
-        internal CampaignDefeat(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignDefeat(CampaignScene core) => this.core = core;
         internal void ShowCampaignDefeat()
         {
             string heading=core.battle.Status==BattleStatus.Draw?"Ничья":core.battle.RemainingSeconds<=0?"Время вышло":"Поражение";
             var advice=core.progress.CampaignDefeatAdvice.DefeatSuggestions(core.progress.Profile.pets?.activePetId??0,CanFarmEquipmentItem);
-            core.view.DefeatPart.ShowEpisodeDefeat(heading,advice,OpenDefeatSuggestion,core.Back);
+            core.view.DefeatPart.ShowEpisodeDefeat(heading,advice,OpenDefeatSuggestion,core.CampaignFlow.Back);
         }
 
         internal bool CanFarmEquipmentItem(int itemId)
@@ -35,13 +35,13 @@ namespace BattleArena
 
         internal void OpenDefeatSuggestion(DefeatSuggestion suggestion)
         {
-            if(core.current!=CampaignGameScreen.Result || suggestion.UnitId<=0) return;
+            if(core.current!=CampaignScreen.Result || suggestion.UnitId<=0) return;
             int id=suggestion.UnitId;
             if(suggestion.Pet)
             {
-                core.current=CampaignGameScreen.Pets;
+                core.current=CampaignScreen.Pets;
                 core.CampaignPetBuilding.petId=id; core.CampaignPetBuilding.petRoom=PetRoom.Detail; core.CampaignPetBuilding.petNotice="";
-                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Pets,core.CampaignNavigation.ReturnToMap);
+                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Pets,core.CampaignNavigation.ReturnToMap);
                 core.CampaignPetBuilding.DrawPetBuilding();
                 return;
             }
@@ -49,24 +49,24 @@ namespace BattleArena
             switch(suggestion.Action)
             {
                 case DefeatAction.Experience:
-                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Potions,core.CampaignNavigation.ReturnToMap);
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Potions,core.CampaignNavigation.ReturnToMap);
                     core.CampaignPotions.OpenHeroExperience();
                     break;
                 case DefeatAction.Evolution:
                     core.CampaignCollection.ShowCollectionHero(id);
-                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.CollectionHero,core.CampaignNavigation.ReturnToMap);
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.CollectionHero,core.CampaignNavigation.ReturnToMap);
                     break;
                 case DefeatAction.Skills:
-                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Skills,core.CampaignNavigation.ReturnToMap);
-                    core.ShowSkills(id);
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Skills,core.CampaignNavigation.ReturnToMap);
+                    core.HeroSkillsScreen.ShowSkills(id);
                     break;
                 case DefeatAction.Equipment:
-                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Equipment,core.CampaignNavigation.ReturnToMap);
-                    core.ShowEquipment(id);
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Equipment,core.CampaignNavigation.ReturnToMap);
+                    core.HeroEquipmentScreen.ShowEquipment(id);
                     break;
                 case DefeatAction.Enchantment:
-                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Equipment,core.CampaignNavigation.ReturnToMap);
-                    core.CampaignEnchanting.OpenEnchanting(CampaignGameScreen.Equipment,suggestion.Slot);
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Equipment,core.CampaignNavigation.ReturnToMap);
+                    core.CampaignEnchanting.OpenEnchanting(CampaignScreen.Equipment,suggestion.Slot);
                     break;
             }
         }

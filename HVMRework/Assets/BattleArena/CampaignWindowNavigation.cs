@@ -6,20 +6,20 @@ namespace BattleArena
     internal sealed class CampaignWindowNavigation
     {
 
-        readonly CampaignGame core;
-        internal CampaignWindowNavigation(CampaignGame core) => this.core = core;
-        internal         readonly WindowOrigins<CampaignGameScreen> windowOrigins = new WindowOrigins<CampaignGameScreen>();
+        readonly CampaignScene core;
+        internal CampaignWindowNavigation(CampaignScene core) => this.core = core;
+        internal         readonly WindowOrigins<CampaignScreen> windowOrigins = new WindowOrigins<CampaignScreen>();
 
-        internal void RememberWindowOrigin(CampaignGameScreen destination, Action returnTo = null)
+        internal void RememberWindowOrigin(CampaignScreen destination, Action returnTo = null)
         {
             int hero = core.inspectingHero;
             windowOrigins.Remember(destination, returnTo ?? (core.current switch
             {
-                CampaignGameScreen.Equipment => () => core.ShowEquipment(hero),
-                CampaignGameScreen.City => core.CampaignNavigation.ShowCity,
-                CampaignGameScreen.Arena => core.CampaignArena.OpenArena,
-                CampaignGameScreen.World => core.CampaignNavigation.ShowWorldMap,
-                CampaignGameScreen.Campaign => core.ShowCampaign,
+                CampaignScreen.Equipment => () => core.HeroEquipmentScreen.ShowEquipment(hero),
+                CampaignScreen.City => core.CampaignNavigation.ShowCity,
+                CampaignScreen.Arena => core.CampaignArena.OpenArena,
+                CampaignScreen.World => core.CampaignNavigation.ShowWorldMap,
+                CampaignScreen.Campaign => core.CampaignFlow.ShowCampaign,
                 _ => (Action)core.CampaignNavigation.ReturnToMap
             }));
         }

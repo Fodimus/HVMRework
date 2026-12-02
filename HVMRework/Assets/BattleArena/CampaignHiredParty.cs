@@ -11,8 +11,8 @@ namespace BattleArena
     internal sealed class CampaignHiredParty
     {
 
-        readonly CampaignGame core;
-        internal CampaignHiredParty(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignHiredParty(CampaignScene core) => this.core = core;
         internal bool submittingCampaignHire;
 
         internal long CampaignHireQuote(CampaignMercenaryOffer offer) => offer.price;
@@ -30,7 +30,7 @@ namespace BattleArena
 
         internal void ConfirmCampaignHire(CampaignMercenaryOffer offer)
         {
-            if(core.current!=CampaignGameScreen.Squad || !core.CampaignFirstEpisode.episodeTeamVisible || submittingCampaignHire) return;
+            if(core.current!=CampaignScreen.Squad || !core.CampaignFirstEpisode.episodeTeamVisible || submittingCampaignHire) return;
             try
             {
                 string reason=CampaignHireReason(offer);

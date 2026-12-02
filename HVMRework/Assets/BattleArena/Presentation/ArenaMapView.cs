@@ -13,14 +13,14 @@ namespace BattleArena.Presentation
     internal sealed class ArenaMapView
     {
 
-        readonly CampaignView core;
-        internal ArenaMapView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal ArenaMapView(CampaignCanvas core) => this.core = core;
         internal ArenaIsland[] arenaIslands;
         internal RectTransform arenaInfo;
         internal Text soulDockLabel;
 
         internal RawImage ArenaArt(RectTransform root,string name,float x,float y,float w,float h)
-            => CampaignView.Picture(root,name,x,y,w,h,core.Art("ArenaMap/"+name));
+            => UiWidgets.Picture(root,name,x,y,w,h,core.Art("ArenaMap/"+name));
 
         public void ShowArena(ArenaTrainingState training,FighterCard[] squad,
             string guest,bool hasCredential,bool waiting,bool busy,string status,bool lastResult,NetworkArenaHistory history,long coins,
@@ -31,14 +31,14 @@ namespace BattleArena.Presentation
             soulDockLabel=null;
             arenaIslands ??= GameData.Read<ArenaIslandCatalog>("BattleArena/Presentation/ArenaMap/Leagues").leagues;
             const float h=320;
-            float w=CampaignView.Width/FirstEpisodePart.EpisodeScale;
-            var root=CampaignView.Area(core.screen,"ArenaMap",0,0,w,h);
+            float w=CampaignCanvas.Width/FirstEpisodePart.EpisodeScale;
+            var root=UiWidgets.Area(core.screen,"ArenaMap",0,0,w,h);
             root.localScale=Vector3.one*FirstEpisodePart.EpisodeScale;
             float mapScale=Mathf.Max(w/1680f,h/720f);
-            var map=CampaignView.Area(root,"Islands",(w-1680*mapScale)/2,(h-720*mapScale)/2,1680,720);
+            var map=UiWidgets.Area(root,"Islands",(w-1680*mapScale)/2,(h-720*mapScale)/2,1680,720);
             map.localScale=Vector3.one*mapScale;
             ArenaArt(map,"Clouds",0,0,1680,720);
-            var camp=CampaignView.Area(root,"TrainingCamp",0,0,w,h);
+            var camp=UiWidgets.Area(root,"TrainingCamp",0,0,w,h);
             int league=training.Completed?Mathf.Clamp(history?.self?.league??1,1,arenaIslands.Length-1):0;
             var points=new[]{new Vector2(395,240),new Vector2(550,365),new Vector2(840,460),
                 new Vector2(1130,365),new Vector2(1285,240)};
@@ -82,7 +82,7 @@ namespace BattleArena.Presentation
             ArenaArt(root,"Coin",117,8,20,17);
             core.GameWindowsPart.WindowButton(root,"ArenaMarket","Магазин","Green",141,4,78,26,()=>core.ArenaView.ArenaMarketRequested?.Invoke(),
                 training.Completed && !busy && !waiting);
-            var controls=CampaignView.Area(root,"UnratedArena",0,0,w,h);
+            var controls=UiWidgets.Area(root,"UnratedArena",0,0,w,h);
             if(!training.Completed)
             {
                 ArenaArt(camp,"Panel",(w-400)/2,35,400,23);
@@ -93,7 +93,7 @@ namespace BattleArena.Presentation
             else DrawMatchControls(controls,w,squad,guest,hasCredential,waiting,busy,status,history);
             void Side(string id,string art,string caption,float y,Action action,bool enabled)
             {
-                var slot=CampaignView.Area(root,id+"Slot",w-50,y,46,46);
+                var slot=UiWidgets.Area(root,id+"Slot",w-50,y,46,46);
                 var baseArt=core.FirstEpisodePart.EpisodeArt(slot,"MapGold",0,0,46,46);
                 ArenaArt(slot,art,4,0,38,39);
                 core.FirstEpisodePart.EpisodeModalText(slot,"Caption",caption,0,31,46,14,10);
@@ -113,7 +113,7 @@ namespace BattleArena.Presentation
         internal void DrawMatchControls(RectTransform root,float w,FighterCard[] squad,string guest,bool hasCredential,bool waiting,
             bool busy,string status,NetworkArenaHistory history)
         {
-            var box=CampaignView.Area(root,"MatchControls",(w-275)/2,35,275,67);
+            var box=UiWidgets.Area(root,"MatchControls",(w-275)/2,35,275,67);
             ArenaArt(box,"Panel",0,0,275,22);
             string mode=history?.self==null || history.self.league<=0 ? "Сетевые бои" : history.self.leagueName+" · "+history.self.rating;
             core.FirstEpisodePart.EpisodeModalText(box,"Mode",mode,2,0,268,18,11);
@@ -135,7 +135,7 @@ namespace BattleArena.Presentation
             if(busy)return;
             if(guest==null && !hasCredential)
             {
-                var fieldRoot=CampaignView.Area(box,"Registration",2,22,157,27);fieldRoot.localScale=Vector3.one*.5f;
+                var fieldRoot=UiWidgets.Area(box,"Registration",2,22,157,27);fieldRoot.localScale=Vector3.one*.5f;
                 var name=core.GuildView.TextInput(fieldRoot,"ArenaName",0,0,307,"Имя игрока");
                 core.GameWindowsPart.WindowButton(box,"ArenaRegister","Войти","Green",161,22,111,27,()=>core.ArenaView.ArenaRegister?.Invoke(name.text));
             }
@@ -151,11 +151,11 @@ namespace BattleArena.Presentation
 
         internal void DrawArenaChestDock(RectTransform root,float w,bool enabled,NetworkArenaChestState chests,long now)
         {
-            var dock=CampaignView.Area(root,"Chests",w-396,228,400,90);
+            var dock=UiWidgets.Area(root,"Chests",w-396,228,400,90);
             core.ArenaChestView.ChestDockArt(dock,"Tray",0,0,400,90).color=new Color(1,1,1,.7f);
             core.ArenaChestView.ChestDockArt(dock,"Sealed",6,6,76,80);
             core.FirstEpisodePart.EpisodeModalText(dock,"Souls","Сундук душ",8,6,72,15,10);
-            CampaignView.Picture(dock,"Chest",17,17,55,52,ArenaChestView.LeagueChestIcon(3));
+            UiWidgets.Picture(dock,"Chest",17,17,55,52,ArenaChestView.LeagueChestIcon(3));
             var souls=chests?.souls;
             if(souls!=null)
             {
@@ -185,7 +185,7 @@ namespace BattleArena.Presentation
 
         internal IllustrationMotionGraphic ArenaIslandGraphic(RectTransform parent,string id,ArenaIsland island,float x,float y,float size)
         {
-            var rig=CampaignView.Area(parent,id,x,y,size,size).gameObject.AddComponent<IllustrationMotionGraphic>();
+            var rig=UiWidgets.Area(parent,id,x,y,size,size).gameObject.AddComponent<IllustrationMotionGraphic>();
             var clip=GameAssets.Load<TextAsset>("BattleArena/Presentation/ArenaMap/League"+island.id+"Motion");
             rig.Play(clip,core.Art("ArenaMap/League"+island.id+"Atlas"),0,true,island.name);
             return rig;
@@ -202,12 +202,12 @@ namespace BattleArena.Presentation
         internal void ArenaLeagueInfo(RectTransform root,float w,ArenaIsland island)
         {
             CloseArenaLeagueCard();
-            arenaInfo=CampaignView.Area(root,"ArenaLeagueInfo",0,0,w,320);
+            arenaInfo=UiWidgets.Area(root,"ArenaLeagueInfo",0,0,w,320);
             Action dismiss=()=>CloseArenaLeagueCard();
-            var shade=CampaignView.Box(arenaInfo,"Shade",0,0,w,320,new Color(0,0,0,.65f));
-            CampaignView.ActionOn(shade,dismiss,true).transition=Selectable.Transition.None;
-            var panel=CampaignView.Area(arenaInfo,"LeagueCard",(w-388)/2,19.5f,388,281);
-            CampaignView.Picture(panel,"Window",0,0,388,281,core.Art("ArenaMap/LeagueCard")).raycastTarget=true;
+            var shade=UiWidgets.Box(arenaInfo,"Shade",0,0,w,320,new Color(0,0,0,.65f));
+            UiWidgets.ActionOn(shade,dismiss,true).transition=Selectable.Transition.None;
+            var panel=UiWidgets.Area(arenaInfo,"LeagueCard",(w-388)/2,19.5f,388,281);
+            UiWidgets.Picture(panel,"Window",0,0,388,281,core.Art("ArenaMap/LeagueCard")).raycastTarget=true;
             core.FirstEpisodePart.EpisodeModalText(panel,"League",$"Арена уровня {island.id}: {island.name}",29,1,330,28,15);
             var close=core.FirstEpisodePart.EpisodeArt(panel,"CloseButton",358,4,25,26);
             core.FirstEpisodePart.EpisodeArt(panel,"Cross",363,8,15,16);
@@ -239,7 +239,7 @@ namespace BattleArena.Presentation
             {
                 var chest=island.chests[i];
                 float x=19+177*(i/2),y=197+32*(i%2);
-                CampaignView.Picture(panel,"LeagueChest"+chest.type,x,y,28,28,ArenaChestView.LeagueChestIcon(chest.type));
+                UiWidgets.Picture(panel,"LeagueChest"+chest.type,x,y,28,28,ArenaChestView.LeagueChestIcon(chest.type));
                 ArenaArt(panel,"Panel",x+30,y,130,29);
                 ArenaArt(panel,"Coin",x+39,y+6,17,16);
                 core.FirstEpisodePart.EpisodeModalText(panel,"Coins"+chest.type,chest.coins.ToString(),x+58,y,40,27,11,TextAnchor.MiddleLeft);

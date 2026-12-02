@@ -34,8 +34,8 @@ namespace BattleArena.Presentation
     internal sealed class HeroDetailsView
     {
 
-        readonly CampaignView core;
-        internal HeroDetailsView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal HeroDetailsView(CampaignCanvas core) => this.core = core;
         public  Action HeroSheetRequested,HeroSheetClosed,StoneSourcesRequested;
         public event Action<int> StoneQuestClaim,StoneStageRequested;
 
@@ -43,9 +43,9 @@ namespace BattleArena.Presentation
         {
             if (core.GameWindowsPart.HasWindow("CollectionHero")) core.GameWindowsPart.OpenOverScreen(screenName);
             else core.Open(screenName);
-            CampaignView.Picture(core.screen,"Hall",0,0,CampaignView.Width,CampaignView.Height,core.Art(background),true);
-            CampaignView.Box(core.screen,"Shade",0,0,CampaignView.Width,CampaignView.Height,new Color32(10,18,27,175));
-            core.TopBar(title,profile,true);
+            UiWidgets.Picture(core.screen,"Hall",0,0,CampaignCanvas.Width,CampaignCanvas.Height,core.Art(background),true);
+            UiWidgets.Box(core.screen,"Shade",0,0,CampaignCanvas.Width,CampaignCanvas.Height,new Color32(10,18,27,175));
+            core.UiWidgets.TopBar(title,profile,true);
         }
 
         public void ShowHeroSheet(HeroSheetPage page)
@@ -72,14 +72,14 @@ namespace BattleArena.Presentation
             }
             else core.FirstEpisodePart.EpisodeModalText(panel,"Title",page.Title,31,1,264,28,16);
             float offset=page.Evolved ? 10 : 0;
-            var identity=CampaignView.Area(panel,"Identity",6,34+offset,314,60);
+            var identity=UiWidgets.Area(panel,"Identity",6,34+offset,314,60);
             core.FirstEpisodePart.EpisodePortraitCell(identity,new EpisodePortrait {Id=page.UnitId,Level=page.Level,
                 Stars=page.Evolved ? page.ToStars : page.FromStars,Image=page.Portrait},7,6,46);
             core.FirstEpisodePart.EpisodeModalText(identity,"HeroName",page.HeroName,60,3,244,20,16,TextAnchor.MiddleLeft);
             core.FirstEpisodePart.EpisodeModalText(identity,"Power","Мощь: <color=#00d7fa>"+page.Power+"</color>",65,28,77,24,11,TextAnchor.MiddleRight).supportRichText=true;
             core.GameWindowsPart.WindowArt(identity,"HeroPower",144,33,11,13);
             core.FirstEpisodePart.EpisodeModalText(identity,"Health","Здоровье: <color=#00d7fa>"+page.HeaderHealth+"</color>",170,28,110,24,11).supportRichText=true;
-            var scroll=core.Scroll(panel,"AttributeList",8,104+offset,301,90-offset,110);
+            var scroll=core.UiWidgets.Scroll(panel,"AttributeList",8,104+offset,301,90-offset,110);
             scroll.content.name="Attributes";
             float y=0;
             if(!recovery && !page.Evolved)
@@ -95,12 +95,12 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeModalText(scroll.content,"Comparison",recovery ? "Восстановление" : page.Preview ? "Следующая эволюция" : "Характеристики",
                 5,y,177,19,11,TextAnchor.MiddleLeft);
             if(compare) core.FirstEpisodePart.EpisodeModalText(scroll.content,"OldStars",page.FromStars+" ★",180,y,53,19,11,TextAnchor.MiddleRight);
-            core.FirstEpisodePart.EpisodeModalText(scroll.content,"NewStars",page.ToStars+" ★",237,y,59,19,11,TextAnchor.MiddleRight,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(scroll.content,"NewStars",page.ToStars+" ★",237,y,59,19,11,TextAnchor.MiddleRight,CampaignCanvas.Gold);
             y+=20;
             for(int i=0;i<stats.Length;i++)
             {
                 var data=stats[i];
-                var row=CampaignView.Area(scroll.content,(recovery?"ResourceStat":"Stat")+i,5,y,290,16);
+                var row=UiWidgets.Area(scroll.content,(recovery?"ResourceStat":"Stat")+i,5,y,290,16);
                 core.FirstEpisodePart.EpisodeModalText(row,"Name",data.Name,0,0,173,16,10,TextAnchor.MiddleLeft);
                 if(compare) core.FirstEpisodePart.EpisodeModalText(row,"Before",data.Before,176,0,52,16,11,TextAnchor.MiddleRight,FirstEpisodePart.EpisodeIce);
                 core.FirstEpisodePart.EpisodeModalText(row,"After",data.After,229,0,62,16,11,TextAnchor.MiddleRight,
@@ -117,7 +117,7 @@ namespace BattleArena.Presentation
             }
             if(!string.IsNullOrEmpty(page.PetBond))
             {
-                core.FirstEpisodePart.EpisodeModalText(scroll.content,"PetBond",page.PetBond,5,y,290,20,10,TextAnchor.MiddleLeft,CampaignView.Gold);
+                core.FirstEpisodePart.EpisodeModalText(scroll.content,"PetBond",page.PetBond,5,y,290,20,10,TextAnchor.MiddleLeft,CampaignCanvas.Gold);
                 y+=20;
             }
             if(!string.IsNullOrEmpty(page.Payment))
@@ -153,15 +153,15 @@ namespace BattleArena.Presentation
             core.GameWindowsPart.OpenOverScreen("SummonedHero");
             float width=core.FirstEpisodePart.EpisodeViewportWidth;
             string theme=HeroEquipmentPart.HeroStageTheme(page.UnitId);
-            var back=CampaignView.Picture(core.screen,"SummonBackdrop",(CampaignView.Width-width)/2,0,width,CampaignView.Height,core.Art("Windows/hero_bg_"+theme),true);
+            var back=UiWidgets.Picture(core.screen,"SummonBackdrop",(CampaignCanvas.Width-width)/2,0,width,CampaignCanvas.Height,core.Art("Windows/hero_bg_"+theme),true);
             back.raycastTarget=true;
-            var scene=CampaignView.Area(core.screen,"Reveal",(CampaignView.Width-480*FirstEpisodePart.EpisodeScale)/2,0,480,320);
+            var scene=UiWidgets.Area(core.screen,"Reveal",(CampaignCanvas.Width-480*FirstEpisodePart.EpisodeScale)/2,0,480,320);
             scene.localScale=new Vector3(FirstEpisodePart.EpisodeScale,FirstEpisodePart.EpisodeScale,1);
             core.GameWindowsPart.WindowArt(scene,"HeroStand_"+(page.Premium?"leg":theme),189,184,101,48);
             var effects=core.GameWindowsPart.WindowArt(scene,"HeroRevealStart",48,-13,384,256);
             var figure=core.BattleFigureAnimation.Figure(scene,page.UnitId,0,false,240,204,100,0);
             if(figure!=null) core.BattleFigureAnimation.windowFigures.Add(figure);
-            else CampaignView.Picture(scene,"HeroPortrait",189,98,102,103,page.Portrait,true);
+            else UiWidgets.Picture(scene,"HeroPortrait",189,98,102,103,page.Portrait,true);
             core.FirstEpisodePart.EpisodeModalText(scene,"Title","Новый герой:",120,5,240,20,16);
             core.FirstEpisodePart.EpisodeModalText(scene,"HeroName",page.HeroName,120,30,240,15,12);
             DrawRevealStars(scene,page.ToStars,179,50,22,25);
@@ -173,7 +173,7 @@ namespace BattleArena.Presentation
                 float x=first+30*i;
                 var mask=core.FirstEpisodePart.EpisodeArt(scene,"ItemMask",x,239,25,22);
                 mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
-                CampaignView.Picture(mask.rectTransform,"SkillIcon"+skills[i].SkillId,0,0,25,22,skills[i].Icon,true);
+                UiWidgets.Picture(mask.rectTransform,"SkillIcon"+skills[i].SkillId,0,0,25,22,skills[i].Icon,true);
                 core.FirstEpisodePart.EpisodeArt(scene,"ItemFrame",x,239,25,22);
             }
             core.GameWindowsPart.WindowButton(scene,"HeroSheetClose","OK","Green",198,272,90,28,()=>HeroSheetClosed?.Invoke());
@@ -227,25 +227,25 @@ namespace BattleArena.Presentation
             var panel=core.GameWindowsPart.OpenGameWindow("StoneSources",compact?"HeroStoneSourcesShort":"HeroStoneSources",370,h,
                 ()=>core.BackRequested?.Invoke());
             core.FirstEpisodePart.EpisodeModalText(panel,"Heading","Где взять кванты героя",32,2,306,25,15);
-            var title=CampaignView.Area(panel,"StoneHero",15,35,340,43);
-            CampaignView.Picture(title,"Portrait",3,3,36,36,portrait,true);
+            var title=UiWidgets.Area(panel,"StoneHero",15,35,340,43);
+            UiWidgets.Picture(title,"Portrait",3,3,36,36,portrait,true);
             core.FirstEpisodePart.EpisodeArt(title,"HeroFrame",2,2,39,39);
             core.GameWindowsPart.WindowArt(title,"Price",61,13,116,16);
             if(required>0)
-                CampaignView.Box(title,"Filled",63,16,Mathf.Clamp01((float)count/required)*112,10,new Color32(247,112,0,255));
+                UiWidgets.Box(title,"Filled",63,16,Mathf.Clamp01((float)count/required)*112,10,new Color32(247,112,0,255));
             core.GameWindowsPart.WindowArt(title,classType==3?"HeroSourceUnique":classType==2?"HeroSourceLegend":"HeroSourceNormal",49,10,21,21);
             core.FirstEpisodePart.EpisodeModalText(title,"Quantity",required>0 ? count+" / "+required : count.ToString(),68,13,110,16,10);
             core.FirstEpisodePart.EpisodeModalText(title,"Name",hero,184,2,154,19,12,TextAnchor.MiddleLeft);
             core.FirstEpisodePart.EpisodeModalText(title,"Balance","В рюкзаке: "+count,184,21,154,18,10,TextAnchor.MiddleLeft);
             float top=string.IsNullOrEmpty(origin)?0:29;
-            var list=core.Scroll(panel,"QuestSources",20,87,330,h-104,top+rows.Length*33);
+            var list=core.UiWidgets.Scroll(panel,"QuestSources",20,87,330,h-104,top+rows.Length*33);
             if(top>0) core.FirstEpisodePart.EpisodeModalText(list.content,"Origin",origin,1,0,327,27,11,TextAnchor.MiddleLeft);
             if(top==0 && rows.Length==0)
                 core.FirstEpisodePart.EpisodeModalText(list.content,"NoSource","Источник квантов этого героя пока не установлен.",2,0,325,23,11,TextAnchor.MiddleLeft);
             for(int i=0;i<rows.Length;i++)
             {
                 var entry=rows[i];
-                var row=CampaignView.Area(list.content,"Source"+entry.QuestId,1,top+33*i,328,32);
+                var row=UiWidgets.Area(list.content,"Source"+entry.QuestId,1,top+33*i,328,32);
                 float x=entry.Claimable||entry.StageId!=0 ? 31 : 3;
                 if(entry.Claimable)
                     core.GameWindowsPart.WindowButton(row,"StoneClaim"+entry.QuestId,"+","Green",0,1,26,26,()=>StoneQuestClaim?.Invoke(entry.QuestId));
@@ -256,7 +256,7 @@ namespace BattleArena.Presentation
                 }
                 core.FirstEpisodePart.EpisodeModalText(row,"Title",entry.Title,x,0,265-x,15,11,TextAnchor.MiddleLeft);
                 core.FirstEpisodePart.EpisodeModalText(row,"Detail",entry.Detail,x,15,265-x,14,9,TextAnchor.MiddleLeft);
-                core.FirstEpisodePart.EpisodeModalText(row,"Amount",entry.Claimed?"Получено":"+"+entry.Count,265,3,62,23,10,TextAnchor.MiddleRight,CampaignView.Gold);
+                core.FirstEpisodePart.EpisodeModalText(row,"Amount",entry.Claimed?"Получено":"+"+entry.Count,265,3,62,23,10,TextAnchor.MiddleRight,CampaignCanvas.Gold);
             }
         }
     }

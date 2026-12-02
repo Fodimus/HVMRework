@@ -11,8 +11,8 @@ namespace BattleArena.Presentation
     internal sealed class GuildExpeditionShopView
     {
 
-        readonly CampaignView core;
-        internal GuildExpeditionShopView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal GuildExpeditionShopView(CampaignCanvas core) => this.core = core;
         public Func<PlayerJourney> GuildShopProfile;
         public Func<string,MarketOffer,bool> GuildShopBuy;
         public Func<ItemDefinition,Texture2D> GuildShopItemArt;
@@ -55,8 +55,8 @@ namespace BattleArena.Presentation
             var profile=GuildShopProfile?.Invoke();
             void Dismiss() {guildShopHint=false;redraw();}
             core.FirstEpisodePart.EpisodeClick(p,"GuildShopHintBackdrop",0,0,480,320,Dismiss);
-            var hint=CampaignView.Area(p,"GuildShopUnavailable",257,51,203,63);
-            CampaignView.Box(hint,"HintFill",3,3,197,54,new Color32(16,31,42,255));
+            var hint=UiWidgets.Area(p,"GuildShopUnavailable",257,51,203,63);
+            UiWidgets.Box(hint,"HintFill",3,3,197,54,new Color32(16,31,42,255));
             core.FirstEpisodePart.EpisodeArt(hint,"Hint",0,0,203,63);
             string text=profile?.teamLevel<GuildExpeditionStock.RequiredTeamLevel ?
                 $"Рейды альянса доступны с {GuildExpeditionStock.RequiredTeamLevel} уровня команды." :
@@ -98,13 +98,13 @@ namespace BattleArena.Presentation
             int margin=rows.Count>6 ? 1 : 3;
             int rowCount=(rows.Count+columns-1)/columns;
             int height=2*margin+rowCount*cellHeight+Math.Max(0,rowCount-1)*gap;
-            var scroll=core.Scroll(p,"GuildShopItems",11,64,462,248,Math.Max(248,height));
+            var scroll=core.UiWidgets.Scroll(p,"GuildShopItems",11,64,462,248,Math.Max(248,height));
             scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,canvasWidth);
             for(int i=0;i<rows.Count;i++)
             {
                 var row=rows[i];
                 var offer=row.Quote(stock.level,out var item,out string reason);
-                var tile=CampaignView.Area(scroll.content,"GuildShopCell"+row.cell,(i%columns)*(cellWidth+gap),
+                var tile=UiWidgets.Area(scroll.content,"GuildShopCell"+row.cell,(i%columns)*(cellWidth+gap),
                     margin+(i/columns)*(cellHeight+gap),cellWidth,cellHeight);
                 var face=core.GameWindowsPart.WindowArt(tile,"GuildShopTile",4,4,cellWidth-4,94);
                 core.FirstEpisodePart.EpisodeModalText(tile,"Item",item?.Name ?? "Товар "+row.id,10,7,132,22,11);
@@ -131,7 +131,7 @@ namespace BattleArena.Presentation
             core.BagSaleView.InventoryIcon(p,25,57,item,GuildShopItemArt?.Invoke(item));
             core.FirstEpisodePart.EpisodeModalText(p,"Count","×"+offer.quantity,25,101,51,17,10);
             var stats=(item.Stats??Array.Empty<ItemStat>()).Where(s=>s.BaseValue!=0).ToArray();
-            var improve=core.Scroll(p,"Stats",103,45,233,80,Math.Max(80,stats.Length*18));
+            var improve=core.UiWidgets.Scroll(p,"Stats",103,45,233,80,Math.Max(80,stats.Length*18));
             for(int i=0;i<stats.Length;i++)
                 core.FirstEpisodePart.EpisodeModalText(improve.content,"ItemStat"+i,EquipmentEnchantView.StatLabel(stats[i].Key)+"   "+stats[i].BaseValue.ToString("+0.##;-0.##"),
                     4,i*18,212,18,11,TextAnchor.MiddleLeft);
@@ -139,7 +139,7 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeModalText(p,"NeedFor","Требуется героям",14,140,324,24,12,TextAnchor.MiddleLeft);
             var heroes=profile.heroes.Where(h=>ItemCatalog.Load().TryGetEquipment(h.unitId,h.rank,out var gear) &&
                 gear.ItemIds.Where((id,i)=>id==item.Id && (h.equipment==null || i>=h.equipment.Length || h.equipment[i]==0)).Any()).ToArray();
-            var recipients=core.Scroll(p,"GuildShopRecipients",13,165,327,52,52);
+            var recipients=core.UiWidgets.Scroll(p,"GuildShopRecipients",13,165,327,52,52);
             recipients.horizontal=true; recipients.vertical=false;
             recipients.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,Math.Max(327,heroes.Length*46));
             for(int i=0;i<heroes.Length;i++)

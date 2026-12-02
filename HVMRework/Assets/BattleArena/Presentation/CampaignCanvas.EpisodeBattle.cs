@@ -8,8 +8,8 @@ namespace BattleArena.Presentation
     internal sealed class EpisodeBattlePart
     {
 
-        readonly CampaignView core;
-        internal EpisodeBattlePart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal EpisodeBattlePart(CampaignCanvas core) => this.core = core;
         public  Action EpisodePauseRequested, EpisodeResumeRequested, EpisodeDialogRequested,
             EpisodeSpeedRequested, EpisodeAutoRequested, EpisodeSoundRequested;
         public bool EpisodeFrozen { get; set; }
@@ -27,20 +27,20 @@ namespace BattleArena.Presentation
         internal RectTransform EpisodeArea(RectTransform parent,string name,float x,float y,float w,float h)
         {
             float s=BattleHudScale;
-            return CampaignView.Area(parent,name,x*s,y*s,w*s,h*s);
+            return UiWidgets.Area(parent,name,x*s,y*s,w*s,h*s);
         }
 
         internal RawImage EpisodeImage(RectTransform p,string key,float x,float y,float w,float h,Texture2D image=null)
         {
             float s=BattleHudScale;
-            return CampaignView.Picture(p,key,x*s,y*s,w*s,h*s,image ? image : EpisodeArt(key));
+            return UiWidgets.Picture(p,key,x*s,y*s,w*s,h*s,image ? image : EpisodeArt(key));
         }
 
         internal Text BattleHudText(RectTransform p,string name,string value,float x,float y,float w,float h,int size,
             TextAnchor alignment=TextAnchor.MiddleCenter)
         {
             float s=BattleHudScale;
-            var label=core.Label(p,name,value,x*s,y*s,w*s,h*s,Mathf.RoundToInt(size*s),Color.white,alignment,true);
+            var label=core.UiWidgets.Label(p,name,value,x*s,y*s,w*s,h*s,Mathf.RoundToInt(size*s),Color.white,alignment,true);
             var outline=label.gameObject.AddComponent<Outline>();
             outline.effectColor=new Color(0.055f,0.04f,0.035f,.95f);
             outline.effectDistance=new Vector2(1.15f*s,-1.15f*s);
@@ -52,12 +52,12 @@ namespace BattleArena.Presentation
             var rect=EpisodeArea(parent,id,x,y,w,h);
             var target=rect.gameObject.AddComponent<Image>();
             target.color=Color.clear;
-            return CampaignView.ActionOn(target,action,true);
+            return UiWidgets.ActionOn(target,action,true);
         }
 
         internal void BuildEpisodeHud(BattlePage page)
         {
-            float width=CampaignView.Width/BattleHudScale;
+            float width=CampaignCanvas.Width/BattleHudScale;
             episodeModal=null;
             core.CampaignBattleView.waveText=core.CampaignBattleView.actionText=core.CampaignBattleView.scoreText=core.CampaignBattleView.bossHealthText=null;
             episodeTop=EpisodeArea(core.screen,"BattleHeader",0,0,width,32);
@@ -96,7 +96,7 @@ namespace BattleArena.Presentation
                 episodeSpeed=EpisodeSwitch("EpisodeSpeed","x1",width-56,252,()=>EpisodeSpeedRequested?.Invoke());
                 episodeAuto=EpisodeSwitch("EpisodeAuto","Авто",width-56,286,()=>EpisodeAutoRequested?.Invoke());
             }
-            core.CampaignBattleView.backdropImage.rectTransform.sizeDelta=new Vector2(CampaignView.Width,core.screen.rect.height);
+            core.CampaignBattleView.backdropImage.rectTransform.sizeDelta=new Vector2(CampaignCanvas.Width,core.screen.rect.height);
             travelArrow=null;
             travelFade=null;
         }
@@ -105,10 +105,10 @@ namespace BattleArena.Presentation
         {
             if(!episodeHud || core.screenType!="Battle") return;
             if(!travelArrow && nextWave)
-                travelArrow=EpisodeImage(core.screen,"NextWave",CampaignView.Width/BattleHudScale-41,143,32,34);
+                travelArrow=EpisodeImage(core.screen,"NextWave",CampaignCanvas.Width/BattleHudScale-41,143,32,34);
             if(travelArrow) travelArrow.enabled=nextWave;
             if(!travelFade && darkness>0)
-                travelFade=CampaignView.Box(core.screen,"WaveFade",0,0,CampaignView.Width,core.screen.rect.height,Color.clear);
+                travelFade=UiWidgets.Box(core.screen,"WaveFade",0,0,CampaignCanvas.Width,core.screen.rect.height,Color.clear);
             if(travelFade)
             {
                 travelFade.color=new Color(0,0,0,Mathf.Clamp01(darkness)*.94f);
@@ -165,7 +165,7 @@ namespace BattleArena.Presentation
         public void EpisodeCamera(float waveIndex)
         {
             if(!episodeHud || !core.CampaignBattleView.backdropImage || !core.CampaignBattleView.loadedField) return;
-            float width=Mathf.Min(1,CampaignView.Width/core.screen.rect.height*core.CampaignBattleView.loadedField.height/core.CampaignBattleView.loadedField.width);
+            float width=Mathf.Min(1,CampaignCanvas.Width/core.screen.rect.height*core.CampaignBattleView.loadedField.height/core.CampaignBattleView.loadedField.width);
             core.CampaignBattleView.backdropImage.uvRect=new Rect((1-width)*Mathf.Clamp01(waveIndex/2),0,width,1);
         }
 
@@ -182,7 +182,7 @@ namespace BattleArena.Presentation
             EpisodeImage(plate,"BarBack",cx-22,12,44,6);
             float s=BattleHudScale;
             token.BarWidth=41*s;
-            token.HpFill=CampaignView.Box(plate,"HealthFill",(cx-20.5f)*s,13.2f*s,41*s,3.4f*s,
+            token.HpFill=UiWidgets.Box(plate,"HealthFill",(cx-20.5f)*s,13.2f*s,41*s,3.4f*s,
                 ally?new Color32(80,212,62,255):new Color32(235,65,48,255)).rectTransform;
             token.EnergyFill=null;
             for(int i=0;i<Mathf.Min(6,unit.Stars);i++)
@@ -194,7 +194,7 @@ namespace BattleArena.Presentation
             // The bottom row follows back-to-front combat position; slots in the simulation keep their IDs.
             int order=Array.FindIndex(team.Where(c=>c.SummonInstance==0)
                 .OrderBy(c=>c.FormationOrder).ToArray(),c=>c.Id==card.Id);
-            float x=(CampaignView.Width/BattleHudScale-count*76)/2+order*76-5;
+            float x=(CampaignCanvas.Width/BattleHudScale-count*76)/2+order*76-5;
             var control=EpisodeButton(core.CampaignBattleView.abilities,"Ultimate"+card.Id,x,0,74,82,()=>core.UltimateRequested?.Invoke(card.Id));
             token.Ability=control;
             var host=(RectTransform)control.transform;

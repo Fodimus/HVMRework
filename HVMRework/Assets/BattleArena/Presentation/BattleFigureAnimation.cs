@@ -14,8 +14,8 @@ namespace BattleArena.Presentation
     internal sealed class BattleFigureAnimation
     {
 
-        readonly CampaignView core;
-        internal BattleFigureAnimation(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal BattleFigureAnimation(CampaignCanvas core) => this.core = core;
 
         internal Dictionary<(int unitId, int form), FigureClip> figureClips;
         internal readonly Dictionary<int, Dictionary<int, SkillFigureClip>> skillFigureClips = new();
@@ -109,7 +109,7 @@ namespace BattleArena.Presentation
             if (!idle || !attack) return null;
             float side = height * entry.sideToHeight;
             float left = x - (mirror ? 1 - entry.footX : entry.footX) * side;
-            var image = CampaignView.Picture(parent, "AnimatedFigure", left, foot - entry.footY * side, side, side, idle);
+            var image = UiWidgets.Picture(parent, "AnimatedFigure", left, foot - entry.footY * side, side, side, idle);
             if (!core.ActorMotionPart.motionClips.TryGetValue((unitId,firstEpisodeLook), out var motions) && firstEpisodeLook)
                 core.ActorMotionPart.motionClips.TryGetValue((unitId,false),out motions);
             return new FigureAnimation(image, idle, attack, entry, casts, mirror, phase, x, foot, height,
@@ -177,7 +177,7 @@ namespace BattleArena.Presentation
             internal float flashUntil;
             internal int lastFrame = -1;
             internal bool playingSkill, alive = true;
-            internal             readonly CampaignView view;
+            internal             readonly CampaignCanvas view;
             internal             readonly Dictionary<string,MotionClip> motions;
             internal MotionClip reaction;
             internal int previewRepeats;
@@ -190,7 +190,7 @@ namespace BattleArena.Presentation
 
             public FigureAnimation(RawImage image, Texture2D idle, Texture2D attack,
                 FigureClip clip, Dictionary<int, SkillFigureClip> skills, bool mirror, float phase,
-                float x, float foot, float height, CampaignView view, Dictionary<string, MotionClip> motions)
+                float x, float foot, float height, CampaignCanvas view, Dictionary<string, MotionClip> motions)
             {
                 this.image = image;
                 idleSheet = idle;
@@ -212,7 +212,7 @@ namespace BattleArena.Presentation
                 if (!alive) return;
                 if (string.IsNullOrEmpty(action) && skills != null && skills.TryGetValue(skillId,out var assigned))
                     action = assigned.action;
-                skill = CampaignViewActorMotion.Motion(action);
+                skill = CanvasActorMotion.Motion(action);
                 reaction = null;
                 travelling = false;
                 cheering = false;
@@ -226,7 +226,7 @@ namespace BattleArena.Presentation
                 {
                     if (string.IsNullOrEmpty(action) && motions.TryGetValue("atk",out var basic) && basic.basicSkill == skillId)
                         action = "atk";
-                    skill = CampaignViewActorMotion.Motion(action);
+                    skill = CanvasActorMotion.Motion(action);
                 }
                 playingSkill = skill != null && skill.sheet;
                 actionDuration = castSeconds > 0 ? castSeconds :
@@ -241,7 +241,7 @@ namespace BattleArena.Presentation
                 if (!alive) return;
                 float now = view.ActorMotionPart.FigureTime;
                 if (now >= attackStarted + actionDuration && (reaction == null || now >= reactionStarted + reaction.duration))
-                    CampaignViewActorMotion.PlayReaction("damaged");
+                    CanvasActorMotion.PlayReaction("damaged");
                 flashUntil = now + .14f;
             }
             public void SetAlive(bool value)
@@ -251,7 +251,7 @@ namespace BattleArena.Presentation
                 reaction = null;
                 cheering = false;
                 travelling = false;
-                if (!alive) CampaignViewActorMotion.PlayReaction("death");
+                if (!alive) CanvasActorMotion.PlayReaction("death");
                 CancelAction();
             }
 
@@ -259,10 +259,10 @@ namespace BattleArena.Presentation
             {
                 float age = now - attackStarted;
                 bool attacking = alive && !view.EpisodeModalPart.episodeDialogPose && age >= 0 && age < actionDuration;
-                SkillFigureClip pose = attacking ? (playingSkill ? skill : null) : CampaignViewActorMotion.PoseAt(now, out age);
+                SkillFigureClip pose = attacking ? (playingSkill ? skill : null) : CanvasActorMotion.PoseAt(now, out age);
                 if (view.EpisodeModalPart.episodeDialogPose && alive && motions!=null)
                 {
-                    pose=CampaignViewActorMotion.Motion("idle");
+                    pose=CanvasActorMotion.Motion("idle");
                     if (pose!=null) age=Mathf.Repeat(now+phase,pose.duration);
                 }
                 var texture = pose != null ? pose.sheet : attacking ? attackSheet : idleSheet;
@@ -293,7 +293,7 @@ namespace BattleArena.Presentation
                     if (detailed)
                     {
                         if (!detailImage)
-                            detailImage = CampaignView.Picture(image.rectTransform, "CasterDetail", 0, 0, 1, 1, pose.detailSheet);
+                            detailImage = UiWidgets.Picture(image.rectTransform, "CasterDetail", 0, 0, 1, 1, pose.detailSheet);
                         detailImage.enabled = true;
                         detailImage.texture = pose.detailSheet;
                         detailImage.color = image.color;
@@ -311,7 +311,7 @@ namespace BattleArena.Presentation
                 image.uvRect = new Rect(mirror ? u + w : u, v, mirror ? -w : w, h);
                 if (detailed) detailImage.uvRect = image.uvRect;
             }
-[System.NonSerialized] CampaignViewActorMotion campaignViewActorMotionComponent;
-internal CampaignViewActorMotion CampaignViewActorMotion => campaignViewActorMotionComponent ??= new CampaignViewActorMotion(this);
+[System.NonSerialized] CanvasActorMotion campaignViewActorMotionComponent;
+internal CanvasActorMotion CanvasActorMotion => campaignViewActorMotionComponent ??= new CanvasActorMotion(this);
         }
 }

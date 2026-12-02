@@ -86,7 +86,7 @@ namespace BattleArena.Verification
                 CampaignPlayerCheck.Require(core.Saved().hydraAutoUltimates == wallet.leader, "Personal auto mode did not persist.");
                 CampaignPlayerCheck.Click("StartBattle");
                 yield return CampaignArenaCheck.ArenaWait(CampaignArenaCheck.HasArenaHud, 15);
-                var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+                var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
                 var pending = core.Saved().HydraProgressComponent.PendingHydra;
                 CampaignPlayerCheck.Require(battle != null && !battle.ArenaBattle.IsArena && pending?.eventId == proof.eventId && battle.WaveNumber == 1 &&
                     battle.Enemies.Count == 1 && battle.Enemies[0].UnitId == 15001 && battle.Enemies[0].MaxHealth == 60000,
@@ -114,7 +114,7 @@ namespace BattleArena.Verification
                     member.attempts == proof.attemptsBefore + 1, "Restart changed the pending attempt or charged again.");
                 int cap = state.active.damageCap;
                 CampaignPlayerCheck.Click("HydraResume"); yield return CampaignArenaCheck.ArenaWait(CampaignArenaCheck.HasArenaHud, 15);
-                var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+                var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
                 CampaignPlayerCheck.Require(battle != null && battle.Enemies[0].UnitId == 15001 && battle.WaveNumber == 1 &&
                     battle.Heroes.Select(h => h.UnitId).SequenceEqual(proof.heroes) &&
                     battle.AutoPartyUltimates == state.leader, "Wrong resumed battle or auto mode.");

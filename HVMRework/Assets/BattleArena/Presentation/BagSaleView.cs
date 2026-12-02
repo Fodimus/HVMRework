@@ -10,8 +10,8 @@ namespace BattleArena.Presentation
     internal sealed class BagSaleView
     {
 
-        readonly CampaignView core;
-        internal BagSaleView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal BagSaleView(CampaignCanvas core) => this.core = core;
         public  Action BagRequested;
         public event Action<int> BagSelected, BagSaleRequested, BagPotionRequested, BagFragmentsRequested;
         public event Action<BagSaleQuote, long> BagSaleConfirmed;
@@ -61,7 +61,7 @@ namespace BattleArena.Presentation
                 if (!string.IsNullOrEmpty(notice)) core.FirstEpisodePart.EpisodeModalText(window, "Notice", notice, 20, 204, 440, 40, 12);
                 return;
             }
-            inventoryScroll = core.Scroll(window, "Stacks", 13, 39, 240, 262, 12 + (rows.Length+3)/4 * 50);
+            inventoryScroll = core.UiWidgets.Scroll(window, "Stacks", 13, 39, 240, 262, 12 + (rows.Length+3)/4 * 50);
             RectTransform detail = null;
             GameObject currentHighlight = null;
             void Select(BagSaleQuote row, GameObject highlight, string message)
@@ -74,7 +74,7 @@ namespace BattleArena.Presentation
                     detail.gameObject.SetActive(false);
                     global::UnityEngine.Object.Destroy(detail.gameObject);
                 }
-                detail = CampaignView.Area(window, "BagDetail", 260, 45, 199, 252);
+                detail = UiWidgets.Area(window, "BagDetail", 260, 45, 199, 252);
                 DrawBagDetail(detail, row, icon, message, hasFragmentRecipe(row.ItemId));
             }
             for (int i = 0; i < rows.Length; i++)
@@ -121,7 +121,7 @@ namespace BattleArena.Presentation
             int experience = global::BattleArena.Progression.HeroPotions.PotionExperience(selected.ItemId);
             DrawBagDescription(detail, selected.Item, !string.IsNullOrEmpty(notice));
             if (!string.IsNullOrEmpty(notice))
-                core.FirstEpisodePart.EpisodeModalText(detail, "Notice", notice, 3, 142, 191, 45, 10, TextAnchor.LowerLeft, CampaignView.Gold);
+                core.FirstEpisodePart.EpisodeModalText(detail, "Notice", notice, 3, 142, 191, 45, 10, TextAnchor.LowerLeft, CampaignCanvas.Gold);
             if (experience > 0)
                 core.GameWindowsPart.WindowButton(detail, "BagUse", "Использовать", "Green", 0, 190, 199, 28,
                     () => BagPotionRequested?.Invoke(selected.ItemId));
@@ -153,7 +153,7 @@ namespace BattleArena.Presentation
         internal void DrawBagDescription(RectTransform detail, ItemDefinition item, bool hasNotice)
         {
             float height = item?.IsUniversalQuantum == true ? 56 : hasNotice ? 82 : 122;
-            var scroller = core.Scroll(detail,"DescriptionScroll",0,60,195,height,height);
+            var scroller = core.UiWidgets.Scroll(detail,"DescriptionScroll",0,60,195,height,height);
             float used = 0;
             if (item?.Category is 1 or 6)
             {
@@ -196,7 +196,7 @@ namespace BattleArena.Presentation
                 bool special = item.Category == 23 || tier is 2 or 3;
                 var stone = core.GameWindowsPart.WindowArt(parent, "QuantumMask", x+7, y+3, 33, 38);
                 stone.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-                CampaignView.Picture(stone.rectTransform, "StonePortrait", 0, 0, 33, 38, icon, true);
+                UiWidgets.Picture(stone.rectTransform, "StonePortrait", 0, 0, 33, 38, icon, true);
                 var frame = core.GameWindowsPart.WindowArt(parent, special ? "LegendQuantumFrame" : "QuantumFrame", x+5, y, 41, 46);
                 frame.color = special ? BagLegendColor : BagFrameColor(item.Quality);
                 string badge = item.Category switch
@@ -209,8 +209,8 @@ namespace BattleArena.Presentation
             }
             var mask = core.FirstEpisodePart.EpisodeArt(parent, "ItemMask", x, y, 51, 46);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            CampaignView.Box(mask.rectTransform, "ItemBase", 0, 0, 51, 46, CampaignView.PanelLight);
-            CampaignView.Picture(mask.rectTransform, "Icon", 0, 0, 51, 46, icon, true);
+            UiWidgets.Box(mask.rectTransform, "ItemBase", 0, 0, 51, 46, CampaignCanvas.PanelLight);
+            UiWidgets.Picture(mask.rectTransform, "Icon", 0, 0, 51, 46, icon, true);
             core.FirstEpisodePart.EpisodeArt(parent, "ItemFrame", x, y, 51, 46).color = BagFrameColor(item?.Quality ?? 0);
             if (item?.Category == 3) core.FirstEpisodePart.EpisodeArt(parent, "ScrollType", x+3, y+4, 18, 18);
             if (item?.Category == 2) core.GameWindowsPart.WindowArt(parent, "FragmentType", x+3, y+4, 18, 18);
@@ -256,12 +256,12 @@ namespace BattleArena.Presentation
 
         internal Slider QuantitySlider(RectTransform panel, string id, float y)
         {
-            var surface = CampaignView.Box(panel, id, 49, y, 147, 24, Color.clear);
+            var surface = UiWidgets.Box(panel, id, 49, y, 147, 24, Color.clear);
             surface.raycastTarget = true;
             core.GameWindowsPart.WindowArt(surface.rectTransform, "QuantityTrack", 0, 0, 147, 24);
             var fill = core.GameWindowsPart.WindowArt(surface.rectTransform, "QuantityFill", 0, 0, 147, 24);
             fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
-            var travel = CampaignView.Area(surface.rectTransform, "HandleArea", 12, 0, 123, 24);
+            var travel = UiWidgets.Area(surface.rectTransform, "HandleArea", 12, 0, 123, 24);
             var handle = core.GameWindowsPart.WindowArt(travel, "QuantityHandle", 0, 0, 24, 24);
             handle.rectTransform.pivot = new Vector2(.5f, .5f);
             handle.rectTransform.anchorMin = Vector2.zero;

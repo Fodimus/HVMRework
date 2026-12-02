@@ -11,8 +11,8 @@ namespace BattleArena
     internal sealed class CampaignBag
     {
 
-        readonly CampaignGame core;
-        internal CampaignBag(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignBag(CampaignScene core) => this.core = core;
         internal int selectedBagItem;
         internal InventoryCategory bagTab;
 
@@ -20,14 +20,14 @@ namespace BattleArena
         {
             core.view.BagSaleView.BagRequested += () =>
             {
-                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Bag);
+                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Bag);
                 core.view.BagSaleView.ResetBagPosition();
                 bagTab = InventoryCategory.Equipment;
                 ShowBag(0);
             };
             core.view.BagSaleView.BagTabRequested += tab =>
             {
-                if (core.current != CampaignGameScreen.Bag || tab == bagTab) return;
+                if (core.current != CampaignScreen.Bag || tab == bagTab) return;
                 bagTab = tab;
                 ShowBag(0);
             };
@@ -39,12 +39,12 @@ namespace BattleArena
             {
                 var quote = core.progress.BagSales.GetBagSale(id);
                 if (quote.Unavailable != null) { ShowBag(id, quote.Unavailable); return; }
-                core.current = CampaignGameScreen.ItemSale;
-                core.view.BagSaleView.ShowBagSale(core.ProfileText(), quote, core.ItemIcon(quote.Item));
+                core.current = CampaignScreen.ItemSale;
+                core.view.BagSaleView.ShowBagSale(core.CampaignFlow.ProfileText(), quote, core.HeroCards.ItemIcon(quote.Item));
             };
             core.view.BagSaleView.BagSaleConfirmed += (quote, quantity) =>
             {
-                if (core.current != CampaignGameScreen.ItemSale) return;
+                if (core.current != CampaignScreen.ItemSale) return;
                 string note;
                 try
                 {
@@ -61,7 +61,7 @@ namespace BattleArena
         {
             var stack=core.progress.BagSales.GetBagSale(itemId);
             if (global::BattleArena.Progression.HeroPotions.PotionExperience(itemId)==0 || stack.Item==null) { ShowBag(itemId); return; }
-            core.current=CampaignGameScreen.BagPotion;
+            core.current=CampaignScreen.BagPotion;
             var profile=core.progress.Profile;
             var petCatalog=PetCatalog.Load();
             int[] recipients=pets
@@ -91,12 +91,12 @@ namespace BattleArena
                 }
                 string name=pets ? petCatalog.Get(id).Name : core.fighters.TryGetFighter(id,out var heroDef) ? heroDef.DisplayName : id.ToString();
                 return new PotionRecipient { Id=id,Name=name,Level=level,Experience=experience,Needed=needed,
-                    Reason=reason,Portrait=core.Portrait(id),ShowMaximum=atCap };
+                    Reason=reason,Portrait=core.HeroCards.Portrait(id),ShowMaximum=atCap };
             }
 
             string Use(int id,long shown)
             {
-                if (core.current!=CampaignGameScreen.BagPotion) return "Откройте рюкзак.";
+                if (core.current!=CampaignScreen.BagPotion) return "Откройте рюкзак.";
                 try
                 {
                     if (pets) core.progress.PetDevelopmentComponent.UsePetPotion(id,itemId,shown,core.progress.Profile.pets.revision);
@@ -105,7 +105,7 @@ namespace BattleArena
                 }
                 catch (InvalidOperationException error) { core.progress.BagSales.GetBagSale(itemId); return error.Message; }
             }
-            core.view.BagPotionView.ShowBagPotion(core.ProfileText(),stack.Item.Name,core.ItemIcon(stack.Item),pets,recipients,
+            core.view.BagPotionView.ShowBagPotion(core.CampaignFlow.ProfileText(),stack.Item.Name,core.HeroCards.ItemIcon(stack.Item),pets,recipients,
                 ()=>core.progress.Profile.GetItemCount(itemId),Read,Use,tab=>ShowBagPotion(itemId,tab));
         }
 
@@ -121,22 +121,22 @@ namespace BattleArena
             var items = core.progress.BagSales.GetBagItems().Where(row => InventoryCategories.Of(row.Item) == bagTab).ToArray();
             var selected = items.FirstOrDefault(i => i.ItemId == id) ?? items.FirstOrDefault();
             selectedBagItem = selected?.ItemId ?? 0;
-            core.current = CampaignGameScreen.Bag;
-            core.view.BagSaleView.ShowBag(bagTab, items, selected, core.ItemIcon, notice,
+            core.current = CampaignScreen.Bag;
+            core.view.BagSaleView.ShowBag(bagTab, items, selected, core.HeroCards.ItemIcon, notice,
                 itemId => EquipmentCraftingCatalog.Load().TryGetFragmentRecipe(itemId, out _));
         }
 
         internal void ShowBagFragments(int fragmentId)
         {
-            if (core.current != CampaignGameScreen.Bag || fragmentId != selectedBagItem ||
+            if (core.current != CampaignScreen.Bag || fragmentId != selectedBagItem ||
                 !EquipmentCraftingCatalog.Load().TryGetFragmentRecipe(fragmentId, out var recipe)) return;
             var catalog = ItemCatalog.Load();
             if (!catalog.TryGetItem(fragmentId, out var fragment) || !catalog.TryGetItem(recipe.ItemId, out var product)) return;
             var quote = core.progress.EquipmentCraftingProgress.GetCraftingQuote(recipe.ItemId);
-            core.current = CampaignGameScreen.BagFragments;
-            core.view.BagFragmentsView.ShowBagFragments(fragment, product, core.ItemIcon, quote, quantity =>
+            core.current = CampaignScreen.BagFragments;
+            core.view.BagFragmentsView.ShowBagFragments(fragment, product, core.HeroCards.ItemIcon, quote, quantity =>
             {
-                if (core.current != CampaignGameScreen.BagFragments) return;
+                if (core.current != CampaignScreen.BagFragments) return;
                 try
                 {
                     core.progress.EquipmentCraftingProgress.CraftEquipmentItem(product.Id, quote.Revision, quantity);

@@ -87,7 +87,7 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Require(CampaignCatalog.Load().TryGetStage(55,out var stage),"Stage 55 absent");
             yield return CampaignPlayerCheck.AwaitButton("WorldChapter"+stage.ChapterId); CampaignPlayerCheck.Click("WorldChapter"+stage.ChapterId);
             yield return CampaignPlayerCheck.AwaitButton("Stage55"); CampaignPlayerCheck.Click("Stage55"); yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var fight=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            var fight=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             float bonus=Expected(42);
             CampaignPlayerCheck.Require(fight.CompanionPart.CampaignPetId==petId && fight.CompanionPart.PetAuraSkillId(false)==petId*10+4 &&
                 Math.Abs(fight.CompanionPart.PetAuraStrength(false)-bonus)<.002f,"Selected pet or aura power lost at battle entry");

@@ -53,7 +53,7 @@ namespace BattleArena.Verification
             yield return CampaignPlayerCheck.AwaitButton("Stage" + stage);
             CampaignPlayerCheck.Click("Stage" + stage);
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(fight != null && core.Saved().attempt?.stageId == stage, "Early campaign battle did not open.");
             var health = new Dictionary<BattleFighter, float>();
             var released = new HashSet<BattleProjectile>();

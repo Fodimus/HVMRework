@@ -45,8 +45,8 @@ namespace BattleArena.Verification
             { CampaignPlayerCheck.Click("NextChapter"); yield return null; }
             yield return CampaignPlayerCheck.AwaitButton("Stage"+CampaignPlayerCheck.RecoveryStage); CampaignPlayerCheck.Click("Stage"+CampaignPlayerCheck.RecoveryStage);
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
-            var b=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle!=null,12);
+            var b=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             CampaignPlayerCheck.Require(b.Heroes.Single(h=>h.UnitId==12).BondPetId==5101 && b.Heroes.Single(h=>h.UnitId==13).BondPetId==5106,
                 "Two profile bonds missing from battle");
             var counts=new Dictionary<int,int>();

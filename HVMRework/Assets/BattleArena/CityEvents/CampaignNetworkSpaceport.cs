@@ -15,8 +15,8 @@ namespace BattleArena
     internal sealed class CampaignNetworkSpaceport
     {
 
-        readonly CampaignGame core;
-        internal CampaignNetworkSpaceport(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignNetworkSpaceport(CampaignScene core) => this.core = core;
         internal bool portOnline,portBusy,netPortMap,editingPortTeam,portResultRejected;
         internal int netPortPoint;
         internal string portNotice="";
@@ -33,7 +33,7 @@ namespace BattleArena
         internal void OpenPortNetwork()
         {
             portOnline=true;netPortMap=false;netPortPoint=0;netPortCandidate=null;portNotice="";
-            core.current=CampaignGameScreen.Spaceport;PaintNetworkPort();
+            core.current=CampaignScreen.Spaceport;PaintNetworkPort();
             if(core.CampaignArena.OnlineClient.HasIdentity) PortRequest(RefreshNetworkPort).Forget();
         }
         internal         async UniTaskVoid PortRequest(Func<Task> task)
@@ -47,7 +47,7 @@ namespace BattleArena
                 portNotice=e.Message+" Вы можете завершить попытку как поражение.";
             }
             catch(Exception e){portNotice="Служба космопорта: "+e.Message;}
-            finally {portBusy=false;if(core && portOnline && core.current==CampaignGameScreen.Spaceport)PaintNetworkPort();}
+            finally {portBusy=false;if(core && portOnline && core.current==CampaignScreen.Spaceport)PaintNetworkPort();}
         }
         internal         async Task RefreshNetworkPort()
         {
@@ -67,7 +67,7 @@ namespace BattleArena
             netPortState=live;
             if(!string.IsNullOrEmpty(live.pending?.id)) core.progress.SpaceportNetworkProgress.RememberPortTicket(live.pending);
             var settled=completedTicket==null?null:live.receipts?.FirstOrDefault(r=>r.id==completedTicket.id);
-            if(settled!=null && core.current==CampaignGameScreen.Spaceport && portOnline) ShowNetworkPortResult(completedTicket,settled);
+            if(settled!=null && core.current==CampaignScreen.Spaceport && portOnline) ShowNetworkPortResult(completedTicket,settled);
         }
 
         internal 
@@ -88,7 +88,7 @@ namespace BattleArena
             var allies=ticket.attacker.player.heroes.Select(h=>core.CampaignArena.ArenaCard(h.unitId,h.level)).ToArray();
             var defender=ticket.defender.player;
             var enemies=defender.heroes.Select(h=>core.CampaignArena.ArenaCard(h.unitId,h.level)).ToArray();
-            core.current=CampaignGameScreen.SpaceportResult;
+            core.current=CampaignScreen.SpaceportResult;
             core.view.SpaceportView.ShowPortBattleResult(receipt.victory,false,receipt.stars,"Сетевая экспедиция · сектор "+receipt.sector,
                 PortReceiptText(receipt),allies,defender.displayName,enemies,core.CampaignEventNavigation.ReturnFromPortResult);
         }
@@ -113,7 +113,7 @@ namespace BattleArena
         }
         internal void PaintNetworkPort()
         {
-            if(!portOnline || core.current!=CampaignGameScreen.Spaceport)return;
+            if(!portOnline || core.current!=CampaignScreen.Spaceport)return;
             var run=netPortState?.run;
             bool inFlight=run!=null && run.flight>0;
             if(netPortMap && inFlight)
@@ -182,7 +182,7 @@ namespace BattleArena
         {
             var journal=core.progress.Profile.portNetwork;var ticket=journal.ticket;
             portOnline=true;netPortMap=false;netPortPoint=0;
-            if(journal.outcome>0){core.current=CampaignGameScreen.Spaceport;PaintNetworkPort();if(!portBusy)PortRequest(RefreshNetworkPort).Forget();return;}
+            if(journal.outcome>0){core.current=CampaignScreen.Spaceport;PaintNetworkPort();if(!portBusy)PortRequest(RefreshNetworkPort).Forget();return;}
             var enemy=ticket.defender.player;
             portOrders.Clear();
             core.CampaignArena.trainingOpponent=new ArenaTrainingOpponent{Id=ticket.sector,Name=enemy.displayName,AvatarKey="",TeamLevel=ticket.defender.teamLevel};
@@ -190,18 +190,18 @@ namespace BattleArena
             var us=ticket.attacker.player.ToParty();var them=enemy.ToParty();them.IsBot=true;
             core.battle=global::BattleArena.Combat.ArenaBattle.CreateArena(core.fighters,us,them,(uint)ticket.seed,camp.TimeoutSeconds,camp.LeagueHpMultiplier,
                 Math.Min(ticket.attacker.player.rulesVersion,enemy.rulesVersion));
-            core.battle.EventRaised+=core.OnBattleEvent;core.attemptToken=ticket.id;core.CampaignArena.arenaSeat=0;core.CampaignArena.surrenderAsked=false;core.message="";
-            core.current=CampaignGameScreen.ArenaTraining;core.CampaignArena.DrawArenaBattle();
+            core.battle.EventRaised+=core.BattleFlow.OnBattleEvent;core.attemptToken=ticket.id;core.CampaignArena.arenaSeat=0;core.CampaignArena.surrenderAsked=false;core.message="";
+            core.current=CampaignScreen.ArenaTraining;core.CampaignArena.DrawArenaBattle();
         }
         internal void FinishNetworkPort(bool won)
         {
-            core.progress.SpaceportNetworkProgress.RecordPortOutcome(core.attemptToken,won,portOrders.ToArray());core.battle.EventRaised-=core.OnBattleEvent;
-            core.current=CampaignGameScreen.Spaceport;netPortMap=false;netPortPoint=0;portNotice="";
+            core.progress.SpaceportNetworkProgress.RecordPortOutcome(core.attemptToken,won,portOrders.ToArray());core.battle.EventRaised-=core.BattleFlow.OnBattleEvent;
+            core.current=CampaignScreen.Spaceport;netPortMap=false;netPortPoint=0;portNotice="";
             PortRequest(RefreshNetworkPort).Forget();
         }
         internal void CloseNetworkSquad()
         {
-            editingPortTeam=false;core.current=CampaignGameScreen.Spaceport;portNotice="";PaintNetworkPort();
+            editingPortTeam=false;core.current=CampaignScreen.Spaceport;portNotice="";PaintNetworkPort();
         }
     }
 }

@@ -9,8 +9,8 @@ namespace BattleArena
     internal sealed class CampaignItemSourceScreen
     {
 
-        readonly CampaignGame core;
-        internal CampaignItemSourceScreen(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignItemSourceScreen(CampaignScene core) => this.core = core;
         internal CampaignItemSources itemSources;
         internal int sourceItem, sourcePage, sourceBattleStage;
         internal bool sourceFromRecipe;
@@ -39,8 +39,8 @@ namespace BattleArena
 
         internal void OpenItemSources(int item)
         {
-            if ((core.current != CampaignGameScreen.Equipment && core.current != CampaignGameScreen.Crafting) || !ItemSources.HasItem(item)) return;
-            sourceFromRecipe = core.current == CampaignGameScreen.Crafting;
+            if ((core.current != CampaignScreen.Equipment && core.current != CampaignScreen.Crafting) || !ItemSources.HasItem(item)) return;
+            sourceFromRecipe = core.current == CampaignScreen.Crafting;
             sourceItem = item;
             sourcePage = 0;
             ShowItemSources();
@@ -49,7 +49,7 @@ namespace BattleArena
         internal void ShowItemSources()
         {
             if (!ItemCatalog.Load().TryGetItem(sourceItem, out var item)) return;
-            core.current = CampaignGameScreen.ItemSources;
+            core.current = CampaignScreen.ItemSources;
             sourceBattleStage = 0;
             var profile = core.progress.Profile;
             var sources = ItemSources.ForItem(sourceItem)
@@ -73,32 +73,32 @@ namespace BattleArena
                     Reward=string.Join("\n", new[]{first,repeat}.Where(t => t.Length > 0)),
                     Unlocked=core.progress.IsUnlocked(level) };
             }).ToArray();
-            core.view.EquipmentSourcesView.ShowEquipmentSources(core.ProfileText(), item.Name, core.ItemIcon(item), profile.GetItemCount(item.Id), rows,
+            core.view.EquipmentSourcesView.ShowEquipmentSources(core.CampaignFlow.ProfileText(), item.Name, core.HeroCards.ItemIcon(item), profile.GetItemCount(item.Id), rows,
                 sourcePage, pages, delta => { sourcePage += delta; ShowItemSources(); }, id =>
                 {
-                    if (core.current != CampaignGameScreen.ItemSources || !rows.Any(r => r.Id == id && r.Unlocked)) return;
+                    if (core.current != CampaignScreen.ItemSources || !rows.Any(r => r.Id == id && r.Unlocked)) return;
                     sourceBattleStage = id;
-                    core.ShowSquad(id);
+                    core.SquadScreen.ShowSquad(id);
                 });
         }
 
         internal bool LeaveEquipmentSourceRoute()
         {
-            if (core.current == CampaignGameScreen.TeamReward && sourceBattleStage != 0)
+            if (core.current == CampaignScreen.TeamReward && sourceBattleStage != 0)
             {
                 ShowItemSources();
                 return true;
             }
-            if (core.current == CampaignGameScreen.ItemSources)
+            if (core.current == CampaignScreen.ItemSources)
             {
                 sourceItem = 0;
-                if (sourceFromRecipe) { core.current = CampaignGameScreen.Crafting; core.CampaignCrafting.DrawRecipe(""); }
-                else core.ShowEquipment(core.inspectingHero);
+                if (sourceFromRecipe) { core.current = CampaignScreen.Crafting; core.CampaignCrafting.DrawRecipe(""); }
+                else core.HeroEquipmentScreen.ShowEquipment(core.inspectingHero);
                 return true;
             }
             if (sourceBattleStage == 0 || core.stage?.Id != sourceBattleStage ||
-                (core.current != CampaignGameScreen.Squad && core.current != CampaignGameScreen.Result)) return false;
-            if (core.current == CampaignGameScreen.Result && core.progress.TeamLevelRewards.GetPendingTeamReward() is { } reward)
+                (core.current != CampaignScreen.Squad && core.current != CampaignScreen.Result)) return false;
+            if (core.current == CampaignScreen.Result && core.progress.TeamLevelRewards.GetPendingTeamReward() is { } reward)
                 core.CampaignQuestsScreen.ShowTeamReward(reward);
             else ShowItemSources();
             return true;

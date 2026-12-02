@@ -13,8 +13,8 @@ namespace BattleArena.Presentation
     internal sealed class SecretMissionPart
     {
 
-        readonly CampaignView core;
-        internal SecretMissionPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal SecretMissionPart(CampaignCanvas core) => this.core = core;
         internal RectTransform missionLayer,missionInfo;
         internal ScrollRect missionTrack;
         internal float? returnMissionPosition;
@@ -47,19 +47,19 @@ namespace BattleArena.Presentation
         }
 
         internal RawImage MissionArt(RectTransform parent,string resource,float x,float y,float w,float h)
-            => CampaignView.Picture(parent,resource,x,y,w,h,core.Art("SecretMission/"+resource));
+            => UiWidgets.Picture(parent,resource,x,y,w,h,core.Art("SecretMission/"+resource));
 
         public void ShowSecretMission(int stars,Func<int,bool> isClaimed,Action close,Action<int> read,Action<int> claimReward)
         {
             core.EnsureCanvas();
             CloseSecretMission();
-            missionLayer=CampaignView.Area(core.canvasRect,"SecretMission",0,0,1,1);
-            CampaignView.Stretch(missionLayer);
-            var shade=CampaignView.Box(missionLayer,"MissionBackdrop",0,0,1,1,new Color(0,0,0,.73f));
-            CampaignView.Stretch(shade.rectTransform); shade.raycastTarget=true;
-            var root=CampaignView.Area(missionLayer,"MissionLayout",0,0,1,1);
-            var center=CampaignView.Area(root,"MissionCenter",0,0,440,320);
-            var dismiss=CampaignView.Area(root,"MissionDismiss",0,0,25,26);
+            missionLayer=UiWidgets.Area(core.canvasRect,"SecretMission",0,0,1,1);
+            UiWidgets.Stretch(missionLayer);
+            var shade=UiWidgets.Box(missionLayer,"MissionBackdrop",0,0,1,1,new Color(0,0,0,.73f));
+            UiWidgets.Stretch(shade.rectTransform); shade.raycastTarget=true;
+            var root=UiWidgets.Area(missionLayer,"MissionLayout",0,0,1,1);
+            var center=UiWidgets.Area(root,"MissionCenter",0,0,440,320);
+            var dismiss=UiWidgets.Area(root,"MissionDismiss",0,0,25,26);
             FitMissionWindow(root,center,dismiss, cancel: core.destroyCancellationToken).Forget();
             core.FirstEpisodePart.EpisodeModalText(center,"MissionTitle","Секретная миссия",55,17,330,23,15,
                 TextAnchor.MiddleCenter,new Color32(255,205,50,255));
@@ -77,11 +77,11 @@ namespace BattleArena.Presentation
             missionClose=()=>Leave(close,false);
             core.FirstEpisodePart.EpisodeClick(dismiss,"MissionClose",0,0,25,26,BackFromSecretMission,face:cross);
 
-            var panel=CampaignView.Area(center,"MissionPanel",0,48,440,224);
+            var panel=UiWidgets.Area(center,"MissionPanel",0,48,440,224);
             MissionArt(panel,"MissionFrame",0,0,440,224);
-            var track=CampaignView.Area(panel,"MissionTrack",6,0,428,224);
+            var track=UiWidgets.Area(panel,"MissionTrack",6,0,428,224);
             missionTrack=track.gameObject.AddComponent<ScrollRect>();
-            var viewport=CampaignView.Box(track,"Viewport",0,0,428,224,Color.clear);
+            var viewport=UiWidgets.Box(track,"Viewport",0,0,428,224,Color.clear);
             viewport.raycastTarget=true;
             viewport.gameObject.AddComponent<RectMask2D>();
             MissionArt(viewport.rectTransform,"PurpleGlow",-150,0,728,224);
@@ -102,7 +102,7 @@ namespace BattleArena.Presentation
                     contentWidth+=116;
                 }
             }
-            var content=CampaignView.Area(viewport.rectTransform,"Content",0,5,contentWidth,216);
+            var content=UiWidgets.Area(viewport.rectTransform,"Content",0,5,contentWidth,216);
             missionTrack.viewport=viewport.rectTransform;
             missionTrack.content=content;
             missionTrack.horizontal=true; missionTrack.vertical=false;
@@ -124,12 +124,12 @@ namespace BattleArena.Presentation
                 }
                 previousStars=next; fillEnd=end;
             }
-            CampaignView.Box(content,"StarTrack",23,105,contentWidth-23,16,new Color32(29,111,142,255));
-            CampaignView.Box(content,"StarTrackInside",23,106,contentWidth-23,14,new Color32(5,43,58,255));
+            UiWidgets.Box(content,"StarTrack",23,105,contentWidth-23,16,new Color32(29,111,142,255));
+            UiWidgets.Box(content,"StarTrackInside",23,106,contentWidth-23,14,new Color32(5,43,58,255));
             if(fillEnd>23)
             {
-                CampaignView.Box(content,"StarFillEdge",23,107,fillEnd-23,12,new Color32(250,218,131,255));
-                CampaignView.Box(content,"StarFill",23,109,fillEnd-23,8,new Color32(255,188,47,255));
+                UiWidgets.Box(content,"StarFillEdge",23,107,fillEnd-23,12,new Color32(250,218,131,255));
+                UiWidgets.Box(content,"StarFill",23,109,fillEnd-23,8,new Color32(255,188,47,255));
             }
             DrawMissionPass(content,()=>MissionPassInfo(root));
             foreach(var chapterEntry in book.chapters)
@@ -178,7 +178,7 @@ namespace BattleArena.Presentation
         internal void DrawMissionCover(RectTransform content,StoryBookChapter chapterEntry,float x,bool unlocked,Action read)
         {
             int chapter=chapterEntry.number;
-            var cell=CampaignView.Area(content,"ChapterCover"+chapter,x+4,6,108,202);
+            var cell=UiWidgets.Area(content,"ChapterCover"+chapter,x+4,6,108,202);
             var face=MissionArt(cell,unlocked?chapterEntry.cover:"LockedCover",0,0,108,202);
             if(unlocked && chapter<=2)
             {
@@ -191,9 +191,9 @@ namespace BattleArena.Presentation
             }
             else if (unlocked)
             {
-                var viewport=CampaignView.Area(cell,"CoverViewport",0,0,108,202);
+                var viewport=UiWidgets.Area(cell,"CoverViewport",0,0,108,202);
                 viewport.gameObject.AddComponent<RectMask2D>();
-                var animation=CampaignView.Area(viewport,"CoverAnimation",0,0,108,202).gameObject.AddComponent<IllustrationMotionGraphic>();
+                var animation=UiWidgets.Area(viewport,"CoverAnimation",0,0,108,202).gameObject.AddComponent<IllustrationMotionGraphic>();
                 var motion=GameAssets.Load<TextAsset>("BattleArena/Presentation/SecretMission/Cover"+chapter+"Motion");
                 animation.Play(motion,core.Art("SecretMission/Cover"+chapter+"Atlas"),0,true,"Cover"+chapter);
             }
@@ -223,7 +223,7 @@ namespace BattleArena.Presentation
         internal void DrawMissionReward(RectTransform content,float x,StoryBookReward entry,bool advanced,int stars,bool claimed,Action claim,Action inspectPass)
         {
             int star=entry.stars;
-            var node=CampaignView.Area(content,"Milestone"+star,x,0,80,216);
+            var node=UiWidgets.Area(content,"Milestone"+star,x,0,80,216);
             MissionArt(node,"PremiumCard",6,6,68,94);
             MissionArt(node,"FreeCard",6,125,68,83);
             MissionArt(node,"Glow",6,15,68,68);
@@ -260,15 +260,15 @@ namespace BattleArena.Presentation
         internal void ShowBookRewardInfo(RectTransform node,StoryBookReward entry,int stars,bool claimed)
         {
             if(missionInfo) { CampaignBattleView.Drop(missionInfo); missionInfo=null; }
-            missionInfo=CampaignView.Area(missionLayer,"BookRewardInfo",0,0,1,1);
-            CampaignView.Stretch(missionInfo);
-            var shield=CampaignView.Box(missionInfo,"RewardDismiss",0,0,1,1,Color.clear);
-            CampaignView.Stretch(shield.rectTransform);
+            missionInfo=UiWidgets.Area(missionLayer,"BookRewardInfo",0,0,1,1);
+            UiWidgets.Stretch(missionInfo);
+            var shield=UiWidgets.Box(missionInfo,"RewardDismiss",0,0,1,1,Color.clear);
+            UiWidgets.Stretch(shield.rectTransform);
             shield.raycastTarget=true;
             shield.gameObject.AddComponent<Button>().onClick.AddListener(BackFromSecretMission);
             float scale=node.lossyScale.x/missionInfo.lossyScale.x;
             var anchor=missionInfo.InverseTransformPoint(node.TransformPoint(new Vector3(40,-139)));
-            var card=CampaignView.Area(missionInfo,"RewardHint",0,0,196,54);
+            var card=UiWidgets.Area(missionInfo,"RewardHint",0,0,196,54);
             card.localScale=new Vector3(scale,scale,1);
             card.anchoredPosition=new Vector2(Mathf.Clamp(anchor.x-missionInfo.rect.xMin-98*scale,0,
                 Mathf.Max(0,missionInfo.rect.width-196*scale)),anchor.y-missionInfo.rect.yMax+56*scale);
@@ -284,20 +284,20 @@ namespace BattleArena.Presentation
 
         internal void DrawMissionPass(RectTransform content,Action inspect)
         {
-            var card=CampaignView.Area(content,"PassOffer",2,6,168,202);
+            var card=UiWidgets.Area(content,"PassOffer",2,6,168,202);
             var tile=MissionArt(card,"PassTile",0,0,168,202);
             tile.texture.wrapMode=TextureWrapMode.Repeat;
             tile.uvRect=new Rect(0,0,6,7);
             MissionArt(card,"PassLight",0,0,168,202);
             MissionArt(card,"PassBorder",0,0,168,202);
             MissionArt(card,"PassStamp",147,-8,25,31);
-            core.FirstEpisodePart.EpisodeModalText(card,"PassHeading","Разблокируйте доступ к\nнаградам пропуска:",4,4,159,29,11,TextAnchor.MiddleCenter,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(card,"PassHeading","Разблокируйте доступ к\nнаградам пропуска:",4,4,159,29,11,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
             MissionArt(card,"PassCharacter",47,34,71,93);
             MissionArt(card,"PassGems20",4,87,30,29);
             MissionArt(card,"PassGems90",132,87,30,29);
             MissionArt(card,"PassBonusItems",20,120,128,30);
             core.FirstEpisodePart.EpisodeModalText(card,"BonusCaption","Моментальная награда:",5,149,158,15,9);
-            core.FirstEpisodePart.EpisodeModalText(card,"BonusValue","◆ ×360  +180 очков VIP",4,162,160,15,9,TextAnchor.MiddleCenter,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(card,"BonusValue","◆ ×360  +180 очков VIP",4,162,160,15,9,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
             var button=MissionArt(card,"Unlock",39,176,90,22);
             core.FirstEpisodePart.EpisodeModalText(card,"PassDetails","О пропуске",39,176,90,22,10);
             core.FirstEpisodePart.EpisodeClick(card,"MissionPassDetails",39,176,90,22,inspect,face:button);
@@ -306,15 +306,15 @@ namespace BattleArena.Presentation
         internal void MissionPassInfo(RectTransform root)
         {
             if(missionInfo) return;
-            missionInfo=CampaignView.Area(root,"PassInformation",0,0,1,1);
-            CampaignView.Stretch(missionInfo);
-            var shield=CampaignView.Box(missionInfo,"InputShield",0,0,1,1,new Color(0,0,0,.72f));
-            CampaignView.Stretch(shield.rectTransform); shield.raycastTarget=true;
-            var card=CampaignView.Area(missionInfo,"PassDescription",0,0,230,120);
+            missionInfo=UiWidgets.Area(root,"PassInformation",0,0,1,1);
+            UiWidgets.Stretch(missionInfo);
+            var shield=UiWidgets.Box(missionInfo,"InputShield",0,0,1,1,new Color(0,0,0,.72f));
+            UiWidgets.Stretch(shield.rectTransform); shield.raycastTarget=true;
+            var card=UiWidgets.Area(missionInfo,"PassDescription",0,0,230,120);
             card.anchorMin=card.anchorMax=card.pivot=new Vector2(.5f,.5f);
             card.anchoredPosition=Vector2.zero;
             core.FirstEpisodePart.EpisodeArt(card,"RegionWindow",0,0,230,120);
-            core.FirstEpisodePart.EpisodeModalText(card,"Heading","Награды пропуска",8,4,214,24,15,TextAnchor.MiddleCenter,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(card,"Heading","Награды пропуска",8,4,214,24,15,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
             core.FirstEpisodePart.EpisodeModalText(card,"Details","Пропуск открывает верхний ряд наград.\nМоментальная награда — 360 кристаллов и 180 очков VIP.",11,34,208,45,10);
             var button=MissionArt(card,"Unlock",78,86,74,22);
             core.FirstEpisodePart.EpisodeModalText(card,"OK","Закрыть",78,86,74,22,10);

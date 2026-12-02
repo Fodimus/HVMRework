@@ -47,7 +47,7 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Require(core.Saved().Hero(4)!=null && core.Saved().claimedCampaignQuests.Contains(40001),"Raven introduction unfinished.");
             yield return core.CampaignDungeonCheck.DungeonPress("Stage"+CampaignPlayerCheck.PiercingStage);
             yield return core.CampaignDungeonCheck.DungeonPress("StartBattle");
-            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             CampaignPlayerCheck.Require(battle!=null && battle.Heroes.Select(h=>h.UnitId).SequenceEqual(CampaignPlayerCheck.PiercingParty),"Unexpected piercing test party.");
             var shots=new Dictionary<BattleProjectile,PiercingFlightRecord>();
             var visible=new HashSet<int>();

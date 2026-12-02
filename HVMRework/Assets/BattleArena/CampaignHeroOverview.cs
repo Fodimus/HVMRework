@@ -10,8 +10,8 @@ namespace BattleArena
     internal sealed class CampaignHeroOverview
     {
 
-        readonly CampaignGame core;
-        internal CampaignHeroOverview(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignHeroOverview(CampaignScene core) => this.core = core;
         internal HeroOverviewPage ReadHeroOverview(FighterDefinition fighter,HeroProgress hero)
         {
             var profile=core.progress.Profile;
@@ -24,7 +24,7 @@ namespace BattleArena
                 {
                     Id=p.id,Level=p.level,Stars=p.stars,Owner=p.ownerHeroId,Name=pets.Get(p.id).Name,
                     OwnerName=p.ownerHeroId>0 && core.fighters.TryGetFighter(p.ownerHeroId,out var owner)?owner.DisplayName:"",
-                    Portrait=core.Portrait(p.id)
+                    Portrait=core.HeroCards.Portrait(p.id)
                 }).ToArray();
             long Currency(int type)=>profile.eventCurrencies?.Where(c=>c.type==type).Sum(c=>c.amount)??0;
             var page=new HeroOverviewPage
@@ -43,18 +43,18 @@ namespace BattleArena
             long revision=profile.pets?.revision??0;
             page.Open=tab=>
             {
-                if(core.current!=CampaignGameScreen.CollectionHero || core.CampaignCollection.collectionHero!=hero.unitId) return;
-                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.HeroOverviewWindow,()=>core.CampaignCollection.ShowCollectionHero(hero.unitId));
-                core.current=CampaignGameScreen.HeroOverviewWindow;
-                core.view.CollectionOverviewView.ShowHeroOverviewWindow(page,tab,core.Back,petId=>
+                if(core.current!=CampaignScreen.CollectionHero || core.CampaignCollection.collectionHero!=hero.unitId) return;
+                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.HeroOverviewWindow,()=>core.CampaignCollection.ShowCollectionHero(hero.unitId));
+                core.current=CampaignScreen.HeroOverviewWindow;
+                core.view.CollectionOverviewView.ShowHeroOverviewWindow(page,tab,core.CampaignFlow.Back,petId=>
                 {
-                    if(core.current!=CampaignGameScreen.HeroOverviewWindow || core.CampaignCollection.collectionHero!=hero.unitId) return;
+                    if(core.current!=CampaignScreen.HeroOverviewWindow || core.CampaignCollection.collectionHero!=hero.unitId) return;
                     try
                     {
                         core.progress.HeroCompanionProgress.ChangeHeroCompanion(hero.unitId,petId,revision);
-                        core.Back();
+                        core.CampaignFlow.Back();
                     }
-                    catch(InvalidOperationException error) { core.ShowError(error); }
+                    catch(InvalidOperationException error) { core.CampaignFlow.ShowError(error); }
                 });
             };
             return page;

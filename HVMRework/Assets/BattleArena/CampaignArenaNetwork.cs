@@ -15,8 +15,8 @@ namespace BattleArena
     internal sealed class CampaignArenaNetwork
     {
 
-        readonly CampaignGame core;
-        internal CampaignArenaNetwork(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignArenaNetwork(CampaignScene core) => this.core = core;
         internal int lastArenaEvent;
         internal long confirmedTick;
         internal float arenaFrameTicks;
@@ -45,7 +45,7 @@ namespace BattleArena
             if(core.CampaignArena.arenaBusy) return;
             int generation=core.CampaignArena.arenaGeneration;
             core.CampaignArena.arenaBusy=true;
-            if(showBusy && core.current==CampaignGameScreen.Arena) { core.CampaignArena.arenaNotice="Подключение…"; core.CampaignArena.DrawArenaHub(); }
+            if(showBusy && core.current==CampaignScreen.Arena) { core.CampaignArena.arenaNotice="Подключение…"; core.CampaignArena.DrawArenaHub(); }
             bool failed=false;
             try { await work(); }
             catch(Exception e)
@@ -61,8 +61,8 @@ namespace BattleArena
                 if(core && generation==core.CampaignArena.arenaGeneration)
                 {
                     core.CampaignArena.arenaBusy=false;
-                    core.CampaignArena.nextArenaPoll=Time.unscaledTime+(failed?2f:core.current==CampaignGameScreen.ArenaOnline?.15f:.6f);
-                    if(core.current==CampaignGameScreen.Arena && (core.CampaignTournament.tournamentOpen || showBusy || retryNotice!=core.CampaignArena.arenaNotice)) core.CampaignArena.DrawArenaHub();
+                    core.CampaignArena.nextArenaPoll=Time.unscaledTime+(failed?2f:core.current==CampaignScreen.ArenaOnline?.15f:.6f);
+                    if(core.current==CampaignScreen.Arena && (core.CampaignTournament.tournamentOpen || showBusy || retryNotice!=core.CampaignArena.arenaNotice)) core.CampaignArena.DrawArenaHub();
                     retryNotice=core.CampaignArena.arenaNotice;
                 }
             }
@@ -160,7 +160,7 @@ namespace BattleArena
                 core.CampaignArena.lastFinishedMatch=packet.id;
                 return;
             }
-            if(packet.completedTurn==0 && (joining || wasWaiting) && core.current==CampaignGameScreen.Arena && !core.CampaignTournament.tournamentOpen)
+            if(packet.completedTurn==0 && (joining || wasWaiting) && core.current==CampaignScreen.Arena && !core.CampaignTournament.tournamentOpen)
             {
                 if(packet.players?.Length!=2) throw new InvalidDataException("Неполный состав матча.");
                 int seat=Array.FindIndex(packet.players,p=>p.guestId==core.CampaignArena.arenaGuest.id);
@@ -214,12 +214,12 @@ namespace BattleArena
             core.CampaignArena.match=packet;
             core.battle=session;
             core.CampaignTournament.replayRound = replay;
-            core.current=replay == null ? CampaignGameScreen.ArenaOnline : CampaignGameScreen.TournamentReplay;
+            core.current=replay == null ? CampaignScreen.ArenaOnline : CampaignScreen.TournamentReplay;
             core.message=core.CampaignArena.arenaNotice="";
             ApplyEvents(packet);
             // A returning client catches up without replaying old sounds or effects.
             if (replay == null) core.battle.ArenaBattle.AdvanceArenaTo(confirmedTick);
-            core.battle.EventRaised+=core.OnBattleEvent;
+            core.battle.EventRaised+=core.BattleFlow.OnBattleEvent;
             core.CampaignArena.DrawArenaBattle();
         }
 
@@ -307,7 +307,7 @@ namespace BattleArena
         {
             if (!core.CampaignTournament.tournamentOpen && core.CampaignTournament.replayRound == null) RecordArenaDailyOutcome(packet);
             core.battle.ArenaBattle.AdvanceArenaTo(confirmedTick);
-            core.battle.EventRaised-=core.OnBattleEvent;
+            core.battle.EventRaised-=core.BattleFlow.OnBattleEvent;
             bool disputed=packet.status=="disputed";
             string outcome=disputed?"Результат оспорен":packet.winnerSeat<0?"Ничья":packet.winnerSeat==core.CampaignArena.arenaSeat?"Победа":"Поражение";
             string details=disputed?"Участники прислали разные результаты.":packet.reason=="forfeit"?
@@ -324,7 +324,7 @@ namespace BattleArena
             if (packet.prizeChestAwarded && packet.winnerSeat==core.CampaignArena.arenaSeat) details += "\nНаграда за победу — сундук Арены";
             string hash=core.battle.ArenaBattle.ArenaStateHash();
             Debug.Log($"ARENA_MATCH_CONFIRMED {packet.id} {core.CampaignArena.arenaSeat} {packet.completedTurn} {packet.winnerSeat} {hash}");
-            core.current=CampaignGameScreen.ArenaResult;
+            core.current=CampaignScreen.ArenaResult;
             var self=packet.players[core.CampaignArena.arenaSeat];
             var rival=packet.players[1-core.CampaignArena.arenaSeat];
             core.view.ArenaView.ShowArenaOutcome((core.CampaignTournament.tournamentOpen ? $"Турнир · этап {core.CampaignTournament.replayRound?.phase ?? core.CampaignTournament.cup.phase} · " : "Арена · ")+rival.displayName,

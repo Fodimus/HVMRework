@@ -65,7 +65,7 @@ namespace BattleArena.Verification
         {
             yield return CampaignPlayerCheck.AwaitButton("Stage" + CampaignPlayerCheck.BypassStage); CampaignPlayerCheck.Click("Stage" + CampaignPlayerCheck.BypassStage);
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             var shots = new List<(int cast,int index,long tick,long start,bool critical,int target,float amount)>();
             int series = 0;
             long start = 0;
@@ -115,7 +115,7 @@ namespace BattleArena.Verification
                 !profile.completedStages.Contains(CampaignPlayerCheck.BypassStage), "Expected a fresh stage 145 Ranger fixture");
             yield return CampaignPlayerCheck.AwaitButton("Stage" + CampaignPlayerCheck.BypassStage); CampaignPlayerCheck.Click("Stage" + CampaignPlayerCheck.BypassStage);
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             var health = new Dictionary<BattleFighter, float>();
             var absorbed = new Dictionary<BattleFighter, (long tick, float amount)>();
             var rows = new List<string> {

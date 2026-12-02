@@ -7,8 +7,8 @@ namespace BattleArena.Presentation
     internal sealed class DefeatPart
     {
 
-        readonly CampaignView core;
-        internal DefeatPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal DefeatPart(CampaignCanvas core) => this.core = core;
         public void ShowEpisodeDefeat(string heading,DefeatSuggestion[] suggestions,Action<DefeatSuggestion> open,Action next)
         {
             var p=core.FirstEpisodePart.EpisodeDialog("Result","DefeatWindow",480,320,false);

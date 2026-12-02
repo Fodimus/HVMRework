@@ -6,8 +6,8 @@ namespace BattleArena.Presentation
     internal sealed class NetworkSpaceportView
     {
 
-        readonly CampaignView core;
-        internal NetworkSpaceportView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal NetworkSpaceportView(CampaignCanvas core) => this.core = core;
         public void AddPortNetworkButton(bool levels,Action open)
         {
             var parent=core.screen.Find(levels?"Window":"Expedition") as RectTransform;
@@ -17,7 +17,7 @@ namespace BattleArena.Presentation
             Action<string> register,Action proceed,Action refresh,Action chooseTeam,bool inBattle,Action forfeit)
         {
             var p=core.GameWindowsPart.OpenGameWindow("PortNetworkLobby","PortOpponent",359,276,close);
-            core.FirstEpisodePart.EpisodeModalText(p,"PortNetworkTitle","Сетевая экспедиция",22,6,310,27,15,TextAnchor.MiddleCenter,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(p,"PortNetworkTitle","Сетевая экспедиция",22,6,310,27,15,TextAnchor.MiddleCenter,CampaignCanvas.Gold);
             core.FirstEpisodePart.EpisodeModalText(p,"PortNetworkStatus",status,23,47,313,64,12);
             if(!registered)
             {

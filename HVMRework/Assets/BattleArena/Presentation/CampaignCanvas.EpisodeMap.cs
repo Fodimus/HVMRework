@@ -14,8 +14,8 @@ namespace BattleArena.Presentation
     internal sealed class EpisodeMapPart
     {
 
-        readonly CampaignView core;
-        internal EpisodeMapPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal EpisodeMapPart(CampaignCanvas core) => this.core = core;
         internal (int chapter,int mode,float position)? returnStagePosition;
         internal int visibleStageChapter;
         internal float stagePanelRevealStarted;
@@ -36,11 +36,11 @@ namespace BattleArena.Presentation
         internal void AddStageScrollbar(RectTransform region,ScrollRect list)
         {
             if(list.content.rect.height<=list.viewport.rect.height) return;
-            var track=CampaignView.Box(region,"StageScrollbar",252,37,8,265,Color.clear);
+            var track=UiWidgets.Box(region,"StageScrollbar",252,37,8,265,Color.clear);
             track.raycastTarget=true;
             var thumb=core.GameWindowsPart.WindowArt(track.rectTransform,"HeroListThumb",0,0,8,27);
             thumb.raycastTarget=true;
-            CampaignView.Stretch(thumb.rectTransform);
+            UiWidgets.Stretch(thumb.rectTransform);
             thumb.rectTransform.pivot=new Vector2(.5f,.5f);
             var bar=track.gameObject.AddComponent<Scrollbar>();
             bar.direction=Scrollbar.Direction.BottomToTop;
@@ -58,12 +58,12 @@ namespace BattleArena.Presentation
             core.Open(list?"Campaign":"WorldMap");
             if(!list) returnStagePosition=null;
             core.FirstEpisodePart.episodeBackground=null;
-            float display=core.FirstEpisodePart.EpisodeViewportWidth,left=(CampaignView.Width-display)/2,w=display/FirstEpisodePart.EpisodeScale;
+            float display=core.FirstEpisodePart.EpisodeViewportWidth,left=(CampaignCanvas.Width-display)/2,w=display/FirstEpisodePart.EpisodeScale;
             const float h=320;
             bool panorama=matureMap || changeChapter!=null;
             if(!panorama)
-                CampaignView.Picture(core.screen,"OpeningArchipelago",left,0,CampaignView.Width*1536/1280,CampaignView.Height,core.Art("FirstEpisode/OpeningArchipelago"));
-            var world=CampaignView.Area(core.screen,"OpeningIslands",left,0,w,h);
+                UiWidgets.Picture(core.screen,"OpeningArchipelago",left,0,CampaignCanvas.Width*1536/1280,CampaignCanvas.Height,core.Art("FirstEpisode/OpeningArchipelago"));
+            var world=UiWidgets.Area(core.screen,"OpeningIslands",left,0,w,h);
             world.localScale=new Vector3(FirstEpisodePart.EpisodeScale,FirstEpisodePart.EpisodeScale,1);
             var chapters=stages.ToLookup(s=>s.Chapter);
             var islands=NavigationMaps.Load().Chapters.OrderBy(c=>c.Order).ThenBy(c=>c.Id).ToArray();
@@ -84,7 +84,7 @@ namespace BattleArena.Presentation
                     if(entry==null) continue;
                     float x=(c.X+c.AnchorX-leftEdge)*mapScale, y=(c.Y+c.AnchorY)*mapScale;
                     bool available=chapters[c.Id].Any(s=>s.Unlocked);
-                    if(!available) CampaignView.Picture(world,"ChapterLock"+c.Id,x-9,y-26,18,20,core.Art("City/ChapterLock"));
+                    if(!available) UiWidgets.Picture(world,"ChapterLock"+c.Id,x-9,y-26,18,20,core.Art("City/ChapterLock"));
                     float cap=c.Id==1?121:102;
                     core.FirstEpisodePart.EpisodeArt(world,"IslandNameplate",x-cap/2,y-7,cap,16);
                     core.FirstEpisodePart.EpisodeModalText(world,"ChapterName"+c.Id,c.Id+". "+entry.ChapterName,x-cap/2+4,y-8,cap-8,18,9);
@@ -96,7 +96,7 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeClick(world,list && changeChapter!=null?"WorldMap":"WorldBack",5,5,25,25,exit);
             if(equipmentDue)
             {
-                var wallet=CampaignView.Area(world,"ReturnWallet",32,5,71,25);
+                var wallet=UiWidgets.Area(world,"ReturnWallet",32,5,71,25);
                 core.FirstEpisodePart.EpisodeArt(wallet,"MapLabel",0,0,71,25);
                 core.FirstEpisodePart.EpisodeModalText(wallet,"GoldBalance",gold.ToString(),4,0,43,25,11,TextAnchor.MiddleRight);
                 core.FirstEpisodePart.EpisodeArt(wallet,"Coin",50,3,18,18);
@@ -109,7 +109,7 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeArt(world,"Energy",w/2+18,8,17,18);
             core.FirstEpisodePart.EpisodeClick(world,"OpenEnergyPurchase",w/2-64,5,102,25,()=>core.EnergyPurchaseView.EnergyWindowRequested?.Invoke());
             core.FirstEpisodePart.EpisodeArt(world,"MapGreen",w-59,5,25,25);
-            var speaker=CampaignView.Picture(world,"SoundIcon",w-55,9,18,17,core.Art("EpisodeBattle/Sound"));
+            var speaker=UiWidgets.Picture(world,"SoundIcon",w-55,9,18,17,core.Art("EpisodeBattle/Sound"));
             speaker.color=muted?Color.gray:Color.white;
             core.FirstEpisodePart.EpisodeClick(world,"MapSound",w-59,5,25,25,()=>speaker.color=toggleSound()?Color.gray:Color.white);
             core.FirstEpisodePart.EpisodeArt(world,"CloseButton",w-30,5,25,25);
@@ -143,7 +143,7 @@ namespace BattleArena.Presentation
             }
             if(list)
             {
-                var region=CampaignView.Area(world,"RegionPanel",w-264,3,260,314);
+                var region=UiWidgets.Area(world,"RegionPanel",w-264,3,260,314);
                 core.FirstEpisodePart.EpisodeArt(region,"RegionWindow",0,0,260,314).raycastTarget=true;
                 var visibility=region.gameObject.AddComponent<CanvasGroup>();
                 visibleStageChapter=chapterId;
@@ -166,7 +166,7 @@ namespace BattleArena.Presentation
                 var rows=first.Where(e=>e.Difficulty==mode).OrderBy(e=>e.Number).ToArray();
                 var lastAvailable=rows.LastOrDefault(stage=>stage.Unlocked && stage.Stars==0);
                 const int stride=66, viewportHeight=277;
-                var scroll=core.Scroll(region,"Stages",8,31,244,viewportHeight,4+rows.Length*stride);
+                var scroll=core.UiWidgets.Scroll(region,"Stages",8,31,244,viewportHeight,4+rows.Length*stride);
                 AddStageScrollbar(region,scroll);
                 scroll.onValueChanged.AddListener(_=>core.MissionHintsPart.CloseMissionHint());
                 for(int i=0;i<rows.Length;i++)
@@ -207,7 +207,7 @@ namespace BattleArena.Presentation
                 returnStagePosition=null;
                 if(guided)
                 {
-                    var overlay=CampaignView.Area(world,"RegionGuide",0,0,w,h);
+                    var overlay=UiWidgets.Area(world,"RegionGuide",0,0,w,h);
                     core.FirstEpisodePart.EpisodeFocus(overlay,new Rect(w-255,32,241,65),w,h);
                     core.FirstEpisodePart.EpisodeTip(overlay,"Давайте посмотрим на состав отряда врага! Нажмите на эпизод.",w-279,112,183,86);
                     core.FirstEpisodePart.EpisodeArt(overlay,"TutorialHand",w-25,50,29,32);
@@ -231,7 +231,7 @@ namespace BattleArena.Presentation
             var world=core.screen.Find("OpeningIslands") as RectTransform;
             if (!world)
             {
-                var button=core.ActionButton(core.screen,"SecretMissionShortcut","Секретная миссия",948,727,270,51,open);
+                var button=core.UiWidgets.ActionButton(core.screen,"SecretMissionShortcut","Секретная миссия",948,727,270,51,open);
                 secretMissionShortcut=(RectTransform)button.transform;
                 secretMissionClock=button.GetComponentInChildren<Text>();
                 genericMissionShortcut=true;
@@ -239,10 +239,10 @@ namespace BattleArena.Presentation
                 return;
             }
             if (world.Find("SecretMissionShortcut")) return;
-            var panel=CampaignView.Area(world,"SecretMissionShortcut",5,76,44,44);
+            var panel=UiWidgets.Area(world,"SecretMissionShortcut",5,76,44,44);
             core.FirstEpisodePart.EpisodeArt(panel,"MapGold",0,0,44,44);
             var icon=GameAssets.Load<Texture2D>("BattleArena/ItemIcons/100022");
-            CampaignView.Picture(panel,"BookCover",3,3,38,38,icon,true);
+            UiWidgets.Picture(panel,"BookCover",3,3,38,38,icon,true);
             secretMissionShortcut=panel;
             genericMissionShortcut=false;
             secretMissionClock=core.FirstEpisodePart.EpisodeModalText(panel,"MissionClock","",0,31,44,12,8);
@@ -265,7 +265,7 @@ namespace BattleArena.Presentation
 
         internal void OpeningMapButton(RectTransform world,string id,string artKey,string caption,float x,float y,float w,float h,Action clicked)
         {
-            var p=CampaignView.Area(world,id,x,y,w,h);
+            var p=UiWidgets.Area(world,id,x,y,w,h);
             core.FirstEpisodePart.EpisodeArt(p,"MapGold",0,0,w,h);
             core.FirstEpisodePart.EpisodeArt(p,artKey,(w-h*.71f)/2,2,h*.71f,h*.72f);
             core.FirstEpisodePart.EpisodeModalText(p,"Caption",caption,1,h*.66f,w-2,h*.32f,10);

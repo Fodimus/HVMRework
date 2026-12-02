@@ -9,8 +9,8 @@ namespace BattleArena
     internal sealed class CampaignTrials
     {
 
-        readonly CampaignGame core;
-        internal CampaignTrials(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignTrials(CampaignScene core) => this.core = core;
         internal int selectedTrialStage;
         internal long displayedTrialDay;
         internal bool trialFromDailyQuest;
@@ -19,7 +19,7 @@ namespace BattleArena
             core.view.TrialPortalView.TrialPortalRequested += () => { trialFromDailyQuest=false; ShowTrialPortal(); };
             core.view.QuestView.DailyTrialRequested += islandId =>
             {
-                if (core.current!=CampaignGameScreen.Quests || !core.CampaignQuestsScreen.dailyQuestTab) return;
+                if (core.current!=CampaignScreen.Quests || !core.CampaignQuestsScreen.dailyQuestTab) return;
                 var timePortal=Portals.TimePortalCatalog.Load();
                 if (timePortal.TryGetStage(islandId,out _) && timePortal.IsUnlocked(core.progress.Profile.teamLevel))
                 {
@@ -40,8 +40,8 @@ namespace BattleArena
 
         internal bool ReturnToTrialQuestJournal()
         {
-            if (!trialFromDailyQuest || core.current!=CampaignGameScreen.TrialPortal && core.current!=CampaignGameScreen.TrialResult &&
-                core.current!=CampaignGameScreen.PortalSquad && core.current!=CampaignGameScreen.PortalResult && core.current!=CampaignGameScreen.TimePortal) return false;
+            if (!trialFromDailyQuest || core.current!=CampaignScreen.TrialPortal && core.current!=CampaignScreen.TrialResult &&
+                core.current!=CampaignScreen.PortalSquad && core.current!=CampaignScreen.PortalResult && core.current!=CampaignScreen.TimePortal) return false;
             trialFromDailyQuest=false;
             core.CampaignQuestsScreen.ShowDailyQuests("",core.view.QuestView.LastQuestPosition);
             return true;
@@ -49,7 +49,7 @@ namespace BattleArena
 
         internal void ShowTrialPortal()
         {
-            core.current = CampaignGameScreen.TrialPortal;
+            core.current = CampaignScreen.TrialPortal;
             var catalog = TrialPortalCatalog.Load();
             if (!catalog.TryGetStage(selectedTrialStage,out var island,out var selected))
             {
@@ -57,18 +57,18 @@ namespace BattleArena
             }
             selectedTrialStage=selected.Id;
             displayedTrialDay=core.progress.TrialPortalProgress.TrialDay;
-            core.view.TrialPortalView.ShowTrialPortal(core.ProfileText(),core.progress.Profile,catalog,island,selected,displayedTrialDay);
+            core.view.TrialPortalView.ShowTrialPortal(core.CampaignFlow.ProfileText(),core.progress.Profile,catalog,island,selected,displayedTrialDay);
         }
 
         internal void ShowTrialSquad(int id)
         {
             if (!core.progress.TrialPortalProgress.CanEnterTrial(core.progress.Profile,id) ||
                 !TrialPortalCatalog.Load().TryGetStage(id,out var island,out core.stage)) return;
-            core.current=CampaignGameScreen.TrialSquad; selectedTrialStage=id;
+            core.current=CampaignScreen.TrialSquad; selectedTrialStage=id;
             var final = core.stage.Waves[core.stage.Waves.Length-1].Enemies;
             var boss = Array.Find(final,e=>e.IsBoss) ?? final[0];
-            core.view.CampaignMenuView.ShowSquad(new SquadPage {StageName=$"{island.Name} · ступень {core.stage.Level}",Profile=core.ProfileText(),
-                Capacity=5,Boss=core.CampaignArena.ArenaCard(boss.UnitId,boss.Level),Fighters=core.SquadCards(core.progress.Profile),
+            core.view.CampaignMenuView.ShowSquad(new SquadPage {StageName=$"{island.Name} · ступень {core.stage.Level}",Profile=core.CampaignFlow.ProfileText(),
+                Capacity=5,Boss=core.CampaignArena.ArenaCard(boss.UnitId,boss.Level),Fighters=core.SquadScreen.SquadCards(core.progress.Profile),
                 CanFight=core.progress.Profile.team.Length>0});
         }
 
@@ -77,8 +77,8 @@ namespace BattleArena
             selectedTrialStage=core.progress.Profile.attempt.stageId;
             if (!TrialPortalCatalog.Load().TryGetStage(selectedTrialStage,out _,out core.stage))
                 throw new InvalidOperationException("Не найдена сохранённая ступень испытания.");
-            core.current=CampaignGameScreen.TrialSquad;
-            core.StartBattle();
+            core.current=CampaignScreen.TrialSquad;
+            core.BattleFlow.StartBattle();
         }
 
         internal void ShowTrialImpact(BattleEvent e)
@@ -86,18 +86,18 @@ namespace BattleArena
             if (e.Target==null || core.progress?.Profile.attempt?.Kind!=StageAttemptKind.TrialPortal) return;
             var wave=core.stage.Waves[core.battle.WaveNumber-1];
             if (e.Kind==BattleEventKind.Damage && e.Actor==null && wave.TrialHealthSupply<0)
-                core.view.TrialPortalView.ShowTrialEffect(true,core.SideIndex(e.Target),"Яд −"+Math.Ceiling(e.Amount));
+                core.view.TrialPortalView.ShowTrialEffect(true,core.BattleFlow.SideIndex(e.Target),"Яд −"+Math.Ceiling(e.Amount));
             else if (e.Kind==BattleEventKind.Absorb && e.Target.IsEnemy && wave.TrialImmuneDamageType!=0 &&
                 core.fighters.TryGetSkill(e.SkillId,out var skill) && skill.Fields.TryGetNumber("damage_type",out double type) &&
                 type==wave.TrialImmuneDamageType)
-                core.view.TrialPortalView.ShowTrialEffect(false,core.SideIndex(e.Target),"Иммунитет");
+                core.view.TrialPortalView.ShowTrialEffect(false,core.BattleFlow.SideIndex(e.Target),"Иммунитет");
         }
 
         internal void ConcludeTrial(bool won)
         {
             TrialPortalCatalog.Load().TryGetStage(core.stage.Id,out var island,out _);
             int amount=core.progress.TrialPortalProgress.FinishTrial(core.stage.Id,core.attemptToken,won);
-            core.current=CampaignGameScreen.TrialResult;
+            core.current=CampaignScreen.TrialResult;
             if (won && core.rewardSound) core.sound.PlayOneShot(core.rewardSound,.5f);
             var receipt=core.progress.IslandJourney.LastIslandReceipt;
             string reward = amount>0 ? receipt.Text :

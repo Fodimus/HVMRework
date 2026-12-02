@@ -14,8 +14,8 @@ namespace BattleArena.Presentation
     internal sealed class ActorMotionPart
     {
 
-        readonly CampaignView core;
-        internal ActorMotionPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal ActorMotionPart(CampaignCanvas core) => this.core = core;
         internal         readonly Dictionary<(int unit,bool firstEpisodeLook),Dictionary<string,MotionClip>> motionClips = new();
         internal int figureClockFrame = -1;
         internal float figureClock;
@@ -76,14 +76,14 @@ namespace BattleArena.Presentation
             foreach (var token in core.CampaignBattleView.allied)
             {
                 token.TravelStart=token.Root.anchoredPosition;
-                if (token.LastHealth>0) token.Figure?.CampaignViewActorMotion.StartTravel();
+                if (token.LastHealth>0) token.Figure?.CanvasActorMotion.StartTravel();
             }
         }
 
         public void AdvanceWaveTravel(float progress)
         {
             if (!waveTravelling || core.screenType!="Battle") return;
-            float translation=CampaignView.Width*.42f*Mathf.Clamp01(progress);
+            float translation=CampaignCanvas.Width*.42f*Mathf.Clamp01(progress);
             foreach (var token in core.CampaignBattleView.allied)
             {
                 if(token.LastHealth<=0) continue;
@@ -106,7 +106,7 @@ namespace BattleArena.Presentation
         public void ShowBattleCheer()
         {
             if (core.screenType!="Battle") return;
-            foreach (var token in core.CampaignBattleView.allied) token.Figure?.CampaignViewActorMotion.Cheer();
+            foreach (var token in core.CampaignBattleView.allied) token.Figure?.CanvasActorMotion.Cheer();
         }
 
         public void ShowEpisodeKill(bool alliedKiller,int index)
@@ -122,7 +122,7 @@ namespace BattleArena.Presentation
             if(!stunned || token.StunRings) return;
             float width=core.screen.rect.height*.105f;
             var root=token.Actor;
-            var rings=CampaignView.Picture(root,"StunRings",root.rect.width*.5f-width*.5f,40,width,width*.75f,core.EpisodeBattlePart.EpisodeArt("Stun"));
+            var rings=UiWidgets.Picture(root,"StunRings",root.rect.width*.5f-width*.5f,40,width,width*.75f,core.EpisodeBattlePart.EpisodeArt("Stun"));
             token.StunRings=rings;
             AnimateEpisodeStun(token,rings, cancel: core.destroyCancellationToken).Forget();
         }
@@ -157,7 +157,7 @@ namespace BattleArena.Presentation
             // ring occupies 33% of a cell, about 28% of the original gameplay height.
             float width=core.screen.rect.height*.84f,height=width*120/192;
             var root=token.Root;
-            var rune=CampaignView.Picture(root,"LichHasteRune",root.rect.width/2-width/2,root.rect.height-4-height/2,width,height,sheet);
+            var rune=UiWidgets.Picture(root,"LichHasteRune",root.rect.width/2-width/2,root.rect.height-4-height/2,width,height,sheet);
             rune.transform.SetAsFirstSibling();
             rune.material=GameAssets.Load<Material>("BattleArena/Presentation/Effects/Materials/additive");
             token.LichRune=rune;
@@ -222,7 +222,7 @@ namespace BattleArena.Presentation
             if(ultimateBadge) CampaignBattleView.Drop(ultimateBadge);
             var size=core.EpisodeBattlePart.BattleHudScale;
             // Above the level plate, as in the three manual-cast recordings.
-            ultimateBadge=CampaignView.Area(actor.Plate,"EpisodeUltimateBadge",actor.Plate.sizeDelta.x/2-10*size,-21*size,20*size,19*size);
+            ultimateBadge=UiWidgets.Area(actor.Plate,"EpisodeUltimateBadge",actor.Plate.sizeDelta.x/2-10*size,-21*size,20*size,19*size);
             core.EpisodeBattlePart.EpisodeImage(ultimateBadge,"Icon",1,1,18,17,face);
             core.EpisodeBattlePart.EpisodeImage(ultimateBadge,"Frame",0,0,20,19,core.EpisodeBattlePart.EpisodeArt("SkillRing"));
             core.EpisodeModalPart.SetEpisodeFocus(actor,true,0);
@@ -260,11 +260,11 @@ namespace BattleArena.Presentation
 
     [Serializable] internal sealed class MotionClips { public MotionClip[] clips; }
 
-    internal sealed class CampaignViewActorMotion
+    internal sealed class CanvasActorMotion
         {
 
         readonly FigureAnimation core;
-        internal CampaignViewActorMotion(FigureAnimation core) => this.core = core;
+        internal CanvasActorMotion(FigureAnimation core) => this.core = core;
 
             internal MotionClip Motion(string key)
             {

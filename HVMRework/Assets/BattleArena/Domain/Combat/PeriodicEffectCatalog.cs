@@ -54,15 +54,16 @@ namespace BattleArena.Combat
             ? 0f : Math.Max(0f, -(BaseHealthSupply + GrowthPerLevel * (skillLevel - 1)));
     }
 
-    public static partial class PeriodicEffectCatalog
+    public static class PeriodicEffectCatalog
     {
         private static readonly Dictionary<int, PeriodicBuffDefinition> buffs = new Dictionary<int, PeriodicBuffDefinition>();
         private static readonly Dictionary<long, int> bindings = new Dictionary<long, int>();
         private static readonly Dictionary<long, PeriodicEffectRule> rules = new Dictionary<long, PeriodicEffectRule>();
 
+        // The published table lives in the generated PeriodicEffectTable.
         static PeriodicEffectCatalog()
         {
-            Populate();
+            PeriodicEffectTable.Populate();
         }
 
         private static long BindingKey(int unitId, int skillId) => ((long)unitId << 32) | (uint)skillId;
@@ -80,13 +81,13 @@ namespace BattleArena.Combat
         public static bool TryGet(int unitId, int skillId, out PeriodicEffectRule rule)
             => rules.TryGetValue(BindingKey(unitId, skillId), out rule);
 
-        private static void AddBuff(int id, string name, float seconds, float healthSupply, float coefficient)
+        internal static void AddBuff(int id, string name, float seconds, float healthSupply, float coefficient)
             => buffs.Add(id, new PeriodicBuffDefinition(id, name, seconds, healthSupply, coefficient));
 
-        private static void Bind(int unitId, int skillId, int buffId)
+        internal static void Bind(int unitId, int skillId, int buffId)
             => bindings.Add(BindingKey(unitId, skillId), buffId);
 
-        private static void AddRule(int unitId, int skillId, float growth, int directType, int periodicType, float radius)
+        internal static void AddRule(int unitId, int skillId, float growth, int directType, int periodicType, float radius)
         {
             long key = BindingKey(unitId, skillId);
             rules.Add(key, new PeriodicEffectRule(unitId, skillId, buffs[bindings[key]], growth, directType, periodicType, radius));

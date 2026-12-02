@@ -43,7 +43,7 @@ namespace BattleArena.Verification
             yield return CampaignPlayerCheck.AwaitButton("CityBuilding1"); CampaignPlayerCheck.Click("CityBuilding1");
             yield return CampaignPlayerCheck.AwaitButton("WorldChapter"+stage.ChapterId); CampaignPlayerCheck.Click("WorldChapter"+stage.ChapterId);
             yield return CampaignPlayerCheck.AwaitButton("Stage55"); CampaignPlayerCheck.Click("Stage55"); yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             CampaignPlayerCheck.Require(battle.CompanionPart.CampaignPetId==5110 && battle.Heroes.Count==5 &&
                 Mathf.Abs(battle.Heroes.Single(f=>f.UnitId==15).GetAlliedAuraBonus("MAGIC_RESISTANCE")-165.36f)<.02f,
                 "Dwarf in the selected team did not receive the equipped Bombardier aura.");

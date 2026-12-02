@@ -10,21 +10,21 @@ namespace BattleArena
     internal sealed class CampaignCrafting
     {
 
-        readonly CampaignGame core;
-        internal CampaignCrafting(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignCrafting(CampaignScene core) => this.core = core;
         internal readonly List<int> craftingPath = new List<int>();
 
         internal void BindCrafting()
         {
             core.view.EquipmentCraftingView.SlotRecipeRequested += id =>
             {
-                if (core.current != CampaignGameScreen.Equipment) return;
+                if (core.current != CampaignScreen.Equipment) return;
                 craftingPath.Clear();
                 ShowRecipe(id);
             };
             core.view.EquipmentCraftingView.IngredientRecipeRequested += id =>
             {
-                if (core.current != CampaignGameScreen.Crafting || craftingPath.Count == 0) return;
+                if (core.current != CampaignScreen.Crafting || craftingPath.Count == 0) return;
                 var root = core.progress.EquipmentCraftingProgress.GetCraftingQuote(craftingPath[craftingPath.Count - 1]);
                 if (root.Ingredients.Any(c => c.ItemId == id && c.HasRecipe)) ShowRecipe(id);
             };
@@ -35,7 +35,7 @@ namespace BattleArena
         {
             if (!EquipmentCraftingCatalog.Load().TryGetRecipe(id, out _) || craftingPath.Contains(id)) return;
             craftingPath.Add(id);
-            core.current = CampaignGameScreen.Crafting;
+            core.current = CampaignScreen.Crafting;
             DrawRecipe(string.Empty);
         }
 
@@ -48,16 +48,16 @@ namespace BattleArena
             {
                 if (!catalog.TryGetItem(balance.ItemId, out var component)) throw new InvalidOperationException("Ингредиент рецепта не найден.");
                 return new CraftingIngredientCard { Id = component.Id, Name = component.Name,
-                    Icon = core.ItemIcon(component), Required = balance.Required, Owned = balance.Owned, HasRecipe = balance.HasRecipe,
+                    Icon = core.HeroCards.ItemIcon(component), Required = balance.Required, Owned = balance.Owned, HasRecipe = balance.HasRecipe,
                     HasSource = core.CampaignItemSourceScreen.ItemSources.HasItem(component.Id) };
             }).ToArray();
-            core.view.EquipmentCraftingView.ShowCrafting(core.ProfileText(), item.Id, item.Name, core.ItemIcon(item), quote.Owned, quote.GoldOwned,
+            core.view.EquipmentCraftingView.ShowCrafting(core.CampaignFlow.ProfileText(), item.Id, item.Name, core.HeroCards.ItemIcon(item), quote.Owned, quote.GoldOwned,
                 quote.GoldCost, quote.Revision, quote.UnavailableReason, notice, ingredients);
         }
 
         internal void ConfirmCraft(int id, long revision)
         {
-            if (core.current != CampaignGameScreen.Crafting || craftingPath.Count == 0 || craftingPath[craftingPath.Count - 1] != id) return;
+            if (core.current != CampaignScreen.Crafting || craftingPath.Count == 0 || craftingPath[craftingPath.Count - 1] != id) return;
             try
             {
                 core.progress.EquipmentCraftingProgress.CraftEquipmentItem(id, revision);
@@ -65,13 +65,13 @@ namespace BattleArena
                 LeaveCrafting($"Изготовлено: {item.Name}");
             }
             catch (InvalidOperationException e) { DrawRecipe(e.Message); }
-            catch (Exception e) { core.ShowError(e); }
+            catch (Exception e) { core.CampaignFlow.ShowError(e); }
         }
 
         internal void LeaveCrafting(string notice = null)
         {
             if (craftingPath.Count > 0) craftingPath.RemoveAt(craftingPath.Count - 1);
-            if (craftingPath.Count == 0) core.ShowEquipment(core.inspectingHero, notice);
+            if (craftingPath.Count == 0) core.HeroEquipmentScreen.ShowEquipment(core.inspectingHero, notice);
             else DrawRecipe(notice);
         }
     }

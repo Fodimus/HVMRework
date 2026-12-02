@@ -12,8 +12,8 @@ namespace BattleArena
     internal sealed class CampaignHireMailbox
     {
 
-        readonly CampaignGame core;
-        internal CampaignHireMailbox(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignHireMailbox(CampaignScene core) => this.core = core;
         internal         const string HireLetterPrefix="Hire-";
         internal bool syncingHireMail,selectedMailTab;
         internal float nextHireMailSync;
@@ -96,8 +96,8 @@ namespace BattleArena
                 {
                     if(string.IsNullOrEmpty(pending) && !string.IsNullOrEmpty(core.progress.Profile.pendingHireRoyaltyRequestId))
                         nextHireMailSync=0;
-                    if(core.current==CampaignGameScreen.City) core.CampaignEventNavigation.AddCityEventButtons();
-                    if(core.current==CampaignGameScreen.CityMail)
+                    if(core.current==CampaignScreen.City) core.CampaignEventNavigation.AddCityEventButtons();
+                    if(core.current==CampaignScreen.CityMail)
                     {
                         var now=core.progress.CityEventProgress.CityEventNow;
                         if(!selectedMailTab && CityLetters(now).Any(m=>m.Key.StartsWith(HireLetterPrefix,StringComparison.Ordinal)))

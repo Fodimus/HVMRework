@@ -11,8 +11,8 @@ namespace BattleArena.Presentation
     internal sealed class MissionHintsPart
     {
 
-        readonly CampaignView core;
-        internal MissionHintsPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal MissionHintsPart(CampaignCanvas core) => this.core = core;
         internal RectTransform missionHint;
 
         public bool CloseMissionHint() => CampaignRaidView.DismissEpisodeOverlay(ref missionHint);
@@ -23,10 +23,10 @@ namespace BattleArena.Presentation
             RectTransform anchor;
             if(size==38)
             {
-                anchor=CampaignView.Area(parent,"MapTrophy",x,y,38,33);
+                anchor=UiWidgets.Area(parent,"MapTrophy",x,y,38,33);
                 var mask=core.FirstEpisodePart.EpisodeArt(anchor,"StageSmallItemMask",1,1,36,30);
                 mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
-                CampaignView.Picture(mask.rectTransform,"RewardIcon",0,0,36,30,loot.Image,true);
+                UiWidgets.Picture(mask.rectTransform,"RewardIcon",0,0,36,30,loot.Image,true);
                 core.FirstEpisodePart.EpisodeArt(anchor,"StageSmallItemFrame",1,1,36,31);
                 if(loot.Scroll) core.FirstEpisodePart.EpisodeArt(anchor,"ScrollType",2,1,12,12);
             }
@@ -38,11 +38,11 @@ namespace BattleArena.Presentation
         internal void DrawStageBoss(RectTransform parent,RectTransform surface,StageCard stage,float y,bool guided)
         {
             var boss=stage.StoryBoss;
-            var marker=CampaignView.Area(parent,"StageBoss"+stage.Id,139,y+10,60,50);
+            var marker=UiWidgets.Area(parent,"StageBoss"+stage.Id,139,y+10,60,50);
             core.FirstEpisodePart.EpisodeArt(marker,"StageBossFrame",12,0,35,35);
             var mask=core.FirstEpisodePart.EpisodeArt(marker,"StageBossMask",14,2,31,31);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
-            CampaignView.Picture(mask.rectTransform,"BossPortrait",0,0,31,31,boss.Image,true);
+            UiWidgets.Picture(mask.rectTransform,"BossPortrait",0,0,31,31,boss.Image,true);
             core.FirstEpisodePart.EpisodeArt(marker,"StageBossLabel",5,30,49,14);
             core.FirstEpisodePart.EpisodeModalText(marker,"BossLabel","Босс",7,31,45,12,10);
             if(stage.Stars>0) core.FirstEpisodePart.EpisodeArt(marker,"Chosen",7,18,18,15);
@@ -54,7 +54,7 @@ namespace BattleArena.Presentation
         {
             CloseMissionHint();
             if(core.FirstEpisodePart.episodeTooltip) CampaignRaidView.DismissEpisodeOverlay(ref core.FirstEpisodePart.episodeTooltip);
-            missionHint=CampaignView.Area(surface,"MissionHint",0,0,surface.rect.width,surface.rect.height);
+            missionHint=UiWidgets.Area(surface,"MissionHint",0,0,surface.rect.width,surface.rect.height);
             const float width=173,height=74;
             Vector2 center=surface.InverseTransformPoint(anchor.TransformPoint(anchor.rect.center));
             float anchorHeight=anchor.rect.height*anchor.lossyScale.y/surface.lossyScale.y;
@@ -63,7 +63,7 @@ namespace BattleArena.Presentation
             float tipX=side=="left" ? 20 : side=="right" ? width-20 : width/2;
             float x=Mathf.Clamp(center.x-tipX,0,surface.rect.width-width);
             float y=Mathf.Clamp(-center.y+(below ? anchorHeight/2 : -anchorHeight/2-height),0,surface.rect.height-height);
-            var panel=CampaignView.Area(missionHint,loot==null?"EnemyDetails":"LootDetails",x,y,width,height);
+            var panel=UiWidgets.Area(missionHint,loot==null?"EnemyDetails":"LootDetails",x,y,width,height);
             core.FirstEpisodePart.EpisodeArt(panel,"StageHint_"+(below?"up_":"down_")+side,0,0,width,height);
             float top=below?11:3;
             if(loot==null)

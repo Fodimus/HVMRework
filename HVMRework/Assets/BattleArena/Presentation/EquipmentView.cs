@@ -16,8 +16,8 @@ namespace BattleArena.Presentation
     internal sealed class EquipmentView
     {
 
-        readonly CampaignView core;
-        internal EquipmentView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal EquipmentView(CampaignCanvas core) => this.core = core;
         public  Action InventoryRequested;
         public event Action<int> EquipmentHeroSelected, EquipSlotRequested, InspectEnchantRequested;
         public  Action<int> RankPromotionRequested;
@@ -30,7 +30,7 @@ namespace BattleArena.Presentation
             var panel=core.GameWindowsPart.OpenGameWindow("Equipment","HeroDetail",480,310,()=>core.BackRequested?.Invoke());
             var hero=heroes.First(h=>h.Selected);
             core.FirstEpisodePart.EpisodeModalText(panel,"Heading",hero.Name,50,1,378,26,14);
-            var list=core.Scroll(panel,"Loadout",287,55,179,198,slots.Length*51);
+            var list=core.UiWidgets.Scroll(panel,"Loadout",287,55,179,198,slots.Length*51);
             core.HeroEquipmentPart.DrawHeroEquipment(panel,hero.Id,hero.Portrait,slots,slot=>
             {
                 int index=Array.IndexOf(slots,slot);
@@ -41,9 +41,9 @@ namespace BattleArena.Presentation
             for (int i=0;i<slots.Length;i++)
             {
                 var slot=slots[i];
-                var row=CampaignView.Area(list.content,"ItemSlot"+slot.Slot,0,i*51,177,49);
+                var row=UiWidgets.Area(list.content,"ItemSlot"+slot.Slot,0,i*51,177,49);
                 core.GameWindowsPart.WindowArt(row,"HeroPlate",0,0,177,49);
-                CampaignView.Picture(row,"Icon",3,4,25,24,slot.Icon,true);
+                UiWidgets.Picture(row,"Icon",3,4,25,24,slot.Icon,true);
                 core.FirstEpisodePart.EpisodeModalText(row,"Name",slot.Name,31,1,142,15,10,TextAnchor.MiddleLeft);
                 core.FirstEpisodePart.EpisodeModalText(row,"Stats",slot.Details,31,16,142,13,9,TextAnchor.MiddleLeft);
                 if (slot.CanEquip)
@@ -61,13 +61,13 @@ namespace BattleArena.Presentation
                             ()=>core.EquipmentSourcesView.EquipmentSourceRequested?.Invoke(slot.ItemId));
                 }
             }
-            var roster=core.Scroll(panel,"Heroes",12,247,261,29,29);
+            var roster=core.UiWidgets.Scroll(panel,"Heroes",12,247,261,29,29);
             roster.horizontal=true; roster.vertical=false;
             roster.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,Mathf.Max(261,heroes.Length*32));
             for(int i=0;i<heroes.Length;i++)
             {
                 var member=heroes[i];
-                CampaignView.Picture(roster.content,"Portrait"+member.Id,i*32+3,1,25,25,member.Portrait,true);
+                UiWidgets.Picture(roster.content,"Portrait"+member.Id,i*32+3,1,25,25,member.Portrait,true);
                 core.FirstEpisodePart.EpisodeArt(roster.content,"HeroFrame",i*32+2,0,27,27);
                 core.FirstEpisodePart.EpisodeClick(roster.content,"EquipHero"+member.Id,i*32,0,31,28,()=>EquipmentHeroSelected?.Invoke(member.Id));
             }
@@ -91,15 +91,15 @@ namespace BattleArena.Presentation
             var panel=core.GameWindowsPart.OpenGameWindow("EquipAll","HeroEquipAll"+rows,362,height,()=>core.BackRequested?.Invoke());
             core.FirstEpisodePart.EpisodeModalText(panel,"Heading","Надеть все предметы",29,5,304,22,14);
             core.FirstEpisodePart.EpisodeModalText(panel,"Question","Хотите надеть все доступные предметы на героя?",18,31,326,26,10);
-            var caption=core.FirstEpisodePart.EpisodeModalText(panel,"ItemsHeading","Будет использовано:",13,60,336,20,11,color:CampaignView.Gold);
+            var caption=core.FirstEpisodePart.EpisodeModalText(panel,"ItemsHeading","Будет использовано:",13,60,336,20,11,color:CampaignCanvas.Gold);
             for(int i=0;i<items.Length;i++)
             {
                 var item=items[i];
                 float x=24+(i%5)*62, y=87+(i/5)*51;
-                var slot=CampaignView.Area(panel,"Slot"+item.Slot,x,y,59,47);
+                var slot=UiWidgets.Area(panel,"Slot"+item.Slot,x,y,59,47);
                 var mask=core.FirstEpisodePart.EpisodeArt(slot,"ItemMask",0,0,59,47);
                 mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
-                CampaignView.Picture(mask.rectTransform,"Icon",1,1,57,45,item.Icon,true);
+                UiWidgets.Picture(mask.rectTransform,"Icon",1,1,57,45,item.Icon,true);
                 core.FirstEpisodePart.EpisodeArt(slot,"ItemFrame",0,0,59,47);
                 core.FirstEpisodePart.EpisodeClick(slot,"ItemName"+item.Slot,0,0,59,47,()=>caption.text=item.Name);
             }
@@ -126,7 +126,7 @@ namespace BattleArena.Presentation
             frame.color=colour;
             core.FirstEpisodePart.EpisodeModalText(panel,"Rank",rankName,177,63,78,26,11,color:colour);
             int viewport=learned?50:85;
-            var scroll=core.Scroll(panel,"Attributes",16,101,275,viewport,Math.Max(viewport,17*((stats.Length+1)/2)));
+            var scroll=core.UiWidgets.Scroll(panel,"Attributes",16,101,275,viewport,Math.Max(viewport,17*((stats.Length+1)/2)));
             for(int i=0;i<stats.Length;i++)
             {
                 var stat=stats[i];
@@ -142,7 +142,7 @@ namespace BattleArena.Presentation
                 {
                     var skill=skills[i];
                     float x=153-skills.Length*23+i*46;
-                    CampaignView.Picture(panel,"NewSkill"+skill.SkillId,x,169,44,39,skill.Icon,true);
+                    UiWidgets.Picture(panel,"NewSkill"+skill.SkillId,x,169,44,39,skill.Icon,true);
                     core.FirstEpisodePart.EpisodeArt(panel,"ItemFrame",x-1,168,46,40).color=colour;
                     core.FirstEpisodePart.EpisodeClick(panel,"NewSkillName"+skill.SkillId,x,169,44,39,()=>name.text=skill.Name);
                 }

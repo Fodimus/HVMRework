@@ -10,15 +10,15 @@ namespace BattleArena
     internal sealed class CampaignQuestsScreen
     {
 
-        readonly CampaignGame core;
-        internal CampaignQuestsScreen(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignQuestsScreen(CampaignScene core) => this.core = core;
         internal bool dailyQuestTab, returnToDailyAfterReward;
         internal long dailyJournalDay;
         internal string dailyQuestReceipt;
         internal bool guardianFromDailyQuest;
-        internal CampaignGameScreen? dungeonQuestOrigin;
+        internal CampaignScreen? dungeonQuestOrigin;
 
-        internal void OpenQuestDungeon(CampaignGameScreen origin)
+        internal void OpenQuestDungeon(CampaignScreen origin)
         {
             if (Progression.CampaignProgress.Pending(core.progress.Profile) ||
                 core.progress.Profile.teamLevel < Dungeon.DungeonCatalog.Load().RequiredTeamLevel) return;
@@ -30,8 +30,8 @@ namespace BattleArena
         {
             var origin=dungeonQuestOrigin;
             dungeonQuestOrigin=null;
-            if (origin==CampaignGameScreen.Quests) ShowDailyQuests("",core.view.QuestView.LastQuestPosition);
-            else if (origin==CampaignGameScreen.IntroQuests) core.CampaignIntroQuests.ShowIntroQuests(core.CampaignIntroQuests.introGroup);
+            if (origin==CampaignScreen.Quests) ShowDailyQuests("",core.view.QuestView.LastQuestPosition);
+            else if (origin==CampaignScreen.IntroQuests) core.CampaignIntroQuests.ShowIntroQuests(core.CampaignIntroQuests.introGroup);
             else core.CampaignNavigation.ShowCity();
         }
 
@@ -40,24 +40,24 @@ namespace BattleArena
         internal void ShowQuests(string message, float scrollPosition)
         {
             dailyQuestTab = false;
-            core.current = CampaignGameScreen.Quests;
+            core.current = CampaignScreen.Quests;
             var cards = core.progress.CampaignQuestProgress.GetCampaignQuests().Select(q => new QuestCard
             {
                 Id=q.Id, Title=q.Title, Requirement=q.Claimable?q.Description:q.RequirementText, Reward=q.RewardText,
                 Claimable=q.Claimable, Claimed=q.Claimed
             }).ToArray();
-            core.view.QuestView.ShowQuests(core.ProfileText(),cards,message,scrollPosition,core.progress.Profile.gems);
+            core.view.QuestView.ShowQuests(core.CampaignFlow.ProfileText(),cards,message,scrollPosition,core.progress.Profile.gems);
         }
 
         internal void SelectQuestTab(bool daily)
         {
-            if (core.current != CampaignGameScreen.Quests) return;
+            if (core.current != CampaignScreen.Quests) return;
             if (daily) ShowDailyQuests(""); else ShowQuests();
         }
 
         internal void ShowDailyQuests(string notice, float scrollPosition = 1f)
         {
-            core.current = CampaignGameScreen.Quests;
+            core.current = CampaignScreen.Quests;
             dailyQuestTab = true;
             var cards = core.progress.DailyQuestProgress.GetDailyQuests(out dailyJournalDay).Select(status => new QuestCard
             {
@@ -71,16 +71,16 @@ namespace BattleArena
                 CanVisitArena=status.Quest.Id == Quests.DailyQuestCatalog.ArenaBattles && !status.Claimed && !status.Claimable
             }).ToArray();
             var board = core.progress.DailyChestProgress.GetDailyChestBoard();
-            core.view.QuestView.ShowQuests(core.ProfileText(),cards,notice,scrollPosition,core.progress.Profile.gems,true,dailyJournalDay,board);
+            core.view.QuestView.ShowQuests(core.CampaignFlow.ProfileText(),cards,notice,scrollPosition,core.progress.Profile.gems,true,dailyJournalDay,board);
         }
 
         internal void VisitDailyObjective(int id)
         {
-            if (core.current != CampaignGameScreen.Quests || !dailyQuestTab) return;
+            if (core.current != CampaignScreen.Quests || !dailyQuestTab) return;
             if (dailyJournalDay != core.progress.DailyQuestProgress.CurrentQuestDay) { ShowDailyQuests(""); return; }
             if (Progression.CampaignProgress.Pending(core.progress.Profile)) { ShowDailyQuests("Сначала завершите текущий бой.",core.view.QuestView.LastQuestPosition); return; }
-            if (id == DailyQuestCatalog.DungeonBattles) { OpenQuestDungeon(CampaignGameScreen.Quests); return; }
-            if (id == DailyQuestCatalog.EnchantEquipment) { core.CampaignEnchanting.OpenEnchanting(CampaignGameScreen.Quests); return; }
+            if (id == DailyQuestCatalog.DungeonBattles) { OpenQuestDungeon(CampaignScreen.Quests); return; }
+            if (id == DailyQuestCatalog.EnchantEquipment) { core.CampaignEnchanting.OpenEnchanting(CampaignScreen.Quests); return; }
             if (id == DailyQuestCatalog.WorkshopChests) { core.CampaignWorkshop.OpenWorkshop(true).Forget(); return; }
             var quest = DailyQuestCatalog.Get(id);
             if (quest.GuardianId != 0)
@@ -101,26 +101,26 @@ namespace BattleArena
             int chapter = core.campaign.Stages.Where(s=>s.Level == difficulty && core.progress.IsUnlocked(s))
                 .OrderByDescending(s=>s.ChapterId == core.CampaignNavigation.SavedChapter).Select(s=>s.ChapterId).FirstOrDefault();
             core.progress.NavigationMapsComponent.RememberMap(LandingMap.Chapter,chapter == 0 ? 1 : chapter,difficulty);
-            core.ShowCampaign();
+            core.CampaignFlow.ShowCampaign();
         }
 
         internal void OpenDailyChest(int slot,long day)
         {
-            if (core.current != CampaignGameScreen.Quests || !dailyQuestTab) return;
+            if (core.current != CampaignScreen.Quests || !dailyQuestTab) return;
             try
             {
                 var receipt = core.progress.DailyChestProgress.ClaimDailyChest(slot,day);
-                core.current = CampaignGameScreen.DailyChestLoot;
-                core.view.BossRaidView.ShowDailyChestLoot(core.ProfileText(),receipt.chestId,core.progress.Profile.gems,core.CampaignBossRaid.ChestLootRows(receipt.rewards),
+                core.current = CampaignScreen.DailyChestLoot;
+                core.view.BossRaidView.ShowDailyChestLoot(core.CampaignFlow.ProfileText(),receipt.chestId,core.progress.Profile.gems,core.CampaignBossRaid.ChestLootRows(receipt.rewards),
                     () => ShowDailyQuests("",core.view.QuestView.LastQuestPosition));
             }
             catch (InvalidOperationException e) { ShowDailyQuests(e.Message,core.view.QuestView.LastQuestPosition); }
-            catch (Exception e) { core.ShowError(e); }
+            catch (Exception e) { core.CampaignFlow.ShowError(e); }
         }
 
         internal void ClaimDailyReward(int id,long expectedDay)
         {
-            if (core.current != CampaignGameScreen.Quests || !dailyQuestTab) return;
+            if (core.current != CampaignScreen.Quests || !dailyQuestTab) return;
             try
             {
                 int previousLevel = core.progress.Profile.teamLevel;
@@ -134,12 +134,12 @@ namespace BattleArena
                 else ShowDailyQuests(dailyQuestReceipt,core.view.QuestView.LastQuestPosition);
             }
             catch (InvalidOperationException e) { ShowDailyQuests(e.Message); }
-            catch (Exception e) { core.ShowError(e); }
+            catch (Exception e) { core.CampaignFlow.ShowError(e); }
         }
 
         internal void ClaimQuest(int id)
         {
-            if(core.current != CampaignGameScreen.Quests || dailyQuestTab) return;
+            if(core.current != CampaignScreen.Quests || dailyQuestTab) return;
             try
             {
                 var claimed = core.progress.CampaignQuestProgress.ClaimCampaignQuest(id);
@@ -147,7 +147,7 @@ namespace BattleArena
                 ShowQuests("Получено · " + claimed.RewardText, core.view.QuestView.LastQuestPosition);
             }
             catch (InvalidOperationException e) { ShowQuests(e.Message, core.view.QuestView.LastQuestPosition); }
-            catch (Exception e) { core.ShowError(e); }
+            catch (Exception e) { core.CampaignFlow.ShowError(e); }
         }
 
         internal bool OpenEarnedReward()
@@ -168,7 +168,7 @@ namespace BattleArena
             if (profile.Hero(4)==null && profile.claimedCampaignQuests?.Contains(40001)==true &&
                 profile.GetItemCount(127)>=10)
             {
-                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Collection, core.CampaignNavigation.ReturnToMap);
+                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignScreen.Collection, core.CampaignNavigation.ReturnToMap);
                 core.CampaignCollection.collectionFilter="";
                 core.view.CollectionRosterView.ResetRosterPosition();
                 core.CampaignCollection.ShowHeroRoster();
@@ -179,16 +179,16 @@ namespace BattleArena
 
         internal void ShowTeamReward(Progression.TeamLevelRewardView reward)
         {
-            core.current=CampaignGameScreen.TeamReward;
+            core.current=CampaignScreen.TeamReward;
             core.campaign.TryGetTeamLevel(reward.SourceLevel,out var oldLevel);
             core.campaign.TryGetTeamLevel(reward.Level,out var newLevel);
-            core.view.QuestView.ShowTeamReward(core.ProfileText(),reward.Level,oldLevel.MaxHeroLevel,newLevel.MaxHeroLevel,
+            core.view.QuestView.ShowTeamReward(core.CampaignFlow.ProfileText(),reward.Level,oldLevel.MaxHeroLevel,newLevel.MaxHeroLevel,
                 oldLevel.MaxEnergy,newLevel.MaxEnergy,reward.RewardText);
         }
 
         internal void AcceptTeamReward(int expectedLevel)
         {
-            if(core.current!=CampaignGameScreen.TeamReward) return;
+            if(core.current!=CampaignScreen.TeamReward) return;
             try
             {
                 core.progress.TeamLevelRewards.ClaimTeamLevelReward(expectedLevel);
@@ -215,7 +215,7 @@ namespace BattleArena
                 }
                 if(!OpenEarnedReward()) core.CampaignNavigation.ReturnToMap();
             }
-            catch(Exception failure) { core.ShowError(failure); }
+            catch(Exception failure) { core.CampaignFlow.ShowError(failure); }
         }
     }
 }

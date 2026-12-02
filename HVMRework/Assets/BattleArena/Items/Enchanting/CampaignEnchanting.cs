@@ -9,12 +9,12 @@ namespace BattleArena
     internal sealed class CampaignEnchanting
     {
 
-        readonly CampaignGame core;
-        internal CampaignEnchanting(CampaignGame core) => this.core = core;
-        internal CampaignGameScreen enchantOrigin;
+        readonly CampaignScene core;
+        internal CampaignEnchanting(CampaignScene core) => this.core = core;
+        internal CampaignScreen enchantOrigin;
         internal int enchantSlot, enchantMaterial, enchantQuantity;
         internal string enchantMessage;
-        internal void OpenEnchanting(CampaignGameScreen origin,int slot=-1)
+        internal void OpenEnchanting(CampaignScreen origin,int slot=-1)
         {
             if(core.progress.Profile.teamLevel<EquipmentEnchantmentCatalog.Load().OpenLevel) return;
             enchantOrigin=origin;
@@ -46,7 +46,7 @@ namespace BattleArena
 
         internal void ShowEnchanting()
         {
-            core.current=CampaignGameScreen.Enchanting;
+            core.current=CampaignScreen.Enchanting;
             var q=core.progress.EquipmentEnchanting.GetEquipmentEnchantment(core.inspectingHero,enchantSlot,enchantMaterial,enchantQuantity);
             var hero=core.progress.Profile.Hero(core.inspectingHero);
             var items=ItemCatalog.Load();
@@ -55,9 +55,9 @@ namespace BattleArena
             {
                 items.TryGetItem(id,out var item);
                 bool equipped=hero.equipment!=null && slot<hero.equipment.Length && hero.equipment[slot]==id;
-                return new EquipmentCell {Slot=slot,ItemId=id,Name=item?.Name??"",Worn=equipped,Icon=item==null?null:core.ItemIcon(item)};
+                return new EquipmentCell {Slot=slot,ItemId=id,Name=item?.Name??"",Worn=equipped,Icon=item==null?null:core.HeroCards.ItemIcon(item)};
             }).ToArray();
-            core.view.EquipmentEnchantView.ShowEnchantment(core.ProfileText(),core.RosterCards(core.inspectingHero),worn,q,core.progress.Profile.coins,enchantMessage,core.ItemIcon,
+            core.view.EquipmentEnchantView.ShowEnchantment(core.CampaignFlow.ProfileText(),core.HeroCards.RosterCards(core.inspectingHero),worn,q,core.progress.Profile.coins,enchantMessage,core.HeroCards.ItemIcon,
                 id=>SelectEnchantHero(id),SelectEnchantSlot,(id,qty)=>
                 {
                     enchantMaterial=id; enchantQuantity=qty; enchantMessage=""; ShowEnchanting();
@@ -76,9 +76,9 @@ namespace BattleArena
 
         internal void LeaveEnchanting()
         {
-            if(enchantOrigin==CampaignGameScreen.City) core.CampaignNavigation.ShowCity();
-            else if(enchantOrigin==CampaignGameScreen.Quests) core.CampaignQuestsScreen.ShowDailyQuests("",core.view.QuestView.LastQuestPosition);
-            else core.ShowEquipment(core.inspectingHero);
+            if(enchantOrigin==CampaignScreen.City) core.CampaignNavigation.ShowCity();
+            else if(enchantOrigin==CampaignScreen.Quests) core.CampaignQuestsScreen.ShowDailyQuests("",core.view.QuestView.LastQuestPosition);
+            else core.HeroEquipmentScreen.ShowEquipment(core.inspectingHero);
         }
     }
 }

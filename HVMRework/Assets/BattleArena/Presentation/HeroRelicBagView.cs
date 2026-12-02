@@ -10,15 +10,15 @@ namespace BattleArena.Presentation
     internal sealed class HeroRelicBagView
     {
 
-        readonly CampaignView core;
-        internal HeroRelicBagView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal HeroRelicBagView(CampaignCanvas core) => this.core = core;
         internal void HeroRelicIcon(RectTransform parent, HeroRelicStack item, float x, float y, float size)
         {
             int index = HeroRelicCatalog.Find(item.skillId)?.index ?? 0;
             var atlas = core.Art("Windows/HeroRelicIcons" + index / 400);
             var mask = core.GameWindowsPart.WindowArt(parent, "HeroRelicMask", x+size*3/51, y+size*3/51, size*45/51, size*45/51);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            var icon = CampaignView.Picture(mask.rectTransform, "RelicIcon", 0, 0, size*45/51, size*45/51, atlas);
+            var icon = UiWidgets.Picture(mask.rectTransform, "RelicIcon", 0, 0, size*45/51, size*45/51, atlas);
             if (atlas)
             {
                 int cell = index % 400;
@@ -40,7 +40,7 @@ namespace BattleArena.Presentation
                     13, 39, 454, 260, 14);
                 return;
             }
-            var list = core.BagSaleView.inventoryScroll = core.Scroll(window, "RelicStacks", 13,39,240,262,262);
+            var list = core.BagSaleView.inventoryScroll = core.UiWidgets.Scroll(window, "RelicStacks", 13,39,240,262,262);
             float y = 6;
             int index = 0;
             foreach (var group in rows.GroupBy(r => r.heroId == 0 ? 0 : r.slot == 0 ? 1 : 2))
@@ -65,12 +65,12 @@ namespace BattleArena.Presentation
             }
             list.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(262,y));
             list.verticalNormalizedPosition = position;
-            var detail = CampaignView.Area(window,"RelicDetail",260,45,199,252);
+            var detail = UiWidgets.Area(window,"RelicDetail",260,45,199,252);
             DrawRelicDescription(detail,selected,selected.heroId == 0 ? 124 : 70);
             if (selected.heroId != 0)
             {
                 core.FirstEpisodePart.EpisodeModalText(detail,"RelicOwner",heroName(selected.heroId),5,130,185,19,11);
-                CampaignView.Picture(detail,"RelicBearer",70,149,58,58,portrait(selected.heroId),true);
+                UiWidgets.Picture(detail,"RelicBearer",70,149,58,58,portrait(selected.heroId),true);
                 core.FirstEpisodePart.EpisodeArt(detail,"HeroFrame",67,147,64,63);
                 core.GameWindowsPart.WindowButton(detail,"RemoveHeroRelic","Снять","Green",0,226,199,28,remove);
             }
@@ -79,7 +79,7 @@ namespace BattleArena.Presentation
                 core.GameWindowsPart.WindowButton(detail,"UseHeroRelic","Надеть","Green",0,190,199,28,chooseHero,!string.IsNullOrEmpty(selected.tag));
                 core.GameWindowsPart.WindowButton(detail,"DismantleHeroRelic","Распылить","Blue",109,226,90,28,null,false);
             }
-            if (!string.IsNullOrEmpty(notice)) core.FirstEpisodePart.EpisodeModalText(detail,"RelicNotice",notice,0,208,199,16,10,color:CampaignView.Gold);
+            if (!string.IsNullOrEmpty(notice)) core.FirstEpisodePart.EpisodeModalText(detail,"RelicNotice",notice,0,208,199,16,10,color:CampaignCanvas.Gold);
         }
 
         internal void DrawRelicDescription(RectTransform detail, HeroRelicStack selected, float noteHeight)
@@ -94,7 +94,7 @@ namespace BattleArena.Presentation
             string description = skill?.Description(selected.argument) ?? "Описание этого варианта пока недоступно.";
             string sources = skill?.SourceText();
             if (!string.IsNullOrEmpty(sources)) description += "\n\nСезонные источники: " + sources;
-            var notes = core.Scroll(detail,"RelicNotes",5,60,187,noteHeight,70);
+            var notes = core.UiWidgets.Scroll(detail,"RelicNotes",5,60,187,noteHeight,70);
             var label = core.FirstEpisodePart.EpisodeModalText(notes.content,"RelicDescription",description,0,0,184,70,10,TextAnchor.UpperLeft);
             label.resizeTextForBestFit=false;
             float height = Mathf.Max(70, label.preferredHeight*label.rectTransform.localScale.y+5);
@@ -109,16 +109,16 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeModalText(panel,"Title","Надеть",55,4,350,24,14);
             HeroRelicIcon(panel,relic,13,33,38);
             core.FirstEpisodePart.EpisodeModalText(panel,"RelicPrompt",relic.Name+". Выберите героя, чтобы применить",54,40,390,26,11,TextAnchor.MiddleLeft);
-            var list = core.Scroll(panel,"RelicHeroes",8,68,452,205,Mathf.Max(205,((heroes.Length+1)/2)*76));
+            var list = core.UiWidgets.Scroll(panel,"RelicHeroes",8,68,452,205,Mathf.Max(205,((heroes.Length+1)/2)*76));
             if (heroes.Length == 0) core.FirstEpisodePart.EpisodeModalText(list.content,"RelicNoHeroes","Нет героев",10,72,431,35,13);
-            var hint=core.FirstEpisodePart.EpisodeModalText(panel,"RelicRecipientHint","",13,42,434,24,11,color:CampaignView.Gold);
+            var hint=core.FirstEpisodePart.EpisodeModalText(panel,"RelicRecipientHint","",13,42,434,24,11,color:CampaignCanvas.Gold);
             for (int i=0;i<heroes.Length;i++)
             {
                 var hero=heroes[i];
                 int id=hero.unitId;
                 var card=core.GameWindowsPart.WindowArt(list.content,"HeroPlate",i%2*218,i/2*76,214,74);
                 var rect=card.rectTransform;
-                CampaignView.Picture(rect,"Portrait",7,6,61,61,portrait(id),true);
+                UiWidgets.Picture(rect,"Portrait",7,6,61,61,portrait(id),true);
                 core.FirstEpisodePart.EpisodeArt(rect,"HeroFrame",4,3,67,67);
                 core.FirstEpisodePart.EpisodeModalText(rect,"HeroName",name(id),76,2,130,21,11,TextAnchor.MiddleLeft);
                 core.FirstEpisodePart.EpisodeModalText(rect,"Level",hero.level.ToString(),6,50,55,14,9,TextAnchor.MiddleRight);

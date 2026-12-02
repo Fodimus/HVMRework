@@ -11,15 +11,15 @@ namespace BattleArena.Presentation
     internal sealed class UnownedHeroView
     {
 
-        readonly CampaignView core;
-        internal UnownedHeroView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal UnownedHeroView(CampaignCanvas core) => this.core = core;
         internal void ShowUnownedHero(CollectionDetail detail)
         {
             if (!FighterCatalog.Load().TryGetFighter(detail.Id,out var fighter) ||
                 !HeroCollectionRules.Load().TryGetHero(detail.Id,out var entry)) return;
             var window=core.GameWindowsPart.OpenGameWindow("CollectionHero","UnownedHero",480,310,()=>core.BackRequested?.Invoke());
             core.FirstEpisodePart.EpisodeModalText(window,"Name",detail.Name,64,5,157,24,14,
-                color:entry.ClassType>0?CampaignView.Gold:Color.white);
+                color:entry.ClassType>0?CampaignCanvas.Gold:Color.white);
             for (int index=1;index<=3 && fighter.UnitFields.TryGetText($"tags[{index}]",out string tag);index++)
                 core.GameWindowsPart.WindowArt(window,"Tag_"+tag,7+(index-1)*17,7,18,18);
             core.HeroEquipmentPart.DrawHeroEquipment(window,detail.Id,detail.Portrait,Array.Empty<EquipmentCell>(),null);
@@ -27,7 +27,7 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeArt(window,"SmallStar",176,252,14,14);
             core.GameWindowsPart.WindowArt(window,"Price",76,270,136,18);
             float fraction=detail.RequiredStones>0?Mathf.Clamp01((float)detail.Stones/detail.RequiredStones):0;
-            if (fraction>0) CampaignView.Box(window,"FragmentProgress",78,273,132*fraction,12,new Color32(254,113,0,255));
+            if (fraction>0) UiWidgets.Box(window,"FragmentProgress",78,273,132*fraction,12,new Color32(254,113,0,255));
             core.GameWindowsPart.WindowArt(window,entry.ClassType switch {2=>"HeroSourceLegend",3=>"HeroSourceUnique",_=>"HeroSourceNormal"},
                 60,266,26,26);
             core.FirstEpisodePart.EpisodeModalText(window,"Quanta",detail.Stones+"/"+detail.RequiredStones,80,270,128,18,11);
@@ -42,7 +42,7 @@ namespace BattleArena.Presentation
             void Tab(int index)
             {
                 if (body) { body.gameObject.SetActive(false); global::UnityEngine.Object.Destroy(body.gameObject); }
-                body=CampaignView.Area(window,"PreviewTabs",284,5,190,294);
+                body=UiWidgets.Area(window,"PreviewTabs",284,5,190,294);
                 void Button(int slot,string name,string image,Action action)
                 {
                     float x=2+slot*40;
@@ -62,13 +62,13 @@ namespace BattleArena.Presentation
 
         internal void DrawUnownedSkills(RectTransform parent,CollectionDetail detail,FighterDefinition fighter)
         {
-            var list=core.Scroll(parent,"HeroSkillList",5,30,181,264,detail.Skills.Length*53);
+            var list=core.UiWidgets.Scroll(parent,"HeroSkillList",5,30,181,264,detail.Skills.Length*53);
             for (int i=0;i<detail.Skills.Length;i++)
             {
                 var skill=detail.Skills[i];
-                var tile=CampaignView.Area(list.content,"SkillRow"+skill.SkillId,0,i*53,177,50);
+                var tile=UiWidgets.Area(list.content,"SkillRow"+skill.SkillId,0,i*53,177,50);
                 core.GameWindowsPart.WindowArt(tile,"HeroPlate",0,0,177,50);
-                CampaignView.Picture(tile,"SkillIcon"+skill.SkillId,3,3,49,44,skill.Icon,true);
+                UiWidgets.Picture(tile,"SkillIcon"+skill.SkillId,3,3,49,44,skill.Icon,true);
                 core.FirstEpisodePart.EpisodeModalText(tile,"SkillName"+skill.SkillId,skill.Name,54,2,120,23,11,TextAnchor.MiddleLeft);
                 var slot=fighter.AssignedSkills.FirstOrDefault(s=>s.SkillId==skill.SkillId);
                 int rank=slot==null?0:(int)slot.Fields.Number("unlock");
@@ -76,7 +76,7 @@ namespace BattleArena.Presentation
                 string condition=rank>0
                     ? $"Требуется <color=#{ColorUtility.ToHtmlStringRGB(grade.Colour)}>[{grade.Name}]</color>"
                     : "Базовая атака";
-                core.FirstEpisodePart.EpisodeModalText(tile,"OpeningRank",condition,54,26,119,20,10,TextAnchor.MiddleLeft,color:CampaignView.Muted)
+                core.FirstEpisodePart.EpisodeModalText(tile,"OpeningRank",condition,54,26,119,20,10,TextAnchor.MiddleLeft,color:CampaignCanvas.Muted)
                     .supportRichText=true;
                 core.FirstEpisodePart.EpisodeClick(tile,"InspectSkill"+skill.SkillId,0,0,177,50,()=>core.IndividualSkillView.InspectSkillRequested?.Invoke(skill.SkillId));
             }
@@ -84,7 +84,7 @@ namespace BattleArena.Presentation
 
         internal void DrawUnownedInfo(RectTransform parent,CollectionDetail detail,FighterDefinition fighter,HeroCollectionEntry entry)
         {
-            var list=core.Scroll(parent,"UnownedInformation",4,30,182,264,264);
+            var list=core.UiWidgets.Scroll(parent,"UnownedInformation",4,30,182,264,264);
             core.GameWindowsPart.WindowArt(list.content,"HeroPlate",0,0,178,73);
             core.FirstEpisodePart.EpisodeModalText(list.content,"InfoHeading","Общие сведения",7,2,164,18,12);
             core.FirstEpisodePart.EpisodeModalText(list.content,"HeroSummary",detail.Summary,
@@ -98,7 +98,7 @@ namespace BattleArena.Presentation
                 if (!catalog.TryGetItem(rank.ItemIds[i],out var item)) continue;
                 float x=4+i*28;
                 var icon=GameAssets.Load<Texture2D>("BattleArena/ItemIcons/"+item.Icon);
-                CampaignView.Picture(list.content,"GearPreview"+i,x,104,27,26,icon,true);
+                UiWidgets.Picture(list.content,"GearPreview"+i,x,104,27,26,icon,true);
                 core.FirstEpisodePart.EpisodeArt(list.content,"ItemFrame",x,104,27,26);
             }
         }

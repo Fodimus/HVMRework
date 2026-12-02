@@ -89,7 +89,7 @@ namespace BattleArena.Verification
             core.Capture("energy-01-squad.png");
             CampaignPlayerCheck.Click("StartBattle");
 
-            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(battle != null && !battle.ArenaBattle.IsArena && battle.Heroes.Select(x => x.UnitId).SequenceEqual(CampaignPlayerCheck.EnergyTeam)
                 && core.Saved().attempt?.stageId == CampaignPlayerCheck.EnergyStage, "The UI did not start ordinary stage 39 with the fixture team.");
             foreach (var ally in battle.Heroes)

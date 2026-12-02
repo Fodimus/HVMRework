@@ -7,8 +7,8 @@ namespace BattleArena
     internal sealed class CampaignBagRunes
     {
 
-        readonly CampaignGame core;
-        internal CampaignBagRunes(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignBagRunes(CampaignScene core) => this.core = core;
         internal HeroRuneStack selectedRune;
         internal bool runeSaleFromTools;
 
@@ -18,7 +18,7 @@ namespace BattleArena
             selectedRune=rows.FirstOrDefault(r=>selectedRune!=null && r.Matches(selectedRune.group,selectedRune.quality,selectedRune.level))
                 ?? rows.FirstOrDefault();
             core.CampaignBag.selectedBagItem=0;
-            core.current=CampaignGameScreen.Bag;
+            core.current=CampaignScreen.Bag;
             runeSaleFromTools=false;
             core.view.BagRunesView.ShowBagRunes(rows,selectedRune,notice,r=>{selectedRune=r;ShowBagRunes();},()=>ShowRuneTools(0),()=>OpenRuneDissolve(false));
         }
@@ -28,7 +28,7 @@ namespace BattleArena
             var rows=core.progress.HeroRunes.LooseRunes();
             if(rows.Length==0) {ShowBagRunes();return;}
             selectedRune=rows.FirstOrDefault(r=>selectedRune!=null && r.Matches(selectedRune.group,selectedRune.quality,selectedRune.level))??rows[0];
-            core.current=CampaignGameScreen.ItemSale;
+            core.current=CampaignScreen.ItemSale;
             runeSaleFromTools=false;
             core.view.BagRunesView.ShowRuneManagement(rows,selectedRune,page,core.progress.Profile.GetItemCount,
                 r=>{selectedRune=r;ShowRuneTools(page);},ShowRuneTools,()=>OpenRuneDissolve(true),()=>ShowBagRunes());
@@ -39,11 +39,11 @@ namespace BattleArena
             if(selectedRune==null || selectedRune.level!=1) return;
             var shown=selectedRune;
             long revision=core.progress.Profile.runeBagRevision;
-            core.current=CampaignGameScreen.ItemSale;
+            core.current=CampaignScreen.ItemSale;
             runeSaleFromTools=fromTools;
             core.view.BagRunesView.ShowRuneDissolve(shown,quantity=>
             {
-                if(core.current!=CampaignGameScreen.ItemSale) return;
+                if(core.current!=CampaignScreen.ItemSale) return;
                 string message;
                 try
                 {

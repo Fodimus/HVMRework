@@ -9,8 +9,8 @@ namespace BattleArena.Presentation
     internal sealed class GuildMemberView
     {
 
-        readonly CampaignView core;
-        internal GuildMemberView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal GuildMemberView(CampaignCanvas core) => this.core = core;
         internal bool guildLeavePrompt, guildActivity;
         internal GuildMember inspectedGuildMember;
 
@@ -18,7 +18,7 @@ namespace BattleArena.Presentation
         {
             var mask = core.GameWindowsPart.WindowArt(parent, "GuildAvatarMask", x+6, y+4, 24, 25);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            CampaignView.Picture(mask.rectTransform, "Avatar", 0, 0, 24, 25, core.Art("Dungeon/HeroThunder_rare_1"), true);
+            UiWidgets.Picture(mask.rectTransform, "Avatar", 0, 0, 24, 25, core.Art("Dungeon/HeroThunder_rare_1"), true);
             core.GameWindowsPart.WindowArt(parent, "GuildAvatarFrame", x, y, 35, 35);
             if (level <= 0) return;
             core.GameWindowsPart.WindowArt(parent, "GuildAvatarLevel", x+21, y+20, 14, 13);
@@ -71,7 +71,7 @@ namespace BattleArena.Presentation
             var members=guild.members ?? Array.Empty<GuildMember>();
             var roster=guildActivity ? members.OrderByDescending(m=>m.activityKnown ? m.activityPoints : 0).ToArray()
                                      : members.OrderByDescending(m=>m.fame).ToArray();
-            var list=core.Scroll(p, "Members", 13, 148, 454, 155, roster.Length*36);
+            var list=core.UiWidgets.Scroll(p, "Members", 13, 148, 454, 155, roster.Length*36);
             for(int i=0; i<roster.Length; i++)
                 DrawGuildMemberRow(list.content, roster[i], i, 36*i, roster[i].id==ownId, guildActivity, Inspect);
         }

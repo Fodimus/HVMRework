@@ -10,8 +10,8 @@ namespace BattleArena
     internal sealed class CampaignTournamentHistory
     {
 
-        readonly CampaignGame core;
-        internal CampaignTournamentHistory(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignTournamentHistory(CampaignScene core) => this.core = core;
         internal string[] historyIds;
         internal int historyIndex;
         internal NetworkTournament historyCup;
@@ -28,11 +28,11 @@ namespace BattleArena
         {
             core.view.TournamentHistoryView.TournamentHistoryRequested += () =>
             {
-                if (core.current != CampaignGameScreen.Arena || !core.CampaignTournament.tournamentOpen || core.CampaignArena.arenaBusy) return;
+                if (core.current != CampaignScreen.Arena || !core.CampaignTournament.tournamentOpen || core.CampaignArena.arenaBusy) return;
                 var ids = HistoricalCupIds().ToArray();
                 if (ids.Length == 0) return;
                 historyIds = ids;
-                core.current = CampaignGameScreen.TournamentHistory;
+                core.current = CampaignScreen.TournamentHistory;
                 ReadTournamentHistory(ids.Length - 1).Forget();
             };
             core.view.TournamentHistoryView.TournamentHistorySelected += index => ReadTournamentHistory(index).Forget();
@@ -42,7 +42,7 @@ namespace BattleArena
         internal 
         async UniTaskVoid ReadTournamentHistory(int index, TournamentRound replay = null)
         {
-            if (core.current != CampaignGameScreen.TournamentHistory || historyIds == null || index < 0 || index >= historyIds.Length) return;
+            if (core.current != CampaignScreen.TournamentHistory || historyIds == null || index < 0 || index >= historyIds.Length) return;
             if (replay != null && (index != historyIndex || historyCup?.rounds?.Contains(replay) != true)) return;
             historyIndex = index;
             int generation = ++core.CampaignArena.arenaGeneration;
@@ -58,7 +58,7 @@ namespace BattleArena
                 }
                 // Reading an old table must never call ApplyTournament, which settles the current entry and prize.
                 var archived = await core.CampaignArena.OnlineClient.TournamentClient.TournamentCup(id);
-                if (!core.CampaignArenaNetwork.InArena(generation) || core.current != CampaignGameScreen.TournamentHistory) return;
+                if (!core.CampaignArenaNetwork.InArena(generation) || core.current != CampaignScreen.TournamentHistory) return;
                 if (archived?.cupId != id || (archived.status != "finished" && archived.status != "disputed") ||
                     archived.standings?.Any(s => s.guestId == core.CampaignArena.arenaGuest.id) != true)
                     throw new InvalidDataException("Завершённая таблица этого кубка недоступна.");
@@ -67,7 +67,7 @@ namespace BattleArena
             }
             catch (Exception error)
             {
-                if (core.CampaignArenaNetwork.InArena(generation) && core.current == CampaignGameScreen.TournamentHistory)
+                if (core.CampaignArenaNetwork.InArena(generation) && core.current == CampaignScreen.TournamentHistory)
                     DrawTournamentHistory(false, "Не удалось открыть запись. " + error.Message);
             }
         }
@@ -75,19 +75,19 @@ namespace BattleArena
         internal void DrawTournamentHistory(bool loading, string notice)
         {
             int number = core.progress.Profile.enteredTournamentCups.IndexOf(historyIds[historyIndex]) + 1;
-            core.view.TournamentHistoryView.ShowTournamentHistory(core.ProfileText(), historyIndex, historyIds.Length, number, historyCup, core.CampaignArena.arenaGuest.id, loading, notice);
+            core.view.TournamentHistoryView.ShowTournamentHistory(core.CampaignFlow.ProfileText(), historyIndex, historyIds.Length, number, historyCup, core.CampaignArena.arenaGuest.id, loading, notice);
         }
 
         internal void ReturnToArenaTable()
         {
-            if (historyIds != null && historyCup != null && (core.current == CampaignGameScreen.TournamentReplay || core.current == CampaignGameScreen.ArenaResult))
+            if (historyIds != null && historyCup != null && (core.current == CampaignScreen.TournamentReplay || core.current == CampaignScreen.ArenaResult))
             {
                 core.CampaignArena.arenaGeneration++;
-                if (core.battle != null) core.battle.EventRaised -= core.OnBattleEvent;
+                if (core.battle != null) core.battle.EventRaised -= core.BattleFlow.OnBattleEvent;
                 core.battle = null;
                 core.CampaignArena.match = null;
                 core.CampaignTournament.replayRound = null;
-                core.current = CampaignGameScreen.TournamentHistory;
+                core.current = CampaignScreen.TournamentHistory;
                 DrawTournamentHistory(false, "");
                 return;
             }

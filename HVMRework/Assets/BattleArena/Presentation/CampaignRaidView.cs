@@ -8,8 +8,8 @@ namespace BattleArena.Presentation
     internal sealed class CampaignRaidView
     {
 
-        readonly CampaignView core;
-        internal CampaignRaidView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal CampaignRaidView(CampaignCanvas core) => this.core = core;
         internal RectTransform raidReceiptLayer;
 
         internal void DrawRaidButtons(RectTransform panel, int difficulty, int energy, int cost, bool canRaid, string reason, Action raid)
@@ -37,7 +37,7 @@ namespace BattleArena.Presentation
         internal void RaidHelp(RectTransform panel, string message)
         {
             if (core.FirstEpisodePart.episodeTooltip) global::UnityEngine.Object.Destroy(core.FirstEpisodePart.episodeTooltip.gameObject);
-            core.FirstEpisodePart.episodeTooltip = CampaignView.Area(panel, "RaidHelp", 37, 167, 200, 100);
+            core.FirstEpisodePart.episodeTooltip = UiWidgets.Area(panel, "RaidHelp", 37, 167, 200, 100);
             core.FirstEpisodePart.EpisodeArt(core.FirstEpisodePart.episodeTooltip, "Hint", 0, 0, 200, 100);
             core.FirstEpisodePart.EpisodeModalText(core.FirstEpisodePart.episodeTooltip, "RaidHelpText", message, 10, 8, 180, 78, 11);
             core.FirstEpisodePart.EpisodeClick(core.FirstEpisodePart.episodeTooltip, "DismissRaidHelp", 0, 0, 200, 100, () => global::UnityEngine.Object.Destroy(core.FirstEpisodePart.episodeTooltip.gameObject));
@@ -59,10 +59,10 @@ namespace BattleArena.Presentation
         {
             DismissEpisodeOverlay(ref layer);
             float display = core.FirstEpisodePart.EpisodeViewportWidth;
-            layer = CampaignView.Area(core.screen, name, 0, 0, CampaignView.Width, CampaignView.Height);
-            var shade = CampaignView.Box(layer,"OverlayShade",(CampaignView.Width-display)/2,0,display,CampaignView.Height,new Color(0,0,0,.64f));
-            CampaignView.ActionOn(shade,close,true);
-            var panel = CampaignView.Area(layer,name+"Window",(CampaignView.Width-width*FirstEpisodePart.EpisodeScale)/2,(CampaignView.Height-height*FirstEpisodePart.EpisodeScale)/2,width,height);
+            layer = UiWidgets.Area(core.screen, name, 0, 0, CampaignCanvas.Width, CampaignCanvas.Height);
+            var shade = UiWidgets.Box(layer,"OverlayShade",(CampaignCanvas.Width-display)/2,0,display,CampaignCanvas.Height,new Color(0,0,0,.64f));
+            UiWidgets.ActionOn(shade,close,true);
+            var panel = UiWidgets.Area(layer,name+"Window",(CampaignCanvas.Width-width*FirstEpisodePart.EpisodeScale)/2,(CampaignCanvas.Height-height*FirstEpisodePart.EpisodeScale)/2,width,height);
             panel.localScale = new Vector3(FirstEpisodePart.EpisodeScale,FirstEpisodePart.EpisodeScale,1);
             core.FirstEpisodePart.EpisodeArt(panel,frame,0,0,width,height).raycastTarget = true;
             WindowTransitions.Reveal(panel.gameObject.AddComponent<CanvasGroup>(),shade);

@@ -37,8 +37,8 @@ namespace BattleArena.Presentation
     internal sealed class CollectionOverviewView
     {
 
-        readonly CampaignView core;
-        internal CollectionOverviewView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal CollectionOverviewView(CampaignCanvas core) => this.core = core;
         internal         const float HeroOverviewRingSeconds=4;
         internal float heroInfoScrollPosition=1;
 
@@ -46,7 +46,7 @@ namespace BattleArena.Presentation
         {
             var old=panel.Find("OverviewTip");
             if(old){old.gameObject.SetActive(false);global::UnityEngine.Object.Destroy(old.gameObject);}
-            var box=CampaignView.Area(panel,"OverviewTip",x,y,width,42);
+            var box=UiWidgets.Area(panel,"OverviewTip",x,y,width,42);
             core.GameWindowsPart.WindowArt(box,"Price",0,0,width,42);
             core.FirstEpisodePart.EpisodeModalText(box,"Hint",message,4,2,width-8,36,11);
             void Close(){if(box) {box.gameObject.SetActive(false);global::UnityEngine.Object.Destroy(box.gameObject);}}
@@ -80,9 +80,9 @@ namespace BattleArena.Presentation
             {
                 int y=74+i*38;
                 core.FirstEpisodePart.EpisodeModalText(panel,"Requirement"+i,titles[i],91,y,105,34,12,TextAnchor.MiddleLeft);
-                core.FirstEpisodePart.EpisodeModalText(panel,"RequirementValue"+i,values[i],196,y,83,34,12,TextAnchor.MiddleRight,CampaignView.Gold);
+                core.FirstEpisodePart.EpisodeModalText(panel,"RequirementValue"+i,values[i],196,y,83,34,12,TextAnchor.MiddleRight,CampaignCanvas.Gold);
             }
-            core.FirstEpisodePart.EpisodeModalText(panel,"PotentialHeading","Потенциал героя",292,58,175,15,11,color:CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(panel,"PotentialHeading","Потенциал героя",292,58,175,15,11,color:CampaignCanvas.Gold);
             core.FirstEpisodePart.EpisodeModalText(panel,"CurrentPotential","Уровень "+page.Potential,296,75,165,30,14);
             core.FirstEpisodePart.EpisodeModalText(panel,"PotentialDescription","Для повышения потенциала развивайте ранг, звёзды, навыки и возвышение героя.",
                 299,105,157,63,11);
@@ -103,14 +103,14 @@ namespace BattleArena.Presentation
             OverviewRing(ring, cancel: core.destroyCancellationToken).Forget();
             var figure=core.BattleFigureAnimation.Figure(panel,page.HeroId,0,false,104,206,92,0,page.StarterLook);
             if(figure!=null) core.BattleFigureAnimation.windowFigures.Add(figure);
-            core.FirstEpisodePart.EpisodeModalText(panel,"Level","Уровень "+page.Paragon,6,261,200,22,13,color:CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(panel,"Level","Уровень "+page.Paragon,6,261,200,22,13,color:CampaignCanvas.Gold);
             core.FirstEpisodePart.EpisodeModalText(panel,"BonusTitle","Бонусы к характеристикам",206,35,190,32,12);
             for(int i=0;i<3;i++)
             {
                 float y=72+i*50;
                 core.GameWindowsPart.WindowArt(panel,"ParagonStat"+i,214,y+6,39,39);
                 core.FirstEpisodePart.EpisodeModalText(panel,"Stat"+i,HeroOverviewPage.AttributeNames[i],260,y+7,78,36,11,TextAnchor.MiddleLeft);
-                core.FirstEpisodePart.EpisodeModalText(panel,"Amount"+i,page.Paragon==0?"+0":page.ParagonBonus,340,y+7,46,36,12,color:CampaignView.Gold);
+                core.FirstEpisodePart.EpisodeModalText(panel,"Amount"+i,page.Paragon==0?"+0":page.ParagonBonus,340,y+7,46,36,12,color:CampaignCanvas.Gold);
             }
             core.GameWindowsPart.WindowArt(panel,"HeroMana",274,230,20,20);
             core.FirstEpisodePart.EpisodeArt(panel,"Coin",375,230,20,20);
@@ -146,7 +146,7 @@ namespace BattleArena.Presentation
             int freeCells=available.Length+1;
             int freeHeight=((freeCells+4)/5)*73;
             int total=freeHeight+(bound.Length==0?0:20+((bound.Length+4)/5)*73);
-            var list=core.Scroll(panel,"BondPetList",12,67,417,243,Math.Max(244,total));
+            var list=core.UiWidgets.Scroll(panel,"BondPetList",12,67,417,243,Math.Max(244,total));
             RectTransform confirm=null;
             void Select(HeroBondPet pet)
             {
@@ -161,9 +161,9 @@ namespace BattleArena.Presentation
                     return;
                 }
                 if(confirm) return;
-                confirm=CampaignView.Area(panel,"ChangeBondConfirm",0,0,441,320);
-                CampaignView.Box(confirm,"Shade",0,0,441,320,new Color(0,0,0,.68f)).raycastTarget=true;
-                var box=CampaignView.Area(confirm,"Dialog",86,88,269,141);
+                confirm=UiWidgets.Area(panel,"ChangeBondConfirm",0,0,441,320);
+                UiWidgets.Box(confirm,"Shade",0,0,441,320,new Color(0,0,0,.68f)).raycastTarget=true;
+                var box=UiWidgets.Area(confirm,"Dialog",86,88,269,141);
                 core.GameWindowsPart.WindowArt(box,"HeroEvolutionResult",0,0,269,141);
                 core.FirstEpisodePart.EpisodeModalText(box,"Title","Смена хозяина",4,2,258,26,13);
                 core.FirstEpisodePart.EpisodeModalText(box,"Question","После смены хозяина уровень способности «Связь с хозяином» будет сброшен. Хотите продолжить?",9,30,250,62,12);
@@ -174,7 +174,7 @@ namespace BattleArena.Presentation
             void Cell(HeroBondPet pet,int i,int offset)
             {
                 float x=(i%5)*82,y=offset+(i/5)*73;
-                var cell=CampaignView.Area(list.content,"BondCell"+(pet?.Id??0),x,y,80,72);
+                var cell=UiWidgets.Area(list.content,"BondCell"+(pet?.Id??0),x,y,80,72);
                 if(pet==null)
                 {
                     core.GameWindowsPart.WindowArt(cell,"Price",9,3,57,52);

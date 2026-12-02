@@ -7,8 +7,8 @@ namespace BattleArena.Presentation
     internal sealed class HeroRelicSocketView
     {
 
-        readonly CampaignView core;
-        internal HeroRelicSocketView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal HeroRelicSocketView(CampaignCanvas core) => this.core = core;
         internal void DrawRelicSocket(RectTransform parent, float x, float y, float size, int quality, HeroRelicStack relic)
         {
             int frame=quality is 5 or 6 or 7 ? quality : 0;
@@ -59,7 +59,7 @@ namespace BattleArena.Presentation
             {
                 core.FirstEpisodePart.EpisodeModalText(p,"SocketState","Закрытое гнездо",12,104,276,17,12);
                 core.FirstEpisodePart.EpisodeModalText(p,"CorePrompt","Для открытия требуется ядро",14,124,272,18,11);
-                var preview=core.FirstEpisodePart.EpisodeModalText(p,"CorePreview","",13,208,274,24,10,color:CampaignView.Gold);
+                var preview=core.FirstEpisodePart.EpisodeModalText(p,"CorePreview","",13,208,274,24,10,color:CampaignCanvas.Gold);
                 for(int i=0;i<3;i++)
                 {
                     int index=i;
@@ -73,7 +73,7 @@ namespace BattleArena.Presentation
                 }
                 core.GameWindowsPart.WindowButton(p,"SocketUnlock","Открыть гнездо","RelicConfirmButton",50,234,200,28,null,false);
             }
-            if(!string.IsNullOrEmpty(notice)) core.FirstEpisodePart.EpisodeModalText(p,"SocketNotice",notice,10,208,280,23,10,color:CampaignView.Gold);
+            if(!string.IsNullOrEmpty(notice)) core.FirstEpisodePart.EpisodeModalText(p,"SocketNotice",notice,10,208,280,23,10,color:CampaignCanvas.Gold);
         }
 
         public void ShowSocketConfirm(HeroRelicStack relic,bool installing,Action accept,Action cancel)
@@ -110,7 +110,7 @@ namespace BattleArena.Presentation
                 core.FirstEpisodePart.EpisodeModalText(p,"EmptyRelics","Нет свободных реликвий.",13,39,454,260,13);
                 return;
             }
-            var list=core.Scroll(p,"RelicCandidatesList",13,39,240,262,Mathf.Max(262,12+((stock.Length+3)/4)*57));
+            var list=core.UiWidgets.Scroll(p,"RelicCandidatesList",13,39,240,262,Mathf.Max(262,12+((stock.Length+3)/4)*57));
             RectTransform selection=null, detail=null;
             void SelectCandidate(int index)
             {
@@ -120,10 +120,10 @@ namespace BattleArena.Presentation
                 float x=7+(index%4)*57, y=6+(index/4)*57;
                 selection=core.GameWindowsPart.WindowArt(list.content,"HeroRelicFrame",x-1,y-1,53,53).rectTransform;
                 selection.SetAsFirstSibling();
-                detail=CampaignView.Area(p,"CandidateDetail",260,45,199,252);
+                detail=UiWidgets.Area(p,"CandidateDetail",260,45,199,252);
                 core.HeroRelicBagView.DrawRelicDescription(detail,row,147);
                 string reason=issue(row);
-                if(reason!=null) core.FirstEpisodePart.EpisodeModalText(detail,"CandidateReason",reason,0,196,199,27,10,color:CampaignView.Gold);
+                if(reason!=null) core.FirstEpisodePart.EpisodeModalText(detail,"CandidateReason",reason,0,196,199,27,10,color:CampaignCanvas.Gold);
                 core.GameWindowsPart.WindowButton(detail,"ApplyCandidate","Надеть","Green",0,226,199,28,()=>pick(row),reason==null);
             }
             for(int i=0;i<stock.Length;i++)

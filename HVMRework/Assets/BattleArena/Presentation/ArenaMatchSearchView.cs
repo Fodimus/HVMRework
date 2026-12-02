@@ -13,8 +13,8 @@ namespace BattleArena.Presentation
     internal sealed class ArenaMatchSearchView
     {
 
-        readonly CampaignView core;
-        internal ArenaMatchSearchView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal ArenaMatchSearchView(CampaignCanvas core) => this.core = core;
         internal ArenaSearchEntry searchEntrance;
         internal RectTransform searchStage, searchCancel;
         internal SearchCard searchAlly,searchOpponent;
@@ -27,16 +27,16 @@ namespace BattleArena.Presentation
         {
             if(core.screenType=="ArenaSearch" && searchStage) return;
             core.Open("ArenaSearch");
-            searchWidth=CampaignView.Width/FirstEpisodePart.EpisodeScale;
-            searchStage=CampaignView.Area(core.screen,unrated?"ArenaUnratedSearch":"ArenaRatedSearch",0,0,searchWidth,320);
+            searchWidth=CampaignCanvas.Width/FirstEpisodePart.EpisodeScale;
+            searchStage=UiWidgets.Area(core.screen,unrated?"ArenaUnratedSearch":"ArenaRatedSearch",0,0,searchWidth,320);
             searchStage.localScale=Vector3.one*FirstEpisodePart.EpisodeScale;
             searchError=null;
-            CampaignView.Box(searchStage,"Shade",0,0,searchWidth,320,new Color(0,0,0,.55f)).raycastTarget=true;
+            UiWidgets.Box(searchStage,"Shade",0,0,searchWidth,320,new Color(0,0,0,.55f)).raycastTarget=true;
             float center=searchWidth/2;
             searchSwords=ArenaSearchMotion(searchStage,"Swords","Idle",center-52.4f,89.6f,102,102,true);
             searchAlly=DrawSearchCard(false,player);
             searchOpponent=DrawSearchCard(true,null);
-            searchCancel=CampaignView.Area(searchStage,"CancelControl",center-60,184,120,28);
+            searchCancel=UiWidgets.Area(searchStage,"CancelControl",center-60,184,120,28);
             var cancel=core.ArenaMapView.ArenaArt(searchCancel,"Search",0,0,120,28);
             core.FirstEpisodePart.EpisodeModalText(searchCancel,"Caption","Отмена",0,0,120,28,13);
             core.FirstEpisodePart.EpisodeClick(searchCancel,"ArenaCancel",0,0,120,28,()=>core.ArenaView.ArenaCancel?.Invoke(),face:cancel);
@@ -57,7 +57,7 @@ namespace BattleArena.Presentation
         internal SearchCard DrawSearchCard(bool enemy,ArenaPlayerCard player)
         {
             float avatarX=enemy?98:0, plateX=enemy?0:30, starX=enemy?2:126;
-            var root=CampaignView.Area(searchStage,enemy?"SearchOpponent":"SearchPlayer",SearchCardX(enemy),114,150,120);
+            var root=UiWidgets.Area(searchStage,enemy?"SearchOpponent":"SearchPlayer",SearchCardX(enemy),114,150,120);
             core.ArenaMapView.ArenaArt(root,"Panel",plateX,4,120,26);
             core.ArenaMapView.ArenaArt(root,"TeamLevel",starX,6,22,22);
             var level=core.FirstEpisodePart.EpisodeModalText(root,"Level",player?.Level?.ToString()??"?",starX,6,22,22,8);
@@ -66,11 +66,11 @@ namespace BattleArena.Presentation
             name.supportRichText=false;
             var guild=core.FirstEpisodePart.EpisodeModalText(root,"GuildName","",plateX+30,17,60,9,8,align);
             SetArenaGuild(guild,player);
-            var flag=CampaignView.Picture(root,"RatingFlag",avatarX+8,36,35,33,core.Art("ArenaSearch/RatingFlag"));
+            var flag=UiWidgets.Picture(root,"RatingFlag",avatarX+8,36,35,33,core.Art("ArenaSearch/RatingFlag"));
             var rating=core.FirstEpisodePart.EpisodeModalText(flag.rectTransform,"Rating",player?.Rating?.ToString()??"?",8,15,19,11,8);
             var mask=core.ArenaMapView.ArenaArt(root,"AvatarMask",avatarX+4,4,44,44);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
-            var avatar=CampaignView.Picture(mask.rectTransform,"Avatar",0,0,44,44,player?.Avatar);
+            var avatar=UiWidgets.Picture(mask.rectTransform,"Avatar",0,0,44,44,player?.Avatar);
             var reel=enemy?ArenaSearchMotion(mask.rectTransform,"Reel","Loop",0,0,44,44,true):null;
             core.ArenaMapView.ArenaArt(root,"AvatarFrame",avatarX,0,52,52);
             return new SearchCard {Root=root,Name=name,Guild=guild,Level=level,Rating=rating,Avatar=avatar,Reel=reel};
@@ -86,7 +86,7 @@ namespace BattleArena.Presentation
 
         internal IllustrationMotionGraphic ArenaSearchMotion(RectTransform parent,string rig,string clip,float x,float y,float w,float h,bool loop)
         {
-            var graphic=CampaignView.Area(parent,rig,x,y,w,h).gameObject.AddComponent<IllustrationMotionGraphic>();
+            var graphic=UiWidgets.Area(parent,rig,x,y,w,h).gameObject.AddComponent<IllustrationMotionGraphic>();
             PlaySearchMotion(graphic,rig,clip,loop);
             return graphic;
         }

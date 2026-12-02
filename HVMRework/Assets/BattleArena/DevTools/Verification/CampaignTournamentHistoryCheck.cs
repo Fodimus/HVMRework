@@ -22,7 +22,7 @@ namespace BattleArena.Verification
             yield return CampaignPlayerCheck.AwaitButton("TournamentJoin");
             CampaignPlayerCheck.Click("TournamentJoin");
             yield return CampaignArenaCheck.ArenaWait(CampaignArenaCheck.HasArenaHud, 40);
-            var game = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
+            var game = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>();
             CampaignPlayerCheck.Require(CampaignArenaCheck.HasArenaHud() && game.battle != null, "New tournament did not start.");
             yield return CampaignArenaCheck.ArenaWait(() => game.battle.ArenaBattle.CurrentTick >= 30, 30);
             if (core.checkMode == "tournament-next-left")

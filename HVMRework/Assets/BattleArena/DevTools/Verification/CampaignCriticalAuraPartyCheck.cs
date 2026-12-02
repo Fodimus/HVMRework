@@ -99,7 +99,7 @@ namespace BattleArena.Verification
             yield return new WaitForEndOfFrame(); core.Capture(core.checkMode+"-ritual.png");
             yield return core.CampaignDungeonCheck.DungeonPress("Back"); yield return core.CampaignDungeonCheck.DungeonPress("Back"); yield return core.CampaignDungeonCheck.DungeonPress("Stage"+RitualStage);
             yield return core.CampaignDungeonCheck.DungeonPress("StartBattle");
-            var fight=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            var fight=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             CampaignPlayerCheck.Require(fight!=null && fight.CompanionPart.PetAuraSkillId(false)==pet*10+4 && fight.CompanionPart.CampaignPetId==pet,"Selected companion missing");
             var plain=new BattleSession(catalog,campaign,stage,profile.team,id=>profile.Hero(id).level,id=>profile.Hero(id).equipment,
                 id=>profile.Hero(id).rank,(id,skill)=>profile.Hero(id).SkillLevelOverride(skill),id=>profile.Hero(id).stars);

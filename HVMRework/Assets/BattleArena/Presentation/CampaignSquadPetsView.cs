@@ -15,8 +15,8 @@ namespace BattleArena.Presentation
     internal sealed class CampaignSquadPetsView
     {
 
-        readonly CampaignView core;
-        internal CampaignSquadPetsView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal CampaignSquadPetsView(CampaignCanvas core) => this.core = core;
         internal RectTransform squadPetOverlay;
         public bool CloseSquadPets() => CampaignRaidView.DismissEpisodeOverlay(ref squadPetOverlay);
 
@@ -33,7 +33,7 @@ namespace BattleArena.Presentation
                 else
                 {
                     if (core.FirstEpisodePart.episodeTooltip) global::UnityEngine.Object.Destroy(core.FirstEpisodePart.episodeTooltip.gameObject);
-                    core.FirstEpisodePart.episodeTooltip=CampaignView.Area(panel,"PetGate",7,204,163,61);
+                    core.FirstEpisodePart.episodeTooltip=UiWidgets.Area(panel,"PetGate",7,204,163,61);
                     core.FirstEpisodePart.EpisodeArt(core.FirstEpisodePart.episodeTooltip,"Hint",0,0,163,61);
                     core.FirstEpisodePart.EpisodeModalText(core.FirstEpisodePart.episodeTooltip,"PetGateText",$"Будет доступно на {slot.UnlockLevel} уровне команды.",5,5,153,45,11);
                     core.FirstEpisodePart.EpisodeClick(core.FirstEpisodePart.episodeTooltip,"ClosePetGate",0,0,163,61,()=>global::UnityEngine.Object.Destroy(core.FirstEpisodePart.episodeTooltip.gameObject));
@@ -58,7 +58,7 @@ namespace BattleArena.Presentation
                     contents.gameObject.SetActive(false);
                     global::UnityEngine.Object.Destroy(contents.gameObject);
                 }
-                contents = CampaignView.Area(panel,"PetChoices",0,0,448,301);
+                contents = UiWidgets.Area(panel,"PetChoices",0,0,448,301);
                 int index=0;
                 foreach (var filter in CollectionView.CollectionTags.Where(t=>t!="ready"))
                 {
@@ -72,7 +72,7 @@ namespace BattleArena.Presentation
                     index++;
                 }
                 var pets=slot.Pets.Where(p=>tag.Length==0 || p.Tag==tag).ToArray();
-                var list=core.Scroll(contents,"BattlePets",12,61,427,188,62*((pets.Length+5)/6));
+                var list=core.UiWidgets.Scroll(contents,"BattlePets",12,61,427,188,62*((pets.Length+5)/6));
                 for(int i=0;i<pets.Length;i++)
                 {
                     var pet=pets[i];

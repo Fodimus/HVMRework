@@ -12,8 +12,8 @@ namespace BattleArena.Presentation
     internal sealed class PetEffectsPart
     {
 
-        readonly CampaignView core;
-        internal PetEffectsPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal PetEffectsPart(CampaignCanvas core) => this.core = core;
         internal PetClips petClips;
 
         internal void AddPetFigure(CompanionDisplay display,int id,bool alliedSide,string objectName)
@@ -28,10 +28,10 @@ namespace BattleArena.Presentation
             if (display.Clip.Attack>0) display.AttackSheet=core.Art("Pets/"+id+"-atk");
             if (!display.IdleSheet) return;
             float side=display.Clip.DisplaySize>0 ? display.Clip.DisplaySize : 164;
-            display.Figure=CampaignView.Picture(core.CampaignBattleView.companionLayer,objectName,0,0,side,side,display.IdleSheet);
+            display.Figure=UiWidgets.Picture(core.CampaignBattleView.companionLayer,objectName,0,0,side,side,display.IdleSheet);
             var rect=display.Figure.rectTransform;
             rect.pivot=new Vector2(.5f,.5f);
-            rect.anchoredPosition=new Vector2(alliedSide ? 91 : CampaignView.Width-91,-424);
+            rect.anchoredPosition=new Vector2(alliedSide ? 91 : CampaignCanvas.Width-91,-424);
         }
 
         internal 
@@ -69,7 +69,7 @@ namespace BattleArena.Presentation
         {
             var layer=core.CampaignBattleView.effects;
             int wave=core.CampaignBattleView.drawnWave;
-            var shot=CampaignView.Picture(layer,"PetVolleyProjectile",0,0,38,38,texture);
+            var shot=UiWidgets.Picture(layer,"PetVolleyProjectile",0,0,38,38,texture);
             var rect=shot.rectTransform;
             rect.pivot=new Vector2(.5f,.5f);
             while (flight.IsFlying && shot && target.Root && layer && layer.gameObject.activeInHierarchy && wave==core.CampaignBattleView.drawnWave)
@@ -101,10 +101,10 @@ namespace BattleArena.Presentation
             var layer=core.CampaignBattleView.effects;
             int wave=core.CampaignBattleView.drawnWave;
             float side=Mathf.Clamp(target.BodyHeight,76,170);
-            var pulse=CampaignView.Picture(layer,"PetOctopusPulse",0,0,side,side,texture);
+            var pulse=UiWidgets.Picture(layer,"PetOctopusPulse",0,0,side,side,texture);
             var rect=pulse.rectTransform;
             rect.pivot=new Vector2(.5f,.5f);
-            var second=CampaignView.Picture(rect,"RingArc",0,0,side,side,texture);
+            var second=UiWidgets.Picture(rect,"RingArc",0,0,side,side,texture);
             second.rectTransform.pivot=new Vector2(.5f,.5f);
             second.rectTransform.anchoredPosition=new Vector2(side*.5f,-side*.5f);
             second.rectTransform.localRotation=Quaternion.Euler(0,0,180);

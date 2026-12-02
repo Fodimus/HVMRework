@@ -286,7 +286,7 @@ namespace BattleArena.Verification
             var changed=core.Saved();
             string ComputedGrovePower(PlayerJourney player)
             {
-                var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
+                var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>();
                 CampaignCatalog.Load().TryGetTeamLevel(player.teamLevel,out var teamLevel);
                 return CampaignSquadMemberRating.Caption(heroes.Select(id=>
                     game.CampaignFirstEpisode.CampaignHeroRating(player.Hero(id),player.teamLevel,teamLevel.MaxHeroLevel)));
@@ -507,7 +507,7 @@ namespace BattleArena.Verification
             }
             yield return CampaignPlayerCheck.AwaitButton("StartBattle");yield return new WaitForSecondsRealtime(.7f);Frame("episode-squad-ready");
             yield return new WaitForSecondsRealtime(.5f);yield return Press("StartBattle");
-            var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
+            var game=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>();
             float until=Time.realtimeSinceStartup+20;
             while(game.battle==null && Time.realtimeSinceStartup<until)yield return null;
             battle=game.battle;

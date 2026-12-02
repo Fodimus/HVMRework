@@ -76,7 +76,7 @@ namespace BattleArena.Verification
             while(!CampaignPlayerCheck.ButtonNamed("Next") && !CampaignPlayerCheck.ButtonNamed("Retry") && Time.realtimeSinceStartup<deadline)
             {
                 if(CampaignPlayerCheck.ButtonNamed("EpisodeDialogNext")) CampaignPlayerCheck.Click("EpisodeDialogNext");
-                var session=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+                var session=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
                 bool finalWave=id!=18 || session?.WaveNumber==3;
                 foreach(int unit in team)
                     if((unit!=2 || finalWave) && CampaignPlayerCheck.ButtonNamed("Ultimate"+unit)) CampaignPlayerCheck.Click("Ultimate"+unit);

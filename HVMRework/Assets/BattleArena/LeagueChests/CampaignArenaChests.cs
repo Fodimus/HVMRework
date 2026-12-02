@@ -17,8 +17,8 @@ namespace BattleArena
     internal sealed class CampaignArenaChests
     {
 
-        readonly CampaignGame core;
-        internal CampaignArenaChests(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignArenaChests(CampaignScene core) => this.core = core;
         internal NetworkArenaChestState leagueChestState;
         internal int leagueChestPage;
         internal bool leagueChestBusy;
@@ -83,7 +83,7 @@ namespace BattleArena
         {
             core.CampaignArena.arenaGeneration++;
             core.CampaignArena.arenaBusy=false;
-            core.current=CampaignGameScreen.ArenaChests;
+            core.current=CampaignScreen.ArenaChests;
             leagueChestPage++;
             leagueChestBusy=false;
             leagueChestNotice="";
@@ -93,7 +93,7 @@ namespace BattleArena
 
         internal void OpenArenaChestSlot(int slot)
         {
-            if(slot<0 || slot>4 || core.current!=CampaignGameScreen.Arena && core.current!=CampaignGameScreen.Quests) return;
+            if(slot<0 || slot>4 || core.current!=CampaignScreen.Arena && core.current!=CampaignScreen.Quests) return;
             var status=ArenaChestSlots.Read(leagueChestState,slot,LeagueChestNow);
             if(status==ChestSlotState.Empty) return;
             selectedChestSlot=slot;
@@ -106,7 +106,7 @@ namespace BattleArena
 
         internal void ToggleArenaChestAuto(bool enabled)
         {
-            if(core.current!=CampaignGameScreen.Arena || core.CampaignArena.arenaBusy || leagueChestState?.autoAvailable!=true || core.CampaignArena.arenaGuest==null) return;
+            if(core.current!=CampaignScreen.Arena || core.CampaignArena.arenaBusy || leagueChestState?.autoAvailable!=true || core.CampaignArena.arenaGuest==null) return;
             core.CampaignArenaNetwork.RunArenaRequest(async ()=>
             {
                 int generation=core.CampaignArena.arenaGeneration;
@@ -174,7 +174,7 @@ namespace BattleArena
         internal 
         async UniTaskVoid RequestArenaChests(Func<Task<NetworkArenaChestState>> request,Action<NetworkArenaChestState> complete=null)
         {
-            if (leagueChestBusy || core.current!=CampaignGameScreen.ArenaChests || core.CampaignArena.arenaGuest==null) return;
+            if (leagueChestBusy || core.current!=CampaignScreen.ArenaChests || core.CampaignArena.arenaGuest==null) return;
             int page=leagueChestPage;
             string guest=core.CampaignArena.arenaGuest.id;
             leagueChestBusy=true;
@@ -183,7 +183,7 @@ namespace BattleArena
             try
             {
                 var state=await request();
-                if (!core || page!=leagueChestPage || core.current!=CampaignGameScreen.ArenaChests) return;
+                if (!core || page!=leagueChestPage || core.current!=CampaignScreen.ArenaChests) return;
                 core.progress.ArenaChestProgress.ApplyArenaChestClaims(state.claims,guest);
                 leagueChestState=state;
                 leagueChestFetchedAt=Time.realtimeSinceStartupAsDouble;
@@ -191,12 +191,12 @@ namespace BattleArena
             }
             catch(Exception failure)
             {
-                if (core && page==leagueChestPage && core.current==CampaignGameScreen.ArenaChests)
+                if (core && page==leagueChestPage && core.current==CampaignScreen.ArenaChests)
                     leagueChestNotice=failure is GuildServiceFailure ? failure.Message : "Не удалось обновить сундуки. Повторите запрос.";
             }
             finally
             {
-                if (core && page==leagueChestPage && core.current==CampaignGameScreen.ArenaChests)
+                if (core && page==leagueChestPage && core.current==CampaignScreen.ArenaChests)
                 {
                     leagueChestBusy=false;
                     DrawArenaChests();
@@ -207,10 +207,10 @@ namespace BattleArena
         internal async UniTask LeagueChestClock(int page, CancellationToken cancel)
         {
             double retryAfter=0;
-            while(page==leagueChestPage && core.current==CampaignGameScreen.ArenaChests)
+            while(page==leagueChestPage && core.current==CampaignScreen.ArenaChests)
             {
                 await Frames.Realtime(.25f, cancel);
-                if (page!=leagueChestPage || core.current!=CampaignGameScreen.ArenaChests) return;
+                if (page!=leagueChestPage || core.current!=CampaignScreen.ArenaChests) return;
                 if (leagueChestState==null) continue;
                 long now=LeagueChestNow;
                 var soul=leagueChestState.souls;
@@ -266,7 +266,7 @@ namespace BattleArena
                     if(r.type==1) ItemCatalog.Load().TryGetItem(r.itemId,out item);
                     var icon=r.type switch
                     {
-                        1 when item!=null => core.ItemIcon(item),
+                        1 when item!=null => core.HeroCards.ItemIcon(item),
                         6 => GameAssets.Load<Texture2D>("BattleArena/Presentation/ArenaMap/Coin"),
                         12 => GameAssets.Load<Texture2D>("BattleArena/Presentation/ArenaMap/RelicCoin"),
                         3 => GameAssets.Load<Texture2D>("BattleArena/ChestDock/gold"),

@@ -9,8 +9,8 @@ namespace BattleArena.Presentation
     internal sealed class RavenPart
     {
 
-        readonly CampaignView core;
-        internal RavenPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal RavenPart(CampaignCanvas core) => this.core = core;
         public void ShowRavenImpact(int skillId, bool targetAllied, int targetIndex)
         {
             if ((skillId != 42 && skillId != 43) || core.screenType != "Battle" || !core.CampaignBattleView.effects || !core.isActiveAndEnabled) return;
@@ -37,7 +37,7 @@ namespace BattleArena.Presentation
             var layer = core.CampaignBattleView.effects;
             int wave = core.CampaignBattleView.drawnWave;
             float side = target.BodyHeight * 1.65f;
-            var sprite = CampaignView.Picture(layer, effectName ?? texture.name, 0, 0, side, side, texture);
+            var sprite = UiWidgets.Picture(layer, effectName ?? texture.name, 0, 0, side, side, texture);
             var rect = sprite.rectTransform;
             rect.pivot = new Vector2(.5f, .5f);
             for (float elapsed = 0; elapsed < duration; elapsed += Time.deltaTime)

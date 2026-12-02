@@ -45,8 +45,8 @@ namespace BattleArena.Verification
             { CampaignPlayerCheck.Click("NextChapter"); yield return null; }
             yield return CampaignPlayerCheck.AwaitButton("Stage"+CampaignPlayerCheck.CriticalShotsStage); CampaignPlayerCheck.Click("Stage"+CampaignPlayerCheck.CriticalShotsStage);
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
-            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle!=null,12);
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>().battle;
             string failure=null;
             int fires=0,cartridges=0;
             var critAmounts=new HashSet<int>();

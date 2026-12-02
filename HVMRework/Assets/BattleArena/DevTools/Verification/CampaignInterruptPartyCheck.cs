@@ -49,7 +49,7 @@ namespace BattleArena.Verification
             var skills = InterruptPartySkills;
             yield return CampaignPlayerCheck.AwaitButton("Stage14"); CampaignPlayerCheck.Click("Stage14");
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(fight != null && core.Saved().attempt?.stageId == 14, "Stage 14 did not open.");
             var hits = new HashSet<int>();
             var casts = new HashSet<int>();

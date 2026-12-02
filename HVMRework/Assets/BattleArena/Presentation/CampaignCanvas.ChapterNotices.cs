@@ -12,8 +12,8 @@ namespace BattleArena.Presentation
     internal sealed class ChapterNoticesPart
     {
 
-        readonly CampaignView core;
-        internal ChapterNoticesPart(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal ChapterNoticesPart(CampaignCanvas core) => this.core = core;
         public void ShowChapterAnnouncement(int chapter,Action close,Action show)
         {
             var copy=CampaignChapterNotices.Load();
@@ -22,7 +22,7 @@ namespace BattleArena.Presentation
             var icon=core.Art("ChapterNotices/Chapter"+chapter);
             float fit=Mathf.Min(200f/icon.width,136f/icon.height);
             float w=icon.width*fit,h=icon.height*fit;
-            CampaignView.Picture(panel,"ChapterIcon",180-w/2,108-h/2,w,h,icon);
+            UiWidgets.Picture(panel,"ChapterIcon",180-w/2,108-h/2,w,h,icon);
             core.FirstEpisodePart.EpisodeModalText(panel,"Description",copy.Description.Replace("${stage}",chapter.ToString()),
                 30,176,300,46,13,TextAnchor.MiddleCenter,FirstEpisodePart.EpisodeIce);
             core.GameWindowsPart.WindowButton(panel,"ShowChapter",copy.Show,"Green",120,228,120,28,show);
@@ -37,7 +37,7 @@ namespace BattleArena.Presentation
             if (!title || !island || !fog) { after(); return; }
 
             var content=scroll.content;
-            var lockIcon=CampaignView.Picture(content,"ChapterUnlockLock",0,0,18,20,core.Art("City/ChapterLock"));
+            var lockIcon=UiWidgets.Picture(content,"ChapterUnlockLock",0,0,18,20,core.Art("City/ChapterLock"));
             var lockRect=lockIcon.rectTransform;
             float focus=title.anchoredPosition.x+title.rect.width/2;
             lockRect.pivot=new Vector2(.5f,.5f);

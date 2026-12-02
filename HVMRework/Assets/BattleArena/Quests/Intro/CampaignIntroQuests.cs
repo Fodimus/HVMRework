@@ -8,8 +8,8 @@ namespace BattleArena
     internal sealed class CampaignIntroQuests
     {
 
-        readonly CampaignGame core;
-        internal CampaignIntroQuests(CampaignGame core) => this.core = core;
+        readonly CampaignScene core;
+        internal CampaignIntroQuests(CampaignScene core) => this.core = core;
         internal int introGroup=1;
         internal bool returnToIntroAfterReward;
         internal string introNotice="";
@@ -18,13 +18,13 @@ namespace BattleArena
         {
             core.view.IntroQuestsView.IntroQuestsRequested+=()=>
             {
-                if(core.current==CampaignGameScreen.Quests) ShowIntroQuests(core.progress.Profile.IntroQuestProgressComponent.OpenIntroGroup());
+                if(core.current==CampaignScreen.Quests) ShowIntroQuests(core.progress.Profile.IntroQuestProgressComponent.OpenIntroGroup());
             };
-            core.view.IntroQuestsView.IntroDungeonRequested+=()=>{if(core.current==CampaignGameScreen.IntroQuests) core.CampaignQuestsScreen.OpenQuestDungeon(CampaignGameScreen.IntroQuests);};
-            core.view.IntroQuestsView.IntroGroupRequested+=g=>{if(core.current==CampaignGameScreen.IntroQuests) ShowIntroQuests(g);};
+            core.view.IntroQuestsView.IntroDungeonRequested+=()=>{if(core.current==CampaignScreen.IntroQuests) core.CampaignQuestsScreen.OpenQuestDungeon(CampaignScreen.IntroQuests);};
+            core.view.IntroQuestsView.IntroGroupRequested+=g=>{if(core.current==CampaignScreen.IntroQuests) ShowIntroQuests(g);};
             core.view.IntroQuestsView.ClaimIntroRequested+=id=>
             {
-                if(core.current!=CampaignGameScreen.IntroQuests) return;
+                if(core.current!=CampaignScreen.IntroQuests) return;
                 try
                 {
                     int previous=core.progress.Profile.teamLevel;
@@ -39,13 +39,13 @@ namespace BattleArena
                     ShowIntroQuests(introGroup,introNotice);
                 }
                 catch(InvalidOperationException e) { ShowIntroQuests(introGroup,e.Message); }
-                catch(Exception e) { core.ShowError(e); }
+                catch(Exception e) { core.CampaignFlow.ShowError(e); }
             };
         }
 
         internal void ShowIntroQuests(int group,string notice="")
         {
-            core.current=CampaignGameScreen.IntroQuests;
+            core.current=CampaignScreen.IntroQuests;
             introGroup=Math.Max(1,Math.Min(5,group));
             var p=core.progress.Profile;
             int open=p.IntroQuestProgressComponent.OpenIntroGroup();
@@ -55,7 +55,7 @@ namespace BattleArena
                 CanVisitDungeon=q.Id==9 && p.teamLevel>=Dungeon.DungeonCatalog.Load().RequiredTeamLevel && !Progression.CampaignProgress.Pending(p),
                 Claimed=p.introQuests.claimed?.Contains(q.Id)==true
             }).ToArray();
-            core.view.IntroQuestsView.ShowIntroQuests(core.ProfileText(),introGroup,open,p.introQuests.points,rows,notice);
+            core.view.IntroQuestsView.ShowIntroQuests(core.CampaignFlow.ProfileText(),introGroup,open,p.introQuests.points,rows,notice);
         }
     }
 }

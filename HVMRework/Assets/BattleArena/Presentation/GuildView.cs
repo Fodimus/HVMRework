@@ -8,8 +8,8 @@ namespace BattleArena.Presentation
     internal sealed class GuildView
     {
 
-        readonly CampaignView core;
-        internal GuildView(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal GuildView(CampaignCanvas core) => this.core = core;
         public  Action GuildsRequested, GuildRefresh, GuildLeave;
         public  Action<string> GuestRequested, GuildSearchRequested, GuildJoinRequested;
         public  Action<string,string,int,int,string,int,int> GuildCreateRequested;
@@ -31,11 +31,11 @@ namespace BattleArena.Presentation
 
         internal InputField TextInput(RectTransform parent, string name, float x, float y, float w, string hint)
         {
-            var rect=CampaignView.Box(parent,name,x,y,w,51,CampaignView.PanelLight);
+            var rect=UiWidgets.Box(parent,name,x,y,w,51,CampaignCanvas.PanelLight);
             rect.raycastTarget=true;
             var field=rect.gameObject.AddComponent<InputField>();
-            field.textComponent=core.Label(rect.rectTransform,"Value","",12,0,w-24,51,22,CampaignView.Paper);
-            field.placeholder=core.Label(rect.rectTransform,"Placeholder",hint,12,0,w-24,51,20,CampaignView.Muted);
+            field.textComponent=core.UiWidgets.Label(rect.rectTransform,"Value","",12,0,w-24,51,22,CampaignCanvas.Paper);
+            field.placeholder=core.UiWidgets.Label(rect.rectTransform,"Placeholder",hint,12,0,w-24,51,20,CampaignCanvas.Muted);
             field.characterLimit=50;
             field.targetGraphic=rect;
             return field;

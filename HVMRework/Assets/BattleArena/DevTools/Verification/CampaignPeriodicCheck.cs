@@ -67,7 +67,7 @@ namespace BattleArena.Verification
             { CampaignPlayerCheck.Click("NextChapter"); yield return null; }
             yield return CampaignPlayerCheck.AwaitButton("Stage107"); CampaignPlayerCheck.Click("Stage107"); yield return null;
             yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
-            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignScene>()?.battle;
             CampaignPlayerCheck.Require(battle != null && core.Saved().attempt?.stageId == CampaignPlayerCheck.PeriodicStage, "The normal campaign entry did not open");
             var events = new List<string> {"tick\twave\tevent\tskill\tsource\ttarget\tamount\ttarget_hp"};
             var counted = new HashSet<int>();

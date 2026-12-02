@@ -8,15 +8,15 @@ namespace BattleArena.Presentation
     internal sealed class ArenaBattleHud
     {
 
-        readonly CampaignView core;
-        internal ArenaBattleHud(CampaignView core) => this.core = core;
+        readonly CampaignCanvas core;
+        internal ArenaBattleHud(CampaignCanvas core) => this.core = core;
         public event Action ArenaAutoRequested;
         internal Text arenaAlliedSouls, arenaEnemySouls;
         internal RawImage arenaAutoButton;
 
         internal void BuildArenaBattleHud(BattlePage page)
         {
-            float width=CampaignView.Width/core.EpisodeBattlePart.BattleHudScale;
+            float width=CampaignCanvas.Width/core.EpisodeBattlePart.BattleHudScale;
             core.EpisodeBattlePart.episodeTop=core.EpisodeBattlePart.EpisodeArea(core.screen,"BattleHeader",0,0,width,54);
             core.EpisodeBattlePart.episodeModal=null;
             core.CampaignBattleView.waveText=core.CampaignBattleView.scoreText=core.CampaignBattleView.bossHealthText=null;
@@ -43,7 +43,7 @@ namespace BattleArena.Presentation
                 Control("ArenaForfeit","Сдаться",4,288,55,"BlueButton",()=>core.ArenaView.ArenaForfeit?.Invoke());
                 arenaAutoButton=Control("ArenaAuto","Авто",width-56,267,34,"MapGreen",()=>ArenaAutoRequested?.Invoke());
             }
-            core.CampaignBattleView.backdropImage.rectTransform.sizeDelta=new Vector2(CampaignView.Width,core.screen.rect.height);
+            core.CampaignBattleView.backdropImage.rectTransform.sizeDelta=new Vector2(CampaignCanvas.Width,core.screen.rect.height);
 
             RawImage Control(string name,string caption,float x,float y,float w,string face,Action action)
             {
