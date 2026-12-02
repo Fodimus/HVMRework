@@ -43,7 +43,7 @@ internal static class UtilityPetAuraChecks
     static ArenaParty Party(CampaignPetLoadout pet,params ArenaMember[] team) =>
         new ArenaParty { Members=team,Companion=pet };
     static BattleSession Open(FighterCatalog catalog,ArenaParty own,ArenaParty enemy,bool right,uint seed,int rules) =>
-        BattleSession.CreateArena(catalog,right?enemy:own,right?own:enemy,seed,90,8,rules);
+        global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,right?enemy:own,right?own:enemy,seed,90,8,rules);
 
     static void CheckRecipients(FighterCatalog catalog,Spec spec,bool right)
     {
@@ -53,12 +53,12 @@ internal static class UtilityPetAuraChecks
         var legacyEmpty=Open(catalog,Side(null),Side(null),right,73,22);
         foreach (int tick in new[]{0,120})
         {
-            legacy.AdvanceArenaTo(tick);
-            legacyEmpty.AdvanceArenaTo(tick);
-            Require(legacy.PetActor(right)==null && legacy.ArenaStateHash()==legacyEmpty.ArenaStateHash(),"legacy projection "+spec.Pet);
+            legacy.ArenaBattle.AdvanceArenaTo(tick);
+            legacyEmpty.ArenaBattle.AdvanceArenaTo(tick);
+            Require(legacy.CompanionPart.PetActor(right)==null && legacy.ArenaBattle.ArenaStateHash()==legacyEmpty.ArenaBattle.ArenaStateHash(),"legacy projection "+spec.Pet);
         }
         var locked=Open(catalog,Side(Pet(spec.Pet,0,6)),Side(null),right,73,23);
-        Require(locked.PetAuraSkillId(right)==0,"rank six unlock");
+        Require(locked.CompanionPart.PetAuraSkillId(right)==0,"rank six unlock");
         Close((right?locked.Enemies:locked.Heroes)[0].GetAlliedAuraBonus(spec.Stat),0,"rank six recipient");
         foreach (int level in new[]{41,42})
         {
@@ -66,8 +66,8 @@ internal static class UtilityPetAuraChecks
             var allies=right?fight.Enemies:fight.Heroes;
             var foes=right?fight.Heroes:fight.Enemies;
             float expected=level==41?spec.At41:spec.At42;
-            Require(fight.PetAuraSkillId(right)==spec.Pet*10+4,"published fourth slot");
-            Close(fight.PetAuraStrength(right),expected,"pet coefficient");
+            Require(fight.CompanionPart.PetAuraSkillId(right)==spec.Pet*10+4,"published fourth slot");
+            Close(fight.CompanionPart.PetAuraStrength(right),expected,"pet coefficient");
             Close(allies[0].GetAttribute(spec.Stat)-foes[0].GetAttribute(spec.Stat),expected,"living eligible ally");
             Close(allies[1].GetAlliedAuraBonus(spec.Stat),0,"other tag");
             Close(foes[0].GetAlliedAuraBonus(spec.Stat),0,"matching enemy");
@@ -113,7 +113,7 @@ internal static class UtilityPetAuraChecks
         if (spec.Skill==actor.UltimateSkillId)
         {
             actor.Energy=actor.MaxEnergy;
-            Require(fight.QueueArenaUltimate(1,actor.IsEnemy?1:0,actor.UnitId),"ultimate not queued");
+            Require(fight.ArenaBattle.QueueArenaUltimate(1,actor.IsEnemy?1:0,actor.UnitId),"ultimate not queued");
         }
         if (spec.Stat=="VAMPIREV") actor.Health=(float)Math.Floor(actor.MaxHealth*.5f);
         bool magic=attack.Number("damage_type")==2;
@@ -124,15 +124,15 @@ internal static class UtilityPetAuraChecks
             Penetration=actor.GetAttribute(magic?"IGNORE_MAGIC_RESISTANCE":"PHYSICAL_ARMOR_PENETRATION"),
             Defense=target.GetAttribute(magic?"MAGIC_RESISTANCE":"PHYSICAL_ARMOR")};
         fight.EventRaised+=e=>{
-            if (fight.IsCampaignPet(e.Actor) && e.Kind==BattleEventKind.Damage)
+            if (fight.CompanionPart.IsCampaignPet(e.Actor) && e.Kind==BattleEventKind.Damage)
                 throw new InvalidDataException("Companion attack interfered with diagnostic contact");
             if (e.Actor!=actor || e.SkillId!=spec.Skill) return;
             if (e.Kind==BattleEventKind.Heal && e.IsLifeSteal && e.Target==actor) hit.Heal+=e.Amount;
             if (hit.Tick!=0 || e.Target!=target || e.IsPeriodic) return;
             if (e.Kind!=BattleEventKind.Damage && e.Kind!=BattleEventKind.Miss) return;
-            hit.Tick=fight.CurrentTick; hit.Damage=e.Amount; hit.Miss=e.Kind==BattleEventKind.Miss; hit.Critical=e.IsCritical;
+            hit.Tick=fight.ArenaBattle.CurrentTick; hit.Damage=e.Amount; hit.Miss=e.Kind==BattleEventKind.Miss; hit.Critical=e.IsCritical;
         };
-        for(int tick=1;tick<=110 && hit.Tick==0;tick++) fight.AdvanceArenaTo(tick);
+        for(int tick=1;tick<=110 && hit.Tick==0;tick++) fight.ArenaBattle.AdvanceArenaTo(tick);
         Require(hit.Tick!=0,"missing combat contact "+spec.Pet);
         hit.OwnAfter=actor.Health;
         hit.TargetAfter=target.Health;

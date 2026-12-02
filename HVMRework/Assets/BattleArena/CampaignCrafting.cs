@@ -25,7 +25,7 @@ namespace BattleArena
             core.view.EquipmentCraftingView.IngredientRecipeRequested += id =>
             {
                 if (core.current != CampaignGameScreen.Crafting || craftingPath.Count == 0) return;
-                var root = core.progress.GetCraftingQuote(craftingPath[craftingPath.Count - 1]);
+                var root = core.progress.EquipmentCraftingProgress.GetCraftingQuote(craftingPath[craftingPath.Count - 1]);
                 if (root.Ingredients.Any(c => c.ItemId == id && c.HasRecipe)) ShowRecipe(id);
             };
             core.view.EquipmentCraftingView.CraftConfirmed += ConfirmCraft;
@@ -41,7 +41,7 @@ namespace BattleArena
 
         internal void DrawRecipe(string notice)
         {
-            var quote = core.progress.GetCraftingQuote(craftingPath[craftingPath.Count - 1]);
+            var quote = core.progress.EquipmentCraftingProgress.GetCraftingQuote(craftingPath[craftingPath.Count - 1]);
             var catalog = ItemCatalog.Load();
             if (!catalog.TryGetItem(quote.ItemId, out var item)) throw new InvalidOperationException("Предмет рецепта не найден.");
             var ingredients = quote.Ingredients.Select(balance =>
@@ -60,7 +60,7 @@ namespace BattleArena
             if (core.current != CampaignGameScreen.Crafting || craftingPath.Count == 0 || craftingPath[craftingPath.Count - 1] != id) return;
             try
             {
-                core.progress.CraftEquipmentItem(id, revision);
+                core.progress.EquipmentCraftingProgress.CraftEquipmentItem(id, revision);
                 if (!ItemCatalog.Load().TryGetItem(id, out var item)) throw new InvalidOperationException("Предмет не найден.");
                 LeaveCrafting($"Изготовлено: {item.Name}");
             }

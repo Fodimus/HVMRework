@@ -15,7 +15,7 @@ namespace BattleArena.Verification
         }
 
         static BattleSession Arena(int version, ArenaMember[] left, params ArenaMember[] right) =>
-            BattleSession.CreateArena(FighterCatalog.Load(), new ArenaParty { Members = left }, new ArenaParty { Members = right },
+            global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(), new ArenaParty { Members = left }, new ArenaParty { Members = right },
                 6161, rulesVersion: version);
 
         static void Near(float actual, float expected, string what)
@@ -87,7 +87,7 @@ namespace BattleArena.Verification
                 caster.Skills=new[]{new ArenaSkillLevel {SkillId=6030,Level=2},new ArenaSkillLevel {SkillId=6035,Level=support}};
                 var left = new ArenaParty {Members=new[]{caster,Hero(4)}};
                 var right = new ArenaParty {Members=new[]{Hero(1)}};
-                var fight=BattleSession.CreateArena(FighterCatalog.Load(),left,right,6030,healthMultiplier:30,rulesVersion:version);
+                var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),left,right,6030,healthMultiplier:30,rulesVersion:version);
                 var moon = fight.Heroes[0]; var recipient=fight.Heroes[1]; var enemy=fight.Enemies[0];
                 moon.PositionX=moon.PositionY=moon.UltimateTimer=moon.GlobalTimer=0;
                 moon.AttackTimer=1000;
@@ -98,10 +98,10 @@ namespace BattleArena.Verification
                 int heals=0; float restored=0; long when=0;
                 fight.EventRaised+=e=>{
                     if (e.Kind!=BattleEventKind.Heal||e.SkillId!=6030||e.Actor!=moon||e.Target!=recipient) return;
-                    heals++; restored=e.Amount; when=fight.CurrentTick;
+                    heals++; restored=e.Amount; when=fight.ArenaBattle.CurrentTick;
                 };
-                if (!fight.QueueArenaUltimate(1,0,603)) throw new InvalidOperationException("6030 manual command");
-                fight.AdvanceArenaTo(80);
+                if (!fight.ArenaBattle.QueueArenaUltimate(1,0,603)) throw new InvalidOperationException("6030 manual command");
+                fight.ArenaBattle.AdvanceArenaTo(80);
                 float expected=version<13||support==0?40:support==61?18050:18350;
                 Near(heals,1,"6030 unique heal"); Near(when,71,"6030 original contact");
                 Near(restored,expected,"6035 heal event"); Near(recipient.Health,100+expected,"6035 real HP");

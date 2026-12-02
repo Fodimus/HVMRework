@@ -22,7 +22,7 @@ namespace BattleArena
 
         internal void AddCityEventButtons()
         {
-            var now=core.progress.CityEventNow;
+            var now=core.progress.CityEventProgress.CityEventNow;
             var season=CityEventCatalog.Load().Season(core.progress.Profile.teamLevel,now.ToUnixTimeSeconds());
             core.view.CityEventView.SetCityEventButtons(core.CampaignHireMailbox.CityLetters(now).Any(m=>m.CanTake),season!=null);
             eventControlsMinute=now.ToUnixTimeSeconds()/60;
@@ -32,7 +32,7 @@ namespace BattleArena
         {
             if(core.current!=CampaignGameScreen.City) return;
             core.CampaignAudio.audioPlayer.Interface("tap_gui");
-            var now=core.progress.CityEventNow;
+            var now=core.progress.CityEventProgress.CityEventNow;
             openedMail=null;
             core.CampaignHireMailbox.selectedMailTab=false;
             bool hasAction=CityEventCatalog.Load().Season(core.progress.Profile.teamLevel,now.ToUnixTimeSeconds())!=null;
@@ -47,7 +47,7 @@ namespace BattleArena
         internal void DrawCityMail()
         {
             core.current=CampaignGameScreen.CityMail;
-            var now=core.progress.CityEventNow;
+            var now=core.progress.CityEventProgress.CityEventNow;
             var season=CityEventCatalog.Load().Season(core.progress.Profile.teamLevel,now.ToUnixTimeSeconds());
             mailFingerprint=InboxState(now);
             core.view.CityEventView.ShowCityMail(mailShowsEvents,core.CampaignHireMailbox.CityLetters(now),openedMail,season,now.ToUnixTimeSeconds(),core.CampaignNavigation.ShowCity,
@@ -67,29 +67,29 @@ namespace BattleArena
         internal void DrawCityValor()
         {
             valorChestOpen=false;
-            long now=core.progress.CityEventNow.ToUnixTimeSeconds();
-            var season=core.progress.OpenValor(now);
+            long now=core.progress.CityEventProgress.CityEventNow.ToUnixTimeSeconds();
+            var season=core.progress.CityEventProgress.OpenValor(now);
             if(season==null) { CloseValor(); return; }
             core.current=CampaignGameScreen.CityValor;
             core.view.CityEventView.ShowCityValor(season,core.progress.Profile.valorJourney,valorLevel,valorSelection,now,CloseValor,
                 delta=>{valorLevel+=delta;valorSelection=0;DrawCityValor();},
                 id=>{valorSelection=id;ShowValorSelection();},
-                id=>{core.progress.CollectValor(season.id,id,core.progress.CityEventNow.ToUnixTimeSeconds());
+                id=>{core.progress.CityEventProgress.CollectValor(season.id,id,core.progress.CityEventProgress.CityEventNow.ToUnixTimeSeconds());
                     valorSelection=core.progress.Profile.valorJourney.chests?.Any(c=>c.node==id)==true?id:0;ShowValorSelection();},
-                tier=>core.progress.Profile.HasSeasonRunePass(season,tier,now));
+                tier=>core.progress.Profile.HeroRunesComponent.HasSeasonRunePass(season,tier,now));
         }
 
         internal void ShowValorSelection()
         {
-            var now=core.progress.CityEventNow.ToUnixTimeSeconds();
+            var now=core.progress.CityEventProgress.CityEventNow.ToUnixTimeSeconds();
             var season=CityEventCatalog.Load().Season(core.progress.Profile.teamLevel,now);
             var node=season==null?null:CityEventCatalog.Load().Prizes(season).FirstOrDefault(r=>r.num==valorSelection);
             if(node?.type==43 && node.choose)
             {
-                var condition=CampaignProgress.ValorRuneCondition(core.progress.Profile,season,node,now);
+                var condition=global::BattleArena.Progression.HeroRunes.ValorRuneCondition(core.progress.Profile,season,node,now);
                 core.view.BagRunesView.ShowValorRuneChoice(node,condition,groups=>
                 {
-                    core.progress.ClaimValorRunes(season.id,node.num,groups,core.progress.CityEventNow.ToUnixTimeSeconds());
+                    core.progress.HeroRunes.ClaimValorRunes(season.id,node.num,groups,core.progress.CityEventProgress.CityEventNow.ToUnixTimeSeconds());
                     valorSelection=0;
                     DrawCityValor();
                 },()=>{valorSelection=0;DrawCityValor();});
@@ -132,14 +132,14 @@ namespace BattleArena
                     () => { if(profile.spaceportExpedition>0){portLevels=false;DrawSpaceport();} else core.CampaignNavigation.ShowCity(); },
                     tier=>{portTier=tier;portPreview=0;DrawSpaceport();},
                     id=>{portPreview=id;DrawSpaceport();},
-                    id=>{core.progress.StartSpaceportExpedition(id,core.progress.CityEventNow.ToUnixTimeSeconds());
+                    id=>{core.progress.CityEventProgress.StartSpaceportExpedition(id,core.progress.CityEventProgress.CityEventNow.ToUnixTimeSeconds());
                         portLevels=core.progress.Profile.spaceportExpedition==0;portPoint=0;DrawSpaceport();});
                 if(portPreview==0)core.view.NetworkSpaceportView.AddPortNetworkButton(true,core.CampaignNetworkSpaceport.OpenPortNetwork);
                 return;
             }
             var flight=rules.flights.Single(f=>f.id==profile.spaceportExpedition);
             var map=new SpaceportTerritories(flight.map_size,flight.opponents.Length,profile.spaceportSeed,profile.spaceportPracticeWins);
-            var preview=portPoint>0 ? CampaignProgress.PortPracticeOpponent(portPoint) : null;
+            var preview=portPoint>0 ? global::BattleArena.Progression.SpaceportPractice.PortPracticeOpponent(portPoint) : null;
             long coins=profile.eventCurrencies?.Find(c=>c.type==5)?.amount ?? 0;
             var enemies=preview?.Heroes.Select(h=>core.CampaignArena.ArenaCard(h.UnitId,h.Level)).ToArray();
             var avatar=preview!=null && core.fighters.TryGetFighter(preview.AvatarKey,out var fighter)?core.Portrait(fighter.UnitId):null;
@@ -156,14 +156,14 @@ namespace BattleArena
             var heroes=p.heroes.OrderBy(h=>core.CampaignFirstEpisode.EpisodeOrder(h.unitId)).Select(core.CampaignFirstEpisode.EpisodeHero).ToArray();
             if(core.CampaignNetworkSpaceport.editingPortTeam)
             {
-                core.view.FirstEpisodePart.ShowEpisodeSquad(heroes,p.team,portRole,-1,core.progress.PortSquadPower(p.team).ToString(),p.team.Length>0,
+                core.view.FirstEpisodePart.ShowEpisodeSquad(heroes,p.team,portRole,-1,core.progress.SpaceportNetworkProgress.PortSquadPower(p.team).ToString(),p.team.Length>0,
                     core.Toggle,role=>{portRole=role;DrawPortSquad();},
-                    ()=>{core.CampaignNetworkSpaceport.CloseNetworkSquad();core.CampaignNetworkSpaceport.PortRequest(async()=>{await core.CampaignArena.OnlineClient.PublishPortDefense(core.CampaignNetworkSpaceport.PortParty());core.CampaignNetworkSpaceport.portNotice="Защитники обновлены.";}).Forget();},
+                    ()=>{core.CampaignNetworkSpaceport.CloseNetworkSquad();core.CampaignNetworkSpaceport.PortRequest(async()=>{await core.CampaignArena.OnlineClient.SpaceportNetworkClient.PublishPortDefense(core.CampaignNetworkSpaceport.PortParty());core.CampaignNetworkSpaceport.portNotice="Защитники обновлены.";}).Forget();},
                     core.CampaignNetworkSpaceport.CloseNetworkSquad,core.CampaignNetworkSpaceport.CloseNetworkSquad);
                 return;
             }
-            var enemies=CampaignProgress.PortPracticeOpponent(portPoint).Heroes.Select(h=>core.CampaignArena.ArenaCard(h.UnitId,h.Level)).ToArray();
-            core.view.FirstEpisodePart.ShowEpisodeSquad(heroes,p.team,portRole,-1,core.progress.PetAssignmentPower(p.team).ToString(),p.team.Length>0,
+            var enemies=global::BattleArena.Progression.SpaceportPractice.PortPracticeOpponent(portPoint).Heroes.Select(h=>core.CampaignArena.ArenaCard(h.UnitId,h.Level)).ToArray();
+            core.view.FirstEpisodePart.ShowEpisodeSquad(heroes,p.team,portRole,-1,core.progress.AssignmentsProgress.PetAssignmentPower(p.team).ToString(),p.team.Length>0,
                 core.Toggle,role=>{portRole=role;DrawPortSquad();},()=>StartPortDuel(portPoint),DrawSpaceport,DrawSpaceport,enemies);
         }
 
@@ -171,7 +171,7 @@ namespace BattleArena
         {
             try
             {
-                var ticket=core.progress.EnterPortPractice(sector);
+                var ticket=core.progress.SpaceportPractice.EnterPortPractice(sector);
                 if(!ArenaTrainingCatalog.Load().TryGetOpponent(ticket.portOpponent,out var opponent))
                     throw new InvalidOperationException("Тренировочный отряд отсутствует.");
                 portPoint=ticket.portSector;
@@ -185,7 +185,7 @@ namespace BattleArena
         {
             var allies=core.progress.Profile.attempt.team.Select(id=>core.CampaignArena.ArenaCard(id,core.progress.Profile.Hero(id).level)).ToArray();
             var enemies=core.CampaignArena.trainingOpponent.Heroes.Select(h=>core.CampaignArena.ArenaCard(h.UnitId,h.Level)).ToArray();
-            var result=core.progress.FinishPortPractice(core.attemptToken,won,core.battle.Heroes.Count(h=>!h.IsSummon && !h.IsAlive));
+            var result=core.progress.SpaceportPractice.FinishPortPractice(core.attemptToken,won,core.battle.Heroes.Count(h=>!h.IsSummon && !h.IsAlive));
             core.battle.EventRaised-=core.OnBattleEvent;
             core.current=CampaignGameScreen.SpaceportResult;
             string reward=result.victory?$"Опыт команды: +{result.experience}":"Сектор можно атаковать снова.";
@@ -231,7 +231,7 @@ namespace BattleArena
             if(Time.unscaledTime<nextCityEventCheck) return;
             nextCityEventCheck=Time.unscaledTime+1f;
             if(core.current==CampaignGameScreen.City || core.current==CampaignGameScreen.CityMail) core.CampaignHireMailbox.SyncHireMail().Forget();
-            var now=core.progress.CityEventNow;
+            var now=core.progress.CityEventProgress.CityEventNow;
             long unix=now.ToUnixTimeSeconds();
             if(core.current==CampaignGameScreen.City && eventControlsMinute!=unix/60) AddCityEventButtons();
             if(core.current==CampaignGameScreen.CityMail && mailFingerprint!=InboxState(now)) DrawCityMail();

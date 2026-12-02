@@ -50,7 +50,7 @@ namespace BattleArena.Presentation
             }
             var (rule,tier)=IslandRules.Get(stage.Id);
             var panel=CampaignView.Box(core.screen,"TrialRules",55,340,1328,423,CampaignView.Panel).rectTransform;
-            int remaining=CampaignProgress.IslandAttemptsLeft(player,rule,day);
+            int remaining=global::BattleArena.Progression.IslandJourney.IslandAttemptsLeft(player,rule,day);
             core.Label(panel,"TierHeading",$"Ступень {tier.Tier} из {rule.Stages.Length}",26,12,490,42,28,CampaignView.Paper,bold:true);
             core.Label(panel,"TrialDays",$"{rule.Schedule}    ·    Попытки {remaining}/{rule.Limit}",540,12,758,42,23,CampaignView.Muted,TextAnchor.MiddleRight);
             int offset=(tier.Tier-1)/8*8;
@@ -65,7 +65,7 @@ namespace BattleArena.Presentation
             core.Label(panel,"TrialEffect",selected.Describe(stage),27,126,1252,67,26,CampaignView.Paper,bold:true);
             core.Label(panel,"TrialPrize",string.Join("    ·    ",tier.Rewards.Select(r=>r.Display)),27,194,1270,91,22,CampaignView.Gold);
             core.Label(panel,"TrialXp",$"Опыт команды +{tier.TeamXp}    ·    Опыт на отряд +{tier.HeroXp}",27,280,1250,37,20,CampaignView.Muted);
-            string requirement=CampaignProgress.IslandEntryRequirement(player,rule,tier,day);
+            string requirement=global::BattleArena.Progression.IslandJourney.IslandEntryRequirement(player,rule,tier,day);
             bool enter=requirement==null;
             core.Label(panel,"TrialGate",requirement??"Три волны   ·   Вход за одну попытку",27,329,840,59,22,CampaignView.Muted);
             core.ActionButton(panel,"TrialStart"+stage.Id,enter?"Выбрать отряд":"Закрыто",918,329,365,66,

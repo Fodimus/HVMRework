@@ -20,7 +20,7 @@ namespace BattleArena.Online
             bondPetId = bond?.PetId ?? 0, bondPetLevel = bond?.PetLevel ?? 0,
             bondPetRank = bond?.PetRank ?? 0, bondLevel = bond?.Level ?? 0,
             equipment = hero.equipment ?? Array.Empty<int>(),
-            enchantments = hero.GetEnchantmentLevels(),
+            enchantments = hero.EquipmentEnchantingComponent.GetEnchantmentLevels(),
             skills = hero.trainedSkills?.Select(s => new NetworkArenaSkill { skillId = s.skillId, level = s.level }).ToArray()
                 ?? Array.Empty<NetworkArenaSkill>()
         };

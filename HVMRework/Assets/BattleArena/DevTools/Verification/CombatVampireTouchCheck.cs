@@ -44,7 +44,7 @@ namespace BattleArena.Verification
             ArenaParty Team(params int[] ids) => new ArenaParty { Members=ids.Select(Member).ToArray() };
             var own=Team(Venom,1,4,2);
             var enemy=Team(518,1,8);
-            return BattleSession.CreateArena(catalog,mirror?enemy:own,mirror?own:enemy,seed,90,16,version);
+            return global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,mirror?enemy:own,mirror?own:enemy,seed,90,16,version);
         }
 
         static void CheckRecipients(FighterCatalog catalog, bool mirror, int level)
@@ -105,7 +105,7 @@ namespace BattleArena.Verification
                     ability.CooldownRemaining=ability.SkillId==5182?0:100;
             }
             king.GlobalTimer=0;
-            battle.AdvanceArenaTo(30);
+            battle.ArenaBattle.AdvanceArenaTo(30);
             var skeleton=b.First(f=>f.IsSummon);
             var log=new List<BattleEvent>();
             battle.EventRaised+=log.Add;

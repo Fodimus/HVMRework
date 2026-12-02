@@ -62,7 +62,7 @@ namespace BattleArena
             {
                 if (core.current!=CampaignGameScreen.Battle || token!=core.attemptToken || !HasPendingQuestDialogue
                     || core.progress.Profile.attempt.questDialogueLinesRead!=page) return;
-                core.progress.ReadQuestBattleLine(token,core.stage.Id,page);
+                core.progress.CampaignQuestBattleDialogueComponent.ReadQuestBattleLine(token,core.stage.Id,page);
                 if (HasPendingQuestDialogue) ShowQuestDialogueLine();
                 else
                 {

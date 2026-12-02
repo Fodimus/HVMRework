@@ -197,7 +197,7 @@ namespace BattleArena.Presentation
                 string text=journal.collected.Contains(item.num)?"Получено":item.pass_lock?"Требуется пропуск":item.points+" очков доблести";
                 core.FirstEpisodePart.EpisodeModalText(p,"RewardCondition",text,117,132,247,19,11);
                 core.GameWindowsPart.WindowButton(p,"CloseValorReward","Закрыть","Blue",135,164,92,26,()=>inspect(0));
-                core.GameWindowsPart.WindowButton(p,"TakeValorReward","Забрать","Green",245,164,92,26,()=>claim(item.num),CampaignProgress.CanBuyValor(journal,item));
+                core.GameWindowsPart.WindowButton(p,"TakeValorReward","Забрать","Green",245,164,92,26,()=>claim(item.num),global::BattleArena.Progression.CityEventProgress.CanBuyValor(journal,item));
             }
         }
 

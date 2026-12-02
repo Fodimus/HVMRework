@@ -14,7 +14,7 @@ namespace BattleArena.Campaign
         {
             if(stageId!=2 || !p.introductoryBattleWon || p.sideIntroductionLinesRead!=2 || p.teamLevel!=1 ||
                 p.completedStages.Count!=1 || p.completedStages[0]!=1 || p.heroes.Count!=3 || selection.Count!=3 ||
-                p.ActiveCampaignHire!=null || (p.pets?.roster?.Count??0)!=0 || (p.pets?.activePetId??0)!=0)
+                p.CampaignMercenaryProgressComponent.ActiveCampaignHire!=null || (p.pets?.roster?.Count??0)!=0 || (p.pets?.activePetId??0)!=0)
                 return null;
             foreach(int id in new[]{2,45,1})
             {

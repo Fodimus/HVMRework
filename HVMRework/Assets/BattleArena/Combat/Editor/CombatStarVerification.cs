@@ -26,7 +26,7 @@ namespace BattleArena.Combat.Editor
 
             var one = Campaign(1);
             var two = Campaign(2);
-            var arena = BattleSession.CreateArena(catalog, Party(1), Party(2), 1);
+            var arena = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, Party(1), Party(2), 1);
             foreach (var side in new[] { one.Heroes, arena.Heroes })
             {
                 CheckHero(side[0], 43.7f, 25.8f, 54.3f, 956, 85.22f, 130.32f, 7.739f, 5.43f);
@@ -55,12 +55,12 @@ namespace BattleArena.Combat.Editor
 
             float before = FirstRavenHit(one, one.Heroes[0]);
             float after = FirstRavenHit(two, two.Heroes[0]);
-            var baseline = BattleSession.CreateArena(catalog, Party(1), Party(1), 1);
+            var baseline = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, Party(1), Party(1), 1);
             float arenaBefore = FirstRavenHit(baseline, baseline.Enemies[0]);
             float arenaAfter = FirstRavenHit(arena, arena.Enemies[0]);
             if (after <= before || arenaAfter <= arenaBefore)
                 throw new InvalidOperationException("Evolution did not increase Raven's basic hit.");
-            var training = BattleSession.CreateArena(catalog, Party(1), Party(2), 1, healthMultiplier: 2);
+            var training = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, Party(1), Party(2), 1, healthMultiplier: 2);
             Close(training.Heroes[0].MaxHealth, 1911, "one-star training HP");
             Close(training.Enemies[0].MaxHealth, 2235, "two-star training HP");
             Debug.Log($"Combat star growth verified. Raven's basic hit at one/two stars: " +

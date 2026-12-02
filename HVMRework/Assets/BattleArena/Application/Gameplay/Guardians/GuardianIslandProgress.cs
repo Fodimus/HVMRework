@@ -4,35 +4,40 @@ using BattleArena.Guardians;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class GuardianIslandProgressComponent
     {
-        public List<GuardianWin> guardianWins;
-        public int GuardianWinCount(int id) => guardianWins?.Find(x => x.battleId == id)?.count ?? 0;
+
+        readonly PlayerJourney core;
+        internal GuardianIslandProgressComponent(PlayerJourney core) => this.core = core;
+        public int GuardianWinCount(int id) => core.guardianWins?.Find(x => x.battleId == id)?.count ?? 0;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class GuardianIslandProgress
     {
+
+        readonly CampaignProgress core;
+        internal GuardianIslandProgress(CampaignProgress core) => this.core = core;
         public static bool CanEnterGuardian(PlayerJourney p, int id)
         {
             var catalog = GuardianIslandCatalog.Load();
             return catalog.TryGetBattle(id,out var island,out _) && p.teamLevel >= catalog.RequiredTeamLevel &&
-                (island.NodeId == id || p.GuardianWinCount(island.NodeId) > 0);
+                (island.NodeId == id || p.GuardianIslandProgressComponent.GuardianWinCount(island.NodeId) > 0);
         }
 
         public StageAttempt EnterGuardian(int id)
         {
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
-                if (Pending(p))
+                if (CampaignProgress.Pending(p))
                 {
                     if (p.attempt.Kind == StageAttemptKind.GuardianIsland && p.attempt.stageId == id) return;
                     throw new InvalidOperationException("Сначала завершите начатый бой.");
                 }
                 if (!CanEnterGuardian(p,id) || p.team.Length == 0) throw new InvalidOperationException("Этот бой со стражем пока недоступен.");
-                p.attempt = new StageAttempt {kind = StageAttemptKind.GuardianIsland, stageId = id, trialDay = CurrentQuestDay,
+                p.attempt = new StageAttempt {kind = StageAttemptKind.GuardianIsland, stageId = id, trialDay = core.DailyQuestProgress.CurrentQuestDay,
                     token = Guid.NewGuid().ToString("N"), team = (int[])p.team.Clone()};
             });
-            return Profile.attempt;
+            return core.Profile.attempt;
         }
 
         public int FinishGuardian(int id, string token, bool won)
@@ -40,9 +45,9 @@ namespace BattleArena.Progression
             if (!GuardianIslandCatalog.Load().TryGetBattle(id,out var island,out _))
                 throw new InvalidOperationException("Неизвестный страж.");
             int earned = 0;
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
-                if (!Pending(p) || p.attempt.Kind != StageAttemptKind.GuardianIsland ||
+                if (!CampaignProgress.Pending(p) || p.attempt.Kind != StageAttemptKind.GuardianIsland ||
                     p.attempt.stageId != id || p.attempt.token != token)
                     throw new InvalidOperationException("Эта попытка боя со стражем уже закрыта.");
                 if (won)
@@ -53,7 +58,7 @@ namespace BattleArena.Progression
                     if (win.count == 0) earned = GuardianIslandCatalog.FirstClearGold(island,id);
                     p.coins = checked(p.coins + earned);
                     win.count = checked(win.count + 1);
-                    p.RecordDailyQuestEvent(CurrentQuestDay, island.QuestId, expectedDay:p.attempt.trialDay);
+                    p.DailyQuestProgressComponent.RecordDailyQuestEvent(core.DailyQuestProgress.CurrentQuestDay, island.QuestId, expectedDay:p.attempt.trialDay);
                 }
                 p.attempt = null;
             });

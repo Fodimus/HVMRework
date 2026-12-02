@@ -39,11 +39,11 @@ namespace BattleArena.Verification
                 var party = Team(id / 10);
                 var s = party.Members[0];
                 s.Rank = rank-1;
-                Require(!BattleSession.CreateArena(catalog,party,Team(1),6).Heroes[0].AutomaticAbilities.Any(a=>a.SkillId==id), "locked rank " + id);
+                Require(!global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,party,Team(1),6).Heroes[0].AutomaticAbilities.Any(a=>a.SkillId==id), "locked rank " + id);
                 s.Rank = rank;
                 s.Skills = new[] {new ArenaSkillLevel {SkillId=id,Level=23}};
                 var opponents = new ArenaParty {Members = new[] {Hero(1,1,23), Hero(2,1,23), Hero(4,1,23)}};
-                var b = BattleSession.CreateArena(catalog,mirrored ? opponents : party,mirrored ? party : opponents,6,healthMultiplier:20);
+                var b = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,mirrored ? opponents : party,mirrored ? party : opponents,6,healthMultiplier:20);
                 var actor = mirrored ? b.Enemies[0] : b.Heroes[0];
                 var targets = mirrored ? b.Heroes : b.Enemies;
                 var origins = new Dictionary<BattleFighter,(float x,float y)>();
@@ -68,12 +68,12 @@ namespace BattleArena.Verification
                     if(e.Actor!=actor || e.SkillId!=id) return;
                     if(e.Kind==BattleEventKind.Damage) amounts.Add(e.Target,e);
                     if(e.Kind!=BattleEventKind.Knockback) return;
-                    Require(b.CurrentTick==row.marker+1 && e.Amount==row.distance && displacements.Add(e.Target), "release " + id);
+                    Require(b.ArenaBattle.CurrentTick==row.marker+1 && e.Amount==row.distance && displacements.Add(e.Target), "release " + id);
                     interrupted |= e.Target.CastTime==0;
                 };
-                b.AdvanceArenaTo(row.marker);
+                b.ArenaBattle.AdvanceArenaTo(row.marker);
                 Require(amounts.Count==0 && displacements.Count==0, "premature " + id);
-                b.AdvanceArenaTo(row.marker+1);
+                b.ArenaBattle.AdvanceArenaTo(row.marker+1);
                 Require(amounts.Count==row.hits && displacements.SetEquals(amounts.Keys) && displacements.Contains(targets[0]) &&
                     !displacements.Contains(targets[2]), "recipients " + id);
                 Require(interrupted==(id==7193 || id==443) && (targets[0].CastGeneration!=castGeneration)==interrupted, "cast interruption " + id);
@@ -88,7 +88,7 @@ namespace BattleArena.Verification
                     Require(entry.Value.Amount==Mathf.Round(power*100/(100+Math.Max(0,resist))), "damage " + id);
                 }
                 int middle = row.ticks/2;
-                b.AdvanceArenaTo(row.marker+1+middle);
+                b.ArenaBattle.AdvanceArenaTo(row.marker+1+middle);
                 foreach(var target in displacements)
                 {
                     var pos=origins[target];
@@ -97,7 +97,7 @@ namespace BattleArena.Verification
                     Require(Close(Mathf.Sqrt(dx*dx+dy*dy),progress*row.distance) &&
                         Close(target.KnockbackLift,4*progress*(1-progress)) && dx*sign>0, "arc " + id);
                 }
-                b.AdvanceArenaTo(row.marker+1+row.ticks);
+                b.ArenaBattle.AdvanceArenaTo(row.marker+1+row.ticks);
                 foreach(var target in displacements)
                 {
                     var pos=origins[target];
@@ -112,7 +112,7 @@ namespace BattleArena.Verification
         static void VerifyReplacementAndDeath()
         {
             var party=Team(663,719);
-            var fight=BattleSession.CreateArena(FighterCatalog.Load(),party,Team(1,2),91,healthMultiplier:20);
+            var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),party,Team(1,2),91,healthMultiplier:20);
             var first=fight.Heroes[0]; var second=fight.Heroes[1];
             var target=fight.Enemies[0];
             target.PositionX=65; target.PositionY=0; target.CastTime=60;
@@ -129,19 +129,19 @@ namespace BattleArena.Verification
                 if(e.Kind==BattleEventKind.Knockback && e.Actor==second && e.Target==target)
                     replacementX=target.PositionX;
             };
-            fight.AdvanceArenaTo(35);
+            fight.ArenaBattle.AdvanceArenaTo(35);
             Require(replacementX>65 && replacementX<155 && target.Displacement!=null, "replacement begins at the current position");
-            fight.AdvanceArenaTo(44);
+            fight.ArenaBattle.AdvanceArenaTo(44);
             Require(Close(target.PositionX,replacementX+90) && target.Displacement==null,"second push replaces first remainder");
 
             // Put a second legal cast through the same action -> marker -> damage path.
             first.GlobalTimer=first.CastTime=0;
             first.AutomaticAbilities.Single(a=>a.SkillId==6632).CooldownRemaining=0;
             target.CastTime=60; target.PositionX=80;
-            fight.AdvanceArenaTo(73);
+            fight.ArenaBattle.AdvanceArenaTo(73);
             Require(target.Displacement!=null && target.KnockbackLift>0, "second cast did not lift target");
             target.Health=0;
-            fight.AdvanceArenaTo(74);
+            fight.ArenaBattle.AdvanceArenaTo(74);
             Require(target.Displacement==null && target.KnockbackLift==0,"stale displacement after death");
         }
 
@@ -164,11 +164,11 @@ namespace BattleArena.Verification
                 "5deeec3c0caf75fa7d4b95d9bb76b6d9e6140b0bf43f2f84822f5e905bbfeee8"};
             for(int v=0;v<=5;v++)
             {
-                var b=BattleSession.CreateArena(FighterCatalog.Load(),Team(34,719,593,10,660),Team(629,663,4,2,45),7193,90,4,v);
-                Require(b.ArenaStateHash()==initial[v],"archived initial " + v);
-                Require(!b.Heroes.Concat(b.Enemies).SelectMany(f=>f.AutomaticAbilities).Any(a=>BattleSession.IsKnockbackStrike(a.SkillId)),"archived slot " + v);
-                b.AdvanceArenaTo(480);
-                if(Type.GetType("Mono.Runtime")!=null) Require(b.ArenaStateHash()==later[v],"archived Mono tick 480 " + v);
+                var b=global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),Team(34,719,593,10,660),Team(629,663,4,2,45),7193,90,4,v);
+                Require(b.ArenaBattle.ArenaStateHash()==initial[v],"archived initial " + v);
+                Require(!b.Heroes.Concat(b.Enemies).SelectMany(f=>f.AutomaticAbilities).Any(a=>global::BattleArena.Combat.KnockbackPart.IsKnockbackStrike(a.SkillId)),"archived slot " + v);
+                b.ArenaBattle.AdvanceArenaTo(480);
+                if(Type.GetType("Mono.Runtime")!=null) Require(b.ArenaBattle.ArenaStateHash()==later[v],"archived Mono tick 480 " + v);
             }
         }
     }

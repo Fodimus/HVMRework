@@ -41,7 +41,7 @@ namespace BattleArena
         {
             dailyQuestTab = false;
             core.current = CampaignGameScreen.Quests;
-            var cards = core.progress.GetCampaignQuests().Select(q => new QuestCard
+            var cards = core.progress.CampaignQuestProgress.GetCampaignQuests().Select(q => new QuestCard
             {
                 Id=q.Id, Title=q.Title, Requirement=q.Claimable?q.Description:q.RequirementText, Reward=q.RewardText,
                 Claimable=q.Claimable, Claimed=q.Claimed
@@ -59,7 +59,7 @@ namespace BattleArena
         {
             core.current = CampaignGameScreen.Quests;
             dailyQuestTab = true;
-            var cards = core.progress.GetDailyQuests(out dailyJournalDay).Select(status => new QuestCard
+            var cards = core.progress.DailyQuestProgress.GetDailyQuests(out dailyJournalDay).Select(status => new QuestCard
             {
                 Id=status.Quest.Id, Title=status.Quest.Title, Requirement=status.Requirement,
                 Reward=status.Award.Text,
@@ -70,14 +70,14 @@ namespace BattleArena
                         or DailyQuestCatalog.DungeonBattles or DailyQuestCatalog.WorkshopChests or DailyQuestCatalog.HardWins or DailyQuestCatalog.ExpertWins),
                 CanVisitArena=status.Quest.Id == Quests.DailyQuestCatalog.ArenaBattles && !status.Claimed && !status.Claimable
             }).ToArray();
-            var board = core.progress.GetDailyChestBoard();
+            var board = core.progress.DailyChestProgress.GetDailyChestBoard();
             core.view.QuestView.ShowQuests(core.ProfileText(),cards,notice,scrollPosition,core.progress.Profile.gems,true,dailyJournalDay,board);
         }
 
         internal void VisitDailyObjective(int id)
         {
             if (core.current != CampaignGameScreen.Quests || !dailyQuestTab) return;
-            if (dailyJournalDay != core.progress.CurrentQuestDay) { ShowDailyQuests(""); return; }
+            if (dailyJournalDay != core.progress.DailyQuestProgress.CurrentQuestDay) { ShowDailyQuests(""); return; }
             if (Progression.CampaignProgress.Pending(core.progress.Profile)) { ShowDailyQuests("Сначала завершите текущий бой.",core.view.QuestView.LastQuestPosition); return; }
             if (id == DailyQuestCatalog.DungeonBattles) { OpenQuestDungeon(CampaignGameScreen.Quests); return; }
             if (id == DailyQuestCatalog.EnchantEquipment) { core.CampaignEnchanting.OpenEnchanting(CampaignGameScreen.Quests); return; }
@@ -100,7 +100,7 @@ namespace BattleArena
             int difficulty = id == DailyQuestCatalog.HardWins ? 2 : 3;
             int chapter = core.campaign.Stages.Where(s=>s.Level == difficulty && core.progress.IsUnlocked(s))
                 .OrderByDescending(s=>s.ChapterId == core.CampaignNavigation.SavedChapter).Select(s=>s.ChapterId).FirstOrDefault();
-            core.progress.RememberMap(LandingMap.Chapter,chapter == 0 ? 1 : chapter,difficulty);
+            core.progress.NavigationMapsComponent.RememberMap(LandingMap.Chapter,chapter == 0 ? 1 : chapter,difficulty);
             core.ShowCampaign();
         }
 
@@ -109,7 +109,7 @@ namespace BattleArena
             if (core.current != CampaignGameScreen.Quests || !dailyQuestTab) return;
             try
             {
-                var receipt = core.progress.ClaimDailyChest(slot,day);
+                var receipt = core.progress.DailyChestProgress.ClaimDailyChest(slot,day);
                 core.current = CampaignGameScreen.DailyChestLoot;
                 core.view.BossRaidView.ShowDailyChestLoot(core.ProfileText(),receipt.chestId,core.progress.Profile.gems,core.CampaignBossRaid.ChestLootRows(receipt.rewards),
                     () => ShowDailyQuests("",core.view.QuestView.LastQuestPosition));
@@ -124,9 +124,9 @@ namespace BattleArena
             try
             {
                 int previousLevel = core.progress.Profile.teamLevel;
-                var receipt = core.progress.ClaimDailyQuest(id,expectedDay);
+                var receipt = core.progress.DailyQuestProgress.ClaimDailyQuest(id,expectedDay);
                 dailyQuestReceipt = "Получено · " + receipt.Award.Text;
-                if (core.progress.Profile.teamLevel > previousLevel && core.progress.GetPendingTeamReward() is { } reward)
+                if (core.progress.Profile.teamLevel > previousLevel && core.progress.TeamLevelRewards.GetPendingTeamReward() is { } reward)
                 {
                     returnToDailyAfterReward = true;
                     ShowTeamReward(reward);
@@ -142,7 +142,7 @@ namespace BattleArena
             if(core.current != CampaignGameScreen.Quests || dailyQuestTab) return;
             try
             {
-                var claimed = core.progress.ClaimCampaignQuest(id);
+                var claimed = core.progress.CampaignQuestProgress.ClaimCampaignQuest(id);
                 if (id==40001 && OpenEarnedReward()) return;
                 ShowQuests("Получено · " + claimed.RewardText, core.view.QuestView.LastQuestPosition);
             }
@@ -154,12 +154,12 @@ namespace BattleArena
         {
             var profile=core.progress.Profile;
             if (profile.completedStages.Contains(4) && profile.claimedCampaignQuests?.Contains(40001)!=true &&
-                core.progress.GetCampaignQuests().Any(q=>q.Id==40001 && q.Claimable))
+                core.progress.CampaignQuestProgress.GetCampaignQuests().Any(q=>q.Id==40001 && q.Claimable))
             {
                 ShowQuests();
                 return true;
             }
-            var reward=core.progress.GetPendingTeamReward();
+            var reward=core.progress.TeamLevelRewards.GetPendingTeamReward();
             if (reward!=null)
             {
                 ShowTeamReward(reward);
@@ -191,24 +191,24 @@ namespace BattleArena
             if(core.current!=CampaignGameScreen.TeamReward) return;
             try
             {
-                core.progress.ClaimTeamLevelReward(expectedLevel);
+                core.progress.TeamLevelRewards.ClaimTeamLevelReward(expectedLevel);
                 if (core.CampaignAutoBattleComponent.ReturnFromRaidLevelReward()) return;
                 if (core.CampaignItemSourceScreen.sourceBattleStage != 0)
                 {
-                    if (core.progress.GetPendingTeamReward() is { } remaining) ShowTeamReward(remaining);
+                    if (core.progress.TeamLevelRewards.GetPendingTeamReward() is { } remaining) ShowTeamReward(remaining);
                     else core.CampaignItemSourceScreen.ShowItemSources();
                     return;
                 }
                 if(core.CampaignIntroQuests.returnToIntroAfterReward)
                 {
-                    if(core.progress.GetPendingTeamReward() is { } next) { ShowTeamReward(next); return; }
+                    if(core.progress.TeamLevelRewards.GetPendingTeamReward() is { } next) { ShowTeamReward(next); return; }
                     core.CampaignIntroQuests.returnToIntroAfterReward=false;
                     core.CampaignIntroQuests.ShowIntroQuests(core.CampaignIntroQuests.introGroup,core.CampaignIntroQuests.introNotice);
                     return;
                 }
                 if(returnToDailyAfterReward)
                 {
-                    if(core.progress.GetPendingTeamReward() is { } next) { ShowTeamReward(next); return; }
+                    if(core.progress.TeamLevelRewards.GetPendingTeamReward() is { } next) { ShowTeamReward(next); return; }
                     returnToDailyAfterReward=false;
                     ShowDailyQuests(dailyQuestReceipt);
                     return;

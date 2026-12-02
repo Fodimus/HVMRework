@@ -5,17 +5,22 @@ using UnityEngine;
 using BattleArena.Tables;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class PlayerJourneyCampaignChapterNotices
     {
-        public int chapterAnnouncementsThrough, openChapterAnnouncement;
+
+        readonly PlayerJourney core;
+        internal PlayerJourneyCampaignChapterNotices(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class CampaignProgressCampaignChapterNotices
     {
-        void InitializeChapterAnnouncements()
+
+        readonly CampaignProgress core;
+        internal CampaignProgressCampaignChapterNotices(CampaignProgress core) => this.core = core;
+        internal void InitializeChapterAnnouncements()
         {
-            if (Profile.chapterAnnouncementsThrough!=0) return;
-            Profile=store.Change(p=>
+            if (core.Profile.chapterAnnouncementsThrough!=0) return;
+            core.Profile=core.store.Change(p=>
             {
                 if (p.chapterAnnouncementsThrough!=0) return;
                 p.chapterAnnouncementsThrough=1;
@@ -26,6 +31,7 @@ namespace BattleArena.Progression
             });
         }
 
+        internal 
         static int NextChapterNotice(PlayerJourney p)
         {
             var next=CampaignChapterNotices.Load().For(Math.Max(1,p.chapterAnnouncementsThrough)+1);
@@ -33,20 +39,20 @@ namespace BattleArena.Progression
                 ? next.Id : 0;
         }
 
-        public int PendingChapterAnnouncement => NextChapterNotice(Profile);
+        public int PendingChapterAnnouncement => NextChapterNotice(core.Profile);
 
         internal bool PresentChapterAnnouncement(int chapter)
         {
             if(chapter<=0 || chapter!=PendingChapterAnnouncement) return false;
-            if(Profile.openChapterAnnouncement!=chapter)
-                Profile=store.Change(p=>{ if(NextChapterNotice(p)==chapter) p.openChapterAnnouncement=chapter; });
-            return Profile.openChapterAnnouncement==chapter;
+            if(core.Profile.openChapterAnnouncement!=chapter)
+                core.Profile=core.store.Change(p=>{ if(NextChapterNotice(p)==chapter) p.openChapterAnnouncement=chapter; });
+            return core.Profile.openChapterAnnouncement==chapter;
         }
 
         internal bool ReadChapterAnnouncement(int chapter,bool showOnMap)
         {
             bool accepted=false;
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
                 if (chapter<=0 || NextChapterNotice(p)!=chapter) return;
                 p.chapterAnnouncementsThrough=chapter;

@@ -50,7 +50,7 @@ namespace BattleArena.Editor
                 if (e.Kind==BattleEventKind.Damage && e.Actor==null)
                 {
                     Require(poison>0 && !e.Target.IsEnemy && e.Amount>0 && e.Amount<=poison,"poison recipients/amount");
-                    if (pulses++==0) firstPoison=battle.CurrentTick;
+                    if (pulses++==0) firstPoison=battle.ArenaBattle.CurrentTick;
                 }
                 if (e.Actor==null || e.Target==null || !e.Target.IsEnemy || !fighters.TryGetSkill(e.SkillId,out var skill) ||
                     !skill.Fields.TryGetNumber("damage_type",out double type)) return;
@@ -74,48 +74,48 @@ namespace BattleArena.Editor
                 var store=ProfileStores.OpenJourney(path,()=>PlayerJourney.Create(campaign,30, BattleArena.Infrastructure.ProfileStores.Now));
                 store.Change(p=>{p.teamLevel=24; p.coins=1000;});
                 var a=ProfileStores.OpenProgress(campaign,path);
-                Reject(()=>a.EnterTrial(20003));
+                Reject(()=>a.TrialPortalProgress.EnterTrial(20003));
                 store.Change(p=>p.teamLevel=25);
-                Reject(()=>a.EnterTrial(21003));
-                string first=a.EnterTrial(20003).token;
-                Require(a.EnterTrial(20003).token==first,"duplicate start");
-                Reject(()=>a.EnterTrial(20004));
-                Reject(()=>a.FinishTrial(20003,"different",true));
+                Reject(()=>a.TrialPortalProgress.EnterTrial(21003));
+                string first=a.TrialPortalProgress.EnterTrial(20003).token;
+                Require(a.TrialPortalProgress.EnterTrial(20003).token==first,"duplicate start");
+                Reject(()=>a.TrialPortalProgress.EnterTrial(20004));
+                Reject(()=>a.TrialPortalProgress.FinishTrial(20003,"different",true));
                 var b=ProfileStores.OpenProgress(campaign,path);
-                Require(b.EnterTrial(20003).token==first && b.FinishTrial(20003,first,false)==0,"resume and defeat");
-                Reject(()=>a.FinishTrial(20003,first,true));
+                Require(b.TrialPortalProgress.EnterTrial(20003).token==first && b.TrialPortalProgress.FinishTrial(20003,first,false)==0,"resume and defeat");
+                Reject(()=>a.TrialPortalProgress.FinishTrial(20003,first,true));
                 var rule=IslandRules.Get(20003).island;
-                Require(CampaignProgress.IslandAttemptsLeft(b.Profile,rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now))==4,"loss consumed one attempt");
-                string token=a.EnterTrial(20003).token;
-                b.FinishTrial(20003,token,true);
-                Reject(()=>a.FinishTrial(20003,token,true));
+                Require(global::BattleArena.Progression.IslandJourney.IslandAttemptsLeft(b.Profile,rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now))==4,"loss consumed one attempt");
+                string token=a.TrialPortalProgress.EnterTrial(20003).token;
+                b.TrialPortalProgress.FinishTrial(20003,token,true);
+                Reject(()=>a.TrialPortalProgress.FinishTrial(20003,token,true));
                 Require(b.Profile.GetItemCount(273)==1 && b.Profile.teamExperience==3,"actual first-stage rewards");
-                Reject(()=>a.EnterTrial(21003));
+                Reject(()=>a.TrialPortalProgress.EnterTrial(21003));
                 store.Change(p=>p.teamLevel=30);
-                token=a.EnterTrial(21003).token; b.FinishTrial(21003,token,true);
-                Require(b.Profile.GetItemCount(285)==1 && b.Profile.IslandVisit(rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now)).bestTier==2,"second tier");
-                token=a.EnterTrial(20003).token; b.FinishTrial(20003,token,true);
-                var last=a.EnterTrial(20003);
+                token=a.TrialPortalProgress.EnterTrial(21003).token; b.TrialPortalProgress.FinishTrial(21003,token,true);
+                Require(b.Profile.GetItemCount(285)==1 && b.Profile.IslandJourneyComponent.IslandVisit(rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now)).bestTier==2,"second tier");
+                token=a.TrialPortalProgress.EnterTrial(20003).token; b.TrialPortalProgress.FinishTrial(20003,token,true);
+                var last=a.TrialPortalProgress.EnterTrial(20003);
                 long original=b.Profile.GetItemCount(273);
                 store.Change(p=>p.items.Find(i=>i.id==273).count=long.MaxValue);
-                try { b.FinishTrial(20003,last.token,true); throw new Exception("Missing overflow"); } catch(OverflowException) {}
+                try { b.TrialPortalProgress.FinishTrial(20003,last.token,true); throw new Exception("Missing overflow"); } catch(OverflowException) {}
                 Require(store.Load().attempt.token==last.token,"overflow lost attempt");
                 store.Change(p=>p.items.Find(i=>i.id==273).count=original);
-                b.FinishTrial(20003,last.token,true);
-                Reject(()=>a.EnterTrial(20003));
+                b.TrialPortalProgress.FinishTrial(20003,last.token,true);
+                Reject(()=>a.TrialPortalProgress.EnterTrial(20003));
                 Require(b.Profile.energy==30 && b.Profile.coins==1000 && b.Profile.completedStages.Count==0,"Separate campaign wallet");
                 using (IslandRules.UseVerificationDay(20787))
                 {
-                    Reject(()=>a.EnterTrial(20003));
-                    var monday=a.EnterTrial(20004);
-                    a.FinishTrial(20004,monday.token,false);
-                    Require(a.GetDailyQuests(out _).Where(q=>q.Quest.IslandId!=0).Select(q=>q.Quest.Id).SequenceEqual(new[]{23,27}),
+                    Reject(()=>a.TrialPortalProgress.EnterTrial(20003));
+                    var monday=a.TrialPortalProgress.EnterTrial(20004);
+                    a.TrialPortalProgress.FinishTrial(20004,monday.token,false);
+                    Require(a.DailyQuestProgress.GetDailyQuests(out _).Where(q=>q.Quest.IslandId!=0).Select(q=>q.Quest.Id).SequenceEqual(new[]{23,27}),
                         "Monday objectives");
                 }
                 store.Change(p=>{p.islandVisits=null;p.trialIslands=new System.Collections.Generic.List<TrialIslandProgress>{
                     new TrialIslandProgress{islandId=20003,bestTier=8,rewardDay=20786,rewardedTier=8,victories=17}};});
-                Require(store.Load().IslandVisit(rule,20786).bestTier==IslandRules.Get(27003).stage.Tier &&
-                    CampaignProgress.IslandAttemptsLeft(store.Load(),rule,20786)==4,"legacy tier and dated win migration");
+                Require(store.Load().IslandJourneyComponent.IslandVisit(rule,20786).bestTier==IslandRules.Get(27003).stage.Tier &&
+                    global::BattleArena.Progression.IslandJourney.IslandAttemptsLeft(store.Load(),rule,20786)==4,"legacy tier and dated win migration");
             }
             finally { if (Directory.Exists(path)) Directory.Delete(path,true); }
         }

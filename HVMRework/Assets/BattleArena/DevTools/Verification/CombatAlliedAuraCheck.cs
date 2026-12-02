@@ -26,7 +26,7 @@ namespace BattleArena.Verification
                 Skills = skill == 0 ? Array.Empty<ArenaSkillLevel>() : new[] {new ArenaSkillLevel {SkillId = skill, Level = trained}}};
         static ArenaParty Party(params ArenaMember[] members) => new ArenaParty {Members = members};
         static BattleSession Duel(ArenaParty left, ArenaParty right, int version = 5) =>
-            BattleSession.CreateArena(catalog,left,right,5024,90,4,version);
+            global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,left,right,5024,90,4,version);
 
         public static void Run()
         {
@@ -81,7 +81,7 @@ namespace BattleArena.Verification
             };
             for (int i = 0; i < 120 && amount == 0; i++)
             {
-                if (fight.IsArena) fight.AdvanceArenaTo(fight.CurrentTick + 1);
+                if (fight.ArenaBattle.IsArena) fight.ArenaBattle.AdvanceArenaTo(fight.ArenaBattle.CurrentTick + 1);
                 else fight.Tick(1f / BattleSession.ArenaTicksPerSecond);
             }
             Require(amount > 0, "no live impact from " + skill);
@@ -185,16 +185,16 @@ namespace BattleArena.Verification
             for (int v = 0; v < initial.Length; v++)
             {
                 var old = Duel(left,right,v);
-                Require(old.ArenaStateHash() == initial[v], "archived start v" + v);
-                old.AdvanceArenaTo(360);
-                Require(old.ArenaStateHash() == final[v], "archived combat v" + v);
+                Require(old.ArenaBattle.ArenaStateHash() == initial[v], "archived start v" + v);
+                old.ArenaBattle.AdvanceArenaTo(360);
+                Require(old.ArenaBattle.ArenaStateHash() == final[v], "archived combat v" + v);
             }
             var current = Duel(left,right);
             var replay = Duel(left,right);
-            Require(current.ArenaStateHash() != initial[4], "new emitter absent from checkpoint");
-            current.AdvanceArenaTo(360);
-            for (int i = 1; i <= 360; i++) replay.AdvanceArenaTo(i);
-            Require(current.ArenaStateHash() == replay.ArenaStateHash() && current.ArenaStateHash() != final[4], "v5 replay");
+            Require(current.ArenaBattle.ArenaStateHash() != initial[4], "new emitter absent from checkpoint");
+            current.ArenaBattle.AdvanceArenaTo(360);
+            for (int i = 1; i <= 360; i++) replay.ArenaBattle.AdvanceArenaTo(i);
+            Require(current.ArenaBattle.ArenaStateHash() == replay.ArenaBattle.ArenaStateHash() && current.ArenaBattle.ArenaStateHash() != final[4], "v5 replay");
         }
 
         static bool Close(float a, float b) => Math.Abs(a - b) < .002f;

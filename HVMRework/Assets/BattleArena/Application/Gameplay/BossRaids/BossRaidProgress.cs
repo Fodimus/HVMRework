@@ -4,48 +4,52 @@ using System.Linq;
 using BattleArena.BossRaids;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class BossRaidProgressComponent
     {
-        public List<BossRaidWin> bossRaidWins;
-        public List<BossRaidChest> bossRaidChests;
-        public int BossRaidWinCount(int stageId) => bossRaidWins?.Find(x => x.stageId == stageId)?.wins ?? 0;
+
+        readonly PlayerJourney core;
+        internal BossRaidProgressComponent(PlayerJourney core) => this.core = core;
+        public int BossRaidWinCount(int stageId) => core.bossRaidWins?.Find(x => x.stageId == stageId)?.wins ?? 0;
         public long BossRaidChestCount(int chestId) =>
-            bossRaidChests?.Where(x => x.chestId == chestId && x.count > 0).Sum(x => x.count) ?? 0;
+            core.bossRaidChests?.Where(x => x.chestId == chestId && x.count > 0).Sum(x => x.count) ?? 0;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class BossRaidProgress
     {
+
+        readonly CampaignProgress core;
+        internal BossRaidProgress(CampaignProgress core) => this.core = core;
         public StageAttempt EnterBossRaid(int id)
         {
             var catalog = BossRaidCatalog.Load();
             if (!catalog.TryGetStage(id, out var raid)) throw new InvalidOperationException("Неизвестный бой с боссом.");
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
-                if (Pending(p))
+                if (CampaignProgress.Pending(p))
                 {
                     if (!p.attempt.IsBossRaid || p.attempt.stageId != id) throw new InvalidOperationException("Сначала завершите начатый бой.");
                     return;
                 }
                 if (!catalog.CanEnter(p.teamLevel, raid) || p.team.Length == 0)
                     throw new InvalidOperationException("Проверьте уровень команды и выберите героев.");
-                Regenerate(p);
+                core.Regenerate(p);
                 int cost = raid.Battle.EnergyCost;
                 if (p.energy < cost) throw new InvalidOperationException("Недостаточно энергии.");
                 p.energy -= cost;
-                p.RecordIntroSpend(7,cost);
+                p.IntroQuestProgressComponent.RecordIntroSpend(7,cost);
                 p.attempt = new StageAttempt { kind = StageAttemptKind.BossRaid, stageId = id, energyPaid = cost,
                     token = Guid.NewGuid().ToString("N"), team = (int[])p.team.Clone() };
             });
-            return Profile.attempt;
+            return core.Profile.attempt;
         }
 
         public BossRaidPrize FinishBossRaid(int id, string token, bool won)
         {
             if (!BossRaidCatalog.Load().TryGetStage(id, out var raid)) throw new InvalidOperationException("Неизвестный бой с боссом.");
             var result = new BossRaidPrize();
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
-                if (!Pending(p) || !p.attempt.IsBossRaid || p.attempt.stageId != id || p.attempt.token != token)
+                if (!CampaignProgress.Pending(p) || !p.attempt.IsBossRaid || p.attempt.stageId != id || p.attempt.token != token)
                     throw new InvalidOperationException("Попытка боя с боссом уже закрыта.");
                 if (won)
                 {
@@ -56,12 +60,12 @@ namespace BattleArena.Progression
                     record.wins = checked(record.wins + 1);
                     result.ChestId = result.First ? raid.FirstChestId : raid.ChestId;
                     result.ChestKey = result.First ? raid.FirstChestKey : raid.ChestKey;
-                    p.AddChest(result.ChestId, result.ChestKey, 1);
+                    p.CampaignTrophyRoadProgressComponent.AddChest(result.ChestId, result.ChestKey, 1);
                     result.Gold = raid.BossMoney;
                     p.coins = checked(p.coins + result.Gold);
                     result.ExperiencePerHero = raid.Battle.HeroExperienceReward / p.attempt.team.Length;
-                    if (!campaign.TryGetTeamLevel(p.teamLevel, out var level)) throw new InvalidOperationException("Неизвестный уровень команды.");
-                    foreach (var unit in p.attempt.team) p.Hero(unit).GainExperience(result.ExperiencePerHero, heroThresholds, level.MaxHeroLevel);
+                    if (!core.campaign.TryGetTeamLevel(p.teamLevel, out var level)) throw new InvalidOperationException("Неизвестный уровень команды.");
+                    foreach (var unit in p.attempt.team) p.Hero(unit).GainExperience(result.ExperiencePerHero, core.heroThresholds, level.MaxHeroLevel);
                 }
                 p.attempt = null;
             });

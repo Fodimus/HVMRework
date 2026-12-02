@@ -22,7 +22,7 @@ namespace BattleArena.Verification
             {
                 int id = unit * 10 + 4;
                 BattleFighter Source(ArenaMember member) =>
-                    BattleSession.CreateArena(catalog, Party(member), raven, 24).Heroes[0];
+                    global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, Party(member), raven, 24).Heroes[0];
                 var learned = Source(Member(unit, 7, 41));
                 Require(learned.TryGetAbility(id, out var aura) && aura.Level == 41 &&
                     aura.Number("base_value") == 164 && learned.PhysicalAttackAuraBonus == 164, "rank 7 / level 41: " + id);
@@ -35,7 +35,7 @@ namespace BattleArena.Verification
                 Member(31, skill: 314, trained: wolf));
             var opponent = Party(Member(1, 1), Member(34, skill: 344, trained: 41));
             BattleSession Duel(int arrow, int wolf) =>
-                BattleSession.CreateArena(catalog, Left(arrow, wolf), opponent, 24, healthMultiplier: 5);
+                global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, Left(arrow, wolf), opponent, 24, healthMultiplier: 5);
             var off = Duel(0, 0);
             var both = Duel(41, 42);
             Require(both.Heroes.All(f => f.PhysicalAttackAuraBonus == 332) &&
@@ -73,7 +73,7 @@ namespace BattleArena.Verification
             {
                 if (e.Kind == BattleEventKind.Damage && e.Actor == actor && e.Target == victim && e.SkillId == 41) hit = e.Amount;
             };
-            for (int i = 1; i <= 120 && hit == 0; i++) session.AdvanceArenaTo(i);
+            for (int i = 1; i <= 120 && hit == 0; i++) session.ArenaBattle.AdvanceArenaTo(i);
             float defense = Math.Max(0, victim.GetAttribute("PHYSICAL_ARMOR") - actor.GetAttribute("PHYSICAL_ARMOR_PENETRATION"));
             Require(hit == Math.Round(independentAttack * 100 / (100 + defense)) && hit > 0, "observed Raven basic versus predicted damage");
             return hit;
@@ -95,14 +95,14 @@ namespace BattleArena.Verification
                 if (e.Kind == BattleEventKind.Damage && e.Target == dying && !dying.IsAlive)
                     removedWithinImpact = recipient.PhysicalAttackAuraBonus == 168 && dying.PhysicalAttackAuraBonus == 0;
             };
-            session.AdvanceArenaTo(session.CurrentTick + 120);
+            session.ArenaBattle.AdvanceArenaTo(session.ArenaBattle.CurrentTick + 120);
             Require(removedWithinImpact && recipient.PhysicalAttackAuraBonus == 168, "lethal damage immediately removed one source");
         }
 
         static void CheckSummons(FighterCatalog catalog)
         {
             ArenaParty PartyWithKing(int strength) => Party(Member(518, 2, 42, 5182, 21), Member(2, 7, 42, 24, strength));
-            var match = BattleSession.CreateArena(catalog, PartyWithKing(41), PartyWithKing(42), 314, healthMultiplier: 10);
+            var match = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, PartyWithKing(41), PartyWithKing(42), 314, healthMultiplier: 10);
             foreach (var unit in match.Heroes.Concat(match.Enemies))
             {
                 unit.PositionX = (unit.IsEnemy ? 1 : -1) * (unit.UnitId == 518 ? 80 : 600);
@@ -119,7 +119,7 @@ namespace BattleArena.Verification
                     "summon did not receive its side's aura on creation");
                 born++;
             };
-            match.AdvanceArenaTo(30);
+            match.ArenaBattle.AdvanceArenaTo(30);
             Require(born == 4, "two summoned allies per side");
             match.Heroes[1].Health = 0;
             Require(match.Heroes.Where(f => f.IsSummon).All(f => f.PhysicalAttackAuraBonus == 0) &&
@@ -129,19 +129,19 @@ namespace BattleArena.Verification
         static void CheckReplays(FighterCatalog catalog)
         {
             var party = Party(Member(2, 7, 42, 24, 41));
-            BattleSession Versus(int version) => BattleSession.CreateArena(catalog, party, party, 24, rulesVersion: version);
+            BattleSession Versus(int version) => global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, party, party, 24, rulesVersion: version);
             var old = Versus(0);
             var current = Versus(1);
             var restored = Versus(1);
             // Golden initial digest from the independent, pre-physical-aura executable.
-            Require(old.ArenaStateHash() == "174d8cd3dae05f62b53c03648d311670583c59ae07c816496bbe0034eacc70e8" &&
+            Require(old.ArenaBattle.ArenaStateHash() == "174d8cd3dae05f62b53c03648d311670583c59ae07c816496bbe0034eacc70e8" &&
                 !old.Heroes[0].TryGetAbility(24, out _) && old.Heroes[0].PhysicalAttackAuraBonus == 0, "original rules digest and registration");
-            Require(current.ArenaStateHash() != old.ArenaStateHash() && current.Enemies[0].PhysicalAttackAuraBonus == 164,
+            Require(current.ArenaBattle.ArenaStateHash() != old.ArenaBattle.ArenaStateHash() && current.Enemies[0].PhysicalAttackAuraBonus == 164,
                 "versioned mirror match");
-            for (int tick = 1; tick <= 120; tick++) current.AdvanceArenaTo(tick);
-            restored.AdvanceArenaTo(120);
-            old.AdvanceArenaTo(120);
-            Require(current.ArenaStateHash() == restored.ArenaStateHash() && current.Heroes[0].Health < old.Heroes[0].Health,
+            for (int tick = 1; tick <= 120; tick++) current.ArenaBattle.AdvanceArenaTo(tick);
+            restored.ArenaBattle.AdvanceArenaTo(120);
+            old.ArenaBattle.AdvanceArenaTo(120);
+            Require(current.ArenaBattle.ArenaStateHash() == restored.ArenaBattle.ArenaStateHash() && current.Heroes[0].Health < old.Heroes[0].Health,
                 "changed hits, identical restored version-one replay");
         }
 

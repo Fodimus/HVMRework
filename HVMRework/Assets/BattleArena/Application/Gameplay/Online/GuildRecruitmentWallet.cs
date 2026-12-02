@@ -3,18 +3,23 @@ using BattleArena.Online;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class GuildRecruitmentWalletComponent
     {
-        public GuildRecruitmentOrder guildRecruitmentOrder;
+
+        readonly PlayerJourney core;
+        internal GuildRecruitmentWalletComponent(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class GuildRecruitmentWallet
     {
+
+        readonly CampaignProgress core;
+        internal GuildRecruitmentWallet(CampaignProgress core) => this.core = core;
         public GuildRecruitmentOrder ReserveRecruitment(string guest, string guild, string[] selection)
         {
             string[] tags = GuildRecruitmentRules.Normalize(selection);
             if (tags == null) throw new InvalidOperationException("Выберите три разные активности.");
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
                 if (!string.IsNullOrEmpty(p.guildRecruitmentOrder?.requestId))
                     throw new InvalidOperationException("Предыдущее объявление ожидает подтверждения. Обновите окно.");
@@ -23,12 +28,12 @@ namespace BattleArena.Progression
                 p.guildRecruitmentOrder = new GuildRecruitmentOrder { guestId = guest, guildId = guild, tags = tags,
                     requestId = Guid.NewGuid().ToString("N"), price = GuildRecruitmentRules.Price };
             });
-            return Profile.guildRecruitmentOrder;
+            return core.Profile.guildRecruitmentOrder;
         }
 
         public void SettleRecruitment(string requestId, bool refund)
         {
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
                 var order = p.guildRecruitmentOrder;
                 if (string.IsNullOrEmpty(requestId) || order?.requestId != requestId) return;

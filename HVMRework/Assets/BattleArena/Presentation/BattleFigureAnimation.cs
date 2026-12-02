@@ -4,6 +4,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
 using BattleArena.Ports;
+using System.Collections;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -158,21 +162,28 @@ namespace BattleArena.Presentation
     [Serializable]
         internal sealed class SkillFigureClips { public SkillFigureClip[] clips; }
 
-    internal sealed partial class FigureAnimation
+    internal sealed class FigureAnimation
         {
-            private readonly RawImage image;
-            private RawImage detailImage;
-            private readonly Texture2D idleSheet, attackSheet;
-            private readonly FigureClip clip;
-            private readonly Dictionary<int, SkillFigureClip> skills;
-            private SkillFigureClip skill;
-            private readonly bool mirror;
-            private readonly float phase, x, foot, height;
-            private float attackStarted = float.NegativeInfinity;
-            private float actionDuration;
-            private float flashUntil;
-            private int lastFrame = -1;
-            private bool playingSkill, alive = true;
+            internal readonly RawImage image;
+            internal RawImage detailImage;
+            internal readonly Texture2D idleSheet, attackSheet;
+            internal readonly FigureClip clip;
+            internal readonly Dictionary<int, SkillFigureClip> skills;
+            internal SkillFigureClip skill;
+            internal readonly bool mirror;
+            internal readonly float phase, x, foot, height;
+            internal float attackStarted = float.NegativeInfinity;
+            internal float actionDuration;
+            internal float flashUntil;
+            internal int lastFrame = -1;
+            internal bool playingSkill, alive = true;
+            internal             readonly CampaignView view;
+            internal             readonly Dictionary<string,MotionClip> motions;
+            internal MotionClip reaction;
+            internal int previewRepeats;
+            internal float reactionStarted, strideStarted, sampledAt, lastMovement=float.NegativeInfinity;
+            internal Vector2 sampledPosition;
+            internal bool positionKnown, moving, travelling, cheering;
             public bool IsVisible => image && image.isActiveAndEnabled;
             public int UnitId => clip.unitId;
             public bool Uses(int id, int form) => IsVisible && clip.unitId == id && clip.form == form;
@@ -201,7 +212,7 @@ namespace BattleArena.Presentation
                 if (!alive) return;
                 if (string.IsNullOrEmpty(action) && skills != null && skills.TryGetValue(skillId,out var assigned))
                     action = assigned.action;
-                skill = Motion(action);
+                skill = CampaignViewActorMotion.Motion(action);
                 reaction = null;
                 travelling = false;
                 cheering = false;
@@ -215,7 +226,7 @@ namespace BattleArena.Presentation
                 {
                     if (string.IsNullOrEmpty(action) && motions.TryGetValue("atk",out var basic) && basic.basicSkill == skillId)
                         action = "atk";
-                    skill = Motion(action);
+                    skill = CampaignViewActorMotion.Motion(action);
                 }
                 playingSkill = skill != null && skill.sheet;
                 actionDuration = castSeconds > 0 ? castSeconds :
@@ -230,7 +241,7 @@ namespace BattleArena.Presentation
                 if (!alive) return;
                 float now = view.ActorMotionPart.FigureTime;
                 if (now >= attackStarted + actionDuration && (reaction == null || now >= reactionStarted + reaction.duration))
-                    PlayReaction("damaged");
+                    CampaignViewActorMotion.PlayReaction("damaged");
                 flashUntil = now + .14f;
             }
             public void SetAlive(bool value)
@@ -240,7 +251,7 @@ namespace BattleArena.Presentation
                 reaction = null;
                 cheering = false;
                 travelling = false;
-                if (!alive) PlayReaction("death");
+                if (!alive) CampaignViewActorMotion.PlayReaction("death");
                 CancelAction();
             }
 
@@ -248,10 +259,10 @@ namespace BattleArena.Presentation
             {
                 float age = now - attackStarted;
                 bool attacking = alive && !view.EpisodeModalPart.episodeDialogPose && age >= 0 && age < actionDuration;
-                SkillFigureClip pose = attacking ? (playingSkill ? skill : null) : PoseAt(now, out age);
+                SkillFigureClip pose = attacking ? (playingSkill ? skill : null) : CampaignViewActorMotion.PoseAt(now, out age);
                 if (view.EpisodeModalPart.episodeDialogPose && alive && motions!=null)
                 {
-                    pose=Motion("idle");
+                    pose=CampaignViewActorMotion.Motion("idle");
                     if (pose!=null) age=Mathf.Repeat(now+phase,pose.duration);
                 }
                 var texture = pose != null ? pose.sheet : attacking ? attackSheet : idleSheet;
@@ -300,5 +311,7 @@ namespace BattleArena.Presentation
                 image.uvRect = new Rect(mirror ? u + w : u, v, mirror ? -w : w, h);
                 if (detailed) detailImage.uvRect = image.uvRect;
             }
+[System.NonSerialized] CampaignViewActorMotion campaignViewActorMotionComponent;
+internal CampaignViewActorMotion CampaignViewActorMotion => campaignViewActorMotionComponent ??= new CampaignViewActorMotion(this);
         }
 }

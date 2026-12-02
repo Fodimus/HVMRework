@@ -11,12 +11,15 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignHeroEquipmentDialogsCheck
     {
-        void PrepareHeroEquipmentDialogs()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignHeroEquipmentDialogsCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareHeroEquipmentDialogs()
         {
-            if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
+            if(File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
+            ProfileStores.OpenJourney(core.folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.coins=4031; p.teamLevel=7;
                 p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=p.teamLevel;
@@ -32,37 +35,37 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator HeroEquipmentDialogsScenario()
+        internal IEnumerator HeroEquipmentDialogsScenario()
         {
-            yield return AwaitButton("Collection"); Click("Collection"); yield return null;
-            Click("CollectionHero1"); yield return null;
-            if(checkMode=="hero-equipment-dialogs")
+            yield return CampaignPlayerCheck.AwaitButton("Collection"); CampaignPlayerCheck.Click("Collection"); yield return null;
+            CampaignPlayerCheck.Click("CollectionHero1"); yield return null;
+            if(core.checkMode=="hero-equipment-dialogs")
             {
-                Click("CardEquipAll"); yield return null;
+                CampaignPlayerCheck.Click("CardEquipAll"); yield return null;
                 var window=GameObject.Find("EquipAll/Window").GetComponent<RectTransform>();
-                Require(window.rect.size==new Vector2(362,179) &&
+                CampaignPlayerCheck.Require(window.rect.size==new Vector2(362,179) &&
                     window.GetComponentsInChildren<RawImage>().Count(i=>i.name=="Icon" && i.texture)==4 &&
-                    Saved().Hero(1).equipment.Count(i=>i>0)==2, "Quick-equip shell or item quantities differ.");
+                    core.Saved().Hero(1).equipment.Count(i=>i>0)==2, "Quick-equip shell or item quantities differ.");
                 yield return new WaitForSecondsRealtime(.36f);
-                Capture("hero-web-equip-all.png");
-                Click("Back"); yield return null;
-                Require(ButtonNamed("CardEquipAll") && Saved().Hero(1).equipment.Count(i=>i>0)==2,"Cancel equipped gear.");
-                Click("CardEquipAll"); yield return null; Click("ConfirmEquipAll"); yield return null;
-                Require(ButtonNamed("CardPromote") && Saved().Hero(1).equipment.All(i=>i>0),"Batch did not return to the card.");
-                Click("CardPromote"); yield return null;
+                core.Capture("hero-web-equip-all.png");
+                CampaignPlayerCheck.Click("Back"); yield return null;
+                CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("CardEquipAll") && core.Saved().Hero(1).equipment.Count(i=>i>0)==2,"Cancel equipped gear.");
+                CampaignPlayerCheck.Click("CardEquipAll"); yield return null; CampaignPlayerCheck.Click("ConfirmEquipAll"); yield return null;
+                CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("CardPromote") && core.Saved().Hero(1).equipment.All(i=>i>0),"Batch did not return to the card.");
+                CampaignPlayerCheck.Click("CardPromote"); yield return null;
                 var result=GameObject.Find("RankResult/Window").GetComponent<RectTransform>();
-                Require(result.rect.size==new Vector2(307,255) && result.Find("Power").GetComponent<Text>().text.Contains("(") &&
+                CampaignPlayerCheck.Require(result.rect.size==new Vector2(307,255) && result.Find("Power").GetComponent<Text>().text.Contains("(") &&
                     result.Find("Rank").GetComponent<Text>().text=="Зелёный" &&
                     result.GetComponentsInChildren<RawImage>().Any(i=>i.name.StartsWith("NewSkill") && i.texture) &&
                     result.GetComponentsInChildren<Text>().Any(t=>t.name=="StatValue0" && t.text.Contains("+")) &&
-                    Saved().Hero(1).rank==2 && Saved().coins==4031,"Incomplete promotion receipt or changed wallet.");
+                    core.Saved().Hero(1).rank==2 && core.Saved().coins==4031,"Incomplete promotion receipt or changed wallet.");
                 yield return new WaitForSecondsRealtime(.36f);
-                Capture("hero-web-rank-result.png");
-                Click("RankContinue"); yield return null;
+                core.Capture("hero-web-rank-result.png");
+                CampaignPlayerCheck.Click("RankContinue"); yield return null;
             }
-            Require(ButtonNamed("HeroStats") && Saved().Hero(1).rank==2 && Saved().Hero(1).equipment.All(i=>i==0) &&
-                Saved().coins==4031 && !ButtonNamed("CardPromote"),"Rank, consumed gear or card return did not persist.");
-            Click("Back"); yield return AwaitButton("CollectionHero1");
+            CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("HeroStats") && core.Saved().Hero(1).rank==2 && core.Saved().Hero(1).equipment.All(i=>i==0) &&
+                core.Saved().coins==4031 && !CampaignPlayerCheck.ButtonNamed("CardPromote"),"Rank, consumed gear or card return did not persist.");
+            CampaignPlayerCheck.Click("Back"); yield return CampaignPlayerCheck.AwaitButton("CollectionHero1");
         }
     }
 }

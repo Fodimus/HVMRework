@@ -37,14 +37,14 @@ internal static class RavenWoundsMatchReplay
             int seat=e.Actor.IsEnemy?1:0;
             if(e.Kind==BattleEventKind.Damage && e.SkillId==40 && !e.IsPeriodic && e.Amount>0)
             {
-                hits.Add(new Hit {Tick=session.CurrentTick, Seat=seat, TargetSeat=e.Target.IsEnemy?1:0,
+                hits.Add(new Hit {Tick=session.ArenaBattle.CurrentTick, Seat=seat, TargetSeat=e.Target.IsEnemy?1:0,
                     Target=e.Target.UnitId, Slot=e.Target.Slot, Critical=e.IsCritical, Alive=e.Target.IsAlive,
                     Magic=e.Actor.GetAttribute("MAGIC_STRENGTH"), Resistance=e.Target.GetAttribute("MAGIC_RESISTANCE"),
                     Penetration=e.Projectile?.Penetration??e.Actor.GetAttribute("IGNORE_MAGIC_RESISTANCE"),
                     Damage=e.Amount, RemainingHp=e.Target.Health, Energy=e.Target.Energy});
             }
             if(e.Kind!=BattleEventKind.Energy || e.SkillId!=45) return;
-            var hit=hits.LastOrDefault(h=>h.Tick==session.CurrentTick && h.Seat==seat && h.Target==e.Target.UnitId &&
+            var hit=hits.LastOrDefault(h=>h.Tick==session.ArenaBattle.CurrentTick && h.Seat==seat && h.Target==e.Target.UnitId &&
                 h.TargetSeat==(e.Target.IsEnemy?1:0) && h.Slot==e.Target.Slot);
             if(hit==null || !hit.Alive || hit.AfterBurn.HasValue || e.Amount>=0 || e.Target.Energy<0 ||
                 Math.Abs(hit.Energy+e.Amount-e.Target.Energy)>.001f ||
@@ -58,9 +58,9 @@ internal static class RavenWoundsMatchReplay
             for(int seat=0;seat<2;seat++)
             {
                 int command=(int)turns[t][seat];
-                if(command!=0) session.QueueArenaUltimate(t*30L+1,seat,command);
+                if(command!=0) session.ArenaBattle.QueueArenaUltimate(t*30L+1,seat,command);
             }
-            session.AdvanceArenaTo((t+1)*30L);
+            session.ArenaBattle.AdvanceArenaTo((t+1)*30L);
         }
         return hits;
     }
@@ -72,7 +72,7 @@ internal static class RavenWoundsMatchReplay
         List<Hit> Run(int disabledSeat)
         {
             var teams=parties.Select((p,i)=>i==disabledSeat?WithoutWounds(p):p).ToArray();
-            var fight=BattleSession.CreateArena(catalog,teams[0],teams[1],(uint)match["seed"],
+            var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,teams[0],teams[1],(uint)match["seed"],
                 match.Value<int?>("timeoutSeconds")??90,rulesVersion:version);
             return Observe(fight,turns);
         }

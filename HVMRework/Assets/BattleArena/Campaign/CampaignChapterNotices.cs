@@ -14,12 +14,12 @@ namespace BattleArena
 
         internal bool ShowChapterAnnouncement(Action dismissed)
         {
-            int chapter=core.progress.PendingChapterAnnouncement;
-            if (!core.progress.PresentChapterAnnouncement(chapter)) return false;
+            int chapter=core.progress.CampaignProgressCampaignChapterNotices.PendingChapterAnnouncement;
+            if (!core.progress.CampaignProgressCampaignChapterNotices.PresentChapterAnnouncement(chapter)) return false;
             core.current=CampaignGameScreen.ChapterNotice;
             void Close(bool enter)
             {
-                if (core.current!=CampaignGameScreen.ChapterNotice || !core.progress.ReadChapterAnnouncement(chapter,enter)) return;
+                if (core.current!=CampaignGameScreen.ChapterNotice || !core.progress.CampaignProgressCampaignChapterNotices.ReadChapterAnnouncement(chapter,enter)) return;
                 dismissChapterNotice=null;
                 if (enter)
                 {
@@ -36,8 +36,8 @@ namespace BattleArena
 
         internal void NoticeOnCampaignMap()
         {
-            int chapter=core.progress.PendingChapterAnnouncement;
-            if (chapter>0) core.progress.ReadChapterAnnouncement(chapter,false);
+            int chapter=core.progress.CampaignProgressCampaignChapterNotices.PendingChapterAnnouncement;
+            if (chapter>0) core.progress.CampaignProgressCampaignChapterNotices.ReadChapterAnnouncement(chapter,false);
         }
     }
 }

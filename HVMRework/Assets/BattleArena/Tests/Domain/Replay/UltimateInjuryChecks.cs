@@ -27,7 +27,7 @@ static class UltimateInjuryChecks
         var team=new ArenaParty{Members=new[]{caster,Member(45)}};
         var opposition=new ArenaParty{Members=new[]{Member(1),Member(2),Member(4)}};
         if(dodge)opposition.Companion=new CampaignPetLoadout(5105,7,110,2,0,1,1,21,41);
-        var f=BattleSession.CreateArena(catalog,right?opposition:team,right?team:opposition,seed,90,3000,rulesVersion:version);
+        var f=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,right?opposition:team,right?team:opposition,seed,90,3000,rulesVersion:version);
         var friends=right?f.Enemies:f.Heroes;var foes=right?f.Heroes:f.Enemies;int sign=right?-1:1;
         foreach(var u in friends.Concat(foes)) {u.GlobalTimer=u.AttackTimer=200;u.StunRemaining=200;u.PositionY=0;}
         friends[0].PositionX=-35*sign;friends[0].Energy=1000;friends[0].StunRemaining=0;
@@ -50,7 +50,7 @@ static class UltimateInjuryChecks
         f.EventRaised+=e=>{
             if(e.Actor!=src || e.Target==null)return;
             if(e.Kind==BattleEventKind.Damage&&!e.IsPeriodic&&e.SkillId==parent && e.Amount>0){
-                Check(foes.Contains(e.Target),"wrong contact side");if(!hits.TryGetValue(e.Target,out var h))hits[e.Target]=h=new List<long>();h.Add(f.CurrentTick);
+                Check(foes.Contains(e.Target),"wrong contact side");if(!hits.TryGetValue(e.Target,out var h))hits[e.Target]=h=new List<long>();h.Add(f.ArenaBattle.CurrentTick);
                 int type=(int)basic.Skill.Fields.Number("damage_type");
                 float raw=basic.Number("base_value")+basic.Number("plus_mul")*src.GetAttribute(basic.Skill.Fields.Text("plus_attr"))+added;
                 float defence=(type==2?e.Target.Resistance:e.Target.Armor)-src.GetAttribute(type==2?"IGNORE_MAGIC_RESISTANCE":"PHYSICAL_ARMOR_PENETRATION");
@@ -59,11 +59,11 @@ static class UltimateInjuryChecks
             }
             if(e.Kind==BattleEventKind.PeriodicDamage &&e.SkillId==modifier){
                 Check(active && foes.Contains(e.Target)&&hits.ContainsKey(e.Target)&&e.IsPeriodic,"unexpected periodic "+owner);
-                if(!ticks.TryGetValue(e.Target,out var t))ticks[e.Target]=t=new List<long>();t.Add(f.CurrentTick);
+                if(!ticks.TryGetValue(e.Target,out var t))ticks[e.Target]=t=new List<long>();t.Add(f.ArenaBattle.CurrentTick);
                 float pre=e.Target.Health+e.Amount; Near(e.Amount,pre-Math.Max(0,pre-tickLoss),$"periodic {modifier} level {l}");
             }
         };
-        Check(f.QueueArenaUltimate(1,right?1:0,owner),"queue "+owner); f.AdvanceArenaTo(450);
+        Check(f.ArenaBattle.QueueArenaUltimate(1,right?1:0,owner),"queue "+owner); f.ArenaBattle.AdvanceArenaTo(450);
         Check(hits.Count>0,"no parent contacts "+owner);
         if(active) foreach(var pair in hits){
             var applications=pair.Value; var expected=new List<long>();
@@ -84,7 +84,7 @@ static class UltimateInjuryChecks
         float? originalHealing=null; foreach(int learned in new[]{0,61}){
             var f=Arena(673,learned,false,25);var actor=f.Heroes[0];var ally=f.Heroes[1];float pre=ally.Health;int dots=0,heals=0;
             f.EventRaised+=e=>{if(e.SkillId==6735)dots++;if(e.Kind==BattleEventKind.Heal&&e.SkillId==6730)heals++;};
-            f.ApplyInjuryContactForCheck(actor,ally,true); float healed=ally.Health-pre; f.AdvanceArenaTo(60);Check(dots==0&&heals==1&&ally.Health>pre,"friendly heal/cleanse guard");
+            f.ChecksPart.ApplyInjuryContactForCheck(actor,ally,true); float healed=ally.Health-pre; f.ArenaBattle.AdvanceArenaTo(60);Check(dots==0&&heals==1&&ally.Health>pre,"friendly heal/cleanse guard");
             actor.TryGetAbility(6730,out var ability);
             if (originalHealing.HasValue) Near(healed,originalHealing.Value,"ally unaffected"); else originalHealing=healed;
         }
@@ -95,7 +95,7 @@ static class UltimateInjuryChecks
             if(mode=="partial_shield")foe.PhysicalShield=1;
             if(mode=="fatal")foe.Health=1;
             f.EventRaised+=e=>{if(e.Kind==BattleEventKind.PeriodicDamage&&e.SkillId==6115)dots++;if(e.Kind==BattleEventKind.Absorb)absorbs++;};
-            f.ApplyInjuryContactForCheck(mode=="wrong_skill"?f.Heroes[1]:hero,foe,false);f.AdvanceArenaTo(140);
+            f.ChecksPart.ApplyInjuryContactForCheck(mode=="wrong_skill"?f.Heroes[1]:hero,foe,false);f.ArenaBattle.AdvanceArenaTo(140);
             Check((dots>0)==(mode=="partial_shield"),mode+" target survived or full absorption");
             if(mode.EndsWith("shield"))Check(absorbs>0,mode+" absorbed HP");cases++;
         }
@@ -103,7 +103,7 @@ static class UltimateInjuryChecks
         for(uint seed=1;seed<80&&!miss;seed++){
             var f=Arena(611,61,false,25,seed:unchecked(seed*2654435761u),dodge:true);var h=f.Heroes[0];var t=f.Enemies[0];int ticks=0;
             f.EventRaised+=e=>{if(e.SkillId==6110&&e.Kind==BattleEventKind.Miss)miss=true;if(e.SkillId==6115&&e.Kind==BattleEventKind.PeriodicDamage)ticks++;};
-            f.ApplyInjuryContactForCheck(h,t,false);f.AdvanceArenaTo(31);if(miss)Check(ticks==0,"miss triggered injury");
+            f.ChecksPart.ApplyInjuryContactForCheck(h,t,false);f.ArenaBattle.AdvanceArenaTo(31);if(miss)Check(ticks==0,"miss triggered injury");
         } Check(miss,"missing physical miss control");cases++;
     }
     public static int Run(FighterCatalog source)
@@ -130,7 +130,7 @@ static class UltimateInjuryChecks
             var h=f.Heroes[0];var t=f.Enemies[0];int direct=0,dots=0,blocked=0;float hp=t.Health;
             foreach(var u in f.Heroes.Concat(f.Enemies)){u.GlobalTimer=u.AttackTimer=200;u.StunRemaining=200;}
             f.EventRaised+=e=>{if(e.Actor!=h||e.Target!=t)return;if(e.Kind==BattleEventKind.Damage&&!e.IsPeriodic&&e.Amount>0)direct++;if(e.Kind==BattleEventKind.PeriodicDamage)dots++;if(e.Kind==BattleEventKind.Absorb)blocked++;};
-            f.ApplyInjuryContactForCheck(h,t,false);
+            f.ChecksPart.ApplyInjuryContactForCheck(h,t,false);
             if(!blockEarly)wave.TrialImmuneDamageType=type;
             for(int s=0;s<34;s++)f.Tick(1f/30);
             Check(blocked>0 && ((blockEarly&&direct==0&&hp==t.Health)||(!blockEarly&&direct==1&&hp>t.Health))&&dots==0,"trial immunity type "+type+" early "+blockEarly);

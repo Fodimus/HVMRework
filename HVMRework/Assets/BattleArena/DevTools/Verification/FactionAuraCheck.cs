@@ -28,7 +28,7 @@ namespace BattleArena.Verification
                 Skills=skill==0?null:new[]{new ArenaSkillLevel {SkillId=skill,Level=trained}}};
         static ArenaParty Party(params ArenaMember[] members)=>new ArenaParty {Members=members};
         static BattleSession Fight(FighterCatalog catalog,ArenaParty left,ArenaParty right,int version=16) =>
-            BattleSession.CreateArena(catalog,left,right,19,healthMultiplier:4,rulesVersion:version);
+            global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,left,right,19,healthMultiplier:4,rulesVersion:version);
         static void Require(bool valid,string message)
         {
             if(!valid)throw new InvalidOperationException("Faction auras: "+message);
@@ -41,7 +41,7 @@ namespace BattleArena.Verification
             foreach(var row in Rows)
             {
                 int rank=row.skill==5264?7:12, level=row.skill==5264?41:61;
-                Require(BattleSession.TryGetFactionAura(row.skill,out var tag,out var attr,out var field) &&
+                Require(global::BattleArena.Combat.FactionAurasPart.TryGetFactionAura(row.skill,out var tag,out var attr,out var field) &&
                     tag==row.tag && attr==row.attr && field==(row.skill==5165 || row.skill==5264?"script_args[6]":"script_args[1]"),"metadata "+row.skill);
                 ArenaParty Team(int r,int l,int n)=>Party(Hero(row.owner,r,l,row.skill,n),Hero(row.tagged),Hero(2));
                 void Bonuses(IReadOnlyList<BattleFighter> team,float full,float other)

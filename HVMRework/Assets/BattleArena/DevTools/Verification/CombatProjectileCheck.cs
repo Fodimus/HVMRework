@@ -27,7 +27,7 @@ namespace BattleArena.Verification
                 source.Skills = new[] {new ArenaSkillLevel {SkillId = skill, Level = 5}};
                 var friends = Party(source, Hero(2, 1));
                 var enemies = Party(Hero(1,1,targetLevel), Hero(45,1,targetLevel), Hero(8,1,targetLevel), Hero(4,1,targetLevel));
-                Fight = BattleSession.CreateArena(FighterCatalog.Load(), right ? enemies : friends,
+                Fight = global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(), right ? enemies : friends,
                     right ? friends : enemies, seed, healthMultiplier: 12);
                 var allies = right ? Fight.Enemies : Fight.Heroes;
                 Actor = allies[0];
@@ -47,8 +47,8 @@ namespace BattleArena.Verification
                 {
                     if (e.Actor != Actor || e.SkillId != skill) return;
                     if (e.Kind == BattleEventKind.ProjectileLaunched) Flight = e.Projectile;
-                    if (e.Kind == BattleEventKind.Damage) Damage.Add((Fight.CurrentTick, e));
-                    if (e.Kind == BattleEventKind.Stun) StunTick = Fight.CurrentTick;
+                    if (e.Kind == BattleEventKind.Damage) Damage.Add((Fight.ArenaBattle.CurrentTick, e));
+                    if (e.Kind == BattleEventKind.Stun) StunTick = Fight.ArenaBattle.CurrentTick;
                 };
             }
         }
@@ -64,21 +64,21 @@ namespace BattleArena.Verification
                 {
                     var t = new Trial(id, right);
                     var target = t.Opponents[bomb ? 0 : 1];
-                    t.Fight.AdvanceArenaTo(release - 1);
+                    t.Fight.ArenaBattle.AdvanceArenaTo(release - 1);
                     Require(t.Flight == null, "premature release");
-                    t.Fight.AdvanceArenaTo(release);
+                    t.Fight.ArenaBattle.AdvanceArenaTo(release);
                     Require(t.Flight != null && t.Flight.Target == target && t.Flight.LaunchTick == release &&
                         t.Flight.Height == (bomb ? 0 : 300) && t.Actor.Energy == (bomb ? 90 : 150), "release/target/energy " + id);
-                    t.Fight.AdvanceArenaTo(release + 3);
+                    t.Fight.ArenaBattle.AdvanceArenaTo(release + 3);
                     Require(Math.Abs(t.Flight.X - (bomb ? 70 : 35)) < .01f &&
                         Math.Abs(t.Flight.Height - (bomb ? 0 : 297.5f)) < .01f && t.Flight.IsFlying, "fixed-step trajectory");
                     var replay = new Trial(id, right);
-                    for (int tick = 1; tick <= release + 3; tick++) replay.Fight.AdvanceArenaTo(tick);
-                    Require(t.Fight.ArenaStateHash() == replay.Fight.ArenaStateHash(), "checkpoint in flight");
-                    t.Fight.AdvanceArenaTo(contact - 1);
+                    for (int tick = 1; tick <= release + 3; tick++) replay.Fight.ArenaBattle.AdvanceArenaTo(tick);
+                    Require(t.Fight.ArenaBattle.ArenaStateHash() == replay.Fight.ArenaBattle.ArenaStateHash(), "checkpoint in flight");
+                    t.Fight.ArenaBattle.AdvanceArenaTo(contact - 1);
                     Require(t.Damage.Count == 0, "damaged before contact");
-                    t.Fight.AdvanceArenaTo(contact);
-                    Require(!t.Flight.IsFlying && t.Fight.Projectiles.Count == 0 && t.Damage.Count == (bomb ? 1 : 3) &&
+                    t.Fight.ArenaBattle.AdvanceArenaTo(contact);
+                    Require(!t.Flight.IsFlying && t.Fight.ProjectilesPartComponent.Projectiles.Count == 0 && t.Damage.Count == (bomb ? 1 : 3) &&
                         t.Damage.All(x => x.tick == contact) && t.StunTick == (bomb ? contact : -1), "contact/area/stun " + id);
                     foreach (var e in t.Damage)
                     {
@@ -95,43 +95,43 @@ namespace BattleArena.Verification
                 }
 
                 var loss = new Trial(id);
-                loss.Fight.AdvanceArenaTo(release);
+                loss.Fight.ArenaBattle.AdvanceArenaTo(release);
                 loss.Flight.Target.Health = 0;
-                loss.Fight.AdvanceArenaTo(contact + 5);
+                loss.Fight.ArenaBattle.AdvanceArenaTo(contact + 5);
                 Require(loss.Damage.Count == 0 && !loss.Flight.IsFlying, "hit after losing target");
                 var changed = new Trial(id);
-                changed.Fight.AdvanceArenaTo(release);
+                changed.Fight.ArenaBattle.AdvanceArenaTo(release);
                 changed.Flight.Target.CharmRemaining = 5;
-                changed.Fight.AdvanceArenaTo(contact + 5);
+                changed.Fight.ArenaBattle.AdvanceArenaTo(contact + 5);
                 Require(changed.Damage.Count == 0 && !changed.Flight.IsFlying, "hit a new ally");
                 var interrupted = new Trial(id);
-                interrupted.Fight.AdvanceArenaTo(3);
+                interrupted.Fight.ArenaBattle.AdvanceArenaTo(3);
                 interrupted.Actor.CastGeneration++;
-                interrupted.Fight.AdvanceArenaTo(contact);
+                interrupted.Fight.ArenaBattle.AdvanceArenaTo(contact);
                 Require(interrupted.Flight == null, "launched after cast interruption");
                 var released = new Trial(id);
-                released.Fight.AdvanceArenaTo(release);
+                released.Fight.ArenaBattle.AdvanceArenaTo(release);
                 released.Actor.Health = 0;
-                released.Fight.AdvanceArenaTo(contact);
+                released.Fight.ArenaBattle.AdvanceArenaTo(contact);
                 Require(released.Damage.Count != 0, "released projectile depended on surviving caster");
             }
             var moving = new Trial(102, targetLevel: 6);
-            moving.Fight.AdvanceArenaTo(28);
+            moving.Fight.ArenaBattle.AdvanceArenaTo(28);
             moving.Flight.Target.PositionY = 210;
-            moving.Fight.AdvanceArenaTo(34);
+            moving.Fight.ArenaBattle.AdvanceArenaTo(34);
             Require(moving.Flight.IsFlying && moving.Flight.Y > 0 && moving.Damage.Count == 0, "follow moving target");
-            moving.Fight.AdvanceArenaTo(45);
+            moving.Fight.ArenaBattle.AdvanceArenaTo(45);
             Require(!moving.Flight.IsFlying && moving.Damage.Count == 1 && moving.StunTick == -1, "above-level stun or missed moving target");
             var near = new Trial(102); near.Opponents[0].PositionX = 10;
-            near.Fight.AdvanceArenaTo(30); Require(near.Flight.IsFlying, "minimum travel");
-            near.Fight.AdvanceArenaTo(31); Require(near.Damage.Count == 1, "minimum travel contact");
+            near.Fight.ArenaBattle.AdvanceArenaTo(30); Require(near.Flight.IsFlying, "minimum travel");
+            near.Fight.ArenaBattle.AdvanceArenaTo(31); Require(near.Damage.Count == 1, "minimum travel contact");
             var choices = new HashSet<int>();
             for (uint seed = 1; seed <= 8; seed++)
             {
                 var t = new Trial(5472, seed: seed);
                 t.Opponents[1].PositionX = 450;
                 t.Opponents[2].PositionX = 250;
-                t.Fight.AdvanceArenaTo(26);
+                t.Fight.ArenaBattle.AdvanceArenaTo(26);
                 Require(t.Flight.Target != t.Opponents[1], "out-of-range healer selected");
                 choices.Add(t.Flight.Target.UnitId);
             }
@@ -150,13 +150,13 @@ namespace BattleArena.Verification
             };
             for (int v = 0; v < initial.Length; v++)
             {
-                var s = BattleSession.CreateArena(FighterCatalog.Load(), left, right, 5472, 90, 6, v);
-                Require(s.ArenaStateHash() == initial[v], "archived initial v" + v);
+                var s = global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(), left, right, 5472, 90, 6, v);
+                Require(s.ArenaBattle.ArenaStateHash() == initial[v], "archived initial v" + v);
                 Require(!s.Heroes.Take(2).SelectMany(f => f.AutomaticAbilities).Any(a => a.SkillId == 102 || a.SkillId == 5472),
                     "archived roster gained new abilities");
                 bool emitted = false;
                 s.EventRaised += e => emitted |= e.SkillId == 102 || e.SkillId == 5472;
-                s.AdvanceArenaTo(360);
+                s.ArenaBattle.AdvanceArenaTo(360);
                 Require(!emitted, "archived rules applied projectile");
             }
         }

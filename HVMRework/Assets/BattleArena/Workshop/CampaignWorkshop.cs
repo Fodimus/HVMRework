@@ -25,10 +25,10 @@ namespace BattleArena
             try
             {
                 long requestedAt=core.progress.Now.UtcTicks;
-                var history = await core.CampaignArena.OnlineClient.ArenaHistory();
+                var history = await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaHistory();
                 if (!core || core.current != CampaignGameScreen.Workshop || workshopVisit != visit || history.self == null) return;
                 int oldLevel = workshopCards[0].Level;
-                core.progress.RememberWorkshopLeague(history.self.league,requestedAt);
+                core.progress.WorkshopProgress.RememberWorkshopLeague(history.self.league,requestedAt);
                 if (oldLevel != Math.Max(1,history.self.league)) DrawWorkshop("");
             }
             catch (Exception e)
@@ -42,7 +42,7 @@ namespace BattleArena
         {
             core.current = CampaignGameScreen.Workshop;
             displayedWorkshopTime = core.progress.UnixNow;
-            workshopCards = core.progress.GetWorkshop(displayedWorkshopTime);
+            workshopCards = core.progress.WorkshopProgress.GetWorkshop(displayedWorkshopTime);
             var last = core.progress.Profile.workshopReceipts?.LastOrDefault();
             string confirmation = Guid.NewGuid().ToString("N");
             core.view.WorkshopView.ShowWorkshop(core.ProfileText(),workshopCards,displayedWorkshopTime,core.progress.Profile.coins,core.progress.Profile.gems,notice,
@@ -53,7 +53,7 @@ namespace BattleArena
         internal void BuyWorkshop(WorkshopCard card,int count,bool free,int price,string confirmation,CampaignGameScreen origin)
         {
             if (core.current != origin) return;
-            try { ShowWorkshopReceipt(core.progress.OpenWorkshopChest(card.Offer.ChestId,count,free,price,card.Level,confirmation)); }
+            try { ShowWorkshopReceipt(core.progress.WorkshopProgress.OpenWorkshopChest(card.Offer.ChestId,count,free,price,card.Level,confirmation)); }
             catch (InvalidOperationException e) { DrawWorkshop(e.Message); }
             catch (Exception e) { core.ShowError(e); }
         }
@@ -76,7 +76,7 @@ namespace BattleArena
         internal void ShowWorkshopReceipt(WorkshopReceipt receipt)
         {
             core.current=CampaignGameScreen.WorkshopLoot;
-            var card=core.progress.GetWorkshop(core.progress.UnixNow).Single(c=>c.Offer.ChestId==receipt.chestId);
+            var card=core.progress.WorkshopProgress.GetWorkshop(core.progress.UnixNow).Single(c=>c.Offer.ChestId==receipt.chestId);
             int price=card.Offer.Price(card.Level,receipt.count>1);
             string repeatId=Guid.NewGuid().ToString("N");
             string caption=(receipt.count>1 ? $"Открыть ещё {receipt.count}" : "Открыть ещё")+" · "+

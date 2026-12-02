@@ -10,21 +10,20 @@ using BattleArena.Tables;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class WorkshopProgressComponent
     {
-        public List<WorkshopStock> workshopStock;
-        public List<WorkshopReceipt> workshopReceipts;
-        public int workshopLeague;
-        public long workshopLastOpened, workshopCreatedAt, workshopLeagueCheckedAt;
+
+        readonly PlayerJourney core;
+        internal WorkshopProgressComponent(PlayerJourney core) => this.core = core;
 
         internal WorkshopCard WorkshopCard(WorkshopOffer offer,long now)
         {
-            var stock = workshopStock?.Find(s=>s.chestId == offer.ChestId);
+            var stock = core.workshopStock?.Find(s=>s.chestId == offer.ChestId);
             long day = now / 86400;
             int left = offer.FreePerDay == 0 ? 1 : offer.FreePerDay - (stock?.day == day ? stock.freeUsed : 0);
-            long next = stock?.nextFree ?? (workshopCreatedAt > 0 ? checked(workshopCreatedAt+offer.FreeInterval) : 0);
+            long next = stock?.nextFree ?? (core.workshopCreatedAt > 0 ? checked(core.workshopCreatedAt+offer.FreeInterval) : 0);
             if (left <= 0) next = Math.Max(next,(day+1)*86400);
-            int level=Math.Max(1,Math.Min(16,workshopLeague));
+            int level=Math.Max(1,Math.Min(16,core.workshopLeague));
             var heroes = offer.ChestId == 45 ? HeroCollectionRules.Load().Heroes.Where(h=>h.ClassType==2 && h.Status==0 &&
                 !h.NoDrop && h.GetLevel<=level && h.UnlockedAt<=now && h.LockDropTo<=now)
                 .OrderBy(h=>h.UnitId).Select(h=>h.UnitId).ToArray() : null;
@@ -32,18 +31,21 @@ namespace BattleArena.Progression
         }
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class WorkshopProgress
     {
+
+        readonly CampaignProgress core;
+        internal WorkshopProgress(CampaignProgress core) => this.core = core;
         public WorkshopCard[] GetWorkshop(long now)
         {
-            Profile = store.Load();
-            return WorkshopCatalog.Offers.Select(o=>Profile.WorkshopCard(o,now)).ToArray();
+            core.Profile = core.store.Load();
+            return WorkshopCatalog.Offers.Select(o=>core.Profile.WorkshopProgressComponent.WorkshopCard(o,now)).ToArray();
         }
 
         public void RememberWorkshopLeague(int league,long observedAt)
         {
             if (league < 0 || league > 16 || observedAt <= 0) return;
-            Profile = store.Change(p=>
+            core.Profile = core.store.Change(p=>
             {
                 if (p.workshopLeagueCheckedAt > observedAt) return;
                 p.workshopLeague=league;
@@ -52,7 +54,7 @@ namespace BattleArena.Progression
         }
 
         public WorkshopReceipt OpenWorkshopChest(int chestId,int count,bool free,int quotedPrice,int quotedLevel,string requestId)
-            => OpenWorkshopChestAt(chestId,count,free,quotedPrice,quotedLevel,requestId,UnixNow);
+            => OpenWorkshopChestAt(chestId,count,free,quotedPrice,quotedLevel,requestId,core.UnixNow);
 
         internal WorkshopReceipt OpenWorkshopChestAt(int chestId,int count,bool free,int quotedPrice,int quotedLevel,string requestId,long now)
         {
@@ -64,7 +66,7 @@ namespace BattleArena.Progression
                 throw new InvalidOperationException("Выберите одно открытие или набор.");
             WorkshopReceipt result = null;
             string id = request.ToString("N");
-            Profile = store.Change(p=>
+            core.Profile = core.store.Change(p=>
             {
                 result = p.workshopReceipts?.Find(r=>r.id == id);
                 if (result != null)
@@ -74,9 +76,9 @@ namespace BattleArena.Progression
                         throw new InvalidOperationException("Это подтверждение относится к другому открытию.");
                     return;
                 }
-                if (Pending(p)) throw new InvalidOperationException("Сначала завершите текущий бой.");
+                if (CampaignProgress.Pending(p)) throw new InvalidOperationException("Сначала завершите текущий бой.");
                 if (p.workshopLastOpened > now) throw new InvalidOperationException("Проверьте дату и время.");
-                var card = p.WorkshopCard(offer,now);
+                var card = p.WorkshopProgressComponent.WorkshopCard(offer,now);
                 int price = free ? 0 : offer.Price(card.Level,count > 1);
                 if (price != quotedPrice || quotedLevel != card.Level)
                     throw new InvalidOperationException("Условия открытия изменились. Проверьте цену ещё раз.");
@@ -94,7 +96,7 @@ namespace BattleArena.Progression
                 else if (offer.Currency == 1 && p.coins >= price) p.coins -= price;
                 else if (offer.Currency == 2 && p.gems >= price) p.gems -= price;
                 else throw new InvalidOperationException(offer.Currency == 1 ? "Недостаточно золота." : "Недостаточно самоцветов.");
-                if (price > 0) p.RecordIntroSpend(offer.Currency==1 ? 14 : 22,price);
+                if (price > 0) p.IntroQuestProgressComponent.RecordIntroSpend(offer.Currency==1 ? 14 : 22,price);
 
                 var random = new System.Random(request.GetHashCode());
                 var combined = new List<BossRaidChestReward>();
@@ -106,9 +108,9 @@ namespace BattleArena.Progression
                         if (prev == null) combined.Add(reward);
                         else prev.amount=checked(prev.amount+reward.amount);
                     }
-                    p.RecordDailyQuestEvent(CurrentQuestDay, DailyQuestCatalog.WorkshopChests);
+                    p.DailyQuestProgressComponent.RecordDailyQuestEvent(core.DailyQuestProgress.CurrentQuestDay, DailyQuestCatalog.WorkshopChests);
                 }
-                p.GrantChestLoot(combined);
+                p.BossRaidChestOpeningComponent.GrantChestLoot(combined);
                 result = new WorkshopReceipt { id=id, chestId=chestId, count=count, free=free, price=price,
                     currency=offer.Currency, level=card.Level, rewards=combined };
                 (p.workshopReceipts ??= new List<WorkshopReceipt>()).Add(result);

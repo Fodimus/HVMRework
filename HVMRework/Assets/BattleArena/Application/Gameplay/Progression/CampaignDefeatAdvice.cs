@@ -8,8 +8,11 @@ using BattleArena.Pets;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class CampaignProgress
+    internal sealed class CampaignDefeatAdvice
     {
+
+        readonly CampaignProgress core;
+        internal CampaignDefeatAdvice(CampaignProgress core) => this.core = core;
         public DefeatSuggestion[] DefeatSuggestions(int petId,Func<int,bool> farmable)
         {
             var xp=new DefeatSuggestion(DefeatAction.Experience);
@@ -20,19 +23,19 @@ namespace BattleArena.Progression
             var items=ItemCatalog.Load();
             var grades=EquipmentEnchantmentCatalog.Load();
             var rules=HeroCollectionRules.Load();
-            campaign.TryGetTeamLevel(Profile.teamLevel,out var team);
-            foreach(int id in Profile.team)
+            core.campaign.TryGetTeamLevel(core.Profile.teamLevel,out var team);
+            foreach(int id in core.Profile.team)
             {
-                var hero=Profile.Hero(id);
+                var hero=core.Profile.Hero(id);
                 if(hero==null) continue;
-                if(hero.level<team.MaxHeroLevel && GetHeroPotions(id).Sum(p=>p.Owned*p.Experience)>HeroExperienceRequired(hero.level)-hero.experience)
+                if(hero.level<team.MaxHeroLevel && core.HeroPotions.GetHeroPotions(id).Sum(p=>p.Owned*p.Experience)>core.HeroExperienceRequired(hero.level)-hero.experience)
                     xp.Offer(id);
                 if(hero.stars<rules.MaximumStars) evolution.Offer(id);
                 if(FighterCatalog.Load().TryGetFighter(id,out var fighter))
                     for(int i=0;i<fighter.AssignedSkills.Count;i++)
                     {
                         int skillId=fighter.AssignedSkills[i].SkillId;
-                        if(skillId!=fighter.BasicSkillId && SkillRules.TryGetUpgrade(id,i,hero.level,hero.rank,hero.SkillLevelOverride(skillId),out var quote) && quote.CanIncrease)
+                        if(skillId!=fighter.BasicSkillId && core.SkillRules.TryGetUpgrade(id,i,hero.level,hero.rank,hero.SkillLevelOverride(skillId),out var quote) && quote.CanIncrease)
                             skills.Offer(id);
                     }
                 if(!items.TryGetEquipment(id,hero.rank,out var rank)) continue;
@@ -42,28 +45,28 @@ namespace BattleArena.Progression
                     bool worn=hero.equipment!=null && slot<hero.equipment.Length && hero.equipment[slot]==item.Id;
                     if(!worn && equipment.UnitId==0 && hero.level>=item.RequiredHeroLevel &&
                         Obtainable(item.Id,1,new Dictionary<int,long>(),farmable)) equipment.Offer(id);
-                    if(worn && Profile.teamLevel>=grades.OpenLevel && (grades.Grade(item.Quality)?.Capacity??0)>hero.EnchantmentPoints(slot))
+                    if(worn && core.Profile.teamLevel>=grades.OpenLevel && (grades.Grade(item.Quality)?.Capacity??0)>hero.EquipmentEnchantingComponent.EnchantmentPoints(slot))
                         enchant.Offer(id,slot:slot);
                 }
-                if(equipment.UnitId==0 && GetRankPromotion(id).CanPromote) equipment.Offer(id);
+                if(equipment.UnitId==0 && core.HeroRankPromotionComponent.GetRankPromotion(id).CanPromote) equipment.Offer(id);
             }
-            var pet=Profile.GetPet(petId);
+            var pet=core.Profile.PlayerJourneyPetProgress.GetPet(petId);
             if(pet!=null)
             {
                 var catalog=PetCatalog.Load();
-                var option=GetPetOptions(petId);
-                if(pet.level<catalog.MaxLevel(Profile.teamLevel) && catalog.Potions.Sum(p=>Profile.GetItemCount(p.ItemId)*p.Experience)>option.ExperienceRequired-pet.experience)
+                var option=core.PetProgressComponent.GetPetOptions(petId);
+                if(pet.level<catalog.MaxLevel(core.Profile.teamLevel) && catalog.Potions.Sum(p=>core.Profile.GetItemCount(p.ItemId)*p.Experience)>option.ExperienceRequired-pet.experience)
                     xp.Offer(petId,true);
                 if(catalog.Star(pet.stars+1)!=null) evolution.Offer(petId,true);
-                if(PetDevelopment.HasGearMaterials(Profile,option.Definition,pet)) equipment.Offer(petId,true);
+                if(PetDevelopment.HasGearMaterials(core.Profile,option.Definition,pet)) equipment.Offer(petId,true);
             }
             return new[]{xp,evolution,skills,equipment,enchant};
         }
 
-        bool Obtainable(int itemId,long required,Dictionary<int,long> reserved,Func<int,bool> farmable)
+        internal bool Obtainable(int itemId,long required,Dictionary<int,long> reserved,Func<int,bool> farmable)
         {
             reserved.TryGetValue(itemId,out long used);
-            long take=Math.Min(required,Math.Max(0,Profile.GetItemCount(itemId)-used));
+            long take=Math.Min(required,Math.Max(0,core.Profile.GetItemCount(itemId)-used));
             reserved[itemId]=used+take;
             long missing=required-take;
             if(missing==0 || farmable(itemId)) return true;

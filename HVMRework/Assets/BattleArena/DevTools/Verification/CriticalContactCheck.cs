@@ -23,7 +23,7 @@ namespace BattleArena.Verification
         {
             var allies = new ArenaParty {Members=new[]{Hero(actor,2),Hero(supporter,7)}};
             var foes = new ArenaParty {Members=new[]{Hero(1)}};
-            var b = BattleSession.CreateArena(FighterCatalog.Load(),allies,foes,seed,healthMultiplier:18,rulesVersion:rules);
+            var b = global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),allies,foes,seed,healthMultiplier:18,rulesVersion:rules);
             foreach(var f in b.Heroes.Concat(b.Enemies))
             {
                 f.PositionX=f.IsEnemy ? distance : -1000*(f.Slot-1);
@@ -47,16 +47,16 @@ namespace BattleArena.Verification
             var records=new List<BattleEvent>();
             b.EventRaised+=e=>{if(e.Actor==actor && e.SkillId==102) records.Add(e);};
             uint before=State(b);
-            b.AdvanceArenaTo(25);
+            b.ArenaBattle.AdvanceArenaTo(25);
             var shot=records.Single(e=>e.Kind==BattleEventKind.ProjectileLaunched).Projectile;
             Check(State(b)==before && shot.IsFlying && shot.CriticalRating==actor.GetAttribute("PHYSICAL_CRIT"),"rating at launch");
             if(removeAura)
             {
                 b.Heroes[1].Health=0;
-                float current=BattleSession.CriticalChance(actor.GetAttribute("PHYSICAL_CRIT"),100);
-                Check(current<.3006f && BattleSession.CriticalChance(shot.CriticalRating,100)>.301f,"isolating lost 5004");
+                float current=global::BattleArena.Combat.CriticalPart.CriticalChance(actor.GetAttribute("PHYSICAL_CRIT"),100);
+                Check(current<.3006f && global::BattleArena.Combat.CriticalPart.CriticalChance(shot.CriticalRating,100)>.301f,"isolating lost 5004");
             }
-            b.AdvanceArenaTo(34);
+            b.ArenaBattle.AdvanceArenaTo(34);
             float expected=Mathf.Max(1,Mathf.Round(shot.Power*(expectedCritical?1.5f:1)*100 /
                 (100+Mathf.Max(0,target.Armor-shot.Penetration))));
             var hit=records.Single(e=>e.Kind==BattleEventKind.Damage);
@@ -77,8 +77,8 @@ namespace BattleArena.Verification
             var records=new List<BattleEvent>();
             b.EventRaised+=e=>{if(e.Actor==actor && e.SkillId==50 && e.Kind==BattleEventKind.Damage) records.Add(e);};
             uint before=State(b);
-            Check(b.QueueArenaUltimate(1,0,5),"50 queued");
-            for(int tick=1;tick<180 && records.Count==0;tick++) b.AdvanceArenaTo(tick);
+            Check(b.ArenaBattle.QueueArenaUltimate(1,0,5),"50 queued");
+            for(int tick=1;tick<180 && records.Count==0;tick++) b.ArenaBattle.AdvanceArenaTo(tick);
             var hit=records.First();
             float power=skill.Number("base_value")+skill.Number("plus_mul")*actor.GetAttribute("PHYSICAL_DAMAGE");
             float defense=Mathf.Max(0,target.Resistance-actor.GetAttribute("IGNORE_MAGIC_RESISTANCE"));
@@ -89,10 +89,10 @@ namespace BattleArena.Verification
 
         public static string Run()
         {
-            Check(BattleSession.CriticalChance(-20,100)==0 && BattleSession.CriticalChance(300,0)==0 &&
-                BattleSession.CriticalChance(300,50)==.25f && BattleSession.CriticalChance(300,100)==.5f &&
-                Mathf.Abs(BattleSession.CriticalChance(300,110)-.55f)<.00001f &&
-                BattleSession.CriticalChance(0,100,5823)==1 && BattleSession.CriticalChance(0,100,5502)==.75f,"chance curve");
+            Check(global::BattleArena.Combat.CriticalPart.CriticalChance(-20,100)==0 && global::BattleArena.Combat.CriticalPart.CriticalChance(300,0)==0 &&
+                global::BattleArena.Combat.CriticalPart.CriticalChance(300,50)==.25f && global::BattleArena.Combat.CriticalPart.CriticalChance(300,100)==.5f &&
+                Mathf.Abs(global::BattleArena.Combat.CriticalPart.CriticalChance(300,110)-.55f)<.00001f &&
+                global::BattleArena.Combat.CriticalPart.CriticalChance(0,100,5823)==1 && global::BattleArena.Combat.CriticalPart.CriticalChance(0,100,5502)==.75f,"chance curve");
             Physical(14,1,true,0);
             Physical(14,15872,false,0);
             Physical(14,5024,true,25,true);

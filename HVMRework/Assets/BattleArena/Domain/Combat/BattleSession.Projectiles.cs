@@ -5,27 +5,29 @@ using System.IO;
 namespace BattleArena.Combat
 {
     // Presentation observes this same fixed-step object throughout its flight.
-    public sealed partial class BattleProjectile
+    public sealed class BattleProjectile
     {
         public BattleFighter Actor { get; }
         public BattleFighter Target { get; }
         public int SkillId => Ability.SkillId;
         public long LaunchTick { get; }
-        public int AgeTicks { get; private set; }
-        public float X { get; private set; }
-        public float Y { get; private set; }
-        public float Height { get; private set; }
-        public float Progress { get; private set; }
+        public int AgeTicks { get; internal set; }
+        public float X { get; internal set; }
+        public float Y { get; internal set; }
+        public float Height { get; internal set; }
+        public float Progress { get; internal set; }
         public bool IsFlying { get; internal set; } = true;
         // One-based release marker for the eight v27 homing actions (two for 103).
-        public int ReleaseNumber { get; private set; }
+        public int ReleaseNumber { get; internal set; }
         public bool IsEarlyHoming => ReleaseNumber > 0;
+        internal float flightSeconds;
+        internal List<BattleFighter> piercingVictims;
 
         internal readonly BattleAbility Ability;
         internal readonly bool EnemySide;
         internal readonly float Power, Penetration, HitRating, CriticalRating, LifeStealRating;
-        internal float Travelled { get; private set; }
-        readonly float speed, verticalSpeed, gravity, initialHeight, minimumTravel;
+        internal         readonly float speed, verticalSpeed, gravity, initialHeight, minimumTravel;
+        internal float Travelled { get; set; }
 
         internal BattleProjectile(BattleFighter actor, BattleFighter target, BattleAbility ability, long tick)
         {
@@ -70,59 +72,65 @@ namespace BattleArena.Combat
         internal void BeginEarlyHoming(int releaseNumber)
         {
             ReleaseNumber = releaseNumber;
-            LaunchX = X;
-            LaunchY = Y;
+            BattleSessionPiercing.LaunchX = X;
+            BattleSessionPiercing.LaunchY = Y;
         }
+[System.NonSerialized] BattleSessionEpisodeProjectiles battleSessionEpisodeProjectilesComponent;
+internal BattleSessionEpisodeProjectiles BattleSessionEpisodeProjectiles => battleSessionEpisodeProjectilesComponent ??= new BattleSessionEpisodeProjectiles(this);
+[System.NonSerialized] BattleSessionPiercing battleSessionPiercingComponent;
+internal BattleSessionPiercing BattleSessionPiercing => battleSessionPiercingComponent ??= new BattleSessionPiercing(this);
     }
 
-    public sealed partial class BattleSession
+    internal sealed class ProjectilesPartComponent
     {
-        readonly List<BattleProjectile> projectiles = new List<BattleProjectile>();
-        public IReadOnlyList<BattleProjectile> Projectiles => projectiles;
+
+        readonly BattleSession core;
+        internal ProjectilesPartComponent(BattleSession core) => this.core = core;
+        public IReadOnlyList<BattleProjectile> Projectiles => core.projectiles;
 
         public static bool IsEarlyHomingSkill(int skillId) =>
             skillId == 21 || skillId == 31 || skillId == 121 || skillId == 451 ||
             skillId == 22 || skillId == 452 || skillId == 100 || skillId == 103;
 
-        bool UsesEarlyHomingSkill(int skillId) =>
-            IsEarlyHomingSkill(skillId) && (arena == null || arena.RulesVersion >= 27);
+        internal bool UsesEarlyHomingSkill(int skillId) =>
+            IsEarlyHomingSkill(skillId) && (core.arena == null || core.arena.RulesVersion >= 27);
 
-        void LaunchProjectile(Impact impact)
+        internal void LaunchProjectile(Impact impact)
         {
             if (!impact.actor.IsAlive || impact.target == null || !impact.target.IsAlive ||
                 impact.actor.CombatEnemySide == impact.target.CombatEnemySide ||
                 !impact.actor.TryGetAbility(impact.skill.Id, out var ability)) return;
-            var shot = new BattleProjectile(impact.actor, impact.target, ability, stepNumber);
-            if (UsesPiercingSpells && IsPiercingSpell(shot.SkillId)) shot.BeginPiercing();
+            var shot = new BattleProjectile(impact.actor, impact.target, ability, core.stepNumber);
+            if (core.PiercingPart.UsesPiercingSpells && PiercingPart.IsPiercingSpell(shot.SkillId)) shot.BattleSessionPiercing.BeginPiercing();
             if (UsesEarlyHomingSkill(shot.SkillId)) shot.BeginEarlyHoming(impact.index + 1);
-            if (IsFirstEpisodeBow(impact)) shot.BeginEpisodeFireArrow();
-            projectiles.Add(shot);
-            Emit(BattleEventKind.ProjectileLaunched, shot.Actor, shot.Target, skillId: shot.SkillId, projectile: shot);
+            if (core.EpisodeProjectilesPart.IsFirstEpisodeBow(impact)) shot.BattleSessionEpisodeProjectiles.BeginEpisodeFireArrow();
+            core.projectiles.Add(shot);
+            core.Emit(BattleEventKind.ProjectileLaunched, shot.Actor, shot.Target, skillId: shot.SkillId, projectile: shot);
         }
 
-        void AdvanceProjectiles()
+        internal void AdvanceProjectiles()
         {
-            for (int i = 0; i < projectiles.Count;)
+            for (int i = 0; i < core.projectiles.Count;)
             {
-                var shot = projectiles[i];
-                if(shot.IsEpisodeFireArrow)
+                var shot = core.projectiles[i];
+                if(shot.BattleSessionEpisodeProjectiles.IsEpisodeFireArrow)
                 {
-                    if(!shot.AdvanceEpisodeFireArrow(stepNumber)) {i++;continue;}
+                    if(!shot.BattleSessionEpisodeProjectiles.AdvanceEpisodeFireArrow(core.stepNumber)) {i++;continue;}
                     shot.IsFlying=false;
-                    projectiles.RemoveAt(i);
-                    LandEpisodeFireArrow(shot);
+                    core.projectiles.RemoveAt(i);
+                    core.EpisodeProjectilesPart.LandEpisodeFireArrow(shot);
                     continue;
                 }
-                if (shot.IsPiercing)
+                if (shot.BattleSessionPiercing.IsPiercing)
                 {
-                    if (AdvancePiercing(shot)) { shot.IsFlying = false; projectiles.RemoveAt(i); }
+                    if (core.PiercingPart.AdvancePiercing(shot)) { shot.IsFlying = false; core.projectiles.RemoveAt(i); }
                     else i++;
                     continue;
                 }
                 bool valid = shot.Target.IsAlive && shot.Target.CombatEnemySide != shot.EnemySide;
-                if (valid && !shot.Advance(stepNumber)) { i++; continue; }
+                if (valid && !shot.Advance(core.stepNumber)) { i++; continue; }
                 shot.IsFlying = false;
-                projectiles.RemoveAt(i);
+                core.projectiles.RemoveAt(i);
                 if (!valid) continue;
                 var hit = new Impact { actor = shot.Actor, target = shot.Target, skill = shot.Ability.Skill };
                 if (shot.IsEarlyHoming)
@@ -132,55 +140,55 @@ namespace BattleArena.Combat
                     {
                         // Charm can change a fighter's allegiance on this very tick.
                         // Sample both rosters once, filtering each recipient by its current side.
-                        ResolveImpactArea(hit, shot.Target, heroes, shot.EnemySide, false, false, shot);
-                        ResolveImpactArea(hit, shot.Target, enemies, shot.EnemySide, false, false, shot);
+                        core.ResolveImpactArea(hit, shot.Target, core.heroes, shot.EnemySide, false, false, shot);
+                        core.ResolveImpactArea(hit, shot.Target, core.enemies, shot.EnemySide, false, false, shot);
                     }
-                    else ApplyImpact(hit, shot.Target, false, projectile: shot);
+                    else core.ApplyImpact(hit, shot.Target, false, projectile: shot);
                     continue;
                 }
                 if (shot.Ability.HasPeriodicEffect)
                 {
-                    ResolveImpactArea(hit, shot.Target, shot.EnemySide ? left : right, shot.EnemySide, false, false, shot);
+                    core.ResolveImpactArea(hit, shot.Target, shot.EnemySide ? core.left : core.right, shot.EnemySide, false, false, shot);
                     continue;
                 }
                 if (shot.SkillId == 102 || shot.SkillId == 5823)
                 {
-                    ApplyImpact(hit, shot.Target, false, projectile: shot);
+                    core.ApplyImpact(hit, shot.Target, false, projectile: shot);
                     continue;
                 }
                 float radius = shot.Ability.Number("aoe_radius");
-                var opponents = shot.EnemySide ? left : right;
+                var opponents = shot.EnemySide ? core.left : core.right;
                 foreach (var unit in opponents)
-                    if (unit.IsAlive && unit.CombatEnemySide != shot.EnemySide && Distance(shot.Target, unit) <= radius + .01f)
-                        ApplyImpact(hit, unit, false, projectile: shot);
+                    if (unit.IsAlive && unit.CombatEnemySide != shot.EnemySide && BattleSession.Distance(shot.Target, unit) <= radius + .01f)
+                        core.ApplyImpact(hit, unit, false, projectile: shot);
             }
         }
 
-        void ClearProjectiles()
+        internal void ClearProjectiles()
         {
-            foreach (var shot in projectiles) shot.IsFlying = false;
-            projectiles.Clear();
+            foreach (var shot in core.projectiles) shot.IsFlying = false;
+            core.projectiles.Clear();
         }
 
-        void WriteProjectileState(BinaryWriter writer)
+        internal void WriteProjectileState(BinaryWriter writer)
         {
             writer.Write("aimed-projectiles-v4");
-            writer.Write(projectiles.Count);
-            foreach (var shot in projectiles)
+            writer.Write(core.projectiles.Count);
+            foreach (var shot in core.projectiles)
             {
                 writer.Write(shot.SkillId); writer.Write(shot.LaunchTick);
                 writer.Write(shot.Actor.IsEnemy); writer.Write(shot.Actor.Slot);
                 writer.Write(shot.Target.IsEnemy); writer.Write(shot.Target.Slot);
                 writer.Write(shot.EnemySide); writer.Write(shot.Power); writer.Write(shot.Penetration);
-                if (arena.RulesVersion>=13) writer.Write(shot.HitRating);
-                if (arena.RulesVersion>=14) writer.Write(shot.CriticalRating);
-                if (arena.RulesVersion>=15) writer.Write(shot.LifeStealRating);
+                if (core.arena.RulesVersion>=13) writer.Write(shot.HitRating);
+                if (core.arena.RulesVersion>=14) writer.Write(shot.CriticalRating);
+                if (core.arena.RulesVersion>=15) writer.Write(shot.LifeStealRating);
                 writer.Write(shot.X); writer.Write(shot.Y); writer.Write(shot.Height); writer.Write(shot.Travelled);
-                if (shot.IsPiercing) shot.WritePiercingState(writer);
+                if (shot.BattleSessionPiercing.IsPiercing) shot.BattleSessionPiercing.WritePiercingState(writer);
                 if (shot.IsEarlyHoming)
                 {
                     writer.Write("early-homing-v27"); writer.Write(shot.ReleaseNumber);
-                    writer.Write(shot.LaunchX); writer.Write(shot.LaunchY);
+                    writer.Write(shot.BattleSessionPiercing.LaunchX); writer.Write(shot.BattleSessionPiercing.LaunchY);
                 }
             }
         }

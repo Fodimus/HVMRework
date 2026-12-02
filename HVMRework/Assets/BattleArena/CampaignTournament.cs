@@ -18,13 +18,13 @@ namespace BattleArena
         internal NetworkTournament cup;
         internal TournamentRound replayRound;
         internal bool TournamentUnlocked => TournamentCatalog.Load().IsUnlocked(core.progress.Profile.teamLevel);
-        internal bool TournamentTeamEligible => core.progress.GetTournamentTeam().Length > 0;
+        internal bool TournamentTeamEligible => core.progress.TournamentProgress.GetTournamentTeam().Length > 0;
 
         internal void DrawTournament()
         {
             var rules = TournamentCatalog.Load();
             var p = core.progress.Profile;
-            var squad = core.progress.GetTournamentTeam().Select(id => core.CampaignArena.ArenaCard(id, p.Hero(id).level)).ToArray();
+            var squad = core.progress.TournamentProgress.GetTournamentTeam().Select(id => core.CampaignArena.ArenaCard(id, p.Hero(id).level)).ToArray();
             bool claimable = TournamentUnlocked && p.claimedCampaignQuests?.Contains(rules.OpeningQuest.Id) != true;
             core.view.TournamentView.ShowTournament(core.ProfileText(), rules, TournamentUnlocked, squad, TournamentTeamEligible, claimable,
                 p.tournamentTickets, p.tournamentCoins, core.CampaignArena.arenaGuest, core.CampaignArena.OnlineClient.HasIdentity, cup, core.CampaignArena.arenaBusy, core.CampaignArena.arenaNotice,
@@ -35,7 +35,7 @@ namespace BattleArena
         {
             try
             {
-                core.progress.ClaimCampaignQuest(TournamentCatalog.Load().OpeningQuest.Id);
+                core.progress.CampaignQuestProgress.ClaimCampaignQuest(TournamentCatalog.Load().OpeningQuest.Id);
                 core.CampaignArena.arenaNotice = "";
             }
             catch (InvalidOperationException ex) { core.CampaignArena.arenaNotice = ex.Message; }
@@ -52,10 +52,10 @@ namespace BattleArena
             {
                 if (!TournamentTeamEligible) throw new InvalidOperationException("Выберите героев уровня 20 или выше.");
                 if (core.progress.Profile.tournamentTickets < state.ticketCost) throw new InvalidOperationException("Недостаточно билетов.");
-                await core.CampaignArena.OnlineClient.PublishTournamentSquad(core.progress.Profile.teamLevel, core.CampaignArena.Snapshot(core.progress.GetTournamentTeam()),core.progress.Profile.SelectedCampaignPet());
+                await core.CampaignArena.OnlineClient.TournamentClient.PublishTournamentSquad(core.progress.Profile.teamLevel, core.CampaignArena.Snapshot(core.progress.TournamentProgress.GetTournamentTeam()),core.progress.Profile.PlayerJourneyPetProgress.SelectedCampaignPet());
                 if (!core.CampaignArenaNetwork.InArena(generation)) return;
             }
-            await ApplyTournament(await core.CampaignArena.OnlineClient.EnterTournament(state), generation);
+            await ApplyTournament(await core.CampaignArena.OnlineClient.TournamentClient.EnterTournament(state), generation);
         }
 
         internal 
@@ -64,19 +64,19 @@ namespace BattleArena
             if (!core.CampaignArenaNetwork.InArena(generation)) return;
             if (state == null || string.IsNullOrEmpty(state.status)) throw new InvalidDataException("Неизвестное состояние турнира.");
             if (!string.IsNullOrEmpty(state.cupId) && core.progress.Profile.enteredTournamentCups?.Contains(state.cupId) != true)
-                core.progress.EnterTournamentCup(state.cupId, state.ticketCost);
+                core.progress.TournamentProgress.EnterTournamentCup(state.cupId, state.ticketCost);
             if (state.status == "finished" && core.progress.Profile.rewardedTournamentCups?.Contains(state.cupId) != true)
             {
                 var own = state.standings?.SingleOrDefault(s => s.guestId == core.CampaignArena.arenaGuest.id);
                 if (own == null || own.place < 1) throw new InvalidDataException("В итоговой таблице нет результата участника.");
-                core.progress.ReceiveTournamentPrize(state.cupId, own.coins);
+                core.progress.TournamentProgress.ReceiveTournamentPrize(state.cupId, own.coins);
             }
             cup = state;
             core.CampaignArena.arenaWaiting = state.status == "queued" || (state.status == "between" && state.ready);
             core.CampaignArena.arenaNotice = core.CampaignArena.arenaWaiting ? "Ожидаем соперника…" : "";
             core.CampaignArena.lastFinishedMatch = state.status == "between" || state.status == "finished" ? state.matchId : null;
             if (state.status != "matched") return;
-            var packet = await core.CampaignArena.OnlineClient.ArenaMatch(state.matchId, 0, true);
+            var packet = await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaMatch(state.matchId, 0, true);
             if (!core.CampaignArenaNetwork.InArena(generation)) return;
             core.CampaignArenaNetwork.RestoreMatch(packet);
             if (packet.Terminal) core.CampaignArenaNetwork.ShowOnlineOutcome(packet);
@@ -86,7 +86,7 @@ namespace BattleArena
         async Task ReplayTournamentRound(TournamentRound round)
         {
             int generation = core.CampaignArena.arenaGeneration;
-            var packet = await core.CampaignArena.OnlineClient.ArenaMatch(round.matchId, 0, true);
+            var packet = await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaMatch(round.matchId, 0, true);
             if (!core.CampaignArenaNetwork.InArena(generation)) return;
             if (packet.status != "finished" || packet.id != round.matchId)
                 throw new InvalidDataException("Сервер не подтвердил этот бой.");
@@ -98,10 +98,10 @@ namespace BattleArena
             core.CampaignArenaNetwork.arenaFrameTicks += Time.deltaTime * 3 * BattleSession.ArenaTicksPerSecond;
             long steps = (long)core.CampaignArenaNetwork.arenaFrameTicks;
             core.CampaignArenaNetwork.arenaFrameTicks -= steps;
-            core.battle.AdvanceArenaTo(Math.Min(core.CampaignArenaNetwork.confirmedTick, core.battle.CurrentTick + steps));
-            if (core.battle.CurrentTick >= core.CampaignArenaNetwork.confirmedTick || core.battle.ArenaResult != ArenaBattleResult.Running)
+            core.battle.ArenaBattle.AdvanceArenaTo(Math.Min(core.CampaignArenaNetwork.confirmedTick, core.battle.ArenaBattle.CurrentTick + steps));
+            if (core.battle.ArenaBattle.CurrentTick >= core.CampaignArenaNetwork.confirmedTick || core.battle.ArenaBattle.ArenaResult != ArenaBattleResult.Running)
             {
-                string hash = core.battle.ArenaStateHash();
+                string hash = core.battle.ArenaBattle.ArenaStateHash();
                 if (!string.IsNullOrEmpty(replayRound.stateHash) && hash != replayRound.stateHash)
                 {
                     core.battle.EventRaised -= core.OnBattleEvent;

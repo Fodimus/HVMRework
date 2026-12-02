@@ -37,7 +37,7 @@ namespace BattleArena.Presentation
             if(figure!=null)
             {
                 core.BattleFigureAnimation.windowFigures.Add(figure);
-                core.FirstEpisodePart.EpisodeClick(p,"GreetMercenary",91,68,105,133,figure.PreviewCheer);
+                core.FirstEpisodePart.EpisodeClick(p,"GreetMercenary",91,68,105,133,figure.CampaignViewActorMotion.PreviewCheer);
             }
             else core.FirstEpisodePart.EpisodePortraitCell(p,core.GuildMercenaryView.CampFace(hero),99,88,88);
             for(int i=1;definition.UnitFields.TryGetText("tags["+i+"]",out var tag);i++)

@@ -83,7 +83,7 @@ namespace BattleArena.Presentation
             var actors = actorAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
             var targets = targetAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
             if (actorIndex < 0 || actorIndex >= actors.Count || targetIndex < 0 || targetIndex >= targets.Count) return;
-            if (flight.IsEpisodeFireArrow && core.EpisodeBattlePart.episodeHud)
+            if (flight.BattleSessionEpisodeProjectiles.IsEpisodeFireArrow && core.EpisodeBattlePart.episodeHud)
             {
                 PlayEpisodeFireArrow(flight,actors[actorIndex], cancel: core.destroyCancellationToken).Forget();
                 return;
@@ -109,7 +109,7 @@ namespace BattleArena.Presentation
             int wave=core.CampaignBattleView.drawnWave;
             var graphic=CreateFlightGraphic(layer,flight.SkillId,clip,source.BodyHeight*clip.size);
             var rect=graphic.Root.rectTransform;
-            var start=EpisodeWorldGround(flight.LaunchX,flight.LaunchY);
+            var start=EpisodeWorldGround(flight.BattleSessionPiercing.LaunchX,flight.BattleSessionPiercing.LaunchY);
             float speed=flight.Ability.Number("tile_speed_xy"),zSpeed=flight.Ability.Number("tile_speed_z");
             float gravity=flight.Ability.Number("tile_gravity");
             while (flight.IsFlying && rect && layer && core.screenType=="Battle" && core.CampaignBattleView.drawnWave==wave)
@@ -120,14 +120,14 @@ namespace BattleArena.Presentation
                 // Project the analytical tangent as well as the actual position. This
                 // preserves the bow orientation through the apex and on a frozen frame.
                 float t=flight.AgeTicks/(float)BattleSession.ArenaTicksPerSecond;
-                var forward=new Vector2(flight.DirectionX*h/355f,flight.DirectionY*h/520f)*speed;
+                var forward=new Vector2(flight.BattleSessionPiercing.DirectionX*h/355f,flight.BattleSessionPiercing.DirectionY*h/520f)*speed;
                 if(forward.sqrMagnitude<.0001f && t>0) forward=(p-start)/t;
                 FaceFlight(rect,forward+Vector2.up*((zSpeed+gravity*t)*h/320f));
                 graphic.SetAge(flight.AgeTicks);
                 await Frames.Next(cancel);
             }
             if(rect) CampaignBattleView.Drop(rect);
-            if(flight.EpisodeFireArrowLanded && core.CampaignBattleView.drawnWave==wave && core.screenType=="Battle" && core.CampaignBattleView.companionLayer)
+            if(flight.BattleSessionEpisodeProjectiles.EpisodeFireArrowLanded && core.CampaignBattleView.drawnWave==wave && core.screenType=="Battle" && core.CampaignBattleView.companionLayer)
                 await PlayEpisodeFlame(flight.X,flight.Y,wave, cancel: cancel);
         }
 
@@ -167,20 +167,20 @@ namespace BattleArena.Presentation
             }
             // Each token is staggered separately for readability. Anchor the rendered
             // ray to both visible centres at release, then leave its direction fixed.
-            float aimDistance = Vector2.Distance(new Vector2(flight.LaunchX,flight.LaunchY),
+            float aimDistance = Vector2.Distance(new Vector2(flight.BattleSessionPiercing.LaunchX,flight.BattleSessionPiercing.LaunchY),
                 new Vector2(flight.Target.PositionX,flight.Target.PositionY));
-            Vector2 projectedDirection = flight.IsPiercing && aimDistance > .001f
+            Vector2 projectedDirection = flight.BattleSessionPiercing.IsPiercing && aimDistance > .001f
                 ? (aim-start)/aimDistance
-                : new Vector2(flight.DirectionX*1.38f,flight.DirectionY*1.8f);
+                : new Vector2(flight.BattleSessionPiercing.DirectionX*1.38f,flight.BattleSessionPiercing.DirectionY*1.8f);
             var graphic=CreateFlightGraphic(layer,flight.SkillId,clip,clip!=null?source.BodyHeight*clip.size:10);
             var rect=graphic.Root.rectTransform;
             Vector2 previous=start;
             if (clip?.directional==true && !string.IsNullOrEmpty(clip.primaryRendering)) FaceFlight(rect,aim-start);
-            while (flight.IsFlying && rect && (flight.IsPiercing || target.Root) && layer && layer.gameObject.activeInHierarchy && wave == core.CampaignBattleView.drawnWave)
+            while (flight.IsFlying && rect && (flight.BattleSessionPiercing.IsPiercing || target.Root) && layer && layer.gameObject.activeInHierarchy && wave == core.CampaignBattleView.drawnWave)
             {
-                if (flight.IsPiercing)
+                if (flight.BattleSessionPiercing.IsPiercing)
                 {
-                    rect.anchoredPosition = start + projectedDirection * (flight.Progress * flight.FlightRange);
+                    rect.anchoredPosition = start + projectedDirection * (flight.Progress * flight.BattleSessionPiercing.FlightRange);
                     if (clip != null && clip.directional)
                     {
                         FaceFlight(rect,projectedDirection);

@@ -7,29 +7,33 @@ using BattleArena.Online;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class ArenaChestProgressComponent
     {
-        public List<string> arenaChestReceipts;
-        public ArenaChestPayment arenaChestPayment;
+
+        readonly PlayerJourney core;
+        internal ArenaChestProgressComponent(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class ArenaChestProgress
     {
+
+        readonly CampaignProgress core;
+        internal ArenaChestProgress(CampaignProgress core) => this.core = core;
         public ArenaChestPayment ReserveArenaChest(string guest,string chest,int quotedCost)
         {
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
                 if (!string.IsNullOrEmpty(p.arenaChestPayment?.order)) throw new InvalidOperationException("Ожидается подтверждение предыдущего открытия.");
                 if (quotedCost<=0 || p.gems<quotedCost) throw new InvalidOperationException("Недостаточно кристаллов.");
                 p.gems-=quotedCost;
                 p.arenaChestPayment=new ArenaChestPayment { guest=guest,chest=chest,reserved=quotedCost,order=Guid.NewGuid().ToString("N") };
             });
-            return Profile.arenaChestPayment;
+            return core.Profile.arenaChestPayment;
         }
 
         public void ReleaseArenaChestReservation(string order)
         {
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
                 var held=p.arenaChestPayment;
                 if (held==null || held.order!=order) return;
@@ -42,10 +46,10 @@ namespace BattleArena.Progression
         {
             if (claims==null || !Guid.TryParseExact(guestId,"N",out _)) return;
             var own=claims.Where(c=>c!=null && c.guestId==guestId).ToArray();
-            var credited=new HashSet<string>(Profile.arenaChestReceipts ?? Enumerable.Empty<string>(),StringComparer.Ordinal);
-            if (own.All(c=>credited.Contains(c.id)) && !own.Any(c=>c.chestId==Profile.arenaChestPayment?.chest &&
-                guestId==Profile.arenaChestPayment?.guest)) return;
-            Profile=store.Change(p=>
+            var credited=new HashSet<string>(core.Profile.arenaChestReceipts ?? Enumerable.Empty<string>(),StringComparer.Ordinal);
+            if (own.All(c=>credited.Contains(c.id)) && !own.Any(c=>c.chestId==core.Profile.arenaChestPayment?.chest &&
+                guestId==core.Profile.arenaChestPayment?.guest)) return;
+            core.Profile=core.store.Change(p=>
             {
                 var ledger=p.arenaChestReceipts ??= new List<string>();
                 var used=new HashSet<string>(ledger,StringComparer.Ordinal);
@@ -69,7 +73,7 @@ namespace BattleArena.Progression
                     {
                         if (p.gems<claim.gemsSpent) throw new InvalidDataException("Недостаточно кристаллов по квитанции.");
                         p.gems-=claim.gemsSpent;
-                        p.RecordIntroSpend(22,claim.gemsSpent);
+                        p.IntroQuestProgressComponent.RecordIntroSpend(22,claim.gemsSpent);
                     }
                     foreach (var reward in claim.rewards)
                     {
@@ -88,9 +92,9 @@ namespace BattleArena.Progression
                             default: throw new InvalidDataException("Неизвестный тип награды сундука "+reward.type+".");
                         }
                     }
-                    p.RecordIntroArenaChest();
+                    p.IntroQuestProgressComponent.RecordIntroArenaChest();
                     if (claim.claimedAtUnixSeconds > 0)
-                        p.RecordDailyQuestEvent(CurrentQuestDay, Quests.DailyQuestCatalog.ArenaChests, expectedDay:claim.claimedAtUnixSeconds / 86400);
+                        p.DailyQuestProgressComponent.RecordDailyQuestEvent(core.DailyQuestProgress.CurrentQuestDay, Quests.DailyQuestCatalog.ArenaChests, expectedDay:claim.claimedAtUnixSeconds / 86400);
                     ledger.Add(claim.id);
                 }
             });

@@ -5,68 +5,70 @@ using UnityEngine.UI;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignDungeonLeadersCheck
     {
-        const string ExpeditionLeaderName="Проводник";
-        const string DungeonChallengerName="Следопыт";
 
+        readonly CampaignPlayerCheck core;
+        internal CampaignDungeonLeadersCheck(CampaignPlayerCheck core) => this.core = core;
+
+        internal 
         static void RequireDungeonStanding(int rank,string name,int floor,bool mine)
         {
             var row=GameObject.Find("DungeonRank"+rank);
-            Require(row,"Missing dungeon ranking row "+rank);
+            CampaignPlayerCheck.Require(row,"Missing dungeon ranking row "+rank);
             string Cell(string key) => row.transform.Find(key).GetComponent<Text>().text;
-            Require(Cell("Place")==rank.ToString() && Cell("Player")==name && Cell("Floor")==floor.ToString() &&
+            CampaignPlayerCheck.Require(Cell("Place")==rank.ToString() && Cell("Player")==name && Cell("Floor")==floor.ToString() &&
                 Cell("Alliance")=="—" && int.TryParse(Cell("Level"),out var level) && level>=11 &&
                 (row.transform.Find("Mine")!=null)==mine,"Incorrect player, floor, alliance or highlight in row "+rank);
         }
 
-        IEnumerator DungeonLeadersScenario()
+        internal IEnumerator DungeonLeadersScenario()
         {
-            bool first=checkMode=="dungeon-leaders-first", fresh=checkMode=="dungeon-leaders-new";
-            bool guide=first || checkMode=="dungeon-leaders-compare";
+            bool first=core.checkMode=="dungeon-leaders-first", fresh=core.checkMode=="dungeon-leaders-new";
+            bool guide=first || core.checkMode=="dungeon-leaders-compare";
             int expectedRank=guide?1:fresh?0:2;
-            string ownName=guide?ExpeditionLeaderName:DungeonChallengerName;
-            var profile=Saved();
-            Require(profile.DungeonClearedThrough==(guide?10:fresh?0:1),"Wrong profile for "+checkMode);
-            yield return DungeonPress("CityBuilding19");
-            yield return DungeonPress("DungeonLeaders");
+            string ownName=guide?CampaignPlayerCheck.ExpeditionLeaderName:CampaignPlayerCheck.DungeonChallengerName;
+            var profile=core.Saved();
+            CampaignPlayerCheck.Require(profile.DungeonProgressComponent.DungeonClearedThrough==(guide?10:fresh?0:1),"Wrong profile for "+core.checkMode);
+            yield return core.CampaignDungeonCheck.DungeonPress("CityBuilding19");
+            yield return core.CampaignDungeonCheck.DungeonPress("DungeonLeaders");
             if (first || fresh)
             {
-                yield return AwaitButton("DungeonGuestLogin");
-                EnterText("DungeonGuestName",ownName);
-                yield return DungeonPress("DungeonGuestLogin");
+                yield return CampaignPlayerCheck.AwaitButton("DungeonGuestLogin");
+                CampaignPlayerCheck.EnterText("DungeonGuestName",ownName);
+                yield return core.CampaignDungeonCheck.DungeonPress("DungeonGuestLogin");
             }
-            yield return ArenaWait(()=>ButtonNamed("DungeonRefreshLeaders") && GameObject.Find("DungeonRank1"),25);
+            yield return CampaignArenaCheck.ArenaWait(()=>CampaignPlayerCheck.ButtonNamed("DungeonRefreshLeaders") && GameObject.Find("DungeonRank1"),25);
             if (!first && !fresh)
             {
                 // Requests are sent by the actual refresh button. The second client's completion may still be in flight.
                 float deadline=Time.realtimeSinceStartup+20;
                 do
                 {
-                    yield return DungeonPress("DungeonRefreshLeaders");
-                    yield return ArenaWait(()=>ButtonNamed("DungeonRefreshLeaders"),15);
+                    yield return core.CampaignDungeonCheck.DungeonPress("DungeonRefreshLeaders");
+                    yield return CampaignArenaCheck.ArenaWait(()=>CampaignPlayerCheck.ButtonNamed("DungeonRefreshLeaders"),15);
                     if (GameObject.Find("DungeonRank2")) break;
                     yield return new WaitForSecondsRealtime(.25f);
                 }
                 while(Time.realtimeSinceStartup<deadline);
-                RequireDungeonStanding(2,DungeonChallengerName,2,!guide);
-                Require(!GameObject.Find("DungeonRank3"),"Unexpected extra or duplicate dungeon participant");
+                RequireDungeonStanding(2,CampaignPlayerCheck.DungeonChallengerName,2,!guide);
+                CampaignPlayerCheck.Require(!GameObject.Find("DungeonRank3"),"Unexpected extra or duplicate dungeon participant");
             }
-            else Require(!GameObject.Find("DungeonRank2"),"An unplayed profile was ranked or the service was shared");
-            RequireDungeonStanding(1,ExpeditionLeaderName,11,guide);
+            else CampaignPlayerCheck.Require(!GameObject.Find("DungeonRank2"),"An unplayed profile was ranked or the service was shared");
+            RequireDungeonStanding(1,CampaignPlayerCheck.ExpeditionLeaderName,11,guide);
             string Label(string id) => GameObject.Find(id).GetComponent<Text>().text;
-            if (expectedRank>0) Require(GameObject.Find("DungeonRank"+expectedRank).transform.Find("Level").GetComponent<Text>().text==profile.teamLevel.ToString(),
+            if (expectedRank>0) CampaignPlayerCheck.Require(GameObject.Find("DungeonRank"+expectedRank).transform.Find("Level").GetComponent<Text>().text==profile.teamLevel.ToString(),
                 "Wrong displayed level for "+ownName);
-            Require(Label("DungeonOwnRank")=="Ваше место · "+(expectedRank==0?"—":expectedRank.ToString()),
+            CampaignPlayerCheck.Require(Label("DungeonOwnRank")=="Ваше место · "+(expectedRank==0?"—":expectedRank.ToString()),
                 "Wrong personal rank for "+ownName);
-            yield return DungeonPress("DungeonFindSelf");
+            yield return core.CampaignDungeonCheck.DungeonPress("DungeonFindSelf");
             string status=fresh?"Вы не входите в число лучших игроков.":ownName+" · место "+expectedRank+" · этаж "+(guide?11:2);
-            Require(Label("DungeonLeaderStatus")==status,"Find self returned a different standing for "+ownName);
+            CampaignPlayerCheck.Require(Label("DungeonLeaderStatus")==status,"Find self returned a different standing for "+ownName);
             yield return new WaitForEndOfFrame();
-            if (checkMode=="dungeon-leaders-second" || checkMode=="dungeon-leaders-compare") Capture("dungeon-leaders.png");
-            Debug.Log("DUNGEON_LEADERS_OK "+checkMode+" "+status);
-            yield return DungeonPress("Back");
-            yield return AwaitButton("DungeonLeaders");
+            if (core.checkMode=="dungeon-leaders-second" || core.checkMode=="dungeon-leaders-compare") core.Capture("dungeon-leaders.png");
+            Debug.Log("DUNGEON_LEADERS_OK "+core.checkMode+" "+status);
+            yield return core.CampaignDungeonCheck.DungeonPress("Back");
+            yield return CampaignPlayerCheck.AwaitButton("DungeonLeaders");
         }
     }
 }

@@ -21,47 +21,47 @@ namespace BattleArena.Progression.Editor
                 var store = ProfileStores.OpenJourney(folder,() => throw new InvalidOperationException("Missing profile"));
                 Require(catalog.TryGetStage(1,out var one),"First stage missing");
                 Require(catalog.TryGetStage(2,out var two),"Second stage missing");
-                Reject(() => game.RunStageAutoBattle(1,0));
+                Reject(() => game.StageAutoBattle.RunStageAutoBattle(1,0));
                 var attempt = game.Enter(one);
                 game.Finish(one,attempt.token,true,3);
                 var afterTutorial = game.Profile;
-                Require(afterTutorial.BestStageStars(1) == 3 && afterTutorial.GetItemCount(169) == 0 &&
-                    game.GetStageAutoBattle(1).CanRun && !game.GetStageAutoBattle(2).CanRun,"Introductory gate");
-                var outcome = game.RunStageAutoBattle(1,0);
+                Require(afterTutorial.CampaignStageStars.BestStageStars(1) == 3 && afterTutorial.GetItemCount(169) == 0 &&
+                    game.StageAutoBattle.GetStageAutoBattle(1).CanRun && !game.StageAutoBattle.GetStageAutoBattle(2).CanRun,"Introductory gate");
+                var outcome = game.StageAutoBattle.RunStageAutoBattle(1,0);
                 Require(outcome.Gold == 292 && outcome.TeamExperience == 3 && outcome.ExperiencePerHero == 0 &&
                     game.Profile.energy == 27 && game.Profile.coins == 1292 && game.Profile.teamExperience == 3 &&
                     game.Profile.Hero(1).experience == 0 && game.Profile.GetItemCount(169) == 1 &&
                     game.Profile.dailyQuests.campaignWins == 2 && game.Profile.autoBattleSequence == 1 &&
                     !CampaignProgress.Pending(game.Profile), "Original guest receipt");
-                Reject(() => second.RunStageAutoBattle(1,0));
+                Reject(() => second.StageAutoBattle.RunStageAutoBattle(1,0));
                 Require(store.Load().energy == 27 && store.Load().GetItemCount(169) == 1,"Duplicate receipt");
 
                 attempt = game.Enter(two);
-                Reject(() => game.RunStageAutoBattle(1,1));
+                Reject(() => game.StageAutoBattle.RunStageAutoBattle(1,1));
                 game.Finish(two,attempt.token,true,1);
-                Require(game.Profile.BestStageStars(2) == 1 && !game.GetStageAutoBattle(2).CanRun,"One star permits skip");
+                Require(game.Profile.CampaignStageStars.BestStageStars(2) == 1 && !game.StageAutoBattle.GetStageAutoBattle(2).CanRun,"One star permits skip");
                 attempt = game.Enter(two);
                 game.Finish(two,attempt.token,true,2);
-                Require(game.Profile.BestStageStars(2) == 2 && !game.GetStageAutoBattle(2).CanRun,"Two stars permit skip");
+                Require(game.Profile.CampaignStageStars.BestStageStars(2) == 2 && !game.StageAutoBattle.GetStageAutoBattle(2).CanRun,"Two stars permit skip");
                 attempt = game.Enter(two);
                 game.Finish(two,attempt.token,true,3);
                 attempt = game.Enter(two);
                 game.Finish(two,attempt.token,true,1);
-                Require(game.Profile.BestStageStars(2) == 3 && game.GetStageAutoBattle(2).CanRun,"Best result was lost");
+                Require(game.Profile.CampaignStageStars.BestStageStars(2) == 3 && game.StageAutoBattle.GetStageAutoBattle(2).CanRun,"Best result was lost");
                 game.Select(Array.Empty<int>());
                 var before = game.Profile;
-                game.RunStageAutoBattle(2,1);
+                game.StageAutoBattle.RunStageAutoBattle(2,1);
                 Require(game.Profile.energy == before.energy - two.EnergyCost && game.Profile.GetItemCount(169) == before.GetItemCount(169) + 1 &&
                     game.Profile.coins == before.coins + 268,"Second episode, empty team and bonus");
                 store.Change(p => { p.energy = 0; p.energyUpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds(); });
-                Reject(() => game.RunStageAutoBattle(1,2));
+                Reject(() => game.StageAutoBattle.RunStageAutoBattle(1,2));
                 store.Change(p => { p.energy = 20; p.coins = long.MaxValue - 1; });
-                try { game.RunStageAutoBattle(1,2); throw new Exception("Overflow was accepted"); } catch (OverflowException) { }
+                try { game.StageAutoBattle.RunStageAutoBattle(1,2); throw new Exception("Overflow was accepted"); } catch (OverflowException) { }
                 var reopened = ProfileStores.OpenProgress(catalog,folder).Profile;
-                Require(reopened.energy == 20 && reopened.autoBattleSequence == 2 && reopened.BestStageStars(2) == 3,
+                Require(reopened.energy == 20 && reopened.autoBattleSequence == 2 && reopened.CampaignStageStars.BestStageStars(2) == 3,
                     "Rejected operations altered save");
                 store.Change(p => { p.threeStarStages.Remove(2); p.stageGrades = null; });
-                Require(!ProfileStores.OpenProgress(catalog,folder).GetStageAutoBattle(2).CanRun,"Unknown legacy score was inferred");
+                Require(!ProfileStores.OpenProgress(catalog,folder).StageAutoBattle.GetStageAutoBattle(2).CanRun,"Unknown legacy score was inferred");
                 store.Change(p =>
                 {
                     p.completedStages.Add(3);
@@ -73,7 +73,7 @@ namespace BattleArena.Progression.Editor
                     p.items.RemoveAll(row => row.id == 169);
                     p.AddItem(169,5);
                 });
-                for (int i=0; i<6; i++) game.RunStageAutoBattle(3,2+i);
+                for (int i=0; i<6; i++) game.StageAutoBattle.RunStageAutoBattle(3,2+i);
                 var series = ProfileStores.OpenProgress(catalog,folder).Profile;
                 Require(series.GetItemCount(169) == 11 && series.coins == 3510 + 6 * 280 && series.energy == 2 &&
                     series.teamLevel == 8 && series.teamExperience == 0 && series.autoBattleSequence == 8,

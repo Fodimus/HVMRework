@@ -3,11 +3,14 @@ using BattleArena.Items;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class CampaignProgress
+    internal sealed class HeroRankPromotionComponent
     {
-        public HeroRankPromotion GetRankPromotion(int heroId) => RankPromotion(Profile, heroId);
 
-        private static HeroRankPromotion RankPromotion(PlayerJourney profile, int heroId)
+        readonly CampaignProgress core;
+        internal HeroRankPromotionComponent(CampaignProgress core) => this.core = core;
+        public HeroRankPromotion GetRankPromotion(int heroId) => RankPromotion(core.Profile, heroId);
+
+        internal static HeroRankPromotion RankPromotion(PlayerJourney profile, int heroId)
         {
             var hero = profile.Hero(heroId);
             var catalog = ItemCatalog.Load();
@@ -21,7 +24,7 @@ namespace BattleArena.Progression
             int next = catalog.TryGetEquipment(heroId, hero.rank + 1, out _) ? hero.rank + 1 : 0;
             HeroRankStatus status;
             if (next == 0) status = HeroRankStatus.MaximumRank;
-            else if (Pending(profile)) status = HeroRankStatus.InBattle;
+            else if (CampaignProgress.Pending(profile)) status = HeroRankStatus.InBattle;
             else if (hero.level < row.RequiredHeroLevel) status = HeroRankStatus.LevelRequired;
             else if (filled < row.ItemIds.Length) status = HeroRankStatus.EquipmentRequired;
             else status = HeroRankStatus.Ready;
@@ -30,13 +33,13 @@ namespace BattleArena.Progression
 
         public void Promote(int heroId, int expectedRank)
         {
-            Profile = store.Change(profile =>
+            core.Profile = core.store.Change(profile =>
             {
                 var quote = RankPromotion(profile, heroId);
                 if (quote.CurrentRank != expectedRank) throw new InvalidOperationException("Ранг героя уже изменился.");
                 if (!quote.CanPromote) throw new InvalidOperationException(quote.Reason);
                 var hero = profile.Hero(heroId);
-                int dust=hero.PromotionDustPoints();
+                int dust=hero.EquipmentEnchantingComponent.PromotionDustPoints();
                 foreach(var denomination in new[]{(id:370,value:80),(id:369,value:24),(id:368,value:4)})
                 {
                     int quantity=dust/denomination.value;

@@ -16,7 +16,7 @@ namespace BattleArena.Verification
         }
 
         static BattleSession Duel(int version,ArenaMember[] a,params ArenaMember[] b) =>
-            BattleSession.CreateArena(FighterCatalog.Load(),new ArenaParty {Members=a},new ArenaParty {Members=b},1414,rulesVersion:version);
+            global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),new ArenaParty {Members=a},new ArenaParty {Members=b},1414,rulesVersion:version);
         static void Near(float actual,float expected,string what)
         {
             if(Math.Abs(actual-expected)>.001f) throw new InvalidOperationException($"Critical stats {what}: expected {expected}, got {actual}");

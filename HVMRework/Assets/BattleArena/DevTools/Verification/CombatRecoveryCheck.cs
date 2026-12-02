@@ -26,19 +26,19 @@ namespace BattleArena.Verification
             var sourceTeam=new ArenaParty {Members=new[]{Member(12,7,124,41),Member(536,12,5365,61),
                 Member(555,7,5554,41),Member(7,1,pet:5101)}};
             var opponent=new ArenaParty {Members=new[]{Member(13,1,pet:5106)}};
-            var b=BattleSession.CreateArena(catalog,mirror?opponent:sourceTeam,mirror?sourceTeam:opponent,
+            var b=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,mirror?opponent:sourceTeam,mirror?sourceTeam:opponent,
                 72,100,20,version);
             var friends=mirror?b.Enemies:b.Heroes; var outsiders=mirror?b.Heroes:b.Enemies;
             var kitty=friends[0]; var warden=friends[1]; var brothers=friends[2]; var hunter=friends[3]; var panda=outsiders[0];
             var events=new List<(long Tick,BattleEvent E)>();
-            b.EventRaised+=e=>{if(e.IsRecovery) events.Add((b.CurrentTick,e));};
+            b.EventRaised+=e=>{if(e.IsRecovery) events.Add((b.ArenaBattle.CurrentTick,e));};
             foreach(var f in friends.Concat(outsiders)){f.StunRemaining=97;f.Health-=2000;}
             float hunterHp=hunter.Health, pandaHp=panda.Health;
-            b.AdvanceArenaTo(29); Require(events.Count==0 && hunter.Health==hunterHp,"no initial pulse");
-            b.AdvanceArenaTo(30);
+            b.ArenaBattle.AdvanceArenaTo(29); Require(events.Count==0 && hunter.Health==hunterHp,"no initial pulse");
+            b.ArenaBattle.AdvanceArenaTo(30);
             if(version<15)
             {
-                b.AdvanceArenaTo(930); Require(events.Count==0 && hunter.Health==hunterHp && hunter.Energy==0,"legacy v14");
+                b.ArenaBattle.AdvanceArenaTo(930); Require(events.Count==0 && hunter.Health==hunterHp && hunter.Energy==0,"legacy v14");
                 return;
             }
             Require(Close(hunter.Health-hunterHp,123) && Close(hunter.Energy,62.45f) && panda.Health==pandaHp && panda.Energy==0,
@@ -48,16 +48,16 @@ namespace BattleArena.Verification
                 events.Any(t=>t.E.SkillId==124 && t.E.Actor==kitty && t.E.Target==hunter && Close(t.E.Amount,2.05f)) &&
                 events.Any(t=>t.E.SkillId==5365 && t.E.Actor==warden && t.E.Target==hunter && t.E.Amount==123),"separate sources/attributes");
             kitty.CharmRemaining=3; warden.CharmRemaining=3;
-            b.AdvanceArenaTo(60);
+            b.ArenaBattle.AdvanceArenaTo(60);
             Require(Close(hunter.Energy,122.85f) && Close(hunter.Health-hunterHp,123) &&
                 Close(panda.Energy,2.05f) && Close(panda.Health-pandaHp,123),"converted sources follow current side");
             warden.Health=0; kitty.Health=0; panda.Health=panda.MaxHealth; hunter.Energy=hunter.MaxEnergy-.5f;
-            b.AdvanceArenaTo(90);
+            b.ArenaBattle.AdvanceArenaTo(90);
             Require(Close(hunter.Energy,hunter.MaxEnergy) && events.Any(t=>t.Tick==90 && t.E.Target==hunter && t.E.Amount==.5f) &&
                 !events.Any(t=>t.Tick==90 && (t.E.SkillId==124 || t.E.SkillId==5365)),"cap and dead sources");
-            b.AdvanceArenaTo(899); Require(events.All(t=>t.E.SkillId!=5554) && !warden.IsAlive && !kitty.IsAlive,"no early renewal or revival");
+            b.ArenaBattle.AdvanceArenaTo(899); Require(events.All(t=>t.E.SkillId!=5554) && !warden.IsAlive && !kitty.IsAlive,"no early renewal or revival");
             float e0=brothers.Energy;
-            b.AdvanceArenaTo(900);
+            b.ArenaBattle.AdvanceArenaTo(900);
             Require(Close(brothers.Energy-e0,14) && events.Count(t=>t.Tick==900 && t.E.SkillId==5554 && t.E.Actor==brothers && t.E.Target==brothers)==1,
                 "30-second personal renewal");
         }
@@ -81,7 +81,7 @@ namespace BattleArena.Verification
             {
                 var party=new ArenaParty {Members=new[]{Member(12,gate.Item1,124,gate.Item2),
                     Member(536,gate.Item3,5365,gate.Item4),Member(555,gate.Item5,5554,gate.Item6)}};
-                var b=BattleSession.CreateArena(catalog,party,new ArenaParty{Members=new[]{Member(7)}},1,rulesVersion:15);
+                var b=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,party,new ArenaParty{Members=new[]{Member(7)}},1,rulesVersion:15);
                 Require(!b.Heroes[0].TryGetAbility(124,out _) && !b.Heroes[1].TryGetAbility(5365,out _) &&
                     !b.Heroes[2].TryGetAbility(5554,out _),"published rank and initial level");
             }

@@ -5,19 +5,18 @@ using BattleArena.Campaign;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class TeamLevelRewardsComponent
     {
-        // New team levels are consecutive. Together these cursors persist the FIFO queue without
-        // allocating a list or copying reward definitions to each player's save.
-        public int teamRewardEarnedThrough = 1;
-        public int teamRewardClaimedThrough = 1;
-        public long relicCoins;
-        // Pair chests have their own ID space in extra_reward_type, separate from inventory items.
-        public List<ItemQuantity> teamRewardPairChests = new List<ItemQuantity>();
+
+        readonly PlayerJourney core;
+        internal TeamLevelRewardsComponent(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class TeamLevelRewards
     {
+
+        readonly CampaignProgress core;
+        internal TeamLevelRewards(CampaignProgress core) => this.core = core;
         // Called within the same save transaction that advances teamLevel.
         public static void EnqueueTeamLevelReward(PlayerJourney profile, int newLevel)
         {
@@ -36,15 +35,15 @@ namespace BattleArena.Progression
 
         public TeamLevelRewardView GetPendingTeamReward()
         {
-            int claimed = Math.Max(1, Profile.teamRewardClaimedThrough);
-            int earned = Math.Min(Profile.teamLevel, Profile.teamRewardEarnedThrough);
+            int claimed = Math.Max(1, core.Profile.teamRewardClaimedThrough);
+            int earned = Math.Min(core.Profile.teamLevel, core.Profile.teamRewardEarnedThrough);
             return claimed < earned ? GetLevelReward(claimed + 1, false) : null;
         }
 
         public TeamLevelRewardView ClaimTeamLevelReward(int expectedLevel)
         {
             TeamLevelRewardView receipt = null;
-            Profile = store.Change(profile =>
+            core.Profile = core.store.Change(profile =>
             {
                 int claimed = Math.Max(1, profile.teamRewardClaimedThrough);
                 int earned = Math.Min(profile.teamLevel, profile.teamRewardEarnedThrough);
@@ -57,7 +56,7 @@ namespace BattleArena.Progression
                 }
                 if (expectedLevel != claimed + 1)
                     throw new InvalidOperationException("Сначала примите награду за предыдущий уровень команды.");
-                if (Pending(profile))
+                if (CampaignProgress.Pending(profile))
                     throw new InvalidOperationException("Завершите текущий бой, чтобы принять награду команды.");
                 receipt = GetLevelReward(expectedLevel, true);
                 foreach (var reward in receipt.Rewards)
@@ -68,16 +67,16 @@ namespace BattleArena.Progression
                             profile.coins = checked(profile.coins + reward.Amount);
                             break;
                         case 9:
-                            Regenerate(profile);
+                            core.Regenerate(profile);
                             profile.energy = checked(profile.energy + reward.Amount);
-                            if (campaign.TryGetTeamLevel(profile.teamLevel, out var team) && profile.energy >= team.MaxEnergy)
-                                profile.energyUpdatedAt = UnixNow;
+                            if (core.campaign.TryGetTeamLevel(profile.teamLevel, out var team) && profile.energy >= team.MaxEnergy)
+                                profile.energyUpdatedAt = core.UnixNow;
                             break;
                         case 12:
                             profile.relicCoins = checked(profile.relicCoins + reward.Amount);
                             break;
                         case 100:
-                            PlayerJourney.AddQuantity(ref profile.teamRewardPairChests, reward.ItemId, reward.Amount);
+                            CampaignTrophyRoadProgressComponent.AddQuantity(ref profile.teamRewardPairChests, reward.ItemId, reward.Amount);
                             break;
                         default:
                             throw new InvalidOperationException("Неизвестный тип награды за уровень команды: " + reward.Type);
@@ -88,9 +87,9 @@ namespace BattleArena.Progression
             return receipt;
         }
 
-        private TeamLevelRewardView GetLevelReward(int newLevel, bool claimed)
+        internal TeamLevelRewardView GetLevelReward(int newLevel, bool claimed)
         {
-            if (!campaign.TryGetTeamLevel(newLevel - 1, out var source) || !campaign.TryGetTeamLevel(newLevel, out _))
+            if (!core.campaign.TryGetTeamLevel(newLevel - 1, out var source) || !core.campaign.TryGetTeamLevel(newLevel, out _))
                 throw new InvalidOperationException("Награда этого уровня отсутствует в каталоге команды.");
 #if UNITY_ANDROID && !UNITY_EDITOR
             const string platform = "android";

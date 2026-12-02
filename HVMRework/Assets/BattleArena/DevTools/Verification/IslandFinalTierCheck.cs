@@ -84,7 +84,7 @@ namespace BattleArena.Verification
                 battle.Tick(1f / BattleSession.ArenaTicksPerSecond);
             Check(waves == 3 && battle.Status == BattleStatus.Victory && damage > 0, "бой не завершился победой на трёх волнах");
             Check((blocked > 0) == (immunity != 0) && (poison > 0) == (supply < 0), "боевые события острова");
-            return $"{id}: победа, тик {battle.CurrentTick}, урон {damage}, поглощения {blocked}, яд {poison}";
+            return $"{id}: победа, тик {battle.ArenaBattle.CurrentTick}, урон {damage}, поглощения {blocked}, яд {poison}";
         }
     }
 }

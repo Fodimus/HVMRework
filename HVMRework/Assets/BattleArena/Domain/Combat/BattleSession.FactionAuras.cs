@@ -1,7 +1,10 @@
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class FactionAurasPart
     {
+
+        readonly BattleSession core;
+        internal FactionAurasPart(BattleSession core) => this.core = core;
         // Columns name the recipient tag and boosted attribute. The fallback column follows
         // skill_slots.growths[2], including the two rows that grow script_arg6 instead of arg1.
         public static bool TryGetFactionAura(int skillId, out string tag, out string attribute, out string otherGrowthField)
@@ -23,7 +26,7 @@ namespace BattleArena.Combat
             }
         }
 
-        private static bool SupportsFactionAura(FighterSkill skill, SkillAssignment slot)
+        internal static bool SupportsFactionAura(FighterSkill skill, SkillAssignment slot)
         {
             if (!TryGetFactionAura(skill.Id, out string tag, out string attribute, out string otherField)) return false;
             var f = skill.Fields;

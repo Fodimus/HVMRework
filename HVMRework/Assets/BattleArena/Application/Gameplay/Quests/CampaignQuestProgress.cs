@@ -3,20 +3,25 @@ using System.Collections.Generic;
 using BattleArena.Quests;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class CampaignQuestProgressComponent
     {
-        public List<int> claimedCampaignQuests = new List<int>();
+
+        readonly PlayerJourney core;
+        internal CampaignQuestProgressComponent(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class CampaignQuestProgress
     {
-        public IReadOnlyList<CampaignQuestView> GetCampaignQuests() => CampaignQuestCatalog.Load().Current(Profile);
+
+        readonly CampaignProgress core;
+        internal CampaignQuestProgress(CampaignProgress core) => this.core = core;
+        public IReadOnlyList<CampaignQuestView> GetCampaignQuests() => CampaignQuestCatalog.Load().Current(core.Profile);
 
         public CampaignQuestView ClaimCampaignQuest(int questId)
         {
             var catalog = CampaignQuestCatalog.Load();
             CampaignQuestView result = null;
-            Profile = store.Change(profile =>
+            core.Profile = core.store.Change(profile =>
             {
                 result = catalog.Get(profile, questId);
                 // Retrying a successful claim returns the receipt and leaves inventory unchanged.

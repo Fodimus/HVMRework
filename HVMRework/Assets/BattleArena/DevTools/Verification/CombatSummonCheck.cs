@@ -26,10 +26,10 @@ namespace BattleArena.Verification
             long cast = -1;
             plain.EventRaised += e =>
             {
-                if (e.SkillId == Summon && e.Kind == BattleEventKind.Attack) cast = plain.CurrentTick;
+                if (e.SkillId == Summon && e.Kind == BattleEventKind.Attack) cast = plain.ArenaBattle.CurrentTick;
                 if (e.Kind == BattleEventKind.Summoned)
                 {
-                    Require(plain.CurrentTick == cast + 26 && e.Target.Summoner == plain.Heroes[0], "cast marker and owner");
+                    Require(plain.ArenaBattle.CurrentTick == cast + 26 && e.Target.Summoner == plain.Heroes[0], "cast marker and owner");
                     raised.Add(e.Target);
                 }
             };
@@ -65,19 +65,19 @@ namespace BattleArena.Verification
             };
             for (int tick = 1; tick <= 330; tick++)
             {
-                arena.AdvanceArenaTo(tick);
+                arena.ArenaBattle.AdvanceArenaTo(tick);
                 replay.Tick(1f / 30);
                 if (tick == 27 || tick % 30 == 0)
-                    Require(arena.ArenaStateHash() == replay.ArenaStateHash(), "lockstep during births and replacements");
+                    Require(arena.ArenaBattle.ArenaStateHash() == replay.ArenaBattle.ArenaStateHash(), "lockstep during births and replacements");
                 Require(arena.Heroes.Count(f => f.IsSummon) <= 2 && arena.Enemies.Count(f => f.IsSummon) <= 2,
                     "more than one pair survived per owner");
             }
             Require(old.Count >= 8 && old.Values.Distinct().Count() == old.Count && owners.Count == 2 && hits.Count == 2,
                 "both sides actually summoned, attacked and replaced their initial pair");
-            Require(!arena.QueueArenaUltimate(arena.CurrentTick + 1, 1, Skeleton), "arena accepted summon input");
+            Require(!arena.ArenaBattle.QueueArenaUltimate(arena.ArenaBattle.CurrentTick + 1, 1, Skeleton), "arena accepted summon input");
 
             var death = Versus(catalog, false);
-            death.AdvanceArenaTo(30);
+            death.ArenaBattle.AdvanceArenaTo(30);
             var owner = death.Heroes[0];
             var pair = death.Heroes.Where(f => f.IsSummon).ToArray();
             var thunder = death.Enemies[0];
@@ -95,8 +95,8 @@ namespace BattleArena.Verification
                 victim.Health = 1;
                 thunder.PositionX = thunder.PositionY = thunder.StunRemaining = thunder.UltimateTimer = 0;
                 thunder.Energy = thunder.MaxEnergy;
-                Require(death.QueueArenaUltimate(death.CurrentTick + 1, 1, thunder.UnitId), "Thunder input");
-                death.AdvanceArenaTo(death.CurrentTick + 27);
+                Require(death.ArenaBattle.QueueArenaUltimate(death.ArenaBattle.CurrentTick + 1, 1, thunder.UnitId), "Thunder input");
+                death.ArenaBattle.AdvanceArenaTo(death.ArenaBattle.CurrentTick + 27);
             }
             ThunderStrike(pair[0]);
             Require(receivedDebitedHp && killed && !death.Heroes.Contains(pair[0]) && death.Heroes.Contains(pair[1]),
@@ -105,9 +105,9 @@ namespace BattleArena.Verification
             Require(!owner.IsAlive && !pair[1].IsAlive && death.Heroes.All(f => !f.IsSummon), "owner death");
 
             var timeout = Versus(catalog, true, 2);
-            timeout.AdvanceArenaTo(30);
+            timeout.ArenaBattle.AdvanceArenaTo(30);
             Require(timeout.Heroes.Count(f => f.IsSummon) == 2, "summons before timeout");
-            timeout.AdvanceArenaTo(60);
+            timeout.ArenaBattle.AdvanceArenaTo(60);
             Require(timeout.Status == BattleStatus.Draw && timeout.Heroes.Concat(timeout.Enemies).All(f => !f.IsSummon),
                 "timeout cleanup");
         }
@@ -121,7 +121,7 @@ namespace BattleArena.Verification
                 new ArenaMember { UnitId = id, Level = 32, Stars = 3, Rank = 4, Skills = new[] {
                     new ArenaSkillLevel { SkillId = id == King ? Summon : 10, Level = skillLevel } } },
                 new ArenaMember { UnitId = 8, Level = 32, Stars = 1, Rank = 1 } } };
-            var combat = BattleSession.CreateArena(catalog, Party(King, 21), Party(bothSummon ? King : 1, 22), 5182, seconds, 30);
+            var combat = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, Party(King, 21), Party(bothSummon ? King : 1, 22), 5182, seconds, 30);
             Configure(combat);
             return combat;
         }

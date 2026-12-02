@@ -16,7 +16,7 @@ namespace BattleArena.Verification
             new ArenaMember {UnitId=id,Rank=rank,Level=level,Stars=3};
         static ArenaParty Team(params int[] units) => new ArenaParty {Members=units.Select(i=>Member(i)).ToArray()};
         static BattleSession Arena(ArenaParty a,ArenaParty b,int v=8) =>
-            BattleSession.CreateArena(catalog,a,b,111,90,8,v);
+            global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,a,b,111,90,8,v);
         static void Check(bool result,string note)
         {
             if (!result) throw new InvalidOperationException("Death effects: "+note);
@@ -49,7 +49,7 @@ namespace BattleArena.Verification
             float before=lethal ? target.Health=1 : target.Health;
             for(int i=0;i<150 && target.Health==before;i++)
             {
-                if (battle.IsArena) battle.AdvanceArenaTo(battle.CurrentTick+1);
+                if (battle.ArenaBattle.IsArena) battle.ArenaBattle.AdvanceArenaTo(battle.ArenaBattle.CurrentTick+1);
                 else battle.Tick(1f/BattleSession.ArenaTicksPerSecond);
             }
             Check(lethal ? !target.IsAlive : target.IsAlive && target.Health<before,
@@ -160,9 +160,9 @@ namespace BattleArena.Verification
                 var b=Arena(left,right,v);
                 int group=v<3?0:v<6?1:2;
                 Check(b.Heroes.Concat(b.Enemies).All(f=>f.DeathEffect==null) &&
-                    b.ArenaStateHash()==originalAtStart[group],"archive "+v);
-                b.AdvanceArenaTo(480);
-                if(Type.GetType("Mono.Runtime")!=null) Check(b.ArenaStateHash()==originalAt480[group],"archive after impacts "+v);
+                    b.ArenaBattle.ArenaStateHash()==originalAtStart[group],"archive "+v);
+                b.ArenaBattle.AdvanceArenaTo(480);
+                if(Type.GetType("Mono.Runtime")!=null) Check(b.ArenaBattle.ArenaStateHash()==originalAt480[group],"archive after impacts "+v);
             }
             var hero=Member(611,41,6);
             Check(Arena(new ArenaParty{Members=new[]{hero}},right).Heroes[0].DeathEffect==null,"locked rank");

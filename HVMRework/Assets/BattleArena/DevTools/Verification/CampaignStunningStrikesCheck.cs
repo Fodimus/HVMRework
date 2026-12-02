@@ -13,13 +13,16 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignStunningStrikesCheck
     {
-        void PrepareStunningStrikesCheck()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignStunningStrikesCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareStunningStrikesCheck()
         {
-            if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
+            if(File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,70, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>{
+            ProfileStores.OpenJourney(core.folder,()=>PlayerJourney.Create(catalog,70, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>{
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=30;
                 p.introductoryBattleWon=true;
                 p.completedStages=Enumerable.Range(1,13).ToList();
@@ -34,18 +37,18 @@ namespace BattleArena.Verification
                 p.landingMap=LandingMap.Chapter;
                 p.mapChapter=p.mapDifficulty=1;
             });
-            var progress=ProfileStores.OpenProgress(catalog,folder);
-            progress.ClaimCampaignQuest(40001);
-            progress.PurchaseHero(4,0);
+            var progress=ProfileStores.OpenProgress(catalog,core.folder);
+            progress.CampaignQuestProgress.ClaimCampaignQuest(40001);
+            progress.HeroRecruitment.PurchaseHero(4,0);
         }
 
-        IEnumerator StunningStrikesScenario()
+        internal IEnumerator StunningStrikesScenario()
         {
             Debug.Log("STUNNING_ARENA "+CombatStunningStrikesCheck.Run());
-            yield return AwaitButton("Stage14"); Click("Stage14");
-            yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var battle=FindFirstObjectByType<CampaignGame>()?.battle;
-            Require(battle!=null && Saved().attempt?.stageId==14,"Missing ordinary campaign stage 14.");
+            yield return CampaignPlayerCheck.AwaitButton("Stage14"); CampaignPlayerCheck.Click("Stage14");
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            CampaignPlayerCheck.Require(battle!=null && core.Saved().attempt?.stageId==14,"Missing ordinary campaign stage 14.");
             var rows=new List<string>{"tick\twave\tevent\tskill\tactor\ttarget\tslot\ttargetLevel\thpBefore\thpAfter\tamount\tx\ty\tstunRemaining"};
             int stunned=0,pushed=0;
             bool seenStun=false,seenPush=false;
@@ -59,16 +62,16 @@ namespace BattleArena.Verification
                 var t=e.Target;
                 if(e.Kind!=BattleEventKind.Damage && e.Kind!=BattleEventKind.Stun && e.Kind!=BattleEventKind.Knockback) return;
                 float before=t.Health+(e.Kind==BattleEventKind.Damage?e.Amount:0);
-                rows.Add(FormattableString.Invariant($"{battle.CurrentTick}\t{battle.WaveNumber}\t{e.Kind}\t{e.SkillId}\t{e.Actor.UnitId}\t{t.UnitId}\t{t.Slot}\t{t.Level}\t{before}\t{t.Health}\t{e.Amount}\t{t.PositionX}\t{t.PositionY}\t{t.StunRemaining}"));
+                rows.Add(FormattableString.Invariant($"{battle.ArenaBattle.CurrentTick}\t{battle.WaveNumber}\t{e.Kind}\t{e.SkillId}\t{e.Actor.UnitId}\t{t.UnitId}\t{t.Slot}\t{t.Level}\t{before}\t{t.Health}\t{e.Amount}\t{t.PositionX}\t{t.PositionY}\t{t.StunRemaining}"));
                 if(e.SkillId==502 && e.Kind==BattleEventKind.Stun)
                 {
-                    Require(e.Amount==1 && t.Level<=30 && t.StunRemaining>=1,"Wrong campaign stun.");
-                    if(lastArea!=battle.CurrentTick) areaSeen.Clear();
-                    lastArea=battle.CurrentTick; areaSeen.Add(t); stunned++;
+                    CampaignPlayerCheck.Require(e.Amount==1 && t.Level<=30 && t.StunRemaining>=1,"Wrong campaign stun.");
+                    if(lastArea!=battle.ArenaBattle.CurrentTick) areaSeen.Clear();
+                    lastArea=battle.ArenaBattle.CurrentTick; areaSeen.Add(t); stunned++;
                 }
                 if(e.SkillId==563 && e.Kind==BattleEventKind.Knockback)
                 {
-                    Require(e.Amount==52 && t.IsAlive,"Wrong campaign displacement.");
+                    CampaignPlayerCheck.Require(e.Amount==52 && t.IsAlive,"Wrong campaign displacement.");
                     moving=t; moveX=t.PositionX; moveY=t.PositionY; pushed++;
                 }
             }
@@ -81,7 +84,7 @@ namespace BattleArena.Verification
                 while(battle.Status==BattleStatus.Running && Time.realtimeSinceStartup<deadline)
                 {
                     yield return new WaitForEndOfFrame();
-                    if(!seenStun && areaSeen.Count>=2 && battle.CurrentTick-lastArea<15 && areaSeen.Any(t=>t.StunRemaining>.4f))
+                    if(!seenStun && areaSeen.Count>=2 && battle.ArenaBattle.CurrentTick-lastArea<15 && areaSeen.Any(t=>t.StunRemaining>.4f))
                     {
                         int marked=0;
                         for(int i=0;i<battle.Enemies.Count;i++)
@@ -91,25 +94,25 @@ namespace BattleArena.Verification
                             if(plate && plate.GetComponentsInChildren<Text>().Any(t=>t.name=="StunStatus" &&
                                 t.enabled && t.text=="Оглушение")) marked++;
                         }
-                        if(marked>=2) {Capture("stunning-502-circle.png"); seenStun=true;}
+                        if(marked>=2) {core.Capture("stunning-502-circle.png"); seenStun=true;}
                     }
                     if(!seenPush && moving!=null && moving.KnockbackLift>.2f &&
                         Vector2.Distance(new Vector2(moveX,moveY),new Vector2(moving.PositionX,moving.PositionY))>2)
                     {
-                        Capture("stunning-563-push.png"); seenPush=true;
+                        core.Capture("stunning-563-push.png"); seenPush=true;
                     }
                     if(seenStun && seenPush) Time.timeScale=3;
                 }
-                yield return AwaitButton("Campaign");
-                Require(seenStun && seenPush && battle.Status==BattleStatus.Victory && Saved().completedStages.Contains(14),
+                yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                CampaignPlayerCheck.Require(seenStun && seenPush && battle.Status==BattleStatus.Victory && core.Saved().completedStages.Contains(14),
                     "Missing on-screen stun, push or saved campaign victory.");
-                Capture("stunning-14-victory.png");
-                Debug.Log($"STUNNING_CAMPAIGN tick={battle.CurrentTick} stuns502={stunned} pushes563={pushed}");
+                core.Capture("stunning-14-victory.png");
+                Debug.Log($"STUNNING_CAMPAIGN tick={battle.ArenaBattle.CurrentTick} stuns502={stunned} pushes563={pushed}");
             }
             finally
             {
                 battle.EventRaised-=Observe; Time.timeScale=previousSpeed;
-                File.WriteAllLines(Path.Combine(folder,"stunning-14.tsv"),rows);
+                File.WriteAllLines(Path.Combine(core.folder,"stunning-14.tsv"),rows);
             }
         }
     }

@@ -28,13 +28,13 @@ namespace BattleArena.Verification
 
             var attacker = new ArenaParty { Members = new[] { Member(SteelTerror, 22), Member(8) } };
             var opposition = new ArenaParty { Members = targets.Select(id => Member(id)).ToArray() };
-            BattleSession Arena(bool right) => BattleSession.CreateArena(catalog,
+            BattleSession Arena(bool right) => global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,
                 right ? opposition : attacker, right ? attacker : opposition, 5733, 90, 30);
             var left = Arena(false);
             var replay = Arena(false);
             Strike(left, false, 22, 12000, false);
             Strike(replay, false, 22, 12000, false);
-            Require(left.ArenaStateHash() == replay.ArenaStateHash(), "same-seed combat hash");
+            Require(left.ArenaBattle.ArenaStateHash() == replay.ArenaBattle.ArenaStateHash(), "same-seed combat hash");
             Strike(Arena(true), true, 22, 4500, false);
             Strike(Arena(true), true, 22, 12000, true);
         }
@@ -81,19 +81,19 @@ namespace BattleArena.Verification
                 if (e.SkillId != Devour) return;
                 if (e.Kind == BattleEventKind.Attack)
                 {
-                    castTick = battle.CurrentTick;
+                    castTick = battle.ArenaBattle.CurrentTick;
                     Require(e.Actor == actor && e.Target == enemies[0], "caster and initial target");
                     return;
                 }
                 if (e.Kind != BattleEventKind.Heal && e.Kind != BattleEventKind.Damage) return;
-                Require(battle.CurrentTick == castTick + 26, "published animation marker");
+                Require(battle.ArenaBattle.CurrentTick == castTick + 26, "published animation marker");
                 if (e.Kind == BattleEventKind.Damage) { hit.Add(e.Target); lastDamage=e.Amount; }
                 else
                 {
                     Require(e.Target == actor && e.Actor == actor, "self-healing recipient");
                     if (e.IsLifeSteal)
                     {
-                        float fraction=BattleSession.LifeStealFraction(actor.GetAttribute("VAMPIREV"),skill.Number("vampirev_p"));
+                        float fraction=global::BattleArena.Combat.LifeStealPart.LifeStealFraction(actor.GetAttribute("VAMPIREV"),skill.Number("vampirev_p"));
                         Require(e.Amount<=Math.Round(lastDamage*fraction),"rating-based heal tracks Devour's actual damage");
                     }
                     healed.Add(e);

@@ -5,24 +5,26 @@ using System.Threading.Tasks;
 using BattleArena.Presentation;
 using BattleArena.Progression;
 using Cysharp.Threading.Tasks;
+using System.Linq;
 
 namespace BattleArena.Online
 {
-    public sealed partial class GuildScreenFlow : IDisposable
+    public sealed class GuildScreenFlow : IDisposable
     {
-        readonly CampaignView view;
-        readonly LocalGuildClient client;
-        readonly CampaignProgress progress;
-        GuildRecruitmentFeed feed;
-        float feedReadAt;
-        GuestIdentity player;
-        GuildInfo membership;
-        GuildInfo[] found = Array.Empty<GuildInfo>();
-        string searchTerm="";
-        GuildChatEntry[] chat = Array.Empty<GuildChatEntry>();
-        CancellationTokenSource chatSession;
-        bool visible, busy;
-        int generation, chatRead;
+        internal         readonly Func<HeroProgress,NetworkArenaHero> snapshot;
+        internal         readonly CampaignView view;
+        internal         readonly LocalGuildClient client;
+        internal         readonly CampaignProgress progress;
+        internal GuildRecruitmentFeed feed;
+        internal float feedReadAt;
+        internal GuestIdentity player;
+        internal GuildInfo membership;
+        internal GuildInfo[] found = Array.Empty<GuildInfo>();
+        internal string searchTerm="";
+        internal GuildChatEntry[] chat = Array.Empty<GuildChatEntry>();
+        internal CancellationTokenSource chatSession;
+        internal bool visible, busy;
+        internal int generation, chatRead;
 
         public GuildScreenFlow(CampaignView view, LocalGuildClient client, CampaignProgress progress,
             Func<HeroProgress,NetworkArenaHero> snapshot)
@@ -31,12 +33,12 @@ namespace BattleArena.Online
             this.client = client;
             this.progress = progress;
             this.snapshot = snapshot;
-            view.GuildExpeditionShopView.GuildShopProfile=progress.ReadGuildShopProfile;
+            view.GuildExpeditionShopView.GuildShopProfile=progress.GuildExpeditionStockComponent.ReadGuildShopProfile;
             view.GuildExpeditionShopView.GuildShopBuy=(batch,offer)=>visible && membership!=null && player?.guildId==membership.id &&
-                progress.BuyGuildExpeditionOffer(batch,offer);
-            view.GuildMercenaryView.GuildCampRequested+=RefreshCamp;
-            view.GuildMercenaryView.GuildSendMercenary+=PostHero;
-            view.GuildMercenaryView.GuildRecallMercenary+=RecallHero;
+                progress.GuildExpeditionStockComponent.BuyGuildExpeditionOffer(batch,offer);
+            view.GuildMercenaryView.GuildCampRequested+=GuildMercenaryFlow.RefreshCamp;
+            view.GuildMercenaryView.GuildSendMercenary+=GuildMercenaryFlow.PostHero;
+            view.GuildMercenaryView.GuildRecallMercenary+=GuildMercenaryFlow.RecallHero;
             view.GuildRecruitmentView.GuildRecruitmentRequested += FetchRecruitment;
             view.GuildRecruitmentView.GuildPublishRequested += Publish;
             view.GuildView.GuestRequested += Register;
@@ -65,6 +67,7 @@ namespace BattleArena.Online
         }
         public void Close() { visible = false; generation++; busy = false; chatSession?.Cancel(); chatSession?.Dispose(); chatSession=null; }
 
+        internal 
         async UniTaskVoid PollChat(CancellationToken cancel)
         {
             try
@@ -79,6 +82,7 @@ namespace BattleArena.Online
             catch(OperationCanceledException) { }
         }
 
+        internal 
         async Task LoadChat(string id,CancellationToken cancel)
         {
             GuildChatHistory reply;
@@ -100,14 +104,15 @@ namespace BattleArena.Online
             view.GuildChatView.GuildChatStatus("");
         }
 
-        void RequestChat() => FetchChat().Forget();
+        internal void RequestChat() => FetchChat().Forget();
 
+        internal 
         async UniTaskVoid FetchChat()
         {
             if(visible && membership!=null && chatSession!=null) await LoadChat(membership.id,chatSession.Token);
         }
 
-        void SendChat(string requestId,string text) => Request(async ()=>
+        internal void SendChat(string requestId,string text) => Request(async ()=>
         {
             var guild=membership;
             if(guild==null) return;
@@ -116,6 +121,7 @@ namespace BattleArena.Online
             chat=(await client.History(guild.id)).messages;
         }).Forget();
 
+        internal 
         async Task LoadMembership()
         {
             player = await client.Me();
@@ -130,90 +136,93 @@ namespace BattleArena.Online
             var order = progress.Profile.guildRecruitmentOrder;
             if (!string.IsNullOrEmpty(order?.requestId) && order.guestId == player.id) await Submit(order);
             if (view.GuildRecruitmentView.IsGuildRecruitmentOpen) await LoadRecruitment();
-            if(view.GuildMercenaryView.IsCampOpen && membership!=null) await LoadCamp();
+            if(view.GuildMercenaryView.IsCampOpen && membership!=null) await GuildMercenaryFlow.LoadCamp();
         }
 
+        internal 
         async Task LoadRecruitment()
         {
-            feed = await client.Recruitment();
+            feed = await client.RecruitmentPart.Recruitment();
             feedReadAt = UnityEngine.Time.realtimeSinceStartup;
         }
 
-        void FetchRecruitment() => Request(LoadRecruitment).Forget();
+        internal void FetchRecruitment() => Request(LoadRecruitment).Forget();
 
+        internal 
         async Task Submit(GuildRecruitmentOrder order)
         {
             try
             {
-                var receipt = await client.Publish(order);
+                var receipt = await client.RecruitmentPart.Publish(order);
                 if (receipt.requestId != order.requestId || receipt.publisherId != order.guestId || receipt.guildId != order.guildId)
                     throw new InvalidOperationException("Сервер прислал неподходящее подтверждение. Обновите окно.");
-                progress.SettleRecruitment(order.requestId, false);
+                progress.GuildRecruitmentWallet.SettleRecruitment(order.requestId, false);
             }
             catch (GuildServiceFailure error) when (error.Code == "guild_not_found" ||
                 (error.Code ?? "").StartsWith("recruitment_", StringComparison.Ordinal))
             {
-                progress.SettleRecruitment(order.requestId, true);
+                progress.GuildRecruitmentWallet.SettleRecruitment(order.requestId, true);
                 throw;
             }
         }
 
-        void Publish(string[] tags) => Request(async () =>
+        internal void Publish(string[] tags) => Request(async () =>
         {
             if (player == null || membership?.leaderId != player.id) return;
-            var order = progress.ReserveRecruitment(player.id, membership.id, tags);
+            var order = progress.GuildRecruitmentWallet.ReserveRecruitment(player.id, membership.id, tags);
             await Submit(order);
             view.GuildRecruitmentView.FinishGuildRecruitment();
             await LoadRecruitment();
         }).Forget();
 
-        void Refresh() => Request(async () =>
+        internal void Refresh() => Request(async () =>
         {
             if (client.HasIdentity) await LoadMembership();
         }).Forget();
-        void Register(string name) => Request(async () =>
+        internal void Register(string name) => Request(async () =>
         {
             if (string.IsNullOrWhiteSpace(name)) throw new InvalidOperationException("Введите имя игрока.");
             await client.Register(name.Trim());
             await LoadMembership();
         }).Forget();
-        void Search(string term) => Request(async () =>
+        internal void Search(string term) => Request(async () =>
         {
             searchTerm=term??"";
             found=(await client.Search(searchTerm)).guilds;
         }).Forget();
-        void Preview(string id) => Request(async () => view.GuildEntryView.CompleteGuildPreview(await client.Details(id))).Forget();
-        void ReviewApplication(string requestId,bool accept) => Request(async () =>
+        internal void Preview(string id) => Request(async () => view.GuildEntryView.CompleteGuildPreview(await client.Details(id))).Forget();
+        internal void ReviewApplication(string requestId,bool accept) => Request(async () =>
         {
             if(membership==null || membership.leaderId!=player?.id) return;
             membership=await client.ReviewApplication(membership.id,requestId,accept);
             chat=(await client.History(membership.id)).messages;
         }).Forget();
-        void Create(string name,string description,int background,int emblem,string region,int entryType,int minFame) => Request(async () =>
+        internal void Create(string name,string description,int background,int emblem,string region,int entryType,int minFame) => Request(async () =>
         {
             if (string.IsNullOrWhiteSpace(name)) throw new InvalidOperationException("Введите название гильдии.");
             await client.Create(name.Trim(),description,background,emblem,region,entryType,minFame);
             await LoadMembership();
         }).Forget();
-        void EditGuild(string name,string description,int background,int emblem,string region,int entryType,int minFame) => Request(async () =>
+        internal void EditGuild(string name,string description,int background,int emblem,string region,int entryType,int minFame) => Request(async () =>
         {
             if(membership==null || membership.leaderId!=player?.id) return;
             membership=await client.EditGuild(membership.id,name,description,background,emblem,region,entryType,minFame);
             view.GuildEntryView.EndGuildEditor();
         }).Forget();
-        void Join(string id) => Request(async () =>
+        internal void Join(string id) => Request(async () =>
         {
             var reply=await client.Join(id);
             view.GuildEntryView.CompleteGuildPreview(reply);
             await LoadMembership();
         }).Forget();
-        void Leave() => Request(async () =>
+        internal void Leave() => Request(async () =>
         {
             if (membership == null) return;
             await client.Leave(membership.id);
             await LoadMembership();
         }).Forget();
 
+        internal 
         async UniTaskVoid Request(Func<Task> work)
         {
             if (busy || !visible) return;
@@ -231,7 +240,7 @@ namespace BattleArena.Online
             Draw(message,false);
         }
 
-        void Draw(string message, bool loading) =>
+        internal void Draw(string message, bool loading) =>
             view.GuildView.ShowGuilds(player, membership, found, chat, feed, feedReadAt, progress.Profile.gems, message, loading);
 
         public void Dispose()
@@ -239,9 +248,9 @@ namespace BattleArena.Online
             Close();
             view.GuildExpeditionShopView.GuildShopProfile=null;
             view.GuildExpeditionShopView.GuildShopBuy=null;
-            view.GuildMercenaryView.GuildCampRequested-=RefreshCamp;
-            view.GuildMercenaryView.GuildSendMercenary-=PostHero;
-            view.GuildMercenaryView.GuildRecallMercenary-=RecallHero;
+            view.GuildMercenaryView.GuildCampRequested-=GuildMercenaryFlow.RefreshCamp;
+            view.GuildMercenaryView.GuildSendMercenary-=GuildMercenaryFlow.PostHero;
+            view.GuildMercenaryView.GuildRecallMercenary-=GuildMercenaryFlow.RecallHero;
             view.GuildRecruitmentView.GuildRecruitmentRequested -= FetchRecruitment;
             view.GuildRecruitmentView.GuildPublishRequested -= Publish;
             view.GuildView.GuestRequested -= Register;
@@ -256,5 +265,7 @@ namespace BattleArena.Online
             view.GuildView.GuildSendRequested -= SendChat;
             view.GuildView.GuildChatRequested -= RequestChat;
         }
+[System.NonSerialized] GuildMercenaryFlow guildMercenaryFlowComponent;
+internal GuildMercenaryFlow GuildMercenaryFlow => guildMercenaryFlowComponent ??= new GuildMercenaryFlow(this);
     }
 }

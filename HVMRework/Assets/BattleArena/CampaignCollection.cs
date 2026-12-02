@@ -48,7 +48,7 @@ namespace BattleArena
                 owned.TryGetValue(id, out var hero);
                 if (hero==null && (entry.Status!=0 || now<entry.UnlockedAt)) continue;
                 long stones = profile.GetItemCount(entry.SoulStoneId);
-                bool priced = CampaignProgress.TryGetHeroPurchase(profile, id, out var quote);
+                bool priced = global::BattleArena.Progression.HeroRecruitment.TryGetHeroPurchase(profile, id, out var quote);
                 var card = new CollectionCard
                 {
                     Id=id, Name=fighter.DisplayName, Portrait=OwnedHeroPortrait(id), Owned=hero!=null,
@@ -63,8 +63,8 @@ namespace BattleArena
                     card.Equipment=ReadEquipment(hero);
                     card.Hints=new RosterGearHint[6];
                     foreach(var slot in card.Equipment)
-                        card.Hints[slot.Slot]=core.progress.GetRosterGearHint(hero,slot.ItemId,slot.Worn,FindItem);
-                    card.Notify|=card.Hints.Contains(RosterGearHint.Equip) || core.progress.GetRankPromotion(id).CanPromote;
+                        card.Hints[slot.Slot]=core.progress.RosterEquipment.GetRosterGearHint(hero,slot.ItemId,slot.Worn,FindItem);
+                    card.Notify|=card.Hints.Contains(RosterGearHint.Equip) || core.progress.HeroRankPromotionComponent.GetRankPromotion(id).CanPromote;
                     card.SkillUpgrade=!card.Notify && core.CampaignSkillDetails.CollectionSkills(fighter).Any(s=>s.CanTrain);
                 }
                 cards.Add(card);
@@ -90,7 +90,7 @@ namespace BattleArena
             var player=core.progress.Profile;
             if (hero==null || !items.TryGetEquipment(hero.unitId,hero.rank,out var rank)) return Array.Empty<EquipmentCell>();
             var gear = new List<EquipmentCell>();
-            var enchantmentLevels=hero.GetEnchantmentLevels();
+            var enchantmentLevels=hero.EquipmentEnchantingComponent.GetEnchantmentLevels();
             for (int slot = 0; slot < rank.ItemIds.Length; slot++)
             {
                 if (!items.TryGetItem(rank.ItemIds[slot], out var item)) continue;
@@ -120,7 +120,7 @@ namespace BattleArena
             var hero=profile.Hero(id);
             HeroAppearanceCatalog.Load().TryGetHero(id,out var looks);
             displayedStars=hero?.stars ?? 0;
-            bool priced=CampaignProgress.TryGetHeroPurchase(profile,id,out var quote);
+            bool priced=global::BattleArena.Progression.HeroRecruitment.TryGetHeroPurchase(profile,id,out var quote);
             long stones=profile.GetItemCount(entry.SoulStoneId);
             var source=priced ? CampaignQuestCatalog.Load().FindByRewardItem(quote.SoulStoneId)
                 .FirstOrDefault(q=>profile.claimedCampaignQuests?.Contains(q.Id)!=true) : null;
@@ -132,7 +132,7 @@ namespace BattleArena
             }
             var detail=new CollectionDetail
             {
-                ShowWardrobe=profile.CanViewHeroWardrobe,
+                ShowWardrobe=profile.HeroAppearanceProgressComponent.CanViewHeroWardrobe,
                 HasRuneTree=fighter.UnitFields.TryGetText("rune_tree",out string runeTree) && !string.IsNullOrEmpty(runeTree),
                 OpenRuneBag=()=>
                 {
@@ -143,11 +143,11 @@ namespace BattleArena
                     core.CampaignBag.ShowBag(0);
                 },
                 Id=id, Name=fighter.DisplayName, Portrait=OwnedHeroPortrait(id), Tags=HeroSkillDetails.ReadTags(fighter),
-                ActiveLook=hero?.CurrentAppearance(looks),CanWearLook=key=>hero!=null && hero.CanWear(looks,key),
+                ActiveLook=hero?.HeroProgressHeroAppearanceProgress.CurrentAppearance(looks),CanWearLook=key=>hero!=null && hero.HeroProgressHeroAppearanceProgress.CanWear(looks,key),
                 WearLook=key=>
                 {
                     if(core.current!=CampaignGameScreen.CollectionHero || collectionHero!=id) return;
-                    try { core.progress.WearHeroAppearance(id,key); ShowCollectionHero(id,onReturn); }
+                    try { core.progress.HeroAppearanceProgress.WearHeroAppearance(id,key); ShowCollectionHero(id,onReturn); }
                     catch(InvalidOperationException error) { core.ShowError(error); }
                 },
                 Status=hero==null ? "Герой не получен" : $"Уровень {hero.level}  ·  Ранг {hero.rank}  ·  {hero.stars} ★",
@@ -160,7 +160,7 @@ namespace BattleArena
                 TagKeys=GetCollectionTagKeys(fighter),
                 Summary=CollectionSummary(fighter,entry.GetLevel),
                 Overview=hero==null?null:core.CampaignHeroOverview.ReadHeroOverview(fighter,hero),
-                CanPromote=hero!=null && core.progress.GetRankPromotion(id).CanPromote,
+                CanPromote=hero!=null && core.progress.HeroRankPromotionComponent.GetRankPromotion(id).CanPromote,
                 ReadParameters=hero==null?null:()=>core.CampaignHeroDetails.ReadHeroParameterSummary(id),
                 Price=priced ? $"Кванты   {stones} / {quote.StonesRequired}" : "Достигнут предел звёзд",
                 Source=source==null ? "" : $"«{source.Title}»  ·  {source.StageName}",
@@ -168,7 +168,7 @@ namespace BattleArena
                 Cost=priced ? quote.GoldRequired : 0,
                 CanPurchase=priced && stones>=quote.StonesRequired && profile.coins>=quote.GoldRequired
             };
-            if (hero!=null && profile.HeroRelicsAvailable) core.CampaignBagRelics.ConfigureHeroRelics(detail,hero,()=>ShowCollectionHero(id,onReturn));
+            if (hero!=null && profile.HeroRelicProgressComponent.HeroRelicsAvailable) core.CampaignBagRelics.ConfigureHeroRelics(detail,hero,()=>ShowCollectionHero(id,onReturn));
             core.view.CollectionView.ShowCollectionHero(detail, () =>
             {
                 if (hero==null) return;
@@ -210,10 +210,10 @@ namespace BattleArena
 
         internal bool UsesStarterAppearance(int id)
         {
-            if(!HeroProgress.HasStarterCostume(id)) return false;
+            if(!global::BattleArena.Progression.HeroProgressHeroAppearanceProgress.HasStarterCostume(id)) return false;
             var hero=core.progress.Profile.Hero(id);
             return hero!=null && HeroAppearanceCatalog.Load().TryGetHero(id,out var set) &&
-                hero.CurrentAppearance(set)!=set.baseKey;
+                hero.HeroProgressHeroAppearanceProgress.CurrentAppearance(set)!=set.baseKey;
         }
 
         internal 
@@ -260,8 +260,8 @@ namespace BattleArena
         {
             try
             {
-                if (!CampaignProgress.TryGetHeroPurchase(core.progress.Profile,collectionHero,out var price)) return;
-                core.progress.PurchaseHero(collectionHero,oldStars);
+                if (!global::BattleArena.Progression.HeroRecruitment.TryGetHeroPurchase(core.progress.Profile,collectionHero,out var price)) return;
+                core.progress.HeroRecruitment.PurchaseHero(collectionHero,oldStars);
                 if(core.rewardSound) core.sound.PlayOneShot(core.rewardSound,.45f);
                 core.CampaignHeroDetails.ShowHeroSheet(oldStars==0?HeroSheetMode.Summoned:HeroSheetMode.Evolved,oldStars,price);
             }

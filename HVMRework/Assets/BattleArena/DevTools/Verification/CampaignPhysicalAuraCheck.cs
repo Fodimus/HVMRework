@@ -12,15 +12,17 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignPhysicalAuraCheck
     {
-        static readonly int[] PhysicalAuraTeam = { 2, 31, 4, 501, 687 };
 
-        void PreparePhysicalAuraCheck()
+        readonly CampaignPlayerCheck core;
+        internal CampaignPhysicalAuraCheck(CampaignPlayerCheck core) => this.core = core;
+
+        internal void PreparePhysicalAuraCheck()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
-            PrepareCombatEnergyCheck();
-            var store = ProfileStores.OpenJourney(folder, () => throw new InvalidDataException("Stage 39 fixture missing."));
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
+            core.CampaignCombatEnergyCheck.PrepareCombatEnergyCheck();
+            var store = ProfileStores.OpenJourney(core.folder, () => throw new InvalidDataException("Stage 39 fixture missing."));
             store.Change(p =>
             {
                 foreach (int id in new[] { 2, 31, 4 })
@@ -36,35 +38,35 @@ namespace BattleArena.Verification
                     hero.trainedSkills.RemoveAll(s => s.skillId == skill);
                     hero.trainedSkills.Add(new LearnedSkill { skillId = skill, level = id == 2 ? 41 : 42 });
                 }
-                p.SetTeam(PhysicalAuraTeam);
+                p.SetTeam(CampaignPlayerCheck.PhysicalAuraTeam);
             });
         }
 
-        IEnumerator RunPhysicalAuraCheck()
+        internal IEnumerator RunPhysicalAuraCheck()
         {
             Application.runInBackground = true;
             CombatPhysicalAuraCheck.Run();
-            yield return AwaitButton("NextChapter");
-            var profile = Saved();
-            Require(profile.team.SequenceEqual(PhysicalAuraTeam) && !profile.completedStages.Contains(39), "Expected fresh physical-aura fixture.");
-            Click("NextChapter");
-            yield return AwaitButton("Stage39");
-            Click("Stage39");
-            yield return AwaitButton("StartBattle");
-            Click("StartBattle");
-            var battle = FindFirstObjectByType<CampaignGame>()?.battle;
-            Require(battle != null && !battle.IsArena && Saved().attempt?.stageId == 39 &&
-                battle.Heroes.Select(f => f.UnitId).SequenceEqual(PhysicalAuraTeam) &&
+            yield return CampaignPlayerCheck.AwaitButton("NextChapter");
+            var profile = core.Saved();
+            CampaignPlayerCheck.Require(profile.team.SequenceEqual(CampaignPlayerCheck.PhysicalAuraTeam) && !profile.completedStages.Contains(39), "Expected fresh physical-aura fixture.");
+            CampaignPlayerCheck.Click("NextChapter");
+            yield return CampaignPlayerCheck.AwaitButton("Stage39");
+            CampaignPlayerCheck.Click("Stage39");
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle");
+            CampaignPlayerCheck.Click("StartBattle");
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            CampaignPlayerCheck.Require(battle != null && !battle.ArenaBattle.IsArena && core.Saved().attempt?.stageId == 39 &&
+                battle.Heroes.Select(f => f.UnitId).SequenceEqual(CampaignPlayerCheck.PhysicalAuraTeam) &&
                 battle.Heroes.All(f => f.PhysicalAttackAuraBonus == 332) && battle.Enemies.All(f => f.PhysicalAttackAuraBonus == 0),
                 "Stage did not apply its two trained sources to the five allies.");
 
             var campaign = CampaignCatalog.Load();
-            Require(campaign.TryGetStage(39, out var stage), "Missing stage 39.");
+            CampaignPlayerCheck.Require(campaign.TryGetStage(39, out var stage), "Missing stage 39.");
             var loneRaven = new BattleSession(FighterCatalog.Load(), campaign, stage, new[] { 4 },
                 _ => 42, _ => Array.Empty<int>(), _ => 1, (_, skill) => profile.Hero(4).SkillLevelOverride(skill), _ => 1).Heroes[0];
             float original = loneRaven.GetAttribute("PHYSICAL_DAMAGE");
             var raven = battle.Heroes[2];
-            Require(Math.Abs(raven.GetAttribute("PHYSICAL_DAMAGE") - original - 332) < .002f, "Incorrect effective physical attack.");
+            CampaignPlayerCheck.Require(Math.Abs(raven.GetAttribute("PHYSICAL_DAMAGE") - original - 332) < .002f, "Incorrect effective physical attack.");
             var rows = new List<string> { "tick\twave\ttarget\tattackWithoutAuras\tauraBonus\tarmorAfterPenetration\tbefore\tprediction\tactual" };
             bool verified = false, advanced = false;
             string failure = null;
@@ -79,7 +81,7 @@ namespace BattleArena.Verification
                 float baseline = Mathf.Round(original * 100 / (100 + armor));
                 float prediction = Mathf.Round((original + 332) * 100 / (100 + armor));
                 rows.Add(FormattableString.Invariant(
-                    $"{battle.CurrentTick}\t{battle.WaveNumber}\t{e.Target.UnitId}\t{original:R}\t332\t{armor:R}\t{baseline}\t{prediction}\t{e.Amount}"));
+                    $"{battle.ArenaBattle.CurrentTick}\t{battle.WaveNumber}\t{e.Target.UnitId}\t{original:R}\t332\t{armor:R}\t{baseline}\t{prediction}\t{e.Amount}"));
                 if (e.Amount != prediction || prediction <= baseline) failure = "Recorded Raven hit differs from independent physical damage calculation.";
                 else verified = true;
             }
@@ -92,27 +94,27 @@ namespace BattleArena.Verification
                 bool captured = false;
                 while (battle.Status == BattleStatus.Running && Time.realtimeSinceStartup < deadline)
                 {
-                    if (failure != null) Require(false, failure);
+                    if (failure != null) CampaignPlayerCheck.Require(false, failure);
                     if (verified && !captured)
                     {
                         yield return new WaitForEndOfFrame();
-                        Capture("aura-01-confirmed-hit.png");
+                        core.Capture("aura-01-confirmed-hit.png");
                         captured = true;
                     }
                     yield return null;
                 }
-                yield return AwaitButton("Campaign");
-                Require(failure == null && verified && advanced && captured && battle.Status == BattleStatus.Victory &&
-                    Saved().completedStages.Contains(39) && !CampaignProgress.Pending(Saved()), failure ?? "Missing hit, wave or saved win.");
+                yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                CampaignPlayerCheck.Require(failure == null && verified && advanced && captured && battle.Status == BattleStatus.Victory &&
+                    core.Saved().completedStages.Contains(39) && !CampaignProgress.Pending(core.Saved()), failure ?? "Missing hit, wave or saved win.");
                 yield return new WaitForEndOfFrame();
-                Capture("aura-02-victory.png");
+                core.Capture("aura-02-victory.png");
                 Debug.Log("PHYSICAL_AURA_CAMPAIGN stage=39 " + rows[1]);
             }
             finally
             {
                 Time.timeScale = speed;
                 battle.EventRaised -= Observe;
-                File.WriteAllLines(Path.Combine(folder, "physical-aura-hits.tsv"), rows);
+                File.WriteAllLines(Path.Combine(core.folder, "physical-aura-hits.tsv"), rows);
             }
         }
     }

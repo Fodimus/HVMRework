@@ -5,37 +5,40 @@ using BattleArena.Dungeon;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class DungeonProgressComponent
     {
-        public long dungeonCoins;
-        public DungeonLedger dungeon;
-        public int DungeonFloorNumber => Math.Max(1, dungeon?.floor ?? 0);
-        public int DungeonClearedThrough => DungeonFloorNumber - 1 + (dungeon?.floorCleared == true ? 1 : 0);
-        public bool DungeonMilestoneClaimed(int floor) => dungeon?.claimedMilestones?.Contains(floor) == true;
-        public int DungeonRevision => dungeon?.revision ?? 0;
-        public float DungeonHeroHealthFraction(int id) => dungeon?.heroes?.Find(h=>h.id==id)?.healthFraction ?? 1f;
-        public float DungeonHeroEnergy(int id) => dungeon?.heroes?.Find(h=>h.id==id)?.energy ?? 0f;
+
+        readonly PlayerJourney core;
+        internal DungeonProgressComponent(PlayerJourney core) => this.core = core;
+        public int DungeonFloorNumber => Math.Max(1, core.dungeon?.floor ?? 0);
+        public int DungeonClearedThrough => DungeonFloorNumber - 1 + (core.dungeon?.floorCleared == true ? 1 : 0);
+        public bool DungeonMilestoneClaimed(int floor) => core.dungeon?.claimedMilestones?.Contains(floor) == true;
+        public int DungeonRevision => core.dungeon?.revision ?? 0;
+        public float DungeonHeroHealthFraction(int id) => core.dungeon?.heroes?.Find(h=>h.id==id)?.healthFraction ?? 1f;
+        public float DungeonHeroEnergy(int id) => core.dungeon?.heroes?.Find(h=>h.id==id)?.energy ?? 0f;
         public int[] DungeonSelectedTeam =>
-            ((dungeon?.hasTeam==true ? dungeon.team : team) ?? Array.Empty<int>()).Where(id=>DungeonHeroHealthFraction(id)>0).ToArray();
+            ((core.dungeon?.hasTeam==true ? core.dungeon.team : core.team) ?? Array.Empty<int>()).Where(id=>DungeonHeroHealthFraction(id)>0).ToArray();
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class DungeonProgress
     {
-        public const int DungeonResetPrice = 100;
-        const long DungeonResetBoundary = 19 * 60 * 60;
-        static long DungeonDay(long unix) => (unix-DungeonResetBoundary)/86400;
-        static int DungeonRefreshCost(DungeonLedger state,long unix) =>
-            state!=null && state.lastResetDay>0 && DungeonDay(unix)>state.lastResetDay ? 0 : DungeonResetPrice;
-        public int DungeonResetCost => DungeonRefreshCost(Profile.dungeon,UnixNow);
+
+        readonly CampaignProgress core;
+        internal DungeonProgress(CampaignProgress core) => this.core = core;
+        internal         static long DungeonDay(long unix) => (unix-CampaignProgress.DungeonResetBoundary)/86400;
+        internal         static int DungeonRefreshCost(DungeonLedger state,long unix) =>
+            state!=null && state.lastResetDay>0 && DungeonDay(unix)>state.lastResetDay ? 0 : CampaignProgress.DungeonResetPrice;
+        public int DungeonResetCost => DungeonRefreshCost(core.Profile.dungeon,core.UnixNow);
         public long DungeonNextFreeResetUnix
         {
             get
             {
-                long now=UnixNow;
-                return DungeonRefreshCost(Profile.dungeon,now)==0 ? now : (DungeonDay(now)+1)*86400+DungeonResetBoundary;
+                long now=core.UnixNow;
+                return DungeonRefreshCost(core.Profile.dungeon,now)==0 ? now : (DungeonDay(now)+1)*86400+CampaignProgress.DungeonResetBoundary;
             }
         }
 
+        internal 
         static DungeonFloor DungeonFloorData(int number)
         {
             if (!DungeonCatalog.Load().TryGetFloor(number,out var floor))
@@ -45,10 +48,10 @@ namespace BattleArena.Progression
 
         public void SelectDungeonTeam(IReadOnlyList<int> team)
         {
-            Profile=store.Change(p =>
+            core.Profile=core.store.Change(p =>
             {
-                if (Pending(p) || p.teamLevel<DungeonCatalog.Load().RequiredTeamLevel || team==null ||
-                    team.Count>5 || team.Distinct().Count()!=team.Count || team.Any(id=>p.Hero(id)==null || p.DungeonHeroHealthFraction(id)<=0))
+                if (CampaignProgress.Pending(p) || p.teamLevel<DungeonCatalog.Load().RequiredTeamLevel || team==null ||
+                    team.Count>5 || team.Distinct().Count()!=team.Count || team.Any(id=>p.Hero(id)==null || p.DungeonProgressComponent.DungeonHeroHealthFraction(id)<=0))
                     throw new InvalidOperationException("Этот состав недоступен для Подземелья.");
                 p.dungeon ??= new DungeonLedger();
                 p.dungeon.hasTeam=true;
@@ -59,33 +62,33 @@ namespace BattleArena.Progression
         public StageAttempt EnterDungeon(int floor)
         {
             var definition=DungeonFloorData(floor);
-            Profile=store.Change(p =>
+            core.Profile=core.store.Change(p =>
             {
-                if (Pending(p))
+                if (CampaignProgress.Pending(p))
                 {
                     if (p.attempt.Kind==StageAttemptKind.Dungeon && p.attempt.stageId==floor) return;
                     throw new InvalidOperationException("Сначала завершите начатый бой.");
                 }
-                if (p.teamLevel<DungeonCatalog.Load().RequiredTeamLevel || floor!=p.DungeonFloorNumber ||
+                if (p.teamLevel<DungeonCatalog.Load().RequiredTeamLevel || floor!=p.DungeonProgressComponent.DungeonFloorNumber ||
                     p.dungeon?.floorCleared==true)
                     throw new InvalidOperationException("Этот этаж сейчас недоступен.");
-                var chosen=p.DungeonSelectedTeam;
+                var chosen=p.DungeonProgressComponent.DungeonSelectedTeam;
                 if (chosen.Length==0 || chosen.Length>5 || chosen.Distinct().Count()!=chosen.Length ||
                     chosen.Any(id=>p.Hero(id)==null))
                     throw new InvalidOperationException("Выберите героев для боя.");
-                Regenerate(p);
+                core.Regenerate(p);
                 if (p.energy<definition.EnergyCost) throw new InvalidOperationException("Недостаточно энергии.");
                 p.dungeon ??= new DungeonLedger();
                 p.dungeon.floor=floor;
-                if (p.dungeon.lastResetDay<=0) p.dungeon.lastResetDay=DungeonDay(UnixNow);
+                if (p.dungeon.lastResetDay<=0) p.dungeon.lastResetDay=DungeonDay(core.UnixNow);
                 p.dungeon.hasTeam=true;
                 p.dungeon.team=chosen;
                 p.energy-=definition.EnergyCost;
-                p.RecordIntroSpend(7,definition.EnergyCost);
+                p.IntroQuestProgressComponent.RecordIntroSpend(7,definition.EnergyCost);
                 p.attempt=new StageAttempt {kind=StageAttemptKind.Dungeon,stageId=floor,token=Guid.NewGuid().ToString("N"),
                     energyPaid=definition.EnergyCost,team=(int[])chosen.Clone()};
             });
-            return Profile.attempt;
+            return core.Profile.attempt;
         }
 
         public DungeonBattleResult FinishDungeon(int floor,string token,bool victory,IReadOnlyList<float> enemyHealth,
@@ -94,15 +97,15 @@ namespace BattleArena.Progression
         {
             var definition=DungeonFloorData(floor);
             DungeonBattleResult result=null;
-            Profile=store.Change(p =>
+            core.Profile=core.store.Change(p =>
             {
                 var ledger=p.dungeon;
-                if (!Pending(p) && !string.IsNullOrEmpty(token) && ledger?.lastBattle?.token==token && ledger.lastBattle.floor==floor)
+                if (!CampaignProgress.Pending(p) && !string.IsNullOrEmpty(token) && ledger?.lastBattle?.token==token && ledger.lastBattle.floor==floor)
                 {
                     result=ledger.lastBattle;
                     return;
                 }
-                if (!Pending(p) || p.attempt.Kind!=StageAttemptKind.Dungeon || p.attempt.stageId!=floor ||
+                if (!CampaignProgress.Pending(p) || p.attempt.Kind!=StageAttemptKind.Dungeon || p.attempt.stageId!=floor ||
                     p.attempt.token!=token || ledger==null || ledger.floor!=floor || ledger.floorCleared)
                     throw new InvalidOperationException("Попытка Подземелья уже закрыта.");
                 int count=definition.Stage.Waves.Sum(w=>w.Enemies.Length);
@@ -135,8 +138,8 @@ namespace BattleArena.Progression
                 result=new DungeonBattleResult {floor=floor,token=token,victory=victory,damage=(float)dealt,progress=(float)fraction,
                     coins=delta,teamExperience=victory?definition.TeamExperience:0};
                 SaveDungeonHeroes(p,heroHealth,heroMaxHealth,heroEnergy);
-                p.RecordDailyQuestEvent(CurrentQuestDay, Quests.DailyQuestCatalog.DungeonBattles);
-                p.RecordIntroDungeonBattle();
+                p.DailyQuestProgressComponent.RecordDailyQuestEvent(core.DailyQuestProgress.CurrentQuestDay, Quests.DailyQuestCatalog.DungeonBattles);
+                p.IntroQuestProgressComponent.RecordIntroDungeonBattle();
                 p.dungeonCoins=checked(p.dungeonCoins+delta);
                 ledger.floorCoinsEarned+=delta;
                 ledger.enemyHealth=remaining;
@@ -146,7 +149,7 @@ namespace BattleArena.Progression
                     ledger.floorCleared=true;
                     ledger.chestRewards=DungeonCatalog.RollFloorChests(definition,unchecked((int)Convert.ToUInt32(token.Substring(0,8),16)));
                     if (ledger.chestRewards?.Length!=3) throw new InvalidOperationException("Нужны три награды этажа.");
-                    GrantTeamExperience(p,result.teamExperience);
+                    core.GrantTeamExperience(p,result.teamExperience);
                 }
                 else
                 {
@@ -160,6 +163,7 @@ namespace BattleArena.Progression
             return result;
         }
 
+        internal 
         static void SaveDungeonHeroes(PlayerJourney p,IReadOnlyList<float> health,IReadOnlyList<float> maxHealth,
             IReadOnlyList<float> energy)
         {
@@ -179,25 +183,25 @@ namespace BattleArena.Progression
                 hero.healthFraction=hp/max;
                 hero.energy=hp>0 ? mp : 0;
             }
-            p.dungeon.team=p.DungeonSelectedTeam;
+            p.dungeon.team=p.DungeonProgressComponent.DungeonSelectedTeam;
         }
 
         public void ResetDungeonFloor(int floor,int expectedRevision,int expectedCost=-1)
         {
-            Profile=store.Change(p =>
+            core.Profile=core.store.Change(p =>
             {
                 var s=p.dungeon;
-                if (Pending(p) || s==null || s.floor!=floor || s.floorCleared || s.revision!=expectedRevision ||
+                if (CampaignProgress.Pending(p) || s==null || s.floor!=floor || s.floorCleared || s.revision!=expectedRevision ||
                     p.teamLevel<DungeonCatalog.Load().RequiredTeamLevel)
                     throw new InvalidOperationException("Этаж изменился. Откройте подтверждение заново.");
                 // The web timer points to 19:00 UTC. The Unity port makes that refresh optional,
                 // so passing the boundary cannot erase saved damage or spend the free refresh.
-                long now=UnixNow;
+                long now=core.UnixNow;
                 int cost=DungeonRefreshCost(s,now);
                 if (expectedCost>=0 && cost!=expectedCost) throw new InvalidOperationException("Цена обновления изменилась.");
                 if (p.gems<cost) throw new InvalidOperationException("Недостаточно кристаллов.");
                 p.gems-=cost;
-                if (cost>0) p.RecordIntroSpend(22,cost);
+                if (cost>0) p.IntroQuestProgressComponent.RecordIntroSpend(22,cost);
                 s.lastResetDay=DungeonDay(now);
                 s.heroes=null;
                 s.enemyHealth=null;
@@ -210,10 +214,10 @@ namespace BattleArena.Progression
         {
             var definition=DungeonFloorData(floor);
             DungeonReward reward=null;
-            Profile=store.Change(p =>
+            core.Profile=core.store.Change(p =>
             {
                 var ledger=p.dungeon;
-                if (Pending(p) || ledger==null || !ledger.floorCleared || ledger.floor!=floor ||
+                if (CampaignProgress.Pending(p) || ledger==null || !ledger.floorCleared || ledger.floor!=floor ||
                     index<0 || index>2 || ledger.chestRewards?.Length!=3)
                     throw new InvalidOperationException("Этот сундук сейчас недоступен.");
                 int bit=1<<index;
@@ -227,7 +231,7 @@ namespace BattleArena.Progression
                 if (p.gems<cost) throw new InvalidOperationException("Недостаточно кристаллов.");
                 ApplyDungeonReward(p,reward);
                 p.gems-=cost;
-                if (cost>0) p.RecordIntroSpend(22,cost);
+                if (cost>0) p.IntroQuestProgressComponent.RecordIntroSpend(22,cost);
                 ledger.openedChests|=bit;
             });
             return reward;
@@ -236,10 +240,10 @@ namespace BattleArena.Progression
         public int AdvanceDungeon(int floor)
         {
             var next=checked(floor+1);
-            Profile=store.Change(p =>
+            core.Profile=core.store.Change(p =>
             {
                 var ledger=p.dungeon;
-                if (Pending(p) || ledger==null || !ledger.floorCleared || ledger.floor!=floor || ledger.openedChests==0)
+                if (CampaignProgress.Pending(p) || ledger==null || !ledger.floorCleared || ledger.floor!=floor || ledger.openedChests==0)
                     throw new InvalidOperationException("Завершите этаж и откройте бесплатный сундук.");
                 ledger.floor=next;
                 ledger.floorCleared=false;
@@ -260,10 +264,10 @@ namespace BattleArena.Progression
         {
             if (!DungeonCatalog.Load().TryGetMilestone(floor,out var rewards))
                 throw new InvalidOperationException("Для этого рубежа нет награды.");
-            Profile=store.Change(p =>
+            core.Profile=core.store.Change(p =>
             {
-                if (Pending(p) || floor>p.DungeonClearedThrough || rewards==null || rewards.Length==0 ||
-                    p.DungeonMilestoneClaimed(floor))
+                if (CampaignProgress.Pending(p) || floor>p.DungeonProgressComponent.DungeonClearedThrough || rewards==null || rewards.Length==0 ||
+                    p.DungeonProgressComponent.DungeonMilestoneClaimed(floor))
                     throw new InvalidOperationException("Награда рубежа недоступна или уже получена.");
                 foreach (var prize in rewards) ApplyDungeonReward(p,prize);
                 (p.dungeon.claimedMilestones ??= new List<int>()).Add(floor);
@@ -271,6 +275,7 @@ namespace BattleArena.Progression
             return rewards;
         }
 
+        internal 
         static void ApplyDungeonReward(PlayerJourney p,DungeonReward reward)
         {
             if (reward==null || reward.Amount<=0) throw new InvalidOperationException("Неверная награда Подземелья.");

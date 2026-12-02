@@ -38,7 +38,7 @@ namespace BattleArena.Presentation
         internal void DrawGuildShopButton(RectTransform p,Action redraw)
         {
             var profile=GuildShopProfile?.Invoke();
-            bool available=profile?.CanOpenGuildShop==true;
+            bool available=profile?.PlayerJourneyGuildExpeditionStock.CanOpenGuildShop==true;
             core.GameWindowsPart.WindowButton(p,"GuildExpeditionMarket","Магазин",available ? "GuildShopOpen" : "GuildShopClosed",
                 323,114,70,28,()=>
                 {
@@ -68,7 +68,7 @@ namespace BattleArena.Presentation
         internal void DrawGuildShop(Action back,Action redraw)
         {
             var profile=GuildShopProfile?.Invoke();
-            if(profile?.CanOpenGuildShop!=true) {ResetGuildShop();redraw();return;}
+            if(profile?.PlayerJourneyGuildExpeditionStock.CanOpenGuildShop!=true) {ResetGuildShop();redraw();return;}
             var stock=profile.guildExpeditionShop;
             var selected=stock.rows?.Find(r=>r.cell==guildShopCell);
             if(guildShopCell!=0 && selected!=null && stock.newLevel==0)
@@ -80,7 +80,7 @@ namespace BattleArena.Presentation
             var p=core.GameWindowsPart.OpenGameWindow("GuildExpeditionShop","GuildShopWindow",473,320,back);
             core.FirstEpisodePart.EpisodeModalText(p,"Heading","Магазин рейда",34,2,405,25,15);
             core.GameWindowsPart.WindowArt(p,"Price",15,37,106,26);
-            core.FirstEpisodePart.EpisodeModalText(p,"GuildShopWallet",profile.MarketBalance(GuildExpeditionStock.Currency).ToString("N0"),
+            core.FirstEpisodePart.EpisodeModalText(p,"GuildShopWallet",profile.CityMarketProgressComponent.MarketBalance(GuildExpeditionStock.Currency).ToString("N0"),
                 18,39,75,20,12,TextAnchor.MiddleRight);
             core.GameWindowsPart.WindowArt(p,"GuildShopCoin",95,41,22,18);
             core.GameWindowsPart.WindowArt(p,"Price",124,37,255,26);
@@ -149,7 +149,7 @@ namespace BattleArena.Presentation
                 if(portrait!=null) core.FirstEpisodePart.EpisodePortraitCell(recipients.content,portrait,i*46+2,3,42);
             }
             core.FirstEpisodePart.EpisodeModalText(p,"Owned","В рюкзаке: "+profile.GetItemCount(item.Id),13,241,205,26,11);
-            bool funds=profile.MarketBalance(offer.currency)>=offer.total;
+            bool funds=profile.CityMarketProgressComponent.MarketBalance(offer.currency)>=offer.total;
             if(!funds || !string.IsNullOrEmpty(guildShopMessage))
                 core.FirstEpisodePart.EpisodeModalText(p,"PurchaseStatus",guildShopMessage ?? "Недостаточно монет экспедиции.",15,215,323,21,11);
             core.GameWindowsPart.WindowButton(p,"GuildShopBuy",offer.total.ToString("N0"),funds ? "GuildShopOpen" : "GuildShopClosed",

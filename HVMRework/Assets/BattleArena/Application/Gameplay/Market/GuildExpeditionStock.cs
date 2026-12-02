@@ -6,25 +6,29 @@ namespace BattleArena.Progression
 {
     using BattleArena.Market;
 
-    public sealed partial class PlayerJourney
+    internal sealed class PlayerJourneyGuildExpeditionStock
     {
-        public long expeditionCoins;
-        public GuildExpeditionStock guildExpeditionShop;
-        public bool CanOpenGuildShop => teamLevel>=GuildExpeditionStock.RequiredTeamLevel &&
-            (guildExpeditionShop?.HasStock==true || guildExpeditionShop?.newLevel>0);
+
+        readonly PlayerJourney core;
+        internal PlayerJourneyGuildExpeditionStock(PlayerJourney core) => this.core = core;
+        public bool CanOpenGuildShop => core.teamLevel>=GuildExpeditionStock.RequiredTeamLevel &&
+            (core.guildExpeditionShop?.HasStock==true || core.guildExpeditionShop?.newLevel>0);
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class GuildExpeditionStockComponent
     {
-        public PlayerJourney ReadGuildShopProfile() => Profile=store.Load();
+
+        readonly CampaignProgress core;
+        internal GuildExpeditionStockComponent(CampaignProgress core) => this.core = core;
+        public PlayerJourney ReadGuildShopProfile() => core.Profile=core.store.Load();
 
         public bool BuyGuildExpeditionOffer(string expectedBatch, MarketOffer quoted)
         {
             bool bought=false;
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
                 var stock=p.guildExpeditionShop;
-                if(!p.CanOpenGuildShop || stock.newLevel!=0 || string.IsNullOrEmpty(expectedBatch) ||
+                if(!p.PlayerJourneyGuildExpeditionStock.CanOpenGuildShop || stock.newLevel!=0 || string.IsNullOrEmpty(expectedBatch) ||
                     stock.batch!=expectedBatch || quoted==null)
                     throw new InvalidOperationException("Ассортимент изменился.");
                 var row=stock.rows?.Find(r=>r.cell==quoted.slot);
@@ -34,7 +38,7 @@ namespace BattleArena.Progression
                     offer.total!=quoted.total || offer.currency!=quoted.currency)
                     throw new InvalidOperationException("Условия покупки изменились.");
                 if(offer.sold) return;
-                SpendMarketCurrency(p,offer.currency,offer.total);
+                CityMarketProgress.SpendMarketCurrency(p,offer.currency,offer.total);
                 p.AddItem(offer.item,offer.quantity);
                 row.buy_count=1;
                 bought=true;

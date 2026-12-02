@@ -1,7 +1,10 @@
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class UltimateInjuryPart
     {
+
+        readonly BattleSession core;
+        internal UltimateInjuryPart(BattleSession core) => this.core = core;
         // The fifth-slot descriptions identify their own unit's manual skill by name.
         // The learned slot supplies the numbers; this mapping is only the contact trigger.
         public static bool TryGetUltimateInjury(int unitId, int parentSkillId, out int modifierId)
@@ -23,10 +26,10 @@ namespace BattleArena.Combat
             return modifierId != 0;
         }
 
-        BattleAbility InjuryForContact(BattleFighter actor, BattleFighter target, FighterSkill parent,
+        internal BattleAbility InjuryForContact(BattleFighter actor, BattleFighter target, FighterSkill parent,
             bool immune, bool execute, bool secondary)
         {
-            if ((arena != null && arena.RulesVersion < 25) || immune || execute || secondary ||
+            if ((core.arena != null && core.arena.RulesVersion < 25) || immune || execute || secondary ||
                 !target.IsAlive || actor.CombatEnemySide == target.CombatEnemySide || !parent.Fields.Flag("manual") ||
                 actor.Rank < 12 || actor.Level < 61 ||
                 !TryGetUltimateInjury(actor.UnitId, parent.Id, out int id) ||
@@ -40,6 +43,7 @@ namespace BattleArena.Combat
         internal static float InjuryLossPerTick(BattleAbility learned, PeriodicBuffDefinition buff) =>
             -(buff.BaseHealthSupply + learned.Number("HEALTH_SUPPLY"));
 
+        internal 
         static float InjuryContactBonus(BattleFighter actor, BattleAbility learned)
         {
             // Both descriptions add periodic loss only. In particular the raw coefficient
@@ -49,13 +53,13 @@ namespace BattleArena.Combat
                 actor.GetAttribute(learned.Skill.Fields.Text("plus_attr"));
         }
 
-        void ApplyUltimateInjury(BattleFighter actor, BattleFighter target, BattleAbility learned, int parentDamageType)
+        internal void ApplyUltimateInjury(BattleFighter actor, BattleFighter target, BattleAbility learned, int parentDamageType)
         {
             if (!PeriodicEffectCatalog.TryGetAssignmentBuff(actor.UnitId, learned.SkillId, out var buff)) return;
             // Skill slot growth is signed, while the stored HealthSupply on the buff is its level-one base.
             // Immunity and physical shields on subsequent ticks use the parent's physical/magical school.
             float loss = InjuryLossPerTick(learned,buff);
-            SchedulePeriodicEffect(actor, target, learned.SkillId, buff.BuffId, parentDamageType, loss, buff.DurationSeconds);
+            core.PeriodicPart.SchedulePeriodicEffect(actor, target, learned.SkillId, buff.BuffId, parentDamageType, loss, buff.DurationSeconds);
         }
     }
 }

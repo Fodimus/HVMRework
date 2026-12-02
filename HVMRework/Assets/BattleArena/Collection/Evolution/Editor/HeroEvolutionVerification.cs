@@ -55,14 +55,14 @@ namespace BattleArena.Collection.Evolution.Editor
                 Require(road.Length == 12 && road.Last().StageId == 55, "Raven's early quantum sources");
                 // Isolate the real quest redemption and purchase paths from the time taken to play 55 battles.
                 store.Change(p => p.completedStages.AddRange(Enumerable.Range(1, 55)));
-                service.ClaimCampaignQuest(40001);
+                service.CampaignQuestProgress.ClaimCampaignQuest(40001);
                 store.Change(p =>
                 {
                     p.items.Single(i => i.id == 127).count = 3;
                     p.items.Add(new ItemQuantity { id = 127, count = 7 });
                 });
-                service.PurchaseHero(4, 0);
-                foreach (var quest in road.Skip(1).Take(road.Length - 2)) service.ClaimCampaignQuest(quest.Id);
+                service.HeroRecruitment.PurchaseHero(4, 0);
+                foreach (var quest in road.Skip(1).Take(road.Length - 2)) service.CampaignQuestProgress.ClaimCampaignQuest(quest.Id);
                 Require(service.Profile.GetItemCount(127) == 48, "After stage 51");
                 store.Change(p =>
                 {
@@ -72,11 +72,11 @@ namespace BattleArena.Collection.Evolution.Editor
                     Require(!p.TrySpendItem(127, 50) && p.items.Where(i => i.id == 127)
                         .Select(i => i.count).SequenceEqual(new long[] {19, 29}), "Insufficient split stock mutated in memory");
                 });
-                Reject(() => service.PurchaseHero(4, 1));
+                Reject(() => service.HeroRecruitment.PurchaseHero(4, 1));
                 var afterShortage = store.Load();
                 Require(afterShortage.coins == 40000 && afterShortage.Hero(4).stars == 1
                     && afterShortage.GetItemCount(127) == 48, "Missing stones changed wallet, hero or bag");
-                service.ClaimCampaignQuest(40013);
+                service.CampaignQuestProgress.ClaimCampaignQuest(40013);
                 Require(service.Profile.GetItemCount(127) == 52, "After stage 55");
                 store.Change(p =>
                 {
@@ -84,11 +84,11 @@ namespace BattleArena.Collection.Evolution.Editor
                     p.Hero(4).level = 10;
                     p.Hero(4).experience = 2;
                 });
-                Reject(() => service.PurchaseHero(4, 1));
+                Reject(() => service.HeroRecruitment.PurchaseHero(4, 1));
                 Require(store.Load().GetItemCount(127) == 52, "Failed price check consumed quanta");
                 store.Change(p => p.coins = 40000);
-                service.PurchaseHero(4, 1);
-                Reject(() => service.PurchaseHero(4, 1));
+                service.HeroRecruitment.PurchaseHero(4, 1);
+                Reject(() => service.HeroRecruitment.PurchaseHero(4, 1));
                 var saved = ProfileStores.OpenProgress(campaign, directory).Profile;
                 var raven = saved.Hero(4);
                 Require(raven.stars == 2 && raven.rank == 1 && raven.level == 10 && raven.experience == 2

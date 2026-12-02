@@ -80,25 +80,25 @@ namespace BattleArena.Verification
                 });
                 var first = ProfileStores.OpenProgress(campaign, directory);
                 var stale = ProfileStores.OpenProgress(campaign, directory);
-                Check(first.Profile.BossRaidChestCount(4) == 1 && first.Profile.BossRaidChestCount(5) == 1 &&
-                    first.Profile.BossRaidChestCount(45) == 3, "visible stock from all positive legacy rows");
+                Check(first.Profile.BossRaidProgressComponent.BossRaidChestCount(4) == 1 && first.Profile.BossRaidProgressComponent.BossRaidChestCount(5) == 1 &&
+                    first.Profile.BossRaidProgressComponent.BossRaidChestCount(45) == 3, "visible stock from all positive legacy rows");
                 string request = Guid.NewGuid().ToString("N");
-                var paid = first.OpenBossRaidChest(5, request);
+                var paid = first.BossRaidChestOpening.OpenBossRaidChest(5, request);
                 Check(paid.level == 1 && paid.chestId == 5 && paid.requestId == request && first.Profile.gems == 28, "legacy royal opened");
-                var copy = stale.OpenBossRaidChest(5, request);
+                var copy = stale.BossRaidChestOpening.OpenBossRaidChest(5, request);
                 Check(copy.rewards.Select(r => (r.type,r.itemId,r.amount)).SequenceEqual(paid.rewards.Select(r => (r.type,r.itemId,r.amount))) &&
                     stale.Profile.gems == 28 && stale.Profile.bossRaidChestReceipts.Count == 1, "stale reader retry");
                 foreach (var r in paid.rewards.Where(r => r.type == 1)) Check(stale.Profile.GetItemCount(r.itemId) == r.amount, "inventory");
-                Reject(() => stale.OpenBossRaidChest(4, request));
-                Reject(() => stale.OpenBossRaidChest(5, Guid.NewGuid().ToString("N")));
-                Reject(() => stale.OpenBossRaidChest(45, Guid.NewGuid().ToString("N")));
-                Reject(() => stale.OpenBossRaidChest(4, ""));
+                Reject(() => stale.BossRaidChestOpening.OpenBossRaidChest(4, request));
+                Reject(() => stale.BossRaidChestOpening.OpenBossRaidChest(5, Guid.NewGuid().ToString("N")));
+                Reject(() => stale.BossRaidChestOpening.OpenBossRaidChest(45, Guid.NewGuid().ToString("N")));
+                Reject(() => stale.BossRaidChestOpening.OpenBossRaidChest(4, ""));
                 string goldRequest = Guid.NewGuid().ToString("N");
                 store.Change(p => p.gems = long.MaxValue);
-                try { stale.OpenBossRaidChest(4, goldRequest); throw new Exception("Expected wallet overflow."); }
+                try { stale.BossRaidChestOpening.OpenBossRaidChest(4, goldRequest); throw new Exception("Expected wallet overflow."); }
                 catch (OverflowException) { }
                 var before = store.Load();
-                Check(before.BossRaidChestCount(4) == 1 && before.bossRaidChestReceipts.Count == 1 && before.gems == long.MaxValue, "wallet rollback");
+                Check(before.BossRaidProgressComponent.BossRaidChestCount(4) == 1 && before.bossRaidChestReceipts.Count == 1 && before.gems == long.MaxValue, "wallet rollback");
                 var planned = catalog.Roll(4, DateTimeOffset.UtcNow.ToUnixTimeSeconds(), new Random(new Guid(goldRequest).GetHashCode()));
                 int lastItem = planned.Last().itemId;
                 long lastBalance = before.GetItemCount(lastItem);
@@ -109,10 +109,10 @@ namespace BattleArena.Verification
                     p.items.Find(x => x.id == lastItem).count = 1;
                     p.items.Add(new ItemQuantity { id = lastItem, count = long.MaxValue - 1 });
                 });
-                try { stale.OpenBossRaidChest(4, goldRequest); throw new Exception("Expected inventory overflow."); }
+                try { stale.BossRaidChestOpening.OpenBossRaidChest(4, goldRequest); throw new Exception("Expected inventory overflow."); }
                 catch (OverflowException) { }
                 var intact = store.Load();
-                Check(intact.gems == 28 && intact.GetItemCount(lastItem) == long.MaxValue && intact.BossRaidChestCount(4) == 1 &&
+                Check(intact.gems == 28 && intact.GetItemCount(lastItem) == long.MaxValue && intact.BossRaidProgressComponent.BossRaidChestCount(4) == 1 &&
                     intact.bossRaidChestReceipts.Count == 1 && planned.Where(r => r.type == 1 && r.itemId != lastItem)
                         .All(r => intact.GetItemCount(r.itemId) == before.GetItemCount(r.itemId)) &&
                     intact.items.Where(x => x.id == lastItem).Select(x => x.count).SequenceEqual(new[] { 1L, long.MaxValue - 1 }),
@@ -122,16 +122,16 @@ namespace BattleArena.Verification
                     p.items.Find(x => x.id == lastItem).count = lastBalance;
                     p.items.RemoveAt(p.items.FindLastIndex(x => x.id == lastItem));
                 });
-                var gold = stale.OpenBossRaidChest(4, goldRequest);
+                var gold = stale.BossRaidChestOpening.OpenBossRaidChest(4, goldRequest);
                 var restored = ProfileStores.OpenProgress(campaign, directory);
-                Check(restored.Profile.BossRaidChestCount(4) == 0 && restored.Profile.BossRaidChestCount(5) == 0 &&
-                    restored.Profile.BossRaidChestCount(45) == 3 && restored.Profile.gems == 34 && restored.Profile.bossRaidChestReceipts.Count == 2 &&
-                    restored.Profile.LastBossRaidChestReceipt.requestId == goldRequest && restored.Profile.introQuests.arenaChestsOpened == 0,
+                Check(restored.Profile.BossRaidProgressComponent.BossRaidChestCount(4) == 0 && restored.Profile.BossRaidProgressComponent.BossRaidChestCount(5) == 0 &&
+                    restored.Profile.BossRaidProgressComponent.BossRaidChestCount(45) == 3 && restored.Profile.gems == 34 && restored.Profile.bossRaidChestReceipts.Count == 2 &&
+                    restored.Profile.BossRaidChestOpeningComponent.LastBossRaidChestReceipt.requestId == goldRequest && restored.Profile.introQuests.arenaChestsOpened == 0,
                     "reload both receipts with unrelated stock and arena quest intact");
                 foreach (var r in gold.rewards.Where(r => r.type == 1))
                     Check(restored.Profile.GetItemCount(r.itemId) == before.GetItemCount(r.itemId) + r.amount, "restored gold payout");
-                restored.OpenBossRaidChest(5, request);
-                Check(restored.Profile.LastBossRaidChestReceipt.requestId == goldRequest && restored.Profile.gems == 34, "replay older receipt");
+                restored.BossRaidChestOpening.OpenBossRaidChest(5, request);
+                Check(restored.Profile.BossRaidChestOpeningComponent.LastBossRaidChestReceipt.requestId == goldRequest && restored.Profile.gems == 34, "replay older receipt");
                 store.Change(p =>
                 {
                     p.items.RemoveAll(x => x.id == 372);
@@ -140,16 +140,16 @@ namespace BattleArena.Verification
                     p.items.Add(new ItemQuantity { id = 372, count = long.MaxValue - 3 });
                     p.AddItem(372, 2);
                     p.bossRaidChests.FindLast(x => x.chestId == 45).count = long.MaxValue - 3;
-                    p.AddChest(45, "legend", 2);
+                    p.CampaignTrophyRoadProgressComponent.AddChest(45, "legend", 2);
                 });
                 var full = store.Load();
-                Check(full.GetItemCount(372) == long.MaxValue && full.BossRaidChestCount(45) == long.MaxValue &&
+                Check(full.GetItemCount(372) == long.MaxValue && full.BossRaidProgressComponent.BossRaidChestCount(45) == long.MaxValue &&
                     full.items.Where(x => x.id == 372).Select(x => x.count).SequenceEqual(new[] { -1L, 3L, long.MaxValue - 3 }) &&
                     full.bossRaidChests.Where(x => x.chestId == 45).Select(x => x.count).SequenceEqual(new[] { 3L, long.MaxValue - 3 }),
                     "exact-cap additions retain old stacks including unrelated chest types");
-                try { store.Change(p => p.AddChest(45, "legend", 1)); throw new Exception("Expected aggregate chest overflow."); }
+                try { store.Change(p => p.CampaignTrophyRoadProgressComponent.AddChest(45, "legend", 1)); throw new Exception("Expected aggregate chest overflow."); }
                 catch (OverflowException) { }
-                Check(store.Load().BossRaidChestCount(45) == long.MaxValue, "legacy trophy chest capacity rollback");
+                Check(store.Load().BossRaidProgressComponent.BossRaidChestCount(45) == long.MaxValue, "legacy trophy chest capacity rollback");
             }
             finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
             return "BossRaidChestCheck OK: 100 weighted rolls per type, available hero stones, legacy stacks, atomic claims and restart.";

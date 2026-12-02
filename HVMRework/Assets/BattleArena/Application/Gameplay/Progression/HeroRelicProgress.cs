@@ -5,49 +5,51 @@ using BattleArena.Items;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class HeroProgress
+    internal sealed class HeroProgressHeroRelicProgress
     {
-        // The source has two sockets. An absent or zero quality means the socket has no core.
-        public int[] relicSocketQualities;
-        public int RelicSocketQuality(int slot) => slot is 1 or 2 && relicSocketQualities?.Length >= slot
-            ? relicSocketQualities[slot-1] : 0;
+
+        readonly HeroProgress core;
+        internal HeroProgressHeroRelicProgress(HeroProgress core) => this.core = core;
+        public int RelicSocketQuality(int slot) => slot is 1 or 2 && core.relicSocketQualities?.Length >= slot
+            ? core.relicSocketQualities[slot-1] : 0;
     }
 
-    public sealed partial class PlayerJourney
+    internal sealed class HeroRelicProgressComponent
     {
-        public List<HeroRelicStack> heroRelics;
-        public long heroRelicRevision, relicSocketCoins;
-        public bool HeroRelicsAvailable => teamLevel >= 45 || heroRelics?.Any(r => r != null && r.count > 0) == true ||
-            heroes?.Any(h => h != null && (h.RelicSocketQuality(1) > 0 || h.RelicSocketQuality(2) > 0)) == true;
+
+        readonly PlayerJourney core;
+        internal HeroRelicProgressComponent(PlayerJourney core) => this.core = core;
+        public bool HeroRelicsAvailable => core.teamLevel >= 45 || core.heroRelics?.Any(r => r != null && r.count > 0) == true ||
+            core.heroes?.Any(h => h != null && (h.HeroProgressHeroRelicProgress.RelicSocketQuality(1) > 0 || h.HeroProgressHeroRelicProgress.RelicSocketQuality(2) > 0)) == true;
 
         internal void CreditHeroRelic(HeroRelicStack relic, long amount)
         {
             if (relic == null || relic.variantId <= 0 && HeroRelicCatalog.Find(relic.skillId) == null || amount <= 0)
                 throw new InvalidOperationException("Нет данных о выданной реликвии.");
             AddRelicAt(relic, 0, 0, amount);
-            heroRelicRevision = checked(heroRelicRevision + 1);
+            core.heroRelicRevision = checked(core.heroRelicRevision + 1);
         }
 
         internal void AddRelicAt(HeroRelicStack source, int owner, int slot, long amount)
         {
-            heroRelics ??= new List<HeroRelicStack>();
-            var target = heroRelics.Find(r => source.SameItem(r) && r.heroId == owner && r.slot == slot);
+            core.heroRelics ??= new List<HeroRelicStack>();
+            var target = core.heroRelics.Find(r => source.SameItem(r) && r.heroId == owner && r.slot == slot);
             if (target == null)
             {
                 target = source.At(owner, slot);
                 target.count = 0;
-                heroRelics.Add(target);
+                core.heroRelics.Add(target);
             }
             if (target.quality == 0) target.quality = source.quality;
             target.count = checked(target.count + amount);
         }
 
         public HeroRelicStack EquippedRelic(int heroId, int slot) =>
-            heroRelics?.Find(r => r != null && r.count > 0 && r.heroId == heroId && r.slot == slot);
+            core.heroRelics?.Find(r => r != null && r.count > 0 && r.heroId == heroId && r.slot == slot);
 
         public string RelicEquipIssue(HeroRelicStack item, int heroId, int slot)
         {
-            var hero = Hero(heroId);
+            var hero = core.Hero(heroId);
             if (hero == null || item == null || item.heroId != 0 || item.count <= 0 || slot < 0 || slot > 2)
                 return "Реликвию нельзя надеть.";
             if (!FighterCatalog.Load().TryGetFighter(heroId, out var def) || string.IsNullOrEmpty(item.tag) ||
@@ -57,13 +59,13 @@ namespace BattleArena.Progression
             if (slot > 0)
             {
                 if (previous != null) return "Гнездо уже занято.";
-                int socketQuality = hero.RelicSocketQuality(slot);
+                int socketQuality = hero.HeroProgressHeroRelicProgress.RelicSocketQuality(slot);
                 if (socketQuality <= 0) return "Гнездо закрыто.";
                 if (item.quality <= 0) return "Качество этой реликвии неизвестно.";
                 if (item.quality > socketQuality) return "Качество гнезда ниже качества реликвии.";
             }
             else if (previous != null && previous.SameItem(item)) return "Эта реликвия уже надета.";
-            if (heroRelics?.Any(r => r != null && r.count > 0 && r.heroId == heroId && r.slot != slot &&
+            if (core.heroRelics?.Any(r => r != null && r.count > 0 && r.heroId == heroId && r.slot != slot &&
                 (item.variantId > 0 && item.variantId == r.variantId || item.skillId <= 0 || r.skillId <= 0 || item.skillId == r.skillId)) == true)
                 return "На герое уже используется такая способность.";
             return null;
@@ -71,8 +73,11 @@ namespace BattleArena.Progression
 
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class HeroRelicProgress
     {
+
+        readonly CampaignProgress core;
+        internal HeroRelicProgress(CampaignProgress core) => this.core = core;
         public void MoveHeroRelic(HeroRelicStack selected, int targetHero, long revision) =>
             ChangeRelic(selected, targetHero, 0, revision, false);
 
@@ -89,22 +94,22 @@ namespace BattleArena.Progression
             ChangeRelic(selected, 0, 0, revision, true);
         }
 
-        void ChangeRelic(HeroRelicStack selected, int targetHero, int slot, long revision, bool releaseSocket)
+        internal void ChangeRelic(HeroRelicStack selected, int targetHero, int slot, long revision, bool releaseSocket)
         {
-            Profile = store.Change(player =>
+            core.Profile = core.store.Change(player =>
             {
                 var owned = player.heroRelics?.Find(r => selected != null && selected.SameStack(r) && r.count > 0);
-                if (owned == null || player.heroRelicRevision != revision || Pending(player))
+                if (owned == null || player.heroRelicRevision != revision || CampaignProgress.Pending(player))
                     throw new InvalidOperationException("Состав рюкзака изменился или идёт бой.");
                 if (targetHero > 0)
                 {
-                    string issue = player.RelicEquipIssue(owned, targetHero, slot);
+                    string issue = player.HeroRelicProgressComponent.RelicEquipIssue(owned, targetHero, slot);
                     if (issue != null) throw new InvalidOperationException(issue);
-                    var old = player.EquippedRelic(targetHero, slot);
+                    var old = player.HeroRelicProgressComponent.EquippedRelic(targetHero, slot);
                     if (old != null)
                     {
                         player.heroRelics.Remove(old);
-                        player.AddRelicAt(old, 0, 0, old.count);
+                        player.HeroRelicProgressComponent.AddRelicAt(old, 0, 0, old.count);
                     }
                 }
                 else
@@ -119,7 +124,7 @@ namespace BattleArena.Progression
                     }
                 }
                 if (--owned.count == 0) player.heroRelics.Remove(owned);
-                player.AddRelicAt(owned, targetHero, slot, 1);
+                player.HeroRelicProgressComponent.AddRelicAt(owned, targetHero, slot, 1);
                 player.heroRelicRevision = checked(player.heroRelicRevision + 1);
             });
         }

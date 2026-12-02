@@ -17,7 +17,7 @@ namespace BattleArena
         {
             if(core.current is not (CampaignGameScreen.Equipment or CampaignGameScreen.CollectionHero)) return;
             if(core.current==CampaignGameScreen.CollectionHero) core.inspectingHero=core.CampaignCollection.collectionHero;
-            var preview=core.progress.GetAvailableEquipment(core.inspectingHero);
+            var preview=core.progress.HeroEquipmentBatchComponent.GetAvailableEquipment(core.inspectingHero);
             if(preview.Slots.Length==0 || !core.fighters.TryGetFighter(core.inspectingHero,out var fighter)) return;
             var items=ItemCatalog.Load();
             var cards=preview.Slots.Select((slot,index)=>
@@ -36,7 +36,7 @@ namespace BattleArena
         internal void ConfirmEquipAll()
         {
             if(core.current!=CampaignGameScreen.EquipAll) return;
-            try { core.progress.EquipAll(core.inspectingHero,pendingEquipment); core.Back(); }
+            try { core.progress.HeroEquipmentBatchComponent.EquipAll(core.inspectingHero,pendingEquipment); core.Back(); }
             catch(Exception failure) { core.ShowError(failure); }
         }
     }

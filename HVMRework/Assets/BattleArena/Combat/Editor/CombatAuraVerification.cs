@@ -51,14 +51,14 @@ namespace BattleArena.Combat.Editor
 
             var left = Party(41);
             var right = Party(42);
-            var arena = BattleSession.CreateArena(catalog, left, right, 6874);
-            var replay = BattleSession.CreateArena(catalog, left, right, 6874);
+            var arena = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, left, right, 6874);
+            var replay = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, left, right, 6874);
             Require(arena.Heroes[1].AuraMagicResistance == 410 && arena.Enemies[1].AuraMagicResistance == 420 &&
                 arena.Heroes[2].AuraMagicResistance == 0 && arena.Enemies[2].AuraMagicResistance == 0,
                 "both rosters have the same heroes at different aura levels");
-            for (int tick = 1; tick <= 400; tick++) arena.AdvanceArenaTo(tick);
-            replay.AdvanceArenaTo(400);
-            Require(arena.ArenaStateHash() == replay.ArenaStateHash(), "arena replay");
+            for (int tick = 1; tick <= 400; tick++) arena.ArenaBattle.AdvanceArenaTo(tick);
+            replay.ArenaBattle.AdvanceArenaTo(400);
+            Require(arena.ArenaBattle.ArenaStateHash() == replay.ArenaBattle.ArenaStateHash(), "arena replay");
             Debug.Log($"Mechanical Heart verified: Lich hit without / level 41 / level 42 = {unprotected}/{protectedHit}/{trainedHit}.");
         }
 

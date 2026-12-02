@@ -29,7 +29,7 @@ namespace BattleArena
                 natural ? null : hero.equipment,default(CampaignRankStats),_=>false,hero.rank,
                 (_,skill)=>natural ? 0 : hero.SkillLevelOverride(skill),
                 petBond:natural ? null : core.CampaignArena.PetBondFor(hero.unitId),
-                enchantmentLevels:natural ? null : hero.GetEnchantmentLevels());
+                enchantmentLevels:natural ? null : hero.EquipmentEnchantingComponent.GetEnchantmentLevels());
 
         internal HeroParameterValue[] ReadHeroParameterSummary(int id)
         {
@@ -57,7 +57,7 @@ namespace BattleArena
             string summary=mode==HeroSheetMode.Summoned ? "Новый герой" : mode==HeroSheetMode.Evolved ? "Эволюция" : "Параметры героя";
             string price=mode==HeroSheetMode.Details ? "" : $"Потрачено квантов: {paid.StonesRequired}    ·    Золото: {paid.GoldRequired.ToString("N0",StatCulture)}";
             core.current=CampaignGameScreen.HeroSheet;
-            string bondText=core.progress.Profile.TryGetPetBond(hero.unitId,out var bonded,out var pet)
+            string bondText=core.progress.Profile.PlayerJourneyPetProgress.TryGetPetBond(hero.unitId,out var bonded,out var pet)
                 ? $"{pet.Name} · связь ур. {bonded.connectionLevel} · {pet.BonusLabel} +{Number(before.BondAmount)}" : "";
             core.view.HeroDetailsView.ShowHeroSheet(new HeroSheetPage
             {
@@ -89,7 +89,7 @@ namespace BattleArena
             if(!HeroCollectionRules.Load().TryGetHero(core.CampaignCollection.collectionHero,out var entry)) return;
             var player=core.progress.Profile;
             var catalog=CampaignQuestCatalog.Load();
-            var currentIds=core.progress.GetCampaignQuests().Select(q=>q.Id).ToHashSet();
+            var currentIds=core.progress.CampaignQuestProgress.GetCampaignQuests().Select(q=>q.Id).ToHashSet();
             var rows=catalog.FindByRewardItem(entry.SoulStoneId).Select(quest=>
             {
                 var status=catalog.Get(player,quest.Id);
@@ -104,7 +104,7 @@ namespace BattleArena
                     Claimable=status.Claimable,Claimed=status.Claimed,Current=currentIds.Contains(quest.Id)};
             }).OrderBy(r=>r.Claimed).ThenByDescending(r=>r.Claimable).ThenByDescending(r=>r.Current).ToArray();
             core.current=CampaignGameScreen.StoneSources;
-            bool hasQuote=CampaignProgress.TryGetHeroPurchase(player,core.CampaignCollection.collectionHero,out var quote);
+            bool hasQuote=global::BattleArena.Progression.HeroRecruitment.TryGetHeroPurchase(player,core.CampaignCollection.collectionHero,out var quote);
             core.view.HeroDetailsView.ShowStoneSources(entry.Name,core.CampaignCollection.OwnedHeroPortrait(core.CampaignCollection.collectionHero),entry.ClassType,
                 player.GetItemCount(entry.SoulStoneId),hasQuote?quote.StonesRequired:0,HeroStoneOrigins.GetText(core.CampaignCollection.collectionHero),rows);
         }
@@ -114,7 +114,7 @@ namespace BattleArena
             if(core.current!=CampaignGameScreen.StoneSources) return;
             try
             {
-                core.progress.ClaimCampaignQuest(id);
+                core.progress.CampaignQuestProgress.ClaimCampaignQuest(id);
                 if(id==40001 && core.CampaignQuestsScreen.OpenEarnedReward()) return;
                 ShowStoneSources();
             }

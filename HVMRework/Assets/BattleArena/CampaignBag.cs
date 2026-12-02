@@ -37,7 +37,7 @@ namespace BattleArena
             core.view.BagQuantumView.QuantumHeroesRequested += core.CampaignBagQuantum.ShowQuantumHeroes;
             core.view.BagSaleView.BagSaleRequested += id =>
             {
-                var quote = core.progress.GetBagSale(id);
+                var quote = core.progress.BagSales.GetBagSale(id);
                 if (quote.Unavailable != null) { ShowBag(id, quote.Unavailable); return; }
                 core.current = CampaignGameScreen.ItemSale;
                 core.view.BagSaleView.ShowBagSale(core.ProfileText(), quote, core.ItemIcon(quote.Item));
@@ -48,7 +48,7 @@ namespace BattleArena
                 string note;
                 try
                 {
-                    long gold = core.progress.SellBagItem(quote.ItemId, quantity, quote.Owned, quote.Revision);
+                    long gold = core.progress.BagSales.SellBagItem(quote.ItemId, quantity, quote.Owned, quote.Revision);
                     note = $"Продано ×{quantity}. Получено {gold} золота.";
                 }
                 catch (InvalidOperationException error) { note = error.Message; }
@@ -59,8 +59,8 @@ namespace BattleArena
 
         internal void ShowBagPotion(int itemId,bool pets)
         {
-            var stack=core.progress.GetBagSale(itemId);
-            if (CampaignProgress.PotionExperience(itemId)==0 || stack.Item==null) { ShowBag(itemId); return; }
+            var stack=core.progress.BagSales.GetBagSale(itemId);
+            if (global::BattleArena.Progression.HeroPotions.PotionExperience(itemId)==0 || stack.Item==null) { ShowBag(itemId); return; }
             core.current=CampaignGameScreen.BagPotion;
             var profile=core.progress.Profile;
             var petCatalog=PetCatalog.Load();
@@ -76,7 +76,7 @@ namespace BattleArena
                 bool atCap;
                 if (pets)
                 {
-                    var quote=core.progress.GetPetOptions(id);
+                    var quote=core.progress.PetProgressComponent.GetPetOptions(id);
                     level=quote.Record.level; experience=quote.Record.experience; needed=quote.ExperienceRequired;
                     reason=quote.TrainReason;
                     atCap=level>=petCatalog.MaxLevel(core.progress.Profile.teamLevel) || quote.RankLevelNeeded>0 && level>=quote.RankLevelNeeded;
@@ -85,7 +85,7 @@ namespace BattleArena
                 {
                     var hero=core.progress.Profile.Hero(id);
                     level=hero.level; experience=hero.experience; needed=core.progress.HeroExperienceRequired(level);
-                    reason=core.progress.HeroPotionUnavailable(id,itemId);
+                    reason=core.progress.HeroPotions.HeroPotionUnavailable(id,itemId);
                     atCap=needed<=0 || core.campaign.TryGetTeamLevel(core.progress.Profile.teamLevel,out var teamLevel) &&
                         (level>teamLevel.MaxHeroLevel || level==teamLevel.MaxHeroLevel && experience>=needed);
                 }
@@ -99,11 +99,11 @@ namespace BattleArena
                 if (core.current!=CampaignGameScreen.BagPotion) return "Откройте рюкзак.";
                 try
                 {
-                    if (pets) core.progress.UsePetPotion(id,itemId,shown,core.progress.Profile.pets.revision);
-                    else core.progress.UseHeroPotion(id,itemId,shown);
+                    if (pets) core.progress.PetDevelopmentComponent.UsePetPotion(id,itemId,shown,core.progress.Profile.pets.revision);
+                    else core.progress.HeroPotions.UseHeroPotion(id,itemId,shown);
                     return null;
                 }
-                catch (InvalidOperationException error) { core.progress.GetBagSale(itemId); return error.Message; }
+                catch (InvalidOperationException error) { core.progress.BagSales.GetBagSale(itemId); return error.Message; }
             }
             core.view.BagPotionView.ShowBagPotion(core.ProfileText(),stack.Item.Name,core.ItemIcon(stack.Item),pets,recipients,
                 ()=>core.progress.Profile.GetItemCount(itemId),Read,Use,tab=>ShowBagPotion(itemId,tab));
@@ -111,14 +111,14 @@ namespace BattleArena
 
         internal void ShowBag(int id, string notice = null)
         {
-            core.view.BagSaleView.BagRelicsUnlocked = core.progress.Profile.HeroRelicsAvailable;
+            core.view.BagSaleView.BagRelicsUnlocked = core.progress.Profile.HeroRelicProgressComponent.HeroRelicsAvailable;
             if (bagTab == InventoryCategory.Relics)
             {
                 if (core.view.BagSaleView.BagRelicsUnlocked) { core.CampaignBagRelics.ShowBagRelics(null, notice); return; }
                 bagTab = InventoryCategory.Equipment;
             }
             if (bagTab == InventoryCategory.Runes) { core.CampaignBagRunes.ShowBagRunes(notice); return; }
-            var items = core.progress.GetBagItems().Where(row => InventoryCategories.Of(row.Item) == bagTab).ToArray();
+            var items = core.progress.BagSales.GetBagItems().Where(row => InventoryCategories.Of(row.Item) == bagTab).ToArray();
             var selected = items.FirstOrDefault(i => i.ItemId == id) ?? items.FirstOrDefault();
             selectedBagItem = selected?.ItemId ?? 0;
             core.current = CampaignGameScreen.Bag;
@@ -132,14 +132,14 @@ namespace BattleArena
                 !EquipmentCraftingCatalog.Load().TryGetFragmentRecipe(fragmentId, out var recipe)) return;
             var catalog = ItemCatalog.Load();
             if (!catalog.TryGetItem(fragmentId, out var fragment) || !catalog.TryGetItem(recipe.ItemId, out var product)) return;
-            var quote = core.progress.GetCraftingQuote(recipe.ItemId);
+            var quote = core.progress.EquipmentCraftingProgress.GetCraftingQuote(recipe.ItemId);
             core.current = CampaignGameScreen.BagFragments;
             core.view.BagFragmentsView.ShowBagFragments(fragment, product, core.ItemIcon, quote, quantity =>
             {
                 if (core.current != CampaignGameScreen.BagFragments) return;
                 try
                 {
-                    core.progress.CraftEquipmentItem(product.Id, quote.Revision, quantity);
+                    core.progress.EquipmentCraftingProgress.CraftEquipmentItem(product.Id, quote.Revision, quantity);
                     ShowBag(fragmentId, $"Собрано ×{quantity}. {product.Name}");
                 }
                 catch (InvalidOperationException error) { ShowBag(fragmentId, error.Message); }

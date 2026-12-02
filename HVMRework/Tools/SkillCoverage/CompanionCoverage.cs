@@ -17,7 +17,7 @@ internal static class CompanionCoverage
             var left=new ArenaParty { Companion=pet, Members=new[]{
                 new ArenaMember { UnitId=petId==5110 ? 15 : 8, Level=150, Stars=7, Rank=7 } } };
             var right=new ArenaParty { Members=new[]{new ArenaMember { UnitId=1, Level=150, Stars=7, Rank=7 }} };
-            var battle=BattleSession.CreateArena(catalog,left,right,771u,60,20,rulesVersion:13);
+            var battle=ArenaBattle.CreateArena(catalog,left,right,771u,60,20,rulesVersion:13);
             var ally=battle.Heroes[0];
             var enemy=battle.Enemies[0];
             void Count(int id,string route,bool observed)
@@ -29,11 +29,11 @@ internal static class CompanionCoverage
             int misses=0, plainMisses=0;
             if (petId==5105)
             {
-                var plain=BattleSession.CreateArena(catalog,new ArenaParty{Members=left.Members},right,771u,60,20,rulesVersion:13);
+                var plain=ArenaBattle.CreateArena(catalog,new ArenaParty{Members=left.Members},right,771u,60,20,rulesVersion:13);
                 float penalty=enemy.GetHostileAuraPenalty("HIT");
                 battle.EventRaised+=e=>{ if(e.Actor==enemy && e.Kind==BattleEventKind.Miss) misses++; };
                 plain.EventRaised+=e=>{ if(e.Actor==plain.Enemies[0] && e.Kind==BattleEventKind.Miss) plainMisses++; };
-                plain.AdvanceArenaTo(650);
+                plain.ArenaBattle.AdvanceArenaTo(650);
                 // The fixture has a neutral base HIT and DODGE. Only the contact with the aura rolls.
                 bool changed=penalty<0 && enemy.GetAttribute("HIT")==plain.Enemies[0].GetAttribute("HIT")+penalty;
                 if (!changed) throw new InvalidDataException("The Octopus aura did not reduce its opponent's HIT.");
@@ -42,15 +42,15 @@ internal static class CompanionCoverage
             var hits=new HashSet<int>();
             bool armor=false,resistance=false;
             battle.EventRaised+=e=>{
-                if (e.Actor!=battle.PetActor(false) || e.Target!=enemy) return;
+                if (e.Actor!=battle.CompanionPart.PetActor(false) || e.Target!=enemy) return;
                 if (e.Kind==BattleEventKind.Damage && e.Amount>0) hits.Add(e.SkillId);
                 if (e.Kind==BattleEventKind.PetPulse)
                 {
-                    armor|=enemy.OctopusArmorDelta<0;
-                    resistance|=enemy.OctopusResistanceDelta<0;
+                    armor|=enemy.BattleSessionOctopus.OctopusArmorDelta<0;
+                    resistance|=enemy.BattleSessionOctopus.OctopusResistanceDelta<0;
                 }
             };
-            battle.AdvanceArenaTo(650);
+            battle.ArenaBattle.AdvanceArenaTo(650);
             int basic=petId*10+1;
             Count(basic,"companion_basic",hits.Contains(basic));
             if (petId==5105)
@@ -77,11 +77,11 @@ internal static class CompanionCoverage
             var owner=new ArenaParty { Members=new[]{member}, Companion=new CampaignPetLoadout(definition.Id,
                 7,65,definition.InitialStars,0,1,1,21,41) };
             var mirror=new ArenaParty { Members=new[]{member} };
-            var combat=BattleSession.CreateArena(catalog,owner,mirror,771u);
+            var combat=ArenaBattle.CreateArena(catalog,owner,mirror,771u);
             string attribute=skill.Fields.Text("passive_attr");
             float difference=combat.Heroes[0].GetAttribute(attribute)-combat.Enemies[0].GetAttribute(attribute);
-            float strength=combat.PetAuraStrength(false);
-            if (combat.PetAuraSkillId(false)!=auraId || strength<=0 || System.Math.Abs(difference-strength)>.01f)
+            float strength=combat.CompanionPart.PetAuraStrength(false);
+            if (combat.CompanionPart.PetAuraSkillId(false)!=auraId || strength<=0 || System.Math.Abs(difference-strength)>.01f)
                 throw new InvalidDataException("Missing measurable one-sided pet aura "+auraId);
             routes.Add(auraId,"companion_allied_aura");
         }

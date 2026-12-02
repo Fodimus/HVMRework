@@ -10,16 +10,19 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignArenaEarlyAccessCheck
     {
-        void PrepareArenaEarlyAccess()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignArenaEarlyAccessCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareArenaEarlyAccess()
         {
-            if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
             var source = CampaignCatalog.Load();
-            var store = ProfileStores.OpenJourney(folder,() => PlayerJourney.Create(source,30, BattleArena.Infrastructure.ProfileStores.Now));
+            var store = ProfileStores.OpenJourney(core.folder,() => PlayerJourney.Create(source,30, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
-                bool below = checkMode == "arena-below-access";
+                bool below = core.checkMode == "arena-below-access";
                 p.teamLevel = below ? 7 : 8;
                 p.teamRewardClaimedThrough = p.teamRewardEarnedThrough = p.teamLevel;
                 p.introductoryBattleWon = true;
@@ -28,98 +31,98 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator ArenaEarlyAccessScenario()
+        internal IEnumerator ArenaEarlyAccessScenario()
         {
             // A profile that passed stage four can reopen directly in Raven's quest journal.
-            if (checkMode == "arena-below-access")
+            if (core.checkMode == "arena-below-access")
             {
-                yield return ArenaWait(() => ButtonNamed("Arena") || ButtonNamed("DailyQuestTab"),15);
-                if (ButtonNamed("DailyQuestTab"))
+                yield return CampaignArenaCheck.ArenaWait(() => CampaignPlayerCheck.ButtonNamed("Arena") || CampaignPlayerCheck.ButtonNamed("DailyQuestTab"),15);
+                if (CampaignPlayerCheck.ButtonNamed("DailyQuestTab"))
                 {
-                    Click("Back");
-                    yield return ArenaWait(() => ButtonNamed("WorldChapter1") || ButtonNamed("Arena"),15);
-                    if(ButtonNamed("WorldChapter1")) Click("WorldChapter1");
+                    CampaignPlayerCheck.Click("Back");
+                    yield return CampaignArenaCheck.ArenaWait(() => CampaignPlayerCheck.ButtonNamed("WorldChapter1") || CampaignPlayerCheck.ButtonNamed("Arena"),15);
+                    if(CampaignPlayerCheck.ButtonNamed("WorldChapter1")) CampaignPlayerCheck.Click("WorldChapter1");
                 }
             }
-            yield return AwaitButton("Arena");
-            Click("Arena"); yield return null;
-            if (checkMode == "arena-below-access")
+            yield return CampaignPlayerCheck.AwaitButton("Arena");
+            CampaignPlayerCheck.Click("Arena"); yield return null;
+            if (core.checkMode == "arena-below-access")
             {
                 var entry = GameObject.Find("TrainingCamp")?.transform.Find("EntryLevel")?.GetComponent<Text>();
-                Require(!ButtonNamed("ArenaTrain") && entry != null && entry.text.Contains("8") && Saved().completedStages.Contains(16),
+                CampaignPlayerCheck.Require(!CampaignPlayerCheck.ButtonNamed("ArenaTrain") && entry != null && entry.text.Contains("8") && core.Saved().completedStages.Contains(16),
                     "Completing stage 16 bypassed the level-eight gate");
-                Capture("arena-level-seven-locked.png");
+                core.Capture("arena-level-seven-locked.png");
                 yield break;
             }
-            Require(Saved().completedStages.SequenceEqual(new[] {1,2,3}) && Saved().teamLevel == 8 && ButtonNamed("ArenaTrain"),
+            CampaignPlayerCheck.Require(core.Saved().completedStages.SequenceEqual(new[] {1,2,3}) && core.Saved().teamLevel == 8 && CampaignPlayerCheck.ButtonNamed("ArenaTrain"),
                 "Arena is unavailable at the original early profile");
             yield return new WaitForEndOfFrame();
             var islandRenderer=GameObject.Find("League0").GetComponent<CanvasRenderer>();
             var firstPose=islandRenderer.GetMesh().vertices;
-            Capture("arena-cloud-islands.png");
+            core.Capture("arena-cloud-islands.png");
             yield return new WaitForSecondsRealtime(.4f);
             yield return new WaitForEndOfFrame();
-            Require(firstPose.Length>100 && !islandRenderer.GetMesh().vertices.SequenceEqual(firstPose),
+            CampaignPlayerCheck.Require(firstPose.Length>100 && !islandRenderer.GetMesh().vertices.SequenceEqual(firstPose),
                 "The training island is missing its animated mesh.");
-            Click("ArenaIsland1");
-            Require(ArenaLabel("League","LeagueCard").Contains("Огненный бастион") && ArenaLabel("RatingValue","LeagueCard")=="0"
-                && ArenaLabel("Coins1","LeagueCard")=="30","Neighbouring league did not open its real entry and chest information.");
-            Click("LeagueNext");
-            Require(ArenaLabel("League","LeagueCard").Contains("Долина магии") && ArenaLabel("RatingValue","LeagueCard")=="400",
+            CampaignPlayerCheck.Click("ArenaIsland1");
+            CampaignPlayerCheck.Require(CampaignArenaCheck.ArenaLabel("League","LeagueCard").Contains("Огненный бастион") && CampaignArenaCheck.ArenaLabel("RatingValue","LeagueCard")=="0"
+                && CampaignArenaCheck.ArenaLabel("Coins1","LeagueCard")=="30","Neighbouring league did not open its real entry and chest information.");
+            CampaignPlayerCheck.Click("LeagueNext");
+            CampaignPlayerCheck.Require(CampaignArenaCheck.ArenaLabel("League","LeagueCard").Contains("Долина магии") && CampaignArenaCheck.ArenaLabel("RatingValue","LeagueCard")=="400",
                 "Next league did not update its entry requirement.");
-            Click("LeaguePrevious");
-            Require(ArenaLabel("League","LeagueCard").Contains("Огненный бастион"),"Previous did not restore the selected league.");
+            CampaignPlayerCheck.Click("LeaguePrevious");
+            CampaignPlayerCheck.Require(CampaignArenaCheck.ArenaLabel("League","LeagueCard").Contains("Огненный бастион"),"Previous did not restore the selected league.");
             yield return new WaitForEndOfFrame();
-            Capture("arena-league-card.png");
-            Click("ArenaLeagueClose"); yield return null;
-            Require(!GameObject.Find("ArenaLeagueInfo") && ButtonNamed("ArenaTrain"),"Closing the league card did not restore the map.");
+            core.Capture("arena-league-card.png");
+            CampaignPlayerCheck.Click("ArenaLeagueClose"); yield return null;
+            CampaignPlayerCheck.Require(!GameObject.Find("ArenaLeagueInfo") && CampaignPlayerCheck.ButtonNamed("ArenaTrain"),"Closing the league card did not restore the map.");
             foreach(var route in new[] { ("Collection","CollectionHero1"), ("Inventory","BagTabEquipment"), ("Quests","DailyQuestTab") })
             {
-                Click(route.Item1);
-                yield return AwaitButton(route.Item2);
-                Require(!ButtonNamed("ArenaTrain"),"The active window leaked clicks to the arena.");
-                Click("Back");
-                yield return AwaitButton("ArenaTrain");
+                CampaignPlayerCheck.Click(route.Item1);
+                yield return CampaignPlayerCheck.AwaitButton(route.Item2);
+                CampaignPlayerCheck.Require(!CampaignPlayerCheck.ButtonNamed("ArenaTrain"),"The active window leaked clicks to the arena.");
+                CampaignPlayerCheck.Click("Back");
+                yield return CampaignPlayerCheck.AwaitButton("ArenaTrain");
             }
-            Click("Back"); yield return null;
-            Click("Quests"); yield return null;
-            Click("DailyQuestTab"); yield return null;
-            Require(DailyRequirement(11).Contains("0/10"),"Initial Arena objective");
-            Click("GoToArenaQuest11"); yield return null;
-            Require(ButtonNamed("ArenaTrain"),"Journal did not open the eligible training camp");
-            int energy = Saved().energy;
-            int[] team = Saved().team;
-            Click("ArenaTrain");
-            yield return AwaitButton("StartBattle");
+            CampaignPlayerCheck.Click("Back"); yield return null;
+            CampaignPlayerCheck.Click("Quests"); yield return null;
+            CampaignPlayerCheck.Click("DailyQuestTab"); yield return null;
+            CampaignPlayerCheck.Require(CampaignDailyQuestCheck.DailyRequirement(11).Contains("0/10"),"Initial Arena objective");
+            CampaignPlayerCheck.Click("GoToArenaQuest11"); yield return null;
+            CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("ArenaTrain"),"Journal did not open the eligible training camp");
+            int energy = core.Saved().energy;
+            int[] team = core.Saved().team;
+            CampaignPlayerCheck.Click("ArenaTrain");
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle");
             yield return new WaitForEndOfFrame();
-            Capture("arena-training-squad.png");
+            core.Capture("arena-training-squad.png");
             yield return null;
-            Click("StartBattle");
-            yield return ArenaWait(HasArenaHud,15);
-            Require(HasArenaHud() && Saved().attempt.stageId == -1 && Saved().energy == energy,
+            CampaignPlayerCheck.Click("StartBattle");
+            yield return CampaignArenaCheck.ArenaWait(CampaignArenaCheck.HasArenaHud,15);
+            CampaignPlayerCheck.Require(CampaignArenaCheck.HasArenaHud() && core.Saved().attempt.stageId == -1 && core.Saved().energy == energy,
                 "First training opponent failed to start");
-            Require(ArenaLabel("PlayerName","EnemyPlayer")=="Мастер Лилия" && ArenaLabel("Level","EnemyPlayer")=="8" &&
-                ArenaLabel("Timer","ClockPanel").Contains(":") && ButtonNamed("ArenaAuto"),
+            CampaignPlayerCheck.Require(CampaignArenaCheck.ArenaLabel("PlayerName","EnemyPlayer")=="Мастер Лилия" && CampaignArenaCheck.ArenaLabel("Level","EnemyPlayer")=="8" &&
+                CampaignArenaCheck.ArenaLabel("Timer","ClockPanel").Contains(":") && CampaignPlayerCheck.ButtonNamed("ArenaAuto"),
                 "Training battle omitted the source opponent, level, clock or auto command.");
-            Click("ArenaAuto"); Click("ArenaAuto");
+            CampaignPlayerCheck.Click("ArenaAuto"); CampaignPlayerCheck.Click("ArenaAuto");
             yield return new WaitForEndOfFrame();
-            Capture("arena-level-eight-after-stage-three.png");
+            core.Capture("arena-level-eight-after-stage-three.png");
             Time.timeScale=6;
             float deadline=Time.realtimeSinceStartup+110f;
-            while(!ButtonNamed("ArenaReturn") && Time.realtimeSinceStartup<deadline)
+            while(!CampaignPlayerCheck.ButtonNamed("ArenaReturn") && Time.realtimeSinceStartup<deadline)
             {
-                TryArenaUltimate(team);
+                core.CampaignArenaCheck.TryArenaUltimate(team);
                 yield return null;
             }
             Time.timeScale=1;
-            var saved=Saved();
-            Require(ButtonNamed("ArenaReturn") && saved.lastArenaTrainingResult?.opponentId==1 &&
+            var saved=core.Saved();
+            CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("ArenaReturn") && saved.lastArenaTrainingResult?.opponentId==1 &&
                 !CampaignProgress.Pending(saved) && saved.energy==energy && saved.dailyQuests.arenaBattles==1, "Early training fight did not settle");
             yield return new WaitForEndOfFrame();
-            Capture("arena-training-receipt.png");
+            core.Capture("arena-training-receipt.png");
             yield return null;
-            Click("ArenaReturn"); yield return null;
-            Require(ArenaLobbyOpen() && !ButtonNamed("ArenaQueue"), "Ranked access unlocked before five wins");
+            CampaignPlayerCheck.Click("ArenaReturn"); yield return null;
+            CampaignPlayerCheck.Require(CampaignArenaCheck.ArenaLobbyOpen() && !CampaignPlayerCheck.ButtonNamed("ArenaQueue"), "Ranked access unlocked before five wins");
         }
     }
 }

@@ -4,24 +4,12 @@ using System.IO;
 
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class CompanionPart
     {
-        sealed partial class CompanionState
-        {
-            public BattleFighter Actor, Target;
-            public FighterSkill Skill, Support;
-            public BombardierMine Mine;
-            public long Interval, NextCast, Explodes;
-            public CampaignPetLoadout Loadout;
-            public float Ingenuity, Spirit, Quickness;
-            public BattleAbility Magnetic;
-            public string AuraAttribute, AuraTag;
-            public int AuraSkillId;
-            public float AuraPower;
-        }
 
-        private CompanionState leftPet, rightPet;
-        private CompanionState Companion(bool rightSide) => rightSide ? rightPet : leftPet;
+        readonly BattleSession core;
+        internal CompanionPart(BattleSession core) => this.core = core;
+        internal CompanionState Companion(bool rightSide) => rightSide ? core.rightPet : core.leftPet;
         public BattleFighter PetActor(bool rightSide) => Companion(rightSide)?.Actor;
         public BattleFighter PetTarget(bool rightSide) => Companion(rightSide)?.Target;
         public int PetAuraSkillId(bool rightSide) => Companion(rightSide)?.AuraSkillId ?? 0;
@@ -45,26 +33,26 @@ namespace BattleArena.Combat
             var pet = Companion(rightSide);
             if (pet == null) return 0;
             long due = pet.Target != null ? pet.Explodes : pet.NextCast;
-            return (int)Math.Ceiling(Math.Max(0,due-stepNumber)/(double)ArenaTicksPerSecond);
+            return (int)Math.Ceiling(Math.Max(0,due-core.stepNumber)/(double)BattleSession.ArenaTicksPerSecond);
         }
 
-        public int CampaignPetId => leftPet?.Actor.UnitId ?? 0;
-        public bool IsCampaignPet(BattleFighter actor) => actor != null && (actor == leftPet?.Actor || actor == rightPet?.Actor);
+        public int CampaignPetId => core.leftPet?.Actor.UnitId ?? 0;
+        public bool IsCampaignPet(BattleFighter actor) => actor != null && (actor == core.leftPet?.Actor || actor == core.rightPet?.Actor);
         public BattleFighter CampaignPetTarget => PetTarget(false);
         public bool HasArmedMine => CampaignPetTarget != null;
         public int PetSecondsRemaining => PetRemainingSeconds(false);
 
-        void SetCampaignCompanion(CampaignPetLoadout pet) => leftPet = CreateCompanion(pet,false);
+        internal void SetCampaignCompanion(CampaignPetLoadout pet) => core.leftPet = CreateCompanion(pet,false);
 
-        private CompanionState ReadArenaCompanion(CampaignPetLoadout pet, bool onRight, BinaryWriter writer)
+        internal CompanionState ReadArenaCompanion(CampaignPetLoadout pet, bool onRight, BinaryWriter writer)
         {
-            if (arena.RulesVersion==11 && pet?.Id!=BombardierMine.PetId) pet=null;
-            if (pet!=null && TaggedCompanionAuras.MinimumVersion(pet.Id)>arena.RulesVersion) pet=null;
+            if (core.arena.RulesVersion==11 && pet?.Id!=BombardierMine.PetId) pet=null;
+            if (pet!=null && TaggedCompanionAuras.MinimumVersion(pet.Id)>core.arena.RulesVersion) pet=null;
             writer.Write(pet != null);
             if (pet == null) return null;
-            if (arena.RulesVersion==11 && (pet.ThirdLevel!=0 || pet.AuraLevel!=0))
+            if (core.arena.RulesVersion==11 && (pet.ThirdLevel!=0 || pet.AuraLevel!=0))
                 pet=new CampaignPetLoadout(pet.Id,pet.Rank,pet.Level,pet.Stars,pet.EquippedMask,pet.PrimaryLevel,pet.SupportLevel);
-            pet.ValidateArena(arena.RulesVersion);
+            pet.ValidateArena(core.arena.RulesVersion);
             writer.Write(pet.Id);
             writer.Write(pet.Level);
             writer.Write(pet.Rank);
@@ -72,7 +60,7 @@ namespace BattleArena.Combat
             writer.Write(pet.EquippedMask);
             writer.Write(pet.PrimaryLevel);
             writer.Write(pet.SupportLevel);
-            if (arena.RulesVersion>=12)
+            if (core.arena.RulesVersion>=12)
             {
                 writer.Write(pet.ThirdLevel);
                 writer.Write(pet.AuraLevel);
@@ -80,31 +68,31 @@ namespace BattleArena.Combat
             return CreateCompanion(pet,onRight);
         }
 
-        private CompanionState CreateCompanion(CampaignPetLoadout loadout, bool rightSide)
+        internal CompanionState CreateCompanion(CampaignPetLoadout loadout, bool rightSide)
         {
-            if (loadout==null || !CampaignPetLoadout.SupportsActivePet(loadout.Id,arena?.RulesVersion ?? CurrentRulesVersion)) return null;
-            if (!catalog.TryGetFighter(loadout.Id,out var definition) || definition.AssignedSkills.Count!=5)
+            if (loadout==null || !CampaignPetLoadout.SupportsActivePet(loadout.Id,core.arena?.RulesVersion ?? BattleSession.CurrentRulesVersion)) return null;
+            if (!core.catalog.TryGetFighter(loadout.Id,out var definition) || definition.AssignedSkills.Count!=5)
                 throw new InvalidOperationException("Missing companion definition.");
             var pet = new CompanionState {
-                Actor = new BattleFighter(catalog,definition,0,loadout.Level,loadout.Stars,rightSide,false,0,1,1,
+                Actor = new BattleFighter(core.catalog,definition,0,loadout.Level,loadout.Stars,rightSide,false,0,1,1,
                     null,default,_=>false,loadout.Rank),
                 Loadout=loadout,Ingenuity=loadout.Attribute(definition,"INGENUITY"),Spirit=loadout.Attribute(definition,"SPIRIT"),
                 Quickness=loadout.Attribute(definition,"QUICKNESS")
             };
-            if (arena==null || arena.RulesVersion>=12) pet.Actor.PositionX=rightSide ? 400 : -400;
+            if (core.arena==null || core.arena.RulesVersion>=12) pet.Actor.PositionX=rightSide ? 400 : -400;
             string taggedAttribute=TaggedCompanionAuras.AttributeFor(loadout.Id);
             if (taggedAttribute.Length==0)
             {
-                if (!catalog.TryGetSkill(definition.BasicSkillId,out pet.Skill) ||
-                    !catalog.TryGetSkill(definition.AssignedSkills[1].SkillId,out pet.Support))
+                if (!core.catalog.TryGetSkill(definition.BasicSkillId,out pet.Skill) ||
+                    !core.catalog.TryGetSkill(definition.AssignedSkills[1].SkillId,out pet.Support))
                     throw new InvalidOperationException("Missing companion skill assignment.");
                 float interval=pet.Skill.Fields.Number("cost_mp_select["+DomainMath.Clamp(loadout.Stars,1,8)+"]");
                 if (interval<=BombardierMine.DelaySeconds) throw new InvalidOperationException("Invalid pet interval.");
-                pet.NextCast=pet.Interval=(long)Math.Round(interval*ArenaTicksPerSecond);
+                pet.NextCast=pet.Interval=(long)Math.Round(interval*BattleSession.ArenaTicksPerSecond);
             }
             if (loadout.Id==BombardierMine.PetId)
             {
-                pet.Mine=BombardierMine.Create(catalog,loadout.Rank,loadout.PrimaryLevel,loadout.SupportLevel,pet.Ingenuity,pet.Spirit);
+                pet.Mine=BombardierMine.Create(core.catalog,loadout.Rank,loadout.PrimaryLevel,loadout.SupportLevel,pet.Ingenuity,pet.Spirit);
                 pet.Magnetic=CompanionAbility(pet,2,loadout.ThirdLevel);
             }
             var aura=CompanionAbility(pet,3,loadout.AuraLevel);
@@ -125,67 +113,67 @@ namespace BattleArena.Combat
             return pet;
         }
 
-        BattleAbility CompanionAbility(CompanionState pet,int slot,int level)
+        internal BattleAbility CompanionAbility(CompanionState pet,int slot,int level)
         {
             var assigned=pet.Actor.Definition.AssignedSkills[slot];
             if (level<=0 || pet.Loadout.Rank<assigned.Fields.Number("unlock",1)) return null;
-            if (!catalog.TryGetSkill(assigned.SkillId,out var skill)) throw new InvalidOperationException("Missing pet slot.");
+            if (!core.catalog.TryGetSkill(assigned.SkillId,out var skill)) throw new InvalidOperationException("Missing pet slot.");
             return new BattleAbility(skill,assigned,slot,level);
         }
 
-        void ClearCompanionWave(CompanionState pet)
+        internal void ClearCompanionWave(CompanionState pet)
         {
             if (pet==null) return;
             pet.Target=null;
-            if (pet.Actor.UnitId==5104) ClearScreamerWave(pet);
-            if (pet.Actor.UnitId==5105) ClearOctopusWave(pet);
+            if (pet.Actor.UnitId==5104) core.ScreamerPart.ClearScreamerWave(pet);
+            if (pet.Actor.UnitId==5105) core.OctopusPart.ClearOctopusWave(pet);
         }
 
-        private void AdvanceCompanion(CompanionState pet,List<BattleFighter> opponents)
+        internal void AdvanceCompanion(CompanionState pet,List<BattleFighter> opponents)
         {
             if (pet.Skill==null) return;
             if (pet.Mine!=null) { AdvanceBombardier(pet,opponents); return; }
-            if (pet.Actor.UnitId==5104) AdvanceScreamer(pet,opponents);
-            else AdvanceOctopus(pet,opponents);
-            if (stepNumber<pet.NextCast || !opponents.Exists(t=>t.IsAlive && t.CombatEnemySide!=pet.Actor.CombatEnemySide)) return;
-            pet.NextCast=stepNumber+pet.Interval;
-            if (pet.Actor.UnitId==5104) CastScreamer(pet,opponents);
-            else CastOctopus(pet,opponents);
+            if (pet.Actor.UnitId==5104) core.ScreamerPart.AdvanceScreamer(pet,opponents);
+            else core.OctopusPart.AdvanceOctopus(pet,opponents);
+            if (core.stepNumber<pet.NextCast || !opponents.Exists(t=>t.IsAlive && t.CombatEnemySide!=pet.Actor.CombatEnemySide)) return;
+            pet.NextCast=core.stepNumber+pet.Interval;
+            if (pet.Actor.UnitId==5104) core.ScreamerPart.CastScreamer(pet,opponents);
+            else core.OctopusPart.CastOctopus(pet,opponents);
         }
 
-        private void AdvanceBombardier(CompanionState pet,List<BattleFighter> opponents)
+        internal void AdvanceBombardier(CompanionState pet,List<BattleFighter> opponents)
         {
-            if (pet.Target!=null && pet.Magnetic!=null) AdvanceMagneticMine(pet,opponents);
-            if (pet.Target != null && stepNumber >= pet.Explodes)
+            if (pet.Target!=null && pet.Magnetic!=null) core.PetModifiersPart.AdvanceMagneticMine(pet,opponents);
+            if (pet.Target != null && core.stepNumber >= pet.Explodes)
             {
                 var center = pet.Target;
                 pet.Target = null;
-                Emit(BattleEventKind.PetMineExploded,pet.Actor,center,skillId:pet.Skill.Id);
+                core.Emit(BattleEventKind.PetMineExploded,pet.Actor,center,skillId:pet.Skill.Id);
                 foreach (var target in opponents)
                 {
                     if (!target.IsAlive || target.CombatEnemySide == pet.Actor.CombatEnemySide ||
                         !pet.Mine.Contains(center.PositionX,center.PositionY,target.PositionX,target.PositionY)) continue;
-                    ApplyImpact(new Impact {actor=pet.Actor,skill=pet.Skill},target,false,triggeredPower:pet.Mine.BaseDamage);
+                    core.ApplyImpact(new Impact {actor=pet.Actor,skill=pet.Skill},target,false,triggeredPower:pet.Mine.BaseDamage);
                     if (target.IsAlive && pet.Mine.TankBonus>0 && target.Definition.UnitFields.Number("role")==2)
-                        ApplyImpact(new Impact {actor=pet.Actor,skill=pet.Support},target,false,triggeredPower:pet.Mine.TankBonus);
+                        core.ApplyImpact(new Impact {actor=pet.Actor,skill=pet.Support},target,false,triggeredPower:pet.Mine.TankBonus);
                 }
             }
-            if (stepNumber < pet.NextCast) return;
+            if (core.stepNumber < pet.NextCast) return;
             pet.Target=BombardierMine.SelectTarget(opponents, !pet.Actor.CombatEnemySide);
             if (pet.Target==null) return;
-            pet.NextCast=stepNumber+pet.Interval;
-            pet.Explodes=stepNumber+(long)Math.Round(BombardierMine.DelaySeconds*ArenaTicksPerSecond);
-            Emit(BattleEventKind.PetMineArmed,pet.Actor,pet.Target,skillId:pet.Skill.Id);
+            pet.NextCast=core.stepNumber+pet.Interval;
+            pet.Explodes=core.stepNumber+(long)Math.Round(BombardierMine.DelaySeconds*BattleSession.ArenaTicksPerSecond);
+            core.Emit(BattleEventKind.PetMineArmed,pet.Actor,pet.Target,skillId:pet.Skill.Id);
         }
 
-        private void WritePetTimers(BinaryWriter writer, CompanionState pet)
+        internal void WritePetTimers(BinaryWriter writer, CompanionState pet)
         {
             if (pet==null) return;
             writer.Write(pet.NextCast);
-            if (arena.RulesVersion>=12)
+            if (core.arena.RulesVersion>=12)
             {
-                if (pet.Actor.UnitId==5104) WriteScreamerState(writer,pet);
-                if (pet.Actor.UnitId==5105) WriteOctopusState(writer,pet);
+                if (pet.Actor.UnitId==5104) core.ScreamerPart.WriteScreamerState(writer,pet);
+                if (pet.Actor.UnitId==5105) core.OctopusPart.WriteOctopusState(writer,pet);
             }
             writer.Write(pet.Target!=null);
             if (pet.Target==null) return;
@@ -197,4 +185,25 @@ namespace BattleArena.Combat
             writer.Write(pet.Target.PositionY);
         }
     }
+
+    internal         sealed class CompanionState
+        {
+            public BattleFighter Actor, Target;
+            public FighterSkill Skill, Support;
+            public BombardierMine Mine;
+            public long Interval, NextCast, Explodes;
+            public CampaignPetLoadout Loadout;
+            public float Ingenuity, Spirit, Quickness;
+            public BattleAbility Magnetic;
+            public string AuraAttribute, AuraTag;
+            public int AuraSkillId;
+            public float AuraPower;
+            internal List<OctopusContact> OctopusContacts;
+            internal OctopusValues Octopus;
+            public ScreamerVolley Volley;
+[System.NonSerialized] BattleSessionOctopusComponent battleSessionOctopusComponentComponent;
+internal BattleSessionOctopusComponent BattleSessionOctopusComponent => battleSessionOctopusComponentComponent ??= new BattleSessionOctopusComponent(this);
+[System.NonSerialized] BattleSessionScreamer battleSessionScreamerComponent;
+internal BattleSessionScreamer BattleSessionScreamer => battleSessionScreamerComponent ??= new BattleSessionScreamer(this);
+        }
 }

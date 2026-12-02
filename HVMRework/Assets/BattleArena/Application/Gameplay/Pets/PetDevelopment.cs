@@ -24,7 +24,7 @@ namespace BattleArena.Pets
         internal static PetOptions Preview(PlayerJourney player, PetDefinition definition)
         {
             var catalog = PetCatalog.Load();
-            var pet = player.GetPet(definition.Id);
+            var pet = player.PlayerJourneyPetProgress.GetPet(definition.Id);
             var ledger = player.pets;
             string gate = player.teamLevel < catalog.OpenLevel ? $"Требуется уровень команды {catalog.OpenLevel}."
                 : CampaignProgress.Pending(player) ? "Завершите текущий бой."
@@ -133,17 +133,20 @@ namespace BattleArena.Pets
 
 namespace BattleArena.Progression
 {
-    public sealed partial class CampaignProgress
+    internal sealed class PetDevelopmentComponent
     {
+
+        readonly CampaignProgress core;
+        internal PetDevelopmentComponent(CampaignProgress core) => this.core = core;
         public void TrainPet(int id, long revision)
         {
             var catalog = PetCatalog.Load();
             var definition = catalog.Get(id);
-            var shown = PetDevelopment.Preview(Profile, definition);
-            CommitPetCommand("train/" + id, revision, (p, ledger) =>
+            var shown = PetDevelopment.Preview(core.Profile, definition);
+            core.PetProgressComponent.CommitPetCommand("train/" + id, revision, (p, ledger) =>
             {
                 var quote = PetDevelopment.Preview(p, definition);
-                RequirePetAction(quote.TrainReason);
+                PetProgressComponent.RequirePetAction(quote.TrainReason);
                 if (shown.TrainItemId != quote.TrainItemId || shown.TrainItemCount != quote.TrainItemCount)
                     throw new InvalidOperationException("Запас зелий изменился. Обновите карточку.");
                 if (quote.TrainItemCount > 0 && !p.TrySpendItem(quote.TrainItemId, quote.TrainItemCount))
@@ -158,16 +161,17 @@ namespace BattleArena.Progression
             var definition=catalog.Get(petId);
             var potion=catalog.Potions.FirstOrDefault(entry=>entry.ItemId==itemId);
             if (potion==null) throw new InvalidOperationException("Этот предмет не даёт опыта питомцу.");
-            CommitPetCommand("potion/"+petId+"/"+itemId,revision,(p,ledger)=>
+            core.PetProgressComponent.CommitPetCommand("potion/"+petId+"/"+itemId,revision,(p,ledger)=>
             {
                 var quote=PetDevelopment.Preview(p,definition);
-                RequirePetAction(quote.TrainReason);
+                PetProgressComponent.RequirePetAction(quote.TrainReason);
                 if (p.GetItemCount(itemId)!=expectedStock || !p.TrySpendItem(itemId,1))
                     throw new InvalidOperationException("Количество зелий изменилось. Выберите получателя ещё раз.");
                 AddPetExperience(catalog,p,quote,potion.Experience);
             });
         }
 
+        internal 
         static void AddPetExperience(PetCatalog catalog,PlayerJourney p,PetOptions quote,int added)
         {
             var pet=quote.Record;
@@ -186,14 +190,14 @@ namespace BattleArena.Progression
         public void EvolvePet(int id, long revision)
         {
             var definition = PetCatalog.Load().Get(id);
-            CommitPetCommand("evolve/" + id, revision, (p, ledger) =>
+            core.PetProgressComponent.CommitPetCommand("evolve/" + id, revision, (p, ledger) =>
             {
                 var quote = PetDevelopment.Preview(p, definition);
-                RequirePetAction(quote.EvolveReason);
+                PetProgressComponent.RequirePetAction(quote.EvolveReason);
                 if (!p.TrySpendItem(definition.StoneItemId, quote.EvolutionStones))
                     throw new InvalidOperationException("Недостаточно личных квантов.");
                 p.coins -= quote.EvolutionGold;
-                p.RecordIntroSpend(14, checked((int)quote.EvolutionGold));
+                p.IntroQuestProgressComponent.RecordIntroSpend(14, checked((int)quote.EvolutionGold));
                 quote.Record.stars++;
             });
         }
@@ -202,13 +206,13 @@ namespace BattleArena.Progression
         {
             var definition = PetCatalog.Load().Get(id);
             if (slotIndex < 0 || slotIndex >= 6) throw new ArgumentOutOfRangeException(nameof(slotIndex));
-            CommitPetCommand($"equip/{id}/{slotIndex}", revision, (p, ledger) =>
+            core.PetProgressComponent.CommitPetCommand($"equip/{id}/{slotIndex}", revision, (p, ledger) =>
             {
                 var quote = PetDevelopment.Preview(p, definition);
                 var slot = quote.Slots[slotIndex];
-                RequirePetAction(slot.Reason);
+                PetProgressComponent.RequirePetAction(slot.Reason);
                 p.coins -= slot.GoldCost;
-                p.RecordIntroSpend(14, slot.GoldCost);
+                p.IntroQuestProgressComponent.RecordIntroSpend(14, slot.GoldCost);
                 ledger.powerScrolls -= slot.ScrollCost;
                 quote.Record.equippedMask |= 1 << slotIndex;
             });
@@ -217,10 +221,10 @@ namespace BattleArena.Progression
         public void PromotePet(int id, long revision)
         {
             var definition = PetCatalog.Load().Get(id);
-            CommitPetCommand("promote/" + id, revision, (p, ledger) =>
+            core.PetProgressComponent.CommitPetCommand("promote/" + id, revision, (p, ledger) =>
             {
                 var quote = PetDevelopment.Preview(p, definition);
-                RequirePetAction(quote.PromoteReason);
+                PetProgressComponent.RequirePetAction(quote.PromoteReason);
                 quote.Record.rank++;
                 quote.Record.equippedMask = 0;
             });
@@ -229,10 +233,10 @@ namespace BattleArena.Progression
         public void TrainPetConnection(int id, long revision)
         {
             var definition = PetCatalog.Load().Get(id);
-            CommitPetCommand("bond/" + id, revision, (p, ledger) =>
+            core.PetProgressComponent.CommitPetCommand("bond/" + id, revision, (p, ledger) =>
             {
                 var quote = PetDevelopment.Preview(p, definition);
-                RequirePetAction(quote.ConnectionReason);
+                PetProgressComponent.RequirePetAction(quote.ConnectionReason);
                 ledger.powerScrolls -= quote.ConnectionScrolls;
                 quote.Record.connectionLevel++;
             });
@@ -241,10 +245,10 @@ namespace BattleArena.Progression
         public void TrainPetSkill(int id,int slot,long revision)
         {
             if (slot<0 || slot>=4) throw new ArgumentOutOfRangeException(nameof(slot));
-            CommitPetCommand($"skill/{id}/{slot}",revision,(player,ledger)=>
+            core.PetProgressComponent.CommitPetCommand($"skill/{id}/{slot}",revision,(player,ledger)=>
             {
                 var definition=PetCatalog.Load().Get(id);
-                var pet=player.GetPet(id);
+                var pet=player.PlayerJourneyPetProgress.GetPet(id);
                 if (pet==null) throw new InvalidOperationException("Сначала призовите питомца.");
                 if (pet.rank<definition.SkillUnlockRanks[slot])
                     throw new InvalidOperationException($"Навык открывается на ранге {definition.SkillUnlockRanks[slot]}.");

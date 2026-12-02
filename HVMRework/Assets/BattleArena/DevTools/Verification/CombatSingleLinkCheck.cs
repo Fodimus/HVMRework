@@ -35,7 +35,7 @@ namespace BattleArena.Verification
                 {
                     Check(!BattleAbility.SupportsAutomatic(skill,version),"legacy registration "+c.skill+" v"+version);
                     if(c.unit==5033) continue;
-                    var old=BattleSession.CreateArena(catalog,Party(c.unit,c.rank,c.skill,23),Party(1),133, rulesVersion:version);
+                    var old=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,Party(c.unit,c.rank,c.skill,23),Party(1),133, rulesVersion:version);
                     Check(old.Heroes[0].AutomaticAbilities.All(a=>a.SkillId!=c.skill),"legacy loadout "+c.skill);
                 }
                 Check(BattleAbility.SupportsAutomatic(skill,22),"v22 registration "+c.skill);
@@ -49,17 +49,17 @@ namespace BattleArena.Verification
                         "Monster Oracle has the same rank-four stun spell at 23");
                     continue;
                 }
-                Check(!BattleSession.CreateArena(catalog,Party(c.unit,c.rank-1,c.skill,23),Party(1),133).Heroes[0]
+                Check(!global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,Party(c.unit,c.rank-1,c.skill,23),Party(1),133).Heroes[0]
                     .AutomaticAbilities.Any(a=>a.SkillId==c.skill),"low rank "+c.skill);
                 if(c.rank==4)
-                    Check(!BattleSession.CreateArena(catalog,Party(c.unit,c.rank,c.skill,20),Party(1),133).Heroes[0]
+                    Check(!global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,Party(c.unit,c.rank,c.skill,20),Party(1),133).Heroes[0]
                         .AutomaticAbilities.Any(a=>a.SkillId==c.skill),"below learned minimum "+c.skill);
                 foreach(bool mirrored in new[]{false,true})
                 {
                     var own=Party(c.unit,c.rank,c.skill,23,1,2);
                     var other=Party(1,1,0,0,45,2);
                     uint seed=c.skill==6913 && mirrored ? 133u : 1u;
-                    var fight=BattleSession.CreateArena(catalog,mirrored?other:own,mirrored?own:other,seed,healthMultiplier:30,rulesVersion:22);
+                    var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,mirrored?other:own,mirrored?own:other,seed,healthMultiplier:30,rulesVersion:22);
                     var allies=mirrored?fight.Enemies:fight.Heroes;
                     var enemies=mirrored?fight.Heroes:fight.Enemies;
                     var actor=allies[0];
@@ -78,8 +78,8 @@ namespace BattleArena.Verification
                     actor.CastTime=actor.GlobalTimer=0; actor.AttackTimer=120;
                     foreach(var a in actor.AutomaticAbilities) a.CooldownRemaining=a.SkillId==c.skill?0:120;
                     var events=new List<(long tick,BattleEvent e)>();
-                    fight.EventRaised+=e=>{if(e.Actor==actor && e.SkillId==c.skill) events.Add((fight.CurrentTick,e));};
-                    fight.AdvanceArenaTo(75);
+                    fight.EventRaised+=e=>{if(e.Actor==actor && e.SkillId==c.skill) events.Add((fight.ArenaBattle.CurrentTick,e));};
+                    fight.ArenaBattle.AdvanceArenaTo(75);
                     var cast=events.Single(e=>e.e.Kind==BattleEventKind.Attack);
                     bool heal=c.skill==6913 || c.skill==1000052;
                     var contacts=events.Where(x=>x.e.Kind==(heal?BattleEventKind.Heal:BattleEventKind.Damage)).ToArray();

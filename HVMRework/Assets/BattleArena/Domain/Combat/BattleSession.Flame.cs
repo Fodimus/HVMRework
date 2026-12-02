@@ -1,20 +1,21 @@
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class FlamePart
     {
-        private const int FlameRitualSkill = 34;
-        private const int FlameRitualInitialLevel = 41;
 
-        private void ReleaseFlameRitual(Impact impact)
+        readonly BattleSession core;
+        internal FlamePart(BattleSession core) => this.core = core;
+
+        internal void ReleaseFlameRitual(Impact impact)
         {
-            if (arena != null && arena.RulesVersion < 22) return;
+            if (core.arena != null && core.arena.RulesVersion < 22) return;
             var flame = impact.actor;
-            if (!flame.IsAlive || flame.Level < FlameRitualInitialLevel ||
-                !flame.TryGetAbility(FlameRitualSkill, out var ritual) || ritual.Level < FlameRitualInitialLevel) return;
+            if (!flame.IsAlive || flame.Level < BattleSession.FlameRitualInitialLevel ||
+                !flame.TryGetAbility(BattleSession.FlameRitualSkill, out var ritual) || ritual.Level < BattleSession.FlameRitualInitialLevel) return;
             // Each attack which reaches its release marker earns the flat bonus once, before hit resolution.
             // These are Flame's own damaging ultimate, basic attack and two offensive abilities.
             if (impact.skill.Id < 30 || impact.skill.Id > 33) return;
-            ChangeEnergy(flame, flame, ritual.Number("script_args[1]"), FlameRitualSkill);
+            core.ChangeEnergy(flame, flame, ritual.Number("script_args[1]"), BattleSession.FlameRitualSkill);
         }
     }
 }

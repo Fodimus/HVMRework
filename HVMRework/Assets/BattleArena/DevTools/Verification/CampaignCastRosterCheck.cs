@@ -12,9 +12,12 @@ using BattleArena.Ports;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignCastRosterCheck
     {
-        IEnumerator CastRosterScenario()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignCastRosterCheck(CampaignPlayerCheck core) => this.core = core;
+        internal IEnumerator CastRosterScenario()
         {
             yield return null;
             const string path = "BattleArena/Presentation/SkillActors/";
@@ -29,22 +32,22 @@ namespace BattleArena.Verification
             {
                 foreach (var clip in clips)
                 {
-                    Require(pairs.Add((clip.unitId,clip.skillId)), "Duplicate animation: "+clip.skillId);
-                    Require(catalog.TryGetFighter(clip.unitId,out var owner) &&
+                    CampaignPlayerCheck.Require(pairs.Add((clip.unitId,clip.skillId)), "Duplicate animation: "+clip.skillId);
+                    CampaignPlayerCheck.Require(catalog.TryGetFighter(clip.unitId,out var owner) &&
                         owner.AssignedSkills.Any(s=>s.SkillId==clip.skillId), "Unassigned cast: "+clip.skillId);
-                    Require(catalog.TryGetSkill(clip.skillId,out var skill) && skill.Fields.Text("actions[1]")==clip.action,
+                    CampaignPlayerCheck.Require(catalog.TryGetSkill(clip.skillId,out var skill) && skill.Fields.Text("actions[1]")==clip.action,
                         "Source action does not match: "+clip.skillId);
                     bool manual=owner.UnitType==1 && skill.Fields.Flag("manual");
-                    if (manual) Require(rosterManuals.Add(owner.UnitId),"Duplicate hero ultimate: "+owner.UnitId);
+                    if (manual) CampaignPlayerCheck.Require(rosterManuals.Add(owner.UnitId),"Duplicate hero ultimate: "+owner.UnitId);
                     var timing=BattleTimings.Find(owner.UnitFields.Text("skelet"),clip.action.ToLowerInvariant());
                     // Masha's published action has a duration and no combat hit marker.
                     bool hasDuration = timing!=null ? timing.duration>0 :
                         clip.unitId==545 && clip.skillId==5452 && Mathf.Abs(clip.presentationDuration-4.7f)<.001f;
-                    Require(hasDuration && clip.duration>0 && clip.sideToHeight>0 &&
+                    CampaignPlayerCheck.Require(hasDuration && clip.duration>0 && clip.sideToHeight>0 &&
                         clip.footX>=0 && clip.footX<=1 && clip.footY>=0 && clip.footY<=1,
                         "Authored cast duration or figure anchor mismatch: "+clip.skillId);
                     var sheet=GameAssets.Load<Texture2D>(path+clip.skillId);
-                    Require(sheet && sheet.width==2048 && sheet.height==1024 && clip.columns==8 && clip.rows==4 &&
+                    CampaignPlayerCheck.Require(sheet && sheet.width==2048 && sheet.height==1024 && clip.columns==8 && clip.rows==4 &&
                         clip.frames==32, "Missing imported cast sheet: "+clip.skillId);
                     Texture2D detail = null;
                     var seenFrames = new bool[clip.frames];
@@ -55,10 +58,10 @@ namespace BattleArena.Verification
                         if (clip.detailSize > 0)
                         {
                             detail = GameAssets.Load<Texture2D>(path+clip.skillId+"_detail");
-                            Require(detail && detail.width==sheet.width && detail.height==sheet.height &&
+                            CampaignPlayerCheck.Require(detail && detail.width==sheet.width && detail.height==sheet.height &&
                                 clip.detailLeft>=0 && clip.detailTop>=0 && clip.detailLeft+clip.detailSize<=1 &&
                                 clip.detailTop+clip.detailSize<=1, "Missing or misplaced caster detail: "+clip.skillId);
-                            Require(ScanFrames(detail)>0, "Empty caster detail: "+clip.skillId);
+                            CampaignPlayerCheck.Require(ScanFrames(detail)>0, "Empty caster detail: "+clip.skillId);
                         }
                     }
                     finally
@@ -68,7 +71,7 @@ namespace BattleArena.Verification
                         if (detail) GameAssets.Release(detail);
                     }
                     int visible = seenFrames.Count(value=>value);
-                    Require(visible>0, "All cast frames transparent in Player: "+clip.skillId);
+                    CampaignPlayerCheck.Require(visible>0, "All cast frames transparent in Player: "+clip.skillId);
                     float combatSeconds=timing?.duration ?? 0f;
                     float presentationSeconds=combatSeconds>0 ? combatSeconds : clip.presentationDuration;
                     string route=skill.Fields.Flag("manual") ? "manual":"automatic";
@@ -95,7 +98,7 @@ namespace BattleArena.Verification
                     }
                 }
                 var heroes=catalog.Fighters.Where(f=>f.UnitType==1).Select(f=>f.UnitId);
-                Require(rosterManuals.SetEquals(heroes),"Missing hero ultimate textures in Player.");
+                CampaignPlayerCheck.Require(rosterManuals.SetEquals(heroes),"Missing hero ultimate textures in Player.");
                 var expected=new HashSet<(int,int)>();
                 foreach (var unit in catalog.Fighters)
                 {
@@ -107,13 +110,13 @@ namespace BattleArena.Verification
                         if (learned.Skill.Fields.Text("actions[1]").Length>0)
                             expected.Add((unit.UnitId,learned.SkillId));
                 }
-                Require(expected.SetEquals(pairs),"Cast manifest differs from executable manual/automatic assignments: "+
+                CampaignPlayerCheck.Require(expected.SetEquals(pairs),"Cast manifest differs from executable manual/automatic assignments: "+
                     string.Join(",",expected.Except(pairs))+" / "+string.Join(",",pairs.Except(expected)));
-                Directory.CreateDirectory(folder);
-                File.WriteAllLines(Path.Combine(folder,"cast-roster.tsv"),rows);
+                Directory.CreateDirectory(core.folder);
+                File.WriteAllLines(Path.Combine(core.folder,"cast-roster.tsv"),rows);
                 Debug.Log($"CAST_ROSTER_OK {rosterManuals.Count} hero ultimates; {pairs.Count} sheets, {clips.Sum(c=>c.frames)} frames");
             }
-            finally { Destroy(readback); RenderTexture.ReleaseTemporary(target); }
+            finally { global::UnityEngine.Object.Destroy(readback); RenderTexture.ReleaseTemporary(target); }
         }
     }
 }

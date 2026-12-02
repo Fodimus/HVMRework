@@ -4,12 +4,13 @@ using System.Linq;
 using BattleArena.Campaign;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class CampaignTrophyRoadProgressComponent
     {
-        public List<int> claimedCampaignTrophies;
-        public List<ItemQuantity> signs;
 
-        public bool HasCampaignTrophy(int id) => claimedCampaignTrophies?.Contains(id) == true;
+        readonly PlayerJourney core;
+        internal CampaignTrophyRoadProgressComponent(PlayerJourney core) => this.core = core;
+
+        public bool HasCampaignTrophy(int id) => core.claimedCampaignTrophies?.Contains(id) == true;
 
         internal static void AddQuantity(ref List<ItemQuantity> quantities, int id, int count)
         {
@@ -26,10 +27,10 @@ namespace BattleArena.Progression
         internal void AddChest(int id, string key, int count)
         {
             if (count <= 0) return;
-            if (BossRaidChestCount(id) > long.MaxValue - count) throw new OverflowException("Переполнен запас сундуков.");
-            bossRaidChests ??= new List<BossRaidChest>();
-            var chest = bossRaidChests.Find(x => x.chestId == id && x.count >= 0);
-            if (chest == null) bossRaidChests.Add(chest = new BossRaidChest { chestId = id, chestKey = key });
+            if (core.BossRaidProgressComponent.BossRaidChestCount(id) > long.MaxValue - count) throw new OverflowException("Переполнен запас сундуков.");
+            core.bossRaidChests ??= new List<BossRaidChest>();
+            var chest = core.bossRaidChests.Find(x => x.chestId == id && x.count >= 0);
+            if (chest == null) core.bossRaidChests.Add(chest = new BossRaidChest { chestId = id, chestKey = key });
             chest.count = checked(chest.count + count);
         }
 
@@ -37,33 +38,36 @@ namespace BattleArena.Progression
         {
             switch (row.Type)
             {
-                case 0: return BossRaidChestCount(row.ChestId);
-                case 1: return GetItemCount(row.RewardId);
-                case 3: return coins;
-                case 9: return energy;
-                case 100: return teamRewardPairChests?.Where(s => s.id == row.RewardId).Sum(s => s.count) ?? 0;
-                default: return signs?.Where(s => s.id == row.Type).Sum(s => s.count) ?? 0;
+                case 0: return core.BossRaidProgressComponent.BossRaidChestCount(row.ChestId);
+                case 1: return core.GetItemCount(row.RewardId);
+                case 3: return core.coins;
+                case 9: return core.energy;
+                case 100: return core.teamRewardPairChests?.Where(s => s.id == row.RewardId).Sum(s => s.count) ?? 0;
+                default: return core.signs?.Where(s => s.id == row.Type).Sum(s => s.count) ?? 0;
             }
         }
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class CampaignTrophyRoadProgress
     {
-        public int CampaignTrophyStars(out int ungraded) => CampaignTrophyStars(Profile, out ungraded);
 
-        int CampaignTrophyStars(PlayerJourney p, out int ungraded)
+        readonly CampaignProgress core;
+        internal CampaignTrophyRoadProgress(CampaignProgress core) => this.core = core;
+        public int CampaignTrophyStars(out int ungraded) => CampaignTrophyStars(core.Profile, out ungraded);
+
+        internal int CampaignTrophyStars(PlayerJourney p, out int ungraded)
         {
             var best = new Dictionary<int, int>();
             if (p.stageGrades != null)
                 foreach (var grade in p.stageGrades)
                     if (grade != null && grade.stars >= 1 && grade.stars <= 3 &&
-                        campaign.TryGetStage(grade.stageId, out _) &&
+                        core.campaign.TryGetStage(grade.stageId, out _) &&
                         (!best.TryGetValue(grade.stageId, out int saved) || grade.stars > saved))
                         best[grade.stageId] = grade.stars;
             if (p.threeStarStages != null)
                 foreach (int id in p.threeStarStages)
-                    if (campaign.TryGetStage(id, out _)) best[id] = 3;
-            ungraded = p.completedStages?.Distinct().Count(id => !best.ContainsKey(id) && campaign.TryGetStage(id, out _)) ?? 0;
+                    if (core.campaign.TryGetStage(id, out _)) best[id] = 3;
+            ungraded = p.completedStages?.Distinct().Count(id => !best.ContainsKey(id) && core.campaign.TryGetStage(id, out _)) ?? 0;
             return best.Values.Sum();
         }
 
@@ -72,25 +76,25 @@ namespace BattleArena.Progression
             if (!CampaignTrophyRoadCatalog.Load().TryGet(id, out var row))
                 throw new InvalidOperationException("Награда не найдена.");
             bool granted = false;
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
-                if (p.HasCampaignTrophy(id)) return;
-                if (Pending(p)) throw new InvalidOperationException("Сначала завершите текущий бой.");
+                if (p.CampaignTrophyRoadProgressComponent.HasCampaignTrophy(id)) return;
+                if (CampaignProgress.Pending(p)) throw new InvalidOperationException("Сначала завершите текущий бой.");
                 if (CampaignTrophyStars(p, out _) < row.Stars)
                     throw new InvalidOperationException("Для этой награды пока недостаточно звёзд.");
                 switch (row.Type)
                 {
-                    case 0: p.AddChest(row.ChestId, row.ChestKey, row.Amount); break;
+                    case 0: p.CampaignTrophyRoadProgressComponent.AddChest(row.ChestId, row.ChestKey, row.Amount); break;
                     case 1: p.AddItem(row.RewardId, row.Amount); break;
                     case 3: p.coins = checked(p.coins + row.Amount); break;
                     case 9:
-                        Regenerate(p);
+                        core.Regenerate(p);
                         p.energy = checked(p.energy + row.Amount);
                         break;
                     case 22: case 23: case 24: case 25: case 26:
-                        PlayerJourney.AddQuantity(ref p.signs, row.Type, row.Amount);
+                        CampaignTrophyRoadProgressComponent.AddQuantity(ref p.signs, row.Type, row.Amount);
                         break;
-                    case 100: PlayerJourney.AddQuantity(ref p.teamRewardPairChests, row.RewardId, row.Amount); break;
+                    case 100: CampaignTrophyRoadProgressComponent.AddQuantity(ref p.teamRewardPairChests, row.RewardId, row.Amount); break;
                     default: throw new InvalidOperationException("Неподдерживаемый тип награды.");
                 }
                 (p.claimedCampaignTrophies ??= new List<int>()).Add(id);

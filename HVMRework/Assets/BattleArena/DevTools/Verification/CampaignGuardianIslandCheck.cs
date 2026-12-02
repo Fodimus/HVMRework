@@ -9,16 +9,19 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignGuardianIslandCheck
     {
-        void PrepareGuardianCheck()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignGuardianIslandCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareGuardianCheck()
         {
-            if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            var store = ProfileStores.OpenJourney(folder,() => PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now));
+            var store = ProfileStores.OpenJourney(core.folder,() => PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
-                bool locked = checkMode == "guardian-island-locked";
+                bool locked = core.checkMode == "guardian-island-locked";
                 p.coins=1000;
                 p.teamLevel = locked ? 54 : 290;
                 p.teamRewardEarnedThrough = p.teamRewardClaimedThrough = p.teamLevel;
@@ -30,68 +33,68 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator GuardianScenario()
+        internal IEnumerator GuardianScenario()
         {
-            bool resume = checkMode == "guardian-island-resume";
-            var initial = Saved();
+            bool resume = core.checkMode == "guardian-island-resume";
+            var initial = core.Saved();
             if (!resume)
             {
-                yield return AwaitButton("Activities"); Click("Activities");
-                yield return AwaitButton("GuardianIsland"); Click("GuardianIsland");
-                yield return ArenaWait(() => GameObject.Find("GuardianHub"),15);
+                yield return CampaignPlayerCheck.AwaitButton("Activities"); CampaignPlayerCheck.Click("Activities");
+                yield return CampaignPlayerCheck.AwaitButton("GuardianIsland"); CampaignPlayerCheck.Click("GuardianIsland");
+                yield return CampaignArenaCheck.ArenaWait(() => GameObject.Find("GuardianHub"),15);
                 foreach (int id in new[] {20006,20007,20008,20009,20010})
-                    Require(ButtonNamed("GuardianSelect" + id),"Missing guardian island " + id);
-                if (checkMode == "guardian-island-locked")
+                    CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("GuardianSelect" + id),"Missing guardian island " + id);
+                if (core.checkMode == "guardian-island-locked")
                 {
-                    Require(initial.teamLevel == 54 && !ButtonNamed("GuardianSquad20006"),"Team level gate");
-                    Capture("guardians-locked.png"); yield break;
+                    CampaignPlayerCheck.Require(initial.teamLevel == 54 && !CampaignPlayerCheck.ButtonNamed("GuardianSquad20006"),"Team level gate");
+                    core.Capture("guardians-locked.png"); yield break;
                 }
-                if (checkMode == "guardian-island-restore")
+                if (core.checkMode == "guardian-island-restore")
                 {
-                    Require(initial.GuardianWinCount(20006) == 2 && initial.GuardianWinCount(95006) == 1 &&
-                        initial.coins == 26000 && !CampaignProgress.Pending(initial) && ButtonNamed("GuardianSquad95006"),
+                    CampaignPlayerCheck.Require(initial.GuardianIslandProgressComponent.GuardianWinCount(20006) == 2 && initial.GuardianIslandProgressComponent.GuardianWinCount(95006) == 1 &&
+                        initial.coins == 26000 && !CampaignProgress.Pending(initial) && CampaignPlayerCheck.ButtonNamed("GuardianSquad95006"),
                         "Guardian winnings did not survive restart");
-                    Capture("guardians-restored.png"); yield break;
+                    core.Capture("guardians-restored.png"); yield break;
                 }
-                Require(ButtonNamed("GuardianSquad20006") && !ButtonNamed("GuardianSquad95006"),"Wrong initial difficulty");
-                Click("GuardianSelect20010"); yield return AwaitButton("GuardianSquad20010");
-                Click("GuardianSelect20006"); yield return AwaitButton("GuardianSquad20006");
-                Capture("guardians-island.png");
+                CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("GuardianSquad20006") && !CampaignPlayerCheck.ButtonNamed("GuardianSquad95006"),"Wrong initial difficulty");
+                CampaignPlayerCheck.Click("GuardianSelect20010"); yield return CampaignPlayerCheck.AwaitButton("GuardianSquad20010");
+                CampaignPlayerCheck.Click("GuardianSelect20006"); yield return CampaignPlayerCheck.AwaitButton("GuardianSquad20006");
+                core.Capture("guardians-island.png");
             }
-            var ids = resume || checkMode == "guardian-island-enter" ? new[] {20006} : new[] {20006,95006,20006};
+            var ids = resume || core.checkMode == "guardian-island-enter" ? new[] {20006} : new[] {20006,95006,20006};
             foreach (int id in ids)
             {
-                var before = Saved();
+                var before = core.Saved();
                 if (!resume)
                 {
-                    yield return AwaitButton("GuardianSquad"+id); Click("GuardianSquad"+id);
-                    yield return AwaitButton("StartBattle"); Click("StartBattle");
+                    yield return CampaignPlayerCheck.AwaitButton("GuardianSquad"+id); CampaignPlayerCheck.Click("GuardianSquad"+id);
+                    yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
                 }
-                yield return ArenaWait(() => GameObject.Find("Enemy0"),15);
-                var entered = Saved();
-                Require(entered.attempt?.Kind == StageAttemptKind.GuardianIsland && entered.attempt.stageId == id &&
+                yield return CampaignArenaCheck.ArenaWait(() => GameObject.Find("Enemy0"),15);
+                var entered = core.Saved();
+                CampaignPlayerCheck.Require(entered.attempt?.Kind == StageAttemptKind.GuardianIsland && entered.attempt.stageId == id &&
                     entered.attempt.team.SequenceEqual(initial.team) && entered.attempt.energyPaid == 0 &&
                     (!resume || entered.attempt.token == initial.attempt.token),"Guardian ticket was not retained");
-                if (checkMode == "guardian-island-enter") { Capture("guardians-pending.png"); yield break; }
+                if (core.checkMode == "guardian-island-enter") { core.Capture("guardians-pending.png"); yield break; }
                 float deadline = Time.realtimeSinceStartup + 130;
                 Time.timeScale = 5;
                 try
                 {
-                    while (!ButtonNamed("Campaign") && Time.realtimeSinceStartup < deadline)
+                    while (!CampaignPlayerCheck.ButtonNamed("Campaign") && Time.realtimeSinceStartup < deadline)
                     {
-                        foreach (int hero in initial.team) if (ButtonNamed("Ultimate"+hero)) Click("Ultimate"+hero);
+                        foreach (int hero in initial.team) if (CampaignPlayerCheck.ButtonNamed("Ultimate"+hero)) CampaignPlayerCheck.Click("Ultimate"+hero);
                         yield return null;
                     }
                 }
                 finally { Time.timeScale = 1; }
-                var after = Saved();
-                long gold = before.GuardianWinCount(id) > 0 ? 0 : id == 20006 ? 5000 : 20000;
-                Require(!CampaignProgress.Pending(after) && ButtonNamed("Campaign") && after.coins == before.coins + gold &&
-                    after.GuardianWinCount(id) == before.GuardianWinCount(id) + 1 && after.completedStages.Count == 0,
+                var after = core.Saved();
+                long gold = before.GuardianIslandProgressComponent.GuardianWinCount(id) > 0 ? 0 : id == 20006 ? 5000 : 20000;
+                CampaignPlayerCheck.Require(!CampaignProgress.Pending(after) && CampaignPlayerCheck.ButtonNamed("Campaign") && after.coins == before.coins + gold &&
+                    after.GuardianIslandProgressComponent.GuardianWinCount(id) == before.GuardianIslandProgressComponent.GuardianWinCount(id) + 1 && after.completedStages.Count == 0,
                     "Incorrect guardian settlement for " + id);
-                if (gold > 0) Capture("guardians-" + id + "-win.png");
-                Click("Campaign"); yield return AwaitButton("GuardianSquad20006");
-                Require(ButtonNamed("GuardianSquad95006"),"Advanced guardian did not unlock");
+                if (gold > 0) core.Capture("guardians-" + id + "-win.png");
+                CampaignPlayerCheck.Click("Campaign"); yield return CampaignPlayerCheck.AwaitButton("GuardianSquad20006");
+                CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("GuardianSquad95006"),"Advanced guardian did not unlock");
             }
         }
     }

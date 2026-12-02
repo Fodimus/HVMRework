@@ -3,49 +3,55 @@ using System.Linq;
 using BattleArena.Market;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class CityMarketProgressComponent
     {
-        public MarketStock cityMarket, arenaMarket;
+
+        readonly PlayerJourney core;
+        internal CityMarketProgressComponent(PlayerJourney core) => this.core = core;
 
         public long MarketBalance(int currency) => currency switch
         {
-            1=>coins, 2=>gems, 4=>arenaCoins, GuildExpeditionStock.Currency=>expeditionCoins, _=>0
+            1=>core.coins, 2=>core.gems, 4=>core.arenaCoins, GuildExpeditionStock.Currency=>core.expeditionCoins, _=>0
         };
 
-        internal MarketStock Stock(MarketKind kind) => kind==MarketKind.Arena ? arenaMarket : cityMarket;
+        internal MarketStock Stock(MarketKind kind) => kind==MarketKind.Arena ? core.arenaMarket : core.cityMarket;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class CityMarketProgress
     {
-        long MarketNow() => UnixNow;
+
+        readonly CampaignProgress core;
+        internal CityMarketProgress(CampaignProgress core) => this.core = core;
+        internal long MarketNow() => core.UnixNow;
 
         public MarketStock GetCityMarket(MarketKind kind=MarketKind.City,int arenaLeague=0)
         {
-            Profile=store.Load();
+            core.Profile=core.store.Load();
             var catalog=CityMarketCatalog.Load(kind);
             long now=MarketNow();
-            if (Profile.teamLevel<catalog.RequiredLevel || kind==MarketKind.Arena && arenaLeague<=0) return null;
-            if (!MarketIsCurrent(Profile.Stock(kind),catalog.Period(now)))
-                Profile=store.Change(p=>PrepareMarketStock(p,kind,arenaLeague,MarketNow()));
-            return Profile.Stock(kind);
+            if (core.Profile.teamLevel<catalog.RequiredLevel || kind==MarketKind.Arena && arenaLeague<=0) return null;
+            if (!MarketIsCurrent(core.Profile.CityMarketProgressComponent.Stock(kind),catalog.Period(now)))
+                core.Profile=core.store.Change(p=>PrepareMarketStock(p,kind,arenaLeague,MarketNow()));
+            return core.Profile.CityMarketProgressComponent.Stock(kind);
         }
-        static bool MarketIsCurrent(MarketStock stock,long period) =>
+        internal         static bool MarketIsCurrent(MarketStock stock,long period) =>
             stock!=null && !string.IsNullOrEmpty(stock.batch) && stock.offers!=null && stock.period>=period;
 
+        internal 
         static MarketStock PrepareMarketStock(PlayerJourney p,MarketKind kind,int arenaLeague,long now)
         {
             var catalog=CityMarketCatalog.Load(kind);
             if (p.teamLevel<catalog.RequiredLevel) throw new InvalidOperationException("Рынок открывается с уровня "+catalog.RequiredLevel+".");
             if (kind==MarketKind.Arena && arenaLeague<=0) throw new InvalidOperationException("Сначала войдите в рейтинговый поиск Арены.");
             long period=catalog.Period(now);
-            if (!MarketIsCurrent(p.Stock(kind),period))
+            if (!MarketIsCurrent(p.CityMarketProgressComponent.Stock(kind),period))
                 DrawMarket(p,kind,now,period);
-            return p.Stock(kind);
+            return p.CityMarketProgressComponent.Stock(kind);
         }
-        static void DrawMarket(PlayerJourney p,MarketKind kind,long now,long period)
+        internal         static void DrawMarket(PlayerJourney p,MarketKind kind,long now,long period)
         {
             var id=Guid.NewGuid();
-            var old=p.Stock(kind);
+            var old=p.CityMarketProgressComponent.Stock(kind);
             var next=new MarketStock { batch=id.ToString("N"),period=period,
                 refreshDay=old?.refreshDay ?? 0,paidRefreshes=old?.paidRefreshes ?? 0,
                 offers=CityMarketCatalog.Load(kind).Draw(p.teamLevel,now,new Random(id.GetHashCode())) };
@@ -58,7 +64,7 @@ namespace BattleArena.Progression
         public bool BuyCityMarketOffer(string expectedBatch,int slot,MarketKind kind=MarketKind.City,int arenaLeague=0)
         {
             bool bought=false;
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
                 var stock=PrepareMarketStock(p,kind,arenaLeague,MarketNow());
                 if (stock.batch!=expectedBatch) throw new InvalidOperationException("Ассортимент изменился. Выберите товар ещё раз.");
@@ -76,7 +82,7 @@ namespace BattleArena.Progression
         }
         public void RefreshCityMarket(string expectedBatch,int quotedGems,MarketKind kind=MarketKind.City,int arenaLeague=0)
         {
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
                 long now=MarketNow();
                 var stock=PrepareMarketStock(p,kind,arenaLeague,now);
@@ -90,20 +96,20 @@ namespace BattleArena.Progression
                 DrawMarket(p,kind,now,stock.period);
             });
         }
-        static void SpendMarketCurrency(PlayerJourney p,int currency,int amount)
+        internal         static void SpendMarketCurrency(PlayerJourney p,int currency,int amount)
         {
             if (amount<=0 || (currency!=1 && currency!=2 && currency!=4 && currency!=GuildExpeditionStock.Currency)) throw new InvalidOperationException("Неизвестная цена рынка.");
             if (currency==1)
             {
                 if (p.coins<amount) throw new InvalidOperationException("Недостаточно золота.");
                 p.coins-=amount;
-                p.RecordIntroSpend(14,amount);
+                p.IntroQuestProgressComponent.RecordIntroSpend(14,amount);
             }
             else if (currency==2)
             {
                 if (p.gems<amount) throw new InvalidOperationException("Недостаточно кристаллов.");
                 p.gems-=amount;
-                p.RecordIntroSpend(22,amount);
+                p.IntroQuestProgressComponent.RecordIntroSpend(22,amount);
             }
             else if(currency==GuildExpeditionStock.Currency)
             {

@@ -6,34 +6,40 @@ using BattleArena.Combat;
 using BattleArena.Pets;
 namespace BattleArena.Progression
 {
-    public sealed partial class CampaignProgress
+    internal sealed class AssignmentsProgress
     {
-        static FighterCatalog assignmentFighters;
-        static long AssignmentDay(long now,AssignmentsCatalog rules) => (now-rules.ResetSeconds)/86400;
-        long AssignmentNow(PlayerJourney p) => Math.Max(PetAssignmentClock.At(UnixNow),p.petAssignments?.observedAt ?? 0);
 
+        readonly CampaignProgress core;
+        internal AssignmentsProgress(CampaignProgress core) => this.core = core;
+        internal         static long AssignmentDay(long now,AssignmentsCatalog rules) => (now-rules.ResetSeconds)/86400;
+        internal long AssignmentNow(PlayerJourney p) => Math.Max(PetAssignmentClock.At(core.UnixNow),p.petAssignments?.observedAt ?? 0);
+
+        // The source requires a minimum rating for each hero. The port derives its rating from the same stats as the hero sheet.
+        internal 
         // The source requires a minimum rating for each hero. The port derives its rating from the same stats as the hero sheet.
         static int AssignmentHeroPower(PlayerJourney player, HeroProgress hero)
         {
             if (hero==null) return 0;
-            if (assignmentFighters==null) assignmentFighters=FighterCatalog.Load();
-            if (!assignmentFighters.TryGetFighter(hero.unitId,out var def) || def.UnitType!=1) return 0;
-            var stats=new BattleFighter(assignmentFighters,def,1,hero.level,hero.stars,false,false,0,1,1,
+            if (CampaignProgress.assignmentFighters==null) CampaignProgress.assignmentFighters=FighterCatalog.Load();
+            if (!CampaignProgress.assignmentFighters.TryGetFighter(hero.unitId,out var def) || def.UnitType!=1) return 0;
+            var stats=new BattleFighter(CampaignProgress.assignmentFighters,def,1,hero.level,hero.stars,false,false,0,1,1,
                 hero.equipment,default(CampaignRankStats),_=>false,hero.rank,(_,skill)=>hero.SkillLevelOverride(skill),
-                petBond:player.BattlePetBond(hero.unitId));
+                petBond:player.PlayerJourneyPetProgress.BattlePetBond(hero.unitId));
             return Math.Max(1,(int)Math.Round(stats.MaxHealth/18f+
                 Math.Max(stats.GetAttribute("PHYSICAL_DAMAGE"),stats.GetAttribute("MAGIC_STRENGTH"))+
                 stats.GetAttribute("PHYSICAL_ARMOR")+stats.GetAttribute("MAGIC_RESISTANCE")));
         }
 
         public int PetAssignmentPower(int[] ids) =>
-            ids==null || ids.Length==0 ? 0 : ids.Min(id=>AssignmentHeroPower(Profile,Profile.Hero(id)));
+            ids==null || ids.Length==0 ? 0 : ids.Min(id=>AssignmentHeroPower(core.Profile,core.Profile.Hero(id)));
 
+        internal 
         static bool AssignmentHeroBusy(PlayerJourney p,int id,long now) =>
             p.petAssignments?.tickets?.Any(t=>t.endsAt>now && t.heroes!=null && Array.IndexOf(t.heroes,id)>=0)==true;
 
-        public bool PetAssignmentHeroBusy(int id) => AssignmentHeroBusy(Profile,id,AssignmentNow(Profile));
+        public bool PetAssignmentHeroBusy(int id) => AssignmentHeroBusy(core.Profile,id,AssignmentNow(core.Profile));
 
+        internal 
         static string AssignmentStatus(PetAssignmentTicket t,long now)
         {
             if (t.claimed) return "claimed";
@@ -41,6 +47,7 @@ namespace BattleArena.Progression
             return now<t.expiresAt ? "open" : "expired";
         }
 
+        internal 
         static int AssignmentRandom(int seed,long day,int index,int salt,int limit)
         {
             unchecked
@@ -51,6 +58,7 @@ namespace BattleArena.Progression
             }
         }
 
+        internal 
         static void AddDailyAssignments(PlayerJourney p,AssignmentsCatalog rules,long now)
         {
             var ledger=p.petAssignments;
@@ -88,14 +96,18 @@ namespace BattleArena.Progression
 
         // Unity serializes a null inline class as an instance with zero fields. Early
         // saves could contain unstarted offers on that instance and no usable keys.
+        internal 
+        // Unity serializes a null inline class as an instance with zero fields. Early
+        // saves could contain unstarted offers on that instance and no usable keys.
         static bool HasAssignmentJournal(PetAssignmentJournal ledger) =>
             ledger!=null && (ledger.initialized || ledger.firstDay!=0 || ledger.seed!=0 ||
                 ledger.keys!=0 || ledger.nextKeyAt!=0 || ledger.tickets?.Any(t=>t.startedAt>0)==true);
 
+        internal 
         static void PrepareAssignmentBoard(PlayerJourney p,AssignmentsCatalog rules,long now)
         {
             if (p.teamLevel<rules.RequiredLevel) return;
-            p.EnsurePetSystem();
+            p.PlayerJourneyPetProgress.EnsurePetSystem();
             long day=AssignmentDay(now,rules);
             var ledger=p.petAssignments;
             if (!HasAssignmentJournal(ledger))
@@ -121,6 +133,7 @@ namespace BattleArena.Progression
             AddDailyAssignments(p,rules,now);
         }
 
+        internal 
         static PetAssignmentOffer AssignmentView(PetAssignmentTicket ticket,AssignmentsCatalog rules,long now)
         {
             var d=rules.Difficulties[ticket.difficulty-1];
@@ -133,22 +146,23 @@ namespace BattleArena.Progression
         public PetAssignmentBoard GetPetAssignmentBoard()
         {
             var rules=AssignmentsCatalog.Load();
-            Profile=store.Load();
-            long now=AssignmentNow(Profile);
-            var ledger=Profile.petAssignments;
-            bool unlocked=Profile.teamLevel>=rules.RequiredLevel;
+            core.Profile=core.store.Load();
+            long now=AssignmentNow(core.Profile);
+            var ledger=core.Profile.petAssignments;
+            bool unlocked=core.Profile.teamLevel>=rules.RequiredLevel;
             if (unlocked && (!HasAssignmentJournal(ledger) || AssignmentDay(now,rules)>ledger.day ||
                 (ledger.nextKeyAt>0 && ledger.nextKeyAt<=now)))
             {
-                Profile=store.Change(p=>PrepareAssignmentBoard(p,rules,AssignmentNow(p)));
-                ledger=Profile.petAssignments;
-                now=AssignmentNow(Profile);
+                core.Profile=core.store.Change(p=>PrepareAssignmentBoard(p,rules,AssignmentNow(p)));
+                ledger=core.Profile.petAssignments;
+                now=AssignmentNow(core.Profile);
             }
             return new PetAssignmentBoard {Unlocked=unlocked,Now=now,ResetsAt=(AssignmentDay(now,rules)+1)*86400+rules.ResetSeconds,
                 Keys=unlocked?ledger.keys:0,MaxKeys=rules.MaxKeys,StartCost=rules.Cost,NextKeyAt=unlocked?ledger.nextKeyAt:0,
                 Offers=unlocked?ledger.tickets.Select(t=>AssignmentView(t,rules,now)).ToArray():Array.Empty<PetAssignmentOffer>()};
         }
 
+        internal 
         static string AssignmentRequirement(PlayerJourney p,AssignmentsCatalog rules,PetAssignmentTicket ticket,int[] heroes,long now)
         {
             if (p.teamLevel<rules.RequiredLevel) return $"Требуется уровень команды {rules.RequiredLevel}.";
@@ -168,15 +182,15 @@ namespace BattleArena.Progression
 
         public string PetAssignmentRequirement(string offerId,int[] heroIds)
         {
-            var t=Profile.petAssignments?.tickets?.Find(o=>o.id==offerId);
-            return AssignmentRequirement(Profile,AssignmentsCatalog.Load(),t,heroIds,AssignmentNow(Profile));
+            var t=core.Profile.petAssignments?.tickets?.Find(o=>o.id==offerId);
+            return AssignmentRequirement(core.Profile,AssignmentsCatalog.Load(),t,heroIds,AssignmentNow(core.Profile));
         }
 
         public bool TryStartPetAssignment(string offerId,int[] heroIds)
         {
             var rules=AssignmentsCatalog.Load();
             bool started=false;
-            Profile=store.Change(p=>{
+            core.Profile=core.store.Change(p=>{
                 long now=AssignmentNow(p);
                 PrepareAssignmentBoard(p,rules,now);
                 var ledger=p.petAssignments;
@@ -195,14 +209,14 @@ namespace BattleArena.Progression
         {
             var rules=AssignmentsCatalog.Load();
             PetAssignmentReceipt result=null;
-            Profile=store.Change(p=>{
+            core.Profile=core.store.Change(p=>{
                 long now=AssignmentNow(p);
                 PrepareAssignmentBoard(p,rules,now);
                 var t=p.petAssignments?.tickets.Find(o=>o.id==offerId);
                 if (t==null || AssignmentStatus(t,now)!="ready") return;
                 var d=rules.Difficulties[t.difficulty-1];
                 int stones=d.StoneChance==100 ? 1 : 0;
-                p.AddPetResources(stones,d.Scrolls);
+                p.PlayerJourneyPetProgress.AddPetResources(stones,d.Scrolls);
                 t.claimed=true;
                 result=new PetAssignmentReceipt {Id=t.id,Scrolls=d.Scrolls,Stones=stones};
                 // A prior day's unclaimed ticket may have occupied the last available place.

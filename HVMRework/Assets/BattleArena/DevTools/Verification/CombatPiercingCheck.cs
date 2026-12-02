@@ -38,7 +38,7 @@ namespace BattleArena.Verification
                     ArenaMember Member(int id) => new ArenaMember{UnitId=id,Level=60,Stars=1,Rank=1};
                     var own = new ArenaParty {Members=new[]{caster,Member(9)}};
                     var other = new ArenaParty {Members=new[]{Member(1),Member(2),Member(45)}};
-                    var fight = BattleSession.CreateArena(catalog,right?other:own,right?own:other,1357,healthMultiplier:30,rulesVersion:24);
+                    var fight = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,right?other:own,right?own:other,1357,healthMultiplier:30,rulesVersion:24);
                     var allies = right?fight.Enemies:fight.Heroes;
                     var enemies = right?fight.Heroes:fight.Enemies;
                     var actor=allies[0]; int sign=right?-1:1;
@@ -64,12 +64,12 @@ namespace BattleArena.Verification
                     fight.EventRaised+=e=>
                     {
                         if(e.SkillId!=s.id || e.Actor!=actor)return;
-                        if(e.Kind==BattleEventKind.Attack) cast=fight.CurrentTick;
+                        if(e.Kind==BattleEventKind.Attack) cast=fight.ArenaBattle.CurrentTick;
                         if(e.Kind==BattleEventKind.ProjectileLaunched)
                         {
-                            shot=e.Projectile; release=fight.CurrentTick;
-                            Check(shot!=null && shot.IsPiercing && shot.DirectionX*sign>.9999f && Math.Abs(shot.DirectionY)<.001f &&
-                                release-cast==s.mark && shot.FlightRange==s.range && shot.LaunchX==actor.PositionX,"launch "+s.id);
+                            shot=e.Projectile; release=fight.ArenaBattle.CurrentTick;
+                            Check(shot!=null && shot.BattleSessionPiercing.IsPiercing && shot.BattleSessionPiercing.DirectionX*sign>.9999f && Math.Abs(shot.BattleSessionPiercing.DirectionY)<.001f &&
+                                release-cast==s.mark && shot.BattleSessionPiercing.FlightRange==s.range && shot.BattleSessionPiercing.LaunchX==actor.PositionX,"launch "+s.id);
                             // The separate ally keeps the session running when the caster dies.
                             if(layout==1) {shot.Target.Health=0; actor.Health=0;}
                             // A living target can leave the ray; a different one can enter it before arrival.
@@ -85,9 +85,9 @@ namespace BattleArena.Verification
                         float expected=DomainMath.Round(raw*(e.IsCritical?1.5f:1)*100/
                             (100+Math.Max(0,e.Target.GetAttribute("MAGIC_RESISTANCE")-penetration)));
                         Check(Math.Abs(expected-e.Amount)<.01f,"damage "+s.id+" expected "+expected+" actual "+e.Amount);
-                        contacts.Add((fight.CurrentTick,e.Target));
+                        contacts.Add((fight.ArenaBattle.CurrentTick,e.Target));
                     };
-                    fight.AdvanceArenaTo(100);
+                    fight.ArenaBattle.AdvanceArenaTo(100);
                     Check(release>=0 && shot!=null && !shot.IsFlying,"completed travel "+s.id+" layout "+layout);
                     var recipients = layout==0 ? new[]{enemies[0],enemies[1]} : layout==1 ?
                         new[]{shot.Target==enemies[0]?enemies[1]:enemies[0]} : layout==2 ?
@@ -96,7 +96,7 @@ namespace BattleArena.Verification
                     Check(contacts.Select(h=>h.recipient).SequenceEqual(recipients),"intersections "+s.id+" layout "+layout);
                     foreach(var h in contacts)
                     {
-                        float forward=(h.recipient.PositionX-shot.LaunchX)*sign;
+                        float forward=(h.recipient.PositionX-shot.BattleSessionPiercing.LaunchX)*sign;
                         float first=forward-h.recipient.Definition.UnitFields.Number("collide_radius");
                         int steps=(int)Math.Ceiling(first*30/s.speed-.00001f);
                         Check(h.tick-release==steps,"crossing tick "+s.id+" expected "+steps+" actual "+(h.tick-release));

@@ -31,25 +31,25 @@ namespace BattleArena.Campaign.Editor
                         Grade(1,2),Grade(2,1),Grade(2,1),Grade(9999998,3),Grade(3,4)};
                 });
                 var game=ProfileStores.OpenProgress(catalog,folder);
-                Check(game.CampaignTrophyStars(out int old)==4 && old==2,"Distinct published grades and old ungraded clears");
-                Reject(()=>game.ClaimCampaignTrophy(1)); Reject(()=>game.ClaimCampaignTrophy(9999));
+                Check(game.CampaignTrophyRoadProgress.CampaignTrophyStars(out int old)==4 && old==2,"Distinct published grades and old ungraded clears");
+                Reject(()=>game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(1)); Reject(()=>game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(9999));
                 store.Change(p=>p.stageGrades.Add(Grade(2,2)));
                 game=ProfileStores.OpenProgress(catalog,folder);
-                Check(game.CampaignTrophyStars(out _)==5 && game.ClaimCampaignTrophy(1) && game.Profile.GetItemCount(218)==2, "Five-star payment");
+                Check(game.CampaignTrophyRoadProgress.CampaignTrophyStars(out _)==5 && game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(1) && game.Profile.GetItemCount(218)==2, "Five-star payment");
                 var stale=ProfileStores.OpenProgress(catalog,folder);
-                Check(!stale.ClaimCampaignTrophy(1) && stale.Profile.GetItemCount(218)==2,"Retry item payment");
+                Check(!stale.CampaignTrophyRoadProgress.ClaimCampaignTrophy(1) && stale.Profile.GetItemCount(218)==2,"Retry item payment");
                 store.Change(p=>
                 {
                     p.stageGrades.Add(Grade(3,2)); p.stageGrades.Add(Grade(4,2)); p.coins=98;
                     p.attempt=new StageAttempt {token="pending",kind=StageAttemptKind.TimePortal};
                 });
                 game=ProfileStores.OpenProgress(catalog,folder);
-                Check(game.CampaignTrophyStars(out _)==9,"Nine stars");
-                Reject(()=>game.ClaimCampaignTrophy(2));
+                Check(game.CampaignTrophyRoadProgress.CampaignTrophyStars(out _)==9,"Nine stars");
+                Reject(()=>game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(2));
                 store.Change(p=>p.stageGrades.Add(Grade(4,3)));
-                Reject(()=>game.ClaimCampaignTrophy(2));
+                Reject(()=>game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(2));
                 store.Change(p=>p.attempt=null);
-                Check(game.ClaimCampaignTrophy(2) && game.Profile.coins==50098 && !stale.ClaimCampaignTrophy(2)
+                Check(game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(2) && game.Profile.coins==50098 && !stale.CampaignTrophyRoadProgress.ClaimCampaignTrophy(2)
                     && stale.Profile.coins==50098,"Ten-star payment and stale reader");
                 store.Change(p=>
                 {
@@ -58,18 +58,18 @@ namespace BattleArena.Campaign.Editor
                     p.coins=long.MaxValue;
                 });
                 bool overflow=false;
-                try { game.ClaimCampaignTrophy(5); } catch(OverflowException) { overflow=true; }
-                Check(overflow && !store.Load().HasCampaignTrophy(5),"Overflow left a false receipt");
-                Check(game.ClaimCampaignTrophy(3) && game.Profile.BossRaidChestCount(23)==1 &&
-                    game.ClaimCampaignTrophy(4) && game.Profile.BossRaidChestCount(45)==5,"Typed ordinary chests");
-                Check(game.ClaimCampaignTrophy(7) && game.Profile.energy==60,"Energy retained beyond capacity");
+                try { game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(5); } catch(OverflowException) { overflow=true; }
+                Check(overflow && !store.Load().CampaignTrophyRoadProgressComponent.HasCampaignTrophy(5),"Overflow left a false receipt");
+                Check(game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(3) && game.Profile.BossRaidProgressComponent.BossRaidChestCount(23)==1 &&
+                    game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(4) && game.Profile.BossRaidProgressComponent.BossRaidChestCount(45)==5,"Typed ordinary chests");
+                Check(game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(7) && game.Profile.energy==60,"Energy retained beyond capacity");
                 foreach(int id in new[]{21,24,27,30,33,28,38})
-                    Check(game.ClaimCampaignTrophy(id) && game.Profile.CampaignTrophyBalance(rows[id-1])==rows[id-1].Amount,
+                    Check(game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(id) && game.Profile.CampaignTrophyRoadProgressComponent.CampaignTrophyBalance(rows[id-1])==rows[id-1].Amount,
                         "Separate wallet types "+id);
-                Reject(()=>game.ClaimCampaignTrophy(93));
+                Reject(()=>game.CampaignTrophyRoadProgress.ClaimCampaignTrophy(93));
                 var reread=ProfileStores.OpenProgress(catalog,folder);
-                Check(reread.CampaignTrophyStars(out _)==1878 && !reread.ClaimCampaignTrophy(3) &&
-                    reread.Profile.GetItemCount(218)==2 && reread.Profile.CampaignTrophyBalance(rows[27])==1,
+                Check(reread.CampaignTrophyRoadProgress.CampaignTrophyStars(out _)==1878 && !reread.CampaignTrophyRoadProgress.ClaimCampaignTrophy(3) &&
+                    reread.Profile.GetItemCount(218)==2 && reread.Profile.CampaignTrophyRoadProgressComponent.CampaignTrophyBalance(rows[27])==1,
                     "Reopened profile and distinct pair-chest IDs");
                 Debug.Log("Campaign trophy road verified: 112 rows, 5/10/15 thresholds, shared chests and wallets, old saves, retry and rollback.");
             }

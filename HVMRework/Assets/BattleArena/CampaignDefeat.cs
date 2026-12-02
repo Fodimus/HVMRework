@@ -14,7 +14,7 @@ namespace BattleArena
         internal void ShowCampaignDefeat()
         {
             string heading=core.battle.Status==BattleStatus.Draw?"Ничья":core.battle.RemainingSeconds<=0?"Время вышло":"Поражение";
-            var advice=core.progress.DefeatSuggestions(core.progress.Profile.pets?.activePetId??0,CanFarmEquipmentItem);
+            var advice=core.progress.CampaignDefeatAdvice.DefeatSuggestions(core.progress.Profile.pets?.activePetId??0,CanFarmEquipmentItem);
             core.view.DefeatPart.ShowEpisodeDefeat(heading,advice,OpenDefeatSuggestion,core.Back);
         }
 
@@ -28,7 +28,7 @@ namespace BattleArena
             {
                 var island=IslandRules.Get(node).island;
                 if(island.Stages.Any(tier=>tier.Rewards.Any(drop=>drop.ItemId==itemId && drop.Max>0) &&
-                    CampaignProgress.IslandEntryRequirement(core.progress.Profile,island,tier,IslandRules.DayAt(core.progress.UnixNow))==null)) return true;
+                    global::BattleArena.Progression.IslandJourney.IslandEntryRequirement(core.progress.Profile,island,tier,IslandRules.DayAt(core.progress.UnixNow))==null)) return true;
             }
             return false;
         }

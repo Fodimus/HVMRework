@@ -27,8 +27,11 @@ namespace BattleArena.Combat
         }
     }
 
-    public sealed partial class BattleSession
+    internal sealed class UltimateDamageModifiersPart
     {
+
+        readonly BattleSession core;
+        internal UltimateDamageModifiersPart(BattleSession core) => this.core = core;
         public static bool IsUltimateDamageModifier(int skillId) => skillId == 6165 || skillId == 6495 ||
             skillId == 6535 || skillId == 6865 || skillId == 6925 || skillId == 6975 ||
             skillId == 6995 || skillId == 7195 || skillId == 7205;
@@ -64,10 +67,10 @@ namespace BattleArena.Combat
             }
         }
 
-        BattleAbility UltimateModifierForContact(BattleFighter actor, BattleFighter target, FighterSkill parent,
+        internal BattleAbility UltimateModifierForContact(BattleFighter actor, BattleFighter target, FighterSkill parent,
             bool immune, bool execute, bool secondary)
         {
-            if ((arena != null && arena.RulesVersion < 26) || immune || execute || secondary || !target.IsAlive ||
+            if ((core.arena != null && core.arena.RulesVersion < 26) || immune || execute || secondary || !target.IsAlive ||
                 actor.CombatEnemySide == target.CombatEnemySide || !parent.Fields.Flag("manual") ||
                 !TryGetUltimateDamageModifier(actor.UnitId, parent.Id, out int modifierId) ||
                 actor.Rank < 12 || actor.Level < 61 || !actor.TryGetAbility(modifierId, out var learned) ||
@@ -75,6 +78,7 @@ namespace BattleArena.Combat
             return learned;
         }
 
+        internal 
         static bool EligibleForUltimateBypass(BattleAbility modifier, BattleFighter target)
         {
             if (modifier.SkillId == 6925)

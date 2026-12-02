@@ -7,27 +7,32 @@ using BattleArena.Tables;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class TimePortalProgressComponent
     {
-        public List<PortalIslandProgress> portalIslands;
+
+        readonly PlayerJourney core;
+        internal TimePortalProgressComponent(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class TimePortalProgress
     {
-        public long PortalDay => IslandRules.DayAt(UnixNow);
+
+        readonly CampaignProgress core;
+        internal TimePortalProgress(CampaignProgress core) => this.core = core;
+        public long PortalDay => IslandRules.DayAt(core.UnixNow);
 
         public static int RemainingPortalWins(PlayerJourney p,PortalRewardRule rule,long day) =>
-            IslandAttemptsLeft(p,IslandRules.Get(rule.IslandId).island,day);
+            IslandJourney.IslandAttemptsLeft(p,IslandRules.Get(rule.IslandId).island,day);
 
-        public StageAttempt EnterTimePortal(int id) => StartIsland(id,StageAttemptKind.TimePortal);
+        public StageAttempt EnterTimePortal(int id) => core.IslandJourney.StartIsland(id,StageAttemptKind.TimePortal);
 
         public void FinishTimePortal(int id, string token, bool victory)
         {
             var (island,stage)=IslandRules.Get(id);
             var receipt=new IslandReceipt();
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
-                if (!Pending(p) || p.attempt.Kind != StageAttemptKind.TimePortal || p.attempt.stageId != id || p.attempt.token != token)
+                if (!CampaignProgress.Pending(p) || p.attempt.Kind != StageAttemptKind.TimePortal || p.attempt.stageId != id || p.attempt.token != token)
                     throw new InvalidOperationException("Эта попытка уже закрыта.");
                 if (victory)
                 {
@@ -50,13 +55,13 @@ namespace BattleArena.Progression
                         var legacy=PortalEconomy.For(id);
                         p.AddItem(legacy.ItemId,legacy.Quantity);
                         receipt.Items.Add(new ItemQuantity{id=legacy.ItemId,count=legacy.Quantity});
-                        p.RecordDailyQuestEvent(CurrentQuestDay, island.QuestId,expectedDay:p.attempt.portalDay);
+                        p.DailyQuestProgressComponent.RecordDailyQuestEvent(core.DailyQuestProgress.CurrentQuestDay, island.QuestId,expectedDay:p.attempt.portalDay);
                     }
-                    else AwardIsland(p,island,stage,receipt,p.attempt.portalDay);
+                    else core.IslandJourney.AwardIsland(p,island,stage,receipt,p.attempt.portalDay);
                 }
                 p.attempt = null;
             });
-            LastIslandReceipt=receipt;
+            core.IslandJourney.LastIslandReceipt=receipt;
         }
     }
 }

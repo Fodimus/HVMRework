@@ -32,7 +32,7 @@ internal static class DefensivePetAuraChecks
         Companion=pet, Members=heroes.Select(id=>new ArenaMember { UnitId=id, Level=110, Rank=1, Stars=7 }).ToArray()
     };
     static BattleSession Open(FighterCatalog catalog,ArenaParty defender,ArenaParty attacker,bool right,int version) =>
-        BattleSession.CreateArena(catalog,right?attacker:defender,right?defender:attacker,Seed,90,8,rulesVersion:version);
+        global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,right?attacker:defender,right?defender:attacker,Seed,90,8,rulesVersion:version);
     static void Equal(float actual,float expected,string context)
     {
         if (float.IsNaN(actual) || Math.Abs(actual-expected)>.002f)
@@ -60,8 +60,8 @@ internal static class DefensivePetAuraChecks
                     var own=right?sim.Enemies:sim.Heroes;
                     var opposite=right?sim.Heroes:sim.Enemies;
                     string label=$"{c.Pet} seat {(right?1:0)} level {level}";
-                    Equal(sim.PetAuraSkillId(right),c.Pet*10+4,label+" slot");
-                    Equal(sim.PetAuraStrength(right),power,label+" growth");
+                    Equal(sim.CompanionPart.PetAuraSkillId(right),c.Pet*10+4,label+" slot");
+                    Equal(sim.CompanionPart.PetAuraStrength(right),power,label+" growth");
                     Equal(own[0].GetAttribute(c.Stat)-opposite[0].GetAttribute(c.Stat),power,label+" defense");
                     Equal(own[0].GetAlliedAuraBonus(c.Stat==Armor?Resistance:Armor),0,label+" other defense");
                     Equal(own[1].GetAlliedAuraBonus(c.Stat),0,label+" untagged ally");
@@ -92,14 +92,14 @@ internal static class DefensivePetAuraChecks
                 }
             }
             var locked=Open(catalog,Team(Pet(c.Pet,0,6),c.Hero),Team(null,4),false,20);
-            Equal(locked.PetAuraSkillId(false),0,"Rank 6 "+c.Pet);
+            Equal(locked.CompanionPart.PetAuraSkillId(false),0,"Rank 6 "+c.Pet);
             Equal(locked.Heroes[0].GetAlliedAuraBonus(c.Stat),0,"Rank 6 mitigation "+c.Pet);
             var old=Open(catalog,Team(Pet(c.Pet),c.Hero),Team(Pet(5134),4),false,19);
             var empty=Open(catalog,Team(null,c.Hero),Team(Pet(5134),4),false,19);
             foreach (int tick in new[]{0,90,240})
             {
-                old.AdvanceArenaTo(tick); empty.AdvanceArenaTo(tick);
-                if (old.PetActor(false)!=null || old.PetActor(true)?.UnitId!=5134 || old.ArenaStateHash()!=empty.ArenaStateHash())
+                old.ArenaBattle.AdvanceArenaTo(tick); empty.ArenaBattle.AdvanceArenaTo(tick);
+                if (old.CompanionPart.PetActor(false)!=null || old.CompanionPart.PetActor(true)?.UnitId!=5134 || old.ArenaBattle.ArenaStateHash()!=empty.ArenaBattle.ArenaStateHash())
                     throw new InvalidDataException("Changed negotiated v19 state for "+c.Pet+" at "+tick);
             }
         }
@@ -138,7 +138,7 @@ internal static class DefensivePetAuraChecks
         var target=(right?sim.Enemies:sim.Heroes)[0];
         Contact result=null;
         sim.EventRaised+=e=>{
-            if (sim.IsCampaignPet(e.Actor) && e.Kind==BattleEventKind.Damage)
+            if (sim.CompanionPart.IsCampaignPet(e.Actor) && e.Kind==BattleEventKind.Damage)
                 throw new InvalidDataException("A fourth-slot defensive pet dealt a direct hit.");
             if (result!=null || e.Kind!=BattleEventKind.Damage || e.IsPeriodic || e.Amount<=0 ||
                 e.Actor!=source || e.Target!=target || e.SkillId!=skill || !target.IsAlive) return;
@@ -149,10 +149,10 @@ internal static class DefensivePetAuraChecks
             float penetration=e.Projectile?.Penetration ?? source.GetAttribute(magical?"IGNORE_MAGIC_RESISTANCE":"PHYSICAL_ARMOR_PENETRATION");
             float expected=(float)Math.Max(1,Math.Round(power*(e.IsCritical?1.5f:1f)*100/(100+Math.Max(0,defense-penetration))));
             Equal(e.Amount,expected,"Incoming "+skill+" on "+hero);
-            result=new Contact {Attacker=attacker,Skill=skill,Tick=sim.CurrentTick,Launch=e.Projectile?.LaunchTick??0,Critical=e.IsCritical,
+            result=new Contact {Attacker=attacker,Skill=skill,Tick=sim.ArenaBattle.CurrentTick,Launch=e.Projectile?.LaunchTick??0,Critical=e.IsCritical,
                 Power=power,Defense=defense,Penetration=penetration,Damage=e.Amount};
         };
-        sim.AdvanceArenaTo(projectile?550:270);
+        sim.ArenaBattle.AdvanceArenaTo(projectile?550:270);
         return result ?? throw new InvalidDataException("Missing ordinary contact "+skill+" for "+hero);
     }
 
@@ -182,7 +182,7 @@ internal static class DefensivePetAuraChecks
         if (!campaign.TryGetStage(1,out var stage)) throw new InvalidDataException("Missing stage 1.");
         var sim=new BattleSession(catalog,campaign,stage,new[]{2,1},_=>110,heroStarsById:_=>7,companion:Pet(5113));
         var waves=new HashSet<int>();
-        while (sim.Status==BattleStatus.Running && sim.CurrentTick<3600)
+        while (sim.Status==BattleStatus.Running && sim.ArenaBattle.CurrentTick<3600)
         {
             if (waves.Add(sim.WaveNumber))
             {

@@ -5,33 +5,36 @@ using BattleArena.Progression;
 
 namespace BattleArena.Online
 {
-    public sealed partial class GuildScreenFlow
+    internal sealed class GuildMercenaryFlow
     {
-        readonly Func<HeroProgress,NetworkArenaHero> snapshot;
 
+        readonly GuildScreenFlow core;
+        internal GuildMercenaryFlow(GuildScreenFlow core) => this.core = core;
+
+        internal 
         async Task LoadCamp()
         {
-            if(membership==null) return;
-            string id=membership.id;
-            var response=await client.Camp(id,progress.Profile.teamLevel);
-            if(membership?.id==id)
-                view.GuildMercenaryView.SetGuildCamp(response,progress.Profile.heroes.Select(snapshot).ToArray());
+            if(core.membership==null) return;
+            string id=core.membership.id;
+            var response=await core.client.GuildMercenaryClient.Camp(id,core.progress.Profile.teamLevel);
+            if(core.membership?.id==id)
+                core.view.GuildMercenaryView.SetGuildCamp(response,core.progress.Profile.heroes.Select(core.snapshot).ToArray());
         }
 
-        void RefreshCamp()=>Request(LoadCamp);
-        void PostHero(string order,int slot,int heroId)=>Request(async ()=>
+        internal void RefreshCamp()=>core.Request(LoadCamp);
+        internal void PostHero(string order,int slot,int heroId)=>core.Request(async ()=>
         {
-            if(membership==null) return;
-            var hero=progress.Profile.Hero(heroId)??throw new InvalidOperationException("Герой отсутствует в вашей коллекции.");
-            await client.SendMercenary(membership.id,order,slot,snapshot(hero));
-            view.GuildMercenaryView.CloseCampChild();
+            if(core.membership==null) return;
+            var hero=core.progress.Profile.Hero(heroId)??throw new InvalidOperationException("Герой отсутствует в вашей коллекции.");
+            await core.client.GuildMercenaryClient.SendMercenary(core.membership.id,order,slot,core.snapshot(hero));
+            core.view.GuildMercenaryView.CloseCampChild();
             await LoadCamp();
         });
-        void RecallHero(string post)=>Request(async ()=>
+        internal void RecallHero(string post)=>core.Request(async ()=>
         {
-            if(membership==null) return;
-            await client.RecallMercenary(membership.id,post);
-            view.GuildMercenaryView.CloseCampChild();
+            if(core.membership==null) return;
+            await core.client.GuildMercenaryClient.RecallMercenary(core.membership.id,post);
+            core.view.GuildMercenaryView.CloseCampChild();
             await LoadCamp();
         });
     }

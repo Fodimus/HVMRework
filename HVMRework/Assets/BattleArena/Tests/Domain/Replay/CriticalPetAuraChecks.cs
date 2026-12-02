@@ -33,7 +33,7 @@ internal static class CriticalPetAuraChecks
         Companion=pet, Members=ids.Select(id=>new ArenaMember {UnitId=id,Rank=1,Level=65,Stars=2}).ToArray()
     };
     static BattleSession Match(FighterCatalog catalog,ArenaParty own,ArenaParty opponents,bool right,uint seed,int rules=22) =>
-        BattleSession.CreateArena(catalog,right?opponents:own,right?own:opponents,seed,90,8,rules);
+        global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,right?opponents:own,right?own:opponents,seed,90,8,rules);
     static void Require(bool success,string context)
     {
         if (!success) throw new InvalidDataException("Critical pet aura: "+context);
@@ -65,7 +65,7 @@ internal static class CriticalPetAuraChecks
         if (skillId==caster.UltimateSkillId)
         {
             caster.Energy=caster.MaxEnergy;
-            Require(battle.QueueArenaUltimate(1,right?1:0,hero),"ultimate "+skillId);
+            Require(battle.ArenaBattle.QueueArenaUltimate(1,right?1:0,hero),"ultimate "+skillId);
         }
         Require(caster.TryGetAbility(skillId,out var skill),"attacker skill "+skillId);
         bool physical=skill.Skill.Fields.Number("damage_type")==1;
@@ -77,15 +77,15 @@ internal static class CriticalPetAuraChecks
         Hit result=null;
         battle.EventRaised+=e=>{
             if (e.Kind!=BattleEventKind.Damage || e.IsPeriodic) return;
-            Require(!battle.IsCampaignPet(e.Actor),"fourth-slot pet delivered an attack");
+            Require(!battle.CompanionPart.IsCampaignPet(e.Actor),"fourth-slot pet delivered an attack");
             if (result!=null || e.Actor!=caster || e.Target!=target || e.SkillId!=skillId) return;
             float loss=initialHp-target.Health;
             Close(e.Amount,loss,"HP debited");
             Close(loss,(float)Math.Max(1,Math.Round(power*(e.IsCritical?1.5f:1f)*100f/(100f+defense))),"rounded damage");
-            result=new Hit {Critical=e.IsCritical,Tick=battle.CurrentTick,Rating=caster.GetAttribute(stat),
+            result=new Hit {Critical=e.IsCritical,Tick=battle.ArenaBattle.CurrentTick,Rating=caster.GetAttribute(stat),
                 HpBefore=initialHp,HpAfter=target.Health,Damage=loss,Power=power,Defense=defense};
         };
-        for (int tick=1;tick<=100 && result==null;tick++) battle.AdvanceArenaTo(tick);
+        for (int tick=1;tick<=100 && result==null;tick++) battle.ArenaBattle.AdvanceArenaTo(tick);
         Require(result!=null,"no hit "+skillId+" for "+pet);
         return result;
     }
@@ -105,15 +105,15 @@ internal static class CriticalPetAuraChecks
             {
                 ArenaParty Opposition() => Party(null,c.Hero,neutral);
                 var locked=Match(catalog,Party(Pet(c.Pet,0,6),c.Hero,neutral),Opposition(),right,73);
-                Close(locked.PetAuraSkillId(right),0,"rank 6 "+c.Pet);
+                Close(locked.CompanionPart.PetAuraSkillId(right),0,"rank 6 "+c.Pet);
                 Close((right?locked.Enemies:locked.Heroes)[0].GetAlliedAuraBonus(c.Stat),0,"rank 6 rating");
                 var old=Match(catalog,Party(Pet(c.Pet,42),c.Hero,neutral),Opposition(),right,73,21);
                 var empty=Match(catalog,Party(null,c.Hero,neutral),Opposition(),right,73,21);
                 foreach (int tick in new[]{0,120})
                 {
-                    old.AdvanceArenaTo(tick);
-                    empty.AdvanceArenaTo(tick);
-                    Require(old.PetActor(right)==null && old.ArenaStateHash()==empty.ArenaStateHash(),"v21 projection "+c.Pet);
+                    old.ArenaBattle.AdvanceArenaTo(tick);
+                    empty.ArenaBattle.AdvanceArenaTo(tick);
+                    Require(old.CompanionPart.PetActor(right)==null && old.ArenaBattle.ArenaStateHash()==empty.ArenaBattle.ArenaStateHash(),"v21 projection "+c.Pet);
                 }
                 foreach (int level in new[]{41,42})
                 {
@@ -121,8 +121,8 @@ internal static class CriticalPetAuraChecks
                     var sim=Match(catalog,Party(Pet(c.Pet,level),c.Hero,neutral),Opposition(),right,73);
                     var allies=right?sim.Enemies:sim.Heroes;
                     var foes=right?sim.Heroes:sim.Enemies;
-                    Close(sim.PetAuraSkillId(right),c.Pet*10+4,"slot 4");
-                    Close(sim.PetAuraStrength(right),power,"source strength "+c.Pet);
+                    Close(sim.CompanionPart.PetAuraSkillId(right),c.Pet*10+4,"slot 4");
+                    Close(sim.CompanionPart.PetAuraStrength(right),power,"source strength "+c.Pet);
                     Close(allies[0].GetAttribute(c.Stat)-foes[0].GetAttribute(c.Stat),power,"matching ally");
                     Close(allies[0].GetAlliedAuraBonus(c.Stat==Magic?Physical:Magic),0,"other crit rating");
                     Close(allies[1].GetAlliedAuraBonus(c.Stat),0,"untagged ally");

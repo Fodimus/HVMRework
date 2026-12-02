@@ -4,13 +4,17 @@ using System.Threading.Tasks;
 namespace BattleArena.Online
 {
 
-    public sealed partial class LocalGuildClient
+    internal sealed class DungeonLeaderboardClient
     {
-        [Serializable] sealed class DungeonRecord { public int reachedFloor, teamLevel; }
+
+        readonly LocalGuildClient core;
+        internal DungeonLeaderboardClient(LocalGuildClient core) => this.core = core;
 
         public Task<DungeonStanding> PublishDungeonRecord(int reachedFloor,int teamLevel) =>
-            Send<DungeonStanding>(HttpMethod.Put,"dungeon/record",new DungeonRecord {reachedFloor=reachedFloor,teamLevel=teamLevel});
+            core.Send<DungeonStanding>(HttpMethod.Put,"dungeon/record",new DungeonRecord {reachedFloor=reachedFloor,teamLevel=teamLevel});
 
-        public Task<DungeonStandings> DungeonLeaders() => Send<DungeonStandings>(HttpMethod.Get,"dungeon/leaders");
+        public Task<DungeonStandings> DungeonLeaders() => core.Send<DungeonStandings>(HttpMethod.Get,"dungeon/leaders");
     }
+
+    [Serializable] internal sealed class DungeonRecord { public int reachedFloor, teamLevel; }
 }

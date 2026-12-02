@@ -10,13 +10,16 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignMerlinBeamCheck
     {
-        void PrepareMerlinBeamCheck()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignMerlinBeamCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareMerlinBeamCheck()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
-            PrepareCombatEnergyCheck();
-            var store = ProfileStores.OpenJourney(folder, () => throw new InvalidDataException("Missing prepared stage 39 profile."));
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
+            core.CampaignCombatEnergyCheck.PrepareCombatEnergyCheck();
+            var store = ProfileStores.OpenJourney(core.folder, () => throw new InvalidDataException("Missing prepared stage 39 profile."));
             store.Change(p =>
             {
                 p.heroes.Add(new HeroProgress { unitId = 516, level = 32, rank = 4, stars = 3 });
@@ -24,17 +27,17 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator MerlinBeamScenario()
+        internal IEnumerator MerlinBeamScenario()
         {
             Application.runInBackground = true;
-            yield return AwaitButton("NextChapter");
-            Click("NextChapter");
-            yield return AwaitButton("Stage39");
-            Click("Stage39");
-            yield return AwaitButton("StartBattle");
-            Click("StartBattle");
-            var battle = FindFirstObjectByType<CampaignGame>()?.battle;
-            Require(battle != null && battle.Heroes[0].UnitId == 516 && Saved().attempt?.stageId == 39,
+            yield return CampaignPlayerCheck.AwaitButton("NextChapter");
+            CampaignPlayerCheck.Click("NextChapter");
+            yield return CampaignPlayerCheck.AwaitButton("Stage39");
+            CampaignPlayerCheck.Click("Stage39");
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle");
+            CampaignPlayerCheck.Click("StartBattle");
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            CampaignPlayerCheck.Require(battle != null && battle.Heroes[0].UnitId == 516 && core.Saved().attempt?.stageId == 39,
                 "Merlin's squad did not enter stage 39.");
             BattleEvent link = default;
             void Watch(BattleEvent e)
@@ -58,20 +61,20 @@ namespace BattleArena.Verification
                         bool launch = link.BeamOrigin == link.Actor;
                         if ((launch ? !first : first && !bounce) && FindVisibleBeam(link, out var beam))
                         {
-                            long pausedTick = battle.CurrentTick;
+                            long pausedTick = battle.ArenaBattle.CurrentTick;
                             Time.timeScale = 0;
                             yield return new WaitForSecondsRealtime(.15f);
                             yield return new WaitForEndOfFrame();
-                            Require(battle.CurrentTick == pausedTick && beam && FindVisibleBeam(link, out var held) && held == beam,
+                            CampaignPlayerCheck.Require(battle.ArenaBattle.CurrentTick == pausedTick && beam && FindVisibleBeam(link, out var held) && held == beam,
                                 "Beam frame, combatants or simulation tick changed during capture.");
-                            Capture(launch ? "merlin-01-cast.png" : "merlin-02-ricochet.png");
+                            core.Capture(launch ? "merlin-01-cast.png" : "merlin-02-ricochet.png");
                             Debug.Log($"MERLIN_BEAM_PICTURE {pausedTick} {link.BeamOrigin.UnitId}/{link.BeamOrigin.Slot} -> {link.Target.UnitId}/{link.Target.Slot} frame=7/8 length={beam.rectTransform.sizeDelta.x:F0}");
                             if (launch) first = true; else bounce = true;
                             Time.timeScale = bounce ? 5 : .35f;
                         }
                     }
                 }
-                Require(first && bounce && battle.Status == BattleStatus.Victory && Saved().completedStages.Contains(39),
+                CampaignPlayerCheck.Require(first && bounce && battle.Status == BattleStatus.Victory && core.Saved().completedStages.Contains(39),
                     "Expected a visible caster-to-enemy beam, an enemy-to-enemy ricochet and a settled victory.");
             }
             finally
@@ -81,6 +84,7 @@ namespace BattleArena.Verification
             }
         }
 
+        internal 
         static Vector2? BeamFighterCenter(BattleFighter fighter)
         {
             string name = (fighter.IsEnemy ? "Enemy" : "Ally") + (fighter.Slot - 1);
@@ -89,13 +93,14 @@ namespace BattleArena.Verification
             return root.anchoredPosition + new Vector2(root.sizeDelta.x / 2, -45 - (root.sizeDelta.y - 49) * .48f);
         }
 
+        internal 
         static bool FindVisibleBeam(BattleEvent link, out RawImage beam)
         {
             var from = BeamFighterCenter(link.BeamOrigin);
             var to = BeamFighterCenter(link.Target);
             beam = null;
             if (!from.HasValue || !to.HasValue) return false;
-            beam = FindObjectsByType<RawImage>(FindObjectsSortMode.None).FirstOrDefault(image =>
+            beam = global::UnityEngine.Object.FindObjectsByType<RawImage>(FindObjectsSortMode.None).FirstOrDefault(image =>
             {
                 // Row 7 of 8 is the final bright frame (0.150–0.175 s). The last row fades.
                 if (image.name != "MerlinBeam5163" || !image.texture || image.texture.name != "MerlinBeam5163" ||

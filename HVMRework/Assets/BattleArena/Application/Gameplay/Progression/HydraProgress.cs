@@ -5,38 +5,41 @@ using BattleArena.Online;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class HydraProgressComponent
     {
-        public HydraPending hydraPending;
-        public bool hydraAutoUltimates;
-        public List<HydraPrize> hydraChests = new List<HydraPrize>();
-        public HydraPending PendingHydra => string.IsNullOrEmpty(hydraPending?.attemptId) ? null : hydraPending;
+
+        readonly PlayerJourney core;
+        internal HydraProgressComponent(PlayerJourney core) => this.core = core;
+        public HydraPending PendingHydra => string.IsNullOrEmpty(core.hydraPending?.attemptId) ? null : core.hydraPending;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class HydraProgress
     {
+
+        readonly CampaignProgress core;
+        internal HydraProgress(CampaignProgress core) => this.core = core;
         public void SetHydraAutoUltimates(bool enabled)
         {
-            Profile = store.Change(p => p.hydraAutoUltimates = enabled);
+            core.Profile = core.store.Change(p => p.hydraAutoUltimates = enabled);
         }
 
         public void RememberHydraAttempt(string guildId, HydraAttempt attempt)
         {
-            if (Profile.PendingHydra?.attemptId == attempt.id) return;
-            Profile = store.Change(p =>
+            if (core.Profile.HydraProgressComponent.PendingHydra?.attemptId == attempt.id) return;
+            core.Profile = core.store.Change(p =>
             {
-                if (p.PendingHydra != null && p.PendingHydra.attemptId != attempt.id)
+                if (p.HydraProgressComponent.PendingHydra != null && p.HydraProgressComponent.PendingHydra.attemptId != attempt.id)
                     throw new InvalidOperationException("Сначала восстановите предыдущую атаку Гидры.");
-                if (p.PendingHydra == null)
+                if (p.HydraProgressComponent.PendingHydra == null)
                     p.hydraPending = new HydraPending { guildId = guildId, eventId = attempt.eventId, attemptId = attempt.id };
             });
         }
 
         public void RecordHydraDamage(string attemptId, int damage)
         {
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
-                if (p.PendingHydra?.attemptId != attemptId || damage < 0)
+                if (p.HydraProgressComponent.PendingHydra?.attemptId != attemptId || damage < 0)
                     throw new InvalidOperationException("Не найдена начатая атака Гидры.");
                 p.hydraPending.finished = true;
                 p.hydraPending.damage = damage;
@@ -45,15 +48,15 @@ namespace BattleArena.Progression
 
         public void CloseHydraAttempt(string attemptId)
         {
-            if (Profile.PendingHydra?.attemptId != attemptId) return;
-            Profile = store.Change(p => { if (p.PendingHydra?.attemptId == attemptId) p.hydraPending = null; });
+            if (core.Profile.HydraProgressComponent.PendingHydra?.attemptId != attemptId) return;
+            core.Profile = core.store.Change(p => { if (p.HydraProgressComponent.PendingHydra?.attemptId == attemptId) p.hydraPending = null; });
         }
 
         public void AcceptHydraPrizes(HydraPrize[] prizes)
         {
             if (prizes == null || !prizes.Any(x => !string.IsNullOrEmpty(x?.eventId) &&
-                Profile.hydraChests?.Any(c => c.eventId == x.eventId) != true)) return;
-            Profile = store.Change(p =>
+                core.Profile.hydraChests?.Any(c => c.eventId == x.eventId) != true)) return;
+            core.Profile = core.store.Change(p =>
             {
                 p.hydraChests ??= new List<HydraPrize>();
                 foreach (var prize in prizes)

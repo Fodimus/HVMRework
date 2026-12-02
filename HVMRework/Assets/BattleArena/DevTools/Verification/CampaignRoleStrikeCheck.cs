@@ -12,13 +12,16 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignRoleStrikeCheck
     {
-        void PrepareRoleStrikeCheck()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignRoleStrikeCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareRoleStrikeCheck()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
-            PrepareCombatEnergyCheck();
-            ProfileStores.OpenJourney(folder, () => throw new InvalidDataException("No stage 39 fixture.")).Change(p =>
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
+            core.CampaignCombatEnergyCheck.PrepareCombatEnergyCheck();
+            ProfileStores.OpenJourney(core.folder, () => throw new InvalidDataException("No stage 39 fixture.")).Change(p =>
             {
                 p.heroes.Add(new HeroProgress { unitId = 660, level = 18, rank = 2, stars = 1,
                     trainedSkills = new List<LearnedSkill> { new LearnedSkill { skillId = 6602, level = 3 } } });
@@ -26,15 +29,15 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator RunRoleStrikeCheck()
+        internal IEnumerator RunRoleStrikeCheck()
         {
             Application.runInBackground = true;
             CombatRoleStrikeCheck.Run();
-            yield return AwaitButton("NextChapter"); Click("NextChapter");
-            yield return AwaitButton("Stage39"); Click("Stage39");
-            yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var battle = FindFirstObjectByType<CampaignGame>()?.battle;
-            Require(battle != null && !battle.IsArena && Saved().attempt?.stageId == 39 && battle.Heroes[0].UnitId == 660,
+            yield return CampaignPlayerCheck.AwaitButton("NextChapter"); CampaignPlayerCheck.Click("NextChapter");
+            yield return CampaignPlayerCheck.AwaitButton("Stage39"); CampaignPlayerCheck.Click("Stage39");
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            CampaignPlayerCheck.Require(battle != null && !battle.ArenaBattle.IsArena && core.Saved().attempt?.stageId == 39 && battle.Heroes[0].UnitId == 660,
                 "Wrong native stage or fixture.");
             var source = battle.Heroes[0];
             var rows = new List<string> { "tick\twave\tkind\tprimaryRoleFound\tchosenUnit\ttargetUnit\ttargetSlot\tamount" };
@@ -51,18 +54,18 @@ namespace BattleArena.Verification
                     preferred = battle.Enemies.Any(f => f.IsAlive && f.GetAttribute("role") == 3 &&
                         (new Vector2(f.PositionX - source.PositionX, f.PositionY - source.PositionY)).sqrMagnitude <= 800.01f * 800.01f);
                     chosen = e.Target;
-                    Require(preferred == (chosen.GetAttribute("role") == 3), "Cast did not use eligible role or random reserve.");
-                    castTick = battle.CurrentTick;
+                    CampaignPlayerCheck.Require(preferred == (chosen.GetAttribute("role") == 3), "Cast did not use eligible role or random reserve.");
+                    castTick = battle.ArenaBattle.CurrentTick;
                 }
                 if (chosen == null || e.Kind != BattleEventKind.Attack && e.Kind != BattleEventKind.Damage) return;
-                rows.Add($"{battle.CurrentTick}\t{battle.WaveNumber}\t{e.Kind}\t{preferred}\t{chosen.UnitId}\t{e.Target.UnitId}\t{e.Target.Slot}\t{e.Amount}");
+                rows.Add($"{battle.ArenaBattle.CurrentTick}\t{battle.WaveNumber}\t{e.Kind}\t{preferred}\t{chosen.UnitId}\t{e.Target.UnitId}\t{e.Target.Slot}\t{e.Amount}");
                 if (e.Kind != BattleEventKind.Damage || e.Target != chosen) return;
-                long delta = battle.CurrentTick - castTick;
-                Require(delta == 9 || delta == 27, "Unexpected marker for the two strikes.");
+                long delta = battle.ArenaBattle.CurrentTick - castTick;
+                CampaignPlayerCheck.Require(delta == 9 || delta == 27, "Unexpected marker for the two strikes.");
                 secondHit |= delta == 27;
                 if (!e.Target.IsAlive || (preferred ? sawRole : sawFallback)) return;
                 float armor = Math.Max(0, e.Target.GetAttribute("PHYSICAL_ARMOR") - source.GetAttribute("PHYSICAL_ARMOR_PENETRATION"));
-                Require(e.Amount == Mathf.Round((80 + source.GetAttribute("PHYSICAL_DAMAGE")) * 100 / (100 + armor)),
+                CampaignPlayerCheck.Require(e.Amount == Mathf.Round((80 + source.GetAttribute("PHYSICAL_DAMAGE")) * 100 / (100 + armor)),
                     "Stage 39 physical damage differs from the level-three formula.");
                 contact = e;
                 contactWave = battle.WaveNumber;
@@ -90,28 +93,28 @@ namespace BattleArena.Verification
                     {
                         float targetX = figure.anchoredPosition.x + figure.rect.width / 2;
                         float targetY = figure.anchoredPosition.y - 45 - (figure.rect.height - 49) * .48f;
-                        bool visible = FindObjectsByType<Text>(FindObjectsSortMode.None).Any(t =>
+                        bool visible = global::UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None).Any(t =>
                             t.name == "Amount" && t.text == "−" + amount && t.color.a > .3f &&
                             Mathf.Abs(t.rectTransform.anchoredPosition.x + 73 - targetX) <= 32 &&
                             Mathf.Abs(t.rectTransform.anchoredPosition.y - 60 - targetY) <= 75);
                         if (visible)
                         {
-                            Capture(primary ? "role-02-killer-hit.png" : "role-01-random-hit.png");
-                            Debug.Log($"ROLE_VISIBLE wave={contactWave} tick={battle.CurrentTick} primary={primary} target={target.UnitId}/{target.Slot} damage={amount}");
+                            core.Capture(primary ? "role-02-killer-hit.png" : "role-01-random-hit.png");
+                            Debug.Log($"ROLE_VISIBLE wave={contactWave} tick={battle.ArenaBattle.CurrentTick} primary={primary} target={target.UnitId}/{target.Slot} damage={amount}");
                             if (primary) sawRole = true; else sawFallback = true;
                         }
                     }
                     Time.timeScale = sawRole && sawFallback ? 5 : 3;
                 }
-                yield return AwaitButton("Campaign");
-                Require(sawRole && sawFallback && secondHit && battle.Status == BattleStatus.Victory &&
-                    Saved().completedStages.Contains(39), "Missing matching on-screen role/fallback hits, second marker or saved victory.");
+                yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                CampaignPlayerCheck.Require(sawRole && sawFallback && secondHit && battle.Status == BattleStatus.Victory &&
+                    core.Saved().completedStages.Contains(39), "Missing matching on-screen role/fallback hits, second marker or saved victory.");
             }
             finally
             {
                 battle.EventRaised -= Watch;
                 Time.timeScale = previous;
-                File.WriteAllLines(Path.Combine(folder, "role-strike-events.tsv"), rows);
+                File.WriteAllLines(Path.Combine(core.folder, "role-strike-events.tsv"), rows);
             }
         }
     }

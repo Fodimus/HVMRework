@@ -39,12 +39,12 @@ namespace BattleArena.Verification
             attacker.Skills=new[]{new ArenaSkillLevel {SkillId=102,Level=5}};
             var allies=new ArenaParty {Members=new[]{attacker,Hero(621,hasHit?7:1),Hero(4)}};
             var foes=new ArenaParty {Members=new[]{Hero(1,1,5),Hero(591,7)}};
-            var battle=BattleSession.CreateArena(FighterCatalog.Load(),allies,foes,Seed,healthMultiplier:12);
+            var battle=global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),allies,foes,Seed,healthMultiplier:12);
             var source=battle.Heroes[0]; var target=battle.Enemies[0];
             Prime(battle,source,102,210);
             var trace=new List<BattleEvent>();
             battle.EventRaised+=e=>{ if(e.SkillId==102 && e.Actor==source) trace.Add(e); };
-            battle.AdvanceArenaTo(25);
+            battle.ArenaBattle.AdvanceArenaTo(25);
             var shot=trace.Single(e=>e.Kind==BattleEventKind.ProjectileLaunched).Projectile;
             Require(shot.IsFlying && shot.Target==target && shot.LaunchTick==25 && target.GetAlliedAuraBonus("DODGE")==43,"102 launched");
             Require((shot.HitRating>=target.GetAttribute("DODGE"))==hasHit,"opposing launch ratings");
@@ -54,9 +54,9 @@ namespace BattleArena.Verification
             if (killDodge) battle.Enemies[1].Health=0;
             if (hasHit && (killCaster||charmCaster||killHit))
                 Require(shot.HitRating>source.GetAttribute("HIT"),"release no longer matches current caster");
-            battle.AdvanceArenaTo(33);
+            battle.ArenaBattle.AdvanceArenaTo(33);
             Require(shot.IsFlying && target.Health==target.MaxHealth,"no early contact");
-            battle.AdvanceArenaTo(34);
+            battle.ArenaBattle.AdvanceArenaTo(34);
             bool hit=hasHit||killDodge;
             Require(!shot.IsFlying && trace.Any(e=>e.Kind==BattleEventKind.Miss && e.Target==target && e.Projectile==shot)==!hit,"miss at contact");
             Require(trace.Count(e=>e.Kind==BattleEventKind.Damage && e.Target==target)==(hit?1:0) &&
@@ -68,12 +68,12 @@ namespace BattleArena.Verification
         {
             var sourceParty=new ArenaParty {Members=new[]{Hero(44,4)}};
             var foes=new ArenaParty {Members=new[]{Hero(1,1,1),Hero(591,7)}};
-            var battle=BattleSession.CreateArena(FighterCatalog.Load(),sourceParty,foes,Seed,healthMultiplier:12);
+            var battle=global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),sourceParty,foes,Seed,healthMultiplier:12);
             var source=battle.Heroes[0]; var target=battle.Enemies[0];
             Prime(battle,source,443,70);
             var events=new List<BattleEventKind>();
             battle.EventRaised+=e=>{if(e.SkillId==443 && e.Target==target) events.Add(e.Kind);};
-            battle.AdvanceArenaTo(37);
+            battle.ArenaBattle.AdvanceArenaTo(37);
             Require(events.Contains(BattleEventKind.Miss) && !events.Contains(BattleEventKind.Knockback) &&
                 !events.Contains(BattleEventKind.Damage) && !events.Contains(BattleEventKind.Stun) &&
                 target.PositionX==70 && target.Displacement==null && target.StunRemaining==0, "443 miss prevents push, stun, damage");

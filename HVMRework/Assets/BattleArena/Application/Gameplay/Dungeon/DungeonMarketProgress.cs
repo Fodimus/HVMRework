@@ -7,13 +7,20 @@ using BattleArena.Tables;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney { public MarketStock dungeonMarket; }
+    internal sealed class DungeonMarketProgressComponent { 
+        readonly PlayerJourney core;
+        internal DungeonMarketProgressComponent(PlayerJourney core) => this.core = core;
+}
 
-    public sealed partial class CampaignProgress
+    internal sealed class DungeonMarketProgress
     {
-        static bool CurrentDungeonMarket(MarketStock s,long period) =>
+
+        readonly CampaignProgress core;
+        internal DungeonMarketProgress(CampaignProgress core) => this.core = core;
+        internal         static bool CurrentDungeonMarket(MarketStock s,long period) =>
             s!=null && !string.IsNullOrEmpty(s.batch) && s.period>=period && s.offers!=null;
 
+        internal 
         static MarketStock PrepareDungeonMarket(PlayerJourney p,long now)
         {
             if (p.teamLevel<DungeonCatalog.Load().RequiredTeamLevel) throw new InvalidOperationException("Подземелье ещё закрыто.");
@@ -29,12 +36,12 @@ namespace BattleArena.Progression
 
         public MarketStock GetDungeonMarket()
         {
-            Profile=store.Load();
-            if (Profile.teamLevel<DungeonCatalog.Load().RequiredTeamLevel) return null;
-            long now=UnixNow;
-            if (!CurrentDungeonMarket(Profile.dungeonMarket,DungeonShopCatalog.Period(now)))
-                Profile=store.Change(p=>PrepareDungeonMarket(p,now));
-            return Profile.dungeonMarket;
+            core.Profile=core.store.Load();
+            if (core.Profile.teamLevel<DungeonCatalog.Load().RequiredTeamLevel) return null;
+            long now=core.UnixNow;
+            if (!CurrentDungeonMarket(core.Profile.dungeonMarket,DungeonShopCatalog.Period(now)))
+                core.Profile=core.store.Change(p=>PrepareDungeonMarket(p,now));
+            return core.Profile.dungeonMarket;
         }
 
         public static DungeonShopQuote QuoteDungeonMarket(MarketStock stock,int itemId,bool all=false)
@@ -47,9 +54,9 @@ namespace BattleArena.Progression
         public void BuyDungeonMarket(DungeonShopQuote expected)
         {
             if (expected==null) throw new InvalidOperationException("Выберите товар.");
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
-                var stock=PrepareDungeonMarket(p,UnixNow);
+                var stock=PrepareDungeonMarket(p,core.UnixNow);
                 if (stock.batch!=expected.Batch) throw new InvalidOperationException("Витрина обновилась. Выберите товар заново.");
                 var offer=stock.offers.FirstOrDefault(o=>o.item==expected.ItemId);
                 if (offer==null || offer.purchases!=expected.PreviouslyBought) throw new InvalidOperationException("Остаток товара изменился.");
@@ -67,18 +74,18 @@ namespace BattleArena.Progression
 
         public void RefreshDungeonMarket(string expectedBatch,int quotedGems)
         {
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
-                long now=UnixNow;
+                long now=core.UnixNow;
                 var stock=PrepareDungeonMarket(p,now);
-                int price=CityMarketRefreshCost(stock,now);
+                int price=CityMarketProgress.CityMarketRefreshCost(stock,now);
                 if (stock.batch!=expectedBatch || price!=quotedGems) throw new InvalidOperationException("Витрина или цена уже изменились.");
                 if (p.gems<price) throw new InvalidOperationException("Недостаточно кристаллов.");
                 long day=now/86400;
                 stock.paidRefreshes=checked((stock.refreshDay>=day?stock.paidRefreshes:0)+1);
                 stock.refreshDay=Math.Max(day,stock.refreshDay);
                 p.gems-=price;
-                if (price>0) p.RecordIntroSpend(22,price);
+                if (price>0) p.IntroQuestProgressComponent.RecordIntroSpend(22,price);
                 stock.batch=Guid.NewGuid().ToString("N");
                 stock.offers=DungeonShopCatalog.Load().Refill();
             });

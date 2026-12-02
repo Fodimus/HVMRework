@@ -21,7 +21,7 @@ namespace BattleArena.Verification
         static ArenaParty FrozenTeam(params int[] ids) => Team(ids.Select(id=>Hero(id,12,61)).ToArray());
         static FighterCatalog catalog;
         static BattleSession Duel(ArenaParty a,ArenaParty b,int version=7) =>
-            BattleSession.CreateArena(catalog,a,b,203,90,4,version);
+            global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,a,b,203,90,4,version);
         static void Check(bool ok,string detail) { if(!ok) throw new InvalidOperationException("Hostile aura: "+detail); }
 
         public static void Run()
@@ -124,7 +124,7 @@ namespace BattleArena.Verification
             b.Enemies[0].CastTime=100;
             summoner.PositionX=summoner.PositionY=b.Enemies[0].PositionY=0;
             b.Enemies[0].PositionX=50;
-            for(int i=1;i<90 && b.Heroes.Count==1;i++) b.AdvanceArenaTo(i);
+            for(int i=1;i<90 && b.Heroes.Count==1;i++) b.ArenaBattle.AdvanceArenaTo(i);
             Check(b.Heroes.Count(f=>f.IsSummon && f.GetHostileAuraPenalty("PHYSICAL_DAMAGE")==-164)==2,"summoned recipients");
         }
 
@@ -150,9 +150,9 @@ namespace BattleArena.Verification
             for(int v=0;v<=6;v++)
             {
                 var s=Duel(a,b,v);
-                Check(s.ArenaStateHash()==initial[v] && s.Heroes.Concat(s.Enemies).All(f=>f.HostileAura==null),"archived roster "+v);
-                s.AdvanceArenaTo(480);
-                if(Type.GetType("Mono.Runtime")!=null) Check(s.ArenaStateHash()==later[v],"archived Mono tick 480 "+v);
+                Check(s.ArenaBattle.ArenaStateHash()==initial[v] && s.Heroes.Concat(s.Enemies).All(f=>f.HostileAura==null),"archived roster "+v);
+                s.ArenaBattle.AdvanceArenaTo(480);
+                if(Type.GetType("Mono.Runtime")!=null) Check(s.ArenaBattle.ArenaStateHash()==later[v],"archived Mono tick 480 "+v);
             }
         }
     }

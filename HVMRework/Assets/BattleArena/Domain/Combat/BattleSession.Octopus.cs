@@ -13,56 +13,27 @@ namespace BattleArena.Combat
         internal float MovementFactor, ArmorDelta, ResistanceDelta;
     }
 
-    public sealed partial class BattleFighter
+    internal sealed class BattleSessionOctopus
     {
-        internal OctopusContact LeftOctopus, RightOctopus;
-        public float OctopusMovementFactor => Math.Min(LeftOctopus?.MovementFactor ?? 1f, RightOctopus?.MovementFactor ?? 1f);
-        public float OctopusArmorDelta => (LeftOctopus?.ArmorDelta ?? 0) + (RightOctopus?.ArmorDelta ?? 0);
-        public float OctopusResistanceDelta => (LeftOctopus?.ResistanceDelta ?? 0) + (RightOctopus?.ResistanceDelta ?? 0);
+
+        readonly BattleFighter core;
+        internal BattleSessionOctopus(BattleFighter core) => this.core = core;
+        public float OctopusMovementFactor => Math.Min(core.LeftOctopus?.MovementFactor ?? 1f, core.RightOctopus?.MovementFactor ?? 1f);
+        public float OctopusArmorDelta => (core.LeftOctopus?.ArmorDelta ?? 0) + (core.RightOctopus?.ArmorDelta ?? 0);
+        public float OctopusResistanceDelta => (core.LeftOctopus?.ResistanceDelta ?? 0) + (core.RightOctopus?.ResistanceDelta ?? 0);
     }
 
-    public sealed partial class BattleSession
+    internal sealed class OctopusPart
     {
-        sealed partial class CompanionState
+
+        readonly BattleSession core;
+        internal OctopusPart(BattleSession core) => this.core = core;
+
+        internal void CastOctopus(CompanionState pet,List<BattleFighter> opponents)
         {
-            internal List<OctopusContact> OctopusContacts;
-            internal OctopusValues Octopus;
-        }
-
-        sealed class OctopusValues
-        {
-            internal readonly int BuffId;
-            internal readonly float Seconds, Radius, Loss, MovementFactor, ArmorDelta, ResistanceDelta;
-
-            internal OctopusValues(BattleSession session, CompanionState pet)
-            {
-                var primary=session.CompanionAbility(pet,0,pet.Loadout.PrimaryLevel);
-                BuffId=(int)primary.Number("buff_id");
-                if (!PeriodicEffectCatalog.TryGetBuff(BuffId,out var buff))
-                    throw new InvalidOperationException("Missing periodic buff for Octopus.");
-                Seconds=buff.DurationSeconds;
-                Radius=primary.Number("aoe_radius");
-                Loss=Math.Max(0,-(buff.BaseHealthSupply+primary.Number("HEALTH_SUPPLY")+primary.Number("plus_mul")*pet.Ingenuity));
-                MovementFactor=Math.Max(0,Math.Min(1,1+primary.Number("script_args[2]")/100f));
-
-                float Support(int slot,int level,string attribute,float petAttribute)
-                {
-                    var value=session.CompanionAbility(pet,slot,level);
-                    if (value==null) return 0;
-                    // The public skill row has a zero base. The separate buff's starting
-                    // value was absent from the available reference extract.
-                    return Math.Min(0,value.Number("base_value")+value.Number(attribute)+value.Number("plus_mul")*petAttribute);
-                }
-                ArmorDelta=Support(1,pet.Loadout.SupportLevel,"PHYSICAL_ARMOR",pet.Spirit);
-                ResistanceDelta=Support(2,pet.Loadout.ThirdLevel,"MAGIC_RESISTANCE",pet.Quickness);
-            }
-        }
-
-        private void CastOctopus(CompanionState pet,List<BattleFighter> opponents)
-        {
-            var values=pet.Octopus ??= new OctopusValues(this,pet);
+            var values=pet.Octopus ??= new OctopusValues(core,pet);
             var contacts=pet.OctopusContacts ??= new List<OctopusContact>();
-            long end=stepNumber+(long)Math.Round(values.Seconds*ArenaTicksPerSecond);
+            long end=core.stepNumber+(long)Math.Round(values.Seconds*BattleSession.ArenaTicksPerSecond);
             foreach (var target in opponents)
             {
                 if (!target.IsAlive || target.CombatEnemySide==pet.Actor.CombatEnemySide) continue;
@@ -80,12 +51,13 @@ namespace BattleArena.Combat
                 contact.MovementFactor=values.MovementFactor;
                 contact.ArmorDelta=values.ArmorDelta;
                 contact.ResistanceDelta=values.ResistanceDelta;
-                SchedulePeriodicEffect(pet.Actor,target,pet.Skill.Id,values.BuffId,4,values.Loss,values.Seconds);
-                Emit(BattleEventKind.PetPulse,pet.Actor,target,skillId:pet.Skill.Id);
-                Emit(BattleEventKind.Slow,pet.Actor,target,values.Seconds,pet.Skill.Id);
+                core.PeriodicPart.SchedulePeriodicEffect(pet.Actor,target,pet.Skill.Id,values.BuffId,4,values.Loss,values.Seconds);
+                core.Emit(BattleEventKind.PetPulse,pet.Actor,target,skillId:pet.Skill.Id);
+                core.Emit(BattleEventKind.Slow,pet.Actor,target,values.Seconds,pet.Skill.Id);
             }
         }
 
+        internal 
         static void RemoveOctopusContact(CompanionState pet,int index)
         {
             var contact=pet.OctopusContacts[index];
@@ -94,22 +66,22 @@ namespace BattleArena.Combat
             pet.OctopusContacts.RemoveAt(index);
         }
 
-        private void AdvanceOctopus(CompanionState pet,List<BattleFighter> opponents)
+        internal void AdvanceOctopus(CompanionState pet,List<BattleFighter> opponents)
         {
             var contacts=pet.OctopusContacts;
             if (contacts==null) return;
             for (int i=contacts.Count-1;i>=0;i--)
-                if (!contacts[i].Target.IsAlive || stepNumber>=contacts[i].Expires) RemoveOctopusContact(pet,i);
+                if (!contacts[i].Target.IsAlive || core.stepNumber>=contacts[i].Expires) RemoveOctopusContact(pet,i);
         }
 
-        private void ClearOctopusWave(CompanionState pet)
+        internal void ClearOctopusWave(CompanionState pet)
         {
             var contacts=pet.OctopusContacts;
             if (contacts==null) return;
             for (int i=contacts.Count-1;i>=0;i--) RemoveOctopusContact(pet,i);
         }
 
-        private void WriteOctopusState(BinaryWriter writer,CompanionState pet)
+        internal void WriteOctopusState(BinaryWriter writer,CompanionState pet)
         {
             var contacts=pet.OctopusContacts;
             writer.Write(contacts?.Count ?? 0);
@@ -122,4 +94,41 @@ namespace BattleArena.Combat
             }
         }
     }
+
+    internal sealed class BattleSessionOctopusComponent
+        {
+
+        readonly CompanionState core;
+        internal BattleSessionOctopusComponent(CompanionState core) => this.core = core;
+        }
+
+    internal 
+        sealed class OctopusValues
+        {
+            internal readonly int BuffId;
+            internal readonly float Seconds, Radius, Loss, MovementFactor, ArmorDelta, ResistanceDelta;
+
+            internal OctopusValues(BattleSession session, CompanionState pet)
+            {
+                var primary=session.CompanionPart.CompanionAbility(pet,0,pet.Loadout.PrimaryLevel);
+                BuffId=(int)primary.Number("buff_id");
+                if (!PeriodicEffectCatalog.TryGetBuff(BuffId,out var buff))
+                    throw new InvalidOperationException("Missing periodic buff for Octopus.");
+                Seconds=buff.DurationSeconds;
+                Radius=primary.Number("aoe_radius");
+                Loss=Math.Max(0,-(buff.BaseHealthSupply+primary.Number("HEALTH_SUPPLY")+primary.Number("plus_mul")*pet.Ingenuity));
+                MovementFactor=Math.Max(0,Math.Min(1,1+primary.Number("script_args[2]")/100f));
+
+                float Support(int slot,int level,string attribute,float petAttribute)
+                {
+                    var value=session.CompanionPart.CompanionAbility(pet,slot,level);
+                    if (value==null) return 0;
+                    // The public skill row has a zero base. The separate buff's starting
+                    // value was absent from the available reference extract.
+                    return Math.Min(0,value.Number("base_value")+value.Number(attribute)+value.Number("plus_mul")*petAttribute);
+                }
+                ArmorDelta=Support(1,pet.Loadout.SupportLevel,"PHYSICAL_ARMOR",pet.Spirit);
+                ResistanceDelta=Support(2,pet.Loadout.ThirdLevel,"MAGIC_RESISTANCE",pet.Quickness);
+            }
+        }
 }

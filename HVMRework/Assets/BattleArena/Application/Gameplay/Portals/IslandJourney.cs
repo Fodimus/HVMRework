@@ -6,15 +6,17 @@ using BattleArena.Portals;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class IslandJourneyComponent
     {
-        public List<IslandVisitRecord> islandVisits;
+
+        readonly PlayerJourney core;
+        internal IslandJourneyComponent(PlayerJourney core) => this.core = core;
         public IslandVisitRecord IslandVisit(IslandRule island,long day)
         {
-            var existing=islandVisits?.Find(i=>i.islandId==island.Id);
+            var existing=core.islandVisits?.Find(i=>i.islandId==island.Id);
             if (existing!=null) return existing;
-            var oldTrial=TrialRecord(island.Id);
-            var oldPortal=portalIslands?.Find(i=>i.islandId==island.Id);
+            var oldTrial=core.TrialPortalProgressComponent.TrialRecord(island.Id);
+            var oldPortal=core.portalIslands?.Find(i=>i.islandId==island.Id);
             int best=0;
             if (oldTrial?.bestTier>0)
             {
@@ -28,12 +30,15 @@ namespace BattleArena.Progression
         }
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class IslandJourney
     {
-        public IslandReceipt LastIslandReceipt {get;private set;}
+
+        readonly CampaignProgress core;
+        internal IslandJourney(CampaignProgress core) => this.core = core;
+        public IslandReceipt LastIslandReceipt {get;internal set;}
         public static int IslandAttemptsLeft(PlayerJourney p,IslandRule i,long day)
         {
-            var visit=p.IslandVisit(i,day);
+            var visit=p.IslandJourneyComponent.IslandVisit(i,day);
             if (visit.attemptDay>day) return 0;
             return Math.Max(0,i.Limit-(visit.attemptDay==day?visit.attempts:0));
         }
@@ -41,35 +46,35 @@ namespace BattleArena.Progression
         {
             if (p.teamLevel<s.RequiredLevel) return $"Требуется уровень команды {s.RequiredLevel}.";
             if (!i.IsActive(day)) return "Дни открытия: "+i.Schedule+".";
-            if (p.IslandVisit(i,day).bestTier+1<s.Tier) return $"Сначала пройдите ступень {s.Tier-1}.";
+            if (p.IslandJourneyComponent.IslandVisit(i,day).bestTier+1<s.Tier) return $"Сначала пройдите ступень {s.Tier-1}.";
             if (IslandAttemptsLeft(p,i,day)==0) return "Попытки на сегодня закончились.";
             return null;
         }
-        StageAttempt StartIsland(int id,StageAttemptKind kind)
+        internal StageAttempt StartIsland(int id,StageAttemptKind kind)
         {
             var (island,stage)=IslandRules.Get(id);
             if ((island.Id<20003)!=(kind==StageAttemptKind.TimePortal)) throw new InvalidOperationException("Другой портал.");
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
-                if (Pending(p))
+                if (CampaignProgress.Pending(p))
                 {
                     if (p.attempt.stageId==id && p.attempt.Kind==kind) return;
                     throw new InvalidOperationException("Сначала завершите начатый бой.");
                 }
-                long day=IslandRules.DayAt(UnixNow);
+                long day=IslandRules.DayAt(core.UnixNow);
                 string requirement=IslandEntryRequirement(p,island,stage,day);
                 if (requirement!=null || p.team.Length==0) throw new InvalidOperationException(requirement??"Выберите отряд.");
                 var visits=p.islandVisits??=new List<IslandVisitRecord>();
                 var visit=visits.Find(v=>v.islandId==island.Id);
-                if (visit==null) {visit=p.IslandVisit(island,day);visits.Add(visit);}
+                if (visit==null) {visit=p.IslandJourneyComponent.IslandVisit(island,day);visits.Add(visit);}
                 if (visit.attemptDay!=day) {visit.attemptDay=day;visit.attempts=0;}
                 visit.attempts=checked(visit.attempts+1);
                 p.attempt=new StageAttempt{stageId=id,kind=kind,team=(int[])p.team.Clone(),token=Guid.NewGuid().ToString("N"),
                     islandRulesVersion=1,trialDay=kind==StageAttemptKind.TrialPortal?day:0,portalDay=kind==StageAttemptKind.TimePortal?day:0};
             });
-            return Profile.attempt;
+            return core.Profile.attempt;
         }
-        int AwardIsland(PlayerJourney p,IslandRule island,IslandStageRule stage,IslandReceipt receipt,long day)
+        internal int AwardIsland(PlayerJourney p,IslandRule island,IslandStageRule stage,IslandReceipt receipt,long day)
         {
             var visit=p.islandVisits.Find(v=>v.islandId==island.Id);
             visit.bestTier=Math.Max(visit.bestTier,stage.Tier);
@@ -83,11 +88,11 @@ namespace BattleArena.Progression
                 receipt.Items.Add(new ItemQuantity{id=drop.ItemId,count=amount});
             }
             receipt.TeamExperience=stage.TeamXp;
-            GrantTeamExperience(p,stage.TeamXp);
-            if (!campaign.TryGetTeamLevel(p.teamLevel,out var level)) throw new InvalidOperationException("Неизвестный уровень команды.");
+            core.GrantTeamExperience(p,stage.TeamXp);
+            if (!core.campaign.TryGetTeamLevel(p.teamLevel,out var level)) throw new InvalidOperationException("Неизвестный уровень команды.");
             receipt.HeroExperienceEach=stage.HeroXp/p.attempt.team.Length;
-            foreach (int id in p.attempt.team) p.Hero(id).GainExperience(receipt.HeroExperienceEach,heroThresholds,level.MaxHeroLevel);
-            p.RecordDailyQuestEvent(CurrentQuestDay, island.QuestId,expectedDay:day);
+            foreach (int id in p.attempt.team) p.Hero(id).GainExperience(receipt.HeroExperienceEach,core.heroThresholds,level.MaxHeroLevel);
+            p.DailyQuestProgressComponent.RecordDailyQuestEvent(core.DailyQuestProgress.CurrentQuestDay, island.QuestId,expectedDay:day);
             return total;
         }
     }

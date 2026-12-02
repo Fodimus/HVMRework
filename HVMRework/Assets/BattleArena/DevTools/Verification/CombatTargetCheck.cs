@@ -24,7 +24,7 @@ namespace BattleArena.Verification
                 new CampaignEnemy {UnitId=id,Slot=index+1,Level=20,Stars=1,HealthMultiplier=1,DamageMultiplier=1}).ToArray()};
             var stage=new CampaignStage {Id=83,TimeoutSeconds=90,EnergyGainMultiplier=1,Waves=new[]{wave}};
             var battle=arena
-                ? BattleSession.CreateArena(catalog,Party(new[]{actorId}),Party(enemyIds),83)
+                ? global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,Party(new[]{actorId}),Party(enemyIds),83)
                 : new BattleSession(catalog,CampaignCatalog.Load(),stage,new[]{actorId},id=>20);
             var caster=battle.Heroes[0];
             caster.PositionX=caster.PositionY=0;
@@ -50,7 +50,7 @@ namespace BattleArena.Verification
             };
             for(int i=0;i<probes;i++) Require(caster.CanUseUltimate,"valid HUD target missing");
             Require(battle.TryUseUltimate(caster.UnitId),"cast rejected for "+caster.UnitId);
-            if(battle.IsArena) battle.Tick(1f/BattleSession.ArenaTicksPerSecond);
+            if(battle.ArenaBattle.IsArena) battle.Tick(1f/BattleSession.ArenaTicksPerSecond);
             Require(recipient!=0,"no recipient for "+caster.UnitId);
             return recipient;
         }
@@ -134,7 +134,7 @@ namespace BattleArena.Verification
                 var backup=Encounter(552,new[]{1,2,4},arena);
                 var probed=Encounter(552,new[]{1,2,4},arena);
                 Require(Cast(backup)==Cast(probed,80),"HUD readiness consumes random numbers");
-                if(arena) Require(backup.ArenaStateHash()==probed.ArenaStateHash(),"random fallback desynchronised");
+                if(arena) Require(backup.ArenaBattle.ArenaStateHash()==probed.ArenaBattle.ArenaStateHash(),"random fallback desynchronised");
             }
             var basic=Encounter(46,new[]{1,2,45,4});
             var expected=basic.Enemies.OrderByDescending(e=>e.GetAttribute("INTELLIGENCE")).First();
@@ -169,11 +169,14 @@ namespace BattleArena.Verification
         }
     }
 
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CombatTargetCheckComponent
     {
-        IEnumerator CombatTargetsScenario()
+
+        readonly CampaignPlayerCheck core;
+        internal CombatTargetCheckComponent(CampaignPlayerCheck core) => this.core = core;
+        internal IEnumerator CombatTargetsScenario()
         {
-            yield return AwaitButton("Inventory");
+            yield return CampaignPlayerCheck.AwaitButton("Inventory");
             CombatTargetCheck.Run();
             CombatDevourCheck.Run();
             Debug.Log("COMBAT_DEVOUR_CHECK_OK campaign and both arena sides");

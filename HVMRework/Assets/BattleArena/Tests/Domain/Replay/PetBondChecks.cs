@@ -36,8 +36,8 @@ internal static class PetBondChecks
             float expected = pet.ConnectionBase + 2f * pet.ConnectionGrowth;
             var plain = Party(id);
             var linked = Party(id, bond);
-            var first = BattleSession.CreateArena(fighters, linked, plain, 111u, rulesVersion: 10);
-            var second = BattleSession.CreateArena(fighters, plain, linked, 111u, rulesVersion: 10);
+            var first = global::BattleArena.Combat.ArenaBattle.CreateArena(fighters, linked, plain, 111u, rulesVersion: 10);
+            var second = global::BattleArena.Combat.ArenaBattle.CreateArena(fighters, plain, linked, 111u, rulesVersion: 10);
             var noLeft = first.Enemies[0];
             Near(first.Heroes[0].BondAmount, expected, "configured bond " + pet.Id);
             Near(first.Heroes[0].GetAttribute(pet.ConnectionStat) - noLeft.GetAttribute(pet.ConnectionStat),
@@ -46,12 +46,12 @@ internal static class PetBondChecks
                 expected, "right owner " + pet.Id);
             if (noLeft.BondPetId != 0 || second.Heroes[0].BondPetId != 0)
                 throw new InvalidOperationException("Bond leaked from the opposing team.");
-            var old = BattleSession.CreateArena(fighters, linked, plain, 111u, rulesVersion: 9);
+            var old = global::BattleArena.Combat.ArenaBattle.CreateArena(fighters, linked, plain, 111u, rulesVersion: 9);
             Near(old.Heroes[0].BondAmount, 0, "archived rules " + pet.Id);
             if (AttributeOnly.Contains(pet.ConnectionStat))
             {
                 limited++;
-                var control = BattleSession.CreateArena(fighters, plain, plain, 111u, rulesVersion: 10);
+                var control = global::BattleArena.Combat.ArenaBattle.CreateArena(fighters, plain, plain, 111u, rulesVersion: 10);
                 if (!HealthTrace(control).SequenceEqual(HealthTrace(first)))
                     throw new InvalidOperationException("Recheck documented limits of pet attribute " + pet.ConnectionStat);
             }
@@ -89,22 +89,22 @@ internal static class PetBondChecks
         var events = new List<string>();
         battle.EventRaised += e => {
             if (e.Kind == BattleEventKind.Damage || e.Kind == BattleEventKind.Heal || e.Kind == BattleEventKind.Energy)
-                events.Add(string.Join("|", battle.CurrentTick, e.Kind, e.Actor?.UnitId, e.Target.IsEnemy, e.SkillId, e.Amount.ToString("R")));
+                events.Add(string.Join("|", battle.ArenaBattle.CurrentTick, e.Kind, e.Actor?.UnitId, e.Target.IsEnemy, e.SkillId, e.Amount.ToString("R")));
         };
-        battle.AdvanceArenaTo(900);
+        battle.ArenaBattle.AdvanceArenaTo(900);
         if (events.Count == 0) throw new InvalidOperationException("The control battle had no health or energy events.");
         return events;
     }
 
     private static float FirstPhysicalHit(FighterCatalog fighters, ArenaPetBond attacker, ArenaPetBond defender)
     {
-        var b = BattleSession.CreateArena(fighters,Party(8,attacker),Party(15,defender),125u, rulesVersion:10);
+        var b = global::BattleArena.Combat.ArenaBattle.CreateArena(fighters,Party(8,attacker),Party(15,defender),125u, rulesVersion:10);
         float loss = 0;
         b.EventRaised += e => {
             if (loss==0 && e.Kind==BattleEventKind.Damage && e.Actor==b.Heroes[0] && e.Target==b.Enemies[0]
                 && e.SkillId==e.Actor.Definition.BasicSkillId) loss=e.Amount;
         };
-        b.AdvanceArenaTo(640);
+        b.ArenaBattle.AdvanceArenaTo(640);
         if (loss==0) throw new InvalidOperationException("Failed to observe the owner's regular hit.");
         return loss;
     }
@@ -117,14 +117,14 @@ internal static class PetBondChecks
         var opponent = Party(8);
         opponent.Members[0].Level = 275;
         opponent.Members[0].Stars = 10;
-        var battle = BattleSession.CreateArena(catalog,healer,opponent,167u,rulesVersion:10);
+        var battle = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,healer,opponent,167u,rulesVersion:10);
         float restored = 0;
         battle.EventRaised += e =>
         {
             if (restored == 0 && e.Kind == BattleEventKind.Heal && e.SkillId == 5233 && e.Target == battle.Heroes[0])
                 restored = e.Amount;
         };
-        battle.AdvanceArenaTo(1100);
+        battle.ArenaBattle.AdvanceArenaTo(1100);
         if (restored <= 0) throw new InvalidOperationException("The healer never recovered HP.");
         return restored;
     }

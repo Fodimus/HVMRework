@@ -13,14 +13,17 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignNosferatuPlayerCheck
     {
-        void PrepareNosferatuPlayerCheck()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignNosferatuPlayerCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareNosferatuPlayerCheck()
         {
-            if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
+            if(File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
-            Require(catalog.TryGetStage(112,out var stage),"Missing stage 112");
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>{
+            CampaignPlayerCheck.Require(catalog.TryGetStage(112,out var stage),"Missing stage 112");
+            ProfileStores.OpenJourney(core.folder,()=>PlayerJourney.Create(catalog,100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>{
                 p.introductoryBattleWon=true;
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=95;
                 p.energy=100;p.energyUpdatedAt=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -33,21 +36,21 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator NosferatuPlayerScenario()
+        internal IEnumerator NosferatuPlayerScenario()
         {
-            Debug.Log(CombatLifeStealCheck.RunNosferatu());
-            if(!ButtonNamed("Stage112"))
+            Debug.Log(CombatNosferatuCheck.RunNosferatu());
+            if(!CampaignPlayerCheck.ButtonNamed("Stage112"))
             {
-                yield return AwaitButton("WorldMap");Click("WorldMap");
-                yield return AwaitButton("WorldChapter9");Click("WorldChapter9");
+                yield return CampaignPlayerCheck.AwaitButton("WorldMap");CampaignPlayerCheck.Click("WorldMap");
+                yield return CampaignPlayerCheck.AwaitButton("WorldChapter9");CampaignPlayerCheck.Click("WorldChapter9");
             }
-            yield return AwaitButton("Stage112");Click("Stage112");
-            yield return AwaitButton("StartBattle");Click("StartBattle");
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
-            var fight=FindFirstObjectByType<CampaignGame>().battle;
+            yield return CampaignPlayerCheck.AwaitButton("Stage112");CampaignPlayerCheck.Click("Stage112");
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle");CampaignPlayerCheck.Click("StartBattle");
+            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
+            var fight=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
             var caster=fight.Heroes.Single();
             var catalog=FighterCatalog.Load();
-            Require(caster.UnitId==700 && catalog.TryGetSkill(7002,out var skill) && skill.DisplayName=="Крылатая смерть" &&
+            CampaignPlayerCheck.Require(caster.UnitId==700 && catalog.TryGetSkill(7002,out var skill) && skill.DisplayName=="Крылатая смерть" &&
                 caster.TryGetAbility(7002,out var learned) && learned.Level==21,"Wrong hero or skill");
             var rows=new List<string>{"tick\twave\tbat\trecipient_slot\trecipient_id\tresult\ttarget_hp_before\ttarget_hp_after\tlost_hp\tcaster_hp_before\trestored_hp\tcaster_hp_after"};
             var targets=new HashSet<int>();
@@ -56,7 +59,7 @@ namespace BattleArena.Verification
             BattleFighter target=null;
             void Row(string kind,float amount)
             {
-                rows.Add(FormattableString.Invariant($"{fight.CurrentTick}\t{fight.WaveNumber}\t{bat}\t{target.Slot}\t{target.UnitId}\t{kind}\t{before:R}\t{target.Health:R}\t{lost:R}\t{ownerBefore:R}\t{amount:R}\t{caster.Health:R}"));
+                rows.Add(FormattableString.Invariant($"{fight.ArenaBattle.CurrentTick}\t{fight.WaveNumber}\t{bat}\t{target.Slot}\t{target.UnitId}\t{kind}\t{before:R}\t{target.Health:R}\t{lost:R}\t{ownerBefore:R}\t{amount:R}\t{caster.Health:R}"));
             }
             void Watch(BattleEvent e)
             {
@@ -64,10 +67,10 @@ namespace BattleArena.Verification
                 switch(e.Kind)
                 {
                     case BattleEventKind.Attack:
-                        cast=fight.CurrentTick;bat=0;targets.Clear();break;
+                        cast=fight.ArenaBattle.CurrentTick;bat=0;targets.Clear();break;
                     case BattleEventKind.BatContact:
                         target=e.Target;before=target.Health;ownerBefore=caster.Health;lost=0;
-                        if(Math.Abs(due)>.01f || fight.CurrentTick-cast!=21 || ++bat!=(int)e.Amount || !target.IsAlive || bat>3)
+                        if(Math.Abs(due)>.01f || fight.ArenaBattle.CurrentTick-cast!=21 || ++bat!=(int)e.Amount || !target.IsAlive || bat>3)
                             failure="Incorrect release tick, bat or preceding payment.";
                         targets.Add(target.Slot);contacts++;if(bat==3)triples++;
                         distinct|=targets.Count>1;break;
@@ -97,16 +100,16 @@ namespace BattleArena.Verification
                 while(fight.Status==BattleStatus.Running && Time.realtimeSinceStartup<deadline)
                 {
                     yield return new WaitForEndOfFrame();
-                    if(!seen && full>0 && FindObjectsByType<RawImage>(FindObjectsSortMode.None)
+                    if(!seen && full>0 && global::UnityEngine.Object.FindObjectsByType<RawImage>(FindObjectsSortMode.None)
                         .Any(x=>x.name.StartsWith("BatImpact7002-",StringComparison.Ordinal) && x.texture &&
                             x.uvRect.y==.5f && x.uvRect.x>=.5f) &&
-                        FindObjectsByType<Text>(FindObjectsSortMode.None).Any(t=>t.name=="LifeStealAmount"&&t.color.a>.6f))
-                    {Capture("nosferatu-stage112-bats.png");seen=true;}
-                    Require(failure==null,failure);
+                        global::UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None).Any(t=>t.name=="LifeStealAmount"&&t.color.a>.6f))
+                    {core.Capture("nosferatu-stage112-bats.png");seen=true;}
+                    CampaignPlayerCheck.Require(failure==null,failure);
                 }
-                yield return AwaitButton("Campaign");
-                var saved=Saved();
-                Require(fight.Status==BattleStatus.Victory && distinct && seen && full>0 && capped>0 && triples>0 && due==0 && failure==null &&
+                yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                var saved=core.Saved();
+                CampaignPlayerCheck.Require(fight.Status==BattleStatus.Victory && distinct && seen && full>0 && capped>0 && triples>0 && due==0 && failure==null &&
                     saved.completedStages.Count(id=>id==112)==1 && !CampaignProgress.Pending(saved),
                     $"Nosferatu {fight.Status}, contacts {contacts}, heals {heals}, triples {triples}, visible {seen}, {failure}");
                 Debug.Log($"NOSFERATU_STAGE112 contacts={contacts} full_flocks={triples} heals={heals} full={full} capped={capped} returned={returned} saved=1");
@@ -114,7 +117,7 @@ namespace BattleArena.Verification
             finally
             {
                 Time.timeScale=speed;fight.EventRaised-=Watch;
-                File.WriteAllLines(Path.Combine(folder,"nosferatu-stage112.tsv"),rows);
+                File.WriteAllLines(Path.Combine(core.folder,"nosferatu-stage112.tsv"),rows);
             }
         }
     }

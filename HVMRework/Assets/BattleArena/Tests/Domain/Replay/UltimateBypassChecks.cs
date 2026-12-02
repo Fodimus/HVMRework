@@ -45,7 +45,7 @@ internal static class UltimateBypassChecks
         var party=new ArenaParty{Members=new[]{actor,Member(8)}};
         var others=new ArenaParty{Members=new[]{Member(1),Member(45),Member(4)}};
         if(dodge) others.Companion=new CampaignPetLoadout(5105,7,110,2,0,1,1,21,41);
-        var battle=BattleSession.CreateArena(catalog,mirror?others:party,mirror?party:others,seed,90,100,version);
+        var battle=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,mirror?others:party,mirror?party:others,seed,90,100,version);
         var allies=mirror?battle.Enemies:battle.Heroes;
         var foes=mirror?battle.Heroes:battle.Enemies;
         int facing=mirror?-1:1;
@@ -101,8 +101,8 @@ internal static class UltimateBypassChecks
             seen++;
         };
         // 6970 and 6990 have a published initial cooldown of one second.
-        Check(battle.QueueArenaUltimate(33,mirror?1:0,owner),"manual input "+number);
-        battle.AdvanceArenaTo(340);
+        Check(battle.ArenaBattle.QueueArenaUltimate(33,mirror?1:0,owner),"manual input "+number);
+        battle.ArenaBattle.AdvanceArenaTo(340);
         Check(seen>0,"no ordinary contacts "+number);
         return 1;
     }
@@ -119,7 +119,7 @@ internal static class UltimateBypassChecks
                 {
                     log.Clear();
                     float before=victim.Health;
-                    b.ApplyInjuryContactForCheck(h,victim,false);
+                    b.ChecksPart.ApplyInjuryContactForCheck(h,victim,false);
                     if(!log.Any(e=>e.Kind==BattleEventKind.Miss))
                         return log.Single(e=>e.Actor==h && e.Target==victim && e.Kind==BattleEventKind.Damage && e.SkillId==owner*10);
                     Check(victim.Health==before && !log.Any(e=>e.UltimateModifier!=null),"miss affected shield test");
@@ -172,7 +172,7 @@ internal static class UltimateBypassChecks
         {
             var b=Create(catalog,649,false,26,seed:unchecked(seed*2654435761u),dodge:true);
             var h=b.Heroes[0];var t=b.Enemies[0];float hp=t.Health;
-            var log=new List<BattleEvent>();b.EventRaised+=log.Add;b.ApplyInjuryContactForCheck(h,t,false);
+            var log=new List<BattleEvent>();b.EventRaised+=log.Add;b.ChecksPart.ApplyInjuryContactForCheck(h,t,false);
             if(log.Any(e=>e.Kind==BattleEventKind.Miss))
             {
                 miss=true;Check(t.Health==hp && !log.Any(e=>e.UltimateModifier!=null),"miss granted damage");
@@ -201,10 +201,10 @@ internal static class UltimateBypassChecks
                 (_,sid)=>sid==owner*10+5?61:-1,_=>3);
             var h=b.Heroes[0];var t=b.Enemies[0];float hp=t.Health;
             var log=new List<BattleEvent>();b.EventRaised+=log.Add;
-            b.ApplyInjuryContactForCheck(h,t,false);
+            b.ChecksPart.ApplyInjuryContactForCheck(h,t,false);
             Check(t.Health==hp && log.Any(e=>e.Kind==BattleEventKind.Absorb)&&!log.Any(e=>e.Kind==BattleEventKind.Damage||e.UltimateModifier!=null),
                 "bypassed parent-school immunity");
-            wave.TrialImmuneDamageType=3-school;log.Clear();b.ApplyInjuryContactForCheck(h,t,false);
+            wave.TrialImmuneDamageType=3-school;log.Clear();b.ChecksPart.ApplyInjuryContactForCheck(h,t,false);
             Check(t.Health<hp&&log.Single(e=>e.Kind==BattleEventKind.Damage).UltimateModifier.BypassBonus>0,"other school blocked contact");
         }
     }
@@ -213,7 +213,7 @@ internal static class UltimateBypassChecks
     {
         ArenaParty Party() => new ArenaParty { Members=new[]{697,1,45}.Select(id=>new ArenaMember{
             UnitId=id,Level=80,Rank=12,Stars=3,Skills=id==697?new[]{new ArenaSkillLevel{SkillId=6975,Level=learned}}:null}).ToArray() };
-        var b=BattleSession.CreateArena(catalog,Party(),Party(),3647,90,100,version);
+        var b=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,Party(),Party(),3647,90,100,version);
         foreach(var f in b.Heroes.Concat(b.Enemies))
         {
             f.PositionY=0;
@@ -223,13 +223,13 @@ internal static class UltimateBypassChecks
             foreach(var a in f.AutomaticAbilities)a.CooldownRemaining=200;
         }
         var log=new List<(long tick,BattleEvent evt)>();
-        b.EventRaised+=e=>{if(e.SkillId==6970)log.Add((b.CurrentTick,e));};
+        b.EventRaised+=e=>{if(e.SkillId==6970)log.Add((b.ArenaBattle.CurrentTick,e));};
         int[] delays={33,43,53,63,73};
         foreach(int start in new[]{33,183})
         {
             b.Heroes[0].Energy=b.Enemies[0].Energy=1000;
-            Check(b.QueueArenaUltimate(start,0,697)&&b.QueueArenaUltimate(start+10,1,697),"overlapping manual volleys");
-            b.AdvanceArenaTo(start+91);
+            Check(b.ArenaBattle.QueueArenaUltimate(start,0,697)&&b.ArenaBattle.QueueArenaUltimate(start+10,1,697),"overlapping manual volleys");
+            b.ArenaBattle.AdvanceArenaTo(start+91);
         }
         bool sawOrdinary=false,sawLegacyEvenOrdinary=false;
         foreach(var actor in new[]{b.Heroes[0],b.Enemies[0]})
@@ -272,12 +272,12 @@ internal static class UltimateBypassChecks
             t[0].PositionX=20*sign;t[0].Health=1;
             t[1].PositionX=-90*sign;t[2].PositionX=802*sign;
             var log=new List<BattleEvent>();b.EventRaised+=log.Add;
-            Check(b.QueueArenaUltimate(33,mirror?1:0,697),"focused volley");
-            b.AdvanceArenaTo(76); // mark 1 kills the only in-range enemy. Mark 2 finds no enemy ahead.
+            Check(b.ArenaBattle.QueueArenaUltimate(33,mirror?1:0,697),"focused volley");
+            b.ArenaBattle.AdvanceArenaTo(76); // mark 1 kills the only in-range enemy. Mark 2 finds no enemy ahead.
             Check(!t[0].IsAlive && log.Count(e=>e.Kind==BattleEventKind.Damage && e.SkillId==6970)==1,
                 "dead, rear-facing and out-of-range targets");
             t[1].PositionX=800*sign;
-            b.AdvanceArenaTo(109);
+            b.ArenaBattle.AdvanceArenaTo(109);
             var hits=log.Where(e=>e.SkillId==6970&&e.Kind==BattleEventKind.Damage).ToArray();
             Check(hits.Select(e=>e.VolleyShotNumber).SequenceEqual(new[]{1,3,4,5})&&
                 hits[0].Target==t[0] && hits.Skip(1).All(e=>e.Target==t[1]) && hits[2].IsCritical,
@@ -288,11 +288,11 @@ internal static class UltimateBypassChecks
             h=(mirror?b.Enemies:b.Heroes)[0];t=mirror?b.Heroes:b.Enemies;
             h.PositionX=0;t[0].PositionX=20*sign;t[1].PositionX=-40*sign;t[2].PositionX=802*sign;
             log.Clear();b.EventRaised+=log.Add;
-            Check(b.QueueArenaUltimate(33,mirror?1:0,697),"target locked at real cast");
-            b.AdvanceArenaTo(40);
+            Check(b.ArenaBattle.QueueArenaUltimate(33,mirror?1:0,697),"target locked at real cast");
+            b.ArenaBattle.AdvanceArenaTo(40);
             Check(log.Single(e=>e.Kind==BattleEventKind.Ultimate&&e.SkillId==6970).Target==t[0],"initial target");
             t[0].PositionX=-20*sign;t[1].PositionX=40*sign;
-            b.AdvanceArenaTo(66);
+            b.ArenaBattle.AdvanceArenaTo(66);
             var first=log.Single(e=>e.Kind==BattleEventKind.Damage&&e.SkillId==6970);
             Check(first.VolleyShotNumber==1 && first.Target==t[1],"invalidated lock retargets before first actual contact");
         }

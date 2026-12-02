@@ -99,10 +99,10 @@ namespace BattleArena
         async Task SyncArenaHistory(int generation)
         {
             long requestedAt=core.progress.Now.UtcTicks;
-            var history=await core.CampaignArena.OnlineClient.ArenaHistory();
+            var history=await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaHistory();
             if (!InArena(generation)) return;
-            core.progress.ApplyArenaEconomy(history.receipts,core.CampaignArena.arenaGuest.id);
-            if (history.self != null) core.progress.RememberWorkshopLeague(history.self.league,requestedAt);
+            core.progress.ArenaEconomyProgress.ApplyArenaEconomy(history.receipts,core.CampaignArena.arenaGuest.id);
+            if (history.self != null) core.progress.WorkshopProgress.RememberWorkshopLeague(history.self.league,requestedAt);
             core.CampaignArena.arenaHistory=history;
             await core.CampaignArenaChests.SyncArenaChestClaims(generation);
         }
@@ -111,13 +111,13 @@ namespace BattleArena
         async Task JoinQueue(bool rated)
         {
             if (core.CampaignTournament.tournamentOpen) { await core.CampaignTournament.JoinTournament(); return; }
-            if(!core.progress.GetArenaTraining().Completed) throw new InvalidOperationException("Сначала завершите тренировки.");
+            if(!core.progress.ArenaTrainingProgress.GetArenaTraining().Completed) throw new InvalidOperationException("Сначала завершите тренировки.");
             Application.runInBackground=true;
             int generation=core.CampaignArena.arenaGeneration;
-            await core.CampaignArena.OnlineClient.PublishSquad(core.CampaignArena.Snapshot(core.progress.Profile.team),core.progress.Profile.SelectedCampaignPet(),
-                core.progress.PortSquadPower(core.progress.Profile.team),core.progress.Profile.teamLevel);
+            await core.CampaignArena.OnlineClient.ArenaServiceClient.PublishSquad(core.CampaignArena.Snapshot(core.progress.Profile.team),core.progress.Profile.PlayerJourneyPetProgress.SelectedCampaignPet(),
+                core.progress.SpaceportNetworkProgress.PortSquadPower(core.progress.Profile.team),core.progress.Profile.teamLevel);
             if(!InArena(generation)) return;
-            var queue=await core.CampaignArena.OnlineClient.JoinArenaQueue(rated);
+            var queue=await core.CampaignArena.OnlineClient.ArenaServiceClient.JoinArenaQueue(rated);
             if(InArena(generation)) await SyncArenaHistory(generation);
             if(InArena(generation)) await ApplyQueue(queue,generation,true,rated);
         }
@@ -126,8 +126,8 @@ namespace BattleArena
         async Task CancelQueue()
         {
             int generation=core.CampaignArena.arenaGeneration;
-            if (core.CampaignTournament.tournamentOpen) { await core.CampaignTournament.ApplyTournament(await core.CampaignArena.OnlineClient.CancelTournament(core.CampaignTournament.cup), generation); return; }
-            var queue=await core.CampaignArena.OnlineClient.CancelArenaQueue();
+            if (core.CampaignTournament.tournamentOpen) { await core.CampaignTournament.ApplyTournament(await core.CampaignArena.OnlineClient.TournamentClient.CancelTournament(core.CampaignTournament.cup), generation); return; }
+            var queue=await core.CampaignArena.OnlineClient.ArenaServiceClient.CancelArenaQueue();
             if(InArena(generation)) await ApplyQueue(queue,generation);
         }
 
@@ -135,8 +135,8 @@ namespace BattleArena
         async Task RefreshQueue()
         {
             int generation=core.CampaignArena.arenaGeneration;
-            if (core.CampaignTournament.tournamentOpen) { await core.CampaignTournament.ApplyTournament(await core.CampaignArena.OnlineClient.TournamentState(), generation); return; }
-            var queue=await core.CampaignArena.OnlineClient.ArenaQueue();
+            if (core.CampaignTournament.tournamentOpen) { await core.CampaignTournament.ApplyTournament(await core.CampaignArena.OnlineClient.TournamentClient.TournamentState(), generation); return; }
+            var queue=await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaQueue();
             if(InArena(generation)) await ApplyQueue(queue,generation);
         }
 
@@ -152,7 +152,7 @@ namespace BattleArena
                 "Идёт поиск соперника для боя без рейтинга…" : "Идёт поиск соперника для рейтингового боя…";
             core.CampaignArena.lastFinishedMatch=null;
             if(queue.status!="matched") return;
-            var packet=await core.CampaignArena.OnlineClient.ArenaMatch(queue.matchId,0);
+            var packet=await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaMatch(queue.matchId,0);
             if(!InArena(generation)) return;
             if(packet.Terminal)
             {
@@ -189,7 +189,7 @@ namespace BattleArena
         {
             if(core.CampaignArena.lastFinishedMatch==null) return;
             int generation=core.CampaignArena.arenaGeneration;
-            var packet=await core.CampaignArena.OnlineClient.ArenaMatch(core.CampaignArena.lastFinishedMatch,0,core.CampaignTournament.tournamentOpen);
+            var packet=await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaMatch(core.CampaignArena.lastFinishedMatch,0,core.CampaignTournament.tournamentOpen);
             if(!InArena(generation)) return;
             RestoreMatch(packet);
             ShowOnlineOutcome(packet);
@@ -201,7 +201,7 @@ namespace BattleArena
             if(packet.players?.Length!=2 || core.CampaignArena.arenaGuest==null) throw new InvalidDataException("Неполный состав матча.");
             int seat=Array.FindIndex(packet.players,p=>p.guestId==core.CampaignArena.arenaGuest.id);
             if(seat<0) throw new InvalidDataException("Профиль не найден среди участников матча.");
-            var session=BattleSession.CreateArena(core.fighters,packet.players[0].ToParty(),packet.players[1].ToParty(),
+            var session=global::BattleArena.Combat.ArenaBattle.CreateArena(core.fighters,packet.players[0].ToParty(),packet.players[1].ToParty(),
                 (uint)packet.seed,core.CampaignTournament.tournamentOpen ? Tournaments.LocalCupRules.BattleSeconds : 90,
                 rulesVersion: packet.RulesVersion);
             core.CampaignArena.arenaSeat=seat;
@@ -218,7 +218,7 @@ namespace BattleArena
             core.message=core.CampaignArena.arenaNotice="";
             ApplyEvents(packet);
             // A returning client catches up without replaying old sounds or effects.
-            if (replay == null) core.battle.AdvanceArenaTo(confirmedTick);
+            if (replay == null) core.battle.ArenaBattle.AdvanceArenaTo(confirmedTick);
             core.battle.EventRaised+=core.OnBattleEvent;
             core.CampaignArena.DrawArenaBattle();
         }
@@ -236,7 +236,7 @@ namespace BattleArena
             }
             if(cursor!=packet.completedTurn*2) throw new InvalidDataException("Журнал матча загружен не полностью.");
             foreach(var e in events)
-                if(e.action=="ultimate") core.battle.QueueArenaUltimate((long)(e.turn-1)*BattleSession.ArenaTicksPerSecond+1,e.seat,e.unitId);
+                if(e.action=="ultimate") core.battle.ArenaBattle.QueueArenaUltimate((long)(e.turn-1)*BattleSession.ArenaTicksPerSecond+1,e.seat,e.unitId);
             if(cursor>lastArenaEvent) submittedOrder=false;
             lastArenaEvent=cursor;
             confirmedTick=(long)packet.completedTurn*BattleSession.ArenaTicksPerSecond;
@@ -245,13 +245,13 @@ namespace BattleArena
 
         internal void AnimateConfirmedBattle()
         {
-            if(core.battle.CurrentTick>=confirmedTick || core.battle.ArenaResult!=ArenaBattleResult.Running)
+            if(core.battle.ArenaBattle.CurrentTick>=confirmedTick || core.battle.ArenaBattle.ArenaResult!=ArenaBattleResult.Running)
             { arenaFrameTicks=0; return; }
             arenaFrameTicks+=Time.deltaTime*BattleSession.ArenaTicksPerSecond;
             long advance=(long)arenaFrameTicks;
             if(advance<1) return;
             arenaFrameTicks-=advance;
-            core.battle.AdvanceArenaTo(Math.Min(confirmedTick,core.battle.CurrentTick+advance));
+            core.battle.ArenaBattle.AdvanceArenaTo(Math.Min(confirmedTick,core.battle.ArenaBattle.CurrentTick+advance));
         }
 
         internal 
@@ -259,20 +259,20 @@ namespace BattleArena
         {
             int generation=core.CampaignArena.arenaGeneration;
             string id=core.CampaignArena.match.id;
-            var packet=await core.CampaignArena.OnlineClient.ArenaMatch(id,lastArenaEvent,core.CampaignTournament.tournamentOpen);
+            var packet=await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaMatch(id,lastArenaEvent,core.CampaignTournament.tournamentOpen);
             if(!InArena(generation)) return;
             ApplyEvents(packet);
             if(packet.Terminal) { ShowOnlineOutcome(packet); return; }
             core.CampaignArena.arenaNotice="";
-            if(core.CampaignArena.surrenderSent) { await core.CampaignArena.OnlineClient.Forfeit(id,core.CampaignTournament.tournamentOpen); return; }
-            if(core.battle.ArenaResult!=ArenaBattleResult.Running)
+            if(core.CampaignArena.surrenderSent) { await core.CampaignArena.OnlineClient.ArenaServiceClient.Forfeit(id,core.CampaignTournament.tournamentOpen); return; }
+            if(core.battle.ArenaBattle.ArenaResult!=ArenaBattleResult.Running)
             {
                 if(!packet.reported[core.CampaignArena.arenaSeat])
-                    await core.CampaignArena.OnlineClient.Report(id,packet.completedTurn,LocalWinner(),core.battle.ArenaStateHash(),core.CampaignTournament.tournamentOpen);
+                    await core.CampaignArena.OnlineClient.ArenaServiceClient.Report(id,packet.completedTurn,LocalWinner(),core.battle.ArenaBattle.ArenaStateHash(),core.CampaignTournament.tournamentOpen);
                 if(InArena(generation)) core.CampaignArena.arenaNotice="Ожидаем подтверждения результата соперником.";
                 return;
             }
-            if(core.battle.CurrentTick<confirmedTick) return;
+            if(core.battle.ArenaBattle.CurrentTick<confirmedTick) return;
             if(packet.submitted[core.CampaignArena.arenaSeat])
             {
                 submittedOrder=true;
@@ -294,19 +294,19 @@ namespace BattleArena
                         attemptedUnit=party.FirstOrDefault(f=>!f.IsSummon && f.CanUseUltimate)?.UnitId??0;
                     }
                 }
-                await core.CampaignArena.OnlineClient.Order(id,turn,attemptedUnit,core.CampaignTournament.tournamentOpen);
+                await core.CampaignArena.OnlineClient.ArenaServiceClient.Order(id,turn,attemptedUnit,core.CampaignTournament.tournamentOpen);
                 if(!InArena(generation)) return;
                 submittedOrder=true;
             }
         }
 
-        internal int LocalWinner() => core.battle.ArenaResult==ArenaBattleResult.LeftVictory?0:
-            core.battle.ArenaResult==ArenaBattleResult.RightVictory?1:-1;
+        internal int LocalWinner() => core.battle.ArenaBattle.ArenaResult==ArenaBattleResult.LeftVictory?0:
+            core.battle.ArenaBattle.ArenaResult==ArenaBattleResult.RightVictory?1:-1;
 
         internal void ShowOnlineOutcome(NetworkArenaMatch packet)
         {
             if (!core.CampaignTournament.tournamentOpen && core.CampaignTournament.replayRound == null) RecordArenaDailyOutcome(packet);
-            core.battle.AdvanceArenaTo(confirmedTick);
+            core.battle.ArenaBattle.AdvanceArenaTo(confirmedTick);
             core.battle.EventRaised-=core.OnBattleEvent;
             bool disputed=packet.status=="disputed";
             string outcome=disputed?"Результат оспорен":packet.winnerSeat<0?"Ничья":packet.winnerSeat==core.CampaignArena.arenaSeat?"Победа":"Поражение";
@@ -322,7 +322,7 @@ namespace BattleArena
                 if (receipt.teamExp>0) details += $"   ·   Опыт команды +{receipt.teamExp}";
             }
             if (packet.prizeChestAwarded && packet.winnerSeat==core.CampaignArena.arenaSeat) details += "\nНаграда за победу — сундук Арены";
-            string hash=core.battle.ArenaStateHash();
+            string hash=core.battle.ArenaBattle.ArenaStateHash();
             Debug.Log($"ARENA_MATCH_CONFIRMED {packet.id} {core.CampaignArena.arenaSeat} {packet.completedTurn} {packet.winnerSeat} {hash}");
             core.current=CampaignGameScreen.ArenaResult;
             var self=packet.players[core.CampaignArena.arenaSeat];
@@ -334,8 +334,8 @@ namespace BattleArena
 
         internal void RecordArenaDailyOutcome(NetworkArenaMatch packet)
         {
-            if (packet.receipts?.Length>0) core.progress.ApplyArenaEconomy(packet.receipts,core.CampaignArena.arenaGuest.id);
-            core.progress.RecordConfirmedArenaMatch(packet.id,packet.mode,packet.status,packet.reason,packet.finishedAtUnixSeconds);
+            if (packet.receipts?.Length>0) core.progress.ArenaEconomyProgress.ApplyArenaEconomy(packet.receipts,core.CampaignArena.arenaGuest.id);
+            core.progress.DailyQuestProgress.RecordConfirmedArenaMatch(packet.id,packet.mode,packet.status,packet.reason,packet.finishedAtUnixSeconds);
         }
     }
 }

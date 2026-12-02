@@ -12,7 +12,7 @@ namespace BattleArena
         internal void ShowQuantumHeroes(int sourceId)
         {
             if (core.CampaignBag.selectedBagItem != sourceId || (core.current != CampaignGameScreen.Bag && core.current != CampaignGameScreen.QuantumExchange)) return;
-            var recipients = core.progress.GetQuantumRecipients(sourceId);
+            var recipients = core.progress.QuantumExchange.GetQuantumRecipients(sourceId);
             var profile = core.progress.Profile;
             long stock = profile.GetItemCount(sourceId);
             long revision = profile.quantumExchangeRevision;
@@ -31,7 +31,7 @@ namespace BattleArena
                     if (core.current != CampaignGameScreen.QuantumExchange) return false;
                     try
                     {
-                        core.progress.ExchangeQuantum(sourceId, selected.Hero.UnitId, quantity, stock, revision);
+                        core.progress.QuantumExchange.ExchangeQuantum(sourceId, selected.Hero.UnitId, quantity, stock, revision);
                         core.CampaignAudio.audioPlayer.Interface("purchase_item");
                         core.CampaignBag.ShowBag(core.progress.Profile.GetItemCount(sourceId) > 0 ? sourceId : product.Id,
                             $"Получено ×{quantity}. {product.Name}");

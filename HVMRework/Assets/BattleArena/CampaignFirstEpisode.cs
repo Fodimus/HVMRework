@@ -41,7 +41,7 @@ namespace BattleArena
             core.view.EpisodeMapPart.ShowOpeningArchipelago(core.CampaignNavigation.CampaignStages(),p.energy+"/"+teamLevel.MaxEnergy,p.coins,core.CampaignNavigation.SavedDifficulty,list,
                 !p.introductoryBattleWon && !p.completedStages.Contains(1),core.NeedsTutorialEquipment(),core.CampaignFirstEpisodeBattle.episodeMuted,
                 ToggleCampaignSound,
-                mode=>{core.progress.RememberMap(BattleArena.Campaign.LandingMap.Chapter,1,mode);core.ShowCampaign();},
+                mode=>{core.progress.NavigationMapsComponent.RememberMap(BattleArena.Campaign.LandingMap.Chapter,1,mode);core.ShowCampaign();},
                 CampaignPreviewDrops,
                 list?(Action)core.CampaignNavigation.ShowWorldMap:core.CampaignNavigation.ShowCity,p.forbiddenBookStartedAt>0 && !p.completedStages.Contains(3) ? 2 : 0);
         }
@@ -121,10 +121,10 @@ namespace BattleArena
                 enemies=preview.OrderByDescending(e=>e.row.Boss).ThenByDescending(e=>e.wave)
                     .Take(withBoss ? 5 : 6).Reverse().Select(e=>e.row).ToArray();
             }
-            var offer=core.progress.GetStageAutoBattle(core.stage.Id);
+            var offer=core.progress.StageAutoBattle.GetStageAutoBattle(core.stage.Id);
             core.campaign.TryGetTeamLevel(p.teamLevel,out var teamLevel);
             core.view.FirstEpisodePart.ShowEpisodeCard("Эпизод "+core.stage.StageNumber+": "+core.stage.Name,core.stage.ChapterId,core.stage.ChapterName,core.stage.Level,
-                p.energy,teamLevel.MaxEnergy,core.progress.EntryCost(core.stage),p.BestStageStars(core.stage.Id),enemies,
+                p.energy,teamLevel.MaxEnergy,core.progress.EntryCost(core.stage),p.CampaignStageStars.BestStageStars(core.stage.Id),enemies,
                 CampaignPreviewDrops(core.stage.Id),
                 episodeTutorial,offer.CanRun,offer.Unavailable,OpenEpisodeSquad,
                 ()=>core.CampaignAutoBattleComponent.RunAutoBattle(offer.StageId,offer.Sequence),core.Back);
@@ -156,24 +156,24 @@ namespace BattleArena
         internal void DrawEpisodeSquad()
         {
             var p=core.progress.Profile;
-            var hire=p.ActiveCampaignHire;
+            var hire=p.CampaignMercenaryProgressComponent.ActiveCampaignHire;
             int cap=core.campaign.TryGetTeamLevel(p.teamLevel,out var teamLevel)?teamLevel.MaxHeroLevel:0;
             var ratings=p.heroes.Select(h=>CampaignHeroRating(h,p.teamLevel,episodeSelection.Contains(h.unitId)?cap:0)).ToList();
             if(hire!=null) ratings.Add(new CampaignSquadMemberRating(-hire.hero.unitId,hire.hero.level,hire.power,null));
             var roster=CampaignSquadMemberRating.Sort(ratings).Select(r=>r.Id<0?core.CampaignHiredParty.HiredPortrait(hire):EpisodeHero(p.Hero(r.Id))).ToArray();
             int required=episodeTutorial ? episodeSelection.Count<3 ? FirstSelections[episodeSelection.Count] : 0 : -1;
             var display=episodeSelection.OrderBy(EpisodeOrder).ToArray();
-            if(p.FieldsMercenary) display=display.Append(-hire.hero.unitId).ToArray();
+            if(p.CampaignMercenaryProgressComponent.FieldsMercenary) display=display.Append(-hire.hero.unitId).ToArray();
             var selected=ratings.Where(r=>display.Contains(r.Id)).ToList();
-            var pet=p.GetPet(p.pets?.activePetId??0);
+            var pet=p.PlayerJourneyPetProgress.GetPet(p.pets?.activePetId??0);
             if(pet!=null) selected.Add(Pets.PetSquadRating.Measure(pet,p.teamLevel));
             string power=CampaignSquadObservations.Read(core.stage.Id,p,episodeSelection)??CampaignSquadMemberRating.Caption(selected);
-            bool ready=p.PendingCampaignHire==null && required<=0 && display.Length>0 && p.energy>=core.progress.EntryCost(core.stage);
+            bool ready=p.CampaignMercenaryProgressComponent.PendingCampaignHire==null && required<=0 && display.Length>0 && p.energy>=core.progress.EntryCost(core.stage);
             core.view.FirstEpisodePart.ShowEpisodeSquad(roster,display,episodeRole,required,power,ready,
                 id=>ChooseEpisodeHero(id,required),role=>{episodeRole=role; DrawEpisodeSquad();},
                 ()=>{if(ready) ConfirmEpisodeSquad();},ShowEpisodeCard,()=>{episodeTeamVisible=false;core.Back();},pet:CampaignSquadPet(p),
                 hire:episodeTutorial ? null : ()=>core.CampaignMercenarySelection.OpenCampaignHire().Forget(), canHire:p.teamLevel>=CampaignGuildHydra.GuildTeamLevel &&
-                    p.ActiveCampaignHire==null && p.PendingCampaignHire==null, availableSlots:AvailableCampaignSlots(p));
+                    p.CampaignMercenaryProgressComponent.ActiveCampaignHire==null && p.CampaignMercenaryProgressComponent.PendingCampaignHire==null, availableSlots:AvailableCampaignSlots(p));
         }
 
         internal SquadPetSlot CampaignSquadPet(PlayerJourney p)
@@ -187,7 +187,7 @@ namespace BattleArena
                 Unlocked=p.teamLevel>=catalogue.OpenLevel || pets.Length>0, Select=id=>
                 {
                     if(core.current!=CampaignGameScreen.Squad || !episodeTeamVisible) return;
-                    try { core.progress.SelectActivePet(id,revision); DrawEpisodeSquad(); }
+                    try { core.progress.PetProgressComponent.SelectActivePet(id,revision); DrawEpisodeSquad(); }
                     catch(InvalidOperationException error) { core.ShowError(error); }
                 } };
         }
@@ -197,15 +197,15 @@ namespace BattleArena
             if(!episodeTeamVisible || (episodeTutorial && required!=id)) return;
             if(id<0)
             {
-                if(core.progress.Profile.ActiveCampaignHire?.hero.unitId!=-id) return;
-                try { core.progress.SelectHiredHero(!core.progress.Profile.FieldsMercenary); DrawEpisodeSquad(); }
+                if(core.progress.Profile.CampaignMercenaryProgressComponent.ActiveCampaignHire?.hero.unitId!=-id) return;
+                try { core.progress.CampaignMercenaryProgress.SelectHiredHero(!core.progress.Profile.CampaignMercenaryProgressComponent.FieldsMercenary); DrawEpisodeSquad(); }
                 catch(InvalidOperationException error) { core.CampaignMercenarySelection.CampaignHireFailure(error.Message); }
                 return;
             }
             if(!episodeSelection.Remove(id))
             {
-                if(episodeSelection.Count+(core.progress.Profile.FieldsMercenary?1:0)>=5 || core.progress.Profile.Hero(id)==null ||
-                    (core.progress.Profile.FieldsMercenary && core.progress.Profile.ActiveCampaignHire.hero.unitId==id)) return;
+                if(episodeSelection.Count+(core.progress.Profile.CampaignMercenaryProgressComponent.FieldsMercenary?1:0)>=5 || core.progress.Profile.Hero(id)==null ||
+                    (core.progress.Profile.CampaignMercenaryProgressComponent.FieldsMercenary && core.progress.Profile.CampaignMercenaryProgressComponent.ActiveCampaignHire.hero.unitId==id)) return;
                 episodeSelection.Add(id);
             }
             if (!episodeTutorial)
@@ -218,9 +218,9 @@ namespace BattleArena
 
         internal void ConfirmEpisodeSquad()
         {
-            if(!episodeTeamVisible || (episodeSelection.Count==0 && !core.progress.Profile.FieldsMercenary) || (episodeTutorial && episodeSelection.Count<3)) return;
+            if(!episodeTeamVisible || (episodeSelection.Count==0 && !core.progress.Profile.CampaignMercenaryProgressComponent.FieldsMercenary) || (episodeTutorial && episodeSelection.Count<3)) return;
             var p=core.progress.Profile;
-            int selected=episodeSelection.Count+(p.FieldsMercenary?1:0);
+            int selected=episodeSelection.Count+(p.CampaignMercenaryProgressComponent.FieldsMercenary?1:0);
             if(selected<AvailableCampaignSlots(p))
             {
                 core.view.ShortSquadPart.ConfirmShortCampaignSquad(EnterEpisodeBattle);
@@ -232,7 +232,7 @@ namespace BattleArena
         internal 
         static int AvailableCampaignSlots(PlayerJourney profile)
         {
-            var hire=profile.ActiveCampaignHire;
+            var hire=profile.CampaignMercenaryProgressComponent.ActiveCampaignHire;
             int mercenarySlot=hire!=null && profile.Hero(hire.hero.unitId)==null ? 1 : 0;
             return Math.Min(5,profile.heroes.Count+mercenarySlot);
         }

@@ -19,7 +19,7 @@ namespace BattleArena.Combat
         }
 
         internal float Against(BattleFighter recipient) =>
-            Tag.Length == 0 || BattleSession.HasUnitTag(recipient, Tag) ? TaggedValue : OtherValue;
+            Tag.Length == 0 || TargetingPart.HasUnitTag(recipient, Tag) ? TaggedValue : OtherValue;
 
         internal void Write(BinaryWriter writer)
         {
@@ -30,11 +30,13 @@ namespace BattleArena.Combat
         }
     }
 
-    public sealed partial class BattleSession
+    internal sealed class HostileAurasPart
     {
-        bool hasHostileAuras;
 
-        public static bool SupportsHostileAura(FighterSkill skill, SkillAssignment slot, int rulesVersion = CurrentRulesVersion)
+        readonly BattleSession core;
+        internal HostileAurasPart(BattleSession core) => this.core = core;
+
+        public static bool SupportsHostileAura(FighterSkill skill, SkillAssignment slot, int rulesVersion = BattleSession.CurrentRulesVersion)
         {
             if (rulesVersion < 7) return false;
             string attribute;
@@ -70,12 +72,13 @@ namespace BattleArena.Combat
         internal float HostileAuraFor(BattleFighter recipient, string attribute)
         {
             if (!recipient.IsAlive || string.IsNullOrEmpty(attribute)) return 0;
-            float pet=PetAuraFor(recipient,attribute,true);
-            if (!hasHostileAuras) return pet;
+            float pet=core.PetModifiersPart.PetAuraFor(recipient,attribute,true);
+            if (!core.hasHostileAuras) return pet;
             // Charm and death can change which roster members are enemies between two hits on one tick.
-            return pet + HostileAuraFrom(heroes, recipient, attribute) + HostileAuraFrom(enemies, recipient, attribute);
+            return pet + HostileAuraFrom(core.heroes, recipient, attribute) + HostileAuraFrom(core.enemies, recipient, attribute);
         }
 
+        internal 
         static float HostileAuraFrom(List<BattleFighter> roster, BattleFighter recipient, string attribute)
         {
             float sum = 0;

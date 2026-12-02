@@ -51,10 +51,10 @@ namespace BattleArena.Combat
             var f = skill.Fields;
             if (f.Number("active_type") != 1 || f.Flag("manual") || f.Text("actions[1]").Length == 0) return false;
             if (skill.Id == 5804 && rulesVersion >= 25) return false; // Triggered by an opposing hero's death.
-            if (BattleSession.IsInterruptStrike(skill.Id)) return rulesVersion >= 27;
-            if (BattleSession.IsPiercingSpell(skill.Id) || BattleSession.IsStunningStrike(skill.Id)) return rulesVersion >= 24;
-            if (BattleSession.IsSingleLinkSpell(skill.Id)) return rulesVersion >= 22 && f.Number("chain_jumps") == 1;
-            if (BattleSession.IsKnockbackStrike(skill.Id)) return rulesVersion >= 6;
+            if (global::BattleArena.Combat.StunningStrikesPart.IsInterruptStrike(skill.Id)) return rulesVersion >= 27;
+            if (global::BattleArena.Combat.PiercingPart.IsPiercingSpell(skill.Id) || global::BattleArena.Combat.StunningStrikesPart.IsStunningStrike(skill.Id)) return rulesVersion >= 24;
+            if (global::BattleArena.Combat.SingleLinkSpellsPart.IsSingleLinkSpell(skill.Id)) return rulesVersion >= 22 && f.Number("chain_jumps") == 1;
+            if (global::BattleArena.Combat.KnockbackPart.IsKnockbackStrike(skill.Id)) return rulesVersion >= 6;
             // Skills with a verified target or effect which the general filter cannot express.
             switch (skill.Id)
             {

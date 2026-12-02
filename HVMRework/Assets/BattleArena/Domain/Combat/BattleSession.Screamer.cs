@@ -4,23 +4,13 @@ using System.IO;
 
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class ScreamerPart
     {
-        private sealed partial class CompanionState
-        {
-            public ScreamerVolley Volley;
-        }
 
-        private sealed class ScreamerVolley
-        {
-            public readonly List<BattleProjectile> Shots = new List<BattleProjectile>(2);
-            public BattleAbility Bomb, Splash, Napalm;
-            public float BombPower, SplashPower, Radius, FireLoss, FireSeconds;
-            public long SplashRootTicks;
-            public int FireBuffId;
-        }
+        readonly BattleSession core;
+        internal ScreamerPart(BattleSession core) => this.core = core;
 
-        private ScreamerVolley ReadScreamer(CompanionState pet)
+        internal ScreamerVolley ReadScreamer(CompanionState pet)
         {
             var slots = pet.Actor.Definition.AssignedSkills;
             BattleAbility Read(int index, int level, int expectedId)
@@ -28,7 +18,7 @@ namespace BattleArena.Combat
                 var slot = slots[index];
                 if (slot.SkillId != expectedId)
                     throw new InvalidOperationException("Missing Screamer skill assignment " + expectedId);
-                return level < slot.Fields.Number("init_level") ? null : CompanionAbility(pet,index,level);
+                return level < slot.Fields.Number("init_level") ? null : core.CompanionPart.CompanionAbility(pet,index,level);
             }
             var volley = new ScreamerVolley {
                 Bomb = Read(0, pet.Loadout.PrimaryLevel, 51041), Splash = Read(1, pet.Loadout.SupportLevel, 51042),
@@ -49,12 +39,12 @@ namespace BattleArena.Combat
                 volley.FireLoss = -(fire.BaseHealthSupply + volley.Napalm.Number("HEALTH_SUPPLY") +
                     volley.Napalm.Number("plus_mul") * pet.Quickness);
                 volley.FireSeconds = fire.DurationSeconds;
-                volley.SplashRootTicks = (long)Math.Round(volley.Napalm.Number("script_args[2]") * ArenaTicksPerSecond);
+                volley.SplashRootTicks = (long)Math.Round(volley.Napalm.Number("script_args[2]") * BattleSession.ArenaTicksPerSecond);
             }
             return volley;
         }
 
-        private void CastScreamer(CompanionState pet, List<BattleFighter> opponents)
+        internal void CastScreamer(CompanionState pet, List<BattleFighter> opponents)
         {
             var volley = pet.Volley ??= ReadScreamer(pet);
             var remaining = new List<BattleFighter>(opponents.Count);
@@ -62,17 +52,17 @@ namespace BattleArena.Combat
                 if (unit.IsAlive && unit.CombatEnemySide != pet.Actor.CombatEnemySide) remaining.Add(unit);
             for (int i = 0; i < 2 && remaining.Count > 0; i++)
             {
-                var target = SelectRecipient(pet.Actor, remaining, volley.Bomb.SkillId, TargetMode.Random, 0,
+                var target = core.TargetingPart.SelectRecipient(pet.Actor, remaining, volley.Bomb.SkillId, TargetMode.Random, 0,
                     volley.Bomb.Number("max_range"), true);
                 if (target == null) break;
                 remaining.Remove(target);
-                var shot = new BattleProjectile(pet.Actor, target, volley.Bomb, stepNumber);
+                var shot = new BattleProjectile(pet.Actor, target, volley.Bomb, core.stepNumber);
                 volley.Shots.Add(shot);
-                Emit(BattleEventKind.PetVolleyLaunched, pet.Actor, target, skillId: volley.Bomb.SkillId, projectile: shot);
+                core.Emit(BattleEventKind.PetVolleyLaunched, pet.Actor, target, skillId: volley.Bomb.SkillId, projectile: shot);
             }
         }
 
-        private void AdvanceScreamer(CompanionState pet, List<BattleFighter> opponents)
+        internal void AdvanceScreamer(CompanionState pet, List<BattleFighter> opponents)
         {
             var volley = pet.Volley;
             if (volley == null) return;
@@ -81,17 +71,17 @@ namespace BattleArena.Combat
                 var shot = volley.Shots[i];
                 var target = shot.Target;
                 bool valid = target.IsAlive && target.CombatEnemySide != shot.EnemySide;
-                if (valid && !shot.Advance(stepNumber)) { i++; continue; }
+                if (valid && !shot.Advance(core.stepNumber)) { i++; continue; }
                 shot.IsFlying = false;
                 volley.Shots.RemoveAt(i);
                 if (!valid) continue;
 
-                Emit(BattleEventKind.PetVolleyImpact, pet.Actor, target, skillId: volley.Bomb.SkillId, projectile: shot);
-                ApplyImpact(new Impact {actor=pet.Actor, skill=volley.Bomb.Skill}, target, false,
+                core.Emit(BattleEventKind.PetVolleyImpact, pet.Actor, target, skillId: volley.Bomb.SkillId, projectile: shot);
+                core.ApplyImpact(new Impact {actor=pet.Actor, skill=volley.Bomb.Skill}, target, false,
                     projectile: shot, triggeredPower: volley.BombPower);
-                bool Blocked(BattleFighter recipient) => stage != null && IsTrialImmune(recipient, 2);
+                bool Blocked(BattleFighter recipient) => core.stage != null && core.TrialsPart.IsTrialImmune(recipient, 2);
                 if (target.IsAlive && !Blocked(target))
-                    target.PetRootUntil = Math.Max(target.PetRootUntil, stepNumber + 2 * ArenaTicksPerSecond);
+                    target.PetRootUntil = Math.Max(target.PetRootUntil, core.stepNumber + 2 * BattleSession.ArenaTicksPerSecond);
 
                 if (volley.Splash == null) continue;
                 float cx = shot.X, cy = shot.Y;
@@ -100,24 +90,24 @@ namespace BattleArena.Combat
                     if (!victim.IsAlive || victim.CombatEnemySide == shot.EnemySide) continue;
                     float dx = victim.PositionX - cx, dy = victim.PositionY - cy;
                     if (dx * dx + dy * dy > volley.Radius * volley.Radius) continue;
-                    ApplyImpact(new Impact {actor=pet.Actor, skill=volley.Splash.Skill}, victim, false,
+                    core.ApplyImpact(new Impact {actor=pet.Actor, skill=volley.Splash.Skill}, victim, false,
                         triggeredPower: volley.SplashPower);
                     if (volley.Napalm == null || !victim.IsAlive || Blocked(victim)) continue;
-                    victim.PetRootUntil = Math.Max(victim.PetRootUntil, stepNumber + volley.SplashRootTicks);
-                    SchedulePeriodicEffect(pet.Actor, victim, volley.Napalm.SkillId, volley.FireBuffId,
+                    victim.PetRootUntil = Math.Max(victim.PetRootUntil, core.stepNumber + volley.SplashRootTicks);
+                    core.PeriodicPart.SchedulePeriodicEffect(pet.Actor, victim, volley.Napalm.SkillId, volley.FireBuffId,
                         (int)volley.Napalm.Number("damage_type"), volley.FireLoss, volley.FireSeconds);
                 }
             }
         }
 
-        private void ClearScreamerWave(CompanionState pet)
+        internal void ClearScreamerWave(CompanionState pet)
         {
             if (pet.Volley == null) return;
             foreach (var shot in pet.Volley.Shots) shot.IsFlying = false;
             pet.Volley.Shots.Clear();
         }
 
-        private void WriteScreamerState(BinaryWriter writer, CompanionState pet)
+        internal void WriteScreamerState(BinaryWriter writer, CompanionState pet)
         {
             var shots = pet.Volley?.Shots;
             writer.Write(shots?.Count ?? 0);
@@ -127,8 +117,24 @@ namespace BattleArena.Combat
                 writer.Write(shot.LaunchTick);
                 writer.Write(shot.Target.IsEnemy); writer.Write(shot.Target.Slot); writer.Write(shot.Target.UnitId);
                 writer.Write(shot.X); writer.Write(shot.Y); writer.Write(shot.Height); writer.Write(shot.Travelled);
-                if (arena.RulesVersion>=14) writer.Write(shot.CriticalRating);
+                if (core.arena.RulesVersion>=14) writer.Write(shot.CriticalRating);
             }
         }
     }
+
+    internal sealed class BattleSessionScreamer
+        {
+
+        readonly CompanionState core;
+        internal BattleSessionScreamer(CompanionState core) => this.core = core;
+        }
+
+    internal sealed class ScreamerVolley
+        {
+            public readonly List<BattleProjectile> Shots = new List<BattleProjectile>(2);
+            public BattleAbility Bomb, Splash, Napalm;
+            public float BombPower, SplashPower, Radius, FireLoss, FireSeconds;
+            public long SplashRootTicks;
+            public int FireBuffId;
+        }
 }

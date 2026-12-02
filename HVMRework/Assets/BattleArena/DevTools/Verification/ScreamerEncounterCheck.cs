@@ -30,7 +30,7 @@ namespace BattleArena.Verification
                 Battle = new BattleSession(fighters,campaign,stage,new[]{2},companion:loadout);
                 Freeze();
                 Battle.EventRaised += e => {
-                    if (e.Actor == Battle.PetActor(false)) Events.Add((Battle.CurrentTick,e));
+                    if (e.Actor == Battle.CompanionPart.PetActor(false)) Events.Add((Battle.ArenaBattle.CurrentTick,e));
                 };
             }
 
@@ -41,8 +41,8 @@ namespace BattleArena.Verification
 
             public void Until(long tick)
             {
-                while (Battle.CurrentTick<tick && Battle.Status==BattleStatus.Running) Battle.Tick(1f/30);
-                Check(Battle.CurrentTick==tick,"encounter ended early");
+                while (Battle.ArenaBattle.CurrentTick<tick && Battle.Status==BattleStatus.Running) Battle.Tick(1f/30);
+                Check(Battle.ArenaBattle.CurrentTick==tick,"encounter ended early");
             }
 
             public BattleEvent[] Shots() => Events.Where(x=>x.e.Kind==BattleEventKind.PetVolleyLaunched).Select(x=>x.e).ToArray();
@@ -51,7 +51,7 @@ namespace BattleArena.Verification
         public static void Run(FighterCatalog fighters, CampaignCatalog campaign)
         {
             var run=new Encounter(fighters,campaign);
-            var source=run.Battle.PetActor(false);
+            var source=run.Battle.CompanionPart.PetActor(false);
             Check(source!=null && run.Battle.Heroes.Count==1 && !run.Battle.Heroes.Contains(source),"outside hero slots");
             run.Until(449);
             Check(run.Shots().Length==0,"no early cast");
@@ -146,7 +146,7 @@ namespace BattleArena.Verification
             };
             BattleSession Duel(int rules,bool equipped=true)
             {
-                var fight=BattleSession.CreateArena(fighters,Party(equipped),Party(equipped),104,healthMultiplier:50,rulesVersion:rules);
+                var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(fighters,Party(equipped),Party(equipped),104,healthMultiplier:50,rulesVersion:rules);
                 foreach (var unit in fight.Heroes.Concat(fight.Enemies)) unit.StunRemaining=90;
                 return fight;
             }
@@ -159,22 +159,22 @@ namespace BattleArena.Verification
             };
             foreach (int end in new[]{450,455,492,525,612})
             {
-                live.AdvanceArenaTo(end);
-                while(replay.CurrentTick<end) replay.AdvanceArenaTo(replay.CurrentTick+1);
-                Check(live.ArenaStateHash()==replay.ArenaStateHash(),"two-client checkpoint at "+end);
+                live.ArenaBattle.AdvanceArenaTo(end);
+                while(replay.ArenaBattle.CurrentTick<end) replay.ArenaBattle.AdvanceArenaTo(replay.ArenaBattle.CurrentTick+1);
+                Check(live.ArenaBattle.ArenaStateHash()==replay.ArenaBattle.ArenaStateHash(),"two-client checkpoint at "+end);
             }
             Check(launched.Count==4 && impacts.Count==4 && launched.All(e=>e.Actor.IsEnemy!=e.Target.IsEnemy)
                 && firedByBoth(launched) && firedByBoth(fires),"both arena sides launch, impact and burn independently");
             bool firedByBoth(List<BattleEvent> list) => list.Any(e=>e.Actor.IsEnemy) && list.Any(e=>!e.Actor.IsEnemy);
             var old=Duel(11); var noPet=Duel(11,false);
-            old.AdvanceArenaTo(612); noPet.AdvanceArenaTo(612);
-            Check(old.PetActor(false)==null && old.ArenaStateHash()==noPet.ArenaStateHash(),"v11 retains its preceding roster rules");
+            old.ArenaBattle.AdvanceArenaTo(612); noPet.ArenaBattle.AdvanceArenaTo(612);
+            Check(old.CompanionPart.PetActor(false)==null && old.ArenaBattle.ArenaStateHash()==noPet.ArenaBattle.ArenaStateHash(),"v11 retains its preceding roster rules");
 
             var selected=Party(true);
             selected.Companion=new CampaignPetLoadout(5104,7,55,2,0,2,2,21,41);
             foreach (bool right in new[]{false,true})
             {
-                var aura=BattleSession.CreateArena(fighters,right ? Party(false) : selected,right ? selected : Party(false),104);
+                var aura=global::BattleArena.Combat.ArenaBattle.CreateArena(fighters,right ? Party(false) : selected,right ? selected : Party(false),104);
                 var allies=right ? aura.Enemies : aura.Heroes;
                 var foes=right ? aura.Heroes : aura.Enemies;
                 Check(Math.Abs(allies.Single(f=>f.UnitId==8).GetAlliedAuraBonus("MAGIC_STRENGTH")-766.86f)<.01f &&

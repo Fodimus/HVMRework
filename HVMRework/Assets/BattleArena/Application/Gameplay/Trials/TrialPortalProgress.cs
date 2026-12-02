@@ -5,30 +5,35 @@ using BattleArena.Portals;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class TrialPortalProgressComponent
     {
-        public List<TrialIslandProgress> trialIslands;
-        public TrialIslandProgress TrialRecord(int nodeId) => trialIslands?.Find(r => r.islandId == nodeId);
+
+        readonly PlayerJourney core;
+        internal TrialPortalProgressComponent(PlayerJourney core) => this.core = core;
+        public TrialIslandProgress TrialRecord(int nodeId) => core.trialIslands?.Find(r => r.islandId == nodeId);
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class TrialPortalProgress
     {
-        public long TrialDay => IslandRules.DayAt(UnixNow);
+
+        readonly CampaignProgress core;
+        internal TrialPortalProgress(CampaignProgress core) => this.core = core;
+        public long TrialDay => IslandRules.DayAt(core.UnixNow);
         public bool CanEnterTrial(PlayerJourney p,int id)
         {
             if (!TrialPortalCatalog.Load().TryGetStage(id,out _,out _)) return false;
             var (island,stage)=IslandRules.Get(id);
-            return IslandEntryRequirement(p,island,stage,TrialDay)==null;
+            return IslandJourney.IslandEntryRequirement(p,island,stage,TrialDay)==null;
         }
 
         public static int TrialRewardDue(PlayerJourney p,int islandId,int tier,long day)
         {
-            var record = p.TrialRecord(islandId);
+            var record = p.TrialPortalProgressComponent.TrialRecord(islandId);
             if (record == null || record.rewardDay < day) return tier;
             return record.rewardDay == day ? Math.Max(0,tier-record.rewardedTier) : 0;
         }
 
-        public StageAttempt EnterTrial(int id) => StartIsland(id,StageAttemptKind.TrialPortal);
+        public StageAttempt EnterTrial(int id) => core.IslandJourney.StartIsland(id,StageAttemptKind.TrialPortal);
 
         public int FinishTrial(int id,string token,bool won)
         {
@@ -36,15 +41,15 @@ namespace BattleArena.Progression
                 throw new InvalidOperationException("Неизвестное испытание.");
             int quantity = 0;
             var receipt=new IslandReceipt();
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
-                if (!Pending(p) || p.attempt.Kind != StageAttemptKind.TrialPortal || p.attempt.stageId != id || p.attempt.token != token)
+                if (!CampaignProgress.Pending(p) || p.attempt.Kind != StageAttemptKind.TrialPortal || p.attempt.stageId != id || p.attempt.token != token)
                     throw new InvalidOperationException("Эта попытка испытания закрыта.");
                 if (won)
                 {
                     long day = p.attempt.trialDay;
                     var (rule,tier)=IslandRules.Get(id);
-                    var record = p.TrialRecord(island.NodeId);
+                    var record = p.TrialPortalProgressComponent.TrialRecord(island.NodeId);
                     if (record == null)
                     {
                         p.trialIslands ??= new List<TrialIslandProgress>();
@@ -66,17 +71,17 @@ namespace BattleArena.Progression
                     }
                     else
                     {
-                        quantity=AwardIsland(p,rule,tier,receipt,day);
+                        quantity=core.IslandJourney.AwardIsland(p,rule,tier,receipt,day);
                         record.rewardDay=day;
                         record.rewardedTier=tier.Tier;
-                        record.bestTier=p.IslandVisit(rule,day).bestTier;
+                        record.bestTier=p.IslandJourneyComponent.IslandVisit(rule,day).bestTier;
                     }
                     record.victories = checked(record.victories+1);
-                    if (p.attempt.islandRulesVersion==0) p.RecordDailyQuestEvent(CurrentQuestDay, island.QuestId, expectedDay:day);
+                    if (p.attempt.islandRulesVersion==0) p.DailyQuestProgressComponent.RecordDailyQuestEvent(core.DailyQuestProgress.CurrentQuestDay, island.QuestId, expectedDay:day);
                 }
                 p.attempt=null;
             });
-            LastIslandReceipt=receipt;
+            core.IslandJourney.LastIslandReceipt=receipt;
             return quantity;
         }
     }

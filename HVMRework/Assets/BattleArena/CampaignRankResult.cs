@@ -50,7 +50,7 @@ namespace BattleArena
                     threshold>previousRank && threshold<=hero.rank && core.fighters.TryGetSkill(slot.SkillId,out var skill))
                     unlocked.Add(new HeroSkillLink{SkillId=skill.Id,Name=skill.DisplayName,Icon=core.CampaignSkillDetails.AssignedSkillIcon(slot)});
             core.current=CampaignGameScreen.RankResult;
-            int power=(int)Math.Floor(CampaignProgress.PortHeroPower(core.progress.Profile,hero));
+            int power=(int)Math.Floor(global::BattleArena.Progression.SpaceportNetworkProgress.PortHeroPower(core.progress.Profile,hero));
             var portrait=new EpisodePortrait {Id=hero.unitId,Name=unit.DisplayName,Level=hero.level,
                 Stars=hero.stars,Image=core.CampaignCollection.OwnedHeroPortrait(hero.unitId)};
             core.view.EquipmentView.ShowRankResult(portrait,hero.rank,power,power-beforePower,stats.ToArray(),unlocked.ToArray());

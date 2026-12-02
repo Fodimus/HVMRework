@@ -13,16 +13,19 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignInterruptPartyCheck
     {
-        int[] InterruptPartySkills => checkMode == "campaign-interrupt-magic"
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignInterruptPartyCheck(CampaignPlayerCheck core) => this.core = core;
+        internal int[] InterruptPartySkills => core.checkMode == "campaign-interrupt-magic"
             ? new[] {5062, 5382, 5913} : new[] {5432, 5762, 6063};
 
-        void PrepareInterruptParty()
+        internal void PrepareInterruptParty()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 70, BattleArena.Infrastructure.ProfileStores.Now)).Change(p =>
+            ProfileStores.OpenJourney(core.folder, () => PlayerJourney.Create(catalog, 70, BattleArena.Infrastructure.ProfileStores.Now)).Change(p =>
             {
                 p.teamLevel = p.teamRewardEarnedThrough = p.teamRewardClaimedThrough = 30;
                 p.introductoryBattleWon = true;
@@ -41,13 +44,13 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator InterruptPartyScenario()
+        internal IEnumerator InterruptPartyScenario()
         {
             var skills = InterruptPartySkills;
-            yield return AwaitButton("Stage14"); Click("Stage14");
-            yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var fight = FindFirstObjectByType<CampaignGame>()?.battle;
-            Require(fight != null && Saved().attempt?.stageId == 14, "Stage 14 did not open.");
+            yield return CampaignPlayerCheck.AwaitButton("Stage14"); CampaignPlayerCheck.Click("Stage14");
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
+            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            CampaignPlayerCheck.Require(fight != null && core.Saved().attempt?.stageId == 14, "Stage 14 did not open.");
             var hits = new HashSet<int>();
             var casts = new HashSet<int>();
             var health = new Dictionary<BattleFighter, float>();
@@ -64,19 +67,19 @@ namespace BattleArena.Verification
                 if (e.Kind == BattleEventKind.Attack) casts.Add(e.SkillId);
                 if (e.Kind == BattleEventKind.Damage)
                 {
-                    Require(casts.Contains(e.SkillId) && Mathf.Abs(previous - target.Health - e.Amount) < .05f, "Invalid HP delta.");
+                    CampaignPlayerCheck.Require(casts.Contains(e.SkillId) && Mathf.Abs(previous - target.Health - e.Amount) < .05f, "Invalid HP delta.");
                     if (e.Amount > 0) hits.Add(e.SkillId);
                 }
                 if (e.Kind == BattleEventKind.Stun)
                 {
                     bool grows = e.SkillId == 5382 || e.SkillId == 5762;
-                    Require(hits.Contains(e.SkillId) && target.Level <= (grows ? 30 : 1) &&
+                    CampaignPlayerCheck.Require(hits.Contains(e.SkillId) && target.Level <= (grows ? 30 : 1) &&
                         e.Amount == (e.SkillId == 5382 || e.SkillId == 5432 ? .8f : .3f) &&
                         target.CastTime == 0, "Invalid interrupt duration, level, or wind-up.");
                     controlled = target;
                     controlSkill = e.SkillId;
                 }
-                rows.Add(FormattableString.Invariant($"{fight.WaveNumber}\t{fight.CurrentTick}\t{e.SkillId}\t{e.Kind}\t{target.UnitId}\t{target.Slot}\t{target.Level}\t{previous:R}\t{target.Health:R}\t{e.Amount:R}"));
+                rows.Add(FormattableString.Invariant($"{fight.WaveNumber}\t{fight.ArenaBattle.CurrentTick}\t{e.SkillId}\t{e.Kind}\t{target.UnitId}\t{target.Slot}\t{target.Level}\t{previous:R}\t{target.Health:R}\t{e.Amount:R}"));
             }
             fight.EventRaised += Observe;
             float oldSpeed = Time.timeScale;
@@ -93,18 +96,18 @@ namespace BattleArena.Verification
                     var plate = GameObject.Find("EnemyStatus" + index);
                     if (!plate || !plate.GetComponentsInChildren<Text>().Any(t =>
                         t.name == "StunStatus" && t.isActiveAndEnabled && t.text == "Оглушение")) continue;
-                    Capture(checkMode + "-" + controlSkill + ".png"); captured = true;
+                    core.Capture(core.checkMode + "-" + controlSkill + ".png"); captured = true;
                     Time.timeScale = 4;
                 }
-                yield return AwaitButton("Campaign");
-                Require(skills.All(casts.Contains) && skills.All(hits.Contains) && captured && fight.Status == BattleStatus.Victory &&
-                    Saved().completedStages.Contains(14), $"Casts {string.Join(",", casts)}, hits {string.Join(",", hits)}, HUD {captured}, {fight.Status}.");
+                yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                CampaignPlayerCheck.Require(skills.All(casts.Contains) && skills.All(hits.Contains) && captured && fight.Status == BattleStatus.Victory &&
+                    core.Saved().completedStages.Contains(14), $"Casts {string.Join(",", casts)}, hits {string.Join(",", hits)}, HUD {captured}, {fight.Status}.");
             }
             finally
             {
                 fight.EventRaised -= Observe;
                 Time.timeScale = oldSpeed;
-                File.WriteAllLines(Path.Combine(folder, checkMode + ".tsv"), rows);
+                File.WriteAllLines(Path.Combine(core.folder, core.checkMode + ".tsv"), rows);
             }
         }
     }

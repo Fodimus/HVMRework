@@ -25,8 +25,8 @@ namespace BattleArena
         internal         readonly List<NetworkPortOrder> portOrders=new List<NetworkPortOrder>();
         internal void QueueLocalDuelUltimate(int unit)
         {
-            int tick=checked((int)core.battle.CurrentTick+1);
-            if(core.battle.QueueArenaUltimate(tick,0,unit) && core.progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportNetwork)
+            int tick=checked((int)core.battle.ArenaBattle.CurrentTick+1);
+            if(core.battle.ArenaBattle.QueueArenaUltimate(tick,0,unit) && core.progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportNetwork)
                 portOrders.Add(new NetworkPortOrder{tick=tick,unit=unit});
         }
 
@@ -53,19 +53,19 @@ namespace BattleArena
         {
             var previous=core.progress.Profile.portNetwork;
             var completedTicket=previous?.outcome>0?previous.ticket:null;
-            var live=await core.CampaignArena.OnlineClient.PortState();
-            core.progress.ApplyPortReceipts(live.receipts);
+            var live=await core.CampaignArena.OnlineClient.SpaceportNetworkClient.PortState();
+            core.progress.SpaceportNetworkProgress.ApplyPortReceipts(live.receipts);
             var pending=core.progress.Profile.portNetwork;
             if(pending?.outcome>0 && !string.IsNullOrEmpty(pending.ticket?.id))
             {
-                var receipt=await core.CampaignArena.OnlineClient.FinishPort(pending.ticket.id,pending.outcome==1,pending.moves??Array.Empty<NetworkPortOrder>());
-                core.progress.ApplyPortReceipts(new[]{receipt});
+                var receipt=await core.CampaignArena.OnlineClient.SpaceportNetworkClient.FinishPort(pending.ticket.id,pending.outcome==1,pending.moves??Array.Empty<NetworkPortOrder>());
+                core.progress.SpaceportNetworkProgress.ApplyPortReceipts(new[]{receipt});
                 portNotice=PortReceiptText(receipt);
-                live=await core.CampaignArena.OnlineClient.PortState();
+                live=await core.CampaignArena.OnlineClient.SpaceportNetworkClient.PortState();
             }
             portResultRejected=false;
             netPortState=live;
-            if(!string.IsNullOrEmpty(live.pending?.id)) core.progress.RememberPortTicket(live.pending);
+            if(!string.IsNullOrEmpty(live.pending?.id)) core.progress.SpaceportNetworkProgress.RememberPortTicket(live.pending);
             var settled=completedTicket==null?null:live.receipts?.FirstOrDefault(r=>r.id==completedTicket.id);
             if(settled!=null && core.current==CampaignGameScreen.Spaceport && portOnline) ShowNetworkPortResult(completedTicket,settled);
         }
@@ -76,9 +76,9 @@ namespace BattleArena
             var ticket=core.progress.Profile.portNetwork?.ticket;
             var id=ticket?.id;
             if(!portResultRejected || string.IsNullOrEmpty(id))return;
-            var live=await core.CampaignArena.OnlineClient.PortState();
-            var receipt=live.receipts?.FirstOrDefault(r=>r.id==id)??await core.CampaignArena.OnlineClient.FinishPort(id,false,Array.Empty<NetworkPortOrder>());
-            core.progress.ApplyPortReceipts(new[]{receipt});portNotice=PortReceiptText(receipt);
+            var live=await core.CampaignArena.OnlineClient.SpaceportNetworkClient.PortState();
+            var receipt=live.receipts?.FirstOrDefault(r=>r.id==id)??await core.CampaignArena.OnlineClient.SpaceportNetworkClient.FinishPort(id,false,Array.Empty<NetworkPortOrder>());
+            core.progress.SpaceportNetworkProgress.ApplyPortReceipts(new[]{receipt});portNotice=PortReceiptText(receipt);
             await RefreshNetworkPort();
             ShowNetworkPortResult(ticket,receipt);
         }
@@ -107,9 +107,9 @@ namespace BattleArena
         {
             var p=core.progress.Profile;
             if(p.team?.Length<1)throw new InvalidOperationException("Выберите отряд.");
-            return new NetworkPortPublish{teamLevel=p.teamLevel,power=core.progress.PortSquadPower(p.team),squad=new NetworkArenaSquad{
+            return new NetworkPortPublish{teamLevel=p.teamLevel,power=core.progress.SpaceportNetworkProgress.PortSquadPower(p.team),squad=new NetworkArenaSquad{
                 heroes=core.CampaignArena.Snapshot(p.team),rulesVersion=BattleSession.CurrentRulesVersion,
-                companion=NetworkArenaCompanion.FromLoadout(p.SelectedCampaignPet())}};
+                companion=NetworkArenaCompanion.FromLoadout(p.PlayerJourneyPetProgress.SelectedCampaignPet())}};
         }
         internal void PaintNetworkPort()
         {
@@ -147,11 +147,11 @@ namespace BattleArena
                 ()=>PortRequest(async()=>
                 {
                     if(inBattle) {await RefreshNetworkPort();if(core.progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportNetwork)ResumeNetworkPort();return;}
-                    await core.CampaignArena.OnlineClient.PublishPortDefense(PortParty());
+                    await core.CampaignArena.OnlineClient.SpaceportNetworkClient.PublishPortDefense(PortParty());
                     await RefreshNetworkPort();
                     var cur=netPortState.run;
                     int id=cur?.flight??0;
-                    if(id==0 || (complete && id<max)) await core.CampaignArena.OnlineClient.StartPort(id+1);
+                    if(id==0 || (complete && id<max)) await core.CampaignArena.OnlineClient.SpaceportNetworkClient.StartPort(id+1);
                     await RefreshNetworkPort();netPortMap=true;netPortPoint=0;portNotice="";
                 }).Forget(),()=>PortRequest(RefreshNetworkPort).Forget(),()=>{if(!inBattle){editingPortTeam=true;core.CampaignEventNavigation.portRole=0;core.CampaignEventNavigation.DrawPortSquad();}},
                 inBattle,portResultRejected?()=>PortRequest(ForfeitRejectedPort).Forget():(Action)null);
@@ -166,7 +166,7 @@ namespace BattleArena
             if(map.Cleared[sector] || !map.Reachable[sector]){PaintNetworkPort();return;}
             PortRequest(async()=>
             {
-                var result=await core.CampaignArena.OnlineClient.FindPortDefense(sector);
+                var result=await core.CampaignArena.OnlineClient.SpaceportNetworkClient.FindPortDefense(sector);
                 if(result.status=="found") netPortCandidate=result.defender;
                 else portNotice=result.status=="clone_source_unavailable"?
                     $"Клон отряда. Пока нет опубликованного состава мощностью {result.minimumPower}–{result.maximumPower}.":
@@ -175,8 +175,8 @@ namespace BattleArena
         }
         internal         async Task StartNetworkSector(int sector)
         {
-            var ticket=await core.CampaignArena.OnlineClient.BeginPort(sector,core.progress.PreparePortRequest(netPortState.run.flight,sector));
-            core.progress.RememberPortTicket(ticket);ResumeNetworkPort();
+            var ticket=await core.CampaignArena.OnlineClient.SpaceportNetworkClient.BeginPort(sector,core.progress.SpaceportNetworkProgress.PreparePortRequest(netPortState.run.flight,sector));
+            core.progress.SpaceportNetworkProgress.RememberPortTicket(ticket);ResumeNetworkPort();
         }
         internal void ResumeNetworkPort()
         {
@@ -188,14 +188,14 @@ namespace BattleArena
             core.CampaignArena.trainingOpponent=new ArenaTrainingOpponent{Id=ticket.sector,Name=enemy.displayName,AvatarKey="",TeamLevel=ticket.defender.teamLevel};
             var camp=ArenaTrainingCatalog.Load();
             var us=ticket.attacker.player.ToParty();var them=enemy.ToParty();them.IsBot=true;
-            core.battle=BattleSession.CreateArena(core.fighters,us,them,(uint)ticket.seed,camp.TimeoutSeconds,camp.LeagueHpMultiplier,
+            core.battle=global::BattleArena.Combat.ArenaBattle.CreateArena(core.fighters,us,them,(uint)ticket.seed,camp.TimeoutSeconds,camp.LeagueHpMultiplier,
                 Math.Min(ticket.attacker.player.rulesVersion,enemy.rulesVersion));
             core.battle.EventRaised+=core.OnBattleEvent;core.attemptToken=ticket.id;core.CampaignArena.arenaSeat=0;core.CampaignArena.surrenderAsked=false;core.message="";
             core.current=CampaignGameScreen.ArenaTraining;core.CampaignArena.DrawArenaBattle();
         }
         internal void FinishNetworkPort(bool won)
         {
-            core.progress.RecordPortOutcome(core.attemptToken,won,portOrders.ToArray());core.battle.EventRaised-=core.OnBattleEvent;
+            core.progress.SpaceportNetworkProgress.RecordPortOutcome(core.attemptToken,won,portOrders.ToArray());core.battle.EventRaised-=core.OnBattleEvent;
             core.current=CampaignGameScreen.Spaceport;netPortMap=false;netPortPoint=0;portNotice="";
             PortRequest(RefreshNetworkPort).Forget();
         }

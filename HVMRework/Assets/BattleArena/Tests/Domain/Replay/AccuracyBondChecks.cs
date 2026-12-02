@@ -21,7 +21,7 @@ internal static class AccuracyBondChecks
                 var left=new ArenaParty {Members=new[]{owner}};
                 var right=new ArenaParty {Members=new[]{new ArenaMember {UnitId=1,Level=130,Stars=7,Rank=7}},
                     Companion=new CampaignPetLoadout(5105,7,110,2,0,1,1,21,41)};
-                var fight=BattleSession.CreateArena(catalog,left,right,seed,60,20,rulesVersion:13);
+                var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,left,right,seed,60,20,rulesVersion:13);
                 var fighter=fight.Heroes[0];
                 BattleEventKind? outcome=null;
                 float removed=0;
@@ -30,7 +30,7 @@ internal static class AccuracyBondChecks
                         (e.Kind!=BattleEventKind.Miss && e.Kind!=BattleEventKind.Damage)) return;
                     outcome=e.Kind; removed=e.Amount;
                 };
-                for(int turn=1;turn<=25 && outcome==null;turn++) fight.AdvanceArenaTo(turn*30);
+                for(int turn=1;turn<=25 && outcome==null;turn++) fight.ArenaBattle.AdvanceArenaTo(turn*30);
                 if(outcome==null) throw new Exception("No physical contact for pet bond "+petId);
                 return (outcome.Value,removed,fighter.GetAttribute("HIT"));
             }

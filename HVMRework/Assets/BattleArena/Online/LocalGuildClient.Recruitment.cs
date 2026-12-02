@@ -5,12 +5,16 @@ using BattleArena.Progression;
 namespace BattleArena.Online
 {
 
-    public sealed partial class LocalGuildClient
+    internal sealed class RecruitmentPart
     {
-        [Serializable] sealed class RecruitmentInput { public string requestId; public string[] tags; }
-        public Task<GuildRecruitmentFeed> Recruitment() => Send<GuildRecruitmentFeed>(HttpMethod.Get, "recruitment");
-        public Task<GuildRecruitmentReceipt> Publish(GuildRecruitmentOrder order) => Send<GuildRecruitmentReceipt>(
+
+        readonly LocalGuildClient core;
+        internal RecruitmentPart(LocalGuildClient core) => this.core = core;
+        public Task<GuildRecruitmentFeed> Recruitment() => core.Send<GuildRecruitmentFeed>(HttpMethod.Get, "recruitment");
+        public Task<GuildRecruitmentReceipt> Publish(GuildRecruitmentOrder order) => core.Send<GuildRecruitmentReceipt>(
             HttpMethod.Post, "guilds/" + Uri.EscapeDataString(order.guildId) + "/recruitment",
             new RecruitmentInput { requestId = order.requestId, tags = order.tags });
     }
+
+    [Serializable] internal sealed class RecruitmentInput { public string requestId; public string[] tags; }
 }

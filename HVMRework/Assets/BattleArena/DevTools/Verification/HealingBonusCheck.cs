@@ -22,7 +22,7 @@ namespace BattleArena.Verification
             healer.Skills=new[]{new ArenaSkillLevel{SkillId=450,Level=22}};
             var healers=new ArenaParty{Members=new[]{healer,Member(545,7),Member(1,1)}};
             var enemies=new ArenaParty{Members=new[]{Member(553,7),Member(696,7)}};
-            var fight=BattleSession.CreateArena(FighterCatalog.Load(),mirror?enemies:healers,mirror?healers:enemies,15,healthMultiplier:15,rulesVersion:version);
+            var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),mirror?enemies:healers,mirror?healers:enemies,15,healthMultiplier:15,rulesVersion:version);
             var allies=mirror?fight.Enemies:fight.Heroes; var foes=mirror?fight.Heroes:fight.Enemies;
             var actor=allies[0];var patient=allies[2];var plague=foes[1];
             foreach(var f in fight.Heroes.Concat(fight.Enemies))
@@ -41,8 +41,8 @@ namespace BattleArena.Verification
                 if(result<0 && e.Kind==BattleEventKind.Heal && e.SkillId==450 && e.Target==patient)
                 { result=e.Amount; Check(!e.IsLifeSteal && !e.IsRecovery && patient.Health==1+result,"direct heal health delta"); }
             };
-            Check(fight.QueueArenaUltimate(1,mirror?1:0,45),"manual cast");
-            for(int tick=1;tick<=160 && result<0;tick++) fight.AdvanceArenaTo(tick);
+            Check(fight.ArenaBattle.QueueArenaUltimate(1,mirror?1:0,45),"manual cast");
+            for(int tick=1;tick<=160 && result<0;tick++) fight.ArenaBattle.AdvanceArenaTo(tick);
             Check(result==expected,$"v{version} mirror={mirror}: expected {expected}, got {result}");
         }
 

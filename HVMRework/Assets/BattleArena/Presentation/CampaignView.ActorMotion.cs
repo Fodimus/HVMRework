@@ -76,7 +76,7 @@ namespace BattleArena.Presentation
             foreach (var token in core.CampaignBattleView.allied)
             {
                 token.TravelStart=token.Root.anchoredPosition;
-                if (token.LastHealth>0) token.Figure?.StartTravel();
+                if (token.LastHealth>0) token.Figure?.CampaignViewActorMotion.StartTravel();
             }
         }
 
@@ -106,7 +106,7 @@ namespace BattleArena.Presentation
         public void ShowBattleCheer()
         {
             if (core.screenType!="Battle") return;
-            foreach (var token in core.CampaignBattleView.allied) token.Figure?.Cheer();
+            foreach (var token in core.CampaignBattleView.allied) token.Figure?.CampaignViewActorMotion.Cheer();
         }
 
         public void ShowEpisodeKill(bool alliedKiller,int index)
@@ -260,19 +260,15 @@ namespace BattleArena.Presentation
 
     [Serializable] internal sealed class MotionClips { public MotionClip[] clips; }
 
-    internal sealed partial class FigureAnimation
+    internal sealed class CampaignViewActorMotion
         {
-            readonly CampaignView view;
-            readonly Dictionary<string,MotionClip> motions;
-            MotionClip reaction;
-            int previewRepeats;
-            float reactionStarted, strideStarted, sampledAt, lastMovement=float.NegativeInfinity;
-            Vector2 sampledPosition;
-            bool positionKnown, moving, travelling, cheering;
 
-            MotionClip Motion(string key)
+        readonly FigureAnimation core;
+        internal CampaignViewActorMotion(FigureAnimation core) => this.core = core;
+
+            internal MotionClip Motion(string key)
             {
-                if (string.IsNullOrEmpty(key) || motions==null || !motions.TryGetValue(key,out var selected)) return null;
+                if (string.IsNullOrEmpty(key) || core.motions==null || !core.motions.TryGetValue(key,out var selected)) return null;
                 if (!selected.sheet)
                 {
                     selected.sheet=GameAssets.Load<Texture2D>(selected.resourceFolder+selected.texture);
@@ -284,84 +280,84 @@ namespace BattleArena.Presentation
 
             public void PlayReaction(string action)
             {
-                previewRepeats=0;
-                reaction=Motion(action);
-                reactionStarted=view.ActorMotionPart.FigureTime;
+                core.previewRepeats=0;
+                core.reaction=Motion(action);
+                core.reactionStarted=core.view.ActorMotionPart.FigureTime;
             }
 
             public void PreviewCheer()
             {
                 PlayReaction("cheer");
-                if (reaction!=null) previewRepeats=3;
-                Tick(view.ActorMotionPart.FigureTime);
+                if (core.reaction!=null) core.previewRepeats=3;
+                core.Tick(core.view.ActorMotionPart.FigureTime);
             }
 
-            MotionClip PoseAt(float now, out float age)
+            internal MotionClip PoseAt(float now, out float age)
             {
-                age = now-reactionStarted;
-                if (previewRepeats>0 && reaction!=null)
+                age = now-core.reactionStarted;
+                if (core.previewRepeats>0 && core.reaction!=null)
                 {
-                    if (age<reaction.duration*previewRepeats)
+                    if (age<core.reaction.duration*core.previewRepeats)
                     {
-                        age=Mathf.Repeat(age,reaction.duration);
-                        return reaction;
+                        age=Mathf.Repeat(age,core.reaction.duration);
+                        return core.reaction;
                     }
-                    previewRepeats=0;
-                    reaction=null;
+                    core.previewRepeats=0;
+                    core.reaction=null;
                 }
-                if (reaction!=null && (!alive || cheering || age<reaction.duration)) return reaction;
-                if (!alive) return null;
-                bool walk = moving || travelling;
+                if (core.reaction!=null && (!core.alive || core.cheering || age<core.reaction.duration)) return core.reaction;
+                if (!core.alive) return null;
+                bool walk = core.moving || core.travelling;
                 var pose = (walk ? Motion("move") : null) ?? Motion("idle");
-                if (pose!=null) age = Mathf.Repeat(now + phase - (walk ? strideStarted : 0),pose.duration);
+                if (pose!=null) age = Mathf.Repeat(now + core.phase - (walk ? core.strideStarted : 0),pose.duration);
                 return pose;
             }
 
             public void ObservePosition(float x,float y,float lift)
             {
-                if (motions==null) return;
+                if (core.motions==null) return;
                 var position=new Vector2(x,y);
-                bool changed=positionKnown && (position-sampledPosition).sqrMagnitude>.0001f && lift==0;
-                float now=view.ActorMotionPart.FigureTime;
+                bool changed=core.positionKnown && (position-core.sampledPosition).sqrMagnitude>.0001f && lift==0;
+                float now=core.view.ActorMotionPart.FigureTime;
                 if (changed)
                 {
-                    if (!moving) strideStarted=now;
-                    lastMovement=now;
+                    if (!core.moving) core.strideStarted=now;
+                    core.lastMovement=now;
                 }
                 // The simulation advances at 30 Hz. UI frames between identical samples
                 // must continue the current stride instead of flashing an idle pose.
-                float hold=Mathf.Clamp((now-sampledAt)*1.4f,.055f,.15f);
-                moving=lift==0 && now-lastMovement<hold;
-                if (changed && reaction?.action=="birth") reaction=null;
-                positionKnown=true;
-                sampledPosition=position;
-                sampledAt=now;
+                float hold=Mathf.Clamp((now-core.sampledAt)*1.4f,.055f,.15f);
+                core.moving=lift==0 && now-core.lastMovement<hold;
+                if (changed && core.reaction?.action=="birth") core.reaction=null;
+                core.positionKnown=true;
+                core.sampledPosition=position;
+                core.sampledAt=now;
             }
 
             public void StartTravel()
             {
-                if (!alive) return;
-                reaction=null;
-                travelling=true;
-                strideStarted=view.ActorMotionPart.FigureTime;
-                CancelAction();
+                if (!core.alive) return;
+                core.reaction=null;
+                core.travelling=true;
+                core.strideStarted=core.view.ActorMotionPart.FigureTime;
+                core.CancelAction();
             }
 
             public void ResetTravel()
             {
-                positionKnown=moving=travelling=cheering=false;
-                lastMovement=float.NegativeInfinity;
-                if (alive) reaction=null;
-                CancelAction();
+                core.positionKnown=core.moving=core.travelling=core.cheering=false;
+                core.lastMovement=float.NegativeInfinity;
+                if (core.alive) core.reaction=null;
+                core.CancelAction();
             }
 
             public void Cheer()
             {
-                if (!alive) return;
-                travelling=moving=false;
-                cheering=true;
+                if (!core.alive) return;
+                core.travelling=core.moving=false;
+                core.cheering=true;
                 PlayReaction("cheer");
-                CancelAction();
+                core.CancelAction();
             }
         }
 }

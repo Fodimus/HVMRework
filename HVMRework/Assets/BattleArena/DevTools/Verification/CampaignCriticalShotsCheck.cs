@@ -13,19 +13,21 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignCriticalShotsCheck
     {
-        const int CriticalShotsStage=113;
 
-        void PrepareCriticalShotsCheck()
+        readonly CampaignPlayerCheck core;
+        internal CampaignCriticalShotsCheck(CampaignPlayerCheck core) => this.core = core;
+
+        internal void PrepareCriticalShotsCheck()
         {
-            if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),100, BattleArena.Infrastructure.ProfileStores.Now));
+            if(File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
+            var store=ProfileStores.OpenJourney(core.folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),100, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p=>{
                 p.introductoryBattleWon=true;
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=90;
                 p.energy=100; p.energyUpdatedAt=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                p.completedStages=Enumerable.Range(1,CriticalShotsStage-1).ToList();
+                p.completedStages=Enumerable.Range(1,CampaignPlayerCheck.CriticalShotsStage-1).ToList();
                 int[] ids={582,550,1,2,45};
                 p.heroes=ids.Select(id=>new HeroProgress {
                     unitId=id,level=90,rank=id==550?12:id==582?7:10,stars=2
@@ -36,15 +38,15 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator CriticalShotsScenario()
+        internal IEnumerator CriticalShotsScenario()
         {
             CriticalShotsCheck.Run(FighterCatalog.Load());
-            for(int page=0;page<24 && !ButtonNamed("Stage"+CriticalShotsStage) && ButtonNamed("NextChapter");page++)
-            { Click("NextChapter"); yield return null; }
-            yield return AwaitButton("Stage"+CriticalShotsStage); Click("Stage"+CriticalShotsStage);
-            yield return AwaitButton("StartBattle"); Click("StartBattle");
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
-            var battle=FindFirstObjectByType<CampaignGame>().battle;
+            for(int page=0;page<24 && !CampaignPlayerCheck.ButtonNamed("Stage"+CampaignPlayerCheck.CriticalShotsStage) && CampaignPlayerCheck.ButtonNamed("NextChapter");page++)
+            { CampaignPlayerCheck.Click("NextChapter"); yield return null; }
+            yield return CampaignPlayerCheck.AwaitButton("Stage"+CampaignPlayerCheck.CriticalShotsStage); CampaignPlayerCheck.Click("Stage"+CampaignPlayerCheck.CriticalShotsStage);
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
+            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
             string failure=null;
             int fires=0,cartridges=0;
             var critAmounts=new HashSet<int>();
@@ -75,7 +77,7 @@ namespace BattleArena.Verification
                     if(e.IsCritical) critAmounts.Add(Mathf.CeilToInt(e.Amount));
                 }
                 float before=e.Target.Health+(e.Kind==BattleEventKind.Damage?e.Amount:0);
-                trace.Add(FormattableString.Invariant($"{battle.CurrentTick}\t{battle.WaveNumber}\t{e.Kind}\t{e.SkillId}\t{e.Target.UnitId}\t{e.Amount:R}\t{e.IsCritical}\t{before:R}\t{e.Target.Health:R}\t{low:R}\t{high:R}"));
+                trace.Add(FormattableString.Invariant($"{battle.ArenaBattle.CurrentTick}\t{battle.WaveNumber}\t{e.Kind}\t{e.SkillId}\t{e.Target.UnitId}\t{e.Amount:R}\t{e.IsCritical}\t{before:R}\t{e.Target.Health:R}\t{low:R}\t{high:R}"));
             }
             bool fireArt=false,catArt=false,flight=false,criticalText=false;
             var fireFrames=new HashSet<Rect>(); var catFrames=new HashSet<Rect>();
@@ -88,35 +90,35 @@ namespace BattleArena.Verification
                 while(battle.Status==BattleStatus.Running && Time.realtimeSinceStartup<deadline)
                 {
                     yield return new WaitForEndOfFrame();
-                    var images=FindObjectsByType<RawImage>(FindObjectsSortMode.None);
+                    var images=global::UnityEngine.Object.FindObjectsByType<RawImage>(FindObjectsSortMode.None);
                     foreach(var image in images)
                     {
                         if(!image.texture) continue;
                         if(image.name=="AnimatedFigure" && image.texture.name=="5502") catFrames.Add(image.uvRect);
                         if(image.name=="AnimatedFigure" && image.texture.name=="5823") fireFrames.Add(image.uvRect);
                         if(!flight && image.name=="Projectile5823" && image.texture.name=="Projectile5072")
-                        { flight=true; Capture("critical-shots-fireball.png"); }
+                        { flight=true; core.Capture("critical-shots-fireball.png"); }
                     }
-                    if(!catArt && catFrames.Count>=7){catArt=true;Capture("critical-shots-cartridge.png");}
-                    if(!fireArt && fireFrames.Count>=7){fireArt=true;Capture("critical-shots-priest.png");}
+                    if(!catArt && catFrames.Count>=7){catArt=true;core.Capture("critical-shots-cartridge.png");}
+                    if(!fireArt && fireFrames.Count>=7){fireArt=true;core.Capture("critical-shots-priest.png");}
                     if(!criticalText)
                     {
-                        bool visible=FindObjectsByType<Text>(FindObjectsSortMode.None).Any(t=>
+                        bool visible=global::UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None).Any(t=>
                             t.name=="CriticalDamage" && t.color.a>.25f && critAmounts.Any(value=>t.text=="Крит! −"+value));
-                        if(visible){criticalText=true;Capture("critical-shots-contact.png");}
+                        if(visible){criticalText=true;core.Capture("critical-shots-contact.png");}
                     }
-                    Require(failure==null,failure);
+                    CampaignPlayerCheck.Require(failure==null,failure);
                 }
-                yield return AwaitButton("Campaign");
-                Require(battle.Status==BattleStatus.Victory && Saved().completedStages.Contains(CriticalShotsStage) &&
+                yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                CampaignPlayerCheck.Require(battle.Status==BattleStatus.Victory && core.Saved().completedStages.Contains(CampaignPlayerCheck.CriticalShotsStage) &&
                     fires>0 && cartridges>0 && flight && catArt && fireArt && criticalText && failure==null,
                     $"Critical shots {battle.Status}: fire={fires}, cartridge={cartridges}, flight={flight}, visual frames={fireFrames.Count}/{catFrames.Count}, visible critical={criticalText}. {failure}");
-                Capture("critical-shots-victory.png");
+                core.Capture("critical-shots-victory.png");
             }
             finally
             {
                 battle.EventRaised-=Observe; Time.timeScale=previous;
-                File.WriteAllLines(Path.Combine(folder,"critical-shots-stage113.tsv"),trace);
+                File.WriteAllLines(Path.Combine(core.folder,"critical-shots-stage113.tsv"),trace);
             }
         }
     }

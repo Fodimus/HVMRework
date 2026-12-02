@@ -66,7 +66,7 @@ internal static class InterruptStrikeChecks
     {
         bool Has(int version,int rank,int level)
         {
-            var fight=BattleSession.CreateArena(catalog,Party(Owner(row,level,rank)),Party(Member(1,1)),5,rulesVersion:version);
+            var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,Party(Owner(row,level,rank)),Party(Member(1,1)),5,rulesVersion:version);
             return fight.Heroes[0].AutomaticAbilities.Any(a=>a.SkillId==row.Id);
         }
         Check(Has(27,row.Rank,row.InitialLevel) && !Has(26,row.Rank,65) &&
@@ -79,15 +79,15 @@ internal static class InterruptStrikeChecks
         int facing=right?-1:1;
         var party=Party(Owner(row,level,row.Rank));
         var opponents=Party(Member(1,probe),Member(2,probe+1),Member(3,1),Member(4,1));
-        var fight=BattleSession.CreateArena(catalog,right?opponents:party,right?party:opponents,631,
+        var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,right?opponents:party,right?party:opponents,631,
             healthMultiplier:100,rulesVersion:27);
         var actor=right?fight.Enemies[0]:fight.Heroes[0];
         var targets=right?fight.Heroes:fight.Enemies;
         PrepareActor(actor,row);
         for(int i=0;i<targets.Count;i++)Freeze(targets[i],(i==0?60:1200+i)*facing);
         var events=new List<(long tick,BattleEvent e)>();
-        fight.EventRaised+=e=>{if(e.Actor==actor && e.SkillId==row.Id)events.Add((fight.CurrentTick,e));};
-        fight.AdvanceArenaTo(1);
+        fight.EventRaised+=e=>{if(e.Actor==actor && e.SkillId==row.Id)events.Add((fight.ArenaBattle.CurrentTick,e));};
+        fight.ArenaBattle.AdvanceArenaTo(1);
         Check(events.Count==1 && events[0].e.Kind==BattleEventKind.Attack && events[0].e.Target==targets[0],"target "+row.Id);
         var baseline=targets.Select(t=>t.Health).ToArray();
         var generation=targets.Select(t=>t.CastGeneration).ToArray();
@@ -96,9 +96,9 @@ internal static class InterruptStrikeChecks
         Freeze(targets[1],origin*facing,row.Radius);
         Freeze(targets[2],(origin-20)*facing);
         Freeze(targets[3],origin*facing,row.Radius+1);
-        fight.AdvanceArenaTo(row.Mark);
+        fight.ArenaBattle.AdvanceArenaTo(row.Mark);
         Check(events.Count==1,"contact before authored mark "+row.Id);
-        fight.AdvanceArenaTo(1+row.Mark);
+        fight.ArenaBattle.AdvanceArenaTo(1+row.Mark);
         int expectedContacts=row.Half?2:3;
         var hits=events.Where(p=>p.e.Kind==BattleEventKind.Damage).ToArray();
         var stuns=events.Where(p=>p.e.Kind==BattleEventKind.Stun).ToArray();
@@ -152,13 +152,13 @@ internal static class InterruptStrikeChecks
         other.Companion=new CampaignPetLoadout(5105,7,110,2,0,1,1,21,41);
         for(uint i=1;i<=64;i++)
         {
-            var fight=BattleSession.CreateArena(catalog,Party(Owner(row,23,row.Rank)),other,unchecked(i*2654435761u),
+            var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,Party(Owner(row,23,row.Rank)),other,unchecked(i*2654435761u),
                 healthMultiplier:100,rulesVersion:27);
             var actor=fight.Heroes[0];var target=fight.Enemies[0];PrepareActor(actor,row);Freeze(target,60);
             float hp=target.Health;int gen=target.CastGeneration;
             var events=new List<BattleEventKind>();
             fight.EventRaised+=e=>{if(e.Actor==actor&&e.SkillId==row.Id)events.Add(e.Kind);};
-            fight.AdvanceArenaTo(row.Mark+1);
+            fight.ArenaBattle.AdvanceArenaTo(row.Mark+1);
             if(!events.Contains(BattleEventKind.Miss))continue;
             Check(events.SequenceEqual(new[]{BattleEventKind.Attack,BattleEventKind.Miss}) && hp==target.Health &&
                 target.CastTime>0 && target.CastGeneration==gen && target.StunRemaining==0,"evaded strike interrupted "+row.Id);
@@ -171,20 +171,20 @@ internal static class InterruptStrikeChecks
     {
         var row=Rows.Single(r=>r.Id==5382);
         var attacker=Party(Owner(row,23,row.Rank));var archer=Party(Member(2,23));
-        var fight=BattleSession.CreateArena(catalog,right?archer:attacker,right?attacker:archer,16,
+        var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,right?archer:attacker,right?attacker:archer,16,
             healthMultiplier:100,rulesVersion:27);
         var actor=right?fight.Enemies[0]:fight.Heroes[0];var arrow=right?fight.Heroes[0]:fight.Enemies[0];
         PrepareActor(actor,row);Freeze(arrow,(right?-1:1)*120);arrow.CastTime=0;
         var events=new List<(long tick,BattleEvent e)>();
-        fight.EventRaised+=e=>events.Add((fight.CurrentTick,e));
-        fight.AdvanceArenaTo(arrowStart-1);
+        fight.EventRaised+=e=>events.Add((fight.ArenaBattle.CurrentTick,e));
+        fight.ArenaBattle.AdvanceArenaTo(arrowStart-1);
         arrow.AttackTimer=arrow.GlobalTimer=0;
-        fight.AdvanceArenaTo(arrowStart);
+        fight.ArenaBattle.AdvanceArenaTo(arrowStart);
         Check(events.Any(p=>p.tick==arrowStart&&p.e.Actor==arrow&&p.e.Kind==BattleEventKind.Attack&&p.e.SkillId==21),
             "Arrow did not start her real attack");
         // Prevent a fresh basic after recovery; leave the original generation and scheduled release intact.
         arrow.AttackTimer=90;
-        fight.AdvanceArenaTo(40);
+        fight.ArenaBattle.AdvanceArenaTo(40);
         var stun=events.Single(p=>p.e.Kind==BattleEventKind.Stun && p.e.SkillId==5382 && p.e.Target==arrow);
         var launches=events.Where(p=>p.e.Actor==arrow && p.e.Kind==BattleEventKind.ProjectileLaunched).ToArray();
         var hits=events.Where(p=>p.e.Actor==arrow && p.e.Kind==BattleEventKind.Damage && p.e.SkillId==21).ToArray();

@@ -38,7 +38,7 @@ internal static class UltimateBypassMatchReplay
 
     static List<Contact> Observe(FighterCatalog catalog,ArenaParty[] teams,JObject match,int version,out string hash)
     {
-        var sim=BattleSession.CreateArena(catalog,teams[0],teams[1],(uint)match["seed"],
+        var sim=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,teams[0],teams[1],(uint)match["seed"],
             match.Value<int?>("timeoutSeconds")??90,rulesVersion:version);
         var hits=new List<Contact>();
         var absorbs=new Dictionary<(BattleFighter,BattleFighter,int,long),float>();
@@ -48,7 +48,7 @@ internal static class UltimateBypassMatchReplay
             if(e.SkillId==modifier && (e.Kind==BattleEventKind.Damage || e.Kind==BattleEventKind.PeriodicDamage))
                 throw new InvalidDataException("Separate HP subtraction by the modifier: "+modifier);
             if(e.SkillId!=parent) return;
-            var key=(e.Actor,e.Target,parent,sim.CurrentTick);
+            var key=(e.Actor,e.Target,parent,sim.ArenaBattle.CurrentTick);
             if(e.Kind==BattleEventKind.Absorb)
             {
                 absorbs.TryGetValue(key,out float spent); absorbs[key]=spent+e.Amount; return;
@@ -83,12 +83,12 @@ internal static class UltimateBypassMatchReplay
                     Math.Abs(parts.ParentPower-parentPower)<.02f && Math.Abs(parts.OrdinaryBonus-ordinary)<.02f &&
                     Math.Abs(parts.BypassBonus-bypass)<.02f && Math.Abs(parts.EffectiveDefense-defense)<.02f &&
                     Math.Abs(parts.OrdinaryAfterDefense-ordinaryAfter)<.03f &&
-                    Math.Abs(parts.BypassAfterDefense-bypassAfter)<.03f,"wrong split at tick "+sim.CurrentTick);
+                    Math.Abs(parts.BypassAfterDefense-bypassAfter)<.03f,"wrong split at tick "+sim.ArenaBattle.CurrentTick);
             absorbs.TryGetValue(key,out float shield);
             float expected=Math.Max(1,(float)Math.Round(ordinaryAfter+bypassAfter));
             float prior=e.Target.Health+e.Amount;
-            Require(Math.Abs(Math.Min(prior,Math.Max(0,expected-shield))-e.Amount)<.02f,"unexpected HP delta at "+sim.CurrentTick);
-            hits.Add(new Contact{Tick=sim.CurrentTick,Seat=seat,Actor=e.Actor.UnitId,Parent=parent,Level=level,
+            Require(Math.Abs(Math.Min(prior,Math.Max(0,expected-shield))-e.Amount)<.02f,"unexpected HP delta at "+sim.ArenaBattle.CurrentTick);
+            hits.Add(new Contact{Tick=sim.ArenaBattle.CurrentTick,Seat=seat,Actor=e.Actor.UnitId,Parent=parent,Level=level,
                 Target=e.Target.UnitId,Slot=e.Target.Slot,Critical=e.IsCritical,Alive=e.Target.IsAlive,ParentPower=parentPower,
                 OrdinaryBonus=ordinary,Bypass=bypass,EffectiveDefense=defense,OrdinaryAfter=ordinaryAfter,BypassAfter=bypassAfter,
                 Shield=shield,HpBefore=prior,HpAfter=e.Target.Health,Lost=e.Amount});
@@ -99,11 +99,11 @@ internal static class UltimateBypassMatchReplay
             for(int seat=0;seat<2;seat++)
             {
                 int unit=(int)tape[turn][seat];
-                if(unit!=0) sim.QueueArenaUltimate((long)turn*30+1,seat,unit);
+                if(unit!=0) sim.ArenaBattle.QueueArenaUltimate((long)turn*30+1,seat,unit);
             }
-            sim.AdvanceArenaTo((turn+1L)*30);
+            sim.ArenaBattle.AdvanceArenaTo((turn+1L)*30);
         }
-        hash=sim.ArenaStateHash(); return hits;
+        hash=sim.ArenaBattle.ArenaStateHash(); return hits;
     }
 
     internal static void Check(FighterCatalog catalog,JObject match,ArenaParty[] parties,int version,List<string> output)

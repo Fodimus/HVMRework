@@ -5,14 +5,18 @@ using System.Linq;
 using BattleArena.Online;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class ArenaEconomyProgressComponent
     {
-        public long arenaCoins;
-        public List<string> arenaEconomyReceipts;
+
+        readonly PlayerJourney core;
+        internal ArenaEconomyProgressComponent(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class ArenaEconomyProgress
     {
+
+        readonly CampaignProgress core;
+        internal ArenaEconomyProgress(CampaignProgress core) => this.core = core;
         // Both the finish response and the authenticated history can contain the same receipt.
         public void ApplyArenaEconomy(NetworkArenaReceipt[] receipts,string guestId)
         {
@@ -26,9 +30,9 @@ namespace BattleArena.Progression
                     !string.IsNullOrEmpty(r.matchId) && !Guid.TryParseExact(r.matchId,"N",out _))
                     throw new InvalidDataException("Некорректная квитанция награды Арены.");
             }
-            var known=new HashSet<string>(Profile.arenaEconomyReceipts ?? Enumerable.Empty<string>(),StringComparer.Ordinal);
+            var known=new HashSet<string>(core.Profile.arenaEconomyReceipts ?? Enumerable.Empty<string>(),StringComparer.Ordinal);
             if (ours.All(r=>known.Contains(r.id))) return;
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
                 p.arenaEconomyReceipts ??= new List<string>();
                 var applied=new HashSet<string>(p.arenaEconomyReceipts,StringComparer.Ordinal);
@@ -36,7 +40,7 @@ namespace BattleArena.Progression
                 {
                     if (!applied.Add(r.id)) continue;
                     p.arenaCoins=checked(p.arenaCoins+r.openingCoins+r.arenaCoins);
-                    if (r.teamExp>0) GrantTeamExperience(p,r.teamExp);
+                    if (r.teamExp>0) core.GrantTeamExperience(p,r.teamExp);
                     p.arenaEconomyReceipts.Add(r.id);
                 }
             });

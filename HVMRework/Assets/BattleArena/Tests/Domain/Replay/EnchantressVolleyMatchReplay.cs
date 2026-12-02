@@ -36,14 +36,14 @@ internal static class EnchantressVolleyMatchReplay
         sim.EventRaised+=e=>{
             if(e.SkillId!=6970 || e.Actor==null) return;
             int seat=e.Actor.IsEnemy?1:0;
-            if(e.Kind==BattleEventKind.Ultimate) casts[seat]=sim.CurrentTick;
+            if(e.Kind==BattleEventKind.Ultimate) casts[seat]=sim.ArenaBattle.CurrentTick;
             if(e.Kind!=BattleEventKind.Damage || e.Amount<=0) return;
             int n=e.VolleyShotNumber;
             Check(e.Actor.UnitId==697 && n>=1 && n<=5 && !e.IsPeriodic && e.Target!=null &&
                 e.Target.CombatEnemySide!=e.Actor.CombatEnemySide,"unexpected contact");
-            Check(casts[seat]>0 && sim.CurrentTick==casts[seat]+Offsets[n-1],"wrong marker or activation");
+            Check(casts[seat]>0 && sim.ArenaBattle.CurrentTick==casts[seat]+Offsets[n-1],"wrong marker or activation");
             Check(n%2!=0 || e.IsCritical,"successful even shot was not critical");
-            hits.Add(new Shot {Seat=seat,Number=n,Tick=sim.CurrentTick,Cast=casts[seat],Target=e.Target.UnitId,
+            hits.Add(new Shot {Seat=seat,Number=n,Tick=sim.ArenaBattle.CurrentTick,Cast=casts[seat],Target=e.Target.UnitId,
                 Slot=e.Target.Slot,Critical=e.IsCritical,Damage=e.Amount,After=e.Target.Health,Before=e.Target.Health+e.Amount});
         };
         return hits;
@@ -54,7 +54,7 @@ internal static class EnchantressVolleyMatchReplay
         for(int seat=0;seat<2;seat++)
         {
             int unit=(int)tape[turn][seat];
-            if(unit!=0) sim.QueueArenaUltimate(turn*30L+1,seat,unit);
+            if(unit!=0) sim.ArenaBattle.QueueArenaUltimate(turn*30L+1,seat,unit);
         }
     }
 
@@ -79,17 +79,17 @@ internal static class EnchantressVolleyMatchReplay
         Check(version==26 && parties.All(p=>p.Members.Any(m=>m.UnitId==697 && m.Rank==7 &&
             m.Skills.Any(s=>s.SkillId==6970 && s.Level==61) && !m.Skills.Any(s=>s.SkillId==6975 && s.Level>0))),
             "paired rank-seven carriers with the parent at level 61");
-        BattleSession Open() => BattleSession.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
+        BattleSession Open() => global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
             match.Value<int?>("timeoutSeconds")??90,rulesVersion:version);
         var tape=(JArray)match["turns"];
         var full=Open();
         var observed=Watch(full);
-        var hashes=new List<string>{full.ArenaStateHash()};
+        var hashes=new List<string>{full.ArenaBattle.ArenaStateHash()};
         for(int turn=0;turn<tape.Count;turn++)
         {
             Submit(full,tape,turn);
-            full.AdvanceArenaTo((turn+1L)*30);
-            hashes.Add(full.ArenaStateHash());
+            full.ArenaBattle.AdvanceArenaTo((turn+1L)*30);
+            hashes.Add(full.ArenaBattle.ArenaStateHash());
         }
         string final=(string)match["stateHash"];
         Check(hashes.Last()==final,"terminal consensus hash");
@@ -116,13 +116,13 @@ internal static class EnchantressVolleyMatchReplay
             var reopened=Open();
             var resumed=Watch(reopened);
             for(int i=0;i<prefix;i++) Submit(reopened,tape,i);
-            reopened.AdvanceArenaTo(prefix*30L);
-            Check(reopened.ArenaStateHash()==hashes[prefix],"interrupted state at turn "+prefix);
+            reopened.ArenaBattle.AdvanceArenaTo(prefix*30L);
+            Check(reopened.ArenaBattle.ArenaStateHash()==hashes[prefix],"interrupted state at turn "+prefix);
             for(int i=prefix;i<tape.Count;i++)
             {
                 Submit(reopened,tape,i);
-                reopened.AdvanceArenaTo((i+1L)*30);
-                Check(reopened.ArenaStateHash()==hashes[i+1],"divergence after resume at turn "+(i+1));
+                reopened.ArenaBattle.AdvanceArenaTo((i+1L)*30);
+                Check(reopened.ArenaBattle.ArenaStateHash()==hashes[i+1],"divergence after resume at turn "+(i+1));
             }
             Check(observed.Select(s=>s.Trace).SequenceEqual(resumed.Select(s=>s.Trace)),
                 "shot order, target, critical or health changed after catch-up");

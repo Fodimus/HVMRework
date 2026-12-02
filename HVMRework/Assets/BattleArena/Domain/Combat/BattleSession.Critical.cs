@@ -1,11 +1,12 @@
 
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class CriticalPart
     {
-        public const float CriticalDamageMultiplier = 1.5f;
-        private uint criticalState;
-        private bool UseCriticalHits => arena == null || arena.RulesVersion >= 14;
+
+        readonly BattleSession core;
+        internal CriticalPart(BattleSession core) => this.core = core;
+        internal bool UseCriticalHits => core.arena == null || core.arena.RulesVersion >= 14;
 
         public static float CriticalChance(float rating, float coefficient, int skillId = 0)
         {
@@ -15,21 +16,21 @@ namespace BattleArena.Combat
             return skillId == 5502 ? DomainMath.Max(.75f, chance) : chance;
         }
 
-        private void SeedCritical(uint seed)
+        internal void SeedCritical(uint seed)
         {
-            criticalState = seed ^ 0xc2b2ae35u;
-            if (criticalState == 0) criticalState = 0xa341316cu;
+            core.criticalState = seed ^ 0xc2b2ae35u;
+            if (core.criticalState == 0) core.criticalState = 0xa341316cu;
         }
 
-        private bool RollsCritical(float rating, float coefficient, int skillId)
+        internal bool RollsCritical(float rating, float coefficient, int skillId)
         {
             float chance = CriticalChance(rating, coefficient, skillId);
             if (chance <= 0) return false;
             if (chance >= 1) return true;
-            criticalState ^= criticalState << 13;
-            criticalState ^= criticalState >> 17;
-            criticalState ^= criticalState << 5;
-            return (criticalState >> 8) * (1f / 16777216f) < chance;
+            core.criticalState ^= core.criticalState << 13;
+            core.criticalState ^= core.criticalState >> 17;
+            core.criticalState ^= core.criticalState << 5;
+            return (core.criticalState >> 8) * (1f / 16777216f) < chance;
         }
     }
 }

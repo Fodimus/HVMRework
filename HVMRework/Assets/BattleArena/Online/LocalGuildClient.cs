@@ -6,16 +6,13 @@ using BattleArena.Ports;
 namespace BattleArena.Online
 {
 
-    public sealed partial class LocalGuildClient : IDisposable
+    public sealed class LocalGuildClient : IDisposable
     {
-        [Serializable] sealed class GuestRequest { public string displayName; }
-        [Serializable] sealed class GuildRequest { public string name, description,region; public int badgeBackground,badgeEmblem,entryType,minFame; }
-        [Serializable] sealed class AdmissionDecision { public bool accept; }
-        [Serializable] sealed class GuildMessageInput { public string requestId,text; }
 
+        internal 
         readonly IGameServiceConnection service;
-        readonly string credential;
-        string token;
+        internal         readonly string credential;
+        internal string token;
         public bool HasIdentity => !string.IsNullOrEmpty(token);
 
         // The guest credential lives in the profile folder; the transport comes from the container.
@@ -27,7 +24,7 @@ namespace BattleArena.Online
             if (File.Exists(credential)) token = File.ReadAllText(credential).Trim();
         }
 
-        Task<T> Send<T>(HttpMethod method, string path, object payload = null) where T : class =>
+        internal Task<T> Send<T>(HttpMethod method, string path, object payload = null) where T : class =>
             service.Send<T>(method.Method, path, payload, HasIdentity ? token : null);
 
         public async Task<GuestIdentity> Register(string displayName)
@@ -61,5 +58,29 @@ namespace BattleArena.Online
         public Task<GuestIdentity> Leave(string id) => Send<GuestIdentity>(HttpMethod.Post,"guilds/"+Uri.EscapeDataString(id)+"/leave");
         // The connection belongs to the container; nothing to release here.
         public void Dispose() { }
+[System.NonSerialized] SpaceportNetworkClient spaceportNetworkClientComponent;
+internal SpaceportNetworkClient SpaceportNetworkClient => spaceportNetworkClientComponent ??= new SpaceportNetworkClient(this);
+[System.NonSerialized] ArenaServiceClient arenaServiceClientComponent;
+internal ArenaServiceClient ArenaServiceClient => arenaServiceClientComponent ??= new ArenaServiceClient(this);
+[System.NonSerialized] DungeonLeaderboardClient dungeonLeaderboardClientComponent;
+internal DungeonLeaderboardClient DungeonLeaderboardClient => dungeonLeaderboardClientComponent ??= new DungeonLeaderboardClient(this);
+[System.NonSerialized] GuildMercenaryClient guildMercenaryClientComponent;
+internal GuildMercenaryClient GuildMercenaryClient => guildMercenaryClientComponent ??= new GuildMercenaryClient(this);
+[System.NonSerialized] HydraClient hydraClientComponent;
+internal HydraClient HydraClient => hydraClientComponent ??= new HydraClient(this);
+[System.NonSerialized] CampaignMercenariesPart campaignMercenariesPartComponent;
+internal CampaignMercenariesPart CampaignMercenariesPart => campaignMercenariesPartComponent ??= new CampaignMercenariesPart(this);
+[System.NonSerialized] RecruitmentPart recruitmentPartComponent;
+internal RecruitmentPart RecruitmentPart => recruitmentPartComponent ??= new RecruitmentPart(this);
+[System.NonSerialized] TournamentClient tournamentClientComponent;
+internal TournamentClient TournamentClient => tournamentClientComponent ??= new TournamentClient(this);
     }
+
+    [Serializable] internal sealed class GuestRequest { public string displayName; }
+
+    [Serializable] internal sealed class GuildRequest { public string name, description,region; public int badgeBackground,badgeEmblem,entryType,minFame; }
+
+    [Serializable] internal sealed class AdmissionDecision { public bool accept; }
+
+    [Serializable] internal sealed class GuildMessageInput { public string requestId,text; }
 }

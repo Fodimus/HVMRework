@@ -37,15 +37,15 @@ namespace BattleArena.Verification
             store.Change(p=>
             {
                 p.teamLevel=65;
-                p.EnsurePetSystem();
+                p.PlayerJourneyPetProgress.EnsurePetSystem();
                 foreach(var e in Expected)
                     p.pets.roster.Add(new PetProgress { id=e.id,level=65,rank=7,stars=2,connectionLevel=1 });
             });
             var game=ProfileStores.OpenProgress(stages,directory);
             foreach(var e in Expected)
             {
-                game.SelectActivePet(e.id,game.Profile.pets.revision);
-                var pet=store.Load().SelectedCampaignPet();
+                game.PetProgressComponent.SelectActivePet(e.id,game.Profile.pets.revision);
+                var pet=store.Load().PlayerJourneyPetProgress.SelectedCampaignPet();
                 var rule=rules.Get(e.id);
                 if (pet?.Id!=e.id || pet.Rank!=7 || pet.AuraLevel!=41 ||
                     !fighters.TryGetFighter(e.id,out var fighter) || fighter.SourceKey!=rule.SourceKey ||

@@ -1,7 +1,10 @@
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class AllianceAurasPart
     {
+
+        readonly BattleSession core;
+        internal AllianceAurasPart(BattleSession core) => this.core = core;
         // These assignments each have one unconditional value. A nonempty tag includes
         // only the matching recipients, unlike the two-value faction auras from v16.
         public static bool TryGetAllianceAura(int skillId, out string tag, out string attribute)
@@ -25,7 +28,7 @@ namespace BattleArena.Combat
             }
         }
 
-        private static bool SupportsAllianceAura(FighterSkill skill, SkillAssignment slot)
+        internal static bool SupportsAllianceAura(FighterSkill skill, SkillAssignment slot)
         {
             if (!TryGetAllianceAura(skill.Id, out string tag, out string attribute)) return false;
             var f = skill.Fields;

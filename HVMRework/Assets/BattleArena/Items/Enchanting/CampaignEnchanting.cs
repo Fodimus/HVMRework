@@ -47,7 +47,7 @@ namespace BattleArena
         internal void ShowEnchanting()
         {
             core.current=CampaignGameScreen.Enchanting;
-            var q=core.progress.GetEquipmentEnchantment(core.inspectingHero,enchantSlot,enchantMaterial,enchantQuantity);
+            var q=core.progress.EquipmentEnchanting.GetEquipmentEnchantment(core.inspectingHero,enchantSlot,enchantMaterial,enchantQuantity);
             var hero=core.progress.Profile.Hero(core.inspectingHero);
             var items=ItemCatalog.Load();
             if(hero==null || !items.TryGetEquipment(core.inspectingHero,hero.rank,out var rank)) { LeaveEnchanting();return; }
@@ -65,7 +65,7 @@ namespace BattleArena
                 {
                     try
                     {
-                        var paid=core.progress.EnchantEquipment(q);
+                        var paid=core.progress.EquipmentEnchanting.EnchantEquipment(q);
                         enchantMessage=paid.NewStars>paid.Stars ? $"{paid.Item.Name} · {paid.NewStars}★" : $"Добавлено очков: {paid.Gain}";
                         enchantMaterial=0;enchantQuantity=1;
                     }

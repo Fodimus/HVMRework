@@ -34,7 +34,7 @@ namespace BattleArena.Verification
             caster.Skills = new[] { new ArenaSkillLevel { SkillId = 34, Level = level } };
             var attackers = Party(caster, Hero(45));
             var defenders = Party(Hero(1), Hero(2), Hero(29));
-            var fight = BattleSession.CreateArena(FighterCatalog.Load(), right ? defenders : attackers,
+            var fight = global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(), right ? defenders : attackers,
                 right ? attackers : defenders, 42, healthMultiplier: 8, rulesVersion: rules);
             var flame = (right ? fight.Enemies : fight.Heroes)[0];
             foreach (var fighter in fight.Heroes.Concat(fight.Enemies))
@@ -57,7 +57,7 @@ namespace BattleArena.Verification
                     if (e.Kind == BattleEventKind.Attack || e.Kind == BattleEventKind.Ultimate)
                     {
                         Require(trial.CastTick == 0, "expected a single cast");
-                        trial.CastTick = fight.CurrentTick;
+                        trial.CastTick = fight.ArenaBattle.CurrentTick;
                         trial.CastEnergy = flame.Energy;
                     }
                     else if (e.Kind == BattleEventKind.Damage && e.Amount > 0)
@@ -66,12 +66,12 @@ namespace BattleArena.Verification
                 if (e.Kind != BattleEventKind.Energy || e.SkillId != 34) return;
                 Require(e.Target == flame && e.Amount > 0, "energy recipient or amount");
                 trial.Bonuses.Add(e.Amount);
-                trial.ReleaseTick = fight.CurrentTick;
+                trial.ReleaseTick = fight.ArenaBattle.CurrentTick;
             };
-            if (action == 30) Require(fight.QueueArenaUltimate(1, right ? 1 : 0, 3), "manual input");
-            fight.AdvanceArenaTo(1);
+            if (action == 30) Require(fight.ArenaBattle.QueueArenaUltimate(1, right ? 1 : 0, 3), "manual input");
+            fight.ArenaBattle.AdvanceArenaTo(1);
             if (cancel) flame.Health = 0;
-            fight.AdvanceArenaTo(75);
+            fight.ArenaBattle.AdvanceArenaTo(75);
             Require(trial.CastTick == 1, "attack did not start");
             return trial;
         }
@@ -106,7 +106,7 @@ namespace BattleArena.Verification
                 if (firstTick != 0 || e.Kind != BattleEventKind.Energy || e.SkillId != 34) return;
                 Require(e.Actor == encounter.Heroes[1] && e.Target == e.Actor && Math.Abs(e.Amount - 20.5f) < .0001f,
                     $"campaign energy {e.Actor.UnitId}: {e.Amount}");
-                firstTick = encounter.CurrentTick;
+                firstTick = encounter.ArenaBattle.CurrentTick;
             };
             for (int i = 0; i < 600 && firstTick == 0 && encounter.Status == BattleStatus.Running; i++)
                 encounter.Tick(1f / BattleSession.ArenaTicksPerSecond);

@@ -29,7 +29,7 @@ namespace BattleArena
 
         internal void ShowGuardianSquad(int battleId)
         {
-            if (!CampaignProgress.CanEnterGuardian(core.progress.Profile,battleId) ||
+            if (!global::BattleArena.Progression.GuardianIslandProgress.CanEnterGuardian(core.progress.Profile,battleId) ||
                 !GuardianIslandCatalog.Load().TryGetBattle(battleId,out var island,out core.stage)) return;
             selectedGuardian = island.NodeId;
             core.current = CampaignGameScreen.GuardianSquad;
@@ -50,11 +50,11 @@ namespace BattleArena
 
         internal void ConcludeGuardian(bool won)
         {
-            int gold = core.progress.FinishGuardian(core.stage.Id,core.attemptToken,won);
+            int gold = core.progress.GuardianIslandProgress.FinishGuardian(core.stage.Id,core.attemptToken,won);
             core.current = CampaignGameScreen.GuardianResult;
             if (won && core.rewardSound) core.sound.PlayOneShot(core.rewardSound,.5f);
             string text = gold > 0 ? $"Первая победа   +{gold:N0} золота" :
-                won ? $"Побед в этом испытании: {core.progress.Profile.GuardianWinCount(core.stage.Id)}" : "Можно выбрать другой отряд.";
+                won ? $"Побед в этом испытании: {core.progress.Profile.GuardianIslandProgressComponent.GuardianWinCount(core.stage.Id)}" : "Можно выбрать другой отряд.";
             core.view.CampaignMenuView.ShowResult(new ResultPage {Victory = won,StageName = core.stage.Name, Summary = "Остров стражей",
                 Reward = text,BackText = "К стражам"});
         }

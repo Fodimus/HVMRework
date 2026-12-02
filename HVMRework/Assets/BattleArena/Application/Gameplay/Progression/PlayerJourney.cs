@@ -6,11 +6,35 @@ using System.Linq;
 using System.Text;
 using BattleArena.Campaign;
 using UnityEngine;
+using BattleArena.Arena.Training;
+using BattleArena.Progression;
+using BattleArena.BossRaids;
+using BattleArena.Items;
+using BattleArena.Tables;
+using BattleArena.Online;
+using BattleArena.CityEvents;
+using BattleArena.Combat;
+using BattleArena.Collection;
+using BattleArena.Dungeon;
+using BattleArena.Market;
+using BattleArena.Guardians;
+using BattleArena.Items.Crafting;
+using BattleArena.Pets;
+using BattleArena.Portals;
+using BattleArena.Tournaments;
+using BattleArena.Quests;
+using BattleArena.Trials;
 namespace BattleArena.Progression
 {
     [Serializable]
-    public sealed partial class HeroProgress
+    public sealed class HeroProgress
     {
+        // The original hero records use both fields. An existing Unity save starts at zero.
+        public int potential,paragon;
+        public string selectedAppearance;
+        public List<WornEnchantment> wornEnchantments;
+        // The source has two sockets. An absent or zero quality means the socket has no core.
+        public int[] relicSocketQualities;
         public int unitId;
         public int level = 2;
         public long experience;
@@ -33,6 +57,10 @@ namespace BattleArena.Progression
                 level++;
             }
         }
+internal HeroAdvancement HeroAdvancement => new HeroAdvancement(this);
+internal HeroProgressHeroAppearanceProgress HeroProgressHeroAppearanceProgress => new HeroProgressHeroAppearanceProgress(this);
+internal EquipmentEnchantingComponent EquipmentEnchantingComponent => new EquipmentEnchantingComponent(this);
+internal HeroProgressHeroRelicProgress HeroProgressHeroRelicProgress => new HeroProgressHeroRelicProgress(this);
     }
 
     [Serializable]
@@ -57,8 +85,75 @@ namespace BattleArena.Progression
     }
 
     [Serializable]
-    public sealed partial class PlayerJourney
+    public sealed class PlayerJourney
     {
+        public List<ArenaTrainingReceipt> arenaTrainingWins = new List<ArenaTrainingReceipt>();
+        public ArenaTrainingReceipt lastArenaTrainingResult;
+        public List<BossRaidChestReceipt> bossRaidChestReceipts;
+        public List<BossRaidWin> bossRaidWins;
+        public List<BossRaidChest> bossRaidChests;
+        public int chapterAnnouncementsThrough, openChapterAnnouncement;
+        public Campaign.LandingMap landingMap;
+        public int mapChapter, mapDifficulty;
+        public List<int> claimedCampaignTrophies;
+        public List<ItemQuantity> signs;
+        public bool audioConfigured;
+        public int musicVolume, effectsVolume;
+        // The two pages of the conversation after the starter rune use separate checkpoints.
+        public int sideIntroductionLinesRead;
+        public long forbiddenBookStartedAt;
+        public int forbiddenBookIntroduction;
+        public int forbiddenBookOpenWindow;
+        public int forbiddenBookChapter;
+        public bool forbiddenBookFirstRewardClaimed;
+        public bool forbiddenBookGoldClaimed;
+        public List<int> forbiddenBookClaimedMilestones;
+        public List<BookChestReceipt> forbiddenBookChests;
+        public string pendingHireRoyaltyRequestId;
+        public List<CampaignMercenaryReward> campaignHireMail;
+        public List<MailReceipt> cityMailReceipts;
+        public List<EventCurrency> eventCurrencies;
+        public ValorJournal valorJourney;
+        public int spaceportExpedition, spaceportMaxLevel;
+        public long spaceportLaunchedAt;
+        public int spaceportMapOffset,spaceportSeed;
+        public PortNetworkJournal portNetwork;
+        public List<int> spaceportPracticeWins;
+        public SpaceportPracticeReceipt lastSpaceportPractice;
+        public bool skinsUnlocked;
+public MarketStock dungeonMarket;         public long dungeonCoins;
+        public DungeonLedger dungeon;
+        public List<GuardianWin> guardianWins;
+        public long bagSaleRevision;
+        public long equipmentCraftRevision;
+        public int lastCraftedEquipmentId;
+        public int lastCraftedEquipmentCount;
+        public List<HeroRuneStack> heroRunes;
+        public long runeBagRevision;
+        public List<ValorPassPurchase> valorPassPurchases;
+        public long quantumExchangeRevision;
+        public List<string> arenaChestReceipts;
+        public ArenaChestPayment arenaChestPayment;
+public LoginCalendarLedger loginCalendar;         public long arenaCoins;
+        public List<string> arenaEconomyReceipts;
+        public MarketStock cityMarket, arenaMarket;
+        public long expeditionCoins;
+        public GuildExpeditionStock guildExpeditionShop;
+        public CampaignHireOrder campaignHireOrder;
+        public CampaignHiredHero campaignMercenary;
+        public List<string> collectedHireRoyalties;
+        public GuildRecruitmentOrder guildRecruitmentOrder;
+        public PetAssignmentJournal petAssignments;
+        public PetLedger pets;
+        public List<IslandVisitRecord> islandVisits;
+        public List<CampaignStageGrade> stageGrades;
+        public long autoBattleSequence;
+        public long lastEnergyPurchaseUtcDay;
+        public List<HeroRelicStack> heroRelics;
+        public long heroRelicRevision, relicSocketCoins;
+        public HydraPending hydraPending;
+        public bool hydraAutoUltimates;
+        public List<HydraPrize> hydraChests = new List<HydraPrize>();
         public const int CurrentVersion = 3;
         public int version = CurrentVersion;
         public long coins;
@@ -79,6 +174,30 @@ namespace BattleArena.Progression
         public List<int> threeStarStages = new List<int>();
         public List<ItemQuantity> items = new List<ItemQuantity>();
         public StageAttempt attempt;
+        // New team levels are consecutive. Together these cursors persist the FIFO queue without
+        // allocating a list or copying reward definitions to each player's save.
+        public int teamRewardEarnedThrough = 1;
+        public int teamRewardClaimedThrough = 1;
+        public long relicCoins;
+        // Pair chests have their own ID space in extra_reward_type, separate from inventory items.
+        public List<ItemQuantity> teamRewardPairChests = new List<ItemQuantity>();
+        public List<PortalIslandProgress> portalIslands;
+        public long tournamentTickets, tournamentCoins;
+        public int[] tournamentTeam;
+        public bool hasTournamentTeam;
+        public List<string> enteredTournamentCups = new List<string>();
+        public List<string> rewardedTournamentCups = new List<string>();
+        public List<int> claimedCampaignQuests = new List<int>();
+        public DailyChestLedger dailyChests;
+        public DailyQuestLedger dailyQuests;
+        public int questSkillPurchases;
+        public bool questSkillPurchasesInitialized;
+        public IntroQuestLedger introQuests;
+        public List<TrialIslandProgress> trialIslands;
+        public List<WorkshopStock> workshopStock;
+        public List<WorkshopReceipt> workshopReceipts;
+        public int workshopLeague;
+        public long workshopLastOpened, workshopCreatedAt, workshopLeagueCheckedAt;
 
         public static PlayerJourney Create(CampaignCatalog source, int startingEnergy, long now)
         {
@@ -120,7 +239,7 @@ namespace BattleArena.Progression
             if (count <= 0) return;
             // Historic saves may split a single item's balance over several stacks.
             if (GetItemCount(itemId) > long.MaxValue - count) throw new OverflowException("Переполнен запас предмета.");
-            RecordIntroItem(itemId,(int)Math.Min(count,int.MaxValue));
+            IntroQuestProgressComponent.RecordIntroItem(itemId,(int)Math.Min(count,int.MaxValue));
             var entry = items.Find(x => x.id == itemId && x.count >= 0);
             if (entry == null)
             {
@@ -139,7 +258,7 @@ namespace BattleArena.Progression
             if (count == 0) return true;
             // Preserve the known opening balance when a pre-introduction profile spends its first stones.
             if (introQuests?.initialized != true && BattleArena.Items.ItemCatalog.Load().TryGetItem(itemId, out var item) && item.Category == 4)
-                IntroLedger();
+                IntroQuestProgressComponent.IntroLedger();
             long remaining = count;
             foreach (var stack in items)
             {
@@ -152,6 +271,51 @@ namespace BattleArena.Progression
             items.RemoveAll(stack => stack.id == itemId && stack.count == 0);
             return true;
         }
+internal ArenaTrainingProgressComponent ArenaTrainingProgressComponent => new ArenaTrainingProgressComponent(this);
+internal BossRaidChestOpeningComponent BossRaidChestOpeningComponent => new BossRaidChestOpeningComponent(this);
+internal BossRaidProgressComponent BossRaidProgressComponent => new BossRaidProgressComponent(this);
+internal PlayerJourneyCampaignAudio PlayerJourneyCampaignAudio => new PlayerJourneyCampaignAudio(this);
+internal PlayerJourneyCampaignMapStory PlayerJourneyCampaignMapStory => new PlayerJourneyCampaignMapStory(this);
+internal PlayerJourneyCampaignChapterNotices PlayerJourneyCampaignChapterNotices => new PlayerJourneyCampaignChapterNotices(this);
+internal PlayerJourneyNavigationMaps PlayerJourneyNavigationMaps => new PlayerJourneyNavigationMaps(this);
+internal CampaignTrophyRoadProgressComponent CampaignTrophyRoadProgressComponent => new CampaignTrophyRoadProgressComponent(this);
+internal PlayerJourneyCampaignHireMailbox PlayerJourneyCampaignHireMailbox => new PlayerJourneyCampaignHireMailbox(this);
+internal CityEventProgressComponent CityEventProgressComponent => new CityEventProgressComponent(this);
+internal SpaceportNetworkProgressComponent SpaceportNetworkProgressComponent => new SpaceportNetworkProgressComponent(this);
+internal SpaceportPracticeComponent SpaceportPracticeComponent => new SpaceportPracticeComponent(this);
+internal HeroAppearanceProgressComponent HeroAppearanceProgressComponent => new HeroAppearanceProgressComponent(this);
+internal DungeonMarketProgressComponent DungeonMarketProgressComponent => new DungeonMarketProgressComponent(this);
+internal DungeonProgressComponent DungeonProgressComponent => new DungeonProgressComponent(this);
+internal GuardianIslandProgressComponent GuardianIslandProgressComponent => new GuardianIslandProgressComponent(this);
+internal BagSalesComponent BagSalesComponent => new BagSalesComponent(this);
+internal EquipmentCraftingProgressComponent EquipmentCraftingProgressComponent => new EquipmentCraftingProgressComponent(this);
+internal HeroRunesComponent HeroRunesComponent => new HeroRunesComponent(this);
+internal QuantumExchangeComponent QuantumExchangeComponent => new QuantumExchangeComponent(this);
+internal ArenaChestProgressComponent ArenaChestProgressComponent => new ArenaChestProgressComponent(this);
+internal LoginCalendarProgressComponent LoginCalendarProgressComponent => new LoginCalendarProgressComponent(this);
+internal ArenaEconomyProgressComponent ArenaEconomyProgressComponent => new ArenaEconomyProgressComponent(this);
+internal CityMarketProgressComponent CityMarketProgressComponent => new CityMarketProgressComponent(this);
+internal PlayerJourneyGuildExpeditionStock PlayerJourneyGuildExpeditionStock => new PlayerJourneyGuildExpeditionStock(this);
+internal CampaignMercenaryProgressComponent CampaignMercenaryProgressComponent => new CampaignMercenaryProgressComponent(this);
+internal GuildRecruitmentWalletComponent GuildRecruitmentWalletComponent => new GuildRecruitmentWalletComponent(this);
+internal AssignmentsState AssignmentsState => new AssignmentsState(this);
+internal PlayerJourneyPetProgress PlayerJourneyPetProgress => new PlayerJourneyPetProgress(this);
+internal IslandJourneyComponent IslandJourneyComponent => new IslandJourneyComponent(this);
+internal CampaignStageStars CampaignStageStars => new CampaignStageStars(this);
+internal StageAutoBattleComponent StageAutoBattleComponent => new StageAutoBattleComponent(this);
+internal EnergyPurchaseComponent EnergyPurchaseComponent => new EnergyPurchaseComponent(this);
+internal HeroRelicProgressComponent HeroRelicProgressComponent => new HeroRelicProgressComponent(this);
+internal HydraProgressComponent HydraProgressComponent => new HydraProgressComponent(this);
+internal TeamLevelRewardsComponent TeamLevelRewardsComponent => new TeamLevelRewardsComponent(this);
+internal TimePortalProgressComponent TimePortalProgressComponent => new TimePortalProgressComponent(this);
+internal TournamentProgressComponent TournamentProgressComponent => new TournamentProgressComponent(this);
+internal CampaignQuestProgressComponent CampaignQuestProgressComponent => new CampaignQuestProgressComponent(this);
+internal DailyChestProgressComponent DailyChestProgressComponent => new DailyChestProgressComponent(this);
+internal DailyQuestProgressComponent DailyQuestProgressComponent => new DailyQuestProgressComponent(this);
+internal HeroQuestProgress HeroQuestProgress => new HeroQuestProgress(this);
+internal IntroQuestProgressComponent IntroQuestProgressComponent => new IntroQuestProgressComponent(this);
+internal TrialPortalProgressComponent TrialPortalProgressComponent => new TrialPortalProgressComponent(this);
+internal WorkshopProgressComponent WorkshopProgressComponent => new WorkshopProgressComponent(this);
     }
 
     // Each mutation reloads the last committed profile under a lock. Spending energy,
@@ -193,7 +357,7 @@ namespace BattleArena.Progression
                 // The first Windows collection build charged the catalogue price for tutorial Raven.
                 if (profile.Hero(4) != null && profile.claimedCampaignQuests.Contains(40001))
                     profile.coins = checked(profile.coins + 600);
-                CampaignProgress.RestoreTeamLevelRewards(profile);
+                global::BattleArena.Progression.TeamLevelRewards.RestoreTeamLevelRewards(profile);
                 profile.version = PlayerJourney.CurrentVersion;
             }
             mutation?.Invoke(profile);

@@ -6,14 +6,18 @@ using BattleArena.CityEvents;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class SpaceportPracticeComponent
     {
-        public List<int> spaceportPracticeWins;
-        public SpaceportPracticeReceipt lastSpaceportPractice;
+
+        readonly PlayerJourney core;
+        internal SpaceportPracticeComponent(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class SpaceportPractice
     {
+
+        readonly CampaignProgress core;
+        internal SpaceportPractice(CampaignProgress core) => this.core = core;
         public static ArenaTrainingOpponent PortPracticeOpponent(int sector)
         {
             var opponents=ArenaTrainingCatalog.Load().Opponents;
@@ -23,9 +27,9 @@ namespace BattleArena.Progression
         public StageAttempt EnterPortPractice(int sector)
         {
             var rules=CityEventCatalog.Load();
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
-                if(Pending(p))
+                if(CampaignProgress.Pending(p))
                 {
                     var active=p.attempt;
                     if(active.Kind==StageAttemptKind.SpaceportPractice && active.portFlight==p.spaceportExpedition && active.portSector==sector) return;
@@ -41,14 +45,14 @@ namespace BattleArena.Progression
                 p.attempt=new StageAttempt {kind=StageAttemptKind.SpaceportPractice,token=Guid.NewGuid().ToString("N"),
                     team=(int[])p.team.Clone(),portFlight=flight.id,portSector=sector,portOpponent=PortPracticeOpponent(sector).Id};
             });
-            return Profile.attempt;
+            return core.Profile.attempt;
         }
 
         public SpaceportPracticeReceipt FinishPortPractice(string token,bool won,int fallenHeroes)
         {
             if(string.IsNullOrEmpty(token)) throw new ArgumentException(nameof(token));
             var rules=CityEventCatalog.Load();
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
                 if(p.lastSpaceportPractice?.token==token) return;
                 var attempt=p.attempt;
@@ -63,7 +67,7 @@ namespace BattleArena.Progression
                     p.spaceportPracticeWins.Add(receipt.sector);
                     receipt.stars=Math.Clamp(3-fallenHeroes,1,3);
                     receipt.experience=rules.spaceportPracticeXp[flight.spaceport_complexity-1];
-                    GrantTeamExperience(p,receipt.experience);
+                    core.GrantTeamExperience(p,receipt.experience);
                     if(p.spaceportPracticeWins.Count==flight.opponents.Length)
                     {
                         receipt.bonusGold=flight.bonus_gold;
@@ -74,7 +78,7 @@ namespace BattleArena.Progression
                 p.lastSpaceportPractice=receipt;
                 p.attempt=null;
             });
-            return Profile.lastSpaceportPractice;
+            return core.Profile.lastSpaceportPractice;
         }
     }
 }

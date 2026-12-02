@@ -1,8 +1,11 @@
 
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class LifeStealPart
     {
+
+        readonly BattleSession core;
+        internal LifeStealPart(BattleSession core) => this.core = core;
         // Port rule. The tables expose a rating and a per-skill coefficient but no rate curve.
         public static float LifeStealFraction(float rating,float coefficient)
         {
@@ -10,7 +13,7 @@ namespace BattleArena.Combat
             return DomainMath.Clamp(rating/(300f+rating)*(coefficient/100f),0,1);
         }
 
-        private static bool SupportsLifeStealAura(FighterSkill skill,SkillAssignment slot,int version)
+        internal static bool SupportsLifeStealAura(FighterSkill skill,SkillAssignment slot,int version)
         {
             if (version<15) return false;
             switch(skill.Id)
@@ -27,16 +30,16 @@ namespace BattleArena.Combat
                 slot.Fields.Text("growths[2].field")== (split?"script_arg1":"");
         }
 
-        private void ApplyLifeSteal(BattleFighter actor,BattleFighter target,FighterSkill skill,int damageType,
+        internal void ApplyLifeSteal(BattleFighter actor,BattleFighter target,FighterSkill skill,int damageType,
             float lost,BattleProjectile shot,bool execute)
         {
-            if (arena!=null && arena.RulesVersion<15 || execute || lost<=0 || !actor.IsAlive || actor.Health>=actor.MaxHealth ||
+            if (core.arena!=null && core.arena.RulesVersion<15 || execute || lost<=0 || !actor.IsAlive || actor.Health>=actor.MaxHealth ||
                 skill.Id==180 || (damageType!=1 && damageType!=2 && damageType!=4) ||
                 (shot?.EnemySide??actor.CombatEnemySide)==target.CombatEnemySide) return;
             float coefficient=skill.Fields.Number("vampirev_p");
             if (coefficient<=0) return;
             float amount=DomainMath.Round(lost*LifeStealFraction(shot?.LifeStealRating??actor.GetAttribute("VAMPIREV"),coefficient));
-            if (amount>0) RestoreHealth(actor,actor,amount,skill.Id,isLifeSteal:true);
+            if (amount>0) core.RestoreHealth(actor,actor,amount,skill.Id,isLifeSteal:true);
         }
     }
 }

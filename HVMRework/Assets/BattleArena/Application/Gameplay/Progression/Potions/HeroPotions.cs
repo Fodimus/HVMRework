@@ -4,28 +4,26 @@ using BattleArena.Items;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class CampaignProgress
+    internal sealed class HeroPotions
     {
-        // items.category = 7 and items.exp in the published item table. Titan potions have category 17.
-        private static readonly (int ItemId, int Experience)[] HeroPotionValues =
-        {
-            (169, 24), (218, 120), (290, 600), (440, 3000)
-        };
 
-        public static int PotionExperience(int itemId) => Array.Find(HeroPotionValues,row=>row.ItemId==itemId).Experience;
+        readonly CampaignProgress core;
+        internal HeroPotions(CampaignProgress core) => this.core = core;
+
+        public static int PotionExperience(int itemId) => Array.Find(CampaignProgress.HeroPotionValues,row=>row.ItemId==itemId).Experience;
 
         public string HeroPotionUnavailable(int heroId,int itemId) =>
-            PreviewPotion(Profile,Profile.Hero(heroId),Profile.GetItemCount(itemId),PotionExperience(itemId),out _);
+            PreviewPotion(core.Profile,core.Profile.Hero(heroId),core.Profile.GetItemCount(itemId),PotionExperience(itemId),out _);
 
         public IReadOnlyList<HeroPotionOption> GetHeroPotions(int heroId)
         {
-            var options = new List<HeroPotionOption>(HeroPotionValues.Length);
+            var options = new List<HeroPotionOption>(CampaignProgress.HeroPotionValues.Length);
             var items = ItemCatalog.Load();
-            var hero = Profile.Hero(heroId);
-            foreach (var potion in HeroPotionValues)
+            var hero = core.Profile.Hero(heroId);
+            foreach (var potion in CampaignProgress.HeroPotionValues)
             {
-                long owned = Profile.GetItemCount(potion.ItemId);
-                string reason = PreviewPotion(Profile, hero, owned, potion.Experience, out _);
+                long owned = core.Profile.GetItemCount(potion.ItemId);
+                string reason = PreviewPotion(core.Profile, hero, owned, potion.Experience, out _);
                 if (!items.TryGetItem(potion.ItemId, out var item))
                     throw new InvalidOperationException("В каталоге нет зелья №" + potion.ItemId);
                 options.Add(new HeroPotionOption(potion.ItemId, potion.Experience, owned, item.Name, reason));
@@ -35,11 +33,11 @@ namespace BattleArena.Progression
 
         public void UseHeroPotion(int heroId, int itemId, long? expectedStock=null)
         {
-            var potion = Array.Find(HeroPotionValues, row => row.ItemId == itemId);
+            var potion = Array.Find(CampaignProgress.HeroPotionValues, row => row.ItemId == itemId);
             if (potion.Experience == 0)
                 throw new InvalidOperationException("Этот предмет нельзя использовать как зелье опыта героя.");
 
-            Profile = store.Change(player =>
+            core.Profile = core.store.Change(player =>
             {
                 var hero = player.Hero(heroId);
                 if (expectedStock.HasValue && player.GetItemCount(itemId)!=expectedStock.Value)
@@ -52,24 +50,24 @@ namespace BattleArena.Progression
             });
         }
 
-        private string PreviewPotion(PlayerJourney player, HeroProgress hero, long owned, int experience, out HeroProgress result)
+        internal string PreviewPotion(PlayerJourney player, HeroProgress hero, long owned, int experience, out HeroProgress result)
         {
             result = null;
             if (experience<=0) return "Этот предмет нельзя использовать как зелье опыта.";
             if (hero == null) return "Сначала откройте героя.";
-            if (Pending(player)) return "Завершите текущий бой.";
+            if (CampaignProgress.Pending(player)) return "Завершите текущий бой.";
             if (owned < 1) return "В рюкзаке нет этого зелья.";
-            if (!campaign.TryGetTeamLevel(player.teamLevel, out var team))
+            if (!core.campaign.TryGetTeamLevel(player.teamLevel, out var team))
                 return "Для этого уровня команды отсутствует предел уровня героя.";
-            int currentThreshold = HeroExperienceRequired(hero.level);
+            int currentThreshold = core.HeroExperienceRequired(hero.level);
             if (currentThreshold <= 0 || hero.level > team.MaxHeroLevel ||
                 (hero.level == team.MaxHeroLevel && hero.experience >= currentThreshold))
                 return "Герой достиг предела уровня для своей команды.";
             result = new HeroProgress { level = hero.level, experience = hero.experience };
-            result.GainExperience(experience, heroThresholds, team.MaxHeroLevel);
+            result.GainExperience(experience, core.heroThresholds, team.MaxHeroLevel);
             // At the team cap the recipient can fill the current level's bar.
             if (result.level == team.MaxHeroLevel)
-                result.experience = Math.Min(result.experience, HeroExperienceRequired(result.level));
+                result.experience = Math.Min(result.experience, core.HeroExperienceRequired(result.level));
             return string.Empty;
         }
     }

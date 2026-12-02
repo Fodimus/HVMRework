@@ -2,9 +2,12 @@ using System;
 
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class JokerPart
     {
-        void ScheduleJokerRupture(BattleFighter actor, BattleFighter target, FighterSkill skill, ImpactClip clip)
+
+        readonly BattleSession core;
+        internal JokerPart(BattleSession core) => this.core = core;
+        internal void ScheduleJokerRupture(BattleFighter actor, BattleFighter target, FighterSkill skill, ImpactClip clip)
         {
             // The rig's three ult_dmg cues coincide with the middle three gameplay marks.
             // All published Joker skins use this same timing row for simulation.
@@ -12,12 +15,12 @@ namespace BattleArena.Combat
             if (clip?.times == null || clip.times.Length != 5)
                 throw new InvalidOperationException("Missing the five HeroJoker ultimate animation marks.");
             for (int mark = 0; mark <= 3; mark++)
-                impacts.Add(new Impact { actor = actor, target = target, skill = skill,
+                core.impacts.Add(new Impact { actor = actor, target = target, skill = skill,
                     index = mark, generation = actor.CastGeneration,
-                    due = stepNumber + (long)Math.Ceiling(clip.times[mark] / Step - 1e-5) });
+                    due = core.stepNumber + (long)Math.Ceiling(clip.times[mark] / BattleSession.Step - 1e-5) });
         }
 
-        void ResolveJokerRupture(Impact impact)
+        internal void ResolveJokerRupture(Impact impact)
         {
             var actor = impact.actor;
             var target = impact.target;
@@ -39,18 +42,19 @@ namespace BattleArena.Combat
                           actor.GetAttribute(burst.Skill.Fields.Text("plus_attr"));
             if (JokerSupport(actor, out var support)) power += support.Number("base_value");
             if (target.Definition.UnitFields.Number("role") == 2) power *= burst.Number("script_args[1]");
-            ApplyImpact(impact, target, false, triggeredPower: power);
+            core.ApplyImpact(impact, target, false, triggeredPower: power);
         }
 
         // This is invoked only when the original physical attack emitted Miss. Immunity,
         // a shield, an expired target and unrelated attacks do not invoke this support.
-        void ApplyJokerMissSupport(Impact impact, BattleFighter target)
+        internal void ApplyJokerMissSupport(Impact impact, BattleFighter target)
         {
             if (impact.skill.Id != 5780 || !target.IsAlive || !JokerSupport(impact.actor, out var support)) return;
             var echo = new Impact { actor = impact.actor, target = target, skill = support.Skill };
-            ApplyImpact(echo, target, false, triggeredPower: support.Number("script_args[1]"), damageTypeOverride: 2);
+            core.ApplyImpact(echo, target, false, triggeredPower: support.Number("script_args[1]"), damageTypeOverride: 2);
         }
 
+        internal 
         static bool JokerSupport(BattleFighter actor, out BattleAbility support)
         {
             if (actor.UnitId == 578 && actor.TryGetAbility(5785, out support))

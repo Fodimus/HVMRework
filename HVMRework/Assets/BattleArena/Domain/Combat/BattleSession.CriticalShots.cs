@@ -1,32 +1,40 @@
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleFighter
+    internal sealed class BattleSessionCriticalShots
     {
+
+        readonly BattleFighter core;
+        internal BattleSessionCriticalShots(BattleFighter core) => this.core = core;
         internal int CatSpyFinishes { get; set; }
     }
 
-    public sealed partial class BattleSession
+    internal sealed class CriticalShotsPart
     {
-        void ResolveCatSpyTripleShot(Impact impact)
+
+        readonly BattleSession core;
+        internal CriticalShotsPart(BattleSession core) => this.core = core;
+        internal void ResolveCatSpyTripleShot(Impact impact)
         {
             // The first recipient was selected at cast. Later rounds each aim at a living
             // opponent in range and may choose the same surviving opponent again.
-            var recipient=impact.index==0 ? impact.target : SkillTarget(impact.actor,impact.skill,Opponents(impact.actor),true);
+            var recipient=impact.index==0 ? impact.target : core.TargetingPart.SkillTarget(impact.actor,impact.skill,core.Opponents(impact.actor),true);
             if (recipient!=null && recipient.IsAlive && recipient.CombatEnemySide!=impact.actor.CombatEnemySide)
-                ApplyImpact(impact,recipient,false);
+                core.ApplyImpact(impact,recipient,false);
         }
 
+        internal 
         static float CatSpyTripleShotBonus(BattleFighter actor,int skillId)
         {
-            return skillId==5500 && actor.CatSpyFinishes>0 && actor.TryGetAbility(5505,out var passive)
-                ? actor.CatSpyFinishes*passive.Number("script_args[1]") : 0;
+            return skillId==5500 && actor.BattleSessionCriticalShots.CatSpyFinishes>0 && actor.TryGetAbility(5505,out var passive)
+                ? actor.BattleSessionCriticalShots.CatSpyFinishes*passive.Number("script_args[1]") : 0;
         }
 
+        internal 
         static void CreditCatSpyFinisher(BattleFighter actor,BattleFighter fallen,int skillId)
         {
             if (skillId==5500 && actor!=null && fallen!=null && actor.CombatEnemySide!=fallen.CombatEnemySide &&
-                actor.CatSpyFinishes<3 && actor.TryGetAbility(5505,out _))
-                actor.CatSpyFinishes++;
+                actor.BattleSessionCriticalShots.CatSpyFinishes<3 && actor.TryGetAbility(5505,out _))
+                actor.BattleSessionCriticalShots.CatSpyFinishes++;
         }
     }
 }

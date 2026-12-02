@@ -43,14 +43,14 @@ namespace BattleArena.Collection
             }
             var current = new BattleAbility(skill, slot, index, Math.Max(1, info.ShownLevel));
             var next = info.ComparisonLevel > 0 ? new BattleAbility(skill, slot, index, info.ComparisonLevel) : null;
-            bool factionAura = BattleSession.TryGetFactionAura(skill.Id, out var faction, out var auraAttribute, out var otherField);
-            bool allianceAura = BattleSession.TryGetAllianceAura(skill.Id, out var requiredTag, out var allianceAttribute);
+            bool factionAura = global::BattleArena.Combat.FactionAurasPart.TryGetFactionAura(skill.Id, out var faction, out var auraAttribute, out var otherField);
+            bool allianceAura = global::BattleArena.Combat.AllianceAurasPart.TryGetAllianceAura(skill.Id, out var requiredTag, out var allianceAttribute);
             bool hasBuff = PeriodicEffectCatalog.TryGetAssignmentBuff(fighter.UnitId, skill.Id, out var buff);
             bool usesPeriodicDamage = PeriodicEffectCatalog.TryGet(fighter.UnitId, skill.Id, out var periodic);
             bool injury = hasBuff && fighter.AssignedSkills.Any(parent =>
-                BattleSession.TryGetUltimateInjury(fighter.UnitId,parent.SkillId,out int modifier) && modifier==skill.Id);
-            bool bypass = BattleSession.IsUltimateDamageModifier(skill.Id);
-            bool bypassUsesBase = bypass && BattleSession.UltimateAttributeBypassesDefense(skill.Id);
+                global::BattleArena.Combat.UltimateInjuryPart.TryGetUltimateInjury(fighter.UnitId,parent.SkillId,out int modifier) && modifier==skill.Id);
+            bool bypass = global::BattleArena.Combat.UltimateDamageModifiersPart.IsUltimateDamageModifier(skill.Id);
+            bool bypassUsesBase = bypass && global::BattleArena.Combat.UltimateDamageModifiersPart.UltimateAttributeBypassesDefense(skill.Id);
             if (bypass && skill.Id == 6925)
                 info.Description += "\nЗдоровье цели проверяется перед попаданием.";
             if (injury)
@@ -112,13 +112,13 @@ namespace BattleArena.Collection
                         AtNextLevel = next == null ? (double?)null : periodic.HealthLossPerTick(next.Level) });
                 else if (injury)
                     info.Parameters.Add(new HeroSkillParameter { Label="Урон за секунду ранения", Base=-buff.BaseHealthSupply,
-                        PerLevel=-step, AtLevel=BattleSession.InjuryLossPerTick(current,buff),
-                        AtNextLevel=next==null ? (double?)null : BattleSession.InjuryLossPerTick(next,buff) });
+                        PerLevel=-step, AtLevel=global::BattleArena.Combat.UltimateInjuryPart.InjuryLossPerTick(current,buff),
+                        AtNextLevel=next==null ? (double?)null : global::BattleArena.Combat.UltimateInjuryPart.InjuryLossPerTick(next,buff) });
                 else
                     info.Parameters.Add(new HeroSkillParameter { Label = "Изменение восстановления HP", Base = buff.BaseHealthSupply, PerLevel = step });
             }
             bool hasDirectComponent = (!usesPeriodicDamage || periodic.HasDirectHit) &&
-                                      (!injury || BattleSession.AddsInjuryContactDamage(skill.Id));
+                                      (!injury || global::BattleArena.Combat.UltimateInjuryPart.AddsInjuryContactDamage(skill.Id));
             if (hasDirectComponent && (info.Basic || !growths.Any(f => f.value == "base_value")) && skill.Fields.TryGetNumber("base_value", out double fixedBase) &&
                 fixedBase != 0)
             {

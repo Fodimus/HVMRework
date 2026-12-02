@@ -13,7 +13,7 @@ namespace BattleArena
 
         internal void ShowEnergyPurchase(string notice)
         {
-            displayedEnergyOffer = core.progress.GetEnergyPurchase();
+            displayedEnergyOffer = core.progress.EnergyPurchase.GetEnergyPurchase();
             core.current = CampaignGameScreen.EnergyPurchase;
             core.view.EnergyPurchaseView.ShowEnergyPurchase(core.ProfileText(), displayedEnergyOffer, notice);
             displayedEnergySecond = -1;
@@ -25,7 +25,7 @@ namespace BattleArena
             if (core.current != CampaignGameScreen.EnergyPurchase || displayedEnergyOffer == null) return;
             try
             {
-                bool granted = core.progress.PurchaseEnergy(displayedEnergyOffer.UtcDay);
+                bool granted = core.progress.EnergyPurchase.PurchaseEnergy(displayedEnergyOffer.UtcDay);
                 ShowEnergyPurchase(granted ? $"Получено {EnergyPurchaseQuote.Amount} энергии" : "Энергия уже получена.");
             }
             catch (InvalidOperationException e) { ShowEnergyPurchase(e.Message); }

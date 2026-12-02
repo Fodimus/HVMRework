@@ -71,7 +71,7 @@ namespace BattleArena.Presentation
                 if (music.clip) music.Play();
             }
             SelectBattle(battle);
-            if (battle != null) Flush(battle.CurrentTick);
+            if (battle != null) Flush(battle.ArenaBattle.CurrentTick);
         }
 
         void SelectBattle(BattleSession battle)
@@ -98,7 +98,7 @@ namespace BattleArena.Presentation
         internal void Observe(BattleSession battle, BattleEvent e)
         {
             SelectBattle(battle);
-            long tick = battle.CurrentTick;
+            long tick = battle.ArenaBattle.CurrentTick;
             Flush(tick);
             if (e.Kind == BattleEventKind.WaveStarted) { pending.Clear(); return; }
             bool death = e.Kind == BattleEventKind.Death;

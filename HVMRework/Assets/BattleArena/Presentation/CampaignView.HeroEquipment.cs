@@ -37,7 +37,7 @@ namespace BattleArena.Presentation
             else
             {
                 core.BattleFigureAnimation.windowFigures.Add(figure);
-                core.FirstEpisodePart.EpisodeClick(panel,"GreetHero",91,68,105,132,figure.PreviewCheer);
+                core.FirstEpisodePart.EpisodeClick(panel,"GreetHero",91,68,105,132,figure.CampaignViewActorMotion.PreviewCheer);
             }
             Vector2[] positions={ new(37,8),new(181,8),new(2,28),new(216,28),new(37,47),new(181,47) };
             foreach (var slot in gear)

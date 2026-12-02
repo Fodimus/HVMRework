@@ -22,7 +22,7 @@ internal static class DefensivePetMatchReplay
                 IsBot = p.IsBot, Members = p.Members,
                 Companion = i == removeFromSeat && p.Companion != null && IsDefensive(p.Companion.Id) ? null : p.Companion
             }).ToArray();
-            return BattleSession.CreateArena(catalog, teams[0], teams[1], (uint)match["seed"], timeout, rulesVersion: version);
+            return global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, teams[0], teams[1], (uint)match["seed"], timeout, rulesVersion: version);
         }
 
         var protectedSeats = new HashSet<int>();
@@ -31,8 +31,8 @@ internal static class DefensivePetMatchReplay
         foreach (bool magic in new[] { false, true })
         {
             var actual = Open(-1);
-            var pets = new[] { actual.PetActor(false)?.UnitId ?? 0, actual.PetActor(true)?.UnitId ?? 0 };
-            var strengths = new[] { actual.PetAuraStrength(false), actual.PetAuraStrength(true) };
+            var pets = new[] { actual.CompanionPart.PetActor(false)?.UnitId ?? 0, actual.CompanionPart.PetActor(true)?.UnitId ?? 0 };
+            var strengths = new[] { actual.CompanionPart.PetAuraStrength(false), actual.CompanionPart.PetAuraStrength(true) };
             var attributes = magic ? "MAGIC_RESISTANCE" : "PHYSICAL_ARMOR";
             Dictionary<string,FactionAuraReplay.Hit> Sample(BattleSession session) =>
                 FactionAuraReplay.Sample(session, turns, magic ? catalog : null, 45);

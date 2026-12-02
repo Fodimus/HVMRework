@@ -1,8 +1,9 @@
 namespace BattleArena.Progression
 {
-    public sealed partial class HeroProgress
+    internal sealed class HeroAdvancement
     {
-        // The original hero records use both fields. An existing Unity save starts at zero.
-        public int potential,paragon;
+
+        readonly HeroProgress core;
+        internal HeroAdvancement(HeroProgress core) => this.core = core;
     }
 }

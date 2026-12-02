@@ -98,7 +98,7 @@ namespace BattleArena
             }
             if (sourceBattleStage == 0 || core.stage?.Id != sourceBattleStage ||
                 (core.current != CampaignGameScreen.Squad && core.current != CampaignGameScreen.Result)) return false;
-            if (core.current == CampaignGameScreen.Result && core.progress.GetPendingTeamReward() is { } reward)
+            if (core.current == CampaignGameScreen.Result && core.progress.TeamLevelRewards.GetPendingTeamReward() is { } reward)
                 core.CampaignQuestsScreen.ShowTeamReward(reward);
             else ShowItemSources();
             return true;

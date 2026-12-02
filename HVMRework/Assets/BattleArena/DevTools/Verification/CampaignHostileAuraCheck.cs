@@ -12,13 +12,16 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignHostileAuraCheck
     {
-        void PrepareHostileAuraCheck()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignHostileAuraCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareHostileAuraCheck()
         {
-            if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            PrepareCombatEnergyCheck();
-            ProfileStores.OpenJourney(folder,()=>throw new InvalidDataException("Missing stage fixture.")).Change(p=>
+            if(File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
+            core.CampaignCombatEnergyCheck.PrepareCombatEnergyCheck();
+            ProfileStores.OpenJourney(core.folder,()=>throw new InvalidDataException("Missing stage fixture.")).Change(p=>
             {
                 foreach(var entry in new[]{(25,254),(558,5584),(614,6144)})
                 {
@@ -34,17 +37,17 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator RunHostileAuraCheck()
+        internal IEnumerator RunHostileAuraCheck()
         {
             Application.runInBackground=true;
             CombatHostileAuraCheck.Run();
-            yield return AwaitButton("NextChapter");
-            for(int page=0;page<24 && !ButtonNamed("Stage55") && ButtonNamed("NextChapter");page++)
-            { Click("NextChapter");yield return null; }
-            yield return AwaitButton("Stage55");Click("Stage55");
-            yield return AwaitButton("StartBattle");Click("StartBattle");
-            var b=FindFirstObjectByType<CampaignGame>()?.battle;
-            Require(b!=null && Saved().attempt?.stageId==55,"Missing normal campaign battle");
+            yield return CampaignPlayerCheck.AwaitButton("NextChapter");
+            for(int page=0;page<24 && !CampaignPlayerCheck.ButtonNamed("Stage55") && CampaignPlayerCheck.ButtonNamed("NextChapter");page++)
+            { CampaignPlayerCheck.Click("NextChapter");yield return null; }
+            yield return CampaignPlayerCheck.AwaitButton("Stage55");CampaignPlayerCheck.Click("Stage55");
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle");CampaignPlayerCheck.Click("StartBattle");
+            var b=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            CampaignPlayerCheck.Require(b!=null && core.Saved().attempt?.stageId==55,"Missing normal campaign battle");
             var catalog=FighterCatalog.Load();
             var impacts=new List<string>{"tick\twave\tkind\tskill\tactor\ttarget\tattackPenalty\tdefensePenalty\twithout\twith\tactual"};
             var checkedKinds=new HashSet<string>();
@@ -72,7 +75,7 @@ namespace BattleArena.Verification
                 float old=Damage(power-attackPenalty*(a?.Number("plus_mul")??fields.Number("plus_mul")),resistance-defensePenalty);
                 if(old==current) return;
                 string kind=e.Actor.IsEnemy?"incoming":magic?"magic":"physical";
-                impacts.Add(FormattableString.Invariant($"{b.CurrentTick}\t{b.WaveNumber}\t{kind}\t{e.SkillId}\t{e.Actor.UnitId}\t{e.Target.UnitId}\t{attackPenalty:R}\t{defensePenalty:R}\t{old}\t{current}\t{e.Amount}"));
+                impacts.Add(FormattableString.Invariant($"{b.ArenaBattle.CurrentTick}\t{b.WaveNumber}\t{kind}\t{e.SkillId}\t{e.Actor.UnitId}\t{e.Target.UnitId}\t{attackPenalty:R}\t{defensePenalty:R}\t{old}\t{current}\t{e.Amount}"));
                 if(current!=e.Amount) {failure=$"Actual {kind} damage {e.Amount}, expected {current} for {e.SkillId}";return;}
                 checkedKinds.Add(kind);
                 recent.Add((kind,Mathf.RoundToInt(e.Amount),b.WaveNumber,Time.unscaledTime,e.Target));
@@ -85,10 +88,10 @@ namespace BattleArena.Verification
                 float deadline=Time.realtimeSinceStartup+110;
                 while(b.Status==BattleStatus.Running && Time.realtimeSinceStartup<deadline)
                 {
-                    yield return new WaitForEndOfFrame();Require(failure==null,failure);
+                    yield return new WaitForEndOfFrame();CampaignPlayerCheck.Require(failure==null,failure);
                     recent.RemoveAll(h=>h.wave!=b.WaveNumber || Time.unscaledTime-h.time>1.2f || visible.Contains(h.kind));
                     if(recent.Count==0) continue;
-                    var labels=FindObjectsByType<Text>(FindObjectsSortMode.None);
+                    var labels=global::UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None);
                     foreach(var h in recent)
                     {
                         if(visible.Contains(h.kind)) continue;
@@ -100,21 +103,21 @@ namespace BattleArena.Verification
                         float y=figure.anchoredPosition.y-45-(figure.rect.height-49)*.48f;
                         if(!labels.Any(t=>t.name=="Amount" && t.text=="−"+h.amount && t.color.a>.25f &&
                             Mathf.Abs(t.rectTransform.anchoredPosition.x+73-x)<45 && Mathf.Abs(t.rectTransform.anchoredPosition.y-60-y)<80)) continue;
-                        Capture("hostile-aura-"+h.kind+".png");
+                        core.Capture("hostile-aura-"+h.kind+".png");
                         visible.Add(h.kind);
                         Debug.Log($"HOSTILE_AURA_VISIBLE kind={h.kind} wave={b.WaveNumber} target={h.target.UnitId} amount={h.amount}");
                     }
                 }
-                yield return AwaitButton("Campaign");
-                Require(failure==null && checkedKinds.Count==3 && visible.Count==3 && b.Status==BattleStatus.Victory &&
-                    Saved().completedStages.Contains(55),"Missing physical/magic/incoming damage, HUD number or saved victory: "+
+                yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                CampaignPlayerCheck.Require(failure==null && checkedKinds.Count==3 && visible.Count==3 && b.Status==BattleStatus.Victory &&
+                    core.Saved().completedStages.Contains(55),"Missing physical/magic/incoming damage, HUD number or saved victory: "+
                     string.Join(",",visible)+" "+failure);
-                Capture("hostile-aura-55-result.png");
+                core.Capture("hostile-aura-55-result.png");
             }
             finally
             {
                 b.EventRaised-=Observe;Time.timeScale=previous;
-                File.WriteAllLines(Path.Combine(folder,"hostile-aura-events.tsv"),impacts);
+                File.WriteAllLines(Path.Combine(core.folder,"hostile-aura-events.tsv"),impacts);
             }
         }
     }

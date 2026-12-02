@@ -10,13 +10,16 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignBagSaleCheck
     {
-        void PrepareBagSale()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignBagSaleCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareBagSale()
         {
-            if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
             var stages=CampaignCatalog.Load();
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(stages,100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
+            ProfileStores.OpenJourney(core.folder,()=>PlayerJourney.Create(stages,100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.coins=1000;
                 p.introductoryBattleWon=true;
@@ -26,55 +29,55 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator BagSaleScenario(string mode)
+        internal IEnumerator BagSaleScenario(string mode)
         {
-            yield return AwaitButton("Inventory");
-            Click("Inventory");
+            yield return CampaignPlayerCheck.AwaitButton("Inventory");
+            CampaignPlayerCheck.Click("Inventory");
             yield return null;
-            if (!ButtonNamed("BagTabEquipment"))
+            if (!CampaignPlayerCheck.ButtonNamed("BagTabEquipment"))
             {
-                yield return AwaitButton("OpenBag");
-                Click("OpenBag");
+                yield return CampaignPlayerCheck.AwaitButton("OpenBag");
+                CampaignPlayerCheck.Click("OpenBag");
             }
-            yield return AwaitButton("BagStack102");
-            var profile = Saved();
-            Require(profile.Hero(1).equipment.Contains(102), "Fixture must contain a worn Rune of the Conqueror.");
+            yield return CampaignPlayerCheck.AwaitButton("BagStack102");
+            var profile = core.Saved();
+            CampaignPlayerCheck.Require(profile.Hero(1).equipment.Contains(102), "Fixture must contain a worn Rune of the Conqueror.");
             if (mode == "bag-sale")
             {
-                Require(profile.coins == 1000 && profile.items.Single(i => i.id == 102).count == 4,
+                CampaignPlayerCheck.Require(profile.coins == 1000 && profile.items.Single(i => i.id == 102).count == 4,
                     "Fixture must contain 1000 gold and four loose runes.");
-                Click("BagTabItems"); yield return null;
-                Require(!ButtonNamed("BagStack102"), "Equipment appeared in the Items tab.");
-                Click("BagStack4000");
+                CampaignPlayerCheck.Click("BagTabItems"); yield return null;
+                CampaignPlayerCheck.Require(!CampaignPlayerCheck.ButtonNamed("BagStack102"), "Equipment appeared in the Items tab.");
+                CampaignPlayerCheck.Click("BagStack4000");
                 yield return null;
-                Require(!ButtonNamed("BagSell"), "A zero-price mining pick can be sold.");
-                Click("BagTabEquipment"); yield return null;
-                Click("BagStack102");
+                CampaignPlayerCheck.Require(!CampaignPlayerCheck.ButtonNamed("BagSell"), "A zero-price mining pick can be sold.");
+                CampaignPlayerCheck.Click("BagTabEquipment"); yield return null;
+                CampaignPlayerCheck.Click("BagStack102");
                 yield return null;
                 yield return new WaitForEndOfFrame();
-                Capture("bag-equipment-tab.png");
-                Click("BagSell");
-                yield return AwaitButton("ConfirmSale");
+                core.Capture("bag-equipment-tab.png");
+                CampaignPlayerCheck.Click("BagSell");
+                yield return CampaignPlayerCheck.AwaitButton("ConfirmSale");
                 var slider = GameObject.Find("SaleSlider").GetComponent<Slider>();
                 slider.value = 1;
-                Require(GameObject.Find("SaleCount").GetComponent<Text>().text == "4", "Slider did not select the full stack.");
-                Click("SaleMinus");
-                Click("SaleMinus");
-                Click("SalePlus");
-                Require(GameObject.Find("SaleCount").GetComponent<Text>().text == "3" &&
+                CampaignPlayerCheck.Require(GameObject.Find("SaleCount").GetComponent<Text>().text == "4", "Slider did not select the full stack.");
+                CampaignPlayerCheck.Click("SaleMinus");
+                CampaignPlayerCheck.Click("SaleMinus");
+                CampaignPlayerCheck.Click("SalePlus");
+                CampaignPlayerCheck.Require(GameObject.Find("SaleCount").GetComponent<Text>().text == "3" &&
                     GameObject.Find("SaleTotal").GetComponent<Text>().text.Contains("150"), "Selected count or quote is incorrect.");
                 yield return new WaitForEndOfFrame();
-                Capture("bag-sale-confirm.png");
-                Click("ConfirmSale");
-                yield return AwaitButton("BagStack102");
-                Require(GameObject.Find("Notice").GetComponent<Text>().text.Contains("150"), "Sale receipt missing.");
+                core.Capture("bag-sale-confirm.png");
+                CampaignPlayerCheck.Click("ConfirmSale");
+                yield return CampaignPlayerCheck.AwaitButton("BagStack102");
+                CampaignPlayerCheck.Require(GameObject.Find("Notice").GetComponent<Text>().text.Contains("150"), "Sale receipt missing.");
             }
-            var saved = Saved();
-            Require(saved.coins == 1150 && saved.items.Single(i => i.id == 102).count == 1 &&
+            var saved = core.Saved();
+            CampaignPlayerCheck.Require(saved.coins == 1150 && saved.items.Single(i => i.id == 102).count == 1 &&
                 saved.Hero(1).equipment.Contains(102) && saved.items.Single(i => i.id == 4000).count == 1 &&
                 saved.bagSaleRevision == 1, "Sale, individual stocks, wallet or equipped copy failed to persist.");
             yield return new WaitForEndOfFrame();
-            Capture(mode + ".png");
+            core.Capture(mode + ".png");
         }
     }
 }

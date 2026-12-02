@@ -20,12 +20,12 @@ namespace BattleArena
             core.current = CampaignGameScreen.TimePortal;
             var catalog = TimePortalCatalog.Load();
             var p = core.progress.Profile;
-            displayedPortalDay = core.progress.PortalDay;
+            displayedPortalDay = core.progress.TimePortalProgress.PortalDay;
             var cards = catalog.Stages.Select(island =>
             {
                 var (rule,_)=IslandRules.Get(island.ExerciseId);
                 int tier=selectedPortalTiers.TryGetValue(rule.Id,out var choice) ? choice :
-                    Math.Max(1,p.IslandVisit(rule,displayedPortalDay).bestTier);
+                    Math.Max(1,p.IslandJourneyComponent.IslandVisit(rule,displayedPortalDay).bestTier);
                 var selected=rule.Stages[tier-1];
                 var fight=IslandBattleCatalog.GetStage(selected.Id);
                 ItemCatalog.Load().TryGetItem(selected.Rewards[0].ItemId, out var item);
@@ -39,8 +39,8 @@ namespace BattleArena
                     BossPortrait = boss == null ? null : core.Portrait(boss.UnitId),
                     WaveCount = fight.Waves.Length, EnemyLevel = finalWave.Enemies[0].Level,
                     RewardName = string.Join("    ·    ",selected.Rewards.Select(r=>r.Display)), RewardIcon = core.ItemIcon(item),
-                    Remaining = CampaignProgress.IslandAttemptsLeft(p, rule, displayedPortalDay),
-                    Schedule=rule.Schedule, Gate=CampaignProgress.IslandEntryRequirement(p,rule,selected,displayedPortalDay),
+                    Remaining = global::BattleArena.Progression.IslandJourney.IslandAttemptsLeft(p, rule, displayedPortalDay),
+                    Schedule=rule.Schedule, Gate=global::BattleArena.Progression.IslandJourney.IslandEntryRequirement(p,rule,selected,displayedPortalDay),
                     TeamXp=selected.TeamXp,HeroXp=selected.HeroXp,DailyLimit = rule.Limit
                 };
             }).ToArray();
@@ -58,7 +58,7 @@ namespace BattleArena
             var (rule,tier)=IslandRules.Get(id);
             selectedPortalTiers[rule.Id]=tier.Tier;
             var p = core.progress.Profile;
-            if (CampaignProgress.IslandEntryRequirement(p,rule,tier,core.progress.PortalDay)!=null) { ShowTimePortal(); return; }
+            if (global::BattleArena.Progression.IslandJourney.IslandEntryRequirement(p,rule,tier,core.progress.TimePortalProgress.PortalDay)!=null) { ShowTimePortal(); return; }
             core.stage = island.Battle;
             core.current = CampaignGameScreen.PortalSquad;
             core.view.CampaignMenuView.ShowSquad(new SquadPage { StageName = core.stage.Name, Profile = core.ProfileText(), Capacity = 5,
@@ -76,8 +76,8 @@ namespace BattleArena
 
         internal void ConcludeTimePortal(bool won)
         {
-            core.progress.FinishTimePortal(core.stage.Id, core.attemptToken, won);
-            var receipt=core.progress.LastIslandReceipt;
+            core.progress.TimePortalProgress.FinishTimePortal(core.stage.Id, core.attemptToken, won);
+            var receipt=core.progress.IslandJourney.LastIslandReceipt;
             core.current = CampaignGameScreen.PortalResult;
             if (won && core.rewardSound) core.sound.PlayOneShot(core.rewardSound, .5f);
             core.view.CampaignMenuView.ShowResult(new ResultPage { Victory = won, StageName = core.stage.Name,

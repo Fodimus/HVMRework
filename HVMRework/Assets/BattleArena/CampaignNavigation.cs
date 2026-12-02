@@ -23,12 +23,12 @@ namespace BattleArena
             core.view.CityEventView.CityValorRequested += () => core.CampaignEventNavigation.OpenCityValor(false);
             core.view.NavigationMapView.WorldChapterRequested += SelectWorldChapter;
             core.view.NavigationMapView.ChapterFocusChanged += (chapter, difficulty) =>
-                core.progress.RememberMap(LandingMap.Chapter,chapter,difficulty);
+                core.progress.NavigationMapsComponent.RememberMap(LandingMap.Chapter,chapter,difficulty);
         }
 
         internal void ReturnToMap()
         {
-            if(core.progress.Profile.openChapterAnnouncement>0 && core.progress.PendingChapterAnnouncement>0)
+            if(core.progress.Profile.openChapterAnnouncement>0 && core.progress.CampaignProgressCampaignChapterNotices.PendingChapterAnnouncement>0)
             {
                 // A fresh Player process has no previous canvas under the pending modal.
                 switch(core.progress.Profile.landingMap)
@@ -39,12 +39,12 @@ namespace BattleArena
                 }
                 if(core.CampaignChapterNoticesComponent.ShowChapterAnnouncement(ReturnToMap)) return;
             }
-            if (core.progress.HasBookIntroduction)
+            if (core.progress.CampaignMapStoryComponent.HasBookIntroduction)
             {
                 core.ShowCampaign();
                 return;
             }
-            if (core.progress.HasSideIntroduction)
+            if (core.progress.CampaignMapStoryComponent.HasSideIntroduction)
             {
                 ShowWorldMap();
                 return;
@@ -62,8 +62,8 @@ namespace BattleArena
             core.guilds?.Close();
             core.current = CampaignGameScreen.City;
             portalFromCity = guardianFromCity = trialFromCity = false;
-            core.progress.RememberMap(LandingMap.City,SavedChapter,SavedDifficulty);
-            var arena = core.progress.GetArenaTraining();
+            core.progress.NavigationMapsComponent.RememberMap(LandingMap.City,SavedChapter,SavedDifficulty);
+            var arena = core.progress.ArenaTrainingProgress.GetArenaTraining();
             string access(int id)
             {
                 if(id==6 && core.progress.Profile.teamLevel<CampaignGuildHydra.GuildTeamLevel) return $"ур. {CampaignGuildHydra.GuildTeamLevel}";
@@ -80,7 +80,7 @@ namespace BattleArena
             }
             core.view.NavigationMapView.ShowCityMap(core.ProfileText(),access,core.CampaignLoginCalendar.OpenLoginCalendar);
             core.CampaignEventNavigation.AddCityEventButtons();
-            if(core.progress.PendingChapterAnnouncement>0) core.CampaignChapterNoticesComponent.ShowChapterAnnouncement(ShowCity);
+            if(core.progress.CampaignProgressCampaignChapterNotices.PendingChapterAnnouncement>0) core.CampaignChapterNoticesComponent.ShowChapterAnnouncement(ShowCity);
         }
 
         internal void OpenCityBuilding(int id)
@@ -111,10 +111,10 @@ namespace BattleArena
         {
             core.guilds?.Close();
             core.current=CampaignGameScreen.World;
-            core.progress.RememberMap(LandingMap.World,SavedChapter,SavedDifficulty);
+            core.progress.NavigationMapsComponent.RememberMap(LandingMap.World,SavedChapter,SavedDifficulty);
             DrawWorldMap();
             core.CampaignChapterNoticesComponent.NoticeOnCampaignMap();
-            if (core.progress.HasSideIntroduction) core.CampaignMapStory.ShowSideIntroduction();
+            if (core.progress.CampaignMapStoryComponent.HasSideIntroduction) core.CampaignMapStory.ShowSideIntroduction();
             else core.CampaignMapStory.ShowBookOnMap();
         }
 
@@ -135,7 +135,7 @@ namespace BattleArena
             if (core.current!=CampaignGameScreen.World || !core.campaign.Stages.Any(s=>s.ChapterId==chapter && core.progress.IsUnlocked(s))) return;
             int difficulty=chapter==SavedChapter ? SavedDifficulty : 1;
             if (!core.campaign.Stages.Any(s=>s.ChapterId==chapter && s.Level==difficulty && core.progress.IsUnlocked(s))) difficulty=1;
-            core.progress.RememberMap(LandingMap.Chapter,chapter,difficulty);
+            core.progress.NavigationMapsComponent.RememberMap(LandingMap.Chapter,chapter,difficulty);
             core.ShowCampaign();
         }
 
@@ -147,7 +147,7 @@ namespace BattleArena
             return core.campaign.Stages.Select(s=>new StageCard {
                 Id=s.Id, Name=s.DisplayName, Chapter=s.ChapterId, Number=s.StageNumber, ChapterName=s.ChapterName,
                 Difficulty=s.Level, Unlocked=core.progress.IsUnlocked(s), Completed=p.completedStages.Contains(s.Id),
-                Stars=p.BestStageStars(s.Id), RegionLevelNeeded=RequiredTeamLevel(s.ChapterId),
+                Stars=p.CampaignStageStars.BestStageStars(s.Id), RegionLevelNeeded=RequiredTeamLevel(s.ChapterId),
                 PrerequisiteDifficulty=core.campaign.TryGetStage(s.RequiredStageId,out var required) ? required.Level : 0,
                 StoryBoss=s.Id==task?.StageId ? StoryBoss(s) : null
             }).ToArray();

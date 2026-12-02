@@ -25,7 +25,7 @@ namespace BattleArena.Verification
                 var pet=select ? new CampaignPetLoadout(5110,rank,rank==1 ? 1 : 10,stars,0,1,rank>=2 ? 1 : 0) : null;
                 Battle=new BattleSession(FighterCatalog.Load(),CampaignCatalog.Load(),stage,new[]{2},companion:pet);
                 PauseCombatants();
-                Battle.EventRaised+=e=>{if (Battle.IsCampaignPet(e.Actor)) Events.Add((Battle.CurrentTick,e));};
+                Battle.EventRaised+=e=>{if (Battle.CompanionPart.IsCampaignPet(e.Actor)) Events.Add((Battle.ArenaBattle.CurrentTick,e));};
             }
             public void PauseCombatants()
             {
@@ -34,8 +34,8 @@ namespace BattleArena.Verification
             }
             public void Until(long next)
             {
-                while (Battle.CurrentTick<next && Battle.Status==BattleStatus.Running) Battle.Tick(1f/30);
-                Check(Battle.CurrentTick==next,"unexpected early finish");
+                while (Battle.ArenaBattle.CurrentTick<next && Battle.Status==BattleStatus.Running) Battle.Tick(1f/30);
+                Check(Battle.ArenaBattle.CurrentTick==next,"unexpected early finish");
             }
         }
 
@@ -48,7 +48,7 @@ namespace BattleArena.Verification
             fight.Until(479);
             Check(fight.Events.Count==0 && battle.Heroes.Count==1 && battle.Enemies.Count==3,"premature cast or sixth target");
             fight.Until(480);
-            Check(battle.HasArmedMine && battle.CampaignPetTarget==foes[0] && battle.PetSecondsRemaining==3,"strongest living target and three-second fuse");
+            Check(battle.CompanionPart.HasArmedMine && battle.CompanionPart.CampaignPetTarget==foes[0] && battle.CompanionPart.PetSecondsRemaining==3,"strongest living target and three-second fuse");
             foes[0].PositionX=250;
             fight.Until(569);
             Check(fight.Events.Count==1 && foes.All(f=>f.Health==f.MaxHealth),"early detonation");
@@ -57,9 +57,9 @@ namespace BattleArena.Verification
             Check(hits.Length==3 && hits.All(x=>x.tick==570) && hits[0].e.Target==foes[0] && hits[0].e.Amount==1364 &&
                 hits[1].e.Target==foes[2] && hits[1].e.SkillId==51101 && hits[2].e.Target==foes[2] && hits[2].e.SkillId==51102,
                 "blast follows its carrier, includes radius 200, and supplements only a living tank");
-            Check(foes[1].Health==foes[1].MaxHealth && !battle.HasArmedMine,"outside radius");
+            Check(foes[1].Health==foes[1].MaxHealth && !battle.CompanionPart.HasArmedMine,"outside radius");
             fight.Until(960);
-            Check(battle.HasArmedMine && battle.CampaignPetTarget==foes[1],"new highest HP on second cast");
+            Check(battle.CompanionPart.HasArmedMine && battle.CompanionPart.CampaignPetTarget==foes[1],"new highest HP on second cast");
 
             var immune=new Encounter(immunity:2);
             immune.Until(570);
@@ -70,12 +70,12 @@ namespace BattleArena.Verification
                 firstRank.Events.Any(x=>x.e.SkillId==51101 && x.e.Kind==BattleEventKind.Damage) &&
                 firstRank.Events.All(x=>x.e.SkillId!=51102),"star interval cap and rank gate");
             var absent=new Encounter(select:false); absent.Until(570);
-            Check(absent.Events.Count==0 && absent.Battle.CampaignPetId==0,"deselected pet");
+            Check(absent.Events.Count==0 && absent.Battle.CompanionPart.CampaignPetId==0,"deselected pet");
             var waves=new Encounter(twoWaves:true);
             waves.Until(480);
             foreach (var f in waves.Battle.Enemies) f.Health=0;
             waves.Until(481); waves.PauseCombatants(); waves.Until(570);
-            Check(waves.Battle.WaveNumber==2 && !waves.Battle.HasArmedMine && waves.Events.All(x=>x.e.Kind!=BattleEventKind.PetMineExploded),
+            Check(waves.Battle.WaveNumber==2 && !waves.Battle.CompanionPart.HasArmedMine && waves.Events.All(x=>x.e.Kind!=BattleEventKind.PetMineExploded),
                 "a mine from an ended wave exploded in the next wave");
         }
     }

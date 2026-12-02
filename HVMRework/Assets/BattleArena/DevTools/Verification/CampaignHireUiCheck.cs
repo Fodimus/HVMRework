@@ -11,87 +11,90 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignHireUiCheck
     {
-        void PrepareCampaignHireUi()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignHireUiCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareCampaignHireUi()
         {
-            if(checkMode is "campaign-hire-join" or "campaign-hire-roster") { PrepareExpertRaid(); return; }
-            if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
+            if(core.checkMode is "campaign-hire-join" or "campaign-hire-roster") { core.CampaignExpertRaidCheck.PrepareExpertRaid(); return; }
+            if(File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
+            ProfileStores.OpenJourney(core.folder,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.landingMap=LandingMap.Chapter;
                 p.mapChapter=p.mapDifficulty=1;
-                if(checkMode=="campaign-hire-tutorial") return;
+                if(core.checkMode=="campaign-hire-tutorial") return;
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=9;
                 p.introductoryBattleWon=true;
                 p.sideIntroductionLinesRead=2;
                 p.Hero(1).equipment=new[]{102};
                 p.claimedCampaignQuests.Add(40001);
                 p.completedStages.Add(1);
-                p.RecordStageStars(1,3);
+                p.CampaignStageStars.RecordStageStars(1,3);
             });
         }
 
-        IEnumerator CampaignHireUiScenario()
+        internal IEnumerator CampaignHireUiScenario()
         {
-            bool guided=checkMode=="campaign-hire-tutorial", locked=checkMode=="campaign-hire-locked";
-            string stageButton="Stage"+(guided?1:locked?2:ExpertRaidStage);
-            yield return AwaitButton(stageButton);
-            var list=ButtonNamed(stageButton).GetComponentInParent<ScrollRect>();
+            bool guided=core.checkMode=="campaign-hire-tutorial", locked=core.checkMode=="campaign-hire-locked";
+            string stageButton="Stage"+(guided?1:locked?2:CampaignPlayerCheck.ExpertRaidStage);
+            yield return CampaignPlayerCheck.AwaitButton(stageButton);
+            var list=CampaignPlayerCheck.ButtonNamed(stageButton).GetComponentInParent<ScrollRect>();
             if(list) { list.verticalNormalizedPosition=1; Canvas.ForceUpdateCanvases(); }
-            yield return PressVisibleWindowButton(stageButton);
-            yield return PressVisibleWindowButton("EpisodeSelectSquad");
-            yield return AwaitButton(guided?"Hero2":"StartBattle");
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton(stageButton);
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("EpisodeSelectSquad");
+            yield return CampaignPlayerCheck.AwaitButton(guided?"Hero2":"StartBattle");
             if(guided)
             {
-                Require(!GameObject.Find("CampaignHire"),"Scripted opening squad showed hire");
+                CampaignPlayerCheck.Require(!GameObject.Find("CampaignHire"),"Scripted opening squad showed hire");
                 yield break;
             }
             if(locked)
             {
                 var visible=GameObject.Find("CampaignHire");
-                Require(visible && !visible.GetComponent<Button>().IsInteractable() && SkillDetailText("CampaignHireLabel")=="Нанять",
+                CampaignPlayerCheck.Require(visible && !visible.GetComponent<Button>().IsInteractable() && CampaignCollectionSkillCheck.SkillDetailText("CampaignHireLabel")=="Нанять",
                     "Level 9 squad did not show the locked hire control");
                 yield break;
             }
-            long gold=Saved().coins;
-            yield return PressVisibleWindowButton("RemoveHero2");
-            yield return PressVisibleWindowButton("CampaignHire");
-            if(checkMode=="campaign-hire-join")
+            long gold=core.Saved().coins;
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("RemoveHero2");
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("CampaignHire");
+            if(core.checkMode=="campaign-hire-join")
             {
-                yield return AwaitButton("HireMessageAction");
-                Require(SkillDetailText("HireMessage").Contains("в альянсе"),"Missing membership prompt");
-                yield return PressVisibleWindowButton("CancelCampaignHire");
-                yield return PressVisibleWindowButton("CampaignHire");
-                yield return PressVisibleWindowButton("HireMessageAction");
-                yield return AwaitButton("GuestLogin");
-                yield return PressVisibleWindowButton("Back");
+                yield return CampaignPlayerCheck.AwaitButton("HireMessageAction");
+                CampaignPlayerCheck.Require(CampaignCollectionSkillCheck.SkillDetailText("HireMessage").Contains("в альянсе"),"Missing membership prompt");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("CancelCampaignHire");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("CampaignHire");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("HireMessageAction");
+                yield return CampaignPlayerCheck.AwaitButton("GuestLogin");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("Back");
             }
             else
             {
-                yield return AwaitButton("ChooseHireAlly");
-                Require(SkillDetailText("HireOwner0")=="Союзный герой","Missing foreign roster snapshot");
-                yield return PressVisibleWindowButton("HireFilter1");
-                yield return PressVisibleWindowButton("HireFilter0");
-                yield return PressVisibleWindowButton("HireAlly0");
+                yield return CampaignPlayerCheck.AwaitButton("ChooseHireAlly");
+                CampaignPlayerCheck.Require(CampaignCollectionSkillCheck.SkillDetailText("HireOwner0")=="Союзный герой","Missing foreign roster snapshot");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("HireFilter1");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("HireFilter0");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("HireAlly0");
                 yield return new WaitForSecondsRealtime(.55f);
-                yield return new WaitForEndOfFrame(); Capture("campaign-hire-allies.png");
-                yield return PressVisibleWindowButton("ChooseHireAlly");
-                yield return AwaitButton("CancelHirePayment");
-                Require(long.TryParse(SkillDetailText("HirePrice"),out long price) && price>=0 &&
-                    SkillDetailText("HireConfirmedOwner")=="Союзный герой","Confirmation discarded quoted price or owner");
+                yield return new WaitForEndOfFrame(); core.Capture("campaign-hire-allies.png");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ChooseHireAlly");
+                yield return CampaignPlayerCheck.AwaitButton("CancelHirePayment");
+                CampaignPlayerCheck.Require(long.TryParse(CampaignCollectionSkillCheck.SkillDetailText("HirePrice"),out long price) && price>=0 &&
+                    CampaignCollectionSkillCheck.SkillDetailText("HireConfirmedOwner")=="Союзный герой","Confirmation discarded quoted price or owner");
                 yield return new WaitForSecondsRealtime(.55f);
-                yield return new WaitForEndOfFrame(); Capture("campaign-hire-confirm.png");
-                yield return PressVisibleWindowButton("CancelHirePayment");
-                yield return PressVisibleWindowButton("Back");
+                yield return new WaitForEndOfFrame(); core.Capture("campaign-hire-confirm.png");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("CancelHirePayment");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("Back");
             }
-            yield return AwaitButton("StartBattle");
-            Require(!ButtonNamed("RemoveHero2") && ButtonNamed("CampaignHire") && Saved().coins==gold,
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle");
+            CampaignPlayerCheck.Require(!CampaignPlayerCheck.ButtonNamed("RemoveHero2") && CampaignPlayerCheck.ButtonNamed("CampaignHire") && core.Saved().coins==gold,
                 "Cancel or alliance return changed selected allies or gold");
-            yield return PressVisibleWindowButton("Back");
-            yield return AwaitButton("EpisodeSelectSquad");
-            Require(SkillDetailText("Difficulty")=="Эксперт","Hire flow lost the selected mission");
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("Back");
+            yield return CampaignPlayerCheck.AwaitButton("EpisodeSelectSquad");
+            CampaignPlayerCheck.Require(CampaignCollectionSkillCheck.SkillDetailText("Difficulty")=="Эксперт","Hire flow lost the selected mission");
         }
     }
 }

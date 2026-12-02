@@ -33,8 +33,8 @@ namespace BattleArena
 
         internal void RestoreAudio()
         {
-            musicLevel=core.progress.Profile.MusicLevel;
-            effectsLevel=core.progress.Profile.EffectsLevel;
+            musicLevel=core.progress.Profile.PlayerJourneyCampaignAudio.MusicLevel;
+            effectsLevel=core.progress.Profile.PlayerJourneyCampaignAudio.EffectsLevel;
             audioPlayer.Volume(musicLevel,effectsLevel);
         }
 
@@ -47,7 +47,7 @@ namespace BattleArena
         internal void SaveAudio()
         {
             if (!audioDirty || core.progress==null) return;
-            core.progress.SaveAudio(musicLevel,effectsLevel);
+            core.progress.CampaignAudioComponent.SaveAudio(musicLevel,effectsLevel);
             audioDirty=false;
         }
 

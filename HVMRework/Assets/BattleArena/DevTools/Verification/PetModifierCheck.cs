@@ -22,7 +22,7 @@ namespace BattleArena.Verification
             var loadout=new CampaignPetLoadout(5110,unlocked ? 7 : 3,55,2,0,2,2,unlocked ? 21 : 0,unlocked ? 41 : 0);
             var petSide=Party(loadout);
             var other=Party(null);
-            var battle=BattleSession.CreateArena(FighterCatalog.Load(),right?other:petSide,right?petSide:other,712,90,30);
+            var battle=global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),right?other:petSide,right?petSide:other,712,90,30);
             foreach (var f in battle.Heroes.Concat(battle.Enemies)) { f.StunRemaining=100; f.PositionY=0; }
             var targets=right?battle.Heroes:battle.Enemies;
             var allies=right?battle.Enemies:battle.Heroes;
@@ -33,22 +33,22 @@ namespace BattleArena.Verification
             float initial=edge.Health;
             var pulses=new List<long>(); bool hitFromMine=false;
             battle.EventRaised+=e=>{
-                if (e.Target!=edge || e.Actor!=battle.PetActor(right)) return;
+                if (e.Target!=edge || e.Actor!=battle.CompanionPart.PetActor(right)) return;
                 if (e.Kind==BattleEventKind.PeriodicDamage && e.SkillId==51103)
                 {
-                    Check(Near(e.Amount,699.5f),"magnetic damage per second"); pulses.Add(battle.CurrentTick);
+                    Check(Near(e.Amount,699.5f),"magnetic damage per second"); pulses.Add(battle.ArenaBattle.CurrentTick);
                 }
                 if (e.Kind==BattleEventKind.Damage && e.SkillId==51101) hitFromMine=true;
             };
             Check(Near(allies[0].GetAlliedAuraBonus("MAGIC_RESISTANCE"),unlocked?165.36f:0) &&
                 allies.Skip(1).Concat(targets).All(f=>f.GetAlliedAuraBonus("MAGIC_RESISTANCE")==0),"Protectorate tag and camp");
-            battle.AdvanceArenaTo(480);
-            Check(battle.PetTarget(right)==center && edge.PositionX==300*sign && pulses.Count==0,"arming");
-            battle.AdvanceArenaTo(509);
+            battle.ArenaBattle.AdvanceArenaTo(480);
+            Check(battle.CompanionPart.PetTarget(right)==center && edge.PositionX==300*sign && pulses.Count==0,"arming");
+            battle.ArenaBattle.AdvanceArenaTo(509);
             Check(edge.Health==initial && pulses.Count==0,"no HP loss on contact");
-            battle.AdvanceArenaTo(510);
+            battle.ArenaBattle.AdvanceArenaTo(510);
             Check(Near(edge.PositionX,(unlocked?200:300)*sign) && Near(initial-edge.Health,unlocked?699.5f:0),"one second of movement and HP");
-            battle.AdvanceArenaTo(570);
+            battle.ArenaBattle.AdvanceArenaTo(570);
             Check(outside.PositionX==301*sign && Near(edge.PositionX,(unlocked?0:300)*sign) && hitFromMine==unlocked,
                 "edge at 300 joins blast, 301 stays outside");
             Check(pulses.SequenceEqual(unlocked ? new long[]{510,540,570} : Array.Empty<long>()),"three ticks including detonation");
@@ -61,7 +61,7 @@ namespace BattleArena.Verification
                 VerifyMine(right,true); VerifyMine(right,false);
                 var trained=Party(new CampaignPetLoadout(5105,7,55,2,0,2,2,21,41));
                 var other=Party(null);
-                var battle=BattleSession.CreateArena(FighterCatalog.Load(),right?other:trained,right?trained:other,712);
+                var battle=global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),right?other:trained,right?trained:other,712);
                 var allies=right?battle.Enemies:battle.Heroes;
                 var foes=right?battle.Heroes:battle.Enemies;
                 Check(allies.All(f=>Near(f.GetAttribute("HIT"),0)) && foes.All(f=>Near(f.GetAttribute("HIT"),-114.268f)),

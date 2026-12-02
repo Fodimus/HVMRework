@@ -12,23 +12,24 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignCombatEnergyCheck
     {
-        const int EnergyStage = 39;
-        static readonly int[] EnergyTeam = { 39, 16, 8, 501, 687 };
 
-        void PrepareCombatEnergyCheck()
+        readonly CampaignPlayerCheck core;
+        internal CampaignCombatEnergyCheck(CampaignPlayerCheck core) => this.core = core;
+
+        internal void PrepareCombatEnergyCheck()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
             var campaign = CampaignCatalog.Load();
-            Require(campaign.TryGetTeamLevel(42, out var teamLevel), "Missing team level 42.");
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, teamLevel.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
+            CampaignPlayerCheck.Require(campaign.TryGetTeamLevel(42, out var teamLevel), "Missing team level 42.");
+            var store = ProfileStores.OpenJourney(core.folder, () => PlayerJourney.Create(campaign, teamLevel.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
                 p.teamLevel = p.teamRewardEarnedThrough = p.teamRewardClaimedThrough = 42;
                 p.introductoryBattleWon = true;
-                p.completedStages.AddRange(Enumerable.Range(1, EnergyStage - 1));
-                foreach (int id in EnergyTeam)
+                p.completedStages.AddRange(Enumerable.Range(1, CampaignPlayerCheck.EnergyStage - 1));
+                foreach (int id in CampaignPlayerCheck.EnergyTeam)
                 {
                     var hero = new HeroProgress
                     {
@@ -39,14 +40,108 @@ namespace BattleArena.Verification
                     if (id == 16) hero.trainedSkills.Add(new LearnedSkill { skillId = 163, level = 23 });
                     p.heroes.Add(hero);
                 }
-                p.SetTeam(EnergyTeam);
+                p.SetTeam(CampaignPlayerCheck.EnergyTeam);
             });
             // A post-stage-4 profile opens the tutorial journal and recruitment before the map.
-            var progress = ProfileStores.OpenProgress(campaign, folder);
-            progress.ClaimCampaignQuest(40001);
-            progress.PurchaseHero(4, 0);
+            var progress = ProfileStores.OpenProgress(campaign, core.folder);
+            progress.CampaignQuestProgress.ClaimCampaignQuest(40001);
+            progress.HeroRecruitment.PurchaseHero(4, 0);
         }
 
+        internal 
+        static bool CloseEnergy(float a, float b) => Mathf.Abs(a - b) < .002f;
+
+        internal 
+        static void CheckEnergyHud(BattleSession session)
+        {
+            for (int i = 0; i < session.Heroes.Count; i++)
+            {
+                var fighter = session.Heroes[i];
+                CheckEnergyBar("AllyStatus" + i, fighter);
+                CheckEnergyBar("Ultimate" + fighter.UnitId, fighter);
+            }
+            for (int i = 0; i < session.Enemies.Count; i++) CheckEnergyBar("EnemyStatus" + i, session.Enemies[i]);
+        }
+
+        internal 
+        static void CheckEnergyBar(string owner, BattleFighter fighter)
+        {
+            var meter = GameObject.Find(owner)?.transform.Find("Energy") as RectTransform;
+            var fill = meter?.Find("Fill") as RectTransform;
+            CampaignPlayerCheck.Require(fill != null && meter.rect.width > 0, "Missing energy bar on " + owner);
+            float shown = fill.rect.width / meter.rect.width;
+            float expected = fighter.MaxEnergy > 0 ? fighter.Energy / fighter.MaxEnergy : 0;
+            CampaignPlayerCheck.Require(CloseEnergy(shown, expected), $"Energy HUD {owner}: displayed {shown}, expected {expected}.");
+        }
+
+        internal IEnumerator CombatEnergyScenario()
+        {
+            Application.runInBackground = true;
+            yield return CampaignPlayerCheck.AwaitButton("NextChapter");
+            var initial = core.Saved();
+            CampaignPlayerCheck.Require(initial.team.SequenceEqual(CampaignPlayerCheck.EnergyTeam) && !initial.completedStages.Contains(CampaignPlayerCheck.EnergyStage) &&
+                !CampaignProgress.Pending(initial), "combat-energy requires its fresh isolated profile.");
+            CampaignPlayerCheck.Click("NextChapter");
+            yield return CampaignPlayerCheck.AwaitButton("Stage" + CampaignPlayerCheck.EnergyStage);
+            CampaignPlayerCheck.Click("Stage" + CampaignPlayerCheck.EnergyStage);
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle");
+            yield return new WaitForEndOfFrame();
+            core.Capture("energy-01-squad.png");
+            CampaignPlayerCheck.Click("StartBattle");
+
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            CampaignPlayerCheck.Require(battle != null && !battle.ArenaBattle.IsArena && battle.Heroes.Select(x => x.UnitId).SequenceEqual(CampaignPlayerCheck.EnergyTeam)
+                && core.Saved().attempt?.stageId == CampaignPlayerCheck.EnergyStage, "The UI did not start ordinary stage 39 with the fixture team.");
+            foreach (var ally in battle.Heroes)
+                CampaignPlayerCheck.Require(CloseEnergy(ally.AuraMagicResistance, ally.UnitId == 687 ? 410 : 0),
+                    "Unexpected faction aura on " + ally.Name);
+            CheckEnergyHud(battle);
+            var trace = new CombatEnergyTrace(battle);
+            battle.EventRaised += trace.Observe;
+            float oldTimeScale = Time.timeScale;
+            try
+            {
+                Time.timeScale = 3;
+                float deadline = Time.realtimeSinceStartup + 90;
+                bool capturedSteal = false, capturedCharge = false;
+                while (battle.Status == BattleStatus.Running && Time.realtimeSinceStartup < deadline)
+                {
+                    CampaignPlayerCheck.Require(trace.Failure == null, trace.Failure);
+                    if ((!capturedSteal && trace.SawAreaSteal) || (!capturedCharge && trace.SawCharge))
+                    {
+                        // The HUD repaints on unscaled time. Freeze the simulation while it catches
+                        // up so its actual rendered widths can be compared with the same live state.
+                        Time.timeScale = 0;
+                        yield return new WaitForSecondsRealtime(.2f);
+                        yield return new WaitForEndOfFrame();
+                        CheckEnergyHud(battle);
+                        if (!capturedSteal && trace.SawAreaSteal) core.Capture("energy-02-wasp-steal.png");
+                        if (!capturedCharge && trace.SawCharge) core.Capture("energy-03-alchemist-charge.png");
+                        capturedSteal |= trace.SawAreaSteal;
+                        capturedCharge |= trace.SawCharge;
+                        Time.timeScale = 3;
+                    }
+                    yield return null;
+                }
+                CampaignPlayerCheck.Require(trace.Failure == null && trace.Complete && capturedSteal && capturedCharge,
+                    trace.Failure ?? "Missing charge, paired area transfer, capacity-limited transfer, or HUD checkpoint.");
+                CampaignPlayerCheck.Require(battle.Status == BattleStatus.Victory && core.Saved().completedStages.Contains(CampaignPlayerCheck.EnergyStage) &&
+                    !CampaignProgress.Pending(core.Saved()), "Stage 39 did not settle as a victory.");
+                yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                yield return new WaitForEndOfFrame();
+                core.Capture("energy-04-victory.png");
+                CampaignPlayerCheck.Click("Campaign");
+            }
+            finally
+            {
+                Time.timeScale = oldTimeScale;
+                battle.EventRaised -= trace.Observe;
+                trace.Save(Path.Combine(core.folder, "combat-energy-events.tsv"));
+            }
+        }
+    }
+
+    internal 
         sealed class CombatEnergyTrace
         {
             readonly BattleSession session;
@@ -96,11 +191,11 @@ namespace BattleArena.Verification
                 float after = target.Energy;
                 previous[target] = after;
                 rows.Add(FormattableString.Invariant(
-                    $"{session.CurrentTick}\t{session.WaveNumber}\t{e.SkillId}\t{e.Actor.UnitId}\t{(target.IsEnemy ? "enemy" : "ally")}\t{target.Slot}\t{target.UnitId}\t{before:R}\t{e.Amount:R}\t{after:R}"));
-                if (!CloseEnergy(after - before, e.Amount) || after < 0 || after > target.MaxEnergy)
+                    $"{session.ArenaBattle.CurrentTick}\t{session.WaveNumber}\t{e.SkillId}\t{e.Actor.UnitId}\t{(target.IsEnemy ? "enemy" : "ally")}\t{target.Slot}\t{target.UnitId}\t{before:R}\t{e.Amount:R}\t{after:R}"));
+                if (!CampaignCombatEnergyCheck.CloseEnergy(after - before, e.Amount) || after < 0 || after > target.MaxEnergy)
                     Failure ??= "Reported energy change differs from the observed fighter state.";
                 if (e.Actor.IsEnemy) return;
-                if (e.SkillId == 392 && e.Actor.UnitId == 39 && !target.IsEnemy && CloseEnergy(after - before, 59))
+                if (e.SkillId == 392 && e.Actor.UnitId == 39 && !target.IsEnemy && CampaignCombatEnergyCheck.CloseEnergy(after - before, 59))
                     SawCharge = true;
                 if (e.SkillId != 163 || e.Actor.UnitId != 16) return;
                 if (e.Amount < 0)
@@ -108,25 +203,25 @@ namespace BattleArena.Verification
                     float available = Mathf.Min(23, before);
                     float capacity = Mathf.Max(0, e.Actor.MaxEnergy - previous[e.Actor]);
                     float expected = Mathf.Min(available, capacity);
-                    if (stealTick != session.CurrentTick)
+                    if (stealTick != session.ArenaBattle.CurrentTick)
                     {
-                        stealTick = session.CurrentTick;
+                        stealTick = session.ArenaBattle.CurrentTick;
                         drainedThisTick.Clear();
                     }
                     if (!target.IsEnemy || pendingDebit != 0 || expected <= 0 ||
-                        !CloseEnergy(-e.Amount, expected) || !drainedThisTick.Add(target))
+                        !CampaignCombatEnergyCheck.CloseEnergy(-e.Amount, expected) || !drainedThisTick.Add(target))
                         Failure ??= "Unexpected energy debit or duplicate victim in a single Wasp impact.";
                     pendingDebit = -e.Amount;
                     pendingCapacityLimit = capacity < available;
                 }
                 else
                 {
-                    if (target != e.Actor || session.CurrentTick != stealTick || pendingDebit <= 0 || e.Amount <= 0 ||
-                        !CloseEnergy(e.Amount, pendingDebit))
+                    if (target != e.Actor || session.ArenaBattle.CurrentTick != stealTick || pendingDebit <= 0 || e.Amount <= 0 ||
+                        !CampaignCombatEnergyCheck.CloseEnergy(e.Amount, pendingDebit))
                         Failure ??= "The Wasp credit did not match the preceding victim debit.";
                     if (pendingCapacityLimit)
                     {
-                        if (!CloseEnergy(after, target.MaxEnergy)) Failure ??= "A capacity-limited transfer did not fill the Wasp.";
+                        if (!CampaignCombatEnergyCheck.CloseEnergy(after, target.MaxEnergy)) Failure ??= "A capacity-limited transfer did not fill the Wasp.";
                         SawCapacityLimitedSteal = true;
                     }
                     pendingDebit = 0;
@@ -137,95 +232,5 @@ namespace BattleArena.Verification
             public void Save(string file) => File.WriteAllLines(file, rows);
             public bool Complete => SawAreaSteal && SawCapacityLimitedSteal && SawCharge && pendingDebit == 0;
         }
-
-        static bool CloseEnergy(float a, float b) => Mathf.Abs(a - b) < .002f;
-
-        static void CheckEnergyHud(BattleSession session)
-        {
-            for (int i = 0; i < session.Heroes.Count; i++)
-            {
-                var fighter = session.Heroes[i];
-                CheckEnergyBar("AllyStatus" + i, fighter);
-                CheckEnergyBar("Ultimate" + fighter.UnitId, fighter);
-            }
-            for (int i = 0; i < session.Enemies.Count; i++) CheckEnergyBar("EnemyStatus" + i, session.Enemies[i]);
-        }
-
-        static void CheckEnergyBar(string owner, BattleFighter fighter)
-        {
-            var meter = GameObject.Find(owner)?.transform.Find("Energy") as RectTransform;
-            var fill = meter?.Find("Fill") as RectTransform;
-            Require(fill != null && meter.rect.width > 0, "Missing energy bar on " + owner);
-            float shown = fill.rect.width / meter.rect.width;
-            float expected = fighter.MaxEnergy > 0 ? fighter.Energy / fighter.MaxEnergy : 0;
-            Require(CloseEnergy(shown, expected), $"Energy HUD {owner}: displayed {shown}, expected {expected}.");
-        }
-
-        IEnumerator CombatEnergyScenario()
-        {
-            Application.runInBackground = true;
-            yield return AwaitButton("NextChapter");
-            var initial = Saved();
-            Require(initial.team.SequenceEqual(EnergyTeam) && !initial.completedStages.Contains(EnergyStage) &&
-                !CampaignProgress.Pending(initial), "combat-energy requires its fresh isolated profile.");
-            Click("NextChapter");
-            yield return AwaitButton("Stage" + EnergyStage);
-            Click("Stage" + EnergyStage);
-            yield return AwaitButton("StartBattle");
-            yield return new WaitForEndOfFrame();
-            Capture("energy-01-squad.png");
-            Click("StartBattle");
-
-            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
-            Require(battle != null && !battle.IsArena && battle.Heroes.Select(x => x.UnitId).SequenceEqual(EnergyTeam)
-                && Saved().attempt?.stageId == EnergyStage, "The UI did not start ordinary stage 39 with the fixture team.");
-            foreach (var ally in battle.Heroes)
-                Require(CloseEnergy(ally.AuraMagicResistance, ally.UnitId == 687 ? 410 : 0),
-                    "Unexpected faction aura on " + ally.Name);
-            CheckEnergyHud(battle);
-            var trace = new CombatEnergyTrace(battle);
-            battle.EventRaised += trace.Observe;
-            float oldTimeScale = Time.timeScale;
-            try
-            {
-                Time.timeScale = 3;
-                float deadline = Time.realtimeSinceStartup + 90;
-                bool capturedSteal = false, capturedCharge = false;
-                while (battle.Status == BattleStatus.Running && Time.realtimeSinceStartup < deadline)
-                {
-                    Require(trace.Failure == null, trace.Failure);
-                    if ((!capturedSteal && trace.SawAreaSteal) || (!capturedCharge && trace.SawCharge))
-                    {
-                        // The HUD repaints on unscaled time. Freeze the simulation while it catches
-                        // up so its actual rendered widths can be compared with the same live state.
-                        Time.timeScale = 0;
-                        yield return new WaitForSecondsRealtime(.2f);
-                        yield return new WaitForEndOfFrame();
-                        CheckEnergyHud(battle);
-                        if (!capturedSteal && trace.SawAreaSteal) Capture("energy-02-wasp-steal.png");
-                        if (!capturedCharge && trace.SawCharge) Capture("energy-03-alchemist-charge.png");
-                        capturedSteal |= trace.SawAreaSteal;
-                        capturedCharge |= trace.SawCharge;
-                        Time.timeScale = 3;
-                    }
-                    yield return null;
-                }
-                Require(trace.Failure == null && trace.Complete && capturedSteal && capturedCharge,
-                    trace.Failure ?? "Missing charge, paired area transfer, capacity-limited transfer, or HUD checkpoint.");
-                Require(battle.Status == BattleStatus.Victory && Saved().completedStages.Contains(EnergyStage) &&
-                    !CampaignProgress.Pending(Saved()), "Stage 39 did not settle as a victory.");
-                yield return AwaitButton("Campaign");
-                yield return new WaitForEndOfFrame();
-                Capture("energy-04-victory.png");
-                Click("Campaign");
-            }
-            finally
-            {
-                Time.timeScale = oldTimeScale;
-                battle.EventRaised -= trace.Observe;
-                trace.Save(Path.Combine(folder, "combat-energy-events.tsv"));
-            }
-        }
-    }
 }
 #endif

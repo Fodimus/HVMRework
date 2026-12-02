@@ -118,7 +118,7 @@ namespace BattleArena.Presentation
                 core.FirstEpisodePart.EpisodeModalText(detail, "QuantumTag", BattleArena.Collection.HeroSkillDetails.TagName(selected.Item.QuantumTag).ToLowerInvariant(),
                     142, 38, 54, 20, 10, TextAnchor.MiddleLeft, FirstEpisodePart.EpisodeIce);
             }
-            int experience = CampaignProgress.PotionExperience(selected.ItemId);
+            int experience = global::BattleArena.Progression.HeroPotions.PotionExperience(selected.ItemId);
             DrawBagDescription(detail, selected.Item, !string.IsNullOrEmpty(notice));
             if (!string.IsNullOrEmpty(notice))
                 core.FirstEpisodePart.EpisodeModalText(detail, "Notice", notice, 3, 142, 191, 45, 10, TextAnchor.LowerLeft, CampaignView.Gold);

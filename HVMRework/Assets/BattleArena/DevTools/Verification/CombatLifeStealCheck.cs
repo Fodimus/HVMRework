@@ -8,21 +8,21 @@ using UnityEngine;
 
 namespace BattleArena.Verification
 {
-    public static partial class CombatLifeStealCheck
+    public static class CombatLifeStealCheck
     {
         const string Rating="VAMPIREV";
-        static ArenaMember Hero(int id,int rank=1,int level=80)=>new ArenaMember {UnitId=id,Level=level,Rank=rank};
-        static ArenaParty Party(params ArenaMember[] heroes)=>new ArenaParty {Members=heroes};
+        internal static ArenaMember Hero(int id,int rank=1,int level=80)=>new ArenaMember {UnitId=id,Level=level,Rank=rank};
+        internal static ArenaParty Party(params ArenaMember[] heroes)=>new ArenaParty {Members=heroes};
         static ArenaPetBond Mortik(int level)=>new ArenaPetBond {PetId=5168,PetLevel=130,PetRank=12,Level=level};
-        static BattleSession Duel(ArenaParty a,ArenaParty b,int version=15,uint seed=19)=>
-            BattleSession.CreateArena(FighterCatalog.Load(),a,b,seed,healthMultiplier:15,rulesVersion:version);
-        static void Check(bool ok,string text)
+        internal static BattleSession Duel(ArenaParty a,ArenaParty b,int version=15,uint seed=19)=>
+            global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(),a,b,seed,healthMultiplier:15,rulesVersion:version);
+        internal static void Check(bool ok,string text)
         {
             if (!ok) throw new InvalidOperationException("Life steal: "+text);
         }
-        static void Near(float actual,float expected,string detail)=>Check(Math.Abs(actual-expected)<.01f,$"{detail}: {actual} vs {expected}");
+        internal static void Near(float actual,float expected,string detail)=>Check(Math.Abs(actual-expected)<.01f,$"{detail}: {actual} vs {expected}");
 
-        static void SetCast(BattleSession fight,BattleFighter actor,BattleFighter target,int skill,float spacing=45)
+        internal static void SetCast(BattleSession fight,BattleFighter actor,BattleFighter target,int skill,float spacing=45)
         {
             foreach(var unit in fight.Heroes.Concat(fight.Enemies))
             {
@@ -34,13 +34,13 @@ namespace BattleArena.Verification
             foreach(var ability in actor.AutomaticAbilities) ability.CooldownRemaining=ability.SkillId==skill?0:1000;
             if (actor.UltimateSkillId!=skill) return;
             actor.UltimateTimer=0; actor.Energy=actor.MaxEnergy;
-            bool accepted=fight.IsArena?fight.QueueArenaUltimate(1,actor.IsEnemy?1:0,actor.UnitId):fight.TryUseUltimate(actor.UnitId);
+            bool accepted=fight.ArenaBattle.IsArena?fight.ArenaBattle.QueueArenaUltimate(1,actor.IsEnemy?1:0,actor.UnitId):fight.TryUseUltimate(actor.UnitId);
             Check(accepted,"manual command "+skill);
         }
 
-        static void Step(BattleSession fight,int ticks)
+        internal static void Step(BattleSession fight,int ticks)
         {
-            if(fight.IsArena) fight.AdvanceArenaTo(fight.CurrentTick+ticks);
+            if(fight.ArenaBattle.IsArena) fight.ArenaBattle.AdvanceArenaTo(fight.ArenaBattle.CurrentTick+ticks);
             else for(int i=0;i<ticks;i++) fight.Tick(1f/30);
         }
 
@@ -141,7 +141,7 @@ namespace BattleArena.Verification
                 if(e.IsLifeSteal)healed+=e.Amount;
             };
             Step(b,25);
-            var shot=b.Projectiles.Single();
+            var shot=b.ProjectilesPartComponent.Projectiles.Single();
             float launch=actor.GetAttribute(Rating);
             Near(shot.LifeStealRating,launch,"snapshot");
             b.Heroes[1].Health=0;
@@ -149,7 +149,7 @@ namespace BattleArena.Verification
             Check(launch>actor.GetAttribute(Rating),"aura no longer live");
             Step(b,9);
             Check(lost>0 && !shot.IsFlying,"projectile contacted after source/aura loss");
-            float expected=killSource?0:Mathf.Round(lost*BattleSession.LifeStealFraction(launch,100));
+            float expected=killSource?0:Mathf.Round(lost*global::BattleArena.Combat.LifeStealPart.LifeStealFraction(launch,100));
             Near(healed,expected,"snapshot or dead source");
             Near(actor.Health,killSource?0:starting+expected,"surviving projectile");
         }
@@ -181,7 +181,7 @@ namespace BattleArena.Verification
             SetCast(magic,mage,magic.Enemies[0],6182);
             for(int i=0;i<120&&magicLoss==0;i++)Step(magic,1);
             Check(magicLoss>0 && magicHeal>0,"real magic contact 6182");
-            Near(magicHeal,Mathf.Round(magicLoss*BattleSession.LifeStealFraction(mage.GetAttribute(Rating),200)),"magic coefficient 200");
+            Near(magicHeal,Mathf.Round(magicLoss*global::BattleArena.Combat.LifeStealPart.LifeStealFraction(mage.GetAttribute(Rating),200)),"magic coefficient 200");
             var subject=Hero(18,1); var other=Party(Hero(1));
             var b=Duel(Party(subject,Hero(620,7)),other);
             var caster=b.Heroes[0]; var target=b.Enemies[0]; caster.Health=100;
@@ -203,8 +203,8 @@ namespace BattleArena.Verification
 
         public static string Run()
         {
-            Near(BattleSession.LifeStealFraction(100,100),.25f,"curve"); Near(BattleSession.LifeStealFraction(100,200),.5f,"coefficient");
-            Near(BattleSession.LifeStealFraction(10000,700),1,"bounded"); Near(BattleSession.LifeStealFraction(10,0),0,"zero coefficient");
+            Near(global::BattleArena.Combat.LifeStealPart.LifeStealFraction(100,100),.25f,"curve"); Near(global::BattleArena.Combat.LifeStealPart.LifeStealFraction(100,200),.5f,"coefficient");
+            Near(global::BattleArena.Combat.LifeStealPart.LifeStealFraction(10000,700),1,"bounded"); Near(global::BattleArena.Combat.LifeStealPart.LifeStealFraction(10,0),0,"zero coefficient");
             Sources(); Contact(14); Contact(15); Contact(15,0); Contact(15,4);
             Contact(15,1000,35); Contact(15,1000,100000); Contact(15,1000,victimHp:15); Contact(15,1000,victimHp:1);
             Contact(15,1000,healPenalty:true); Contact(15,forceCritical:true); Projectile(false); Projectile(true); Exclusions();

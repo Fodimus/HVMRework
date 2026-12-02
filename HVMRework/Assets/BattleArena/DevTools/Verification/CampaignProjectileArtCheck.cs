@@ -42,36 +42,33 @@ namespace BattleArena.Presentation
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignProjectileArtCheckComponent
     {
-        static readonly int[] FlightArtIds={21,22,31,100,103,121,451,452};
-        static readonly string[][] FlightArtModes={
-            Array.Empty<string>(),new[]{"normal","screen","additive"},new[]{"additive","normal","additive"},
-            new[]{"normal","additive"},new[]{"normal","additive"},new[]{"normal","additive","screen","additive","screen","additive"},
-            new[]{"additive","normal"},new[]{"additive","multiply","additive","normal","additive"}
-        };
 
-        void CheckFlightMaterials(int frame,bool mirror)
+        readonly CampaignPlayerCheck core;
+        internal CampaignProjectileArtCheckComponent(CampaignPlayerCheck core) => this.core = core;
+
+        internal void CheckFlightMaterials(int frame,bool mirror)
         {
-            for(int i=0;i<FlightArtIds.Length;i++)
+            for(int i=0;i<CampaignPlayerCheck.FlightArtIds.Length;i++)
             {
-                int id=FlightArtIds[i];
+                int id=CampaignPlayerCheck.FlightArtIds[i];
                 var root=GameObject.Find("Projectile"+id).GetComponent<RawImage>();
-                Require(root && root.transform.localScale.x==(mirror?-1:1) && 
+                CampaignPlayerCheck.Require(root && root.transform.localScale.x==(mirror?-1:1) && 
                     Mathf.Abs(Quaternion.Angle(root.transform.localRotation,Quaternion.identity))<.001f,
                     "Wrong orientation on "+id);
-                var modes=FlightArtModes[i];
-                Require(root.transform.childCount==modes.Length && root.enabled==(modes.Length==0),"Mixed fallback and layers "+id);
+                var modes=CampaignPlayerCheck.FlightArtModes[i];
+                CampaignPlayerCheck.Require(root.transform.childCount==modes.Length && root.enabled==(modes.Length==0),"Mixed fallback and layers "+id);
                 if (modes.Length==0)
                 {
-                    Require(root.texture && root.texture.name=="Projectile21" && root.texture.width==236 &&
+                    CampaignPlayerCheck.Require(root.texture && root.texture.name=="Projectile21" && root.texture.width==236 &&
                         root.texture.height==24 && root.uvRect==new Rect(0,0,1,1),"The original static arrow was resampled.");
                     continue;
                 }
                 for(int j=0;j<modes.Length;j++)
                 {
                     var raw=root.transform.GetChild(j).GetComponent<RawImage>(); string mode=modes[j];
-                    Require(raw && raw.enabled && raw.name==$"Layer{j:D2}_{mode}" &&
+                    CampaignPlayerCheck.Require(raw && raw.enabled && raw.name==$"Layer{j:D2}_{mode}" &&
                         raw.texture.name.EndsWith("-"+mode,StringComparison.Ordinal) &&
                         raw.texture.width==640 && raw.texture.height==640 && raw.material.shader.isSupported &&
                         raw.material.shader.name=="BattleArena/UI/Projectile Layer" && raw.material.name==mode,
@@ -79,7 +76,7 @@ namespace BattleArena.Verification
                     BlendMode src=mode=="screen"?BlendMode.One:mode=="multiply"?BlendMode.DstColor:BlendMode.SrcAlpha;
                     BlendMode dst=mode=="screen"?BlendMode.OneMinusSrcColor:mode=="multiply"?BlendMode.Zero:
                         mode=="additive"?BlendMode.One:BlendMode.OneMinusSrcAlpha;
-                    Require((int)raw.material.GetFloat("_SrcBlend")==(int)src &&
+                    CampaignPlayerCheck.Require((int)raw.material.GetFloat("_SrcBlend")==(int)src &&
                         (int)raw.material.GetFloat("_DstBlend")==(int)dst &&
                         (int)raw.material.GetFloat("_Formula")==(mode=="screen"?1:mode=="multiply"?2:0) &&
                         raw.uvRect==new Rect((frame%4)/4f,(3-frame/4)/4f,.25f,.25f),
@@ -88,28 +85,30 @@ namespace BattleArena.Verification
             }
         }
 
-        Color32[] ReadProjectileCapture(string basename)
+        internal Color32[] ReadProjectileCapture(string basename)
         {
             var texture=new Texture2D(2,2,TextureFormat.RGB24,false);
             try
             {
-                Require(texture.LoadImage(File.ReadAllBytes(Path.Combine(folder,basename+".png"))) &&
+                CampaignPlayerCheck.Require(texture.LoadImage(File.ReadAllBytes(Path.Combine(core.folder,basename+".png"))) &&
                     texture.width==1280 && texture.height==720,"Missing native capture "+basename);
                 return texture.GetPixels32();
             }
             finally { global::UnityEngine.Object.Destroy(texture); }
         }
 
+        internal 
         static int ChannelDelta(Color32 a,Color32 b) =>
             Mathf.Max(Math.Abs(a.r-b.r),Math.Max(Math.Abs(a.g-b.g),Math.Abs(a.b-b.b)));
 
+        internal 
         static int PixelAt(int x,int topY)=>(719-topY)*1280+x;
 
-        void VerifyProjectileImages(Color32[] right,Color32[] left,Color32[] next,System.Text.StringBuilder report,string background)
+        internal void VerifyProjectileImages(Color32[] right,Color32[] left,Color32[] next,System.Text.StringBuilder report,string background)
         {
-            for(int i=0;i<FlightArtIds.Length;i++)
+            for(int i=0;i<CampaignPlayerCheck.FlightArtIds.Length;i++)
             {
-                int id=FlightArtIds[i],cx=160+320*(i%4),cy=218+285*(i/4);
+                int id=CampaignPlayerCheck.FlightArtIds[i],cx=160+320*(i%4),cy=218+285*(i/4);
                 int halfW=id==21?118:80,halfH=id==21?12:80;
                 var bg=right[PixelAt(cx-135,cy-83)];
                 int visible=0,differentFrame=0,mirrorError=0;
@@ -121,15 +120,15 @@ namespace BattleArena.Verification
                     if (ChannelDelta(a,b)>6) mirrorError++;
                     if (ChannelDelta(a,next[PixelAt(x,y)])>3) differentFrame++;
                 }
-                Require(visible>16 && mirrorError<=Math.Max(16,visible/8),
+                CampaignPlayerCheck.Require(visible>16 && mirrorError<=Math.Max(16,visible/8),
                     $"Empty/mirrored incorrectly: {background} #{id}, visible {visible}, mirror error {mirrorError}.");
-                Require(id==21?differentFrame<=4:differentFrame>4,
+                CampaignPlayerCheck.Require(id==21?differentFrame<=4:differentFrame>4,
                     $"Wrong static/animated phases: {background} #{id} ({differentFrame} changed pixels).");
                 report.AppendLine($"{background}\t{id}\t{bg.r},{bg.g},{bg.b}\t{visible}\t{mirrorError}\t{differentFrame}");
             }
         }
 
-        IEnumerator ProjectileArtScenario()
+        internal IEnumerator ProjectileArtScenario()
         {
             var view=global::UnityEngine.Object.FindFirstObjectByType<CampaignView>();
             var report=new System.Text.StringBuilder("background\tskill\tbackground_rgb\tvisible_pixels\tmirror_mismatches_gt6\tphase_changes_gt3\n");
@@ -140,15 +139,15 @@ namespace BattleArena.Verification
                 for(int j=0;j<3;j++)
                 {
                     int frame=j==2?13:4; bool mirror=j==1;
-                    new CampaignProjectileArtCheck(view).DrawProjectileArtCheck(FlightArtIds,frame,light,mirror);
+                    new CampaignProjectileArtCheck(view).DrawProjectileArtCheck(CampaignPlayerCheck.FlightArtIds,frame,light,mirror);
                     yield return new WaitForEndOfFrame();
                     CheckFlightMaterials(frame,mirror);
-                    Capture(names[j]+".png");
+                    core.Capture(names[j]+".png");
                 }
                 VerifyProjectileImages(ReadProjectileCapture(names[0]),ReadProjectileCapture(names[1]),
                     ReadProjectileCapture(names[2]),report,light?"light":"dark");
             }
-            File.WriteAllText(Path.Combine(folder,"projectile-art-v27.tsv"),report.ToString());
+            File.WriteAllText(Path.Combine(core.folder,"projectile-art-v27.tsv"),report.ToString());
         }
     }
 }

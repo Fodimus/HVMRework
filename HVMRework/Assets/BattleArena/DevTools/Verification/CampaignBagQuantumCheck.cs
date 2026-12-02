@@ -10,13 +10,16 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignBagQuantumCheck
     {
-        void PrepareQuantumStacks()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignBagQuantumCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareQuantumStacks()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now)).Change(player =>
+            ProfileStores.OpenJourney(core.folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now)).Change(player =>
             {
                 player.landingMap = LandingMap.City;
                 player.introductoryBattleWon = true;
@@ -29,78 +32,78 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator BagQuantumScenario()
+        internal IEnumerator BagQuantumScenario()
         {
-            yield return PressVisibleWindowButton("CityBag");
-            yield return PressVisibleWindowButton("BagTabQuanta");
-            if (checkMode == "bag-quantum")
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("CityBag");
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("BagTabQuanta");
+            if (core.checkMode == "bag-quantum")
             {
-                var other = ProfileStores.OpenProgress(CampaignCatalog.Load(), folder);
+                var other = ProfileStores.OpenProgress(CampaignCatalog.Load(), core.folder);
                 foreach (int invalid in new[] { 2, 567, 691, 4 })
                 {
                     bool rejectedHero = false;
-                    try { other.ExchangeQuantum(100002, invalid, 1, 5, 0); }
+                    try { other.QuantumExchange.ExchangeQuantum(100002, invalid, 1, 5, 0); }
                     catch (InvalidOperationException) { rejectedHero = true; }
-                    Require(rejectedHero && Saved().GetItemCount(100002) == 5 && Saved().quantumExchangeRevision == 0,
+                    CampaignPlayerCheck.Require(rejectedHero && core.Saved().GetItemCount(100002) == 5 && core.Saved().quantumExchangeRevision == 0,
                         "Domain accepted a wrong faction, class or locked hero");
                 }
-                yield return PressVisibleWindowButton("BagStack100011");
-                yield return PressVisibleWindowButton("BagQuantum");
-                Require(GameObject.Find("QuantumEmpty"), "Empty faction accepted another hero");
-                yield return PressVisibleWindowButton("Back");
-                yield return PressVisibleWindowButton("BagStack100002");
-                Require(!ButtonNamed("BagSell") && other.GetBagSale(100002).Maximum == 0 &&
-                    SkillDetailText("QuantumTagLabel") == "Особенность:" && SkillDetailText("QuantumTag") == "силы света",
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("BagStack100011");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("BagQuantum");
+                CampaignPlayerCheck.Require(GameObject.Find("QuantumEmpty"), "Empty faction accepted another hero");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("Back");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("BagStack100002");
+                CampaignPlayerCheck.Require(!CampaignPlayerCheck.ButtonNamed("BagSell") && other.BagSales.GetBagSale(100002).Maximum == 0 &&
+                    CampaignCollectionSkillCheck.SkillDetailText("QuantumTagLabel") == "Особенность:" && CampaignCollectionSkillCheck.SkillDetailText("QuantumTag") == "силы света",
                     "Quantum bag tag or action differs from the Russian client");
                 bool rejectedSale = false;
-                try { other.SellBagItem(100002, 1, 5, 0); }
+                try { other.BagSales.SellBagItem(100002, 1, 5, 0); }
                 catch (InvalidOperationException) { rejectedSale = true; }
-                Require(rejectedSale && Saved().GetItemCount(100002) == 5, "Bag sold an exchange-only quantum");
-                yield return PressVisibleWindowButton("BagQuantum");
-                Require(ButtonNamed("QuantumHero1") && !ButtonNamed("QuantumHero567") && !ButtonNamed("QuantumHero691") &&
-                    !ButtonNamed("QuantumHero2"), "Wrong class or faction in common exchange");
+                CampaignPlayerCheck.Require(rejectedSale && core.Saved().GetItemCount(100002) == 5, "Bag sold an exchange-only quantum");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("BagQuantum");
+                CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("QuantumHero1") && !CampaignPlayerCheck.ButtonNamed("QuantumHero567") && !CampaignPlayerCheck.ButtonNamed("QuantumHero691") &&
+                    !CampaignPlayerCheck.ButtonNamed("QuantumHero2"), "Wrong class or faction in common exchange");
                 yield return new WaitForSecondsRealtime(.4f);
-                yield return new WaitForEndOfFrame(); Capture("backpack-quantum-heroes.png");
-                yield return PressVisibleWindowButton("QuantumHero1");
-                yield return PressVisibleWindowButton("Back");
-                yield return PressVisibleWindowButton("QuantumHero1");
-                yield return PressVisibleWindowButton("ExchangePlus");
-                yield return PressVisibleWindowButton("ExchangePlus");
-                Require(SkillDetailText("QuantumSpent") == "×3" && SkillDetailText("QuantumReceived") == "×3",
+                yield return new WaitForEndOfFrame(); core.Capture("backpack-quantum-heroes.png");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("QuantumHero1");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("Back");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("QuantumHero1");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ExchangePlus");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ExchangePlus");
+                CampaignPlayerCheck.Require(CampaignCollectionSkillCheck.SkillDetailText("QuantumSpent") == "×3" && CampaignCollectionSkillCheck.SkillDetailText("QuantumReceived") == "×3",
                     "Incorrect exchange ratio");
                 yield return new WaitForSecondsRealtime(.42f);
-                yield return new WaitForEndOfFrame(); Capture("backpack-quantum-exchange.png");
-                var foreign = ProfileStores.OpenProgress(CampaignCatalog.Load(), folder);
-                var gold = Saved().coins;
-                yield return PressVisibleWindowButton("ConfirmQuantumExchange");
+                yield return new WaitForEndOfFrame(); core.Capture("backpack-quantum-exchange.png");
+                var foreign = ProfileStores.OpenProgress(CampaignCatalog.Load(), core.folder);
+                var gold = core.Saved().coins;
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ConfirmQuantumExchange");
                 var reward = GameObject.Find("ReceivedQuantum");
-                Require(reward && !reward.GetComponent<CanvasGroup>().blocksRaycasts, "Missing quantum reward animation");
+                CampaignPlayerCheck.Require(reward && !reward.GetComponent<CanvasGroup>().blocksRaycasts, "Missing quantum reward animation");
                 var origin = reward.transform.position;
                 yield return new WaitForSecondsRealtime(.18f);
-                Require(reward && Vector3.Distance(origin, reward.transform.position) > 1, "Received quantum did not move");
+                CampaignPlayerCheck.Require(reward && Vector3.Distance(origin, reward.transform.position) > 1, "Received quantum did not move");
                 yield return new WaitForSecondsRealtime(.85f);
-                Require(!reward, "Quantum reward animation did not finish");
-                Require(Saved().GetItemCount(100002) == 2 && Saved().GetItemCount(124) == 3 && Saved().coins == gold,
+                CampaignPlayerCheck.Require(!reward, "Quantum reward animation did not finish");
+                CampaignPlayerCheck.Require(core.Saved().GetItemCount(100002) == 2 && core.Saved().GetItemCount(124) == 3 && core.Saved().coins == gold,
                     "Paid incorrect amount or exchanged a different hero");
                 bool rejected = false;
-                try { foreign.ExchangeQuantum(100002, 1, 3, 5, 0); }
+                try { foreign.QuantumExchange.ExchangeQuantum(100002, 1, 3, 5, 0); }
                 catch (InvalidOperationException) { rejected = true; }
-                Require(rejected, "Accepted a repeated exchange");
-                yield return PressVisibleWindowButton("BagStack100023");
-                yield return PressVisibleWindowButton("BagQuantum");
-                Require(ButtonNamed("QuantumHero567") && !ButtonNamed("QuantumHero1") && !ButtonNamed("QuantumHero691"),
+                CampaignPlayerCheck.Require(rejected, "Accepted a repeated exchange");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("BagStack100023");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("BagQuantum");
+                CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("QuantumHero567") && !CampaignPlayerCheck.ButtonNamed("QuantumHero1") && !CampaignPlayerCheck.ButtonNamed("QuantumHero691"),
                     "Legendary exchange admitted the wrong class");
-                yield return PressVisibleWindowButton("QuantumHero567");
-                yield return PressVisibleWindowButton("ConfirmQuantumExchange");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("QuantumHero567");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ConfirmQuantumExchange");
             }
-            yield return PressVisibleWindowButton("BagStack124");
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("BagStack124");
             var shot = GameObject.Find("BagDetail").transform.Find("QuantumMask/StonePortrait").GetComponent<RawImage>();
-            Require(shot.texture && Saved().GetItemCount(124) == 3 && Saved().GetItemCount(1066) == 1 &&
-                Saved().GetItemCount(100023) == 0 && Saved().GetItemCount(100011) == 1 &&
-                Saved().GetItemCount(100002) == 2 && Saved().quantumExchangeRevision == 2,
+            CampaignPlayerCheck.Require(shot.texture && core.Saved().GetItemCount(124) == 3 && core.Saved().GetItemCount(1066) == 1 &&
+                core.Saved().GetItemCount(100023) == 0 && core.Saved().GetItemCount(100011) == 1 &&
+                core.Saved().GetItemCount(100002) == 2 && core.Saved().quantumExchangeRevision == 2,
                 "Personal quantum portrait, balance or revision lost on reopen");
-            yield return PressVisibleWindowButton("Back");
-            yield return AwaitButton("CityBag");
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("Back");
+            yield return CampaignPlayerCheck.AwaitButton("CityBag");
         }
     }
 }

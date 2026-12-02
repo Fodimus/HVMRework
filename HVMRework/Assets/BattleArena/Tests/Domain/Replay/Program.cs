@@ -137,7 +137,7 @@ internal static class VerifyReplays
         string id = (string)match["id"];
         var players = (JArray)match["players"];
         int version = players.Min(p => (int)p["rulesVersion"]);
-        var session = BattleSession.CreateArena(catalog, Party(players[0]), Party(players[1]),
+        var session = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, Party(players[0]), Party(players[1]),
             (uint)match["seed"], match.Value<int?>("timeoutSeconds") ?? 90, rulesVersion: version);
         var resourceTrace = new ResourceTrace(session, id, version, resources);
         for (int seat = 0; seat < 2; seat++)
@@ -189,8 +189,8 @@ internal static class VerifyReplays
                     // melee rating on lethal hits; the engine's recorded critical flag remains exact.
                     bool known=e.Projectile!=null || e.Target.IsAlive;
                     bool hostile=(e.Projectile?.EnemySide ?? e.Actor.CombatEnemySide)!=e.Target.CombatEnemySide;
-                    float chance=version<14 || !hostile ? 0 : BattleSession.CriticalChance(rating,coefficient,e.SkillId);
-                    critical.Add(string.Join("\t",id,version,session.CurrentTick,seat,e.Actor.UnitId,e.Target.UnitId,e.SkillId,
+                    float chance=version<14 || !hostile ? 0 : global::BattleArena.Combat.CriticalPart.CriticalChance(rating,coefficient,e.SkillId);
+                    critical.Add(string.Join("\t",id,version,session.ArenaBattle.CurrentTick,seat,e.Actor.UnitId,e.Target.UnitId,e.SkillId,
                         type==1 ? "physical" : "magical",e.IsCritical ? "critical" : "normal",e.Amount.ToString("R"),
                         known?rating.ToString("R"):"",coefficient.ToString("R"),known?chance.ToString("R"):""));
                     if(e.IsCritical){critSides.Add(seat);critTypes.Add(type);}
@@ -211,23 +211,23 @@ internal static class VerifyReplays
                 string result=echo ? "magic_echo" : e.Kind==BattleEventKind.Miss ? "miss" : "hit";
                 float hit=e.Projectile?.HitRating ?? e.Actor.GetAttribute("HIT");
                 float dodge=e.Target.GetAttribute("DODGE");
-                float chance=echo || version<13 ? 0f : BattleSession.PhysicalMissChance(hit,dodge);
+                float chance=echo || version<13 ? 0f : global::BattleArena.Combat.AccuracyPart.PhysicalMissChance(hit,dodge);
                 if (result=="miss")
                 {
                     if (chance<=0 || e.Amount!=0) throw new InvalidDataException("Invalid physical miss: "+id);
                     missed[side]++;
-                    if (e.SkillId==5780) jokerMisses.Add((session.CurrentTick,side,e.Target.Slot));
+                    if (e.SkillId==5780) jokerMisses.Add((session.ArenaBattle.CurrentTick,side,e.Target.Slot));
                 }
                 else if (echo)
                 {
-                    if (!jokerMisses.Remove((session.CurrentTick,side,e.Target.Slot)) || e.Amount<=0)
+                    if (!jokerMisses.Remove((session.ArenaBattle.CurrentTick,side,e.Target.Slot)) || e.Amount<=0)
                         throw new InvalidDataException("Joker magic damage without a matching miss: "+id);
                 }
                 else landed[side]++;
-                accuracy.Add(string.Join("\t",id,version,session.CurrentTick,side,e.Actor.UnitId,e.Target.UnitId,e.SkillId,
+                accuracy.Add(string.Join("\t",id,version,session.ArenaBattle.CurrentTick,side,e.Actor.UnitId,e.Target.UnitId,e.SkillId,
                     result,hit.ToString("R"),dodge.ToString("R"),chance.ToString("R"),e.Amount.ToString("R")));
             }
-            if (session.IsCampaignPet(e.Actor))
+            if (session.CompanionPart.IsCampaignPet(e.Actor))
             {
                 int seat = e.Actor.IsEnemy ? 1 : 0;
                 if (version < 11 || (version == 11 && (e.Actor.UnitId != 5110 || (e.SkillId > 0 && e.SkillId != 51101 && e.SkillId != 51102))))
@@ -239,7 +239,7 @@ internal static class VerifyReplays
                     if (e.Amount > 0) petDamageSkills.Add(e.SkillId);
                 }
                 if (version >= 12)
-                    companions.Add(string.Join("\t",id,session.CurrentTick,seat,e.Actor.UnitId,e.SkillId,e.Kind,
+                    companions.Add(string.Join("\t",id,session.ArenaBattle.CurrentTick,seat,e.Actor.UnitId,e.SkillId,e.Kind,
                         e.Target?.UnitId ?? 0,e.Amount.ToString("R"),e.IsPeriodic ? 1 : 0));
                 if ((e.SkillId == 51101 || e.SkillId == 51102) &&
                     (e.Kind == BattleEventKind.PetMineArmed || e.Kind == BattleEventKind.PetMineExploded || e.Kind == BattleEventKind.Damage))
@@ -251,7 +251,7 @@ internal static class VerifyReplays
                         if (role != 2) throw new InvalidDataException("Tank bonus hit a different role.");
                         tankSides.Add(seat);
                     }
-                    mines.Add(string.Join("\t", id, session.CurrentTick, seat, e.Kind, e.SkillId, e.Target.UnitId, role,e.Amount.ToString("R")));
+                    mines.Add(string.Join("\t", id, session.ArenaBattle.CurrentTick, seat, e.Kind, e.SkillId, e.Target.UnitId, role,e.Amount.ToString("R")));
                 }
             }
             if (e.Kind != BattleEventKind.PeriodicDamage) return;
@@ -259,7 +259,7 @@ internal static class VerifyReplays
             count++;
             actors.Add(e.Actor.IsEnemy);
             skills.Add(e.SkillId);
-            events.Add(string.Join("\t", id, session.CurrentTick, e.Actor.IsEnemy ? 1 : 0, e.SkillId, e.Actor.UnitId,
+            events.Add(string.Join("\t", id, session.ArenaBattle.CurrentTick, e.Actor.IsEnemy ? 1 : 0, e.SkillId, e.Actor.UnitId,
                 e.Target.UnitId, e.Amount.ToString("R"), e.Target.Health.ToString("R")));
         };
 
@@ -270,14 +270,14 @@ internal static class VerifyReplays
             for (int seat = 0; seat < choices.Count; seat++)
             {
                 int unitId = (int)choices[seat];
-                if (unitId != 0) session.QueueArenaUltimate(turn * 30L + 1, seat, unitId);
+                if (unitId != 0) session.ArenaBattle.QueueArenaUltimate(turn * 30L + 1, seat, unitId);
             }
-            session.AdvanceArenaTo(++turn * 30L);
+            session.ArenaBattle.AdvanceArenaTo(++turn * 30L);
         }
-        var winner = session.ArenaResult == ArenaBattleResult.Draw ? -1 :
-            session.ArenaResult == ArenaBattleResult.LeftVictory ? 0 : 1;
-        if (session.ArenaResult == ArenaBattleResult.Running || winner != (int)match["winnerSeat"] ||
-            session.ArenaStateHash() != (string)match["stateHash"]) throw new InvalidDataException("Outcome differs: " + id);
+        var winner = session.ArenaBattle.ArenaResult == ArenaBattleResult.Draw ? -1 :
+            session.ArenaBattle.ArenaResult == ArenaBattleResult.LeftVictory ? 0 : 1;
+        if (session.ArenaBattle.ArenaResult == ArenaBattleResult.Running || winner != (int)match["winnerSeat"] ||
+            session.ArenaBattle.ArenaStateHash() != (string)match["stateHash"]) throw new InvalidDataException("Outcome differs: " + id);
         if (version < 9 && count != 0) throw new InvalidDataException("Historical match applied periodic damage: " + id);
         if (match.Value<bool>("checkDualMines") && (primarySides.Count!=2 || tankSides.Count!=2))
             throw new InvalidDataException("Both teams must deal mine and tank bonus damage in " + id);
@@ -291,6 +291,6 @@ internal static class VerifyReplays
         var expected = match["periodicSkills"];
         if (expected != null && (!skills.SetEquals(expected.Select(s => (int)s)) || actors.Count != 2))
             throw new InvalidDataException("Periodic skill or team differs: " + id);
-        Console.WriteLine($"v{version} {id} turns={turn} ticks={count} teams={actors.Count} skills={string.Join(",",skills.OrderBy(s=>s))} hash={session.ArenaStateHash()}");
+        Console.WriteLine($"v{version} {id} turns={turn} ticks={count} teams={actors.Count} skills={string.Join(",",skills.OrderBy(s=>s))} hash={session.ArenaBattle.ArenaStateHash()}");
     }
 }

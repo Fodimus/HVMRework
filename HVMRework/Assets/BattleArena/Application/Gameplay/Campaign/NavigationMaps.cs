@@ -4,18 +4,22 @@ using UnityEngine;
 using BattleArena.Tables;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class PlayerJourneyNavigationMaps
     {
-        public Campaign.LandingMap landingMap;
-        public int mapChapter, mapDifficulty;
+
+        readonly PlayerJourney core;
+        internal PlayerJourneyNavigationMaps(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class NavigationMapsComponent
     {
+
+        readonly CampaignProgress core;
+        internal NavigationMapsComponent(CampaignProgress core) => this.core = core;
         public void RememberMap(Campaign.LandingMap map, int chapter, int difficulty)
         {
-            if (Profile.landingMap == map && Profile.mapChapter == chapter && Profile.mapDifficulty == difficulty) return;
-            Profile = store.Change(p =>
+            if (core.Profile.landingMap == map && core.Profile.mapChapter == chapter && core.Profile.mapDifficulty == difficulty) return;
+            core.Profile = core.store.Change(p =>
             {
                 p.landingMap = map;
                 p.mapChapter = chapter;

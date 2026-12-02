@@ -7,26 +7,28 @@ using BattleArena.Quests;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class IntroQuestProgressComponent
     {
-        public IntroQuestLedger introQuests;
+
+        readonly PlayerJourney core;
+        internal IntroQuestProgressComponent(PlayerJourney core) => this.core = core;
 
         internal IntroQuestLedger IntroLedger()
         {
-            if(introQuests?.initialized==true) return introQuests;
+            if(core.introQuests?.initialized==true) return core.introQuests;
             // Unity may deserialize a missing nested record as an object with zeroed fields.
-            var ledger=introQuests??new IntroQuestLedger();
+            var ledger=core.introQuests??new IntroQuestLedger();
             var catalog=IntroQuestCatalog.Load();
             int stoneTarget=catalog.Get(3).Target;
             // Old profiles retain proven individual stage victories and unspent personal stones.
-            if(completedStages!=null && completedStages.Count>0)
-                ledger.wins=Math.Min(catalog.Get(1).Target,completedStages.Distinct().Count(id=>CampaignCatalog.Load().TryGetStage(id,out _)));
-            if(items!=null)
-                foreach(var stack in items)
+            if(core.completedStages!=null && core.completedStages.Count>0)
+                ledger.wins=Math.Min(catalog.Get(1).Target,core.completedStages.Distinct().Count(id=>CampaignCatalog.Load().TryGetStage(id,out _)));
+            if(core.items!=null)
+                foreach(var stack in core.items)
                     if(stack.count>0 && ItemCatalog.Load().TryGetItem(stack.id,out var item) && item.Category==4)
                         ledger.stones+= (int)Math.Min(stoneTarget-ledger.stones,stack.count);
             ledger.initialized=true;
-            return introQuests=ledger;
+            return core.introQuests=ledger;
         }
 
         public int OpenIntroGroup()
@@ -43,9 +45,9 @@ namespace BattleArena.Progression
             var ledger=IntroLedger();
             int value=q.Id switch
             {
-                1=>ledger.wins, 3=>ledger.stones, 4=>SkillPurchasesForQuests(),
-                7=>ledger.energySpent, 9=>ledger.dungeonBattles, 11=>ledger.arenaChestsOpened, 12=>completedStages?.Contains(q.StageId)==true ? 1 : 0,
-                14=>ledger.goldSpent, 16=>teamLevel, 22=>ledger.gemsSpent, _=>0
+                1=>ledger.wins, 3=>ledger.stones, 4=>core.HeroQuestProgress.SkillPurchasesForQuests(),
+                7=>ledger.energySpent, 9=>ledger.dungeonBattles, 11=>ledger.arenaChestsOpened, 12=>core.completedStages?.Contains(q.StageId)==true ? 1 : 0,
+                14=>ledger.goldSpent, 16=>core.teamLevel, 22=>ledger.gemsSpent, _=>0
             };
             return Math.Min(q.Target,Math.Max(0,value));
         }
@@ -96,21 +98,24 @@ namespace BattleArena.Progression
         }
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class IntroQuestProgress
     {
+
+        readonly CampaignProgress core;
+        internal IntroQuestProgress(CampaignProgress core) => this.core = core;
         public bool ClaimIntroQuest(int id)
         {
             var q=IntroQuestCatalog.Load().Get(id);
             bool credited=false;
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
-                var ledger=p.IntroLedger();
+                var ledger=p.IntroQuestProgressComponent.IntroLedger();
                 if(ledger.claimed?.Contains(id)==true) return;
-                if(Pending(p)) throw new InvalidOperationException("Сначала завершите текущий бой.");
-                if(!q.Supported || q.Group>p.OpenIntroGroup() || p.IntroTaskProgress(q)<q.Target)
+                if(CampaignProgress.Pending(p)) throw new InvalidOperationException("Сначала завершите текущий бой.");
+                if(!q.Supported || q.Group>p.IntroQuestProgressComponent.OpenIntroGroup() || p.IntroQuestProgressComponent.IntroTaskProgress(q)<q.Target)
                     throw new InvalidOperationException("Условия вступительной задачи ещё не выполнены.");
                 p.coins=checked(p.coins+q.Gold);
-                GrantTeamExperience(p,q.Experience);
+                core.GrantTeamExperience(p,q.Experience);
                 ledger.points=checked(ledger.points+q.Points);
                 (ledger.claimed??=new List<int>()).Add(id);
                 credited=true;

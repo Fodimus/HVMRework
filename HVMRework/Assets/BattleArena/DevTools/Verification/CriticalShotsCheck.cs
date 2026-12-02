@@ -28,7 +28,7 @@ namespace BattleArena.Verification
                 } } };
                 var opponents = new ArenaParty { Members = new[] {1,2,4,8,45}.Select(id =>
                     new ArenaMember { UnitId=id, Level=90, Stars=2, Rank=1 }).ToArray() };
-                Battle = BattleSession.CreateArena(catalog, mirror?opponents:caster, mirror?caster:opponents,
+                Battle = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, mirror?opponents:caster, mirror?caster:opponents,
                     seed, healthMultiplier:100, rulesVersion:version);
                 Caster = (mirror?Battle.Enemies:Battle.Heroes)[0];
                 Targets = (mirror?Battle.Heroes:Battle.Enemies).OrderBy(t=>t.MaxHealth).ToArray();
@@ -40,7 +40,7 @@ namespace BattleArena.Verification
                     target.PositionX=mirror?-200:200; target.PositionY=0; target.StunRemaining=99;
                     target.Health=20000+i;
                 }
-                Battle.EventRaised+=e=>{if(e.Actor==Caster) Trace.Add((Battle.CurrentTick,e));};
+                Battle.EventRaised+=e=>{if(e.Actor==Caster) Trace.Add((Battle.ArenaBattle.CurrentTick,e));};
             }
 
             public (long Tick, BattleEvent Event)[] Events(BattleEventKind kind,int id) =>
@@ -49,8 +49,8 @@ namespace BattleArena.Verification
             public void Ultimate()
             {
                 Caster.CastTime=0; Caster.Energy=Caster.MaxEnergy; Caster.UltimateTimer=0;
-                Require(Battle.QueueArenaUltimate(Battle.CurrentTick+1,Caster.IsEnemy?1:0,550),"manual command");
-                Battle.AdvanceArenaTo(Battle.CurrentTick+120);
+                Require(Battle.ArenaBattle.QueueArenaUltimate(Battle.ArenaBattle.CurrentTick+1,Caster.IsEnemy?1:0,550),"manual command");
+                Battle.ArenaBattle.AdvanceArenaTo(Battle.ArenaBattle.CurrentTick+120);
             }
         }
 
@@ -73,10 +73,10 @@ namespace BattleArena.Verification
                     run.Targets.Last().Health/run.Targets.Last().MaxHealth,"absolute versus relative HP fixture");
             // Out-of-range fighters have strictly more attractive HP and must be skipped.
             var outside=run.Targets[2]; outside.PositionX=900; outside.Health=priest?1:outside.MaxHealth;
-            run.Battle.AdvanceArenaTo(1);
+            run.Battle.ArenaBattle.AdvanceArenaTo(1);
             Require(run.Events(BattleEventKind.Attack,id).Single().Event.Target==expected &&
                     caster.Energy==(priest?290:150),"selection and energy "+id);
-            run.Battle.AdvanceArenaTo(31);
+            run.Battle.ArenaBattle.AdvanceArenaTo(31);
             Require(run.Events(BattleEventKind.Damage,id).Length==0,"wind-up "+id);
             if (priest)
             {
@@ -84,7 +84,7 @@ namespace BattleArena.Verification
                 Require(launch.Tick==31 && launch.Event.Projectile.Target==expected,"flight launch at action mark");
                 expected.PositionX*=1.25f;
             }
-            run.Battle.AdvanceArenaTo(80);
+            run.Battle.ArenaBattle.AdvanceArenaTo(80);
             var hit=run.Events(BattleEventKind.Damage,id).Single();
             critical=hit.Event.IsCritical;
             float power=10+(priest?20:30)*(level-1)+caster.Attack;
@@ -98,7 +98,7 @@ namespace BattleArena.Verification
 
         public static void Run(FighterCatalog catalog)
         {
-            Require(BattleSession.CriticalChance(0,100,5823)==1 && BattleSession.CriticalChance(0,100,5502)==.75f,
+            Require(global::BattleArena.Combat.CriticalPart.CriticalChance(0,100,5823)==1 && global::BattleArena.Combat.CriticalPart.CriticalChance(0,100,5502)==.75f,
                 "special critical probabilities");
             foreach(bool mirror in new[]{false,true})
             {
@@ -109,10 +109,10 @@ namespace BattleArena.Verification
                 Require(variants.Count==2,"ordinary and critical cartridge");
             }
             var cancelled=new Fixture(catalog,582,7,21,41);
-            cancelled.Battle.AdvanceArenaTo(31);
+            cancelled.Battle.ArenaBattle.AdvanceArenaTo(31);
             cancelled.Targets[0].CharmRemaining=10;
-            cancelled.Battle.AdvanceArenaTo(90);
-            Require(!cancelled.Battle.Projectiles.Any() && !cancelled.Events(BattleEventKind.Damage,5823).Any(),"invalid flight target");
+            cancelled.Battle.ArenaBattle.AdvanceArenaTo(90);
+            Require(!cancelled.Battle.ProjectilesPartComponent.Projectiles.Any() && !cancelled.Events(BattleEventKind.Damage,5823).Any(),"invalid flight target");
             foreach(var args in new[]{(582,3,21,41),(582,4,20,0),(550,1,1,0)})
             {
                 var locked=new Fixture(catalog,args.Item1,args.Item2,args.Item3,args.Item4);
@@ -130,7 +130,7 @@ namespace BattleArena.Verification
             foreach(var auto in finisher.Caster.AutomaticAbilities) auto.CooldownRemaining=99;
             foreach(var target in finisher.Targets) target.Health=1;
             finisher.Ultimate();
-            Require(finisher.Caster.CatSpyFinishes==3 && finisher.Events(BattleEventKind.Death,5500).Length==3,
+            Require(finisher.Caster.BattleSessionCriticalShots.CatSpyFinishes==3 && finisher.Events(BattleEventKind.Death,5500).Length==3,
                 "three manual kills and living retargets");
             foreach(var target in finisher.Targets.Where(t=>t.IsAlive)) target.Health=target.MaxHealth;
             finisher.Ultimate();
@@ -144,11 +144,11 @@ namespace BattleArena.Verification
             Require(finisher.Events(BattleEventKind.Damage,5500).Length==6,"three further contacts");
             foreach(var target in finisher.Targets.Where(t=>t.IsAlive)) target.Health=1;
             finisher.Ultimate();
-            Require(finisher.Caster.CatSpyFinishes==3 && finisher.Events(BattleEventKind.Death,5500).Length==5,"cap after five kills");
+            Require(finisher.Caster.BattleSessionCriticalShots.CatSpyFinishes==3 && finisher.Events(BattleEventKind.Death,5500).Length==5,"cap after five kills");
             var unrelated=new Fixture(catalog,550,12,1,61);
             foreach(var target in unrelated.Targets) target.Health=1;
-            unrelated.Battle.AdvanceArenaTo(60);
-            Require(unrelated.Events(BattleEventKind.Death,5502).Length==1 && unrelated.Caster.CatSpyFinishes==0,
+            unrelated.Battle.ArenaBattle.AdvanceArenaTo(60);
+            Require(unrelated.Events(BattleEventKind.Death,5502).Length==1 && unrelated.Caster.BattleSessionCriticalShots.CatSpyFinishes==0,
                 "cartridge kills do not stack triple shot");
         }
     }

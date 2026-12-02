@@ -28,8 +28,8 @@ namespace BattleArena
         internal Task PublishDungeonRecordIfEarned()
         {
             var p=core.progress.Profile;
-            return p.DungeonClearedThrough>0
-                ? core.CampaignArena.OnlineClient.PublishDungeonRecord(p.DungeonClearedThrough+1,p.teamLevel)
+            return p.DungeonProgressComponent.DungeonClearedThrough>0
+                ? core.CampaignArena.OnlineClient.DungeonLeaderboardClient.PublishDungeonRecord(p.DungeonProgressComponent.DungeonClearedThrough+1,p.teamLevel)
                 : Task.CompletedTask;
         }
 
@@ -60,7 +60,7 @@ namespace BattleArena
                         await core.CampaignArena.OnlineClient.Register(registrationName.Trim());
                     }
                     await PublishDungeonRecordIfEarned();
-                    var standings=await core.CampaignArena.OnlineClient.DungeonLeaders();
+                    var standings=await core.CampaignArena.OnlineClient.DungeonLeaderboardClient.DungeonLeaders();
                     if (generation!=dungeonLeaderboardGeneration || core.current!=CampaignGameScreen.DungeonLeaders) return;
                     dungeonStandings=standings;
                 }

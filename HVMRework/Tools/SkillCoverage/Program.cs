@@ -39,15 +39,15 @@ class Program
     {
         if (route != "basic" && route != "manual" && route != "automatic") return route;
         if (skill.Id == BattleSession.EnchantressVolley) return "five_shot_critical_volley";
-          if (BattleSession.IsEarlyHomingSkill(skill.Id)) return "aimed_projectile";
-          if (BattleSession.IsInterruptStrike(skill.Id)) return "area_attack_interrupt";
+          if (ProjectilesPartComponent.IsEarlyHomingSkill(skill.Id)) return "aimed_projectile";
+          if (StunningStrikesPart.IsInterruptStrike(skill.Id)) return "area_attack_interrupt";
         if (skill.Id==5502 || skill.Id==5823) return "targeted_critical_shot";
-        if (BattleSession.IsSingleLinkSpell(skill.Id)) return "single_link_impact";
-        if (BattleSession.IsPiercingSpell(skill.Id)) return "piercing_projectile";
-        if (BattleSession.IsStunningStrike(skill.Id)) return skill.Id==502 ? "area_stun" : "stun_and_knockback";
+        if (SingleLinkSpellsPart.IsSingleLinkSpell(skill.Id)) return "single_link_impact";
+        if (PiercingPart.IsPiercingSpell(skill.Id)) return "piercing_projectile";
+        if (StunningStrikesPart.IsStunningStrike(skill.Id)) return skill.Id==502 ? "area_stun" : "stun_and_knockback";
         if (PeriodicEffectCatalog.TryGet(unitId, skill.Id, out var periodic))
             return periodic.HasDirectHit ? "direct_and_periodic_damage" : "periodic_damage";
-        if (NamedImpacts.Contains(skill.Id) || BattleSession.IsKnockbackStrike(skill.Id)) return "named_impact";
+        if (NamedImpacts.Contains(skill.Id) || KnockbackPart.IsKnockbackStrike(skill.Id)) return "named_impact";
         var fields = skill.Fields;
         int damage = (int)fields.Number("damage_type");
         if (ControlBuffs.Contains((int)fields.Number("buff_id"))) return "known_buff";
@@ -92,16 +92,16 @@ class Program
                 if (skill.Id == fighter.BasicSkillId) route = "basic";
                 else if (actor.UltimateSkillId == skill.Id) route = "manual";
                 else if (automatic.Contains(skill.Id)) route = "automatic";
-                else if (BattleSession.TryGetUltimateInjury(fighter.UnitId,actor.UltimateSkillId,out var injury) &&
+                else if (UltimateInjuryPart.TryGetUltimateInjury(fighter.UnitId,actor.UltimateSkillId,out var injury) &&
                     injury==skill.Id && actor.TryGetAbility(injury,out var learned) && learned.Level>=61)
                     route = "ultimate_periodic_injury";
-                else if (BattleSession.TryGetUltimateDamageModifier(fighter.UnitId, actor.UltimateSkillId, out var modifier) &&
+                else if (UltimateDamageModifiersPart.TryGetUltimateDamageModifier(fighter.UnitId, actor.UltimateSkillId, out var modifier) &&
                     modifier == skill.Id && actor.TryGetAbility(modifier, out var upgrade) && upgrade.Level >= 61)
                     route = "ultimate_defense_bypass";
                 else if (BattlePersonalPassives.Supports(skill, assignment,BattleSession.CurrentRulesVersion) && actor.TryGetAbility(skill.Id, out _)) route = "personal_stat";
-                else if (BattleSession.SupportsEncounterAura(skill, assignment) && actor.TryGetAbility(skill.Id, out _)) route = "aura";
-                else if (BattleSession.SupportsHostileAura(skill, assignment, BattleSession.CurrentRulesVersion) && actor.TryGetAbility(skill.Id, out _)) route = "hostile_aura";
-                else if (BattleSession.SupportsDeathEffect(skill, assignment, BattleSession.CurrentRulesVersion) && actor.DeathEffect?.Ability.SkillId == skill.Id) route = "death_effect";
+                else if (AurasPart.SupportsEncounterAura(skill, assignment) && actor.TryGetAbility(skill.Id, out _)) route = "aura";
+                else if (HostileAurasPart.SupportsHostileAura(skill, assignment, BattleSession.CurrentRulesVersion) && actor.TryGetAbility(skill.Id, out _)) route = "hostile_aura";
+                else if (DeathEffectsPart.SupportsDeathEffect(skill, assignment, BattleSession.CurrentRulesVersion) && actor.DeathEffect?.Ability.SkillId == skill.Id) route = "death_effect";
                 else if (skill.Id==5554 && actor.TryGetAbility(skill.Id,out var renewal) &&
                     renewal.Number("script_args[1]")>0 && renewal.Number("base_value")>0) route="personal_energy_recovery";
                 else if (fighter.UnitId==578 && skill.Id==5785 && actor.TryGetAbility(skill.Id,out _)) route="physical_miss_support";
@@ -120,9 +120,9 @@ class Program
                     route=="basic" && companions.ContainsKey(skill.Id) ? "companion_basic" :
                     skill.Id==5780 ? "joker_physical_burst" :
                     skill.Id==6964 && route=="hostile_aura" && actor.RecipientAura!=null ? "enemy_heal_mod_and_light_ally_life_steal" :
-                    route=="aura" && actor.RecipientAura!=null && BattleSession.TryGetFactionAura(skill.Id,out _,out _,out _)
+                    route=="aura" && actor.RecipientAura!=null && FactionAurasPart.TryGetFactionAura(skill.Id,out _,out _,out _)
                         ? "faction_ally_and_other_ally" :
-                    route=="aura" && BattleSession.TryGetAllianceAura(skill.Id,out var allianceTag,out _)
+                    route=="aura" && AllianceAurasPart.TryGetAllianceAura(skill.Id,out var allianceTag,out _)
                         ? (allianceTag.Length==0 ? "all_allies_stat_aura" : "tag_only_ally_stat_aura") :
                     ImpactComponent(fighter.UnitId,skill,route)));
             }

@@ -2,27 +2,28 @@ using System;
 using System.Linq;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class HeroQuestProgress
     {
-        public int questSkillPurchases;
-        public bool questSkillPurchasesInitialized;
+
+        readonly PlayerJourney core;
+        internal HeroQuestProgress(PlayerJourney core) => this.core = core;
 
         // Called immediately after the purchased level is written, inside the same save transaction.
         public void RecordQuestSkillPurchase()
         {
-            questSkillPurchases = questSkillPurchasesInitialized
-                ? checked(questSkillPurchases + 1)
+            core.questSkillPurchases = core.questSkillPurchasesInitialized
+                ? checked(core.questSkillPurchases + 1)
                 : Math.Max(1, KnownSkillPurchases());
-            questSkillPurchasesInitialized = true;
+            core.questSkillPurchasesInitialized = true;
         }
 
         internal int SkillPurchasesForQuests() =>
-            questSkillPurchasesInitialized ? questSkillPurchases : KnownSkillPurchases();
+            core.questSkillPurchasesInitialized ? core.questSkillPurchases : KnownSkillPurchases();
 
-        private int KnownSkillPurchases()
+        internal int KnownSkillPurchases()
         {
             int count = 0;
-            foreach (var hero in heroes)
+            foreach (var hero in core.heroes)
             {
                 if (hero.trainedSkills == null || hero.trainedSkills.Count == 0 ||
                     !FighterCatalog.Load().TryGetFighter(hero.unitId, out var fighter)) continue;

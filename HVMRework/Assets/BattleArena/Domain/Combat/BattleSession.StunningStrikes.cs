@@ -1,7 +1,10 @@
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class StunningStrikesPart
     {
+
+        readonly BattleSession core;
+        internal StunningStrikesPart(BattleSession core) => this.core = core;
         internal static bool IsStunningStrike(int skillId) => skillId==502 || skillId==563;
 
         internal static bool IsInterruptStrike(int skillId)
@@ -17,15 +20,15 @@ namespace BattleArena.Combat
 
         // Contact, damage, targeting and wave cleanup follow the existing shared pipeline.
         // The rank-four Champion slot only grows damage; its level probe stays at one.
-        bool ApplyStunningStrike(Impact impact, BattleFighter target, BattleAbility ability, bool immune)
+        internal bool ApplyStunningStrike(Impact impact, BattleFighter target, BattleAbility ability, bool immune)
         {
             int skillId = impact.skill.Id;
-            bool stunning = IsStunningStrike(skillId) && (arena == null || arena.RulesVersion >= 24);
-            bool interrupt = IsInterruptStrike(skillId) && (arena == null || arena.RulesVersion >= 27);
+            bool stunning = IsStunningStrike(skillId) && (core.arena == null || core.arena.RulesVersion >= 24);
+            bool interrupt = IsInterruptStrike(skillId) && (core.arena == null || core.arena.RulesVersion >= 27);
             if (!stunning && !interrupt) return false;
             if (immune) return true;
-            ApplyControl(impact,target,ability);
-            if (impact.skill.Id==563) BeginDisplacement(impact,target);
+            core.ApplyControl(impact,target,ability);
+            if (impact.skill.Id==563) core.KnockbackPart.BeginDisplacement(impact,target);
             return true;
         }
     }

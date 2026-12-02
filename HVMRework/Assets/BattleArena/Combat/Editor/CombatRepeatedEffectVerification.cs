@@ -39,7 +39,7 @@ namespace BattleArena.Combat.Editor
             };
             var team = new ArenaParty { Members = new[] { Member(646, 6460, level), Member(2) } };
             var opposition = new ArenaParty { Members = new[] { Member(1, 10, 5), Member(4), Member(45) } };
-            var battle = BattleSession.CreateArena(catalog, side == 0 ? team : opposition,
+            var battle = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, side == 0 ? team : opposition,
                 side == 0 ? opposition : team, 7, 90, 10);
             var friends = side == 0 ? battle.Heroes : battle.Enemies;
             var opponents = side == 0 ? battle.Enemies : battle.Heroes;
@@ -50,7 +50,7 @@ namespace BattleArena.Combat.Editor
                 Set(fighter, nameof(fighter.StunRemaining), 80);
                 Set(fighter, nameof(fighter.PositionY), 0);
             }
-            battle.AdvanceArenaTo(151);
+            battle.ArenaBattle.AdvanceArenaTo(151);
             Set(actor, nameof(actor.PositionX), 0);
             Set(actor, nameof(actor.StunRemaining), 0);
             Set(actor, nameof(actor.Energy), actor.MaxEnergy);
@@ -67,7 +67,7 @@ namespace BattleArena.Combat.Editor
                 [opponents[0]] = new List<long>(),
                 [opponents[1]] = new List<long>()
             };
-            long cast = battle.CurrentTick + 1;
+            long cast = battle.ArenaBattle.CurrentTick + 1;
             bool interrupted = false;
             battle.EventRaised += e =>
             {
@@ -77,16 +77,16 @@ namespace BattleArena.Combat.Editor
                 if (e.Kind == BattleEventKind.Heal)
                 {
                     Require(e.Target == actor, "only the caster is healed");
-                    result.HealingTicks.Add(battle.CurrentTick - cast);
+                    result.HealingTicks.Add(battle.ArenaBattle.CurrentTick - cast);
                     result.Healing.Add(e.Amount);
                 }
                 if (e.Kind != BattleEventKind.Damage) return;
                 Require(e.Target == opponents[0] || e.Target == opponents[1], "side and radius");
-                damageTicks[e.Target].Add(battle.CurrentTick - cast);
+                damageTicks[e.Target].Add(battle.ArenaBattle.CurrentTick - cast);
                 result.Damage.Add(e.Amount);
             };
-            Require(actor.CanUseUltimate && battle.QueueArenaUltimate(cast, side, 646), "normal manual command");
-            battle.AdvanceArenaTo(cast + 1);
+            Require(actor.CanUseUltimate && battle.ArenaBattle.QueueArenaUltimate(cast, side, 646), "normal manual command");
+            battle.ArenaBattle.AdvanceArenaTo(cast + 1);
             if (moveAway)
             {
                 Set(opponents[0], nameof(actor.PositionX), 250);
@@ -94,14 +94,14 @@ namespace BattleArena.Combat.Editor
             }
             if (interrupt)
             {
-                battle.AdvanceArenaTo(cast + 40);
+                battle.ArenaBattle.AdvanceArenaTo(cast + 40);
                 var thunder = opponents[0];
                 Set(thunder, nameof(actor.StunRemaining), 0);
                 Set(thunder, nameof(actor.Energy), thunder.MaxEnergy);
-                Require(thunder.CanUseUltimate && battle.QueueArenaUltimate(cast + 41, 1 - side, 1),
+                Require(thunder.CanUseUltimate && battle.ArenaBattle.QueueArenaUltimate(cast + 41, 1 - side, 1),
                     "Thunder's interrupt command");
             }
-            battle.AdvanceArenaTo(cast + 100);
+            battle.ArenaBattle.AdvanceArenaTo(cast + 100);
             Require(!interrupt || interrupted, "paladin actually received Thunder's stun");
             long[] ticks = moveAway ? Array.Empty<long>() : interrupt ? new long[] { 57 } : new long[] { 57, 75, 93 };
             Require(result.HealingTicks.SequenceEqual(ticks), "the three published hit markers or their cancellation");

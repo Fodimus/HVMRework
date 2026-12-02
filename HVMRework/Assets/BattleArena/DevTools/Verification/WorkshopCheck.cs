@@ -30,7 +30,7 @@ namespace BattleArena.Verification
                 var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(campaign,30, BattleArena.Infrastructure.ProfileStores.Now));
                 store.Change(p=>{p.workshopCreatedAt=start;p.coins=340000;p.gems=80;});
                 var service=ProfileStores.OpenProgress(campaign,folder);
-                var cards=service.GetWorkshop(start);
+                var cards=service.WorkshopProgress.GetWorkshop(start);
                 Check(cards.Select(c=>c.Offer.ChestId).SequenceEqual(new[]{1,2,45}) &&
                     cards.Select(c=>c.NextFree-start).SequenceEqual(new long[]{3600,172800,7200}),"Initial timers and three chests");
                 var featured=cards[2].FeaturedHeroes;
@@ -43,41 +43,41 @@ namespace BattleArena.Verification
                     Check(rolls.Where(r=>!allowed.Contains(r.itemId)).Sum(r=>r.amount)==30,"Three stacks of ten ordinary quanta");
                 }
                 string token=Guid.NewGuid().ToString("N");
-                Reject(()=>service.OpenWorkshopChestAt(1,1,true,0,1,token,start+3599));
-                Reject(()=>service.OpenWorkshopChestAt(2,10,false,1800000,1,token,start));
-                var free=service.OpenWorkshopChestAt(1,1,true,0,1,token,start+3600);
+                Reject(()=>service.WorkshopProgress.OpenWorkshopChestAt(1,1,true,0,1,token,start+3599));
+                Reject(()=>service.WorkshopProgress.OpenWorkshopChestAt(2,10,false,1800000,1,token,start));
+                var free=service.WorkshopProgress.OpenWorkshopChestAt(1,1,true,0,1,token,start+3600);
                 Check(free.price==0 && free.rewards.Count>0 && service.Profile.coins==340000,"Free opening");
-                Reject(()=>service.OpenWorkshopChestAt(1,1,true,0,1,Guid.NewGuid().ToString("N"),start+3601));
+                Reject(()=>service.WorkshopProgress.OpenWorkshopChestAt(1,1,true,0,1,Guid.NewGuid().ToString("N"),start+3601));
                 var peer=ProfileStores.OpenProgress(campaign,folder);
-                var again=peer.OpenWorkshopChestAt(1,1,true,0,1,token,start+3700);
+                var again=peer.WorkshopProgress.OpenWorkshopChestAt(1,1,true,0,1,token,start+3700);
                 Check(again.id==free.id && peer.Profile.workshopReceipts.Count==1,"Reopened confirmation");
-                Reject(()=>peer.OpenWorkshopChestAt(1,10,false,135000,1,token,start+3700));
-                Reject(()=>peer.OpenWorkshopChestAt(1,1,false,15000,1,Guid.NewGuid().ToString("N"),start+3500));
-                Reject(()=>peer.OpenWorkshopChestAt(1,10,false,150000,1,Guid.NewGuid().ToString("N"),start+3701));
-                var pack=peer.OpenWorkshopChestAt(1,10,false,135000,1,Guid.NewGuid().ToString("N"),start+3701);
+                Reject(()=>peer.WorkshopProgress.OpenWorkshopChestAt(1,10,false,135000,1,token,start+3700));
+                Reject(()=>peer.WorkshopProgress.OpenWorkshopChestAt(1,1,false,15000,1,Guid.NewGuid().ToString("N"),start+3500));
+                Reject(()=>peer.WorkshopProgress.OpenWorkshopChestAt(1,10,false,150000,1,Guid.NewGuid().ToString("N"),start+3701));
+                var pack=peer.WorkshopProgress.OpenWorkshopChestAt(1,10,false,135000,1,Guid.NewGuid().ToString("N"),start+3701);
                 Check(peer.Profile.coins==205000 && pack.count==10 && peer.Profile.dailyQuests.Progress(DailyQuestCatalog.WorkshopChests)==5,
                     "Pack price, ten opening draws and five-quest cap");
-                peer.RememberWorkshopLeague(2,20);
-                service.RememberWorkshopLeague(1,19);
+                peer.WorkshopProgress.RememberWorkshopLeague(2,20);
+                service.WorkshopProgress.RememberWorkshopLeague(1,19);
                 Check(service.Profile.workshopLeague==2,"Older arena response replaced the current level");
-                Reject(()=>peer.OpenWorkshopChestAt(2,1,false,200000,1,Guid.NewGuid().ToString("N"),start+3702));
-                var fee=peer.GetWorkshop(start+3703).First(c=>c.Offer.ChestId==2);
-                peer.OpenWorkshopChestAt(2,1,false,fee.Offer.Price(fee.Level,false),fee.Level,Guid.NewGuid().ToString("N"),start+3703);
+                Reject(()=>peer.WorkshopProgress.OpenWorkshopChestAt(2,1,false,200000,1,Guid.NewGuid().ToString("N"),start+3702));
+                var fee=peer.WorkshopProgress.GetWorkshop(start+3703).First(c=>c.Offer.ChestId==2);
+                peer.WorkshopProgress.OpenWorkshopChestAt(2,1,false,fee.Offer.Price(fee.Level,false),fee.Level,Guid.NewGuid().ToString("N"),start+3703);
                 Check(peer.Profile.coins==205000-fee.Offer.Price(fee.Level,false),"Repriced bronze");
                 var saved=store.Load();
                 Check(saved.workshopReceipts.Count==3 && saved.workshopStock.Single().nextFree==start+7200,"Persisted free clock and payments");
                 for (int hour=2;hour<=5;hour++)
                 {
                     long due=start+hour*3600L;
-                    var iron=peer.GetWorkshop(due).Single(c=>c.Offer.ChestId==1);
+                    var iron=peer.WorkshopProgress.GetWorkshop(due).Single(c=>c.Offer.ChestId==1);
                     Check(iron.FreeReady(due) && iron.FreeLeft==6-hour,"Remaining daily iron openings");
-                    peer.OpenWorkshopChestAt(1,1,true,0,iron.Level,Guid.NewGuid().ToString("N"),due);
+                    peer.WorkshopProgress.OpenWorkshopChestAt(1,1,true,0,iron.Level,Guid.NewGuid().ToString("N"),due);
                 }
-                var exhausted=peer.GetWorkshop(start+6*3600)[0];
+                var exhausted=peer.WorkshopProgress.GetWorkshop(start+6*3600)[0];
                 Check(exhausted.FreeLeft==0 && !exhausted.FreeReady(start+6*3600) && exhausted.NextFree==start+86400,
                     "A sixth free iron chest was available on the same day");
-                Reject(()=>peer.OpenWorkshopChestAt(1,1,true,0,exhausted.Level,Guid.NewGuid().ToString("N"),start+6*3600));
-                var tomorrow=peer.GetWorkshop(start+86400)[0];
+                Reject(()=>peer.WorkshopProgress.OpenWorkshopChestAt(1,1,true,0,exhausted.Level,Guid.NewGuid().ToString("N"),start+6*3600));
+                var tomorrow=peer.WorkshopProgress.GetWorkshop(start+86400)[0];
                 Check(tomorrow.FreeLeft==5 && tomorrow.FreeReady(start+86400),"Free iron openings did not reset");
                 return "Three workshops, league-one loot, free cooldown, pack of ten, quest cap, two callers and persisted prices";
             }

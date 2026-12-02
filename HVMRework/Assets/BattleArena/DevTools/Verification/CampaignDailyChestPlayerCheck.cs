@@ -13,14 +13,17 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignDailyChestPlayerCheck
     {
-        void PrepareDailyChestPlayerCheck()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignDailyChestPlayerCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareDailyChestPlayerCheck()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            Require(catalog.TryGetStage(1, out var stage), "Missing first campaign stage.");
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now));
+            CampaignPlayerCheck.Require(catalog.TryGetStage(1, out var stage), "Missing first campaign stage.");
+            var store = ProfileStores.OpenJourney(core.folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
                 p.teamLevel = p.teamRewardClaimedThrough = p.teamRewardEarnedThrough = 25;
@@ -34,7 +37,7 @@ namespace BattleArena.Verification
                     new BossRaidChest { chestId=2, count=2 }, new BossRaidChest { chestId=3, count=3 }
                 };
             });
-            var service = ProfileStores.OpenProgress(catalog, folder);
+            var service = ProfileStores.OpenProgress(catalog, core.folder);
             for (int i = 0; i < 10; i++)
             {
                 var fight = service.Enter(stage);
@@ -43,53 +46,53 @@ namespace BattleArena.Verification
             }
             foreach (int id in new[] { 20001, 20002 })
             {
-                var ticket = service.EnterTimePortal(id);
-                service.FinishTimePortal(id, ticket.token, true);
+                var ticket = service.TimePortalProgress.EnterTimePortal(id);
+                service.TimePortalProgress.FinishTimePortal(id, ticket.token, true);
             }
             foreach (int id in new[] { 20003, 20004, 20005 })
             {
-                var ticket = service.EnterTrial(id);
-                service.FinishTrial(id, ticket.token, true);
+                var ticket = service.TrialPortalProgress.EnterTrial(id);
+                service.TrialPortalProgress.FinishTrial(id, ticket.token, true);
             }
         }
 
-        IEnumerator RunDailyChestPlayerCheck()
+        internal IEnumerator RunDailyChestPlayerCheck()
         {
-            bool opening = checkMode == "daily-chest-open";
-            var service = ProfileStores.OpenProgress(CampaignCatalog.Load(), folder);
-            string proof = Path.Combine(folder, "daily-chest-paid.txt");
-            yield return AwaitButton("Quests");
+            bool opening = core.checkMode == "daily-chest-open";
+            var service = ProfileStores.OpenProgress(CampaignCatalog.Load(), core.folder);
+            string proof = Path.Combine(core.folder, "daily-chest-paid.txt");
+            yield return CampaignPlayerCheck.AwaitButton("Quests");
             if (opening)
             {
-                yield return PressVisibleWindowButton("Collection");
-                yield return PressVisibleWindowButton("CollectionHero1");
-                yield return PressVisibleWindowButton("TrainHeroSkill10");
-                Require(Saved().dailyQuests.skillPurchases == 10, "Tenth paid skill purchase was not saved.");
-                yield return PressVisibleWindowButton("Back");
-                yield return PressVisibleWindowButton("Back");
-                yield return AwaitButton("Quests");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("Collection");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("CollectionHero1");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("TrainHeroSkill10");
+                CampaignPlayerCheck.Require(core.Saved().dailyQuests.skillPurchases == 10, "Tenth paid skill purchase was not saved.");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("Back");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("Back");
+                yield return CampaignPlayerCheck.AwaitButton("Quests");
             }
-            Click("Quests"); yield return AwaitButton("DailyQuestTab");
-            Click("DailyQuestTab"); yield return null;
-            var board = service.GetDailyChestBoard();
-            Require(board.SetId == 3 && board.Day == 20786 && board.Milestones.Length == 3,
+            CampaignPlayerCheck.Click("Quests"); yield return CampaignPlayerCheck.AwaitButton("DailyQuestTab");
+            CampaignPlayerCheck.Click("DailyQuestTab"); yield return null;
+            var board = service.DailyChestProgress.GetDailyChestBoard();
+            CampaignPlayerCheck.Require(board.SetId == 3 && board.Day == 20786 && board.Milestones.Length == 3,
                 "Expected the level 25 board for the Sunday test date.");
             if (opening)
             {
-                Require(board.Points == 0 && board.Receipts.Length == 0, "Completed, unpaid quests granted points.");
+                CampaignPlayerCheck.Require(board.Points == 0 && board.Receipts.Length == 0, "Completed, unpaid quests granted points.");
                 CheckDailyChestSlot(1, "За 4 задан", false);
                 int[] ids = { 10, 23, 24, 25, 26, 27, 13 };
                 for (int n = 0; n < ids.Length; n++)
                 {
                     int id = ids[n];
                     var quest = GameObject.Find("Quest" + id);
-                    Require(quest && ButtonNamed("ClaimQuest" + id), "Missing earned daily reward " + id);
+                    CampaignPlayerCheck.Require(quest && CampaignPlayerCheck.ButtonNamed("ClaimQuest" + id), "Missing earned daily reward " + id);
                     ScrollToDailyChestRow(quest);
-                    Click("ClaimQuest" + id); yield return null;
-                    while (ButtonNamed("AcceptTeamReward")) { AcceptEarnedTeamReward(); yield return null; }
-                    board = service.GetDailyChestBoard();
+                    CampaignPlayerCheck.Click("ClaimQuest" + id); yield return null;
+                    while (CampaignPlayerCheck.ButtonNamed("AcceptTeamReward")) { core.CampaignQuestPlayerCheck.AcceptEarnedTeamReward(); yield return null; }
+                    board = service.DailyChestProgress.GetDailyChestBoard();
                     int points = n + 1;
-                    Require(board.Points == points && Saved().dailyQuests.claimed.Contains(id) &&
+                    CampaignPlayerCheck.Require(board.Points == points && core.Saved().dailyQuests.claimed.Contains(id) &&
                         GameObject.Find("DailyChestProgress").GetComponent<Text>().text.Contains(points + "/10"),
                         "The player-visible progress did not track claim " + id);
                     if (points == 3) CheckDailyChestSlot(1, "За 4 задан", false);
@@ -98,60 +101,61 @@ namespace BattleArena.Verification
                     int slot = points == 4 ? 1 : 2;
                     CheckDailyChestSlot(slot, "Открыть", true);
                     yield return new WaitForEndOfFrame();
-                    Capture("daily-chest-ready-" + slot + ".png");
-                    var before = Saved();
-                    Click("DailyChestSlot" + slot); yield return AwaitButton("DailyChestDone");
-                    board = service.GetDailyChestBoard();
+                    core.Capture("daily-chest-ready-" + slot + ".png");
+                    var before = core.Saved();
+                    CampaignPlayerCheck.Click("DailyChestSlot" + slot); yield return CampaignPlayerCheck.AwaitButton("DailyChestDone");
+                    board = service.DailyChestProgress.GetDailyChestBoard();
                     var receipt = board.Receipts.Single(r => r.slot == slot);
-                    Require(board.Points == points && board.Receipts.Length == slot &&
+                    CampaignPlayerCheck.Require(board.Points == points && board.Receipts.Length == slot &&
                         receipt.day == board.Day && receipt.level == 1 && receipt.setId == 3 &&
                         receipt.chestId == slot + 1, "Wrong day, change in points or unrelated receipt.");
-                    DailyChestWalletCheck.Paid(before, Saved(), receipt);
+                    DailyChestWalletCheck.Paid(before, core.Saved(), receipt);
                     CheckRenderedDailyChest(receipt);
                     yield return new WaitForEndOfFrame();
-                    Capture("daily-chest-loot-" + slot + ".png");
-                    Click("DailyChestDone"); yield return null;
+                    core.Capture("daily-chest-loot-" + slot + ".png");
+                    CampaignPlayerCheck.Click("DailyChestDone"); yield return null;
                     CheckDailyChestSlot(slot, "Получено", true);
                 }
-                File.WriteAllText(proof, DailyChestWalletCheck.Proof(Saved(), board));
+                File.WriteAllText(proof, DailyChestWalletCheck.Proof(core.Saved(), board));
             }
-            Require(board.Points == 7 && board.Receipts.Length == 2 &&
+            CampaignPlayerCheck.Require(board.Points == 7 && board.Receipts.Length == 2 &&
                 board.Milestones.All(m => m.Claimed == (m.Slot <= 2) && !m.Claimable) &&
-                File.ReadAllText(proof) == DailyChestWalletCheck.Proof(Saved(), board), "Saved totals or payouts changed.");
+                File.ReadAllText(proof) == DailyChestWalletCheck.Proof(core.Saved(), board), "Saved totals or payouts changed.");
             foreach (var receipt in board.Receipts.OrderBy(r => r.slot))
             {
                 CheckDailyChestSlot(receipt.slot, "Получено", true);
-                Click("DailyChestSlot" + receipt.slot); yield return AwaitButton("DailyChestDone");
+                CampaignPlayerCheck.Click("DailyChestSlot" + receipt.slot); yield return CampaignPlayerCheck.AwaitButton("DailyChestDone");
                 CheckRenderedDailyChest(receipt);
-                Click(receipt.slot == 1 ? "Back" : "DailyChestDone"); yield return null;
-                Require(File.ReadAllText(proof) == DailyChestWalletCheck.Proof(Saved(), service.GetDailyChestBoard()),
+                CampaignPlayerCheck.Click(receipt.slot == 1 ? "Back" : "DailyChestDone"); yield return null;
+                CampaignPlayerCheck.Require(File.ReadAllText(proof) == DailyChestWalletCheck.Proof(core.Saved(), service.DailyChestProgress.GetDailyChestBoard()),
                     "Reviewing an old receipt changed rewards or the wallet.");
             }
             CheckDailyChestSlot(3, "За 10 задан", false);
-            yield return new WaitForEndOfFrame(); Capture(checkMode + "-journal.png");
-            Click("Back"); yield return AwaitButton("Inventory");
-            yield return PressVisibleWindowButton("Inventory");
-            if (!ButtonNamed("BagTabEquipment")) yield return PressVisibleWindowButton("OpenBag");
+            yield return new WaitForEndOfFrame(); core.Capture(core.checkMode + "-journal.png");
+            CampaignPlayerCheck.Click("Back"); yield return CampaignPlayerCheck.AwaitButton("Inventory");
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("Inventory");
+            if (!CampaignPlayerCheck.ButtonNamed("BagTabEquipment")) yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("OpenBag");
             int[] received = board.Receipts.SelectMany(r => r.rewards).Where(r => r.type == 1)
                 .Select(r => r.itemId).Distinct().ToArray();
-            Require(received.Length > 0, "Both chests lacked a guaranteed item.");
+            CampaignPlayerCheck.Require(received.Length > 0, "Both chests lacked a guaranteed item.");
             foreach (int id in received)
             {
-                Require(ItemCatalog.Load().TryGetItem(id,out var item),"Missing payout definition "+id);
-                yield return PressVisibleWindowButton("BagTab"+InventoryCategories.Of(item));
+                CampaignPlayerCheck.Require(ItemCatalog.Load().TryGetItem(id,out var item),"Missing payout definition "+id);
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("BagTab"+InventoryCategories.Of(item));
                 var tile = GameObject.Find("BagStack" + id);
-                Require(tile, "Payout missing from backpack: " + id);
+                CampaignPlayerCheck.Require(tile, "Payout missing from backpack: " + id);
                 ScrollToDailyChestRow(tile);
-                Click("BagStack" + id); yield return null;
+                CampaignPlayerCheck.Click("BagStack" + id); yield return null;
                 var count = tile.transform.Find("Count");
-                long owned = Saved().GetItemCount(id);
-                Require(SkillDetailText("Owned") == owned.ToString() &&
+                long owned = core.Saved().GetItemCount(id);
+                CampaignPlayerCheck.Require(CampaignCollectionSkillCheck.SkillDetailText("Owned") == owned.ToString() &&
                     (owned == 1 ? !count : count && count.GetComponent<Text>().text == "x"+owned),
                     "Wrong inventory count for " + id);
             }
-            yield return new WaitForEndOfFrame(); Capture(checkMode + "-backpack.png");
+            yield return new WaitForEndOfFrame(); core.Capture(core.checkMode + "-backpack.png");
         }
 
+        internal 
         static void ScrollToDailyChestRow(GameObject row)
         {
             Canvas.ForceUpdateCanvases();
@@ -163,27 +167,29 @@ namespace BattleArena.Verification
             Canvas.ForceUpdateCanvases();
         }
 
+        internal 
         static void CheckDailyChestSlot(int slot, string prefix, bool available)
         {
             string id = "DailyChestSlot" + slot;
             var tile = GameObject.Find(id);
             var state = tile ? tile.GetComponentsInChildren<Text>().FirstOrDefault(t => t.name == "DailyChestState") : null;
-            Require(state && state.text.StartsWith(prefix, StringComparison.Ordinal) &&
-                (ButtonNamed(id) != null) == available, "Incorrect journal state or interactivity for " + id);
+            CampaignPlayerCheck.Require(state && state.text.StartsWith(prefix, StringComparison.Ordinal) &&
+                (CampaignPlayerCheck.ButtonNamed(id) != null) == available, "Incorrect journal state or interactivity for " + id);
         }
 
+        internal 
         static void CheckRenderedDailyChest(DailyChestReceipt receipt)
         {
-            Require(GameObject.Find("DailyChestLoot") && GameObject.Find("ChestName").GetComponent<Text>().text.Length > 0,
+            CampaignPlayerCheck.Require(GameObject.Find("DailyChestLoot") && GameObject.Find("ChestName").GetComponent<Text>().text.Length > 0,
                 "Receipt screen has no heading.");
             for (int i = 0; i < receipt.rewards.Count; i++)
             {
                 var tile = GameObject.Find("Loot" + i);
-                Require(tile && tile.transform.Find("Name").GetComponent<Text>().text.Length > 0 &&
+                CampaignPlayerCheck.Require(tile && tile.transform.Find("Name").GetComponent<Text>().text.Length > 0 &&
                     new string(tile.transform.Find("Amount").GetComponent<Text>().text.Where(char.IsDigit).ToArray()) ==
                     receipt.rewards[i].amount.ToString(), "Displayed reward differs from receipt at row " + i);
             }
-            Require(!GameObject.Find("Loot" + receipt.rewards.Count), "Receipt contains an uncredited reward row.");
+            CampaignPlayerCheck.Require(!GameObject.Find("Loot" + receipt.rewards.Count), "Receipt contains an uncredited reward row.");
         }
     }
 

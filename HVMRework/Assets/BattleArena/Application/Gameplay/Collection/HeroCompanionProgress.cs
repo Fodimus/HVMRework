@@ -3,18 +3,21 @@ using System.Linq;
 using BattleArena.Pets;
 namespace BattleArena.Progression
 {
-    public sealed partial class CampaignProgress
+    internal sealed class HeroCompanionProgress
     {
+
+        readonly CampaignProgress core;
+        internal HeroCompanionProgress(CampaignProgress core) => this.core = core;
         // A selection in the hero's card can replace a bond. Validate both pets before
         // changing either, and record the whole swap under the pet module's single receipt.
         public void ChangeHeroCompanion(int heroId,int petId,long revision)
         {
             var catalog=PetCatalog.Load();
-            CommitPetCommand($"hero-owner/{heroId}/{petId}",revision,(profile,ledger)=>
+            core.PetProgressComponent.CommitPetCommand($"hero-owner/{heroId}/{petId}",revision,(profile,ledger)=>
             {
                 if(profile.Hero(heroId)==null) throw new InvalidOperationException("Герой ещё не призван.");
                 var previous=ledger.roster.FirstOrDefault(p=>p.ownerHeroId==heroId);
-                var next=petId>0?profile.GetPet(petId):null;
+                var next=petId>0?profile.PlayerJourneyPetProgress.GetPet(petId):null;
                 if(petId!=0 && (next==null || !catalog.TryGet(petId,out var def) ||
                     !def.CanHaveOwner(heroId) || next.rank<def.SkillUnlockRanks[4]))
                     throw new InvalidOperationException("Питомец не может создать связь с этим героем.");

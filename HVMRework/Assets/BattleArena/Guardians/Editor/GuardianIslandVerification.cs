@@ -39,36 +39,36 @@ namespace BattleArena.Editor
             {
                 store.Change(p => { p.teamLevel=54; p.energy=30; });
                 var game = ProfileStores.OpenProgress(campaign,path);
-                Refuses(() => game.EnterGuardian(20006));
+                Refuses(() => game.GuardianIslandProgress.EnterGuardian(20006));
                 store.Change(p => p.teamLevel=55);
-                Refuses(() => game.EnterGuardian(95006));
-                Refuses(() => game.EnterGuardian(24006));
-                var token = game.EnterGuardian(20006).token;
-                Check(game.EnterGuardian(20006).token == token && game.Profile.energy == 30,"idempotent start");
-                Refuses(() => game.EnterGuardian(20007));
-                Refuses(() => game.FinishGuardian(95006,token,true));
-                Refuses(() => game.FinishGuardian(20006,"unrelated",true));
+                Refuses(() => game.GuardianIslandProgress.EnterGuardian(95006));
+                Refuses(() => game.GuardianIslandProgress.EnterGuardian(24006));
+                var token = game.GuardianIslandProgress.EnterGuardian(20006).token;
+                Check(game.GuardianIslandProgress.EnterGuardian(20006).token == token && game.Profile.energy == 30,"idempotent start");
+                Refuses(() => game.GuardianIslandProgress.EnterGuardian(20007));
+                Refuses(() => game.GuardianIslandProgress.FinishGuardian(95006,token,true));
+                Refuses(() => game.GuardianIslandProgress.FinishGuardian(20006,"unrelated",true));
                 var resumed = ProfileStores.OpenProgress(campaign,path);
-                Check(resumed.EnterGuardian(20006).token == token && resumed.FinishGuardian(20006,token,false) == 0 &&
-                    !CampaignProgress.CanEnterGuardian(resumed.Profile,95006),"loss and resume");
+                Check(resumed.GuardianIslandProgress.EnterGuardian(20006).token == token && resumed.GuardianIslandProgress.FinishGuardian(20006,token,false) == 0 &&
+                    !global::BattleArena.Progression.GuardianIslandProgress.CanEnterGuardian(resumed.Profile,95006),"loss and resume");
                 long starting = resumed.Profile.coins;
-                string first = resumed.EnterGuardian(20006).token;
-                Check(resumed.FinishGuardian(20006,first,true) == 5000,"first win");
-                Refuses(() => game.FinishGuardian(20006,first,true));
-                Check(CampaignProgress.CanEnterGuardian(resumed.Profile,95006) &&
-                    !CampaignProgress.CanEnterGuardian(resumed.Profile,95007),"individual unlock");
-                string repeat = game.EnterGuardian(20006).token;
-                Check(game.FinishGuardian(20006,repeat,true) == 0,"repeat payout");
-                string hard = resumed.EnterGuardian(95006).token;
+                string first = resumed.GuardianIslandProgress.EnterGuardian(20006).token;
+                Check(resumed.GuardianIslandProgress.FinishGuardian(20006,first,true) == 5000,"first win");
+                Refuses(() => game.GuardianIslandProgress.FinishGuardian(20006,first,true));
+                Check(global::BattleArena.Progression.GuardianIslandProgress.CanEnterGuardian(resumed.Profile,95006) &&
+                    !global::BattleArena.Progression.GuardianIslandProgress.CanEnterGuardian(resumed.Profile,95007),"individual unlock");
+                string repeat = game.GuardianIslandProgress.EnterGuardian(20006).token;
+                Check(game.GuardianIslandProgress.FinishGuardian(20006,repeat,true) == 0,"repeat payout");
+                string hard = resumed.GuardianIslandProgress.EnterGuardian(95006).token;
                 store.Change(p => p.coins=long.MaxValue);
-                try { resumed.FinishGuardian(95006,hard,true); throw new Exception("Gold overflow was accepted."); }
+                try { resumed.GuardianIslandProgress.FinishGuardian(95006,hard,true); throw new Exception("Gold overflow was accepted."); }
                 catch (OverflowException) { }
                 var preserved = store.Load();
-                Check(preserved.attempt.token == hard && preserved.GuardianWinCount(95006)==0,"overflow rollback");
+                Check(preserved.attempt.token == hard && preserved.GuardianIslandProgressComponent.GuardianWinCount(95006)==0,"overflow rollback");
                 store.Change(p => p.coins=starting+5000);
-                Check(resumed.FinishGuardian(95006,hard,true)==20000,"advanced first win");
+                Check(resumed.GuardianIslandProgress.FinishGuardian(95006,hard,true)==20000,"advanced first win");
                 var final = ProfileStores.OpenProgress(campaign,path).Profile;
-                Check(final.coins==starting+25000 && final.GuardianWinCount(20006)==2 && final.GuardianWinCount(95006)==1 &&
+                Check(final.coins==starting+25000 && final.GuardianIslandProgressComponent.GuardianWinCount(20006)==2 && final.GuardianIslandProgressComponent.GuardianWinCount(95006)==1 &&
                     final.completedStages.Count==0 && final.energy==30 && !CampaignProgress.Pending(final),"persistent payout and wallet");
             }
             finally { if (Directory.Exists(path)) Directory.Delete(path,true); }

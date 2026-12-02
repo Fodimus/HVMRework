@@ -24,7 +24,7 @@ namespace BattleArena
             if(hero==null || !core.fighters.TryGetFighter(core.inspectingHero,out var fighter)) return;
             core.current=CampaignGameScreen.Potions;
             var catalog=ItemCatalog.Load();
-            var cards=core.progress.GetHeroPotions(core.inspectingHero).Select(p=>
+            var cards=core.progress.HeroPotions.GetHeroPotions(core.inspectingHero).Select(p=>
             {
                 catalog.TryGetItem(p.ItemId,out var item);
                 return new PotionCard {Id=p.ItemId,Name=p.Name,Experience=p.Experience,Owned=p.Owned,
@@ -37,7 +37,7 @@ namespace BattleArena
         internal void UsePotion(int itemId)
         {
             if(core.current!=CampaignGameScreen.Potions) return;
-            try { core.progress.UseHeroPotion(core.inspectingHero,itemId); ShowHeroExperience(); }
+            try { core.progress.HeroPotions.UseHeroPotion(core.inspectingHero,itemId); ShowHeroExperience(); }
             catch(Exception failure) { core.ShowError(failure); }
         }
     }

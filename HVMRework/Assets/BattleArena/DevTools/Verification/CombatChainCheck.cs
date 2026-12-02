@@ -27,7 +27,7 @@ namespace BattleArena.Verification
                 {
                     arena.To(tick);
                     replay.To(tick);
-                    Require(arena.Session.ArenaStateHash() == replay.Session.ArenaStateHash(), "replay at tick " + tick);
+                    Require(arena.Session.ArenaBattle.ArenaStateHash() == replay.Session.ArenaBattle.ArenaStateHash(), "replay at tick " + tick);
                 }
                 arena.Expect(1, 2, 3);
             }
@@ -67,7 +67,7 @@ namespace BattleArena.Verification
                 var thunder = interrupt.Targets[0];
                 thunder.StunRemaining = thunder.UltimateTimer = 0;
                 thunder.Energy = thunder.MaxEnergy;
-                Require(interrupt.Session.QueueArenaUltimate(1, 1, thunder.UnitId), "queue Thunder interrupt");
+                Require(interrupt.Session.ArenaBattle.QueueArenaUltimate(1, 1, thunder.UnitId), "queue Thunder interrupt");
                 interrupt.To(55);
                 interrupt.Expect(1);
                 Require(lethal ? !interrupt.Caster.IsAlive : interrupt.Caster.StunRemaining > 0,
@@ -81,7 +81,7 @@ namespace BattleArena.Verification
             original.To(20);
             displaced.To(20);
             displaced.Targets[0].PositionX = original.Targets[0].PositionX;
-            Require(original.Session.ArenaStateHash() != displaced.Session.ArenaStateHash(),
+            Require(original.Session.ArenaBattle.ArenaStateHash() != displaced.Session.ArenaBattle.ArenaStateHash(),
                 "queued path origin omitted from the arena hash");
         }
 
@@ -107,7 +107,7 @@ namespace BattleArena.Verification
                         UnitId = id, Level = 32, Rank = 4, Stars = 3,
                         Skills = id == 1 ? new[] { new ArenaSkillLevel { SkillId = 10, Level = 32 } } : Array.Empty<ArenaSkillLevel>()
                     }).ToArray() };
-                    Session = BattleSession.CreateArena(catalog, Party(right ? EnemyIds : allies), Party(right ? allies : EnemyIds),
+                    Session = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, Party(right ? EnemyIds : allies), Party(right ? allies : EnemyIds),
                         5163, 90, 30);
                 }
                 else
@@ -146,12 +146,12 @@ namespace BattleArena.Verification
                 Session.EventRaised += e =>
                 {
                     if (e.SkillId != Beam || e.Actor != Caster) return;
-                    if (e.Kind == BattleEventKind.Attack) { Require(cast == -1, "unexpected recast"); cast = Session.CurrentTick; }
+                    if (e.Kind == BattleEventKind.Attack) { Require(cast == -1, "unexpected recast"); cast = Session.ArenaBattle.CurrentTick; }
                     if (e.Kind != BattleEventKind.Damage) return;
                     var origin = hits.Count == 0 ? Caster : Targets[hits[hits.Count - 1] - 1];
                     Require(e.BeamOrigin == origin, "incorrect visual source for this ricochet");
                     hits.Add(e.Target.Slot);
-                    times.Add(Session.CurrentTick - cast);
+                    times.Add(Session.ArenaBattle.CurrentTick - cast);
                     float power = 209.9f + .45f * Caster.GetAttribute("MAGIC_STRENGTH");
                     float resist = Mathf.Max(0, e.Target.GetAttribute("MAGIC_RESISTANCE") - Caster.GetAttribute("IGNORE_MAGIC_RESISTANCE"));
                     float expected = Mathf.Max(1, Mathf.Round(power * 100 / (100 + resist)));
@@ -167,7 +167,7 @@ namespace BattleArena.Verification
 
             public void To(int tick)
             {
-                while (Session.CurrentTick < tick && Session.Status == BattleStatus.Running)
+                while (Session.ArenaBattle.CurrentTick < tick && Session.Status == BattleStatus.Running)
                     Session.Tick(1f / BattleSession.ArenaTicksPerSecond);
             }
 

@@ -2,10 +2,11 @@ using System;
 using System.Collections.Generic;
 using BattleArena.Campaign;
 using BattleArena.Items;
+using System.IO;
 
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleFighter
+    public sealed class BattleFighter
     {
         public FighterDefinition Definition { get; }
         public int UnitId => Definition.UnitId;
@@ -42,76 +43,77 @@ namespace BattleArena.Combat
         public float PositionX { get; internal set; }
         public float PositionY { get; internal set; }
         internal BattleDisplacement Displacement;
+        internal float UltimateTimer;
+        internal float GlobalTimer;
+        internal float CastTime;
+        internal int CastGeneration;
+        internal float NextArenaX, NextArenaY;
+        internal int ArenaImpactGeneration;
+        internal int BasicCount;
+        internal         readonly float baseSpeed;
+        internal readonly float baseAttack;
+        internal readonly bool usesAccuracySources;
+        internal readonly bool usesCriticalSources;
+        internal readonly bool usesLifeSteal;
+        internal readonly bool usesAllianceAuras;
+        internal readonly float baseMagic, baseArmor;
+        internal readonly float baseResistance;
+        internal         readonly float baseAgility, baseIntelligence;
+        internal         readonly string mainAttribute;
+        internal readonly Dictionary<string, float> equipment = new Dictionary<string, float>(StringComparer.Ordinal);
+        internal readonly BattleArena.Ranks.HeroRankBonuses heroRankBonuses;
+        internal readonly BattlePersonalPassives personalPassives = new BattlePersonalPassives();
+        internal readonly List<BattleAbility> automatic = new List<BattleAbility>();
+        internal readonly Dictionary<int, BattleAbility> abilities = new Dictionary<int, BattleAbility>();
+        internal OctopusContact LeftOctopus, RightOctopus;
         public float KnockbackLift => Displacement?.Lift ?? 0;
 
         internal FighterSkill BasicSkill { get; }
         internal FighterSkill ManualSkill { get; }
         internal float ManualCost { get; }
-        private Func<BattleFighter, bool> CanTargetUltimate { get; }
-        internal float UltimateTimer;
-        internal float GlobalTimer;
-        internal float CastTime;
-        internal int CastGeneration;
+        internal Func<BattleFighter, bool> CanTargetUltimate { get; }
         internal string AudioAction { get; set; }
         internal float AudioActionSpeed { get; set; } = 1;
-        internal float NextArenaX, NextArenaY;
-        internal int ArenaImpactGeneration;
-        internal int BasicCount;
         internal string Rig { get; }
-        readonly float baseSpeed;
-        internal float Speed => baseSpeed * OctopusMovementFactor;
+        internal float Speed => baseSpeed * BattleSessionOctopus.OctopusMovementFactor;
         internal float EnergyOnDamage { get; }
-        private readonly float baseAttack;
         internal float Attack => baseAttack + PhysicalAttackAuraBonus + GetHostileAuraPenalty("PHYSICAL_DAMAGE") + AlliedPrimaryAttack;
         internal int EmittedAuraSkillId { get; }
         internal string EmittedAuraAttribute { get; }
         internal float EmittedAuraValue { get; }
         internal BattleRecipientAura RecipientAura { get; }
         internal float EncounterDodge { get; set; }
-        private readonly bool usesAccuracySources;
-        private readonly bool usesCriticalSources;
-        private readonly bool usesLifeSteal;
-        private readonly bool usesAllianceAuras;
         internal BattleSession AuraEncounter { get; set; }
         internal BattleHostileAura HostileAura { get; }
         internal BattleDeathEffect DeathEffect { get; }
-        public float GetHostileAuraPenalty(string attribute) => AuraEncounter?.HostileAuraFor(this, attribute) ?? 0;
-        public float GetAlliedAuraBonus(string attribute) => AuraEncounter?.AlliedAuraFor(this, attribute) ?? 0;
+        public float GetHostileAuraPenalty(string attribute) => AuraEncounter?.HostileAurasPart.HostileAuraFor(this, attribute) ?? 0;
+        public float GetAlliedAuraBonus(string attribute) => AuraEncounter?.AurasPart.AlliedAuraFor(this, attribute) ?? 0;
         public float PhysicalAttackAuraBonus => GetAlliedAuraBonus("PHYSICAL_DAMAGE");
-        private readonly float baseMagic, baseArmor;
         internal float Magic => baseMagic + GetAlliedAuraBonus("MAGIC_STRENGTH") + GetHostileAuraPenalty("MAGIC_STRENGTH") + 2.4f * AlliedPrimary("INTELLIGENCE");
-        internal float Armor => baseArmor + GetAlliedAuraBonus("PHYSICAL_ARMOR") + GetHostileAuraPenalty("PHYSICAL_ARMOR") + OctopusArmorDelta + .08f * AlliedPrimary("AGILITY");
-        private readonly float baseResistance;
-        internal float Resistance => baseResistance + AuraMagicResistance + GetAlliedAuraBonus("MAGIC_RESISTANCE") + GetHostileAuraPenalty("MAGIC_RESISTANCE") + OctopusResistanceDelta + .1f * AlliedPrimary("INTELLIGENCE");
+        internal float Armor => baseArmor + GetAlliedAuraBonus("PHYSICAL_ARMOR") + GetHostileAuraPenalty("PHYSICAL_ARMOR") + BattleSessionOctopus.OctopusArmorDelta + .08f * AlliedPrimary("AGILITY");
+        internal float Resistance => baseResistance + AuraMagicResistance + GetAlliedAuraBonus("MAGIC_RESISTANCE") + GetHostileAuraPenalty("MAGIC_RESISTANCE") + BattleSessionOctopus.OctopusResistanceDelta + .1f * AlliedPrimary("INTELLIGENCE");
         public float AuraMagicResistance { get; internal set; }
         internal float Strength { get; }
-        readonly float baseAgility, baseIntelligence;
-        readonly string mainAttribute;
         internal float Agility => baseAgility + AlliedPrimary("AGILITY");
         internal float Intelligence => baseIntelligence + AlliedPrimary("INTELLIGENCE");
-        float AlliedPrimary(string attribute) => AuraEncounter?.HasAlliedPrimaryAura == true ? GetAlliedAuraBonus(attribute) : 0;
+        internal float AlliedPrimary(string attribute) => AuraEncounter?.AurasPart.HasAlliedPrimaryAura == true ? GetAlliedAuraBonus(attribute) : 0;
 
-        float AlliedPrimaryAttack
+        internal float AlliedPrimaryAttack
         {
             get
             {
-                if (AuraEncounter?.HasAlliedPrimaryAura != true) return 0;
+                if (AuraEncounter?.AurasPart.HasAlliedPrimaryAura != true) return 0;
                 float agility = AlliedPrimary("AGILITY");
                 float main = mainAttribute == "AGILITY" ? agility : mainAttribute == "INTELLIGENCE" ? AlliedPrimary("INTELLIGENCE") : 0;
                 return main + .4f * agility;
             }
         }
-        private float PhysicalCrit { get; }
-        private float MagicCrit { get; }
+        internal float PhysicalCrit { get; }
+        internal float MagicCrit { get; }
         internal float PhysicalDamageMultiplier { get; }
-        private readonly Dictionary<string, float> equipment = new Dictionary<string, float>(StringComparer.Ordinal);
-        private readonly BattleArena.Ranks.HeroRankBonuses heroRankBonuses;
-        private readonly BattlePersonalPassives personalPassives = new BattlePersonalPassives();
-        private readonly List<BattleAbility> automatic = new List<BattleAbility>();
-        private readonly Dictionary<int, BattleAbility> abilities = new Dictionary<int, BattleAbility>();
         public IReadOnlyList<BattleAbility> AutomaticAbilities => automatic;
         public bool TryGetAbility(int skillId, out BattleAbility ability) => abilities.TryGetValue(skillId, out ability);
-        internal BattleAbility RavenEnergyWounds { get; private set; }
+        internal BattleAbility RavenEnergyWounds { get; set; }
 
         internal BattleFighter(FighterCatalog catalog, FighterDefinition definition, int slot, int level, int stars,
                                bool enemy, bool boss, float energy, float healthMultiplier, float damageMultiplier,
@@ -166,19 +168,19 @@ namespace BattleArena.Combat
                 var slotRecord = definition.AssignedSkills[i];
                 if (!catalog.TryGetSkill(slotRecord.SkillId, out var skill)) continue;
                 bool personal = BattlePersonalPassives.Supports(skill, slotRecord, rulesVersion);
-                bool aura = BattleSession.SupportsEncounterAura(skill, slotRecord, rulesVersion);
-                bool factionAura = aura && rulesVersion >= 16 && BattleSession.TryGetFactionAura(skill.Id,out _,out _,out _);
-                bool allianceAura = aura && usesAllianceAuras && BattleSession.TryGetAllianceAura(skill.Id,out _,out _);
-                bool hostileAura = BattleSession.SupportsHostileAura(skill, slotRecord, rulesVersion);
-                bool deathEffect = BattleSession.SupportsDeathEffect(skill, slotRecord, rulesVersion);
+                bool aura = global::BattleArena.Combat.AurasPart.SupportsEncounterAura(skill, slotRecord, rulesVersion);
+                bool factionAura = aura && rulesVersion >= 16 && global::BattleArena.Combat.FactionAurasPart.TryGetFactionAura(skill.Id,out _,out _,out _);
+                bool allianceAura = aura && usesAllianceAuras && global::BattleArena.Combat.AllianceAurasPart.TryGetAllianceAura(skill.Id,out _,out _);
+                bool hostileAura = global::BattleArena.Combat.HostileAurasPart.SupportsHostileAura(skill, slotRecord, rulesVersion);
+                bool deathEffect = global::BattleArena.Combat.DeathEffectsPart.SupportsDeathEffect(skill, slotRecord, rulesVersion);
                 if (!personal && !aura && !hostileAura && skill.Fields.Number("active_type") != 1) continue;
                 if (Rank < slotRecord.Fields.Number(campaignEnemy ? "unlock_monster" : "unlock", 1)) continue;
                 int initial = Math.Max(1, (int)slotRecord.Fields.Number("init_level", 1));
                 int recorded = skillLevelById?.Invoke(UnitId, skill.Id) ?? -1;
                 if (recorded == 0 && skill.Id != basic.Id) continue;
-                bool enforceInitialLevel = rulesVersion >= 27 && (BattleSession.IsInterruptStrike(skill.Id) || BattleSession.IsEarlyHomingSkill(skill.Id)) ||
-                    rulesVersion >= 22 && BattleSession.IsSingleLinkSpell(skill.Id) ||
-                    rulesVersion >= 24 && (BattleSession.IsPiercingSpell(skill.Id) || BattleSession.IsStunningStrike(skill.Id));
+                bool enforceInitialLevel = rulesVersion >= 27 && (global::BattleArena.Combat.StunningStrikesPart.IsInterruptStrike(skill.Id) || global::BattleArena.Combat.ProjectilesPartComponent.IsEarlyHomingSkill(skill.Id)) ||
+                    rulesVersion >= 22 && global::BattleArena.Combat.SingleLinkSpellsPart.IsSingleLinkSpell(skill.Id) ||
+                    rulesVersion >= 24 && (global::BattleArena.Combat.PiercingPart.IsPiercingSpell(skill.Id) || global::BattleArena.Combat.StunningStrikesPart.IsStunningStrike(skill.Id));
                 if (enforceInitialLevel && (Level < initial || recorded > 0 && recorded < initial)) continue;
                 bool ravenWounds = rulesVersion >= 21 && UnitId == 4 && skill.Id == BattleSession.RavenWounds;
                 if (ravenWounds && (Level < initial || recorded > 0 && recorded < initial)) continue;
@@ -310,7 +312,7 @@ namespace BattleArena.Combat
             }
         }
 
-        private float BaseStat(string key)
+        internal float BaseStat(string key)
         {
             equipment.TryGetValue(key, out var bonus);
             float value = Definition.UnitFields.Number(key) + bonus + heroRankBonuses.Get(key) + personalPassives.Get(key);
@@ -348,5 +350,11 @@ namespace BattleArena.Combat
             CastTime = 0;
             CastGeneration++;
         }
+[System.NonSerialized] BattleSessionCriticalShots battleSessionCriticalShotsComponent;
+internal BattleSessionCriticalShots BattleSessionCriticalShots => battleSessionCriticalShotsComponent ??= new BattleSessionCriticalShots(this);
+[System.NonSerialized] BattleSessionOctopus battleSessionOctopusComponent;
+internal BattleSessionOctopus BattleSessionOctopus => battleSessionOctopusComponent ??= new BattleSessionOctopus(this);
+[System.NonSerialized] BattleSessionRecovery battleSessionRecoveryComponent;
+internal BattleSessionRecovery BattleSessionRecovery => battleSessionRecoveryComponent ??= new BattleSessionRecovery(this);
     }
 }

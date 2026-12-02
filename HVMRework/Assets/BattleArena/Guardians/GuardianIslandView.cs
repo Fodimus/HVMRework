@@ -46,8 +46,8 @@ namespace BattleArena.Presentation
                 var battle = selected.Battles[i];
                 var boss = battle.Waves[0].Enemies[0];
                 int x = 26 + i * 644;
-                int wins = player.GuardianWinCount(battle.Id);
-                bool open = CampaignProgress.CanEnterGuardian(player,battle.Id);
+                int wins = player.GuardianIslandProgressComponent.GuardianWinCount(battle.Id);
+                bool open = global::BattleArena.Progression.GuardianIslandProgress.CanEnterGuardian(player,battle.Id);
                 string tier = i == 0 ? "Обычное испытание" : "Усиленное испытание";
                 core.Label(panel,"GuardianTier" + i,$"{tier}  ·  Ур. {boss.Level}  ·  {boss.Stars}★",x,142,620,40,25,CampaignView.Paper,bold:true);
                 string prize = wins > 0 ? $"Награда получена  ·  Побед: {wins}" :

@@ -4,9 +4,11 @@ using BattleArena.Collection;
 using BattleArena.Items;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class QuantumExchangeComponent
     {
-        public long quantumExchangeRevision;
+
+        readonly PlayerJourney core;
+        internal QuantumExchangeComponent(PlayerJourney core) => this.core = core;
     }
 
     public sealed class QuantumRecipient
@@ -26,9 +28,12 @@ namespace BattleArena.Progression
         }
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class QuantumExchange
     {
-        static bool AcceptsQuantum(ItemDefinition source, HeroCollectionEntry hero, long now)
+
+        readonly CampaignProgress core;
+        internal QuantumExchange(CampaignProgress core) => this.core = core;
+        internal         static bool AcceptsQuantum(ItemDefinition source, HeroCollectionEntry hero, long now)
         {
             if (source?.IsUniversalQuantum != true || hero.Status != 0 || hero.UnlockedAt >= now) return false;
             bool allowedClass = source.Category == 23 ? hero.ClassType == 2 : hero.ClassType is 0 or 1;
@@ -37,28 +42,28 @@ namespace BattleArena.Progression
 
         public QuantumRecipient[] GetQuantumRecipients(int sourceId)
         {
-            Profile = store.Load();
+            core.Profile = core.store.Load();
             if (!ItemCatalog.Load().TryGetItem(sourceId, out var source) || !source.IsUniversalQuantum ||
-                Profile.GetItemCount(sourceId) == 0) return Array.Empty<QuantumRecipient>();
+                core.Profile.GetItemCount(sourceId) == 0) return Array.Empty<QuantumRecipient>();
             var rules = HeroCollectionRules.Load();
-            long now = UnixNow;
-            return Profile.heroes.OrderByDescending(h => h.level).ThenBy(h => h.unitId)
+            long now = core.UnixNow;
+            return core.Profile.heroes.OrderByDescending(h => h.level).ThenBy(h => h.unitId)
                 .Select(h => rules.TryGetHero(h.unitId, out var hero) && AcceptsQuantum(source, hero, now)
-                    ? new QuantumRecipient(hero, h, Profile) : null)
+                    ? new QuantumRecipient(hero, h, core.Profile) : null)
                 .Where(h => h != null).ToArray();
         }
 
         public void ExchangeQuantum(int sourceId, int heroId, long quantity, long shownStock, long revision)
         {
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
-                if (Pending(p)) throw new InvalidOperationException("Сначала завершите начатый бой.");
+                if (CampaignProgress.Pending(p)) throw new InvalidOperationException("Сначала завершите начатый бой.");
                 if (p.quantumExchangeRevision != revision || p.GetItemCount(sourceId) != shownStock)
                     throw new InvalidOperationException("Запас квантов изменился. Выберите количество ещё раз.");
                 if (quantity <= 0 || quantity > shownStock || p.Hero(heroId) == null ||
                     !ItemCatalog.Load().TryGetItem(sourceId, out var source) ||
                     !HeroCollectionRules.Load().TryGetHero(heroId, out var hero) ||
-                    !AcceptsQuantum(source, hero, UnixNow))
+                    !AcceptsQuantum(source, hero, core.UnixNow))
                     throw new InvalidOperationException("Обмен для выбранного героя недоступен.");
                 if (!p.TrySpendItem(sourceId, quantity)) throw new InvalidOperationException("Недостаточно квантов.");
                 p.AddItem(hero.SoulStoneId, quantity);

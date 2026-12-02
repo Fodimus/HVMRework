@@ -6,6 +6,11 @@ using BattleArena.Campaign;
 using BattleArena.Items;
 using UnityEngine;
 using BattleArena.Tables;
+using BattleArena.BossRaids;
+using BattleArena.Dungeon;
+using BattleArena.Online;
+using BattleArena.Combat;
+using BattleArena.Pets;
 namespace BattleArena.Progression
 {
 
@@ -17,20 +22,41 @@ namespace BattleArena.Progression
         public readonly List<ItemQuantity> Items = new List<ItemQuantity>();
     }
 
-    public sealed partial class CampaignProgress
+    public sealed class CampaignProgress
     {
+        internal const int ForbiddenBookItem = 100022;
+        // The fresh guest sees "2д. 23ч." immediately after receiving the book.
+        // 72 hours is the offline approximation of the unpublished action length.
+        internal         // The fresh guest sees "2д. 23ч." immediately after receiving the book.
+        // 72 hours is the offline approximation of the unpublished action length.
+        const long ForbiddenBookSeconds = 72 * 60 * 60;
+        public const int DungeonResetPrice = 100;
+        internal         const long DungeonResetBoundary = 19 * 60 * 60;
+        public const int GuildTeamLevel=10;
+        internal         static FighterCatalog assignmentFighters;
         internal const int IntroductoryGold = 900;
-        readonly JourneyStore store;
-        readonly CampaignCatalog campaign;
-        readonly int[] heroThresholds;
-        public SkillProgressionRules SkillRules { get; private set; }
+        internal         readonly JourneyStore store;
+        internal         readonly CampaignCatalog campaign;
+        internal         readonly int[] heroThresholds;
         // energy_add_cd from the published settings (seconds).
+        internal         // energy_add_cd from the published settings (seconds).
         const long EnergyInterval = 720;
-        public PlayerJourney Profile { get; private set; }
+
+        internal 
+        readonly BattleArena.Ports.IClock clock;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        // Fixed city event time for development checks.
+        internal static DateTimeOffset? CityEventTestTime;
+        // items.category = 7 and items.exp in the published item table. Titan potions have category 17.
+        internal static readonly (int ItemId, int Experience)[] HeroPotionValues =
+        {
+            (169, 24), (218, 120), (290, 600), (440, 3000)
+        };
+        public SkillProgressionRules SkillRules { get; internal set; }
+        public PlayerJourney Profile { get; internal set; }
         public int HeroExperienceRequired(int level) =>
             level>=1 && level<=heroThresholds.Length ? heroThresholds[level-1] : 0;
-
-        readonly BattleArena.Ports.IClock clock;
+#endif
 
         // The current time for every rule of this profile. Tests and replays pass a fixed clock.
         public DateTimeOffset Now => clock.Now;
@@ -47,7 +73,7 @@ namespace BattleArena.Progression
             heroThresholds = GameData.Read<HeroExperienceTable>("BattleArena/HeroExperience").thresholds;
             store = new JourneyStore(directory, () => PlayerJourney.Create(campaign, first.MaxEnergy, UnixNow), storageFactory, format);
             Profile = store.Load();
-            InitializeChapterAnnouncements();
+            CampaignProgressCampaignChapterNotices.InitializeChapterAnnouncements();
             RefreshEnergy();
         }
 
@@ -63,7 +89,7 @@ namespace BattleArena.Progression
             return true;
         }
 
-        void RegenerateSkillPoints(PlayerJourney p)
+        internal void RegenerateSkillPoints(PlayerJourney p)
         {
             SkillRules.AdvanceSkillPoints(ref p.skillPoints, ref p.nextSkillPointAt,
                 UnixNow);
@@ -90,7 +116,7 @@ namespace BattleArena.Progression
                 if (!SkillRules.TrySpendSkillPoint(ref p.skillPoints, ref p.nextSkillPointAt, UnixNow))
                     throw new InvalidOperationException("Недостаточно очков навыков.");
                 p.coins -= quote.GoldCost;
-                p.RecordIntroSpend(14,quote.GoldCost);
+                p.IntroQuestProgressComponent.RecordIntroSpend(14,quote.GoldCost);
                 if (hero.trainedSkills == null) hero.trainedSkills = new List<LearnedSkill>();
                 var learned = hero.trainedSkills.Find(x => x.skillId == skillId);
                 if (learned == null)
@@ -99,12 +125,12 @@ namespace BattleArena.Progression
                     hero.trainedSkills.Add(learned);
                 }
                 learned.level = quote.NextLevel;
-                p.RecordQuestSkillPurchase();
-                p.RecordDailyQuestEvent(CurrentQuestDay, Quests.DailyQuestCatalog.SkillPurchases);
+                p.HeroQuestProgress.RecordQuestSkillPurchase();
+                p.DailyQuestProgressComponent.RecordDailyQuestEvent(DailyQuestProgress.CurrentQuestDay, Quests.DailyQuestCatalog.SkillPurchases);
             });
         }
 
-        void Regenerate(PlayerJourney player)
+        internal void Regenerate(PlayerJourney player)
         {
             long now = UnixNow;
             if (!campaign.TryGetTeamLevel(player.teamLevel, out var team)) return;
@@ -123,6 +149,7 @@ namespace BattleArena.Progression
         public bool IsUnlocked(CampaignStage stage) => Available(Profile, stage);
         public int EntryCost(CampaignStage stage) => EntryCost(Profile, stage);
 
+        internal 
         static int EntryCost(PlayerJourney player, CampaignStage stage)
         {
             // The guest tutorial explicitly displays 0 for Windy Peak before its first clear.
@@ -130,6 +157,7 @@ namespace BattleArena.Progression
                 ? 0 : stage.EnergyCost;
         }
 
+        internal 
         static bool Available(PlayerJourney profile, CampaignStage stage)
         {
             if (stage.RequiredStageId>0 && !profile.completedStages.Contains(stage.RequiredStageId)) return false;
@@ -148,7 +176,7 @@ namespace BattleArena.Progression
 
         public void Equip(int heroId, int slot)
         {
-            Profile = store.Change(p => EquipOne(p, heroId, slot));
+            Profile = store.Change(p => HeroEquipmentBatchComponent.EquipOne(p, heroId, slot));
         }
 
         public static bool Pending(PlayerJourney p) =>
@@ -164,23 +192,23 @@ namespace BattleArena.Progression
                     if (p.attempt.Kind != StageAttemptKind.Campaign || p.attempt.stageId != stage.Id) throw new InvalidOperationException("Уже начат другой бой.");
                     return;
                 }
-                if (p.PendingCampaignHire!=null) throw new InvalidOperationException("Подтверждается наём героя.");
-                if (!Available(p, stage) || (p.team.Length == 0 && !p.FieldsMercenary))
+                if (p.CampaignMercenaryProgressComponent.PendingCampaignHire!=null) throw new InvalidOperationException("Подтверждается наём героя.");
+                if (!Available(p, stage) || (p.team.Length == 0 && !p.CampaignMercenaryProgressComponent.FieldsMercenary))
                     throw new InvalidOperationException("Проверьте доступность этапа и состав отряда.");
                 Regenerate(p);
                 int cost = EntryCost(p, stage);
                 if (p.energy < cost) throw new InvalidOperationException("Недостаточно энергии.");
                 p.energy -= cost;
-                p.RecordIntroSpend(7,cost);
+                p.IntroQuestProgressComponent.RecordIntroSpend(7,cost);
                 p.attempt = new StageAttempt
                 {
                     token = Guid.NewGuid().ToString("N"), stageId = stage.Id, energyPaid = cost,
                     equipmentSource = equipmentSource,
                     team = (int[])p.team.Clone()
                 };
-                if (p.FieldsMercenary)
+                if (p.CampaignMercenaryProgressComponent.FieldsMercenary)
                 {
-                    p.attempt.campaignHire=p.ActiveCampaignHire;
+                    p.attempt.campaignHire=p.CampaignMercenaryProgressComponent.ActiveCampaignHire;
                     p.attempt.team=p.team.Concat(new[]{p.campaignMercenary.hero.unitId}).ToArray();
                     p.campaignMercenary=null;
                 }
@@ -199,8 +227,8 @@ namespace BattleArena.Progression
 
                 if (victory)
                 {
-                    p.RecordIntroWin();
-                    p.RecordDailyStageVictory(stage, CurrentQuestDay);
+                    p.IntroQuestProgressComponent.RecordIntroWin();
+                    p.DailyQuestProgressComponent.RecordDailyStageVictory(stage, DailyQuestProgress.CurrentQuestDay);
                 }
                 outcome.Introductory = stage.Id == 1 && !p.introductoryBattleWon && !p.completedStages.Contains(1);
                 if (outcome.Introductory && victory)
@@ -216,7 +244,7 @@ namespace BattleArena.Progression
                     p.introductoryBattleWon = true;
                     p.completedStages.Add(stage.Id);
                     outcome.Stars = 3;
-                    p.RecordStageStars(stage.Id, outcome.Stars);
+                    p.CampaignStageStars.RecordStageStars(stage.Id, outcome.Stars);
                     p.attempt = null;
                     return;
                 }
@@ -231,7 +259,7 @@ namespace BattleArena.Progression
                         if (survivors < 0 || survivors > p.attempt.team.Length)
                             throw new InvalidOperationException("Неверное число выживших героев.");
                         outcome.Stars = Math.Max(1, 3 - (p.attempt.team.Length - survivors));
-                        p.RecordStageStars(stage.Id, outcome.Stars);
+                        p.CampaignStageStars.RecordStageStars(stage.Id, outcome.Stars);
                     }
                     campaign.TryGetTeamLevel(p.teamLevel, out var level);
                     outcome.ExperiencePerHero = stage.HeroExperienceReward / p.attempt.team.Length;
@@ -250,7 +278,7 @@ namespace BattleArena.Progression
             return outcome;
         }
 
-        void GrantCampaignLoot(PlayerJourney player, CampaignStage stage, StageOutcome outcome, System.Random rolls)
+        internal void GrantCampaignLoot(PlayerJourney player, CampaignStage stage, StageOutcome outcome, System.Random rolls)
         {
             foreach (var wave in stage.Waves)
                 foreach (var enemy in wave.Enemies)
@@ -260,12 +288,12 @@ namespace BattleArena.Progression
             {
                 player.completedStages.Add(stage.Id);
                 foreach (var reward in stage.FirstRewards) Award(reward, rolls, player, outcome);
-                if (stage.Id == 2) StartForbiddenBook(player, outcome);
+                if (stage.Id == 2) CampaignMapStoryComponent.StartForbiddenBook(player, outcome);
             }
             foreach (var reward in stage.Rewards) Award(reward, rolls, player, outcome);
         }
 
-        void GrantTeamExperience(PlayerJourney player, int amount)
+        internal void GrantTeamExperience(PlayerJourney player, int amount)
         {
             player.teamExperience = checked(player.teamExperience + amount);
             while (campaign.TryGetTeamLevel(player.teamLevel, out var current)
@@ -274,10 +302,11 @@ namespace BattleArena.Progression
             {
                 player.teamExperience -= current.ExperienceRequired;
                 player.teamLevel++;
-                EnqueueTeamLevelReward(player, player.teamLevel);
+                TeamLevelRewards.EnqueueTeamLevelReward(player, player.teamLevel);
             }
         }
 
+        internal 
         static void Award(CampaignReward reward, System.Random rolls, PlayerJourney player, StageOutcome outcome)
         {
             if (reward.Type != 1 || reward.Amount <= 0 || rolls.NextDouble() * 100 >= reward.ProbabilityPercent)
@@ -291,5 +320,111 @@ namespace BattleArena.Progression
             }
             entry.count += reward.Amount;
         }
+[System.NonSerialized] ArenaTrainingProgress arenaTrainingProgressComponent;
+internal ArenaTrainingProgress ArenaTrainingProgress => arenaTrainingProgressComponent ??= new ArenaTrainingProgress(this);
+[System.NonSerialized] BossRaidChestOpening bossRaidChestOpeningComponent;
+internal BossRaidChestOpening BossRaidChestOpening => bossRaidChestOpeningComponent ??= new BossRaidChestOpening(this);
+[System.NonSerialized] BossRaidProgress bossRaidProgressComponent;
+internal BossRaidProgress BossRaidProgress => bossRaidProgressComponent ??= new BossRaidProgress(this);
+[System.NonSerialized] CampaignAudioComponent campaignAudioComponentComponent;
+internal CampaignAudioComponent CampaignAudioComponent => campaignAudioComponentComponent ??= new CampaignAudioComponent(this);
+[System.NonSerialized] CampaignMapStoryComponent campaignMapStoryComponentComponent;
+internal CampaignMapStoryComponent CampaignMapStoryComponent => campaignMapStoryComponentComponent ??= new CampaignMapStoryComponent(this);
+[System.NonSerialized] CampaignQuestBattleDialogueComponent campaignQuestBattleDialogueComponentComponent;
+internal CampaignQuestBattleDialogueComponent CampaignQuestBattleDialogueComponent => campaignQuestBattleDialogueComponentComponent ??= new CampaignQuestBattleDialogueComponent(this);
+[System.NonSerialized] CampaignProgressCampaignChapterNotices campaignProgressCampaignChapterNoticesComponent;
+internal CampaignProgressCampaignChapterNotices CampaignProgressCampaignChapterNotices => campaignProgressCampaignChapterNoticesComponent ??= new CampaignProgressCampaignChapterNotices(this);
+[System.NonSerialized] NavigationMapsComponent navigationMapsComponentComponent;
+internal NavigationMapsComponent NavigationMapsComponent => navigationMapsComponentComponent ??= new NavigationMapsComponent(this);
+[System.NonSerialized] CampaignTrophyRoadProgress campaignTrophyRoadProgressComponent;
+internal CampaignTrophyRoadProgress CampaignTrophyRoadProgress => campaignTrophyRoadProgressComponent ??= new CampaignTrophyRoadProgress(this);
+[System.NonSerialized] CampaignHireMailboxComponent campaignHireMailboxComponentComponent;
+internal CampaignHireMailboxComponent CampaignHireMailboxComponent => campaignHireMailboxComponentComponent ??= new CampaignHireMailboxComponent(this);
+[System.NonSerialized] CityEventProgress cityEventProgressComponent;
+internal CityEventProgress CityEventProgress => cityEventProgressComponent ??= new CityEventProgress(this);
+[System.NonSerialized] SpaceportNetworkProgress spaceportNetworkProgressComponent;
+internal SpaceportNetworkProgress SpaceportNetworkProgress => spaceportNetworkProgressComponent ??= new SpaceportNetworkProgress(this);
+[System.NonSerialized] SpaceportPractice spaceportPracticeComponent;
+internal SpaceportPractice SpaceportPractice => spaceportPracticeComponent ??= new SpaceportPractice(this);
+[System.NonSerialized] HeroAppearanceProgress heroAppearanceProgressComponent;
+internal HeroAppearanceProgress HeroAppearanceProgress => heroAppearanceProgressComponent ??= new HeroAppearanceProgress(this);
+[System.NonSerialized] HeroCompanionProgress heroCompanionProgressComponent;
+internal HeroCompanionProgress HeroCompanionProgress => heroCompanionProgressComponent ??= new HeroCompanionProgress(this);
+[System.NonSerialized] RosterEquipment rosterEquipmentComponent;
+internal RosterEquipment RosterEquipment => rosterEquipmentComponent ??= new RosterEquipment(this);
+[System.NonSerialized] DungeonMarketProgress dungeonMarketProgressComponent;
+internal DungeonMarketProgress DungeonMarketProgress => dungeonMarketProgressComponent ??= new DungeonMarketProgress(this);
+[System.NonSerialized] DungeonProgress dungeonProgressComponent;
+internal DungeonProgress DungeonProgress => dungeonProgressComponent ??= new DungeonProgress(this);
+[System.NonSerialized] GuardianIslandProgress guardianIslandProgressComponent;
+internal GuardianIslandProgress GuardianIslandProgress => guardianIslandProgressComponent ??= new GuardianIslandProgress(this);
+[System.NonSerialized] BagSales bagSalesComponent;
+internal BagSales BagSales => bagSalesComponent ??= new BagSales(this);
+[System.NonSerialized] EquipmentCraftingProgress equipmentCraftingProgressComponent;
+internal EquipmentCraftingProgress EquipmentCraftingProgress => equipmentCraftingProgressComponent ??= new EquipmentCraftingProgress(this);
+[System.NonSerialized] EquipmentEnchanting equipmentEnchantingComponent;
+internal EquipmentEnchanting EquipmentEnchanting => equipmentEnchantingComponent ??= new EquipmentEnchanting(this);
+[System.NonSerialized] HeroRunes heroRunesComponent;
+internal HeroRunes HeroRunes => heroRunesComponent ??= new HeroRunes(this);
+[System.NonSerialized] QuantumExchange quantumExchangeComponent;
+internal QuantumExchange QuantumExchange => quantumExchangeComponent ??= new QuantumExchange(this);
+[System.NonSerialized] ArenaChestProgress arenaChestProgressComponent;
+internal ArenaChestProgress ArenaChestProgress => arenaChestProgressComponent ??= new ArenaChestProgress(this);
+[System.NonSerialized] LoginCalendarProgress loginCalendarProgressComponent;
+internal LoginCalendarProgress LoginCalendarProgress => loginCalendarProgressComponent ??= new LoginCalendarProgress(this);
+[System.NonSerialized] ArenaEconomyProgress arenaEconomyProgressComponent;
+internal ArenaEconomyProgress ArenaEconomyProgress => arenaEconomyProgressComponent ??= new ArenaEconomyProgress(this);
+[System.NonSerialized] CityMarketProgress cityMarketProgressComponent;
+internal CityMarketProgress CityMarketProgress => cityMarketProgressComponent ??= new CityMarketProgress(this);
+[System.NonSerialized] GuildExpeditionStockComponent guildExpeditionStockComponentComponent;
+internal GuildExpeditionStockComponent GuildExpeditionStockComponent => guildExpeditionStockComponentComponent ??= new GuildExpeditionStockComponent(this);
+[System.NonSerialized] CampaignMercenaryProgress campaignMercenaryProgressComponent;
+internal CampaignMercenaryProgress CampaignMercenaryProgress => campaignMercenaryProgressComponent ??= new CampaignMercenaryProgress(this);
+[System.NonSerialized] GuildRecruitmentWallet guildRecruitmentWalletComponent;
+internal GuildRecruitmentWallet GuildRecruitmentWallet => guildRecruitmentWalletComponent ??= new GuildRecruitmentWallet(this);
+[System.NonSerialized] AssignmentsProgress assignmentsProgressComponent;
+internal AssignmentsProgress AssignmentsProgress => assignmentsProgressComponent ??= new AssignmentsProgress(this);
+[System.NonSerialized] PetDevelopmentComponent petDevelopmentComponentComponent;
+internal PetDevelopmentComponent PetDevelopmentComponent => petDevelopmentComponentComponent ??= new PetDevelopmentComponent(this);
+[System.NonSerialized] PetProgressComponent petProgressComponentComponent;
+internal PetProgressComponent PetProgressComponent => petProgressComponentComponent ??= new PetProgressComponent(this);
+[System.NonSerialized] IslandJourney islandJourneyComponent;
+internal IslandJourney IslandJourney => islandJourneyComponent ??= new IslandJourney(this);
+[System.NonSerialized] StageAutoBattle stageAutoBattleComponent;
+internal StageAutoBattle StageAutoBattle => stageAutoBattleComponent ??= new StageAutoBattle(this);
+[System.NonSerialized] CampaignDefeatAdvice campaignDefeatAdviceComponent;
+internal CampaignDefeatAdvice CampaignDefeatAdvice => campaignDefeatAdviceComponent ??= new CampaignDefeatAdvice(this);
+[System.NonSerialized] EnergyPurchase energyPurchaseComponent;
+internal EnergyPurchase EnergyPurchase => energyPurchaseComponent ??= new EnergyPurchase(this);
+[System.NonSerialized] HeroRecruitment heroRecruitmentComponent;
+internal HeroRecruitment HeroRecruitment => heroRecruitmentComponent ??= new HeroRecruitment(this);
+[System.NonSerialized] HeroRelicProgress heroRelicProgressComponent;
+internal HeroRelicProgress HeroRelicProgress => heroRelicProgressComponent ??= new HeroRelicProgress(this);
+[System.NonSerialized] HydraProgress hydraProgressComponent;
+internal HydraProgress HydraProgress => hydraProgressComponent ??= new HydraProgress(this);
+[System.NonSerialized] HeroPotions heroPotionsComponent;
+internal HeroPotions HeroPotions => heroPotionsComponent ??= new HeroPotions(this);
+[System.NonSerialized] TeamLevelRewards teamLevelRewardsComponent;
+internal TeamLevelRewards TeamLevelRewards => teamLevelRewardsComponent ??= new TeamLevelRewards(this);
+[System.NonSerialized] TimePortalProgress timePortalProgressComponent;
+internal TimePortalProgress TimePortalProgress => timePortalProgressComponent ??= new TimePortalProgress(this);
+[System.NonSerialized] TournamentProgress tournamentProgressComponent;
+internal TournamentProgress TournamentProgress => tournamentProgressComponent ??= new TournamentProgress(this);
+[System.NonSerialized] CampaignQuestProgress campaignQuestProgressComponent;
+internal CampaignQuestProgress CampaignQuestProgress => campaignQuestProgressComponent ??= new CampaignQuestProgress(this);
+[System.NonSerialized] DailyChestProgress dailyChestProgressComponent;
+internal DailyChestProgress DailyChestProgress => dailyChestProgressComponent ??= new DailyChestProgress(this);
+[System.NonSerialized] DailyQuestProgress dailyQuestProgressComponent;
+internal DailyQuestProgress DailyQuestProgress => dailyQuestProgressComponent ??= new DailyQuestProgress(this);
+[System.NonSerialized] IntroQuestProgress introQuestProgressComponent;
+internal IntroQuestProgress IntroQuestProgress => introQuestProgressComponent ??= new IntroQuestProgress(this);
+[System.NonSerialized] HeroEquipmentBatchComponent heroEquipmentBatchComponentComponent;
+internal HeroEquipmentBatchComponent HeroEquipmentBatchComponent => heroEquipmentBatchComponentComponent ??= new HeroEquipmentBatchComponent(this);
+[System.NonSerialized] HeroRankPromotionComponent heroRankPromotionComponentComponent;
+internal HeroRankPromotionComponent HeroRankPromotionComponent => heroRankPromotionComponentComponent ??= new HeroRankPromotionComponent(this);
+[System.NonSerialized] TrialPortalProgress trialPortalProgressComponent;
+internal TrialPortalProgress TrialPortalProgress => trialPortalProgressComponent ??= new TrialPortalProgress(this);
+[System.NonSerialized] WorkshopProgress workshopProgressComponent;
+internal WorkshopProgress WorkshopProgress => workshopProgressComponent ??= new WorkshopProgress(this);
     }
 }

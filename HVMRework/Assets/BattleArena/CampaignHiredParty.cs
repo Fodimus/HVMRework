@@ -21,8 +21,8 @@ namespace BattleArena
         {
             if(offer?.hero==null || !offer.available)
                 return string.IsNullOrEmpty(offer?.unavailableReason) ? "Этот герой недоступен." : offer.unavailableReason;
-            if(core.progress.Profile.ActiveCampaignHire!=null) return "У вас уже есть наёмник.";
-            if(core.progress.Profile.PendingCampaignHire!=null) return "Подтверждается предыдущий наём.";
+            if(core.progress.Profile.CampaignMercenaryProgressComponent.ActiveCampaignHire!=null) return "У вас уже есть наёмник.";
+            if(core.progress.Profile.CampaignMercenaryProgressComponent.PendingCampaignHire!=null) return "Подтверждается предыдущий наём.";
             if(core.CampaignFirstEpisode.episodeSelection.Contains(offer.hero.unitId)) return "Этот герой уже в отряде.";
             if(core.CampaignFirstEpisode.episodeSelection.Count>=5) return "В отряде нет свободного места.";
             return core.progress.Profile.coins<offer.price ? "Недостаточно золота." : null;
@@ -35,7 +35,7 @@ namespace BattleArena
             {
                 string reason=CampaignHireReason(offer);
                 if(reason!=null) { core.CampaignMercenarySelection.CampaignHireFailure(reason); return; }
-                core.progress.ReserveCampaignHire(core.CampaignMercenarySelection.hireGuestId,offer);
+                core.progress.CampaignMercenaryProgress.ReserveCampaignHire(core.CampaignMercenarySelection.hireGuestId,offer);
                 ResumeCampaignHire().Forget();
             }
             catch(Exception error) { core.CampaignMercenarySelection.CampaignHireFailure(error.Message); }
@@ -44,19 +44,19 @@ namespace BattleArena
         internal 
         async UniTaskVoid ResumeCampaignHire()
         {
-            var order=core.progress.Profile.PendingCampaignHire;
+            var order=core.progress.Profile.CampaignMercenaryProgressComponent.PendingCampaignHire;
             if(order==null || submittingCampaignHire) return;
             submittingCampaignHire=true;
             try
             {
-                var receipt=await core.CampaignArena.OnlineClient.HireCampaignMercenary(order.guildId,order.postingId,order.requestId,
+                var receipt=await core.CampaignArena.OnlineClient.CampaignMercenariesPart.HireCampaignMercenary(order.guildId,order.postingId,order.requestId,
                     order.teamLevel,order.price);
-                core.progress.SettleCampaignHire(receipt);
+                core.progress.CampaignMercenaryProgress.SettleCampaignHire(receipt);
                 core.CampaignMercenarySelection.ReturnFromCampaignHire();
             }
             catch(GuildServiceFailure failure) when((failure.Code??"").StartsWith("hire_",StringComparison.Ordinal))
             {
-                core.progress.RefundCampaignHire(order.requestId);
+                core.progress.CampaignMercenaryProgress.RefundCampaignHire(order.requestId);
                 core.CampaignMercenarySelection.CampaignHireFailure(failure.Message);
             }
             catch(Exception)
@@ -83,7 +83,7 @@ namespace BattleArena
                 id=>party[id].level,id=>party[id].equipment,id=>party[id].rank,
                 (id,skill)=>party[id].skills?.FirstOrDefault(s=>s.skillId==skill)?.level??-1,
                 id=>party[id].stars,petBondByHero:id=>party[id].ToPetBond(),
-                companion:core.progress.Profile.SelectedCampaignPet(),enchantmentLevels:id=>party[id].enchantments,
+                companion:core.progress.Profile.PlayerJourneyPetProgress.SelectedCampaignPet(),enchantmentLevels:id=>party[id].enchantments,
                 introductoryEpisode:ticket.Kind==StageAttemptKind.Campaign && !core.progress.Profile.introductoryBattleWon,
                 borrowedHeroId:hire?.unitId??0);
         }

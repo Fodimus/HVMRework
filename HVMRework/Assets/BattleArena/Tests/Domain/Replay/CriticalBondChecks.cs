@@ -27,7 +27,7 @@ internal static class CriticalBondChecks
                     Skills=magic ? new[]{new ArenaSkillLevel{SkillId=skill,Level=41}} : Array.Empty<ArenaSkillLevel>(),
                     PetBond=linked ? new ArenaPetBond{PetId=pet.Id,PetLevel=130,PetRank=12,Level=100} : null};
                 var target=new ArenaMember{UnitId=1,Level=130,Rank=7,Stars=7};
-                var battle=BattleSession.CreateArena(catalog,new ArenaParty{Members=new[]{owner}},
+                var battle=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,new ArenaParty{Members=new[]{owner}},
                     new ArenaParty{Members=new[]{target}},seed,60,40,rulesVersion:14);
                 var actor=battle.Heroes[0];
                 actor.PositionX=-10; actor.PositionY=0;
@@ -37,7 +37,7 @@ internal static class CriticalBondChecks
                 {
                     actor.Energy=actor.MaxEnergy;
                     actor.UltimateTimer=0;
-                    battle.QueueArenaUltimate(1,0,hero);
+                    battle.ArenaBattle.QueueArenaUltimate(1,0,hero);
                 }
                 bool critical=false;
                 float removed=0;
@@ -45,7 +45,7 @@ internal static class CriticalBondChecks
                     if(removed==0 && e.Kind==BattleEventKind.Damage && !e.IsPeriodic && e.Actor==actor && e.SkillId==skill)
                     { removed=e.Amount; critical=e.IsCritical; }
                 };
-                for(int turn=1;turn<=20 && removed==0;turn++) battle.AdvanceArenaTo(turn*30);
+                for(int turn=1;turn<=20 && removed==0;turn++) battle.ArenaBattle.AdvanceArenaTo(turn*30);
                 if(removed==0) throw new Exception("Missing known direct contact for CRIT bond "+pet.Id);
                 return (critical,removed,actor.GetAttribute(pet.ConnectionStat));
             }

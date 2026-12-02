@@ -59,7 +59,7 @@ internal static class TaggedPetAuraChecks
     static ArenaParty Party(CampaignPetLoadout pet, params int[] ids) =>
         new ArenaParty { Companion=pet, Members=ids.Select(Hero).ToArray() };
     static BattleSession Open(FighterCatalog catalog, ArenaParty left, ArenaParty right, int version) =>
-        BattleSession.CreateArena(catalog,left,right,Seed,90,20,rulesVersion:version);
+        global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,left,right,Seed,90,20,rulesVersion:version);
     static void Equal(float actual, float expected, string label)
     {
         if (float.IsNaN(actual) || Math.Abs(actual-expected)>.002f)
@@ -86,8 +86,8 @@ internal static class TaggedPetAuraChecks
                     var enemy=right?battle.Heroes:battle.Enemies;
                     float power=c.Power(point.level,point.equipped);
                     string label=$"slot {c.Skill}, L{point.level}, seat {(right?1:0)}";
-                    Equal(battle.PetAuraSkillId(right),c.Skill,label+" id");
-                    Equal(battle.PetAuraStrength(right),power,label+" source");
+                    Equal(battle.CompanionPart.PetAuraSkillId(right),c.Skill,label+" id");
+                    Equal(battle.CompanionPart.PetAuraStrength(right),power,label+" source");
                     Equal(own[0].GetAlliedAuraBonus(c.Attribute),power,label+" tagged ally");
                     Equal(own[0].GetAttribute(c.Attribute)-enemy[0].GetAttribute(c.Attribute),power,label+" combat attribute");
                     Equal(own[0].GetAlliedAuraBonus(c.Attribute==Physical?Magic:Physical),0,label+" other stat");
@@ -102,12 +102,12 @@ internal static class TaggedPetAuraChecks
                 }
             }
             var locked=Open(catalog,Party(Pet(c.PetId,0,false,6),c.Hero),Party(null,c.Hero),19);
-            Equal(locked.PetAuraSkillId(false),0,"Locked rank-6 slot "+c.Skill);
+            Equal(locked.CompanionPart.PetAuraSkillId(false),0,"Locked rank-6 slot "+c.Skill);
             Equal(locked.Heroes[0].GetAlliedAuraBonus(c.Attribute),0,"Locked aura bonus "+c.Skill);
             var old=Open(catalog,Party(Pet(c.PetId),c.Hero),Party(null,c.Hero),18);
             var absent=Open(catalog,Party(null,c.Hero),Party(null,c.Hero),18);
-            old.AdvanceArenaTo(180); absent.AdvanceArenaTo(180);
-            if(old.PetActor(false)!=null || old.ArenaStateHash()!=absent.ArenaStateHash())
+            old.ArenaBattle.AdvanceArenaTo(180); absent.ArenaBattle.AdvanceArenaTo(180);
+            if(old.CompanionPart.PetActor(false)!=null || old.ArenaBattle.ArenaStateHash()!=absent.ArenaBattle.ArenaStateHash())
                 throw new InvalidDataException("Changed v18 replay for pet "+c.PetId);
         }
         CheckStacking(catalog);
@@ -154,23 +154,23 @@ internal static class TaggedPetAuraChecks
                 float healthAfter=0;
                 battle.EventRaised+=e=>
                 {
-                    if (battle.IsCampaignPet(e.Actor) && e.Kind==BattleEventKind.Damage)
+                    if (battle.CompanionPart.IsCampaignPet(e.Actor) && e.Kind==BattleEventKind.Damage)
                         throw new InvalidDataException($"Aura-only pet {petId} dealt direct damage.");
                     if (first.tick==0 && e.Kind==BattleEventKind.Damage && !e.IsPeriodic && e.Actor==hero &&
                         e.Target==victim && e.SkillId==skillId)
                     {
-                        first=(battle.CurrentTick,e.Amount,e.IsCritical);
+                        first=(battle.ArenaBattle.CurrentTick,e.Amount,e.IsCritical);
                         healthAfter=victim.Health;
                     }
                 };
-                for(int tick=1; tick<=2500 && first.tick==0 && battle.ArenaResult==ArenaBattleResult.Running; tick++)
+                for(int tick=1; tick<=2500 && first.tick==0 && battle.ArenaBattle.ArenaResult==ArenaBattleResult.Running; tick++)
                 {
                     if (skillId!=hero.Definition.BasicSkillId && hero.CanUseUltimate)
-                        battle.QueueArenaUltimate(tick,right?1:0,heroId);
-                    battle.AdvanceArenaTo(tick);
+                        battle.ArenaBattle.QueueArenaUltimate(tick,right?1:0,heroId);
+                    battle.ArenaBattle.AdvanceArenaTo(tick);
                 }
                 if(first.tick==0 || first.amount<=0) throw new InvalidDataException("No landed contact for "+skillId);
-                rows.Add(string.Join("\t",Seed,version,right?1:0,level==0?0:petId,level,battle.PetAuraStrength(right).ToString("R"),
+                rows.Add(string.Join("\t",Seed,version,right?1:0,level==0?0:petId,level,battle.CompanionPart.PetAuraStrength(right).ToString("R"),
                     heroId,skillId,victim.UnitId,first.tick,first.crit?1:0,first.amount.ToString("R"),healthAfter.ToString("R")));
                 return first;
             }

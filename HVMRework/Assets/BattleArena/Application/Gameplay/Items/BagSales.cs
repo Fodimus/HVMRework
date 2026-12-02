@@ -3,9 +3,11 @@ using System.Linq;
 using BattleArena.Items;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class BagSalesComponent
     {
-        public long bagSaleRevision;
+
+        readonly PlayerJourney core;
+        internal BagSalesComponent(PlayerJourney core) => this.core = core;
     }
 
     public sealed class BagSaleQuote
@@ -37,13 +39,16 @@ namespace BattleArena.Progression
         }
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class BagSales
     {
+
+        readonly CampaignProgress core;
+        internal BagSales(CampaignProgress core) => this.core = core;
         public BagSaleQuote[] GetBagItems()
         {
-            Profile = store.Load();
-            return Profile.items.Where(i => i.count > 0 && i.id != ForbiddenBookItem).GroupBy(i => i.id)
-                .Select(g => new BagSaleQuote(Profile, g.Key, g.Sum(i => i.count)))
+            core.Profile = core.store.Load();
+            return core.Profile.items.Where(i => i.count > 0 && i.id != CampaignProgress.ForbiddenBookItem).GroupBy(i => i.id)
+                .Select(g => new BagSaleQuote(core.Profile, g.Key, g.Sum(i => i.count)))
                 .OrderBy(q => InventoryCategories.SortGroup(q.Item))
                 .ThenByDescending(q => q.Item?.Category == 4 ? 0 : q.Item?.Quality ?? 0)
                 .ThenByDescending(q => q.Owned).ThenBy(q => q.ItemId).ToArray();
@@ -51,17 +56,18 @@ namespace BattleArena.Progression
 
         public BagSaleQuote GetBagSale(int itemId)
         {
-            Profile = store.Load();
-            return QuoteBagSale(Profile, itemId);
+            core.Profile = core.store.Load();
+            return QuoteBagSale(core.Profile, itemId);
         }
 
+        internal 
         static BagSaleQuote QuoteBagSale(PlayerJourney player, int itemId) =>
             new BagSaleQuote(player, itemId, player.GetItemCount(itemId));
 
         public long SellBagItem(int itemId, long quantity, long expectedOwned, long expectedSaleRevision)
         {
             long gold = 0;
-            Profile = store.Change(player =>
+            core.Profile = core.store.Change(player =>
             {
                 var quote = QuoteBagSale(player, itemId);
                 if (quote.Revision != expectedSaleRevision || quote.Owned != expectedOwned)

@@ -45,7 +45,7 @@ namespace BattleArena.Verification
                 PositionTargets();
                 Battle.EventRaised += e => {
                     if (e.Actor != Source || e.SkillId != skill) return;
-                    Log.Add((Battle.CurrentTick, e));
+                    Log.Add((Battle.ArenaBattle.CurrentTick, e));
                     if (e.Kind == BattleEventKind.Attack || e.Kind == BattleEventKind.Ultimate) Source.CastTime = 1000;
                     if (e.Kind == BattleEventKind.ProjectileLaunched) Shot = e.Projectile;
                 };
@@ -82,7 +82,7 @@ namespace BattleArena.Verification
                 {
                     bool flying = Shot != null && Shot.IsFlying;
                     Battle.Tick(1f / BattleSession.ArenaTicksPerSecond);
-                    if (flying && !Shot.IsFlying) Landed = Battle.CurrentTick;
+                    if (flying && !Shot.IsFlying) Landed = Battle.ArenaBattle.CurrentTick;
                 }
             }
 
@@ -162,7 +162,7 @@ namespace BattleArena.Verification
 
             var f = new Fight(507, 5072, 5);
             f.Cast();
-            while (f.Landed == 0 && f.Battle.CurrentTick < 120) f.Step(1);
+            while (f.Landed == 0 && f.Battle.ArenaBattle.CurrentTick < 120) f.Step(1);
             Check(f.Landed > 0, "projectile landing before deaths");
             f.Source.Health = 0;
             f.Battle.Enemies[0].Health = 7;
@@ -188,7 +188,7 @@ namespace BattleArena.Verification
             battle.EventRaised+=e=>{
                 if (e.Kind==BattleEventKind.Attack && !e.Actor.IsEnemy) e.Actor.CastTime=1000;
                 if (e.Kind==BattleEventKind.PeriodicDamage && e.Target==victim)
-                    log.Add((battle.CurrentTick,e.SkillId,e.Amount));
+                    log.Add((battle.ArenaBattle.CurrentTick,e.SkillId,e.Amount));
             };
             for (int i=0;i<300;i++) battle.Tick(1f/30);
             var first=log.Where(x=>x.skill==72).ToArray(); var second=log.Where(x=>x.skill==222).ToArray();
@@ -247,17 +247,17 @@ namespace BattleArena.Verification
                 new ArenaMember {UnitId=7, Rank=7, Stars=3, Level=60, Skills=new[]{new ArenaSkillLevel {SkillId=72,Level=5}}},
                 new ArenaMember {UnitId=22, Rank=7, Stars=3, Level=60, Skills=new[]{new ArenaSkillLevel {SkillId=222,Level=5}}}
             }};
-            BattleSession Arena(int version) => BattleSession.CreateArena(catalog, party, party, 1907u, 90, 5, version);
+            BattleSession Arena(int version) => global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, party, party, 1907u, 90, 5, version);
             var a=Arena(9); var b=Arena(9); var old=Arena(8);
             var left = 0; var right = 0; var legacy = 0;
             a.EventRaised += e => { if (e.Kind==BattleEventKind.PeriodicDamage) { if (e.Actor.IsEnemy) right++; else left++; } };
             old.EventRaised += e => { if (e.Kind==BattleEventKind.PeriodicDamage) legacy++; };
             for (int tick=30; tick<=1800; tick+=30)
             {
-                a.AdvanceArenaTo(tick);
-                b.AdvanceArenaTo(tick-15); b.AdvanceArenaTo(tick);
-                old.AdvanceArenaTo(tick);
-                Check(a.ArenaStateHash()==b.ArenaStateHash(), "v9 replay tick " + tick);
+                a.ArenaBattle.AdvanceArenaTo(tick);
+                b.ArenaBattle.AdvanceArenaTo(tick-15); b.ArenaBattle.AdvanceArenaTo(tick);
+                old.ArenaBattle.AdvanceArenaTo(tick);
+                Check(a.ArenaBattle.ArenaStateHash()==b.ArenaBattle.ArenaStateHash(), "v9 replay tick " + tick);
             }
             Check(left>0 && right>0 && legacy==0, "both sides / version 8");
         }

@@ -11,13 +11,16 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignRegionAtlasCheck
     {
-        void PrepareRegionAtlas()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignRegionAtlasCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareRegionAtlas()
         {
             var catalog=CampaignCatalog.Load();
             var nextRegion=CampaignChapterNotices.Load().For(21);
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
+            ProfileStores.OpenJourney(core.folder,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.introductoryBattleWon=true;
                 p.sideIntroductionLinesRead=2;
@@ -28,16 +31,17 @@ namespace BattleArena.Verification
                 foreach(var stage in catalog.Stages.Where(s=>s.ChapterId<20 && s.Level==1))
                 {
                     if(!p.completedStages.Contains(stage.Id)) p.completedStages.Add(stage.Id);
-                    p.RecordStageStars(stage.Id,3);
+                    p.CampaignStageStars.RecordStageStars(stage.Id,3);
                 }
                 p.landingMap=LandingMap.World;
                 p.mapChapter=20; p.mapDifficulty=1;
             });
         }
 
+        internal 
         static void PressRegionSilhouette(int chapter)
         {
-            var button=ButtonNamed("WorldIslandHit"+chapter);
+            var button=CampaignPlayerCheck.ButtonNamed("WorldIslandHit"+chapter);
             var area=(RectTransform)button.transform;
             var canvas=button.GetComponentInParent<Canvas>().rootCanvas;
             var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
@@ -54,71 +58,71 @@ namespace BattleArena.Verification
                 ExecuteEvents.Execute(button.gameObject,pointer,ExecuteEvents.pointerClickHandler);
                 return;
             }
-            Require(false,"No visible point on the island received a genuine pointer hit for chapter "+chapter);
+            CampaignPlayerCheck.Require(false,"No visible point on the island received a genuine pointer hit for chapter "+chapter);
         }
 
-        IEnumerator RegionAtlasScenario()
+        internal IEnumerator RegionAtlasScenario()
         {
             var regions=NavigationMaps.Load().Chapters;
             var first=CampaignChapterNotices.Load().For(20).FirstStage;
-            if(checkMode=="campaign-atlas-restore")
+            if(core.checkMode=="campaign-atlas-restore")
             {
-                yield return AwaitButton("Stage"+first);
-                Require(Saved().mapChapter==20 && Saved().landingMap==LandingMap.Chapter,"Cold player lost chapter 20.");
-                Click("CloseChapter"); yield return AwaitButton("WorldChapter20");
+                yield return CampaignPlayerCheck.AwaitButton("Stage"+first);
+                CampaignPlayerCheck.Require(core.Saved().mapChapter==20 && core.Saved().landingMap==LandingMap.Chapter,"Cold player lost chapter 20.");
+                CampaignPlayerCheck.Click("CloseChapter"); yield return CampaignPlayerCheck.AwaitButton("WorldChapter20");
                 var ocean=GameObject.Find("CampaignAtlas").GetComponent<ScrollRect>();
-                Require(ocean.horizontalNormalizedPosition>.6f && GameObject.Find("Island20").GetComponent<RawImage>().texture,
+                CampaignPlayerCheck.Require(ocean.horizontalNormalizedPosition>.6f && GameObject.Find("Island20").GetComponent<RawImage>().texture,
                     "Closing the restored chapter lost its camera or coloured island.");
                 yield break;
             }
-            yield return AwaitButton("WorldChapter20");
-            Require(ButtonNamed("WorldChapter20"),"Campaign atlas did not open on the prepared profile.");
+            yield return CampaignPlayerCheck.AwaitButton("WorldChapter20");
+            CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("WorldChapter20"),"Campaign atlas did not open on the prepared profile.");
             var scroll=GameObject.Find("CampaignAtlas").GetComponent<ScrollRect>();
             Canvas.ForceUpdateCanvases();
-            Require(regions.Length==24 && Mathf.Abs(scroll.content.rect.width-10396*320/720f)<.1f,"Wrong panorama dimensions.");
+            CampaignPlayerCheck.Require(regions.Length==24 && Mathf.Abs(scroll.content.rect.width-10396*320/720f)<.1f,"Wrong panorama dimensions.");
             float extent=scroll.content.rect.width-scroll.viewport.rect.width;
             foreach(var node in regions)
             {
                 float x=(node.X+node.AnchorX)*320/720f;
                 string hit=(node.Id<=20?"WorldChapter":"LockedWorldChapter")+node.Id;
                 var label=scroll.content.Find(hit) as RectTransform;
-                Require(label && Mathf.Abs(label.anchoredPosition.x+label.rect.width/2-x)<.01f,"Wrong label anchor "+node.Id);
+                CampaignPlayerCheck.Require(label && Mathf.Abs(label.anchoredPosition.x+label.rect.width/2-x)<.01f,"Wrong label anchor "+node.Id);
                 scroll.horizontalNormalizedPosition=Mathf.Clamp01((x-scroll.viewport.rect.width/2)/extent);
                 yield return null;
                 var colored=scroll.content.Find("Island"+node.Id).GetComponent<RawImage>();
-                Require(colored.enabled==(node.Id<=20),"Unexpected island colour "+node.Id);
+                CampaignPlayerCheck.Require(colored.enabled==(node.Id<=20),"Unexpected island colour "+node.Id);
                 int sea=Mathf.Min(10,(node.X+node.AnchorX)/1024);
-                Require(scroll.content.Find("Ocean"+sea).GetComponent<RawImage>().texture,"Missing sea division "+sea);
+                CampaignPlayerCheck.Require(scroll.content.Find("Ocean"+sea).GetComponent<RawImage>().texture,"Missing sea division "+sea);
             }
-            Require(!scroll.content.Find("Island1").GetComponent<RawImage>().texture,"Distant island still bound.");
+            CampaignPlayerCheck.Require(!scroll.content.Find("Island1").GetComponent<RawImage>().texture,"Distant island still bound.");
             var fog=scroll.content.Find("CampaignFog").GetComponent<RawImage>();
-            Require(fog.material && fog.material.shader.isSupported && fog.texture && fog.material.GetTexture("_Reveal"),
+            CampaignPlayerCheck.Require(fog.material && fog.material.shader.isSupported && fog.texture && fog.material.GetTexture("_Reveal"),
                 "The moving fog or its reveal mask is missing.");
             var star=scroll.content.Find("Region19Star0").GetComponent<RawImage>();
-            Require(star.texture.name=="RegionStar" && scroll.content.Find("Region20Star0").GetComponent<RawImage>().texture.name=="RegionEmptyStar",
+            CampaignPlayerCheck.Require(star.texture.name=="RegionStar" && scroll.content.Find("Region20Star0").GetComponent<RawImage>().texture.name=="RegionEmptyStar",
                 "A chapter star must require all three stars for every stage on one difficulty.");
-            yield return new WaitForEndOfFrame(); Capture("campaign-atlas-24.png");
-            Click("LockedWorldChapter24"); yield return AwaitButton("RegionLockOK");
-            Require(GameObject.Find("RegionLockReason").GetComponent<Text>().text.Contains("204"),"Wrong final lock.");
-            yield return new WaitForEndOfFrame(); Capture("campaign-atlas-24-lock.png");
-            Click("RegionLockOK"); yield return null;
-            Require(scroll.horizontalNormalizedPosition>.9f && Saved().mapChapter==20,"The locked island moved the camera or save.");
+            yield return new WaitForEndOfFrame(); core.Capture("campaign-atlas-24.png");
+            CampaignPlayerCheck.Click("LockedWorldChapter24"); yield return CampaignPlayerCheck.AwaitButton("RegionLockOK");
+            CampaignPlayerCheck.Require(GameObject.Find("RegionLockReason").GetComponent<Text>().text.Contains("204"),"Wrong final lock.");
+            yield return new WaitForEndOfFrame(); core.Capture("campaign-atlas-24-lock.png");
+            CampaignPlayerCheck.Click("RegionLockOK"); yield return null;
+            CampaignPlayerCheck.Require(scroll.horizontalNormalizedPosition>.9f && core.Saved().mapChapter==20,"The locked island moved the camera or save.");
             var target=regions.Single(c=>c.Id==20);
             scroll.horizontalNormalizedPosition=Mathf.Clamp01(((target.X+target.AnchorX)*320/720f-scroll.viewport.rect.width/2)/extent);
             yield return null;
-            yield return new WaitForEndOfFrame(); Capture("campaign-atlas-20.png");
-            PressRegionSilhouette(20); yield return AwaitButton("Stage"+first);
-            Require(Saved().landingMap==LandingMap.Chapter && GameObject.Find("Island20").GetComponent<RawImage>().texture,"Region list did not retain its island.");
-            yield return new WaitForEndOfFrame(); Capture("campaign-region-20.png");
-            Click("NextChapter"); yield return AwaitButton("RegionLockOK");
-            Require(GameObject.Find("RegionLockReason").GetComponent<Text>().text.Contains("завершить предыдущую главу"),
+            yield return new WaitForEndOfFrame(); core.Capture("campaign-atlas-20.png");
+            PressRegionSilhouette(20); yield return CampaignPlayerCheck.AwaitButton("Stage"+first);
+            CampaignPlayerCheck.Require(core.Saved().landingMap==LandingMap.Chapter && GameObject.Find("Island20").GetComponent<RawImage>().texture,"Region list did not retain its island.");
+            yield return new WaitForEndOfFrame(); core.Capture("campaign-region-20.png");
+            CampaignPlayerCheck.Click("NextChapter"); yield return CampaignPlayerCheck.AwaitButton("RegionLockOK");
+            CampaignPlayerCheck.Require(GameObject.Find("RegionLockReason").GetComponent<Text>().text.Contains("завершить предыдущую главу"),
                 "A high enough team level must still require the preceding campaign chapter.");
-            Click("RegionLockOK");
-            Require(Saved().mapChapter==20,"The arrows bypassed a locked region.");
-            Click("Stage"+first); yield return AwaitButton("EpisodeSelectSquad");
-            Click("Close"); yield return AwaitButton("Stage"+first);
-            Click("CloseChapter"); yield return AwaitButton("WorldChapter20");
-            Click("WorldChapter20"); yield return AwaitButton("Stage"+first);
+            CampaignPlayerCheck.Click("RegionLockOK");
+            CampaignPlayerCheck.Require(core.Saved().mapChapter==20,"The arrows bypassed a locked region.");
+            CampaignPlayerCheck.Click("Stage"+first); yield return CampaignPlayerCheck.AwaitButton("EpisodeSelectSquad");
+            CampaignPlayerCheck.Click("Close"); yield return CampaignPlayerCheck.AwaitButton("Stage"+first);
+            CampaignPlayerCheck.Click("CloseChapter"); yield return CampaignPlayerCheck.AwaitButton("WorldChapter20");
+            CampaignPlayerCheck.Click("WorldChapter20"); yield return CampaignPlayerCheck.AwaitButton("Stage"+first);
         }
     }
 }

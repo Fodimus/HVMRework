@@ -85,7 +85,7 @@ namespace BattleArena.Quests
                     progress = profile.teamLevel;
                     break;
                 case "event_improve_skill":
-                    progress = profile.SkillPurchasesForQuests();
+                    progress = profile.HeroQuestProgress.SkillPurchasesForQuests();
                     break;
                 case "multi_hero_rank":
                     progress = profile.heroes.Where(h => h.rank >= quest.HeroRank).Select(h => h.unitId).Distinct().Count();

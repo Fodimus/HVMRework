@@ -32,7 +32,7 @@ internal static class RavenWoundsChecks
             var offense=new ArenaParty { Members=new[]{new ArenaMember { UnitId=4,Rank=rank,Level=heroLevel,Stars=3,
                 Skills=new[]{new ArenaSkillLevel{SkillId=40,Level=1},new ArenaSkillLevel{SkillId=45,Level=level}} }} };
             var defense=new ArenaParty { Members=Targets.Select(id=>new ArenaMember {UnitId=id,Level=100,Rank=1,Stars=3}).ToArray()};
-            Sim=BattleSession.CreateArena(catalog,right?defense:offense,right?offense:defense,seed,60,20,version);
+            Sim=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,right?defense:offense,right?offense:defense,seed,60,20,version);
             Raven=(right?Sim.Enemies:Sim.Heroes)[0]; Victims=right?Sim.Heroes:Sim.Enemies;
             Raven.PositionX=right?80:-80; Raven.PositionY=0; Raven.UltimateTimer=0; Raven.Energy=Raven.MaxEnergy;
             for (int i=0;i<Victims.Count;i++)
@@ -49,7 +49,7 @@ internal static class RavenWoundsChecks
                 {
                     Require(e.Kind==BattleEventKind.Energy && e.Amount<0 && e.Target.IsAlive && e.Target.CombatEnemySide!=Raven.CombatEnemySide,
                         "Energy Wounds must only debit a living enemy.");
-                    Require(Hits.TryGetValue(e.Target.UnitId,out var hit) && hit.Tick==Sim.CurrentTick && hit.Burn==0,
+                    Require(Hits.TryGetValue(e.Target.UnitId,out var hit) && hit.Tick==Sim.ArenaBattle.CurrentTick && hit.Burn==0,
                         "Energy burn has no unique preceding hit.");
                     hit.Burn=-e.Amount;
                     Equal(hit.Burn,Math.Min(200,hit.EnergyAfterHit),"Actual burn amount");
@@ -63,23 +63,23 @@ internal static class RavenWoundsChecks
                     if (e.SkillId==41) BasicHits++;
                     return;
                 }
-                Require(Hits.TryAdd(e.Target.UnitId,new Contact{Tick=Sim.CurrentTick,Damage=e.Amount,
+                Require(Hits.TryAdd(e.Target.UnitId,new Contact{Tick=Sim.ArenaBattle.CurrentTick,Damage=e.Amount,
                     Critical=e.IsCritical,EnergyAfterHit=e.Target.Energy}),"Single impact per target");
             };
-            if (cast) Require(Sim.QueueArenaUltimate(1,right?1:0,4),"Schedule normal Raven ultimate.");
+            if (cast) Require(Sim.ArenaBattle.QueueArenaUltimate(1,right?1:0,4),"Schedule normal Raven ultimate.");
         }
 
         internal void Advance(bool stepped=false)
         {
-            if (stepped) for (int tick=1;tick<=32;tick++) Sim.AdvanceArenaTo(tick);
-            else Sim.AdvanceArenaTo(32);
+            if (stepped) for (int tick=1;tick<=32;tick++) Sim.ArenaBattle.AdvanceArenaTo(tick);
+            else Sim.ArenaBattle.AdvanceArenaTo(32);
         }
 
         internal void ValidatePower(int trained)
         {
             float magic=Raven.GetAttribute("MAGIC_STRENGTH");
             float extra=trained==0?0:500+15*(trained-1)+magic;
-            Equal(BattleSession.RavenWoundsPower(Raven),extra,"Published support growth");
+            Equal(global::BattleArena.Combat.RavenPartComponent.RavenWoundsPower(Raven),extra,"Published support growth");
             foreach (var victim in Victims)
             {
                 if (!Hits.TryGetValue(victim.UnitId,out var hit)) continue;
@@ -128,7 +128,7 @@ internal static class RavenWoundsChecks
             if (point.version<21 || point.level==0) Require(duel.Burns==0,"No historical or untrained burn.");
             var replay=new Duel(catalog,point.level,version:point.version,right:right,seed:seed);
             replay.Advance(true);
-            Require(replay.Sim.ArenaStateHash()==duel.Sim.ArenaStateHash(),"Tick-by-tick replay hash.");
+            Require(replay.Sim.ArenaBattle.ArenaStateHash()==duel.Sim.ArenaBattle.ArenaStateHash(),"Tick-by-tick replay hash.");
             foreach (var id in Targets)
             {
                 var h=duel.Hits[id];
@@ -155,7 +155,7 @@ internal static class RavenWoundsChecks
         }
         var flock=new Duel(catalog,cast:false);
         flock.Raven.Energy=0;
-        flock.Sim.AdvanceArenaTo(630);
+        flock.Sim.ArenaBattle.AdvanceArenaTo(630);
         Require(flock.FlockHits>0 && flock.BasicHits>0 && flock.Hits.Count==0 && flock.Burns==0,
             "The flock and normal attack cannot trigger #45.");
         CheckImmuneCampaign(catalog);

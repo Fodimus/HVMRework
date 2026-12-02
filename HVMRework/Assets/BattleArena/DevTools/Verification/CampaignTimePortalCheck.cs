@@ -10,18 +10,21 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignTimePortalCheck
     {
-        void PrepareTimePortalCheck()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignTimePortalCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareTimePortalCheck()
         {
-            if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
             catalog.TryGetTeamLevel(1,out var first);
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog,first.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
+            var store = ProfileStores.OpenJourney(core.folder, () => PlayerJourney.Create(catalog,first.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
-                p.teamLevel = checkMode == "portal-loss" ? 14 : 61;
-                if (checkMode == "portal-loss") { p.SetTeam(new[]{p.heroes.Last().unitId}); return; }
+                p.teamLevel = core.checkMode == "portal-loss" ? 14 : 61;
+                if (core.checkMode == "portal-loss") { p.SetTeam(new[]{p.heroes.Last().unitId}); return; }
                 foreach (var id in new[] {4,39})
                     if (p.Hero(id) == null) p.heroes.Add(new HeroProgress { unitId = id });
                 foreach (var hero in p.heroes) { hero.level = 60; hero.rank = 4; hero.stars = 3; }
@@ -29,98 +32,98 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator TimePortalScenario()
+        internal IEnumerator TimePortalScenario()
         {
             yield return null;
-            var before = Saved();
-            if (checkMode == "portal-resume")
+            var before = core.Saved();
+            if (core.checkMode == "portal-resume")
             {
-                Require(before.attempt?.Kind == StageAttemptKind.TimePortal && before.attempt.stageId == 20001,
+                CampaignPlayerCheck.Require(before.attempt?.Kind == StageAttemptKind.TimePortal && before.attempt.stageId == 20001,
                     "A pending well attempt must survive the process exit.");
                 yield return PlayIslandFight(true,20001);
-                var first = Saved();
-                Require(first.GetItemCount(169)>=10 && first.GetItemCount(169)<=12 && first.GetItemCount(218)>=2 && first.GetItemCount(218)<=4 && first.portalIslands.Single().winsToday == 1,
+                var first = core.Saved();
+                CampaignPlayerCheck.Require(first.GetItemCount(169)>=10 && first.GetItemCount(169)<=12 && first.GetItemCount(218)>=2 && first.GetItemCount(218)<=4 && first.portalIslands.Single().winsToday == 1,
                     "Well victory failed to credit both potion drops and one win.");
-                Click("Campaign"); yield return AwaitButton("PortalSquad20002");
-                Click("PortalSquad20002"); yield return AwaitButton("StartBattle");
-                Click("StartBattle"); yield return PlayIslandFight(true,20002);
-                Require(Saved().GetItemCount(371)>=4 && Saved().GetItemCount(371)<=5,"Mines failed to credit a bronze ingot.");
+                CampaignPlayerCheck.Click("Campaign"); yield return CampaignPlayerCheck.AwaitButton("PortalSquad20002");
+                CampaignPlayerCheck.Click("PortalSquad20002"); yield return CampaignPlayerCheck.AwaitButton("StartBattle");
+                CampaignPlayerCheck.Click("StartBattle"); yield return PlayIslandFight(true,20002);
+                CampaignPlayerCheck.Require(core.Saved().GetItemCount(371)>=4 && core.Saved().GetItemCount(371)<=5,"Mines failed to credit a bronze ingot.");
                 yield break;
             }
-            yield return AwaitButton("Activities"); Click("Activities"); yield return AwaitButton("TimePortal");
-            Click("TimePortal"); yield return null;
-            Require(GameObject.Find("Island20001") && GameObject.Find("Island20002"), "Missing island cards.");
-            if (checkMode == "portal-locked")
+            yield return CampaignPlayerCheck.AwaitButton("Activities"); CampaignPlayerCheck.Click("Activities"); yield return CampaignPlayerCheck.AwaitButton("TimePortal");
+            CampaignPlayerCheck.Click("TimePortal"); yield return null;
+            CampaignPlayerCheck.Require(GameObject.Find("Island20001") && GameObject.Find("Island20002"), "Missing island cards.");
+            if (core.checkMode == "portal-locked")
             {
-                Require(!ButtonNamed("PortalSquad20001") && !ButtonNamed("PortalSquad20002") &&
+                CampaignPlayerCheck.Require(!CampaignPlayerCheck.ButtonNamed("PortalSquad20001") && !CampaignPlayerCheck.ButtonNamed("PortalSquad20002") &&
                     GameObject.Find("PortalAccess").GetComponent<Text>().text.Contains("14"),"Island level gate.");
                 yield break;
             }
-            if (checkMode == "portal-restore")
+            if (core.checkMode == "portal-restore")
             {
-                Require(!CampaignProgress.Pending(before) && before.portalIslands.Count == 2 &&
+                CampaignPlayerCheck.Require(!CampaignProgress.Pending(before) && before.portalIslands.Count == 2 &&
                     before.portalIslands.All(i => i.totalWins == 1) && before.GetItemCount(169)>=10 && before.GetItemCount(169)<=12 &&
                     before.GetItemCount(371)>=4 && before.GetItemCount(371)<=5 && before.completedStages.Count == 0,
                     "The two island receipts must persist independently of the campaign.");
-                Capture("time-portal-rewards.png");
-                Click("Back"); yield return AwaitButton("TimePortal"); Click("Back");
-                yield return AwaitButton("Inventory"); Click("Inventory");
-                yield return AwaitButton("OpenBag"); Click("OpenBag");
-                yield return AwaitButton("BagStack371"); Click("BagStack371");
-                yield return AwaitButton("BagSell"); Click("BagSell");
-                yield return AwaitButton("ConfirmSale"); Click("ConfirmSale"); yield return null;
-                Require(Saved().GetItemCount(371)==before.GetItemCount(371)-1 && Saved().coins==before.coins+6500,
+                core.Capture("time-portal-rewards.png");
+                CampaignPlayerCheck.Click("Back"); yield return CampaignPlayerCheck.AwaitButton("TimePortal"); CampaignPlayerCheck.Click("Back");
+                yield return CampaignPlayerCheck.AwaitButton("Inventory"); CampaignPlayerCheck.Click("Inventory");
+                yield return CampaignPlayerCheck.AwaitButton("OpenBag"); CampaignPlayerCheck.Click("OpenBag");
+                yield return CampaignPlayerCheck.AwaitButton("BagStack371"); CampaignPlayerCheck.Click("BagStack371");
+                yield return CampaignPlayerCheck.AwaitButton("BagSell"); CampaignPlayerCheck.Click("BagSell");
+                yield return CampaignPlayerCheck.AwaitButton("ConfirmSale"); CampaignPlayerCheck.Click("ConfirmSale"); yield return null;
+                CampaignPlayerCheck.Require(core.Saved().GetItemCount(371)==before.GetItemCount(371)-1 && core.Saved().coins==before.coins+6500,
                     "The island ingot could not be exchanged for its catalogue value.");
-                Click("Back"); yield return AwaitButton("Experience"); Click("Experience");
-                yield return AwaitButton("UsePotion169"); Click("UsePotion169"); yield return null;
-                Require(Saved().GetItemCount(169)==before.GetItemCount(169)-1 && Saved().Hero(1).experience > before.Hero(1).experience,
+                CampaignPlayerCheck.Click("Back"); yield return CampaignPlayerCheck.AwaitButton("Experience"); CampaignPlayerCheck.Click("Experience");
+                yield return CampaignPlayerCheck.AwaitButton("UsePotion169"); CampaignPlayerCheck.Click("UsePotion169"); yield return null;
+                CampaignPlayerCheck.Require(core.Saved().GetItemCount(169)==before.GetItemCount(169)-1 && core.Saved().Hero(1).experience > before.Hero(1).experience,
                     "The island potion did not grant hero experience.");
                 yield break;
             }
-            Capture("time-portal-islands.png");
-            Click("PortalSquad20001"); yield return AwaitButton("StartBattle");
-            if (checkMode == "portal-enter")
+            core.Capture("time-portal-islands.png");
+            CampaignPlayerCheck.Click("PortalSquad20001"); yield return CampaignPlayerCheck.AwaitButton("StartBattle");
+            if (core.checkMode == "portal-enter")
             {
-                var roster = Saved().team;
-                Click("Hero"+roster.Last()); yield return null;
-                Require(Saved().team.Length == roster.Length-1, "Portal squad did not remove a hero.");
-                Click("Hero"+roster.Last()); yield return null;
+                var roster = core.Saved().team;
+                CampaignPlayerCheck.Click("Hero"+roster.Last()); yield return null;
+                CampaignPlayerCheck.Require(core.Saved().team.Length == roster.Length-1, "Portal squad did not remove a hero.");
+                CampaignPlayerCheck.Click("Hero"+roster.Last()); yield return null;
             }
-            Click("StartBattle"); yield return null;
-            var attempt = Saved().attempt;
-            Require(attempt?.Kind == StageAttemptKind.TimePortal && attempt.stageId == 20001 &&
-                attempt.team.SequenceEqual(Saved().team) && Saved().energy == before.energy,
+            CampaignPlayerCheck.Click("StartBattle"); yield return null;
+            var attempt = core.Saved().attempt;
+            CampaignPlayerCheck.Require(attempt?.Kind == StageAttemptKind.TimePortal && attempt.stageId == 20001 &&
+                attempt.team.SequenceEqual(core.Saved().team) && core.Saved().energy == before.energy,
                 "Portal entry did not commit the party or changed campaign energy.");
-            if (checkMode == "portal-enter") yield break;
+            if (core.checkMode == "portal-enter") yield break;
             yield return PlayIslandFight(false,20001);
-            Require(!CampaignProgress.Pending(Saved()) && (Saved().portalIslands?.Count ?? 0) == 0
-                && Saved().GetItemCount(169) == 0, "Defeat granted a win or consumed today's reward.");
-            Click("Retry"); yield return AwaitButton("StartBattle");
-            Require(ButtonNamed("StartBattle"),"Defeated party could not retry.");
+            CampaignPlayerCheck.Require(!CampaignProgress.Pending(core.Saved()) && (core.Saved().portalIslands?.Count ?? 0) == 0
+                && core.Saved().GetItemCount(169) == 0, "Defeat granted a win or consumed today's reward.");
+            CampaignPlayerCheck.Click("Retry"); yield return CampaignPlayerCheck.AwaitButton("StartBattle");
+            CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("StartBattle"),"Defeated party could not retry.");
         }
 
-        IEnumerator PlayIslandFight(bool expectWin, int islandId)
+        internal IEnumerator PlayIslandFight(bool expectWin, int islandId)
         {
-            var team = Saved().team;
+            var team = core.Saved().team;
             bool sawWaveThree = false;
             float deadline = Time.realtimeSinceStartup+120;
             Time.timeScale = 5;
             try
             {
-                while (!ButtonNamed("Campaign") && Time.realtimeSinceStartup < deadline)
+                while (!CampaignPlayerCheck.ButtonNamed("Campaign") && Time.realtimeSinceStartup < deadline)
                 {
                     var wave = GameObject.Find("Wave");
                     if (!sawWaveThree && wave && wave.GetComponent<Text>().text == "Волна 3 / 3")
                     {
                         sawWaveThree = true;
-                        Capture("time-portal-"+islandId+"-wave3.png");
+                        core.Capture("time-portal-"+islandId+"-wave3.png");
                     }
-                    foreach (var id in team) if (ButtonNamed("Ultimate"+id)) Click("Ultimate"+id);
+                    foreach (var id in team) if (CampaignPlayerCheck.ButtonNamed("Ultimate"+id)) CampaignPlayerCheck.Click("Ultimate"+id);
                     yield return null;
                 }
             }
             finally { Time.timeScale = 1; }
-            Require(ButtonNamed("Campaign") && (expectWin ? sawWaveThree && !ButtonNamed("Retry") : ButtonNamed("Retry")),
+            CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("Campaign") && (expectWin ? sawWaveThree && !CampaignPlayerCheck.ButtonNamed("Retry") : CampaignPlayerCheck.ButtonNamed("Retry")),
                 "Unexpected end of the island battle "+islandId);
         }
     }

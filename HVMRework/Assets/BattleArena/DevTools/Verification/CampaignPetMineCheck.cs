@@ -14,32 +14,28 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignPetMineCheck
     {
-        const int MineStage=55;
-        [Serializable] sealed class MineProof
-        {
-            public string token;
-            public int energyAtEntry,energyAfter;
-            public long xpBefore,xpAfter,goldAfter,petRevision;
-        }
 
-        void PreparePetMineCheck()
+        readonly CampaignPlayerCheck core;
+        internal CampaignPetMineCheck(CampaignPlayerCheck core) => this.core = core;
+
+        internal void PreparePetMineCheck()
         {
-            if (File.Exists(Path.Combine(folder,"pet-mine-entry.json"))) return;
+            if (File.Exists(Path.Combine(core.folder,"pet-mine-entry.json"))) return;
             var catalog=CampaignCatalog.Load();
-            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,100, BattleArena.Infrastructure.ProfileStores.Now));
+            var store=ProfileStores.OpenJourney(core.folder,()=>PlayerJourney.Create(catalog,100, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p=>{
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=30;
                 p.teamExperience=0; p.energy=100; p.energyUpdatedAt=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                p.heroes=PetCheckHeroes.Select(id=>new HeroProgress {unitId=id,level=30,stars=2,rank=3}).ToList();
-                p.SetTeam(PetCheckHeroes);
+                p.heroes=CampaignPlayerCheck.PetCheckHeroes.Select(id=>new HeroProgress {unitId=id,level=30,stars=2,rank=3}).ToList();
+                p.SetTeam(CampaignPlayerCheck.PetCheckHeroes);
                 p.introductoryBattleWon=true;
-                p.completedStages=Enumerable.Range(1,MineStage-1).ToList();
+                p.completedStages=Enumerable.Range(1,CampaignPlayerCheck.MineStage-1).ToList();
                 if (!p.claimedCampaignQuests.Contains(40001)) p.claimedCampaignQuests.Add(40001);
                 p.landingMap=LandingMap.City;
-                var ledger=p.EnsurePetSystem();
-                var pet=p.GetPet(BombardierMine.PetId);
+                var ledger=p.PlayerJourneyPetProgress.EnsurePetSystem();
+                var pet=p.PlayerJourneyPetProgress.GetPet(BombardierMine.PetId);
                 if (pet==null)
                 {
                     pet=new PetProgress {id=BombardierMine.PetId,stars=2,connectionLevel=1};
@@ -50,48 +46,48 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator PetMineScenario()
+        internal IEnumerator PetMineScenario()
         {
-            bool starting=checkMode=="pet-bombardier";
-            var path=Path.Combine(folder,"pet-mine-entry.json");
+            bool starting=core.checkMode=="pet-bombardier";
+            var path=Path.Combine(core.folder,"pet-mine-entry.json");
             var proof=starting ? new MineProof() : JsonUtility.FromJson<MineProof>(File.ReadAllText(path));
-            if (checkMode=="pet-bombardier-restore")
+            if (core.checkMode=="pet-bombardier-restore")
             {
                 yield return null;
-                var after=Saved();
-                Require(!CampaignProgress.Pending(after) && after.completedStages.Count(id=>id==MineStage)==1 &&
+                var after=core.Saved();
+                CampaignPlayerCheck.Require(!CampaignProgress.Pending(after) && after.completedStages.Count(id=>id==CampaignPlayerCheck.MineStage)==1 &&
                     after.pets.activePetId==BombardierMine.PetId && after.pets.revision==proof.petRevision &&
                     after.coins==proof.goldAfter && after.teamExperience==proof.xpAfter,
                     "A restart duplicated the campaign reward or lost the selected companion.");
                 yield break;
             }
             var catalog=CampaignCatalog.Load();
-            Require(catalog.TryGetStage(MineStage,out var stage),"Missing pet test campaign stage.");
+            CampaignPlayerCheck.Require(catalog.TryGetStage(CampaignPlayerCheck.MineStage,out var stage),"Missing pet test campaign stage.");
             if (starting)
             {
-                yield return AwaitButton("CityBuilding22"); Click("CityBuilding22"); yield return AwaitButton("PetCollectionTab");
-                Click("PetCollectionTab"); yield return AwaitButton("PetRoster5110"); Click("PetRoster5110");
-                yield return AwaitButton("PetActive"); Click("PetActive"); yield return null;
-                Require(Saved().pets.activePetId==5110 && Saved().GetPet(5110).rank==2,"The roster did not select Bombardier.");
-                Capture("pet-mine-01-selected.png");
-                Click("Back"); yield return null; Click("Back"); yield return AwaitButton("CityBuilding1");
-                Click("CityBuilding1"); yield return AwaitButton("WorldChapter"+stage.ChapterId);
-                Click("WorldChapter"+stage.ChapterId); yield return AwaitButton("Stage55"); Click("Stage55");
-                yield return AwaitButton("StartBattle");
-                int before=Saved().energy;
-                proof.xpBefore=Saved().teamExperience;
-                Click("StartBattle");
-                var entered=Saved();
-                Require(CampaignProgress.Pending(entered) && entered.attempt.stageId==MineStage &&
+                yield return CampaignPlayerCheck.AwaitButton("CityBuilding22"); CampaignPlayerCheck.Click("CityBuilding22"); yield return CampaignPlayerCheck.AwaitButton("PetCollectionTab");
+                CampaignPlayerCheck.Click("PetCollectionTab"); yield return CampaignPlayerCheck.AwaitButton("PetRoster5110"); CampaignPlayerCheck.Click("PetRoster5110");
+                yield return CampaignPlayerCheck.AwaitButton("PetActive"); CampaignPlayerCheck.Click("PetActive"); yield return null;
+                CampaignPlayerCheck.Require(core.Saved().pets.activePetId==5110 && core.Saved().PlayerJourneyPetProgress.GetPet(5110).rank==2,"The roster did not select Bombardier.");
+                core.Capture("pet-mine-01-selected.png");
+                CampaignPlayerCheck.Click("Back"); yield return null; CampaignPlayerCheck.Click("Back"); yield return CampaignPlayerCheck.AwaitButton("CityBuilding1");
+                CampaignPlayerCheck.Click("CityBuilding1"); yield return CampaignPlayerCheck.AwaitButton("WorldChapter"+stage.ChapterId);
+                CampaignPlayerCheck.Click("WorldChapter"+stage.ChapterId); yield return CampaignPlayerCheck.AwaitButton("Stage55"); CampaignPlayerCheck.Click("Stage55");
+                yield return CampaignPlayerCheck.AwaitButton("StartBattle");
+                int before=core.Saved().energy;
+                proof.xpBefore=core.Saved().teamExperience;
+                CampaignPlayerCheck.Click("StartBattle");
+                var entered=core.Saved();
+                CampaignPlayerCheck.Require(CampaignProgress.Pending(entered) && entered.attempt.stageId==CampaignPlayerCheck.MineStage &&
                     before-entered.energy==stage.EnergyCost,"Companion battle did not charge the single entry cost.");
                 proof.energyAtEntry=entered.energy; proof.token=entered.attempt.token; proof.petRevision=entered.pets.revision;
                 File.WriteAllText(path,JsonUtility.ToJson(proof,true));
             }
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
-            var battle=FindFirstObjectByType<CampaignGame>()?.battle;
-            Require(battle!=null && battle.CampaignPetId==5110 && battle.Heroes.Count==5 &&
-                battle.Heroes.All(h=>h.UnitId!=5110) && Saved().attempt.token==proof.token &&
-                Saved().energy==proof.energyAtEntry && GameObject.Find("PetCombatPanel") &&
+            yield return CampaignArenaCheck.ArenaWait(()=>global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle!=null,12);
+            var battle=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            CampaignPlayerCheck.Require(battle!=null && battle.CompanionPart.CampaignPetId==5110 && battle.Heroes.Count==5 &&
+                battle.Heroes.All(h=>h.UnitId!=5110) && core.Saved().attempt.token==proof.token &&
+                core.Saved().energy==proof.energyAtEntry && GameObject.Find("PetCombatPanel") &&
                 GameObject.Find("PetCombatName")?.GetComponent<Text>()?.text=="Бомбардир",
                 "Five heroes, Russian companion name, HUD or pending ticket missing.");
             var log=new List<string>{"tick\twave\tevent\tskill\ttarget_id\ttarget_slot\trole\thp_before\tdamage\thp_after"};
@@ -139,47 +135,54 @@ namespace BattleArena.Verification
                 while (battle.Status==BattleStatus.Running && Time.realtimeSinceStartup<timeout)
                 {
                     yield return new WaitForEndOfFrame();
-                    Require(diagnosis==null,diagnosis);
+                    CampaignPlayerCheck.Require(diagnosis==null,diagnosis);
                     var marker=GameObject.Find("PetMineMarker");
-                    if (!seenMarker && battle.HasArmedMine && marker &&
+                    if (!seenMarker && battle.CompanionPart.HasArmedMine && marker &&
                         marker.transform.Find("Icon")?.GetComponent<RawImage>()?.texture &&
                         GameObject.Find("PetCombatClock")?.GetComponent<Text>()?.text.StartsWith("До взрыва",StringComparison.Ordinal)==true)
                     {
-                        seenMarker=true; Capture(starting ? "pet-mine-02-armed.png" : "pet-mine-03-restarted.png");
+                        seenMarker=true; core.Capture(starting ? "pet-mine-02-armed.png" : "pet-mine-03-restarted.png");
                         if (starting) break; // Exit the process with a live, already charged stage ticket.
                     }
                     var blast=GameObject.Find("PetMineBlast")?.GetComponent<RawImage>();
-                    if (!seenBurst && primary>0 && !battle.HasArmedMine && !marker && blast && blast.texture &&
+                    if (!seenBurst && primary>0 && !battle.CompanionPart.HasArmedMine && !marker && blast && blast.texture &&
                         Mathf.Abs(blast.uvRect.y-1f/3f)<.001f &&
                         GameObject.Find("PetCombatClock")?.GetComponent<Text>()?.text.StartsWith("До выстрела",StringComparison.Ordinal)==true)
                     {
-                        seenBurst=true; Capture("pet-mine-04-impact.png");
+                        seenBurst=true; core.Capture("pet-mine-04-impact.png");
                     }
                 }
-                Require(seenMarker && armed>0,"The moving mine target and arming countdown were not shown.");
+                CampaignPlayerCheck.Require(seenMarker && armed>0,"The moving mine target and arming countdown were not shown.");
                 if (starting)
-                    Require(CampaignProgress.Pending(Saved()) && Saved().attempt.token==proof.token && exploded==0,
+                    CampaignPlayerCheck.Require(CampaignProgress.Pending(core.Saved()) && core.Saved().attempt.token==proof.token && exploded==0,
                         "The process did not stop with the first live mine and its original stage ticket.");
                 else
                 {
-                    yield return AwaitButton("Campaign");
-                    var after=Saved();
-                    Require(diagnosis==null && battle.Status==BattleStatus.Victory && seenBurst && exploded>=2 &&
-                        primary>=3 && support>0 && after.completedStages.Count(id=>id==MineStage)==1 &&
+                    yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                    var after=core.Saved();
+                    CampaignPlayerCheck.Require(diagnosis==null && battle.Status==BattleStatus.Victory && seenBurst && exploded>=2 &&
+                        primary>=3 && support>0 && after.completedStages.Count(id=>id==CampaignPlayerCheck.MineStage)==1 &&
                         !CampaignProgress.Pending(after) && after.teamExperience==proof.xpBefore+stage.ExperienceReward &&
                         after.pets.activePetId==5110 && after.pets.revision==proof.petRevision,
                         "Incomplete restarted battle: "+diagnosis+" primary="+primary+" tank="+support+" explosions="+exploded);
                     proof.xpAfter=after.teamExperience; proof.goldAfter=after.coins; proof.energyAfter=after.energy;
                     File.WriteAllText(path,JsonUtility.ToJson(proof,true));
-                    Capture("pet-mine-05-victory.png");
+                    core.Capture("pet-mine-05-victory.png");
                 }
             }
             finally
             {
                 battle.EventRaised-=Observe; Time.timeScale=old;
-                File.WriteAllLines(Path.Combine(folder,checkMode+"-hits.tsv"),log);
+                File.WriteAllLines(Path.Combine(core.folder,core.checkMode+"-hits.tsv"),log);
             }
         }
     }
+
+    [Serializable] internal sealed class MineProof
+        {
+            public string token;
+            public int energyAtEntry,energyAfter;
+            public long xpBefore,xpAfter,goldAfter,petRevision;
+        }
 }
 #endif

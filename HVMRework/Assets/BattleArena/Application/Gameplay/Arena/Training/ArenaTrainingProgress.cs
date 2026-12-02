@@ -49,23 +49,27 @@ namespace BattleArena.Arena.Training
 
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class ArenaTrainingProgressComponent
     {
-        public List<ArenaTrainingReceipt> arenaTrainingWins = new List<ArenaTrainingReceipt>();
-        public ArenaTrainingReceipt lastArenaTrainingResult;
+
+        readonly PlayerJourney core;
+        internal ArenaTrainingProgressComponent(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class ArenaTrainingProgress
     {
-        public ArenaTrainingState GetArenaTraining() => new ArenaTrainingState(ArenaTrainingCatalog.Load(), Profile);
+
+        readonly CampaignProgress core;
+        internal ArenaTrainingProgress(CampaignProgress core) => this.core = core;
+        public ArenaTrainingState GetArenaTraining() => new ArenaTrainingState(ArenaTrainingCatalog.Load(), core.Profile);
 
         public StageAttempt EnterArenaTraining(int opponentId)
         {
             var catalog = ArenaTrainingCatalog.Load();
-            Profile = store.Change(player =>
+            core.Profile = core.store.Change(player =>
             {
                 var state = new ArenaTrainingState(catalog, player);
-                if (Pending(player))
+                if (CampaignProgress.Pending(player))
                 {
                     if (state.PendingOpponent?.Id == opponentId) return;
                     throw new InvalidOperationException("Сначала завершите начатый бой.");
@@ -83,7 +87,7 @@ namespace BattleArena.Progression
                     token = Guid.NewGuid().ToString("N"), stageId = -opponentId, team = (int[])player.team.Clone()
                 };
             });
-            return Profile.attempt;
+            return core.Profile.attempt;
         }
 
         public ArenaTrainingResult FinishArenaTraining(string token, bool victory)
@@ -91,7 +95,7 @@ namespace BattleArena.Progression
             if (string.IsNullOrEmpty(token)) throw new InvalidOperationException("Не указана попытка тренировки.");
             var catalog = ArenaTrainingCatalog.Load();
             ArenaTrainingReceipt receipt = null;
-            Profile = store.Change(player =>
+            core.Profile = core.store.Change(player =>
             {
                 receipt = player.lastArenaTrainingResult?.token == token
                     ? player.lastArenaTrainingResult : player.arenaTrainingWins?.Find(r => r.token == token);
@@ -100,7 +104,7 @@ namespace BattleArena.Progression
                 if (state.PendingOpponent == null || player.attempt.token != token)
                     throw new InvalidOperationException("Эта тренировочная попытка уже закрыта или недоступна.");
                 receipt = new ArenaTrainingReceipt { token = token, opponentId = state.PendingOpponent.Id, victory = victory };
-                player.RecordDailyQuestEvent(CurrentQuestDay, Quests.DailyQuestCatalog.ArenaBattles);
+                player.DailyQuestProgressComponent.RecordDailyQuestEvent(core.DailyQuestProgress.CurrentQuestDay, Quests.DailyQuestCatalog.ArenaBattles);
                 if (victory)
                 {
                     player.arenaTrainingWins ??= new List<ArenaTrainingReceipt>();

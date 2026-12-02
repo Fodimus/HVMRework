@@ -27,7 +27,7 @@ internal static class EnchantmentReplay
                         member.Enchantments[0]=0;
                     }
                 }
-            return BattleSession.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],rulesVersion:version);
+            return global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],rulesVersion:version);
         }
         var actual=Open(-1);
         var controls=new[]{Open(0),Open(1)};

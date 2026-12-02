@@ -44,7 +44,7 @@ internal sealed class ResourceTrace
         if (e.IsLifeSteal && owner.BondPetId == 5168) lifeStealSeats.Add(seat);
         if (energy && e.IsRecovery && owner.BondPetId == 5101 && e.SkillId == 51015) energySeats.Add(seat);
 
-        lines.Add(string.Join("\t", id, version, battle.CurrentTick,
+        lines.Add(string.Join("\t", id, version, battle.ArenaBattle.CurrentTick,
             energy ? "energy" : e.IsLifeSteal ? "life_steal" : "health",
             e.Actor == null ? -1 : e.Actor.IsEnemy ? 1 : 0, e.Actor?.UnitId ?? 0,
             seat, owner.UnitId, e.SkillId, owner.BondPetId, e.Amount.ToString("R"),

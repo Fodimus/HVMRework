@@ -28,19 +28,19 @@ namespace BattleArena
             var p = core.progress.Profile;
             var cards = catalog.Stages.Select(raid => new BossRaidCard
             {
-                Raid = raid, BossPortrait = core.Portrait(raid.BossUnitId), Wins = p.BossRaidWinCount(raid.Battle.Id),
+                Raid = raid, BossPortrait = core.Portrait(raid.BossUnitId), Wins = p.BossRaidProgressComponent.BossRaidWinCount(raid.Battle.Id),
                 Eligible = catalog.CanEnter(p.teamLevel, raid), Energy = p.energy
             }).ToArray();
             string requestId = Guid.NewGuid().ToString("N");
-            core.view.BossRaidView.ShowBossRaids(core.ProfileText(), cards, p.BossRaidChestCount(4), p.BossRaidChestCount(5),
-                type => OpenRaidChest(type,requestId), p.LastBossRaidChestReceipt == null ? null :
-                    () => ShowRaidChestLoot(core.progress.Profile.LastBossRaidChestReceipt));
+            core.view.BossRaidView.ShowBossRaids(core.ProfileText(), cards, p.BossRaidProgressComponent.BossRaidChestCount(4), p.BossRaidProgressComponent.BossRaidChestCount(5),
+                type => OpenRaidChest(type,requestId), p.BossRaidChestOpeningComponent.LastBossRaidChestReceipt == null ? null :
+                    () => ShowRaidChestLoot(core.progress.Profile.BossRaidChestOpeningComponent.LastBossRaidChestReceipt));
         }
 
         internal void OpenRaidChest(int type,string requestId)
         {
             if (core.current != CampaignGameScreen.BossRaid) return;
-            try { ShowRaidChestLoot(core.progress.OpenBossRaidChest(type,requestId)); }
+            try { ShowRaidChestLoot(core.progress.BossRaidChestOpening.OpenBossRaidChest(type,requestId)); }
             catch (Exception failure) { core.ShowError(failure); }
         }
 
@@ -97,7 +97,7 @@ namespace BattleArena
 
         internal void ConcludeBossRaid(bool won)
         {
-            var prize = core.progress.FinishBossRaid(core.stage.Id, core.attemptToken, won);
+            var prize = core.progress.BossRaidProgress.FinishBossRaid(core.stage.Id, core.attemptToken, won);
             core.current = CampaignGameScreen.BossRaidResult;
             if (won && core.rewardSound) core.sound.PlayOneShot(core.rewardSound, .5f);
             var reward = won ? $"{BossRaidStage.ChestDisplayName(prize.ChestKey)} × 1   ·   Золото +{prize.Gold}\n" +

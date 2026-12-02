@@ -14,7 +14,7 @@ namespace BattleArena
 
         internal void ShowBagRunes(string notice=null)
         {
-            var rows=core.progress.LooseRunes();
+            var rows=core.progress.HeroRunes.LooseRunes();
             selectedRune=rows.FirstOrDefault(r=>selectedRune!=null && r.Matches(selectedRune.group,selectedRune.quality,selectedRune.level))
                 ?? rows.FirstOrDefault();
             core.CampaignBag.selectedBagItem=0;
@@ -25,7 +25,7 @@ namespace BattleArena
 
         internal void ShowRuneTools(int page)
         {
-            var rows=core.progress.LooseRunes();
+            var rows=core.progress.HeroRunes.LooseRunes();
             if(rows.Length==0) {ShowBagRunes();return;}
             selectedRune=rows.FirstOrDefault(r=>selectedRune!=null && r.Matches(selectedRune.group,selectedRune.quality,selectedRune.level))??rows[0];
             core.current=CampaignGameScreen.ItemSale;
@@ -47,7 +47,7 @@ namespace BattleArena
                 string message;
                 try
                 {
-                    core.progress.DissolveLooseRunes(shown,quantity,revision);
+                    core.progress.HeroRunes.DissolveLooseRunes(shown,quantity,revision);
                     message="Получено искр: "+quantity;
                 }
                 catch(InvalidOperationException error){message=error.Message;}

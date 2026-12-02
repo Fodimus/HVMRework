@@ -1,8 +1,11 @@
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class SingleLinkSpellsPart
     {
-        internal bool UsesSingleLinkSpells => arena == null || arena.RulesVersion >= 22;
+
+        readonly BattleSession core;
+        internal SingleLinkSpellsPart(BattleSession core) => this.core = core;
+        internal bool UsesSingleLinkSpells => core.arena == null || core.arena.RulesVersion >= 22;
 
         // These rows have one link per authored impact. Other chain_jumps=1 rows can
         // require extra summons, scaling, distinct recipients, or persistent effects.
@@ -12,7 +15,7 @@ namespace BattleArena.Combat
             _ => false
         };
 
-        private void ResolveSingleLinkSpell(Impact impact)
+        internal void ResolveSingleLinkSpell(Impact impact)
         {
             var actor = impact.actor;
             if (!actor.IsAlive) return;
@@ -22,17 +25,17 @@ namespace BattleArena.Combat
             // Amelia aims at a random ally. The cast chooses the first addressee and
             // each subsequent marked pulse makes a new choice from the living allies.
             if (skill.Id == 6913 && (impact.index > 0 || target == null || !target.IsAlive))
-                target = SkillTarget(actor, skill, Opponents(actor), true);
+                target = core.TargetingPart.SkillTarget(actor, skill, core.Opponents(actor), true);
             if (target == null || !target.IsAlive || (actor.CombatEnemySide == target.CombatEnemySide) != heal) return;
             if (!string.IsNullOrEmpty(skill.Fields.Text("chain_effect")))
-                Emit(BattleEventKind.SingleLinkContact, actor, target, skillId: skill.Id);
+                core.Emit(BattleEventKind.SingleLinkContact, actor, target, skillId: skill.Id);
 
             // The Last Defender's single link ends on the nearest enemy. Its 150-unit
             // circle is a separate area at that recipient, not another jump.
             if (skill.Id == 6193)
-                ResolveImpactArea(impact, target, Opponents(actor), actor.CombatEnemySide, false, false);
+                core.ResolveImpactArea(impact, target, core.Opponents(actor), actor.CombatEnemySide, false, false);
             else
-                ApplyImpact(impact, target, heal);
+                core.ApplyImpact(impact, target, heal);
         }
     }
 }

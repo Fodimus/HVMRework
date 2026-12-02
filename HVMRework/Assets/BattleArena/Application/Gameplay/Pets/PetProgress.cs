@@ -6,29 +6,31 @@ using BattleArena.Pets;
 using BattleArena.Progression;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class PlayerJourneyPetProgress
     {
-        public PetLedger pets;
-        public PetProgress GetPet(int id) => pets?.roster?.Find(pet => pet.id == id);
+
+        readonly PlayerJourney core;
+        internal PlayerJourneyPetProgress(PlayerJourney core) => this.core = core;
+        public PetProgress GetPet(int id) => core.pets?.roster?.Find(pet => pet.id == id);
 
         // Called only in the caller's JourneyStore.Change transaction. Existing saves gain
         // these fields on first entry without replacing unrelated wallets or inventory.
         public PetLedger EnsurePetSystem()
         {
             var catalog = PetCatalog.Load();
-            if (teamLevel < catalog.OpenLevel)
+            if (core.teamLevel < catalog.OpenLevel)
                 throw new InvalidOperationException($"Питомцы открываются на уровне команды {catalog.OpenLevel}.");
-            pets ??= new PetLedger();
-            pets.roster ??= new List<PetProgress>();
-            if (!pets.initialized)
+            core.pets ??= new PetLedger();
+            core.pets.roster ??= new List<PetProgress>();
+            if (!core.pets.initialized)
             {
-                if (CampaignProgress.Pending(this)) throw new InvalidOperationException("Завершите текущий бой.");
-                pets.summonStones = checked(pets.summonStones + catalog.StartStones);
-                pets.powerScrolls = checked(pets.powerScrolls + catalog.StartScrolls);
-                pets.rollSeed = Guid.NewGuid().ToString("N");
-                pets.initialized = true;
+                if (CampaignProgress.Pending(core)) throw new InvalidOperationException("Завершите текущий бой.");
+                core.pets.summonStones = checked(core.pets.summonStones + catalog.StartStones);
+                core.pets.powerScrolls = checked(core.pets.powerScrolls + catalog.StartScrolls);
+                core.pets.rollSeed = Guid.NewGuid().ToString("N");
+                core.pets.initialized = true;
             }
-            return pets;
+            return core.pets;
         }
 
         public void AddPetResources(long summonStones, long powerScrolls)
@@ -44,8 +46,8 @@ namespace BattleArena.Progression
         {
             pet = null;
             definition = null;
-            if (heroId < 1 || pets?.initialized != true || Hero(heroId) == null) return false;
-            var record = pets.roster?.Find(p => p.ownerHeroId == heroId);
+            if (heroId < 1 || core.pets?.initialized != true || core.Hero(heroId) == null) return false;
+            var record = core.pets.roster?.Find(p => p.ownerHeroId == heroId);
             if (record == null || !PetCatalog.Load().TryGet(record.id, out var entry) ||
                 record.rank < entry.SkillUnlockRanks[4] || record.connectionLevel < 1 ||
                 record.connectionLevel > record.level || !entry.CanHaveOwner(heroId)) return false;
@@ -60,33 +62,36 @@ namespace BattleArena.Progression
 
         public CampaignPetLoadout SelectedCampaignPet()
         {
-            var pet=GetPet(pets?.activePetId ?? 0);
+            var pet=GetPet(core.pets?.activePetId ?? 0);
             if (pet==null || !PetCatalog.Load().TryGet(pet.id,out var def)) return null;
             return pet.BattleLoadout(def);
         }
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class PetProgressComponent
     {
+
+        readonly CampaignProgress core;
+        internal PetProgressComponent(CampaignProgress core) => this.core = core;
         public PetLedger OpenPets()
         {
-            Profile = store.Change(player => player.EnsurePetSystem());
-            return Profile.pets;
+            core.Profile = core.store.Change(player => player.PlayerJourneyPetProgress.EnsurePetSystem());
+            return core.Profile.pets;
         }
 
         public PetOptions GetPetOptions(int id)
-            => PetDevelopment.Preview(Profile, PetCatalog.Load().Get(id));
+            => PetDevelopment.Preview(core.Profile, PetCatalog.Load().Get(id));
 
-        private void CommitPetCommand(string command, long revision, Action<PlayerJourney, PetLedger> change, bool allowOwnedBelowLevel=false)
+        internal void CommitPetCommand(string command, long revision, Action<PlayerJourney, PetLedger> change, bool allowOwnedBelowLevel=false)
         {
-            Profile = store.Change(player =>
+            core.Profile = core.store.Change(player =>
             {
                 var ledger = allowOwnedBelowLevel && player.teamLevel < PetCatalog.Load().OpenLevel && player.pets?.roster?.Count > 0
-                    ? player.pets : player.EnsurePetSystem();
+                    ? player.pets : player.PlayerJourneyPetProgress.EnsurePetSystem();
                 if (ledger.lastCommandRevision == revision && ledger.lastCommand == command) return;
                 if (revision != ledger.revision)
                     throw new InvalidOperationException("Питомцы или ресурсы изменились. Обновите карточку.");
-                if (Pending(player)) throw new InvalidOperationException("Завершите текущий бой.");
+                if (CampaignProgress.Pending(player)) throw new InvalidOperationException("Завершите текущий бой.");
                 change(player, ledger);
                 ledger.lastCommand = command;
                 ledger.lastCommandRevision = revision;
@@ -119,9 +124,10 @@ namespace BattleArena.Progression
                 foreach (var item in drops) player.AddItem(item.id, checked((int)item.count));
                 ledger.lastSphereDrops = drops.ToArray();
             });
-            return Profile.pets.lastSphereDrops;
+            return core.Profile.pets.lastSphereDrops;
         }
 
+        internal 
         static int PetRollSeed(string seed, long revision, int sphere)
         {
             unchecked
@@ -132,6 +138,7 @@ namespace BattleArena.Progression
             }
         }
 
+        internal 
         static void RequirePetAction(string reason)
         {
             if (!string.IsNullOrEmpty(reason)) throw new InvalidOperationException(reason);
@@ -155,7 +162,7 @@ namespace BattleArena.Progression
         {
             CommitPetCommand("select/" + id, revision, (p, ledger) =>
             {
-                if (id != 0 && p.GetPet(id) == null) throw new InvalidOperationException("Сначала призовите питомца.");
+                if (id != 0 && p.PlayerJourneyPetProgress.GetPet(id) == null) throw new InvalidOperationException("Сначала призовите питомца.");
                 ledger.activePetId = id;
             },allowOwnedBelowLevel:true);
         }
@@ -165,7 +172,7 @@ namespace BattleArena.Progression
             var definition = PetCatalog.Load().Get(id);
             CommitPetCommand($"owner/{id}/{heroId}", revision, (p, ledger) =>
             {
-                var pet = p.GetPet(id);
+                var pet = p.PlayerJourneyPetProgress.GetPet(id);
                 if (pet == null || pet.rank < definition.SkillUnlockRanks[4])
                     throw new InvalidOperationException("Для связи с хозяином требуется ранг питомца " + definition.SkillUnlockRanks[4] + ".");
                 if (pet.ownerHeroId == heroId) return;

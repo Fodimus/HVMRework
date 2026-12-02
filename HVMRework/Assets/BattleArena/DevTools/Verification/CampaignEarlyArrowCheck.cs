@@ -13,17 +13,20 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignEarlyArrowCheck
     {
-        int EarlyArrowStage => checkMode == "campaign-cold-arrow" ? 9 : 1;
 
-        void PrepareEarlyArrowCheck()
+        readonly CampaignPlayerCheck core;
+        internal CampaignEarlyArrowCheck(CampaignPlayerCheck core) => this.core = core;
+        internal int EarlyArrowStage => core.checkMode == "campaign-cold-arrow" ? 9 : 1;
+
+        internal void PrepareEarlyArrowCheck()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
             int stage = EarlyArrowStage;
             int level = stage == 1 ? 2 : 8;
-            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p =>
+            ProfileStores.OpenJourney(core.folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p =>
             {
                 p.introductoryBattleWon = true;
                 p.teamLevel = p.teamRewardClaimedThrough = p.teamRewardEarnedThrough = level;
@@ -43,15 +46,15 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator EarlyArrowScenario()
+        internal IEnumerator EarlyArrowScenario()
         {
             int stage = EarlyArrowStage;
             int[] wanted = stage == 1 ? new[] {21, 451} : new[] {22, 452};
-            yield return AwaitButton("Stage" + stage);
-            Click("Stage" + stage);
-            yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var fight = FindFirstObjectByType<CampaignGame>()?.battle;
-            Require(fight != null && Saved().attempt?.stageId == stage, "Early campaign battle did not open.");
+            yield return CampaignPlayerCheck.AwaitButton("Stage" + stage);
+            CampaignPlayerCheck.Click("Stage" + stage);
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
+            var fight = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            CampaignPlayerCheck.Require(fight != null && core.Saved().attempt?.stageId == stage, "Early campaign battle did not open.");
             var health = new Dictionary<BattleFighter, float>();
             var released = new HashSet<BattleProjectile>();
             var positions = new Dictionary<BattleProjectile, Vector2>();
@@ -69,25 +72,25 @@ namespace BattleArena.Verification
                 if (shot == null || !shot.IsEarlyHoming || shot.Actor.IsEnemy || !wanted.Contains(shot.SkillId)) return;
                 if (e.Kind == BattleEventKind.ProjectileLaunched)
                 {
-                    Require(shot.IsFlying && released.Add(shot) && fight.CurrentTick == shot.LaunchTick &&
+                    CampaignPlayerCheck.Require(shot.IsFlying && released.Add(shot) && fight.ArenaBattle.CurrentTick == shot.LaunchTick &&
                         before == target.Health, "Projectile launch changed HP or repeated.");
                 }
                 else
                 {
-                    Require(released.Contains(shot) && !shot.IsFlying && fight.CurrentTick > shot.LaunchTick,
+                    CampaignPlayerCheck.Require(released.Contains(shot) && !shot.IsFlying && fight.ArenaBattle.CurrentTick > shot.LaunchTick,
                         "Contact preceded flight.");
                     if (e.Kind == BattleEventKind.Damage && e.Amount > 0)
                     {
-                        Require(Math.Abs(before - target.Health - e.Amount) < .05f, "Contact HP mismatch.");
+                        CampaignPlayerCheck.Require(Math.Abs(before - target.Health - e.Amount) < .05f, "Contact HP mismatch.");
                         contacts.Add(shot.SkillId);
                     }
                     if (e.Kind == BattleEventKind.Slow && shot.SkillId == 22)
                     {
-                        Require(contacts.Contains(22) && target.SlowRemaining > 0, "Slow preceded contact.");
+                        CampaignPlayerCheck.Require(contacts.Contains(22) && target.SlowRemaining > 0, "Slow preceded contact.");
                         slowed = true;
                     }
                 }
-                rows.Add(FormattableString.Invariant($"{fight.WaveNumber}\t{fight.CurrentTick}\t{e.SkillId}\t{e.Actor.UnitId}\t{target.UnitId}\t{target.Slot}\t{e.Kind}\t{shot.LaunchTick}\t{before:R}\t{target.Health:R}\t{e.Amount:R}"));
+                rows.Add(FormattableString.Invariant($"{fight.WaveNumber}\t{fight.ArenaBattle.CurrentTick}\t{e.SkillId}\t{e.Actor.UnitId}\t{target.UnitId}\t{target.Slot}\t{e.Kind}\t{shot.LaunchTick}\t{before:R}\t{target.Health:R}\t{e.Amount:R}"));
             }
             fight.EventRaised += Observe;
             float oldSpeed = Time.timeScale;
@@ -98,7 +101,7 @@ namespace BattleArena.Verification
                 while (fight.Status == BattleStatus.Running && Time.realtimeSinceStartup < end)
                 {
                     yield return new WaitForEndOfFrame();
-                    foreach (var shot in fight.Projectiles)
+                    foreach (var shot in fight.ProjectilesPartComponent.Projectiles)
                     {
                         if (!released.Contains(shot) || visible.Contains(shot.SkillId)) continue;
                         var image = GameObject.Find("Projectile" + shot.SkillId)?.GetComponent<RawImage>();
@@ -108,27 +111,27 @@ namespace BattleArena.Verification
                         var position = image.rectTransform.anchoredPosition;
                         if (!positions.TryGetValue(shot, out var start)) { positions.Add(shot, position); continue; }
                         if (Vector2.Distance(start, position) < 4 || shot.Progress < .38f || shot.Progress > .9f) continue;
-                        Capture($"stage-{stage}-flight-{shot.SkillId}.png");
+                        core.Capture($"stage-{stage}-flight-{shot.SkillId}.png");
                         visible.Add(shot.SkillId);
                     }
                     if (!contactCaptured && (stage == 1 ? contacts.Contains(21) : slowed))
                     {
-                        Capture($"stage-{stage}-contact.png");
+                        core.Capture($"stage-{stage}-contact.png");
                         contactCaptured = true;
                     }
                     if (visible.Count == wanted.Length && contactCaptured) Time.timeScale = 4;
                 }
-                yield return AwaitButton("Campaign");
-                Require(wanted.All(visible.Contains) && wanted.All(contacts.Contains) && contactCaptured &&
-                    fight.Status == BattleStatus.Victory && Saved().completedStages.Contains(stage),
+                yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                CampaignPlayerCheck.Require(wanted.All(visible.Contains) && wanted.All(contacts.Contains) && contactCaptured &&
+                    fight.Status == BattleStatus.Victory && core.Saved().completedStages.Contains(stage),
                     $"Stage {stage}, visible [{string.Join(",", visible)}], contact [{string.Join(",", contacts)}], slow {slowed}, status {fight.Status}.");
-                Capture($"stage-{stage}-victory.png");
+                core.Capture($"stage-{stage}-victory.png");
             }
             finally
             {
                 fight.EventRaised -= Observe;
                 Time.timeScale = oldSpeed;
-                File.WriteAllLines(Path.Combine(folder, $"stage-{stage}-shot-events.tsv"), rows);
+                File.WriteAllLines(Path.Combine(core.folder, $"stage-{stage}-shot-events.tsv"), rows);
             }
         }
     }

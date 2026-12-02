@@ -15,18 +15,19 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignSkillFigureCheck
     {
-        private static readonly int[] StarterFigureParty = { 1, 2, 45, 4, 646 };
-        private static readonly int[] DetailedFigureParty = { 7, 11, 19, 25, 39 };
-        private int[] FigureParty => checkMode=="skill-figure-detail" ? DetailedFigureParty : StarterFigureParty;
 
-        private void PrepareSkillFigureCheck()
+        readonly CampaignPlayerCheck core;
+        internal CampaignSkillFigureCheck(CampaignPlayerCheck core) => this.core = core;
+        internal int[] FigureParty => core.checkMode=="skill-figure-detail" ? CampaignPlayerCheck.DetailedFigureParty : CampaignPlayerCheck.StarterFigureParty;
+
+        internal void PrepareSkillFigureCheck()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
             var campaign = CampaignCatalog.Load();
-            Require(campaign.TryGetTeamLevel(1, out var level), "Missing first team level");
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, level.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
+            CampaignPlayerCheck.Require(campaign.TryGetTeamLevel(1, out var level), "Missing first team level");
+            var store = ProfileStores.OpenJourney(core.folder, () => PlayerJourney.Create(campaign, level.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
                 foreach (int id in FigureParty)
@@ -37,29 +38,29 @@ namespace BattleArena.Verification
                 p.landingMap=LandingMap.Chapter;
                 p.mapChapter=p.mapDifficulty=1;
             });
-            var progress = ProfileStores.OpenProgress(campaign,folder);
-            progress.ClaimCampaignQuest(40001);
-            if(progress.Profile.Hero(4)==null) progress.PurchaseHero(4,0);
+            var progress = ProfileStores.OpenProgress(campaign,core.folder);
+            progress.CampaignQuestProgress.ClaimCampaignQuest(40001);
+            if(progress.Profile.Hero(4)==null) progress.HeroRecruitment.PurchaseHero(4,0);
         }
 
-        private static Vector2 Feet(RawImage figure, float footX, float footY)
+        internal static Vector2 Feet(RawImage figure, float footX, float footY)
         {
             var rect = figure.rectTransform;
             return rect.anchoredPosition + new Vector2(footX * rect.sizeDelta.x, -footY * rect.sizeDelta.y);
         }
 
-        private IEnumerator SkillFigureScenario()
+        internal IEnumerator SkillFigureScenario()
         {
             Application.runInBackground = true;
-            yield return AwaitButton("Stage1");
-            Click("Stage1");
-            yield return AwaitButton("StartBattle");
-            Click("StartBattle");
+            yield return CampaignPlayerCheck.AwaitButton("Stage1");
+            CampaignPlayerCheck.Click("Stage1");
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle");
+            CampaignPlayerCheck.Click("StartBattle");
             yield return null;
-            var game = FindFirstObjectByType<CampaignGame>();
+            var game = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>();
             var battle = (BattleSession)typeof(CampaignGame).GetField("battle", BindingFlags.NonPublic |
                 BindingFlags.Instance).GetValue(game);
-            Require(battle != null && battle.Heroes.Select(h => h.UnitId).SequenceEqual(FigureParty),
+            CampaignPlayerCheck.Require(battle != null && battle.Heroes.Select(h => h.UnitId).SequenceEqual(FigureParty),
                 "Use a fresh verification GUID for skill-figures");
 
             var idle = JsonUtility.FromJson<global::BattleArena.Presentation.FigureClips>(GameAssets.Load<TextAsset>(
@@ -96,7 +97,7 @@ namespace BattleArena.Verification
                 actor.PositionX = -40;
                 actor.PositionY = 0;
             }
-            foreach (int id in FigureParty) yield return AwaitButton("Ultimate" + id);
+            foreach (int id in FigureParty) yield return CampaignPlayerCheck.AwaitButton("Ultimate" + id);
             battle.EventRaised += CountImpact;
             void CountImpact(BattleEvent e)
             {
@@ -112,24 +113,24 @@ namespace BattleArena.Verification
                 {
                     int id = FigureParty[i];
                     var clip = skills[id];
-                    Require(catalog.TryGetSkill(clip.skillId, out var row) && row.Fields.TryGetText("actions[1]", out var key)
+                    CampaignPlayerCheck.Require(catalog.TryGetSkill(clip.skillId, out var row) && row.Fields.TryGetText("actions[1]", out var key)
                         && string.Equals(key, clip.action, StringComparison.Ordinal), "Wrong published action for " + id);
-                    Click("Ultimate" + id);
+                    CampaignPlayerCheck.Click("Ultimate" + id);
                     displayed[i] = figures[i].texture;
                     durations[i] = battle.Heroes[i].CastTime;
                     var outfit=moves.Values.FirstOrDefault(c=>c.unitId==id && c.firstEpisodeLook && c.action==clip.action);
                     var expected=outfit==null ? clip.skillId.ToString() : outfit.texture;
-                    Require(displayed[i] && displayed[i].name == expected, "Cast did not select its sheet: " + id);
-                    if (checkMode=="skill-figure-detail")
+                    CampaignPlayerCheck.Require(displayed[i] && displayed[i].name == expected, "Cast did not select its sheet: " + id);
+                    if (core.checkMode=="skill-figure-detail")
                     {
                         details[i] = figures[i].transform.Find("CasterDetail")?.GetComponent<RawImage>();
-                        Require(details[i] && details[i].enabled && details[i].texture &&
+                        CampaignPlayerCheck.Require(details[i] && details[i].enabled && details[i].texture &&
                             details[i].texture.name==clip.skillId+"_detail" && clip.detailSize>0 &&
                             Mathf.Abs(details[i].rectTransform.sizeDelta.x/figures[i].rectTransform.sizeDelta.x-clip.detailSize)<.001f,
                             "Missing high resolution cast layer: "+id);
                         detailTextures[i] = details[i].texture;
                     }
-                    Require(Vector2.Distance(anchors[i], Feet(figures[i], outfit?.footX??clip.footX,outfit?.footY??clip.footY)) < .04f,
+                    CampaignPlayerCheck.Require(Vector2.Distance(anchors[i], Feet(figures[i], outfit?.footX??clip.footX,outfit?.footY??clip.footY)) < .04f,
                         "Cast moved the footprint of " + id);
                 }
                 bool captured = false;
@@ -141,21 +142,21 @@ namespace BattleArena.Verification
                     {
                         var clip = skills[FigureParty[i]];
                         if (age >= durations[i] - .12f) continue;
-                        Require(figures[i].texture == displayed[i], "An impact replaced the active sheet for " + clip.unitId);
-                        if (details[i]) Require(details[i].enabled && details[i].uvRect==figures[i].uvRect,
+                        CampaignPlayerCheck.Require(figures[i].texture == displayed[i], "An impact replaced the active sheet for " + clip.unitId);
+                        if (details[i]) CampaignPlayerCheck.Require(details[i].enabled && details[i].uvRect==figures[i].uvRect,
                             "Outer and caster frames lost sync: "+clip.unitId);
                         frames[i].Add(figures[i].uvRect);
                     }
                     if (!captured && age >= .95f)
                     {
                         captured = true;
-                        Capture(checkMode=="skill-figure-detail" ? "five-detailed-casts.png" : "five-ultimate-clips.png");
+                        core.Capture(core.checkMode=="skill-figure-detail" ? "five-detailed-casts.png" : "five-ultimate-clips.png");
                     }
                 }
                 for (int i = 0; i < figures.Length; i++)
                 {
                     int id = FigureParty[i];
-                    Require(impacts[i] > 0 && frames[i].Count >= 3 && figures[i].texture != displayed[i] &&
+                    CampaignPlayerCheck.Require(impacts[i] > 0 && frames[i].Count >= 3 && figures[i].texture != displayed[i] &&
                         Vector2.Distance(anchors[i], CurrentFeet(figures[i],id)) < .04f,
                         "Incomplete cast/impact/return sequence for " + id);
                 }
@@ -173,11 +174,11 @@ namespace BattleArena.Verification
                 }
             }
             finally { Time.timeScale = 1; }
-            yield return AwaitButton("Campaign");
-            Click("Campaign");
+            yield return CampaignPlayerCheck.AwaitButton("Campaign");
+            CampaignPlayerCheck.Click("Campaign");
             yield return null;
-            Require(displayed.All(texture => !texture), "Skill sheets stayed loaded after leaving the battle");
-            Require(detailTextures.All(texture => !texture), "Caster detail stayed loaded after leaving the battle");
+            CampaignPlayerCheck.Require(displayed.All(texture => !texture), "Skill sheets stayed loaded after leaving the battle");
+            CampaignPlayerCheck.Require(detailTextures.All(texture => !texture), "Caster detail stayed loaded after leaving the battle");
             Debug.Log("SKILL_FIGURES_VERIFIED 5 casts / 160 source poses. Hits " + string.Join(",", impacts));
         }
     }

@@ -16,21 +16,16 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignArenaChestCheck
     {
-        [Serializable] sealed class LeagueChestProof
-        {
-            public string id;
-            public long arena, gold, gems, relic, started, ready;
-            public int opened;
-            public bool questAvailable;
-            public ItemQuantity[] bag;
-        }
 
-        void PrepareArenaChestCheck()
+        readonly CampaignPlayerCheck core;
+        internal CampaignArenaChestCheck(CampaignPlayerCheck core) => this.core = core;
+
+        internal void PrepareArenaChestCheck()
         {
-            if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
+            if(File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
+            ProfileStores.OpenJourney(core.folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=30;
                 p.introductoryBattleWon=true;
@@ -45,186 +40,198 @@ namespace BattleArena.Verification
             });
         }
 
+        internal 
         async Task<NetworkArenaChestState> ReadLeagueChestState()
         {
-            using(var observer=new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local())) return await observer.ArenaChests();
+            using(var observer=new LocalGuildClient(core.folder, BattleArena.Infrastructure.ServiceConnections.Local())) return await observer.ArenaServiceClient.ArenaChests();
         }
 
-        IEnumerator ArenaSoulScenario()
+        internal IEnumerator ArenaSoulScenario()
         {
-            string path=Path.Combine(folder,"soul-reservations.json");
-            yield return AwaitButton("Arena"); Click("Arena"); yield return AwaitButton("ArenaSoulChest");
-            Click("ArenaSoulChest"); yield return AwaitButton("SoulRefresh");
-            Require(GameObject.Find("SoulHelp") && !GameObject.Find("ArenaChestDetail"),"The soul card opened the ordinary chest slots.");
-            var read=ReadLeagueChestState(); yield return ArenaWait(()=>read.IsCompleted,12);
+            string path=Path.Combine(core.folder,"soul-reservations.json");
+            yield return CampaignPlayerCheck.AwaitButton("Arena"); CampaignPlayerCheck.Click("Arena"); yield return CampaignPlayerCheck.AwaitButton("ArenaSoulChest");
+            CampaignPlayerCheck.Click("ArenaSoulChest"); yield return CampaignPlayerCheck.AwaitButton("SoulRefresh");
+            CampaignPlayerCheck.Require(GameObject.Find("SoulHelp") && !GameObject.Find("ArenaChestDetail"),"The soul card opened the ordinary chest slots.");
+            var read=ReadLeagueChestState(); yield return CampaignArenaCheck.ArenaWait(()=>read.IsCompleted,12);
             var state=read.GetAwaiter().GetResult().souls;
-            var before=Saved();
-            if(checkMode=="arena-souls-progress")
+            var before=core.Saved();
+            if(core.checkMode=="arena-souls-progress")
             {
-                Require(state.progress>0 && state.progress<35 && !ButtonNamed("SoulReserve") &&
+                CampaignPlayerCheck.Require(state.progress>0 && state.progress<35 && !CampaignPlayerCheck.ButtonNamed("SoulReserve") &&
                     GameObject.Find("SoulHelp").GetComponent<Text>().text.Contains("Побеждайте"),"Missing partial progress and original hint.");
-                Capture("arena-souls-progress.png");
+                core.Capture("arena-souls-progress.png");
             }
             else
             {
-                if(checkMode=="arena-souls")
+                if(core.checkMode=="arena-souls")
                 {
-                    Require(state.progress==70 && state.available==2 && state.reserved.Length==0,"Expected two earned chests.");
+                    CampaignPlayerCheck.Require(state.progress==70 && state.available==2 && state.reserved.Length==0,"Expected two earned chests.");
                     for(int n=1;n<=2;n++)
                     {
-                        yield return AwaitButton("SoulReserve");
-                        if(n==1){yield return new WaitForEndOfFrame();Capture("arena-souls-ready.png");}
-                        Click("SoulReserve"); yield return AwaitButton("SoulRefresh");
-                        read=ReadLeagueChestState(); yield return ArenaWait(()=>read.IsCompleted,12);
+                        yield return CampaignPlayerCheck.AwaitButton("SoulReserve");
+                        if(n==1){yield return new WaitForEndOfFrame();core.Capture("arena-souls-ready.png");}
+                        CampaignPlayerCheck.Click("SoulReserve"); yield return CampaignPlayerCheck.AwaitButton("SoulRefresh");
+                        read=ReadLeagueChestState(); yield return CampaignArenaCheck.ArenaWait(()=>read.IsCompleted,12);
                         state=read.GetAwaiter().GetResult().souls;
-                        Require(state.reserved.Length==n && state.progress==70-n*35 && state.available==2-n &&
+                        CampaignPlayerCheck.Require(state.reserved.Length==n && state.progress==70-n*35 && state.available==2-n &&
                             state.reserved[n-1].sequence==n && state.reserved[n-1].chestType==18 && state.reserved[n-1].level==1,
                             "Reservation lost a chest, level or soul balance.");
                     }
                     File.WriteAllText(path,JsonUtility.ToJson(state));
                 }
-                Require(state.progress==0 && state.available==0 && state.reserved.Length==2 && state.nextAtUnixSeconds>0 &&
-                    !ButtonNamed("SoulReserve") && GameObject.Find("SoulSealed").GetComponent<Text>().text.Contains("Предметы ещё не выданы"),
+                CampaignPlayerCheck.Require(state.progress==0 && state.available==0 && state.reserved.Length==2 && state.nextAtUnixSeconds>0 &&
+                    !CampaignPlayerCheck.ButtonNamed("SoulReserve") && GameObject.Find("SoulSealed").GetComponent<Text>().text.Contains("Предметы ещё не выданы"),
                     "The cooldown, sealed chest notice or daily stock is wrong.");
-                Click("SoulRefresh"); yield return AwaitButton("SoulRefresh");
-                read=ReadLeagueChestState(); yield return ArenaWait(()=>read.IsCompleted,12);
-                Require(JsonUtility.ToJson(read.GetAwaiter().GetResult().souls)==File.ReadAllText(path),"Reservation changed after reloading.");
-                yield return new WaitForEndOfFrame();Capture("arena-souls-sealed.png");
+                CampaignPlayerCheck.Click("SoulRefresh"); yield return CampaignPlayerCheck.AwaitButton("SoulRefresh");
+                read=ReadLeagueChestState(); yield return CampaignArenaCheck.ArenaWait(()=>read.IsCompleted,12);
+                CampaignPlayerCheck.Require(JsonUtility.ToJson(read.GetAwaiter().GetResult().souls)==File.ReadAllText(path),"Reservation changed after reloading.");
+                yield return new WaitForEndOfFrame();core.Capture("arena-souls-sealed.png");
             }
-            var after=Saved();
-            Require(before.coins==after.coins && before.gems==after.gems && before.arenaCoins==after.arenaCoins &&
+            var after=core.Saved();
+            CampaignPlayerCheck.Require(before.coins==after.coins && before.gems==after.gems && before.arenaCoins==after.arenaCoins &&
                 before.relicCoins==after.relicCoins && ChestInventory(before.items).OrderBy(x=>x.Key).SequenceEqual(
                     ChestInventory(after.items).OrderBy(x=>x.Key)),"A sealed chest was incorrectly paid as loose loot.");
-            Click("SoulClose"); yield return AwaitButton("ArenaSoulChest");
-            yield return PressVisibleWindowButton("ArenaChestSlot4");
-            Require(GameObject.Find("ChestPrivilege") && !GameObject.Find("SoulChestDetail"),"Return to the ordinary chest dock failed.");
-            yield return PressVisibleWindowButton("ChestPrivilegeOk");
+            CampaignPlayerCheck.Click("SoulClose"); yield return CampaignPlayerCheck.AwaitButton("ArenaSoulChest");
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ArenaChestSlot4");
+            CampaignPlayerCheck.Require(GameObject.Find("ChestPrivilege") && !GameObject.Find("SoulChestDetail"),"Return to the ordinary chest dock failed.");
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ChestPrivilegeOk");
         }
 
+        internal 
         static Dictionary<int,long> ChestInventory(IEnumerable<ItemQuantity> items) =>
             items.Where(i=>i.count>0).GroupBy(i=>i.id).ToDictionary(g=>g.Key,g=>g.Sum(i=>i.count));
 
+        internal 
         static void CheckLeagueChestDeposit(PlayerJourney p,NetworkArenaChestClaim claim,LeagueChestProof proof)
         {
             long Amount(int type) => claim.rewards.Where(r=>r.type==type).Sum(r=>(long)r.amount);
-            Require(claim.chestId==proof.id && Amount(6)==30 && p.arenaCoins==proof.arena+30 &&
+            CampaignPlayerCheck.Require(claim.chestId==proof.id && Amount(6)==30 && p.arenaCoins==proof.arena+30 &&
                 p.coins==proof.gold+Amount(3) && p.gems==proof.gems+Amount(10)-claim.gemsSpent && p.relicCoins==proof.relic+Amount(12),
                 "Server receipt and actual wallet deltas disagree.");
             var expected=ChestInventory(proof.bag);
             foreach (var r in claim.rewards.Where(r=>r.type==1))
                 expected[r.itemId]=(expected.TryGetValue(r.itemId,out var count) ? count : 0)+r.amount;
             var actual=ChestInventory(p.items);
-            Require(claim.rewards.Any(r=>r.type==1) && actual.Count==expected.Count &&
+            CampaignPlayerCheck.Require(claim.rewards.Any(r=>r.type==1) && actual.Count==expected.Count &&
                 expected.All(e=>actual.TryGetValue(e.Key,out var n) && n==e.Value),
                 "Unexpected drops or inventory quantities for the silver chest.");
-            Require(p.arenaChestReceipts?.Count==1 && p.arenaChestReceipts[0]==claim.id &&
+            CampaignPlayerCheck.Require(p.arenaChestReceipts?.Count==1 && p.arenaChestReceipts[0]==claim.id &&
                 (p.introQuests?.arenaChestsOpened ?? 0)==proof.opened+(proof.questAvailable?1:0),
                 "Chest receipt or introductory quest counter changed more than once.");
         }
 
-        IEnumerator AwaitChestDock()
+        internal IEnumerator AwaitChestDock()
         {
-            bool Ready() => ButtonNamed("ArenaQueue") && !GameObject.Find("ArenaChestDetail") &&
+            bool Ready() => CampaignPlayerCheck.ButtonNamed("ArenaQueue") && !GameObject.Find("ArenaChestDetail") &&
                 !GameObject.Find("ArenaChestReceipt") && !GameObject.Find("ChestPrivilege");
-            yield return ArenaWait(Ready,15);
-            Require(Ready(),"Ranked chest dock did not return to the foreground.");
+            yield return CampaignArenaCheck.ArenaWait(Ready,15);
+            CampaignPlayerCheck.Require(Ready(),"Ranked chest dock did not return to the foreground.");
         }
 
-        IEnumerator ArenaChestScenario()
+        internal IEnumerator ArenaChestScenario()
         {
-            string proofFile=Path.Combine(folder,"league-chest-proof.json");
-            yield return AwaitButton("Arena"); Click("Arena"); yield return AwaitChestDock();
-            Require(GameObject.Find("ChestSlot3") && GameObject.Find("ChestSlot4/ShadowChest") &&
-                !ButtonNamed("ArenaChests"),"The ordinary dock must have independent slots and the champion privilege silhouette.");
-            var read=ReadLeagueChestState(); yield return ArenaWait(()=>read.IsCompleted,12);
+            string proofFile=Path.Combine(core.folder,"league-chest-proof.json");
+            yield return CampaignPlayerCheck.AwaitButton("Arena"); CampaignPlayerCheck.Click("Arena"); yield return AwaitChestDock();
+            CampaignPlayerCheck.Require(GameObject.Find("ChestSlot3") && GameObject.Find("ChestSlot4/ShadowChest") &&
+                !CampaignPlayerCheck.ButtonNamed("ArenaChests"),"The ordinary dock must have independent slots and the champion privilege silhouette.");
+            var read=ReadLeagueChestState(); yield return CampaignArenaCheck.ArenaWait(()=>read.IsCompleted,12);
             var state=read.GetAwaiter().GetResult();
-            Require(state.capacity==4 && !state.autoAvailable && !ButtonNamed("ChestAuto"),"First league should use manual opening.");
-            yield return PressVisibleWindowButton("ArenaChestSlot4");
-            Require(GameObject.Find("PrivilegeHelp"),"The fifth slot must explain champion privileges.");
-            yield return PressVisibleWindowButton("ChestPrivilegeOk");
+            CampaignPlayerCheck.Require(state.capacity==4 && !state.autoAvailable && !CampaignPlayerCheck.ButtonNamed("ChestAuto"),"First league should use manual opening.");
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ArenaChestSlot4");
+            CampaignPlayerCheck.Require(GameObject.Find("PrivilegeHelp"),"The fifth slot must explain champion privileges.");
+            yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ChestPrivilegeOk");
             yield return AwaitChestDock();
-            if(checkMode=="arena-chest-peer")
+            if(core.checkMode=="arena-chest-peer")
             {
-                Require(state.chests.Length==0 && state.claims.Length==0 && !ButtonNamed("ArenaChestSlot0"),
+                CampaignPlayerCheck.Require(state.chests.Length==0 && state.claims.Length==0 && !CampaignPlayerCheck.ButtonNamed("ArenaChestSlot0"),
                     "An ordinary empty slot must remain passive.");
-                yield return new WaitForEndOfFrame(); Capture("league-chest-00-peer.png");
+                yield return new WaitForEndOfFrame(); core.Capture("league-chest-00-peer.png");
                 yield break;
             }
-            bool rush=checkMode.Contains("-rush");
-            if(checkMode=="arena-chest-start" || checkMode=="arena-chest-rush")
+            bool rush=core.checkMode.Contains("-rush");
+            if(core.checkMode=="arena-chest-start" || core.checkMode=="arena-chest-rush")
             {
                 var chest=state.chests.Single(c=>c.slot==0);
-                Require(chest.typeId==1 && chest.level==1 && chest.startedAtUnixSeconds==0 &&
+                CampaignPlayerCheck.Require(chest.typeId==1 && chest.level==1 && chest.startedAtUnixSeconds==0 &&
                     GameObject.Find("ChestSlot0/ChestModel").GetComponent<Presentation.IllustrationMotionGraphic>().ClipName=="Static",
                     "The sealed silver chest does not have its static model.");
-                yield return new WaitForEndOfFrame(); Capture("league-chest-01-sealed.png");
-                yield return PressVisibleWindowButton("ArenaChestSlot0");
-                yield return AwaitButton("ChestAccept");
-                Require(GameObject.Find("ArenaChestDetail") && GameObject.Find("Guaranteed6").GetComponent<Text>().text=="30",
+                yield return new WaitForEndOfFrame(); core.Capture("league-chest-01-sealed.png");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ArenaChestSlot0");
+                yield return CampaignPlayerCheck.AwaitButton("ChestAccept");
+                CampaignPlayerCheck.Require(GameObject.Find("ArenaChestDetail") && GameObject.Find("Guaranteed6").GetComponent<Text>().text=="30",
                     "The detail does not show the selected chest and its level-one guaranteed coins.");
-                yield return new WaitForEndOfFrame(); Capture("league-chest-01-details.png");
-                yield return PressVisibleWindowButton("ChestAccept");
+                yield return new WaitForEndOfFrame(); core.Capture("league-chest-01-details.png");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ChestAccept");
                 yield return AwaitChestDock();
-                read=ReadLeagueChestState(); yield return ArenaWait(()=>read.IsCompleted,12);
+                read=ReadLeagueChestState(); yield return CampaignArenaCheck.ArenaWait(()=>read.IsCompleted,12);
                 var fresh=read.GetAwaiter().GetResult();
                 var timed=fresh.chests.Single(c=>c.id==chest.id);
-                Require(timed.readyAtUnixSeconds-timed.startedAtUnixSeconds==3600 && GameObject.Find("TimerAnimation") &&
+                CampaignPlayerCheck.Require(timed.readyAtUnixSeconds-timed.startedAtUnixSeconds==3600 && GameObject.Find("TimerAnimation") &&
                     GameObject.Find("PanelGlint") && GameObject.Find("ChestTime0").GetComponent<Text>().text.Contains(":"),
                     "Silver countdown or authored timer animation is missing.");
-                yield return new WaitForSecondsRealtime(.3f); Capture("league-chest-02-timer.png");
+                yield return new WaitForSecondsRealtime(.3f); core.Capture("league-chest-02-timer.png");
                 var target=rush?fresh.chests.Single(c=>c.slot==1):timed;
-                var p=Saved();
+                var p=core.Saved();
                 var proof=new LeagueChestProof { id=target.id,arena=p.arenaCoins,gold=p.coins,gems=p.gems,relic=p.relicCoins,
                     started=timed.startedAtUnixSeconds,ready=timed.readyAtUnixSeconds,bag=p.items.ToArray(),
-                    opened=p.introQuests?.arenaChestsOpened??0,questAvailable=p.OpenIntroGroup()>=3 };
+                    opened=p.introQuests?.arenaChestsOpened??0,questAvailable=p.IntroQuestProgressComponent.OpenIntroGroup()>=3 };
                 File.WriteAllText(proofFile,JsonUtility.ToJson(proof));
                 if(!rush) yield break;
-                yield return PressVisibleWindowButton("ArenaChestSlot1");
-                yield return AwaitButton("ChestAccept");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ArenaChestSlot1");
+                yield return CampaignPlayerCheck.AwaitButton("ChestAccept");
                 int price=ArenaChestSlots.RushCost(target,fresh.serverNowUnixSeconds);
-                Require(price==28 && GameObject.Find("ChestAcceptLabel").GetComponent<Text>().text.Contains(price.ToString()),
+                CampaignPlayerCheck.Require(price==28 && GameObject.Find("ChestAcceptLabel").GetComponent<Text>().text.Contains(price.ToString()),
                     "The waiting chest did not quote the full source cost.");
-                Capture("league-chest-06-rush.png");
-                yield return PressVisibleWindowButton("ChestAccept");
+                core.Capture("league-chest-06-rush.png");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ChestAccept");
             }
             var savedProof=JsonUtility.FromJson<LeagueChestProof>(File.ReadAllText(proofFile));
-            if(checkMode=="arena-chest-claim")
+            if(core.checkMode=="arena-chest-claim")
             {
                 var held=state.chests.Single(c=>c.id==savedProof.id);
-                Require(held.startedAtUnixSeconds==savedProof.started && held.readyAtUnixSeconds==savedProof.ready &&
+                CampaignPlayerCheck.Require(held.startedAtUnixSeconds==savedProof.started && held.readyAtUnixSeconds==savedProof.ready &&
                     state.serverNowUnixSeconds>=savedProof.ready &&
                     GameObject.Find("ChestSlot0/ChestModel").GetComponent<Presentation.IllustrationMotionGraphic>().ClipName=="Ready",
                     "The completed timer did not restore the ready animation.");
-                yield return new WaitForEndOfFrame(); Capture("league-chest-03-ready.png");
-                yield return PressVisibleWindowButton("ArenaChestSlot0");
+                yield return new WaitForEndOfFrame(); core.Capture("league-chest-03-ready.png");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ArenaChestSlot0");
             }
-            if(!checkMode.EndsWith("restore",StringComparison.Ordinal))
+            if(!core.checkMode.EndsWith("restore",StringComparison.Ordinal))
             {
-                yield return AwaitButton("ChestDone");
-                Require(GameObject.Find("ChestLoot") && GameObject.Find("Reward0") && GameObject.Find("ArenaCoins") &&
+                yield return CampaignPlayerCheck.AwaitButton("ChestDone");
+                CampaignPlayerCheck.Require(GameObject.Find("ChestLoot") && GameObject.Find("Reward0") && GameObject.Find("ArenaCoins") &&
                     GameObject.Find("OpeningBackdrop").GetComponent<RawImage>().texture.name=="Opening" &&
                     GameObject.Find("OpenedChest").GetComponent<Presentation.IllustrationMotionGraphic>().ClipName=="Opened",
                     "Opening must show the chest animation and actual awarded contents.");
-                yield return PressVisibleWindowButton("InspectChestReward0");
-                Require(!string.IsNullOrWhiteSpace(GameObject.Find("RewardLabel").GetComponent<Text>().text),
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("InspectChestReward0");
+                CampaignPlayerCheck.Require(!string.IsNullOrWhiteSpace(GameObject.Find("RewardLabel").GetComponent<Text>().text),
                     "A visible reward must reveal its own name.");
-                yield return new WaitForSecondsRealtime(.35f); Capture("league-chest-04-loot.png");
-                yield return PressVisibleWindowButton("ChestDone");
+                yield return new WaitForSecondsRealtime(.35f); core.Capture("league-chest-04-loot.png");
+                yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ChestDone");
                 yield return AwaitChestDock();
             }
-            read=ReadLeagueChestState(); yield return ArenaWait(()=>read.IsCompleted,12);
+            read=ReadLeagueChestState(); yield return CampaignArenaCheck.ArenaWait(()=>read.IsCompleted,12);
             var final=read.GetAwaiter().GetResult();
             int slot=rush?1:0;
-            Require(final.chests.All(c=>c.slot!=slot) && final.claims.Length==1 && !ButtonNamed("ArenaChestSlot"+slot),
+            CampaignPlayerCheck.Require(final.chests.All(c=>c.slot!=slot) && final.claims.Length==1 && !CampaignPlayerCheck.ButtonNamed("ArenaChestSlot"+slot),
                 "Collected chest still occupies its slot.");
             var receipt=final.claims.Single();
-            Require(receipt.gemsSpent==(rush?28:0) && string.IsNullOrEmpty(Saved().arenaChestPayment?.order),
+            CampaignPlayerCheck.Require(receipt.gemsSpent==(rush?28:0) && string.IsNullOrEmpty(core.Saved().arenaChestPayment?.order),
                 "The paid order has an unexpected settlement.");
-            CheckLeagueChestDeposit(Saved(),receipt,savedProof);
+            CheckLeagueChestDeposit(core.Saved(),receipt,savedProof);
             yield return new WaitForEndOfFrame();
-            Capture(checkMode.EndsWith("restore",StringComparison.Ordinal)?"league-chest-05-restored.png":"league-chest-04-dock.png");
+            core.Capture(core.checkMode.EndsWith("restore",StringComparison.Ordinal)?"league-chest-05-restored.png":"league-chest-04-dock.png");
             Debug.Log("ARENA_CHEST_CHECK "+savedProof.id+" "+JsonUtility.ToJson(receipt));
         }
     }
+
+    [Serializable] internal sealed class LeagueChestProof
+        {
+            public string id;
+            public long arena, gold, gems, relic, started, ready;
+            public int opened;
+            public bool questAvailable;
+            public ItemQuantity[] bag;
+        }
 }
 #endif

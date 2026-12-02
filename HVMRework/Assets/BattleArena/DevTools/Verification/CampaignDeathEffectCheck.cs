@@ -12,13 +12,16 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignDeathEffectCheck
     {
-        void PrepareDeathEffectCheck()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignDeathEffectCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareDeathEffectCheck()
         {
-            if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            PrepareCombatEnergyCheck();
-            ProfileStores.OpenJourney(folder,()=>throw new InvalidDataException("Missing campaign fixture")).Change(p=>
+            if(File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
+            core.CampaignCombatEnergyCheck.PrepareCombatEnergyCheck();
+            ProfileStores.OpenJourney(core.folder,()=>throw new InvalidDataException("Missing campaign fixture")).Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=110;
                 foreach(var entry in new[]{(611,6114),(624,6244),(8,0),(655,6554),(4,0)})
@@ -35,17 +38,17 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator RunDeathEffectCheck()
+        internal IEnumerator RunDeathEffectCheck()
         {
             Application.runInBackground=true;
             CombatDeathEffectCheck.Run();
-            yield return AwaitButton("NextChapter");
-            for(int n=0;n<18 && !ButtonNamed("Stage107") && ButtonNamed("NextChapter");n++)
-            {Click("NextChapter");yield return null;}
-            yield return AwaitButton("Stage107");Click("Stage107");
-            yield return AwaitButton("StartBattle");Click("StartBattle");
-            var b=FindFirstObjectByType<CampaignGame>()?.battle;
-            Require(b!=null && Saved().attempt?.stageId==107,"Campaign stage 107 did not open");
+            yield return CampaignPlayerCheck.AwaitButton("NextChapter");
+            for(int n=0;n<18 && !CampaignPlayerCheck.ButtonNamed("Stage107") && CampaignPlayerCheck.ButtonNamed("NextChapter");n++)
+            {CampaignPlayerCheck.Click("NextChapter");yield return null;}
+            yield return CampaignPlayerCheck.AwaitButton("Stage107");CampaignPlayerCheck.Click("Stage107");
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle");CampaignPlayerCheck.Click("StartBattle");
+            var b=global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.battle;
+            CampaignPlayerCheck.Require(b!=null && core.Saved().attempt?.stageId==107,"Campaign stage 107 did not open");
             var events=new List<string>{"tick\twave\tevent\tskill\tactor\ttarget\tamount"};
             var pending=new List<(BattleEvent impact,int wave,float time)>();
             var visible=new HashSet<int>();
@@ -53,7 +56,7 @@ namespace BattleArena.Verification
             void Observe(BattleEvent e)
             {
                 if(e.Kind==BattleEventKind.Death || (e.SkillId==6114 || e.SkillId==6244 || e.SkillId==6554 || e.SkillId==6934))
-                    events.Add(FormattableString.Invariant($"{b.CurrentTick}\t{b.WaveNumber}\t{e.Kind}\t{e.SkillId}\t{e.Actor?.UnitId??0}\t{e.Target?.UnitId??0}\t{e.Amount}"));
+                    events.Add(FormattableString.Invariant($"{b.ArenaBattle.CurrentTick}\t{b.WaveNumber}\t{e.Kind}\t{e.SkillId}\t{e.Actor?.UnitId??0}\t{e.Target?.UnitId??0}\t{e.Amount}"));
                 if(e.Kind==BattleEventKind.Damage && e.SkillId==6554 && e.Amount>0) committed++;
                 if(e.Amount>0 && e.Actor!=null && !e.Actor.IsAlive && (e.SkillId==6114 && e.Kind==BattleEventKind.Damage ||
                     e.SkillId==6244 && e.Kind==BattleEventKind.Heal))
@@ -70,7 +73,7 @@ namespace BattleArena.Verification
                     yield return new WaitForEndOfFrame();
                     pending.RemoveAll(x=>x.wave!=b.WaveNumber||Time.unscaledTime-x.time>1.2f||visible.Contains(x.impact.SkillId));
                     if(pending.Count==0) continue;
-                    var labels=FindObjectsByType<Text>(FindObjectsSortMode.None);
+                    var labels=global::UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None);
                     foreach(var entry in pending)
                     {
                         var e=entry.impact;
@@ -85,19 +88,19 @@ namespace BattleArena.Verification
                         if(!labels.Any(t=>t.name=="Amount" && t.color.a>.22f && t.text==label &&
                             Mathf.Abs(t.rectTransform.anchoredPosition.x+73-x)<45 && Mathf.Abs(t.rectTransform.anchoredPosition.y-60-y)<80)) continue;
                         visible.Add(e.SkillId);
-                        Capture("death-effect-"+e.SkillId+".png");
+                        core.Capture("death-effect-"+e.SkillId+".png");
                         Debug.Log($"DEATH_EFFECT_VISIBLE skill={e.SkillId} wave={entry.wave} source={e.Actor.UnitId} target={e.Target.UnitId} label={label}");
                     }
                 }
-                yield return AwaitButton("Campaign");
-                Require(visible.Count==2 && committed>0 && b.Status==BattleStatus.Victory && Saved().completedStages.Contains(107),
+                yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                CampaignPlayerCheck.Require(visible.Count==2 && committed>0 && b.Status==BattleStatus.Victory && core.Saved().completedStages.Contains(107),
                     "Expected post-death damage, healing, death observer and saved victory on 107. Visible="+string.Join(",",visible));
-                Capture("death-effect-107-result.png");
+                core.Capture("death-effect-107-result.png");
             }
             finally
             {
                 b.EventRaised-=Observe;Time.timeScale=previous;
-                File.WriteAllLines(Path.Combine(folder,"death-effect-events.tsv"),events);
+                File.WriteAllLines(Path.Combine(core.folder,"death-effect-events.tsv"),events);
             }
         }
     }

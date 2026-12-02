@@ -24,6 +24,8 @@ static class Program
         var typeName = args[1];
         var coreFile = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(projectFile), args[2]));
         bool apply = args.Contains("--apply");
+        bool keepFields = args.Contains("--keep-fields");
+        PartReshaper.Fresh = args.Contains("--fresh");
         var root = Path.GetDirectoryName(projectFile);
         var project = XDocument.Load(projectFile);
         XNamespace ns = project.Root.Name.Namespace;
@@ -33,7 +35,7 @@ static class Program
         var referencePaths = project.Descendants(ns + "HintPath").Select(e => e.Value)
             .Concat(project.Descendants(ns + "ProjectReference").Select(e => Path.Combine(scriptAssemblies,
                 Path.GetFileNameWithoutExtension(e.Attribute("Include").Value) + ".dll")))
-            .Concat(Directory.GetFiles(scriptAssemblies, "*.dll").Where(f => !Path.GetFileName(f).StartsWith("Assembly-CSharp")))
+            .Concat(Directory.GetFiles(scriptAssemblies, "*.dll").Where(f => !Path.GetFileName(f).StartsWith("Assembly-CSharp") && !Path.GetFileName(f).StartsWith("BattleArena.")))
             .Concat(new[] { "LocalPackages/com.modesttree.zenject/Source/Usage/Zenject-usage.dll", "Assets/Plugins/Demigiant/DOTween/DOTween.dll" }.Select(f => Path.Combine(root, f)))
             .Concat(Directory.GetFiles(Path.Combine(root, "Library", "PackageCache"), "Newtonsoft.Json.dll", SearchOption.AllDirectories)
                 .Where(f => !f.Contains("AOT")).Take(1))
@@ -70,8 +72,11 @@ static class Program
             var stem = Path.GetFileNameWithoutExtension(part.SyntaxTree.FilePath);
             if (stem.StartsWith(target.Name + ".")) stem = stem.Substring(target.Name.Length + 1) + "Part";
             stem = Regex.Replace(stem, "[^A-Za-z0-9_]", "");
+            bool Taken(string n) => n == target.Name || used.Contains(n) || target.GetMembers(n).Length > 0;
             var name = stem;
-            if (name == target.Name || used.Contains(name) || target.GetMembers(name).Length > 0) name = stem + "Component";
+            if (Taken(name)) name = stem + "Component";
+            if (Taken(name)) name = target.Name + stem;
+            for (int i = 2; Taken(name); i++) name = target.Name + stem + i;
             used.Add(name);
             componentOf[part.SyntaxTree] = name;
         }
@@ -84,8 +89,24 @@ static class Program
             var tree = member.DeclaringSyntaxReferences.FirstOrDefault()?.SyntaxTree;
             if (tree == null) continue;
             owner[member] = member is INamedTypeSymbol ? Rewriter.Hoisted
+                : keepFields && (member is IFieldSymbol || member is IMethodSymbol { MethodKind: MethodKind.Constructor or MethodKind.StaticConstructor }) ? null // data and construction stay in the core
                 : componentOf.TryGetValue(tree, out var c) ? c : null; // null = core
         }
+        // Fields declared in component parts, rewritten for the core, in the order the compiler saw them.
+        var movedFields = new Dictionary<string, List<MemberDeclarationSyntax>>();
+        if (keepFields)
+            foreach (var part in parts)
+            {
+                if (part == coreParts[0]) continue;
+                var partModel = compilation.GetSemanticModel(part.SyntaxTree);
+                if (!movedFields.TryGetValue(part.SyntaxTree.FilePath, out var list)) movedFields[part.SyntaxTree.FilePath] = list = new();
+                foreach (var field in part.Members.Where(m => m is FieldDeclarationSyntax || m is ConstructorDeclarationSyntax))
+                    list.Add((MemberDeclarationSyntax)new Rewriter(partModel, target, owner, null, true, true).Visit(field));
+            }
+        PartReshaper.KeepFields = keepFields;
+        PartReshaper.MovedFields = movedFields;
+        PartReshaper.PartOrder = parts.Select(x => x.SyntaxTree.FilePath).Distinct().OrderBy(x => x.Replace(Path.DirectorySeparatorChar, '/'), StringComparer.Ordinal).ToList(); // Unity's compile order
+        PartReshaper.CorePath = coreParts[0].SyntaxTree.FilePath;
 
         // Field-like events raised outside the part that declares them become delegate fields
         // (only the declaring class may raise an event); subscriptions with += keep working.
@@ -138,6 +159,22 @@ static class Program
                 newRoot = new PartReshaper(target, here, componentOf.Values.ToList(), parts.Where(p => p.SyntaxTree == tree).ToList(),
                     UnityMessages, componentsWithMessages: ComponentsWithMessages(parts, componentOf, coreParts[0])).Visit(newRoot);
             if (rewriter.Changed || isPart) changes[tree.FilePath] = newRoot.ToFullString();
+        }
+        if (keepFields)
+        {
+            // The core now declares fields written in other files: it needs their using directives too.
+            var corePath = coreParts[0].SyntaxTree.FilePath;
+            var coreRoot = (CompilationUnitSyntax)CSharpSyntaxTree.ParseText(changes[corePath], parse, corePath).GetRoot();
+            var present = new HashSet<string>(coreRoot.Usings.Select(u => u.ToString().Trim()));
+            var missing = new List<UsingDirectiveSyntax>();
+            foreach (var (path, fields) in movedFields)
+            {
+                if (fields.Count == 0) continue;
+                var source = (CompilationUnitSyntax)parts.First(x => x.SyntaxTree.FilePath == path).SyntaxTree.GetRoot();
+                foreach (var u in source.Usings)
+                    if (present.Add(u.ToString().Trim())) missing.Add(u.WithoutTrivia().WithTrailingTrivia(SyntaxFactory.EndOfLine(Environment.NewLine)));
+            }
+            if (missing.Count > 0) changes[corePath] = coreRoot.AddUsings(missing.ToArray()).ToFullString();
         }
         Console.WriteLine($"{parts.Count - 1} components, {changes.Count} files changed");
         foreach (var (k, v) in componentOf) Console.WriteLine($"  {Path.GetFileName(k.FilePath)} -> {v}");
@@ -268,7 +305,8 @@ sealed class Rewriter : CSharpSyntaxRewriter
         {
             Changed = true;
             ExpressionSyntax prefix = symbol.IsStatic
-                ? SyntaxFactory.ParseExpression("global::" + symbol.ContainingType.ToDisplayString())
+                ? SyntaxFactory.ParseExpression(symbol.ContainingType.ToDisplayString(
+                    SymbolDisplayFormat.FullyQualifiedFormat.RemoveMiscellaneousOptions(SymbolDisplayMiscellaneousOptions.UseSpecialTypes)))
                 : SyntaxFactory.IdentifierName("core");
             return Qualify(original, visited, prefix, false);
         }
@@ -403,7 +441,10 @@ sealed class Rewriter : CSharpSyntaxRewriter
     public override SyntaxNode VisitThisExpression(ThisExpressionSyntax node)
     {
         // In a component, a bare `this` that means the old class (passed as an argument, compared) becomes the core.
-        if (here != null && node.Parent is not MemberAccessExpressionSyntax)
+        var enclosing = node.Ancestors().OfType<TypeDeclarationSyntax>().FirstOrDefault();
+        bool inTargetPart = enclosing is ClassDeclarationSyntax cls && cls.Identifier.Text == target.Name &&
+                            cls.Modifiers.Any(SyntaxKind.PartialKeyword);
+        if (here != null && inTargetPart && node.Parent is not MemberAccessExpressionSyntax)
         {
             Changed = true;
             return SyntaxFactory.IdentifierName("core").WithTriviaFrom(node);
@@ -448,18 +489,44 @@ sealed class PartReshaper : CSharpSyntaxRewriter
         return node.WithMembers(SyntaxFactory.List(updated));
     }
 
+    public static bool KeepFields, Fresh;
+    public static Dictionary<string, List<MemberDeclarationSyntax>> MovedFields = new();
+    public static List<string> PartOrder = new();
+    public static string CorePath;
+
     public override SyntaxNode VisitClassDeclaration(ClassDeclarationSyntax node)
     {
         if (node.Identifier.Text != target.Name || !node.Modifiers.Any(SyntaxKind.PartialKeyword) ||
             node.Parent != null && node.Parent is not BaseNamespaceDeclarationSyntax)
             return base.VisitClassDeclaration(node);
         var members = node.Members.Select(OpenAccess).ToList();
+        if (KeepFields && here != null) members = members.Where(m => m is not FieldDeclarationSyntax && m is not ConstructorDeclarationSyntax).ToList();
+        if (KeepFields && here == null)
+        {
+            var own = members.OfType<FieldDeclarationSyntax>().Cast<MemberDeclarationSyntax>().ToList();
+            int at = own.Count > 0 ? members.IndexOf(own[0]) : 0;
+            members = members.Where(m => m is not FieldDeclarationSyntax).ToList();
+            var ordered = new List<MemberDeclarationSyntax>();
+            foreach (var path in PartOrder)
+                ordered.AddRange(path == CorePath ? own
+                    : MovedFields.TryGetValue(path, out var list) ? list.OfType<FieldDeclarationSyntax>().Select(OpenAccess) : Enumerable.Empty<MemberDeclarationSyntax>());
+            members.InsertRange(Math.Min(at, members.Count), ordered);
+            members.AddRange(MovedFields.Values.SelectMany(l => l.OfType<ConstructorDeclarationSyntax>()).Select(OpenConstructor));
+        }
         if (here == null)
         {
             var extra = new List<MemberDeclarationSyntax>();
             foreach (var component in components)
             {
                 var field = char.ToLowerInvariant(component[0]) + component.Substring(1) + "Component";
+                if (Fresh)
+                {
+                    extra.Add(SyntaxFactory.ParseMemberDeclaration("internal " + component + " " + component + " => new " + component + "(this);" + Environment.NewLine));
+                    continue;
+                }
+                extra.Add(SyntaxFactory.ParseMemberDeclaration("[System.NonSerialized] " + component + " " + field + ";" + Environment.NewLine));
+                extra.Add(SyntaxFactory.ParseMemberDeclaration("internal " + component + " " + component + " => " + field + " ??= new " + component + "(this);" + Environment.NewLine));
+                continue;
                 extra.Add(SyntaxFactory.ParseMemberDeclaration($"{component} {field};\n"));
                 extra.Add(SyntaxFactory.ParseMemberDeclaration($"internal {component} {component} => {field} ??= new {component}(this);\n"));
             }
@@ -507,9 +574,36 @@ sealed class PartReshaper : CSharpSyntaxRewriter
         return declaration.WithIdentifier(SyntaxFactory.Identifier(name).WithTriviaFrom(declaration.Identifier));
     }
 
+    // A constructor moved into the core from another part stays reachable from that part's component.
+    static MemberDeclarationSyntax OpenConstructor(ConstructorDeclarationSyntax ctor)
+    {
+        if (ctor.Modifiers.Any(SyntaxKind.PublicKeyword) || ctor.Modifiers.Any(SyntaxKind.InternalKeyword) || ctor.Modifiers.Any(SyntaxKind.StaticKeyword)) return ctor;
+        var leading = ctor.GetLeadingTrivia();
+        var kept = ctor.Modifiers.Where(m => !m.IsKind(SyntaxKind.PrivateKeyword)).Select(m => m.WithLeadingTrivia()).ToList();
+        kept.Insert(0, SyntaxFactory.Token(SyntaxKind.InternalKeyword).WithTrailingTrivia(SyntaxFactory.Space));
+        return ctor.WithoutLeadingTrivia().WithModifiers(SyntaxFactory.TokenList(kept)).WithLeadingTrivia(leading);
+    }
+
+    // A private accessor (private set) becomes reachable from the other components and the core.
+    static MemberDeclarationSyntax OpenAccessors(MemberDeclarationSyntax member)
+    {
+        if (member is not BasePropertyDeclarationSyntax property || property.AccessorList == null) return member;
+        bool isPublic = property.Modifiers.Any(SyntaxKind.PublicKeyword) || property.Modifiers.Any(SyntaxKind.ProtectedKeyword);
+        var accessors = property.AccessorList.Accessors.Select(a =>
+        {
+            if (!a.Modifiers.Any(SyntaxKind.PrivateKeyword)) return a;
+            var kept = a.Modifiers.Where(m => !m.IsKind(SyntaxKind.PrivateKeyword)).ToList();
+            if (isPublic) kept.Insert(0, SyntaxFactory.Token(SyntaxKind.InternalKeyword).WithTrailingTrivia(SyntaxFactory.Space));
+            var leading = a.GetLeadingTrivia();
+            return a.WithoutLeadingTrivia().WithModifiers(SyntaxFactory.TokenList(kept)).WithLeadingTrivia(leading);
+        });
+        return property.WithAccessorList(property.AccessorList.WithAccessors(SyntaxFactory.List(accessors)));
+    }
+
     // private (explicit or implicit) -> internal, so other components and the core can reach the member.
     static MemberDeclarationSyntax OpenAccess(MemberDeclarationSyntax member)
     {
+        member = OpenAccessors(member);
         var mods = member.Modifiers;
         if (mods.Any(SyntaxKind.PublicKeyword) || mods.Any(SyntaxKind.InternalKeyword) || mods.Any(SyntaxKind.ProtectedKeyword)) return member;
         if (member is ConstructorDeclarationSyntax || member is DestructorDeclarationSyntax) return member;

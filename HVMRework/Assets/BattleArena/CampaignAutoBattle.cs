@@ -28,8 +28,8 @@ namespace BattleArena
             if ((core.current != CampaignGameScreen.Squad && core.current != CampaignGameScreen.CampaignRaidReceipt) || core.CampaignFirstEpisode.episodeTeamVisible || core.stage?.Id != stageId) return;
             try
             {
-                var receipt = core.progress.SettleStageRaid(stageId,expectedSequence);
-                var next = core.progress.GetStageAutoBattle(stageId);
+                var receipt = core.progress.StageAutoBattle.SettleStageRaid(stageId,expectedSequence);
+                var next = core.progress.StageAutoBattle.GetStageAutoBattle(stageId);
                 var player = core.progress.Profile;
                 core.campaign.TryGetTeamLevel(player.teamLevel,out var level);
                 core.CampaignFirstEpisode.ShowEpisodeCard();
@@ -48,7 +48,7 @@ namespace BattleArena
             if (core.current != CampaignGameScreen.CampaignRaidReceipt) return;
             core.view.CampaignRaidView.CloseRaidReceipt();
             core.current = CampaignGameScreen.Squad;
-            if (core.progress.GetPendingTeamReward() is { } reward)
+            if (core.progress.TeamLevelRewards.GetPendingTeamReward() is { } reward)
             {
                 raidRewardReturnStage = core.stage.Id;
                 core.CampaignQuestsScreen.ShowTeamReward(reward);
@@ -58,7 +58,7 @@ namespace BattleArena
         internal bool ReturnFromRaidLevelReward()
         {
             if (raidRewardReturnStage == 0) return false;
-            if (core.progress.GetPendingTeamReward() is { } pending) core.CampaignQuestsScreen.ShowTeamReward(pending);
+            if (core.progress.TeamLevelRewards.GetPendingTeamReward() is { } pending) core.CampaignQuestsScreen.ShowTeamReward(pending);
             else
             {
                 int id = raidRewardReturnStage;

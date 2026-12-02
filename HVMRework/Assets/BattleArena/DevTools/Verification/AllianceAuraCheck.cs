@@ -32,7 +32,7 @@ namespace BattleArena.Verification
         static ArenaParty Team(params (int id,int rank)[] list)=>new ArenaParty {Members=list.Select(x=>
             new ArenaMember{UnitId=x.id,Rank=x.rank,Level=90}).ToArray()};
         static BattleSession Duel(FighterCatalog c,ArenaParty a,ArenaParty b,int version=17)=>
-            BattleSession.CreateArena(c,a,b,19,healthMultiplier:8,rulesVersion:version);
+            global::BattleArena.Combat.ArenaBattle.CreateArena(c,a,b,19,healthMultiplier:8,rulesVersion:version);
 
         static void Definitions(FighterCatalog catalog)
         {
@@ -48,7 +48,7 @@ namespace BattleArena.Verification
                 int owner=row.skill/10;
                 Check(catalog.TryGetFighter(owner,out var def),"owner");
                 string tag=row.skill==345 || row.skill==6694 ? "hunter" : row.skill==6454?"light":"";
-                Check(BattleSession.TryGetAllianceAura(row.skill,out var parsedTag,out var attr) &&
+                Check(global::BattleArena.Combat.AllianceAurasPart.TryGetAllianceAura(row.skill,out var parsedTag,out var attr) &&
                     attr==row.attribute && parsedTag==tag,"UI mapping "+row.skill);
                 bool titan=def.UnitType==5;
                 int minLevel=titan?1:row.skill==345?61:41;
@@ -79,7 +79,7 @@ namespace BattleArena.Verification
                     Check(!Unit(owner,minRank,minLevel,minLevel,16,enemy).TryGetAbility(row.skill,out _),"v16 "+row.skill);
                 }
             }
-            Check(!BattleSession.TryGetAllianceAura(6004,out _,out _),"undetermined secondary argument");
+            Check(!global::BattleArena.Combat.AllianceAurasPart.TryGetAllianceAura(6004,out _,out _),"undetermined secondary argument");
         }
 
         static void PrimaryAndTags(FighterCatalog c)

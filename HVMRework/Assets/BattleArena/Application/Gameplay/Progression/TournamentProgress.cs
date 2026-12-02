@@ -4,27 +4,28 @@ using System.Linq;
 using BattleArena.Tournaments;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class TournamentProgressComponent
     {
-        public long tournamentTickets, tournamentCoins;
-        public int[] tournamentTeam;
-        public bool hasTournamentTeam;
-        public List<string> enteredTournamentCups = new List<string>();
-        public List<string> rewardedTournamentCups = new List<string>();
+
+        readonly PlayerJourney core;
+        internal TournamentProgressComponent(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class TournamentProgress
     {
+
+        readonly CampaignProgress core;
+        internal TournamentProgress(CampaignProgress core) => this.core = core;
         public int[] GetTournamentTeam()
         {
-            var p = Profile;
+            var p = core.Profile;
             return (p.hasTournamentTeam ? p.tournamentTeam ?? Array.Empty<int>() : p.team)
                 .Where(id => p.Hero(id)?.level >= LocalCupRules.MinimumHeroLevel).Distinct().Take(5).ToArray();
         }
 
         public void SelectTournamentTeam(int[] heroes)
         {
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
                 if (heroes == null || heroes.Length > 5 || heroes.Distinct().Count() != heroes.Length ||
                     heroes.Any(id => p.Hero(id) == null || p.Hero(id).level < LocalCupRules.MinimumHeroLevel))
@@ -37,7 +38,7 @@ namespace BattleArena.Progression
         public void EnterTournamentCup(string cupId, int fee)
         {
             if (!Guid.TryParseExact(cupId, "N", out _) || fee < 0) throw new ArgumentException("Некорректная заявка турнира.");
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
                 p.enteredTournamentCups ??= new List<string>();
                 if (p.enteredTournamentCups.Contains(cupId)) return;
@@ -52,7 +53,7 @@ namespace BattleArena.Progression
         public void ReceiveTournamentPrize(string cupId, int coins)
         {
             if (coins < 0 || !Guid.TryParseExact(cupId, "N", out _)) throw new ArgumentException("Некорректный итог турнира.");
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
                 if (p.enteredTournamentCups?.Contains(cupId) != true) throw new InvalidOperationException("Заявка на кубок отсутствует.");
                 p.rewardedTournamentCups ??= new List<string>();

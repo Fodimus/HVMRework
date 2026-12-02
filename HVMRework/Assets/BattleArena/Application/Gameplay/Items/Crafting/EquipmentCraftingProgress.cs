@@ -42,23 +42,26 @@ namespace BattleArena.Progression
         }
     }
 
-    public sealed partial class PlayerJourney
+    internal sealed class EquipmentCraftingProgressComponent
     {
-        public long equipmentCraftRevision;
-        public int lastCraftedEquipmentId;
-        public int lastCraftedEquipmentCount;
+
+        readonly PlayerJourney core;
+        internal EquipmentCraftingProgressComponent(PlayerJourney core) => this.core = core;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class EquipmentCraftingProgress
     {
+
+        readonly CampaignProgress core;
+        internal EquipmentCraftingProgress(CampaignProgress core) => this.core = core;
         public EquipmentCraftingQuote GetCraftingQuote(int itemId)
         {
             // The forge is opened on demand. Refresh stock and the revision before showing a confirmation.
-            Profile = store.Load();
-            return CraftingQuote(Profile, itemId);
+            core.Profile = core.store.Load();
+            return CraftingQuote(core.Profile, itemId);
         }
 
-        private static EquipmentCraftingQuote CraftingQuote(PlayerJourney player, int itemId)
+        internal static EquipmentCraftingQuote CraftingQuote(PlayerJourney player, int itemId)
         {
             var catalog = EquipmentCraftingCatalog.Load();
             if (!catalog.TryGetRecipe(itemId, out var recipe)) throw new InvalidOperationException("У этого предмета нет рецепта.");
@@ -68,7 +71,7 @@ namespace BattleArena.Progression
         public void CraftEquipmentItem(int itemId, long expectedRevision, int quantity = 1)
         {
             if (quantity <= 0) throw new InvalidOperationException("Укажите количество предметов.");
-            Profile = store.Change(player =>
+            core.Profile = core.store.Change(player =>
             {
                 // Older saves recorded only the item ID and could only craft one at a time.
                 if (expectedRevision >= 0 && player.equipmentCraftRevision > 0 &&
@@ -87,7 +90,7 @@ namespace BattleArena.Progression
                         throw new InvalidOperationException("Соберите недостающие ингредиенты.");
                 }
                 player.coins -= total;
-                player.RecordIntroSpend(14, (int)Math.Min(int.MaxValue, total));
+                player.IntroQuestProgressComponent.RecordIntroSpend(14, (int)Math.Min(int.MaxValue, total));
                 player.AddItem(itemId, quantity);
                 player.equipmentCraftRevision = checked(player.equipmentCraftRevision + 1);
                 player.lastCraftedEquipmentId = itemId;

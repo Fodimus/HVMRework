@@ -7,17 +7,23 @@ using BattleArena.Collection;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney { public LoginCalendarLedger loginCalendar; }
+    internal sealed class LoginCalendarProgressComponent { 
+        readonly PlayerJourney core;
+        internal LoginCalendarProgressComponent(PlayerJourney core) => this.core = core;
+}
 
-    public sealed partial class CampaignProgress
+    internal sealed class LoginCalendarProgress
     {
-        public void RecordLoginVisit() => RecordLoginVisitAt(LoginCalendarClock.At(UnixNow));
+
+        readonly CampaignProgress core;
+        internal LoginCalendarProgress(CampaignProgress core) => this.core = core;
+        public void RecordLoginVisit() => RecordLoginVisitAt(LoginCalendarClock.At(core.UnixNow));
         internal void RecordLoginVisitAt(long now)
         {
             if (now < 86400) throw new ArgumentOutOfRangeException(nameof(now));
             long day = now / 86400;
-            if (Profile.loginCalendar?.lastDay >= day) return;
-            Profile = store.Change(p =>
+            if (core.Profile.loginCalendar?.lastDay >= day) return;
+            core.Profile = core.store.Change(p =>
             {
                 var l = p.loginCalendar ??= new LoginCalendarLedger();
                 l.EnsureLists();
@@ -35,7 +41,7 @@ namespace BattleArena.Progression
         public CalendarGift ClaimCalendarGift(long earnedDay)
         {
             CalendarGift taken = null;
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
                 taken = p.loginCalendar?.gifts?.Find(g => g.day == earnedDay);
                 if (taken == null) throw new InvalidOperationException("Этот подарок ещё недоступен.");
@@ -62,13 +68,13 @@ namespace BattleArena.Progression
                     }
                     taken.pairId = pair.id;
                     taken.chosen = new int[pair.rounds];
-                    PlayerJourney.AddQuantity(ref p.teamRewardPairChests,pair.id,1);
+                    CampaignTrophyRoadProgressComponent.AddQuantity(ref p.teamRewardPairChests,pair.id,1);
                 }
                 else if (definition.drop_type == 20)
                 {
                     p.energy = checked(p.energy + count);
-                    if (campaign.TryGetTeamLevel(p.teamLevel,out var team) && p.energy >= team.MaxEnergy)
-                        p.energyUpdatedAt = LoginCalendarClock.At(UnixNow);
+                    if (core.campaign.TryGetTeamLevel(p.teamLevel,out var team) && p.energy >= team.MaxEnergy)
+                        p.energyUpdatedAt = LoginCalendarClock.At(core.UnixNow);
                     rewards.Add(new BossRaidChestReward { type=9, amount=count });
                 }
                 else
@@ -83,7 +89,7 @@ namespace BattleArena.Progression
                     }
                     else if (definition.drop_type == 12) rewards.Add(new BossRaidChestReward { type=10,amount=count });
                     else rewards.Add(new BossRaidChestReward { type=1,itemId=catalog.ItemId(definition,month),amount=count });
-                    p.GrantChestLoot(rewards);
+                    p.BossRaidChestOpeningComponent.GrantChestLoot(rewards);
                 }
                 taken.rewards = rewards;
                 taken.claimed = true;
@@ -94,7 +100,7 @@ namespace BattleArena.Progression
         public CalendarGift ChooseCalendarHero(long earnedDay, int step, int unitId)
         {
             CalendarGift taken = null;
-            Profile=store.Change(p =>
+            core.Profile=core.store.Change(p =>
             {
                 taken=p.loginCalendar?.gifts?.Find(g=>g.day==earnedDay);
                 if (taken?.offered == null || step < 0 || step >= taken.offered.Length/2)
@@ -122,16 +128,16 @@ namespace BattleArena.Progression
         public CalendarStreakPrize ClaimCalendarStreak(long earnedDay)
         {
             CalendarStreakPrize taken=null;
-            Profile=store.Change(p =>
+            core.Profile=core.store.Change(p =>
             {
                 taken=p.loginCalendar?.streakPrizes?.Find(r=>r.day==earnedDay);
                 if (taken==null) throw new InvalidOperationException("Для сундука нужны десять посещений подряд.");
                 if (taken.Claimed) return;
-                long now=LoginCalendarClock.At(UnixNow);
+                long now=LoginCalendarClock.At(core.UnixNow);
                 var offer=WorkshopCatalog.Offers.Single(o=>o.ChestId==45);
-                var card=p.WorkshopCard(offer,now);
+                var card=p.WorkshopProgressComponent.WorkshopCard(offer,now);
                 var loot=BossRaidChestCatalog.Load().Roll(45,now,new Random(Guid.NewGuid().GetHashCode()),card.Level,card.FeaturedHeroes);
-                p.GrantChestLoot(loot);
+                p.BossRaidChestOpeningComponent.GrantChestLoot(loot);
                 taken.rewards=loot;
             });
             return taken;

@@ -8,4 +8,8 @@
     <!-- The engine-free BattleArena.Domain assembly of the Unity project: combat and the tables it reads (not the gameplay rules). -->
     <Compile Include="../../Assets/BattleArena/Domain/**/*.cs" Exclude="../../Assets/BattleArena/Domain/Gameplay/**" Link="Domain/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The service drives battles through the components split out of BattleSession (internal, like in Unity). -->
+    <InternalsVisibleTo Include="GuildService" />
+  </ItemGroup>
 </Project>

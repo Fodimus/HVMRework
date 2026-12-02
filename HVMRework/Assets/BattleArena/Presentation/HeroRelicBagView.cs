@@ -137,7 +137,7 @@ namespace BattleArena.Presentation
                 {
                     int socket=slot;
                     int left=123+(slot-1)*45;
-                    core.HeroRelicSocketView.DrawRelicSocket(rect,left+2,26,36,hero.RelicSocketQuality(slot),equipped(id,slot));
+                    core.HeroRelicSocketView.DrawRelicSocket(rect,left+2,26,36,hero.HeroProgressHeroRelicProgress.RelicSocketQuality(slot),equipped(id,slot));
                     core.FirstEpisodePart.EpisodeClick(rect,"RelicHero"+id+"Socket"+slot,left,24,40,40,()=>Choose(socket));
                 }
             }

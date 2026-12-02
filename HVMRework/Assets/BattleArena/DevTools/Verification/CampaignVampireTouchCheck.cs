@@ -13,17 +13,18 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignVampireTouchCheck
     {
-        const int VampireStage = 90;
-        static readonly int[] VampireParty = {580, 1};
 
-        void PrepareVampireTouchCheck()
+        readonly CampaignPlayerCheck core;
+        internal CampaignVampireTouchCheck(CampaignPlayerCheck core) => this.core = core;
+
+        internal void PrepareVampireTouchCheck()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            Require(catalog.TryGetStage(VampireStage, out var stage), "Missing Vampire Touch stage.");
-            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p =>
+            CampaignPlayerCheck.Require(catalog.TryGetStage(CampaignPlayerCheck.VampireStage, out var stage), "Missing Vampire Touch stage.");
+            ProfileStores.OpenJourney(core.folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p =>
             {
                 p.teamLevel = p.teamRewardEarnedThrough = p.teamRewardClaimedThrough = 75;
                 p.introductoryBattleWon = true;
@@ -32,33 +33,25 @@ namespace BattleArena.Verification
                 p.landingMap = LandingMap.Chapter;
                 p.mapChapter = stage.ChapterId;
                 p.mapDifficulty = 1;
-                p.completedStages = Enumerable.Range(1, VampireStage - 1).ToList();
-                p.heroes = VampireParty.Select(id => new HeroProgress { unitId = id, level = 75, rank = 7, stars = 5 }).ToList();
+                p.completedStages = Enumerable.Range(1, CampaignPlayerCheck.VampireStage - 1).ToList();
+                p.heroes = CampaignPlayerCheck.VampireParty.Select(id => new HeroProgress { unitId = id, level = 75, rank = 7, stars = 5 }).ToList();
                 p.Hero(580).trainedSkills.Add(new LearnedSkill { skillId = 5804, level = 41 });
-                p.SetTeam(VampireParty);
+                p.SetTeam(CampaignPlayerCheck.VampireParty);
             });
-            var progress = ProfileStores.OpenProgress(catalog, folder);
-            progress.ClaimCampaignQuest(40001);
-            progress.PurchaseHero(4, 0);
+            var progress = ProfileStores.OpenProgress(catalog, core.folder);
+            progress.CampaignQuestProgress.ClaimCampaignQuest(40001);
+            progress.HeroRecruitment.PurchaseHero(4, 0);
         }
 
-        sealed class VampireDeathContact
-        {
-            public long Tick;
-            public int Wave, Fallen, Slot;
-            public readonly Dictionary<BattleFighter, float> Before = new Dictionary<BattleFighter,float>();
-            public readonly Dictionary<BattleFighter, float> Healed = new Dictionary<BattleFighter,float>();
-        }
-
-        IEnumerator VampireTouchScenario()
+        internal IEnumerator VampireTouchScenario()
         {
             Application.runInBackground = true;
-            Require(Saved().team.SequenceEqual(VampireParty) && Saved().Hero(580).SkillLevelOverride(5804) == 41 &&
-                !Saved().completedStages.Contains(VampireStage), "Expected fresh Vampire Touch party.");
-            yield return AwaitButton("Stage" + VampireStage); Click("Stage" + VampireStage);
-            yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var battle = FindFirstObjectByType<CampaignGame>().battle;
-            Require(battle != null && Saved().attempt?.stageId == VampireStage,"Ordinary campaign fight did not start.");
+            CampaignPlayerCheck.Require(core.Saved().team.SequenceEqual(CampaignPlayerCheck.VampireParty) && core.Saved().Hero(580).SkillLevelOverride(5804) == 41 &&
+                !core.Saved().completedStages.Contains(CampaignPlayerCheck.VampireStage), "Expected fresh Vampire Touch party.");
+            yield return CampaignPlayerCheck.AwaitButton("Stage" + CampaignPlayerCheck.VampireStage); CampaignPlayerCheck.Click("Stage" + CampaignPlayerCheck.VampireStage);
+            yield return CampaignPlayerCheck.AwaitButton("StartBattle"); CampaignPlayerCheck.Click("StartBattle");
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>().battle;
+            CampaignPlayerCheck.Require(battle != null && core.Saved().attempt?.stageId == CampaignPlayerCheck.VampireStage,"Ordinary campaign fight did not start.");
             var contacts = new List<VampireDeathContact>();
             var rows = new List<string> { "tick\twave\tevent\tfallen_unit\tfallen_slot\tsource\tskill\trecipient_unit\trecipient_slot\thp_before\thp_gained\thp_after" };
             VampireDeathContact last = null;
@@ -67,7 +60,7 @@ namespace BattleArena.Verification
             {
                 if (e.Kind == BattleEventKind.Death && e.Target.IsEnemy && !e.Target.IsSummon && e.Target.Definition.UnitType == 1)
                 {
-                    last = new VampireDeathContact { Tick = battle.CurrentTick, Wave = battle.WaveNumber,
+                    last = new VampireDeathContact { Tick = battle.ArenaBattle.CurrentTick, Wave = battle.WaveNumber,
                         Fallen = e.Target.UnitId, Slot = e.Target.Slot };
                     foreach (var hero in battle.Heroes.Where(h => h.IsAlive)) last.Before.Add(hero, hero.Health);
                     contacts.Add(last);
@@ -75,7 +68,7 @@ namespace BattleArena.Verification
                 }
                 if (e.SkillId != 5804) return;
                 if (e.Kind != BattleEventKind.Heal || e.Actor?.UnitId != 580 || !e.Actor.IsAlive ||
-                    last == null || last.Tick != battle.CurrentTick || last.Wave != battle.WaveNumber ||
+                    last == null || last.Tick != battle.ArenaBattle.CurrentTick || last.Wave != battle.WaveNumber ||
                     !last.Before.TryGetValue(e.Target, out float before) || last.Healed.ContainsKey(e.Target))
                 { failure = "Unpaired, duplicate or incorrectly routed Vampire Touch event."; return; }
                 float expected = Mathf.Min(4003, e.Target.MaxHealth - before);
@@ -94,33 +87,42 @@ namespace BattleArena.Verification
                 while (battle.Status == BattleStatus.Running && Time.realtimeSinceStartup < deadline)
                 {
                     yield return new WaitForEndOfFrame();
-                    if (captured || last == null || last.Wave != battle.WaveNumber || battle.CurrentTick-last.Tick > 18 ||
+                    if (captured || last == null || last.Wave != battle.WaveNumber || battle.ArenaBattle.CurrentTick-last.Tick > 18 ||
                         last.Healed.Count != 2 || last.Healed.Values.Any(x => x <= 0)) continue;
-                    var labels = FindObjectsByType<Text>(FindObjectsSortMode.None)
+                    var labels = global::UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None)
                         .Where(t => t.name == "Amount" && t.isActiveAndEnabled && t.color.a > .45f).Select(t => t.text).ToList();
                     bool visible = true;
                     foreach (var amount in last.Healed.Values)
                         if (!labels.Remove("+" + Mathf.CeilToInt(amount))) visible = false;
                     if (!visible) continue;
-                    Capture("vampire-touch-90.png");
+                    core.Capture("vampire-touch-90.png");
                     captured = true;
                     Debug.Log($"VAMPIRE_TOUCH_VISIBLE wave={last.Wave} tick={last.Tick} fallen={last.Fallen} recipients=" +
                         string.Join(",",last.Healed.Select(x=>$"{x.Key.UnitId}/+{x.Value}")));
                 }
-                Require(failure == null, failure);
-                Require(captured && contacts.Any(c => c.Healed.Count == 2 && c.Healed.Values.All(x => x>0)) &&
+                CampaignPlayerCheck.Require(failure == null, failure);
+                CampaignPlayerCheck.Require(captured && contacts.Any(c => c.Healed.Count == 2 && c.Healed.Values.All(x => x>0)) &&
                     battle.Status == BattleStatus.Victory, "Expected two visible heals on campaign stage 90 and a victory.");
-                yield return AwaitButton("Campaign");
-                Require(Saved().completedStages.Contains(VampireStage) && !CampaignProgress.Pending(Saved()), "Victory was not saved.");
-                Capture("vampire-touch-90-victory.png");
+                yield return CampaignPlayerCheck.AwaitButton("Campaign");
+                CampaignPlayerCheck.Require(core.Saved().completedStages.Contains(CampaignPlayerCheck.VampireStage) && !CampaignProgress.Pending(core.Saved()), "Victory was not saved.");
+                core.Capture("vampire-touch-90-victory.png");
             }
             finally
             {
                 Time.timeScale = originalSpeed;
                 battle.EventRaised -= Observe;
-                File.WriteAllLines(Path.Combine(folder, "vampire-touch-90.tsv"), rows);
+                File.WriteAllLines(Path.Combine(core.folder, "vampire-touch-90.tsv"), rows);
             }
         }
     }
+
+    internal 
+        sealed class VampireDeathContact
+        {
+            public long Tick;
+            public int Wave, Fallen, Slot;
+            public readonly Dictionary<BattleFighter, float> Before = new Dictionary<BattleFighter,float>();
+            public readonly Dictionary<BattleFighter, float> Healed = new Dictionary<BattleFighter,float>();
+        }
 }
 #endif

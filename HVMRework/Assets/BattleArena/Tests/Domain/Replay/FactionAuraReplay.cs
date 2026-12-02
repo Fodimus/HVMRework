@@ -32,7 +32,7 @@ internal static class FactionAuraReplay
                 if (!magicSkills.TryGetSkill(e.SkillId,out var skill) || skill.Fields.Number("damage_type")!=2) return;
             }
             else if (e.SkillId!=e.Actor.Definition.BasicSkillId || e.Actor.BasicSkill.Fields.Number("damage_type")!=1) return;
-            var h = new Hit {Tick=battle.CurrentTick, Seat=e.Actor.IsEnemy?1:0, Attacker=e.Actor.UnitId, Target=e.Target.UnitId,
+            var h = new Hit {Tick=battle.ArenaBattle.CurrentTick, Seat=e.Actor.IsEnemy?1:0, Attacker=e.Actor.UnitId, Target=e.Target.UnitId,
                 Skill=e.SkillId, Critical=e.IsCritical, Damage=e.Amount, AttackAura=e.Actor.GetAlliedAuraBonus(magic?"MAGIC_STRENGTH":"PHYSICAL_DAMAGE"),
                 ArmorAura=e.Target.GetAlliedAuraBonus(magic?"MAGIC_RESISTANCE":"PHYSICAL_ARMOR"),
                 Offense=e.Actor.GetAttribute(magic?"MAGIC_STRENGTH":"PHYSICAL_DAMAGE"),
@@ -49,9 +49,9 @@ internal static class FactionAuraReplay
             for (int seat=0; seat<2; seat++)
             {
                 int unitId=(int)turns[turn][seat];
-                if (unitId!=0) battle.QueueArenaUltimate(turn*30L+1,seat,unitId);
+                if (unitId!=0) battle.ArenaBattle.QueueArenaUltimate(turn*30L+1,seat,unitId);
             }
-            battle.AdvanceArenaTo((turn+1)*30L);
+            battle.ArenaBattle.AdvanceArenaTo((turn+1)*30L);
         }
         return hits;
     }
@@ -62,7 +62,7 @@ internal static class FactionAuraReplay
         if (disabled != 0)
             foreach (var hero in parties.SelectMany(p => p.Members))
                 foreach (var skill in hero.Skills.Where(s => s.SkillId == disabled)) skill.Level = 0;
-        return BattleSession.CreateArena(catalog, parties[0], parties[1], (uint)match["seed"], rulesVersion:version);
+        return global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, parties[0], parties[1], (uint)match["seed"], rulesVersion:version);
     }
 
     internal static void Verify(JObject match, FighterCatalog catalog, int version, Func<JToken, ArenaParty> readParty, List<string> output)

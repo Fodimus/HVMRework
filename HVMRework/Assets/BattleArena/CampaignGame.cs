@@ -128,7 +128,7 @@ namespace BattleArena
             try
             {
                 progress = new CampaignProgress(campaign, profileLocation.Directory, storageFactory, journeyFormat, clock);
-                progress.RecordLoginVisit();
+                progress.LoginCalendarProgress.RecordLoginVisit();
                 if (progress.Profile.Hero(inspectingHero) == null && progress.Profile.heroes.Count > 0)
                     inspectingHero = progress.Profile.heroes[0].unitId;
                 CampaignAudio.RestoreAudio();
@@ -151,10 +151,10 @@ namespace BattleArena
                 else if (CampaignProgress.Pending(progress.Profile)
                     && campaign.TryGetStage(progress.Profile.attempt.stageId, out stage))
                     StartBattle();
-                else if (progress.Profile.PendingHydra != null) CampaignGuildHydra.OpenHydra();
+                else if (progress.Profile.HydraProgressComponent.PendingHydra != null) CampaignGuildHydra.OpenHydra();
                 else if (NeedsTutorialEquipment()) CampaignFirstEpisode.FirstEpisodeEquipmentMap();
-                else if (progress.HasBookIntroduction) ShowCampaign();
-                else if (progress.HasOpenBookWindow) CampaignNavigation.ReturnToMap();
+                else if (progress.CampaignMapStoryComponent.HasBookIntroduction) ShowCampaign();
+                else if (progress.CampaignMapStoryComponent.HasOpenBookWindow) CampaignNavigation.ReturnToMap();
                 else if (CampaignQuestsScreen.OpenEarnedReward()) return;
                 else CampaignNavigation.ReturnToMap();
             }
@@ -179,7 +179,7 @@ namespace BattleArena
             CampaignHeroDetails.stageFromStoneSources=0;
             guilds?.Close();
             current = CampaignGameScreen.Campaign;
-            progress.RememberMap(LandingMap.Chapter,CampaignNavigation.SavedChapter,CampaignNavigation.SavedDifficulty);
+            progress.NavigationMapsComponent.RememberMap(LandingMap.Chapter,CampaignNavigation.SavedChapter,CampaignNavigation.SavedDifficulty);
             DrawChapterMap();
             CampaignChapterNoticesComponent.NoticeOnCampaignMap();
             CampaignMapStory.ShowBookOnMap();
@@ -198,7 +198,7 @@ namespace BattleArena
                     Stages=CampaignNavigation.CampaignStages(), Energy=p.energy+"/"+level.MaxEnergy, Gold=p.coins,
                     Muted=CampaignFirstEpisodeBattle.episodeMuted, ToggleSound=CampaignFirstEpisode.ToggleCampaignSound, Drops=CampaignFirstEpisode.CampaignPreviewDrops,
                     OpenSecretMission=p.forbiddenBookIntroduction>=5 ? () => CampaignMapStory.OpenSecretMission(true) : null,
-                    SecretMissionTimeLeft=()=>progress.SecretMissionSecondsLeft
+                    SecretMissionTimeLeft=()=>progress.CampaignMapStoryComponent.SecretMissionSecondsLeft
                 });
             }
         }
@@ -286,10 +286,10 @@ namespace BattleArena
             current = CampaignGameScreen.Equipment;
             var heroes = RosterCards(heroId);
             var gear = CampaignCollection.ReadEquipment(hero);
-            var promotion = progress.GetRankPromotion(heroId);
+            var promotion = progress.HeroRankPromotionComponent.GetRankPromotion(heroId);
             string promotionText=promotion.CanPromote ? $"Слияние даст ранг {promotion.NextRank} и израсходует надетый комплект." : promotion.Reason;
             if(promotion.CanPromote && hero.wornEnchantments?.Count>0)
-                promotionText=$"Ранг {promotion.NextRank} · Снаряжение сгорит. Возврат пыльцой: {hero.PromotionDustPoints()} очк.";
+                promotionText=$"Ранг {promotion.NextRank} · Снаряжение сгорит. Возврат пыльцой: {hero.EquipmentEnchantingComponent.PromotionDustPoints()} очк.";
             view.EquipmentView.ShowEquipment(heroes, gear,
                 hero.rank, notice ?? promotionText, promotion.CanPromote);
         }
@@ -300,8 +300,8 @@ namespace BattleArena
             int id=current==CampaignGameScreen.CollectionHero ? CampaignCollection.collectionHero : inspectingHero;
             try
             {
-                int beforePower=(int)Math.Floor(CampaignProgress.PortHeroPower(progress.Profile,progress.Profile.Hero(id)));
-                progress.Promote(id,expectedRank);
+                int beforePower=(int)Math.Floor(global::BattleArena.Progression.SpaceportNetworkProgress.PortHeroPower(progress.Profile,progress.Profile.Hero(id)));
+                progress.HeroRankPromotionComponent.Promote(id,expectedRank);
                 CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.RankResult,current==CampaignGameScreen.CollectionHero ? ()=>CampaignCollection.ShowCollectionHero(id) : ()=>ShowEquipment(id));
                 inspectingHero=id;
                 CampaignRankResult.ShowRankResult(expectedRank,beforePower);
@@ -320,7 +320,7 @@ namespace BattleArena
         {
             if (!campaign.TryGetStage(id, out var chosen) || !progress.IsUnlocked(chosen)) return;
             stage = chosen;
-            progress.RememberMap(LandingMap.Chapter,stage.ChapterId,stage.Level);
+            progress.NavigationMapsComponent.RememberMap(LandingMap.Chapter,stage.ChapterId,stage.Level);
             view.CampaignMenuView.FocusCampaignStage(stage.ChapterId,stage.Level);
             current = CampaignGameScreen.Squad;
             CampaignFirstEpisode.ShowEpisodeCard();
@@ -340,7 +340,7 @@ namespace BattleArena
             if (current == CampaignGameScreen.HydraSquad) { CampaignGuildHydra.ToggleHydraHero(id); return; }
             if (current != CampaignGameScreen.Squad && current != CampaignGameScreen.ArenaSquad && current != CampaignGameScreen.PortalSquad && current != CampaignGameScreen.BossRaidSquad && current != CampaignGameScreen.GuardianSquad && current != CampaignGameScreen.TrialSquad && current != CampaignGameScreen.SpaceportSquad) return;
             bool tournamentTeam = current == CampaignGameScreen.ArenaSquad && CampaignTournament.tournamentOpen;
-            var team = (tournamentTeam ? progress.GetTournamentTeam() : progress.Profile.team).ToList();
+            var team = (tournamentTeam ? progress.TournamentProgress.GetTournamentTeam() : progress.Profile.team).ToList();
             if (!team.Remove(id))
             {
                 if (team.Count >= 5) return;
@@ -348,7 +348,7 @@ namespace BattleArena
             }
             try
             {
-                if (tournamentTeam) progress.SelectTournamentTeam(team.ToArray());
+                if (tournamentTeam) progress.TournamentProgress.SelectTournamentTeam(team.ToArray());
                 else progress.Select(team);
                 if (current == CampaignGameScreen.ArenaSquad) CampaignArena.ShowArenaSquad();
                 else if (current == CampaignGameScreen.SpaceportSquad) CampaignEventNavigation.DrawPortSquad();
@@ -369,11 +369,11 @@ namespace BattleArena
             try
             {
                 var ticket = current switch {
-                    CampaignGameScreen.DungeonSquad => progress.EnterDungeon(progress.Profile.DungeonFloorNumber),
-                    CampaignGameScreen.PortalSquad => progress.EnterTimePortal(stage.Id),
-                    CampaignGameScreen.BossRaidSquad => progress.EnterBossRaid(stage.Id),
-                    CampaignGameScreen.TrialSquad => progress.EnterTrial(stage.Id),
-                    CampaignGameScreen.GuardianSquad => progress.EnterGuardian(stage.Id),
+                    CampaignGameScreen.DungeonSquad => progress.DungeonProgress.EnterDungeon(progress.Profile.DungeonProgressComponent.DungeonFloorNumber),
+                    CampaignGameScreen.PortalSquad => progress.TimePortalProgress.EnterTimePortal(stage.Id),
+                    CampaignGameScreen.BossRaidSquad => progress.BossRaidProgress.EnterBossRaid(stage.Id),
+                    CampaignGameScreen.TrialSquad => progress.TrialPortalProgress.EnterTrial(stage.Id),
+                    CampaignGameScreen.GuardianSquad => progress.GuardianIslandProgress.EnterGuardian(stage.Id),
                     _ => progress.Enter(stage, CampaignItemSourceScreen.SourceForAttempt(stage.Id))
                 };
                 if (ticket.Kind == StageAttemptKind.Campaign) CampaignItemSourceScreen.RestoreSourceRoute(ticket);
@@ -410,8 +410,8 @@ namespace BattleArena
             }
             foreach (var hero in battle.Heroes)
             {
-                hero.Health = hero.MaxHealth * Mathf.Clamp01(profile.DungeonHeroHealthFraction(hero.UnitId));
-                hero.Energy = Mathf.Clamp(profile.DungeonHeroEnergy(hero.UnitId), 0, hero.MaxEnergy);
+                hero.Health = hero.MaxHealth * Mathf.Clamp01(profile.DungeonProgressComponent.DungeonHeroHealthFraction(hero.UnitId));
+                hero.Energy = Mathf.Clamp(profile.DungeonProgressComponent.DungeonHeroEnergy(hero.UnitId), 0, hero.MaxEnergy);
             }
         }
 
@@ -422,9 +422,9 @@ namespace BattleArena
             if (progress!=null) CampaignMapStory.UpdateSecretMissionClock();
             if (current == CampaignGameScreen.Workshop) CampaignWorkshop.UpdateWorkshopClock();
             if (current == CampaignGameScreen.Pets) CampaignPetBuilding.UpdatePetTimers();
-            if (current == CampaignGameScreen.TrialPortal && CampaignTrials.displayedTrialDay != progress.TrialDay) CampaignTrials.ShowTrialPortal();
-            if (current == CampaignGameScreen.TimePortal && CampaignTimePortal.displayedPortalDay != progress.PortalDay) CampaignTimePortal.ShowTimePortal();
-            if (current == CampaignGameScreen.Quests && CampaignQuestsScreen.dailyQuestTab && progress.CurrentQuestDay != CampaignQuestsScreen.dailyJournalDay)
+            if (current == CampaignGameScreen.TrialPortal && CampaignTrials.displayedTrialDay != progress.TrialPortalProgress.TrialDay) CampaignTrials.ShowTrialPortal();
+            if (current == CampaignGameScreen.TimePortal && CampaignTimePortal.displayedPortalDay != progress.TimePortalProgress.PortalDay) CampaignTimePortal.ShowTimePortal();
+            if (current == CampaignGameScreen.Quests && CampaignQuestsScreen.dailyQuestTab && progress.DailyQuestProgress.CurrentQuestDay != CampaignQuestsScreen.dailyJournalDay)
                 CampaignQuestsScreen.ShowDailyQuests("");
             if (current == CampaignGameScreen.EnergyPurchase) CampaignEnergyPurchase.UpdateEnergyPurchaseClock();
             if (progress != null && current != CampaignGameScreen.Battle && Time.unscaledTime >= nextEnergyCheck)
@@ -494,7 +494,7 @@ namespace BattleArena
                 view.CampaignBattleView.ShowPeriodicDamage(CampaignArena.IsAlly(e.Target), SideIndex(e.Target), e.Amount);
                 return;
             }
-            if (battle.IsCampaignPet(e.Actor))
+            if (battle.CompanionPart.IsCampaignPet(e.Actor))
             {
                 string name=Pets.PetCatalog.Load().Get(e.Actor.UnitId).Name;
                 if (e.Kind==BattleEventKind.PetMineArmed) { message=name+" · мина на цели «"+e.Target.Name+"»"; nextPaint=0; }
@@ -531,7 +531,7 @@ namespace BattleArena
             }
             if (e.Kind == BattleEventKind.Ultimate && fighters.TryGetSkill(e.SkillId, out var skill))
                 message = e.Actor.Name + " · " + skill.DisplayName;
-            else if (e.Kind == BattleEventKind.WaveStarted && !battle.IsArena)
+            else if (e.Kind == BattleEventKind.WaveStarted && !battle.ArenaBattle.IsArena)
             {
                 message = CampaignGuildHydra.fightingHydra == null ? "Волна " + battle.WaveNumber :
                     battle.WaveNumber > 1 ? "Гильдия заработала душу" : "";
@@ -572,10 +572,10 @@ namespace BattleArena
                 view.RavenPart.ShowRavenImpact(e.SkillId, CampaignArena.IsAlly(target), targetIndex);
             if (e.BeamOrigin != null)
                 view.MerlinBeamPart.ShowMerlinBeam(CampaignArena.IsAlly(e.BeamOrigin), SideIndex(e.BeamOrigin), CampaignArena.IsAlly(target), targetIndex, e.Amount, e.IsCritical);
-            else if (!ultimate && battle.UsesSingleLinkSpells && BattleSession.IsSingleLinkSpell(e.SkillId) && view.MerlinBeamPart.HasSingleLinkBeam(e.SkillId))
+            else if (!ultimate && battle.SingleLinkSpellsPart.UsesSingleLinkSpells && global::BattleArena.Combat.SingleLinkSpellsPart.IsSingleLinkSpell(e.SkillId) && view.MerlinBeamPart.HasSingleLinkBeam(e.SkillId))
                 view.MerlinBeamPart.ShowSingleLinkAmount(CampaignArena.IsAlly(target), targetIndex, e.Amount, heal, e.IsCritical);
             else if (e.Kind == BattleEventKind.Damage && (e.Projectile != null || e.SkillId == 5472 || e.SkillId == 102 ||
-                e.SkillId == 7002 && battle.UsesNosferatuBats))
+                e.SkillId == 7002 && battle.NosferatuPart.UsesNosferatuBats))
                 view.ProjectilesPart.ShowProjectileDamage(CampaignArena.IsAlly(target), targetIndex, e.Amount, e.IsCritical);
             else if (actorIndex >= 0 && targetIndex >= 0)
                 view.CampaignBattleView.ShowCombatAction(CampaignArena.IsAlly(e.Actor), actorIndex, CampaignArena.IsAlly(target), targetIndex,
@@ -605,8 +605,8 @@ namespace BattleArena
                     : (int)f.Definition.UnitFields.Number("position"),
                 SkillIcon=manual!=null ? CampaignSkillDetails.AssignedSkillIcon(manual) : null,
                 Stunned = f.IsAlive && f.StunRemaining > 0,
-                MovementStatus = !f.IsAlive ? null : f.PetRootUntil>battle.CurrentTick ? "Обездвижен" :
-                    f.OctopusMovementFactor<1 ? "Замедлен" : null,
+                MovementStatus = !f.IsAlive ? null : f.PetRootUntil>battle.ArenaBattle.CurrentTick ? "Обездвижен" :
+                    f.BattleSessionOctopus.OctopusMovementFactor<1 ? "Замедлен" : null,
                 VisualScale = f.VisualScale, FigureForm = f.FigureForm, SummonInstance = f.IsSummon ? f.Slot : 0,
                 SummonerIndex = f.IsSummon ? SideIndex(f.Summoner) : -1,
                 Health = (float)f.Health, MaxHealth = (float)f.MaxHealth, Energy = (float)f.Energy,
@@ -615,25 +615,25 @@ namespace BattleArena
 
         internal CombatPetCard BattlePetCard(bool rightSide)
         {
-            var actor=battle.PetActor(rightSide);
+            var actor=battle.CompanionPart.PetActor(rightSide);
             if (actor==null) return null;
-            var target=battle.PetTarget(rightSide);
+            var target=battle.CompanionPart.PetTarget(rightSide);
             var definition=Pets.PetCatalog.Load().Get(actor.UnitId);
             string status;
             if (CampaignPetLoadout.SupportsTaggedAura(actor.UnitId))
             {
-                int skillId=battle.PetAuraSkillId(rightSide);
+                int skillId=battle.CompanionPart.PetAuraSkillId(rightSide);
                 status=skillId>0 && fighters.TryGetSkill(skillId,out var aura)
-                    ? Collection.HeroSkillDetails.PetAuraStatus(aura,battle.PetAuraStrength(rightSide))
+                    ? Collection.HeroSkillDetails.PetAuraStatus(aura,battle.CompanionPart.PetAuraStrength(rightSide))
                     : "Аура с ранга "+definition.SkillUnlockRanks[3];
             }
             else
             {
                 string countdown=actor.UnitId==5104 ? "До залпа " : actor.UnitId==5105 ? "До кольца " :
                     target==null ? "До выстрела " : "До взрыва ";
-                status=countdown+battle.PetRemainingSeconds(rightSide)+" с";
+                status=countdown+battle.CompanionPart.PetRemainingSeconds(rightSide)+" с";
             }
-            return new CombatPetCard {Id=actor.UnitId,Tick=battle.CurrentTick,LastCastTick=battle.PetLastCastTick(rightSide),
+            return new CombatPetCard {Id=actor.UnitId,Tick=battle.ArenaBattle.CurrentTick,LastCastTick=battle.CompanionPart.PetLastCastTick(rightSide),
                 Name=definition.Name,Portrait=Portrait(actor.UnitId),Clock=status,
                 TargetIndex=target==null ? -1 : SideIndex(target),TargetAllied=target!=null && CampaignArena.IsAlly(target)};
         }
@@ -647,7 +647,7 @@ namespace BattleArena
                 EarnedGold = CampaignFirstEpisodeBattle.episodeGold, EarnedLoot = CampaignFirstEpisodeBattle.episodeLoot,
                 AllyPet=BattlePetCard(false),
                 WaveCount = battle.WaveCount, TimeRemaining = (float)(battle.RemainingSeconds ?? -1),
-                WaveCaption = CampaignGuildHydra.fightingHydra == null ? battle.TrialWaveCaption : "Гидра · уровень " + battle.WaveNumber,
+                WaveCaption = CampaignGuildHydra.fightingHydra == null ? battle.TrialsPart.TrialWaveCaption : "Гидра · уровень " + battle.WaveNumber,
                 Score = CampaignGuildHydra.fightingHydra == null ? null : "Души: " + (battle.WaveNumber - 1),
                 BossHealth = CampaignGuildHydra.fightingHydra == null ? null : $"{Math.Ceiling(battle.Enemies[0].Health):N0} / {battle.Enemies[0].MaxHealth:N0} HP",
                 BackgroundKey = stage.Waves[battle.WaveNumber - 1].Background, Message = message,
@@ -762,15 +762,15 @@ namespace BattleArena
                 return;
             }
             if (current == CampaignGameScreen.EquipAll) { ShowEquipment(inspectingHero); return; }
-            if (current == CampaignGameScreen.Result && !progress.HasBookIntroduction && CampaignQuestsScreen.OpenEarnedReward()) return;
+            if (current == CampaignGameScreen.Result && !progress.CampaignMapStoryComponent.HasBookIntroduction && CampaignQuestsScreen.OpenEarnedReward()) return;
             CampaignNavigation.ReturnToMap();
         }
         internal void Continue()
         {
             if (current != CampaignGameScreen.Result || progress == null) return;
-            if (progress.PendingChapterAnnouncement>0 && CampaignChapterNoticesComponent.ShowChapterAnnouncement(() => { current=CampaignGameScreen.Result; Continue(); })) return;
+            if (progress.CampaignProgressCampaignChapterNotices.PendingChapterAnnouncement>0 && CampaignChapterNoticesComponent.ShowChapterAnnouncement(() => { current=CampaignGameScreen.Result; Continue(); })) return;
             if (CampaignItemSourceScreen.LeaveEquipmentSourceRoute()) return;
-            if (progress.HasBookIntroduction) ShowCampaign();
+            if (progress.CampaignMapStoryComponent.HasBookIntroduction) ShowCampaign();
             else if (NeedsTutorialEquipment()) ShowEquipment(1);
             else if (CampaignQuestsScreen.OpenEarnedReward()) return;
             else if (stage != null && campaign.TryGetNextStage(stage.Id, out var next) && progress.IsUnlocked(next))

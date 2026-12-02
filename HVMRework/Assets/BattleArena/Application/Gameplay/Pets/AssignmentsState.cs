@@ -3,8 +3,10 @@ using System.Collections.Generic;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class AssignmentsState
     {
-        public PetAssignmentJournal petAssignments;
+
+        readonly PlayerJourney core;
+        internal AssignmentsState(PlayerJourney core) => this.core = core;
     }
 }

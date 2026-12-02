@@ -33,7 +33,7 @@ namespace BattleArena.Editor
                 var store = ProfileStores.OpenJourney(directory,()=>throw new InvalidOperationException());
                 long initial = progress.Profile.coins;
                 bool denied = false;
-                try { progress.PurchaseHero(1,1); }
+                try { progress.HeroRecruitment.PurchaseHero(1,1); }
                 catch (InvalidOperationException) { denied=true; }
                 if(!denied || store.Load().coins!=initial)
                     throw new InvalidDataException("Unfunded evolution modified the profile.");
@@ -48,13 +48,13 @@ namespace BattleArena.Editor
                     return battle.Heroes[0].MaxHealth;
                 }
                 float oldHealth=MaxHealth(store.Load());
-                progress.PurchaseHero(1,1);
+                progress.HeroRecruitment.PurchaseHero(1,1);
                 var reopened=ProfileStores.OpenProgress(campaign,directory);
                 if(reopened.Profile.coins!=0 || reopened.Profile.Hero(1).stars!=2 ||
                     reopened.Profile.items.Any(i=>i.id==cost.SoulStoneId) || MaxHealth(reopened.Profile)<=oldHealth)
                     throw new InvalidDataException("Evolution settlement or battle projection failed.");
                 denied=false;
-                try { progress.PurchaseHero(1,1); }
+                try { progress.HeroRecruitment.PurchaseHero(1,1); }
                 catch(InvalidOperationException) { denied=true; }
                 if(!denied || store.Load().Hero(1).stars!=2) throw new InvalidDataException("Stale purchase changed the profile.");
             }

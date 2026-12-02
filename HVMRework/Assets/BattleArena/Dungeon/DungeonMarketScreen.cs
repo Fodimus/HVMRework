@@ -31,7 +31,7 @@ namespace BattleArena
 
         internal void ShowDungeonMarket(string notice,int openItem=0)
         {
-            var stock=core.progress.GetDungeonMarket();
+            var stock=core.progress.DungeonMarketProgress.GetDungeonMarket();
             if (stock==null) {core.CampaignDungeon.ShowDungeon(); return;}
             core.current=CampaignGameScreen.DungeonMarket;
             int generation=++dungeonMarketGeneration;
@@ -39,7 +39,7 @@ namespace BattleArena
             var p=core.progress.Profile;
             string wallet=$"Монеты Подземелья {p.dungeonCoins:N0}    Кристаллы {p.gems:N0}";
             long now=core.progress.UnixNow;
-            int resetCost=CampaignProgress.CityMarketRefreshCost(stock,now);
+            int resetCost=global::BattleArena.Progression.CityMarketProgress.CityMarketRefreshCost(stock,now);
             var cards=stock.offers.Select(o=>
             {
                 if (!ItemCatalog.Load().TryGetItem(o.item,out var item))
@@ -62,15 +62,15 @@ namespace BattleArena
             void Confirm(CityMarketCard card)
             {
                 if (!Active()) return;
-                var unit=CampaignProgress.QuoteDungeonMarket(stock,card.Offer.item);
-                var all=card.Offer.purchaseLimit>1 ? CampaignProgress.QuoteDungeonMarket(stock,card.Offer.item,true) : null;
+                var unit=global::BattleArena.Progression.DungeonMarketProgress.QuoteDungeonMarket(stock,card.Offer.item);
+                var all=card.Offer.purchaseLimit>1 ? global::BattleArena.Progression.DungeonMarketProgress.QuoteDungeonMarket(stock,card.Offer.item,true) : null;
                 dungeonMarketConfirming=true;
                 void Purchase(DungeonShopQuote quote)
                 {
                     if (!Active() || !dungeonMarketConfirming) return;
                     try
                     {
-                        core.progress.BuyDungeonMarket(quote);
+                        core.progress.DungeonMarketProgress.BuyDungeonMarket(quote);
                         core.CampaignAudio.audioPlayer.Interface("purchase_item");
                         int keep=card.Offer.purchaseLimit>1 && !quote.All ? quote.ItemId : 0;
                         ShowDungeonMarket($"Получено {card.Name} ×{quote.Quantity:N0}.",keep);
@@ -89,7 +89,7 @@ namespace BattleArena
                 core.view.CityMarketView.ConfirmMarketRefresh(DungeonMarketTitle,wallet,resetCost,p.gems>=resetCost,()=>
                 {
                     if (!Active() || !dungeonMarketConfirming) return;
-                    try {core.progress.RefreshDungeonMarket(stock.batch,resetCost); ShowDungeonMarket("Витрина обновлена.");}
+                    try {core.progress.DungeonMarketProgress.RefreshDungeonMarket(stock.batch,resetCost); ShowDungeonMarket("Витрина обновлена.");}
                     catch (InvalidOperationException e) {ShowDungeonMarket(e.Message);}
                 },DungeonMarketPage);
             },DungeonMarketPage);

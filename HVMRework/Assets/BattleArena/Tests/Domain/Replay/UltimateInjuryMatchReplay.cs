@@ -42,7 +42,7 @@ internal static class UltimateInjuryMatchReplay
 
     static List<Hit> Observe(FighterCatalog catalog,ArenaParty[] parties,JObject match,int rules,out string hash)
     {
-        var sim=BattleSession.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
+        var sim=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
             match.Value<int?>("timeoutSeconds")??90,rulesVersion:rules);
         var hits=new List<Hit>();
         var windows=new Dictionary<(BattleFighter,BattleFighter),(long first,long last)>();
@@ -53,7 +53,7 @@ internal static class UltimateInjuryMatchReplay
             int modifier=e.Actor.UnitId==9?95:6425;
             int parent=e.Actor.UnitId==9?90:6420;
             if(e.SkillId!=parent && e.SkillId!=modifier) return;
-            long tick=sim.CurrentTick;
+            long tick=sim.ArenaBattle.CurrentTick;
             int duration=modifier==95?120:150;
             if(e.Kind==BattleEventKind.Absorb)
             {
@@ -130,12 +130,12 @@ internal static class UltimateInjuryMatchReplay
             for(int seat=0;seat<2;seat++)
             {
                 int unit=(int)tape[turn][seat];
-                if(unit!=0) sim.QueueArenaUltimate((long)turn*30+1,seat,unit);
+                if(unit!=0) sim.ArenaBattle.QueueArenaUltimate((long)turn*30+1,seat,unit);
             }
-            sim.AdvanceArenaTo((turn+1L)*30);
+            sim.ArenaBattle.AdvanceArenaTo((turn+1L)*30);
         }
         Require(periodicDamage.Count==0,"periodic loss has no corresponding diagnostic event");
-        hash=sim.ArenaStateHash();
+        hash=sim.ArenaBattle.ArenaStateHash();
         return hits;
     }
 
@@ -146,21 +146,21 @@ internal static class UltimateInjuryMatchReplay
         const int step = BattleSession.ArenaTicksPerSecond;
         var tape = (JArray)match["turns"];
         var id = (string)match["id"];
-        BattleSession NewSession() => BattleSession.CreateArena(catalog, parties[0], parties[1],
+        BattleSession NewSession() => global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, parties[0], parties[1],
             (uint)match["seed"], match.Value<int?>("timeoutSeconds") ?? 90, rulesVersion:25);
         void Input(BattleSession session, int turn)
         {
             for (int seat = 0; seat < 2; seat++)
             {
                 int unit = (int)tape[turn][seat];
-                if (unit != 0) session.QueueArenaUltimate(turn * (long)step + 1, seat, unit);
+                if (unit != 0) session.ArenaBattle.QueueArenaUltimate(turn * (long)step + 1, seat, unit);
             }
         }
         void AdvanceOne(BattleSession session, int tick)
         {
             if ((tick - 1) % step == 0) Input(session, (tick - 1) / step);
-            session.AdvanceArenaTo(tick);
-            Require(session.CurrentTick == tick, "missing simulation tick " + tick);
+            session.ArenaBattle.AdvanceArenaTo(tick);
+            Require(session.ArenaBattle.CurrentTick == tick, "missing simulation tick " + tick);
         }
         string Fighter(BattleFighter unit) => unit == null ? "-" :
             (unit.IsEnemy ? "1" : "0") + "/" + unit.Slot + "/" + unit.UnitId;
@@ -170,25 +170,25 @@ internal static class UltimateInjuryMatchReplay
             session.EventRaised += e =>
             {
                 if (e.Kind == BattleEventKind.Damage || e.Kind == BattleEventKind.PeriodicDamage)
-                    events.Add(string.Join("/", session.CurrentTick, e.Kind, Fighter(e.Actor), e.SkillId,
+                    events.Add(string.Join("/", session.ArenaBattle.CurrentTick, e.Kind, Fighter(e.Actor), e.SkillId,
                         Fighter(e.Target), N(e.Amount), N(e.Target.Health), e.IsPeriodic, e.IsCritical));
             };
             return events;
         }
         var reference = NewSession();
         var liveEvents = ObserveDamage(reference);
-        var hashes = new List<string> { reference.ArenaStateHash() };
+        var hashes = new List<string> { reference.ArenaBattle.ArenaStateHash() };
         var damageByTick = new List<string[]> { Array.Empty<string>() };
-        while (reference.ArenaResult == ArenaBattleResult.Running && reference.CurrentTick < (long)tape.Count * step)
+        while (reference.ArenaBattle.ArenaResult == ArenaBattleResult.Running && reference.ArenaBattle.CurrentTick < (long)tape.Count * step)
         {
             liveEvents.Clear();
-            AdvanceOne(reference, (int)reference.CurrentTick + 1);
-            hashes.Add(reference.ArenaStateHash());
+            AdvanceOne(reference, (int)reference.ArenaBattle.CurrentTick + 1);
+            hashes.Add(reference.ArenaBattle.ArenaStateHash());
             damageByTick.Add(liveEvents.ToArray());
         }
-        int terminal = (int)reference.CurrentTick;
+        int terminal = (int)reference.ArenaBattle.CurrentTick;
         var expectedWinner = match.Value<int>("winnerSeat") == 0 ? ArenaBattleResult.LeftVictory : ArenaBattleResult.RightVictory;
-        Require(reference.ArenaResult == expectedWinner && hashes[terminal] == (string)match["stateHash"], "reference receipt");
+        Require(reference.ArenaBattle.ArenaResult == expectedWinner && hashes[terminal] == (string)match["stateHash"], "reference receipt");
         string knight = Fighter(reference.Heroes.Single(f => f.UnitId == 642 && !f.IsSummon));
         var wounds = measured.Where(h => h.Modifier == 6425 && h.Periodic).ToArray();
         foreach (int checkpoint in new[] {390, 402, 403, 420})
@@ -196,12 +196,12 @@ internal static class UltimateInjuryMatchReplay
             var restored = NewSession();
             // Rebuild complete turns at once, including the accepted input of the last
             // partial turn when restoring the local display at tick 402 or 403.
-            for (int turn = 0; restored.CurrentTick < checkpoint; turn++)
+            for (int turn = 0; restored.ArenaBattle.CurrentTick < checkpoint; turn++)
             {
                 Input(restored, turn);
-                restored.AdvanceArenaTo(Math.Min(checkpoint, (turn + 1) * step));
+                restored.ArenaBattle.AdvanceArenaTo(Math.Min(checkpoint, (turn + 1) * step));
             }
-            Require(restored.CurrentTick == checkpoint && restored.ArenaStateHash() == hashes[checkpoint],
+            Require(restored.ArenaBattle.CurrentTick == checkpoint && restored.ArenaBattle.ArenaStateHash() == hashes[checkpoint],
                 "cold state before resuming at " + checkpoint);
             var later = ObserveDamage(restored);
             int comparedDamage = 0;
@@ -210,10 +210,10 @@ internal static class UltimateInjuryMatchReplay
                 later.Clear();
                 AdvanceOne(restored, tick);
                 Require(later.SequenceEqual(damageByTick[tick]), "damage ordering or HP after reconnect at " + tick);
-                Require(restored.ArenaStateHash() == hashes[tick], "cold restart hash diverged at " + tick);
+                Require(restored.ArenaBattle.ArenaStateHash() == hashes[tick], "cold restart hash diverged at " + tick);
                 comparedDamage += later.Count;
             }
-            Require(restored.ArenaResult == expectedWinner && restored.ArenaStateHash() == (string)match["stateHash"],
+            Require(restored.ArenaBattle.ArenaResult == expectedWinner && restored.ArenaBattle.ArenaStateHash() == (string)match["stateHash"],
                 "cold terminal receipt " + checkpoint);
             long nextPulse = checkpoint < 403 ? 403 : 433;
             var pulse = wounds.Where(h => h.Tick == nextPulse).ToArray();

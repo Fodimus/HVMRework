@@ -2,20 +2,24 @@ using System;
 using UnityEngine;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class PlayerJourneyCampaignAudio
     {
-        public bool audioConfigured;
-        public int musicVolume, effectsVolume;
-        public int MusicLevel => audioConfigured ? Mathf.Clamp(musicVolume,0,100) : 50;
-        public int EffectsLevel => audioConfigured ? Mathf.Clamp(effectsVolume,0,100) : 50;
+
+        readonly PlayerJourney core;
+        internal PlayerJourneyCampaignAudio(PlayerJourney core) => this.core = core;
+        public int MusicLevel => core.audioConfigured ? Mathf.Clamp(core.musicVolume,0,100) : 50;
+        public int EffectsLevel => core.audioConfigured ? Mathf.Clamp(core.effectsVolume,0,100) : 50;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class CampaignAudioComponent
     {
+
+        readonly CampaignProgress core;
+        internal CampaignAudioComponent(CampaignProgress core) => this.core = core;
         public void SaveAudio(int music, int effects)
         {
-            if (Profile.MusicLevel==music && Profile.EffectsLevel==effects) return;
-            Profile=store.Change(p=>
+            if (core.Profile.PlayerJourneyCampaignAudio.MusicLevel==music && core.Profile.PlayerJourneyCampaignAudio.EffectsLevel==effects) return;
+            core.Profile=core.store.Change(p=>
             {
                 p.audioConfigured=true;
                 p.musicVolume=Mathf.Clamp(music,0,100);

@@ -19,7 +19,7 @@ namespace BattleArena.Combat
             attribute = ability.Skill.Fields.Text("passive_attr");
             tag = ability.Skill.Fields.Text("aura_tag");
             taggedValue = ability.Number("base_value");
-            if (BattleSession.TryGetFactionAura(ability.SkillId, out _, out _, out string fallback))
+            if (FactionAurasPart.TryGetFactionAura(ability.SkillId, out _, out _, out string fallback))
                 otherValue = ability.Number(fallback);
             else if (ability.SkillId == 15 || ability.SkillId == 5085 || ability.SkillId == 685)
                 otherValue = ability.Number("script_args[1]");
@@ -28,21 +28,21 @@ namespace BattleArena.Combat
         internal float For(BattleFighter recipient, string key)
         {
             if (attribute != key) return 0;
-            return tag.Length == 0 || BattleSession.HasUnitTag(recipient, tag) ? taggedValue : otherValue;
+            return tag.Length == 0 || TargetingPart.HasUnitTag(recipient, tag) ? taggedValue : otherValue;
         }
     }
 
-    public sealed partial class BattleSession
+    internal sealed class AurasPart
     {
-        private const int MechanicalHeart = 6874;
-        internal const int MoonlightDodge = 6035;
-        private bool hasAlliedAuras;
-        internal bool HasAlliedPrimaryAura { get; private set; }
 
-        private static bool IsOriginalPhysicalAttackAura(int skillId) =>
+        readonly BattleSession core;
+        internal AurasPart(BattleSession core) => this.core = core;
+        internal bool HasAlliedPrimaryAura { get; set; }
+
+        internal static bool IsOriginalPhysicalAttackAura(int skillId) =>
             skillId == 24 || skillId == 314 || skillId == 324 || skillId == 344 || skillId == 1000044;
 
-        private static string AlliedAttribute(int id)
+        internal static string AlliedAttribute(int id)
         {
             if (IsOriginalPhysicalAttackAura(id)) return "PHYSICAL_DAMAGE";
             switch (id)
@@ -60,23 +60,23 @@ namespace BattleArena.Combat
             }
         }
 
-        private static string AccuracyAuraAttribute(int id)
+        internal static string AccuracyAuraAttribute(int id)
         {
             switch (id)
             {
-                case 15: case 265: case 5914: case MoonlightDodge: case 60083: case 60353: return "DODGE";
+                case 15: case 265: case 5914: case BattleSession.MoonlightDodge: case 60083: case 60353: return "DODGE";
                 case 485: case 5085: case 5464: case 5564: case 5604: case 6064:
                 case 6214: case 6354: case 6474: case 6624: return "HIT";
                 default: return null;
             }
         }
 
-        internal static bool SupportsEncounterAura(FighterSkill skill, SkillAssignment slot, int rulesVersion = CurrentRulesVersion)
+        internal static bool SupportsEncounterAura(FighterSkill skill, SkillAssignment slot, int rulesVersion = BattleSession.CurrentRulesVersion)
         {
             var fields = skill.Fields;
-            if (rulesVersion >= 17 && SupportsAllianceAura(skill,slot)) return true;
-            if (rulesVersion >= 16 && SupportsFactionAura(skill,slot)) return true;
-            if (SupportsLifeStealAura(skill,slot,rulesVersion)) return true;
+            if (rulesVersion >= 17 && AllianceAurasPart.SupportsAllianceAura(skill,slot)) return true;
+            if (rulesVersion >= 16 && FactionAurasPart.SupportsFactionAura(skill,slot)) return true;
+            if (LifeStealPart.SupportsLifeStealAura(skill,slot,rulesVersion)) return true;
             if (rulesVersion >= 15 && (skill.Id == 124 || skill.Id == 5365))
             {
                 string supply = skill.Id == 124 ? "ENERGY_SUPPLY" : "HEALTH_SUPPLY";
@@ -96,9 +96,9 @@ namespace BattleArena.Combat
                     fields.Text("plus_attr") == accuracy && fields.Number("buff_id") == 0 &&
                     fields.Text("aura_tag") == tag && fields.Number("aura_coeff") == (tag.Length == 0 ? 1 : split ? .5f : 0) &&
                     slot.Fields.Text("growths[1].field") == "base_value" &&
-                    slot.Fields.Text("growths[2].field") == (split || skill.Id == MoonlightDodge ? "script_arg1" : "");
+                    slot.Fields.Text("growths[2].field") == (split || skill.Id == BattleSession.MoonlightDodge ? "script_arg1" : "");
             }
-            if (skill.Id == MechanicalHeart)
+            if (skill.Id == BattleSession.MechanicalHeart)
                 return fields.Number("active_type") == 3 && fields.Text("passive_attr") == "MAGIC_RESISTANCE" &&
                     fields.Text("aura_tag") == "light" && fields.Number("aura_coeff") == 0 &&
                     fields.Number("plus_mul") == 0 && slot.Fields.Text("growths[1].field") == "base_value";
@@ -116,29 +116,29 @@ namespace BattleArena.Combat
         // The published description grants this resistance to allies of the Light until the end
         // of the fight. A campaign squad keeps those fighters between waves; a new wave owns its
         // own enemies. Arena rosters each permit only one Ferdinand, even in a mirrored match.
-        private void ApplyEncounterAuras(List<BattleFighter> party)
+        internal void ApplyEncounterAuras(List<BattleFighter> party)
         {
             float encounterDodge = 0;
             foreach (var fighter in party)
             {
-                fighter.AuraEncounter = this;
-                if (fighter.EmittedAuraAttribute != null || fighter.RecipientAura != null) hasAlliedAuras = true;
+                fighter.AuraEncounter = core;
+                if (fighter.EmittedAuraAttribute != null || fighter.RecipientAura != null) core.hasAlliedAuras = true;
                 if (fighter.EmittedAuraAttribute == "AGILITY" || fighter.EmittedAuraAttribute == "INTELLIGENCE" ||
                     fighter.TryGetAbility(5165,out _) || fighter.TryGetAbility(5264,out _)) HasAlliedPrimaryAura = true;
-                if (fighter.TryGetAbility(MoonlightDodge, out var moon)) encounterDodge += moon.Number("base_value");
-                if (fighter.HostileAura != null) hasHostileAuras = true;
-                if (fighter.DeathEffect != null) hasDeathEffects = true;
+                if (fighter.TryGetAbility(BattleSession.MoonlightDodge, out var moon)) encounterDodge += moon.Number("base_value");
+                if (fighter.HostileAura != null) core.hasHostileAuras = true;
+                if (fighter.DeathEffect != null) core.hasDeathEffects = true;
             }
             foreach (var fighter in party) fighter.EncounterDodge = encounterDodge;
             BattleAbility heart = null;
             foreach (var source in party)
-                if (source.TryGetAbility(MechanicalHeart, out heart)) break;
+                if (source.TryGetAbility(BattleSession.MechanicalHeart, out heart)) break;
             if (heart == null) return;
 
             string tag = heart.Skill.Fields.Text("aura_tag");
             float resistance = heart.Number("base_value");
             foreach (var recipient in party)
-                if (HasUnitTag(recipient,tag)) recipient.AuraMagicResistance = resistance;
+                if (TargetingPart.HasUnitTag(recipient,tag)) recipient.AuraMagicResistance = resistance;
         }
 
         // Sources are evaluated at the moment the attribute is read. A source killed or charmed
@@ -146,15 +146,15 @@ namespace BattleArena.Combat
         internal float AlliedAuraFor(BattleFighter recipient, string attribute)
         {
             if (!recipient.IsAlive || string.IsNullOrEmpty(attribute)) return 0;
-            float bonus = PetAuraFor(recipient,attribute,false);
-            if (!hasAlliedAuras) return bonus;
+            float bonus = core.PetModifiersPart.PetAuraFor(recipient,attribute,false);
+            if (!core.hasAlliedAuras) return bonus;
             bool side = recipient.CombatEnemySide;
-            AddAlliedAuras(heroes, recipient, attribute, side, ref bonus);
-            AddAlliedAuras(enemies, recipient, attribute, side, ref bonus);
+            AddAlliedAuras(core.heroes, recipient, attribute, side, ref bonus);
+            AddAlliedAuras(core.enemies, recipient, attribute, side, ref bonus);
             return bonus;
         }
 
-        private static void AddAlliedAuras(List<BattleFighter> roster, BattleFighter recipient, string attribute, bool side, ref float bonus)
+        internal static void AddAlliedAuras(List<BattleFighter> roster, BattleFighter recipient, string attribute, bool side, ref float bonus)
         {
             foreach (var unit in roster)
             {

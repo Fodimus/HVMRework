@@ -31,7 +31,7 @@ internal static class ResourceBondChecks
         {
             var team = Party(owner, bond);
             var enemy = Party(1, 0);
-            var battle = BattleSession.CreateArena(catalog, right ? enemy : team, right ? team : enemy, 212u, rulesVersion: version);
+            var battle = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, right ? enemy : team, right ? team : enemy, 212u, rulesVersion: version);
             var receiver = (right ? battle.Enemies : battle.Heroes)[0];
             float first = 0;
             float damage = 0;
@@ -45,7 +45,7 @@ internal static class ResourceBondChecks
                 if (e.Target != receiver || first != 0) return;
                 if (petId == 5101 && e.Kind == BattleEventKind.Energy && e.IsRecovery && e.SkillId == 51015)
                 {
-                    if (battle.CurrentTick != BattleSession.ArenaTicksPerSecond)
+                    if (battle.ArenaBattle.CurrentTick != BattleSession.ArenaTicksPerSecond)
                         throw new InvalidOperationException("The first energy recovery did not occur on the first second.");
                     first = e.Amount;
                 }
@@ -60,7 +60,7 @@ internal static class ResourceBondChecks
                         throw new InvalidOperationException($"Wrong owner healing on {e.SkillId}: {damage}/{first}.");
                 }
             };
-            battle.AdvanceArenaTo(1200);
+            battle.ArenaBattle.AdvanceArenaTo(1200);
             return first;
         }
         var baseline = First(0, 15);
@@ -86,7 +86,7 @@ internal static class ResourceBondChecks
                 if (e.Target != battle.Heroes[0] || e.Kind != BattleEventKind.Heal || !e.IsWaveRecovery || e.SkillId != 51065 || amount != 0) return;
                 amount = e.Amount;
                 after = e.Target.Health;
-                tick = battle.CurrentTick;
+                tick = battle.ArenaBattle.CurrentTick;
             };
             for (int i = 0; i < stage.TimeoutSeconds * 30 && battle.Status == BattleStatus.Running && battle.WaveNumber == 1; i++)
                 battle.Tick(1f/30f);
@@ -98,7 +98,7 @@ internal static class ResourceBondChecks
         var control = Run(false, out var controlGain, out _, out _);
         var linked = Run(true, out var gain, out var hp, out var tick);
         float expected = Math.Min(199, control.Heroes[0].MaxHealth - control.Heroes[0].Health);
-        if (control.WaveNumber != 2 || linked.WaveNumber != 2 || control.CurrentTick != linked.CurrentTick ||
+        if (control.WaveNumber != 2 || linked.WaveNumber != 2 || control.ArenaBattle.CurrentTick != linked.ArenaBattle.CurrentTick ||
             gain <= 0 || controlGain != 0 || Math.Abs(gain - expected) > .02f || Math.Abs(hp - control.Heroes[0].Health - gain) > .02f)
             throw new InvalidOperationException($"Pet 5106 wave recovery: {control.WaveNumber}/{linked.WaveNumber}, {controlGain}/{gain}, expected {expected}.");
         Console.WriteLine($"resource bond=5106 owner=12 campaign=1 wave=1->2 tick={tick} baselineHP={control.Heroes[0].Health} afterHP={hp} gained={gain}");

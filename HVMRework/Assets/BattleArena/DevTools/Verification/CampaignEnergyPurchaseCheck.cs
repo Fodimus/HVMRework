@@ -9,37 +9,40 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignEnergyPurchaseCheck
     {
-        private void PrepareEnergyPurchaseCheck()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignEnergyPurchaseCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareEnergyPurchaseCheck()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
             var campaign = CampaignCatalog.Load();
-            Require(campaign.TryGetTeamLevel(1, out var first), "First profile level missing.");
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, first.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
+            CampaignPlayerCheck.Require(campaign.TryGetTeamLevel(1, out var first), "First profile level missing.");
+            var store = ProfileStores.OpenJourney(core.folder, () => PlayerJourney.Create(campaign, first.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p => p.gems = 60);
         }
 
-        private IEnumerator EnergyPurchaseScenario()
+        internal IEnumerator EnergyPurchaseScenario()
         {
-            yield return AwaitButton("OpenEnergyPurchase");
-            Click("OpenEnergyPurchase"); yield return null;
-            if (checkMode == "energy-purchase")
+            yield return CampaignPlayerCheck.AwaitButton("OpenEnergyPurchase");
+            CampaignPlayerCheck.Click("OpenEnergyPurchase"); yield return null;
+            if (core.checkMode == "energy-purchase")
             {
-                Require(ButtonNamed("ConfirmEnergyPurchase") && Saved().gems == 60 && Saved().energy == 30, "Full-stock offer missing.");
+                CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("ConfirmEnergyPurchase") && core.Saved().gems == 60 && core.Saved().energy == 30, "Full-stock offer missing.");
                 yield return new WaitForEndOfFrame();
-                Capture("energy-purchase-offer.png");
-                Click("ConfirmEnergyPurchase"); yield return null;
-                Require(GameObject.Find("Receipt").GetComponent<Text>().text.Contains("120"), "Energy receipt missing.");
+                core.Capture("energy-purchase-offer.png");
+                CampaignPlayerCheck.Click("ConfirmEnergyPurchase"); yield return null;
+                CampaignPlayerCheck.Require(GameObject.Find("Receipt").GetComponent<Text>().text.Contains("120"), "Energy receipt missing.");
             }
-            var saved = Saved();
-            Require(saved.energy == 150 && saved.gems == 0 && saved.lastEnergyPurchaseUtcDay > 0 &&
+            var saved = core.Saved();
+            CampaignPlayerCheck.Require(saved.energy == 150 && saved.gems == 0 && saved.lastEnergyPurchaseUtcDay > 0 &&
                 GameObject.Find("Capacity").GetComponent<Text>().text.Contains("150 / 30") &&
                 GameObject.Find("DailyLimit").GetComponent<Text>().text.Contains("1 / 1") &&
-                !ButtonNamed("ConfirmEnergyPurchase"), "Wallet, daily limit, paid stock, or reload.");
+                !CampaignPlayerCheck.ButtonNamed("ConfirmEnergyPurchase"), "Wallet, daily limit, paid stock, or reload.");
             yield return new WaitForEndOfFrame();
-            Capture(checkMode + "-wallet.png");
-            Click("Back"); yield return AwaitButton("OpenEnergyPurchase");
+            core.Capture(core.checkMode + "-wallet.png");
+            CampaignPlayerCheck.Click("Back"); yield return CampaignPlayerCheck.AwaitButton("OpenEnergyPurchase");
         }
     }
 }

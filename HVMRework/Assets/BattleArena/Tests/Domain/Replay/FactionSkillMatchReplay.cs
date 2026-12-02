@@ -32,13 +32,13 @@ internal static class FactionSkillMatchReplay
             int seat=e.Actor.IsEnemy?1:0;
             var key=(seat,e.Actor.UnitId,e.SkillId);
             if(e.Kind==BattleEventKind.Attack && IsTestSpell(e.SkillId))
-                lastCast[key]=session.CurrentTick;
+                lastCast[key]=session.ArenaBattle.CurrentTick;
             if(e.Amount<=0) return;
             bool energy=e.Kind==BattleEventKind.Energy && e.SkillId==34;
             if(!energy && (e.Kind!=BattleEventKind.Damage || e.IsPeriodic)) return;
             if(!catalog.TryGetSkill(e.SkillId,out var skill)) return;
             bool magic=skill.Fields.Number("damage_type")==2;
-            var hit=new Contact {Tick=session.CurrentTick,CastTick=lastCast.TryGetValue(key,out long cast)?cast:-1,Seat=seat,Actor=e.Actor.UnitId,
+            var hit=new Contact {Tick=session.ArenaBattle.CurrentTick,CastTick=lastCast.TryGetValue(key,out long cast)?cast:-1,Seat=seat,Actor=e.Actor.UnitId,
                 Target=e.Target.UnitId,TargetSeat=e.Target.IsEnemy?1:0,Event=e.Kind,Skill=e.SkillId,
                 Amount=e.Amount,After=energy?e.Target.Energy:e.Target.Health,Critical=e.IsCritical,
                 Survived=e.Target.IsAlive,Aura=e.Actor.GetAlliedAuraBonus(magic?"MAGICAL_CRIT":"PHYSICAL_CRIT"),
@@ -53,9 +53,9 @@ internal static class FactionSkillMatchReplay
             for(int seat=0;seat<2;seat++)
             {
                 int unit=(int)commands[turn][seat];
-                if(unit!=0) session.QueueArenaUltimate(turn*30L+1,seat,unit);
+                if(unit!=0) session.ArenaBattle.QueueArenaUltimate(turn*30L+1,seat,unit);
             }
-            session.AdvanceArenaTo((turn+1)*30L);
+            session.ArenaBattle.AdvanceArenaTo((turn+1)*30L);
         }
         return events;
     }
@@ -78,7 +78,7 @@ internal static class FactionSkillMatchReplay
         List<Contact> Run(int side=-1,int disabled=0,bool withoutPet=false)
         {
             var teams=parties.Select((p,i)=>i==side?Control(p,disabled,withoutPet):p).ToArray();
-            var session=BattleSession.CreateArena(catalog,teams[0],teams[1],(uint)match["seed"],
+            var session=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,teams[0],teams[1],(uint)match["seed"],
                 match.Value<int?>("timeoutSeconds")??90,rulesVersion:version);
             return Observe(session,tape,catalog);
         }

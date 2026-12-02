@@ -46,9 +46,11 @@ namespace BattleArena.Combat
         }
     }
 
-    public sealed partial class BattleSession
+    internal sealed class KnockbackPart
     {
-        bool hasKnockback;
+
+        readonly BattleSession core;
+        internal KnockbackPart(BattleSession core) => this.core = core;
 
         internal static bool IsKnockbackStrike(int id)
         {
@@ -60,44 +62,44 @@ namespace BattleArena.Combat
             }
         }
 
-        void BeginDisplacement(Impact impact, BattleFighter target)
+        internal void BeginDisplacement(Impact impact, BattleFighter target)
         {
-            if (arena != null && arena.RulesVersion < 6) return;
+            if (core.arena != null && core.arena.RulesVersion < 6) return;
             var fields = impact.skill.Fields;
             float distance = fields.Number("knock_back");
             target.Displacement = new BattleDisplacement(impact.actor, target, distance, fields.Number("knock_up"));
-            hasKnockback = true;
+            core.hasKnockback = true;
             // Only the Rune Smith's description explicitly interrupts attacks.
             if (impact.skill.Id == 7193 && target.CastTime > 0)
             {
                 target.CastGeneration++;
                 target.CastTime = 0;
             }
-            Emit(BattleEventKind.Knockback, impact.actor, target, distance, impact.skill.Id);
+            core.Emit(BattleEventKind.Knockback, impact.actor, target, distance, impact.skill.Id);
         }
 
-        void AdvanceDisplacements()
+        internal void AdvanceDisplacements()
         {
-            hasKnockback = false;
-            AdvanceTeamDisplacements(heroes);
-            AdvanceTeamDisplacements(enemies);
+            core.hasKnockback = false;
+            AdvanceTeamDisplacements(core.heroes);
+            AdvanceTeamDisplacements(core.enemies);
         }
 
-        void AdvanceTeamDisplacements(System.Collections.Generic.List<BattleFighter> team)
+        internal void AdvanceTeamDisplacements(System.Collections.Generic.List<BattleFighter> team)
         {
             foreach (var unit in team)
             {
                 if (unit.Displacement == null) continue;
-                if (unit.IsAlive && unit.Displacement.Advance(unit)) hasKnockback = true;
+                if (unit.IsAlive && unit.Displacement.Advance(unit)) core.hasKnockback = true;
                 else unit.Displacement = null;
             }
         }
 
-        void ClearDisplacements()
+        internal void ClearDisplacements()
         {
-            foreach (var unit in heroes) unit.Displacement = null;
-            foreach (var unit in enemies) unit.Displacement = null;
-            hasKnockback = false;
+            foreach (var unit in core.heroes) unit.Displacement = null;
+            foreach (var unit in core.enemies) unit.Displacement = null;
+            core.hasKnockback = false;
         }
     }
 }

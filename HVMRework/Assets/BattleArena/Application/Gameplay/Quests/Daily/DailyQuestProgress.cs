@@ -5,9 +5,11 @@ using BattleArena.Quests;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class DailyQuestProgressComponent
     {
-        public DailyQuestLedger dailyQuests;
+
+        readonly PlayerJourney core;
+        internal DailyQuestProgressComponent(PlayerJourney core) => this.core = core;
 
         internal void RecordDailyStageVictory(Campaign.CampaignStage stage, long day)
         {
@@ -19,30 +21,30 @@ namespace BattleArena.Progression
         internal void RecordDailyQuestEvent(long day, int id, string matchId = null, long? expectedDay = null)
         {
             var quest = DailyQuestCatalog.Get(id);
-            if (!quest.Available(teamLevel) || !quest.IsActive(day) || expectedDay.HasValue && expectedDay != day ||
-                dailyQuests != null && day < dailyQuests.utcDay) return;
-            if (!EnsureDailyChestDay(day)) return;
-            if (dailyQuests == null || day > dailyQuests.utcDay) dailyQuests = new DailyQuestLedger { utcDay = day };
-            if (dailyQuests.Progress(id) >= quest.Target) return;
+            if (!quest.Available(core.teamLevel) || !quest.IsActive(day) || expectedDay.HasValue && expectedDay != day ||
+                core.dailyQuests != null && day < core.dailyQuests.utcDay) return;
+            if (!core.DailyChestProgressComponent.EnsureDailyChestDay(day)) return;
+            if (core.dailyQuests == null || day > core.dailyQuests.utcDay) core.dailyQuests = new DailyQuestLedger { utcDay = day };
+            if (core.dailyQuests.Progress(id) >= quest.Target) return;
             if (matchId != null)
             {
-                var matches = dailyQuests.arenaMatches ??= new List<string>();
+                var matches = core.dailyQuests.arenaMatches ??= new List<string>();
                 if (matches.Contains(matchId)) return;
                 matches.Add(matchId);
             }
             switch (id)
             {
-                case DailyQuestCatalog.CampaignWins: dailyQuests.campaignWins++; break;
-                case DailyQuestCatalog.DungeonBattles: dailyQuests.dungeonBattles++; break;
-                case DailyQuestCatalog.SkillPurchases: dailyQuests.skillPurchases++; break;
-                case DailyQuestCatalog.ArenaBattles: dailyQuests.arenaBattles++; break;
-                case DailyQuestCatalog.ArenaChests: dailyQuests.openedArenaChests++; break;
-                case DailyQuestCatalog.HardWins: dailyQuests.hardWins++; break;
-                case DailyQuestCatalog.ExpertWins: dailyQuests.expertWins++; break;
-                case DailyQuestCatalog.EnchantEquipment: dailyQuests.enchantedEquipment++; break;
-                case DailyQuestCatalog.WorkshopChests: dailyQuests.openedWorkshopChests++; break;
+                case DailyQuestCatalog.CampaignWins: core.dailyQuests.campaignWins++; break;
+                case DailyQuestCatalog.DungeonBattles: core.dailyQuests.dungeonBattles++; break;
+                case DailyQuestCatalog.SkillPurchases: core.dailyQuests.skillPurchases++; break;
+                case DailyQuestCatalog.ArenaBattles: core.dailyQuests.arenaBattles++; break;
+                case DailyQuestCatalog.ArenaChests: core.dailyQuests.openedArenaChests++; break;
+                case DailyQuestCatalog.HardWins: core.dailyQuests.hardWins++; break;
+                case DailyQuestCatalog.ExpertWins: core.dailyQuests.expertWins++; break;
+                case DailyQuestCatalog.EnchantEquipment: core.dailyQuests.enchantedEquipment++; break;
+                case DailyQuestCatalog.WorkshopChests: core.dailyQuests.openedWorkshopChests++; break;
                 default:
-                    if (quest.IslandId != 0 || quest.GuardianId != 0) (dailyQuests.completedTrials ??= new List<int>()).Add(id);
+                    if (quest.IslandId != 0 || quest.GuardianId != 0) (core.dailyQuests.completedTrials ??= new List<int>()).Add(id);
                     break;
             }
         }
@@ -71,7 +73,7 @@ namespace BattleArena.Progression
             {
                 // Pre-journal island saves retain a dated victory independently of the new quest ledger.
                 var portal = player.portalIslands?.Find(r => r.islandId == quest.IslandId);
-                var trial = player.TrialRecord(quest.IslandId);
+                var trial = player.TrialPortalProgressComponent.TrialRecord(quest.IslandId);
                 if (portal?.rewardDay == day && portal.winsToday > 0 || trial?.rewardDay == day && trial.rewardedTier > 0)
                     Progress = 1;
             }
@@ -89,17 +91,20 @@ namespace BattleArena.Progression
         }
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class DailyQuestProgress
     {
-        public long CurrentQuestDay => Portals.IslandRules.DayAt(UnixNow);
+
+        readonly CampaignProgress core;
+        internal DailyQuestProgress(CampaignProgress core) => this.core = core;
+        public long CurrentQuestDay => Portals.IslandRules.DayAt(core.UnixNow);
 
         public DailyQuestStatus[] GetDailyQuests(out long utcDay)
         {
             long day = CurrentQuestDay;
-            LoadDailyChestDay(day);
+            core.DailyChestProgress.LoadDailyChestDay(day);
             utcDay = day;
-            return DailyQuestCatalog.All.Where(q => q.IsActive(day) && (q.ShowLocked || q.Available(Profile.teamLevel)))
-                .Select(q => new DailyQuestStatus(Profile, q, day)).ToArray();
+            return DailyQuestCatalog.All.Where(q => q.IsActive(day) && (q.ShowLocked || q.Available(core.Profile.teamLevel)))
+                .Select(q => new DailyQuestStatus(core.Profile, q, day)).ToArray();
         }
 
         public void RecordConfirmedArenaMatch(string matchId, string mode, string status, string reason, long finishedAtUnixSeconds)
@@ -108,27 +113,27 @@ namespace BattleArena.Progression
             if ((mode != "unrated" && mode != "ranked") || status != "finished" || reason != "consensus" && reason != "forfeit" ||
                 !Guid.TryParse(matchId, out var id) || finishedAtUnixSeconds <= 0 || finishedDay != CurrentQuestDay) return;
             string receipt = mode + "/" + id.ToString("N");
-            if (Profile.dailyQuests?.utcDay == finishedDay && Profile.dailyQuests.arenaMatches?.Contains(receipt) == true) return;
-            Profile = store.Change(p => p.RecordDailyQuestEvent(CurrentQuestDay, DailyQuestCatalog.ArenaBattles, receipt, finishedDay));
+            if (core.Profile.dailyQuests?.utcDay == finishedDay && core.Profile.dailyQuests.arenaMatches?.Contains(receipt) == true) return;
+            core.Profile = core.store.Change(p => p.DailyQuestProgressComponent.RecordDailyQuestEvent(CurrentQuestDay, DailyQuestCatalog.ArenaBattles, receipt, finishedDay));
         }
 
         public DailyQuestStatus ClaimDailyQuest(int id, long expectedUtcDay)
         {
             var quest = DailyQuestCatalog.Get(id);
             DailyQuestStatus receipt = null;
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
                 long day = CurrentQuestDay;
-                if (expectedUtcDay != day || !p.EnsureDailyChestDay(day))
+                if (expectedUtcDay != day || !p.DailyChestProgressComponent.EnsureDailyChestDay(day))
                     throw new InvalidOperationException("Начались новые сутки. Проверьте ежедневные задания.");
                 receipt = new DailyQuestStatus(p, quest, day);
                 if (receipt.Claimed) return;
                 if (!receipt.Claimable) throw new InvalidOperationException(receipt.Requirement);
-                if (quest.IslandId!=0) p.RecordDailyQuestEvent(CurrentQuestDay, id,expectedDay:day);
+                if (quest.IslandId!=0) p.DailyQuestProgressComponent.RecordDailyQuestEvent(CurrentQuestDay, id,expectedDay:day);
                 int awardLevel = p.teamLevel;
-                p.CreditQuestValor(id,awardLevel,CityEventNow.ToUnixTimeSeconds());
+                p.CityEventProgressComponent.CreditQuestValor(id,awardLevel,core.CityEventProgress.CityEventNow.ToUnixTimeSeconds());
                 p.coins = checked(p.coins + receipt.Award.Gold);
-                GrantTeamExperience(p, receipt.Award.TeamExperience);
+                core.GrantTeamExperience(p, receipt.Award.TeamExperience);
                 (p.dailyQuests.claimed ??= new List<int>()).Add(id);
                 (p.dailyQuests.claimLevels ??= new List<DailyClaimLevel>()).Add(new DailyClaimLevel{questId=id,teamLevel=awardLevel});
                 receipt = new DailyQuestStatus(p, quest, day);

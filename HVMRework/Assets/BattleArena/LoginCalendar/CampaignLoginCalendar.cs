@@ -20,7 +20,7 @@ namespace BattleArena
 
         internal void OpenLoginCalendar()
         {
-            core.progress.RecordLoginVisit();
+            core.progress.LoginCalendarProgress.RecordLoginVisit();
             var l=core.progress.Profile.loginCalendar;
             core.current=CampaignGameScreen.LoginCalendar;
             loginCalendarDetail=false;
@@ -61,7 +61,7 @@ namespace BattleArena
             long day=LoginCalendarClock.At(core.progress.UnixNow)/86400;
             if (day==displayedLoginDay) return;
             displayedLoginDay=day;
-            core.progress.RecordLoginVisit();
+            core.progress.LoginCalendarProgress.RecordLoginVisit();
             if (core.current==CampaignGameScreen.LoginCalendar && !loginCalendarDetail) OpenLoginCalendar();
         }
 
@@ -113,7 +113,7 @@ namespace BattleArena
 
         internal void TakeLoginGift(CalendarGift earned)
         {
-            try { ResumeLoginGift(core.progress.ClaimCalendarGift(earned.day)); }
+            try { ResumeLoginGift(core.progress.LoginCalendarProgress.ClaimCalendarGift(earned.day)); }
             catch (Exception error) { core.ShowError(error); }
         }
 
@@ -125,7 +125,7 @@ namespace BattleArena
             core.view.LoginCalendarView.ShowLoginPair(core.ProfileText(),gift,LoginCalendarCatalog.Load().Pair(gift.pairId).amount,
                 ids.Select(id=>heroes.TryGetHero(id,out var h)?h.Name:"").ToArray(),ids.Select(core.Portrait).ToArray(),id=>
                 {
-                    try { ResumeLoginGift(core.progress.ChooseCalendarHero(gift.day,step,id)); }
+                    try { ResumeLoginGift(core.progress.LoginCalendarProgress.ChooseCalendarHero(gift.day,step,id)); }
                     catch (Exception error) { core.ShowError(error); }
                 });
         }
@@ -150,7 +150,7 @@ namespace BattleArena
                 prize.Claimed?"CalendarDone":"CalendarTakeStreak",prize.Claimed?"К календарю":"Открыть сундук",()=>
                 {
                     if(prize.Claimed) {OpenLoginCalendar();return;}
-                    try {ShowLoginStreak(core.progress.ClaimCalendarStreak(prize.day));}
+                    try {ShowLoginStreak(core.progress.LoginCalendarProgress.ClaimCalendarStreak(prize.day));}
                     catch(Exception error){core.ShowError(error);}
                 },prize.Claimed ? LoginRewardLines(prize.rewards) : null);
         }

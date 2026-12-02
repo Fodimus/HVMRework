@@ -9,14 +9,17 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignCraftingPlayerCheck
     {
-        private void PrepareEquipmentCraftingCheck()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignCraftingPlayerCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareEquipmentCraftingCheck()
         {
-            if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder, "campaign-v1.json"))) return;
             var campaign = CampaignCatalog.Load();
-            Require(campaign.TryGetTeamLevel(1, out var first), "Missing first team level");
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, first.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
+            CampaignPlayerCheck.Require(campaign.TryGetTeamLevel(1, out var first), "Missing first team level");
+            var store = ProfileStores.OpenJourney(core.folder, () => PlayerJourney.Create(campaign, first.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
                 p.completedStages.Add(1);
@@ -30,40 +33,40 @@ namespace BattleArena.Verification
             });
         }
 
-        private IEnumerator EquipmentCraftingScenario()
+        internal IEnumerator EquipmentCraftingScenario()
         {
-            yield return AwaitButton("Inventory");
-            Click("Inventory");
-            yield return AwaitButton("Recipe0");
-            Click("Recipe0");
-            yield return AwaitButton("IngredientRecipe223");
-            Require(!ButtonNamed("CraftItem254"), "A staff could be made from unassembled fragments.");
+            yield return CampaignPlayerCheck.AwaitButton("Inventory");
+            CampaignPlayerCheck.Click("Inventory");
+            yield return CampaignPlayerCheck.AwaitButton("Recipe0");
+            CampaignPlayerCheck.Click("Recipe0");
+            yield return CampaignPlayerCheck.AwaitButton("IngredientRecipe223");
+            CampaignPlayerCheck.Require(!CampaignPlayerCheck.ButtonNamed("CraftItem254"), "A staff could be made from unassembled fragments.");
             yield return new WaitForEndOfFrame();
-            Capture("craft-staff-recipe.png");
-            Click("IngredientRecipe223");
-            yield return AwaitButton("CraftItem223");
-            Click("CraftItem223");
-            yield return AwaitButton("IngredientRecipe227");
-            Require(Saved().coins == 3900 && CraftStock(223) == 1 && CraftStock(282) == 0, "Axe recipe");
-            Click("IngredientRecipe227");
-            yield return AwaitButton("CraftItem227");
-            Click("CraftItem227");
-            yield return AwaitButton("CraftItem254");
-            Require(Saved().coins == 3000 && CraftStock(227) == 1 && CraftStock(286) == 0, "Sphere recipe");
+            core.Capture("craft-staff-recipe.png");
+            CampaignPlayerCheck.Click("IngredientRecipe223");
+            yield return CampaignPlayerCheck.AwaitButton("CraftItem223");
+            CampaignPlayerCheck.Click("CraftItem223");
+            yield return CampaignPlayerCheck.AwaitButton("IngredientRecipe227");
+            CampaignPlayerCheck.Require(core.Saved().coins == 3900 && CraftStock(223) == 1 && CraftStock(282) == 0, "Axe recipe");
+            CampaignPlayerCheck.Click("IngredientRecipe227");
+            yield return CampaignPlayerCheck.AwaitButton("CraftItem227");
+            CampaignPlayerCheck.Click("CraftItem227");
+            yield return CampaignPlayerCheck.AwaitButton("CraftItem254");
+            CampaignPlayerCheck.Require(core.Saved().coins == 3000 && CraftStock(227) == 1 && CraftStock(286) == 0, "Sphere recipe");
             yield return new WaitForEndOfFrame();
-            Capture("craft-staff-ready.png");
-            Click("CraftItem254");
-            yield return AwaitButton("Equip0");
-            Require(Saved().coins == 0 && CraftStock(254) == 1 && CraftStock(223) == 0 && CraftStock(227) == 0,
+            core.Capture("craft-staff-ready.png");
+            CampaignPlayerCheck.Click("CraftItem254");
+            yield return CampaignPlayerCheck.AwaitButton("Equip0");
+            CampaignPlayerCheck.Require(core.Saved().coins == 0 && CraftStock(254) == 1 && CraftStock(223) == 0 && CraftStock(227) == 0,
                 "Final craft did not consume the two exact components and 3000 gold.");
-            Click("Equip0");
+            CampaignPlayerCheck.Click("Equip0");
             yield return null;
-            Require(Saved().Hero(1).equipment[0] == 254 && CraftStock(254) == 0, "The crafted staff was not usable in its real slot.");
+            CampaignPlayerCheck.Require(core.Saved().Hero(1).equipment[0] == 254 && CraftStock(254) == 0, "The crafted staff was not usable in its real slot.");
             yield return new WaitForEndOfFrame();
-            Capture("craft-staff-equipped.png");
+            core.Capture("craft-staff-equipped.png");
         }
 
-        private long CraftStock(int itemId) => Saved().items.Find(stack => stack.id == itemId)?.count ?? 0;
+        internal long CraftStock(int itemId) => core.Saved().items.Find(stack => stack.id == itemId)?.count ?? 0;
     }
 }
 #endif

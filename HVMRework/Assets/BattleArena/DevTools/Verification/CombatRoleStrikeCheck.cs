@@ -22,18 +22,18 @@ namespace BattleArena.Verification
                 int rank = skill == 6602 ? 2 : 4;
                 int initial = skill == 6602 ? 1 : 21;
                 BattleFighter Source(int heroRank, int level) =>
-                    BattleSession.CreateArena(catalog, Party(Hero(skill / 10, heroRank, level)), Party(Hero(1, 1, 25)), 8).Heroes[0];
+                    global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, Party(Hero(skill / 10, heroRank, level)), Party(Hero(1, 1, 25)), 8).Heroes[0];
                 Require(!Source(rank - 1, 35).AutomaticAbilities.Any(x => x.SkillId == skill) &&
                     Source(rank, initial).AutomaticAbilities.Single(x => x.SkillId == skill).Level == initial &&
                     (initial == 1 || !Source(rank, initial - 1).AutomaticAbilities.Any(x => x.SkillId == skill)), "rank or level " + skill);
                 foreach (bool right in new[] { false, true })
                 {
                     var f = new Trial(catalog, skill, right, 17);
-                    f.Fight.AdvanceArenaTo(1);
+                    f.Fight.ArenaBattle.AdvanceArenaTo(1);
                     Require(f.Chosen == f.Opponents[1], "preferred role ignored a closer unrelated enemy " + skill);
                     int energy = skill == 5833 ? 290 : skill == 6403 ? 200 : skill == 6602 ? 350 : 360;
                     Require(f.Actor.Energy == energy, "published energy at cast " + skill);
-                    f.Fight.AdvanceArenaTo(29);
+                    f.Fight.ArenaBattle.AdvanceArenaTo(29);
                     var marks = skill == 6602 ? new long[] {10,28} :
                         new long[] { skill == 5833 ? 21 : skill == 6403 ? 28 : 25 };
                     Require(f.Strikes.Select(e => e.tick).Distinct().SequenceEqual(marks), "marker timing " + skill);
@@ -52,27 +52,27 @@ namespace BattleArena.Verification
                         var fallback = new Trial(catalog, skill, right, seed);
                         // The only preferred opponent is alive but lies outside cast range.
                         fallback.Opponents[1].PositionX = 1200;
-                        fallback.Fight.AdvanceArenaTo(1);
+                        fallback.Fight.ArenaBattle.AdvanceArenaTo(1);
                         Require(fallback.Chosen != null && fallback.Chosen != fallback.Opponents[1], "no fallback " + skill);
                         seen.Add(fallback.Chosen.Slot);
                     }
                     Require(seen.Count > 1, "fallback is not randomly selected " + skill);
                     var replay = new Trial(catalog, skill, right, 17);
-                    for (int i = 1; i <= 29; i++) replay.Fight.AdvanceArenaTo(i);
-                    Require(replay.Fight.ArenaStateHash() == f.Fight.ArenaStateHash(), "restored " + skill);
+                    for (int i = 1; i <= 29; i++) replay.Fight.ArenaBattle.AdvanceArenaTo(i);
+                    Require(replay.Fight.ArenaBattle.ArenaStateHash() == f.Fight.ArenaBattle.ArenaStateHash(), "restored " + skill);
                     if (!right) Debug.Log($"ROLE_STRIKE skill={skill} markers={string.Join(",",marks.Select(m=>m-1))} " +
                         $"hits={f.Strikes.Count} damage={f.Strikes[0].ev.Amount} fallbackSlots={seen.Count}");
                 }
             }
             var deceased = new Trial(catalog, 6733, false, 17);
-            deceased.Fight.AdvanceArenaTo(1);
+            deceased.Fight.ArenaBattle.AdvanceArenaTo(1);
             deceased.Chosen.Health = 0;
-            deceased.Fight.AdvanceArenaTo(26);
+            deceased.Fight.ArenaBattle.AdvanceArenaTo(26);
             Require(deceased.Strikes.Count == 0, "single strike damaged or replaced a dead target");
             var removed = new Trial(catalog, 6602, false, 17);
-            removed.Fight.AdvanceArenaTo(11);
+            removed.Fight.ArenaBattle.AdvanceArenaTo(11);
             removed.Opponents[2].CharmRemaining = 4;
-            removed.Fight.AdvanceArenaTo(29);
+            removed.Fight.ArenaBattle.AdvanceArenaTo(29);
             Require(removed.Strikes.Count(x => x.ev.Target == removed.Opponents[2]) == 1, "second marker hit a new ally");
         }
 
@@ -89,7 +89,7 @@ namespace BattleArena.Verification
                 source.Skills = new[] { new ArenaSkillLevel {SkillId = skill, Level = 23} };
                 var allies = Party(source);
                 var enemies = Party(Hero(1,1,25), Hero(skill == 6733 ? 45 : 4,1,25), Hero(2,1,25), Hero(8,1,25));
-                Fight = BattleSession.CreateArena(catalog, right ? enemies : allies, right ? allies : enemies, seed, healthMultiplier: 12);
+                Fight = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, right ? enemies : allies, right ? allies : enemies, seed, healthMultiplier: 12);
                 Actor = right ? Fight.Enemies[0] : Fight.Heroes[0];
                 Opponents = right ? Fight.Heroes : Fight.Enemies;
                 float[] positions = { 20,300,330,550 };
@@ -106,7 +106,7 @@ namespace BattleArena.Verification
                 {
                     if (e.Actor != Actor || e.SkillId != skill) return;
                     if (e.Kind == BattleEventKind.Attack) Chosen = e.Target;
-                    if (e.Kind == BattleEventKind.Damage) Strikes.Add((Fight.CurrentTick, e));
+                    if (e.Kind == BattleEventKind.Damage) Strikes.Add((Fight.ArenaBattle.CurrentTick, e));
                 };
             }
         }
@@ -133,11 +133,11 @@ namespace BattleArena.Verification
             };
             for (int version = 0; version <= 2; version++)
             {
-                var old = BattleSession.CreateArena(catalog, left, right, 5833, 90, 3, version);
-                Require(old.ArenaStateHash() == initial[version], "archived roster hash " + version);
+                var old = global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, left, right, 5833, 90, 3, version);
+                Require(old.ArenaBattle.ArenaStateHash() == initial[version], "archived roster hash " + version);
                 bool newActions = false;
                 old.EventRaised += e => newActions |= e.SkillId == 5833 || e.SkillId == 6403 || e.SkillId == 6602 || e.SkillId == 6733;
-                old.AdvanceArenaTo(360);
+                old.ArenaBattle.AdvanceArenaTo(360);
                 Require(!newActions, "new skill leaked into archived rules " + version);
             }
         }

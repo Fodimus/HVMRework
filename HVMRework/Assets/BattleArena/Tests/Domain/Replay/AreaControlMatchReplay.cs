@@ -40,7 +40,7 @@ internal static class AreaControlMatchReplay
 
     static Trace Run(FighterCatalog catalog,ArenaParty[] parties,JObject match,int rules)
     {
-        var sim=BattleSession.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
+        var sim=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
             match.Value<int?>("timeoutSeconds")??90,rulesVersion:rules);
         var result=new Trace();
         var pulls=new List<Measurement>();
@@ -55,7 +55,7 @@ internal static class AreaControlMatchReplay
             if (e.Kind!=BattleEventKind.Damage && e.Kind!=BattleEventKind.Stun && e.Kind!=BattleEventKind.Knockback &&
                 e.Kind!=BattleEventKind.ProjectileLaunched && e.Kind!=BattleEventKind.Miss && e.Kind!=BattleEventKind.Attack) return;
             var actor=e.Actor; var target=e.Target;
-            var m=new Measurement{Tick=sim.CurrentTick,Seat=actor.IsEnemy?1:0,Actor=actor.UnitId,
+            var m=new Measurement{Tick=sim.ArenaBattle.CurrentTick,Seat=actor.IsEnemy?1:0,Actor=actor.UnitId,
                 Target=target?.UnitId??0,TargetSeat=target==null?-1:target.IsEnemy?1:0,Skill=e.SkillId,Kind=e.Kind,
                 Amount=e.Amount,Before=target?.Health??0,After=target?.Health??0,Critical=e.IsCritical,
                 StartX=target?.PositionX??0,StartY=target?.PositionY??0};
@@ -66,7 +66,7 @@ internal static class AreaControlMatchReplay
             }
             if (special && m.Kind==BattleEventKind.ProjectileLaunched && Pierce(m.Skill))
             {
-                Require(e.Projectile!=null && e.Projectile.IsPiercing && !launches.ContainsKey(e.Projectile),
+                Require(e.Projectile!=null && e.Projectile.BattleSessionPiercing.IsPiercing && !launches.ContainsKey(e.Projectile),
                     "missing or duplicate piercing launch");
                 m.Launch=e.Projectile.LaunchTick;
                 launches.Add(e.Projectile,new List<Measurement>{m});
@@ -101,15 +101,15 @@ internal static class AreaControlMatchReplay
             for (int seat=0;seat<2;seat++)
             {
                 int unit=(int)tape[turn][seat];
-                if(unit!=0) sim.QueueArenaUltimate(turn*30L+1,seat,unit);
+                if(unit!=0) sim.ArenaBattle.QueueArenaUltimate(turn*30L+1,seat,unit);
             }
             for(long tick=turn*30L+1;tick<=(turn+1)*30L;tick++)
             {
-                sim.AdvanceArenaTo(tick);
+                sim.ArenaBattle.AdvanceArenaTo(tick);
                 foreach(var record in activeStuns.ToArray())
                 {
                     var victim=record.Key; var applied=record.Value;
-                    int age=(int)(sim.CurrentTick-applied.Tick);
+                    int age=(int)(sim.ArenaBattle.CurrentTick-applied.Tick);
                     if (!victim.IsAlive) {activeStuns.Remove(victim);continue;}
                     if (age==1) applied.StunNext=victim.StunRemaining;
                     if (age>0 && victim.StunRemaining<.0001f)
@@ -133,7 +133,7 @@ internal static class AreaControlMatchReplay
             int affected=group.Count(m=>m.Kind==BattleEventKind.Damage && m.Amount>0);
             foreach (var m in group) m.Victims=affected;
         }
-        result.Hash=sim.ArenaStateHash();
+        result.Hash=sim.ArenaBattle.ArenaStateHash();
         return result;
     }
 
@@ -150,14 +150,14 @@ internal static class AreaControlMatchReplay
     {
         var tape=(JArray)match["turns"];
         const int ticks=BattleSession.ArenaTicksPerSecond;
-        BattleSession Open() => BattleSession.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
+        BattleSession Open() => global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
             match.Value<int?>("timeoutSeconds")??90,rulesVersion:24);
         void QueueTurn(BattleSession battle,int turn)
         {
             for(int seat=0;seat<2;seat++)
             {
                 int id=(int)tape[turn][seat];
-                if(id!=0) battle.QueueArenaUltimate((long)turn*ticks+1,seat,id);
+                if(id!=0) battle.ArenaBattle.QueueArenaUltimate((long)turn*ticks+1,seat,id);
             }
         }
         var uninterrupted=Open();
@@ -165,15 +165,15 @@ internal static class AreaControlMatchReplay
         for(int turn=0;turn<checkpoint;turn++)
         {
             QueueTurn(uninterrupted,turn);
-            uninterrupted.AdvanceArenaTo((turn+1L)*ticks);
+            uninterrupted.ArenaBattle.AdvanceArenaTo((turn+1L)*ticks);
             QueueTurn(restored,turn);
         }
-        restored.AdvanceArenaTo((long)checkpoint*ticks);
-        string checkpointHash=uninterrupted.ArenaStateHash();
-        Require(checkpointHash==restored.ArenaStateHash(),"restored checkpoint "+checkpoint);
+        restored.ArenaBattle.AdvanceArenaTo((long)checkpoint*ticks);
+        string checkpointHash=uninterrupted.ArenaBattle.ArenaStateHash();
+        Require(checkpointHash==restored.ArenaBattle.ArenaStateHash(),"restored checkpoint "+checkpoint);
         bool piercing=checkpoint==12;
         BattleFighter Pushed(BattleSession sim) => sim.Enemies.Single(f=>f.UnitId==50 && !f.IsSummon);
-        BattleProjectile Shot(BattleSession sim) => sim.Projectiles.Single(p=>p.IsPiercing && p.Actor.IsEnemy &&
+        BattleProjectile Shot(BattleSession sim) => sim.ProjectilesPartComponent.Projectiles.Single(p=>p.BattleSessionPiercing.IsPiercing && p.Actor.IsEnemy &&
             p.Actor.UnitId==539 && p.SkillId==5393 && p.LaunchTick==324);
         var endpoints=new List<string>();
         if(piercing)
@@ -194,9 +194,9 @@ internal static class AreaControlMatchReplay
         {
             var entries=new List<string>();
             sim.EventRaised+=e=>{
-                if(e.Kind==BattleEventKind.Damage && e.Projectile!=null && e.Projectile.IsPiercing &&
+                if(e.Kind==BattleEventKind.Damage && e.Projectile!=null && e.Projectile.BattleSessionPiercing.IsPiercing &&
                     e.Actor.IsEnemy && e.SkillId==5393 && e.Projectile.LaunchTick==324)
-                    entries.Add(string.Join("/",sim.CurrentTick,e.Target.UnitId,N(e.Target.Health+e.Amount),N(e.Target.Health),N(e.Amount)));
+                    entries.Add(string.Join("/",sim.ArenaBattle.CurrentTick,e.Target.UnitId,N(e.Target.Health+e.Amount),N(e.Target.Health),N(e.Amount)));
             };
             return entries;
         }
@@ -207,10 +207,10 @@ internal static class AreaControlMatchReplay
             QueueTurn(uninterrupted,turn); QueueTurn(restored,turn);
             for(long tick=(long)turn*ticks+1;tick<=(turn+1L)*ticks;tick++)
             {
-                uninterrupted.AdvanceArenaTo(tick); restored.AdvanceArenaTo(tick);
-                Require(uninterrupted.CurrentTick==restored.CurrentTick,"reconnected time");
-                if(uninterrupted.CurrentTick!=tick) continue;
-                Require(uninterrupted.ArenaStateHash()==restored.ArenaStateHash(),"reconnected state at "+tick);
+                uninterrupted.ArenaBattle.AdvanceArenaTo(tick); restored.ArenaBattle.AdvanceArenaTo(tick);
+                Require(uninterrupted.ArenaBattle.CurrentTick==restored.ArenaBattle.CurrentTick,"reconnected time");
+                if(uninterrupted.ArenaBattle.CurrentTick!=tick) continue;
+                Require(uninterrupted.ArenaBattle.ArenaStateHash()==restored.ArenaBattle.ArenaStateHash(),"reconnected state at "+tick);
                 compared++;
                 if(!piercing && tick==905)
                 {
@@ -227,8 +227,8 @@ internal static class AreaControlMatchReplay
                 "new target or duplicate victim after resuming the shot");
             endpoints.Add("tick/target/HP before/HP after/loss: "+observed[0]);
         }
-        Require(uninterrupted.ArenaStateHash()==(string)match["stateHash"] &&
-            restored.ArenaStateHash()==(string)match["stateHash"] && uninterrupted.ArenaResult==restored.ArenaResult,
+        Require(uninterrupted.ArenaBattle.ArenaStateHash()==(string)match["stateHash"] &&
+            restored.ArenaBattle.ArenaStateHash()==(string)match["stateHash"] && uninterrupted.ArenaBattle.ArenaResult==restored.ArenaBattle.ArenaResult,
             "restored terminal receipt");
         Console.WriteLine(string.Join("\t","MIDMATCH",(string)match["id"],checkpoint,checkpoint*ticks,
             piercing?"piercing":"knockback",piercing?1:0,piercing?539:56,piercing?5393:563,piercing?561:50,

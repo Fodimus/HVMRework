@@ -23,10 +23,10 @@ namespace BattleArena
         internal 
         async Task<HydraState> ReadGuildEvents(bool first)
         {
-            var state=await core.CampaignArena.OnlineClient.Hydra();
+            var state=await core.CampaignArena.OnlineClient.HydraClient.Hydra();
             if(first && core.progress.Profile.teamLevel>=state.requiredTeamLevel &&
                (state.status=="idle" || (state.status=="active" && !state.eligible && state.members?.Any(m=>m.isSelf)==true)))
-                return await core.CampaignArena.OnlineClient.PublishHydraRoster(core.progress.Profile.teamLevel,
+                return await core.CampaignArena.OnlineClient.HydraClient.PublishHydraRoster(core.progress.Profile.teamLevel,
                     core.progress.Profile.heroes.Select(h=>NetworkArenaHero.FromProfile(h,core.CampaignArena.PetBondFor(h.unitId))).ToArray());
             return state;
         }
@@ -59,7 +59,7 @@ namespace BattleArena
                     core.view.GuildHydraRankings.ShowHydraMembers(state,ReturnToGuildEvents);
                     break;
                 case GuildHydraAction.Claim:
-                    core.CampaignGuildHydra.RequestHydra(() => core.CampaignArena.OnlineClient.ClaimHydraChest(state.eventId), _ => ReturnToGuildEvents()).Forget();
+                    core.CampaignGuildHydra.RequestHydra(() => core.CampaignArena.OnlineClient.HydraClient.ClaimHydraChest(state.eventId), _ => ReturnToGuildEvents()).Forget();
                     break;
                 case GuildHydraAction.Battle when state.active?.status == "active":
                     guildEventChild = false;
@@ -73,7 +73,7 @@ namespace BattleArena
                     core.view.GuildEventsView.ShowGuildEventAttempts(state,ReturnToGuildEvents,() =>
                     {
                         if (state.arenaChestMatchIds?.Length > 0)
-                            core.CampaignGuildHydra.RequestHydra(() => core.CampaignArena.OnlineClient.OpenHydraArenaChest(state.eventId,state.arenaChestMatchIds[0]),
+                            core.CampaignGuildHydra.RequestHydra(() => core.CampaignArena.OnlineClient.HydraClient.OpenHydraArenaChest(state.eventId,state.arenaChestMatchIds[0]),
                                 _ => ReturnToGuildEvents()).Forget();
                         else
                         {

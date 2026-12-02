@@ -28,7 +28,7 @@ namespace BattleArena.Verification
                 {
                     var hero=Hero(skill/10,heroLevel,heroRank);
                     hero.Skills=new[]{new ArenaSkillLevel{SkillId=skill,Level=skillLevel}};
-                    return BattleSession.CreateArena(catalog,Party(hero),Party(Hero(1,23)),156,
+                    return global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,Party(hero),Party(Hero(1,23)),156,
                         rulesVersion:version).Heroes[0].AutomaticAbilities.Any(s=>s.SkillId==skill);
                 }
                 Need(Available(24,41,rank,23) && !Available(23,41,rank,23) &&
@@ -48,7 +48,7 @@ namespace BattleArena.Verification
             {
                 var owner=Hero(56,41,4);
                 owner.Skills=new[]{new ArenaSkillLevel{SkillId=563,Level=23}};
-                var fight=BattleSession.CreateArena(catalog,Party(owner),Party(Hero(1,1),Hero(2,1)),631,
+                var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,Party(owner),Party(Hero(1,1),Hero(2,1)),631,
                     healthMultiplier:100,rulesVersion:24);
                 var actor=fight.Heroes[0]; var target=fight.Enemies[0];
                 actor.PositionX=actor.PositionY=actor.GlobalTimer=0;
@@ -63,9 +63,9 @@ namespace BattleArena.Verification
                 float hp=target.Health;
                 var events=new List<BattleEventKind>();
                 fight.EventRaised+=e=>{if(e.SkillId==563 && e.Target==target)events.Add(e.Kind);};
-                fight.AdvanceArenaTo(1);
+                fight.ArenaBattle.AdvanceArenaTo(1);
                 if(test=="interrupted") {actor.CastGeneration++;actor.CastTime=0;}
-                fight.AdvanceArenaTo(19);
+                fight.ArenaBattle.AdvanceArenaTo(19);
                 if(test=="shield") Need(target.Health==hp && events.Contains(BattleEventKind.Absorb) &&
                     target.StunRemaining==1 && target.Displacement!=null,"shield absorbs HP loss only");
                 if(test=="lethal") Need(!target.IsAlive && events.Contains(BattleEventKind.Death) && !events.Contains(BattleEventKind.Stun) &&
@@ -84,7 +84,7 @@ namespace BattleArena.Verification
             owner.Skills=new[]{new ArenaSkillLevel{SkillId=id,Level=23}};
             var side=Party(owner);
             var recipients=Party(Hero(1,highFront?24:1),Hero(2,23),Hero(4,24),Hero(3,1));
-            var fight=BattleSession.CreateArena(catalog,mirrored?recipients:side,mirrored?side:recipients,631,
+            var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,mirrored?recipients:side,mirrored?side:recipients,631,
                 healthMultiplier:100,rulesVersion:24);
             var actor=mirrored?fight.Enemies[0]:fight.Heroes[0];
             var targets=mirrored?fight.Heroes:fight.Enemies;
@@ -113,7 +113,7 @@ namespace BattleArena.Verification
                     var defense=id==502 ? e.Target.Resistance-actor.GetAttribute("IGNORE_MAGIC_RESISTANCE")
                         : e.Target.Armor-actor.GetAttribute("PHYSICAL_ARMOR_PENETRATION");
                     float expected=DomainMath.Round(power*(e.IsCritical?1.5f:1)*100/(100+Math.Max(0,defense)));
-                    Need(fight.CurrentTick==contact && e.Amount==expected && !hits.ContainsKey(e.Target),"actual damage "+id);
+                    Need(fight.ArenaBattle.CurrentTick==contact && e.Amount==expected && !hits.ContainsKey(e.Target),"actual damage "+id);
                     hits.Add(e.Target,e.Amount);
                 }
                 if(e.Kind==BattleEventKind.Stun)
@@ -121,9 +121,9 @@ namespace BattleArena.Verification
                 if(e.Kind==BattleEventKind.Knockback)
                     Need(hits.ContainsKey(e.Target) && e.Amount==52 && pushes.Add(e.Target),"knockback ordering "+id);
             };
-            fight.AdvanceArenaTo(contact-1);
+            fight.ArenaBattle.AdvanceArenaTo(contact-1);
             Need(casts==1 && hits.Count==0,"wind-up "+id);
-            fight.AdvanceArenaTo(contact);
+            fight.ArenaBattle.AdvanceArenaTo(contact);
             Need(hits.Count==(id==502?3:1) && !hits.ContainsKey(targets[3]) && pushes.Count==(id==563?1:0),"shape "+id);
             for(int i=0;i<targets.Count;i++)
             {
@@ -136,14 +136,14 @@ namespace BattleArena.Verification
             if(id==563)
             {
                 float x=front.PositionX;
-                fight.AdvanceArenaTo(contact+3);
+                fight.ArenaBattle.AdvanceArenaTo(contact+3);
                 Need(Math.Abs(front.PositionX-x-26*sign)<.01f && front.KnockbackLift>.99f,"midpoint "+id);
-                fight.AdvanceArenaTo(contact+6);
+                fight.ArenaBattle.AdvanceArenaTo(contact+6);
                 Need(Math.Abs(front.PositionX-x-52*sign)<.01f && front.Displacement==null,"landing "+id);
             }
-            fight.AdvanceArenaTo(contact+29);
+            fight.ArenaBattle.AdvanceArenaTo(contact+29);
             Need(stuns.All(t=>t.StunRemaining>0 && t.StunRemaining<.035f),"stun expired early "+id);
-            fight.AdvanceArenaTo(contact+30);
+            fight.ArenaBattle.AdvanceArenaTo(contact+30);
             Need(stuns.All(t=>t.StunRemaining<.00001f) && hits.Count==(id==502?3:1),"one-second duration "+id);
             return $"{id}/{(mirrored?"R":"L")}/L{front.Level}: {hits.Count} hit, {stuns.Count} stun, {pushes.Count} push, {hits[front]} HP";
         }

@@ -5,37 +5,34 @@ using BattleArena.CityEvents;
 using BattleArena.BossRaids;
 namespace BattleArena.Progression
 {
-    public sealed partial class PlayerJourney
+    internal sealed class CityEventProgressComponent
     {
-        public List<MailReceipt> cityMailReceipts;
-        public List<EventCurrency> eventCurrencies;
-        public ValorJournal valorJourney;
-        public int spaceportExpedition, spaceportMaxLevel;
-        public long spaceportLaunchedAt;
-        public int spaceportMapOffset,spaceportSeed;
+
+        readonly PlayerJourney core;
+        internal CityEventProgressComponent(PlayerJourney core) => this.core = core;
 
         internal void CreditCityPrize(int type,int id,int amount,string tag=null)
         {
             if(amount<=0) throw new InvalidOperationException("Некорректная награда.");
             switch(type)
             {
-                case 1: AddItem(id,amount); break;
-                case 3: coins=checked(coins+amount); break;
-                case 9: energy=checked(energy+amount); break;
-                case 13: CreditHeroRelic(new HeroRelicStack { variantId=id, tag=tag }, amount); break;
-                case 18: tournamentTickets=checked(tournamentTickets+amount); break;
+                case 1: core.AddItem(id,amount); break;
+                case 3: core.coins=checked(core.coins+amount); break;
+                case 9: core.energy=checked(core.energy+amount); break;
+                case 13: core.HeroRelicProgressComponent.CreditHeroRelic(new HeroRelicStack { variantId=id, tag=tag }, amount); break;
+                case 18: core.tournamentTickets=checked(core.tournamentTickets+amount); break;
                 case 40:
                 case 41:
-                    pets ??=new Pets.PetLedger();
-                    if(type==40) pets.summonStones=checked(pets.summonStones+amount);
-                    else pets.powerScrolls=checked(pets.powerScrolls+amount);
-                    pets.revision=checked(pets.revision+1);
+                    core.pets ??=new Pets.PetLedger();
+                    if(type==40) core.pets.summonStones=checked(core.pets.summonStones+amount);
+                    else core.pets.powerScrolls=checked(core.pets.powerScrolls+amount);
+                    core.pets.revision=checked(core.pets.revision+1);
                     break;
-                case 107: skillPoints=checked(skillPoints+amount); break;
+                case 107: core.skillPoints=checked(core.skillPoints+amount); break;
                 default:
-                    eventCurrencies ??= new List<EventCurrency>();
-                    var balance=eventCurrencies.Find(c=>c.type==type);
-                    if(balance==null) eventCurrencies.Add(balance=new EventCurrency{type=type});
+                    core.eventCurrencies ??= new List<EventCurrency>();
+                    var balance=core.eventCurrencies.Find(c=>c.type==type);
+                    if(balance==null) core.eventCurrencies.Add(balance=new EventCurrency{type=type});
                     balance.amount=checked(balance.amount+amount);
                     break;
             }
@@ -43,12 +40,12 @@ namespace BattleArena.Progression
 
         internal ValorJournal OpenValor(ValorSeason season)
         {
-            if(valorJourney?.season!=season.id)
+            if(core.valorJourney?.season!=season.id)
             {
                 var first=CityEventCatalog.Load().Prizes(season).First(r=>r.prev_rewards.Length==0);
-                valorJourney=new ValorJournal{season=season.id,points=first.points};
+                core.valorJourney=new ValorJournal{season=season.id,points=first.points};
             }
-            return valorJourney;
+            return core.valorJourney;
         }
 
         internal void CreditQuestValor(int questId, int level, long now)
@@ -63,23 +60,23 @@ namespace BattleArena.Progression
         }
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class CityEventProgress
     {
+
+        readonly CampaignProgress core;
+        internal CityEventProgress(CampaignProgress core) => this.core = core;
         internal DateTimeOffset CityEventNow
         {
             get
             {
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
-                if(CityEventTestTime.HasValue) return CityEventTestTime.Value;
+                if(CampaignProgress.CityEventTestTime.HasValue) return CampaignProgress.CityEventTestTime.Value;
 #endif
-                return clock.Now;
+                return core.clock.Now;
             }
         }
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-        internal static DateTimeOffset? CityEventTestTime;
-#endif
-        static long MailDay(DateTimeOffset local) => (local.Date.Ticks / TimeSpan.TicksPerDay);
-        static long MailToken(MailOffer offer,DateTimeOffset now)
+        internal         static long MailDay(DateTimeOffset local) => (local.Date.Ticks / TimeSpan.TicksPerDay);
+        internal         static long MailToken(MailOffer offer,DateTimeOffset now)
         {
             // The free converter stone is issued once per converter event.
             if(offer.id==311) return CityEventCatalog.Load().mailSeasons.FirstOrDefault(s=>s.trigger==14 &&
@@ -87,6 +84,7 @@ namespace BattleArena.Progression
             return MailDay(now);
         }
 
+        internal 
         static bool MailAvailable(PlayerJourney p,MailOffer offer,DateTimeOffset now,bool claiming)
         {
             int sec=(int)now.TimeOfDay.TotalSeconds;
@@ -103,14 +101,14 @@ namespace BattleArena.Progression
             return !claiming || (sec>offer.Value(2,-1) && sec<offer.Value(3,86400));
         }
 
-        public MailOffer[] Inbox(DateTimeOffset now) => CityEventCatalog.Load().mail.Where(o=>MailAvailable(Profile,o,now,false)).ToArray();
-        public bool CanTakeMail(MailOffer offer,DateTimeOffset now) => MailAvailable(Profile,offer,now,true);
+        public MailOffer[] Inbox(DateTimeOffset now) => CityEventCatalog.Load().mail.Where(o=>MailAvailable(core.Profile,o,now,false)).ToArray();
+        public bool CanTakeMail(MailOffer offer,DateTimeOffset now) => MailAvailable(core.Profile,offer,now,true);
         public void TakeMail(int id,DateTimeOffset now)
         {
             var offer=CityEventCatalog.Load().mail.Single(o=>o.id==id);
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
-                if(Pending(p) || !MailAvailable(p,offer,now,true)) return;
+                if(CampaignProgress.Pending(p) || !MailAvailable(p,offer,now,true)) return;
                 var prize=offer.Prize(p.teamLevel);
                 GrantCityPrize(p,prize.type,0,prize.amount);
                 p.cityMailReceipts ??=new List<MailReceipt>();
@@ -120,20 +118,20 @@ namespace BattleArena.Progression
             });
         }
 
-        void GrantCityPrize(PlayerJourney p,int type,int id,int amount,string tag=null)
+        internal void GrantCityPrize(PlayerJourney p,int type,int id,int amount,string tag=null)
         {
-            if(type==9) Regenerate(p);
-            p.CreditCityPrize(type,id,amount,tag);
-            if(type==9 && campaign.TryGetTeamLevel(p.teamLevel,out var team) && p.energy>=team.MaxEnergy)
-                p.energyUpdatedAt=UnixNow;
+            if(type==9) core.Regenerate(p);
+            p.CityEventProgressComponent.CreditCityPrize(type,id,amount,tag);
+            if(type==9 && core.campaign.TryGetTeamLevel(p.teamLevel,out var team) && p.energy>=team.MaxEnergy)
+                p.energyUpdatedAt=core.UnixNow;
         }
 
         public ValorSeason OpenValor(long now)
         {
-            Profile=store.Load();
-            var season=CityEventCatalog.Load().Season(Profile.teamLevel,now);
-            if(season!=null && Profile.valorJourney?.season!=season.id)
-                Profile=store.Change(p=>p.OpenValor(season));
+            core.Profile=core.store.Load();
+            var season=CityEventCatalog.Load().Season(core.Profile.teamLevel,now);
+            if(season!=null && core.Profile.valorJourney?.season!=season.id)
+                core.Profile=core.store.Change(p=>p.CityEventProgressComponent.OpenValor(season));
             return season;
         }
 
@@ -145,23 +143,23 @@ namespace BattleArena.Progression
 
         public void CollectValor(int seasonId,int num,long now)
         {
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
                 var rules=CityEventCatalog.Load();
                 var season=rules.Season(p.teamLevel,now);
-                if(Pending(p) || season?.id!=seasonId) return;
+                if(CampaignProgress.Pending(p) || season?.id!=seasonId) return;
                 var prize=rules.Prizes(season).Single(r=>r.num==num);
-                var journal=p.OpenValor(season);
+                var journal=p.CityEventProgressComponent.OpenValor(season);
                 if(!CanBuyValor(journal,prize)) return;
                 if(prize.type==0 && prize.tag=="legend")
                 {
                     const int legend=45;
                     var offer=WorkshopCatalog.Offers.Single(o=>o.ChestId==legend);
-                    var card=p.WorkshopCard(offer,now);
+                    var card=p.WorkshopProgressComponent.WorkshopCard(offer,now);
                     var chest=new ValorChestReceipt {node=prize.num,rewards=new List<BossRaidChestReward>()};
                     var random=new Random(Guid.NewGuid().GetHashCode());
                     for(int i=0;i<prize.amount;i++) chest.rewards.AddRange(BossRaidChestCatalog.Load().Roll(legend,now,random,card.Level,card.FeaturedHeroes));
-                    p.GrantChestLoot(chest.rewards);
+                    p.BossRaidChestOpeningComponent.GrantChestLoot(chest.rewards);
                     (journal.chests ??=new List<ValorChestReceipt>()).Add(chest);
                 }
                 else GrantCityPrize(p,prize.type,prize.id,prize.amount,prize.tag);
@@ -174,9 +172,9 @@ namespace BattleArena.Progression
         {
             var rules=CityEventCatalog.Load();
             var level=rules.flights.Single(f=>f.id==id);
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
-                if(Pending(p) || p.teamLevel<rules.spaceportLevel || id!=Math.Max(1,p.spaceportMaxLevel) || p.spaceportExpedition==id) return;
+                if(CampaignProgress.Pending(p) || p.teamLevel<rules.spaceportLevel || id!=Math.Max(1,p.spaceportMaxLevel) || p.spaceportExpedition==id) return;
                 if(p.spaceportExpedition!=0 && id!=p.spaceportExpedition+1) return;
                 p.spaceportExpedition=id;
                 p.spaceportLaunchedAt=now;

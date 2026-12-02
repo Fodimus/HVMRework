@@ -59,7 +59,7 @@ namespace BattleArena.Editor
                     if (row.Id==7002)
                         Check(page.Parameters.Any(p=>p.Label=="Мышей за применение" && p.AtLevel==3) &&
                             page.Parameters.Any(p=>p.Label=="Возврат снятого здоровья, %" && p.AtLevel==100),"Nosferatu bat detail");
-                    if (Combat.BattleSession.TryGetFactionAura(row.Id, out _, out _, out _))
+                    if (global::BattleArena.Combat.FactionAurasPart.TryGetFactionAura(row.Id, out _, out _, out _))
                     {
                         factionAuras++;
                         var branches = page.Parameters;
@@ -71,7 +71,7 @@ namespace BattleArena.Editor
                         if (row.Id == 5165) Check(branches[0].AtLevel == 380 && branches[1].AtLevel == 91, "Merlin at unlock");
                         if (row.Id == 5264) Check(branches[0].AtLevel == 130 && branches[1].AtLevel == 61, "Medusa at unlock");
                     }
-                    if (Combat.BattleSession.TryGetAllianceAura(row.Id, out string tag, out _))
+                    if (global::BattleArena.Combat.AllianceAurasPart.TryGetAllianceAura(row.Id, out string tag, out _))
                     {
                         allianceAuras++;
                         var amount = page.Parameters.Single();

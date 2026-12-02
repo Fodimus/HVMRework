@@ -22,7 +22,7 @@ namespace BattleArena.Verification
                 var caster=Team(578,90,rank,new ArenaSkillLevel {SkillId=5780,Level=2},
                     new ArenaSkillLevel {SkillId=5785,Level=support});
                 var defender=dodge ? Team(608,351,7,new ArenaSkillLevel {SkillId=6084,Level=351}) : Team(enemy,90,1);
-                Battle=BattleSession.CreateArena(catalog,mirror?defender:caster,mirror?caster:defender,
+                Battle=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,mirror?defender:caster,mirror?caster:defender,
                     seed,90,healthMultiplier:40,rulesVersion:version);
                 Actor=(mirror?Battle.Enemies:Battle.Heroes)[0];
                 Target=(mirror?Battle.Heroes:Battle.Enemies)[0];
@@ -30,10 +30,10 @@ namespace BattleArena.Verification
                 Target.StunRemaining=60;
                 Actor.PositionX=mirror?250:-250; Target.PositionX=mirror?-250:250;
                 Actor.PositionY=-25; Target.PositionY=32;
-                Battle.EventRaised+=e=>{if (e.SkillId==5780 || e.SkillId==5785) Trace.Add((Battle.CurrentTick,e));};
-                Require(Battle.QueueArenaUltimate(1,mirror?1:0,578),"queued ultimate");
+                Battle.EventRaised+=e=>{if (e.SkillId==5780 || e.SkillId==5785) Trace.Add((Battle.ArenaBattle.CurrentTick,e));};
+                Require(Battle.ArenaBattle.QueueArenaUltimate(1,mirror?1:0,578),"queued ultimate");
             }
-            public void Until(long tick) => Battle.AdvanceArenaTo(tick);
+            public void Until(long tick) => Battle.ArenaBattle.AdvanceArenaTo(tick);
             public long[] Ticks(BattleEventKind kind,int skill) =>
                 Trace.Where(t=>t.action.Kind==kind && t.action.SkillId==skill).Select(t=>t.tick).ToArray();
         }
@@ -77,7 +77,7 @@ namespace BattleArena.Verification
                     dodger.Trace.Where(t=>t.action.SkillId==5785).All(t=>t.action.Amount==expected),"real dodge and one mitigated spell per miss");
                 var replay=new Duel(fighters,dodge:true,mirror:mirror);
                 for(int t=1;t<=120;t++) replay.Until(t);
-                Require(replay.Battle.ArenaStateHash()==dodger.Battle.ArenaStateHash(),"deterministic timing and RNG");
+                Require(replay.Battle.ArenaBattle.ArenaStateHash()==dodger.Battle.ArenaBattle.ArenaStateHash(),"deterministic timing and RNG");
             }
             foreach (var restriction in new[]{(11,61),(12,60),(12,0)})
             {

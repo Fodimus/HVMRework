@@ -50,7 +50,7 @@ internal static class EarlyHomingMatchReplay
     static Trace Observe(FighterCatalog catalog,JObject match,ArenaParty[] parties,int rules,int resumeAt=0)
     {
         string id=(string)match["id"];
-        var sim=BattleSession.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
+        var sim=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
             match.Value<int?>("timeoutSeconds")??90,rulesVersion:rules);
         var trace=new Trace();
         var casts=new Dictionary<(BattleFighter,int),Fire>();
@@ -58,7 +58,7 @@ internal static class EarlyHomingMatchReplay
         sim.EventRaised+=e=>{
             if(e.Actor==null || !Skills.Contains(e.SkillId) || e.IsPeriodic) return;
             var key=(e.Actor,e.SkillId);
-            long now=sim.CurrentTick;
+            long now=sim.ArenaBattle.CurrentTick;
             int seat=e.Actor.IsEnemy?1:0;
             if(e.Kind==BattleEventKind.Attack || e.Kind==BattleEventKind.Ultimate)
             {
@@ -74,7 +74,7 @@ internal static class EarlyHomingMatchReplay
             var fire=casts[key]; var p=e.Projectile; int release;
             if(rules>=27)
             {
-                Require(p!=null && p.IsEarlyHoming && !p.IsPiercing && p.SkillId==e.SkillId &&
+                Require(p!=null && p.IsEarlyHoming && !p.BattleSessionPiercing.IsPiercing && p.SkillId==e.SkillId &&
                     p.Actor==e.Actor,"wrong projectile class/source");
                 release=p.ReleaseNumber;
                 if(launch)
@@ -109,7 +109,7 @@ internal static class EarlyHomingMatchReplay
             trace.Rows.Add(string.Join("\t",id,rules,seat,e.Actor.UnitId,e.SkillId,fire.Cast,release,fire.Marks[release-1],
                 p==null?"":p.LaunchTick.ToString(),now,p==null?0:now-p.LaunchTick,fire.Aim.UnitId,fire.Aim.Slot,
                 e.Target.UnitId,e.Target.Slot,e.Kind,e.IsCritical?1:0,N(e.Amount),N(e.Target.Health),
-                launch || p!=null?N(p.LaunchX):"",launch || p!=null?N(p.LaunchY):"",
+                launch || p!=null?N(p.BattleSessionPiercing.LaunchX):"",launch || p!=null?N(p.BattleSessionPiercing.LaunchY):"",
                 p==null?"":N(p.X),p==null?"":N(p.Y)));
         };
         var tape=(JArray)match["turns"];
@@ -118,31 +118,31 @@ internal static class EarlyHomingMatchReplay
             for(int seat=0;seat<2;seat++)
             {
                 int unit=(int)tape[i][seat];
-                if(unit!=0) sim.QueueArenaUltimate(i*30L+1,seat,unit);
+                if(unit!=0) sim.ArenaBattle.QueueArenaUltimate(i*30L+1,seat,unit);
             }
         }
         void Sample(int turn)
         {
-            var flying=sim.Projectiles.Where(p=>p.IsEarlyHoming && p.IsFlying).Select(p=>
+            var flying=sim.ProjectilesPartComponent.Projectiles.Where(p=>p.IsEarlyHoming && p.IsFlying).Select(p=>
                 string.Join("/",p.Actor.IsEnemy?1:0,p.SkillId,p.ReleaseNumber,p.LaunchTick,p.Target.UnitId,
                     p.Target.Slot,p.AgeTicks,N(p.X),N(p.Y))).ToArray();
             if(flying.Length==0) return;
             trace.InFlight.Add(turn,string.Join(";",flying));
-            trace.CheckpointHashes.Add(turn,sim.ArenaStateHash());
+            trace.CheckpointHashes.Add(turn,sim.ArenaBattle.ArenaStateHash());
         }
         if(resumeAt>0)
         {
             for(int i=0;i<resumeAt;i++) Queue(i);
-            sim.AdvanceArenaTo(resumeAt*30L);
+            sim.ArenaBattle.AdvanceArenaTo(resumeAt*30L);
             Sample(resumeAt);
         }
         for(int i=resumeAt;i<tape.Count;i++)
         {
             Queue(i);
-            sim.AdvanceArenaTo((i+1L)*30);
+            sim.ArenaBattle.AdvanceArenaTo((i+1L)*30);
             Sample(i+1);
         }
-        trace.Final=sim.ArenaStateHash();
+        trace.Final=sim.ArenaBattle.ArenaStateHash();
         return trace;
     }
 

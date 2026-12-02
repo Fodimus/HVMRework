@@ -1,45 +1,85 @@
 using System;
 using System.Collections.Generic;
 using BattleArena.Campaign;
+using System.IO;
+using System.Security.Cryptography;
+using BattleArena.Items;
 
 namespace BattleArena.Combat
 {
     // An encounter owns its simulation clock. Views and profile storage only consume its events and state.
-    public sealed partial class BattleSession
+    public sealed class BattleSession
     {
-        private const double Step = 1.0 / ArenaTicksPerSecond;
-        private readonly FighterCatalog catalog;
-        private readonly CampaignCatalog campaign;
-        private readonly CampaignStage stage;
-        private readonly List<BattleFighter> heroes = new List<BattleFighter>();
-        private readonly List<BattleFighter> formation = new List<BattleFighter>();
-        private readonly List<BattleFighter> enemies = new List<BattleFighter>();
-        private readonly List<BattleFighter> left = new List<BattleFighter>();
-        private readonly List<BattleFighter> right = new List<BattleFighter>();
-        private uint selectionState;
-        private readonly List<Impact> impacts = new List<Impact>();
-        private double pendingTime;
-        private double campaignTravelSeconds;
-        private readonly bool introductoryEpisode;
-        private long stepNumber;
-        private bool announceWave = true;
-        private bool processing;
+        public const int ArenaTicksPerSecond = 30;
+        public const int CurrentRulesVersion = 27;
+        internal readonly ArenaMatch arena;
+        internal uint accuracyState;
+        internal const int MechanicalHeart = 6874;
+        internal const int MoonlightDodge = 6035;
+        internal bool hasAlliedAuras;
+        internal const int MerlinLightBeam = 5163;
 
-        private struct Impact
+        internal CompanionState leftPet, rightPet;
+        public const float CriticalDamageMultiplier = 1.5f;
+        internal uint criticalState;
+        internal bool hasDeathEffects, resolvingDeaths;
+        internal Queue<(BattleFighter fallen, BattleFighter killer)> deaths;
+        public const int EnchantressVolley = 6970;
+        internal const int FlameRitualSkill = 34;
+        internal const int FlameRitualInitialLevel = 41;
+        internal bool hasHostileAuras;
+        internal bool hasKnockback;
+        internal const int NosferatuBats = 7002;
+
+        internal 
+        readonly List<PeriodicEffect> periodicEffects = new List<PeriodicEffect>();
+        internal         readonly List<(BattleFighter unit, float entry)> piercingContacts = new List<(BattleFighter, float)>();
+        internal         readonly List<BattleProjectile> projectiles = new List<BattleProjectile>();
+        internal const int RavenUltimate = 40, RavenFlock = 42, RavenDarkFlame = 43, RavenWounds = 45;
+        internal uint ravenWoundsState;
+        internal const int IroncladClaws = 6460;
+        internal         const int NightKingSummons = 5182, NightKingSkeleton = 1013;
+        internal int summonSerial;
+        internal bool summonsAdded;
+
+        // Some rows leave the optional selector empty but explicitly say "или случайного"
+        // in the published skill description. This also applies after a secondary role.
+        internal 
+        // Some rows leave the optional selector empty but explicitly say "или случайного"
+        // in the published skill description. This also applies after a secondary role.
+        static readonly HashSet<int> RandomAfterRole = new HashSet<int>
         {
-            public BattleFighter actor, target;
-            public FighterSkill skill;
-            public int generation, index;
-            public long due;
-            public LightBeamPath beam;
-        }
+            5760,5820,5833,5840,5873,6053,6062,6082,6093,6232,6312,6322,6323,6333,
+            6390,6402,6403,6430,6442,6450,6473,6552,6560,6562,6582,6590,6592,6602,
+            6642,6732,6733,6832,6852,6873,6883,6903,6962,7003,7012,7103,7112,7153,
+            51321,51543,51551,51641,60340,60360
+        };
+        internal int trialSupplyWave;
+        internal long trialSupplyNextTick;
+        internal const double Step = 1.0 / ArenaTicksPerSecond;
+        internal readonly FighterCatalog catalog;
+        internal readonly CampaignCatalog campaign;
+        internal readonly CampaignStage stage;
+        internal readonly List<BattleFighter> heroes = new List<BattleFighter>();
+        internal readonly List<BattleFighter> formation = new List<BattleFighter>();
+        internal readonly List<BattleFighter> enemies = new List<BattleFighter>();
+        internal readonly List<BattleFighter> left = new List<BattleFighter>();
+        internal readonly List<BattleFighter> right = new List<BattleFighter>();
+        internal uint selectionState;
+        internal readonly List<Impact> impacts = new List<Impact>();
+        internal double pendingTime;
+        internal double campaignTravelSeconds;
+        internal readonly bool introductoryEpisode;
+        internal long stepNumber;
+        internal bool announceWave = true;
+        internal bool processing;
 
-        public BattleStatus Status { get; private set; }
+        public BattleStatus Status { get; internal set; }
         public bool AutoPartyUltimates { get; set; }
-        public int WaveNumber { get; private set; }
+        public int WaveNumber { get; internal set; }
         public int WaveCount => arena == null ? stage.Waves.Length : 1;
         public float ElapsedSeconds => (float)(stepNumber * Step);
-        private int TimeoutSeconds => arena == null ? stage.TimeoutSeconds : arena.TimeoutSeconds;
+        internal int TimeoutSeconds => arena == null ? stage.TimeoutSeconds : arena.TimeoutSeconds;
         public float? RemainingSeconds => TimeoutSeconds > 0 ? DomainMath.Max(0, TimeoutSeconds - ElapsedSeconds - (float)campaignTravelSeconds) : (float?)null;
         internal void RetireFromCampaign()
         {
@@ -66,11 +106,11 @@ namespace BattleArena.Combat
             this.campaign = campaign ?? throw new ArgumentNullException(nameof(campaign));
             this.stage = stage ?? throw new ArgumentNullException(nameof(stage));
             this.introductoryEpisode = introductoryEpisode && stage.Id == 1 && stage.ChapterId == 1;
-            SetCampaignCompanion(companion);
+            CompanionPart.SetCampaignCompanion(companion);
             selectionState = encounterSeed ?? ((uint)stage.Id | 1u);
-            SeedAccuracy(selectionState);
-            SeedCritical(selectionState);
-            SeedRavenWounds(selectionState);
+            AccuracyPart.SeedAccuracy(selectionState);
+            CriticalPart.SeedCritical(selectionState);
+            RavenPartComponent.SeedRavenWounds(selectionState);
             if (stage.Waves == null || stage.Waves.Length == 0) throw new ArgumentException("Stage has no waves.", nameof(stage));
             if (heroIds == null || heroIds.Count == 0) throw new ArgumentException("The party is empty.", nameof(heroIds));
             var selected = new HashSet<int>();
@@ -94,7 +134,7 @@ namespace BattleArena.Combat
                     enchantmentLevels:enchantmentLevels?.Invoke(unitId)));
             }
             formation.AddRange(heroes);
-            ApplyEncounterAuras(heroes);
+            AurasPart.ApplyEncounterAuras(heroes);
             // Keep the player's order within each table-defined rank (back, center, front).
             formation.Sort(FormationOrder);
             StartNextWave();
@@ -118,20 +158,20 @@ namespace BattleArena.Combat
             finally { processing = false; }
         }
 
-        private static int FormationOrder(BattleFighter a, BattleFighter b)
+        internal static int FormationOrder(BattleFighter a, BattleFighter b)
         {
             int row = a.Definition.UnitFields.Number("position").CompareTo(b.Definition.UnitFields.Number("position"));
             return row == 0 ? a.Slot.CompareTo(b.Slot) : row;
         }
 
-        private void AnnounceInitialWave()
+        internal void AnnounceInitialWave()
         {
             if (!announceWave) return;
             announceWave = false;
             Emit(BattleEventKind.WaveStarted, null, null, WaveNumber);
         }
 
-        private void AdvanceOneStep()
+        internal void AdvanceOneStep()
         {
             stepNumber++;
             foreach (var hero in heroes) hero.CharmRemaining = DomainMath.Max(0, hero.CharmRemaining - (float)Step);
@@ -142,16 +182,16 @@ namespace BattleArena.Combat
                 foreach (var hero in heroes) Advance(hero, Opponents(hero));
                 foreach (var enemy in enemies) Advance(enemy, Opponents(enemy));
             }
-            else AdvanceArenaTeams();
-            if (hasKnockback) AdvanceDisplacements();
+            else ArenaBattle.AdvanceArenaTeams();
+            if (hasKnockback) KnockbackPart.AdvanceDisplacements();
             ResolveImpacts();
-            if (projectiles.Count != 0) AdvanceProjectiles();
-            if (periodicEffects.Count != 0) AdvancePeriodicEffects();
-            if (leftPet != null) AdvanceCompanion(leftPet, right);
-            if (rightPet != null) AdvanceCompanion(rightPet, left);
-            if (stage != null) AdvanceTrialSupply();
-            AdvanceRecovery();
-            if (summonSerial > 0) UpdateSummonRosters();
+            if (projectiles.Count != 0) ProjectilesPartComponent.AdvanceProjectiles();
+            if (periodicEffects.Count != 0) PeriodicPart.AdvancePeriodicEffects();
+            if (leftPet != null) CompanionPart.AdvanceCompanion(leftPet, right);
+            if (rightPet != null) CompanionPart.AdvanceCompanion(rightPet, left);
+            if (stage != null) TrialsPart.AdvanceTrialSupply();
+            RecoveryPart.AdvanceRecovery();
+            if (summonSerial > 0) SummonsPart.UpdateSummonRosters();
             bool leftAlive = AnyAlive(heroes);
             bool rightAlive = AnyAlive(enemies);
             if (!leftAlive) Finish(arena != null && !rightAlive ? BattleStatus.Draw : BattleStatus.Defeat);
@@ -160,7 +200,7 @@ namespace BattleArena.Combat
                 if (WaveNumber == WaveCount) Finish(BattleStatus.Victory);
                 else
                 {
-                    RecoverBetweenWaves();
+                    RecoveryPart.RecoverBetweenWaves();
                     StartNextWave();
                 }
             }
@@ -174,7 +214,7 @@ namespace BattleArena.Combat
             foreach (var hero in heroes)
             {
                 if (hero.IsSummon || hero.UnitId != heroUnitId || !hero.CanUseUltimate) continue;
-                if (arena != null) return QueueArenaUltimate(stepNumber + 1, 0, heroUnitId);
+                if (arena != null) return ArenaBattle.QueueArenaUltimate(stepNumber + 1, 0, heroUnitId);
                 processing = true;
                 try { return TryCastUltimate(hero, Opponents(hero)); }
                 finally { processing = false; }
@@ -182,14 +222,14 @@ namespace BattleArena.Combat
             return false;
         }
 
-        private void StartNextWave()
+        internal void StartNextWave()
         {
-            ClearCompanionWave(leftPet);
+            CompanionPart.ClearCompanionWave(leftPet);
             impacts.Clear();
             periodicEffects.Clear();
-            ClearProjectiles();
-            if (hasKnockback) ClearDisplacements();
-            if (summonSerial > 0) UpdateSummonRosters(endEncounter: true);
+            ProjectilesPartComponent.ClearProjectiles();
+            if (hasKnockback) KnockbackPart.ClearDisplacements();
+            if (summonSerial > 0) SummonsPart.UpdateSummonRosters(endEncounter: true);
             int nextWave = WaveNumber + 1;
             for (int i = 0; i < formation.Count; i++) ResetCampaignPosition(formation[i], i, nextWave);
             enemies.Clear();
@@ -207,12 +247,12 @@ namespace BattleArena.Combat
                 ResetCampaignPosition(fighter, entry.Slot - 1, nextWave);
                 enemies.Add(fighter);
             }
-            ApplyEncounterAuras(enemies);
+            AurasPart.ApplyEncounterAuras(enemies);
             RefreshSides();
             if (!announceWave) Emit(BattleEventKind.WaveStarted, null, null, WaveNumber);
         }
 
-        private void ResetCampaignPosition(BattleFighter fighter, int slot, int wave)
+        internal void ResetCampaignPosition(BattleFighter fighter, int slot, int wave)
         {
             fighter.ResetForWave(slot);
             if (!introductoryEpisode) return;
@@ -237,15 +277,15 @@ namespace BattleArena.Combat
             }
         }
 
-        private bool EpisodeBasicEnergyOnRelease(BattleFighter actor, FighterSkill skill) =>
+        internal bool EpisodeBasicEnergyOnRelease(BattleFighter actor, FighterSkill skill) =>
             introductoryEpisode && !actor.IsEnemy && (skill.Id == 11 || skill.Id == 21 || skill.Id == 451);
 
         // Ordinary attacks and kills fill the portrait sector. Only explicit energy
         // spells produce the separate floating energy text.
-        private static void CreditEpisodeEnergy(BattleFighter actor, float amount) =>
+        internal static void CreditEpisodeEnergy(BattleFighter actor, float amount) =>
             actor.Energy = DomainMath.Min(actor.MaxEnergy, actor.Energy + amount);
 
-        private void RefreshSides()
+        internal void RefreshSides()
         {
             left.Clear();
             right.Clear();
@@ -253,10 +293,10 @@ namespace BattleArena.Combat
             foreach (var enemy in enemies) Allies(enemy).Add(enemy);
         }
 
-        private List<BattleFighter> Allies(BattleFighter actor) => actor.CombatEnemySide ? right : left;
-        private List<BattleFighter> Opponents(BattleFighter actor) => actor.CombatEnemySide ? left : right;
+        internal List<BattleFighter> Allies(BattleFighter actor) => actor.CombatEnemySide ? right : left;
+        internal List<BattleFighter> Opponents(BattleFighter actor) => actor.CombatEnemySide ? left : right;
 
-        private void Advance(BattleFighter actor, List<BattleFighter> opponents)
+        internal void Advance(BattleFighter actor, List<BattleFighter> opponents)
         {
             if (!actor.IsAlive) return;
             float dt = (float)Step;
@@ -284,7 +324,7 @@ namespace BattleArena.Combat
                 foreach (var ability in actor.AutomaticAbilities)
                 {
                     if (ability.CooldownRemaining > 0 || actor.Energy < ability.Number("cost_mp")) continue;
-                    var recipient = SkillTarget(actor, ability.Skill, opponents, true);
+                    var recipient = TargetingPart.SkillTarget(actor, ability.Skill, opponents, true);
                     if (recipient == null) continue;
                     Cast(actor, recipient, ability.Skill, false);
                     ability.CooldownRemaining = ability.Number("cd");
@@ -292,7 +332,7 @@ namespace BattleArena.Combat
                 }
             }
             bool ready = actor.GlobalTimer <= 0 && actor.AttackTimer <= 0;
-            var target = SkillTarget(actor, actor.BasicSkill, opponents, ready);
+            var target = TargetingPart.SkillTarget(actor, actor.BasicSkill, opponents, ready);
             if (target != null && ready)
             {
                 Cast(actor, target, actor.BasicSkill, false);
@@ -301,11 +341,11 @@ namespace BattleArena.Combat
             ApproachBasicTarget(actor,opponents,target,dt);
         }
 
-        private void ApproachBasicTarget(BattleFighter actor,List<BattleFighter> opponents,BattleFighter target,float dt)
+        internal void ApproachBasicTarget(BattleFighter actor,List<BattleFighter> opponents,BattleFighter target,float dt)
         {
             if (actor.Displacement != null || stepNumber<actor.PetRootUntil) return;
             // Out of range, move toward an eligible target without consuming a targeting roll.
-            target ??= SkillTarget(actor, actor.BasicSkill, opponents, false, approach: true);
+            target ??= TargetingPart.SkillTarget(actor, actor.BasicSkill, opponents, false, approach: true);
             if (target == null) return;
             float distance = Distance(actor, target);
             float range = DomainMath.Max(1, actor.BasicSkill.Fields.Number("max_range"));
@@ -346,24 +386,24 @@ namespace BattleArena.Combat
             return false;
         }
 
-        private bool TryCastUltimate(BattleFighter actor, List<BattleFighter> opponents)
+        internal bool TryCastUltimate(BattleFighter actor, List<BattleFighter> opponents)
         {
             var skill = actor.ManualSkill;
             if (skill == null) return false;
-            var target = SkillTarget(actor, skill, opponents, true);
+            var target = TargetingPart.SkillTarget(actor, skill, opponents, true);
             if (target == null || Distance(actor, target) > skill.Fields.Number("max_range") + 0.01f) return false;
             Cast(actor, target, skill, true);
             return true;
         }
 
-        private bool CanTargetUltimate(BattleFighter actor)
+        internal bool CanTargetUltimate(BattleFighter actor)
         {
             if (Status != BattleStatus.Running) return false;
-            var target = SkillTarget(actor, actor.ManualSkill, Opponents(actor), false);
+            var target = TargetingPart.SkillTarget(actor, actor.ManualSkill, Opponents(actor), false);
             return target != null && Distance(actor, target) <= actor.ManualSkill.Fields.Number("max_range") + 0.01f;
         }
 
-        private void Cast(BattleFighter actor, BattleFighter target, FighterSkill skill, bool ultimate)
+        internal void Cast(BattleFighter actor, BattleFighter target, FighterSkill skill, bool ultimate)
         {
             var fields = skill.Fields;
             bool basic = skill.Id == actor.BasicSkill.Id;
@@ -384,9 +424,9 @@ namespace BattleArena.Combat
             float gain = EpisodeBasicEnergyOnRelease(actor, skill) ? 0 : fields.Number("gain_mp") * EnergyGainMultiplier(actor);
             actor.Energy = DomainMath.Clamp(actor.Energy - fields.Number("cost_mp") + gain, 0, actor.MaxEnergy);
             Emit(ultimate ? BattleEventKind.Ultimate : BattleEventKind.Attack, actor, target, 0, skill.Id);
-            if (UsePhysicalAccuracy && skill.Id==5780)
+            if (AccuracyPart.UsePhysicalAccuracy && skill.Id==5780)
             {
-                ScheduleJokerRupture(actor,target,skill,clip);
+                JokerPart.ScheduleJokerRupture(actor,target,skill,clip);
                 return;
             }
             int hitCount = clip?.times.Length ?? 1;
@@ -398,7 +438,7 @@ namespace BattleArena.Combat
             }
         }
 
-        private void ResolveImpacts()
+        internal void ResolveImpacts()
         {
             for (int i = 0; i < impacts.Count;)
             {
@@ -408,7 +448,7 @@ namespace BattleArena.Combat
                 if (impact.skill.Id == RavenFlock && impact.index > 0)
                 {
                     // A launched flock continues while the caster starts a later action.
-                    if (impact.actor.IsAlive) ResolveRavenFlock(impact);
+                    if (impact.actor.IsAlive) RavenPartComponent.ResolveRavenFlock(impact);
                     continue;
                 }
                 if (arena == null)
@@ -418,57 +458,57 @@ namespace BattleArena.Combat
                 else if (impact.actor.ArenaImpactGeneration != impact.generation) continue;
                 if (impact.index == 0 && EpisodeBasicEnergyOnRelease(impact.actor, impact.skill))
                     CreditEpisodeEnergy(impact.actor, impact.skill.Fields.Number("gain_mp") * EnergyGainMultiplier(impact.actor));
-                if (impact.index == 0 && impact.actor.UnitId == 3) ReleaseFlameRitual(impact);
-                if (impact.skill.Id == EnchantressVolley && UsesEnchantressVolley)
+                if (impact.index == 0 && impact.actor.UnitId == 3) FlamePart.ReleaseFlameRitual(impact);
+                if (impact.skill.Id == EnchantressVolley && EnchantressVolleyPart.UsesEnchantressVolley)
                 {
-                    ResolveEnchantressVolleyShot(impact);
+                    EnchantressVolleyPart.ResolveEnchantressVolleyShot(impact);
                     continue;
                 }
-                if (impact.skill.Id == NosferatuBats && UsesNosferatuBats)
+                if (impact.skill.Id == NosferatuBats && NosferatuPart.UsesNosferatuBats)
                 {
-                    if (impact.actor.IsAlive) ReleaseNosferatuBats(impact);
+                    if (impact.actor.IsAlive) NosferatuPart.ReleaseNosferatuBats(impact);
                     continue;
                 }
-                if (UsePhysicalAccuracy && impact.skill.Id==5780)
+                if (AccuracyPart.UsePhysicalAccuracy && impact.skill.Id==5780)
                 {
-                    ResolveJokerRupture(impact);
+                    JokerPart.ResolveJokerRupture(impact);
                     continue;
                 }
                 if (impact.skill.Id == 5500 && (arena==null || arena.RulesVersion>=14))
                 {
-                    ResolveCatSpyTripleShot(impact);
+                    CriticalShotsPart.ResolveCatSpyTripleShot(impact);
                     continue;
                 }
-                if (IsFirstEpisodeBow(impact) || UsesEarlyHomingSkill(impact.skill.Id) ||
+                if (EpisodeProjectilesPart.IsFirstEpisodeBow(impact) || ProjectilesPartComponent.UsesEarlyHomingSkill(impact.skill.Id) ||
                     impact.skill.Id == 102 || impact.skill.Id == 5472 || impact.skill.Id==5823 && (arena==null || arena.RulesVersion>=14) ||
-                    IsPeriodicProjectile(impact) || UsesPiercingSpells && IsPiercingSpell(impact.skill.Id))
+                    PeriodicPart.IsPeriodicProjectile(impact) || PiercingPart.UsesPiercingSpells && PiercingPart.IsPiercingSpell(impact.skill.Id))
                 {
-                    LaunchProjectile(impact);
+                    ProjectilesPartComponent.LaunchProjectile(impact);
                     continue;
                 }
                 if (impact.skill.Id == RavenFlock)
                 {
-                    ResolveRavenFlock(impact);
+                    RavenPartComponent.ResolveRavenFlock(impact);
                     continue;
                 }
                 if (impact.skill.Id == NightKingSummons)
                 {
-                    RaiseIceSkeletons(impact.actor);
+                    SummonsPart.RaiseIceSkeletons(impact.actor);
                     continue;
                 }
                 if (impact.skill.Id == MerlinLightBeam)
                 {
-                    ResolveLightBeam(impact);
+                    ChainPart.ResolveLightBeam(impact);
                     continue;
                 }
-                if (UsesSingleLinkSpells && IsSingleLinkSpell(impact.skill.Id))
+                if (SingleLinkSpellsPart.UsesSingleLinkSpells && SingleLinkSpellsPart.IsSingleLinkSpell(impact.skill.Id))
                 {
-                    ResolveSingleLinkSpell(impact);
+                    SingleLinkSpellsPart.ResolveSingleLinkSpell(impact);
                     continue;
                 }
                 if (impact.skill.Id == IroncladClaws)
                 {
-                    ApplyIroncladStrike(impact);
+                    RepeatedEffectsPart.ApplyIroncladStrike(impact);
                     continue;
                 }
                 var fields = impact.skill.Fields;
@@ -496,7 +536,7 @@ namespace BattleArena.Combat
             }
         }
 
-        private void ResolveImpactArea(Impact impact, BattleFighter target, List<BattleFighter> targets,
+        internal void ResolveImpactArea(Impact impact, BattleFighter target, List<BattleFighter> targets,
             bool sourceSide, bool friendly, bool heal, BattleProjectile shot = null)
         {
             var fields = impact.skill.Fields;
@@ -523,7 +563,7 @@ namespace BattleArena.Combat
             }
         }
 
-        private void ApplyImpact(Impact impact, BattleFighter target, bool heal, BattleFighter beamOrigin = null,
+        internal void ApplyImpact(Impact impact, BattleFighter target, bool heal, BattleFighter beamOrigin = null,
             BattleProjectile projectile = null, float? triggeredPower = null, bool execute = false, int? damageTypeOverride = null,
             BatStrikeSource? bats = null)
         {
@@ -534,7 +574,7 @@ namespace BattleArena.Combat
             actor.TryGetAbility(skill.Id, out var ability);
             if (ability != null && ability.HasPeriodicEffect && !ability.PeriodicEffect.HasDirectHit)
             {
-                ApplyPeriodicEffect(actor, target, ability);
+                PeriodicPart.ApplyPeriodicEffect(actor, target, ability);
                 return;
             }
             float baseValue = ability?.Number("base_value") ?? fields.Number("base_value");
@@ -547,7 +587,7 @@ namespace BattleArena.Combat
             if (tutorialEnemyStrike) power = baseValue + (power - baseValue) * .683f;
             if (introductoryEpisode && !actor.IsEnemy && skill.Id==actor.BasicSkill.Id && !triggeredPower.HasValue)
                 power *= .72f; // The opening melee skeleton takes three visible hits totaling its 117 HP.
-            if (UseCriticalHits) power += CatSpyTripleShotBonus(actor, skill.Id);
+            if (CriticalPart.UseCriticalHits) power += CriticalShotsPart.CatSpyTripleShotBonus(actor, skill.Id);
             if (skill.Id == 392)
             {
                 ChangeEnergy(actor, target, DomainMath.Round(power), skill.Id);
@@ -573,22 +613,22 @@ namespace BattleArena.Combat
             {
                 if (skill.Id==6030 && actor.TryGetAbility(MoonlightDodge,out var moonlight))
                     power+=moonlight.Number("script_args[1]");
-                if (UseRecovery) power=DomainMath.Max(0,power+actor.GetAttribute("HEAL"));
+                if (RecoveryPart.UseRecovery) power=DomainMath.Max(0,power+actor.GetAttribute("HEAL"));
                 RestoreHealth(actor, target, DomainMath.Round(power), skill.Id);
                 return;
             }
-            bool immune = !execute && stage != null && IsTrialImmune(target,damageType);
+            bool immune = !execute && stage != null && TrialsPart.IsTrialImmune(target,damageType);
             var wounds = skill.Id == RavenUltimate && !immune && !execute && !triggeredPower.HasValue &&
                 actor.CombatEnemySide != target.CombatEnemySide ? actor.RavenEnergyWounds : null;
-            if (wounds != null) power += RavenWoundsPower(actor);
-            var injury = InjuryForContact(actor, target, skill, immune, execute, triggeredPower.HasValue);
-            if (injury != null) power += InjuryContactBonus(actor, injury);
-            if (UsePhysicalAccuracy && damageType==1 && !execute && !immune &&
+            if (wounds != null) power += RavenPartComponent.RavenWoundsPower(actor);
+            var injury = UltimateInjuryPart.InjuryForContact(actor, target, skill, immune, execute, triggeredPower.HasValue);
+            if (injury != null) power += UltimateInjuryPart.InjuryContactBonus(actor, injury);
+            if (AccuracyPart.UsePhysicalAccuracy && damageType==1 && !execute && !immune &&
                 (bats?.EnemySide ?? projectile?.EnemySide ?? actor.CombatEnemySide)!=target.CombatEnemySide &&
-                RollsPhysicalMiss(bats?.Hit ?? projectile?.HitRating ?? actor.GetAttribute("HIT"),target.GetAttribute("DODGE")))
+                AccuracyPart.RollsPhysicalMiss(bats?.Hit ?? projectile?.HitRating ?? actor.GetAttribute("HIT"),target.GetAttribute("DODGE")))
             {
                 Emit(BattleEventKind.Miss,actor,target,0,skill.Id,beamOrigin,projectile);
-                if (skill.Id==5780) ApplyJokerMissSupport(impact,target);
+                if (skill.Id==5780) JokerPart.ApplyJokerMissSupport(impact,target);
                 return;
             }
             // A bounded mitigation curve for this port. Physical and magical defense remain distinct.
@@ -599,22 +639,22 @@ namespace BattleArena.Combat
             if (skill.Id==5400 || skill.Id==6570 || skill.Id==7010) defense=0;
             if (triggeredPower.HasValue && damageType == 4) defense = 0;
             float waveMultiplier = damageType == 1 || tutorialEnemyStrike ? actor.PhysicalDamageMultiplier : 1f;
-            int volleyShot = skill.Id == EnchantressVolley && UsesEnchantressVolley && !triggeredPower.HasValue && !execute
+            int volleyShot = skill.Id == EnchantressVolley && EnchantressVolleyPart.UsesEnchantressVolley && !triggeredPower.HasValue && !execute
                 ? impact.index + 1 : 0;
-            bool critical = UseCriticalHits && !immune && !execute && (damageType == 1 || damageType == 2) &&
+            bool critical = CriticalPart.UseCriticalHits && !immune && !execute && (damageType == 1 || damageType == 2) &&
                 (bats?.EnemySide ?? projectile?.EnemySide ?? actor.CombatEnemySide) != target.CombatEnemySide &&
                 (volleyShot == 2 || volleyShot == 4 ||
-                 RollsCritical(bats?.Critical ?? projectile?.CriticalRating ?? actor.GetAttribute(damageType == 1 ? "PHYSICAL_CRIT" : "MAGICAL_CRIT"),
+                 CriticalPart.RollsCritical(bats?.Critical ?? projectile?.CriticalRating ?? actor.GetAttribute(damageType == 1 ? "PHYSICAL_CRIT" : "MAGICAL_CRIT"),
                     ability?.Number("crit") ?? fields.Number("crit"), skill.Id));
-            var modifier = UltimateModifierForContact(actor, target, skill, immune, execute, triggeredPower.HasValue);
+            var modifier = UltimateDamageModifiersPart.UltimateModifierForContact(actor, target, skill, immune, execute, triggeredPower.HasValue);
             float parentPower = power, ordinary = 0, bypass = 0;
             bool bypassEligible = false;
             if (modifier != null)
             {
-                UltimateDamageChannels(modifier.SkillId, modifier.Number("base_value"), modifier.Number("plus_mul"),
+                UltimateDamageModifiersPart.UltimateDamageChannels(modifier.SkillId, modifier.Number("base_value"), modifier.Number("plus_mul"),
                     actor.GetAttribute(modifier.Skill.Fields.Text("plus_attr")), modifier.Number("script_args[1]"),
                     out ordinary, out bypass);
-                bypassEligible = EligibleForUltimateBypass(modifier, target);
+                bypassEligible = UltimateDamageModifiersPart.EligibleForUltimateBypass(modifier, target);
                 if (!bypassEligible) bypass = 0;
                 power += ordinary;
             }
@@ -648,7 +688,7 @@ namespace BattleArena.Combat
             if (damage >= target.Health) target.DeathEffect?.CaptureFinalPower(target);
             float healthBefore = target.Health;
             target.Health -= damage;
-            if (UseRecovery) damage=healthBefore-target.Health;
+            if (RecoveryPart.UseRecovery) damage=healthBefore-target.Health;
             target.Energy = DomainMath.Min(target.MaxEnergy, target.Energy +
                 damage / target.MaxHealth * target.EnergyOnDamage * EnergyGainMultiplier(target));
             if (!immune) Emit(BattleEventKind.Damage, actor, target, damage, skill.Id, beamOrigin, projectile,
@@ -657,20 +697,20 @@ namespace BattleArena.Combat
             {
                 if (damage > 0 && actor.IsAlive) RestoreHealth(actor, actor, damage, skill.Id, isLifeSteal:true);
             }
-            else ApplyLifeSteal(actor, target, skill, damageType, damage, projectile, execute);
+            else LifeStealPart.ApplyLifeSteal(actor, target, skill, damageType, damage, projectile, execute);
             if (skill.Id == 180 && actor.IsAlive && !immune) RestoreHealth(actor, actor, damage, skill.Id);
             if (skill.Id == 5733 && actor.IsAlive && ability != null)
                 RestoreHealth(actor, actor, ability.Number("script_args[1]"), skill.Id);
             if (!target.IsAlive) { target.Displacement = null; Emit(BattleEventKind.Death, actor, target, 0, skill.Id); return; }
-            if (wounds != null && damage > 0) TryBurnRavenEnergy(actor,target,wounds);
-            if (injury != null && damage > 0) ApplyUltimateInjury(actor,target,injury,damageType);
-            if (ability != null && ability.HasPeriodicEffect) ApplyPeriodicEffect(actor, target, ability);
-            if (ApplyStunningStrike(impact,target,ability,immune)) return;
+            if (wounds != null && damage > 0) RavenPartComponent.TryBurnRavenEnergy(actor,target,wounds);
+            if (injury != null && damage > 0) UltimateInjuryPart.ApplyUltimateInjury(actor,target,injury,damageType);
+            if (ability != null && ability.HasPeriodicEffect) PeriodicPart.ApplyPeriodicEffect(actor, target, ability);
+            if (StunningStrikesPart.ApplyStunningStrike(impact,target,ability,immune)) return;
             ApplyControl(impact, target, ability, earlyShot);
-            if (IsKnockbackStrike(skill.Id) || UsesSingleLinkSpells && skill.Id == 1000012) BeginDisplacement(impact, target);
+            if (KnockbackPart.IsKnockbackStrike(skill.Id) || SingleLinkSpellsPart.UsesSingleLinkSpells && skill.Id == 1000012) KnockbackPart.BeginDisplacement(impact, target);
         }
 
-        private void RestoreHealth(BattleFighter actor, BattleFighter target, float amount, int skillId,
+        internal void RestoreHealth(BattleFighter actor, BattleFighter target, float amount, int skillId,
             bool isRecovery=false, bool isLifeSteal=false, bool isWaveRecovery=false)
         {
             float modifier = target.GetAttribute("HEAL_MOD");
@@ -679,14 +719,14 @@ namespace BattleArena.Combat
             if ((isRecovery || isLifeSteal || isWaveRecovery) && (restored <= 0 || !target.IsAlive)) return;
             float before=target.Health;
             target.Health += restored;
-            if (UseRecovery) restored=target.Health-before;
+            if (RecoveryPart.UseRecovery) restored=target.Health-before;
             if (restored==0 && (isRecovery || isLifeSteal || isWaveRecovery)) return;
             var effect = isWaveRecovery ? ResourceEffect.WaveRecovery : isRecovery ? ResourceEffect.Recovery :
                 isLifeSteal ? ResourceEffect.LifeSteal : ResourceEffect.None;
             Emit(BattleEventKind.Heal, actor, target, restored, skillId, resourceEffect:effect);
         }
 
-        private void ChangeEnergy(BattleFighter actor,BattleFighter target,float delta,int skillId,bool isRecovery=false,
+        internal void ChangeEnergy(BattleFighter actor,BattleFighter target,float delta,int skillId,bool isRecovery=false,
             bool isWaveRecovery=false)
         {
             float before=target.Energy;
@@ -695,7 +735,7 @@ namespace BattleArena.Combat
                 resourceEffect:isWaveRecovery ? ResourceEffect.WaveRecovery : isRecovery ? ResourceEffect.Recovery : ResourceEffect.None);
         }
 
-        private void ApplyControl(Impact impact, BattleFighter target, BattleAbility ability, BattleProjectile shot = null)
+        internal void ApplyControl(Impact impact, BattleFighter target, BattleAbility ability, BattleProjectile shot = null)
         {
             var actor = impact.actor;
             var skill = impact.skill;
@@ -766,7 +806,7 @@ namespace BattleArena.Combat
             }
         }
 
-        private static float StunSeconds(int buff)
+        internal static float StunSeconds(int buff)
         {
             switch (buff)
             {
@@ -782,41 +822,41 @@ namespace BattleArena.Combat
             }
         }
 
-        private static bool AnyAlive(List<BattleFighter> group)
+        internal static bool AnyAlive(List<BattleFighter> group)
         {
             foreach (var fighter in group) if (fighter.IsAlive) return true;
             return false;
         }
 
-        private static float Distance(BattleFighter a, BattleFighter b)
+        internal static float Distance(BattleFighter a, BattleFighter b)
         {
             float x = a.PositionX - b.PositionX, y = a.PositionY - b.PositionY;
             return DomainMath.Sqrt(x * x + y * y);
         }
 
-        private void Finish(BattleStatus outcome)
+        internal void Finish(BattleStatus outcome)
         {
             Status = outcome;
             if (arena==null || arena.RulesVersion>=12)
             {
-                ClearCompanionWave(leftPet);
-                ClearCompanionWave(rightPet);
+                CompanionPart.ClearCompanionWave(leftPet);
+                CompanionPart.ClearCompanionWave(rightPet);
             }
             impacts.Clear();
             periodicEffects.Clear();
-            ClearProjectiles();
-            if (hasKnockback) ClearDisplacements();
-            if (summonSerial > 0) UpdateSummonRosters(endEncounter: true);
+            ProjectilesPartComponent.ClearProjectiles();
+            if (hasKnockback) KnockbackPart.ClearDisplacements();
+            if (summonSerial > 0) SummonsPart.UpdateSummonRosters(endEncounter: true);
             Emit(BattleEventKind.Finished, null, null);
         }
 
-        private float EnergyGainMultiplier(BattleFighter fighter) => arena != null || fighter.IsEnemy ? 1 : stage.EnergyGainMultiplier;
+        internal float EnergyGainMultiplier(BattleFighter fighter) => arena != null || fighter.IsEnemy ? 1 : stage.EnergyGainMultiplier;
 
-        private void Emit(BattleEventKind kind, BattleFighter actor, BattleFighter target, float amount = 0, int skillId = 0,
+        internal void Emit(BattleEventKind kind, BattleFighter actor, BattleFighter target, float amount = 0, int skillId = 0,
             BattleFighter beamOrigin = null, BattleProjectile projectile = null, bool isPeriodic = false, bool isCritical = false,
             ResourceEffect resourceEffect = ResourceEffect.None, UltimateDamageBreakdown ultimateModifier = null, int volleyShotNumber = 0)
         {
-            if (UseCriticalHits && kind == BattleEventKind.Death) CreditCatSpyFinisher(actor, target, skillId);
+            if (CriticalPart.UseCriticalHits && kind == BattleEventKind.Death) CriticalShotsPart.CreditCatSpyFinisher(actor, target, skillId);
             if (introductoryEpisode && kind == BattleEventKind.Death && actor != null && actor.IsAlive &&
                 !actor.IsEnemy && !actor.IsSummon && target != null && target.IsEnemy && !target.IsSummon)
                 CreditEpisodeEnergy(actor, 300);
@@ -825,7 +865,119 @@ namespace BattleArena.Combat
             if (!hasDeathEffects || target == null) return;
             if ((kind == BattleEventKind.Damage || kind == BattleEventKind.Absorb) && actor != null &&
                 actor.CombatEnemySide != target.CombatEnemySide) actor.DeathEffect?.RememberTarget(target);
-            if (kind == BattleEventKind.Death) QueueDeathEffects(target, actor);
+            if (kind == BattleEventKind.Death) DeathEffectsPart.QueueDeathEffects(target, actor);
         }
+
+        internal BattleSession(FighterCatalog catalog, ArenaParty leftParty, ArenaParty rightParty, uint seed, int timeoutSeconds,
+            float healthMultiplier, int rulesVersion)
+        {
+            this.catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
+            if (leftParty == null) throw new ArgumentNullException(nameof(leftParty));
+            if (rightParty == null) throw new ArgumentNullException(nameof(rightParty));
+            if (timeoutSeconds <= 0) throw new ArgumentOutOfRangeException(nameof(timeoutSeconds));
+            if (healthMultiplier <= 0 || float.IsNaN(healthMultiplier) || float.IsInfinity(healthMultiplier))
+                throw new ArgumentOutOfRangeException(nameof(healthMultiplier));
+            if (rulesVersion < 0 || rulesVersion > CurrentRulesVersion) throw new ArgumentOutOfRangeException(nameof(rulesVersion));
+            arena = new ArenaMatch(seed, timeoutSeconds, healthMultiplier, leftParty.IsBot, rightParty.IsBot, rulesVersion);
+            selectionState = seed != 0 ? seed : 0x9e3779b9u;
+            AccuracyPart.SeedAccuracy(selectionState);
+            CriticalPart.SeedCritical(selectionState);
+            RavenPartComponent.SeedRavenWounds(selectionState);
+            using (var bytes = new MemoryStream())
+            using (var writer = new BinaryWriter(bytes))
+            {
+                ArenaBattle.AddArenaParty(leftParty, heroes, false, writer);
+                ArenaBattle.AddArenaParty(rightParty, enemies, true, writer);
+                if (rulesVersion >= 11)
+                {
+                    leftPet = CompanionPart.ReadArenaCompanion(leftParty.Companion, false, writer);
+                    rightPet = CompanionPart.ReadArenaCompanion(rightParty.Companion, true, writer);
+                }
+                arena.InitialState = bytes.ToArray();
+            }
+            AurasPart.ApplyEncounterAuras(heroes);
+            AurasPart.ApplyEncounterAuras(enemies);
+            WaveNumber = 1;
+            RefreshSides();
+        }
+[System.NonSerialized] ArenaBattle arenaBattleComponent;
+internal ArenaBattle ArenaBattle => arenaBattleComponent ??= new ArenaBattle(this);
+[System.NonSerialized] AccuracyPart accuracyPartComponent;
+internal AccuracyPart AccuracyPart => accuracyPartComponent ??= new AccuracyPart(this);
+[System.NonSerialized] AllianceAurasPart allianceAurasPartComponent;
+internal AllianceAurasPart AllianceAurasPart => allianceAurasPartComponent ??= new AllianceAurasPart(this);
+[System.NonSerialized] AurasPart aurasPartComponent;
+internal AurasPart AurasPart => aurasPartComponent ??= new AurasPart(this);
+[System.NonSerialized] ChainPart chainPartComponent;
+internal ChainPart ChainPart => chainPartComponent ??= new ChainPart(this);
+[System.NonSerialized] ChecksPart checksPartComponent;
+internal ChecksPart ChecksPart => checksPartComponent ??= new ChecksPart(this);
+[System.NonSerialized] CompanionPart companionPartComponent;
+internal CompanionPart CompanionPart => companionPartComponent ??= new CompanionPart(this);
+[System.NonSerialized] CriticalPart criticalPartComponent;
+internal CriticalPart CriticalPart => criticalPartComponent ??= new CriticalPart(this);
+[System.NonSerialized] CriticalShotsPart criticalShotsPartComponent;
+internal CriticalShotsPart CriticalShotsPart => criticalShotsPartComponent ??= new CriticalShotsPart(this);
+[System.NonSerialized] DeathEffectsPart deathEffectsPartComponent;
+internal DeathEffectsPart DeathEffectsPart => deathEffectsPartComponent ??= new DeathEffectsPart(this);
+[System.NonSerialized] EnchantressVolleyPart enchantressVolleyPartComponent;
+internal EnchantressVolleyPart EnchantressVolleyPart => enchantressVolleyPartComponent ??= new EnchantressVolleyPart(this);
+[System.NonSerialized] EpisodeProjectilesPart episodeProjectilesPartComponent;
+internal EpisodeProjectilesPart EpisodeProjectilesPart => episodeProjectilesPartComponent ??= new EpisodeProjectilesPart(this);
+[System.NonSerialized] FactionAurasPart factionAurasPartComponent;
+internal FactionAurasPart FactionAurasPart => factionAurasPartComponent ??= new FactionAurasPart(this);
+[System.NonSerialized] FlamePart flamePartComponent;
+internal FlamePart FlamePart => flamePartComponent ??= new FlamePart(this);
+[System.NonSerialized] HostileAurasPart hostileAurasPartComponent;
+internal HostileAurasPart HostileAurasPart => hostileAurasPartComponent ??= new HostileAurasPart(this);
+[System.NonSerialized] JokerPart jokerPartComponent;
+internal JokerPart JokerPart => jokerPartComponent ??= new JokerPart(this);
+[System.NonSerialized] KnockbackPart knockbackPartComponent;
+internal KnockbackPart KnockbackPart => knockbackPartComponent ??= new KnockbackPart(this);
+[System.NonSerialized] LifeStealPart lifeStealPartComponent;
+internal LifeStealPart LifeStealPart => lifeStealPartComponent ??= new LifeStealPart(this);
+[System.NonSerialized] NosferatuPart nosferatuPartComponent;
+internal NosferatuPart NosferatuPart => nosferatuPartComponent ??= new NosferatuPart(this);
+[System.NonSerialized] OctopusPart octopusPartComponent;
+internal OctopusPart OctopusPart => octopusPartComponent ??= new OctopusPart(this);
+[System.NonSerialized] PeriodicPart periodicPartComponent;
+internal PeriodicPart PeriodicPart => periodicPartComponent ??= new PeriodicPart(this);
+[System.NonSerialized] PetModifiersPart petModifiersPartComponent;
+internal PetModifiersPart PetModifiersPart => petModifiersPartComponent ??= new PetModifiersPart(this);
+[System.NonSerialized] PiercingPart piercingPartComponent;
+internal PiercingPart PiercingPart => piercingPartComponent ??= new PiercingPart(this);
+[System.NonSerialized] ProjectilesPartComponent projectilesPartComponentComponent;
+internal ProjectilesPartComponent ProjectilesPartComponent => projectilesPartComponentComponent ??= new ProjectilesPartComponent(this);
+[System.NonSerialized] RavenPartComponent ravenPartComponentComponent;
+internal RavenPartComponent RavenPartComponent => ravenPartComponentComponent ??= new RavenPartComponent(this);
+[System.NonSerialized] RecoveryPart recoveryPartComponent;
+internal RecoveryPart RecoveryPart => recoveryPartComponent ??= new RecoveryPart(this);
+[System.NonSerialized] RepeatedEffectsPart repeatedEffectsPartComponent;
+internal RepeatedEffectsPart RepeatedEffectsPart => repeatedEffectsPartComponent ??= new RepeatedEffectsPart(this);
+[System.NonSerialized] ScreamerPart screamerPartComponent;
+internal ScreamerPart ScreamerPart => screamerPartComponent ??= new ScreamerPart(this);
+[System.NonSerialized] SingleLinkSpellsPart singleLinkSpellsPartComponent;
+internal SingleLinkSpellsPart SingleLinkSpellsPart => singleLinkSpellsPartComponent ??= new SingleLinkSpellsPart(this);
+[System.NonSerialized] StunningStrikesPart stunningStrikesPartComponent;
+internal StunningStrikesPart StunningStrikesPart => stunningStrikesPartComponent ??= new StunningStrikesPart(this);
+[System.NonSerialized] SummonsPart summonsPartComponent;
+internal SummonsPart SummonsPart => summonsPartComponent ??= new SummonsPart(this);
+[System.NonSerialized] TargetingPart targetingPartComponent;
+internal TargetingPart TargetingPart => targetingPartComponent ??= new TargetingPart(this);
+[System.NonSerialized] TrialsPart trialsPartComponent;
+internal TrialsPart TrialsPart => trialsPartComponent ??= new TrialsPart(this);
+[System.NonSerialized] UltimateDamageModifiersPart ultimateDamageModifiersPartComponent;
+internal UltimateDamageModifiersPart UltimateDamageModifiersPart => ultimateDamageModifiersPartComponent ??= new UltimateDamageModifiersPart(this);
+[System.NonSerialized] UltimateInjuryPart ultimateInjuryPartComponent;
+internal UltimateInjuryPart UltimateInjuryPart => ultimateInjuryPartComponent ??= new UltimateInjuryPart(this);
     }
+
+    internal struct Impact
+        {
+            public BattleFighter actor, target;
+            public FighterSkill skill;
+            public int generation, index;
+            public long due;
+            public LightBeamPath beam;
+        }
 }

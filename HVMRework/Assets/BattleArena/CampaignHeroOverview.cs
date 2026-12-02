@@ -51,7 +51,7 @@ namespace BattleArena
                     if(core.current!=CampaignGameScreen.HeroOverviewWindow || core.CampaignCollection.collectionHero!=hero.unitId) return;
                     try
                     {
-                        core.progress.ChangeHeroCompanion(hero.unitId,petId,revision);
+                        core.progress.HeroCompanionProgress.ChangeHeroCompanion(hero.unitId,petId,revision);
                         core.Back();
                     }
                     catch(InvalidOperationException error) { core.ShowError(error); }

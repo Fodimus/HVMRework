@@ -44,7 +44,7 @@ internal static class EarlyHomingChecks
                 Member(combatRolls?19:spec.owner==2?39:2,7)}};
             var other=new ArenaParty{Members=new[]{Member(1),Member(4),Member(12)}};
             if(combatRolls)other.Companion=new CampaignPetLoadout(5105,7,110,2,0,1,1,21,41);
-            Battle=BattleSession.CreateArena(catalog,right?other:party,right?party:other,seed,90,80,version);
+            Battle=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,right?other:party,right?party:other,seed,90,80,version);
             var allies=right?Battle.Enemies:Battle.Heroes;
             Actor=allies[0];Support=allies[1];Targets=right?Battle.Heroes:Battle.Enemies;
             foreach(var unit in allies.Concat(Targets))
@@ -61,21 +61,21 @@ internal static class EarlyHomingChecks
             if(spec.route=="manual")
             {
                 Actor.Energy=Actor.MaxEnergy;
-                Check(Battle.QueueArenaUltimate(100,right?1:0,Actor.UnitId),"queue "+skill);
+                Check(Battle.ArenaBattle.QueueArenaUltimate(100,right?1:0,Actor.UnitId),"queue "+skill);
             }
             Battle.EventRaised+=e=>
             {
                 if(e.Actor!=Actor || e.SkillId!=skill)return;
-                Events.Add((Battle.CurrentTick,e));
+                Events.Add((Battle.ArenaBattle.CurrentTick,e));
             };
         }
 
         internal void Until(Func<bool> condition,int maxTicks=460)
         {
-            long end=Battle.CurrentTick+maxTicks;
-            while(!condition()&&Battle.CurrentTick<end&&Battle.Status==BattleStatus.Running)
-                Battle.AdvanceArenaTo(Battle.CurrentTick+1);
-            Check(condition(),"timed out waiting for "+Skill+" at "+Battle.CurrentTick);
+            long end=Battle.ArenaBattle.CurrentTick+maxTicks;
+            while(!condition()&&Battle.ArenaBattle.CurrentTick<end&&Battle.Status==BattleStatus.Running)
+                Battle.ArenaBattle.AdvanceArenaTo(Battle.ArenaBattle.CurrentTick+1);
+            Check(condition(),"timed out waiting for "+Skill+" at "+Battle.ArenaBattle.CurrentTick);
         }
 
         internal BattleProjectile FirstShot()
@@ -92,7 +92,7 @@ internal static class EarlyHomingChecks
             var owner=new ArenaMember{UnitId=10,Level=heroLevel,Rank=rank,Stars=2,
                 Skills=learned<0?Array.Empty<ArenaSkillLevel>():new[]{new ArenaSkillLevel{SkillId=103,Level=learned}}};
             var other=new ArenaMember{UnitId=1,Level=23,Rank=1,Stars=1};
-            return BattleSession.CreateArena(catalog,new ArenaParty{Members=new[]{owner}},new ArenaParty{Members=new[]{other}},
+            return global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,new ArenaParty{Members=new[]{owner}},new ArenaParty{Members=new[]{other}},
                 177,rulesVersion:rules).Heroes[0].AutomaticAbilities.Any(a=>a.SkillId==103);
         }
         Check(LearnsSpears(21,4,21,27) && !LearnsSpears(21,4,20,27) && !LearnsSpears(20,4,-1,27) &&
@@ -100,7 +100,7 @@ internal static class EarlyHomingChecks
             "two-spear rank/initial level/version");
         foreach(var spec in Inputs)
         {
-            Check(catalog.TryGetFighter(spec.owner,out var definition) && BattleSession.IsEarlyHomingSkill(spec.skill),"owner "+spec.owner);
+            Check(catalog.TryGetFighter(spec.owner,out var definition) && global::BattleArena.Combat.ProjectilesPartComponent.IsEarlyHomingSkill(spec.skill),"owner "+spec.owner);
             var slot=definition.AssignedSkills.Single(a=>a.SkillId==spec.skill).Fields;
             Check(slot.Number("unlock")==spec.rank && slot.Number("init_level")==spec.level,"slot "+spec.skill);
             foreach(int version in new[]{26,27}) foreach(bool right in new[]{false,true})
@@ -127,7 +127,7 @@ internal static class EarlyHomingChecks
                 int places=spec.radius>0?2:1;
                 var marks=spec.second==0?new[]{spec.mark}:new[]{spec.mark,spec.second};
                 int travel=(int)Math.Ceiling(Math.Max(83,spec.gap)*30.0/spec.speed);
-                f.Battle.AdvanceArenaTo(cast.tick+marks.Last()+(version==27?travel:0));
+                f.Battle.ArenaBattle.AdvanceArenaTo(cast.tick+marks.Last()+(version==27?travel:0));
                 var launches=f.Events.Where(p=>p.e.Kind==BattleEventKind.ProjectileLaunched).ToArray();
                 var contacts=f.Events.Where(p=>p.e.Kind==BattleEventKind.Damage).ToArray();
                 Check(launches.Length==(version==27?marks.Length:0) && contacts.Length==marks.Length*places,
@@ -137,7 +137,7 @@ internal static class EarlyHomingChecks
                     long release=cast.tick+marks[i],arrival=release+(version==27?travel:0);
                     var shot=version==27?launches[i].e.Projectile:null;
                     if(shot!=null)Check(launches[i].tick==release && shot.LaunchTick==release && shot.ReleaseNumber==i+1 &&
-                        shot.IsEarlyHoming && shot.Target==cast.e.Target && shot.LaunchX==0 && shot.LaunchY==0,
+                        shot.IsEarlyHoming && shot.Target==cast.e.Target && shot.BattleSessionPiercing.LaunchX==0 && shot.BattleSessionPiercing.LaunchY==0,
                         "wrong origin or authored release "+spec.skill);
                     var landed=contacts.Where(p=>p.tick==arrival).Select(p=>p.e).ToArray();
                     Check(landed.Length==places && landed.All(e=>e.Amount>0 && e.Projectile==shot) &&
@@ -161,9 +161,9 @@ internal static class EarlyHomingChecks
                 var f=new Fixture(catalog,31,right,27,270);
                 var shot=f.FirstShot();var victim=f.Targets[0];
                 float before=victim.Health;float attackAtRelease=shot.Power;
-                f.Battle.AdvanceArenaTo(shot.LaunchTick+2);
+                f.Battle.ArenaBattle.AdvanceArenaTo(shot.LaunchTick+2);
                 float x=shot.X;victim.PositionY=90;
-                f.Battle.AdvanceArenaTo(shot.LaunchTick+3);
+                f.Battle.ArenaBattle.AdvanceArenaTo(shot.LaunchTick+3);
                 Check(shot.Y>0 && (shot.X-x)*f.Facing>0 && shot.IsFlying,"steering in X and Y");
                 if(end=="target died")victim.Health=0;
                 if(end=="target charmed")victim.CharmRemaining=60;
@@ -195,13 +195,13 @@ internal static class EarlyHomingChecks
     {
         var live=new Fixture(catalog,103,false,27,318);
         long release=live.FirstShot().LaunchTick;
-        live.Battle.AdvanceArenaTo(release+4);
+        live.Battle.ArenaBattle.AdvanceArenaTo(release+4);
         var restored=new Fixture(catalog,103,false,27,318);
-        restored.Battle.AdvanceArenaTo(release+4);
+        restored.Battle.ArenaBattle.AdvanceArenaTo(release+4);
         for(long tick=release+4;tick<=release+50;tick++)
         {
-            live.Battle.AdvanceArenaTo(tick);restored.Battle.AdvanceArenaTo(tick);
-            Check(live.Battle.ArenaStateHash()==restored.Battle.ArenaStateHash(),"cold replay tick "+tick);
+            live.Battle.ArenaBattle.AdvanceArenaTo(tick);restored.Battle.ArenaBattle.AdvanceArenaTo(tick);
+            Check(live.Battle.ArenaBattle.ArenaStateHash()==restored.Battle.ArenaBattle.ArenaStateHash(),"cold replay tick "+tick);
         }
     }
 
@@ -250,7 +250,7 @@ internal static class EarlyHomingChecks
             {
                 critical|=hit[0].e.IsCritical;normal|=!hit[0].e.IsCritical;
                 Check(slows.Length==1 && slows[0].tick==hit[0].tick && heals.Length==1 && heals[0].tick==hit[0].tick &&
-                    heals[0].e.Amount==(float)Math.Round(hit[0].e.Amount*BattleSession.LifeStealFraction(shot.LifeStealRating,100)),
+                    heals[0].e.Amount==(float)Math.Round(hit[0].e.Amount*global::BattleArena.Combat.LifeStealPart.LifeStealFraction(shot.LifeStealRating,100)),
                     "physical hit did not grant exactly its own slow and heal");
             }
         }
@@ -270,23 +270,23 @@ internal static class EarlyHomingChecks
             b.EventRaised+=e=>
             {
                 if(e.Kind==BattleEventKind.WaveStarted)
-                    Check(b.Projectiles.Count==0 && launched.All(p=>!p.Key.IsFlying),"shot leaked across waves");
-                if(!BattleSession.IsEarlyHomingSkill(e.SkillId))return;
+                    Check(b.ProjectilesPartComponent.Projectiles.Count==0 && launched.All(p=>!p.Key.IsFlying),"shot leaked across waves");
+                if(!global::BattleArena.Combat.ProjectilesPartComponent.IsEarlyHomingSkill(e.SkillId))return;
                 if(e.Kind==BattleEventKind.ProjectileLaunched)
                 {
-                    Check(e.Projectile.IsFlying && e.Projectile.LaunchTick==b.CurrentTick,"launch event not at release");
+                    Check(e.Projectile.IsFlying && e.Projectile.LaunchTick==b.ArenaBattle.CurrentTick,"launch event not at release");
                     launched.Add(e.Projectile,b.WaveNumber);
                 }
                 if(e.Kind!=BattleEventKind.Damage && e.Kind!=BattleEventKind.Miss)return;
                 Check(e.Projectile!=null && launched.TryGetValue(e.Projectile,out int wave)&&wave==b.WaveNumber &&
-                    b.CurrentTick>e.Projectile.LaunchTick && !e.Projectile.IsFlying,"early or stale campaign contact "+e.SkillId);
+                    b.ArenaBattle.CurrentTick>e.Projectile.LaunchTick && !e.Projectile.IsFlying,"early or stale campaign contact "+e.SkillId);
                 if(e.Kind!=BattleEventKind.Damage || e.Amount<=0)return;
                 contacts.Add(e.SkillId);
                 if(measured.Add(e.SkillId))
-                    Console.WriteLine($"EARLY_HOMING_CAMPAIGN stage={id} wave={b.WaveNumber} owner={e.Actor.UnitId} enemy={e.Actor.IsEnemy} skill={e.SkillId} target={e.Target.UnitId} release={e.Projectile.LaunchTick} hp_tick={b.CurrentTick} lost={e.Amount}");
+                    Console.WriteLine($"EARLY_HOMING_CAMPAIGN stage={id} wave={b.WaveNumber} owner={e.Actor.UnitId} enemy={e.Actor.IsEnemy} skill={e.SkillId} target={e.Target.UnitId} release={e.Projectile.LaunchTick} hp_tick={b.ArenaBattle.CurrentTick} lost={e.Amount}");
             };
             for(int tick=0;tick<=stage.TimeoutSeconds*30 && b.Status==BattleStatus.Running;tick++)b.Tick(1f/30);
-            Check(b.Status==BattleStatus.Victory && required.All(contacts.Contains) && !b.Projectiles.Any() &&
+            Check(b.Status==BattleStatus.Victory && required.All(contacts.Contains) && !b.ProjectilesPartComponent.Projectiles.Any() &&
                 launched.All(p=>!p.Key.IsFlying),"campaign finish/required shots on stage "+id);
         }
         Play(1,new[]{1,2,45},2,1,new[]{21,451});

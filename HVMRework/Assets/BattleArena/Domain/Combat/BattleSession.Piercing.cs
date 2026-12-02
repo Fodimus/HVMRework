@@ -4,38 +4,40 @@ using System.IO;
 
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleProjectile
+    internal sealed class BattleSessionPiercing
     {
-        public bool IsPiercing => piercingVictims != null;
-        public float LaunchX { get; private set; }
-        public float LaunchY { get; private set; }
-        public float DirectionX { get; private set; }
-        public float DirectionY { get; private set; }
-        public float FlightRange { get; private set; }
-        List<BattleFighter> piercingVictims;
+
+        readonly BattleProjectile core;
+        internal BattleSessionPiercing(BattleProjectile core) => this.core = core;
+        public bool IsPiercing => core.piercingVictims != null;
+        public float LaunchX { get; internal set; }
+        public float LaunchY { get; internal set; }
+        public float DirectionX { get; internal set; }
+        public float DirectionY { get; internal set; }
+        public float FlightRange { get; internal set; }
 
         internal void BeginPiercing()
         {
-            LaunchX = X;
-            LaunchY = Y;
-            float dx = Target.PositionX - X, dy = Target.PositionY - Y;
+            LaunchX = core.X;
+            LaunchY = core.Y;
+            float dx = core.Target.PositionX - core.X, dy = core.Target.PositionY - core.Y;
             float length = DomainMath.Sqrt(dx * dx + dy * dy);
-            DirectionX = length > 0 ? dx / length : EnemySide ? -1 : 1;
+            DirectionX = length > 0 ? dx / length : core.EnemySide ? -1 : 1;
             DirectionY = length > 0 ? dy / length : 0;
             // For the three published rows tile_distance is zero. The port uses their
             // finite cast range, measured from the actual position at release.
-            FlightRange = Ability.Number("max_range");
-            piercingVictims = new List<BattleFighter>();
+            FlightRange = core.Ability.Number("max_range");
+            core.piercingVictims = new List<BattleFighter>();
         }
 
         internal bool AdvanceStraight(long tick)
         {
-            AgeTicks = (int)(tick - LaunchTick);
-            Travelled = DomainMath.Min(FlightRange, AgeTicks * speed / BattleSession.ArenaTicksPerSecond);
-            X = LaunchX + DirectionX * Travelled;
-            Y = LaunchY + DirectionY * Travelled;
-            Progress = Travelled / FlightRange;
-            return Travelled >= FlightRange;
+            core.AgeTicks = (int)(tick - core.LaunchTick);
+            core.Travelled = DomainMath.Min(FlightRange, core.AgeTicks * core.speed / BattleSession.ArenaTicksPerSecond);
+            core.X = LaunchX + DirectionX * core.Travelled;
+            core.Y = LaunchY + DirectionY * core.Travelled;
+            core.Progress = core.Travelled / FlightRange;
+            return core.Travelled >= FlightRange;
         }
 
         // The simulation commits each fighter's position before resolving shots.
@@ -44,7 +46,7 @@ namespace BattleArena.Combat
         internal bool Crosses(BattleFighter unit, float previousTravel, out float entry)
         {
             entry = 0;
-            if (piercingVictims.Contains(unit)) return false;
+            if (core.piercingVictims.Contains(unit)) return false;
             float x = unit.PositionX - LaunchX, y = unit.PositionY - LaunchY;
             float forward = x * DirectionX + y * DirectionY;
             if (forward < 0) return false;
@@ -54,18 +56,18 @@ namespace BattleArena.Combat
             if (chordSquared < 0) return false;
             float halfChord = DomainMath.Sqrt(chordSquared);
             entry = DomainMath.Max(previousTravel, forward - halfChord);
-            return entry <= Travelled && forward + halfChord >= previousTravel;
+            return entry <= core.Travelled && forward + halfChord >= previousTravel;
         }
 
-        internal void MarkPierced(BattleFighter unit) => piercingVictims.Add(unit);
+        internal void MarkPierced(BattleFighter unit) => core.piercingVictims.Add(unit);
 
         internal void WritePiercingState(BinaryWriter writer)
         {
             writer.Write("piercing-v24");
             writer.Write(LaunchX); writer.Write(LaunchY);
             writer.Write(DirectionX); writer.Write(DirectionY); writer.Write(FlightRange);
-            writer.Write(piercingVictims.Count);
-            foreach (var unit in piercingVictims)
+            writer.Write(core.piercingVictims.Count);
+            foreach (var unit in core.piercingVictims)
             {
                 writer.Write(unit.IsEnemy); writer.Write(unit.Slot);
                 // Summoned units have a unique, monotonically allocated Slot.
@@ -74,21 +76,23 @@ namespace BattleArena.Combat
         }
     }
 
-    public sealed partial class BattleSession
+    internal sealed class PiercingPart
     {
-        internal bool UsesPiercingSpells => arena == null || arena.RulesVersion >= 24;
-        public static bool IsPiercingSpell(int skillId) => skillId == 384 || skillId == 5393 || skillId == 5612;
-        readonly List<(BattleFighter unit, float entry)> piercingContacts = new List<(BattleFighter, float)>();
 
-        bool AdvancePiercing(BattleProjectile shot)
+        readonly BattleSession core;
+        internal PiercingPart(BattleSession core) => this.core = core;
+        internal bool UsesPiercingSpells => core.arena == null || core.arena.RulesVersion >= 24;
+        public static bool IsPiercingSpell(int skillId) => skillId == 384 || skillId == 5393 || skillId == 5612;
+
+        internal bool AdvancePiercing(BattleProjectile shot)
         {
-            if (stepNumber == shot.LaunchTick) return false;
+            if (core.stepNumber == shot.LaunchTick) return false;
             float start = shot.Travelled;
-            bool arrived = shot.AdvanceStraight(stepNumber);
-            piercingContacts.Clear();
-            CollectPiercingContacts(left, shot, start);
-            CollectPiercingContacts(right, shot, start);
-            piercingContacts.Sort((a,b) =>
+            bool arrived = shot.BattleSessionPiercing.AdvanceStraight(core.stepNumber);
+            core.piercingContacts.Clear();
+            CollectPiercingContacts(core.left, shot, start);
+            CollectPiercingContacts(core.right, shot, start);
+            core.piercingContacts.Sort((a,b) =>
             {
                 int order = a.entry.CompareTo(b.entry);
                 if (order != 0) return order;
@@ -96,23 +100,23 @@ namespace BattleArena.Combat
                 if (order != 0) return order;
                 return a.unit.IsEnemy.CompareTo(b.unit.IsEnemy);
             });
-            foreach (var contact in piercingContacts)
+            foreach (var contact in core.piercingContacts)
             {
                 var unit = contact.unit;
                 if (!unit.IsAlive || unit.CombatEnemySide == shot.EnemySide) continue;
-                shot.MarkPierced(unit);
+                shot.BattleSessionPiercing.MarkPierced(unit);
                 var hit = new Impact {actor=shot.Actor, target=unit, skill=shot.Ability.Skill};
-                ApplyImpact(hit,unit,false,projectile:shot);
+                core.ApplyImpact(hit,unit,false,projectile:shot);
             }
             return arrived;
         }
 
-        void CollectPiercingContacts(List<BattleFighter> team, BattleProjectile shot, float start)
+        internal void CollectPiercingContacts(List<BattleFighter> team, BattleProjectile shot, float start)
         {
             foreach (var unit in team)
             {
-                if (unit.IsAlive && unit.CombatEnemySide != shot.EnemySide && shot.Crosses(unit,start,out float entry))
-                    piercingContacts.Add((unit,entry));
+                if (unit.IsAlive && unit.CombatEnemySide != shot.EnemySide && shot.BattleSessionPiercing.Crosses(unit,start,out float entry))
+                    core.piercingContacts.Add((unit,entry));
             }
         }
     }

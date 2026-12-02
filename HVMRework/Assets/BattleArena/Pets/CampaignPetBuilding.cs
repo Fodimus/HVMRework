@@ -39,7 +39,7 @@ namespace BattleArena
                 core.view.PetAssignmentView.ShowPetLocked(core.ProfileText(),PetCatalog.Load().OpenLevel);
                 return;
             }
-            core.progress.OpenPets();
+            core.progress.PetProgressComponent.OpenPets();
             DrawPetBuilding();
         }
 
@@ -98,7 +98,7 @@ namespace BattleArena
 
         internal void DrawPetAssignments()
         {
-            var board=core.progress.GetPetAssignmentBoard();
+            var board=core.progress.AssignmentsProgress.GetPetAssignmentBoard();
             var times=new List<long> {board.ResetsAt,board.NextKeyAt};
             foreach (var offer in board.Offers)
             {
@@ -118,17 +118,17 @@ namespace BattleArena
             int[] selected=job.Status=="open" ? petDispatchHeroes.ToArray() : job.HeroIds;
             var heroes=core.progress.Profile.heroes.Select(h=>new global::BattleArena.Presentation.PetHeroCard {
                 Id=h.unitId,Name=PetHeroName(h.unitId),Portrait=core.Portrait(h.unitId),Selected=selected.Contains(h.unitId),
-                Power=core.progress.PetAssignmentPower(new[]{h.unitId}),Busy=core.progress.PetAssignmentHeroBusy(h.unitId)
+                Power=core.progress.AssignmentsProgress.PetAssignmentPower(new[]{h.unitId}),Busy=core.progress.AssignmentsProgress.PetAssignmentHeroBusy(h.unitId)
             }).OrderByDescending(h=>h.Power).ThenBy(h=>h.Id).ToArray();
             core.view.PetAssignmentView.ShowPetDispatch(PetWallet,petNotice,job,board,PetPayout(job.Scrolls,job.Stones,job.Items),heroes,
-                core.progress.PetAssignmentPower(selected),core.progress.PetAssignmentRequirement(job.Id,selected),SelectPetTab,id=>{
+                core.progress.AssignmentsProgress.PetAssignmentPower(selected),core.progress.AssignmentsProgress.PetAssignmentRequirement(job.Id,selected),SelectPetTab,id=>{
                     if (!petDispatchHeroes.Remove(id) && petDispatchHeroes.Count<job.RequiredHeroes) petDispatchHeroes.Add(id);
                     DrawPetBuilding();
                 },()=>{
-                    petNotice=core.progress.TryStartPetAssignment(job.Id,selected) ? "Отряд отправлен." : core.progress.PetAssignmentRequirement(job.Id,selected);
+                    petNotice=core.progress.AssignmentsProgress.TryStartPetAssignment(job.Id,selected) ? "Отряд отправлен." : core.progress.AssignmentsProgress.PetAssignmentRequirement(job.Id,selected);
                     DrawPetBuilding();
                 },()=>{
-                    if (core.progress.TryClaimPetAssignment(job.Id,out var receipt))
+                    if (core.progress.AssignmentsProgress.TryClaimPetAssignment(job.Id,out var receipt))
                         petNotice="Получено · "+PetPayout(receipt.Scrolls,receipt.Stones,receipt.Items);
                     petRoom=PetRoom.Map; DrawPetBuilding();
                 });
@@ -148,12 +148,12 @@ namespace BattleArena
             const int pageSize=12;
             var profile=core.progress.Profile;
             var catalog=PetCatalog.Load();
-            var ordered=catalog.All.OrderByDescending(d=>profile.GetPet(d.Id)!=null)
+            var ordered=catalog.All.OrderByDescending(d=>profile.PlayerJourneyPetProgress.GetPet(d.Id)!=null)
                 .ThenByDescending(d=>profile.GetItemCount(d.StoneItemId)).ThenBy(d=>d.Id).ToArray();
             int pages=(ordered.Length+pageSize-1)/pageSize;
             petPage=Mathf.Clamp(petPage,0,pages-1);
             var tiles=ordered.Skip(petPage*pageSize).Take(pageSize).Select(d=>{
-                var record=profile.GetPet(d.Id);
+                var record=profile.PlayerJourneyPetProgress.GetPet(d.Id);
                 return new global::BattleArena.Presentation.PetTile {Id=d.Id,Name=d.Name,Portrait=core.Portrait(d.Id),Selected=profile.pets.activePetId==d.Id,
                     Detail=record==null ? $"Кванты {profile.GetItemCount(d.StoneItemId)} / {catalog.Star(d.InitialStars).RecruitStones}" :
                     $"{record.stars}★ · Ур. {record.level} · Ранг {record.rank}"};
@@ -181,7 +181,7 @@ namespace BattleArena
 
         internal void DrawPetDetail()
         {
-            var quote=core.progress.GetPetOptions(petId);
+            var quote=core.progress.PetProgressComponent.GetPetOptions(petId);
             var pet=quote.Record;
             bool active=core.progress.Profile.pets.activePetId==petId;
             int id=petId;
@@ -192,28 +192,28 @@ namespace BattleArena
                     switch (action)
                     {
                         case global::BattleArena.Presentation.PetAction.Recruit:
-                            PetTransaction(()=>core.progress.RecruitPet(id,revision),quote.Definition.Name+" в коллекции."); break;
+                            PetTransaction(()=>core.progress.PetProgressComponent.RecruitPet(id,revision),quote.Definition.Name+" в коллекции."); break;
                         case global::BattleArena.Presentation.PetAction.Active:
-                            PetTransaction(()=>core.progress.SelectActivePet(active ? 0 : id,revision),active ? "Выбор снят." : "Питомец выбран."); break;
+                            PetTransaction(()=>core.progress.PetProgressComponent.SelectActivePet(active ? 0 : id,revision),active ? "Выбор снят." : "Питомец выбран."); break;
                         case global::BattleArena.Presentation.PetAction.Train:
-                            PetTransaction(()=>core.progress.TrainPet(id,revision),"Опыт начислен."); break;
+                            PetTransaction(()=>core.progress.PetDevelopmentComponent.TrainPet(id,revision),"Опыт начислен."); break;
                         case global::BattleArena.Presentation.PetAction.Evolve:
                             ConfirmPetChoice("Эволюция",$"Повысить число звёзд до {pet.stars+1} за {quote.EvolutionStones} личных квантов и {quote.EvolutionGold:N0} золота?",
-                                ()=>PetTransaction(()=>core.progress.EvolvePet(id,revision),"Эволюция завершена.")); break;
+                                ()=>PetTransaction(()=>core.progress.PetDevelopmentComponent.EvolvePet(id,revision),"Эволюция завершена.")); break;
                         case global::BattleArena.Presentation.PetAction.Promote:
                             ConfirmPetChoice("Слияние",$"Потратить шесть предметов снаряжения и повысить питомца до ранга {pet.rank+1}?",
-                                ()=>PetTransaction(()=>core.progress.PromotePet(id,revision),"Ранг повышен.")); break;
+                                ()=>PetTransaction(()=>core.progress.PetDevelopmentComponent.PromotePet(id,revision),"Ранг повышен.")); break;
                         case global::BattleArena.Presentation.PetAction.TrainBond:
-                            PetTransaction(()=>core.progress.TrainPetConnection(id,revision),"Уровень связи повышен."); break;
+                            PetTransaction(()=>core.progress.PetDevelopmentComponent.TrainPetConnection(id,revision),"Уровень связи повышен."); break;
                         case global::BattleArena.Presentation.PetAction.Owners: petNotice=""; petRoom=PetRoom.Owners; DrawPetBuilding(); break;
                         case global::BattleArena.Presentation.PetAction.Skills: petNotice=""; petRoom=PetRoom.Skills; DrawPetBuilding(); break;
                     }
-                },slot=>PetTransaction(()=>core.progress.EquipPet(id,slot,revision),"Снаряжение создано."));
+                },slot=>PetTransaction(()=>core.progress.PetDevelopmentComponent.EquipPet(id,slot,revision),"Снаряжение создано."));
         }
 
         internal void DrawPetOwners()
         {
-            var quote=core.progress.GetPetOptions(petId);
+            var quote=core.progress.PetProgressComponent.GetPetOptions(petId);
             var pet=quote.Record;
             var tiles=core.progress.Profile.heroes.Where(h=>quote.Definition.CanHaveOwner(h.unitId)).Select(h=>{
                 var other=core.progress.Profile.pets.roster.Find(p=>p.ownerHeroId==h.unitId);
@@ -225,7 +225,7 @@ namespace BattleArena
                 void Apply()
                 {
                     petRoom=PetRoom.Detail;
-                    PetTransaction(()=>core.progress.BindPetOwner(quote.Definition.Id,hero,quote.Revision),
+                    PetTransaction(()=>core.progress.PetProgressComponent.BindPetOwner(quote.Definition.Id,hero,quote.Revision),
                         hero==0 ? "Связь снята." : "Хозяин · "+PetHeroName(hero));
                 }
                 if (pet.ownerHeroId==0) Apply();
@@ -237,7 +237,7 @@ namespace BattleArena
         internal void DrawPetSkills()
         {
             var def=PetCatalog.Load().Get(petId);
-            var pet=core.progress.Profile.GetPet(petId);
+            var pet=core.progress.Profile.PlayerJourneyPetProgress.GetPet(petId);
             long revision=core.progress.Profile.pets.revision;
             if (!core.fighters.TryGetFighter(petId,out var fighter)) throw new InvalidOperationException("Нет карточки питомца №"+petId);
             var cards=new global::BattleArena.Presentation.PetSkillCard[def.SkillIds.Length];
@@ -255,7 +255,7 @@ namespace BattleArena
                     string Power(int atLevel)
                     {
                         var aura=new BattleAbility(skill,fighter.AssignedSkills[3],3,atLevel);
-                        return BattleSession.TaggedPetAuraPower(loadout,fighter,aura).ToString("0.##",
+                        return global::BattleArena.Combat.CompanionPart.TaggedPetAuraPower(loadout,fighter,aura).ToString("0.##",
                             System.Globalization.CultureInfo.GetCultureInfo("ru-RU"));
                     }
                     string group=HeroSkillDetails.TagName(skill.Fields.Text("aura_tag"));
@@ -271,8 +271,8 @@ namespace BattleArena
                 };
             }
             core.view.PetCollectionView.ShowPetSkills(PetWallet,petNotice,SelectPetTab,def.Name,cards,slot=>PetTransaction(()=>{
-                if (slot==4) core.progress.TrainPetConnection(petId,revision);
-                else core.progress.TrainPetSkill(petId,slot,revision);
+                if (slot==4) core.progress.PetDevelopmentComponent.TrainPetConnection(petId,revision);
+                else core.progress.PetDevelopmentComponent.TrainPetSkill(petId,slot,revision);
             },"Уровень способности повышен."));
         }
 
@@ -287,7 +287,7 @@ namespace BattleArena
             if (!identity) return;
             try
             {
-                var history=await core.CampaignArena.OnlineClient.ArenaHistory();
+                var history=await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaHistory();
                 if (!core || core.current!=CampaignGameScreen.Pets || petRoom!=PetRoom.Spheres || request!=petRequest) return;
                 petLeague=history?.self?.league ?? 0;
                 petLeagueStatus="Лига пока не присвоена. Откройте Арену.";
@@ -307,7 +307,7 @@ namespace BattleArena
             core.view.PetCollectionView.ShowPetSpheres(PetWallet,petNotice,SelectPetTab,petLeague,ledger.summonStones,petLeagueStatus,id=>{
                 try
                 {
-                    var items=core.progress.OpenPetSphere(id,petLeague,revision);
+                    var items=core.progress.PetProgressComponent.OpenPetSphere(id,petLeague,revision);
                     var labels=items.Select(i=>{
                         var pet=PetCatalog.Load().All.FirstOrDefault(p=>p.StoneItemId==i.id);
                         return (pet?.Name ?? PetItemName(i.id))+" ×"+i.count;

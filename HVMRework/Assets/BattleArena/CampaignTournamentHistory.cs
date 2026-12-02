@@ -57,7 +57,7 @@ namespace BattleArena
                     return;
                 }
                 // Reading an old table must never call ApplyTournament, which settles the current entry and prize.
-                var archived = await core.CampaignArena.OnlineClient.TournamentCup(id);
+                var archived = await core.CampaignArena.OnlineClient.TournamentClient.TournamentCup(id);
                 if (!core.CampaignArenaNetwork.InArena(generation) || core.current != CampaignGameScreen.TournamentHistory) return;
                 if (archived?.cupId != id || (archived.status != "finished" && archived.status != "disputed") ||
                     archived.standings?.Any(s => s.guestId == core.CampaignArena.arenaGuest.id) != true)

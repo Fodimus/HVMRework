@@ -37,8 +37,8 @@ namespace BattleArena
                     Body=name+" использовал вашего героя "+hero+". Вы получаете награду.",RichText=rich,Gold=reward.gold,
                     Status=waiting ? hireMailStatus : null,CanTake=string.IsNullOrEmpty(pending) || (waiting && !syncingHireMail) });
             }
-            rows.AddRange(core.progress.Inbox(now).Select(m=>new CityInboxLetter { Key=m.id.ToString(),Title=m.title,
-                Body=m.Description(core.progress.Profile.teamLevel),CanTake=core.progress.CanTakeMail(m,now) }));
+            rows.AddRange(core.progress.CityEventProgress.Inbox(now).Select(m=>new CityInboxLetter { Key=m.id.ToString(),Title=m.title,
+                Body=m.Description(core.progress.Profile.teamLevel),CanTake=core.progress.CityEventProgress.CanTakeMail(m,now) }));
             return rows.ToArray();
         }
 
@@ -46,7 +46,7 @@ namespace BattleArena
         {
             if(key.StartsWith(HireLetterPrefix,StringComparison.Ordinal))
             {
-                if(!core.CampaignArena.OnlineClient.HasIdentity || !core.progress.ReserveHireRoyalty(key.Substring(HireLetterPrefix.Length))) return;
+                if(!core.CampaignArena.OnlineClient.HasIdentity || !core.progress.CampaignHireMailboxComponent.ReserveHireRoyalty(key.Substring(HireLetterPrefix.Length))) return;
                 core.CampaignEventNavigation.openedMail=key;
                 hireMailStatus="Проверяем выплату…";
                 nextHireMailSync=0;
@@ -54,7 +54,7 @@ namespace BattleArena
             }
             else if(int.TryParse(key,out int id))
             {
-                core.progress.TakeMail(id,core.progress.CityEventNow);
+                core.progress.CityEventProgress.TakeMail(id,core.progress.CityEventProgress.CityEventNow);
                 core.CampaignEventNavigation.openedMail=null;
             }
             core.CampaignEventNavigation.DrawCityMail();
@@ -71,19 +71,19 @@ namespace BattleArena
             {
                 if(!string.IsNullOrEmpty(pending))
                 {
-                    var receipt=await core.CampaignArena.OnlineClient.ClaimCampaignMercenaryReward(pending);
+                    var receipt=await core.CampaignArena.OnlineClient.CampaignMercenariesPart.ClaimCampaignMercenaryReward(pending);
                     if(!core) return;
                     if(receipt?.requestId!=pending) throw new InvalidOperationException("Не удалось сверить выплату.");
-                    core.progress.CollectHireRoyalty(receipt);
+                    core.progress.CampaignMercenaryProgress.CollectHireRoyalty(receipt);
                 }
-                var inbox=await core.CampaignArena.OnlineClient.CampaignMercenaryRewards();
+                var inbox=await core.CampaignArena.OnlineClient.CampaignMercenariesPart.CampaignMercenaryRewards();
                 if(!core) return;
-                core.progress.RememberHireMail(inbox.rewards);
+                core.progress.CampaignHireMailboxComponent.RememberHireMail(inbox.rewards);
                 hireMailStatus=null;
             }
             catch(GuildServiceFailure error) when(error.Code=="hire_mail_expired" || error.Code=="hire_mail_missing")
             {
-                if(core && !string.IsNullOrEmpty(pending)) core.progress.DiscardUnavailableHireLetter(pending);
+                if(core && !string.IsNullOrEmpty(pending)) core.progress.CampaignHireMailboxComponent.DiscardUnavailableHireLetter(pending);
             }
             catch(Exception)
             {
@@ -99,7 +99,7 @@ namespace BattleArena
                     if(core.current==CampaignGameScreen.City) core.CampaignEventNavigation.AddCityEventButtons();
                     if(core.current==CampaignGameScreen.CityMail)
                     {
-                        var now=core.progress.CityEventNow;
+                        var now=core.progress.CityEventProgress.CityEventNow;
                         if(!selectedMailTab && CityLetters(now).Any(m=>m.Key.StartsWith(HireLetterPrefix,StringComparison.Ordinal)))
                             core.CampaignEventNavigation.mailShowsEvents=false;
                         if(core.CampaignEventNavigation.mailFingerprint!=core.CampaignEventNavigation.InboxState(now)) core.CampaignEventNavigation.DrawCityMail();

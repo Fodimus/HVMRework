@@ -5,15 +5,18 @@ using BattleArena.Items;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class CampaignProgress
+    internal sealed class HeroEquipmentBatchComponent
     {
-        public HeroEquipmentBatch GetAvailableEquipment(int heroId) => AvailableEquipment(Profile, heroId);
 
-        private static HeroEquipmentBatch AvailableEquipment(PlayerJourney profile, int heroId)
+        readonly CampaignProgress core;
+        internal HeroEquipmentBatchComponent(CampaignProgress core) => this.core = core;
+        public HeroEquipmentBatch GetAvailableEquipment(int heroId) => AvailableEquipment(core.Profile, heroId);
+
+        internal static HeroEquipmentBatch AvailableEquipment(PlayerJourney profile, int heroId)
         {
             var hero = profile.Hero(heroId);
             var items = ItemCatalog.Load();
-            if (Pending(profile) || hero == null || !items.TryGetEquipment(heroId, hero.rank, out var row))
+            if (CampaignProgress.Pending(profile) || hero == null || !items.TryGetEquipment(heroId, hero.rank, out var row))
                 return new HeroEquipmentBatch(heroId, hero?.rank ?? 0, Array.Empty<int>(), Array.Empty<int>());
 
             var slots = new List<int>();
@@ -32,14 +35,14 @@ namespace BattleArena.Progression
             return new HeroEquipmentBatch(heroId, hero.rank, slots.ToArray(), itemIds.ToArray());
         }
 
-        private static bool CanWear(HeroProgress hero, int slot, int itemId, ItemCatalog items) =>
+        internal static bool CanWear(HeroProgress hero, int slot, int itemId, ItemCatalog items) =>
             (hero.equipment == null || slot >= hero.equipment.Length || hero.equipment[slot] == 0)
             && items.TryGetItem(itemId, out var item) && hero.level >= item.RequiredHeroLevel
             && hero.rank >= item.MinimumRank;
 
-        private static void EquipOne(PlayerJourney profile, int heroId, int slot)
+        internal static void EquipOne(PlayerJourney profile, int heroId, int slot)
         {
-            if (Pending(profile)) throw new InvalidOperationException("Экипировка меняется вне боя.");
+            if (CampaignProgress.Pending(profile)) throw new InvalidOperationException("Экипировка меняется вне боя.");
             var hero = profile.Hero(heroId);
             var catalog = ItemCatalog.Load();
             if (hero == null || !catalog.TryGetEquipment(heroId, hero.rank, out var row) || slot < 0 || slot >= row.ItemIds.Length)
@@ -53,7 +56,7 @@ namespace BattleArena.Progression
 
         public void EquipAll(int heroId, HeroEquipmentBatch expected)
         {
-            Profile = store.Change(profile =>
+            core.Profile = core.store.Change(profile =>
             {
                 var available = AvailableEquipment(profile, heroId);
                 if (expected == null || expected.HeroId != heroId || expected.Slots.Length == 0

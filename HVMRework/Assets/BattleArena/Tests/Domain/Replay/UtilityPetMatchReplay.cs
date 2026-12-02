@@ -42,7 +42,7 @@ internal static class UtilityPetMatchReplay
             if (e.Actor==null || e.Target==null) return;
             if (e.Kind==BattleEventKind.Heal && e.IsLifeSteal)
             {
-                if (lastByActor.TryGetValue(e.Actor,out var previous) && previous.Tick==session.CurrentTick &&
+                if (lastByActor.TryGetValue(e.Actor,out var previous) && previous.Tick==session.ArenaBattle.CurrentTick &&
                     previous.Skill==e.SkillId && e.Target==e.Actor)
                 {
                     previous.Heal+=e.Amount;
@@ -54,17 +54,17 @@ internal static class UtilityPetMatchReplay
             var actor=e.Actor; var target=e.Target;
             int type=(int)skill.Fields.Number("damage_type"),seat=actor.IsEnemy?1:0;
             bool magic=type==2;
-            string key=string.Join("/",session.CurrentTick,seat,actor.UnitId,target.IsEnemy,target.UnitId,e.SkillId);
+            string key=string.Join("/",session.ArenaBattle.CurrentTick,seat,actor.UnitId,target.IsEnemy,target.UnitId,e.SkillId);
             sequence.TryGetValue(key,out int index);
             sequence[key]=index+1;
             float power=actor.GetAttribute(skill.Fields.Text("plus_attr"));
             if (e.Projectile!=null) power=e.Projectile.Power;
             string tag=testPets[seat]==5160?"hunter":"unholy";
-            var hit=new Contact{Key=key+"/"+index,Tick=session.CurrentTick,Actor=actor.UnitId,Target=target.UnitId,
+            var hit=new Contact{Key=key+"/"+index,Tick=session.ArenaBattle.CurrentTick,Actor=actor.UnitId,Target=target.UnitId,
                 Seat=seat,Skill=e.SkillId,DamageType=type,Critical=e.IsCritical,Power=power,Damage=e.Amount,After=target.Health,
                 Tagged=actor.Definition.UnitFields.Texts.Any(f=>f.key.StartsWith("tags[",StringComparison.Ordinal) && f.value==tag),
                 OnOriginalSide=actor.CombatEnemySide==actor.IsEnemy,
-                PetPower=session.PetAuraStrength(seat==1),
+                PetPower=session.CompanionPart.PetAuraStrength(seat==1),
                 StatBonus=actor.GetAlliedAuraBonus(testPets[seat]==5160?"IGNORE_MAGIC_RESISTANCE":"VAMPIREV"),
                 Defense=target.GetAttribute(magic?"MAGIC_RESISTANCE":"PHYSICAL_ARMOR"),
                 Penetration=e.Projectile?.Penetration??actor.GetAttribute(magic?"IGNORE_MAGIC_RESISTANCE":"PHYSICAL_ARMOR_PENETRATION"),
@@ -79,11 +79,11 @@ internal static class UtilityPetMatchReplay
             for (int seat=0;seat<2;seat++)
             {
                 int command=(int)tape[turn][seat];
-                if (command!=0) session.QueueArenaUltimate(30L*turn+1,seat,command);
+                if (command!=0) session.ArenaBattle.QueueArenaUltimate(30L*turn+1,seat,command);
             }
-            session.AdvanceArenaTo(30L*(turn+1));
+            session.ArenaBattle.AdvanceArenaTo(30L*(turn+1));
         }
-        trace.Hash=session.ArenaStateHash();
+        trace.Hash=session.ArenaBattle.ArenaStateHash();
         return trace;
     }
 
@@ -103,7 +103,7 @@ internal static class UtilityPetMatchReplay
             version==22 && pets.OrderBy(x=>x).SequenceEqual(new[]{0,5103})),"projected active squad "+id);
         Trace Replay(ArenaParty[] sides)
         {
-            var sim=BattleSession.CreateArena(catalog,sides[0],sides[1],(uint)match["seed"],
+            var sim=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,sides[0],sides[1],(uint)match["seed"],
                 match.Value<int?>("timeoutSeconds")??90,rulesVersion:version);
             return Observe(sim,catalog,(JArray)match["turns"],pets);
         }

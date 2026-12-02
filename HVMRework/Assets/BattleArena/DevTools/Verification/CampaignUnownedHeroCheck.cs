@@ -12,13 +12,16 @@ using BattleArena.Infrastructure;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignUnownedHeroCheck
     {
-        void PrepareUnownedHeroes()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignUnownedHeroCheck(CampaignPlayerCheck core) => this.core = core;
+        internal void PrepareUnownedHeroes()
         {
-            if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
+            if (File.Exists(Path.Combine(core.folder,"campaign-v1.json"))) return;
             var rules=HeroCollectionRules.Load();
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
+            ProfileStores.OpenJourney(core.folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.coins=0;
                 p.introductoryBattleWon=true;
@@ -35,48 +38,48 @@ namespace BattleArena.Verification
             });
         }
 
-        IEnumerator UnownedHeroesScenario()
+        internal IEnumerator UnownedHeroesScenario()
         {
             var rules=HeroCollectionRules.Load();
-            yield return AwaitButton("Collection");
-            Click("Collection"); yield return null;
-            if (checkMode=="unowned-heroes")
+            yield return CampaignPlayerCheck.AwaitButton("Collection");
+            CampaignPlayerCheck.Click("Collection"); yield return null;
+            if (core.checkMode=="unowned-heroes")
             {
-                Click("CollectionHero5"); yield return null;
-                Require(GameObject.Find("CollectionHero/Window/OpeningStars").GetComponent<Text>().text.Contains("1") &&
+                CampaignPlayerCheck.Click("CollectionHero5"); yield return null;
+                CampaignPlayerCheck.Require(GameObject.Find("CollectionHero/Window/OpeningStars").GetComponent<Text>().text.Contains("1") &&
                     GameObject.Find("CollectionHero/Window/Quanta").GetComponent<Text>().text=="0/10" &&
-                    !ButtonNamed("HeroSlot0") && !ButtonNamed("PurchaseHero") && ButtonNamed("QuestSource"),
+                    !CampaignPlayerCheck.ButtonNamed("HeroSlot0") && !CampaignPlayerCheck.ButtonNamed("PurchaseHero") && CampaignPlayerCheck.ButtonNamed("QuestSource"),
                     "Unowned hero must show real opening threshold, no equip slots and no purchase.");
                 yield return new WaitForSecondsRealtime(.35f);
-                Capture("unowned-hero-skills.png");
-                Click("UnownedInfoTab"); yield return null;
-                Require(GameObject.Find("HeroSummary").GetComponent<Text>().text.Contains("Ряд"),"Missing read-only hero summary.");
-                Click("UnownedRunesTab"); yield return null;
-                Require(GameObject.Find("HeroUnownedRuneTree").GetComponent<RawImage>().texture,"Missing original rune tree.");
-                Click("QuestSource"); yield return null;
-                Require(GameObject.Find("StoneSources"),"Fragment button did not open sources.");
-                Click("Back"); yield return null;
-                Require(!ButtonNamed("HeroSlot0") && ButtonNamed("UnownedInfoTab"),"Lost selected unowned hero on return.");
-                Click("Back"); yield return null;
+                core.Capture("unowned-hero-skills.png");
+                CampaignPlayerCheck.Click("UnownedInfoTab"); yield return null;
+                CampaignPlayerCheck.Require(GameObject.Find("HeroSummary").GetComponent<Text>().text.Contains("Ряд"),"Missing read-only hero summary.");
+                CampaignPlayerCheck.Click("UnownedRunesTab"); yield return null;
+                CampaignPlayerCheck.Require(GameObject.Find("HeroUnownedRuneTree").GetComponent<RawImage>().texture,"Missing original rune tree.");
+                CampaignPlayerCheck.Click("QuestSource"); yield return null;
+                CampaignPlayerCheck.Require(GameObject.Find("StoneSources"),"Fragment button did not open sources.");
+                CampaignPlayerCheck.Click("Back"); yield return null;
+                CampaignPlayerCheck.Require(!CampaignPlayerCheck.ButtonNamed("HeroSlot0") && CampaignPlayerCheck.ButtonNamed("UnownedInfoTab"),"Lost selected unowned hero on return.");
+                CampaignPlayerCheck.Click("Back"); yield return null;
                 foreach(int id in new[]{3,666})
                 {
-                    Click("CollectionHero"+id); yield return null;
-                    Require(GameObject.Find("SummonedHero") && !ButtonNamed("PurchaseHero"),"Roster did not recruit in one tap.");
-                    Click("HeroSheetClose"); yield return null;
-                    Require(ButtonNamed("HeroStats"),"Summon receipt did not return to the owned card.");
-                    Click("Back"); yield return null;
+                    CampaignPlayerCheck.Click("CollectionHero"+id); yield return null;
+                    CampaignPlayerCheck.Require(GameObject.Find("SummonedHero") && !CampaignPlayerCheck.ButtonNamed("PurchaseHero"),"Roster did not recruit in one tap.");
+                    CampaignPlayerCheck.Click("HeroSheetClose"); yield return null;
+                    CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("HeroStats"),"Summon receipt did not return to the owned card.");
+                    CampaignPlayerCheck.Click("Back"); yield return null;
                 }
             }
             foreach(int id in new[]{3,666})
             {
-                Require(rules.TryGetSummon(id,out var price) && price.GoldRequired==0 && Saved().coins==0 &&
-                    Saved().heroes.Count(h=>h.unitId==id)==1 && Saved().Hero(id).stars==price.TargetStars &&
-                    Saved().GetItemCount(price.SoulStoneId)==2, "Fragment-only receipt or post-restart wallet mismatch "+id);
-                Click("CollectionHero"+id); yield return null;
-                Require(ButtonNamed("HeroStats") && !ButtonNamed("PurchaseHero"),"Owned hero offered a duplicate summon.");
-                Click("Back"); yield return null;
+                CampaignPlayerCheck.Require(rules.TryGetSummon(id,out var price) && price.GoldRequired==0 && core.Saved().coins==0 &&
+                    core.Saved().heroes.Count(h=>h.unitId==id)==1 && core.Saved().Hero(id).stars==price.TargetStars &&
+                    core.Saved().GetItemCount(price.SoulStoneId)==2, "Fragment-only receipt or post-restart wallet mismatch "+id);
+                CampaignPlayerCheck.Click("CollectionHero"+id); yield return null;
+                CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("HeroStats") && !CampaignPlayerCheck.ButtonNamed("PurchaseHero"),"Owned hero offered a duplicate summon.");
+                CampaignPlayerCheck.Click("Back"); yield return null;
             }
-            Click("Back"); yield return AwaitButton("Collection");
+            CampaignPlayerCheck.Click("Back"); yield return CampaignPlayerCheck.AwaitButton("Collection");
         }
     }
 }

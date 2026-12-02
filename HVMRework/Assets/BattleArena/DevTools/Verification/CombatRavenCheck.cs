@@ -24,7 +24,7 @@ namespace BattleArena.Verification
                 bird.Skills = new[] {new ArenaSkillLevel { SkillId = skill, Level = level }};
                 var attackers = Party(bird, Hero(45, 1, 21));
                 var defenders = Party(Hero(1, 1, targetLevel), Hero(2, 1, targetLevel), Hero(8, 1, targetLevel));
-                Match = BattleSession.CreateArena(FighterCatalog.Load(), right ? defenders : attackers,
+                Match = global::BattleArena.Combat.ArenaBattle.CreateArena(FighterCatalog.Load(), right ? defenders : attackers,
                     right ? attackers : defenders, seed, healthMultiplier: 10);
                 Raven = (right ? Match.Enemies : Match.Heroes)[0];
                 Targets = right ? Match.Heroes : Match.Enemies;
@@ -39,7 +39,7 @@ namespace BattleArena.Verification
                 var ability = Raven.AutomaticAbilities.Single(a => a.SkillId == skill);
                 Require(ability.CooldownRemaining == (skill == 42 ? 6 : 9) && ability.Number("cd") == 12, "published cooldowns");
                 foreach (var a in Raven.AutomaticAbilities) a.CooldownRemaining = a == ability ? 0 : 100;
-                Match.EventRaised += e => { if (e.Actor == Raven && e.SkillId == skill) Trace.Add((Match.CurrentTick, e)); };
+                Match.EventRaised += e => { if (e.Actor == Raven && e.SkillId == skill) Trace.Add((Match.ArenaBattle.CurrentTick, e)); };
             }
             public (long tick, BattleEvent e)[] Events(BattleEventKind kind) => Trace.Where(x => x.e.Kind == kind).ToArray();
         }
@@ -49,7 +49,7 @@ namespace BattleArena.Verification
             var catalog = FighterCatalog.Load();
             var opposition = Party(Hero(2, 1, 21));
             BattleSession Duel(int rank, int level, int rules) =>
-                BattleSession.CreateArena(catalog, Party(Hero(4, rank, level)), opposition, 42, 90, 3, rules);
+                global::BattleArena.Combat.ArenaBattle.CreateArena(catalog, Party(Hero(4, rank, level)), opposition, 42, 90, 3, rules);
             bool Has(int rank, int level, int id) => Duel(rank, level, 2).Heroes[0].AutomaticAbilities.Any(a => a.SkillId == id);
             Require(!Has(1, 42, 42) && Has(2, 1, 42) && !Has(3, 42, 43) && !Has(4, 20, 43) && Has(4, 21, 43),
                 "rank and initial skill-level thresholds");
@@ -57,7 +57,7 @@ namespace BattleArena.Verification
             {
                 var old = Duel(4, 32, rules);
                 Require(old.Heroes[0].AutomaticAbilities.All(a => a.SkillId != 42 && a.SkillId != 43) &&
-                    old.ArenaStateHash() == "419020eecd545c678102f0e5591d5f03dd23799cdc724e6ef7e17f2d9f800ba7", "prior Raven checksum");
+                    old.ArenaBattle.ArenaStateHash() == "419020eecd545c678102f0e5591d5f03dd23799cdc724e6ef7e17f2d9f800ba7", "prior Raven checksum");
             }
             float flock = 0, flame = 0;
             foreach (bool right in new[] { false, true })
@@ -66,12 +66,12 @@ namespace BattleArena.Verification
                 var replay = new Fight(42, right, level: 3);
                 for (int tick = 1; tick <= 120; tick++)
                 {
-                    f.Match.AdvanceArenaTo(tick);
-                    if (tick == 80) replay.Match.AdvanceArenaTo(80);
-                    if (tick == 80) Require(replay.Match.ArenaStateHash() == f.Match.ArenaStateHash(), "pending flock checkpoint");
+                    f.Match.ArenaBattle.AdvanceArenaTo(tick);
+                    if (tick == 80) replay.Match.ArenaBattle.AdvanceArenaTo(80);
+                    if (tick == 80) Require(replay.Match.ArenaBattle.ArenaStateHash() == f.Match.ArenaBattle.ArenaStateHash(), "pending flock checkpoint");
                 }
-                replay.Match.AdvanceArenaTo(120);
-                Require(f.Match.ArenaStateHash() == replay.Match.ArenaStateHash(), "restored flock");
+                replay.Match.ArenaBattle.AdvanceArenaTo(120);
+                Require(f.Match.ArenaBattle.ArenaStateHash() == replay.Match.ArenaBattle.ArenaStateHash(), "restored flock");
                 var strikes = f.Events(BattleEventKind.Damage);
                 Require(strikes.Select(h => h.tick).SequenceEqual(new long[] {25, 70, 115}) &&
                     strikes.All(h => h.e.Target == f.Targets[0]), "flock timing and single living nearest recipient");
@@ -82,7 +82,7 @@ namespace BattleArena.Verification
                 foreach (uint seed in new uint[] {1,2,3,4,5,6,7,8})
                 {
                     var g = new Fight(43, right, seed);
-                    g.Match.AdvanceArenaTo(23);
+                    g.Match.ArenaBattle.AdvanceArenaTo(23);
                     var chosen = g.Events(BattleEventKind.Attack).Single().e.Target;
                     var damage = g.Events(BattleEventKind.Damage).Single();
                     var stun = g.Events(BattleEventKind.Stun).Single();
@@ -91,34 +91,34 @@ namespace BattleArena.Verification
                     Require(damage.tick == 23 && damage.e.Target == chosen && damage.e.Amount == flame &&
                         stun.tick == 23 && stun.e.Target == chosen && Math.Abs(stun.e.Amount - .3f) < .0001f,
                         "selected random enemy, flame damage and guaranteed stun");
-                    g.Match.AdvanceArenaTo(33);
+                    g.Match.ArenaBattle.AdvanceArenaTo(33);
                     Require(chosen.StunRemaining == 0, "flame stun duration");
                 }
                 Require(random.Count > 1, "random choice always picked the same enemy");
             }
             var resisted = new Fight(43, targetLevel: 22);
-            resisted.Match.AdvanceArenaTo(25);
+            resisted.Match.ArenaBattle.AdvanceArenaTo(25);
             Require(resisted.Events(BattleEventKind.Damage).Length == 1 && resisted.Events(BattleEventKind.Stun).Length == 0,
                 "above guaranteed level gets damage");
             var dead = new Fight(42);
             dead.Targets[0].Health = 1;
-            dead.Match.AdvanceArenaTo(120);
+            dead.Match.ArenaBattle.AdvanceArenaTo(120);
             Require(dead.Events(BattleEventKind.Damage).Single().e.Amount == 1 && dead.Events(BattleEventKind.Death).Length == 1,
                 "lethal contact stopped the flock without jumping to a replacement");
             var canceled = new Fight(42);
-            canceled.Match.AdvanceArenaTo(10);
+            canceled.Match.ArenaBattle.AdvanceArenaTo(10);
             canceled.Targets[0].CharmRemaining = 5;
-            canceled.Match.AdvanceArenaTo(120);
+            canceled.Match.ArenaBattle.AdvanceArenaTo(120);
             Require(canceled.Events(BattleEventKind.Damage).Length == 0, "target became an ally before first contact");
             var lostCaster = new Fight(42);
-            lostCaster.Match.AdvanceArenaTo(26);
+            lostCaster.Match.ArenaBattle.AdvanceArenaTo(26);
             lostCaster.Raven.Health = 0;
-            lostCaster.Match.AdvanceArenaTo(120);
+            lostCaster.Match.ArenaBattle.AdvanceArenaTo(120);
             Require(lostCaster.Events(BattleEventKind.Damage).Length == 1, "pending flock after caster death");
             var missed = new Fight(43);
-            missed.Match.AdvanceArenaTo(2);
+            missed.Match.ArenaBattle.AdvanceArenaTo(2);
             missed.Events(BattleEventKind.Attack).Single().e.Target.Health = 0;
-            missed.Match.AdvanceArenaTo(25);
+            missed.Match.ArenaBattle.AdvanceArenaTo(25);
             Require(missed.Events(BattleEventKind.Damage).Length == 0 && missed.Events(BattleEventKind.Stun).Length == 0,
                 "flame struck a dead target");
             Debug.Log($"RAVEN_COMBAT flock3={flock} ticks=25,70,115 flame21={flame} stun=0.3");

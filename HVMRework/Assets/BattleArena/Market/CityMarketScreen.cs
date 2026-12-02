@@ -45,7 +45,7 @@ namespace BattleArena
             confirmingMarket=false;
             int generation=++marketGeneration;
             int league=isArena ? marketArenaLeague : 0;
-            var stock=core.progress.GetCityMarket(kind,league);
+            var stock=core.progress.CityMarketProgress.GetCityMarket(kind,league);
             var profile=core.progress.Profile;
             var catalog=CityMarketCatalog.Load(kind);
             string title=isArena ? "Магазин Арены" : "Рынок";
@@ -61,7 +61,7 @@ namespace BattleArena
             }
             long now=core.progress.UnixNow;
             long next=catalog.NextReset(Math.Max(stock.period,now));
-            int refreshCost=CampaignProgress.CityMarketRefreshCost(stock,now,kind);
+            int refreshCost=global::BattleArena.Progression.CityMarketProgress.CityMarketRefreshCost(stock,now,kind);
             string reset=DateTimeOffset.FromUnixTimeSeconds(next).ToString("HH:mm")+" UTC";
             var cards=stock.offers.Select(offer=>
             {
@@ -72,7 +72,7 @@ namespace BattleArena
                     icon=core.Portrait(hero.UnitId);
                 return new CityMarketCard { Offer=offer, Name=item.Category==4 ? $"Кванты «{item.Name}»" : item.Name,
                     Owned=profile.GetItemCount(item.Id), Icon=icon,
-                    LeagueLocked=offer.requiredArenaLeague>league, Affordable=profile.MarketBalance(offer.currency)>=offer.total };
+                    LeagueLocked=offer.requiredArenaLeague>league, Affordable=profile.CityMarketProgressComponent.MarketBalance(offer.currency)>=offer.total };
             }).ToArray();
             core.view.CityMarketView.ShowMarket(title,wallet,reset,notice,cards,refreshCost,card=>
             {
@@ -83,7 +83,7 @@ namespace BattleArena
                     if (!confirmingMarket || core.current!=marketScreen || generation!=marketGeneration) return;
                     try
                     {
-                        bool bought=core.progress.BuyCityMarketOffer(stock.batch,card.Offer.slot,kind,league);
+                        bool bought=core.progress.CityMarketProgress.BuyCityMarketOffer(stock.batch,card.Offer.slot,kind,league);
                         if (bought) core.CampaignAudio.audioPlayer.Interface("purchase_item");
                         DrawCityMarket(kind,bought ? $"Получено: {card.Name} ×{card.Offer.quantity}." : "Товар уже куплен.");
                     }
@@ -96,7 +96,7 @@ namespace BattleArena
                 core.view.CityMarketView.ConfirmMarketRefresh(title,wallet,refreshCost,profile.gems>=refreshCost,()=>
                 {
                     if (!confirmingMarket || core.current!=marketScreen || generation!=marketGeneration) return;
-                    try { core.progress.RefreshCityMarket(stock.batch,refreshCost,kind,league); DrawCityMarket(kind,"Ассортимент обновлён."); }
+                    try { core.progress.CityMarketProgress.RefreshCityMarket(stock.batch,refreshCost,kind,league); DrawCityMarket(kind,"Ассортимент обновлён."); }
                     catch(InvalidOperationException e) { DrawCityMarket(kind,e.Message); }
                 });
             });

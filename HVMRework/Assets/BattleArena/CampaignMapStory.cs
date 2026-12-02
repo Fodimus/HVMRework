@@ -23,7 +23,7 @@ namespace BattleArena
         internal void ShowBookOnMap()
         {
             int page = core.progress.Profile.forbiddenBookIntroduction;
-            if (page < 1 || core.progress.SecretMissionSecondsLeft<=0) return;
+            if (page < 1 || core.progress.CampaignMapStoryComponent.SecretMissionSecondsLeft<=0) return;
             bool onChapter = core.current == CampaignGameScreen.Campaign;
             if (page>=4 && core.progress.Profile.forbiddenBookOpenWindow==2)
             {
@@ -37,7 +37,7 @@ namespace BattleArena
             }
             if (page >= 5)
             {
-                core.view.EpisodeMapPart.AddSecretMissionShortcut(core.progress.SecretMissionSecondsLeft,()=>OpenSecretMission(onChapter));
+                core.view.EpisodeMapPart.AddSecretMissionShortcut(core.progress.CampaignMapStoryComponent.SecretMissionSecondsLeft,()=>OpenSecretMission(onChapter));
                 return;
             }
             if (page == 4)
@@ -49,7 +49,7 @@ namespace BattleArena
             core.view.EpisodeModalPart.ShowMapStoryLine(page == 2, ForbiddenBookDialogue[page-1], () =>
             {
                 if (core.current != CampaignGameScreen.MapStory || core.progress.Profile.forbiddenBookIntroduction != page) return;
-                core.progress.AcknowledgeBookIntroduction(page);
+                core.progress.CampaignMapStoryComponent.AcknowledgeBookIntroduction(page);
                 if (page == 3) core.view.EpisodeModalPart.CloseEpisodeModal();
                 core.current = onChapter ? CampaignGameScreen.Campaign : CampaignGameScreen.World;
                 ShowBookOnMap();
@@ -58,19 +58,19 @@ namespace BattleArena
 
         internal void OpenSecretMission(bool onChapter)
         {
-            if (core.progress.SecretMissionSecondsLeft<=0)
+            if (core.progress.CampaignMapStoryComponent.SecretMissionSecondsLeft<=0)
             {
                 if (onChapter) core.ShowCampaign(); else core.CampaignNavigation.ShowWorldMap();
                 return;
             }
             bookOnChapter=onChapter;
-            core.progress.RememberBookWindow(1);
+            core.progress.CampaignMapStoryComponent.RememberBookWindow(1);
             core.current = CampaignGameScreen.SecretMission;
-            core.view.SecretMissionPart.ShowSecretMission(core.progress.SecretMissionStars, core.progress.Profile.HasBookReward,
+            core.view.SecretMissionPart.ShowSecretMission(core.progress.CampaignMapStoryComponent.SecretMissionStars, core.progress.Profile.PlayerJourneyCampaignMapStory.HasBookReward,
                 () =>
                 {
                     if (core.current != CampaignGameScreen.SecretMission) return;
-                    core.progress.RememberBookWindow(0);
+                    core.progress.CampaignMapStoryComponent.RememberBookWindow(0);
                     if (onChapter) core.ShowCampaign(); else core.CampaignNavigation.ShowWorldMap();
                 },
                 chapter =>
@@ -81,7 +81,7 @@ namespace BattleArena
                 threshold =>
                 {
                     if (core.current != CampaignGameScreen.SecretMission) return;
-                    var receipt=core.progress.ClaimBookReward(threshold);
+                    var receipt=core.progress.CampaignMapStoryComponent.ClaimBookReward(threshold);
                     void Return()
                     {
                         if (onChapter) core.DrawChapterMap(); else core.CampaignNavigation.DrawWorldMap();
@@ -94,18 +94,18 @@ namespace BattleArena
 
         internal void OpenSecretReader(bool onChapter,int chapter)
         {
-            if (core.progress.SecretMissionSecondsLeft<=0)
+            if (core.progress.CampaignMapStoryComponent.SecretMissionSecondsLeft<=0)
             {
                 if (onChapter) core.ShowCampaign(); else core.CampaignNavigation.ShowWorldMap();
                 return;
             }
             bookOnChapter=onChapter;
-            int readable=StoryBookCatalog.Load().CanOpen(chapter,core.progress.SecretMissionStars)?chapter:1;
-            core.progress.RememberBookWindow(2,readable);
+            int readable=StoryBookCatalog.Load().CanOpen(chapter,core.progress.CampaignMapStoryComponent.SecretMissionStars)?chapter:1;
+            core.progress.CampaignMapStoryComponent.RememberBookWindow(2,readable);
             core.current=CampaignGameScreen.SecretBook;
-            core.view.SecretBookPart.ShowSecretBook(readable,core.progress.SecretMissionStars,turned=>
+            core.view.SecretBookPart.ShowSecretBook(readable,core.progress.CampaignMapStoryComponent.SecretMissionStars,turned=>
             {
-                if (core.current==CampaignGameScreen.SecretBook) core.progress.RememberBookWindow(2,turned);
+                if (core.current==CampaignGameScreen.SecretBook) core.progress.CampaignMapStoryComponent.RememberBookWindow(2,turned);
             },CloseSecretReader);
         }
 
@@ -133,7 +133,7 @@ namespace BattleArena
             }
             if (Time.unscaledTime<nextBookClock || core.progress.Profile.forbiddenBookStartedAt<=0) return;
             nextBookClock=Time.unscaledTime+1f;
-            long remaining=core.progress.SecretMissionSecondsLeft;
+            long remaining=core.progress.CampaignMapStoryComponent.SecretMissionSecondsLeft;
             if (core.current is CampaignGameScreen.World or CampaignGameScreen.Campaign) core.view.EpisodeMapPart.UpdateSecretMissionShortcut(remaining);
             else if (remaining==0 && (core.current is CampaignGameScreen.SecretMission or CampaignGameScreen.SecretBook
                 || (core.current==CampaignGameScreen.MapStory && (core.progress.Profile.forbiddenBookIntroduction is >= 1 and <= 3))))
@@ -154,8 +154,8 @@ namespace BattleArena
             core.view.EpisodeModalPart.ShowMapStoryLine(line == 0, text, () =>
             {
                 if (core.current != CampaignGameScreen.MapStory || core.progress.Profile.sideIntroductionLinesRead != line) return;
-                core.progress.AcknowledgeSideIntroduction(line);
-                if (core.progress.HasSideIntroduction) ShowSideIntroduction();
+                core.progress.CampaignMapStoryComponent.AcknowledgeSideIntroduction(line);
+                if (core.progress.CampaignMapStoryComponent.HasSideIntroduction) ShowSideIntroduction();
                 else
                 {
                     core.view.EpisodeModalPart.CloseEpisodeModal();

@@ -24,24 +24,24 @@ namespace BattleArena.Editor
                 var game = ProfileStores.OpenProgress(catalog,path);
                 const int well = 20001, mine = 20002;
                 var rule = PortalEconomy.For(well);
-                Refuses(() => game.EnterTimePortal(well));
+                Refuses(() => game.TimePortalProgress.EnterTimePortal(well));
                 store.Change(p => p.teamLevel = 14);
-                var ticket = game.EnterTimePortal(well);
-                if (game.EnterTimePortal(well).token != ticket.token) throw new Exception("Duplicate portal entry.");
-                Refuses(() => game.EnterTimePortal(mine));
-                Refuses(() => game.FinishTimePortal(mine,ticket.token,true));
-                Refuses(() => game.FinishTimePortal(well,Guid.NewGuid().ToString("N"),true));
+                var ticket = game.TimePortalProgress.EnterTimePortal(well);
+                if (game.TimePortalProgress.EnterTimePortal(well).token != ticket.token) throw new Exception("Duplicate portal entry.");
+                Refuses(() => game.TimePortalProgress.EnterTimePortal(mine));
+                Refuses(() => game.TimePortalProgress.FinishTimePortal(mine,ticket.token,true));
+                Refuses(() => game.TimePortalProgress.FinishTimePortal(well,Guid.NewGuid().ToString("N"),true));
                 game = ProfileStores.OpenProgress(catalog,path);
                 using (IslandRules.UseVerificationDay(20787))
                 {
-                    if (game.EnterTimePortal(well).token!=ticket.token) throw new Exception("Midnight lost the active ticket.");
-                    game.FinishTimePortal(well,ticket.token,true);
-                    Refuses(()=>game.FinishTimePortal(well,ticket.token,true));
-                    if (CampaignProgress.RemainingPortalWins(game.Profile,rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now))!=rule.DailyWins)
+                    if (game.TimePortalProgress.EnterTimePortal(well).token!=ticket.token) throw new Exception("Midnight lost the active ticket.");
+                    game.TimePortalProgress.FinishTimePortal(well,ticket.token,true);
+                    Refuses(()=>game.TimePortalProgress.FinishTimePortal(well,ticket.token,true));
+                    if (global::BattleArena.Progression.TimePortalProgress.RemainingPortalWins(game.Profile,rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now))!=rule.DailyWins)
                         throw new Exception("Sunday's attempt consumed Monday's limit.");
-                    for(int i=0;i<2;i++) {var next=game.EnterTimePortal(well);game.FinishTimePortal(well,next.token,true);}
-                    Refuses(()=>game.EnterTimePortal(well));
-                    Refuses(()=>game.EnterTimePortal(mine));
+                    for(int i=0;i<2;i++) {var next=game.TimePortalProgress.EnterTimePortal(well);game.TimePortalProgress.FinishTimePortal(well,next.token,true);}
+                    Refuses(()=>game.TimePortalProgress.EnterTimePortal(well));
+                    Refuses(()=>game.TimePortalProgress.EnterTimePortal(mine));
                 }
                 var p=game.Profile;
                 if(p.GetItemCount(169)<30 || p.GetItemCount(169)>36 || p.GetItemCount(218)<6 || p.GetItemCount(218)>12 ||

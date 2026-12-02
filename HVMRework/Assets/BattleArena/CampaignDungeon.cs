@@ -43,7 +43,7 @@ namespace BattleArena
 
         internal void ShowDungeon()
         {
-            dungeonMilestonePage=Math.Max(0,(core.progress.Profile.DungeonFloorNumber-1)/3);
+            dungeonMilestonePage=Math.Max(0,(core.progress.Profile.DungeonProgressComponent.DungeonFloorNumber-1)/3);
             DrawDungeonHub("");
         }
 
@@ -59,14 +59,14 @@ namespace BattleArena
                 if (!catalog.TryGetMilestone(n,out var rewards) || rewards.Length==0) continue;
                 milestones.Add(new DungeonMilestoneCard {Floor=n,
                     Rewards=string.Join(", ",rewards.Select(DungeonRewardLabel)),
-                    Icon=DungeonRewardIcon(rewards[0]),Ready=n<=p.DungeonClearedThrough,Claimed=p.DungeonMilestoneClaimed(n)});
+                    Icon=DungeonRewardIcon(rewards[0]),Ready=n<=p.DungeonProgressComponent.DungeonClearedThrough,Claimed=p.DungeonProgressComponent.DungeonMilestoneClaimed(n)});
             }
             int pages=(milestones.Count+2)/3;
             dungeonMilestonePage=Mathf.Clamp(dungeonMilestonePage,0,Math.Max(0,pages-1));
-            core.view.DungeonView.ShowDungeonHub(DungeonWalletText(),p.dungeonCoins,p.DungeonFloorNumber,
-                catalog.TryGetFloor(p.DungeonFloorNumber,out _),p.dungeon?.floorCleared==true,p.teamLevel>=catalog.RequiredTeamLevel,
+            core.view.DungeonView.ShowDungeonHub(DungeonWalletText(),p.dungeonCoins,p.DungeonProgressComponent.DungeonFloorNumber,
+                catalog.TryGetFloor(p.DungeonProgressComponent.DungeonFloorNumber,out _),p.dungeon?.floorCleared==true,p.teamLevel>=catalog.RequiredTeamLevel,
                 catalog.RequiredTeamLevel,milestones.Skip(dungeonMilestonePage*3).Take(3).ToArray(),dungeonMilestonePage,pages,notice,
-                p.DungeonSelectedTeam.Select(core.Portrait).ToArray());
+                p.DungeonProgressComponent.DungeonSelectedTeam.Select(core.Portrait).ToArray());
         }
 
         internal 
@@ -107,7 +107,7 @@ namespace BattleArena
         {
             var p=core.progress.Profile;
             var catalog=DungeonCatalog.Load();
-            if (p.teamLevel<catalog.RequiredTeamLevel || !catalog.TryGetFloor(p.DungeonFloorNumber,out var floor) ||
+            if (p.teamLevel<catalog.RequiredTeamLevel || !catalog.TryGetFloor(p.DungeonProgressComponent.DungeonFloorNumber,out var floor) ||
                 p.dungeon?.floorCleared==true) { ShowDungeon(); return; }
             var entries=floor.Stage.Waves[0].Enemies;
             var used=new bool[entries.Length];
@@ -138,15 +138,15 @@ namespace BattleArena
             var p=core.progress.Profile;
             var catalog=DungeonCatalog.Load();
             if (p.teamLevel<catalog.RequiredTeamLevel || p.dungeon?.floorCleared==true ||
-                !catalog.TryGetFloor(p.DungeonFloorNumber,out var floor)) { ShowDungeon(); return; }
+                !catalog.TryGetFloor(p.DungeonProgressComponent.DungeonFloorNumber,out var floor)) { ShowDungeon(); return; }
             core.current=CampaignGameScreen.DungeonSquad;
             dungeonResetOpen=false;
             core.stage=floor.Stage;
-            var team=p.DungeonSelectedTeam;
+            var team=p.DungeonProgressComponent.DungeonSelectedTeam;
             var cards=core.SquadCards(p);
             foreach(var hero in cards) hero.Selected=Array.IndexOf(team,hero.Id)>=0;
-            var hp=cards.Select(h=>p.DungeonHeroHealthFraction(h.Id)).ToArray();
-            var mp=cards.Select(h=>p.DungeonHeroEnergy(h.Id)).ToArray();
+            var hp=cards.Select(h=>p.DungeonProgressComponent.DungeonHeroHealthFraction(h.Id)).ToArray();
+            var mp=cards.Select(h=>p.DungeonProgressComponent.DungeonHeroEnergy(h.Id)).ToArray();
             bool hasLosses=p.dungeon?.enemyHealth?.Length>0 || hp.Any(h=>h<1) || mp.Any(e=>e>0);
             core.view.DungeonView.ShowDungeonRoster(DungeonWalletText(),floor.Number,cards,hp,mp,floor.EnergyCost,
                 team.Length>0 && p.energy>=floor.EnergyCost,hasLosses);
@@ -155,14 +155,14 @@ namespace BattleArena
         internal void ToggleDungeonHero(int id)
         {
             var p=core.progress.Profile;
-            if (core.current!=CampaignGameScreen.DungeonSquad || dungeonResetOpen || p.DungeonHeroHealthFraction(id)<=0) return;
-            var team=p.DungeonSelectedTeam.ToList();
+            if (core.current!=CampaignGameScreen.DungeonSquad || dungeonResetOpen || p.DungeonProgressComponent.DungeonHeroHealthFraction(id)<=0) return;
+            var team=p.DungeonProgressComponent.DungeonSelectedTeam.ToList();
             if (!team.Remove(id))
             {
                 if (team.Count>=5) return;
                 team.Add(id);
             }
-            try { core.progress.SelectDungeonTeam(team); ShowDungeonSquad(); }
+            try { core.progress.DungeonProgress.SelectDungeonTeam(team); ShowDungeonSquad(); }
             catch (InvalidOperationException error) { DrawDungeonHub(error.Message); }
         }
 
@@ -171,15 +171,15 @@ namespace BattleArena
             if (core.current!=CampaignGameScreen.DungeonSquad || dungeonResetOpen) return;
             var p=core.progress.Profile;
             dungeonResetOpen=true;
-            int price=core.progress.DungeonResetCost;
-            core.view.DungeonView.ShowDungeonResetPrompt(DungeonWalletText(),p.DungeonFloorNumber,p.DungeonRevision,
-                price,p.gems>=price,core.progress.DungeonNextFreeResetUnix);
+            int price=core.progress.DungeonProgress.DungeonResetCost;
+            core.view.DungeonView.ShowDungeonResetPrompt(DungeonWalletText(),p.DungeonProgressComponent.DungeonFloorNumber,p.DungeonProgressComponent.DungeonRevision,
+                price,p.gems>=price,core.progress.DungeonProgress.DungeonNextFreeResetUnix);
         }
 
         internal void ResetDungeonTeam(int floor,int revision,int price)
         {
             if (core.current!=CampaignGameScreen.DungeonSquad || !dungeonResetOpen) return;
-            try { core.progress.ResetDungeonFloor(floor,revision,price); ShowDungeonSquad(); }
+            try { core.progress.DungeonProgress.ResetDungeonFloor(floor,revision,price); ShowDungeonSquad(); }
             catch (InvalidOperationException error) { DrawDungeonHub(error.Message); }
         }
 
@@ -198,7 +198,7 @@ namespace BattleArena
             var defenders=core.stage.Waves.SelectMany(w=>w.Enemies)
                 .Select(e=>core.battle.Enemies.First(f=>!f.IsSummon && f.Slot==e.Slot && f.UnitId==e.UnitId)).ToArray();
             var allies=ticket.team.Select(id=>core.battle.Heroes.First(f=>!f.IsSummon && f.UnitId==id)).ToArray();
-            dungeonResult=core.progress.FinishDungeon(ticket.stageId,core.attemptToken,won,
+            dungeonResult=core.progress.DungeonProgress.FinishDungeon(ticket.stageId,core.attemptToken,won,
                 defenders.Select(f=>f.Health).ToArray(),defenders.Select(f=>f.MaxHealth).ToArray(),
                 allies.Select(f=>f.Health).ToArray(),allies.Select(f=>f.MaxHealth).ToArray(),allies.Select(f=>f.Energy).ToArray());
             if (won && core.CampaignArena.OnlineClient.HasIdentity) core.CampaignDungeonLeaderboard.PublishDungeonVictory().Forget();
@@ -220,7 +220,7 @@ namespace BattleArena
             var p=core.progress.Profile;
             var ledger=p.dungeon;
             var catalog=DungeonCatalog.Load();
-            if (ledger?.floorCleared!=true || !catalog.TryGetFloor(p.DungeonFloorNumber,out var floor)) { ShowDungeon(); return; }
+            if (ledger?.floorCleared!=true || !catalog.TryGetFloor(p.DungeonProgressComponent.DungeonFloorNumber,out var floor)) { ShowDungeon(); return; }
             int opened=ledger.OpenedChestCount;
             int nextPrice=opened<floor.ChestPrices.Length?floor.ChestPrices[opened]:-1;
             var cards=new DungeonChestCard[3];
@@ -242,21 +242,21 @@ namespace BattleArena
         internal void OpenDungeonChest(int floor,int index,int opened)
         {
             if (core.current!=CampaignGameScreen.DungeonChests) return;
-            try { var reward=core.progress.OpenDungeonChest(floor,index,opened); ShowDungeonChests("Получено · "+DungeonRewardLabel(reward)); }
+            try { var reward=core.progress.DungeonProgress.OpenDungeonChest(floor,index,opened); ShowDungeonChests("Получено · "+DungeonRewardLabel(reward)); }
             catch (InvalidOperationException error) { ShowDungeonChests(error.Message); }
         }
 
         internal void AdvanceDungeonFloor(int floor)
         {
             if (core.current!=CampaignGameScreen.DungeonChests) return;
-            try { core.progress.AdvanceDungeon(floor); dungeonMilestonePage=Math.Max(0,(floor-1)/3); DrawDungeonHub(""); }
+            try { core.progress.DungeonProgress.AdvanceDungeon(floor); dungeonMilestonePage=Math.Max(0,(floor-1)/3); DrawDungeonHub(""); }
             catch (InvalidOperationException error) { ShowDungeonChests(error.Message); }
         }
 
         internal void ClaimDungeonFloorMilestone(int floor)
         {
             if (core.current!=CampaignGameScreen.Dungeon) return;
-            try { var prizes=core.progress.ClaimDungeonMilestone(floor); DrawDungeonHub("Получено · "+string.Join(", ",prizes.Select(DungeonRewardLabel))); }
+            try { var prizes=core.progress.DungeonProgress.ClaimDungeonMilestone(floor); DrawDungeonHub("Получено · "+string.Join(", ",prizes.Select(DungeonRewardLabel))); }
             catch (InvalidOperationException error) { DrawDungeonHub(error.Message); }
         }
 

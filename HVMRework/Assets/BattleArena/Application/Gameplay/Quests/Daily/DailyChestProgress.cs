@@ -38,58 +38,63 @@ namespace BattleArena.Progression
                 ? p.dailyQuests.claimed.Distinct().Count(marked.Contains) : 0;
     }
 
-    public sealed partial class PlayerJourney
+    internal sealed class DailyChestProgressComponent
     {
-        public DailyChestLedger dailyChests;
+
+        readonly PlayerJourney core;
+        internal DailyChestProgressComponent(PlayerJourney core) => this.core = core;
 
         internal bool EnsureDailyChestDay(long day)
         {
-            if (dailyQuests != null && dailyQuests.utcDay > day) return false;
-            if (dailyChests != null && dailyChests.setId > 0)
+            if (core.dailyQuests != null && core.dailyQuests.utcDay > day) return false;
+            if (core.dailyChests != null && core.dailyChests.setId > 0)
             {
-                if (dailyChests.utcDay > day) return false;
-                if (dailyChests.utcDay == day) return true;
+                if (core.dailyChests.utcDay > day) return false;
+                if (core.dailyChests.utcDay == day) return true;
             }
             // A migrated profile can still contain its level just before the first daily claim.
-            int level = teamLevel;
-            if (dailyQuests?.utcDay == day && dailyQuests.claimed?.Count > 0)
+            int level = core.teamLevel;
+            if (core.dailyQuests?.utcDay == day && core.dailyQuests.claimed?.Count > 0)
             {
-                int firstId = dailyQuests.claimed[0];
-                var recorded = dailyQuests.claimLevels?.Find(r => r.questId == firstId && r.teamLevel > 0);
+                int firstId = core.dailyQuests.claimed[0];
+                var recorded = core.dailyQuests.claimLevels?.Find(r => r.questId == firstId && r.teamLevel > 0);
                 if (recorded != null) level = recorded.teamLevel;
             }
-            dailyChests = new DailyChestLedger { utcDay = day, setId = DailyChestCatalog.Load().AtLevel(level).Id,
+            core.dailyChests = new DailyChestLedger { utcDay = day, setId = DailyChestCatalog.Load().AtLevel(level).Id,
                 lootSeed = Guid.NewGuid().GetHashCode(), receipts = new List<DailyChestReceipt>() };
             return true;
         }
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class DailyChestProgress
     {
-        void LoadDailyChestDay(long day)
+
+        readonly CampaignProgress core;
+        internal DailyChestProgress(CampaignProgress core) => this.core = core;
+        internal void LoadDailyChestDay(long day)
         {
-            Profile = store.Load();
-            if (Profile.dailyQuests != null && Profile.dailyQuests.utcDay > day) return;
-            if (Profile.dailyChests == null || Profile.dailyChests.setId == 0 || Profile.dailyChests.utcDay < day)
-                Profile = store.Change(p => p.EnsureDailyChestDay(day));
+            core.Profile = core.store.Load();
+            if (core.Profile.dailyQuests != null && core.Profile.dailyQuests.utcDay > day) return;
+            if (core.Profile.dailyChests == null || core.Profile.dailyChests.setId == 0 || core.Profile.dailyChests.utcDay < day)
+                core.Profile = core.store.Change(p => p.DailyChestProgressComponent.EnsureDailyChestDay(day));
         }
 
         public DailyChestBoard GetDailyChestBoard()
         {
-            long day = CurrentQuestDay;
+            long day = core.DailyQuestProgress.CurrentQuestDay;
             LoadDailyChestDay(day);
             var catalog = DailyChestCatalog.Load();
-            var ledger = Profile.dailyChests;
+            var ledger = core.Profile.dailyChests;
             bool current = ledger != null && ledger.setId > 0 && ledger.utcDay == day &&
-                (Profile.dailyQuests == null || Profile.dailyQuests.utcDay <= day);
-            var set = current ? catalog.ById(ledger.setId) : catalog.AtLevel(Profile.teamLevel);
-            int points = current ? catalog.Points(Profile, day) : 0;
+                (core.Profile.dailyQuests == null || core.Profile.dailyQuests.utcDay <= day);
+            var set = current ? catalog.ById(ledger.setId) : catalog.AtLevel(core.Profile.teamLevel);
+            int points = current ? catalog.Points(core.Profile, day) : 0;
             var receipts = current && ledger.receipts != null ? ledger.receipts.ToArray() : Array.Empty<DailyChestReceipt>();
             var milestones = set.Entries.Select(e =>
             {
                 bool claimed = receipts.Any(r => r.slot == e.Slot);
                 return new DailyChestMilestone { Slot = e.Slot, Target = e.Target, ChestId = e.ChestId, Claimed = claimed,
-                    Claimable = current && !claimed && points >= e.Target && !Pending(Profile) };
+                    Claimable = current && !claimed && points >= e.Target && !CampaignProgress.Pending(core.Profile) };
             }).ToArray();
             return new DailyChestBoard { Day = day, Points = points, SetId = set.Id, Milestones = milestones, Receipts = receipts };
         }
@@ -97,10 +102,10 @@ namespace BattleArena.Progression
         public DailyChestReceipt ClaimDailyChest(int slot, long expectedDay)
         {
             DailyChestReceipt receipt = null;
-            Profile = store.Change(p =>
+            core.Profile = core.store.Change(p =>
             {
-                long day = CurrentQuestDay;
-                if (day != expectedDay || !p.EnsureDailyChestDay(day))
+                long day = core.DailyQuestProgress.CurrentQuestDay;
+                if (day != expectedDay || !p.DailyChestProgressComponent.EnsureDailyChestDay(day))
                     throw new InvalidOperationException("Изменилась дата. Откройте ежедневные задания заново.");
                 var ledger = p.dailyChests;
                 receipt = ledger.receipts?.Find(r => r.slot == slot);
@@ -108,13 +113,13 @@ namespace BattleArena.Progression
                 var catalog = DailyChestCatalog.Load();
                 var entry = Array.Find(catalog.ById(ledger.setId).Entries, e => e.Slot == slot);
                 if (entry == null) throw new InvalidOperationException("Такого сундука нет на сегодняшней шкале.");
-                if (Pending(p)) throw new InvalidOperationException("Сначала завершите текущий бой.");
+                if (CampaignProgress.Pending(p)) throw new InvalidOperationException("Сначала завершите текущий бой.");
                 if (catalog.Points(p, day) < entry.Target)
                     throw new InvalidOperationException("Получите больше наград ежедневных заданий.");
-                long secondOfDay = UnixNow % 86400L;
+                long secondOfDay = core.UnixNow % 86400L;
                 var rewards = BossRaidChestCatalog.Load().Roll(entry.ChestId, checked(day * 86400L + secondOfDay),
                     new System.Random(unchecked(ledger.lootSeed * 397 ^ slot)));
-                p.GrantChestLoot(rewards);
+                p.BossRaidChestOpeningComponent.GrantChestLoot(rewards);
                 receipt = new DailyChestReceipt { day = day, slot = slot, setId = ledger.setId, chestId = entry.ChestId,
                     level = 1, rewards = rewards };
                 (ledger.receipts ??= new List<DailyChestReceipt>()).Add(receipt);

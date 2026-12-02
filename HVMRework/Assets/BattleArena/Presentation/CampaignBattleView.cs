@@ -165,7 +165,7 @@ namespace BattleArena.Presentation
             bool newEnemies = newBattle || drawnWave!=page.Wave || !Matches(hostile,enemies);
             if(newAllies) BuildTeam(allied,allies,true,page.FirstEpisode);
             else if (drawnWave != page.Wave)
-                foreach (var token in allied) token.Figure?.ResetTravel();
+                foreach (var token in allied) token.Figure?.CampaignViewActorMotion.ResetTravel();
             if(newEnemies) BuildTeam(hostile,enemies,false);
             if(newAllies || newEnemies) core.BattleFigureAnimation.ReleaseUnusedFigureSheets(false);
             drawnWave=page.Wave;
@@ -244,7 +244,7 @@ namespace BattleArena.Presentation
                     firstEpisodeLook || unit.StarterCostume);
                 // Wave opponents are already standing when the camera reaches them.
                 // A separate birth clip belongs to an actual in-battle summon.
-                if (unit.SummonInstance!=0 && unit.Health>0) figure?.PlayReaction("birth");
+                if (unit.SummonInstance!=0 && unit.Health>0) figure?.CampaignViewActorMotion.PlayReaction("birth");
                 RawImage photo=null;
                 if(figure==null)
                 {
@@ -359,7 +359,7 @@ namespace BattleArena.Presentation
             if (core.screenType != "Battle" || index < 0 || index >= team.Count) return;
             var token = team[index];
             // Units in one simulation lane can share an exact coordinate; stagger their footprints.
-            token.Figure?.ObservePosition(worldX,worldY,lift);
+            token.Figure?.CampaignViewActorMotion.ObservePosition(worldX,worldY,lift);
             // Summons enter beside their owner; the appended roster index is not another formation row.
             float depth = token.FormationIndex / 2;
             token.DesiredX = Mathf.Clamp(720 + worldX * 1.38f + (isAlly ? -1 : 1) * (29 + 43*depth), 103, 1337);

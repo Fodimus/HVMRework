@@ -5,92 +5,95 @@ using UnityEngine;
 
 namespace BattleArena.Verification
 {
-    public sealed partial class CampaignPlayerCheck
+    internal sealed class CampaignToArenaCheck
     {
-        IEnumerator CampaignToArena()
+
+        readonly CampaignPlayerCheck core;
+        internal CampaignToArenaCheck(CampaignPlayerCheck core) => this.core = core;
+        internal IEnumerator CampaignToArena()
         {
             Application.runInBackground=true;
-            yield return AwaitButton("Arena");
-            int first=Enumerable.Range(9,8).FirstOrDefault(id=>!Saved().completedStages.Contains(id));
+            yield return CampaignPlayerCheck.AwaitButton("Arena");
+            int first=Enumerable.Range(9,8).FirstOrDefault(id=>!core.Saved().completedStages.Contains(id));
             int losses=0;
             for(int stage=first;stage>0 && stage<=16;stage++)
             {
-                Click("Arena");
+                CampaignPlayerCheck.Click("Arena");
                 yield return null;
-                Require((ButtonNamed("ArenaTrain") != null) == (Saved().teamLevel >= BattleArena.Arena.Training.ArenaTrainingCatalog.Load().RequiredTeamLevel),
+                CampaignPlayerCheck.Require((CampaignPlayerCheck.ButtonNamed("ArenaTrain") != null) == (core.Saved().teamLevel >= BattleArena.Arena.Training.ArenaTrainingCatalog.Load().RequiredTeamLevel),
                     "Training gate differs from the team's level at episode "+stage);
-                Click("Back");
+                CampaignPlayerCheck.Click("Back");
                 yield return null;
-                Click("Skills");
+                CampaignPlayerCheck.Click("Skills");
                 yield return null;
                 for(int round=0;round<3;round++)
                     foreach(int id in new[]{1,45,4,2})
                     {
-                        Click("SkillHero"+id);
+                        CampaignPlayerCheck.Click("SkillHero"+id);
                         yield return null;
-                        if(ButtonNamed("Train0")) { Click("Train0"); yield return null; }
+                        if(CampaignPlayerCheck.ButtonNamed("Train0")) { CampaignPlayerCheck.Click("Train0"); yield return null; }
                     }
-                Click("Back");
+                CampaignPlayerCheck.Click("Back");
                 yield return null;
-                Click("Inventory");
+                CampaignPlayerCheck.Click("Inventory");
                 yield return null;
-                foreach(int id in Saved().team)
+                foreach(int id in core.Saved().team)
                 {
-                    Click("EquipHero"+id);
+                    CampaignPlayerCheck.Click("EquipHero"+id);
                     yield return null;
-                    if(ButtonNamed("EquipAll"))
+                    if(CampaignPlayerCheck.ButtonNamed("EquipAll"))
                     {
-                        Click("EquipAll");
+                        CampaignPlayerCheck.Click("EquipAll");
                         yield return null;
-                        Click("ConfirmEquipAll");
+                        CampaignPlayerCheck.Click("ConfirmEquipAll");
                         yield return null;
                     }
-                    if(ButtonNamed("Promote"))
+                    if(CampaignPlayerCheck.ButtonNamed("Promote"))
                     {
-                        Click("Promote");
+                        CampaignPlayerCheck.Click("Promote");
                         yield return null;
-                        Click("RankContinue");
+                        CampaignPlayerCheck.Click("RankContinue");
                         yield return null;
                     }
                 }
-                Click("Back");
+                CampaignPlayerCheck.Click("Back");
                 yield return null;
                 int encounter=losses%2==1?stage-1:stage;
-                Click("Stage"+encounter);
+                CampaignPlayerCheck.Click("Stage"+encounter);
                 yield return null;
                 if (encounter == 2)
                 {
-                    Click("EpisodeSelectSquad");
-                    yield return AwaitButton("StartBattle");
+                    CampaignPlayerCheck.Click("EpisodeSelectSquad");
+                    yield return CampaignPlayerCheck.AwaitButton("StartBattle");
                 }
-                Click("StartBattle");
+                CampaignPlayerCheck.Click("StartBattle");
                 yield return null;
                 Time.timeScale=7;
                 float deadline=Time.realtimeSinceStartup+90f;
-                var team=Saved().team;
-                while(!ButtonNamed("Campaign") && Time.realtimeSinceStartup<deadline)
+                var team=core.Saved().team;
+                while(!CampaignPlayerCheck.ButtonNamed("Campaign") && Time.realtimeSinceStartup<deadline)
                 {
                     foreach(int heroId in team)
-                        if(ButtonNamed("Ultimate"+heroId)) Click("Ultimate"+heroId);
+                        if(CampaignPlayerCheck.ButtonNamed("Ultimate"+heroId)) CampaignPlayerCheck.Click("Ultimate"+heroId);
                     yield return null;
                 }
                 Time.timeScale=1;
-                bool cleared=Saved().completedStages.Contains(stage);
+                bool cleared=core.Saved().completedStages.Contains(stage);
                 if(!cleared) Debug.Log("CAMPAIGN_ARENA_PATH retry "+stage+" after "+encounter);
-                Click("Campaign");
+                CampaignPlayerCheck.Click("Campaign");
                 yield return null;
-                while(ButtonNamed("AcceptTeamReward")) { AcceptEarnedTeamReward(); yield return null; }
+                while(CampaignPlayerCheck.ButtonNamed("AcceptTeamReward")) { core.CampaignQuestPlayerCheck.AcceptEarnedTeamReward(); yield return null; }
                 if(!cleared)
                 {
-                    Require(++losses<=10,"Campaign squad could not clear stage "+stage);
+                    CampaignPlayerCheck.Require(++losses<=10,"Campaign squad could not clear stage "+stage);
                     stage--;
                 }
                 else losses=0;
             }
-            Click("Arena");
+            CampaignPlayerCheck.Click("Arena");
             yield return null;
-            Require(ButtonNamed("ArenaTrain"),"Training did not open at the end of stage 16.");
-            Capture("arena-campaign-entry.png");
+            CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("ArenaTrain"),"Training did not open at the end of stage 16.");
+            core.Capture("arena-campaign-entry.png");
         }
     }
 }

@@ -6,11 +6,14 @@ using BattleArena.Progression;
 using UnityEngine;
 namespace BattleArena.Progression
 {
-    public sealed partial class CampaignProgress
+    internal sealed class CampaignQuestBattleDialogueComponent
     {
+
+        readonly CampaignProgress core;
+        internal CampaignQuestBattleDialogueComponent(CampaignProgress core) => this.core = core;
         internal void ReadQuestBattleLine(string token,int stageId,int expectedPage)
         {
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
                 var ticket=p.attempt;
                 if (ticket?.Kind==StageAttemptKind.Campaign && ticket.stageId==stageId && ticket.token==token

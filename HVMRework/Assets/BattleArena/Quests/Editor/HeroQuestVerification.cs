@@ -19,7 +19,7 @@ namespace BattleArena.Quests.Editor
             try
             {
                 var service = ProfileStores.OpenProgress(campaign, directory);
-                var start = service.GetCampaignQuests();
+                var start = service.CampaignQuestProgress.GetCampaignQuests();
                 Check(start.Single(q => q.Id == 22001).Progress == 3 && start.Single(q => q.Id == 25001).Progress == 0,
                     "Starter roster and white ranks");
                 var seed = ProfileStores.OpenJourney(directory, () => throw new InvalidOperationException("Profile missing"));
@@ -38,15 +38,15 @@ namespace BattleArena.Quests.Editor
                     thunder.trainedSkills.Add(new LearnedSkill { skillId = advanced.SkillId, level = (int)initial });
                 });
                 service = ProfileStores.OpenProgress(campaign, directory);
-                Check(service.GetCampaignQuests().Single(q => q.Id == 3001).Progress == 4, "Legacy purchase recovery");
+                Check(service.CampaignQuestProgress.GetCampaignQuests().Single(q => q.Id == 3001).Progress == 4, "Legacy purchase recovery");
                 service.Train(1, 0);
-                Check(service.GetCampaignQuests().Single(q => q.Id == 3001).Progress == 5, "First purchase after migration");
+                Check(service.CampaignQuestProgress.GetCampaignQuests().Single(q => q.Id == 3001).Progress == 5, "First purchase after migration");
                 service.Train(1, 0);
-                Check(service.GetCampaignQuests().Single(q => q.Id == 3001).Claimable, "Six purchases");
+                Check(service.CampaignQuestProgress.GetCampaignQuests().Single(q => q.Id == 3001).Claimable, "Six purchases");
                 long gems = service.Profile.gems;
                 var stale = ProfileStores.OpenProgress(campaign, directory);
-                Check(service.ClaimCampaignQuest(3001).Claimed && service.Profile.gems == gems + 60, "Gem award");
-                Check(stale.ClaimCampaignQuest(3001).Claimed && stale.Profile.gems == gems + 60, "Duplicate gem grant");
+                Check(service.CampaignQuestProgress.ClaimCampaignQuest(3001).Claimed && service.Profile.gems == gems + 60, "Gem award");
+                Check(stale.CampaignQuestProgress.ClaimCampaignQuest(3001).Claimed && stale.Profile.gems == gems + 60, "Duplicate gem grant");
 
                 seed.Change(p =>
                 {
@@ -57,14 +57,14 @@ namespace BattleArena.Quests.Editor
                     p.attempt = new StageAttempt { team = new[] { 1 }, stageId = 1, token = "quest-test" };
                 });
                 service = ProfileStores.OpenProgress(campaign, directory);
-                Check(!service.GetCampaignQuests().Single(q => q.Id == 25001).Claimable, "Reward during a pending battle");
+                Check(!service.CampaignQuestProgress.GetCampaignQuests().Single(q => q.Id == 25001).Claimable, "Reward during a pending battle");
                 seed.Change(p => p.attempt = null);
                 var itemCount = service.Profile.items.FirstOrDefault(i => i.id == 169)?.count ?? 0;
-                Check(service.ClaimCampaignQuest(22001).Claimed, "Six unique heroes");
+                Check(service.CampaignQuestProgress.ClaimCampaignQuest(22001).Claimed, "Six unique heroes");
                 Check(service.Profile.items.Single(i => i.id == 169).count == itemCount + 10, "Potion reward");
                 long gold = service.Profile.coins;
-                Check(service.ClaimCampaignQuest(25001).Claimed && service.Profile.coins == gold + 3000, "Five green heroes");
-                var next = ProfileStores.OpenProgress(campaign, directory).GetCampaignQuests();
+                Check(service.CampaignQuestProgress.ClaimCampaignQuest(25001).Claimed && service.Profile.coins == gold + 3000, "Five green heroes");
+                var next = ProfileStores.OpenProgress(campaign, directory).CampaignQuestProgress.GetCampaignQuests();
                 Check(next.Single(q => q.Id == 22002).Progress == 6 && !next.Single(q => q.Id == 22002).Claimable,
                     "Next roster threshold");
                 Check(next.Single(q => q.Id == 25002).Claimable, "Heroes above the requested rank count");

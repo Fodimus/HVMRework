@@ -7,42 +7,34 @@ using UnityEngine;
 namespace BattleArena.Progression
 {
 
-    public sealed partial class PlayerJourney
+    internal sealed class PlayerJourneyCampaignMapStory
     {
-        // The two pages of the conversation after the starter rune use separate checkpoints.
-        public int sideIntroductionLinesRead;
-        public long forbiddenBookStartedAt;
-        public int forbiddenBookIntroduction;
-        public int forbiddenBookOpenWindow;
-        public int forbiddenBookChapter;
-        public bool forbiddenBookFirstRewardClaimed;
-        public bool forbiddenBookGoldClaimed;
-        public List<int> forbiddenBookClaimedMilestones;
-        public List<BookChestReceipt> forbiddenBookChests;
+
+        readonly PlayerJourney core;
+        internal PlayerJourneyCampaignMapStory(PlayerJourney core) => this.core = core;
 
         public bool HasBookReward(int stars) =>
-            (stars == 3 && forbiddenBookFirstRewardClaimed) || (stars == 12 && forbiddenBookGoldClaimed)
-            || forbiddenBookClaimedMilestones?.Contains(stars) == true;
+            (stars == 3 && core.forbiddenBookFirstRewardClaimed) || (stars == 12 && core.forbiddenBookGoldClaimed)
+            || core.forbiddenBookClaimedMilestones?.Contains(stars) == true;
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class CampaignMapStoryComponent
     {
-        internal const int ForbiddenBookItem = 100022;
-        // The fresh guest sees "2д. 23ч." immediately after receiving the book.
-        // 72 hours is the offline approximation of the unpublished action length.
-        const long ForbiddenBookSeconds = 72 * 60 * 60;
-        long BookSecondsLeft(PlayerJourney player)
+
+        readonly CampaignProgress core;
+        internal CampaignMapStoryComponent(CampaignProgress core) => this.core = core;
+        internal long BookSecondsLeft(PlayerJourney player)
         {
             if (player.forbiddenBookStartedAt <= 0) return 0;
-            long age=Math.Max(0,UnixNow-player.forbiddenBookStartedAt);
-            return Math.Max(0,ForbiddenBookSeconds-age);
+            long age=Math.Max(0,core.UnixNow-player.forbiddenBookStartedAt);
+            return Math.Max(0,CampaignProgress.ForbiddenBookSeconds-age);
         }
 
-        public long SecretMissionSecondsLeft => BookSecondsLeft(Profile);
-        public bool HasSideIntroduction => CanReadSideIntroduction(Profile);
-        public bool HasBookIntroduction => (Profile.forbiddenBookIntroduction is >= 1 and <= 4) && SecretMissionSecondsLeft>0;
-        public bool HasOpenBookWindow => (Profile.forbiddenBookOpenWindow is 1 or 2) && SecretMissionSecondsLeft>0;
-        public int SecretMissionStars => Profile.completedStages.Distinct().Sum(Profile.BestStageStars);
+        public long SecretMissionSecondsLeft => BookSecondsLeft(core.Profile);
+        public bool HasSideIntroduction => CanReadSideIntroduction(core.Profile);
+        public bool HasBookIntroduction => (core.Profile.forbiddenBookIntroduction is >= 1 and <= 4) && SecretMissionSecondsLeft>0;
+        public bool HasOpenBookWindow => (core.Profile.forbiddenBookOpenWindow is 1 or 2) && SecretMissionSecondsLeft>0;
+        public int SecretMissionStars => core.Profile.completedStages.Distinct().Sum(core.Profile.CampaignStageStars.BestStageStars);
 
         internal void StartForbiddenBook(PlayerJourney player, StageOutcome outcome)
         {
@@ -52,18 +44,18 @@ namespace BattleArena.Progression
             if (player.forbiddenBookStartedAt != 0 || player.sideIntroductionLinesRead != 2
                 || !player.introductoryBattleWon || player.teamLevel != 1
                 || player.completedStages.Count != 2 || !player.completedStages.Contains(1)) return;
-            if (player.GetItemCount(ForbiddenBookItem) == 0)
+            if (player.GetItemCount(CampaignProgress.ForbiddenBookItem) == 0)
             {
-                player.AddItem(ForbiddenBookItem, 1);
-                outcome.Items.Add(new ItemQuantity { id = ForbiddenBookItem, count = 1 });
+                player.AddItem(CampaignProgress.ForbiddenBookItem, 1);
+                outcome.Items.Add(new ItemQuantity { id = CampaignProgress.ForbiddenBookItem, count = 1 });
             }
-            player.forbiddenBookStartedAt = UnixNow;
+            player.forbiddenBookStartedAt = core.UnixNow;
             player.forbiddenBookIntroduction = 1;
         }
 
         public void AcknowledgeBookIntroduction(int expectedPage)
         {
-            Profile = store.Change(player =>
+            core.Profile = core.store.Change(player =>
             {
                 if (expectedPage is >= 1 and <= 4 && player.forbiddenBookIntroduction == expectedPage)
                     player.forbiddenBookIntroduction++;
@@ -72,13 +64,13 @@ namespace BattleArena.Progression
 
         public void RememberBookWindow(int window,int chapter=0)
         {
-            if (Profile.forbiddenBookOpenWindow==window && (chapter==0 || Profile.forbiddenBookChapter==chapter)
-                && !(window==0 && Profile.forbiddenBookIntroduction==4)) return;
-            Profile=store.Change(player=>
+            if (core.Profile.forbiddenBookOpenWindow==window && (chapter==0 || core.Profile.forbiddenBookChapter==chapter)
+                && !(window==0 && core.Profile.forbiddenBookIntroduction==4)) return;
+            core.Profile=core.store.Change(player=>
             {
                 if (window==2 && chapter>0)
                 {
-                    int stars=player.completedStages.Distinct().Sum(player.BestStageStars);
+                    int stars=player.completedStages.Distinct().Sum(player.CampaignStageStars.BestStageStars);
                     if (!StoryBookCatalog.Load().CanOpen(chapter,stars) || BookSecondsLeft(player)<=0) return;
                     player.forbiddenBookChapter=chapter;
                 }
@@ -95,39 +87,39 @@ namespace BattleArena.Progression
             var reward = StoryBookCatalog.Load().RewardAt(stars);
             if (reward == null || !reward.CanGrant) return null;
             BookChestReceipt receipt = null;
-            Profile = store.Change(player =>
+            core.Profile = core.store.Change(player =>
             {
                 receipt = player.forbiddenBookChests?.Find(c => c.stars == stars);
                 if (BookSecondsLeft(player) <= 0 || player.forbiddenBookIntroduction < 4
-                    || player.HasBookReward(stars) || Pending(player)
-                    || player.completedStages.Distinct().Sum(player.BestStageStars) < stars) return;
+                    || player.PlayerJourneyCampaignMapStory.HasBookReward(stars) || CampaignProgress.Pending(player)
+                    || player.completedStages.Distinct().Sum(player.CampaignStageStars.BestStageStars) < stars) return;
                 switch (reward.kind)
                 {
                     case "energy":
-                        Regenerate(player);
+                        core.Regenerate(player);
                         player.energy = checked(player.energy + reward.amount);
-                        if (campaign.TryGetTeamLevel(player.teamLevel, out var team) && player.energy >= team.MaxEnergy)
-                            player.energyUpdatedAt = UnixNow;
+                        if (core.campaign.TryGetTeamLevel(player.teamLevel, out var team) && player.energy >= team.MaxEnergy)
+                            player.energyUpdatedAt = core.UnixNow;
                         break;
                     case "gold":
                         player.coins = checked(player.coins + reward.amount);
                         break;
                     case "skillPoints":
-                        RegenerateSkillPoints(player);
+                        core.RegenerateSkillPoints(player);
                         player.skillPoints = checked(player.skillPoints + reward.amount);
-                        if (player.skillPoints >= SkillRules.MaxSkillPoints) player.nextSkillPointAt = 0;
+                        if (player.skillPoints >= core.SkillRules.MaxSkillPoints) player.nextSkillPointAt = 0;
                         break;
                     case "item":
                         player.AddItem(reward.itemId, reward.amount);
                         break;
                     case "chest":
-                        long now = UnixNow;
+                        long now = core.UnixNow;
                         int level = Math.Max(1,Math.Min(16,player.workshopLeague));
                         var loot = new List<BossRaidChestReward>();
                         var random = new System.Random(Guid.NewGuid().GetHashCode());
                         for (int i=0; i<reward.amount; i++)
                             loot.AddRange(BossRaidChestCatalog.Load().Roll(reward.chestId,now,random,level));
-                        player.GrantChestLoot(loot);
+                        player.BossRaidChestOpeningComponent.GrantChestLoot(loot);
                         receipt = new BookChestReceipt { stars=stars,chestId=reward.chestId,count=reward.amount,
                             level=level,rewards=loot };
                         (player.forbiddenBookChests ??= new List<BookChestReceipt>()).Add(receipt);
@@ -142,6 +134,7 @@ namespace BattleArena.Progression
             return receipt;
         }
 
+        internal 
         static bool CanReadSideIntroduction(PlayerJourney profile)
         {
             if (profile.sideIntroductionLinesRead == 1) return true;
@@ -154,7 +147,7 @@ namespace BattleArena.Progression
 
         public void AcknowledgeSideIntroduction(int expectedLine)
         {
-            Profile = store.Change(profile =>
+            core.Profile = core.store.Change(profile =>
             {
                 if (!CanReadSideIntroduction(profile) || profile.sideIntroductionLinesRead != expectedLine) return;
                 profile.sideIntroductionLinesRead++;

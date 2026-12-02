@@ -21,7 +21,7 @@ internal static class TaggedPetMatchReplay
             if(removed>=0 && parties[removed].Companion!=null &&
                 CampaignPetLoadout.SupportsTaggedAura(parties[removed].Companion.Id))
                 parties[removed].Companion=null;
-            return BattleSession.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
+            return global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,parties[0],parties[1],(uint)match["seed"],
                 match.Value<int?>("timeoutSeconds") ?? 90,rulesVersion:version);
         }
         var boosted=new HashSet<int>();
@@ -30,8 +30,8 @@ internal static class TaggedPetMatchReplay
         foreach(bool magic in new[]{false,true})
         {
             var actual=Open(-1);
-            var sourceIds=new[]{actual.PetActor(false)?.UnitId??0,actual.PetActor(true)?.UnitId??0};
-            var expectedPower=new[]{actual.PetAuraStrength(false),actual.PetAuraStrength(true)};
+            var sourceIds=new[]{actual.CompanionPart.PetActor(false)?.UnitId??0,actual.CompanionPart.PetActor(true)?.UnitId??0};
+            var expectedPower=new[]{actual.CompanionPart.PetAuraStrength(false),actual.CompanionPart.PetAuraStrength(true)};
             Dictionary<string,FactionAuraReplay.Hit> Sample(BattleSession battle) =>
                 FactionAuraReplay.Sample(battle,turns,magic?catalog:null,45);
             var hits=Sample(actual);

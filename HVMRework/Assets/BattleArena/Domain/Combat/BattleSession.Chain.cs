@@ -4,17 +4,13 @@ using System.IO;
 
 namespace BattleArena.Combat
 {
-    public sealed partial class BattleSession
+    internal sealed class ChainPart
     {
-        private const int MerlinLightBeam = 5163;
 
-        private sealed class LightBeamPath
-        {
-            public readonly List<BattleFighter> Struck = new List<BattleFighter>(3);
-            public float X, Y;
-        }
+        readonly BattleSession core;
+        internal ChainPart(BattleSession core) => this.core = core;
 
-        private void ResolveLightBeam(Impact impact)
+        internal void ResolveLightBeam(Impact impact)
         {
             var caster = impact.actor;
             var fields = impact.skill.Fields;
@@ -22,7 +18,7 @@ namespace BattleArena.Combat
             float range = fields.Number("max_range");
             var target = path == null ? impact.target : NextLightBeamTarget(caster, path, range);
             if (target == null || !target.IsAlive || target.CombatEnemySide == caster.CombatEnemySide) return;
-            if (path == null && Distance(caster, target) > range) return;
+            if (path == null && BattleSession.Distance(caster, target) > range) return;
 
             // Record the location of contact even if this hit kills the recipient.
             var origin = path == null ? caster : path.Struck[path.Struck.Count - 1];
@@ -30,22 +26,22 @@ namespace BattleArena.Combat
             path.Struck.Add(target);
             path.X = target.PositionX;
             path.Y = target.PositionY;
-            ApplyImpact(impact, target, false, origin);
+            core.ApplyImpact(impact, target, false, origin);
             if (path.Struck.Count >= (int)fields.Number("chain_jumps")) return;
 
             // The same cast generation owns the entire path. Wave changes and battle end
             // clear it with the other queued impacts; interruptions invalidate its generation.
             impact.beam = path;
             impact.target = target;
-            impact.due = stepNumber + Math.Max(1L, (long)Math.Ceiling(fields.Number("chain_gap") / Step - 1e-5));
-            impacts.Add(impact);
+            impact.due = core.stepNumber + Math.Max(1L, (long)Math.Ceiling(fields.Number("chain_gap") / BattleSession.Step - 1e-5));
+            core.impacts.Add(impact);
         }
 
-        private BattleFighter NextLightBeamTarget(BattleFighter caster, LightBeamPath path, float range)
+        internal BattleFighter NextLightBeamTarget(BattleFighter caster, LightBeamPath path, float range)
         {
             BattleFighter best = null;
             float bestSquared = range * range;
-            foreach (var candidate in Opponents(caster))
+            foreach (var candidate in core.Opponents(caster))
             {
                 if (!candidate.IsAlive || candidate.CombatEnemySide == caster.CombatEnemySide || path.Struck.Contains(candidate))
                     continue;
@@ -63,7 +59,7 @@ namespace BattleArena.Combat
             return best;
         }
 
-        private static void WriteLightBeamState(BinaryWriter writer, LightBeamPath path)
+        internal static void WriteLightBeamState(BinaryWriter writer, LightBeamPath path)
         {
             writer.Write(path?.Struck.Count ?? 0);
             if (path == null) return;
@@ -76,4 +72,10 @@ namespace BattleArena.Combat
             }
         }
     }
+
+    internal sealed class LightBeamPath
+        {
+            public readonly List<BattleFighter> Struck = new List<BattleFighter>(3);
+            public float X, Y;
+        }
 }

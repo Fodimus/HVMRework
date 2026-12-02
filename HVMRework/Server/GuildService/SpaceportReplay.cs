@@ -33,16 +33,16 @@ internal static class SpaceportReplay
         if(moves.Length>maxTick*5) return false;
         lock(ServerBattleReplay.Gate)
         {
-            var sim=BattleSession.CreateArena(FighterCatalog.Load(),ServerBattleReplay.Party(ticket.Attacker.Player,false),ServerBattleReplay.Party(ticket.Defender.Player,true),
+            var sim=ArenaBattle.CreateArena(FighterCatalog.Load(),ServerBattleReplay.Party(ticket.Attacker.Player,false),ServerBattleReplay.Party(ticket.Defender.Player,true),
                 (uint)ticket.Seed,timeoutSeconds,healthMultiplier,Math.Min(ticket.Attacker.Player.RulesVersion,ticket.Defender.Player.RulesVersion));
             int previous=0;
             foreach(var move in moves)
             {
-                if(move==null || move.Tick<previous || move.Tick<1 || move.Tick>maxTick || !sim.QueueArenaUltimate(move.Tick,0,move.Unit)) return false;
+                if(move==null || move.Tick<previous || move.Tick<1 || move.Tick>maxTick || !sim.ArenaBattle.QueueArenaUltimate(move.Tick,0,move.Unit)) return false;
                 previous=move.Tick;
             }
-            sim.AdvanceArenaTo(maxTick);
-            if(sim.ArenaResult!=ArenaBattleResult.LeftVictory)return false;
+            sim.ArenaBattle.AdvanceArenaTo(maxTick);
+            if(sim.ArenaBattle.ArenaResult!=ArenaBattleResult.LeftVictory)return false;
             stars=Math.Clamp(3-sim.Heroes.Count(h=>!h.IsSummon && !h.IsAlive),1,3);
             return true;
         }

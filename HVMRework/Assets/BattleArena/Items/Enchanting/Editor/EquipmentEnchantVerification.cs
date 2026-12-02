@@ -36,49 +36,49 @@ namespace BattleArena.Items.Editor
                 var a=ProfileStores.OpenProgress(catalog,dir);
                 var b=ProfileStores.OpenProgress(catalog,dir);
                 a.Equip(1,3);a.Equip(1,0);
-                Verify(a.Profile.Hero(1).GetEnchantmentLevels().Length==0 && !a.GetEquipmentEnchantment(1,3,368).CanApply,"Legacy equipment and level gate.");
+                Verify(a.Profile.Hero(1).EquipmentEnchantingComponent.GetEnchantmentLevels().Length==0 && !a.EquipmentEnchanting.GetEquipmentEnchantment(1,3,368).CanApply,"Legacy equipment and level gate.");
                 store.Change(p=>p.teamLevel=20);
-                Verify(!a.GetEquipmentEnchantment(1,0,368).CanApply && !a.GetEquipmentEnchantment(1,1,368).CanApply &&
-                    !a.GetEquipmentEnchantment(999,3,368).CanApply && !a.GetEquipmentEnchantment(1,3,124).CanApply,"White, empty, missing hero and restricted material.");
-                var first=a.GetEquipmentEnchantment(1,3,368);
+                Verify(!a.EquipmentEnchanting.GetEquipmentEnchantment(1,0,368).CanApply && !a.EquipmentEnchanting.GetEquipmentEnchantment(1,1,368).CanApply &&
+                    !a.EquipmentEnchanting.GetEquipmentEnchantment(999,3,368).CanApply && !a.EquipmentEnchanting.GetEquipmentEnchantment(1,3,124).CanApply,"White, empty, missing hero and restricted material.");
+                var first=a.EquipmentEnchanting.GetEquipmentEnchantment(1,3,368);
                 Verify(first.CanApply && first.Gold==5600 && first.Gain==4 && first.NewStars==0,"Half a green star.");
                 float[] Stats()
                 {
                     var hero=a.Profile.Hero(1);
                     catalog.TryGetStage(1,out var stage);
                     var battle=new BattleSession(FighterCatalog.Load(),catalog,stage,new[]{1},_=>hero.level,_=>hero.equipment,_=>hero.rank,
-                        enchantmentLevels:_=>hero.GetEnchantmentLevels());
+                        enchantmentLevels:_=>hero.EquipmentEnchantingComponent.GetEnchantmentLevels());
                     return new[]{battle.Heroes[0].GetAttribute("PHYSICAL_ARMOR"),battle.Heroes[0].GetAttribute("HP_RECOVERY")};
                 }
                 var unenchanted=Stats();
                 long initial=store.Load().coins;
-                a.EnchantEquipment(first);
-                Reject(()=>b.EnchantEquipment(first));
+                a.EquipmentEnchanting.EnchantEquipment(first);
+                Reject(()=>b.EquipmentEnchanting.EnchantEquipment(first));
                 Verify(store.Load().coins==initial-5600 && store.Load().GetItemCount(368)==2 && Stats().SequenceEqual(unenchanted) &&
                     (store.Load().dailyQuests?.Progress(15)??0)==0,"Partial deposit, stale price and premature skill or daily credit.");
                 store.Change(p=>p.teamLevel=21);
-                var second=b.GetEquipmentEnchantment(1,3,368);
+                var second=b.EquipmentEnchanting.GetEquipmentEnchantment(1,3,368);
                 Verify(second.Points==4 && second.NewStars==1,"Partial fill on second client.");
                 catalog.TryGetStage(1,out var episode);
                 var pending=b.Enter(episode);
-                Reject(()=>a.EnchantEquipment(second));
+                Reject(()=>a.EquipmentEnchanting.EnchantEquipment(second));
                 b.Finish(episode,pending.token,false);
                 store.Change(p=>p.coins=second.Gold-1);
-                Reject(()=>a.EnchantEquipment(second));
-                Verify(store.Load().GetItemCount(368)==2 && store.Load().Hero(1).EnchantmentPoints(3)==4,"Rejections consumed dust.");
+                Reject(()=>a.EquipmentEnchanting.EnchantEquipment(second));
+                Verify(store.Load().GetItemCount(368)==2 && store.Load().Hero(1).EquipmentEnchantingComponent.EnchantmentPoints(3)==4,"Rejections consumed dust.");
                 store.Change(p=>p.coins=second.Gold);
-                a.EnchantEquipment(second);
+                a.EquipmentEnchanting.EnchantEquipment(second);
                 var stats=Stats();
                 Verify(a.Profile.coins==0 && a.Profile.GetItemCount(368)==1 && a.Profile.dailyQuests.Progress(15)==1 &&
-                    a.Profile.Hero(1).GetEnchantmentLevels().SequenceEqual(new[]{0,0,0,1,0,0}) &&
+                    a.Profile.Hero(1).EquipmentEnchantingComponent.GetEnchantmentLevels().SequenceEqual(new[]{0,0,0,1,0,0}) &&
                     Math.Abs(stats[0]-unenchanted[0]-3)<0.0001f && stats[1]==unenchanted[1]+60,
                     $"Helmet: coins={a.Profile.coins}, dust={a.Profile.GetItemCount(368)}, daily={a.Profile.dailyQuests.Progress(15)}, " +
-                    $"slots=[{string.Join(",",a.Profile.Hero(1).GetEnchantmentLevels())}], " +
+                    $"slots=[{string.Join(",",a.Profile.Hero(1).EquipmentEnchantingComponent.GetEnchantmentLevels())}], " +
                     $"armor {unenchanted[0]:R}→{stats[0]:R}, recovery {unenchanted[1]:R}→{stats[1]:R}.");
-                Reject(()=>b.EnchantEquipment(second));
-                Verify(!b.GetEquipmentEnchantment(1,3,368).CanApply,"Fully enchanted gear allowed another purchase.");
+                Reject(()=>b.EquipmentEnchanting.EnchantEquipment(second));
+                Verify(!b.EquipmentEnchanting.GetEquipmentEnchantment(1,3,368).CanApply,"Fully enchanted gear allowed another purchase.");
                 var restored=ProfileStores.OpenProgress(catalog,dir);
-                var claim=restored.ClaimDailyQuest(15,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now));
+                var claim=restored.DailyQuestProgress.ClaimDailyQuest(15,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now));
                 Verify(claim.Claimed && restored.Profile.coins==4000 && claim.Award.TeamExperience==5,"Daily objective reached and claimed.");
                 items.TryGetEquipment(1,2,out var rank);
                 for(int i=0;i<rank.ItemIds.Length;i++)
@@ -86,11 +86,11 @@ namespace BattleArena.Items.Editor
                     if(i==0 || i==3) continue;
                     int slot=i;store.Change(p=>p.AddItem(rank.ItemIds[slot],1));restored.Equip(1,slot);
                 }
-                restored.Promote(1,2);
+                restored.HeroRankPromotionComponent.Promote(1,2);
                 Verify(restored.Profile.Hero(1).rank==3 && restored.Profile.Hero(1).equipment.Length==0 &&
-                    restored.Profile.Hero(1).GetEnchantmentLevels().Length==0 && restored.Profile.GetItemCount(368)==3,
+                    restored.Profile.Hero(1).EquipmentEnchantingComponent.GetEnchantmentLevels().Length==0 && restored.Profile.GetItemCount(368)==3,
                     "Promotion retained equipped stars or missed its two 4-point dusts.");
-                Reject(()=>b.EnchantEquipment(second));
+                Reject(()=>b.EquipmentEnchanting.EnchantEquipment(second));
                 Debug.Log("Enchantment passed: 19/20/21 gates, partial payment, correct worn slot, +3 armor/+60 recovery, quest, promotion, atomic stale quote and restart.");
             }
             finally { if(Directory.Exists(dir)) Directory.Delete(dir,true); }

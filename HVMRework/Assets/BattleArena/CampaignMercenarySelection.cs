@@ -25,7 +25,7 @@ namespace BattleArena
         async UniTaskVoid OpenCampaignHire()
         {
             if(core.current!=CampaignGameScreen.Squad || !core.CampaignFirstEpisode.episodeTeamVisible || core.CampaignFirstEpisode.episodeTutorial || core.progress.Profile.teamLevel<CampaignGuildHydra.GuildTeamLevel ||
-                core.progress.Profile.ActiveCampaignHire!=null || core.progress.Profile.PendingCampaignHire!=null) return;
+                core.progress.Profile.CampaignMercenaryProgressComponent.ActiveCampaignHire!=null || core.progress.Profile.CampaignMercenaryProgressComponent.PendingCampaignHire!=null) return;
             int read=++hireRead;
             hireTag=hireMessage="";
             candidateAlly=null;
@@ -38,7 +38,7 @@ namespace BattleArena
                 if(!HireRequestCurrent(read)) return;
                 hireGuestId=me.id;
                 if(string.IsNullOrEmpty(me.guildId)) { AskToJoinForHire(); return; }
-                var camp=await core.CampaignArena.OnlineClient.CampaignMercenaryOffers(me.guildId,core.progress.Profile.teamLevel);
+                var camp=await core.CampaignArena.OnlineClient.CampaignMercenariesPart.CampaignMercenaryOffers(me.guildId,core.progress.Profile.teamLevel);
                 if(!HireRequestCurrent(read)) return;
                 availableAllies=(camp.offers ?? Array.Empty<CampaignMercenaryOffer>())
                     .Where(post=>post?.hero!=null && post.ownerId!=me.id)

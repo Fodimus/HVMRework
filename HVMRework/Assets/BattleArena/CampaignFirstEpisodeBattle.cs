@@ -12,7 +12,7 @@ namespace BattleArena
         readonly CampaignGame core;
         internal CampaignFirstEpisodeBattle(CampaignGame core) => this.core = core;
         internal         const float WaveHoldSeconds=1.8f, WavePanSeconds=2.1f, WaveFadeSeconds=.26f;
-        internal bool IsCampaignBattle => core.current==CampaignGameScreen.Battle && core.battle!=null && !core.battle.IsArena && core.stage!=null &&
+        internal bool IsCampaignBattle => core.current==CampaignGameScreen.Battle && core.battle!=null && !core.battle.ArenaBattle.IsArena && core.stage!=null &&
             core.progress.Profile.attempt?.Kind==StageAttemptKind.Campaign;
         internal bool IsFirstEpisodeBattle => IsCampaignBattle && core.stage.Id==1;
         internal int episodeSpeed=1,episodeGold,episodeLoot,episodeKills,dialogLine;
@@ -116,7 +116,7 @@ namespace BattleArena
                 if(episodeRevealSeconds<=0 && IsFirstEpisodeBattle && core.battle.WaveNumber==3 && !core.progress.Profile.introductoryBattleWon)
                 {
                     episodeDialoguePending=true;
-                    episodeThirdWaveTick=core.battle.CurrentTick;
+                    episodeThirdWaveTick=core.battle.ArenaBattle.CurrentTick;
                 }
                 return true;
             }
@@ -172,7 +172,7 @@ namespace BattleArena
                     // A ranged replacement leader can engage from farther back on a restored save.
                     bool engaged=boss!=null && leader!=null && Mathf.Abs(boss.PositionX-leader.PositionX)<=
                         Mathf.Min(leader.BasicSkill.Fields.Number("max_range")+2,130) && leader.CastTime>0;
-                    if(engaged || core.battle.CurrentTick-episodeThirdWaveTick>=5*BattleSession.ArenaTicksPerSecond)
+                    if(engaged || core.battle.ArenaBattle.CurrentTick-episodeThirdWaveTick>=5*BattleSession.ArenaTicksPerSecond)
                     {
                         episodeDialoguePending=false;
                         core.DrawBattle();

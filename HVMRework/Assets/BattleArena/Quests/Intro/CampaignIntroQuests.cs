@@ -18,7 +18,7 @@ namespace BattleArena
         {
             core.view.IntroQuestsView.IntroQuestsRequested+=()=>
             {
-                if(core.current==CampaignGameScreen.Quests) ShowIntroQuests(core.progress.Profile.OpenIntroGroup());
+                if(core.current==CampaignGameScreen.Quests) ShowIntroQuests(core.progress.Profile.IntroQuestProgressComponent.OpenIntroGroup());
             };
             core.view.IntroQuestsView.IntroDungeonRequested+=()=>{if(core.current==CampaignGameScreen.IntroQuests) core.CampaignQuestsScreen.OpenQuestDungeon(CampaignGameScreen.IntroQuests);};
             core.view.IntroQuestsView.IntroGroupRequested+=g=>{if(core.current==CampaignGameScreen.IntroQuests) ShowIntroQuests(g);};
@@ -28,9 +28,9 @@ namespace BattleArena
                 try
                 {
                     int previous=core.progress.Profile.teamLevel;
-                    bool paid=core.progress.ClaimIntroQuest(id);
+                    bool paid=core.progress.IntroQuestProgress.ClaimIntroQuest(id);
                     introNotice=paid ? "Получено · "+IntroQuestCatalog.Load().Get(id).RewardText : "Награда уже получена";
-                    if(paid && core.progress.Profile.teamLevel>previous && core.progress.GetPendingTeamReward() is { } reward)
+                    if(paid && core.progress.Profile.teamLevel>previous && core.progress.TeamLevelRewards.GetPendingTeamReward() is { } reward)
                     {
                         returnToIntroAfterReward=true;
                         core.CampaignQuestsScreen.ShowTeamReward(reward);
@@ -48,10 +48,10 @@ namespace BattleArena
             core.current=CampaignGameScreen.IntroQuests;
             introGroup=Math.Max(1,Math.Min(5,group));
             var p=core.progress.Profile;
-            int open=p.OpenIntroGroup();
+            int open=p.IntroQuestProgressComponent.OpenIntroGroup();
             var rows=IntroQuestCatalog.Load().All.Where(q=>q.Group==introGroup).Select(q=>new IntroQuestCard
             {
-                Quest=q, Progress=p.IntroTaskProgress(q),
+                Quest=q, Progress=p.IntroQuestProgressComponent.IntroTaskProgress(q),
                 CanVisitDungeon=q.Id==9 && p.teamLevel>=Dungeon.DungeonCatalog.Load().RequiredTeamLevel && !Progression.CampaignProgress.Pending(p),
                 Claimed=p.introQuests.claimed?.Contains(q.Id)==true
             }).ToArray();

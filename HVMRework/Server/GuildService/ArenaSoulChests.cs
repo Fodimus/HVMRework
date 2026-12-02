@@ -37,7 +37,7 @@ public partial class ArenaStore
         {
             var catalog=FighterCatalog.Load();
             if (players.Any(p=>p.Heroes.Any(h=>!catalog.TryGetFighter(h.UnitId,out _)))) return souls;
-            var sim=BattleSession.CreateArena(catalog,ServerBattleReplay.Party(players[0],false),ServerBattleReplay.Party(players[1],false),
+            var sim=ArenaBattle.CreateArena(catalog,ServerBattleReplay.Party(players[0],false),ServerBattleReplay.Party(players[1],false),
                 (uint)match.Seed,rulesVersion:players.Min(p=>p.RulesVersion));
             sim.EventRaised+=hit=>
             {
@@ -45,11 +45,11 @@ public partial class ArenaStore
                     souls[hit.Target.IsEnemy?0:1]++;
             };
             foreach (var move in match.Events)
-                if(move.Action=="ultimate") sim.QueueArenaUltimate((long)(move.Turn-1)*BattleSession.ArenaTicksPerSecond+1,move.Seat,move.UnitId);
-            sim.AdvanceArenaTo((long)match.Turn*BattleSession.ArenaTicksPerSecond);
-            int winner=sim.ArenaResult==ArenaBattleResult.LeftVictory?0:sim.ArenaResult==ArenaBattleResult.RightVictory?1:-1;
-            if (sim.ArenaResult==ArenaBattleResult.Running || winner!=match.WinnerSeat ||
-                !string.Equals(sim.ArenaStateHash(),match.Reports[0]!.StateHash,StringComparison.OrdinalIgnoreCase))
+                if(move.Action=="ultimate") sim.ArenaBattle.QueueArenaUltimate((long)(move.Turn-1)*BattleSession.ArenaTicksPerSecond+1,move.Seat,move.UnitId);
+            sim.ArenaBattle.AdvanceArenaTo((long)match.Turn*BattleSession.ArenaTicksPerSecond);
+            int winner=sim.ArenaBattle.ArenaResult==ArenaBattleResult.LeftVictory?0:sim.ArenaBattle.ArenaResult==ArenaBattleResult.RightVictory?1:-1;
+            if (sim.ArenaBattle.ArenaResult==ArenaBattleResult.Running || winner!=match.WinnerSeat ||
+                !string.Equals(sim.ArenaBattle.ArenaStateHash(),match.Reports[0]!.StateHash,StringComparison.OrdinalIgnoreCase))
                 return [0,0];
         }
         return souls;

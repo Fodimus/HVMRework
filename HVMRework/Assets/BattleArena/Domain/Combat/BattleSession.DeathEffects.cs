@@ -39,12 +39,13 @@ namespace BattleArena.Combat
         }
     }
 
-    public sealed partial class BattleSession
+    internal sealed class DeathEffectsPart
     {
-        bool hasDeathEffects, resolvingDeaths;
-        Queue<(BattleFighter fallen, BattleFighter killer)> deaths;
 
-        public static bool SupportsDeathEffect(FighterSkill skill, SkillAssignment slot, int rulesVersion = CurrentRulesVersion)
+        readonly BattleSession core;
+        internal DeathEffectsPart(BattleSession core) => this.core = core;
+
+        public static bool SupportsDeathEffect(FighterSkill skill, SkillAssignment slot, int rulesVersion = BattleSession.CurrentRulesVersion)
         {
             if (rulesVersion < 8) return false;
             var fields = skill.Fields;
@@ -70,34 +71,34 @@ namespace BattleArena.Combat
 
         // A lethal area effect may produce several further deaths. Finish this death's recipients
         // and observers before draining those notifications, in the same simulation tick.
-        void QueueDeathEffects(BattleFighter fallen, BattleFighter killer)
+        internal void QueueDeathEffects(BattleFighter fallen, BattleFighter killer)
         {
-            if (deaths == null) deaths = new Queue<(BattleFighter,BattleFighter)>();
-            deaths.Enqueue((fallen,killer));
-            if (resolvingDeaths) return;
-            resolvingDeaths = true;
+            if (core.deaths == null) core.deaths = new Queue<(BattleFighter,BattleFighter)>();
+            core.deaths.Enqueue((fallen,killer));
+            if (core.resolvingDeaths) return;
+            core.resolvingDeaths = true;
             try
             {
-                while (deaths.Count > 0)
+                while (core.deaths.Count > 0)
                 {
-                    var next = deaths.Dequeue();
+                    var next = core.deaths.Dequeue();
                     var own = next.fallen.DeathEffect;
                     if (own != null && own.Ability.SkillId != 6934 && own.Ability.SkillId != 6554 &&
                         own.Ability.SkillId != 60332 && own.Ability.SkillId != 5804)
                         ResolveLastAct(next.fallen, next.killer, own);
                     if (next.fallen.IsSummon) continue;
-                    ResolveDeathObservers(heroes,next.fallen);
-                    ResolveDeathObservers(enemies,next.fallen);
+                    ResolveDeathObservers(core.heroes,next.fallen);
+                    ResolveDeathObservers(core.enemies,next.fallen);
                 }
             }
-            finally { resolvingDeaths = false; }
+            finally { core.resolvingDeaths = false; }
         }
 
-        void ResolveLastAct(BattleFighter actor, BattleFighter killer, BattleDeathEffect effect)
+        internal void ResolveLastAct(BattleFighter actor, BattleFighter killer, BattleDeathEffect effect)
         {
             var ability = effect.Ability;
             var fields = ability.Skill.Fields;
-            bool hostileKiller = killer != null && !IsCampaignPet(killer) && killer.IsAlive && killer.CombatEnemySide != actor.CombatEnemySide;
+            bool hostileKiller = killer != null && !core.CompanionPart.IsCampaignPet(killer) && killer.IsAlive && killer.CombatEnemySide != actor.CombatEnemySide;
             if (ability.SkillId == 6404)
             {
                 if (hostileKiller) ApplyDeathImpact(actor,killer,effect.FinalPower,ability);
@@ -108,10 +109,10 @@ namespace BattleArena.Combat
             float radius = fields.Number("aoe_radius", fields.Number("max_range"));
             var origin = actor;
             if (fields.Text("aoe_origin") == "target" && targets.Count != 0)
-                origin = SelectRecipient(actor,targets,ability.SkillId,TargetMode.NearestUnit,0,float.PositiveInfinity,false);
+                origin = core.TargetingPart.SelectRecipient(actor,targets,ability.SkillId,TargetMode.NearestUnit,0,float.PositiveInfinity,false);
             foreach (var target in targets)
             {
-                if (!target.IsAlive || (radius > 0 && Distance(origin,target) > radius + .01f)) continue;
+                if (!target.IsAlive || (radius > 0 && BattleSession.Distance(origin,target) > radius + .01f)) continue;
                 if (ability.SkillId == 6424 && !effect.Attacked(target)) continue;
                 ApplyDeathImpact(actor,target,effect.FinalPower,ability);
             }
@@ -120,7 +121,7 @@ namespace BattleArena.Combat
                 ApplyDeathImpact(actor,killer,effect.FinalPower,ability,true);
         }
 
-        void ResolveDeathObservers(List<BattleFighter> party, BattleFighter fallen)
+        internal void ResolveDeathObservers(List<BattleFighter> party, BattleFighter fallen)
         {
             foreach (var actor in party)
             {
@@ -136,14 +137,14 @@ namespace BattleArena.Combat
                     float power = effect.Power(actor);
                     for (int i = 0; i < count && allies.Count > 0; i++)
                     {
-                        var ally = SelectRecipient(actor, allies, ability.SkillId, TargetMode.Random, 0, float.PositiveInfinity, true);
+                        var ally = core.TargetingPart.SelectRecipient(actor, allies, ability.SkillId, TargetMode.Random, 0, float.PositiveInfinity, true);
                         allies.Remove(ally);
                         ApplyDeathImpact(actor, ally, power, ability);
                     }
                 }
                 if (ability.SkillId == 6554 && heroFell && effect.Used < (int)ability.Number("script_args[1]"))
                 {
-                    var target = SelectRecipient(actor,DeathRecipients(actor,false),ability.SkillId,TargetMode.Random,
+                    var target = core.TargetingPart.SelectRecipient(actor,DeathRecipients(actor,false),ability.SkillId,TargetMode.Random,
                         0,ability.Number("max_range"),true);
                     if (target == null) continue;
                     effect.Used++;
@@ -156,15 +157,15 @@ namespace BattleArena.Combat
                     float power = effect.Power(actor);
                     foreach (var ally in DeathRecipients(actor,true))
                     {
-                        if (anyTitan && Distance(actor,ally) > ability.Number("aoe_radius") + .01f) continue;
+                        if (anyTitan && BattleSession.Distance(actor,ally) > ability.Number("aoe_radius") + .01f) continue;
                         ApplyDeathImpact(actor,ally,power,ability);
-                        if (alliedHero) ChangeEnergy(actor,ally,ability.Number("script_args[1]"),ability.SkillId);
+                        if (alliedHero) core.ChangeEnergy(actor,ally,ability.Number("script_args[1]"),ability.SkillId);
                     }
                 }
             }
         }
 
-        List<BattleFighter> DeathRecipients(BattleFighter actor, bool friendly)
+        internal List<BattleFighter> DeathRecipients(BattleFighter actor, bool friendly)
         {
             var recipients = new List<BattleFighter>();
             void Add(List<BattleFighter> roster)
@@ -173,15 +174,15 @@ namespace BattleArena.Combat
                     if (fighter.IsAlive && (actor.CombatEnemySide == fighter.CombatEnemySide) == friendly)
                         recipients.Add(fighter);
             }
-            Add(heroes);
-            Add(enemies);
+            Add(core.heroes);
+            Add(core.enemies);
             return recipients;
         }
 
-        void ApplyDeathImpact(BattleFighter actor, BattleFighter target, float power, BattleAbility ability, bool execute = false)
+        internal void ApplyDeathImpact(BattleFighter actor, BattleFighter target, float power, BattleAbility ability, bool execute = false)
         {
             var impact = new Impact { actor = actor, target = target, skill = ability.Skill };
-            ApplyImpact(impact, target, ability.Skill.Fields.Number("damage_type") == 3, triggeredPower: power, execute: execute);
+            core.ApplyImpact(impact, target, ability.Skill.Fields.Number("damage_type") == 3, triggeredPower: power, execute: execute);
         }
     }
 }

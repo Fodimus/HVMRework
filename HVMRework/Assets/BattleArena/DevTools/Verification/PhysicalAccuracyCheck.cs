@@ -21,7 +21,7 @@ namespace BattleArena.Verification
         static (BattleSession battle,bool missed,long tick) Strike(FighterCatalog catalog,uint seed,bool magic,bool right,int rules,bool stagger=false)
         {
             var attackers=Party(1); var defenders=Party(2,Octopus);
-            var fight=BattleSession.CreateArena(catalog,right?defenders:attackers,right?attackers:defenders,
+            var fight=global::BattleArena.Combat.ArenaBattle.CreateArena(catalog,right?defenders:attackers,right?attackers:defenders,
                 seed,60,10,rules);
             var attacker=(right?fight.Enemies:fight.Heroes)[0];
             var target=(right?fight.Heroes:fight.Enemies)[0];
@@ -31,7 +31,7 @@ namespace BattleArena.Verification
             if (magic)
             {
                 attacker.Energy=attacker.MaxEnergy;
-                Check(fight.QueueArenaUltimate(1,right?1:0,1),"manual lightning accepted");
+                Check(fight.ArenaBattle.QueueArenaUltimate(1,right?1:0,1),"manual lightning accepted");
             }
             int expectedSkill=magic?10:11;
             int misses=0,hits=0; long first=0;
@@ -42,25 +42,25 @@ namespace BattleArena.Verification
                 {
                     Check(!e.IsPeriodic && e.Amount==0 && target.Health==hp && target.Energy==energy &&
                         target.PhysicalShield==15,"a miss changed health, shield or defender energy");
-                    misses++; if (first==0) first=fight.CurrentTick;
+                    misses++; if (first==0) first=fight.ArenaBattle.CurrentTick;
                 }
                 if (e.Kind==BattleEventKind.Damage)
                 {
                     Check(e.Amount>0 && target.Health<hp && target.Energy>energy &&
                         (magic?target.PhysicalShield==15:target.PhysicalShield==0),"hit did not settle against the right defenses");
-                    hits++; if (first==0) first=fight.CurrentTick;
+                    hits++; if (first==0) first=fight.ArenaBattle.CurrentTick;
                 }
             };
-            for (int i=1;i<=85 && first==0;i++) fight.AdvanceArenaTo(stagger?Math.Min(85,i*3):i);
+            for (int i=1;i<=85 && first==0;i++) fight.ArenaBattle.AdvanceArenaTo(stagger?Math.Min(85,i*3):i);
             Check(first>0 && misses+hits==1,"did not observe exactly one contact");
             return (fight,misses==1,first);
         }
 
         public static string Run()
         {
-            Check(BattleSession.PhysicalMissChance(0,0)==0 && BattleSession.PhysicalMissChance(20,10)==0 &&
-                BattleSession.PhysicalMissChance(-100,0)==.25f && BattleSession.PhysicalMissChance(0,300)==.5f &&
-                BattleSession.PhysicalMissChance(80,100)<BattleSession.PhysicalMissChance(0,100),"rating curve");
+            Check(global::BattleArena.Combat.AccuracyPart.PhysicalMissChance(0,0)==0 && global::BattleArena.Combat.AccuracyPart.PhysicalMissChance(20,10)==0 &&
+                global::BattleArena.Combat.AccuracyPart.PhysicalMissChance(-100,0)==.25f && global::BattleArena.Combat.AccuracyPart.PhysicalMissChance(0,300)==.5f &&
+                global::BattleArena.Combat.AccuracyPart.PhysicalMissChance(80,100)<global::BattleArena.Combat.AccuracyPart.PhysicalMissChance(0,100),"rating curve");
             int missed=0,landed=0;
             var catalog=FighterCatalog.Load();
             for (int i=1;i<=24;i++)
@@ -69,8 +69,8 @@ namespace BattleArena.Verification
                 var main=Strike(catalog,seed,false,false,13);
                 var mirror=Strike(catalog,seed,false,true,13);
                 var replay=Strike(catalog,seed,false,false,13,true);
-                main.battle.AdvanceArenaTo(85); replay.battle.AdvanceArenaTo(85);
-                Check(main.missed==mirror.missed && main.tick==mirror.tick && main.battle.ArenaStateHash()==replay.battle.ArenaStateHash(),
+                main.battle.ArenaBattle.AdvanceArenaTo(85); replay.battle.ArenaBattle.AdvanceArenaTo(85);
+                Check(main.missed==mirror.missed && main.tick==mirror.tick && main.battle.ArenaBattle.ArenaStateHash()==replay.battle.ArenaBattle.ArenaStateHash(),
                     "orientation or replay chunking changed result");
                 if (main.missed) missed++; else landed++;
                 Check(!Strike(catalog,seed,true,false,13).missed && !Strike(catalog,seed,false,false,12).missed,"magic or v12 gained misses");

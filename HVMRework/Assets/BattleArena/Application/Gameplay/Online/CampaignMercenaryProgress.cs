@@ -13,23 +13,25 @@ namespace BattleArena.Progression
         public bool included;
     }
 
-    public sealed partial class PlayerJourney
+    internal sealed class CampaignMercenaryProgressComponent
     {
-        public CampaignHireOrder campaignHireOrder;
-        public CampaignHiredHero campaignMercenary;
-        public List<string> collectedHireRoyalties;
 
-        public CampaignHireOrder PendingCampaignHire => string.IsNullOrEmpty(campaignHireOrder?.requestId) ? null : campaignHireOrder;
-        public CampaignHiredHero ActiveCampaignHire => string.IsNullOrEmpty(campaignMercenary?.requestId) || (campaignMercenary.hero?.unitId??0)<=0 ? null : campaignMercenary;
+        readonly PlayerJourney core;
+        internal CampaignMercenaryProgressComponent(PlayerJourney core) => this.core = core;
 
-        public bool CanFieldMercenary(int unitId) => team.Length < 5 && !team.Contains(unitId);
-        public bool FieldsMercenary => ActiveCampaignHire?.hero!=null && campaignMercenary.included &&
-            CanFieldMercenary(campaignMercenary.hero.unitId);
+        public CampaignHireOrder PendingCampaignHire => string.IsNullOrEmpty(core.campaignHireOrder?.requestId) ? null : core.campaignHireOrder;
+        public CampaignHiredHero ActiveCampaignHire => string.IsNullOrEmpty(core.campaignMercenary?.requestId) || (core.campaignMercenary.hero?.unitId??0)<=0 ? null : core.campaignMercenary;
+
+        public bool CanFieldMercenary(int unitId) => core.team.Length < 5 && !core.team.Contains(unitId);
+        public bool FieldsMercenary => ActiveCampaignHire?.hero!=null && core.campaignMercenary.included &&
+            CanFieldMercenary(core.campaignMercenary.hero.unitId);
     }
 
-    public sealed partial class CampaignProgress
+    internal sealed class CampaignMercenaryProgress
     {
-        public const int GuildTeamLevel=10;
+
+        readonly CampaignProgress core;
+        internal CampaignMercenaryProgress(CampaignProgress core) => this.core = core;
 
         public CampaignHireOrder ReserveCampaignHire(string renter, CampaignMercenaryOffer offer)
         {
@@ -37,10 +39,10 @@ namespace BattleArena.Progression
                 string.IsNullOrEmpty(offer.ownerId) || string.IsNullOrEmpty(offer.postingId) ||
                 string.IsNullOrEmpty(offer.guildId) || !offer.available || renter==offer.ownerId)
                 throw new InvalidOperationException("Этот наёмник недоступен.");
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
-                if (p.teamLevel<GuildTeamLevel || Pending(p) || p.PendingCampaignHire!=null ||
-                    p.ActiveCampaignHire!=null || !p.CanFieldMercenary(offer.hero.unitId))
+                if (p.teamLevel<CampaignProgress.GuildTeamLevel || CampaignProgress.Pending(p) || p.CampaignMercenaryProgressComponent.PendingCampaignHire!=null ||
+                    p.CampaignMercenaryProgressComponent.ActiveCampaignHire!=null || !p.CampaignMercenaryProgressComponent.CanFieldMercenary(offer.hero.unitId))
                     throw new InvalidOperationException("Проверьте свободное место и состав отряда.");
                 if(p.coins<offer.price) throw new InvalidOperationException("Недостаточно золота.");
                 p.coins-=offer.price;
@@ -48,30 +50,30 @@ namespace BattleArena.Progression
                     renterId=renter,postingId=offer.postingId,ownerId=offer.ownerId,unitId=offer.hero.unitId,
                     price=offer.price,teamLevel=p.teamLevel };
             });
-            return Profile.campaignHireOrder;
+            return core.Profile.campaignHireOrder;
         }
 
         public void SettleCampaignHire(CampaignMercenaryHire receipt)
         {
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
-                var order=p.PendingCampaignHire;
+                var order=p.CampaignMercenaryProgressComponent.PendingCampaignHire;
                 if(order==null) return;
                 if(receipt==null || receipt.requestId!=order.requestId || receipt.guildId!=order.guildId ||
                     receipt.renterId!=order.renterId || receipt.ownerId!=order.ownerId ||
                     receipt.postingId!=order.postingId || receipt.price!=order.price || receipt.hero?.unitId!=order.unitId)
                     throw new InvalidOperationException("Подтверждение найма не совпадает с заказом.");
                 p.campaignMercenary=new CampaignHiredHero { requestId=order.requestId,hero=receipt.hero,
-                    power=receipt.power,ownerName=receipt.ownerName,included=p.CanFieldMercenary(order.unitId) };
+                    power=receipt.power,ownerName=receipt.ownerName,included=p.CampaignMercenaryProgressComponent.CanFieldMercenary(order.unitId) };
                 p.campaignHireOrder=null;
             });
         }
 
         public void RefundCampaignHire(string requestId)
         {
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
-                var order=p.PendingCampaignHire;
+                var order=p.CampaignMercenaryProgressComponent.PendingCampaignHire;
                 if(order==null || order.requestId!=requestId) return;
                 p.coins=checked(p.coins+order.price);
                 p.campaignHireOrder=null;
@@ -80,10 +82,10 @@ namespace BattleArena.Progression
 
         public void SelectHiredHero(bool include)
         {
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
-                var hire=p.ActiveCampaignHire;
-                if(hire?.hero==null || Pending(p) || (include && !p.CanFieldMercenary(hire.hero.unitId)))
+                var hire=p.CampaignMercenaryProgressComponent.ActiveCampaignHire;
+                if(hire?.hero==null || CampaignProgress.Pending(p) || (include && !p.CampaignMercenaryProgressComponent.CanFieldMercenary(hire.hero.unitId)))
                     throw new InvalidOperationException("Наёмника нельзя добавить в этот состав.");
                 hire.included=include;
             });
@@ -93,7 +95,7 @@ namespace BattleArena.Progression
         {
             if(reward==null || !Guid.TryParse(reward.requestId,out _) || reward.claimedAt<=0 || reward.gold<0)
                 throw new InvalidOperationException("Служба не подтвердила получение награды.");
-            Profile=store.Change(p=>
+            core.Profile=core.store.Change(p=>
             {
                 p.collectedHireRoyalties ??= new List<string>();
                 if(p.pendingHireRoyaltyRequestId==reward.requestId) p.pendingHireRoyaltyRequestId=null;

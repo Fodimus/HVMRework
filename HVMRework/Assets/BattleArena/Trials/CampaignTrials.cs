@@ -28,7 +28,7 @@ namespace BattleArena
                     core.CampaignTimePortal.ShowPortalSquad(islandId);
                     return;
                 }
-                if (!core.progress.CanEnterTrial(core.progress.Profile,islandId)) return;
+                if (!core.progress.TrialPortalProgress.CanEnterTrial(core.progress.Profile,islandId)) return;
                 trialFromDailyQuest=true;
                 core.CampaignNavigation.trialFromCity=false;
                 selectedTrialStage=islandId;
@@ -56,13 +56,13 @@ namespace BattleArena
                 island = catalog.Islands[0]; selected=island.Stages[0];
             }
             selectedTrialStage=selected.Id;
-            displayedTrialDay=core.progress.TrialDay;
+            displayedTrialDay=core.progress.TrialPortalProgress.TrialDay;
             core.view.TrialPortalView.ShowTrialPortal(core.ProfileText(),core.progress.Profile,catalog,island,selected,displayedTrialDay);
         }
 
         internal void ShowTrialSquad(int id)
         {
-            if (!core.progress.CanEnterTrial(core.progress.Profile,id) ||
+            if (!core.progress.TrialPortalProgress.CanEnterTrial(core.progress.Profile,id) ||
                 !TrialPortalCatalog.Load().TryGetStage(id,out var island,out core.stage)) return;
             core.current=CampaignGameScreen.TrialSquad; selectedTrialStage=id;
             var final = core.stage.Waves[core.stage.Waves.Length-1].Enemies;
@@ -96,10 +96,10 @@ namespace BattleArena
         internal void ConcludeTrial(bool won)
         {
             TrialPortalCatalog.Load().TryGetStage(core.stage.Id,out var island,out _);
-            int amount=core.progress.FinishTrial(core.stage.Id,core.attemptToken,won);
+            int amount=core.progress.TrialPortalProgress.FinishTrial(core.stage.Id,core.attemptToken,won);
             core.current=CampaignGameScreen.TrialResult;
             if (won && core.rewardSound) core.sound.PlayOneShot(core.rewardSound,.5f);
-            var receipt=core.progress.LastIslandReceipt;
+            var receipt=core.progress.IslandJourney.LastIslandReceipt;
             string reward = amount>0 ? receipt.Text :
                 won ? "Награда за эту ступень уже получена сегодня." : "Попробуйте другой состав отряда.";
             if (won && receipt.TeamExperience>0) reward+=$"\nОпыт команды +{receipt.TeamExperience} · каждому герою +{receipt.HeroExperienceEach}";

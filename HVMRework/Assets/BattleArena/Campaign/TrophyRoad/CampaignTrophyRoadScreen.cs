@@ -20,7 +20,7 @@ namespace BattleArena
                 if (core.current != CampaignGameScreen.Quests) return;
                 var rows = CampaignTrophyRoadCatalog.Load().Milestones;
                 int first = 0;
-                while (first < rows.Count - 1 && core.progress.Profile.HasCampaignTrophy(rows[first].Id)) ++first;
+                while (first < rows.Count - 1 && core.progress.Profile.CampaignTrophyRoadProgressComponent.HasCampaignTrophy(rows[first].Id)) ++first;
                 ShowCampaignTrophyRoad(first / TrophyPageSize);
             };
             core.view.CampaignTrophyRoadView.CampaignTrophyPageRequested += page =>
@@ -32,7 +32,7 @@ namespace BattleArena
                 if (core.current != CampaignGameScreen.TrophyRoad) return;
                 try
                 {
-                    var paid = core.progress.ClaimCampaignTrophy(id);
+                    var paid = core.progress.CampaignTrophyRoadProgress.ClaimCampaignTrophy(id);
                     CampaignTrophyRoadCatalog.Load().TryGet(id, out var row);
                     ShowCampaignTrophyRoad(trophyPage, paid ? $"Получено · {row.RewardName} × {row.Amount:N0}" : "Награда уже получена");
                 }
@@ -51,11 +51,11 @@ namespace BattleArena
             var rows = CampaignTrophyRoadCatalog.Load().Milestones;
             int pages = (rows.Count + TrophyPageSize - 1) / TrophyPageSize;
             trophyPage = Math.Max(0, Math.Min(page, pages - 1));
-            int stars = core.progress.CampaignTrophyStars(out int ungraded);
+            int stars = core.progress.CampaignTrophyRoadProgress.CampaignTrophyStars(out int ungraded);
             var cards = rows.Skip(trophyPage * TrophyPageSize).Take(TrophyPageSize).Select(row => new CampaignTrophyCard
             {
-                Milestone = row, Claimed = core.progress.Profile.HasCampaignTrophy(row.Id),
-                Balance = core.progress.Profile.CampaignTrophyBalance(row)
+                Milestone = row, Claimed = core.progress.Profile.CampaignTrophyRoadProgressComponent.HasCampaignTrophy(row.Id),
+                Balance = core.progress.Profile.CampaignTrophyRoadProgressComponent.CampaignTrophyBalance(row)
             }).ToArray();
             core.current = CampaignGameScreen.TrophyRoad;
             core.view.CampaignTrophyRoadView.ShowCampaignTrophyRoad(core.ProfileText(), stars, ungraded, cards, trophyPage, pages, notice);
