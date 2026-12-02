@@ -23,7 +23,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
             Require(catalog.TryGetStage(VampireStage, out var stage), "Missing Vampire Touch stage.");
-            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100)).Change(p =>
+            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p =>
             {
                 p.teamLevel = p.teamRewardEarnedThrough = p.teamRewardClaimedThrough = 75;
                 p.introductoryBattleWon = true;

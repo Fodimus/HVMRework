@@ -26,7 +26,7 @@ namespace BattleArena.Items.Editor
                     rules.Grade(3).Points.SequenceEqual(new[]{12,18,28}) && rules.Grade(6).Capacity==660 &&
                     rules.MaterialPoints(368)==4 && rules.MaterialPoints(369)==24 && rules.MaterialPoints(370)==80 &&
                     rules.MaterialPoints(124)==0 && rules.MaterialPoints(162)==0,"Source grades, dust and protected material IDs.");
-                var store=ProfileStores.OpenJourney(dir,()=>PlayerJourney.Create(catalog,30));
+                var store=ProfileStores.OpenJourney(dir,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now));
                 store.Change(p=>
                 {
                     p.coins=500000;p.teamLevel=19;p.Hero(1).level=21;p.Hero(1).rank=2;
@@ -78,7 +78,7 @@ namespace BattleArena.Items.Editor
                 Reject(()=>b.EnchantEquipment(second));
                 Verify(!b.GetEquipmentEnchantment(1,3,368).CanApply,"Fully enchanted gear allowed another purchase.");
                 var restored=ProfileStores.OpenProgress(catalog,dir);
-                var claim=restored.ClaimDailyQuest(15,CampaignProgress.CurrentQuestDay);
+                var claim=restored.ClaimDailyQuest(15,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now));
                 Verify(claim.Claimed && restored.Profile.coins==4000 && claim.Award.TeamExperience==5,"Daily objective reached and claimed.");
                 items.TryGetEquipment(1,2,out var rank);
                 for(int i=0;i<rank.ItemIds.Length;i++)

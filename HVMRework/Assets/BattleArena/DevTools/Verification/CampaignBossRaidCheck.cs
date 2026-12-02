@@ -17,7 +17,7 @@ namespace BattleArena.Verification
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var c=CampaignCatalog.Load();
-            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(c,30));
+            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(c,30, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p=>
             {
                 bool strong=checkMode!="boss-raid-loss" && checkMode!="boss-raid-locked";

@@ -19,7 +19,7 @@ namespace BattleArena.Verification
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,70)).Change(p=>{
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,70, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>{
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=30;
                 p.introductoryBattleWon=true;
                 p.completedStages=Enumerable.Range(1,13).ToList();

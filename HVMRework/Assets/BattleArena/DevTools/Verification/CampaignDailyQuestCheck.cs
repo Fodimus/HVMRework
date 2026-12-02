@@ -19,7 +19,7 @@ namespace BattleArena.Verification
             var campaign = CampaignCatalog.Load();
             Require(campaign.TryGetTeamLevel(1, out var start), "First level missing");
             Require(campaign.TryGetStage(1, out var stage), "First stage missing");
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, start.MaxEnergy));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, start.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
                 p.coins = 500000;

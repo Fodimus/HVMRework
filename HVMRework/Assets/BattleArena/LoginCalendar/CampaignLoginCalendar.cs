@@ -24,7 +24,7 @@ namespace BattleArena
             var l=core.progress.Profile.loginCalendar;
             core.current=CampaignGameScreen.LoginCalendar;
             loginCalendarDetail=false;
-            displayedLoginDay=LoginCalendarClock.Now/86400;
+            displayedLoginDay=LoginCalendarClock.At(core.progress.UnixNow)/86400;
             // A device that rolls its clock back keeps its last legitimate month on the screen.
             var date=DateTimeOffset.FromUnixTimeSeconds(l.lastDay*86400);
             var catalog=LoginCalendarCatalog.Load();
@@ -58,7 +58,7 @@ namespace BattleArena
         internal void UpdateLoginCalendarDay()
         {
             if (core.progress==null) return;
-            long day=LoginCalendarClock.Now/86400;
+            long day=LoginCalendarClock.At(core.progress.UnixNow)/86400;
             if (day==displayedLoginDay) return;
             displayedLoginDay=day;
             core.progress.RecordLoginVisit();

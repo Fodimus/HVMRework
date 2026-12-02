@@ -20,7 +20,7 @@ namespace BattleArena
             core.current = CampaignGameScreen.TimePortal;
             var catalog = TimePortalCatalog.Load();
             var p = core.progress.Profile;
-            displayedPortalDay = CampaignProgress.PortalDay;
+            displayedPortalDay = core.progress.PortalDay;
             var cards = catalog.Stages.Select(island =>
             {
                 var (rule,_)=IslandRules.Get(island.ExerciseId);
@@ -58,7 +58,7 @@ namespace BattleArena
             var (rule,tier)=IslandRules.Get(id);
             selectedPortalTiers[rule.Id]=tier.Tier;
             var p = core.progress.Profile;
-            if (CampaignProgress.IslandEntryRequirement(p,rule,tier,CampaignProgress.PortalDay)!=null) { ShowTimePortal(); return; }
+            if (CampaignProgress.IslandEntryRequirement(p,rule,tier,core.progress.PortalDay)!=null) { ShowTimePortal(); return; }
             core.stage = island.Battle;
             core.current = CampaignGameScreen.PortalSquad;
             core.view.CampaignMenuView.ShowSquad(new SquadPage { StageName = core.stage.Name, Profile = core.ProfileText(), Capacity = 5,

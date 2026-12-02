@@ -17,7 +17,7 @@ namespace BattleArena.Verification
         {
             var catalog=CampaignCatalog.Load();
             var gate=catalog.Stages.First(s=>s.ChapterId==24 && s.Level==1 && s.StageNumber==1);
-            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30));
+            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p=>
             {
                 if (!p.completedStages.Contains(gate.RequiredStageId)) p.completedStages.Add(gate.RequiredStageId);

@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using BattleArena.Online;
 using BattleArena.Presentation;
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -58,7 +59,7 @@ namespace BattleArena
                     core.view.GuildHydraRankings.ShowHydraMembers(state,ReturnToGuildEvents);
                     break;
                 case GuildHydraAction.Claim:
-                    core.CampaignGuildHydra.RequestHydra(() => core.CampaignArena.OnlineClient.ClaimHydraChest(state.eventId), _ => ReturnToGuildEvents());
+                    core.CampaignGuildHydra.RequestHydra(() => core.CampaignArena.OnlineClient.ClaimHydraChest(state.eventId), _ => ReturnToGuildEvents()).Forget();
                     break;
                 case GuildHydraAction.Battle when state.active?.status == "active":
                     guildEventChild = false;
@@ -73,7 +74,7 @@ namespace BattleArena
                     {
                         if (state.arenaChestMatchIds?.Length > 0)
                             core.CampaignGuildHydra.RequestHydra(() => core.CampaignArena.OnlineClient.OpenHydraArenaChest(state.eventId,state.arenaChestMatchIds[0]),
-                                _ => ReturnToGuildEvents());
+                                _ => ReturnToGuildEvents()).Forget();
                         else
                         {
                             guildEventChild = false;

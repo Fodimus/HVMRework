@@ -108,7 +108,7 @@ namespace BattleArena.Quests.Editor
         static void CheckIslandJournal(CampaignCatalog campaign,JourneyStore store,CampaignProgress game,long day)
         {
             using var sunday=Portals.IslandRules.UseVerificationDay(20786);
-            day=CampaignProgress.CurrentQuestDay;
+            day=BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now);
             store.Change(p=>{p.teamLevel=13;p.dailyQuests=null;p.dailyChests=null;});
             Require(!Status(game,23).Available && !game.GetDailyQuests(out _).Any(s=>s.Quest.Id==25),"Hidden and locked island gates");
             store.Change(p=>p.teamLevel=14);
@@ -158,7 +158,7 @@ namespace BattleArena.Quests.Editor
         static void CheckExpandedJournal(CampaignCatalog campaign, JourneyStore store, CampaignProgress game)
         {
             using var sunday=Portals.IslandRules.UseVerificationDay(20786);
-            long day=CampaignProgress.CurrentQuestDay;
+            long day=BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now);
             campaign.TryGetStage(1001,out var hard);
             campaign.TryGetStage(2001,out var expert);
             store.Change(p=>{
@@ -212,7 +212,7 @@ namespace BattleArena.Quests.Editor
             Require(Status(game,daily.Id).Progress==0,"Entry counted as a fight");
             Reject(()=>game.FinishDungeon(1,first.token,true,full,full,allies,allies));
             game.FinishDungeon(1,first.token,false,full,full,allies,allies);
-            long day=CampaignProgress.CurrentQuestDay;
+            long day=BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now);
             Require(Status(game,daily.Id).Claimable && game.Profile.IntroTaskProgress(intro)==0,"Defeat and locked group");
             long gold=game.Profile.coins, xp=game.Profile.teamExperience;
             Require(game.ClaimDailyQuest(daily.Id,day).Claimed && game.GetDailyChestBoard().Points==1 &&

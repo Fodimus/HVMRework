@@ -40,19 +40,22 @@ namespace BattleArena
         internal IDocumentStorageFactory storageFactory;
         internal IProfileLocation profileLocation;
         internal IDocumentFormat<PlayerJourney> journeyFormat;
+        internal IClock clock;
 
         // Called by the scene's Zenject SceneContext before Start; the bindings come from the ProjectContext.
         [Inject]
-        internal void Construct(IDocumentStorageFactory storageFactory, IProfileLocation profileLocation, IDocumentFormat<PlayerJourney> journeyFormat)
+        internal void Construct(IDocumentStorageFactory storageFactory, IProfileLocation profileLocation, IDocumentFormat<PlayerJourney> journeyFormat, IClock clock)
         {
             this.storageFactory = storageFactory;
             this.profileLocation = profileLocation;
             this.journeyFormat = journeyFormat;
+            this.clock = clock;
         }
 
         internal void Start()
         {
             view = gameObject.AddComponent<CampaignView>();
+            view.clock = clock;
             sound = gameObject.AddComponent<AudioSource>();
             sound.playOnAwake = false;
             rewardSound = GameAssets.Load<AudioClip>("BattleArena/Audio/level_up");
@@ -121,7 +124,7 @@ namespace BattleArena
             campaign = CampaignCatalog.Load();
             try
             {
-                progress = new CampaignProgress(campaign, profileLocation.Directory, storageFactory, journeyFormat);
+                progress = new CampaignProgress(campaign, profileLocation.Directory, storageFactory, journeyFormat, clock);
                 progress.RecordLoginVisit();
                 if (progress.Profile.Hero(inspectingHero) == null && progress.Profile.heroes.Count > 0)
                     inspectingHero = progress.Profile.heroes[0].unitId;
@@ -416,9 +419,9 @@ namespace BattleArena
             if (progress!=null) CampaignMapStory.UpdateSecretMissionClock();
             if (current == CampaignGameScreen.Workshop) CampaignWorkshop.UpdateWorkshopClock();
             if (current == CampaignGameScreen.Pets) CampaignPetBuilding.UpdatePetTimers();
-            if (current == CampaignGameScreen.TrialPortal && CampaignTrials.displayedTrialDay != CampaignProgress.TrialDay) CampaignTrials.ShowTrialPortal();
-            if (current == CampaignGameScreen.TimePortal && CampaignTimePortal.displayedPortalDay != CampaignProgress.PortalDay) CampaignTimePortal.ShowTimePortal();
-            if (current == CampaignGameScreen.Quests && CampaignQuestsScreen.dailyQuestTab && Progression.CampaignProgress.CurrentQuestDay != CampaignQuestsScreen.dailyJournalDay)
+            if (current == CampaignGameScreen.TrialPortal && CampaignTrials.displayedTrialDay != progress.TrialDay) CampaignTrials.ShowTrialPortal();
+            if (current == CampaignGameScreen.TimePortal && CampaignTimePortal.displayedPortalDay != progress.PortalDay) CampaignTimePortal.ShowTimePortal();
+            if (current == CampaignGameScreen.Quests && CampaignQuestsScreen.dailyQuestTab && progress.CurrentQuestDay != CampaignQuestsScreen.dailyJournalDay)
                 CampaignQuestsScreen.ShowDailyQuests("");
             if (current == CampaignGameScreen.EnergyPurchase) CampaignEnergyPurchase.UpdateEnergyPurchaseClock();
             if (progress != null && current != CampaignGameScreen.Battle && Time.unscaledTime >= nextEnergyCheck)

@@ -7,6 +7,7 @@ using BattleArena.GuildBosses;
 using BattleArena.Online;
 using BattleArena.Presentation;
 using BattleArena.Progression;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -29,9 +30,9 @@ namespace BattleArena
         {
             core.CampaignGuildEvents.BindGuildEvents();
             core.view.GuildHydraView.HydraRequested += OpenHydra;
-            core.view.GuildHydraView.HydraStartEvent += () => RequestHydra(() => core.CampaignArena.OnlineClient.StartHydra(hydra.eventId));
-            core.view.GuildHydraView.HydraOpenChest += () => RequestHydra(() => core.CampaignArena.OnlineClient.OpenHydraArenaChest(hydra.eventId, hydra.arenaChestMatchIds.First()));
-            core.view.GuildHydraView.HydraClaim += () => RequestHydra(() => core.CampaignArena.OnlineClient.ClaimHydraChest(hydra.unclaimedEventIds.First()), _ => OpenHydra());
+            core.view.GuildHydraView.HydraStartEvent += () => RequestHydra(() => core.CampaignArena.OnlineClient.StartHydra(hydra.eventId)).Forget();
+            core.view.GuildHydraView.HydraOpenChest += () => RequestHydra(() => core.CampaignArena.OnlineClient.OpenHydraArenaChest(hydra.eventId, hydra.arenaChestMatchIds.First())).Forget();
+            core.view.GuildHydraView.HydraClaim += () => RequestHydra(() => core.CampaignArena.OnlineClient.ClaimHydraChest(hydra.unclaimedEventIds.First()), _ => OpenHydra()).Forget();
             core.view.GuildHydraView.HydraSelect += SelectHydraTeam;
             core.view.GuildHydraView.HydraToggleAuto += () =>
             {
@@ -42,16 +43,16 @@ namespace BattleArena
             core.view.GuildHydraView.HydraResume += () => { if (hydra?.active?.status == "active") LaunchHydra(hydra.active); };
             core.view.GuildHydraView.HydraLast += () => ShowHydraResult(hydra.last);
             core.view.GuildHydraView.HydraRanking += ShowHydraRanking;
-            core.view.GuildHydraRankings.HydraRankingGuild += InspectHydraGuild;
+            core.view.GuildHydraRankings.HydraRankingGuild += standing => InspectHydraGuild(standing).Forget();
             core.view.GuildHydraRankings.HydraRankingClaim += () =>
             {
                 if (core.current == CampaignGameScreen.HydraRanking && hydra?.canClaim == true)
-                    RequestHydra(() => core.CampaignArena.OnlineClient.ClaimHydraChest(hydra.eventId), _ => ShowHydraRanking());
+                    RequestHydra(() => core.CampaignArena.OnlineClient.ClaimHydraChest(hydra.eventId), _ => ShowHydraRanking()).Forget();
             };
             core.view.GuildHydraRankings.HydraRankingRefresh += () =>
             {
                 if (core.current == CampaignGameScreen.HydraRanking)
-                    RequestHydra(() => core.CampaignArena.OnlineClient.Hydra(hydra.eventId), _ => ShowHydraRanking());
+                    RequestHydra(() => core.CampaignArena.OnlineClient.Hydra(hydra.eventId), _ => ShowHydraRanking()).Forget();
             };
             core.view.GuildHydraView.HydraArena += () => { hydraGeneration++; core.CampaignTournament.tournamentOpen = false; core.CampaignArena.OpenArena(); };
         }
@@ -65,7 +66,7 @@ namespace BattleArena
         }
 
         internal 
-        async void InspectHydraGuild(HydraStanding standing)
+        async UniTaskVoid InspectHydraGuild(HydraStanding standing)
         {
             if (core.current != CampaignGameScreen.HydraRanking || !hydra.rankings.Contains(standing)) return;
             int token = ++hydraGuildLookup;
@@ -110,7 +111,7 @@ namespace BattleArena
             hydra = null;
             hydraBusy = false;
             core.current = CampaignGameScreen.HydraHub;
-            RequestHydra(ReadHydra, ReconcileHydra);
+            RequestHydra(ReadHydra, ReconcileHydra).Forget();
         }
 
         internal 
@@ -131,7 +132,7 @@ namespace BattleArena
         }
 
         internal 
-        async void RequestHydra(Func<Task<HydraState>> request, Action<HydraState> ready = null)
+        async UniTaskVoid RequestHydra(Func<Task<HydraState>> request, Action<HydraState> ready = null)
         {
             if (hydraBusy) return;
             int generation = hydraGeneration;
@@ -180,7 +181,7 @@ namespace BattleArena
                         hydraNotice = "Событие завершилось до получения результата.";
                         DrawHydra();
                     }
-                });
+                }).Forget();
             }
             else if (state.status == "finished" || state.active?.id != pending.attemptId)
             {
@@ -249,7 +250,7 @@ namespace BattleArena
             string eventId = hydra.eventId;
             var ids = hydraTeam.ToArray();
             RequestHydra(() => core.CampaignArena.OnlineClient.BeginHydra(eventId, Guid.NewGuid().ToString("N"), ids),
-                state => LaunchHydra(state.active));
+                state => LaunchHydra(state.active)).Forget();
         }
 
         internal void LaunchHydra(HydraAttempt attempt)

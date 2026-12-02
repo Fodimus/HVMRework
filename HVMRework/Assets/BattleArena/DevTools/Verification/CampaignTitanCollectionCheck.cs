@@ -17,7 +17,7 @@ namespace BattleArena.Verification
     {
         void PrepareTitanCollection()
         {
-            var store = ProfileStores.OpenJourney(folder, ()=>PlayerJourney.Create(CampaignCatalog.Load(),30));
+            var store = ProfileStores.OpenJourney(folder, ()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p=>{
                 p.teamLevel = checkMode=="titan-collection-locked" ? 39 : 40;
                 p.teamRewardEarnedThrough = p.teamRewardClaimedThrough = p.teamLevel;

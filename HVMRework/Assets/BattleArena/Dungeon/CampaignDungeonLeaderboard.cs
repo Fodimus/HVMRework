@@ -3,6 +3,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using BattleArena.Online;
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -21,7 +22,7 @@ namespace BattleArena
             dungeonLeaderboardGeneration++;
             dungeonLeaderboardBusy=false;
             dungeonStandings=null;
-            LoadDungeonLeaders();
+            LoadDungeonLeaders().Forget();
         }
 
         internal Task PublishDungeonRecordIfEarned()
@@ -35,14 +36,14 @@ namespace BattleArena
         // Finishing a floor offline is sufficient. Opening the board later publishes the local best.
         internal 
         // Finishing a floor offline is sufficient. Opening the board later publishes the local best.
-        async void PublishDungeonVictory()
+        async UniTaskVoid PublishDungeonVictory()
         {
             try { await PublishDungeonRecordIfEarned(); }
             catch (Exception error) { Debug.Log("Запись Подземелья будет отправлена при открытии рейтинга. "+error.GetType().Name); }
         }
 
         internal 
-        async void LoadDungeonLeaders(string registrationName=null)
+        async UniTaskVoid LoadDungeonLeaders(string registrationName=null)
         {
             if (core.current!=CampaignGameScreen.DungeonLeaders || dungeonLeaderboardBusy) return;
             int generation=++dungeonLeaderboardGeneration;

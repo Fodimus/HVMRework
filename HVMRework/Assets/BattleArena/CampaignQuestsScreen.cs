@@ -3,6 +3,7 @@ using System.Linq;
 using BattleArena.Campaign;
 using BattleArena.Presentation;
 using BattleArena.Quests;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -76,11 +77,11 @@ namespace BattleArena
         internal void VisitDailyObjective(int id)
         {
             if (core.current != CampaignGameScreen.Quests || !dailyQuestTab) return;
-            if (dailyJournalDay != Progression.CampaignProgress.CurrentQuestDay) { ShowDailyQuests(""); return; }
+            if (dailyJournalDay != core.progress.CurrentQuestDay) { ShowDailyQuests(""); return; }
             if (Progression.CampaignProgress.Pending(core.progress.Profile)) { ShowDailyQuests("Сначала завершите текущий бой.",core.view.QuestView.LastQuestPosition); return; }
             if (id == DailyQuestCatalog.DungeonBattles) { OpenQuestDungeon(CampaignGameScreen.Quests); return; }
             if (id == DailyQuestCatalog.EnchantEquipment) { core.CampaignEnchanting.OpenEnchanting(CampaignGameScreen.Quests); return; }
-            if (id == DailyQuestCatalog.WorkshopChests) { core.CampaignWorkshop.OpenWorkshop(true); return; }
+            if (id == DailyQuestCatalog.WorkshopChests) { core.CampaignWorkshop.OpenWorkshop(true).Forget(); return; }
             var quest = DailyQuestCatalog.Get(id);
             if (quest.GuardianId != 0)
             {

@@ -5,6 +5,7 @@ using BattleArena.GuildBosses;
 using BattleArena.Online;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -69,7 +70,7 @@ namespace BattleArena.Presentation
             while(label)
             {
                 long now=state.serverTime>0?state.serverTime+(long)(Time.realtimeSinceStartup-readAt):
-                    DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                    core.clock.UnixSeconds();
                 long left=Math.Max(0,end-now);
                 var time=TimeSpan.FromSeconds(left);
                 icon.enabled=left>0;

@@ -28,7 +28,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder,"pet-mine-entry.json"))) return;
             var catalog=CampaignCatalog.Load();
-            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,100));
+            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,100, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p=>{
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=30;
                 p.teamExperience=0; p.energy=100; p.energyUpdatedAt=DateTimeOffset.UtcNow.ToUnixTimeSeconds();

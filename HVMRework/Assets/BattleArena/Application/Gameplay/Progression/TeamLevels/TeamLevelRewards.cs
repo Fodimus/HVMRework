@@ -71,7 +71,7 @@ namespace BattleArena.Progression
                             Regenerate(profile);
                             profile.energy = checked(profile.energy + reward.Amount);
                             if (campaign.TryGetTeamLevel(profile.teamLevel, out var team) && profile.energy >= team.MaxEnergy)
-                                profile.energyUpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                                profile.energyUpdatedAt = UnixNow;
                             break;
                         case 12:
                             profile.relicCoins = checked(profile.relicCoins + reward.Amount);

@@ -35,7 +35,7 @@ namespace BattleArena
             dungeonMarketConfirming=false;
             var p=core.progress.Profile;
             string wallet=$"Монеты Подземелья {p.dungeonCoins:N0}    Кристаллы {p.gems:N0}";
-            long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long now=core.progress.UnixNow;
             int resetCost=CampaignProgress.CityMarketRefreshCost(stock,now);
             var cards=stock.offers.Select(o=>
             {
@@ -98,7 +98,7 @@ namespace BattleArena
         {
             while (core.current==CampaignGameScreen.DungeonMarket && dungeonMarketGeneration==generation)
             {
-                if (DateTimeOffset.UtcNow.ToUnixTimeSeconds()>=nextChange) {OpenDungeonMarket();yield break;}
+                if (core.progress.UnixNow>=nextChange) {OpenDungeonMarket();yield break;}
                 yield return new WaitForSecondsRealtime(1);
             }
         }

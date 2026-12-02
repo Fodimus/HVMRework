@@ -66,7 +66,7 @@ namespace BattleArena.Verification
             try
             {
                 var campaign = CampaignCatalog.Load();
-                var store = ProfileStores.OpenJourney(directory, () => PlayerJourney.Create(campaign, 30));
+                var store = ProfileStores.OpenJourney(directory, () => PlayerJourney.Create(campaign, 30, BattleArena.Infrastructure.ProfileStores.Now));
                 store.Change(p =>
                 {
                     p.gems = 20;

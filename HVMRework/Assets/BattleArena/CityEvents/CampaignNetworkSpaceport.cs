@@ -8,6 +8,7 @@ using BattleArena.Combat;
 using BattleArena.Online;
 using BattleArena.Progression;
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -33,9 +34,9 @@ namespace BattleArena
         {
             portOnline=true;netPortMap=false;netPortPoint=0;netPortCandidate=null;portNotice="";
             core.current=CampaignGameScreen.Spaceport;PaintNetworkPort();
-            if(core.CampaignArena.OnlineClient.HasIdentity) PortRequest(RefreshNetworkPort);
+            if(core.CampaignArena.OnlineClient.HasIdentity) PortRequest(RefreshNetworkPort).Forget();
         }
-        internal         async void PortRequest(Func<Task> task)
+        internal         async UniTaskVoid PortRequest(Func<Task> task)
         {
             if(portBusy)return;
             portBusy=true;PaintNetworkPort();
@@ -127,7 +128,7 @@ namespace BattleArena
                 core.view.SpaceportView.ShowSpaceportMap(flight,run.offset,map,0,netPortPoint,entry?.displayName,
                     cards?.FirstOrDefault()?.Portrait,cards,()=>{netPortMap=false;netPortPoint=0;PaintNetworkPort();},
                     InspectNetworkSector,()=>{netPortMap=false;netPortPoint=0;PaintNetworkPort();},
-                    ()=>PortRequest(()=>StartNetworkSector(netPortPoint)),true,portBusy?"Поиск отряда…":portNotice,source);
+                    ()=>PortRequest(()=>StartNetworkSector(netPortPoint)).Forget(),true,portBusy?"Поиск отряда…":portNotice,source);
                 return;
             }
             string status=portBusy?"Подключение…":portNotice;
@@ -142,7 +143,7 @@ namespace BattleArena
                 complete && run.flight<max?"Следующая экспедиция":inFlight?"Карта экспедиции":"Начать экспедицию";
             core.view.NetworkSpaceportView.ShowPortLobby(core.CampaignArena.OnlineClient.HasIdentity,portBusy,status,action,
                 ()=>{if(!portBusy && !inBattle){portOnline=false;core.CampaignEventNavigation.DrawSpaceport();}},
-                name=>PortRequest(async()=>{await core.CampaignArena.OnlineClient.Register(name);await RefreshNetworkPort();}),
+                name=>PortRequest(async()=>{await core.CampaignArena.OnlineClient.Register(name);await RefreshNetworkPort();}).Forget(),
                 ()=>PortRequest(async()=>
                 {
                     if(inBattle) {await RefreshNetworkPort();if(core.progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportNetwork)ResumeNetworkPort();return;}
@@ -152,8 +153,8 @@ namespace BattleArena
                     int id=cur?.flight??0;
                     if(id==0 || (complete && id<max)) await core.CampaignArena.OnlineClient.StartPort(id+1);
                     await RefreshNetworkPort();netPortMap=true;netPortPoint=0;portNotice="";
-                }),()=>PortRequest(RefreshNetworkPort),()=>{if(!inBattle){editingPortTeam=true;core.CampaignEventNavigation.portRole=0;core.CampaignEventNavigation.DrawPortSquad();}},
-                inBattle,portResultRejected?()=>PortRequest(ForfeitRejectedPort):(Action)null);
+                }).Forget(),()=>PortRequest(RefreshNetworkPort).Forget(),()=>{if(!inBattle){editingPortTeam=true;core.CampaignEventNavigation.portRole=0;core.CampaignEventNavigation.DrawPortSquad();}},
+                inBattle,portResultRejected?()=>PortRequest(ForfeitRejectedPort).Forget():(Action)null);
         }
         internal void InspectNetworkSector(int sector)
         {
@@ -170,7 +171,7 @@ namespace BattleArena
                 else portNotice=result.status=="clone_source_unavailable"?
                     $"Клон отряда. Пока нет опубликованного состава мощностью {result.minimumPower}–{result.maximumPower}.":
                     "В этом диапазоне мощности пока нет защитников.";
-            });
+            }).Forget();
         }
         internal         async Task StartNetworkSector(int sector)
         {
@@ -181,7 +182,7 @@ namespace BattleArena
         {
             var journal=core.progress.Profile.portNetwork;var ticket=journal.ticket;
             portOnline=true;netPortMap=false;netPortPoint=0;
-            if(journal.outcome>0){core.current=CampaignGameScreen.Spaceport;PaintNetworkPort();if(!portBusy)PortRequest(RefreshNetworkPort);return;}
+            if(journal.outcome>0){core.current=CampaignGameScreen.Spaceport;PaintNetworkPort();if(!portBusy)PortRequest(RefreshNetworkPort).Forget();return;}
             var enemy=ticket.defender.player;
             portOrders.Clear();
             core.CampaignArena.trainingOpponent=new ArenaTrainingOpponent{Id=ticket.sector,Name=enemy.displayName,AvatarKey="",TeamLevel=ticket.defender.teamLevel};
@@ -196,7 +197,7 @@ namespace BattleArena
         {
             core.progress.RecordPortOutcome(core.attemptToken,won,portOrders.ToArray());core.battle.EventRaised-=core.OnBattleEvent;
             core.current=CampaignGameScreen.Spaceport;netPortMap=false;netPortPoint=0;portNotice="";
-            PortRequest(RefreshNetworkPort);
+            PortRequest(RefreshNetworkPort).Forget();
         }
         internal void CloseNetworkSquad()
         {

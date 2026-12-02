@@ -8,6 +8,7 @@ using BattleArena.Presentation;
 using BattleArena.Progression;
 using UnityEngine;
 using BattleArena.Ports;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -136,7 +137,7 @@ namespace BattleArena
             episodeRole=0;
             episodeTeamVisible=true;
             DrawEpisodeSquad();
-            core.CampaignHiredParty.ResumeCampaignHire();
+            core.CampaignHiredParty.ResumeCampaignHire().Forget();
         }
 
         internal int EpisodeOrder(int id)
@@ -171,7 +172,7 @@ namespace BattleArena
             core.view.FirstEpisodePart.ShowEpisodeSquad(roster,display,episodeRole,required,power,ready,
                 id=>ChooseEpisodeHero(id,required),role=>{episodeRole=role; DrawEpisodeSquad();},
                 ()=>{if(ready) ConfirmEpisodeSquad();},ShowEpisodeCard,()=>{episodeTeamVisible=false;core.Back();},pet:CampaignSquadPet(p),
-                hire:episodeTutorial ? null : core.CampaignMercenarySelection.OpenCampaignHire, canHire:p.teamLevel>=CampaignGuildHydra.GuildTeamLevel &&
+                hire:episodeTutorial ? null : ()=>core.CampaignMercenarySelection.OpenCampaignHire().Forget(), canHire:p.teamLevel>=CampaignGuildHydra.GuildTeamLevel &&
                     p.ActiveCampaignHire==null && p.PendingCampaignHire==null, availableSlots:AvailableCampaignSlots(p));
         }
 

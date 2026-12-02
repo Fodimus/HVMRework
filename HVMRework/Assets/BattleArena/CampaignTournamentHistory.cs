@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using BattleArena.Online;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -32,14 +33,14 @@ namespace BattleArena
                 if (ids.Length == 0) return;
                 historyIds = ids;
                 core.current = CampaignGameScreen.TournamentHistory;
-                ReadTournamentHistory(ids.Length - 1);
+                ReadTournamentHistory(ids.Length - 1).Forget();
             };
-            core.view.TournamentHistoryView.TournamentHistorySelected += index => ReadTournamentHistory(index);
-            core.view.TournamentHistoryView.TournamentHistoryReplay += round => ReadTournamentHistory(historyIndex, round);
+            core.view.TournamentHistoryView.TournamentHistorySelected += index => ReadTournamentHistory(index).Forget();
+            core.view.TournamentHistoryView.TournamentHistoryReplay += round => ReadTournamentHistory(historyIndex, round).Forget();
         }
 
         internal 
-        async void ReadTournamentHistory(int index, TournamentRound replay = null)
+        async UniTaskVoid ReadTournamentHistory(int index, TournamentRound replay = null)
         {
             if (core.current != CampaignGameScreen.TournamentHistory || historyIds == null || index < 0 || index >= historyIds.Length) return;
             if (replay != null && (index != historyIndex || historyCup?.rounds?.Contains(replay) != true)) return;

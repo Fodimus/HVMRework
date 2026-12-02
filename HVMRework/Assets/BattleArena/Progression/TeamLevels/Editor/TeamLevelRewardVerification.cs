@@ -49,8 +49,8 @@ namespace BattleArena.Progression.Editor
 
                 // A full guest crossed 8 -> 9 by claiming Conqueror on the web client.
                 string fullPath=Path.Combine(directory,"conqueror-full-energy");
-                var fullStore=ProfileStores.OpenJourney(fullPath,()=>PlayerJourney.Create(campaign,34));
-                long day=CampaignProgress.CurrentQuestDay;
+                var fullStore=ProfileStores.OpenJourney(fullPath,()=>PlayerJourney.Create(campaign,34, BattleArena.Infrastructure.ProfileStores.Now));
+                long day=BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now);
                 fullStore.Change(p=>
                 {
                     p.teamLevel=p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=8;
@@ -90,7 +90,7 @@ namespace BattleArena.Progression.Editor
                 {
                     string path = Path.Combine(directory, name);
                     Directory.CreateDirectory(path);
-                    var profile = PlayerJourney.Create(campaign, 10);
+                    var profile = PlayerJourney.Create(campaign, 10, BattleArena.Infrastructure.ProfileStores.Now);
                     profile.version = version;
                     profile.teamLevel = level;
                     profile.coins = 20;

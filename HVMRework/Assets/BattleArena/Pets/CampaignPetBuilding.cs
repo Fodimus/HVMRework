@@ -8,6 +8,7 @@ using BattleArena.Pets;
 using BattleArena.Presentation;
 using BattleArena.Progression;
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -63,7 +64,7 @@ namespace BattleArena
             if (tab==PetTab.Spheres)
             {
                 petRoom=PetRoom.Spheres;
-                FetchPetLeague();
+                FetchPetLeague().Forget();
                 return;
             }
             petRoom=tab==PetTab.Map ? PetRoom.Map : PetRoom.Collection;
@@ -90,7 +91,7 @@ namespace BattleArena
         {
             if (petNextBoundary==0 || Time.unscaledTime<petClockRefresh) return;
             petClockRefresh=Time.unscaledTime+0.5f;
-            long now=PetAssignmentClock.Now;
+            long now=PetAssignmentClock.At(core.progress.UnixNow);
             if (now>=petNextBoundary) DrawPetBuilding();
             else core.view.PetAssignmentView.RefreshPetClocks(now);
         }
@@ -276,7 +277,7 @@ namespace BattleArena
         }
 
         internal 
-        async void FetchPetLeague()
+        async UniTaskVoid FetchPetLeague()
         {
             int request=++petRequest;
             petLeague=0;
@@ -315,7 +316,7 @@ namespace BattleArena
                 }
                 catch (InvalidOperationException e) { petNotice=e.Message; }
                 DrawPetSpheres();
-            },FetchPetLeague,()=>{petRequest++; core.CampaignTournament.tournamentOpen=false; core.CampaignArena.OpenArena();});
+            },()=>FetchPetLeague().Forget(),()=>{petRequest++; core.CampaignTournament.tournamentOpen=false; core.CampaignArena.OpenArena();});
         }
     }
 

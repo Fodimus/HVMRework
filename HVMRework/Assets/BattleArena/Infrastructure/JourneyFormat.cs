@@ -28,8 +28,12 @@ namespace BattleArena.Infrastructure
     // stores directly (about 280 call sites); the game gets the storage and format from the container.
     public static class ProfileStores
     {
+        public static readonly IClock SystemClock = new GreenTClock(new GreenT.Modules.Time.SystemClock());
+
+        public static long Now => SystemClock.UnixSeconds();
+
         public static CampaignProgress OpenProgress(BattleArena.Campaign.CampaignCatalog campaign, string directory) =>
-            new CampaignProgress(campaign, directory, new GreenTDocumentStorageFactory(), new JourneyFormat());
+            new CampaignProgress(campaign, directory, new GreenTDocumentStorageFactory(), new JourneyFormat(), SystemClock);
 
         public static JourneyStore OpenJourney(string directory, Func<PlayerJourney> create) =>
             new JourneyStore(directory, create, new GreenTDocumentStorageFactory(), new JourneyFormat());

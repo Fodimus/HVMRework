@@ -16,7 +16,7 @@ namespace BattleArena.Verification
         void PrepareHeroEquipmentDialogs()
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.coins=4031; p.teamLevel=7;
                 p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=p.teamLevel;

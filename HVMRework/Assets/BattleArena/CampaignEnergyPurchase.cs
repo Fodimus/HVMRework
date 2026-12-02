@@ -34,7 +34,7 @@ namespace BattleArena
         internal void UpdateEnergyPurchaseClock()
         {
             if (core.current != CampaignGameScreen.EnergyPurchase || displayedEnergyOffer == null) return;
-            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long now = core.progress.UnixNow;
             if (now == displayedEnergySecond) return;
             displayedEnergySecond = now;
             if (now / 86400 != displayedEnergyOffer.UtcDay || (displayedEnergyOffer.NextEnergyAt > 0 && now >= displayedEnergyOffer.NextEnergyAt))

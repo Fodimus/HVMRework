@@ -19,7 +19,7 @@ namespace BattleArena.Verification
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             int chapter=checkMode.Contains("-24-") ? 24 : 2;
             var entry=CampaignChapterNotices.Load().For(chapter);
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.chapterAnnouncementsThrough=chapter-1;
                 foreach(var stage in CampaignCatalog.Load().Stages.Where(s=>s.ChapterId<chapter && s.Level==1))

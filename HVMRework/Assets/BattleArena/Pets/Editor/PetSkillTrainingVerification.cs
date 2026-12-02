@@ -17,7 +17,7 @@ namespace BattleArena.Pets.Editor
             try
             {
                 var progress=ProfileStores.OpenProgress(catalog,dir);
-                var store=ProfileStores.OpenJourney(dir,()=>PlayerJourney.Create(catalog,30));
+                var store=ProfileStores.OpenJourney(dir,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now));
                 store.Change(p=>{
                     p.teamLevel=23;
                     var ledger=p.EnsurePetSystem();

@@ -8,6 +8,7 @@ using BattleArena.Online;
 using BattleArena.Presentation;
 using UnityEngine;
 using BattleArena.Ports;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -34,12 +35,12 @@ namespace BattleArena
 
         internal void RequestArenaQueueCancellation()
         {
-            if(core.CampaignTournament.tournamentOpen) RunArenaRequest(CancelQueue);
+            if(core.CampaignTournament.tournamentOpen) RunArenaRequest(CancelQueue).Forget();
             else if(core.CampaignArena.arenaWaiting && !arenaRevealingMatch) arenaCancelPending=true;
         }
 
         internal 
-        async void RunArenaRequest(Func<Task> work,bool showBusy=true)
+        async UniTaskVoid RunArenaRequest(Func<Task> work,bool showBusy=true)
         {
             if(core.CampaignArena.arenaBusy) return;
             int generation=core.CampaignArena.arenaGeneration;
@@ -97,7 +98,7 @@ namespace BattleArena
         internal 
         async Task SyncArenaHistory(int generation)
         {
-            long requestedAt=DateTime.UtcNow.Ticks;
+            long requestedAt=core.progress.Now.UtcTicks;
             var history=await core.CampaignArena.OnlineClient.ArenaHistory();
             if (!InArena(generation)) return;
             core.progress.ApplyArenaEconomy(history.receipts,core.CampaignArena.arenaGuest.id);

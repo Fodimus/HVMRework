@@ -6,6 +6,7 @@ using BattleArena.Online;
 using BattleArena.Presentation;
 using BattleArena.Progression;
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -32,17 +33,17 @@ namespace BattleArena
             core.view.ArenaView.ArenaRequested += () => { core.CampaignTournament.tournamentOpen = false; OpenArena(); };
             core.view.TournamentView.TournamentRequested += () => { core.CampaignTournament.tournamentOpen = true; OpenArena(); };
             core.view.TournamentView.TournamentClaim += core.CampaignTournament.ClaimTournamentTickets;
-            core.view.TournamentView.TournamentReplay += row => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignTournament.ReplayTournamentRound(row));
+            core.view.TournamentView.TournamentReplay += row => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignTournament.ReplayTournamentRound(row)).Forget();
             core.CampaignTournamentHistory.BindTournamentHistory();
             core.view.ArenaView.ArenaReturn += core.CampaignTournamentHistory.ReturnToArenaTable;
             core.view.ArenaView.ArenaTrain += () => OpenArenaSquad(true);
             core.view.ArenaView.ArenaEdit += () => OpenArenaSquad(false);
-            core.view.ArenaView.ArenaQueue += () => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignArenaNetwork.JoinQueue(true));
-            core.view.ArenaView.ArenaUnratedQueue += () => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignArenaNetwork.JoinQueue(false));
+            core.view.ArenaView.ArenaQueue += () => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignArenaNetwork.JoinQueue(true)).Forget();
+            core.view.ArenaView.ArenaUnratedQueue += () => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignArenaNetwork.JoinQueue(false)).Forget();
             core.view.ArenaView.ArenaCancel += core.CampaignArenaNetwork.RequestArenaQueueCancellation;
-            core.view.ArenaView.ArenaRegister += name => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignArenaNetwork.RegisterArenaGuest(name));
+            core.view.ArenaView.ArenaRegister += name => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignArenaNetwork.RegisterArenaGuest(name)).Forget();
             core.view.ArenaView.ArenaRefresh += OpenArena;
-            core.view.ArenaView.ArenaPrevious += () => core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.ReopenArenaResult);
+            core.view.ArenaView.ArenaPrevious += () => core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.ReopenArenaResult).Forget();
             core.view.ArenaView.ArenaForfeit += RequestSurrender;
             core.view.ArenaBattleHud.ArenaAutoRequested += () =>
             {
@@ -86,7 +87,7 @@ namespace BattleArena
             core.CampaignArenaChests.leagueChestState = null;
             DrawArenaHub();
             if ((core.CampaignTournament.tournamentOpen ? core.CampaignTournament.TournamentUnlocked : core.progress.GetArenaTraining().Completed) && OnlineClient.HasIdentity)
-                core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.RefreshArena);
+                core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.RefreshArena).Forget();
         }
 
         internal FighterCard ArenaCard(int id,int level)
@@ -274,7 +275,7 @@ namespace BattleArena
             else if(core.current==CampaignGameScreen.ArenaOnline)
             {
                 core.CampaignArenaNetwork.AnimateConfirmedBattle();
-                if(!arenaBusy && Time.unscaledTime>=nextArenaPoll) core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.PollMatch,false);
+                if(!arenaBusy && Time.unscaledTime>=nextArenaPoll) core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.PollMatch,false).Forget();
                 if(core.current==CampaignGameScreen.ArenaOnline && Time.unscaledTime>=core.nextPaint) DrawArenaBattle();
             }
             else if(core.current==CampaignGameScreen.Arena && arenaWaiting && !arenaBusy && (core.CampaignArenaNetwork.arenaCancelPending || Time.unscaledTime>=nextArenaPoll))
@@ -282,9 +283,9 @@ namespace BattleArena
                 if(core.CampaignArenaNetwork.arenaCancelPending)
                 {
                     core.CampaignArenaNetwork.arenaCancelPending=false;
-                    core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.CancelQueue,false);
+                    core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.CancelQueue,false).Forget();
                 }
-                else core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.RefreshQueue,false);
+                else core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.RefreshQueue,false).Forget();
             }
             else if(core.current==CampaignGameScreen.Arena && !arenaWaiting && !core.CampaignTournament.tournamentOpen && core.CampaignArenaChests.leagueChestState!=null &&
                 Time.unscaledTime>=core.CampaignArenaChests.nextSoulRefresh)
@@ -297,7 +298,7 @@ namespace BattleArena
                 bool autoClaim=core.CampaignArenaChests.leagueChestState.autoEnabled && core.CampaignArenaChests.leagueChestState.chests?.Any(c=>c!=null &&
                     c.startedAtUnixSeconds>0 && now>=c.readyAtUnixSeconds)==true;
                 core.CampaignArenaChests.nextSoulRefresh=Time.unscaledTime+(refill || autoClaim?3f:.25f);
-                if ((refill || autoClaim) && !arenaBusy) core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.RefreshArena);
+                if ((refill || autoClaim) && !arenaBusy) core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.RefreshArena).Forget();
                 else if(dockChanged && !arenaBusy) DrawArenaHub();
             }
         }

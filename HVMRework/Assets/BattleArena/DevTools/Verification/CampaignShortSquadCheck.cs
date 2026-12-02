@@ -15,7 +15,7 @@ namespace BattleArena.Verification
         void PrepareShortCampaignSquad()
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.introductoryBattleWon=true; p.sideIntroductionLinesRead=2;
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=3;

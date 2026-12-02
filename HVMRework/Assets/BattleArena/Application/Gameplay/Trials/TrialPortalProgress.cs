@@ -13,8 +13,8 @@ namespace BattleArena.Progression
 
     public sealed partial class CampaignProgress
     {
-        public static long TrialDay => IslandRules.Today;
-        public static bool CanEnterTrial(PlayerJourney p,int id)
+        public long TrialDay => IslandRules.DayAt(UnixNow);
+        public bool CanEnterTrial(PlayerJourney p,int id)
         {
             if (!TrialPortalCatalog.Load().TryGetStage(id,out _,out _)) return false;
             var (island,stage)=IslandRules.Get(id);
@@ -72,7 +72,7 @@ namespace BattleArena.Progression
                         record.bestTier=p.IslandVisit(rule,day).bestTier;
                     }
                     record.victories = checked(record.victories+1);
-                    if (p.attempt.islandRulesVersion==0) p.RecordDailyQuestEvent(island.QuestId, expectedDay:day);
+                    if (p.attempt.islandRulesVersion==0) p.RecordDailyQuestEvent(CurrentQuestDay, island.QuestId, expectedDay:day);
                 }
                 p.attempt=null;
             });

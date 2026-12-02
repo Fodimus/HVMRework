@@ -52,7 +52,7 @@ namespace BattleArena.Progression
         }
 
         public WorkshopReceipt OpenWorkshopChest(int chestId,int count,bool free,int quotedPrice,int quotedLevel,string requestId)
-            => OpenWorkshopChestAt(chestId,count,free,quotedPrice,quotedLevel,requestId,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            => OpenWorkshopChestAt(chestId,count,free,quotedPrice,quotedLevel,requestId,UnixNow);
 
         internal WorkshopReceipt OpenWorkshopChestAt(int chestId,int count,bool free,int quotedPrice,int quotedLevel,string requestId,long now)
         {
@@ -106,7 +106,7 @@ namespace BattleArena.Progression
                         if (prev == null) combined.Add(reward);
                         else prev.amount=checked(prev.amount+reward.amount);
                     }
-                    p.RecordDailyQuestEvent(DailyQuestCatalog.WorkshopChests);
+                    p.RecordDailyQuestEvent(CurrentQuestDay, DailyQuestCatalog.WorkshopChests);
                 }
                 p.GrantChestLoot(combined);
                 result = new WorkshopReceipt { id=id, chestId=chestId, count=count, free=free, price=price,

@@ -27,7 +27,7 @@ namespace BattleArena.Verification
             long start=DateTimeOffset.UtcNow.ToUnixTimeSeconds()/86400*86400;
             try
             {
-                var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(campaign,30));
+                var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(campaign,30, BattleArena.Infrastructure.ProfileStores.Now));
                 store.Change(p=>{p.workshopCreatedAt=start;p.coins=340000;p.gems=80;});
                 var service=ProfileStores.OpenProgress(campaign,folder);
                 var cards=service.GetWorkshop(start);

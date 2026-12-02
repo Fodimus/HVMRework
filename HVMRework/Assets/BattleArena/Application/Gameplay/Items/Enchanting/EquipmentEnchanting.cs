@@ -105,7 +105,7 @@ namespace BattleArena.Progression
                 var record=all.Find(r=>r!=null && r.rank==q.Rank && r.itemId==q.ItemId && r.slot==q.Slot);
                 if(record==null) all.Add(record=new WornEnchantment {rank=q.Rank,slot=q.Slot,itemId=q.ItemId});
                 record.points=checked(q.Points+q.Gain);
-                if(q.NewStars>q.Stars) p.RecordDailyQuestEvent(Quests.DailyQuestCatalog.EnchantEquipment);
+                if(q.NewStars>q.Stars) p.RecordDailyQuestEvent(CurrentQuestDay, Quests.DailyQuestCatalog.EnchantEquipment);
                 paid=q;
             });
             return paid;

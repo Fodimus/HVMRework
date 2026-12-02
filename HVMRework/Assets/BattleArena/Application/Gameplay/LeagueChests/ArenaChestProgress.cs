@@ -90,7 +90,7 @@ namespace BattleArena.Progression
                     }
                     p.RecordIntroArenaChest();
                     if (claim.claimedAtUnixSeconds > 0)
-                        p.RecordDailyQuestEvent(Quests.DailyQuestCatalog.ArenaChests, expectedDay:claim.claimedAtUnixSeconds / 86400);
+                        p.RecordDailyQuestEvent(CurrentQuestDay, Quests.DailyQuestCatalog.ArenaChests, expectedDay:claim.claimedAtUnixSeconds / 86400);
                     ledger.Add(claim.id);
                 }
             });

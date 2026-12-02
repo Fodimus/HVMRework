@@ -111,7 +111,7 @@ namespace BattleArena.Progression
                 if (Pending(p)) throw new InvalidOperationException("Сначала завершите текущий бой.");
                 if (catalog.Points(p, day) < entry.Target)
                     throw new InvalidOperationException("Получите больше наград ежедневных заданий.");
-                long secondOfDay = DateTimeOffset.UtcNow.ToUnixTimeSeconds() % 86400L;
+                long secondOfDay = UnixNow % 86400L;
                 var rewards = BossRaidChestCatalog.Load().Roll(entry.ChestId, checked(day * 86400L + secondOfDay),
                     new System.Random(unchecked(ledger.lootSeed * 397 ^ slot)));
                 p.GrantChestLoot(rewards);

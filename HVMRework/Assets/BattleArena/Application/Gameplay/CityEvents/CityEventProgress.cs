@@ -65,14 +65,14 @@ namespace BattleArena.Progression
 
     public sealed partial class CampaignProgress
     {
-        internal static DateTimeOffset CityEventNow
+        internal DateTimeOffset CityEventNow
         {
             get
             {
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
                 if(CityEventTestTime.HasValue) return CityEventTestTime.Value;
 #endif
-                return DateTimeOffset.Now;
+                return clock.Now;
             }
         }
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
@@ -125,7 +125,7 @@ namespace BattleArena.Progression
             if(type==9) Regenerate(p);
             p.CreditCityPrize(type,id,amount,tag);
             if(type==9 && campaign.TryGetTeamLevel(p.teamLevel,out var team) && p.energy>=team.MaxEnergy)
-                p.energyUpdatedAt=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                p.energyUpdatedAt=UnixNow;
         }
 
         public ValorSeason OpenValor(long now)

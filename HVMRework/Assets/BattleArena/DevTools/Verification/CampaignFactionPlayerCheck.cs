@@ -21,7 +21,7 @@ namespace BattleArena.Verification
         void PrepareFactionPlayerCheck()
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(CampaignCatalog.Load(), 100));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(CampaignCatalog.Load(), 100, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
                 p.introductoryBattleWon = true;

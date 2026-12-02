@@ -17,7 +17,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var stages = CampaignCatalog.Load();
-            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(stages,100)).Change(p =>
+            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(stages,100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p =>
             {
                 p.introductoryBattleWon = true;
                 p.sideIntroductionLinesRead = 2;

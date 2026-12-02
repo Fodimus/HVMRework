@@ -24,7 +24,7 @@ namespace BattleArena.Verification
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             if(checkMode=="login-calendar-restore") return;
             var c=CampaignCatalog.Load();
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(c,30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(c,30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.landingMap=LandingMap.City;
                 p.introductoryBattleWon=true;

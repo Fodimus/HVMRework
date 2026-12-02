@@ -18,7 +18,7 @@ namespace BattleArena.Verification
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
             Require(catalog.TryGetTeamLevel(25,out var level),"Team level 25");
-            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,level.MaxEnergy));
+            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,level.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=25;

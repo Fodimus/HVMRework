@@ -16,7 +16,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100)).Change(player =>
+            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now)).Change(player =>
             {
                 player.landingMap = LandingMap.City;
                 player.introductoryBattleWon = true;

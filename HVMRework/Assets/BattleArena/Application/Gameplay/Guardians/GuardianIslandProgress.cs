@@ -53,7 +53,7 @@ namespace BattleArena.Progression
                     if (win.count == 0) earned = GuardianIslandCatalog.FirstClearGold(island,id);
                     p.coins = checked(p.coins + earned);
                     win.count = checked(win.count + 1);
-                    p.RecordDailyQuestEvent(island.QuestId, expectedDay:p.attempt.trialDay);
+                    p.RecordDailyQuestEvent(CurrentQuestDay, island.QuestId, expectedDay:p.attempt.trialDay);
                 }
                 p.attempt = null;
             });

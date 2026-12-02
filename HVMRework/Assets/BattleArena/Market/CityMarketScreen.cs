@@ -56,7 +56,7 @@ namespace BattleArena
                 core.view.CityMarketView.ShowMarketLocked(title,wallet,explanation);
                 return;
             }
-            long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long now=core.progress.UnixNow;
             long next=catalog.NextReset(Math.Max(stock.period,now));
             int refreshCost=CampaignProgress.CityMarketRefreshCost(stock,now,kind);
             string reset=DateTimeOffset.FromUnixTimeSeconds(next).ToString("HH:mm")+" UTC";
@@ -104,7 +104,7 @@ namespace BattleArena
         {
             while(core.current==marketScreen && generation==marketGeneration)
             {
-                if(DateTimeOffset.UtcNow.ToUnixTimeSeconds()>=next)
+                if(core.progress.UnixNow>=next)
                 {
                     DrawCityMarket(kind,rotates ? "Новый ассортимент." : "");
                     yield break;

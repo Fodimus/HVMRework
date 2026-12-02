@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using BattleArena.Presentation;
 using BattleArena.Progression;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena.Online
 {
@@ -48,7 +49,7 @@ namespace BattleArena.Online
             view.GuildView.GuildLeave += Leave;
             view.GuildView.GuildRefresh += Refresh;
             view.GuildView.GuildSendRequested += SendChat;
-            view.GuildView.GuildChatRequested += FetchChat;
+            view.GuildView.GuildChatRequested += RequestChat;
         }
 
         public void Open()
@@ -60,11 +61,11 @@ namespace BattleArena.Online
             searchTerm="";
             view.GuildEntryView.ResetGuildEntry();
             Refresh();
-            PollChat(chatSession.Token);
+            PollChat(chatSession.Token).Forget();
         }
         public void Close() { visible = false; generation++; busy = false; chatSession?.Cancel(); chatSession?.Dispose(); chatSession=null; }
 
-        async void PollChat(CancellationToken cancel)
+        async UniTaskVoid PollChat(CancellationToken cancel)
         {
             try
             {
@@ -99,7 +100,9 @@ namespace BattleArena.Online
             view.GuildChatView.GuildChatStatus("");
         }
 
-        async void FetchChat()
+        void RequestChat() => FetchChat().Forget();
+
+        async UniTaskVoid FetchChat()
         {
             if(visible && membership!=null && chatSession!=null) await LoadChat(membership.id,chatSession.Token);
         }
@@ -111,7 +114,7 @@ namespace BattleArena.Online
             await client.PostMessage(guild.id,requestId,text);
             view.GuildView.ClearGuildChatDraft(requestId);
             chat=(await client.History(guild.id)).messages;
-        });
+        }).Forget();
 
         async Task LoadMembership()
         {
@@ -136,7 +139,7 @@ namespace BattleArena.Online
             feedReadAt = UnityEngine.Time.realtimeSinceStartup;
         }
 
-        void FetchRecruitment() => Request(LoadRecruitment);
+        void FetchRecruitment() => Request(LoadRecruitment).Forget();
 
         async Task Submit(GuildRecruitmentOrder order)
         {
@@ -162,56 +165,56 @@ namespace BattleArena.Online
             await Submit(order);
             view.GuildRecruitmentView.FinishGuildRecruitment();
             await LoadRecruitment();
-        });
+        }).Forget();
 
         void Refresh() => Request(async () =>
         {
             if (client.HasIdentity) await LoadMembership();
-        });
+        }).Forget();
         void Register(string name) => Request(async () =>
         {
             if (string.IsNullOrWhiteSpace(name)) throw new InvalidOperationException("Введите имя игрока.");
             await client.Register(name.Trim());
             await LoadMembership();
-        });
+        }).Forget();
         void Search(string term) => Request(async () =>
         {
             searchTerm=term??"";
             found=(await client.Search(searchTerm)).guilds;
-        });
-        void Preview(string id) => Request(async () => view.GuildEntryView.CompleteGuildPreview(await client.Details(id)));
+        }).Forget();
+        void Preview(string id) => Request(async () => view.GuildEntryView.CompleteGuildPreview(await client.Details(id))).Forget();
         void ReviewApplication(string requestId,bool accept) => Request(async () =>
         {
             if(membership==null || membership.leaderId!=player?.id) return;
             membership=await client.ReviewApplication(membership.id,requestId,accept);
             chat=(await client.History(membership.id)).messages;
-        });
+        }).Forget();
         void Create(string name,string description,int background,int emblem,string region,int entryType,int minFame) => Request(async () =>
         {
             if (string.IsNullOrWhiteSpace(name)) throw new InvalidOperationException("Введите название гильдии.");
             await client.Create(name.Trim(),description,background,emblem,region,entryType,minFame);
             await LoadMembership();
-        });
+        }).Forget();
         void EditGuild(string name,string description,int background,int emblem,string region,int entryType,int minFame) => Request(async () =>
         {
             if(membership==null || membership.leaderId!=player?.id) return;
             membership=await client.EditGuild(membership.id,name,description,background,emblem,region,entryType,minFame);
             view.GuildEntryView.EndGuildEditor();
-        });
+        }).Forget();
         void Join(string id) => Request(async () =>
         {
             var reply=await client.Join(id);
             view.GuildEntryView.CompleteGuildPreview(reply);
             await LoadMembership();
-        });
+        }).Forget();
         void Leave() => Request(async () =>
         {
             if (membership == null) return;
             await client.Leave(membership.id);
             await LoadMembership();
-        });
+        }).Forget();
 
-        async void Request(Func<Task> work)
+        async UniTaskVoid Request(Func<Task> work)
         {
             if (busy || !visible) return;
             busy = true;
@@ -251,7 +254,7 @@ namespace BattleArena.Online
             view.GuildView.GuildLeave -= Leave;
             view.GuildView.GuildRefresh -= Refresh;
             view.GuildView.GuildSendRequested -= SendChat;
-            view.GuildView.GuildChatRequested -= FetchChat;
+            view.GuildView.GuildChatRequested -= RequestChat;
         }
     }
 }

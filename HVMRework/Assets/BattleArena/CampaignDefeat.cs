@@ -28,7 +28,7 @@ namespace BattleArena
             {
                 var island=IslandRules.Get(node).island;
                 if(island.Stages.Any(tier=>tier.Rewards.Any(drop=>drop.ItemId==itemId && drop.Max>0) &&
-                    CampaignProgress.IslandEntryRequirement(core.progress.Profile,island,tier,IslandRules.Today)==null)) return true;
+                    CampaignProgress.IslandEntryRequirement(core.progress.Profile,island,tier,IslandRules.DayAt(core.progress.UnixNow))==null)) return true;
             }
             return false;
         }

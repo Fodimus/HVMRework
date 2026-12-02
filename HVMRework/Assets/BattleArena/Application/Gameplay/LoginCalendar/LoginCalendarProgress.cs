@@ -11,7 +11,7 @@ namespace BattleArena.Progression
 
     public sealed partial class CampaignProgress
     {
-        public void RecordLoginVisit() => RecordLoginVisitAt(LoginCalendarClock.Now);
+        public void RecordLoginVisit() => RecordLoginVisitAt(LoginCalendarClock.At(UnixNow));
         internal void RecordLoginVisitAt(long now)
         {
             if (now < 86400) throw new ArgumentOutOfRangeException(nameof(now));
@@ -68,7 +68,7 @@ namespace BattleArena.Progression
                 {
                     p.energy = checked(p.energy + count);
                     if (campaign.TryGetTeamLevel(p.teamLevel,out var team) && p.energy >= team.MaxEnergy)
-                        p.energyUpdatedAt = LoginCalendarClock.Now;
+                        p.energyUpdatedAt = LoginCalendarClock.At(UnixNow);
                     rewards.Add(new BossRaidChestReward { type=9, amount=count });
                 }
                 else
@@ -127,7 +127,7 @@ namespace BattleArena.Progression
                 taken=p.loginCalendar?.streakPrizes?.Find(r=>r.day==earnedDay);
                 if (taken==null) throw new InvalidOperationException("Для сундука нужны десять посещений подряд.");
                 if (taken.Claimed) return;
-                long now=LoginCalendarClock.Now;
+                long now=LoginCalendarClock.At(UnixNow);
                 var offer=WorkshopCatalog.Offers.Single(o=>o.ChestId==45);
                 var card=p.WorkshopCard(offer,now);
                 var loot=BossRaidChestCatalog.Load().Roll(45,now,new Random(Guid.NewGuid().GetHashCode()),card.Level,card.FeaturedHeroes);

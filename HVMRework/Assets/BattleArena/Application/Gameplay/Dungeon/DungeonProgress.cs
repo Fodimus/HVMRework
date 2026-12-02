@@ -26,12 +26,12 @@ namespace BattleArena.Progression
         static long DungeonDay(long unix) => (unix-DungeonResetBoundary)/86400;
         static int DungeonRefreshCost(DungeonLedger state,long unix) =>
             state!=null && state.lastResetDay>0 && DungeonDay(unix)>state.lastResetDay ? 0 : DungeonResetPrice;
-        public int DungeonResetCost => DungeonRefreshCost(Profile.dungeon,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+        public int DungeonResetCost => DungeonRefreshCost(Profile.dungeon,UnixNow);
         public long DungeonNextFreeResetUnix
         {
             get
             {
-                long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                long now=UnixNow;
                 return DungeonRefreshCost(Profile.dungeon,now)==0 ? now : (DungeonDay(now)+1)*86400+DungeonResetBoundary;
             }
         }
@@ -77,7 +77,7 @@ namespace BattleArena.Progression
                 if (p.energy<definition.EnergyCost) throw new InvalidOperationException("Недостаточно энергии.");
                 p.dungeon ??= new DungeonLedger();
                 p.dungeon.floor=floor;
-                if (p.dungeon.lastResetDay<=0) p.dungeon.lastResetDay=DungeonDay(DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+                if (p.dungeon.lastResetDay<=0) p.dungeon.lastResetDay=DungeonDay(UnixNow);
                 p.dungeon.hasTeam=true;
                 p.dungeon.team=chosen;
                 p.energy-=definition.EnergyCost;
@@ -135,7 +135,7 @@ namespace BattleArena.Progression
                 result=new DungeonBattleResult {floor=floor,token=token,victory=victory,damage=(float)dealt,progress=(float)fraction,
                     coins=delta,teamExperience=victory?definition.TeamExperience:0};
                 SaveDungeonHeroes(p,heroHealth,heroMaxHealth,heroEnergy);
-                p.RecordDailyQuestEvent(Quests.DailyQuestCatalog.DungeonBattles);
+                p.RecordDailyQuestEvent(CurrentQuestDay, Quests.DailyQuestCatalog.DungeonBattles);
                 p.RecordIntroDungeonBattle();
                 p.dungeonCoins=checked(p.dungeonCoins+delta);
                 ledger.floorCoinsEarned+=delta;
@@ -192,7 +192,7 @@ namespace BattleArena.Progression
                     throw new InvalidOperationException("Этаж изменился. Откройте подтверждение заново.");
                 // The web timer points to 19:00 UTC. The Unity port makes that refresh optional,
                 // so passing the boundary cannot erase saved damage or spend the free refresh.
-                long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                long now=UnixNow;
                 int cost=DungeonRefreshCost(s,now);
                 if (expectedCost>=0 && cost!=expectedCost) throw new InvalidOperationException("Цена обновления изменилась.");
                 if (p.gems<cost) throw new InvalidOperationException("Недостаточно кристаллов.");

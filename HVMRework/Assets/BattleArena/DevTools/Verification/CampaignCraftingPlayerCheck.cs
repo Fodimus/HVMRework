@@ -16,7 +16,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var campaign = CampaignCatalog.Load();
             Require(campaign.TryGetTeamLevel(1, out var first), "Missing first team level");
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, first.MaxEnergy));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, first.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
                 p.completedStages.Add(1);

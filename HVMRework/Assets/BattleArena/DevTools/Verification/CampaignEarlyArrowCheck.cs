@@ -23,7 +23,7 @@ namespace BattleArena.Verification
             var catalog = CampaignCatalog.Load();
             int stage = EarlyArrowStage;
             int level = stage == 1 ? 2 : 8;
-            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100)).Change(p =>
+            ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p =>
             {
                 p.introductoryBattleWon = true;
                 p.teamLevel = p.teamRewardClaimedThrough = p.teamRewardEarnedThrough = level;

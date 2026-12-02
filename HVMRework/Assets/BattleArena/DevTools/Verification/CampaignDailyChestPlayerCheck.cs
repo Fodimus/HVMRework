@@ -20,7 +20,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
             Require(catalog.TryGetStage(1, out var stage), "Missing first campaign stage.");
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(catalog, 100, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
                 p.teamLevel = p.teamRewardClaimedThrough = p.teamRewardEarnedThrough = 25;

@@ -51,7 +51,7 @@ namespace BattleArena.Progression
                 var stack = p.bossRaidChests?.Find(c => c.chestId == chestId && c.count > 0);
                 if (stack == null) throw new InvalidOperationException("В запасе нет такого сундука.");
 
-                var rewards = BossRaidChestCatalog.Load().Roll(chestId, DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+                var rewards = BossRaidChestCatalog.Load().Roll(chestId, UnixNow,
                     new System.Random(request.GetHashCode()));
                 p.GrantChestLoot(rewards);
                 --stack.count;

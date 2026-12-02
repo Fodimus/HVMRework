@@ -20,7 +20,7 @@ namespace BattleArena.Editor
             string path = Path.Combine(Path.GetTempPath(),"arena-portal-"+Guid.NewGuid().ToString("N"));
             try
             {
-                var store = ProfileStores.OpenJourney(path, () => PlayerJourney.Create(catalog,first.MaxEnergy));
+                var store = ProfileStores.OpenJourney(path, () => PlayerJourney.Create(catalog,first.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
                 var game = ProfileStores.OpenProgress(catalog,path);
                 const int well = 20001, mine = 20002;
                 var rule = PortalEconomy.For(well);
@@ -37,7 +37,7 @@ namespace BattleArena.Editor
                     if (game.EnterTimePortal(well).token!=ticket.token) throw new Exception("Midnight lost the active ticket.");
                     game.FinishTimePortal(well,ticket.token,true);
                     Refuses(()=>game.FinishTimePortal(well,ticket.token,true));
-                    if (CampaignProgress.RemainingPortalWins(game.Profile,rule,CampaignProgress.PortalDay)!=rule.DailyWins)
+                    if (CampaignProgress.RemainingPortalWins(game.Profile,rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now))!=rule.DailyWins)
                         throw new Exception("Sunday's attempt consumed Monday's limit.");
                     for(int i=0;i<2;i++) {var next=game.EnterTimePortal(well);game.FinishTimePortal(well,next.token,true);}
                     Refuses(()=>game.EnterTimePortal(well));

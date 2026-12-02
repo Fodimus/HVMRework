@@ -14,7 +14,7 @@ namespace BattleArena.Progression
 
     public sealed partial class CampaignProgress
     {
-        public static long PortalDay => IslandRules.Today;
+        public long PortalDay => IslandRules.DayAt(UnixNow);
 
         public static int RemainingPortalWins(PlayerJourney p,PortalRewardRule rule,long day) =>
             IslandAttemptsLeft(p,IslandRules.Get(rule.IslandId).island,day);
@@ -50,7 +50,7 @@ namespace BattleArena.Progression
                         var legacy=PortalEconomy.For(id);
                         p.AddItem(legacy.ItemId,legacy.Quantity);
                         receipt.Items.Add(new ItemQuantity{id=legacy.ItemId,count=legacy.Quantity});
-                        p.RecordDailyQuestEvent(island.QuestId,expectedDay:p.attempt.portalDay);
+                        p.RecordDailyQuestEvent(CurrentQuestDay, island.QuestId,expectedDay:p.attempt.portalDay);
                     }
                     else AwardIsland(p,island,stage,receipt,p.attempt.portalDay);
                 }

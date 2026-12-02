@@ -33,7 +33,7 @@ namespace BattleArena.Verification
             const int level=28;
             Require(campaign.TryGetTeamLevel(level,out var cap) && cap.MaxHeroLevel>=level,"Published team cap");
             var gear=ItemCatalog.Load();
-            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(campaign,120));
+            var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(campaign,120, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=level;

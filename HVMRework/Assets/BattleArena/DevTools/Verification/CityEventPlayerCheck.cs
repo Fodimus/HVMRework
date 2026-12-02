@@ -18,7 +18,7 @@ namespace BattleArena.Verification
         {
             CampaignProgress.CityEventTestTime=new DateTimeOffset(2026,11,29,13,0,0,TimeSpan.Zero);
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.teamLevel=checkMode.EndsWith("-locked",StringComparison.Ordinal)?9:30;
                 p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=p.teamLevel;
@@ -35,7 +35,7 @@ namespace BattleArena.Verification
                 if(checkMode.Contains("-valor-legend"))
                 {
                     var catalog=CityEventCatalog.Load();
-                    var season=catalog.Season(p.teamLevel,CampaignProgress.CityEventNow.ToUnixTimeSeconds());
+                    var season=catalog.Season(p.teamLevel,(CampaignProgress.CityEventTestTime ?? BattleArena.Infrastructure.ProfileStores.SystemClock.Now).ToUnixTimeSeconds());
                     var node=catalog.Prizes(season).First(r=>r.type==0 && r.tag=="legend");
                     var journal=p.OpenValor(season);journal.points=node.points;
                     journal.collected.Add(node.prev_rewards[0]);

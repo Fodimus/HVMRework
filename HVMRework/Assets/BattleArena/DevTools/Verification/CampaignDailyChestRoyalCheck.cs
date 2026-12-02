@@ -23,7 +23,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder, "campaign-v1.json"))) return;
             var stages = CampaignCatalog.Load();
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(stages, 30));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(stages, 30, BattleArena.Infrastructure.ProfileStores.Now));
             int[] party = { 1, 2, 45, 4, 593 };
             store.Change(p =>
             {

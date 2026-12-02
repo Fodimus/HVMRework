@@ -22,7 +22,7 @@ namespace BattleArena.Campaign.Editor
             var folder=Path.Combine(Path.GetTempPath(),"ba-campaign-trophy-road-"+Guid.NewGuid().ToString("N"));
             try
             {
-                var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30));
+                var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now));
                 store.Change(p=>
                 {
                     p.completedStages.AddRange(new[]{1,2,3,4});

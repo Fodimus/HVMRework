@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using BattleArena.Campaign;
 using BattleArena.Presentation;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -92,7 +93,7 @@ namespace BattleArena
                 case 1: ShowWorldMap(); break;
                 case 2: core.CampaignTournament.tournamentOpen=false; core.CampaignArena.OpenArena(); break;
                 case 3: core.CampaignEventNavigation.OpenSpaceport(); break;
-                case 4: core.CampaignWorkshop.OpenWorkshop(false); break;
+                case 4: core.CampaignWorkshop.OpenWorkshop(false).Forget(); break;
                 case 5: core.CampaignEnchanting.OpenEnchanting(CampaignGameScreen.City); break;
                 case 6: core.CampaignGuildHydra.ShowGuilds(); break;
                 case 7: portalFromCity=true; core.CampaignTimePortal.ShowTimePortal(); break;

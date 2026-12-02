@@ -23,7 +23,7 @@ namespace BattleArena.Verification
         void PrepareTrialCheck()
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            var c=CampaignCatalog.Load(); var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(c,30));
+            var c=CampaignCatalog.Load(); var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(c,30, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p=>
             {
                 p.teamLevel=checkMode switch { "trial-portal-locked"=>24, "trial-portal-city"=>25, _=>160 };
@@ -155,14 +155,14 @@ namespace BattleArena.Verification
                     yield return ArenaWait(()=>GameObject.Find("Enemy0"),15);
                     Require(Saved().attempt.stageId==s.Id && Saved().attempt.islandRulesVersion==1,"Wrong published battle");
                     yield return PlayTrialBattle(Saved().team);
-                    Require(ButtonNamed("Campaign") && Saved().IslandVisit(rule,CampaignProgress.PortalDay).bestTier==tier,"Portal tier victory");
+                    Require(ButtonNamed("Campaign") && Saved().IslandVisit(rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now)).bestTier==tier,"Portal tier victory");
                     if(tier==2) Capture("islands-well-2-rewards.png");
                     Click("Campaign");yield return AwaitButton("PortalNext20001");
                 }
             }
             var p=Saved();
-            Require(p.IslandVisit(rule,CampaignProgress.PortalDay).bestTier==2 &&
-                CampaignProgress.IslandAttemptsLeft(p,rule,CampaignProgress.PortalDay)==0 &&
+            Require(p.IslandVisit(rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now)).bestTier==2 &&
+                CampaignProgress.IslandAttemptsLeft(p,rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now))==0 &&
                 p.GetItemCount(169)>=20 && p.GetItemCount(169)<=24 && p.GetItemCount(218)>=7 &&
                 p.GetItemCount(218)<=12 && p.GetItemCount(290)==1 && p.teamExperience==14 && p.energy==30 &&
                 !ButtonNamed("PortalSquad21001") && !CampaignProgress.Pending(p),"Well tiers/limited attempts/native wallet after reopen");

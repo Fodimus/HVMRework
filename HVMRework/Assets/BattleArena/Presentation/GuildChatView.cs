@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using BattleArena.Online;
 using UnityEngine;
 using UnityEngine.UI;
+using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
@@ -62,7 +63,7 @@ namespace BattleArena.Presentation
         {
             while(owner && owner==core.GuildView.guildChatList && owner.isActiveAndEnabled && core.GuildView.IsGuildChatOpen)
             {
-                long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                long now=core.clock.UnixSeconds();
                 foreach(var time in chatTimes)
                     if(time.label) time.label.text=ChatAge(now-time.sent);
                 yield return new WaitForSecondsRealtime(5);
@@ -93,7 +94,7 @@ namespace BattleArena.Presentation
             foreach(RectTransform old in list.content) CampaignBattleView.Drop(old);
             chatTimes.Clear();
             float y=0;
-            long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long now=core.clock.UnixSeconds();
             for(int i=0;i<guildHistory.Length;i++)
             {
                 var entry=guildHistory[i];

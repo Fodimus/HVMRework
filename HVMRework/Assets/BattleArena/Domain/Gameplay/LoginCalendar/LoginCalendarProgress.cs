@@ -11,15 +11,13 @@ namespace BattleArena.Progression
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         internal static Func<long> VerificationNow;
 #endif
-        public static long Now
+        // The given time, unless a development check fixed it.
+        public static long At(long unixSeconds)
         {
-            get
-            {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-                if (VerificationNow != null) return VerificationNow();
+            if (VerificationNow != null) return VerificationNow();
 #endif
-                return DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            }
+            return unixSeconds;
         }
     }
 

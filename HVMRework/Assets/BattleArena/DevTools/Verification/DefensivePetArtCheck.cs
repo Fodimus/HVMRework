@@ -33,7 +33,7 @@ namespace BattleArena.Verification
             var stages=CampaignCatalog.Load();
             var rules=PetCatalog.Load();
             string directory=Path.Combine(Path.GetTempPath(),"ba-defensive-pet-art-"+Guid.NewGuid().ToString("N"));
-            var store=ProfileStores.OpenJourney(directory,()=>PlayerJourney.Create(stages,30));
+            var store=ProfileStores.OpenJourney(directory,()=>PlayerJourney.Create(stages,30, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p=>
             {
                 p.teamLevel=65;

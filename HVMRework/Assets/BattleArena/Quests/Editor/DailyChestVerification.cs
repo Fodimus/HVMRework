@@ -24,7 +24,7 @@ namespace BattleArena.Quests.Editor
             try
             {
                 var catalog = CampaignCatalog.Load();
-                var store = ProfileStores.OpenJourney(directory, () => PlayerJourney.Create(catalog, 30));
+                var store = ProfileStores.OpenJourney(directory, () => PlayerJourney.Create(catalog, 30, BattleArena.Infrastructure.ProfileStores.Now));
                 var game = ProfileStores.OpenProgress(catalog, directory);
                 var staleClient = ProfileStores.OpenProgress(catalog, directory);
                 Require(game.GetDailyChestBoard().Points == 0, "Fresh wallet.");

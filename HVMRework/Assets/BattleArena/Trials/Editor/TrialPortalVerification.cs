@@ -71,7 +71,7 @@ namespace BattleArena.Editor
             string path=Path.Combine(Path.GetTempPath(),"ba-trials-test-"+Guid.NewGuid().ToString("N"));
             try
             {
-                var store=ProfileStores.OpenJourney(path,()=>PlayerJourney.Create(campaign,30));
+                var store=ProfileStores.OpenJourney(path,()=>PlayerJourney.Create(campaign,30, BattleArena.Infrastructure.ProfileStores.Now));
                 store.Change(p=>{p.teamLevel=24; p.coins=1000;});
                 var a=ProfileStores.OpenProgress(campaign,path);
                 Reject(()=>a.EnterTrial(20003));
@@ -85,7 +85,7 @@ namespace BattleArena.Editor
                 Require(b.EnterTrial(20003).token==first && b.FinishTrial(20003,first,false)==0,"resume and defeat");
                 Reject(()=>a.FinishTrial(20003,first,true));
                 var rule=IslandRules.Get(20003).island;
-                Require(CampaignProgress.IslandAttemptsLeft(b.Profile,rule,CampaignProgress.TrialDay)==4,"loss consumed one attempt");
+                Require(CampaignProgress.IslandAttemptsLeft(b.Profile,rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now))==4,"loss consumed one attempt");
                 string token=a.EnterTrial(20003).token;
                 b.FinishTrial(20003,token,true);
                 Reject(()=>a.FinishTrial(20003,token,true));
@@ -93,7 +93,7 @@ namespace BattleArena.Editor
                 Reject(()=>a.EnterTrial(21003));
                 store.Change(p=>p.teamLevel=30);
                 token=a.EnterTrial(21003).token; b.FinishTrial(21003,token,true);
-                Require(b.Profile.GetItemCount(285)==1 && b.Profile.IslandVisit(rule,CampaignProgress.TrialDay).bestTier==2,"second tier");
+                Require(b.Profile.GetItemCount(285)==1 && b.Profile.IslandVisit(rule,BattleArena.Portals.IslandRules.DayAt(BattleArena.Infrastructure.ProfileStores.Now)).bestTier==2,"second tier");
                 token=a.EnterTrial(20003).token; b.FinishTrial(20003,token,true);
                 var last=a.EnterTrial(20003);
                 long original=b.Profile.GetItemCount(273);

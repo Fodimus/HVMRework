@@ -16,7 +16,7 @@ namespace BattleArena.Verification
         void PrepareHydraRankingCheck()
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json")))return;
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.introductoryBattleWon=true;
                 p.sideIntroductionLinesRead=2;

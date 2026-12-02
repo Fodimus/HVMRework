@@ -31,7 +31,7 @@ namespace BattleArena.Verification
             var campaign = CampaignCatalog.Load();
             int level = checkMode == "tournament-locked" ? 36 : 37;
             Require(campaign.TryGetTeamLevel(level, out var row), "Missing tournament fixture team level.");
-            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, row.MaxEnergy));
+            var store = ProfileStores.OpenJourney(folder, () => PlayerJourney.Create(campaign, row.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now));
             store.Change(p =>
             {
                 p.teamLevel = p.teamRewardEarnedThrough = p.teamRewardClaimedThrough = level;

@@ -11,6 +11,6 @@ namespace BattleArena.Infrastructure
 
         public GreenTClock(GreenTClockSource source) => this.source = source ?? throw new ArgumentNullException(nameof(source));
 
-        public DateTime UtcNow => source.GetTime();
+        public DateTimeOffset Now => new DateTimeOffset(DateTime.SpecifyKind(source.GetTime(), DateTimeKind.Utc)).ToLocalTime();
     }
 }

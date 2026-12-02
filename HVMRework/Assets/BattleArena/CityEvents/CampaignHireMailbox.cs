@@ -4,6 +4,7 @@ using System.Linq;
 using BattleArena.Online;
 using BattleArena.Progression;
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 namespace BattleArena
 {
     using CityEvents;
@@ -22,7 +23,7 @@ namespace BattleArena
         {
             var rows=new List<CityInboxLetter>();
             string pending=core.progress.Profile.pendingHireRoyaltyRequestId;
-            long utc=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long utc=core.progress.UnixNow;
             if(core.CampaignArena.OnlineClient.HasIdentity && core.progress.Profile.campaignHireMail!=null)
             foreach(var reward in core.progress.Profile.campaignHireMail)
             {
@@ -49,18 +50,18 @@ namespace BattleArena
                 core.CampaignEventNavigation.openedMail=key;
                 hireMailStatus="Проверяем выплату…";
                 nextHireMailSync=0;
-                SyncHireMail();
+                SyncHireMail().Forget();
             }
             else if(int.TryParse(key,out int id))
             {
-                core.progress.TakeMail(id,CampaignProgress.CityEventNow);
+                core.progress.TakeMail(id,core.progress.CityEventNow);
                 core.CampaignEventNavigation.openedMail=null;
             }
             core.CampaignEventNavigation.DrawCityMail();
         }
 
         internal 
-        async void SyncHireMail()
+        async UniTaskVoid SyncHireMail()
         {
             if(syncingHireMail || Time.unscaledTime<nextHireMailSync || !core.CampaignArena.OnlineClient.HasIdentity) return;
             syncingHireMail=true;
@@ -98,7 +99,7 @@ namespace BattleArena
                     if(core.current==CampaignGameScreen.City) core.CampaignEventNavigation.AddCityEventButtons();
                     if(core.current==CampaignGameScreen.CityMail)
                     {
-                        var now=CampaignProgress.CityEventNow;
+                        var now=core.progress.CityEventNow;
                         if(!selectedMailTab && CityLetters(now).Any(m=>m.Key.StartsWith(HireLetterPrefix,StringComparison.Ordinal)))
                             core.CampaignEventNavigation.mailShowsEvents=false;
                         if(core.CampaignEventNavigation.mailFingerprint!=core.CampaignEventNavigation.InboxState(now)) core.CampaignEventNavigation.DrawCityMail();

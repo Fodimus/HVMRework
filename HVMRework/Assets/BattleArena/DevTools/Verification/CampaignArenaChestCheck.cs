@@ -30,7 +30,7 @@ namespace BattleArena.Verification
         void PrepareArenaChestCheck()
         {
             if(File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=30;
                 p.introductoryBattleWon=true;

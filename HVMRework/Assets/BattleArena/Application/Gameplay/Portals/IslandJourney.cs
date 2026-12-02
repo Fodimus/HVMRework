@@ -56,7 +56,7 @@ namespace BattleArena.Progression
                     if (p.attempt.stageId==id && p.attempt.Kind==kind) return;
                     throw new InvalidOperationException("Сначала завершите начатый бой.");
                 }
-                long day=IslandRules.Today;
+                long day=IslandRules.DayAt(UnixNow);
                 string requirement=IslandEntryRequirement(p,island,stage,day);
                 if (requirement!=null || p.team.Length==0) throw new InvalidOperationException(requirement??"Выберите отряд.");
                 var visits=p.islandVisits??=new List<IslandVisitRecord>();
@@ -87,7 +87,7 @@ namespace BattleArena.Progression
             if (!campaign.TryGetTeamLevel(p.teamLevel,out var level)) throw new InvalidOperationException("Неизвестный уровень команды.");
             receipt.HeroExperienceEach=stage.HeroXp/p.attempt.team.Length;
             foreach (int id in p.attempt.team) p.Hero(id).GainExperience(receipt.HeroExperienceEach,heroThresholds,level.MaxHeroLevel);
-            p.RecordDailyQuestEvent(island.QuestId,expectedDay:day);
+            p.RecordDailyQuestEvent(CurrentQuestDay, island.QuestId,expectedDay:day);
             return total;
         }
     }

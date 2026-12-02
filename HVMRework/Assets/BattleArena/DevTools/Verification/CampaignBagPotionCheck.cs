@@ -18,7 +18,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var stages=CampaignCatalog.Load();
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(stages,100)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(stages,100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=checkMode switch {
                     "bag-dose-pet"=>65,"feature-windows"=>global::BattleArena.Presentation.CollectionRosterView.CollectionFilterLevel,_=>14

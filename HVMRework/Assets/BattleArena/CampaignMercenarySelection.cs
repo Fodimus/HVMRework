@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using BattleArena.Online;
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -21,7 +22,7 @@ namespace BattleArena
         internal bool waitingForHire;
 
         internal 
-        async void OpenCampaignHire()
+        async UniTaskVoid OpenCampaignHire()
         {
             if(core.current!=CampaignGameScreen.Squad || !core.CampaignFirstEpisode.episodeTeamVisible || core.CampaignFirstEpisode.episodeTutorial || core.progress.Profile.teamLevel<CampaignGuildHydra.GuildTeamLevel ||
                 core.progress.Profile.ActiveCampaignHire!=null || core.progress.Profile.PendingCampaignHire!=null) return;
@@ -51,7 +52,7 @@ namespace BattleArena
                 if(!HireRequestCurrent(read)) return;
                 hirePage=HirePage.Unavailable;
                 DrawHireMessage("Наемники вашего альянса",ex is GuildServiceFailure ? ex.Message :
-                    "Не удалось загрузить наемников альянса.","Повторить",OpenCampaignHire);
+                    "Не удалось загрузить наемников альянса.","Повторить",()=>OpenCampaignHire().Forget());
             }
         }
 

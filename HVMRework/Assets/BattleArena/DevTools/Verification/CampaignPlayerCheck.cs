@@ -178,7 +178,7 @@ namespace BattleArena.Verification
                 runner.guildMode = args[mode + 1];
                 runner.guildName = "Гильдия " + runId.ToString("N").Substring(0, 10);
                 if(!File.Exists(Path.Combine(runner.folder,"campaign-v1.json")))
-                    ProfileStores.OpenJourney(runner.folder,()=>PlayerJourney.Create(Campaign.CampaignCatalog.Load(),30)).Change(p=>
+                    ProfileStores.OpenJourney(runner.folder,()=>PlayerJourney.Create(Campaign.CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
                     {
                         p.introductoryBattleWon=true;
                         p.sideIntroductionLinesRead=2;

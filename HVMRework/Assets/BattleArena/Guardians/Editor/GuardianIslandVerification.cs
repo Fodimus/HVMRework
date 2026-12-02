@@ -34,7 +34,7 @@ namespace BattleArena.Editor
 
             var campaign = CampaignCatalog.Load();
             string path = Path.Combine(Path.GetTempPath(),"ba-guardian-validation-"+Guid.NewGuid().ToString("N"));
-            var store = ProfileStores.OpenJourney(path,() => PlayerJourney.Create(campaign,30));
+            var store = ProfileStores.OpenJourney(path,() => PlayerJourney.Create(campaign,30, BattleArena.Infrastructure.ProfileStores.Now));
             try
             {
                 store.Change(p => { p.teamLevel=54; p.energy=30; });

@@ -20,7 +20,7 @@ namespace BattleArena.Editor
                 if (raids.RequiredTeamLevel != 35 || raids.Stages.Count != 2 || !raids.TryGetStage(1001,out var raid) ||
                     !c.TryGetStage(1001,out var campaign) || raid.Battle.Waves[0].Enemies.Last().UnitId != 5033 ||
                     raid.Battle.Waves.Length != 1 || campaign.Waves.Length != 3) throw new Exception("Overlapping stage catalogs.");
-                var storage = ProfileStores.OpenJourney(path, () => PlayerJourney.Create(c, 30));
+                var storage = ProfileStores.OpenJourney(path, () => PlayerJourney.Create(c, 30, BattleArena.Infrastructure.ProfileStores.Now));
                 var game = ProfileStores.OpenProgress(c,path);
                 Reject(() => game.EnterBossRaid(1001));
                 storage.Change(p => { p.teamLevel=35; p.energy=19; });

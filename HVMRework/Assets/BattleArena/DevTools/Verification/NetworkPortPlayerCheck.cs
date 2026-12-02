@@ -65,7 +65,7 @@ namespace BattleArena.Verification
                 string peerDir=Path.Combine(folder,"port-defender");Directory.CreateDirectory(peerDir);
                 var own=ProfileStores.OpenProgress(catalog,folder);
                 int power=own.PortSquadPower(own.Profile.team);
-                var peerStore=ProfileStores.OpenJourney(peerDir,()=>PlayerJourney.Create(catalog,30));
+                var peerStore=ProfileStores.OpenJourney(peerDir,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now));
                 var peer=peerStore.Change(p=>
                 {
                     p.teamLevel=30;

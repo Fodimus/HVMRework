@@ -31,10 +31,10 @@ namespace BattleArena.Progression
         // The fresh guest sees "2д. 23ч." immediately after receiving the book.
         // 72 hours is the offline approximation of the unpublished action length.
         const long ForbiddenBookSeconds = 72 * 60 * 60;
-        static long BookSecondsLeft(PlayerJourney player)
+        long BookSecondsLeft(PlayerJourney player)
         {
             if (player.forbiddenBookStartedAt <= 0) return 0;
-            long age=Math.Max(0,DateTimeOffset.UtcNow.ToUnixTimeSeconds()-player.forbiddenBookStartedAt);
+            long age=Math.Max(0,UnixNow-player.forbiddenBookStartedAt);
             return Math.Max(0,ForbiddenBookSeconds-age);
         }
 
@@ -44,7 +44,7 @@ namespace BattleArena.Progression
         public bool HasOpenBookWindow => (Profile.forbiddenBookOpenWindow is 1 or 2) && SecretMissionSecondsLeft>0;
         public int SecretMissionStars => Profile.completedStages.Distinct().Sum(Profile.BestStageStars);
 
-        internal static void StartForbiddenBook(PlayerJourney player, StageOutcome outcome)
+        internal void StartForbiddenBook(PlayerJourney player, StageOutcome outcome)
         {
             // Two fresh guests received the distinctive 100022 item on their first clear of stage 2.
             // The published settings schema has a different fallback stage. Restore the observed
@@ -57,7 +57,7 @@ namespace BattleArena.Progression
                 player.AddItem(ForbiddenBookItem, 1);
                 outcome.Items.Add(new ItemQuantity { id = ForbiddenBookItem, count = 1 });
             }
-            player.forbiddenBookStartedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            player.forbiddenBookStartedAt = UnixNow;
             player.forbiddenBookIntroduction = 1;
         }
 
@@ -107,7 +107,7 @@ namespace BattleArena.Progression
                         Regenerate(player);
                         player.energy = checked(player.energy + reward.amount);
                         if (campaign.TryGetTeamLevel(player.teamLevel, out var team) && player.energy >= team.MaxEnergy)
-                            player.energyUpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                            player.energyUpdatedAt = UnixNow;
                         break;
                     case "gold":
                         player.coins = checked(player.coins + reward.amount);
@@ -121,7 +121,7 @@ namespace BattleArena.Progression
                         player.AddItem(reward.itemId, reward.amount);
                         break;
                     case "chest":
-                        long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                        long now = UnixNow;
                         int level = Math.Max(1,Math.Min(16,player.workshopLeague));
                         var loot = new List<BossRaidChestReward>();
                         var random = new System.Random(Guid.NewGuid().GetHashCode());

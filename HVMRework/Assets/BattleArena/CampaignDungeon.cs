@@ -7,6 +7,7 @@ using BattleArena.Presentation;
 using BattleArena.Progression;
 using UnityEngine;
 using BattleArena.Ports;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -22,8 +23,8 @@ namespace BattleArena
         internal void BindDungeon()
         {
             core.view.DungeonLeaderboardView.DungeonLeadersRequested+=core.CampaignDungeonLeaderboard.OpenDungeonLeaders;
-            core.view.DungeonLeaderboardView.DungeonLeadersRefresh+=()=>core.CampaignDungeonLeaderboard.LoadDungeonLeaders();
-            core.view.DungeonLeaderboardView.DungeonGuestRequested+=name=>core.CampaignDungeonLeaderboard.LoadDungeonLeaders(name);
+            core.view.DungeonLeaderboardView.DungeonLeadersRefresh+=()=>core.CampaignDungeonLeaderboard.LoadDungeonLeaders().Forget();
+            core.view.DungeonLeaderboardView.DungeonGuestRequested+=name=>core.CampaignDungeonLeaderboard.LoadDungeonLeaders(name).Forget();
             core.view.DungeonView.DungeonGateRequested+=ShowDungeonGate;
             core.view.DungeonView.DungeonSquadRequested+=ShowDungeonSquad;
             core.view.DungeonView.DungeonMarketRequested+=core.DungeonMarketScreen.OpenDungeonMarket;
@@ -200,7 +201,7 @@ namespace BattleArena
             dungeonResult=core.progress.FinishDungeon(ticket.stageId,core.attemptToken,won,
                 defenders.Select(f=>f.Health).ToArray(),defenders.Select(f=>f.MaxHealth).ToArray(),
                 allies.Select(f=>f.Health).ToArray(),allies.Select(f=>f.MaxHealth).ToArray(),allies.Select(f=>f.Energy).ToArray());
-            if (won && core.CampaignArena.OnlineClient.HasIdentity) core.CampaignDungeonLeaderboard.PublishDungeonVictory();
+            if (won && core.CampaignArena.OnlineClient.HasIdentity) core.CampaignDungeonLeaderboard.PublishDungeonVictory().Forget();
             core.current=CampaignGameScreen.DungeonResult;
             if (won && core.rewardSound) core.sound.PlayOneShot(core.rewardSound,.5f);
             core.view.DungeonView.ShowDungeonBattleResult(DungeonWalletText(),dungeonResult.floor,dungeonResult.victory,dungeonResult.damage,

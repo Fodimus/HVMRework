@@ -40,7 +40,7 @@ namespace BattleArena
                 if(!farmable.TryGetValue(item,out var found)) farmable[item]=found=core.CampaignDefeat.CanFarmEquipmentItem(item);
                 return found;
             }
-            long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long now=core.progress.UnixNow;
             foreach (var fighter in core.fighters.Fighters)
             {
                 if (fighter.UnitType != 1 || !rules.TryGetHero(fighter.UnitId, out var entry)) continue;

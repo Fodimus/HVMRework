@@ -20,7 +20,7 @@ namespace BattleArena.Verification
             var catalog=CampaignCatalog.Load();
             var stage=catalog.Stages.First(s=>s.ChapterId==24 && s.Level==1 && s.StageNumber==1);
             var region=CampaignChapterNotices.Load().For(24);
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.introductoryBattleWon=true; p.sideIntroductionLinesRead=2;
                 p.chapterAnnouncementsThrough=24;
@@ -46,7 +46,7 @@ namespace BattleArena.Verification
                     "Restart replayed or rewarded the failed attempt");
                 yield break;
             }
-            var sample=PlayerJourney.Create(CampaignCatalog.Load(),30);
+            var sample=PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now);
             sample.pets=new PetLedger();
             var catalog=PetCatalog.Load();
             var target=catalog.Get(5101);

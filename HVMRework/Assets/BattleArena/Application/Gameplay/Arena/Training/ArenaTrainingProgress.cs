@@ -100,7 +100,7 @@ namespace BattleArena.Progression
                 if (state.PendingOpponent == null || player.attempt.token != token)
                     throw new InvalidOperationException("Эта тренировочная попытка уже закрыта или недоступна.");
                 receipt = new ArenaTrainingReceipt { token = token, opponentId = state.PendingOpponent.Id, victory = victory };
-                player.RecordDailyQuestEvent(Quests.DailyQuestCatalog.ArenaBattles);
+                player.RecordDailyQuestEvent(CurrentQuestDay, Quests.DailyQuestCatalog.ArenaBattles);
                 if (victory)
                 {
                     player.arenaTrainingWins ??= new List<ArenaTrainingReceipt>();

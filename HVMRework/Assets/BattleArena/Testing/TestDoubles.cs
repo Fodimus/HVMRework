@@ -7,11 +7,11 @@ namespace BattleArena.Testing
     // A clock that moves only when the test moves it.
     public sealed class FakeClock : IClock
     {
-        public FakeClock(DateTime utcNow) => UtcNow = utcNow;
+        public FakeClock(DateTimeOffset now) => Now = now;
 
-        public DateTime UtcNow { get; set; }
+        public DateTimeOffset Now { get; set; }
 
-        public void Advance(TimeSpan delta) => UtcNow += delta;
+        public void Advance(TimeSpan delta) => Now += delta;
     }
 
     public sealed class FixedProfileLocation : IProfileLocation

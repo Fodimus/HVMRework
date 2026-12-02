@@ -4,6 +4,7 @@ using BattleArena.Combat;
 using BattleArena.Online;
 using BattleArena.Presentation;
 using BattleArena.Progression;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -35,13 +36,13 @@ namespace BattleArena
                 string reason=CampaignHireReason(offer);
                 if(reason!=null) { core.CampaignMercenarySelection.CampaignHireFailure(reason); return; }
                 core.progress.ReserveCampaignHire(core.CampaignMercenarySelection.hireGuestId,offer);
-                ResumeCampaignHire();
+                ResumeCampaignHire().Forget();
             }
             catch(Exception error) { core.CampaignMercenarySelection.CampaignHireFailure(error.Message); }
         }
 
         internal 
-        async void ResumeCampaignHire()
+        async UniTaskVoid ResumeCampaignHire()
         {
             var order=core.progress.Profile.PendingCampaignHire;
             if(order==null || submittingCampaignHire) return;

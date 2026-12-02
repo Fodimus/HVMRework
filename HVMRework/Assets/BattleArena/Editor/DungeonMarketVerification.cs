@@ -15,7 +15,7 @@ namespace BattleArena.Editor
             var catalog=CampaignCatalog.Load();
             try
             {
-                var storage=ProfileStores.OpenJourney(directory,()=>PlayerJourney.Create(catalog,30));
+                var storage=ProfileStores.OpenJourney(directory,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now));
                 var game=ProfileStores.OpenProgress(catalog,directory);
                 Check(game.GetDungeonMarket()==null);
                 storage.Change(p=>{p.teamLevel=18;p.dungeonCoins=50;p.gems=200;});

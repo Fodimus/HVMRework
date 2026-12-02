@@ -8,6 +8,7 @@ using BattleArena.Progression;
 using BattleArena.Online;
 using UnityEngine;
 using BattleArena.Ports;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -72,7 +73,7 @@ namespace BattleArena
         {
             showingSoulChest=soul;
             BeginChestPage();
-            if (core.CampaignArena.arenaGuest!=null) RequestArenaChests(()=>ReconcileArenaChestPayment(core.CampaignArena.arenaGuest.id));
+            if (core.CampaignArena.arenaGuest!=null) RequestArenaChests(()=>ReconcileArenaChestPayment(core.CampaignArena.arenaGuest.id)).Forget();
             else DrawArenaChests();
         }
 
@@ -113,13 +114,13 @@ namespace BattleArena
                 core.progress.ApplyArenaChestClaims(state.claims,guest);
                 leagueChestState=state;
                 leagueChestFetchedAt=Time.realtimeSinceStartupAsDouble;
-            });
+            }).Forget();
         }
 
         internal void CollectArenaChest()
         {
             string id=selectedChest.id;
-            RequestArenaChests(()=>core.CampaignArena.OnlineClient.ClaimArenaChest(id),state=>ShowClaim(state,id));
+            RequestArenaChests(()=>core.CampaignArena.OnlineClient.ClaimArenaChest(id),state=>ShowClaim(state,id)).Forget();
         }
 
         internal void ShowClaim(NetworkArenaChestState state,string id)
@@ -135,14 +136,14 @@ namespace BattleArena
             if(status==ChestSlotState.Ready) { CollectArenaChest(); return; }
             if(status==ChestSlotState.Sealed)
             {
-                RequestArenaChests(()=>core.CampaignArena.OnlineClient.StartArenaChest(id),_=>LeaveArenaChests());
+                RequestArenaChests(()=>core.CampaignArena.OnlineClient.StartArenaChest(id),_=>LeaveArenaChests()).Forget();
                 return;
             }
             if(status!=ChestSlotState.Opening && status!=ChestSlotState.Waiting) return;
             var existing=core.progress.Profile.arenaChestPayment;
             if(existing?.guest==core.CampaignArena.arenaGuest.id && existing.chest==id && !string.IsNullOrEmpty(existing.order))
             {
-                RequestArenaChests(()=>ReconcileArenaChestPayment(core.CampaignArena.arenaGuest.id),state=>ShowClaim(state,id));
+                RequestArenaChests(()=>ReconcileArenaChestPayment(core.CampaignArena.arenaGuest.id),state=>ShowClaim(state,id)).Forget();
                 return;
             }
             ArenaChestPayment payment;
@@ -156,7 +157,7 @@ namespace BattleArena
                     core.progress.ReleaseArenaChestReservation(payment.order);
                     throw;
                 }
-            },state=>ShowClaim(state,id));
+            },state=>ShowClaim(state,id)).Forget();
         }
 
         internal void LeaveArenaChests()
@@ -169,7 +170,7 @@ namespace BattleArena
             (long)Math.Max(0,Time.realtimeSinceStartupAsDouble-leagueChestFetchedAt);
 
         internal 
-        async void RequestArenaChests(Func<Task<NetworkArenaChestState>> request,Action<NetworkArenaChestState> complete=null)
+        async UniTaskVoid RequestArenaChests(Func<Task<NetworkArenaChestState>> request,Action<NetworkArenaChestState> complete=null)
         {
             if (leagueChestBusy || core.current!=CampaignGameScreen.ArenaChests || core.CampaignArena.arenaGuest==null) return;
             int page=leagueChestPage;
@@ -218,7 +219,7 @@ namespace BattleArena
                         Time.realtimeSinceStartupAsDouble>=retryAfter)
                     {
                         retryAfter=Time.realtimeSinceStartupAsDouble+5;
-                        RequestArenaChests(core.CampaignArena.OnlineClient.ArenaChests);
+                        RequestArenaChests(core.CampaignArena.OnlineClient.ArenaChests).Forget();
                     }
                     continue;
                 }
@@ -228,7 +229,7 @@ namespace BattleArena
                     leagueChestState.chests?.Any(c=>c.startedAtUnixSeconds>0 && c.readyAtUnixSeconds<=now)==true)
                 {
                     retryAfter=Time.realtimeSinceStartupAsDouble+5;
-                    RequestArenaChests(core.CampaignArena.OnlineClient.ArenaChests);
+                    RequestArenaChests(core.CampaignArena.OnlineClient.ArenaChests).Forget();
                 }
             }
         }
@@ -250,8 +251,8 @@ namespace BattleArena
                 var soul=leagueChestState?.souls;
                 core.CampaignArena.DrawArenaHub();
                 core.view.ArenaChestView.ShowArenaSoulChest(soul,LeagueChestNow,leagueChestNotice,leagueChestBusy,
-                    ()=>RequestArenaChests(core.CampaignArena.OnlineClient.ArenaChests),
-                    ()=>RequestArenaChests(()=>core.CampaignArena.OnlineClient.ReserveSoulChest((soul.reserved?.Length??0)+1)));
+                    ()=>RequestArenaChests(core.CampaignArena.OnlineClient.ArenaChests).Forget(),
+                    ()=>RequestArenaChests(()=>core.CampaignArena.OnlineClient.ReserveSoulChest((soul.reserved?.Length??0)+1)).Forget());
                 return;
             }
             core.CampaignArena.DrawArenaHub();
@@ -287,7 +288,7 @@ namespace BattleArena
             }
             selectedChest=active;
             core.view.ArenaChestView.ShowChestCard(active,status,LeagueChestNow,core.progress.Profile.gems,leagueChestBusy,leagueChestNotice,
-                LeaveArenaChests,AcceptArenaChest,()=>RequestArenaChests(()=>ReconcileArenaChestPayment(core.CampaignArena.arenaGuest.id)));
+                LeaveArenaChests,AcceptArenaChest,()=>RequestArenaChests(()=>ReconcileArenaChestPayment(core.CampaignArena.arenaGuest.id)).Forget());
         }
     }
 }

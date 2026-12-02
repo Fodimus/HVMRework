@@ -22,7 +22,7 @@ namespace BattleArena.Quests.Editor
             var folder=Path.Combine(Path.GetTempPath(),"ba-intro-quests-"+Guid.NewGuid().ToString("N"));
             try
             {
-                var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,200));
+                var store=ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,200, BattleArena.Infrastructure.ProfileStores.Now));
                 store.Change(p=>
                 {
                     p.teamLevel=p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=25;

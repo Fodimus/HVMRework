@@ -17,7 +17,7 @@ namespace BattleArena.Progression
 
     public sealed partial class CampaignProgress
     {
-        static long MarketNow() => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        long MarketNow() => UnixNow;
 
         public MarketStock GetCityMarket(MarketKind kind=MarketKind.City,int arenaLeague=0)
         {

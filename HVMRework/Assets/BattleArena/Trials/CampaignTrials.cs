@@ -28,7 +28,7 @@ namespace BattleArena
                     core.CampaignTimePortal.ShowPortalSquad(islandId);
                     return;
                 }
-                if (!CampaignProgress.CanEnterTrial(core.progress.Profile,islandId)) return;
+                if (!core.progress.CanEnterTrial(core.progress.Profile,islandId)) return;
                 trialFromDailyQuest=true;
                 core.CampaignNavigation.trialFromCity=false;
                 selectedTrialStage=islandId;
@@ -56,13 +56,13 @@ namespace BattleArena
                 island = catalog.Islands[0]; selected=island.Stages[0];
             }
             selectedTrialStage=selected.Id;
-            displayedTrialDay=CampaignProgress.TrialDay;
+            displayedTrialDay=core.progress.TrialDay;
             core.view.TrialPortalView.ShowTrialPortal(core.ProfileText(),core.progress.Profile,catalog,island,selected,displayedTrialDay);
         }
 
         internal void ShowTrialSquad(int id)
         {
-            if (!CampaignProgress.CanEnterTrial(core.progress.Profile,id) ||
+            if (!core.progress.CanEnterTrial(core.progress.Profile,id) ||
                 !TrialPortalCatalog.Load().TryGetStage(id,out var island,out core.stage)) return;
             core.current=CampaignGameScreen.TrialSquad; selectedTrialStage=id;
             var final = core.stage.Waves[core.stage.Waves.Length-1].Enemies;

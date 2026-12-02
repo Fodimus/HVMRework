@@ -31,7 +31,7 @@ namespace BattleArena.Progression
         {
             Profile=store.Load();
             if (Profile.teamLevel<DungeonCatalog.Load().RequiredTeamLevel) return null;
-            long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long now=UnixNow;
             if (!CurrentDungeonMarket(Profile.dungeonMarket,DungeonShopCatalog.Period(now)))
                 Profile=store.Change(p=>PrepareDungeonMarket(p,now));
             return Profile.dungeonMarket;
@@ -49,7 +49,7 @@ namespace BattleArena.Progression
             if (expected==null) throw new InvalidOperationException("Выберите товар.");
             Profile=store.Change(p=>
             {
-                var stock=PrepareDungeonMarket(p,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+                var stock=PrepareDungeonMarket(p,UnixNow);
                 if (stock.batch!=expected.Batch) throw new InvalidOperationException("Витрина обновилась. Выберите товар заново.");
                 var offer=stock.offers.FirstOrDefault(o=>o.item==expected.ItemId);
                 if (offer==null || offer.purchases!=expected.PreviouslyBought) throw new InvalidOperationException("Остаток товара изменился.");
@@ -69,7 +69,7 @@ namespace BattleArena.Progression
         {
             Profile=store.Change(p=>
             {
-                long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                long now=UnixNow;
                 var stock=PrepareDungeonMarket(p,now);
                 int price=CityMarketRefreshCost(stock,now);
                 if (stock.batch!=expectedBatch || price!=quotedGems) throw new InvalidOperationException("Витрина или цена уже изменились.");

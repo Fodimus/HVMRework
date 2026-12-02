@@ -80,14 +80,14 @@ namespace BattleArena.Progression
         public List<ItemQuantity> items = new List<ItemQuantity>();
         public StageAttempt attempt;
 
-        public static PlayerJourney Create(CampaignCatalog source, int startingEnergy)
+        public static PlayerJourney Create(CampaignCatalog source, int startingEnergy, long now)
         {
             return new PlayerJourney
             {
                 landingMap = LandingMap.World, mapChapter = 1, mapDifficulty = 1,
                 energy = startingEnergy,
-                energyUpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
-                workshopCreatedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+                energyUpdatedAt = now,
+                workshopCreatedAt = now,
                 skillPoints = SkillProgressionRules.Load().MaxSkillPoints,
                 coins = checked(source.StartingGold - CampaignProgress.IntroductoryGold),
                 introductoryGoldDue = true,

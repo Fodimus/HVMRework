@@ -26,15 +26,13 @@ namespace BattleArena.Pets
 
     public static class PetAssignmentClock
     {
-        public static long Now
+        // The given time, unless a development check fixed it.
+        public static long At(long unixSeconds)
         {
-            get
-            {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-                if (overrideUtc.HasValue) return overrideUtc.Value;
+            if (overrideUtc.HasValue) return overrideUtc.Value;
 #endif
-                return DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            }
+            return unixSeconds;
         }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         static long? overrideUtc;

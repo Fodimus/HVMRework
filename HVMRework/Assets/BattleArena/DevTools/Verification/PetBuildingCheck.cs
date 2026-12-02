@@ -31,7 +31,7 @@ namespace BattleArena.Verification
         {
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog = CampaignCatalog.Load();
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30)).Change(p=>{
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>{
                 p.teamLevel = p.teamRewardClaimedThrough = p.teamRewardEarnedThrough = 23;
                 p.heroes = PetCheckHeroes.Select(id=>new HeroProgress { unitId=id, level=23, rank=2, stars=2 }).ToList();
                 p.SetTeam(PetCheckHeroes);

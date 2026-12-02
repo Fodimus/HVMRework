@@ -41,7 +41,7 @@ namespace BattleArena.Progression
             if (!ItemCatalog.Load().TryGetItem(sourceId, out var source) || !source.IsUniversalQuantum ||
                 Profile.GetItemCount(sourceId) == 0) return Array.Empty<QuantumRecipient>();
             var rules = HeroCollectionRules.Load();
-            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long now = UnixNow;
             return Profile.heroes.OrderByDescending(h => h.level).ThenBy(h => h.unitId)
                 .Select(h => rules.TryGetHero(h.unitId, out var hero) && AcceptsQuantum(source, hero, now)
                     ? new QuantumRecipient(hero, h, Profile) : null)
@@ -58,7 +58,7 @@ namespace BattleArena.Progression
                 if (quantity <= 0 || quantity > shownStock || p.Hero(heroId) == null ||
                     !ItemCatalog.Load().TryGetItem(sourceId, out var source) ||
                     !HeroCollectionRules.Load().TryGetHero(heroId, out var hero) ||
-                    !AcceptsQuantum(source, hero, DateTimeOffset.UtcNow.ToUnixTimeSeconds()))
+                    !AcceptsQuantum(source, hero, UnixNow))
                     throw new InvalidOperationException("Обмен для выбранного героя недоступен.");
                 if (!p.TrySpendItem(sourceId, quantity)) throw new InvalidOperationException("Недостаточно квантов.");
                 p.AddItem(hero.SoulStoneId, quantity);

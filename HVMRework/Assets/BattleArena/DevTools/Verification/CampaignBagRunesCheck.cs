@@ -20,7 +20,7 @@ namespace BattleArena.Verification
             var season=CityEventCatalog.Load().seasons.First(s=>s.rewards_config=="runes_1");
             CampaignProgress.CityEventTestTime=DateTimeOffset.FromUnixTimeSeconds(season.start_at+3600);
             if(checkMode!="bag-runes" || File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(CampaignCatalog.Load(),30, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.teamLevel=30;
                 p.teamRewardClaimedThrough=p.teamRewardEarnedThrough=p.teamLevel;
@@ -41,7 +41,7 @@ namespace BattleArena.Verification
         IEnumerator BagRunesScenario()
         {
             var game=ProfileStores.OpenProgress(CampaignCatalog.Load(),folder);
-            var now=CampaignProgress.CityEventNow.ToUnixTimeSeconds();
+            var now=(CampaignProgress.CityEventTestTime ?? BattleArena.Infrastructure.ProfileStores.SystemClock.Now).ToUnixTimeSeconds();
             var season=CityEventCatalog.Load().Season(Saved().teamLevel,now);
             long coins=Saved().coins;
             if(checkMode=="bag-runes")

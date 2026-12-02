@@ -12,7 +12,7 @@ namespace BattleArena.Progression
         {
             Profile = store.Load();
             RefreshEnergy();
-            return EnergyOffer(Profile, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            return EnergyOffer(Profile, UnixNow);
         }
 
         EnergyPurchaseQuote EnergyOffer(PlayerJourney p, long now)
@@ -40,7 +40,7 @@ namespace BattleArena.Progression
             bool purchased = false;
             Profile = store.Change(p =>
             {
-                long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                long now = UnixNow;
                 if (now / 86400 != expectedUtcDay)
                     throw new InvalidOperationException("Начались новые сутки. Проверьте предложение ещё раз.");
                 if (p.lastEnergyPurchaseUtcDay == expectedUtcDay) return;

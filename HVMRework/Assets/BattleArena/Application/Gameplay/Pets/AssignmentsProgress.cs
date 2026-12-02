@@ -10,7 +10,7 @@ namespace BattleArena.Progression
     {
         static FighterCatalog assignmentFighters;
         static long AssignmentDay(long now,AssignmentsCatalog rules) => (now-rules.ResetSeconds)/86400;
-        static long AssignmentNow(PlayerJourney p) => Math.Max(PetAssignmentClock.Now,p.petAssignments?.observedAt ?? 0);
+        long AssignmentNow(PlayerJourney p) => Math.Max(PetAssignmentClock.At(UnixNow),p.petAssignments?.observedAt ?? 0);
 
         // The source requires a minimum rating for each hero. The port derives its rating from the same stats as the hero sheet.
         static int AssignmentHeroPower(PlayerJourney player, HeroProgress hero)

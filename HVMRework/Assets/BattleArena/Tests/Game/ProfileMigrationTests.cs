@@ -94,7 +94,7 @@ namespace BattleArena.Tests.Game
         {
             var campaign = CampaignCatalog.Load();
             campaign.TryGetTeamLevel(1, out var first);
-            var profile = new JourneyStore(folder, () => PlayerJourney.Create(campaign, first.MaxEnergy), new GreenTDocumentStorageFactory(), new JourneyFormat()).Load();
+            var profile = new JourneyStore(folder, () => PlayerJourney.Create(campaign, first.MaxEnergy, BattleArena.Infrastructure.ProfileStores.Now), new GreenTDocumentStorageFactory(), new JourneyFormat()).Load();
             Assert.AreEqual(PlayerJourney.CurrentVersion, profile.version);
             Assert.IsTrue(File.Exists(Path.Combine(folder, JourneyStore.FileName)));
         }

@@ -30,15 +30,22 @@ namespace BattleArena.Progression
         public int HeroExperienceRequired(int level) =>
             level>=1 && level<=heroThresholds.Length ? heroThresholds[level-1] : 0;
 
+        readonly BattleArena.Ports.IClock clock;
+
+        // The current time for every rule of this profile. Tests and replays pass a fixed clock.
+        public DateTimeOffset Now => clock.Now;
+        public long UnixNow => clock.Now.ToUnixTimeSeconds();
+
         public CampaignProgress(CampaignCatalog campaign, string directory, BattleArena.Ports.IDocumentStorageFactory storageFactory,
-            BattleArena.Ports.IDocumentFormat<PlayerJourney> format)
+            BattleArena.Ports.IDocumentFormat<PlayerJourney> format, BattleArena.Ports.IClock clock)
         {
+            this.clock = clock ?? throw new ArgumentNullException(nameof(clock));
             this.campaign = campaign;
             SkillRules = SkillProgressionRules.Load();
             if (!campaign.TryGetTeamLevel(1, out var first))
                 throw new InvalidDataException("В каталоге отсутствует первый уровень команды.");
             heroThresholds = GameData.Read<HeroExperienceTable>("BattleArena/HeroExperience").thresholds;
-            store = new JourneyStore(directory, () => PlayerJourney.Create(campaign, first.MaxEnergy), storageFactory, format);
+            store = new JourneyStore(directory, () => PlayerJourney.Create(campaign, first.MaxEnergy, UnixNow), storageFactory, format);
             Profile = store.Load();
             InitializeChapterAnnouncements();
             RefreshEnergy();
@@ -46,7 +53,7 @@ namespace BattleArena.Progression
 
         public bool RefreshEnergy()
         {
-            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long now = UnixNow;
             bool energyDue = campaign.TryGetTeamLevel(Profile.teamLevel, out var team)
                 && Profile.energy < team.MaxEnergy && now - Profile.energyUpdatedAt >= EnergyInterval;
             bool pointDue = Profile.skillPoints < SkillRules.MaxSkillPoints
@@ -59,7 +66,7 @@ namespace BattleArena.Progression
         void RegenerateSkillPoints(PlayerJourney p)
         {
             SkillRules.AdvanceSkillPoints(ref p.skillPoints, ref p.nextSkillPointAt,
-                DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+                UnixNow);
         }
 
         public void Train(int heroId, int slot,int expectedLevel=-1)
@@ -80,7 +87,7 @@ namespace BattleArena.Progression
                 RegenerateSkillPoints(p);
                 if (p.skillPoints < quote.SkillPointCost || p.coins < quote.GoldCost)
                     throw new InvalidOperationException("Недостаточно золота или очков навыков.");
-                if (!SkillRules.TrySpendSkillPoint(ref p.skillPoints, ref p.nextSkillPointAt, DateTimeOffset.UtcNow.ToUnixTimeSeconds()))
+                if (!SkillRules.TrySpendSkillPoint(ref p.skillPoints, ref p.nextSkillPointAt, UnixNow))
                     throw new InvalidOperationException("Недостаточно очков навыков.");
                 p.coins -= quote.GoldCost;
                 p.RecordIntroSpend(14,quote.GoldCost);
@@ -93,13 +100,13 @@ namespace BattleArena.Progression
                 }
                 learned.level = quote.NextLevel;
                 p.RecordQuestSkillPurchase();
-                p.RecordDailyQuestEvent(Quests.DailyQuestCatalog.SkillPurchases);
+                p.RecordDailyQuestEvent(CurrentQuestDay, Quests.DailyQuestCatalog.SkillPurchases);
             });
         }
 
         void Regenerate(PlayerJourney player)
         {
-            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long now = UnixNow;
             if (!campaign.TryGetTeamLevel(player.teamLevel, out var team)) return;
             if (player.energy >= team.MaxEnergy || player.energyUpdatedAt <= 0)
             {
@@ -193,7 +200,7 @@ namespace BattleArena.Progression
                 if (victory)
                 {
                     p.RecordIntroWin();
-                    p.RecordDailyStageVictory(stage);
+                    p.RecordDailyStageVictory(stage, CurrentQuestDay);
                 }
                 outcome.Introductory = stage.Id == 1 && !p.introductoryBattleWon && !p.completedStages.Contains(1);
                 if (outcome.Introductory && victory)

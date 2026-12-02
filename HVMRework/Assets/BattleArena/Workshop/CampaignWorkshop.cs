@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using BattleArena.Progression;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena
 {
@@ -15,7 +16,7 @@ namespace BattleArena
         internal WorkshopCard[] workshopCards;
 
         internal 
-        async void OpenWorkshop(bool fromDaily)
+        async UniTaskVoid OpenWorkshop(bool fromDaily)
         {
             workshopFromDaily = fromDaily;
             int visit = ++workshopVisit;
@@ -23,7 +24,7 @@ namespace BattleArena
             if (!core.CampaignArena.OnlineClient.HasIdentity) return;
             try
             {
-                long requestedAt=DateTime.UtcNow.Ticks;
+                long requestedAt=core.progress.Now.UtcTicks;
                 var history = await core.CampaignArena.OnlineClient.ArenaHistory();
                 if (!core || core.current != CampaignGameScreen.Workshop || workshopVisit != visit || history.self == null) return;
                 int oldLevel = workshopCards[0].Level;
@@ -40,7 +41,7 @@ namespace BattleArena
         internal void DrawWorkshop(string notice)
         {
             core.current = CampaignGameScreen.Workshop;
-            displayedWorkshopTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            displayedWorkshopTime = core.progress.UnixNow;
             workshopCards = core.progress.GetWorkshop(displayedWorkshopTime);
             var last = core.progress.Profile.workshopReceipts?.LastOrDefault();
             string confirmation = Guid.NewGuid().ToString("N");
@@ -60,7 +61,7 @@ namespace BattleArena
         internal void UpdateWorkshopClock()
         {
             core.view.WorkshopView.AnimateWorkshopPortraits();
-            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            long now = core.progress.UnixNow;
             if (now == displayedWorkshopTime) return;
             if (now/86400 != displayedWorkshopTime/86400 ||
                 workshopCards.Any(c=>c.FreeReady(now) != c.FreeReady(displayedWorkshopTime)))
@@ -75,7 +76,7 @@ namespace BattleArena
         internal void ShowWorkshopReceipt(WorkshopReceipt receipt)
         {
             core.current=CampaignGameScreen.WorkshopLoot;
-            var card=core.progress.GetWorkshop(DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Single(c=>c.Offer.ChestId==receipt.chestId);
+            var card=core.progress.GetWorkshop(core.progress.UnixNow).Single(c=>c.Offer.ChestId==receipt.chestId);
             int price=card.Offer.Price(card.Level,receipt.count>1);
             string repeatId=Guid.NewGuid().ToString("N");
             string caption=(receipt.count>1 ? $"Открыть ещё {receipt.count}" : "Открыть ещё")+" · "+

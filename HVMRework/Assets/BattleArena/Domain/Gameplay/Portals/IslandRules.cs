@@ -43,15 +43,13 @@ namespace BattleArena.Portals
             }
             return byStage.TryGetValue(id,out var result) ? result : throw new ArgumentOutOfRangeException(nameof(id));
         }
-        public static long Today
+        // The day of the given time, unless a development check fixed it.
+        public static long DayAt(long unixSeconds)
         {
-            get
-            {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-                if (verificationDay.HasValue) return verificationDay.Value;
+            if (verificationDay.HasValue) return verificationDay.Value;
 #endif
-                return DateTimeOffset.UtcNow.ToUnixTimeSeconds()/86400;
-            }
+            return unixSeconds/86400;
         }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         static long? verificationDay;

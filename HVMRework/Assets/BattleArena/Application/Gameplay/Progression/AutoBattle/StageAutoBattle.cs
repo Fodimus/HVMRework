@@ -50,7 +50,7 @@ namespace BattleArena.Progression
                 if (!offer.CanRun) throw new InvalidOperationException(offer.Unavailable);
                 p.energy -= offer.Cost;
                 p.RecordIntroSpend(7,offer.Cost);
-                p.RecordDailyStageVictory(stage);
+                p.RecordDailyStageVictory(stage, CurrentQuestDay);
                 GrantTeamExperience(p, outcome.TeamExperience);
                 GrantCampaignLoot(p, stage, outcome, new System.Random(Guid.NewGuid().GetHashCode()));
                 receipt.Trophies = outcome.Items.ConvertAll(row => new ItemQuantity { id = row.id, count = row.count }).ToArray();

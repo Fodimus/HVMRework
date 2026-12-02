@@ -23,7 +23,7 @@ namespace BattleArena.Verification
             if (File.Exists(Path.Combine(folder,"campaign-v1.json"))) return;
             var catalog=CampaignCatalog.Load();
             if (!catalog.TryGetStage(PiercingStage,out var stage)) throw new InvalidOperationException("Missing stage 109.");
-            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,100)).Change(p=>
+            ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(catalog,100, BattleArena.Infrastructure.ProfileStores.Now)).Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=95;
                 p.energy=100; p.energyUpdatedAt=DateTimeOffset.UtcNow.ToUnixTimeSeconds();

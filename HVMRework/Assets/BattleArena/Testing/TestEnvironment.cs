@@ -7,7 +7,7 @@ namespace BattleArena.Testing
     // The "Test" environment: rebinds every external port of the production composition to an in-memory double.
     public static class TestEnvironment
     {
-        public static readonly DateTime DefaultNow = new DateTime(2026, 12, 2, 12, 0, 0, DateTimeKind.Utc);
+        public static readonly DateTimeOffset DefaultNow = new DateTimeOffset(2026, 12, 2, 12, 0, 0, TimeSpan.Zero);
 
         public static void Override(DiContainer container, string profileDirectory = "TestProfile")
         {

@@ -16,7 +16,7 @@ namespace BattleArena.Editor
             var catalog=CampaignCatalog.Load();
             try
             {
-                var store=ProfileStores.OpenJourney(directory,()=>PlayerJourney.Create(catalog,30));
+                var store=ProfileStores.OpenJourney(directory,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now));
                 var game=ProfileStores.OpenProgress(catalog,directory);
                 var dungeon=DungeonCatalog.Load();
                 Check(game.Profile.DungeonFloorNumber==1 && game.Profile.dungeonCoins==0 && game.Profile.DungeonClearedThrough==0);
@@ -89,7 +89,7 @@ namespace BattleArena.Editor
                 string resetPath=Path.Combine(directory,"reset-fixture");
                 Directory.CreateDirectory(resetPath);
                 File.Copy(Path.Combine(directory,"campaign-v1.json"),Path.Combine(resetPath,"campaign-v1.json"));
-                var resetStore=ProfileStores.OpenJourney(resetPath,()=>PlayerJourney.Create(catalog,30));
+                var resetStore=ProfileStores.OpenJourney(resetPath,()=>PlayerJourney.Create(catalog,30, BattleArena.Infrastructure.ProfileStores.Now));
                 resetStore.Change(p=>p.gems=150);
                 var reset=ProfileStores.OpenProgress(catalog,resetPath);
                 int revision=reset.Profile.DungeonRevision;

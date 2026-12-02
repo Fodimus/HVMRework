@@ -19,7 +19,7 @@ namespace BattleArena.Verification
                 throw new InvalidOperationException("Повреждены исходные шаблоны календаря.");
             string path=Path.Combine(Path.GetTempPath(),"ba-login-calendar-"+Guid.NewGuid().ToString("N"));
             var campaign=CampaignCatalog.Load();
-            var storage=ProfileStores.OpenJourney(path,()=>PlayerJourney.Create(campaign,30));
+            var storage=ProfileStores.OpenJourney(path,()=>PlayerJourney.Create(campaign,30, BattleArena.Infrastructure.ProfileStores.Now));
             var game=ProfileStores.OpenProgress(campaign,path);
             long first=new DateTimeOffset(2026,12,20,5,0,0,TimeSpan.Zero).ToUnixTimeSeconds();
             long day=first/86400;

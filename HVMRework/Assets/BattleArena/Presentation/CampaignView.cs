@@ -32,6 +32,7 @@ namespace BattleArena.Presentation
         internal RectTransform canvasRect, screen;
         internal string screenType;
         internal GameObject ownedEventSystem;
+        internal IClock clock;
 
         internal void Awake() => EnsureCanvas();
 
