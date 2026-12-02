@@ -169,8 +169,7 @@ namespace BattleArena.Presentation
             if(members.Length==0) core.FirstEpisodePart.EpisodeModalText(scroll.content,"Empty","Нет участников этого события",8,18,442,38,12);
         }
 
-        internal 
-        static string HydraRole(HydraMember member) => member.role=="leader" ? "Глава альянса" :
+        internal static string HydraRole(HydraMember member) => member.role=="leader" ? "Глава альянса" :
             member.role=="member" ? "Участник" : "";
 
         internal void HydraInfoButton(RectTransform row,string id,int x,int y,Action pressed)

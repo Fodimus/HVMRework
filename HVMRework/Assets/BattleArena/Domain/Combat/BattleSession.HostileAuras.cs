@@ -78,8 +78,7 @@ namespace BattleArena.Combat
             return pet + HostileAuraFrom(core.heroes, recipient, attribute) + HostileAuraFrom(core.enemies, recipient, attribute);
         }
 
-        internal 
-        static float HostileAuraFrom(List<BattleFighter> roster, BattleFighter recipient, string attribute)
+        internal static float HostileAuraFrom(List<BattleFighter> roster, BattleFighter recipient, string attribute)
         {
             float sum = 0;
             foreach (var source in roster)

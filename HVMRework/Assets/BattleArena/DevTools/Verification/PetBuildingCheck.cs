@@ -37,8 +37,7 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        static async Task<int> PetCheckLeague(string directory, PlayerJourney profile, bool enroll)
+        internal static async Task<int> PetCheckLeague(string directory, PlayerJourney profile, bool enroll)
         {
             using (var client = new LocalGuildClient(directory, BattleArena.Infrastructure.ServiceConnections.Local()))
             {

@@ -31,14 +31,13 @@ namespace BattleArena.Combat
         internal bool hasKnockback;
         internal const int NosferatuBats = 7002;
 
-        internal 
-        readonly List<PeriodicEffect> periodicEffects = new List<PeriodicEffect>();
-        internal         readonly List<(BattleFighter unit, float entry)> piercingContacts = new List<(BattleFighter, float)>();
-        internal         readonly List<BattleProjectile> projectiles = new List<BattleProjectile>();
+        internal readonly List<PeriodicEffect> periodicEffects = new List<PeriodicEffect>();
+        internal readonly List<(BattleFighter unit, float entry)> piercingContacts = new List<(BattleFighter, float)>();
+        internal readonly List<BattleProjectile> projectiles = new List<BattleProjectile>();
         internal const int RavenUltimate = 40, RavenFlock = 42, RavenDarkFlame = 43, RavenWounds = 45;
         internal uint ravenWoundsState;
         internal const int IroncladClaws = 6460;
-        internal         const int NightKingSummons = 5182, NightKingSkeleton = 1013;
+        internal const int NightKingSummons = 5182, NightKingSkeleton = 1013;
         internal int summonSerial;
         internal bool summonsAdded;
 

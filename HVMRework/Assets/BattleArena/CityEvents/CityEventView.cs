@@ -111,15 +111,13 @@ namespace BattleArena.Presentation
             }
         }
 
-        internal 
-        static string EventTime(long seconds)
+        internal static string EventTime(long seconds)
         {
             var t=TimeSpan.FromSeconds(Math.Max(0,seconds));
             return t.Days>0?$"{t.Days}д. {t.Hours}ч.":$"{t.Hours:00}:{t.Minutes:00}:{t.Seconds:00}";
         }
 
-        internal 
-        static string ValorItemName(ValorPrize p) => p.type switch
+        internal static string ValorItemName(ValorPrize p) => p.type switch
         {
             0=>p.tag=="legend"?"Легендарный сундук":"Сундук",1=>Items.ItemCatalog.Load().TryGetItem(p.id,out var item)?item.Name:"Предмет №"+p.id,
             9=>"Энергия",17=>"Очки атаки",28=>"Знаки",40=>"Камень призыва",41=>"Свитки силы питомцев",
@@ -201,8 +199,7 @@ namespace BattleArena.Presentation
             }
         }
 
-        internal 
-        static void CoverDialogArt(RawImage image)
+        internal static void CoverDialogArt(RawImage image)
         {
             if(!image || !image.texture) return;
             float imageRatio=(float)image.texture.width/image.texture.height;

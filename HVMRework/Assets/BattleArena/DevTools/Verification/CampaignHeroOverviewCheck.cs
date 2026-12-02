@@ -16,7 +16,7 @@ namespace BattleArena.Verification
 
         readonly CampaignPlayerCheck core;
         internal CampaignHeroOverviewCheck(CampaignPlayerCheck core) => this.core = core;
-        internal         static PetDefinition[] OverviewPets()=>PetCatalog.Load().All.Where(p=>p.CanHaveOwner(2)).Take(3).ToArray();
+        internal static PetDefinition[] OverviewPets()=>PetCatalog.Load().All.Where(p=>p.CanHaveOwner(2)).Take(3).ToArray();
 
         internal void PrepareHeroOverview()
         {

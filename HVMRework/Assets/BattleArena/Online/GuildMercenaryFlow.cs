@@ -11,8 +11,7 @@ namespace BattleArena.Online
         readonly GuildScreenFlow core;
         internal GuildMercenaryFlow(GuildScreenFlow core) => this.core = core;
 
-        internal 
-        async Task LoadCamp()
+        internal async Task LoadCamp()
         {
             if(core.membership==null) return;
             string id=core.membership.id;

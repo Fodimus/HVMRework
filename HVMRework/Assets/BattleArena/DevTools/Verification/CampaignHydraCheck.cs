@@ -20,8 +20,8 @@ namespace BattleArena.Verification
 
         internal string HydraProofFile => Path.Combine(core.folder, "hydra-check.json");
         internal void WriteHydraProof(HydraCheckReceipt proof) => File.WriteAllText(HydraProofFile, JsonUtility.ToJson(proof));
-        internal         static int HydraProcess => System.Diagnostics.Process.GetCurrentProcess().Id;
-        internal         static string HydraLabel(string name) => GameObject.Find(name)?.GetComponent<Text>()?.text ?? "";
+        internal static int HydraProcess => System.Diagnostics.Process.GetCurrentProcess().Id;
+        internal static string HydraLabel(string name) => GameObject.Find(name)?.GetComponent<Text>()?.text ?? "";
 
         internal IEnumerator RunHydraCheck()
         {

@@ -91,8 +91,7 @@ namespace BattleArena.Presentation
             core.UiWidgets.ActionButton(right,"ApplyEnchant","Зачаровать",70,554,418,66,pay,q.CanApply,q.CanApply);
         }
 
-        internal 
-        static string StatLabel(string key)=>key switch
+        internal static string StatLabel(string key)=>key switch
         {
             "HP"=>"Здоровье","HP_RECOVERY"=>"Здоровье между волнами","ENERGY_RECOVERY"=>"Энергия между волнами",
             "STRENGTH"=>"Сила","INTELLIGENCE"=>"Интеллект","AGILITY"=>"Ловкость","PHYSICAL_ARMOR"=>"Броня",

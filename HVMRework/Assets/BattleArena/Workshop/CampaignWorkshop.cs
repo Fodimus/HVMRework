@@ -15,8 +15,7 @@ namespace BattleArena
         internal long displayedWorkshopTime;
         internal WorkshopCard[] workshopCards;
 
-        internal 
-        async UniTaskVoid OpenWorkshop(bool fromDaily)
+        internal async UniTaskVoid OpenWorkshop(bool fromDaily)
         {
             workshopFromDaily = fromDaily;
             int visit = ++workshopVisit;

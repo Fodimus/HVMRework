@@ -44,8 +44,7 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        static void CheckBypassReward(PlayerJourney p, CampaignStage stage)
+        internal static void CheckBypassReward(PlayerJourney p, CampaignStage stage)
         {
             long payout = stage.Waves.Sum(w => w.Enemies.Sum(e => e.Money));
             CampaignPlayerCheck.Require(p.completedStages.Contains(CampaignPlayerCheck.BypassStage) && p.CampaignStageStars.BestStageStars(CampaignPlayerCheck.BypassStage) > 0 &&

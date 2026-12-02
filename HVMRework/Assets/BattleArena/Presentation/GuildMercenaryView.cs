@@ -49,7 +49,7 @@ namespace BattleArena.Presentation
             return true;
         }
         internal EpisodePortrait CampFace(NetworkArenaHero h)=>GuildCampPortrait(h.unitId,h.level,h.stars);
-        internal         static string Duration(long value)
+        internal static string Duration(long value)
         {
             var time=TimeSpan.FromSeconds(Math.Max(0,value));
             return $"{(int)time.TotalHours:00}:{time.Minutes:00}:{time.Seconds:00}";

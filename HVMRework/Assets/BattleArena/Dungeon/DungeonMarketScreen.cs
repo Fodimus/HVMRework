@@ -17,7 +17,7 @@ namespace BattleArena
 
         readonly CampaignScene core;
         internal DungeonMarketScreen(CampaignScene core) => this.core = core;
-        internal         const string DungeonMarketTitle="Магазин Подземелья", DungeonMarketPage="DungeonMarket";
+        internal const string DungeonMarketTitle="Магазин Подземелья", DungeonMarketPage="DungeonMarket";
         internal int dungeonMarketGeneration;
         internal bool dungeonMarketConfirming;
 

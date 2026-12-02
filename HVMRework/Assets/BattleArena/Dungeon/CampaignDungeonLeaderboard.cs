@@ -42,8 +42,7 @@ namespace BattleArena
             catch (Exception error) { Debug.Log("Запись Подземелья будет отправлена при открытии рейтинга. "+error.GetType().Name); }
         }
 
-        internal 
-        async UniTaskVoid LoadDungeonLeaders(string registrationName=null)
+        internal async UniTaskVoid LoadDungeonLeaders(string registrationName=null)
         {
             if (core.current!=CampaignScreen.DungeonLeaders || dungeonLeaderboardBusy) return;
             int generation=++dungeonLeaderboardGeneration;

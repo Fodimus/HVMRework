@@ -26,8 +26,7 @@ namespace BattleArena.Presentation
             return true;
         }
 
-        internal 
-        static string HeroTabButton(OwnedHeroTab tab) => tab switch
+        internal static string HeroTabButton(OwnedHeroTab tab) => tab switch
         {
             OwnedHeroTab.Skills=>"HeroSkillsTabButton",
             OwnedHeroTab.Wardrobe=>"HeroAppearanceTab",

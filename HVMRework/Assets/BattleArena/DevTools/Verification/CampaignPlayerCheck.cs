@@ -33,52 +33,52 @@ namespace BattleArena.Verification
     // Drives the actual standalone uGUI controls. A second player process verifies recovery.
     public sealed class CampaignPlayerCheck : MonoBehaviour
     {
-        internal         const int AllianceStage = 112;
-        internal         static readonly int[] AllianceTeam = { 645, 35, 39, 516, 547 };
-        internal         const string AuraAttack = "PHYSICAL_DAMAGE", AuraMagic = "MAGIC_STRENGTH",
+        internal const int AllianceStage = 112;
+        internal static readonly int[] AllianceTeam = { 645, 35, 39, 516, 547 };
+        internal const string AuraAttack = "PHYSICAL_DAMAGE", AuraMagic = "MAGIC_STRENGTH",
             AuraArmor = "PHYSICAL_ARMOR", AuraResistance = "MAGIC_RESISTANCE", AuraPenetration = "PHYSICAL_ARMOR_PENETRATION";
-        internal         static readonly (int unit, string attribute, float bonus)[] AlliedAuraCases =
+        internal static readonly (int unit, string attribute, float bonus)[] AlliedAuraCases =
         {
             (593,AuraAttack,1203), (604,AuraAttack,410), (636,AuraAttack,241),
             (584,AuraMagic,403), (592,AuraMagic,403), (615,AuraMagic,410), (633,AuraMagic,410),
             (18,AuraResistance,41), (623,AuraResistance,121), (651,AuraResistance,243), (100005,AuraResistance,41),
             (571,AuraArmor,42), (22,AuraPenetration,32.8f)
         };
-        internal         static readonly int[] AlliedAuraTeam = { 571,636,22,584,18 };
+        internal static readonly int[] AlliedAuraTeam = { 571,636,22,584,18 };
         internal string arenaCheck;
         internal string arenaConfirmation;
-        internal         const int EnergyStage = 39;
-        internal         static readonly int[] EnergyTeam = { 39, 16, 8, 501, 687 };
-        internal         static readonly int[] RitualTeam={14,5,21,3,45};
-        internal         const int CriticalStage=112;
-        internal         static readonly int[] CriticalTeam={5,554,605,659,586};
-        internal         const int CriticalShotsStage=113;
-        internal         static readonly int[] SundayPreparedQuests = { 10, 11, 13, 21, 22, 23, 24, 25, 26, 27 };
-        internal         static readonly int[] ExpeditionHeroes={1,2,45,4,3};
-        internal         const int ExpeditionKittyStone=135;
-        internal         const string ExpeditionEvidence="dungeon-expedition.tsv";
-        internal         const string ExpeditionWallet="dungeon-expedition-balances.txt";
-        internal         const string ExpeditionLeaderName="Проводник";
-        internal         const string DungeonChallengerName="Следопыт";
-        internal         const int ExpertRaidStage = 2236;
-        internal         const int FactionStage = 112;
-        internal         static readonly int[] FactionTeam = { 14, 1, 56, 4, 45 };
-        internal         static readonly int[] EpisodeRewardItems = {101,102,116};
-        internal         static readonly int[] HealingTeam={45,545,1,2,4};
-        internal         const int HealingStage=112;
-        internal         static readonly int[] IceSummonTeam = { 518, 16, 8, 501, 687 };
-        internal         const int JokerStage=112;
-        internal         const int LifeStealStage=112;
-        internal         const int LoanUnit=4;
-        internal         const long LoanStartingGold=500000;
-        internal         static long loginCalendarTestTime;
-        internal         const int PeriodicStage = 107;
-        internal         static readonly int[] PeriodicParty = {7, 22, 501, 507, 4};
-        internal         const int MineStage=55;
-        internal         const int ownerCheckPet = 5113;
-        internal         static readonly int[] PhysicalAuraTeam = { 2, 31, 4, 501, 687 };
-        internal         const int PiercingStage = 109;
-        internal         static readonly int[] PiercingParty = {38,539,561,1,45};
+        internal const int EnergyStage = 39;
+        internal static readonly int[] EnergyTeam = { 39, 16, 8, 501, 687 };
+        internal static readonly int[] RitualTeam={14,5,21,3,45};
+        internal const int CriticalStage=112;
+        internal static readonly int[] CriticalTeam={5,554,605,659,586};
+        internal const int CriticalShotsStage=113;
+        internal static readonly int[] SundayPreparedQuests = { 10, 11, 13, 21, 22, 23, 24, 25, 26, 27 };
+        internal static readonly int[] ExpeditionHeroes={1,2,45,4,3};
+        internal const int ExpeditionKittyStone=135;
+        internal const string ExpeditionEvidence="dungeon-expedition.tsv";
+        internal const string ExpeditionWallet="dungeon-expedition-balances.txt";
+        internal const string ExpeditionLeaderName="Проводник";
+        internal const string DungeonChallengerName="Следопыт";
+        internal const int ExpertRaidStage = 2236;
+        internal const int FactionStage = 112;
+        internal static readonly int[] FactionTeam = { 14, 1, 56, 4, 45 };
+        internal static readonly int[] EpisodeRewardItems = {101,102,116};
+        internal static readonly int[] HealingTeam={45,545,1,2,4};
+        internal const int HealingStage=112;
+        internal static readonly int[] IceSummonTeam = { 518, 16, 8, 501, 687 };
+        internal const int JokerStage=112;
+        internal const int LifeStealStage=112;
+        internal const int LoanUnit=4;
+        internal const long LoanStartingGold=500000;
+        internal static long loginCalendarTestTime;
+        internal const int PeriodicStage = 107;
+        internal static readonly int[] PeriodicParty = {7, 22, 501, 507, 4};
+        internal const int MineStage=55;
+        internal const int ownerCheckPet = 5113;
+        internal static readonly int[] PhysicalAuraTeam = { 2, 31, 4, 501, 687 };
+        internal const int PiercingStage = 109;
+        internal static readonly int[] PiercingParty = {38,539,561,1,45};
         internal string folder;
         internal bool reload;
         internal bool verifyTraining;
@@ -87,38 +87,38 @@ namespace BattleArena.Verification
         internal string collectionCheck;
         internal string checkMode;
         internal string error;
-        internal         static readonly int[] FlightArtIds={21,22,31,100,103,121,451,452};
-        internal         static readonly string[][] FlightArtModes={
+        internal static readonly int[] FlightArtIds={21,22,31,100,103,121,451,452};
+        internal static readonly string[][] FlightArtModes={
             Array.Empty<string>(),new[]{"normal","screen","additive"},new[]{"additive","normal","additive"},
             new[]{"normal","additive"},new[]{"normal","additive"},new[]{"normal","additive","screen","additive","screen","additive"},
             new[]{"additive","normal"},new[]{"additive","multiply","additive","normal","additive"}
         };
-        internal         const int WoundsStage = 122;
-        internal         const long WoundsStartingGold = 250000;
-        internal         static readonly int[] WoundsParty = { 4, 1, 2, 45, 8 };
-        internal         const int RecoveryStage=111;
-        internal         const int ScreamerStage=75;
+        internal const int WoundsStage = 122;
+        internal const long WoundsStartingGold = 250000;
+        internal static readonly int[] WoundsParty = { 4, 1, 2, 45, 8 };
+        internal const int RecoveryStage=111;
+        internal const int ScreamerStage=75;
         internal int recordedBookClips;
-        internal         static readonly string[] ExpectedBookIntro = {
+        internal static readonly string[] ExpectedBookIntro = {
             "Книга на адском наречии, хм..", "Вам никогда не проникнуть в тайны этого фолианта!",
             "Да? А я, кажется, знаю, кто может нам помочь!"
         };
         internal static readonly int[] StarterFigureParty = { 1, 2, 45, 4, 646 };
         internal static readonly int[] DetailedFigureParty = { 7, 11, 19, 25, 39 };
-        internal         const int BypassStage = 145, Ranger = 649, RapidFire = 6490, BypassUpgrade = 6495;
-        internal         static readonly int[] BypassParty = { 1, Ranger, 45, 4, 2 };
-        internal         const int InjuryStage = 120;
-        internal         const long InjuryStartingCoins = 250000;
-        internal         static readonly int[] InjuryTeam = { 1, 9, 45, 4, 2 };
-        internal         const int UtilityPetStage = 107;
-        internal         static readonly int[] UtilityParty = { 9, 619, 1, 2, 45 };
-        internal         const int VampireStage = 90;
-        internal         static readonly int[] VampireParty = {580, 1};
-        internal         const long PetFirstDeparture = 1728000000L + 20 * 3600;
-        internal         static readonly int[] PetCheckHeroes = { 1, 2, 4, 8, 45 };
+        internal const int BypassStage = 145, Ranger = 649, RapidFire = 6490, BypassUpgrade = 6495;
+        internal static readonly int[] BypassParty = { 1, Ranger, 45, 4, 2 };
+        internal const int InjuryStage = 120;
+        internal const long InjuryStartingCoins = 250000;
+        internal static readonly int[] InjuryTeam = { 1, 9, 45, 4, 2 };
+        internal const int UtilityPetStage = 107;
+        internal static readonly int[] UtilityParty = { 9, 619, 1, 2, 45 };
+        internal const int VampireStage = 90;
+        internal static readonly int[] VampireParty = {580, 1};
+        internal const long PetFirstDeparture = 1728000000L + 20 * 3600;
+        internal static readonly int[] PetCheckHeroes = { 1, 2, 4, 8, 45 };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-internal         static void Install()
+internal static void Install()
         {
             var args = Environment.GetCommandLineArgs();
             int mode = Array.IndexOf(args, "-arena-player-check");
@@ -453,8 +453,7 @@ internal         static void Install()
             return collectionCheck!=null ? CampaignQuestPlayerCheck.QuestPath() : Scenario();
         }
 
-        internal 
-        static IEnumerator RunIslandFinalTiers()
+        internal static IEnumerator RunIslandFinalTiers()
         {
             Debug.Log("ISLAND_FINAL_TIERS " + IslandFinalTierCheck.Run());
             yield break;
@@ -529,19 +528,16 @@ internal         static void Install()
             Application.Quit(2);
         }
 
-        internal 
-        static void Require(bool condition, string reason)
+        internal static void Require(bool condition, string reason)
         {
             if (!condition) throw new InvalidOperationException(reason);
         }
 
-        internal 
-        static Button ButtonNamed(string name) => FindObjectsByType<Button>(FindObjectsSortMode.None)
+        internal static Button ButtonNamed(string name) => FindObjectsByType<Button>(FindObjectsSortMode.None)
             .FirstOrDefault(b => b.isActiveAndEnabled && b.IsInteractable() &&
                 (b.name == name || (b.name == "Face" && b.transform.parent.name == name)));
 
-        internal 
-        static void Click(string name)
+        internal static void Click(string name)
         {
             var button = ButtonNamed(name);
             Require(button != null, "Missing interactive button " + name);
@@ -599,15 +595,13 @@ internal         static void Install()
             }
         }
 
-        internal 
-        static void EnterText(string name, string value)
+        internal static void EnterText(string name, string value)
         {
             var control = FindObjectsByType<InputField>(FindObjectsSortMode.None).First(f => f.name == name);
             control.text = value;
         }
 
-        internal 
-        static CustomYieldInstruction AwaitButton(string name)
+        internal static CustomYieldInstruction AwaitButton(string name)
         {
             float until = Time.realtimeSinceStartup + 15;
             return new WaitUntil(() => ButtonNamed(name) || Time.realtimeSinceStartup >= until);

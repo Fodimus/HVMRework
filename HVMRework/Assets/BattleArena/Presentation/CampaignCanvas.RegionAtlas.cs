@@ -13,7 +13,7 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal RegionAtlasPart(CampaignCanvas core) => this.core = core;
-        internal         const float AtlasWidth=10396, AtlasHeight=720, AtlasScale=320/AtlasHeight;
+        internal const float AtlasWidth=10396, AtlasHeight=720, AtlasScale=320/AtlasHeight;
         internal RectTransform regionLock;
 
         internal void DrawCampaignAtlas(RectTransform world,float width,StageCard[] stages,int chapterId,bool list,Action<int> select)

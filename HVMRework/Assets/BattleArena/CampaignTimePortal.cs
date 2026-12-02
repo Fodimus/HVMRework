@@ -13,7 +13,7 @@ namespace BattleArena
         readonly CampaignScene core;
         internal CampaignTimePortal(CampaignScene core) => this.core = core;
         internal long displayedPortalDay;
-        internal         readonly System.Collections.Generic.Dictionary<int,int> selectedPortalTiers=new System.Collections.Generic.Dictionary<int,int>();
+        internal readonly System.Collections.Generic.Dictionary<int,int> selectedPortalTiers=new System.Collections.Generic.Dictionary<int,int>();
 
         internal void ShowTimePortal()
         {

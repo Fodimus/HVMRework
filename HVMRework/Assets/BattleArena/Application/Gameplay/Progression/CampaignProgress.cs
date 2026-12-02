@@ -27,26 +27,23 @@ namespace BattleArena.Progression
         internal const int ForbiddenBookItem = 100022;
         // The fresh guest sees "2д. 23ч." immediately after receiving the book.
         // 72 hours is the offline approximation of the unpublished action length.
-        internal         // The fresh guest sees "2д. 23ч." immediately after receiving the book.
-        // 72 hours is the offline approximation of the unpublished action length.
-        const long ForbiddenBookSeconds = 72 * 60 * 60;
+        internal const long ForbiddenBookSeconds = 72 * 60 * 60;
         public const int DungeonResetPrice = 100;
-        internal         const long DungeonResetBoundary = 19 * 60 * 60;
+        internal const long DungeonResetBoundary = 19 * 60 * 60;
         public const int GuildTeamLevel=10;
-        internal         static FighterCatalog assignmentFighters;
+        internal static FighterCatalog assignmentFighters;
         internal const int IntroductoryGold = 900;
-        internal         readonly JourneyStore store;
-        internal         readonly CampaignCatalog campaign;
-        internal         readonly int[] heroThresholds;
+        internal readonly JourneyStore store;
+        internal readonly CampaignCatalog campaign;
+        internal readonly int[] heroThresholds;
         // energy_add_cd from the published settings (seconds).
-        internal         // energy_add_cd from the published settings (seconds).
-        const long EnergyInterval = 720;
+        internal const long EnergyInterval = 720;
 
-        internal 
-        readonly BattleArena.Ports.IClock clock;
+        internal readonly BattleArena.Ports.IClock clock;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
         // Fixed city event time for development checks.
         internal static DateTimeOffset? CityEventTestTime;
+#endif
         // items.category = 7 and items.exp in the published item table. Titan potions have category 17.
         internal static readonly (int ItemId, int Experience)[] HeroPotionValues =
         {
@@ -56,7 +53,6 @@ namespace BattleArena.Progression
         public PlayerJourney Profile { get; internal set; }
         public int HeroExperienceRequired(int level) =>
             level>=1 && level<=heroThresholds.Length ? heroThresholds[level-1] : 0;
-#endif
 
         // The current time for every rule of this profile. Tests and replays pass a fixed clock.
         public DateTimeOffset Now => clock.Now;
@@ -149,16 +145,14 @@ namespace BattleArena.Progression
         public bool IsUnlocked(CampaignStage stage) => Available(Profile, stage);
         public int EntryCost(CampaignStage stage) => EntryCost(Profile, stage);
 
-        internal 
-        static int EntryCost(PlayerJourney player, CampaignStage stage)
+        internal static int EntryCost(PlayerJourney player, CampaignStage stage)
         {
             // The guest tutorial explicitly displays 0 for Windy Peak before its first clear.
             return stage.Id == 1 && !player.introductoryBattleWon && !player.completedStages.Contains(1)
                 ? 0 : stage.EnergyCost;
         }
 
-        internal 
-        static bool Available(PlayerJourney profile, CampaignStage stage)
+        internal static bool Available(PlayerJourney profile, CampaignStage stage)
         {
             if (stage.RequiredStageId>0 && !profile.completedStages.Contains(stage.RequiredStageId)) return false;
             var chapter=CampaignChapterNotices.Load().For(stage.ChapterId);
@@ -306,8 +300,7 @@ namespace BattleArena.Progression
             }
         }
 
-        internal 
-        static void Award(CampaignReward reward, System.Random rolls, PlayerJourney player, StageOutcome outcome)
+        internal static void Award(CampaignReward reward, System.Random rolls, PlayerJourney player, StageOutcome outcome)
         {
             if (reward.Type != 1 || reward.Amount <= 0 || rolls.NextDouble() * 100 >= reward.ProbabilityPercent)
                 return;

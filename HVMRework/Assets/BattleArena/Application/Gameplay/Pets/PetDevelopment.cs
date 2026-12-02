@@ -171,8 +171,7 @@ namespace BattleArena.Progression
             });
         }
 
-        internal 
-        static void AddPetExperience(PetCatalog catalog,PlayerJourney p,PetOptions quote,int added)
+        internal static void AddPetExperience(PetCatalog catalog,PlayerJourney p,PetOptions quote,int added)
         {
             var pet=quote.Record;
             pet.experience=checked(pet.experience+added);

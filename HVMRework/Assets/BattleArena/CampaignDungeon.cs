@@ -69,8 +69,7 @@ namespace BattleArena
                 p.DungeonProgressComponent.DungeonSelectedTeam.Select(core.HeroCards.Portrait).ToArray());
         }
 
-        internal 
-        static string DungeonRewardLabel(DungeonReward reward)
+        internal static string DungeonRewardLabel(DungeonReward reward)
         {
             if (!string.IsNullOrEmpty(reward.ObservedName))
                 return reward.Amount>1 ? $"{reward.ObservedName} ×{reward.Amount:N0}" : reward.ObservedName;

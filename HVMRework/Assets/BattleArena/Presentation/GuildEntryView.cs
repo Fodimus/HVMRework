@@ -11,7 +11,7 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal GuildEntryView(CampaignCanvas core) => this.core = core;
-        internal         static GuildSearchOptions InitialSearch() => new GuildSearchOptions { Region="any",MinMembers=1,MaxMembers=GuildEntryRules.Capacity,Type=-1 };
+        internal static GuildSearchOptions InitialSearch() => new GuildSearchOptions { Region="any",MinMembers=1,MaxMembers=GuildEntryRules.Capacity,Type=-1 };
         internal GuildSearchOptions guildFilters=InitialSearch(),filterDraft;
         internal string guildRegion="any",entryHint="",previewId;
         internal GuildInfo previewGuild;
@@ -136,8 +136,7 @@ namespace BattleArena.Presentation
             return overlay;
         }
 
-        internal 
-        static int Cycle(int value,int step,int maximum,int minimum=0) =>
+        internal static int Cycle(int value,int step,int maximum,int minimum=0) =>
             minimum+(value-minimum+step+maximum-minimum+1)%(maximum-minimum+1);
 
         internal void GuildValue(RectTransform p,string id,string value,float x,float y,float w)
@@ -196,8 +195,7 @@ namespace BattleArena.Presentation
             });
         }
 
-        internal 
-        static Rect BadgeUV(int number) => new Rect((number-1)%8/8f,(4-(number-1)/8)/5f,1/8f,1/5f);
+        internal static Rect BadgeUV(int number) => new Rect((number-1)%8/8f,(4-(number-1)/8)/5f,1/8f,1/5f);
         internal void DrawGuildBadgeLayers(RectTransform p,int bg,int fg,float x,float y,float w)
         {
             bool mini=w==28;
@@ -246,8 +244,7 @@ namespace BattleArena.Presentation
         internal bool CanSeekAdmission(GuildInfo g) => !g.applied && g.entryType!=GuildEntryRules.Closed &&
             g.memberCount<GuildEntryRules.Capacity && entryPlayerFame>=g.minFame;
 
-        internal 
-        static string AdmissionLabel(GuildInfo g) => g.applied?"Заявка подана":
+        internal static string AdmissionLabel(GuildInfo g) => g.applied?"Заявка подана":
             g.entryType==GuildEntryRules.ByRequest?"Заявка":g.entryType==GuildEntryRules.Closed?"Закрыт":"Вступить";
 
         internal void DrawGuildResults(RectTransform p,GuildInfo[] results,Action redraw)

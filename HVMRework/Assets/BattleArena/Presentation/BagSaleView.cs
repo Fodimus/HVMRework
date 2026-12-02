@@ -141,10 +141,9 @@ namespace BattleArena.Presentation
                 () => BagSaleRequested?.Invoke(selected.ItemId), selected.Maximum > 0);
         }
 
-        internal 
-        static readonly Color BagLegendColor = new Color32(255,226,29,255);
-        internal         static readonly Color BagAmountColor = new Color32(15,231,255,255);
-        internal         static readonly string[] BagStatOrder =
+        internal static readonly Color BagLegendColor = new Color32(255,226,29,255);
+        internal static readonly Color BagAmountColor = new Color32(15,231,255,255);
+        internal static readonly string[] BagStatOrder =
         {
             "STRENGTH", "INTELLIGENCE", "AGILITY", "PHYSICAL_DAMAGE", "MAGIC_STRENGTH",
             "PHYSICAL_ARMOR", "MAGIC_RESISTANCE", "PHYSICAL_CRIT", "MAGICAL_CRIT", "HP"
@@ -179,8 +178,7 @@ namespace BattleArena.Presentation
             scroller.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(height, used));
         }
 
-        internal 
-        static Color BagFrameColor(int quality) => quality switch
+        internal static Color BagFrameColor(int quality) => quality switch
         {
             1 => new Color32(150,150,150,255), 2 => new Color32(145,255,28,255),
             3 => new Color32(67,209,255,255), 4 => new Color32(255,66,255,255),

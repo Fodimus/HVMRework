@@ -35,8 +35,7 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        static string SourceText(int stageId) =>
+        internal static string SourceText(int stageId) =>
             GameObject.Find("SourceRow"+stageId).transform.Find("Drop").GetComponent<Text>().text;
 
         internal IEnumerator EquipmentSourcesScenario()

@@ -11,8 +11,7 @@ namespace BattleArena.Verification
         readonly CampaignPlayerCheck core;
         internal CampaignDungeonLeadersCheck(CampaignPlayerCheck core) => this.core = core;
 
-        internal 
-        static void RequireDungeonStanding(int rank,string name,int floor,bool mine)
+        internal static void RequireDungeonStanding(int rank,string name,int floor,bool mine)
         {
             var row=GameObject.Find("DungeonRank"+rank);
             CampaignPlayerCheck.Require(row,"Missing dungeon ranking row "+rank);

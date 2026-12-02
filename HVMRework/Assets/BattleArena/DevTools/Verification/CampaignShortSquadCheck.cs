@@ -116,8 +116,7 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Require(pet.Power==176 && pet.Maximum>pet.Power,"Pet score must include the first star, one level, equipped slot and active skill");
         }
 
-        internal 
-        static string SquadPowerText() => System.Text.RegularExpressions.Regex.Replace(
+        internal static string SquadPowerText() => System.Text.RegularExpressions.Regex.Replace(
             GameObject.Find("PowerValue").GetComponent<Text>().text,"<[^>]+>","");
     }
 }

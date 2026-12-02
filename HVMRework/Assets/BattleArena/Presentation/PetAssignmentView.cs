@@ -15,8 +15,8 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal PetAssignmentView(CampaignCanvas core) => this.core = core;
-        internal         static PetMapArt petMapArt;
-        internal         readonly List<(Text label, string prefix, long timestamp)> petTimers = new List<(Text, string, long)>();
+        internal static PetMapArt petMapArt;
+        internal readonly List<(Text label, string prefix, long timestamp)> petTimers = new List<(Text, string, long)>();
 
         internal void PetHeader(PetTab tab, string wallet, string notice, Action<PetTab> navigate)
         {
@@ -42,8 +42,7 @@ namespace BattleArena.Presentation
             core.UiWidgets.Label(panel, "PetLevelGate", $"Здание откроется на {level}-м уровне команды", 26, 25, 628, 105, 30, CampaignCanvas.Gold, TextAnchor.MiddleCenter, true);
         }
 
-        internal 
-        static string PetCountdown(long seconds)
+        internal static string PetCountdown(long seconds)
         {
             var remaining = TimeSpan.FromSeconds(Math.Max(0, seconds));
             return $"{(long)remaining.TotalHours:00}:{remaining.Minutes:00}:{remaining.Seconds:00}";
@@ -62,8 +61,7 @@ namespace BattleArena.Presentation
                 if (label) label.text = prefix + PetCountdown(time-now);
         }
 
-        internal 
-        static string OfferStatus(PetAssignmentOffer offer) => offer.Status switch
+        internal static string OfferStatus(PetAssignmentOffer offer) => offer.Status switch
         {
             "running" => "Отряд в пути", "ready" => "Забрать награду", "claimed" => "Награда получена",
             "expired" => "Истекло", _ => $"{offer.DurationSeconds / 3600} ч"

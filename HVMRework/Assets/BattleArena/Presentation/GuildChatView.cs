@@ -20,7 +20,7 @@ namespace BattleArena.Presentation
         internal GuildInfo chatGuild;
         internal string guildChatReader;
         internal GuildChatEntry[] guildHistory=Array.Empty<GuildChatEntry>();
-        internal         readonly List<(Text label,long sent)> chatTimes=new();
+        internal readonly List<(Text label,long sent)> chatTimes=new();
 
         internal void DrawGuildChat(RectTransform p, GuildChatEntry[] history, GuildInfo guild, string reader)
         {
@@ -73,8 +73,7 @@ namespace BattleArena.Presentation
             }
         }
 
-        internal 
-        static string ChatAge(long seconds)
+        internal static string ChatAge(long seconds)
         {
             if(seconds<60) return "";
             if(seconds<3600) return seconds/60+" мин. назад";

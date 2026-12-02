@@ -25,8 +25,8 @@ namespace BattleArena.Progression
 
         readonly CampaignProgress core;
         internal DungeonProgress(CampaignProgress core) => this.core = core;
-        internal         static long DungeonDay(long unix) => (unix-CampaignProgress.DungeonResetBoundary)/86400;
-        internal         static int DungeonRefreshCost(DungeonLedger state,long unix) =>
+        internal static long DungeonDay(long unix) => (unix-CampaignProgress.DungeonResetBoundary)/86400;
+        internal static int DungeonRefreshCost(DungeonLedger state,long unix) =>
             state!=null && state.lastResetDay>0 && DungeonDay(unix)>state.lastResetDay ? 0 : CampaignProgress.DungeonResetPrice;
         public int DungeonResetCost => DungeonRefreshCost(core.Profile.dungeon,core.UnixNow);
         public long DungeonNextFreeResetUnix
@@ -38,8 +38,7 @@ namespace BattleArena.Progression
             }
         }
 
-        internal 
-        static DungeonFloor DungeonFloorData(int number)
+        internal static DungeonFloor DungeonFloorData(int number)
         {
             if (!DungeonCatalog.Load().TryGetFloor(number,out var floor))
                 throw new InvalidOperationException("Данные этого этажа пока недоступны.");
@@ -163,8 +162,7 @@ namespace BattleArena.Progression
             return result;
         }
 
-        internal 
-        static void SaveDungeonHeroes(PlayerJourney p,IReadOnlyList<float> health,IReadOnlyList<float> maxHealth,
+        internal static void SaveDungeonHeroes(PlayerJourney p,IReadOnlyList<float> health,IReadOnlyList<float> maxHealth,
             IReadOnlyList<float> energy)
         {
             int[] party=p.attempt.team;
@@ -275,8 +273,7 @@ namespace BattleArena.Progression
             return rewards;
         }
 
-        internal 
-        static void ApplyDungeonReward(PlayerJourney p,DungeonReward reward)
+        internal static void ApplyDungeonReward(PlayerJourney p,DungeonReward reward)
         {
             if (reward==null || reward.Amount<=0) throw new InvalidOperationException("Неверная награда Подземелья.");
             switch (reward.Type)

@@ -34,8 +34,7 @@ namespace BattleArena.Presentation
             rect.anchoredPosition=new Vector2(alliedSide ? 91 : CampaignCanvas.Width-91,-424);
         }
 
-        internal 
-        static void AnimatePet(CompanionDisplay display,CombatPetCard card,bool alliedSide)
+        internal static void AnimatePet(CompanionDisplay display,CombatPetCard card,bool alliedSide)
         {
             if (!display.Figure) return;
             float age=(card.Tick-card.LastCastTick)/(float)BattleSession.ArenaTicksPerSecond;

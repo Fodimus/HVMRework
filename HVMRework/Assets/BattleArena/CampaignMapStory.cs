@@ -13,7 +13,7 @@ namespace BattleArena
         internal CampaignMapStory(CampaignScene core) => this.core = core;
         internal float nextBookClock;
         internal bool bookOnChapter;
-        internal         static readonly string[] ForbiddenBookDialogue =
+        internal static readonly string[] ForbiddenBookDialogue =
         {
             "Книга на адском наречии, хм..",
             "Вам никогда не проникнуть в тайны этого фолианта!",

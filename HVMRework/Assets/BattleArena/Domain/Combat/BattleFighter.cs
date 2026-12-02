@@ -50,7 +50,7 @@ namespace BattleArena.Combat
         internal float NextArenaX, NextArenaY;
         internal int ArenaImpactGeneration;
         internal int BasicCount;
-        internal         readonly float baseSpeed;
+        internal readonly float baseSpeed;
         internal readonly float baseAttack;
         internal readonly bool usesAccuracySources;
         internal readonly bool usesCriticalSources;
@@ -58,8 +58,8 @@ namespace BattleArena.Combat
         internal readonly bool usesAllianceAuras;
         internal readonly float baseMagic, baseArmor;
         internal readonly float baseResistance;
-        internal         readonly float baseAgility, baseIntelligence;
-        internal         readonly string mainAttribute;
+        internal readonly float baseAgility, baseIntelligence;
+        internal readonly string mainAttribute;
         internal readonly Dictionary<string, float> equipment = new Dictionary<string, float>(StringComparer.Ordinal);
         internal readonly BattleArena.Ranks.HeroRankBonuses heroRankBonuses;
         internal readonly BattlePersonalPassives personalPassives = new BattlePersonalPassives();

@@ -20,8 +20,7 @@ namespace BattleArena.Verification
         readonly CampaignPlayerCheck core;
         internal CampaignArenaCheck(CampaignPlayerCheck core) => this.core = core;
 
-        internal 
-        static int ArenaInterruptTurn()
+        internal static int ArenaInterruptTurn()
         {
             var args=Environment.GetCommandLineArgs();
             int i=Array.IndexOf(args,"-arena-interrupt-turn");
@@ -62,19 +61,16 @@ namespace BattleArena.Verification
             }
         }
 
-        internal 
-        static CustomYieldInstruction ArenaWait(Func<bool> condition, float seconds)
+        internal static CustomYieldInstruction ArenaWait(Func<bool> condition, float seconds)
         {
             float end = Time.realtimeSinceStartup + seconds;
             return new WaitUntil(() => condition() || Time.realtimeSinceStartup >= end);
         }
 
-        internal 
-        static bool HasArenaHud() => GameObject.Find("Ally0") && GameObject.Find("Enemy0");
-        internal         static bool ArenaLobbyOpen() => GameObject.Find("TrainingCamp") && GameObject.Find("UnratedArena");
+        internal static bool HasArenaHud() => GameObject.Find("Ally0") && GameObject.Find("Enemy0");
+        internal static bool ArenaLobbyOpen() => GameObject.Find("TrainingCamp") && GameObject.Find("UnratedArena");
 
-        internal 
-        static string ArenaLabel(string name, string panelName = "ArenaResult")
+        internal static string ArenaLabel(string name, string panelName = "ArenaResult")
         {
             var result = GameObject.Find(panelName);
             if (!result) return "";
@@ -126,8 +122,7 @@ namespace BattleArena.Verification
             }
         }
 
-        internal 
-        static string[] VisibleArenaParticipant(Transform host)
+        internal static string[] VisibleArenaParticipant(Transform host)
         {
             var labels=host.GetComponentsInChildren<Text>();
             var avatar=host.GetComponentsInChildren<RawImage>().Single(p=>p.name=="Avatar");
@@ -407,14 +402,14 @@ namespace BattleArena.Verification
     }
 
     [Serializable]
-internal         sealed class ArenaProof
+internal sealed class ArenaProof
         {
             public string matchId, stateHash, verificationProfile;
             public int seat, turn, winnerSeat;
         }
 
     [Serializable]
-internal         sealed class ArenaCheckpoint
+internal sealed class ArenaCheckpoint
         {
             public string matchId, guestId, prefixHash;
             public int seat, turn, seed, process;

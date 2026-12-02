@@ -21,8 +21,8 @@ namespace BattleArena.Presentation
         readonly CampaignCanvas core;
         internal IndividualSkillView(CampaignCanvas core) => this.core = core;
         public  Action<int> InspectSkillRequested;
-        internal         static readonly CultureInfo SkillNumberCulture = CultureInfo.GetCultureInfo("ru-RU");
-        internal         static string SkillNumber(double? value) => value?.ToString("0.####", SkillNumberCulture) ?? "—";
+        internal static readonly CultureInfo SkillNumberCulture = CultureInfo.GetCultureInfo("ru-RU");
+        internal static string SkillNumber(double? value) => value?.ToString("0.####", SkillNumberCulture) ?? "—";
 
         internal void ShowSkillLinks(RectTransform parent, HeroSkillLink[] links, int x, int y, int width, int height, int selected = 0)
         {

@@ -15,7 +15,7 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal DialogPortraitsPart(CampaignCanvas core) => this.core = core;
-        internal         readonly Dictionary<int,DialogPortraitPose> dialogPoses=new Dictionary<int,DialogPortraitPose>();
+        internal readonly Dictionary<int,DialogPortraitPose> dialogPoses=new Dictionary<int,DialogPortraitPose>();
 
         internal DialogPortraitPose DialogPose(int id)
         {
@@ -61,8 +61,7 @@ namespace BattleArena.Presentation
             PlayDialogPortrait(portrait,pose.Frames,pose.Seconds,mirrored,started,5,new Rect(0,0,1,1), cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal 
-        static async UniTask PlayDialogPortrait(RawImage portrait, int frames, double duration,
+        internal static async UniTask PlayDialogPortrait(RawImage portrait, int frames, double duration,
             bool mirrored, double started,int columns,Rect crop, CancellationToken cancel)
         {
             int rows = (frames+columns-1)/columns;

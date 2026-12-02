@@ -11,7 +11,7 @@ namespace BattleArena
         readonly CampaignScene core;
         internal CampaignTrophyRoadScreen(CampaignScene core) => this.core = core;
         internal int trophyPage;
-        internal         const int TrophyPageSize = 5;
+        internal const int TrophyPageSize = 5;
 
         internal void BindCampaignTrophyRoad()
         {

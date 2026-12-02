@@ -21,8 +21,7 @@ namespace BattleArena
         internal string hireGuestId;
         internal bool waitingForHire;
 
-        internal 
-        async UniTaskVoid OpenCampaignHire()
+        internal async UniTaskVoid OpenCampaignHire()
         {
             if(core.current!=CampaignScreen.Squad || !core.CampaignFirstEpisode.episodeTeamVisible || core.CampaignFirstEpisode.episodeTutorial || core.progress.Profile.teamLevel<CampaignGuildHydra.GuildTeamLevel ||
                 core.progress.Profile.CampaignMercenaryProgressComponent.ActiveCampaignHire!=null || core.progress.Profile.CampaignMercenaryProgressComponent.PendingCampaignHire!=null) return;

@@ -20,8 +20,7 @@ namespace BattleArena
             core.view.GuildEventsView.GuildEventSelected += OpenGuildEventAction;
         }
 
-        internal 
-        async Task<HydraState> ReadGuildEvents(bool first)
+        internal async Task<HydraState> ReadGuildEvents(bool first)
         {
             var state=await core.CampaignArena.OnlineClient.HydraClient.Hydra();
             if(first && core.progress.Profile.teamLevel>=state.requiredTeamLevel &&

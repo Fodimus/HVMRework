@@ -16,7 +16,7 @@ namespace BattleArena.Verification
 
         readonly CampaignPlayerCheck core;
         internal CampaignLoginCalendarCheck(CampaignPlayerCheck core) => this.core = core;
-        internal         static long CalendarDate(int year,int month,int day) =>
+        internal static long CalendarDate(int year,int month,int day) =>
             new DateTimeOffset(year,month,day,12,0,0,TimeSpan.Zero).ToUnixTimeSeconds();
 
         internal void PrepareLoginCalendar()

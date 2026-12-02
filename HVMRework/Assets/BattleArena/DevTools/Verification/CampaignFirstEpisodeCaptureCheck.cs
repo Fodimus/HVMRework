@@ -29,13 +29,11 @@ namespace BattleArena.Verification
                 string.Join(",",new[]{2,45,1}.Select(id=>p.Hero(id)?.level??0))});
         }
 
-        internal 
-        static string DialogueText(int page) => page==1
+        internal static string DialogueText(int page) => page==1
             ? "Вы зашли на нашу территорию. Прощайтесь с жизнью!"
             : "Используйте все способности! В атаку!";
 
-        internal 
-        static (RawImage thunder,RawImage lord) VerifyStoryPresentation(bool boss,string line)
+        internal static (RawImage thunder,RawImage lord) VerifyStoryPresentation(bool boss,string line)
         {
             var panel=GameObject.Find("EpisodeDialogue");
             CampaignPlayerCheck.Require(panel && CampaignPlayerCheck.ButtonNamed("EpisodeDialogNext"),"The dialogue panel or advance control is missing.");
@@ -67,8 +65,7 @@ namespace BattleArena.Verification
             return (thunder,lord);
         }
 
-        internal 
-        static (RawImage thunder,RawImage lord) VerifyEpisodeDialogue(BattleSession battle,int page)
+        internal static (RawImage thunder,RawImage lord) VerifyEpisodeDialogue(BattleSession battle,int page)
         {
             CampaignPlayerCheck.Require(battle.WaveNumber==3 && !GameObject.Find("Ultimates"),
                 "Boss dialogue requires the third wave and hidden command portraits.");
@@ -338,8 +335,7 @@ namespace BattleArena.Verification
             Debug.Log("SECOND_STAGE_ENTRY heroes="+string.Join(",",attempt.team)+" energyPaid="+attempt.energyPaid);
         }
 
-        internal 
-        static void VerifyPauseEnergy(BattleSession battle)
+        internal static void VerifyPauseEnergy(BattleSession battle)
         {
             var modal=GameObject.Find("EpisodePauseWindow");
             CampaignPlayerCheck.Require(modal,"The battle pause window did not open.");

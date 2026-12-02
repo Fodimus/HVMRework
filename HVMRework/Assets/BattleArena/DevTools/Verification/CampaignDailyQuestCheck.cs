@@ -95,8 +95,7 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Require(GameObject.Find("Quest40001") && !GameObject.Find("Quest10"), "Permanent journal was replaced");
         }
 
-        internal 
-        static string DailyRequirement(int id) =>
+        internal static string DailyRequirement(int id) =>
             GameObject.Find("Quest"+id).transform.Find("Requirement").GetComponent<Text>().text;
     }
 }

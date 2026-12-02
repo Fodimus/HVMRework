@@ -11,7 +11,7 @@ namespace BattleArena.Verification
 
         readonly CampaignPlayerCheck core;
         internal CampaignGuildMercenaryCheck(CampaignPlayerCheck core) => this.core = core;
-        internal         static void RequireGuildPromptHasNoCross(string route)
+        internal static void RequireGuildPromptHasNoCross(string route)
         {
             var dialog=GameObject.Find(route).transform.Find("Window");
             CampaignPlayerCheck.Require(!dialog.Find("Back") && !dialog.Find("Cross") && !dialog.Find("CloseButton") && !CampaignPlayerCheck.ButtonNamed("Back"),

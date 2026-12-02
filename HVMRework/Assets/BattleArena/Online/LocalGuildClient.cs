@@ -9,9 +9,8 @@ namespace BattleArena.Online
     public sealed class LocalGuildClient : IDisposable
     {
 
-        internal 
-        readonly IGameServiceConnection service;
-        internal         readonly string credential;
+        internal readonly IGameServiceConnection service;
+        internal readonly string credential;
         internal string token;
         public bool HasIdentity => !string.IsNullOrEmpty(token);
 

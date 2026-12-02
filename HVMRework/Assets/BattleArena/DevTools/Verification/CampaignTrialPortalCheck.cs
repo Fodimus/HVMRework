@@ -121,8 +121,7 @@ namespace BattleArena.Verification
             }
         }
 
-        internal 
-        static IEnumerator PlayTrialBattle(int[] team)
+        internal static IEnumerator PlayTrialBattle(int[] team)
         {
             float deadline=Time.realtimeSinceStartup+130;
             Time.timeScale=5;

@@ -38,7 +38,7 @@ namespace BattleArena.Presentation
         internal CollectionView(CampaignCanvas core) => this.core = core;
         public  Action CollectionRequested, QuestsRequested, CollectionPurchase;
         public  Action<int> CollectionSelected;
-        internal         static readonly string[] CollectionTags = { "", "ready", "elf", "robot", "unholy", "dwarf",
+        internal static readonly string[] CollectionTags = { "", "ready", "elf", "robot", "unholy", "dwarf",
             "ordu", "sea_guards", "beast", "hunter", "light", "fly" };
         internal int tabHero;
         internal OwnedHeroTab ownedHeroTab;

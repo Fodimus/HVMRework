@@ -68,8 +68,7 @@ namespace BattleArena.Verification
             core.Capture(core.checkMode + "-next.png");
         }
 
-        internal 
-        static string TeamSpiritRequirement(int questId) =>
+        internal static string TeamSpiritRequirement(int questId) =>
             GameObject.Find("Quest" + questId).transform.Find("Requirement").GetComponent<Text>().text;
     }
 }

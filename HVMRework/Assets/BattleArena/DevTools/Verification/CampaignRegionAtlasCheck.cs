@@ -38,8 +38,7 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        static void PressRegionSilhouette(int chapter)
+        internal static void PressRegionSilhouette(int chapter)
         {
             var button=CampaignPlayerCheck.ButtonNamed("WorldIslandHit"+chapter);
             var area=(RectTransform)button.transform;

@@ -14,7 +14,7 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal SpaceportView(CampaignCanvas core) => this.core = core;
-        internal         static readonly string[] PortTiers={"Норма","Трудный","Эксперт"};
+        internal static readonly string[] PortTiers={"Норма","Трудный","Эксперт"};
 
         public void ShowSpaceportGate(int level,Action back)
         {

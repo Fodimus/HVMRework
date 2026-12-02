@@ -32,8 +32,7 @@ namespace BattleArena.Presentation
             return scroll;
         }
 
-        internal 
-        static void CenterMap(ScrollRect scroll, float point)
+        internal static void CenterMap(ScrollRect scroll, float point)
         {
             scroll.StopMovement();
             float max = Mathf.Max(0,scroll.content.rect.width-scroll.viewport.rect.width);

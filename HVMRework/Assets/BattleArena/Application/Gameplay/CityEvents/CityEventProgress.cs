@@ -75,8 +75,8 @@ namespace BattleArena.Progression
                 return core.clock.Now;
             }
         }
-        internal         static long MailDay(DateTimeOffset local) => (local.Date.Ticks / TimeSpan.TicksPerDay);
-        internal         static long MailToken(MailOffer offer,DateTimeOffset now)
+        internal static long MailDay(DateTimeOffset local) => (local.Date.Ticks / TimeSpan.TicksPerDay);
+        internal static long MailToken(MailOffer offer,DateTimeOffset now)
         {
             // The free converter stone is issued once per converter event.
             if(offer.id==311) return CityEventCatalog.Load().mailSeasons.FirstOrDefault(s=>s.trigger==14 &&
@@ -84,8 +84,7 @@ namespace BattleArena.Progression
             return MailDay(now);
         }
 
-        internal 
-        static bool MailAvailable(PlayerJourney p,MailOffer offer,DateTimeOffset now,bool claiming)
+        internal static bool MailAvailable(PlayerJourney p,MailOffer offer,DateTimeOffset now,bool claiming)
         {
             int sec=(int)now.TimeOfDay.TotalSeconds;
             long unix=now.ToUnixTimeSeconds();

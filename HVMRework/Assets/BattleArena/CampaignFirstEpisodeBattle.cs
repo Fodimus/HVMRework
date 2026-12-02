@@ -11,7 +11,7 @@ namespace BattleArena
 
         readonly CampaignScene core;
         internal CampaignFirstEpisodeBattle(CampaignScene core) => this.core = core;
-        internal         const float WaveHoldSeconds=1.8f, WavePanSeconds=2.1f, WaveFadeSeconds=.26f;
+        internal const float WaveHoldSeconds=1.8f, WavePanSeconds=2.1f, WaveFadeSeconds=.26f;
         internal bool IsCampaignBattle => core.current==CampaignScreen.Battle && core.battle!=null && !core.battle.ArenaBattle.IsArena && core.stage!=null &&
             core.progress.Profile.attempt?.Kind==StageAttemptKind.Campaign;
         internal bool IsFirstEpisodeBattle => IsCampaignBattle && core.stage.Id==1;

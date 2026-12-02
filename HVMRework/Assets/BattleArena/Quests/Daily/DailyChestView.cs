@@ -9,7 +9,7 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal DailyChestView(CampaignCanvas core) => this.core = core;
-        internal         static string JournalChestName(int id) => id switch
+        internal static string JournalChestName(int id) => id switch
         {
             1 => "Железный сундук", 2 => "Бронзовый сундук", 3 => "Серебряный сундук", 4 => "Золотой сундук",
             5 => "Королевский сундук", 47 => "Золотой сундук обликов",

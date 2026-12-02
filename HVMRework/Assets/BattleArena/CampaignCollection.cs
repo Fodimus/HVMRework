@@ -192,16 +192,14 @@ namespace BattleArena
             });
         }
 
-        internal 
-        static string[] GetCollectionTagKeys(FighterDefinition fighter)
+        internal static string[] GetCollectionTagKeys(FighterDefinition fighter)
         {
             var tags=new List<string>();
             for(int i=1;fighter.UnitFields.TryGetText($"tags[{i}]",out var tag);i++) tags.Add(tag);
             return tags.ToArray();
         }
 
-        internal 
-        static string CollectionSummary(FighterDefinition fighter,int arenaLevel)
+        internal static string CollectionSummary(FighterDefinition fighter,int arenaLevel)
         {
             string role=(int)fighter.UnitFields.Number("role") switch {2=>"танк",3=>"боец",4=>"специалист",5=>"лекарь",_=>"—"};
             string line=(int)fighter.UnitFields.Number("position") switch {2=>"задний",3=>"средний",4=>"передний",_=>"—"};
@@ -216,8 +214,7 @@ namespace BattleArena
                 hero.HeroProgressHeroAppearanceProgress.CurrentAppearance(set)!=set.baseKey;
         }
 
-        internal 
-        readonly Dictionary<int,Texture2D> starterPortraits=new();
+        internal readonly Dictionary<int,Texture2D> starterPortraits=new();
 
         internal Texture2D OwnedHeroPortrait(int id)
         {

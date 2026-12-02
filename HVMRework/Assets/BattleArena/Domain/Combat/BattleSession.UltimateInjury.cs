@@ -43,8 +43,7 @@ namespace BattleArena.Combat
         internal static float InjuryLossPerTick(BattleAbility learned, PeriodicBuffDefinition buff) =>
             -(buff.BaseHealthSupply + learned.Number("HEALTH_SUPPLY"));
 
-        internal 
-        static float InjuryContactBonus(BattleFighter actor, BattleAbility learned)
+        internal static float InjuryContactBonus(BattleFighter actor, BattleAbility learned)
         {
             // Both descriptions add periodic loss only. In particular the raw coefficient
             // on skill 95 does not create a second direct hit or amplify its parent's hit.

@@ -39,7 +39,7 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal CollectionOverviewView(CampaignCanvas core) => this.core = core;
-        internal         const float HeroOverviewRingSeconds=4;
+        internal const float HeroOverviewRingSeconds=4;
         internal float heroInfoScrollPosition=1;
 
         internal void HeroOverviewTip(RectTransform panel,string message,int x,int y,int width)

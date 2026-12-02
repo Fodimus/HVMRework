@@ -19,10 +19,9 @@ namespace BattleArena.Presentation
         internal (int chapter,int mode,float position)? returnStagePosition;
         internal int visibleStageChapter;
         internal float stagePanelRevealStarted;
-        internal         const float StagePanelRevealDuration=.18f;
+        internal const float StagePanelRevealDuration=.18f;
 
-        internal 
-        static async UniTask RevealStagePanel(CanvasGroup panel,float started, CancellationToken cancel)
+        internal static async UniTask RevealStagePanel(CanvasGroup panel,float started, CancellationToken cancel)
         {
             while(panel)
             {

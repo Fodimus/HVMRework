@@ -11,7 +11,7 @@ namespace BattleArena.Verification
 
         readonly CampaignPlayerCheck core;
         internal CampaignGuildEntryCheck(CampaignPlayerCheck core) => this.core = core;
-        internal         static Text EntryText(string name) => global::UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None).FirstOrDefault(t=>t.name==name);
+        internal static Text EntryText(string name) => global::UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None).FirstOrDefault(t=>t.name==name);
 
         internal IEnumerator GuildCreateEntryScenario(string description)
         {

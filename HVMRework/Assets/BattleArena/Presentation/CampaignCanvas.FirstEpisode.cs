@@ -117,15 +117,13 @@ namespace BattleArena.Presentation
             EpisodeClick(p,"Close",x,4,25,26,close);
         }
 
-        internal 
-        static int VisibleEpisodeStars(int total)
+        internal static int VisibleEpisodeStars(int total)
         {
             int stars=Mathf.Clamp(total,0,15);
             return stars==0 ? 0 : 1+(stars-1)%5;
         }
 
-        internal 
-        static string EpisodeStarArt(int total,string firstBand) =>
+        internal static string EpisodeStarArt(int total,string firstBand) =>
             total>10 ? "TierThreeStar" : total>5 ? "TierTwoStar" : firstBand;
 
         internal RawImage EpisodePortraitCell(RectTransform p,EpisodePortrait hero,float x,float y,float size)

@@ -26,7 +26,7 @@ namespace BattleArena.Combat
         internal readonly BattleAbility Ability;
         internal readonly bool EnemySide;
         internal readonly float Power, Penetration, HitRating, CriticalRating, LifeStealRating;
-        internal         readonly float speed, verticalSpeed, gravity, initialHeight, minimumTravel;
+        internal readonly float speed, verticalSpeed, gravity, initialHeight, minimumTravel;
         internal float Travelled { get; set; }
 
         internal BattleProjectile(BattleFighter actor, BattleFighter target, BattleAbility ability, long tick)

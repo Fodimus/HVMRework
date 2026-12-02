@@ -11,10 +11,10 @@ namespace BattleArena.Online
 {
     public sealed class GuildScreenFlow : IDisposable
     {
-        internal         readonly Func<HeroProgress,NetworkArenaHero> snapshot;
-        internal         readonly CampaignCanvas view;
-        internal         readonly LocalGuildClient client;
-        internal         readonly CampaignProgress progress;
+        internal readonly Func<HeroProgress,NetworkArenaHero> snapshot;
+        internal readonly CampaignCanvas view;
+        internal readonly LocalGuildClient client;
+        internal readonly CampaignProgress progress;
         internal GuildRecruitmentFeed feed;
         internal float feedReadAt;
         internal GuestIdentity player;
@@ -67,8 +67,7 @@ namespace BattleArena.Online
         }
         public void Close() { visible = false; generation++; busy = false; chatSession?.Cancel(); chatSession?.Dispose(); chatSession=null; }
 
-        internal 
-        async UniTaskVoid PollChat(CancellationToken cancel)
+        internal async UniTaskVoid PollChat(CancellationToken cancel)
         {
             try
             {
@@ -82,8 +81,7 @@ namespace BattleArena.Online
             catch(OperationCanceledException) { }
         }
 
-        internal 
-        async Task LoadChat(string id,CancellationToken cancel)
+        internal async Task LoadChat(string id,CancellationToken cancel)
         {
             GuildChatHistory reply;
             int read=++chatRead;
@@ -106,8 +104,7 @@ namespace BattleArena.Online
 
         internal void RequestChat() => FetchChat().Forget();
 
-        internal 
-        async UniTaskVoid FetchChat()
+        internal async UniTaskVoid FetchChat()
         {
             if(visible && membership!=null && chatSession!=null) await LoadChat(membership.id,chatSession.Token);
         }
@@ -121,8 +118,7 @@ namespace BattleArena.Online
             chat=(await client.History(guild.id)).messages;
         }).Forget();
 
-        internal 
-        async Task LoadMembership()
+        internal async Task LoadMembership()
         {
             player = await client.Me();
             if(membership?.id!=player.guildId) chat=Array.Empty<GuildChatEntry>();
@@ -139,8 +135,7 @@ namespace BattleArena.Online
             if(view.GuildMercenaryView.IsCampOpen && membership!=null) await GuildMercenaryFlow.LoadCamp();
         }
 
-        internal 
-        async Task LoadRecruitment()
+        internal async Task LoadRecruitment()
         {
             feed = await client.RecruitmentPart.Recruitment();
             feedReadAt = UnityEngine.Time.realtimeSinceStartup;
@@ -148,8 +143,7 @@ namespace BattleArena.Online
 
         internal void FetchRecruitment() => Request(LoadRecruitment).Forget();
 
-        internal 
-        async Task Submit(GuildRecruitmentOrder order)
+        internal async Task Submit(GuildRecruitmentOrder order)
         {
             try
             {
@@ -222,8 +216,7 @@ namespace BattleArena.Online
             await LoadMembership();
         }).Forget();
 
-        internal 
-        async UniTaskVoid Request(Func<Task> work)
+        internal async UniTaskVoid Request(Func<Task> work)
         {
             if (busy || !visible) return;
             busy = true;

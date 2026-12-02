@@ -22,7 +22,7 @@ namespace BattleArena
         internal string portNotice="";
         internal NetworkPortStatus netPortState;
         internal NetworkPortDefense netPortCandidate;
-        internal         readonly List<NetworkPortOrder> portOrders=new List<NetworkPortOrder>();
+        internal readonly List<NetworkPortOrder> portOrders=new List<NetworkPortOrder>();
         internal void QueueLocalDuelUltimate(int unit)
         {
             int tick=checked((int)core.battle.ArenaBattle.CurrentTick+1);
@@ -36,7 +36,7 @@ namespace BattleArena
             core.current=CampaignScreen.Spaceport;PaintNetworkPort();
             if(core.CampaignArena.OnlineClient.HasIdentity) PortRequest(RefreshNetworkPort).Forget();
         }
-        internal         async UniTaskVoid PortRequest(Func<Task> task)
+        internal async UniTaskVoid PortRequest(Func<Task> task)
         {
             if(portBusy)return;
             portBusy=true;PaintNetworkPort();
@@ -49,7 +49,7 @@ namespace BattleArena
             catch(Exception e){portNotice="Служба космопорта: "+e.Message;}
             finally {portBusy=false;if(core && portOnline && core.current==CampaignScreen.Spaceport)PaintNetworkPort();}
         }
-        internal         async Task RefreshNetworkPort()
+        internal async Task RefreshNetworkPort()
         {
             var previous=core.progress.Profile.portNetwork;
             var completedTicket=previous?.outcome>0?previous.ticket:null;
@@ -70,8 +70,7 @@ namespace BattleArena
             if(settled!=null && core.current==CampaignScreen.Spaceport && portOnline) ShowNetworkPortResult(completedTicket,settled);
         }
 
-        internal 
-        async Task ForfeitRejectedPort()
+        internal async Task ForfeitRejectedPort()
         {
             var ticket=core.progress.Profile.portNetwork?.ticket;
             var id=ticket?.id;
@@ -93,8 +92,7 @@ namespace BattleArena
                 PortReceiptText(receipt),allies,defender.displayName,enemies,core.CampaignEventNavigation.ReturnFromPortResult);
         }
 
-        internal 
-        static string PortReceiptText(NetworkPortReceipt receipt)
+        internal static string PortReceiptText(NetworkPortReceipt receipt)
         {
             if(!receipt.victory)return "Сектор можно атаковать снова.";
             string reward="Опыт команды: +"+receipt.experience+".";
@@ -173,7 +171,7 @@ namespace BattleArena
                     "В этом диапазоне мощности пока нет защитников.";
             }).Forget();
         }
-        internal         async Task StartNetworkSector(int sector)
+        internal async Task StartNetworkSector(int sector)
         {
             var ticket=await core.CampaignArena.OnlineClient.SpaceportNetworkClient.BeginPort(sector,core.progress.SpaceportNetworkProgress.PreparePortRequest(netPortState.run.flight,sector));
             core.progress.SpaceportNetworkProgress.RememberPortTicket(ticket);ResumeNetworkPort();

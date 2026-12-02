@@ -101,8 +101,7 @@ namespace BattleArena.Verification
                 "five paid iron workshop chests. No quest rewards accepted.");
         }
 
-        internal 
-        static int CompleteSundayBattle(CampaignCatalog catalog, CampaignStage stage, StageAttempt ticket, PlayerJourney p)
+        internal static int CompleteSundayBattle(CampaignCatalog catalog, CampaignStage stage, StageAttempt ticket, PlayerJourney p)
         {
             var fight = new BattleSession(FighterCatalog.Load(), catalog, stage, ticket.team,
                 id => p.Hero(id).level, id => p.Hero(id).equipment, id => p.Hero(id).rank,

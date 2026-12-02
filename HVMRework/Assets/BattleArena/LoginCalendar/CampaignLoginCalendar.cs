@@ -65,8 +65,7 @@ namespace BattleArena
             if (core.current==CampaignScreen.LoginCalendar && !loginCalendarDetail) OpenLoginCalendar();
         }
 
-        internal 
-        static Texture2D CalendarArt(string key) => GameAssets.Load<Texture2D>("BattleArena/Presentation/Interface/"+key);
+        internal static Texture2D CalendarArt(string key) => GameAssets.Load<Texture2D>("BattleArena/Presentation/Interface/"+key);
         internal LoginGiftCard CalendarCard(LoginCalendarDay d,LoginMonth month,CalendarGift earned)
         {
             var cat=LoginCalendarCatalog.Load();

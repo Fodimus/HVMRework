@@ -31,8 +31,7 @@ namespace BattleArena.Progression
             });
         }
 
-        internal 
-        static int NextChapterNotice(PlayerJourney p)
+        internal static int NextChapterNotice(PlayerJourney p)
         {
             var next=CampaignChapterNotices.Load().For(Math.Max(1,p.chapterAnnouncementsThrough)+1);
             return next!=null && p.teamLevel>=next.TeamLevel && p.completedStages.Contains(next.RequiredStage)

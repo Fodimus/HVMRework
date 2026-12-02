@@ -41,8 +41,7 @@ namespace BattleArena.Presentation
             else energyRecoveryLabel.text = $"До +1 энергии   {TimeLeft(offer.NextEnergyAt, now)}     ·     До полной энергии   {TimeLeft(offer.FullEnergyAt, now)}";
         }
 
-        internal 
-        static string TimeLeft(long deadline, long now)
+        internal static string TimeLeft(long deadline, long now)
         {
             long seconds = Math.Max(0, deadline - now);
             return seconds < 3600 ? $"{seconds / 60:00}:{seconds % 60:00}" : $"{seconds / 3600}:{seconds / 60 % 60:00}:{seconds % 60:00}";

@@ -31,8 +31,7 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        static void RevealMarketOffer(int slot)
+        internal static void RevealMarketOffer(int slot)
         {
             var scroll=GameObject.Find("MarketGoods").GetComponent<ScrollRect>();
             var card=(RectTransform)GameObject.Find("MarketLot"+slot).transform;
@@ -122,7 +121,7 @@ namespace BattleArena.Verification
     }
 
     [Serializable]
-internal         sealed class MarketReceipt
+internal sealed class MarketReceipt
         {
             public string batch;
             public long period, gold, gems, potions, stones;

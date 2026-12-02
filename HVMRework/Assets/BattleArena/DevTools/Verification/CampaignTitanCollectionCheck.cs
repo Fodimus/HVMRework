@@ -31,11 +31,9 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        static string TitanLabel(string name) => GameObject.Find(name)?.GetComponent<Text>()?.text;
+        internal static string TitanLabel(string name) => GameObject.Find(name)?.GetComponent<Text>()?.text;
 
-        internal 
-        static void PointReceivesPress(int id)
+        internal static void PointReceivesPress(int id)
         {
             var target=CampaignPlayerCheck.ButtonNamed("TitanPoint"+id);
             var rect=(RectTransform)target.transform;

@@ -18,14 +18,13 @@ namespace BattleArena.Presentation
         internal GuildRecruitmentView(CampaignCanvas core) => this.core = core;
         public  Action GuildRecruitmentRequested;
         public event Action<string[]> GuildPublishRequested;
-        internal         readonly List<string> selectedActivities = new List<string>();
+        internal readonly List<string> selectedActivities = new List<string>();
         internal bool editAdvertisement;
         internal GuildAdvertisement advertisementDetails;
         public bool IsGuildRecruitmentOpen => core.screenType == "Guilds" && core.GuildView.guildTab == GuildTab.Recruitment;
         public void FinishGuildRecruitment() { editAdvertisement = false; selectedActivities.Clear(); }
 
-        internal 
-        static string ActivityCaption(string tag) => tag switch
+        internal static string ActivityCaption(string tag) => tag switch
         {
             "active" => "Активный", "international" => "Международный", "rating" => "Охота за рейтингом",
             "newbies" => "Рады новичкам", _ => tag

@@ -11,7 +11,7 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal GameWindowsPart(CampaignCanvas core) => this.core = core;
-        internal         static RectTransform OriginOf(RectTransform layer)
+        internal static RectTransform OriginOf(RectTransform layer)
         {
             var origin = layer ? layer.Find("WindowOrigin") : null;
             return origin && origin.childCount > 0 ? (RectTransform)origin.GetChild(0) : null;

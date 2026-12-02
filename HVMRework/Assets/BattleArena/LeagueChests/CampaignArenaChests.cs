@@ -31,8 +31,7 @@ namespace BattleArena
         internal double leagueChestFetchedAt;
         internal string leagueChestNotice="";
 
-        internal 
-        async Task SyncArenaChestClaims(int generation)
+        internal async Task SyncArenaChestClaims(int generation)
         {
             string guest=core.CampaignArena.arenaGuest?.id;
             if (string.IsNullOrEmpty(guest)) return;
@@ -45,8 +44,7 @@ namespace BattleArena
             }
         }
 
-        internal 
-        async Task<NetworkArenaChestState> ReconcileArenaChestPayment(string guest)
+        internal async Task<NetworkArenaChestState> ReconcileArenaChestPayment(string guest)
         {
             var pending=core.progress.Profile.arenaChestPayment;
             if (pending?.guest==guest && !string.IsNullOrEmpty(pending.order))
@@ -57,8 +55,7 @@ namespace BattleArena
             return await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaChests();
         }
 
-        internal 
-        static bool RejectedChestQuote(GuildServiceFailure error) =>
+        internal static bool RejectedChestQuote(GuildServiceFailure error) =>
             error.Code is "chest_quote_invalid" or "chest_start_available" or "chest_quote_expired" or "chest_missing";
 
         internal Task<NetworkArenaChestState> SendChestPayment(ArenaChestPayment order) => core.CampaignArena.OnlineClient.ArenaServiceClient.RushArenaChest(order.chest,
@@ -171,8 +168,7 @@ namespace BattleArena
         internal long LeagueChestNow => leagueChestState==null ? 0 : leagueChestState.serverNowUnixSeconds+
             (long)Math.Max(0,Time.realtimeSinceStartupAsDouble-leagueChestFetchedAt);
 
-        internal 
-        async UniTaskVoid RequestArenaChests(Func<Task<NetworkArenaChestState>> request,Action<NetworkArenaChestState> complete=null)
+        internal async UniTaskVoid RequestArenaChests(Func<Task<NetworkArenaChestState>> request,Action<NetworkArenaChestState> complete=null)
         {
             if (leagueChestBusy || core.current!=CampaignScreen.ArenaChests || core.CampaignArena.arenaGuest==null) return;
             int page=leagueChestPage;

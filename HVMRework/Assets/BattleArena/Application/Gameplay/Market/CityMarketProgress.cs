@@ -34,11 +34,10 @@ namespace BattleArena.Progression
                 core.Profile=core.store.Change(p=>PrepareMarketStock(p,kind,arenaLeague,MarketNow()));
             return core.Profile.CityMarketProgressComponent.Stock(kind);
         }
-        internal         static bool MarketIsCurrent(MarketStock stock,long period) =>
+        internal static bool MarketIsCurrent(MarketStock stock,long period) =>
             stock!=null && !string.IsNullOrEmpty(stock.batch) && stock.offers!=null && stock.period>=period;
 
-        internal 
-        static MarketStock PrepareMarketStock(PlayerJourney p,MarketKind kind,int arenaLeague,long now)
+        internal static MarketStock PrepareMarketStock(PlayerJourney p,MarketKind kind,int arenaLeague,long now)
         {
             var catalog=CityMarketCatalog.Load(kind);
             if (p.teamLevel<catalog.RequiredLevel) throw new InvalidOperationException("Рынок открывается с уровня "+catalog.RequiredLevel+".");
@@ -48,7 +47,7 @@ namespace BattleArena.Progression
                 DrawMarket(p,kind,now,period);
             return p.CityMarketProgressComponent.Stock(kind);
         }
-        internal         static void DrawMarket(PlayerJourney p,MarketKind kind,long now,long period)
+        internal static void DrawMarket(PlayerJourney p,MarketKind kind,long now,long period)
         {
             var id=Guid.NewGuid();
             var old=p.CityMarketProgressComponent.Stock(kind);
@@ -96,7 +95,7 @@ namespace BattleArena.Progression
                 DrawMarket(p,kind,now,stock.period);
             });
         }
-        internal         static void SpendMarketCurrency(PlayerJourney p,int currency,int amount)
+        internal static void SpendMarketCurrency(PlayerJourney p,int currency,int amount)
         {
             if (amount<=0 || (currency!=1 && currency!=2 && currency!=4 && currency!=GuildExpeditionStock.Currency)) throw new InvalidOperationException("Неизвестная цена рынка.");
             if (currency==1)

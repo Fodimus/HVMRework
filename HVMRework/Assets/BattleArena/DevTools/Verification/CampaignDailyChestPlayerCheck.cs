@@ -155,8 +155,7 @@ namespace BattleArena.Verification
             yield return new WaitForEndOfFrame(); core.Capture(core.checkMode + "-backpack.png");
         }
 
-        internal 
-        static void ScrollToDailyChestRow(GameObject row)
+        internal static void ScrollToDailyChestRow(GameObject row)
         {
             Canvas.ForceUpdateCanvases();
             var scroll = row.GetComponentInParent<ScrollRect>();
@@ -167,8 +166,7 @@ namespace BattleArena.Verification
             Canvas.ForceUpdateCanvases();
         }
 
-        internal 
-        static void CheckDailyChestSlot(int slot, string prefix, bool available)
+        internal static void CheckDailyChestSlot(int slot, string prefix, bool available)
         {
             string id = "DailyChestSlot" + slot;
             var tile = GameObject.Find(id);
@@ -177,8 +175,7 @@ namespace BattleArena.Verification
                 (CampaignPlayerCheck.ButtonNamed(id) != null) == available, "Incorrect journal state or interactivity for " + id);
         }
 
-        internal 
-        static void CheckRenderedDailyChest(DailyChestReceipt receipt)
+        internal static void CheckRenderedDailyChest(DailyChestReceipt receipt)
         {
             CampaignPlayerCheck.Require(GameObject.Find("DailyChestLoot") && GameObject.Find("ChestName").GetComponent<Text>().text.Length > 0,
                 "Receipt screen has no heading.");

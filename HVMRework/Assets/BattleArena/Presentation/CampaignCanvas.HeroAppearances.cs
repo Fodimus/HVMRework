@@ -167,8 +167,7 @@ namespace BattleArena.Presentation
             Show(initial);
         }
 
-        internal 
-        static async UniTask AnimateAppearance(RawImage picture,HeroAppearanceMotion clip, CancellationToken cancel)
+        internal static async UniTask AnimateAppearance(RawImage picture,HeroAppearanceMotion clip, CancellationToken cancel)
         {
             float start=Time.unscaledTime;
             while (picture && picture.isActiveAndEnabled)

@@ -43,8 +43,7 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeClick(core.FirstEpisodePart.episodeTooltip, "DismissRaidHelp", 0, 0, 200, 100, () => global::UnityEngine.Object.Destroy(core.FirstEpisodePart.episodeTooltip.gameObject));
         }
 
-        internal 
-        static bool DismissEpisodeOverlay(ref RectTransform layer)
+        internal static bool DismissEpisodeOverlay(ref RectTransform layer)
         {
             if (!layer) return false;
             layer.gameObject.SetActive(false);

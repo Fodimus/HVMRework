@@ -33,7 +33,7 @@ namespace BattleArena.Progression
 
         readonly CampaignProgress core;
         internal QuantumExchange(CampaignProgress core) => this.core = core;
-        internal         static bool AcceptsQuantum(ItemDefinition source, HeroCollectionEntry hero, long now)
+        internal static bool AcceptsQuantum(ItemDefinition source, HeroCollectionEntry hero, long now)
         {
             if (source?.IsUniversalQuantum != true || hero.Status != 0 || hero.UnlockedAt >= now) return false;
             bool allowedClass = source.Category == 23 ? hero.ClassType == 2 : hero.ClassType is 0 or 1;

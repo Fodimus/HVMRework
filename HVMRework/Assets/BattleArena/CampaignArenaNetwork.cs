@@ -39,8 +39,7 @@ namespace BattleArena
             else if(core.CampaignArena.arenaWaiting && !arenaRevealingMatch) arenaCancelPending=true;
         }
 
-        internal 
-        async UniTaskVoid RunArenaRequest(Func<Task> work,bool showBusy=true)
+        internal async UniTaskVoid RunArenaRequest(Func<Task> work,bool showBusy=true)
         {
             if(core.CampaignArena.arenaBusy) return;
             int generation=core.CampaignArena.arenaGeneration;
@@ -68,8 +67,7 @@ namespace BattleArena
             }
         }
 
-        internal 
-        async Task RegisterArenaGuest(string name)
+        internal async Task RegisterArenaGuest(string name)
         {
             if(string.IsNullOrWhiteSpace(name)) throw new InvalidOperationException("Введите имя игрока.");
             int generation=core.CampaignArena.arenaGeneration;
@@ -83,8 +81,7 @@ namespace BattleArena
 
         internal bool InArena(int generation) => core && generation==core.CampaignArena.arenaGeneration && core.CampaignArena.IsArenaScreen();
 
-        internal 
-        async Task RefreshArena()
+        internal async Task RefreshArena()
         {
             int generation=core.CampaignArena.arenaGeneration;
             var guest=await core.CampaignArena.OnlineClient.Me();
@@ -95,8 +92,7 @@ namespace BattleArena
             await RefreshQueue();
         }
 
-        internal 
-        async Task SyncArenaHistory(int generation)
+        internal async Task SyncArenaHistory(int generation)
         {
             long requestedAt=core.progress.Now.UtcTicks;
             var history=await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaHistory();
@@ -107,8 +103,7 @@ namespace BattleArena
             await core.CampaignArenaChests.SyncArenaChestClaims(generation);
         }
 
-        internal 
-        async Task JoinQueue(bool rated)
+        internal async Task JoinQueue(bool rated)
         {
             if (core.CampaignTournament.tournamentOpen) { await core.CampaignTournament.JoinTournament(); return; }
             if(!core.progress.ArenaTrainingProgress.GetArenaTraining().Completed) throw new InvalidOperationException("Сначала завершите тренировки.");
@@ -122,8 +117,7 @@ namespace BattleArena
             if(InArena(generation)) await ApplyQueue(queue,generation,true,rated);
         }
 
-        internal 
-        async Task CancelQueue()
+        internal async Task CancelQueue()
         {
             int generation=core.CampaignArena.arenaGeneration;
             if (core.CampaignTournament.tournamentOpen) { await core.CampaignTournament.ApplyTournament(await core.CampaignArena.OnlineClient.TournamentClient.CancelTournament(core.CampaignTournament.cup), generation); return; }
@@ -131,8 +125,7 @@ namespace BattleArena
             if(InArena(generation)) await ApplyQueue(queue,generation);
         }
 
-        internal 
-        async Task RefreshQueue()
+        internal async Task RefreshQueue()
         {
             int generation=core.CampaignArena.arenaGeneration;
             if (core.CampaignTournament.tournamentOpen) { await core.CampaignTournament.ApplyTournament(await core.CampaignArena.OnlineClient.TournamentClient.TournamentState(), generation); return; }
@@ -140,8 +133,7 @@ namespace BattleArena
             if(InArena(generation)) await ApplyQueue(queue,generation);
         }
 
-        internal 
-        async Task ApplyQueue(ArenaQueueState queue,int generation,bool joining=false,bool rated=true)
+        internal async Task ApplyQueue(ArenaQueueState queue,int generation,bool joining=false,bool rated=true)
         {
             bool wasWaiting=core.CampaignArena.arenaWaiting;
             if(joining || queue.status=="queued") arenaSearchUnrated=joining?!rated:queue.mode=="unrated";
@@ -184,8 +176,7 @@ namespace BattleArena
             RestoreMatch(packet);
         }
 
-        internal 
-        async Task ReopenArenaResult()
+        internal async Task ReopenArenaResult()
         {
             if(core.CampaignArena.lastFinishedMatch==null) return;
             int generation=core.CampaignArena.arenaGeneration;
@@ -254,8 +245,7 @@ namespace BattleArena
             core.battle.ArenaBattle.AdvanceArenaTo(Math.Min(confirmedTick,core.battle.ArenaBattle.CurrentTick+advance));
         }
 
-        internal 
-        async Task PollMatch()
+        internal async Task PollMatch()
         {
             int generation=core.CampaignArena.arenaGeneration;
             string id=core.CampaignArena.match.id;

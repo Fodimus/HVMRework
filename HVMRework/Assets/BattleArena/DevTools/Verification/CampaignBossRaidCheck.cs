@@ -155,8 +155,7 @@ namespace BattleArena.Verification
             }
         }
 
-        internal 
-        static string BossLootBalances(PlayerJourney p) => string.Join("|",p.gems,p.coins,p.BossRaidProgressComponent.BossRaidChestCount(4),p.BossRaidProgressComponent.BossRaidChestCount(5),
+        internal static string BossLootBalances(PlayerJourney p) => string.Join("|",p.gems,p.coins,p.BossRaidProgressComponent.BossRaidChestCount(4),p.BossRaidProgressComponent.BossRaidChestCount(5),
             p.BossRaidChestOpeningComponent.LastBossRaidChestReceipt?.requestId,string.Join(",",p.items.OrderBy(s=>s.id).Select(s=>s.id+"="+s.count)));
     }
 }

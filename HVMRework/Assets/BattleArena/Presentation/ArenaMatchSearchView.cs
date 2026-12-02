@@ -76,8 +76,7 @@ namespace BattleArena.Presentation
             return new SearchCard {Root=root,Name=name,Guild=guild,Level=level,Rating=rating,Avatar=avatar,Reel=reel};
         }
 
-        internal 
-        static void SetArenaGuild(Text label,ArenaPlayerCard player)
+        internal static void SetArenaGuild(Text label,ArenaPlayerCard player)
         {
             label.supportRichText=false;
             label.text=player?.GuildCaption??"";

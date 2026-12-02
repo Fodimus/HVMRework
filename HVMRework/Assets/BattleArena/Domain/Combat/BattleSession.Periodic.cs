@@ -10,8 +10,7 @@ namespace BattleArena.Combat
         readonly BattleSession core;
         internal PeriodicPart(BattleSession core) => this.core = core;
 
-        internal 
-        static bool IsPeriodicProjectile(Impact impact) =>
+        internal static bool IsPeriodicProjectile(Impact impact) =>
             impact.skill.Fields.Number("track_type") == 1 && impact.skill.Fields.Number("tile_speed_xy") > 0 &&
             impact.target != impact.actor && impact.actor.TryGetAbility(impact.skill.Id, out var ability) && ability.HasPeriodicEffect;
 
@@ -106,7 +105,7 @@ namespace BattleArena.Combat
         }
     }
 
-    internal         sealed class PeriodicEffect
+    internal sealed class PeriodicEffect
         {
             public BattleFighter Source, Target;
             public int SkillId, BuffId, DamageType;

@@ -22,15 +22,13 @@ namespace BattleArena.Combat
                 core.ApplyImpact(impact,recipient,false);
         }
 
-        internal 
-        static float CatSpyTripleShotBonus(BattleFighter actor,int skillId)
+        internal static float CatSpyTripleShotBonus(BattleFighter actor,int skillId)
         {
             return skillId==5500 && actor.BattleSessionCriticalShots.CatSpyFinishes>0 && actor.TryGetAbility(5505,out var passive)
                 ? actor.BattleSessionCriticalShots.CatSpyFinishes*passive.Number("script_args[1]") : 0;
         }
 
-        internal 
-        static void CreditCatSpyFinisher(BattleFighter actor,BattleFighter fallen,int skillId)
+        internal static void CreditCatSpyFinisher(BattleFighter actor,BattleFighter fallen,int skillId)
         {
             if (skillId==5500 && actor!=null && fallen!=null && actor.CombatEnemySide!=fallen.CombatEnemySide &&
                 actor.BattleSessionCriticalShots.CatSpyFinishes<3 && actor.TryGetAbility(5505,out _))

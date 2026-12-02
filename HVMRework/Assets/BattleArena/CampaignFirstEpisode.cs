@@ -229,8 +229,7 @@ namespace BattleArena
             EnterEpisodeBattle();
         }
 
-        internal 
-        static int AvailableCampaignSlots(PlayerJourney profile)
+        internal static int AvailableCampaignSlots(PlayerJourney profile)
         {
             var hire=profile.CampaignMercenaryProgressComponent.ActiveCampaignHire;
             int mercenarySlot=hire!=null && profile.Hero(hire.hero.unitId)==null ? 1 : 0;

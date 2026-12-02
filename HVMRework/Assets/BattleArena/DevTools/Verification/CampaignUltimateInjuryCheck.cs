@@ -43,8 +43,7 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        static bool InjuryValueOnScreen(InjuryContact hit)
+        internal static bool InjuryValueOnScreen(InjuryContact hit)
         {
             if (hit == null) return false;
             string name = hit.Skill == 95 ? "PeriodicAmount" : hit.Critical ? "CriticalDamage" : "Amount";
@@ -53,8 +52,7 @@ namespace BattleArena.Verification
                 t.name == name && t.isActiveAndEnabled && t.color.a > .5f && t.text == digits);
         }
 
-        internal 
-        static void VerifyInjurySettlement(PlayerJourney saved, CampaignStage stage)
+        internal static void VerifyInjurySettlement(PlayerJourney saved, CampaignStage stage)
         {
             long gold = stage.Waves.Sum(w => w.Enemies.Sum(e => e.Money));
             CampaignPlayerCheck.Require(saved.completedStages.Contains(CampaignPlayerCheck.InjuryStage) && saved.CampaignStageStars.BestStageStars(CampaignPlayerCheck.InjuryStage) > 0 &&

@@ -14,7 +14,7 @@ namespace BattleArena
 
         readonly CampaignScene core;
         internal CampaignHireMailbox(CampaignScene core) => this.core = core;
-        internal         const string HireLetterPrefix="Hire-";
+        internal const string HireLetterPrefix="Hire-";
         internal bool syncingHireMail,selectedMailTab;
         internal float nextHireMailSync;
         internal string hireMailStatus;
@@ -60,8 +60,7 @@ namespace BattleArena
             core.CampaignEventNavigation.DrawCityMail();
         }
 
-        internal 
-        async UniTaskVoid SyncHireMail()
+        internal async UniTaskVoid SyncHireMail()
         {
             if(syncingHireMail || Time.unscaledTime<nextHireMailSync || !core.CampaignArena.OnlineClient.HasIdentity) return;
             syncingHireMail=true;

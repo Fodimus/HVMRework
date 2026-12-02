@@ -17,11 +17,10 @@ namespace BattleArena.Progression
 
         readonly CampaignProgress core;
         internal DungeonMarketProgress(CampaignProgress core) => this.core = core;
-        internal         static bool CurrentDungeonMarket(MarketStock s,long period) =>
+        internal static bool CurrentDungeonMarket(MarketStock s,long period) =>
             s!=null && !string.IsNullOrEmpty(s.batch) && s.period>=period && s.offers!=null;
 
-        internal 
-        static MarketStock PrepareDungeonMarket(PlayerJourney p,long now)
+        internal static MarketStock PrepareDungeonMarket(PlayerJourney p,long now)
         {
             if (p.teamLevel<DungeonCatalog.Load().RequiredTeamLevel) throw new InvalidOperationException("Подземелье ещё закрыто.");
             var period=DungeonShopCatalog.Period(now);

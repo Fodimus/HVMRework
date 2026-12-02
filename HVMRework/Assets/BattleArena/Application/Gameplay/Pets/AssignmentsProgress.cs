@@ -11,7 +11,7 @@ namespace BattleArena.Progression
 
         readonly CampaignProgress core;
         internal AssignmentsProgress(CampaignProgress core) => this.core = core;
-        internal         static long AssignmentDay(long now,AssignmentsCatalog rules) => (now-rules.ResetSeconds)/86400;
+        internal static long AssignmentDay(long now,AssignmentsCatalog rules) => (now-rules.ResetSeconds)/86400;
         internal long AssignmentNow(PlayerJourney p) => Math.Max(PetAssignmentClock.At(core.UnixNow),p.petAssignments?.observedAt ?? 0);
 
         // The source requires a minimum rating for each hero. The port derives its rating from the same stats as the hero sheet.
@@ -33,22 +33,19 @@ namespace BattleArena.Progression
         public int PetAssignmentPower(int[] ids) =>
             ids==null || ids.Length==0 ? 0 : ids.Min(id=>AssignmentHeroPower(core.Profile,core.Profile.Hero(id)));
 
-        internal 
-        static bool AssignmentHeroBusy(PlayerJourney p,int id,long now) =>
+        internal static bool AssignmentHeroBusy(PlayerJourney p,int id,long now) =>
             p.petAssignments?.tickets?.Any(t=>t.endsAt>now && t.heroes!=null && Array.IndexOf(t.heroes,id)>=0)==true;
 
         public bool PetAssignmentHeroBusy(int id) => AssignmentHeroBusy(core.Profile,id,AssignmentNow(core.Profile));
 
-        internal 
-        static string AssignmentStatus(PetAssignmentTicket t,long now)
+        internal static string AssignmentStatus(PetAssignmentTicket t,long now)
         {
             if (t.claimed) return "claimed";
             if (t.endsAt>0) return now<t.endsAt ? "running" : "ready";
             return now<t.expiresAt ? "open" : "expired";
         }
 
-        internal 
-        static int AssignmentRandom(int seed,long day,int index,int salt,int limit)
+        internal static int AssignmentRandom(int seed,long day,int index,int salt,int limit)
         {
             unchecked
             {
@@ -58,8 +55,7 @@ namespace BattleArena.Progression
             }
         }
 
-        internal 
-        static void AddDailyAssignments(PlayerJourney p,AssignmentsCatalog rules,long now)
+        internal static void AddDailyAssignments(PlayerJourney p,AssignmentsCatalog rules,long now)
         {
             var ledger=p.petAssignments;
             if (ledger.issued>=rules.Limit) return;
@@ -103,8 +99,7 @@ namespace BattleArena.Progression
             ledger!=null && (ledger.initialized || ledger.firstDay!=0 || ledger.seed!=0 ||
                 ledger.keys!=0 || ledger.nextKeyAt!=0 || ledger.tickets?.Any(t=>t.startedAt>0)==true);
 
-        internal 
-        static void PrepareAssignmentBoard(PlayerJourney p,AssignmentsCatalog rules,long now)
+        internal static void PrepareAssignmentBoard(PlayerJourney p,AssignmentsCatalog rules,long now)
         {
             if (p.teamLevel<rules.RequiredLevel) return;
             p.PlayerJourneyPetProgress.EnsurePetSystem();
@@ -133,8 +128,7 @@ namespace BattleArena.Progression
             AddDailyAssignments(p,rules,now);
         }
 
-        internal 
-        static PetAssignmentOffer AssignmentView(PetAssignmentTicket ticket,AssignmentsCatalog rules,long now)
+        internal static PetAssignmentOffer AssignmentView(PetAssignmentTicket ticket,AssignmentsCatalog rules,long now)
         {
             var d=rules.Difficulties[ticket.difficulty-1];
             return new PetAssignmentOffer {Id=ticket.id,Name=d.Name,Status=AssignmentStatus(ticket,now),Place=ticket.place,
@@ -162,8 +156,7 @@ namespace BattleArena.Progression
                 Offers=unlocked?ledger.tickets.Select(t=>AssignmentView(t,rules,now)).ToArray():Array.Empty<PetAssignmentOffer>()};
         }
 
-        internal 
-        static string AssignmentRequirement(PlayerJourney p,AssignmentsCatalog rules,PetAssignmentTicket ticket,int[] heroes,long now)
+        internal static string AssignmentRequirement(PlayerJourney p,AssignmentsCatalog rules,PetAssignmentTicket ticket,int[] heroes,long now)
         {
             if (p.teamLevel<rules.RequiredLevel) return $"Требуется уровень команды {rules.RequiredLevel}.";
             if (ticket==null || AssignmentStatus(ticket,now)!="open") return "Поручение недоступно.";

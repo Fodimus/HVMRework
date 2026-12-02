@@ -66,8 +66,7 @@ namespace BattleArena.Progression
             return receipt;
         }
 
-        internal 
-        static ItemQuantity[] GrantAutoBattlePotions(PlayerJourney player, int experience, StageOutcome outcome)
+        internal static ItemQuantity[] GrantAutoBattlePotions(PlayerJourney player, int experience, StageOutcome outcome)
         {
             // Calculated per settlement. Six original 28-XP runs produced six 24-XP potions.
             var potions = new System.Collections.Generic.List<ItemQuantity>();

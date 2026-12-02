@@ -7,8 +7,7 @@ namespace BattleArena.Combat
         internal EnchantressVolleyPart(BattleSession core) => this.core = core;
         internal bool UsesEnchantressVolley => core.arena == null || core.arena.RulesVersion >= 26;
 
-        internal 
-        static bool InFrontOfEnchantress(BattleFighter owner, BattleFighter target) =>
+        internal static bool InFrontOfEnchantress(BattleFighter owner, BattleFighter target) =>
             target != null && target.IsAlive && target.CombatEnemySide != owner.CombatEnemySide &&
             (owner.CombatEnemySide ? target.PositionX <= owner.PositionX : target.PositionX >= owner.PositionX);
 

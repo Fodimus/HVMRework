@@ -16,10 +16,9 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal ProjectilesPart(CampaignCanvas core) => this.core = core;
-        internal         static ProjectileClips projectileClips;
+        internal static ProjectileClips projectileClips;
 
-        internal 
-        static ProjectileClip ReadProjectileClip(int skillId)
+        internal static ProjectileClip ReadProjectileClip(int skillId)
         {
             if (projectileClips == null)
             {
@@ -67,8 +66,7 @@ namespace BattleArena.Presentation
             return result;
         }
 
-        internal 
-        static void FaceFlight(RectTransform rect,Vector2 direction)
+        internal static void FaceFlight(RectTransform rect,Vector2 direction)
         {
             if (direction.sqrMagnitude<.0001f) return;
             float facing=direction.x<0?-1:1;

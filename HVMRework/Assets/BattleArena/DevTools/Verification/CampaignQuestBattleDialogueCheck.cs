@@ -227,8 +227,7 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Require(battle.Status==BattleStatus.Victory && core.Saved().completedStages.Contains(stage),"The actual stage victory was not settled.");
         }
 
-        internal 
-        static void RevealInParentScroll(RectTransform target)
+        internal static void RevealInParentScroll(RectTransform target)
         {
             var scroll=target.GetComponentInParent<ScrollRect>();
             if (!scroll || !scroll.vertical || !scroll.viewport || !scroll.content) return;
@@ -241,8 +240,7 @@ namespace BattleArena.Verification
             Canvas.ForceUpdateCanvases();
         }
 
-        internal 
-        static string QuestScreenDescription()
+        internal static string QuestScreenDescription()
         {
             var canvas=global::UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None).FirstOrDefault(c=>c.isRootCanvas);
             string screens=canvas ? string.Join(",",canvas.transform.Cast<Transform>()

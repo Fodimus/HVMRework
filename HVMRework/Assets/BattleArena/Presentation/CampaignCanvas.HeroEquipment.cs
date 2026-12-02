@@ -12,9 +12,7 @@ namespace BattleArena.Presentation
         internal HeroEquipmentPart(CampaignCanvas core) => this.core = core;
         // Confirmed default stages from the published hero cards. The client uses gothic
         // when the active skin has no background entry.
-        internal         // Confirmed default stages from the published hero cards. The client uses gothic
-        // when the active skin has no background entry.
-        static string HeroStageTheme(int id) => id switch
+        internal static string HeroStageTheme(int id) => id switch
         {
             1 or 666 => "vast",
             2 or 45 => "forest",

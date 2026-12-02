@@ -16,7 +16,7 @@ namespace BattleArena
         readonly CampaignScene core;
         internal CampaignHeroDetails(CampaignScene core) => this.core = core;
         internal int stageFromStoneSources;
-        internal         static readonly CultureInfo StatCulture=CultureInfo.GetCultureInfo("ru-RU");
+        internal static readonly CultureInfo StatCulture=CultureInfo.GetCultureInfo("ru-RU");
 
         internal void ReturnToCollection()
         {

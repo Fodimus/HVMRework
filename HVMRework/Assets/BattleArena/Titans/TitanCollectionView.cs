@@ -12,8 +12,8 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal TitanCollectionView(CampaignCanvas core) => this.core = core;
-        internal         const int TitansPerPage = 12;
-        internal         static string TitanNumber(double value) => value.ToString("0.##", CultureInfo.GetCultureInfo("ru-RU"));
+        internal const int TitansPerPage = 12;
+        internal static string TitanNumber(double value) => value.ToString("0.##", CultureInfo.GetCultureInfo("ru-RU"));
 
         internal void TitanHall(string screenName, string profile)
         {

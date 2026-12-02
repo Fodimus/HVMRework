@@ -22,10 +22,10 @@ namespace BattleArena
         internal long petNextBoundary;
         internal float petClockRefresh;
         internal string petNotice, petTicket, petLeagueStatus;
-        internal         readonly List<int> petDispatchHeroes = new List<int>();
+        internal readonly List<int> petDispatchHeroes = new List<int>();
         internal string PetWallet => $"Золото {core.progress.Profile.coins:N0}   ·   Камни {core.progress.Profile.pets.summonStones:N0}   ·   Свитки {core.progress.Profile.pets.powerScrolls:N0}";
         internal string PetHeroName(int id) => core.fighters.TryGetFighter(id,out var f) ? f.DisplayName : $"№{id}";
-        internal         static string PetItemName(int id) => ItemCatalog.Load().TryGetItem(id,out var item) ? item.Name : $"№{id}";
+        internal static string PetItemName(int id) => ItemCatalog.Load().TryGetItem(id,out var item) ? item.Name : $"№{id}";
 
         internal void OpenPetBuilding()
         {
@@ -134,8 +134,7 @@ namespace BattleArena
                 });
         }
 
-        internal 
-        static string PetPayout(int scrolls,int stones,PetAssignmentDrop[] items)
+        internal static string PetPayout(int scrolls,int stones,PetAssignmentDrop[] items)
         {
             var names=new List<string> {$"Свитки силы ×{scrolls}"};
             if (stones>0) names.Add($"Камни призыва ×{stones}");
@@ -276,8 +275,7 @@ namespace BattleArena
             },"Уровень способности повышен."));
         }
 
-        internal 
-        async UniTaskVoid FetchPetLeague()
+        internal async UniTaskVoid FetchPetLeague()
         {
             int request=++petRequest;
             petLeague=0;

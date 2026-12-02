@@ -26,7 +26,7 @@ namespace BattleArena.Presentation
             UiWidgets.Box(core.screen,"Shade",0,0,CampaignCanvas.Width,CampaignCanvas.Height,new Color32(9,18,27,185));
             core.UiWidgets.TopBar(title,wallet,true);
         }
-        internal         static string MarketPrice(int currency,int total) =>
+        internal static string MarketPrice(int currency,int total) =>
             currency switch { 1=>$"{total:N0} золота", 4=>$"{total:N0} мон. Арены", 13=>$"{total:N0} мон. Подземелья", _=>$"{total:N0} крист." };
 
         public void ShowMarketLocked(string title,string wallet,string explanation)

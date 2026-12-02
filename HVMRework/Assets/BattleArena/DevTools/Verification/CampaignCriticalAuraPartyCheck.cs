@@ -42,8 +42,7 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        static void RecordPartyContact(BattleSession battle,FighterCatalog catalog,List<SkillContact> rows,int beneficiary,BattleEvent e)
+        internal static void RecordPartyContact(BattleSession battle,FighterCatalog catalog,List<SkillContact> rows,int beneficiary,BattleEvent e)
         {
             if (e.Actor==null || e.Target==null || e.Actor.IsEnemy || e.Amount<=0) return;
             bool energy=e.Kind==BattleEventKind.Energy && e.SkillId==34 && e.Actor==e.Target;
@@ -151,8 +150,7 @@ namespace BattleArena.Verification
             core.Capture(core.checkMode+"-victory.png");
         }
 
-        internal 
-        static bool VisibleOwlBeam(BattleEvent link)
+        internal static bool VisibleOwlBeam(BattleEvent link)
         {
             const string effect="animation_Owl_laser";
             var image=GameObject.Find(effect)?.GetComponent<RawImage>();

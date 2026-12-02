@@ -29,7 +29,7 @@ namespace BattleArena.Presentation
         internal Transform hiddenBattleControls;
         internal RectTransform pauseSoundControl;
         internal int soundSibling;
-        internal         readonly Dictionary<RawImage,Material> tintedParts=new Dictionary<RawImage,Material>();
+        internal readonly Dictionary<RawImage,Material> tintedParts=new Dictionary<RawImage,Material>();
         internal bool EpisodeModalOpen => core.EpisodeBattlePart.episodeModal && core.EpisodeBattlePart.episodeModal.gameObject.activeSelf;
 
         internal void SetEpisodeFocus(BattleToken speaker,bool active,float strength=1f)

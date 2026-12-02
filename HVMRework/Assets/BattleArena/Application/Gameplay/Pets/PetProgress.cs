@@ -127,8 +127,7 @@ namespace BattleArena.Progression
             return core.Profile.pets.lastSphereDrops;
         }
 
-        internal 
-        static int PetRollSeed(string seed, long revision, int sphere)
+        internal static int PetRollSeed(string seed, long revision, int sphere)
         {
             unchecked
             {
@@ -138,8 +137,7 @@ namespace BattleArena.Progression
             }
         }
 
-        internal 
-        static void RequirePetAction(string reason)
+        internal static void RequirePetAction(string reason)
         {
             if (!string.IsNullOrEmpty(reason)) throw new InvalidOperationException(reason);
         }

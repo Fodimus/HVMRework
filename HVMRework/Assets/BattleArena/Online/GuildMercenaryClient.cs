@@ -8,7 +8,7 @@ namespace BattleArena.Online
 
         readonly LocalGuildClient core;
         internal GuildMercenaryClient(LocalGuildClient core) => this.core = core;
-        internal         static string CampPath(string id)=>"guilds/"+Uri.EscapeDataString(id)+"/mercenaries";
+        internal static string CampPath(string id)=>"guilds/"+Uri.EscapeDataString(id)+"/mercenaries";
         public Task<GuildMercenaryCamp> Camp(string id,int teamLevel)=>core.Send<GuildMercenaryCamp>(HttpMethod.Get,CampPath(id)+"?teamLevel="+teamLevel);
         public Task<GuildMercenaryPosting> SendMercenary(string id,string key,int slot,NetworkArenaHero hero)=>
             core.Send<GuildMercenaryPosting>(HttpMethod.Post,CampPath(id),new MercenaryInput {requestId=key,slot=slot,hero=hero});

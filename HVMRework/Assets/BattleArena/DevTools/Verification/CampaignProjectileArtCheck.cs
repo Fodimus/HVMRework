@@ -97,12 +97,10 @@ namespace BattleArena.Verification
             finally { global::UnityEngine.Object.Destroy(texture); }
         }
 
-        internal 
-        static int ChannelDelta(Color32 a,Color32 b) =>
+        internal static int ChannelDelta(Color32 a,Color32 b) =>
             Mathf.Max(Math.Abs(a.r-b.r),Math.Max(Math.Abs(a.g-b.g),Math.Abs(a.b-b.b)));
 
-        internal 
-        static int PixelAt(int x,int topY)=>(719-topY)*1280+x;
+        internal static int PixelAt(int x,int topY)=>(719-topY)*1280+x;
 
         internal void VerifyProjectileImages(Color32[] right,Color32[] left,Color32[] next,System.Text.StringBuilder report,string background)
         {

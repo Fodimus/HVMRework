@@ -134,8 +134,7 @@ namespace BattleArena.Progression
             return receipt;
         }
 
-        internal 
-        static bool CanReadSideIntroduction(PlayerJourney profile)
+        internal static bool CanReadSideIntroduction(PlayerJourney profile)
         {
             if (profile.sideIntroductionLinesRead == 1) return true;
             if (profile.sideIntroductionLinesRead != 0 || !profile.introductoryBattleWon

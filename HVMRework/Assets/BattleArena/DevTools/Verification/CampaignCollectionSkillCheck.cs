@@ -51,8 +51,7 @@ namespace BattleArena.Verification
             CampaignPlayerCheck.Require(CampaignPlayerCheck.ButtonNamed("Skill0") && File.ReadAllText(save) == original, "Viewing skills changed the profile or return destination");
         }
 
-        internal 
-        static string SkillDetailText(string name) => GameObject.Find(name).GetComponent<Text>().text;
+        internal static string SkillDetailText(string name) => GameObject.Find(name).GetComponent<Text>().text;
 
         internal IEnumerator CollectionInjuryScenario()
         {

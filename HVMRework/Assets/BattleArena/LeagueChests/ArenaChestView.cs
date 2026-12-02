@@ -20,7 +20,7 @@ namespace BattleArena.Presentation
         internal ArenaChestView(CampaignCanvas core) => this.core = core;
         public event Action<int> ArenaChestSlotRequested;
         public  Action<bool> ArenaChestAutoRequested;
-        internal         readonly Text[] dockClocks=new Text[5];
+        internal readonly Text[] dockClocks=new Text[5];
         internal long nextChestChange;
         internal Text detailCountdown,detailCost;
         internal Button detailButton;
@@ -98,19 +98,18 @@ namespace BattleArena.Presentation
             0=>"Железный сундук", 1=>"Серебряный сундук", 2=>"Золотой сундук", 3=>"Королевский сундук",
             4 or 100=>"Героический сундук", 5=>"Легендарный сундук", _=>"Сундук Арены"
         };
-        internal         static Texture2D LeagueChestIcon(int type)
+        internal static Texture2D LeagueChestIcon(int type)
         {
             string key=type switch {0=>"wood",1=>"silver",2=>"gold",3=>"royal",4 or 100=>"heroes",5=>"legend",_=>null};
             return key==null ? null : GameAssets.Load<Texture2D>("BattleArena/LeagueChestIcons/"+key);
         }
-        internal         static string ChestDuration(long seconds)
+        internal static string ChestDuration(long seconds)
         {
             long s=Math.Max(seconds,0);
             return $"{s/3600:00}:{s/60%60:00}:{s%60:00}";
         }
 
-        internal 
-        static string ShortChestTime(long seconds)
+        internal static string ShortChestTime(long seconds)
         {
             if(seconds>=3600 && seconds%3600==0) return (seconds/3600)+"ч.";
             if(seconds>=60 && seconds%60==0) return (seconds/60)+"м.";
@@ -128,8 +127,7 @@ namespace BattleArena.Presentation
             return graphic;
         }
 
-        internal 
-        static void PlayChestMotion(IllustrationMotionGraphic graphic,string art,string motion)
+        internal static void PlayChestMotion(IllustrationMotionGraphic graphic,string art,string motion)
         {
             const string path="BattleArena/ChestDock/";
             graphic.Play(GameAssets.Load<TextAsset>(path+art+motion),GameAssets.Load<Texture2D>(path+art+"Atlas"),

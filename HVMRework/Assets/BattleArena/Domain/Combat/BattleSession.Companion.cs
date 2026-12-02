@@ -186,7 +186,7 @@ namespace BattleArena.Combat
         }
     }
 
-    internal         sealed class CompanionState
+    internal sealed class CompanionState
         {
             public BattleFighter Actor, Target;
             public FighterSkill Skill, Support;

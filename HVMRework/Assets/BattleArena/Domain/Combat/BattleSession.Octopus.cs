@@ -57,8 +57,7 @@ namespace BattleArena.Combat
             }
         }
 
-        internal 
-        static void RemoveOctopusContact(CompanionState pet,int index)
+        internal static void RemoveOctopusContact(CompanionState pet,int index)
         {
             var contact=pet.OctopusContacts[index];
             if (pet.Actor.IsEnemy) contact.Target.RightOctopus=null;

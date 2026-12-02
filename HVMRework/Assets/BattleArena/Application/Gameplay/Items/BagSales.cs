@@ -60,8 +60,7 @@ namespace BattleArena.Progression
             return QuoteBagSale(core.Profile, itemId);
         }
 
-        internal 
-        static BagSaleQuote QuoteBagSale(PlayerJourney player, int itemId) =>
+        internal static BagSaleQuote QuoteBagSale(PlayerJourney player, int itemId) =>
             new BagSaleQuote(player, itemId, player.GetItemCount(itemId));
 
         public long SellBagItem(int itemId, long quantity, long expectedOwned, long expectedSaleRevision)

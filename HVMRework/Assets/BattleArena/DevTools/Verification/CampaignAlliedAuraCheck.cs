@@ -17,8 +17,7 @@ namespace BattleArena.Verification
         readonly CampaignPlayerCheck core;
         internal CampaignAlliedAuraCheck(CampaignPlayerCheck core) => this.core = core;
 
-        internal 
-        static ArenaMember AlliedAuraMember(int unit)
+        internal static ArenaMember AlliedAuraMember(int unit)
         {
             var skills = new List<ArenaSkillLevel>();
             if (unit != 4) skills.Add(new ArenaSkillLevel { SkillId=unit*10+4, Level=41 });
@@ -47,8 +46,7 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        static ArenaParty AlliedAuraParty(params int[] units) =>
+        internal static ArenaParty AlliedAuraParty(params int[] units) =>
             new ArenaParty { Members=units.Select(AlliedAuraMember).ToArray() };
 
         internal void CompareAlliedAuraVersions(List<string> comparisons)
@@ -171,8 +169,7 @@ namespace BattleArena.Verification
             }
         }
 
-        internal 
-        static float MitigatedAuraHit(float power,float defense) =>
+        internal static float MitigatedAuraHit(float power,float defense) =>
             Mathf.Max(1,Mathf.Round(power*100/(100+Mathf.Max(0,defense))));
     }
 }

@@ -89,8 +89,7 @@ namespace BattleArena.Presentation
             PlayBookMotion(opening,pages, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal 
-        static async UniTask PlayBookMotion(IllustrationMotionGraphic image,RectTransform printedPages, CancellationToken cancel)
+        internal static async UniTask PlayBookMotion(IllustrationMotionGraphic image,RectTransform printedPages, CancellationToken cancel)
         {
             printedPages.gameObject.SetActive(false);
             while (image && image.isActiveAndEnabled && !image.Finished) await Frames.Next(cancel);

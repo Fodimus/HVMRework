@@ -16,10 +16,10 @@ namespace BattleArena
 
         readonly CampaignScene core;
         internal CampaignGuildHydra(CampaignScene core) => this.core = core;
-        internal         const int GuildTeamLevel=BattleArena.Progression.CampaignProgress.GuildTeamLevel;
+        internal const int GuildTeamLevel=BattleArena.Progression.CampaignProgress.GuildTeamLevel;
         internal HydraState hydra;
         internal HydraAttempt fightingHydra;
-        internal         readonly List<int> hydraTeam = new List<int>();
+        internal readonly List<int> hydraTeam = new List<int>();
         internal int hydraGeneration;
         internal bool hydraBusy;
         internal string hydraNotice;
@@ -65,8 +65,7 @@ namespace BattleArena
             core.view.GuildHydraRankings.ShowHydraRankings(hydra, hydraReadAt);
         }
 
-        internal 
-        async UniTaskVoid InspectHydraGuild(HydraStanding standing)
+        internal async UniTaskVoid InspectHydraGuild(HydraStanding standing)
         {
             if (core.current != CampaignScreen.HydraRanking || !hydra.rankings.Contains(standing)) return;
             int token = ++hydraGuildLookup;
@@ -114,8 +113,7 @@ namespace BattleArena
             RequestHydra(ReadHydra, ReconcileHydra).Forget();
         }
 
-        internal 
-        async Task<HydraState> ReadHydra()
+        internal async Task<HydraState> ReadHydra()
         {
             var pending = core.progress.Profile.HydraProgressComponent.PendingHydra;
             var identity = await core.CampaignArena.OnlineClient.Me();
@@ -131,8 +129,7 @@ namespace BattleArena
             return state;
         }
 
-        internal 
-        async UniTaskVoid RequestHydra(Func<Task<HydraState>> request, Action<HydraState> ready = null)
+        internal async UniTaskVoid RequestHydra(Func<Task<HydraState>> request, Action<HydraState> ready = null)
         {
             if (hydraBusy) return;
             int generation = hydraGeneration;
@@ -192,8 +189,7 @@ namespace BattleArena
             else DrawHydra();
         }
 
-        internal 
-        async Task<HydraState> SendRecordedHydraDamage(HydraState state, HydraPending pending)
+        internal async Task<HydraState> SendRecordedHydraDamage(HydraState state, HydraPending pending)
         {
             try { return await core.CampaignArena.OnlineClient.HydraClient.FinishHydra(pending.eventId, pending.attemptId, pending.damage); }
             catch (GuildServiceFailure error) when (error.Code == "event_closed")

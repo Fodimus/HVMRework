@@ -39,8 +39,7 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        static void VerifyWoundsCard(int level)
+        internal static void VerifyWoundsCard(int level)
         {
             string Cell(int i,string key) => GameObject.Find("Parameter"+i).transform.Find(key).GetComponent<Text>().text;
             CampaignPlayerCheck.Require(CampaignCollectionSkillCheck.SkillDetailText("SkillName")=="Энергетические раны" && CampaignCollectionSkillCheck.SkillDetailText("SkillState").Contains(level.ToString()) &&

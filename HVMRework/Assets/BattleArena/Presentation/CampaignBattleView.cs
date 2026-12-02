@@ -581,7 +581,7 @@ namespace BattleArena.Presentation
             public float AbilityWidth;
         }
 
-    internal         sealed class CompanionDisplay
+    internal sealed class CompanionDisplay
         {
             public Text Clock;
             public RectTransform Marker;

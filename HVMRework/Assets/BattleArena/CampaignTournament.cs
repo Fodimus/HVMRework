@@ -42,8 +42,7 @@ namespace BattleArena
             DrawTournament();
         }
 
-        internal 
-        async Task JoinTournament()
+        internal async Task JoinTournament()
         {
             if (!TournamentUnlocked || cup == null) throw new InvalidOperationException("Обновите турнирную таблицу.");
             var state = cup;
@@ -58,8 +57,7 @@ namespace BattleArena
             await ApplyTournament(await core.CampaignArena.OnlineClient.TournamentClient.EnterTournament(state), generation);
         }
 
-        internal 
-        async Task ApplyTournament(NetworkTournament state, int generation)
+        internal async Task ApplyTournament(NetworkTournament state, int generation)
         {
             if (!core.CampaignArenaNetwork.InArena(generation)) return;
             if (state == null || string.IsNullOrEmpty(state.status)) throw new InvalidDataException("Неизвестное состояние турнира.");
@@ -82,8 +80,7 @@ namespace BattleArena
             if (packet.Terminal) core.CampaignArenaNetwork.ShowOnlineOutcome(packet);
         }
 
-        internal 
-        async Task ReplayTournamentRound(TournamentRound round)
+        internal async Task ReplayTournamentRound(TournamentRound round)
         {
             int generation = core.CampaignArena.arenaGeneration;
             var packet = await core.CampaignArena.OnlineClient.ArenaServiceClient.ArenaMatch(round.matchId, 0, true);

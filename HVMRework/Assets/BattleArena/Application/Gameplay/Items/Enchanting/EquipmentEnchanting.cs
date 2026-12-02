@@ -52,8 +52,7 @@ namespace BattleArena.Progression
             return EquipmentEnchantment(core.Profile,heroId,slot,materialId,quantity);
         }
 
-        internal 
-        static EquipmentEnchantQuote EquipmentEnchantment(PlayerJourney p,int heroId,int slot,int materialId,int quantity)
+        internal static EquipmentEnchantQuote EquipmentEnchantment(PlayerJourney p,int heroId,int slot,int materialId,int quantity)
         {
             var rules=EquipmentEnchantmentCatalog.Load();
             var q=new EquipmentEnchantQuote {HeroId=heroId,Slot=slot,MaterialId=materialId,Quantity=quantity};

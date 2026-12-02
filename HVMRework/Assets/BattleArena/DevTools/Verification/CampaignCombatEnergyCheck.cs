@@ -48,11 +48,9 @@ namespace BattleArena.Verification
             progress.HeroRecruitment.PurchaseHero(4, 0);
         }
 
-        internal 
-        static bool CloseEnergy(float a, float b) => Mathf.Abs(a - b) < .002f;
+        internal static bool CloseEnergy(float a, float b) => Mathf.Abs(a - b) < .002f;
 
-        internal 
-        static void CheckEnergyHud(BattleSession session)
+        internal static void CheckEnergyHud(BattleSession session)
         {
             for (int i = 0; i < session.Heroes.Count; i++)
             {
@@ -63,8 +61,7 @@ namespace BattleArena.Verification
             for (int i = 0; i < session.Enemies.Count; i++) CheckEnergyBar("EnemyStatus" + i, session.Enemies[i]);
         }
 
-        internal 
-        static void CheckEnergyBar(string owner, BattleFighter fighter)
+        internal static void CheckEnergyBar(string owner, BattleFighter fighter)
         {
             var meter = GameObject.Find(owner)?.transform.Find("Energy") as RectTransform;
             var fill = meter?.Find("Fill") as RectTransform;

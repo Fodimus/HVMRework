@@ -12,12 +12,11 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal TitanMapView(CampaignCanvas core) => this.core = core;
-        internal         const float TitanMapTop=86, TitanViewportWidth=1090, TitanViewportHeight=CampaignCanvas.Height-TitanMapTop;
+        internal const float TitanMapTop=86, TitanViewportWidth=1090, TitanViewportHeight=CampaignCanvas.Height-TitanMapTop;
         // The central arena and the four approach islands register the 1600-high point map within the JPEG.
-        internal         // The central arena and the four approach islands register the 1600-high point map within the JPEG.
-        const float TitanPointMapHeight=1600;
-        internal         static Texture2D TitanArt(string name) => GameAssets.Load<Texture2D>("BattleArena/TitanMaps/"+name);
-        internal         static string TitanHomeIcon(int id) => id switch {1=>"Book",2=>"Chest",3=>"main_boss",4=>"Items",5=>"Market",7=>"Arena",_=>null};
+        internal const float TitanPointMapHeight=1600;
+        internal static Texture2D TitanArt(string name) => GameAssets.Load<Texture2D>("BattleArena/TitanMaps/"+name);
+        internal static string TitanHomeIcon(int id) => id switch {1=>"Book",2=>"Chest",3=>"main_boss",4=>"Items",5=>"Market",7=>"Arena",_=>null};
 
         internal void TitanHomeHall(string heading,string profile)
         {

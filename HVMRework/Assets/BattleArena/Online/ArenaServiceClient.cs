@@ -12,7 +12,7 @@ namespace BattleArena.Online
 
         readonly LocalGuildClient core;
         internal ArenaServiceClient(LocalGuildClient core) => this.core = core;
-        internal         static string MatchPath(string id, bool tournament) => (tournament ? "tournament/matches/" : "arena/matches/") + Uri.EscapeDataString(id);
+        internal static string MatchPath(string id, bool tournament) => (tournament ? "tournament/matches/" : "arena/matches/") + Uri.EscapeDataString(id);
         public Task<NetworkArenaSquad> PublishSquad(NetworkArenaHero[] heroes, CampaignPetLoadout pet = null,int portPower=0,int teamLevel=0) =>
             core.Send<NetworkArenaSquad>(HttpMethod.Put, "arena/squad", new NetworkArenaSquad
                 { heroes = heroes, rulesVersion = BattleSession.CurrentRulesVersion, companion=NetworkArenaCompanion.FromLoadout(pet),

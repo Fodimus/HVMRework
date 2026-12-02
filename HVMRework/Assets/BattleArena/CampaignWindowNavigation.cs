@@ -8,7 +8,7 @@ namespace BattleArena
 
         readonly CampaignScene core;
         internal CampaignWindowNavigation(CampaignScene core) => this.core = core;
-        internal         readonly WindowOrigins<CampaignScreen> windowOrigins = new WindowOrigins<CampaignScreen>();
+        internal readonly WindowOrigins<CampaignScreen> windowOrigins = new WindowOrigins<CampaignScreen>();
 
         internal void RememberWindowOrigin(CampaignScreen destination, Action returnTo = null)
         {

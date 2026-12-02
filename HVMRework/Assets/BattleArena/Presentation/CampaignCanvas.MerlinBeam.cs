@@ -16,8 +16,7 @@ namespace BattleArena.Presentation
         readonly CampaignCanvas core;
         internal MerlinBeamPart(CampaignCanvas core) => this.core = core;
 
-        internal 
-        static readonly BeamClip MerlinClip = new BeamClip {
+        internal static readonly BeamClip MerlinClip = new BeamClip {
             Frames=8, Columns=1, Rows=8, Duration=.2f, Width=1, Height=.15f, OriginY=.5f, EndX=1, EndY=.5f
         };
         internal Dictionary<int,BeamClip> singleLinkBeams;
@@ -110,7 +109,7 @@ namespace BattleArena.Presentation
     }
 
     [Serializable]
-internal         sealed class BeamClip
+internal sealed class BeamClip
         {
             public int SkillId=0, Frames=0, Columns=0, Rows=0;
             public string Sheet="", Effect="";
@@ -119,5 +118,5 @@ internal         sealed class BeamClip
         }
 
     [Serializable]
-internal         sealed class BeamClips { public BeamClip[] Entries=Array.Empty<BeamClip>(); }
+internal sealed class BeamClips { public BeamClip[] Entries=Array.Empty<BeamClip>(); }
 }

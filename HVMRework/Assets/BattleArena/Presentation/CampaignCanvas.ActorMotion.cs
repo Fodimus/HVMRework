@@ -16,7 +16,7 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal ActorMotionPart(CampaignCanvas core) => this.core = core;
-        internal         readonly Dictionary<(int unit,bool firstEpisodeLook),Dictionary<string,MotionClip>> motionClips = new();
+        internal readonly Dictionary<(int unit,bool firstEpisodeLook),Dictionary<string,MotionClip>> motionClips = new();
         internal int figureClockFrame = -1;
         internal float figureClock;
         internal float episodeMotionSpeed=1;

@@ -84,8 +84,7 @@ namespace BattleArena.Verification
             }
         }
 
-        internal 
-        static Vector2? BeamFighterCenter(BattleFighter fighter)
+        internal static Vector2? BeamFighterCenter(BattleFighter fighter)
         {
             string name = (fighter.IsEnemy ? "Enemy" : "Ally") + (fighter.Slot - 1);
             var root = GameObject.Find(name)?.GetComponent<RectTransform>();
@@ -93,8 +92,7 @@ namespace BattleArena.Verification
             return root.anchoredPosition + new Vector2(root.sizeDelta.x / 2, -45 - (root.sizeDelta.y - 49) * .48f);
         }
 
-        internal 
-        static bool FindVisibleBeam(BattleEvent link, out RawImage beam)
+        internal static bool FindVisibleBeam(BattleEvent link, out RawImage beam)
         {
             var from = BeamFighterCenter(link.BeamOrigin);
             var to = BeamFighterCenter(link.Target);

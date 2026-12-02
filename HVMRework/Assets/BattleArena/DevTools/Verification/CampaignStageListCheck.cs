@@ -41,8 +41,7 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        static void PressStageName(int id)
+        internal static void PressStageName(int id)
         {
             var button=CampaignPlayerCheck.ButtonNamed("StageRow"+id);
             CampaignPlayerCheck.Require(button,"Missing mission row "+id);

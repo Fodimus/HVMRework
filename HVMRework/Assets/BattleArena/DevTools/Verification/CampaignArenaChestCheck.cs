@@ -40,8 +40,7 @@ namespace BattleArena.Verification
             });
         }
 
-        internal 
-        async Task<NetworkArenaChestState> ReadLeagueChestState()
+        internal async Task<NetworkArenaChestState> ReadLeagueChestState()
         {
             using(var observer=new LocalGuildClient(core.folder, BattleArena.Infrastructure.ServiceConnections.Local())) return await observer.ArenaServiceClient.ArenaChests();
         }
@@ -97,12 +96,10 @@ namespace BattleArena.Verification
             yield return core.CampaignFeatureWindowCheck.PressVisibleWindowButton("ChestPrivilegeOk");
         }
 
-        internal 
-        static Dictionary<int,long> ChestInventory(IEnumerable<ItemQuantity> items) =>
+        internal static Dictionary<int,long> ChestInventory(IEnumerable<ItemQuantity> items) =>
             items.Where(i=>i.count>0).GroupBy(i=>i.id).ToDictionary(g=>g.Key,g=>g.Sum(i=>i.count));
 
-        internal 
-        static void CheckLeagueChestDeposit(PlayerJourney p,NetworkArenaChestClaim claim,LeagueChestProof proof)
+        internal static void CheckLeagueChestDeposit(PlayerJourney p,NetworkArenaChestClaim claim,LeagueChestProof proof)
         {
             long Amount(int type) => claim.rewards.Where(r=>r.type==type).Sum(r=>(long)r.amount);
             CampaignPlayerCheck.Require(claim.chestId==proof.id && Amount(6)==30 && p.arenaCoins==proof.arena+30 &&

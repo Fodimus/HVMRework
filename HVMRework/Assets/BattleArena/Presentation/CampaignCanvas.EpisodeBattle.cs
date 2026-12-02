@@ -224,8 +224,7 @@ namespace BattleArena.Presentation
                 EpisodeImage(parent,key,center+(i-(count-1)*.5f)*8-width/2,top,width,height,upgraded);
         }
 
-        internal 
-        static void UpdateEpisodeCard(BattleToken t, CombatCard c)
+        internal static void UpdateEpisodeCard(BattleToken t, CombatCard c)
         {
             bool ready=t.Ability.interactable;
             t.Ready.enabled=false;

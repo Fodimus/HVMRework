@@ -39,15 +39,13 @@ namespace BattleArena.Verification
             progress.HeroRecruitment.PurchaseHero(4, 0);
         }
 
-        internal 
-        static string TournamentText(string name)
+        internal static string TournamentText(string name)
         {
             var label = GameObject.Find(name)?.GetComponent<Text>();
             return label ? label.text : "";
         }
 
-        internal 
-        static void CheckTournamentWallet(PlayerJourney p, string cupId, int prize)
+        internal static void CheckTournamentWallet(PlayerJourney p, string cupId, int prize)
         {
             CampaignPlayerCheck.Require(p.tournamentTickets == 4 && p.tournamentCoins == prize &&
                 p.claimedCampaignQuests.Count(q => q == 9001) == 1 &&
@@ -56,8 +54,7 @@ namespace BattleArena.Verification
                 $"Tournament wallet or receipts differ: tickets={p.tournamentTickets}, coins={p.tournamentCoins}, cup={cupId}.");
         }
 
-        internal 
-        static void CheckTournamentTable(NetworkTournament table, TournamentReceipt receipt, int phase)
+        internal static void CheckTournamentTable(NetworkTournament table, TournamentReceipt receipt, int phase)
         {
             bool final = phase == 5;
             CampaignPlayerCheck.Require(table.cupId == receipt.cupId && table.phase == phase &&
@@ -309,7 +306,7 @@ namespace BattleArena.Verification
     }
 
     [Serializable]
-internal         sealed class TournamentReceipt
+internal sealed class TournamentReceipt
         {
             public string cupId, guestId, otherGuestId, profile;
             public int process, seat, points, otherPoints, prize, otherPrize;

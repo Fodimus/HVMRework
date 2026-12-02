@@ -78,8 +78,7 @@ namespace BattleArena.Combat
             return learned;
         }
 
-        internal 
-        static bool EligibleForUltimateBypass(BattleAbility modifier, BattleFighter target)
+        internal static bool EligibleForUltimateBypass(BattleAbility modifier, BattleFighter target)
         {
             if (modifier.SkillId == 6925)
                 return target.Health < target.MaxHealth * (modifier.Number("script_args[2]") / 100f);

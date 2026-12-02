@@ -77,20 +77,17 @@ namespace BattleArena.Verification
                 "Public rank, summon, equipment and skill transactions were used.");
         }
 
-        internal 
-        static string ExpeditionNumber(float value) => value.ToString("R",CultureInfo.InvariantCulture);
-        internal         static string ExpeditionItems(PlayerJourney player) => string.Join(",",(player.items ?? new List<ItemQuantity>())
+        internal static string ExpeditionNumber(float value) => value.ToString("R",CultureInfo.InvariantCulture);
+        internal static string ExpeditionItems(PlayerJourney player) => string.Join(",",(player.items ?? new List<ItemQuantity>())
             .Where(x=>x.count>0).OrderBy(x=>x.id).Select(x=>x.id+"="+x.count));
 
-        internal 
-        static string ExpeditionBalances(PlayerJourney p) => string.Join("\t",new[]{
+        internal static string ExpeditionBalances(PlayerJourney p) => string.Join("\t",new[]{
             p.DungeonProgressComponent.DungeonFloorNumber.ToString(),p.DungeonProgressComponent.DungeonClearedThrough.ToString(),p.energy.ToString(),p.dungeonCoins.ToString(),
             p.coins.ToString(),p.gems.ToString(),p.teamLevel.ToString(),p.teamExperience.ToString(),
             string.Join(",",p.dungeon.claimedMilestones.OrderBy(x=>x)),ExpeditionItems(p),p.dungeon.lastBattle.token
         });
 
-        internal 
-        static void CheckExpeditionAward(PlayerJourney before,PlayerJourney after,DungeonReward[] rewards)
+        internal static void CheckExpeditionAward(PlayerJourney before,PlayerJourney after,DungeonReward[] rewards)
         {
             CampaignPlayerCheck.Require(after.dungeonCoins-before.dungeonCoins==rewards.Where(r=>r.Type==21).Sum(r=>r.Amount) &&
                 after.energy-before.energy==rewards.Where(r=>r.Type==9).Sum(r=>r.Amount) &&
@@ -99,12 +96,10 @@ namespace BattleArena.Verification
                 CampaignPlayerCheck.Require(after.GetItemCount(set.Key)-before.GetItemCount(set.Key)==set.Sum(r=>r.Amount),"Item reward "+set.Key);
         }
 
-        internal 
-        static string ExpeditionPrizes(IEnumerable<DungeonReward> rewards) =>
+        internal static string ExpeditionPrizes(IEnumerable<DungeonReward> rewards) =>
             string.Join(",",rewards.Select(r=>r.Type+"/"+r.ItemId+"/"+r.Amount));
 
-        internal 
-        static long ExpeditionExperience(CampaignCatalog catalog,PlayerJourney before,PlayerJourney after)
+        internal static long ExpeditionExperience(CampaignCatalog catalog,PlayerJourney before,PlayerJourney after)
         {
             long gain=after.teamExperience-before.teamExperience;
             for (int n=before.teamLevel;n<after.teamLevel;n++)

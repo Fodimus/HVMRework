@@ -54,8 +54,7 @@ namespace BattleArena.Combat
             core.ApplyImpact(echo, target, false, triggeredPower: support.Number("script_args[1]"), damageTypeOverride: 2);
         }
 
-        internal 
-        static bool JokerSupport(BattleFighter actor, out BattleAbility support)
+        internal static bool JokerSupport(BattleFighter actor, out BattleAbility support)
         {
             if (actor.UnitId == 578 && actor.TryGetAbility(5785, out support))
             {

@@ -41,8 +41,7 @@ namespace BattleArena
             catch(Exception error) { core.CampaignMercenarySelection.CampaignHireFailure(error.Message); }
         }
 
-        internal 
-        async UniTaskVoid ResumeCampaignHire()
+        internal async UniTaskVoid ResumeCampaignHire()
         {
             var order=core.progress.Profile.CampaignMercenaryProgressComponent.PendingCampaignHire;
             if(order==null || submittingCampaignHire) return;

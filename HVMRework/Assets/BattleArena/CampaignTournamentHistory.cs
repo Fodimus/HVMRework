@@ -39,8 +39,7 @@ namespace BattleArena
             core.view.TournamentHistoryView.TournamentHistoryReplay += round => ReadTournamentHistory(historyIndex, round).Forget();
         }
 
-        internal 
-        async UniTaskVoid ReadTournamentHistory(int index, TournamentRound replay = null)
+        internal async UniTaskVoid ReadTournamentHistory(int index, TournamentRound replay = null)
         {
             if (core.current != CampaignScreen.TournamentHistory || historyIds == null || index < 0 || index >= historyIds.Length) return;
             if (replay != null && (index != historyIndex || historyCup?.rounds?.Contains(replay) != true)) return;

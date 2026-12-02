@@ -16,11 +16,9 @@ namespace BattleArena.Verification
         readonly CampaignPlayerCheck core;
         internal CampaignEvolutionCheck(CampaignPlayerCheck core) => this.core = core;
 
-        internal 
-        static long RavenStones(PlayerJourney player) => player.items.FirstOrDefault(item => item.id == 127)?.count ?? 0;
+        internal static long RavenStones(PlayerJourney player) => player.items.FirstOrDefault(item => item.id == 127)?.count ?? 0;
 
-        internal 
-        static string EvolutionLabel(string parent, string name)
+        internal static string EvolutionLabel(string parent, string name)
         {
             var label = global::UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None).SingleOrDefault(text =>
                 text.name == name && text.transform.parent.name == parent && text.isActiveAndEnabled);
@@ -28,15 +26,13 @@ namespace BattleArena.Verification
             return label.text;
         }
 
-        internal 
-        static int SheetHealth(string column)
+        internal static int SheetHealth(string column)
         {
             CampaignPlayerCheck.Require(EvolutionLabel("Stat0", "Name") == "Здоровье", "Health row missing from hero sheet.");
             return int.Parse(EvolutionLabel("Stat0", column), CultureInfo.GetCultureInfo("ru-RU"));
         }
 
-        internal 
-        static void CheckRavenHud(int expected)
+        internal static void CheckRavenHud(int expected)
         {
             CampaignPlayerCheck.Require(EvolutionLabel("Ultimate4", "Name") == "Ворон", "Raven is absent from the battle HUD.");
             string[] parts = EvolutionLabel("Ultimate4", "Health").Split('/');
@@ -190,7 +186,7 @@ namespace BattleArena.Verification
     }
 
     [Serializable]
-internal         sealed class EvolutionReceipt
+internal sealed class EvolutionReceipt
         {
             public int oldHp, evolvedHp;
             public long goldPaidFrom, goldAfter;

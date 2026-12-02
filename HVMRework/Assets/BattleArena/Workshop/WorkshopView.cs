@@ -12,13 +12,13 @@ namespace BattleArena.Presentation
 
         readonly CampaignCanvas core;
         internal WorkshopView(CampaignCanvas core) => this.core = core;
-        internal         readonly Dictionary<int,Text> workshopTimers = new();
-        internal         readonly RawImage[] workshopPortraits=new RawImage[3];
-        internal         readonly RawImage[] incomingPortraits=new RawImage[3];
-        internal         readonly Text[] workshopNames=new Text[3];
+        internal readonly Dictionary<int,Text> workshopTimers = new();
+        internal readonly RawImage[] workshopPortraits=new RawImage[3];
+        internal readonly RawImage[] incomingPortraits=new RawImage[3];
+        internal readonly Text[] workshopNames=new Text[3];
         internal Func<int,Texture2D> workshopPortrait;
         internal const double WorkshopPortraitSeconds=7.2;
-        internal         const double WorkshopFadeSeconds=1.4;
+        internal const double WorkshopFadeSeconds=1.4;
         internal double workshopPreviewStart;
         internal int[] workshopLegendIds;
         internal int workshopFirstPortrait;

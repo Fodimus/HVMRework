@@ -177,8 +177,8 @@ namespace BattleArena.Presentation
             internal float flashUntil;
             internal int lastFrame = -1;
             internal bool playingSkill, alive = true;
-            internal             readonly CampaignCanvas view;
-            internal             readonly Dictionary<string,MotionClip> motions;
+            internal readonly CampaignCanvas view;
+            internal readonly Dictionary<string,MotionClip> motions;
             internal MotionClip reaction;
             internal int previewRepeats;
             internal float reactionStarted, strideStarted, sampledAt, lastMovement=float.NegativeInfinity;

@@ -203,8 +203,7 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeClick(cell,"MissionRead"+chapter,0,0,108,202,read,face:face);
         }
 
-        internal 
-        static async UniTask PlayMissionCover(RawImage face,int rows, CancellationToken cancel)
+        internal static async UniTask PlayMissionCover(RawImage face,int rows, CancellationToken cancel)
         {
             double start=Time.unscaledTimeAsDouble;
             int previous=-1;
