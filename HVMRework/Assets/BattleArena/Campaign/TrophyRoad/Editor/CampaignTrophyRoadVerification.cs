@@ -5,6 +5,7 @@ using System.Linq;
 using BattleArena.Progression;
 using UnityEditor;
 using UnityEngine;
+using BattleArena.Infrastructure;
 
 namespace BattleArena.Campaign.Editor
 {

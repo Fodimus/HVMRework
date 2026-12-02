@@ -1,5 +1,7 @@
 using System.Runtime.CompilerServices;
 
 // Transitional: the screen components split out of CampaignView and CampaignGame (stage 6) are internal;
-// editor verifications in Assembly-CSharp-Editor still drive them directly.
-[assembly: InternalsVisibleTo("Assembly-CSharp-Editor")]
+// the editor verifications, the development checks (DevTools) and the game tests still drive them directly.
+[assembly: InternalsVisibleTo("BattleArena.Game.Editor")]
+[assembly: InternalsVisibleTo("BattleArena.Game.Tests")]
+[assembly: InternalsVisibleTo("BattleArena.DevTools")]

@@ -39,13 +39,15 @@ namespace BattleArena
         internal AudioClip rewardSound;
         internal IDocumentStorageFactory storageFactory;
         internal IProfileLocation profileLocation;
+        internal IDocumentFormat<PlayerJourney> journeyFormat;
 
         // Called by the scene's Zenject SceneContext before Start; the bindings come from the ProjectContext.
         [Inject]
-internal         void Construct(IDocumentStorageFactory storageFactory, IProfileLocation profileLocation)
+        internal void Construct(IDocumentStorageFactory storageFactory, IProfileLocation profileLocation, IDocumentFormat<PlayerJourney> journeyFormat)
         {
             this.storageFactory = storageFactory;
             this.profileLocation = profileLocation;
+            this.journeyFormat = journeyFormat;
         }
 
         internal void Start()
@@ -119,7 +121,7 @@ internal         void Construct(IDocumentStorageFactory storageFactory, IProfile
             campaign = CampaignCatalog.Load();
             try
             {
-                progress = new CampaignProgress(campaign, profileLocation.Directory, storageFactory, new JourneyFormat());
+                progress = new CampaignProgress(campaign, profileLocation.Directory, storageFactory, journeyFormat);
                 progress.RecordLoginVisit();
                 if (progress.Profile.Hero(inspectingHero) == null && progress.Profile.heroes.Count > 0)
                     inspectingHero = progress.Profile.heroes[0].unitId;
@@ -872,12 +874,6 @@ CampaignGuildHydra campaignGuildHydraComponent;
 internal CampaignGuildHydra CampaignGuildHydra => campaignGuildHydraComponent ??= new CampaignGuildHydra(this);
 CampaignHireMailbox campaignHireMailboxComponent;
 internal CampaignHireMailbox CampaignHireMailbox => campaignHireMailboxComponent ??= new CampaignHireMailbox(this);
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-CampaignCombatEnergyCheck campaignCombatEnergyCheckComponent;
-#endif
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-internal CampaignCombatEnergyCheck CampaignCombatEnergyCheck => campaignCombatEnergyCheckComponent ??= new CampaignCombatEnergyCheck(this);
-#endif
 CampaignDungeon campaignDungeonComponent;
 internal CampaignDungeon CampaignDungeon => campaignDungeonComponent ??= new CampaignDungeon(this);
 CampaignGuardians campaignGuardiansComponent;

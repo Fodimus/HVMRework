@@ -9,6 +9,7 @@ using BattleArena.Progression;
 using BattleArena.Verification;
 using UnityEditor;
 using UnityEngine;
+using BattleArena.Infrastructure;
 
 namespace BattleArena.Quests.Editor
 {

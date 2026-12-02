@@ -4,6 +4,7 @@ using System.Linq;
 using BattleArena.BossRaids;
 using BattleArena.Campaign;
 using BattleArena.Progression;
+using BattleArena.Infrastructure;
 
 namespace BattleArena.Editor
 {

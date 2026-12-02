@@ -43,7 +43,7 @@ SUITES = {"verify_arena_chest_dock.py": "--out", "verify_arena_match_search.py":
 def discover_modes():
     """Every exact scenario name the Verification sources compare checkMode with."""
     source = "\n".join(p.read_text(encoding="utf-8", errors="replace")
-                       for p in (ROOT / "Assets/BattleArena/Verification").glob("*.cs"))
+                       for p in (ROOT / "Assets/BattleArena/DevTools/Verification").glob("*.cs"))
     modes = set(re.findall(r'checkMode\s*(?:==|!=)\s*"([a-z0-9-]+)"', source))
     for group in re.findall(r'checkMode\s+is\s+((?:"[a-z0-9-]+"\s*(?:or\s*)?)+)', source):
         modes.update(re.findall(r'"([a-z0-9-]+)"', group))

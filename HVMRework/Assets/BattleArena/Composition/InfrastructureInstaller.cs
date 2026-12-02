@@ -1,5 +1,6 @@
 using BattleArena.Infrastructure;
 using BattleArena.Ports;
+using BattleArena.Progression;
 using GreenT.Modules.Addressables;
 using GreenT.Modules.Currency;
 using GreenT.Modules.Localization;
@@ -35,6 +36,7 @@ namespace BattleArena.Composition
             Container.Bind<GameDataBridge>().AsSingle().NonLazy();
 
             Container.Bind<IDocumentStorageFactory>().To<GreenTDocumentStorageFactory>().AsSingle();
+            Container.Bind<IDocumentFormat<PlayerJourney>>().To<JourneyFormat>().AsSingle();
             Container.Bind<IProfileLocation>().FromMethod(_ => new CommandLineProfileLocation()).AsSingle();
 
             LocalizationInstaller.Install(Container, InterfaceLanguage);

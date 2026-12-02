@@ -4,6 +4,7 @@ using System.Linq;
 using BattleArena.Campaign;
 using BattleArena.Dungeon;
 using BattleArena.Progression;
+using BattleArena.Infrastructure;
 
 namespace BattleArena.Editor
 {

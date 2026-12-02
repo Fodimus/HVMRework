@@ -13,7 +13,8 @@ namespace BattleArena.Tests.Composition
     {
         static readonly Type[] Ports =
         {
-            typeof(IClock), typeof(IDocumentStorageFactory), typeof(IProfileLocation), typeof(ILocalization),
+            typeof(IClock), typeof(IDocumentStorageFactory), typeof(IDocumentFormat<BattleArena.Progression.PlayerJourney>),
+            typeof(IProfileLocation), typeof(ILocalization),
             typeof(IAnalytics), typeof(IPlatformServices), typeof(GreenT.Modules.Currency.ICurrencyService),
         };
 

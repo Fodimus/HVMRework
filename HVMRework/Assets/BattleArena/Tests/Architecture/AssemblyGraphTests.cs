@@ -51,8 +51,9 @@ namespace BattleArena.Tests.Architecture
             Assert.IsEmpty(offenders, string.Join("\n", offenders));
         }
 
-        // Layer rules: Domain <- Application <- Infrastructure <- Composition. Only Composition, the editor
-        // tooling and tests may see Zenject; only Infrastructure and Composition may see GreenT.
+        // Layer rules: Domain <- Application <- Infrastructure <- Composition, and Domain <- Application <- Game.
+        // The game sees ports only: it never references Infrastructure, Composition or GreenT, and receives the
+        // implementations through Zenject injection. Only Infrastructure and Composition may see GreenT.
         static readonly Dictionary<string, string[]> Allowed = new Dictionary<string, string[]>
         {
             ["BattleArena.Domain"] = new string[0],
@@ -61,6 +62,7 @@ namespace BattleArena.Tests.Architecture
             ["BattleArena.Testing"] = new[] { "BattleArena.Domain", "BattleArena.Application", "Zenject" },
             ["BattleArena.Presentation.Core"] = new[] { "BattleArena.Application", "UniTask", "UnityEngine.UI" },
             ["BattleArena.Composition"] = new[] { "BattleArena.Domain", "BattleArena.Application", "BattleArena.Infrastructure", "Zenject", "UniTask", "GreenT.Modules", "GreenT.Modules.Steam" },
+            ["BattleArena.Game"] = new[] { "BattleArena.Domain", "BattleArena.Application", "BattleArena.Presentation.Core", "Zenject", "UniTask", "DOTween.Modules", "UnityEngine.UI", "Unity.InputSystem" },
         };
 
         [Test]
@@ -86,6 +88,27 @@ namespace BattleArena.Tests.Architecture
                     .Select(reference => definition.name + " -> " + reference))
                 .ToList();
             Assert.IsEmpty(offenders, string.Join("\n", offenders));
+        }
+
+        // Every script under Assets belongs to an assembly definition (directly or through an .asmref), so nothing
+        // compiles into Assembly-CSharp or Assembly-CSharp-Editor.
+        [Test]
+        public void NoScriptCompilesIntoAssemblyCSharp()
+        {
+            var assets = Path.GetFullPath(Application.dataPath);
+            var offenders = Directory.GetFiles(assets, "*.cs", SearchOption.AllDirectories)
+                .Where(file => !OwnedByAssemblyDefinition(Path.GetDirectoryName(file), assets))
+                .Select(file => file.Substring(assets.Length + 1))
+                .ToList();
+            Assert.IsEmpty(offenders, string.Join("\n", offenders));
+        }
+
+        static bool OwnedByAssemblyDefinition(string directory, string assets)
+        {
+            for (var current = directory; current != null && current.Length >= assets.Length; current = Path.GetDirectoryName(current))
+                if (Directory.GetFiles(current, "*.asmdef").Length > 0 || Directory.GetFiles(current, "*.asmref").Length > 0)
+                    return true;
+            return false;
         }
 
         [Test]

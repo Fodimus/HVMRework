@@ -239,12 +239,6 @@ namespace BattleArena.Presentation
             Picture(p, "PortraitFrame", x,y,size,size, Art("Interface/PortraitFrame"));
             return photo;
         }
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-CampaignProjectileArtCheck campaignProjectileArtCheckComponent;
-#endif
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-internal CampaignProjectileArtCheck CampaignProjectileArtCheck => campaignProjectileArtCheckComponent ??= new CampaignProjectileArtCheck(this);
-#endif
 TitanMapView titanMapViewComponent;
 internal TitanMapView TitanMapView => titanMapViewComponent ??= new TitanMapView(this);
 ArenaView arenaViewComponent;

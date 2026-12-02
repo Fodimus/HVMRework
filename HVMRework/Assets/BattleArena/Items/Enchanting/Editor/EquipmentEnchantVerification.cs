@@ -7,6 +7,7 @@ using BattleArena.Combat;
 using BattleArena.Progression;
 using UnityEditor;
 using UnityEngine;
+using BattleArena.Infrastructure;
 
 namespace BattleArena.Items.Editor
 {

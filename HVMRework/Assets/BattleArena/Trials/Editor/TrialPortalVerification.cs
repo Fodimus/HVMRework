@@ -6,6 +6,7 @@ using BattleArena.Combat;
 using BattleArena.Progression;
 using BattleArena.Portals;
 using BattleArena.Trials;
+using BattleArena.Infrastructure;
 
 namespace BattleArena.Editor
 {

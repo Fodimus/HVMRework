@@ -3,6 +3,7 @@ using System.IO;
 using BattleArena.Campaign;
 using BattleArena.Progression;
 using BattleArena.Portals;
+using BattleArena.Infrastructure;
 
 namespace BattleArena.Editor
 {

@@ -5,6 +5,7 @@ using BattleArena.Campaign;
 using BattleArena.Progression;
 using UnityEditor;
 using UnityEngine;
+using BattleArena.Infrastructure;
 
 namespace BattleArena.Arena.Training.Editor
 {
