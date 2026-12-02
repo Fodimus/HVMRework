@@ -18,7 +18,7 @@ namespace BattleArena
 
         void ReturnToCollection()
         {
-            view.DismissSummonCelebration();
+            view.HeroDetailsView.DismissSummonCelebration();
             ShowCollectionHero(collectionHero);
         }
 
@@ -57,7 +57,7 @@ namespace BattleArena
             current=Screen.HeroSheet;
             string bondText=progress.Profile.TryGetPetBond(hero.unitId,out var bonded,out var pet)
                 ? $"{pet.Name} · связь ур. {bonded.connectionLevel} · {pet.BonusLabel} +{Number(before.BondAmount)}" : "";
-            view.ShowHeroSheet(new HeroSheetPage
+            view.HeroDetailsView.ShowHeroSheet(new HeroSheetPage
             {
                 Title=summary,HeroName=definition.DisplayName,Profile=ProfileText(),Portrait=OwnedHeroPortrait(collectionHero),PetBond=bondText,
                 UnitId=hero.unitId,Level=hero.level,Rank=hero.rank,FromStars=from,ToStars=to,Preview=preview,
@@ -103,7 +103,7 @@ namespace BattleArena
             }).OrderBy(r=>r.Claimed).ThenByDescending(r=>r.Claimable).ThenByDescending(r=>r.Current).ToArray();
             current=Screen.StoneSources;
             bool hasQuote=CampaignProgress.TryGetHeroPurchase(player,collectionHero,out var quote);
-            view.ShowStoneSources(entry.Name,OwnedHeroPortrait(collectionHero),entry.ClassType,
+            view.HeroDetailsView.ShowStoneSources(entry.Name,OwnedHeroPortrait(collectionHero),entry.ClassType,
                 player.GetItemCount(entry.SoulStoneId),hasQuote?quote.StonesRequired:0,HeroStoneOrigins.GetText(collectionHero),rows);
         }
 

@@ -98,7 +98,7 @@ namespace BattleArena.Verification
             yield return PressVisibleWindowButton("GreetHero");
             Require(actor.texture.name=="39_cheer","Alchemist did not use the recovered non-starter animation");
             var manifest=GameAssets.Load<TextAsset>("BattleArena/Presentation/HeroCheers/Clips");
-            var clip=JsonUtility.FromJson<Presentation.CampaignView.MotionClips>(manifest.text).clips.Single(c=>c.unitId==39);
+            var clip=JsonUtility.FromJson<global::BattleArena.Presentation.MotionClips>(manifest.text).clips.Single(c=>c.unitId==39);
             yield return new WaitForSecondsRealtime(2.15f*clip.duration);
             Require(actor.texture.name=="39_cheer","Greeting ended before the third repetition");
             yield return new WaitForSecondsRealtime(clip.duration+ .2f);

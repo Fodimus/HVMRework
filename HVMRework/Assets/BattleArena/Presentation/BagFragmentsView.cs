@@ -6,29 +6,32 @@ using UnityEngine.UI;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class BagFragmentsView
     {
+
+        readonly CampaignView core;
+        internal BagFragmentsView(CampaignView core) => this.core = core;
         public void ShowBagFragments(ItemDefinition fragment, ItemDefinition product, Func<ItemDefinition, Texture2D> icon,
             EquipmentCraftingQuote quote, Action<int> confirm)
         {
-            var panel = OpenGameWindow("BagFragments", "CraftFragments", 245, 275, () => BackRequested?.Invoke());
-            EpisodeModalText(panel, "Title", "Изготовить", 31, 4, 183, 25, 14);
-            EpisodeModalText(panel, "FragmentName", fragment.Name, 19, 47, 207, 16, 12);
-            InventoryIcon(panel, 53, 66, fragment, icon(fragment));
-            WindowArt(panel, "CraftArrow", 110, 76, 23, 23);
-            InventoryIcon(panel, 139, 66, product, icon(product));
+            var panel = core.GameWindowsPart.OpenGameWindow("BagFragments", "CraftFragments", 245, 275, () => core.BackRequested?.Invoke());
+            core.FirstEpisodePart.EpisodeModalText(panel, "Title", "Изготовить", 31, 4, 183, 25, 14);
+            core.FirstEpisodePart.EpisodeModalText(panel, "FragmentName", fragment.Name, 19, 47, 207, 16, 12);
+            core.BagSaleView.InventoryIcon(panel, 53, 66, fragment, icon(fragment));
+            core.GameWindowsPart.WindowArt(panel, "CraftArrow", 110, 76, 23, 23);
+            core.BagSaleView.InventoryIcon(panel, 139, 66, product, icon(product));
             var material = quote.Ingredients[0];
-            EpisodeModalText(panel, "Available", "В наличии:", 20, 117, 70, 14, 10, TextAnchor.MiddleLeft);
-            EpisodeModalText(panel, "MaterialStock", $"{material.Owned} / {material.Required}", 90, 117, 135, 14, 10, TextAnchor.MiddleLeft, EpisodeIce);
-            EpisodeModalText(panel, "PriceOne", "Цена одного:", 20, 131, 70, 14, 10, TextAnchor.MiddleLeft);
-            EpisodeModalText(panel, "UnitCost", quote.GoldCost.ToString(), 90, 131, 135, 14, 10, TextAnchor.MiddleLeft, EpisodeIce);
-            EpisodeModalText(panel, "Choose", "Выберите сколько изготовить", 13, 155, 219, 18, 11);
+            core.FirstEpisodePart.EpisodeModalText(panel, "Available", "В наличии:", 20, 117, 70, 14, 10, TextAnchor.MiddleLeft);
+            core.FirstEpisodePart.EpisodeModalText(panel, "MaterialStock", $"{material.Owned} / {material.Required}", 90, 117, 135, 14, 10, TextAnchor.MiddleLeft, FirstEpisodePart.EpisodeIce);
+            core.FirstEpisodePart.EpisodeModalText(panel, "PriceOne", "Цена одного:", 20, 131, 70, 14, 10, TextAnchor.MiddleLeft);
+            core.FirstEpisodePart.EpisodeModalText(panel, "UnitCost", quote.GoldCost.ToString(), 90, 131, 135, 14, 10, TextAnchor.MiddleLeft, FirstEpisodePart.EpisodeIce);
+            core.FirstEpisodePart.EpisodeModalText(panel, "Choose", "Выберите сколько изготовить", 13, 155, 219, 18, 11);
 
             int quantity = 0;
-            var submit = WindowButton(panel, "AssembleFragments", "", "Green", 13, 235, 219, 28, () => confirm(quantity));
+            var submit = core.GameWindowsPart.WindowButton(panel, "AssembleFragments", "", "Green", 13, 235, 219, 28, () => confirm(quantity));
             var total = panel.Find("AssembleFragmentsLabel").GetComponent<Text>();
-            var coin = EpisodeArt(panel, "Coin", 0, 242, 14, 14);
-            BagQuantityInput(panel, "Craft", 175, quote.MaximumFromStock, selected =>
+            var coin = core.FirstEpisodePart.EpisodeArt(panel, "Coin", 0, 242, 14, 14);
+            core.BagQuantityInputComponent.BagQuantityInput(panel, "Craft", 175, quote.MaximumFromStock, selected =>
             {
                 quantity = (int)selected;
                 long cost = (long)quantity * quote.GoldCost;

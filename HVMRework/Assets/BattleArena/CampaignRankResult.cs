@@ -50,7 +50,7 @@ namespace BattleArena
             int power=(int)Math.Floor(CampaignProgress.PortHeroPower(progress.Profile,hero));
             var portrait=new EpisodePortrait {Id=hero.unitId,Name=unit.DisplayName,Level=hero.level,
                 Stars=hero.stars,Image=OwnedHeroPortrait(hero.unitId)};
-            view.ShowRankResult(portrait,hero.rank,power,power-beforePower,stats.ToArray(),unlocked.ToArray());
+            view.EquipmentView.ShowRankResult(portrait,hero.rank,power,power-beforePower,stats.ToArray(),unlocked.ToArray());
         }
     }
 }

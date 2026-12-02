@@ -10,27 +10,30 @@ using UnityEngine.Rendering;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class CampaignProjectileArtCheck
     {
+
+        readonly CampaignView core;
+        internal CampaignProjectileArtCheck(CampaignView core) => this.core = core;
         // The gallery uses the same hierarchy, material assets, UVs and facing as an actual flight.
         internal void DrawProjectileArtCheck(int[] skills, int frame, bool light, bool mirror)
         {
-            Open("ProjectileArtCheck");
+            core.Open("ProjectileArtCheck");
             var background=light?new Color32(235,237,244,255):new Color32(24,29,39,255);
-            var ink=light?Navy:Paper;
-            Box(screen,"Backdrop",0,0,Width,Height,background);
-            Label(screen,"Title","Снаряды",42,20,1100,76,40,ink,TextAnchor.MiddleLeft,true);
-            Box(screen,"Rule",41,104,Width-82,2,Brass);
+            var ink=light?CampaignView.Navy:CampaignView.Paper;
+            CampaignView.Box(core.screen,"Backdrop",0,0,CampaignView.Width,CampaignView.Height,background);
+            core.Label(core.screen,"Title","Снаряды",42,20,1100,76,40,ink,TextAnchor.MiddleLeft,true);
+            CampaignView.Box(core.screen,"Rule",41,104,CampaignView.Width-82,2,CampaignView.Brass);
             for(int i=0;i<skills.Length;i++)
             {
-                var clip=ReadProjectileClip(skills[i]);
+                var clip=ProjectilesPart.ReadProjectileClip(skills[i]);
                 float cell=skills[i]==21?236:160;
-                var artObject=CreateFlightGraphic(screen,skills[i],clip,cell*1.125f);
+                var artObject=core.ProjectilesPart.CreateFlightGraphic(core.screen,skills[i],clip,cell*1.125f);
                 int x=160+(i%4)*320,y=218+i/4*285;
                 artObject.Root.rectTransform.anchoredPosition=new Vector2(x,-y)*1.125f;
-                FaceFlight(artObject.Root.rectTransform,new Vector2(mirror?-1:1,0));
+                ProjectilesPart.FaceFlight(artObject.Root.rectTransform,new Vector2(mirror?-1:1,0));
                 artObject.SetFrame(skills[i]==21?0:frame);
-                Label(screen,"Name","№"+skills[i],(x-125)*1.125f,(y+94)*1.125f,250*1.125f,51,
+                core.Label(core.screen,"Name","№"+skills[i],(x-125)*1.125f,(y+94)*1.125f,250*1.125f,51,
                     27,ink,TextAnchor.MiddleCenter,true);
             }
         }
@@ -94,7 +97,7 @@ namespace BattleArena.Verification
                     texture.width==1280 && texture.height==720,"Missing native capture "+basename);
                 return texture.GetPixels32();
             }
-            finally { Destroy(texture); }
+            finally { global::UnityEngine.Object.Destroy(texture); }
         }
 
         static int ChannelDelta(Color32 a,Color32 b) =>
@@ -128,7 +131,7 @@ namespace BattleArena.Verification
 
         IEnumerator ProjectileArtScenario()
         {
-            var view=FindFirstObjectByType<CampaignView>();
+            var view=global::UnityEngine.Object.FindFirstObjectByType<CampaignView>();
             var report=new System.Text.StringBuilder("background\tskill\tbackground_rgb\tvisible_pixels\tmirror_mismatches_gt6\tphase_changes_gt3\n");
             foreach(bool light in new[]{false,true})
             {
@@ -137,7 +140,7 @@ namespace BattleArena.Verification
                 for(int j=0;j<3;j++)
                 {
                     int frame=j==2?13:4; bool mirror=j==1;
-                    view.DrawProjectileArtCheck(FlightArtIds,frame,light,mirror);
+                    view.CampaignProjectileArtCheck.DrawProjectileArtCheck(FlightArtIds,frame,light,mirror);
                     yield return new WaitForEndOfFrame();
                     CheckFlightMaterials(frame,mirror);
                     Capture(names[j]+".png");

@@ -54,7 +54,7 @@ namespace BattleArena
                 bool equipped=hero.equipment!=null && slot<hero.equipment.Length && hero.equipment[slot]==id;
                 return new EquipmentCell {Slot=slot,ItemId=id,Name=item?.Name??"",Worn=equipped,Icon=item==null?null:ItemIcon(item)};
             }).ToArray();
-            view.ShowEnchantment(ProfileText(),RosterCards(inspectingHero),worn,q,progress.Profile.coins,enchantMessage,ItemIcon,
+            view.EquipmentEnchantView.ShowEnchantment(ProfileText(),RosterCards(inspectingHero),worn,q,progress.Profile.coins,enchantMessage,ItemIcon,
                 id=>SelectEnchantHero(id),SelectEnchantSlot,(id,qty)=>
                 {
                     enchantMaterial=id; enchantQuantity=qty; enchantMessage=""; ShowEnchanting();
@@ -74,7 +74,7 @@ namespace BattleArena
         void LeaveEnchanting()
         {
             if(enchantOrigin==Screen.City) ShowCity();
-            else if(enchantOrigin==Screen.Quests) ShowDailyQuests("",view.LastQuestPosition);
+            else if(enchantOrigin==Screen.Quests) ShowDailyQuests("",view.QuestView.LastQuestPosition);
             else ShowEquipment(inspectingHero);
         }
     }

@@ -46,7 +46,7 @@ namespace BattleArena
             {
                 if (OnlineClient.HasIdentity || registrationName!=null)
                 {
-                    view.ShowDungeonLeaders(DungeonWalletText(),dungeonStandings,OnlineClient.HasIdentity,true,"Загрузка…");
+                    view.DungeonLeaderboardView.ShowDungeonLeaders(DungeonWalletText(),dungeonStandings,OnlineClient.HasIdentity,true,"Загрузка…");
                     if (!OnlineClient.HasIdentity)
                     {
                         if (string.IsNullOrWhiteSpace(registrationName)) throw new InvalidOperationException("Введите имя игрока.");
@@ -63,7 +63,7 @@ namespace BattleArena
             catch (Exception failure) { notice=failure.Message; }
             if (generation!=dungeonLeaderboardGeneration || current!=Screen.DungeonLeaders) return;
             dungeonLeaderboardBusy=false;
-            view.ShowDungeonLeaders(DungeonWalletText(),dungeonStandings,OnlineClient.HasIdentity,false,notice);
+            view.DungeonLeaderboardView.ShowDungeonLeaders(DungeonWalletText(),dungeonStandings,OnlineClient.HasIdentity,false,notice);
         }
     }
 }

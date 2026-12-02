@@ -15,7 +15,7 @@ namespace BattleArena.Online
             string id=membership.id;
             var response=await client.Camp(id,progress.Profile.teamLevel);
             if(membership?.id==id)
-                view.SetGuildCamp(response,progress.Profile.heroes.Select(snapshot).ToArray());
+                view.GuildMercenaryView.SetGuildCamp(response,progress.Profile.heroes.Select(snapshot).ToArray());
         }
 
         void RefreshCamp()=>Request(LoadCamp);
@@ -24,14 +24,14 @@ namespace BattleArena.Online
             if(membership==null) return;
             var hero=progress.Profile.Hero(heroId)??throw new InvalidOperationException("Герой отсутствует в вашей коллекции.");
             await client.SendMercenary(membership.id,order,slot,snapshot(hero));
-            view.CloseCampChild();
+            view.GuildMercenaryView.CloseCampChild();
             await LoadCamp();
         });
         void RecallHero(string post)=>Request(async ()=>
         {
             if(membership==null) return;
             await client.RecallMercenary(membership.id,post);
-            view.CloseCampChild();
+            view.GuildMercenaryView.CloseCampChild();
             await LoadCamp();
         });
     }

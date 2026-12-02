@@ -27,7 +27,7 @@ namespace BattleArena
                 return new PotionCard {Id=p.ItemId,Name=p.Name,Experience=p.Experience,Owned=p.Owned,
                     CanUse=p.CanUse,Reason=p.UnavailableReason,Icon=ItemIcon(item)};
             }).ToArray();
-            view.ShowExperience(ProfileText(),fighter.DisplayName,OwnedHeroPortrait(inspectingHero),hero.level,hero.experience,
+            view.HeroExperienceView.ShowExperience(ProfileText(),fighter.DisplayName,OwnedHeroPortrait(inspectingHero),hero.level,hero.experience,
                 progress.HeroExperienceRequired(hero.level),cards);
         }
 

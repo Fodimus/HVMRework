@@ -23,7 +23,7 @@ namespace BattleArena
             var p = progress.Profile;
             var squad = progress.GetTournamentTeam().Select(id => ArenaCard(id, p.Hero(id).level)).ToArray();
             bool claimable = TournamentUnlocked && p.claimedCampaignQuests?.Contains(rules.OpeningQuest.Id) != true;
-            view.ShowTournament(ProfileText(), rules, TournamentUnlocked, squad, TournamentTeamEligible, claimable,
+            view.TournamentView.ShowTournament(ProfileText(), rules, TournamentUnlocked, squad, TournamentTeamEligible, claimable,
                 p.tournamentTickets, p.tournamentCoins, arenaGuest, OnlineClient.HasIdentity, cup, arenaBusy, arenaNotice,
                 HistoricalCupIds().Any());
         }
@@ -100,7 +100,7 @@ namespace BattleArena
                 {
                     battle.EventRaised -= OnBattleEvent;
                     current = Screen.ArenaResult;
-                    view.ShowArenaOutcome("Повтор", "Запись несовместима", "Состояние боя отличается от сохранённого результата.", true);
+                    view.ArenaView.ShowArenaOutcome("Повтор", "Запись несовместима", "Состояние боя отличается от сохранённого результата.", true);
                     return;
                 }
                 Debug.Log($"TOURNAMENT_REPLAY_OK {match.id} {hash}");

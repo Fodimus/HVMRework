@@ -13,19 +13,19 @@ namespace BattleArena
 
         private void BindCrafting()
         {
-            view.SlotRecipeRequested += id =>
+            view.EquipmentCraftingView.SlotRecipeRequested += id =>
             {
                 if (current != Screen.Equipment) return;
                 craftingPath.Clear();
                 ShowRecipe(id);
             };
-            view.IngredientRecipeRequested += id =>
+            view.EquipmentCraftingView.IngredientRecipeRequested += id =>
             {
                 if (current != Screen.Crafting || craftingPath.Count == 0) return;
                 var root = progress.GetCraftingQuote(craftingPath[craftingPath.Count - 1]);
                 if (root.Ingredients.Any(c => c.ItemId == id && c.HasRecipe)) ShowRecipe(id);
             };
-            view.CraftConfirmed += ConfirmCraft;
+            view.EquipmentCraftingView.CraftConfirmed += ConfirmCraft;
         }
 
         private void ShowRecipe(int id)
@@ -48,7 +48,7 @@ namespace BattleArena
                     Icon = ItemIcon(component), Required = balance.Required, Owned = balance.Owned, HasRecipe = balance.HasRecipe,
                     HasSource = ItemSources.HasItem(component.Id) };
             }).ToArray();
-            view.ShowCrafting(ProfileText(), item.Id, item.Name, ItemIcon(item), quote.Owned, quote.GoldOwned,
+            view.EquipmentCraftingView.ShowCrafting(ProfileText(), item.Id, item.Name, ItemIcon(item), quote.Owned, quote.GoldOwned,
                 quote.GoldCost, quote.Revision, quote.UnavailableReason, notice, ingredients);
         }
 

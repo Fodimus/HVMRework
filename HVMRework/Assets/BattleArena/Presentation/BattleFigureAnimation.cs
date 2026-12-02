@@ -7,20 +7,145 @@ using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class BattleFigureAnimation
     {
-        // The two sheets share the feet anchor and world scale of the original skeleton.
-        [Serializable]
+
+        readonly CampaignView core;
+        internal BattleFigureAnimation(CampaignView core) => this.core = core;
+
+        internal Dictionary<(int unitId, int form), FigureClip> figureClips;
+        internal readonly Dictionary<int, Dictionary<int, SkillFigureClip>> skillFigureClips = new();
+        internal readonly Dictionary<int, List<SkillFigureClip>> skillSheetOwners = new();
+        internal readonly Dictionary<(int unitId, int form), (Texture2D idle, Texture2D attack)> figureSheets = new();
+        internal readonly List<(int unitId, int form)> retiredFigures = new();
+        internal readonly List<FigureAnimation> windowFigures = new();
+
+        internal void ReleaseUnusedFigureSheets(bool all)
+        {
+            if (figureSheets.Count == 0) return;
+            retiredFigures.Clear();
+            foreach (var pair in figureSheets)
+            {
+                var key = pair.Key;
+                if (windowFigures.Exists(figure => figure.Uses(key.unitId, key.form)) ||
+                    core.CastPreviewPart.castPreview?.Uses(key.unitId, key.form) == true) continue;
+                if (!all && (core.CampaignBattleView.allied.Exists(t => t.Id == key.unitId && t.FigureForm == key.form) ||
+                    core.CampaignBattleView.hostile.Exists(t => t.Id == key.unitId && t.FigureForm == key.form))) continue;
+                retiredFigures.Add(key);
+            }
+            foreach (var id in retiredFigures)
+            {
+                var sheet = figureSheets[id];
+                if (sheet.idle) GameAssets.Release(sheet.idle);
+                if (sheet.attack) GameAssets.Release(sheet.attack);
+                if (id.form==0) { core.ActorMotionPart.ReleaseMotion(id.unitId,false); core.ActorMotionPart.ReleaseMotion(id.unitId,true); }
+                if (id.form==0) ReleaseSkillSheets(id.unitId);
+                figureSheets.Remove(id);
+            }
+        }
+
+        internal void ReleaseSkillSheets(int unitId)
+        {
+            if (!skillFigureClips.TryGetValue(unitId, out var casts)) return;
+            foreach (var cast in casts.Values)
+            {
+                var outer = cast.sheet;
+                var center = cast.detailSheet;
+                cast.sheet = cast.detailSheet = null;
+                // Forest Guards can share a single original skill texture.
+                if (skillSheetOwners[cast.skillId].Exists(other => other.sheet)) continue;
+                if (outer) GameAssets.Release(outer);
+                if (center) GameAssets.Release(center);
+            }
+        }
+
+        internal void EnsureFigureCatalog()
+        {
+            if (figureClips == null)
+            {
+                figureClips = new Dictionary<(int, int), FigureClip>();
+                core.ActorMotionPart.ReadMotionClips();
+                foreach (string folder in new[] { "Actors", "HydraForms" })
+                {
+                    var manifest = GameData.ReadOptional<FigureClips>("BattleArena/Presentation/" + folder + "/Clips");
+                    if (manifest != null)
+                        foreach (var clip in manifest.actors)
+                            figureClips.Add((clip.unitId, clip.form), clip);
+                }
+                var skills = GameData.ReadOptional<SkillFigureClips>("BattleArena/Presentation/SkillActors/Clips");
+                if (skills != null)
+                    foreach (var clip in skills.clips)
+                    {
+                        if (!skillFigureClips.TryGetValue(clip.unitId, out var bySkill))
+                            skillFigureClips.Add(clip.unitId, bySkill=new Dictionary<int, SkillFigureClip>());
+                        bySkill.Add(clip.skillId, clip);
+                        if (!skillSheetOwners.TryGetValue(clip.skillId,out var owners))
+                            skillSheetOwners.Add(clip.skillId,owners=new List<SkillFigureClip>());
+                        owners.Add(clip);
+                    }
+            }
+        }
+
+        internal FigureAnimation Figure(RectTransform parent, int unitId, int form, bool mirror, float x,
+            float foot, float height, float phase, bool firstEpisodeLook=false)
+        {
+            EnsureFigureCatalog();
+            var key = (unitId, form);
+            if (!figureClips.TryGetValue(key, out var entry)) return null;
+            Dictionary<int, SkillFigureClip> casts = null;
+            if (form == 0) skillFigureClips.TryGetValue(unitId, out casts);
+            if (!figureSheets.TryGetValue(key, out var sheets))
+            {
+                string path = form == 0 ? "BattleArena/Presentation/Actors/" + unitId :
+                    "BattleArena/Presentation/HydraForms/" + unitId + "_" + form;
+                sheets = (GameAssets.Load<Texture2D>(path + "_idle"), GameAssets.Load<Texture2D>(path + "_atk"));
+                figureSheets.Add(key, sheets);
+            }
+            var (idle, attack) = sheets;
+            if (!idle || !attack) return null;
+            float side = height * entry.sideToHeight;
+            float left = x - (mirror ? 1 - entry.footX : entry.footX) * side;
+            var image = CampaignView.Picture(parent, "AnimatedFigure", left, foot - entry.footY * side, side, side, idle);
+            if (!core.ActorMotionPart.motionClips.TryGetValue((unitId,firstEpisodeLook), out var motions) && firstEpisodeLook)
+                core.ActorMotionPart.motionClips.TryGetValue((unitId,false),out motions);
+            return new FigureAnimation(image, idle, attack, entry, casts, mirror, phase, x, foot, height,
+                core, form == 0 ? motions : null);
+        }
+
+        internal void Update()
+        {
+            if (core.screenType != "Battle")
+            {
+                if(core.screenType=="ArenaResult" && core.GameWindowsPart.HasWindow("Battle")) return;
+                for (int i = windowFigures.Count - 1; i >= 0; i--)
+                {
+                    var figure = windowFigures[i];
+                    if (figure.IsVisible) figure.Tick(core.ActorMotionPart.FigureTime);
+                    else windowFigures.RemoveAt(i);
+                }
+                if (core.CastPreviewPart.castPreview != null) core.CastPreviewPart.castPreview.Tick(core.ActorMotionPart.FigureTime);
+                if (figureSheets.Count > windowFigures.Count + (core.CastPreviewPart.castPreview == null ? 0 : 1)) ReleaseUnusedFigureSheets(true);
+                if (core.CampaignBattleView.loadedField && core.screenType != "Result") core.CampaignBattleView.ReleaseField();
+                return;
+            }
+            if (!core.ActorMotionPart.waveTravelling) core.CampaignBattleView.ArrangeFormation();
+            float now = core.ActorMotionPart.FigureTime;
+            foreach (var token in core.CampaignBattleView.allied) token.Figure?.Tick(now);
+            foreach (var token in core.CampaignBattleView.hostile) token.Figure?.Tick(now);
+        }
+    }
+
+    [Serializable]
         internal sealed class FigureClip
         {
             public int unitId, form;
             public float idle, attack, sideToHeight, footX, footY;
         }
 
-        [Serializable]
+    [Serializable]
         internal sealed class FigureClips { public FigureClip[] actors; }
 
-        [Serializable]
+    [Serializable]
         internal class SkillFigureClip
         {
             public int unitId, skillId, frames, columns, rows;
@@ -30,10 +155,10 @@ namespace BattleArena.Presentation
             [NonSerialized] public Texture2D sheet, detailSheet;
         }
 
-        [Serializable]
+    [Serializable]
         internal sealed class SkillFigureClips { public SkillFigureClip[] clips; }
 
-        private sealed partial class FigureAnimation
+    internal sealed partial class FigureAnimation
         {
             private readonly RawImage image;
             private RawImage detailImage;
@@ -68,7 +193,7 @@ namespace BattleArena.Presentation
                 this.height = height;
                 this.view = view;
                 this.motions = motions;
-                Tick(view.FigureTime);
+                Tick(view.ActorMotionPart.FigureTime);
             }
 
             public void StartAction(int skillId, float castSeconds, string action = null)
@@ -95,15 +220,15 @@ namespace BattleArena.Presentation
                 playingSkill = skill != null && skill.sheet;
                 actionDuration = castSeconds > 0 ? castSeconds :
                     playingSkill ? (skill.presentationDuration>0 ? skill.presentationDuration : skill.duration) : clip.attack;
-                attackStarted = view.FigureTime;
+                attackStarted = view.ActorMotionPart.FigureTime;
                 Tick(attackStarted);
             }
 
-            public void CancelAction() { attackStarted = float.NegativeInfinity; Tick(view.FigureTime); }
+            public void CancelAction() { attackStarted = float.NegativeInfinity; Tick(view.ActorMotionPart.FigureTime); }
             public void Hurt()
             {
                 if (!alive) return;
-                float now = view.FigureTime;
+                float now = view.ActorMotionPart.FigureTime;
                 if (now >= attackStarted + actionDuration && (reaction == null || now >= reactionStarted + reaction.duration))
                     PlayReaction("damaged");
                 flashUntil = now + .14f;
@@ -122,9 +247,9 @@ namespace BattleArena.Presentation
             public void Tick(float now)
             {
                 float age = now - attackStarted;
-                bool attacking = alive && !view.episodeDialogPose && age >= 0 && age < actionDuration;
+                bool attacking = alive && !view.EpisodeModalPart.episodeDialogPose && age >= 0 && age < actionDuration;
                 SkillFigureClip pose = attacking ? (playingSkill ? skill : null) : PoseAt(now, out age);
-                if (view.episodeDialogPose && alive && motions!=null)
+                if (view.EpisodeModalPart.episodeDialogPose && alive && motions!=null)
                 {
                     pose=Motion("idle");
                     if (pose!=null) age=Mathf.Repeat(now+phase,pose.duration);
@@ -137,7 +262,7 @@ namespace BattleArena.Presentation
                     : !alive ? 0
                     : Mathf.FloorToInt(8 * Mathf.Repeat(now + phase, clip.idle) / clip.idle);
                 image.color = !alive && pose == null ? new Color32(95, 101, 114, 125)
-                    : alive && !view.episodeDialogPose && now < flashUntil ? new Color32(255, 162, 129, 255) : Color.white;
+                    : alive && !view.EpisodeModalPart.episodeDialogPose && now < flashUntil ? new Color32(255, 162, 129, 255) : Color.white;
                 bool detailed = pose != null && pose.detailSheet;
                 if (detailImage)
                 {
@@ -157,7 +282,7 @@ namespace BattleArena.Presentation
                     if (detailed)
                     {
                         if (!detailImage)
-                            detailImage = Picture(image.rectTransform, "CasterDetail", 0, 0, 1, 1, pose.detailSheet);
+                            detailImage = CampaignView.Picture(image.rectTransform, "CasterDetail", 0, 0, 1, 1, pose.detailSheet);
                         detailImage.enabled = true;
                         detailImage.texture = pose.detailSheet;
                         detailImage.color = image.color;
@@ -176,126 +301,4 @@ namespace BattleArena.Presentation
                 if (detailed) detailImage.uvRect = image.uvRect;
             }
         }
-
-        private Dictionary<(int unitId, int form), FigureClip> figureClips;
-        private readonly Dictionary<int, Dictionary<int, SkillFigureClip>> skillFigureClips = new();
-        private readonly Dictionary<int, List<SkillFigureClip>> skillSheetOwners = new();
-        private readonly Dictionary<(int unitId, int form), (Texture2D idle, Texture2D attack)> figureSheets = new();
-        private readonly List<(int unitId, int form)> retiredFigures = new();
-        private readonly List<FigureAnimation> windowFigures = new();
-
-        private void ReleaseUnusedFigureSheets(bool all)
-        {
-            if (figureSheets.Count == 0) return;
-            retiredFigures.Clear();
-            foreach (var pair in figureSheets)
-            {
-                var key = pair.Key;
-                if (windowFigures.Exists(figure => figure.Uses(key.unitId, key.form)) ||
-                    castPreview?.Uses(key.unitId, key.form) == true) continue;
-                if (!all && (allied.Exists(t => t.Id == key.unitId && t.FigureForm == key.form) ||
-                    hostile.Exists(t => t.Id == key.unitId && t.FigureForm == key.form))) continue;
-                retiredFigures.Add(key);
-            }
-            foreach (var id in retiredFigures)
-            {
-                var sheet = figureSheets[id];
-                if (sheet.idle) GameAssets.Release(sheet.idle);
-                if (sheet.attack) GameAssets.Release(sheet.attack);
-                if (id.form==0) { ReleaseMotion(id.unitId,false); ReleaseMotion(id.unitId,true); }
-                if (id.form==0) ReleaseSkillSheets(id.unitId);
-                figureSheets.Remove(id);
-            }
-        }
-
-        private void ReleaseSkillSheets(int unitId)
-        {
-            if (!skillFigureClips.TryGetValue(unitId, out var casts)) return;
-            foreach (var cast in casts.Values)
-            {
-                var outer = cast.sheet;
-                var center = cast.detailSheet;
-                cast.sheet = cast.detailSheet = null;
-                // Forest Guards can share a single original skill texture.
-                if (skillSheetOwners[cast.skillId].Exists(other => other.sheet)) continue;
-                if (outer) GameAssets.Release(outer);
-                if (center) GameAssets.Release(center);
-            }
-        }
-
-        private void EnsureFigureCatalog()
-        {
-            if (figureClips == null)
-            {
-                figureClips = new Dictionary<(int, int), FigureClip>();
-                ReadMotionClips();
-                foreach (string folder in new[] { "Actors", "HydraForms" })
-                {
-                    var manifest = GameData.ReadOptional<FigureClips>("BattleArena/Presentation/" + folder + "/Clips");
-                    if (manifest != null)
-                        foreach (var clip in manifest.actors)
-                            figureClips.Add((clip.unitId, clip.form), clip);
-                }
-                var skills = GameData.ReadOptional<SkillFigureClips>("BattleArena/Presentation/SkillActors/Clips");
-                if (skills != null)
-                    foreach (var clip in skills.clips)
-                    {
-                        if (!skillFigureClips.TryGetValue(clip.unitId, out var bySkill))
-                            skillFigureClips.Add(clip.unitId, bySkill=new Dictionary<int, SkillFigureClip>());
-                        bySkill.Add(clip.skillId, clip);
-                        if (!skillSheetOwners.TryGetValue(clip.skillId,out var owners))
-                            skillSheetOwners.Add(clip.skillId,owners=new List<SkillFigureClip>());
-                        owners.Add(clip);
-                    }
-            }
-        }
-
-        private FigureAnimation Figure(RectTransform parent, int unitId, int form, bool mirror, float x,
-            float foot, float height, float phase, bool firstEpisodeLook=false)
-        {
-            EnsureFigureCatalog();
-            var key = (unitId, form);
-            if (!figureClips.TryGetValue(key, out var entry)) return null;
-            Dictionary<int, SkillFigureClip> casts = null;
-            if (form == 0) skillFigureClips.TryGetValue(unitId, out casts);
-            if (!figureSheets.TryGetValue(key, out var sheets))
-            {
-                string path = form == 0 ? "BattleArena/Presentation/Actors/" + unitId :
-                    "BattleArena/Presentation/HydraForms/" + unitId + "_" + form;
-                sheets = (GameAssets.Load<Texture2D>(path + "_idle"), GameAssets.Load<Texture2D>(path + "_atk"));
-                figureSheets.Add(key, sheets);
-            }
-            var (idle, attack) = sheets;
-            if (!idle || !attack) return null;
-            float side = height * entry.sideToHeight;
-            float left = x - (mirror ? 1 - entry.footX : entry.footX) * side;
-            var image = Picture(parent, "AnimatedFigure", left, foot - entry.footY * side, side, side, idle);
-            if (!motionClips.TryGetValue((unitId,firstEpisodeLook), out var motions) && firstEpisodeLook)
-                motionClips.TryGetValue((unitId,false),out motions);
-            return new FigureAnimation(image, idle, attack, entry, casts, mirror, phase, x, foot, height,
-                this, form == 0 ? motions : null);
-        }
-
-        private void Update()
-        {
-            if (screenType != "Battle")
-            {
-                if(screenType=="ArenaResult" && HasWindow("Battle")) return;
-                for (int i = windowFigures.Count - 1; i >= 0; i--)
-                {
-                    var figure = windowFigures[i];
-                    if (figure.IsVisible) figure.Tick(FigureTime);
-                    else windowFigures.RemoveAt(i);
-                }
-                if (castPreview != null) castPreview.Tick(FigureTime);
-                if (figureSheets.Count > windowFigures.Count + (castPreview == null ? 0 : 1)) ReleaseUnusedFigureSheets(true);
-                if (loadedField && screenType != "Result") ReleaseField();
-                return;
-            }
-            if (!waveTravelling) ArrangeFormation();
-            float now = FigureTime;
-            foreach (var token in allied) token.Figure?.Tick(now);
-            foreach (var token in hostile) token.Figure?.Tick(now);
-        }
-    }
 }

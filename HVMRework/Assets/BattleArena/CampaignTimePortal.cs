@@ -41,7 +41,7 @@ namespace BattleArena
                     TeamXp=selected.TeamXp,HeroXp=selected.HeroXp,DailyLimit = rule.Limit
                 };
             }).ToArray();
-            view.ShowTimePortal(ProfileText(), p.teamLevel, catalog.RequiredTeamLevel, cards,(node,tier)=>
+            view.TimePortalView.ShowTimePortal(ProfileText(), p.teamLevel, catalog.RequiredTeamLevel, cards,(node,tier)=>
             {
                 selectedPortalTiers[node]=tier;
                 ShowTimePortal();
@@ -58,7 +58,7 @@ namespace BattleArena
             if (CampaignProgress.IslandEntryRequirement(p,rule,tier,CampaignProgress.PortalDay)!=null) { ShowTimePortal(); return; }
             stage = island.Battle;
             current = Screen.PortalSquad;
-            view.ShowSquad(new SquadPage { StageName = stage.Name, Profile = ProfileText(), Capacity = 5,
+            view.CampaignMenuView.ShowSquad(new SquadPage { StageName = stage.Name, Profile = ProfileText(), Capacity = 5,
                 Boss = CampaignBossCard(stage), Fighters = SquadCards(p), CanFight = p.team.Length > 0 });
         }
 
@@ -77,7 +77,7 @@ namespace BattleArena
             var receipt=progress.LastIslandReceipt;
             current = Screen.PortalResult;
             if (won && rewardSound) sound.PlayOneShot(rewardSound, .5f);
-            view.ShowResult(new ResultPage { Victory = won, StageName = stage.Name,
+            view.CampaignMenuView.ShowResult(new ResultPage { Victory = won, StageName = stage.Name,
                 Summary = $"Волна {battle.WaveNumber} из {battle.WaveCount}",
                 Reward = won ? receipt.Text+(receipt.TeamExperience>0 ?
                     $"\nОпыт команды +{receipt.TeamExperience} · каждому герою +{receipt.HeroExperienceEach}" : "")

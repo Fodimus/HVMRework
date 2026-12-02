@@ -27,7 +27,7 @@ namespace BattleArena
             int id=inspectingHero;
             RememberWindowOrigin(Screen.EquipAll,current==Screen.CollectionHero ? ()=>ShowCollectionHero(id) : ()=>ShowEquipment(id));
             current=Screen.EquipAll;
-            view.ShowEquipAll(ProfileText(),fighter.DisplayName,cards);
+            view.EquipmentView.ShowEquipAll(ProfileText(),fighter.DisplayName,cards);
         }
 
         void ConfirmEquipAll()

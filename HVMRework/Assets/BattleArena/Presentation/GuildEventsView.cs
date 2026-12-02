@@ -10,28 +10,31 @@ namespace BattleArena.Presentation
 {
     public enum GuildHydraAction { Group, Members, Attempts, Battle, Claim }
 
-    public sealed partial class CampaignView
+    internal sealed class GuildEventsView
     {
+
+        readonly CampaignView core;
+        internal GuildEventsView(CampaignView core) => this.core = core;
         public Func<bool,Task<HydraState>> ReadGuildEvents;
         public event Action<HydraState,GuildHydraAction> GuildEventSelected;
 
-        void DrawGuildEvents(RectTransform panel,string guildId,Action recruitment)
+        internal void DrawGuildEvents(RectTransform panel,string guildId,Action recruitment)
         {
-            var cups = Area(panel,"GuildEventCups",13,36,454,44);
-            WindowArt(cups,"GuildEventCupsStrip",0,0,454,44);
-            EpisodeModalText(cups,"GuildEventNoCups","У альянса пока нет кубков",4,7,354,26,11);
-            EpisodeModalText(cups,"GuildEventAllCupsLabel","Все кубки",368,8,80,27,11);
-            EpisodeClick(cups,"GuildEventAllCups",368,8,80,28,null,false);
-            var list=Area(panel,"GuildEventList",13,81,454,191);
-            WindowButton(panel,"GuildRecruitTab","Вербовка","Blue",13,277,90,28,recruitment);
-            WindowButton(panel,"GuildHydra","К Гидре","Green",370,277,97,28,()=>HydraRequested?.Invoke());
-            StartCoroutine(ReadGuildEventList(list,guildId));
+            var cups = CampaignView.Area(panel,"GuildEventCups",13,36,454,44);
+            core.GameWindowsPart.WindowArt(cups,"GuildEventCupsStrip",0,0,454,44);
+            core.FirstEpisodePart.EpisodeModalText(cups,"GuildEventNoCups","У альянса пока нет кубков",4,7,354,26,11);
+            core.FirstEpisodePart.EpisodeModalText(cups,"GuildEventAllCupsLabel","Все кубки",368,8,80,27,11);
+            core.FirstEpisodePart.EpisodeClick(cups,"GuildEventAllCups",368,8,80,28,null,false);
+            var list=CampaignView.Area(panel,"GuildEventList",13,81,454,191);
+            core.GameWindowsPart.WindowButton(panel,"GuildRecruitTab","Вербовка","Blue",13,277,90,28,recruitment);
+            core.GameWindowsPart.WindowButton(panel,"GuildHydra","К Гидре","Green",370,277,97,28,()=>core.GuildHydraView.HydraRequested?.Invoke());
+            core.StartCoroutine(ReadGuildEventList(list,guildId));
         }
 
-        IEnumerator ReadGuildEventList(RectTransform list,string guildId)
+        internal IEnumerator ReadGuildEventList(RectTransform list,string guildId)
         {
-            bool Visible() => list && screen && list.parent == screen.Find("Window") &&
-                guildTab==GuildTab.Events && selectedGuild==guildId && screen.name=="Guilds";
+            bool Visible() => list && core.screen && list.parent == core.screen.Find("Window") &&
+                core.GuildView.guildTab==GuildTab.Events && core.GuildView.selectedGuild==guildId && core.screen.name=="Guilds";
             RectTransform contents=null;
             while(Visible())
             {
@@ -44,21 +47,21 @@ namespace BattleArena.Presentation
                     else if(fetch.IsFaulted) _=fetch.Exception;
                     yield break;
                 }
-                if(contents) { contents.gameObject.SetActive(false); Destroy(contents.gameObject); }
-                contents=Area(list,"EventCards",0,0,454,191);
+                if(contents) { contents.gameObject.SetActive(false); global::UnityEngine.Object.Destroy(contents.gameObject); }
+                contents=CampaignView.Area(list,"EventCards",0,0,454,191);
                 if(fetch.IsCanceled || fetch.IsFaulted)
                 {
                     string message=fetch.Exception?.GetBaseException().Message ?? "Запрос прерван.";
-                    EpisodeModalText(contents,"GuildEventReadError",message,4,4,340,40,10,TextAnchor.MiddleLeft).supportRichText=false;
+                    core.FirstEpisodePart.EpisodeModalText(contents,"GuildEventReadError",message,4,4,340,40,10,TextAnchor.MiddleLeft).supportRichText=false;
                     bool retry=false;
-                    WindowButton(contents,"GuildEventRetry","Повторить","Blue",356,9,94,28,()=>retry=true);
+                    core.GameWindowsPart.WindowButton(contents,"GuildEventRetry","Повторить","Blue",356,9,94,28,()=>retry=true);
                     while(Visible() && !retry) yield return null;
                     continue;
                 }
                 var state=fetch.Result;
                 if(state==null || state.guildId!=guildId) yield break;
                 if(!string.IsNullOrEmpty(state.eventId))
-                    DrawHydraEventCard(Area(contents,"GuildBossEvent",0,4,454,54),state);
+                    DrawHydraEventCard(CampaignView.Area(contents,"GuildBossEvent",0,4,454,54),state);
                 else contents.name="EmptyEventList";
                 long seconds=state.status=="active" ? state.closesAtUnixSeconds-state.serverTime : 15;
                 float next=Time.realtimeSinceStartup+Math.Max(1,Math.Min(15,seconds));
@@ -66,54 +69,54 @@ namespace BattleArena.Presentation
             }
         }
 
-        void DrawHydraEventCard(RectTransform row,HydraState state)
+        internal void DrawHydraEventCard(RectTransform row,HydraState state)
         {
             void Open(GuildHydraAction action) => GuildEventSelected?.Invoke(state,action);
-            WindowArt(row,"GuildEventBossRow",0,0,454,54);
-            EpisodeModalText(row,"GuildEventBossName","Гидра",62,3,76,14,12,TextAnchor.MiddleLeft);
+            core.GameWindowsPart.WindowArt(row,"GuildEventBossRow",0,0,454,54);
+            core.FirstEpisodePart.EpisodeModalText(row,"GuildEventBossName","Гидра",62,3,76,14,12,TextAnchor.MiddleLeft);
             var rank=state.rankings?.FirstOrDefault(r=>r.guildId==state.guildId);
             string place=rank!=null && state.souls>0 ? rank.place.ToString() : "—";
-            EpisodeModalText(row,"GuildEventPlace","Место: "+place,62,18,76,14,10,TextAnchor.MiddleLeft);
-            EpisodeModalText(row,"GuildEventSouls","Души: "+state.souls,62,31,60,15,10,TextAnchor.MiddleLeft);
-            WindowArt(row,"HydraSoul",120,33,12,12);
-            WindowButton(row,"GuildEventGroup","Группа","GuildEventGroupButton",138,15,60,26,()=>Open(GuildHydraAction.Group));
-            WindowButton(row,"GuildEventMembers","Участники","GuildEventGroupButton",202,15,60,26,()=>Open(GuildHydraAction.Members));
+            core.FirstEpisodePart.EpisodeModalText(row,"GuildEventPlace","Место: "+place,62,18,76,14,10,TextAnchor.MiddleLeft);
+            core.FirstEpisodePart.EpisodeModalText(row,"GuildEventSouls","Души: "+state.souls,62,31,60,15,10,TextAnchor.MiddleLeft);
+            core.GameWindowsPart.WindowArt(row,"HydraSoul",120,33,12,12);
+            core.GameWindowsPart.WindowButton(row,"GuildEventGroup","Группа","GuildEventGroupButton",138,15,60,26,()=>Open(GuildHydraAction.Group));
+            core.GameWindowsPart.WindowButton(row,"GuildEventMembers","Участники","GuildEventGroupButton",202,15,60,26,()=>Open(GuildHydraAction.Members));
             if(state.canClaim)
             {
-                var gold=WindowArt(row,"GuildEventReward",328,4,122,46);
-                EpisodeModalText(row,"GuildEventRewardLabel","Забрать",332,7,64,38,12);
-                var chest=WindowArt(row,"HydraChestReady",406,5,41,41);
-                StartCoroutine(HydraChestJump(chest));
-                EpisodeClick(row,"GuildEventClaim",328,4,122,46,()=>Open(GuildHydraAction.Claim),face:gold);
+                var gold=core.GameWindowsPart.WindowArt(row,"GuildEventReward",328,4,122,46);
+                core.FirstEpisodePart.EpisodeModalText(row,"GuildEventRewardLabel","Забрать",332,7,64,38,12);
+                var chest=core.GameWindowsPart.WindowArt(row,"HydraChestReady",406,5,41,41);
+                core.StartCoroutine(core.GuildHydraRankings.HydraChestJump(chest));
+                core.FirstEpisodePart.EpisodeClick(row,"GuildEventClaim",328,4,122,46,()=>Open(GuildHydraAction.Claim),face:gold);
             }
             else if(state.status=="active" && state.eligible)
             {
-                var wallet=WindowArt(row,"GuildEventWallet",308,15,86,27);
-                EpisodeModalText(row,"GuildEventTickets",state.attemptsLeft.ToString(),336,15,38,24,12,TextAnchor.MiddleRight);
-                EpisodeClick(row,"GuildEventAddAttempts",308,15,86,27,()=>Open(GuildHydraAction.Attempts),face:wallet);
+                var wallet=core.GameWindowsPart.WindowArt(row,"GuildEventWallet",308,15,86,27);
+                core.FirstEpisodePart.EpisodeModalText(row,"GuildEventTickets",state.attemptsLeft.ToString(),336,15,38,24,12,TextAnchor.MiddleRight);
+                core.FirstEpisodePart.EpisodeClick(row,"GuildEventAddAttempts",308,15,86,27,()=>Open(GuildHydraAction.Attempts),face:wallet);
                 bool canAttack=state.active?.status=="active" || (state.attemptsLeft>0 &&
                     (state.rosterHeroIds?.Length??0)-(state.usedHeroIds?.Length??0)>=state.minHeroes);
-                var blades=WindowArt(row,canAttack?"GuildEventBladesReady":"GuildEventBlades",398,10,50,35);
-                EpisodeClick(row,"GuildEventBattle",398,10,50,35,()=>Open(GuildHydraAction.Battle),face:blades);
+                var blades=core.GameWindowsPart.WindowArt(row,canAttack?"GuildEventBladesReady":"GuildEventBlades",398,10,50,35);
+                core.FirstEpisodePart.EpisodeClick(row,"GuildEventBattle",398,10,50,35,()=>Open(GuildHydraAction.Battle),face:blades);
             }
             else
             {
                 string label=state.status=="active" ? "Вы не участвовали в начале события" :
                     state.chestClaimed ? "Награда получена" : "Завершено";
-                EpisodeModalText(row,"GuildEventStatus",label,284,7,163,39,11);
+                core.FirstEpisodePart.EpisodeModalText(row,"GuildEventStatus",label,284,7,163,39,11);
             }
         }
 
         public void ShowGuildEventAttempts(HydraState state,Action close,Action collect)
         {
-            var p=OpenGameWindow("GuildEventAttempts","GuildEventAttemptsWindow",240,128,close);
-            EpisodeModalText(p,"Heading","Атаки босса",30,3,180,23,15);
-            EpisodeModalText(p,"GuildEventAttemptCount",$"Атаки: {state.attemptsLeft} / {state.maxAttempts}",12,37,216,15,11);
+            var p=core.GameWindowsPart.OpenGameWindow("GuildEventAttempts","GuildEventAttemptsWindow",240,128,close);
+            core.FirstEpisodePart.EpisodeModalText(p,"Heading","Атаки босса",30,3,180,23,15);
+            core.FirstEpisodePart.EpisodeModalText(p,"GuildEventAttemptCount",$"Атаки: {state.attemptsLeft} / {state.maxAttempts}",12,37,216,15,11);
             bool allUsed=(state.rosterHeroIds?.Length??0)-(state.usedHeroIds?.Length??0)<state.minHeroes;
             string info=allUsed ? "Все доступные герои уже участвовали." : "Атаки можно получить в сундуках арены.";
-            EpisodeModalText(p,"GuildEventAttemptHint",info,12,53,216,31,10);
+            core.FirstEpisodePart.EpisodeModalText(p,"GuildEventAttemptHint",info,12,53,216,31,10);
             bool haveChest=state.arenaChestMatchIds?.Length>0;
-            WindowButton(p,"GuildEventAttemptSource",haveChest?"Открыть сундук":"На арену","Green",66,90,108,28,
+            core.GameWindowsPart.WindowButton(p,"GuildEventAttemptSource",haveChest?"Открыть сундук":"На арену","Green",66,90,108,28,
                 collect,!haveChest || state.attemptsLeft<state.maxAttempts);
         }
     }

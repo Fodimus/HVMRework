@@ -56,14 +56,14 @@ namespace BattleArena.Verification
                     }
                     var figure=node.Find("Actor/AnimatedFigure")?.GetComponent<RawImage>();
                     if(!figure || !figure.isActiveAndEnabled || !figure.texture) continue;
-                    var state=(figure.texture,figure.uvRect,view.EpisodeFrozen);
-                    if(previous.TryGetValue(figure,out var last) && last==state && !heartbeat && !view.EpisodeFrozen) continue;
+                    var state=(figure.texture,figure.uvRect,view.EpisodeBattlePart.EpisodeFrozen);
+                    if(previous.TryGetValue(figure,out var last) && last==state && !heartbeat && !view.EpisodeBattlePart.EpisodeFrozen) continue;
                     previous[figure]=state;
                     var rect=(RectTransform)node;
                     var pos=rect.anchoredPosition;
                     float footX=pos.x+rect.rect.width*.5f,footY=-pos.y+rect.rect.height-4;
                     log.WriteLine(FormattableString.Invariant(
-                        $"{Time.unscaledTime-start:F3}\t{session.CurrentTick}\t{session.WaveNumber}\t{node.name}\t{figure.texture.name}\t{figure.uvRect.x:F6}\t{figure.uvRect.y:F6}\t{footX:F2}\t{footY:F2}\t{view.EpisodeFrozen}"));
+                        $"{Time.unscaledTime-start:F3}\t{session.CurrentTick}\t{session.WaveNumber}\t{node.name}\t{figure.texture.name}\t{figure.uvRect.x:F6}\t{figure.uvRect.y:F6}\t{footX:F2}\t{footY:F2}\t{view.EpisodeBattlePart.EpisodeFrozen}"));
                 }
                 if(!savedRune && visibleRunes>=2 && oldestRuneFrame>=8 && oldestRuneFrame<72)
                 {

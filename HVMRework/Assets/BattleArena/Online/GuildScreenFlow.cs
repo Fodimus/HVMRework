@@ -30,25 +30,25 @@ namespace BattleArena.Online
             this.client = client;
             this.progress = progress;
             this.snapshot = snapshot;
-            view.GuildShopProfile=progress.ReadGuildShopProfile;
-            view.GuildShopBuy=(batch,offer)=>visible && membership!=null && player?.guildId==membership.id &&
+            view.GuildExpeditionShopView.GuildShopProfile=progress.ReadGuildShopProfile;
+            view.GuildExpeditionShopView.GuildShopBuy=(batch,offer)=>visible && membership!=null && player?.guildId==membership.id &&
                 progress.BuyGuildExpeditionOffer(batch,offer);
-            view.GuildCampRequested+=RefreshCamp;
-            view.GuildSendMercenary+=PostHero;
-            view.GuildRecallMercenary+=RecallHero;
-            view.GuildRecruitmentRequested += FetchRecruitment;
-            view.GuildPublishRequested += Publish;
-            view.GuestRequested += Register;
-            view.GuildSearchRequested += Search;
-            view.GuildPreviewRequested += Preview;
-            view.GuildApplicationReviewed += ReviewApplication;
-            view.GuildEdited += EditGuild;
-            view.GuildCreateRequested += Create;
-            view.GuildJoinRequested += Join;
-            view.GuildLeave += Leave;
-            view.GuildRefresh += Refresh;
-            view.GuildSendRequested += SendChat;
-            view.GuildChatRequested += FetchChat;
+            view.GuildMercenaryView.GuildCampRequested+=RefreshCamp;
+            view.GuildMercenaryView.GuildSendMercenary+=PostHero;
+            view.GuildMercenaryView.GuildRecallMercenary+=RecallHero;
+            view.GuildRecruitmentView.GuildRecruitmentRequested += FetchRecruitment;
+            view.GuildRecruitmentView.GuildPublishRequested += Publish;
+            view.GuildView.GuestRequested += Register;
+            view.GuildView.GuildSearchRequested += Search;
+            view.GuildEntryView.GuildPreviewRequested += Preview;
+            view.GuildEntryView.GuildApplicationReviewed += ReviewApplication;
+            view.GuildEntryView.GuildEdited += EditGuild;
+            view.GuildView.GuildCreateRequested += Create;
+            view.GuildView.GuildJoinRequested += Join;
+            view.GuildView.GuildLeave += Leave;
+            view.GuildView.GuildRefresh += Refresh;
+            view.GuildView.GuildSendRequested += SendChat;
+            view.GuildView.GuildChatRequested += FetchChat;
         }
 
         public void Open()
@@ -58,7 +58,7 @@ namespace BattleArena.Online
             chatSession=new CancellationTokenSource();
             visible = true;
             searchTerm="";
-            view.ResetGuildEntry();
+            view.GuildEntryView.ResetGuildEntry();
             Refresh();
             PollChat(chatSession.Token);
         }
@@ -71,7 +71,7 @@ namespace BattleArena.Online
                 while(!cancel.IsCancellationRequested)
                 {
                     await Task.Delay(4000,cancel);
-                    if(!busy && visible && view.IsGuildChatOpen && membership!=null)
+                    if(!busy && visible && view.GuildView.IsGuildChatOpen && membership!=null)
                         await LoadChat(membership.id,cancel);
                 }
             }
@@ -85,18 +85,18 @@ namespace BattleArena.Online
             try { reply=await client.History(id); }
             catch(Exception error) when(error is HttpRequestException || error is TaskCanceledException || error is GuildServiceFailure)
             {
-                if(read==chatRead && !cancel.IsCancellationRequested && visible && !busy && membership?.id==id && view.IsGuildChatOpen)
-                    view.GuildChatStatus(error is GuildServiceFailure ? error.Message : "Не удалось загрузить сообщения.");
+                if(read==chatRead && !cancel.IsCancellationRequested && visible && !busy && membership?.id==id && view.GuildView.IsGuildChatOpen)
+                    view.GuildChatView.GuildChatStatus(error is GuildServiceFailure ? error.Message : "Не удалось загрузить сообщения.");
                 return;
             }
-            if(read!=chatRead || cancel.IsCancellationRequested || !visible || busy || membership?.id!=id || !view.IsGuildChatOpen) return;
+            if(read!=chatRead || cancel.IsCancellationRequested || !visible || busy || membership?.id!=id || !view.GuildView.IsGuildChatOpen) return;
             var latest=reply.messages??Array.Empty<GuildChatEntry>();
             bool changed=latest.Length!=chat.Length;
             for(int i=0; !changed && i<latest.Length; i++)
                 changed=latest[i].id!=chat[i].id || latest[i].applicantId!=chat[i].applicantId || latest[i].text!=chat[i].text;
             chat=latest;
-            if(changed) view.UpdateGuildChat(chat);
-            view.GuildChatStatus("");
+            if(changed) view.GuildChatView.UpdateGuildChat(chat);
+            view.GuildChatView.GuildChatStatus("");
         }
 
         async void FetchChat()
@@ -109,7 +109,7 @@ namespace BattleArena.Online
             var guild=membership;
             if(guild==null) return;
             await client.PostMessage(guild.id,requestId,text);
-            view.ClearGuildChatDraft(requestId);
+            view.GuildView.ClearGuildChatDraft(requestId);
             chat=(await client.History(guild.id)).messages;
         });
 
@@ -121,13 +121,13 @@ namespace BattleArena.Online
             {
                 membership = null;
                 found = (await client.Search(searchTerm)).guilds;
-                if(view.PendingGuildPreview is string id) view.CompleteGuildPreview(await client.Details(id));
+                if(view.GuildEntryView.PendingGuildPreview is string id) view.GuildEntryView.CompleteGuildPreview(await client.Details(id));
             }
             else membership = await client.Details(player.guildId);
             var order = progress.Profile.guildRecruitmentOrder;
             if (!string.IsNullOrEmpty(order?.requestId) && order.guestId == player.id) await Submit(order);
-            if (view.IsGuildRecruitmentOpen) await LoadRecruitment();
-            if(view.IsCampOpen && membership!=null) await LoadCamp();
+            if (view.GuildRecruitmentView.IsGuildRecruitmentOpen) await LoadRecruitment();
+            if(view.GuildMercenaryView.IsCampOpen && membership!=null) await LoadCamp();
         }
 
         async Task LoadRecruitment()
@@ -160,7 +160,7 @@ namespace BattleArena.Online
             if (player == null || membership?.leaderId != player.id) return;
             var order = progress.ReserveRecruitment(player.id, membership.id, tags);
             await Submit(order);
-            view.FinishGuildRecruitment();
+            view.GuildRecruitmentView.FinishGuildRecruitment();
             await LoadRecruitment();
         });
 
@@ -179,7 +179,7 @@ namespace BattleArena.Online
             searchTerm=term??"";
             found=(await client.Search(searchTerm)).guilds;
         });
-        void Preview(string id) => Request(async () => view.CompleteGuildPreview(await client.Details(id)));
+        void Preview(string id) => Request(async () => view.GuildEntryView.CompleteGuildPreview(await client.Details(id)));
         void ReviewApplication(string requestId,bool accept) => Request(async () =>
         {
             if(membership==null || membership.leaderId!=player?.id) return;
@@ -196,12 +196,12 @@ namespace BattleArena.Online
         {
             if(membership==null || membership.leaderId!=player?.id) return;
             membership=await client.EditGuild(membership.id,name,description,background,emblem,region,entryType,minFame);
-            view.EndGuildEditor();
+            view.GuildEntryView.EndGuildEditor();
         });
         void Join(string id) => Request(async () =>
         {
             var reply=await client.Join(id);
-            view.CompleteGuildPreview(reply);
+            view.GuildEntryView.CompleteGuildPreview(reply);
             await LoadMembership();
         });
         void Leave() => Request(async () =>
@@ -229,29 +229,29 @@ namespace BattleArena.Online
         }
 
         void Draw(string message, bool loading) =>
-            view.ShowGuilds(player, membership, found, chat, feed, feedReadAt, progress.Profile.gems, message, loading);
+            view.GuildView.ShowGuilds(player, membership, found, chat, feed, feedReadAt, progress.Profile.gems, message, loading);
 
         public void Dispose()
         {
             Close();
-            view.GuildShopProfile=null;
-            view.GuildShopBuy=null;
-            view.GuildCampRequested-=RefreshCamp;
-            view.GuildSendMercenary-=PostHero;
-            view.GuildRecallMercenary-=RecallHero;
-            view.GuildRecruitmentRequested -= FetchRecruitment;
-            view.GuildPublishRequested -= Publish;
-            view.GuestRequested -= Register;
-            view.GuildSearchRequested -= Search;
-            view.GuildPreviewRequested -= Preview;
-            view.GuildApplicationReviewed -= ReviewApplication;
-            view.GuildEdited -= EditGuild;
-            view.GuildCreateRequested -= Create;
-            view.GuildJoinRequested -= Join;
-            view.GuildLeave -= Leave;
-            view.GuildRefresh -= Refresh;
-            view.GuildSendRequested -= SendChat;
-            view.GuildChatRequested -= FetchChat;
+            view.GuildExpeditionShopView.GuildShopProfile=null;
+            view.GuildExpeditionShopView.GuildShopBuy=null;
+            view.GuildMercenaryView.GuildCampRequested-=RefreshCamp;
+            view.GuildMercenaryView.GuildSendMercenary-=PostHero;
+            view.GuildMercenaryView.GuildRecallMercenary-=RecallHero;
+            view.GuildRecruitmentView.GuildRecruitmentRequested -= FetchRecruitment;
+            view.GuildRecruitmentView.GuildPublishRequested -= Publish;
+            view.GuildView.GuestRequested -= Register;
+            view.GuildView.GuildSearchRequested -= Search;
+            view.GuildEntryView.GuildPreviewRequested -= Preview;
+            view.GuildEntryView.GuildApplicationReviewed -= ReviewApplication;
+            view.GuildEntryView.GuildEdited -= EditGuild;
+            view.GuildView.GuildCreateRequested -= Create;
+            view.GuildView.GuildJoinRequested -= Join;
+            view.GuildView.GuildLeave -= Leave;
+            view.GuildView.GuildRefresh -= Refresh;
+            view.GuildView.GuildSendRequested -= SendChat;
+            view.GuildView.GuildChatRequested -= FetchChat;
         }
     }
 }

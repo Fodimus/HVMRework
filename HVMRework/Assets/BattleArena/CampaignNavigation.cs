@@ -13,12 +13,12 @@ namespace BattleArena
 
         void BindNavigation()
         {
-            view.WorldMapRequested += ShowWorldMap;
-            view.CityBuildingRequested += OpenCityBuilding;
-            view.CityMailRequested += OpenCityMail;
-            view.CityValorRequested += () => OpenCityValor(false);
-            view.WorldChapterRequested += SelectWorldChapter;
-            view.ChapterFocusChanged += (chapter, difficulty) =>
+            view.NavigationMapView.WorldMapRequested += ShowWorldMap;
+            view.NavigationMapView.CityBuildingRequested += OpenCityBuilding;
+            view.CityEventView.CityMailRequested += OpenCityMail;
+            view.CityEventView.CityValorRequested += () => OpenCityValor(false);
+            view.NavigationMapView.WorldChapterRequested += SelectWorldChapter;
+            view.NavigationMapView.ChapterFocusChanged += (chapter, difficulty) =>
                 progress.RememberMap(LandingMap.Chapter,chapter,difficulty);
         }
 
@@ -74,7 +74,7 @@ namespace BattleArena
                     id==18 ? Tournaments.TournamentCatalog.Load().RequiredTeamLevel : id==19 ? Dungeon.DungeonCatalog.Load().RequiredTeamLevel : id==22 ? Pets.PetCatalog.Load().OpenLevel : 1;
                 return progress.Profile.teamLevel<level ? $"ур. {level}" : null;
             }
-            view.ShowCityMap(ProfileText(),access,OpenLoginCalendar);
+            view.NavigationMapView.ShowCityMap(ProfileText(),access,OpenLoginCalendar);
             AddCityEventButtons();
             if(progress.PendingChapterAnnouncement>0) ShowChapterAnnouncement(ShowCity);
         }
@@ -121,7 +121,7 @@ namespace BattleArena
             {
                 var p=progress.Profile;
                 campaign.TryGetTeamLevel(p.teamLevel,out var level);
-                view.ShowOpeningArchipelago(CampaignStages(),p.energy+"/"+level.MaxEnergy,p.coins,SavedDifficulty,false,false,
+                view.EpisodeMapPart.ShowOpeningArchipelago(CampaignStages(),p.energy+"/"+level.MaxEnergy,p.coins,SavedDifficulty,false,false,
                     false,episodeMuted,ToggleCampaignSound,null,null,ShowCity,chapterId:SavedChapter,matureMap:true);
             }
         }

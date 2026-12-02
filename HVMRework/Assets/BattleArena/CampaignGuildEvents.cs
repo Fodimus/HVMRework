@@ -12,8 +12,8 @@ namespace BattleArena
 
         void BindGuildEvents()
         {
-            view.ReadGuildEvents = ReadGuildEvents;
-            view.GuildEventSelected += OpenGuildEventAction;
+            view.GuildEventsView.ReadGuildEvents = ReadGuildEvents;
+            view.GuildEventsView.GuildEventSelected += OpenGuildEventAction;
         }
 
         async Task<HydraState> ReadGuildEvents(bool first)
@@ -51,7 +51,7 @@ namespace BattleArena
                     ShowHydraRanking();
                     break;
                 case GuildHydraAction.Members:
-                    view.ShowHydraMembers(state,ReturnToGuildEvents);
+                    view.GuildHydraRankings.ShowHydraMembers(state,ReturnToGuildEvents);
                     break;
                 case GuildHydraAction.Claim:
                     RequestHydra(() => OnlineClient.ClaimHydraChest(state.eventId), _ => ReturnToGuildEvents());
@@ -65,7 +65,7 @@ namespace BattleArena
                     SelectHydraTeam();
                     break;
                 default:
-                    view.ShowGuildEventAttempts(state,ReturnToGuildEvents,() =>
+                    view.GuildEventsView.ShowGuildEventAttempts(state,ReturnToGuildEvents,() =>
                     {
                         if (state.arenaChestMatchIds?.Length > 0)
                             RequestHydra(() => OnlineClient.OpenHydraArenaChest(state.eventId,state.arenaChestMatchIds[0]),

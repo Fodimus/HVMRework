@@ -36,7 +36,7 @@ namespace BattleArena
             }).ToArray();
             var streak=l.streakPrizes?.FirstOrDefault(p=>!p.Claimed) ?? l.streakPrizes?.LastOrDefault();
             var pending=l.gifts.FirstOrDefault(g=>g.day<first && (!g.claimed || g.ChoicePending));
-            view.ShowLoginCalendar(ProfileText(),"в "+LoginCalendarCatalog.MonthName(date.Month),l.visits,l.streak,cards,
+            view.LoginCalendarView.ShowLoginCalendar(ProfileText(),"в "+LoginCalendarCatalog.MonthName(date.Month),l.visits,l.streak,cards,
                 visit=>
                 {
                     currentGifts.TryGetValue(visit,out var earned);
@@ -94,17 +94,17 @@ namespace BattleArena
             string title="Подарок за "+day.day+"-й вход";
             if (earned?.claimed==true)
             {
-                view.ShowLoginDay(ProfileText(),title,"Награда получена",card.Icon,"CalendarDone","К календарю",OpenLoginCalendar,LoginRewardLines(earned.rewards));
+                view.LoginCalendarView.ShowLoginDay(ProfileText(),title,"Награда получена",card.Icon,"CalendarDone","К календарю",OpenLoginCalendar,LoginRewardLines(earned.rewards));
                 return;
             }
             string text=card.Name+"  "+card.AmountText;
             if (earned==null)
             {
-                view.ShowLoginDay(ProfileText(),title,text,card.Icon,"CalendarDone","К календарю",OpenLoginCalendar,
+                view.LoginCalendarView.ShowLoginDay(ProfileText(),title,text,card.Icon,"CalendarDone","К календарю",OpenLoginCalendar,
                     new[]{"Доступно за "+day.day+" посещений в этом месяце"});
                 return;
             }
-            view.ShowLoginDay(ProfileText(),title,text,card.Icon,"CalendarTake","Получить",()=>TakeLoginGift(earned));
+            view.LoginCalendarView.ShowLoginDay(ProfileText(),title,text,card.Icon,"CalendarTake","Получить",()=>TakeLoginGift(earned));
         }
 
         void TakeLoginGift(CalendarGift earned)
@@ -118,7 +118,7 @@ namespace BattleArena
             int step=gift.step;
             var ids=gift.offered.Skip(2*step).Take(2).ToArray();
             var heroes=HeroCollectionRules.Load();
-            view.ShowLoginPair(ProfileText(),gift,LoginCalendarCatalog.Load().Pair(gift.pairId).amount,
+            view.LoginCalendarView.ShowLoginPair(ProfileText(),gift,LoginCalendarCatalog.Load().Pair(gift.pairId).amount,
                 ids.Select(id=>heroes.TryGetHero(id,out var h)?h.Name:"").ToArray(),ids.Select(Portrait).ToArray(),id=>
                 {
                     try { ResumeLoginGift(progress.ChooseCalendarHero(gift.day,step,id)); }
@@ -141,7 +141,7 @@ namespace BattleArena
         void ShowLoginStreak(CalendarStreakPrize prize)
         {
             loginCalendarDetail=true;
-            view.ShowLoginDay(ProfileText(),"Сундук за серию входов",prize.Claimed?"Награда получена":"Легендарный сундук за 10 дней подряд",
+            view.LoginCalendarView.ShowLoginDay(ProfileText(),"Сундук за серию входов",prize.Claimed?"Награда получена":"Легендарный сундук за 10 дней подряд",
                 GameAssets.Load<Texture2D>("BattleArena/LeagueChestIcons/legend"),
                 prize.Claimed?"CalendarDone":"CalendarTakeStreak",prize.Claimed?"К календарю":"Открыть сундук",()=>
                 {

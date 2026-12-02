@@ -17,7 +17,7 @@ namespace BattleArena
             selectedBagItem=0;
             current=Screen.Bag;
             runeSaleFromTools=false;
-            view.ShowBagRunes(rows,selectedRune,notice,r=>{selectedRune=r;ShowBagRunes();},()=>ShowRuneTools(0),()=>OpenRuneDissolve(false));
+            view.BagRunesView.ShowBagRunes(rows,selectedRune,notice,r=>{selectedRune=r;ShowBagRunes();},()=>ShowRuneTools(0),()=>OpenRuneDissolve(false));
         }
 
         void ShowRuneTools(int page)
@@ -27,7 +27,7 @@ namespace BattleArena
             selectedRune=rows.FirstOrDefault(r=>selectedRune!=null && r.Matches(selectedRune.group,selectedRune.quality,selectedRune.level))??rows[0];
             current=Screen.ItemSale;
             runeSaleFromTools=false;
-            view.ShowRuneManagement(rows,selectedRune,page,progress.Profile.GetItemCount,
+            view.BagRunesView.ShowRuneManagement(rows,selectedRune,page,progress.Profile.GetItemCount,
                 r=>{selectedRune=r;ShowRuneTools(page);},ShowRuneTools,()=>OpenRuneDissolve(true),()=>ShowBagRunes());
         }
 
@@ -38,7 +38,7 @@ namespace BattleArena
             long revision=progress.Profile.runeBagRevision;
             current=Screen.ItemSale;
             runeSaleFromTools=fromTools;
-            view.ShowRuneDissolve(shown,quantity=>
+            view.BagRunesView.ShowRuneDissolve(shown,quantity=>
             {
                 if(current!=Screen.ItemSale) return;
                 string message;

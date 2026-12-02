@@ -24,27 +24,30 @@ namespace BattleArena.Presentation
         public Campaign.StageTrophyDetails Preview;
     }
 
-    public sealed partial class CampaignView
+    internal sealed class FirstEpisodePart
     {
-        private const float EpisodeScale = Height / 320f;
-        private RectTransform episodeBackground, episodeTooltip;
-        private ScrollRect episodeHeroScroll;
-        private int episodeHeroFilter;
-        private static readonly Color EpisodeIce = new Color32(0,215,250,255);
 
-        private float EpisodeViewportWidth => Mathf.Max(Width,canvasRect.rect.width/Mathf.Max(.001f,screen.localScale.x));
+        readonly CampaignView core;
+        internal FirstEpisodePart(CampaignView core) => this.core = core;
+        internal const float EpisodeScale = CampaignView.Height / 320f;
+        internal RectTransform episodeBackground, episodeTooltip;
+        internal ScrollRect episodeHeroScroll;
+        internal int episodeHeroFilter;
+        internal static readonly Color EpisodeIce = new Color32(0,215,250,255);
 
-        private RectTransform EpisodeDialog(string type,string frame,float w,float h,bool guided)
+        internal float EpisodeViewportWidth => Mathf.Max(CampaignView.Width,core.canvasRect.rect.width/Mathf.Max(.001f,core.screen.localScale.x));
+
+        internal RectTransform EpisodeDialog(string type,string frame,float w,float h,bool guided)
         {
             // The original dialogs leave the chapter (or last battlefield) visible behind the modal.
-            var behind = episodeBackground && episodeBackground.parent == screen ? episodeBackground : screen;
+            var behind = episodeBackground && episodeBackground.parent == core.screen ? episodeBackground : core.screen;
             float previousScale=behind ? behind.lossyScale.x : 1;
             if (behind)
             {
-                if (behind == screen) screen = null;
-                else behind.SetParent(canvasRect,false);
+                if (behind == core.screen) core.screen = null;
+                else behind.SetParent(core.canvasRect,false);
             }
-            Open(type);
+            core.Open(type);
             if (behind)
             {
                 if(type=="Result" && behind.name=="Battle")
@@ -54,8 +57,8 @@ namespace BattleArena.Presentation
                 var chapterGuide=behind.Find("OpeningIslands/RegionGuide");
                 if(chapterList) chapterList.gameObject.SetActive(type=="Squad" && !guided);
                 if(chapterGuide) chapterGuide.gameObject.SetActive(false);
-                behind.SetParent(screen,false);
-                behind.localScale=Vector3.one*(previousScale/Mathf.Max(.001f,screen.lossyScale.x));
+                behind.SetParent(core.screen,false);
+                behind.localScale=Vector3.one*(previousScale/Mathf.Max(.001f,core.screen.lossyScale.x));
                 var group=behind.GetComponent<CanvasGroup>() ?? behind.gameObject.AddComponent<CanvasGroup>();
                 group.blocksRaycasts=false;
                 group.interactable=false;
@@ -63,22 +66,22 @@ namespace BattleArena.Presentation
             episodeBackground=behind;
             float display=EpisodeViewportWidth;
             // The guided dialog dims both the previous screen and the area outside its focused control.
-            Box(screen,"ModalShade",(Width-display)/2,0,display,Height,new Color(0,0,0,guided?.945f:.82f)).raycastTarget=true;
-            var panel=Area(screen,"EpisodeDialog",(Width-w*EpisodeScale)/2,(Height-h*EpisodeScale)/2,w,h);
+            CampaignView.Box(core.screen,"ModalShade",(CampaignView.Width-display)/2,0,display,CampaignView.Height,new Color(0,0,0,guided?.945f:.82f)).raycastTarget=true;
+            var panel=CampaignView.Area(core.screen,"EpisodeDialog",(CampaignView.Width-w*EpisodeScale)/2,(CampaignView.Height-h*EpisodeScale)/2,w,h);
             panel.localScale=new Vector3(EpisodeScale,EpisodeScale,1);
             panel.gameObject.AddComponent<RectMask2D>();
             EpisodeArt(panel,frame,0,0,w,h);
             return panel;
         }
 
-        private RawImage EpisodeArt(RectTransform p,string key,float x,float y,float w,float h)
-            => Picture(p,key,x,y,w,h,Art("FirstEpisode/"+key));
+        internal RawImage EpisodeArt(RectTransform p,string key,float x,float y,float w,float h)
+            => CampaignView.Picture(p,key,x,y,w,h,core.Art("FirstEpisode/"+key));
 
-        private Text EpisodeModalText(RectTransform p,string name,string value,float x,float y,float w,float h,int size,
+        internal Text EpisodeModalText(RectTransform p,string name,string value,float x,float y,float w,float h,int size,
             TextAnchor align=TextAnchor.MiddleCenter,Color? color=null)
         {
             const float proportion=.86f;
-            var label=Label(p,name,value,x,y,w*3/proportion,h*3,size*3,color??Color.white,align,true);
+            var label=core.Label(p,name,value,x,y,w*3/proportion,h*3,size*3,color??Color.white,align,true);
             label.rectTransform.localScale=new Vector3(proportion/3f,1f/3f,1f);
             label.resizeTextMinSize=Math.Max(12,(int)(size*2.0f));
             var edge=label.gameObject.AddComponent<Outline>();
@@ -87,14 +90,14 @@ namespace BattleArena.Presentation
             return label;
         }
 
-        private Button EpisodeClick(RectTransform p,string id,float x,float y,float w,float h,Action click,bool enabled=true,Graphic face=null)
+        internal Button EpisodeClick(RectTransform p,string id,float x,float y,float w,float h,Action click,bool enabled=true,Graphic face=null)
         {
-            var button=ActionOn(Box(p,id,x,y,w,h,Color.clear),click,enabled);
+            var button=CampaignView.ActionOn(CampaignView.Box(p,id,x,y,w,h,Color.clear),click,enabled);
             if(face) EpisodePressGraphic(button,face);
             return button;
         }
 
-        private static void EpisodePressGraphic(Button button,Graphic face)
+        internal static void EpisodePressGraphic(Button button,Graphic face)
         {
             var tint=button.colors;
             tint.disabledColor=tint.selectedColor=Color.white;
@@ -104,25 +107,27 @@ namespace BattleArena.Presentation
             button.targetGraphic=face;
         }
 
-        private void EpisodeClose(RectTransform p,float x,Action close,bool guided=false)
+        internal void EpisodeClose(RectTransform p,float x,Action close,bool guided=false)
         {
             EpisodeArt(p,guided?"GrayClose":"CloseButton",x,4,25,26);
             EpisodeArt(p,"Cross",x+5,9,15,15);
             EpisodeClick(p,"Close",x,4,25,26,close);
         }
 
+        internal 
         static int VisibleEpisodeStars(int total)
         {
             int stars=Mathf.Clamp(total,0,15);
             return stars==0 ? 0 : 1+(stars-1)%5;
         }
 
+        internal 
         static string EpisodeStarArt(int total,string firstBand) =>
             total>10 ? "TierThreeStar" : total>5 ? "TierTwoStar" : firstBand;
 
-        private RawImage EpisodePortraitCell(RectTransform p,EpisodePortrait hero,float x,float y,float size)
+        internal RawImage EpisodePortraitCell(RectTransform p,EpisodePortrait hero,float x,float y,float size)
         {
-            var portrait=Picture(p,"Portrait"+hero.Id,x,y,size,size,hero.Image,true);
+            var portrait=CampaignView.Picture(p,"Portrait"+hero.Id,x,y,size,size,hero.Image,true);
             EpisodeArt(p,"HeroFrame",x-1,y-1,size+2,size+2);
             int visible=VisibleEpisodeStars(hero.Stars);
             string starArt=EpisodeStarArt(hero.Stars,"SmallStar");
@@ -134,52 +139,52 @@ namespace BattleArena.Presentation
             EpisodeModalText(p,"Level",hero.Level.ToString(),x-badge*.45f,y+size-badge*.77f,badge,badge,
                 Math.Max(5,(int)(badge*.65f)));
             if(hero.Hired) EpisodeArt(p,"Coin",x+size*.74f,y-size*.016f,size*.29f,size*.29f).name="HireCoin";
-            if(hero.Boss) EpisodeModalText(p,"Boss","BOSS",x-2,y-8,size+4,14,12,TextAnchor.MiddleCenter,Gold);
+            if(hero.Boss) EpisodeModalText(p,"Boss","BOSS",x-2,y-8,size+4,14,12,TextAnchor.MiddleCenter,CampaignView.Gold);
             return portrait;
         }
 
-        private void EpisodeTip(RectTransform p,string caption,float x,float y,float w=181,float h=89,bool side=false)
+        internal void EpisodeTip(RectTransform p,string caption,float x,float y,float w=181,float h=89,bool side=false)
         {
             EpisodeArt(p,side?"SideHint":"Hint",x,y,w,h);
             EpisodeModalText(p,"TutorialCaption",caption,x+8,y+4,w-16,h-14,11);
         }
 
-        private void EpisodeFocus(RectTransform p,Rect focus,float w,float h)
+        internal void EpisodeFocus(RectTransform p,Rect focus,float w,float h)
         {
             var shade=new Color(0,0,0,.69f);
             var spot=new Rect(focus.x-focus.width*.46f,focus.y-focus.height*.46f,focus.width*1.92f,focus.height*1.92f);
             spot.xMin=Mathf.Max(0,spot.xMin); spot.yMin=Mathf.Max(0,spot.yMin);
             spot.xMax=Mathf.Min(w,spot.xMax); spot.yMax=Mathf.Min(h,spot.yMax);
             focus=spot;
-            Box(p,"ShadeTop",0,0,w,focus.y,shade);
-            Box(p,"ShadeLeft",0,focus.y,focus.x,focus.height,shade);
-            Box(p,"ShadeRight",focus.xMax,focus.y,w-focus.xMax,focus.height,shade);
-            Box(p,"ShadeBottom",0,focus.yMax,w,h-focus.yMax,shade);
+            CampaignView.Box(p,"ShadeTop",0,0,w,focus.y,shade);
+            CampaignView.Box(p,"ShadeLeft",0,focus.y,focus.x,focus.height,shade);
+            CampaignView.Box(p,"ShadeRight",focus.xMax,focus.y,w-focus.xMax,focus.height,shade);
+            CampaignView.Box(p,"ShadeBottom",0,focus.yMax,w,h-focus.yMax,shade);
             var soft=EpisodeArt(p,"TutorialSpot",focus.x,focus.y,focus.width,focus.height);
             soft.color=new Color(1,1,1,shade.a);
         }
 
-        private RectTransform EpisodeLootArt(RectTransform p,EpisodeTrophy loot,int index,float x,float y,float size)
+        internal RectTransform EpisodeLootArt(RectTransform p,EpisodeTrophy loot,int index,float x,float y,float size)
         {
             float height=size*46f/51;
             var mask=EpisodeArt(p,"ItemMask",x,y,size,height);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
-            Picture(mask.rectTransform,"LootIcon"+index,0,0,size,height,loot.Image,true);
+            CampaignView.Picture(mask.rectTransform,"LootIcon"+index,0,0,size,height,loot.Image,true);
             EpisodeArt(p,"ItemFrame",x,y,size,height);
             if(loot.Scroll) EpisodeArt(p,"ScrollType",x+2,y+3,size*.34f,size*.34f);
             if(loot.Count>1) EpisodeModalText(p,"LootCount",loot.Count.ToString(),x+size*.5f,y+size*.66f,size*.5f,size*.32f,10,TextAnchor.MiddleRight);
             return mask.rectTransform;
         }
 
-        private void EpisodeLoot(RectTransform p,EpisodeTrophy loot,int index,float x,float y,float size,bool describe=false)
+        internal void EpisodeLoot(RectTransform p,EpisodeTrophy loot,int index,float x,float y,float size,bool describe=false)
         {
             EpisodeLootArt(p,loot,index,x,y,size);
             EpisodeClick(p,"Loot"+index,x,y,size,size,()=>
             {
-                if(episodeTooltip) Destroy(episodeTooltip.gameObject);
+                if(episodeTooltip) global::UnityEngine.Object.Destroy(episodeTooltip.gameObject);
                 bool description=describe && !string.IsNullOrWhiteSpace(loot.Description);
                 float width=description?177:144, tipHeight=description?76:51;
-                episodeTooltip=Area(p,"LootDetails",Mathf.Clamp(x+(size-width)/2,5,p.rect.width-width-5),
+                episodeTooltip=CampaignView.Area(p,"LootDetails",Mathf.Clamp(x+(size-width)/2,5,p.rect.width-width-5),
                     Math.Max(3,y-tipHeight),width,tipHeight);
                 // Put the tooltip above sibling trophies as well as its triggering icon.
                 if(p.name.StartsWith("Trophy",StringComparison.Ordinal)) p.SetAsLastSibling();
@@ -187,7 +192,7 @@ namespace BattleArena.Presentation
                 EpisodeModalText(episodeTooltip,"ItemName",loot.Name,7,3,width-14,21,11);
                 EpisodeModalText(episodeTooltip,"Owned","В наличии: "+loot.Owned,6,22,width-12,17,10);
                 if(description) EpisodeModalText(episodeTooltip,"ItemDescription",loot.Description,8,38,width-16,29,10);
-                EpisodeClick(episodeTooltip,"DismissTooltip",0,0,width,tipHeight,()=>Destroy(episodeTooltip.gameObject));
+                EpisodeClick(episodeTooltip,"DismissTooltip",0,0,width,tipHeight,()=>global::UnityEngine.Object.Destroy(episodeTooltip.gameObject));
             });
         }
 
@@ -216,19 +221,19 @@ namespace BattleArena.Presentation
             {
                 float size=e.Boss?45:35;
                 var portrait=EpisodePortraitCell(p,e,x,167-size,size);
-                EpisodeClick(p,"InspectEnemy"+e.Id,x,167-size,size,size,()=>ShowMissionHint(p,portrait.rectTransform,e.Name,null),!tutorial,portrait);
+                EpisodeClick(p,"InspectEnemy"+e.Id,x,167-size,size,size,()=>core.MissionHintsPart.ShowMissionHint(p,portrait.rectTransform,e.Name,null),!tutorial,portrait);
                 x+=size+12;
             }
             EpisodeModalText(p,"TrophyLabel","Трофеи:",18,186,120,15,11,TextAnchor.MiddleLeft);
             for(int i=0;i<drops.Length;i++)
-                MissionLootButton(p,p,drops[i],i,"Loot"+i,19+54*i,200,51,!tutorial);
-            if(stars==3) DrawRaidButtons(p, difficulty, availableEnergy, cost, canAuto, autoReason, auto);
+                core.MissionHintsPart.MissionLootButton(p,p,drops[i],i,"Loot"+i,19+54*i,200,51,!tutorial);
+            if(stars==3) core.CampaignRaidView.DrawRaidButtons(p, difficulty, availableEnergy, cost, canAuto, autoReason, auto);
             else
             {
                 EpisodeModalText(p,"AutoLabel","Соберите",19,269,61,22,10,TextAnchor.MiddleRight);
                 for(int i=0;i<3;i++) EpisodeArt(p,"BigStar",81+i*16,273,14,14);
                 EpisodeModalText(p,"AutoCondition","чтобы открыть автобой.",129,269,128,22,10,TextAnchor.MiddleLeft);
-                EpisodeClick(p,"StageAutoHelp",14,267,247,26,()=>RaidHelp(p,"Автобои доступны для эпизодов пройденых на ★★★, в автобое сражение происходит мгновенно победой вашего отряда."));
+                EpisodeClick(p,"StageAutoHelp",14,267,247,26,()=>core.CampaignRaidView.RaidHelp(p,"Автобои доступны для эпизодов пройденых на ★★★, в автобое сражение происходит мгновенно победой вашего отряда."));
             }
             var chooseFace=EpisodeArt(p,"FightButton",267,260,80,40);
             EpisodeArt(p,"Blades",295,270,25,21);
@@ -267,7 +272,7 @@ namespace BattleArena.Presentation
             }
             EpisodeArt(p,"Power",9,240,13,17);
             var powerText=EpisodeModalText(p,"PowerValue",power,23,238,62,20,11,TextAnchor.MiddleLeft,
-                availableSlots.HasValue?Color.white:Gold);
+                availableSlots.HasValue?Color.white:CampaignView.Gold);
             int percentAt=power.IndexOf(" (",StringComparison.Ordinal);
             if(availableSlots.HasValue && percentAt>=0 && power.EndsWith("%)",StringComparison.Ordinal) &&
                 int.TryParse(power.Substring(percentAt+2,power.Length-percentAt-4),out int percent))
@@ -278,21 +283,21 @@ namespace BattleArena.Presentation
                 powerText.text=power.Substring(0,percentAt+1)+"<color=#"+ColorUtility.ToHtmlStringRGB(tint)+">"+
                     power.Substring(percentAt+1)+"</color>";
             }
-            if (hire!=null) DrawCampaignHireButton(p,hire,canHire);
-            DrawSquadPetSlot(p,pet,required<0);
+            if (hire!=null) core.CampaignHireView.DrawCampaignHireButton(p,hire,canHire);
+            core.CampaignSquadPetsView.DrawSquadPetSlot(p,pet,required<0);
             var available=roster.Where(h=>filter==0||h.Role==filter).ToArray();
             Rect focus=new Rect(385,262,83,45);
             int listTop=opponents==null?32:77;
             if(opponents!=null)
             {
-                EpisodeModalText(p,"Opponents","Противники",104,38,170,32,12,TextAnchor.MiddleLeft,Gold);
+                EpisodeModalText(p,"Opponents","Противники",104,38,170,32,12,TextAnchor.MiddleLeft,CampaignView.Gold);
                 for(int i=0;i<opponents.Length;i++) {
                     float x=283+34*i;
-                    Picture(p,"Opponent"+i,x,37,31,31,opponents[i].Portrait,true);
+                    CampaignView.Picture(p,"Opponent"+i,x,37,31,31,opponents[i].Portrait,true);
                     EpisodeArt(p,"HeroFrame",x-1,36,33,33);
                 }
             }
-            var area=Scroll(p,"Heroes",98,listTop,372,249-listTop,Math.Max(249-listTop,((available.Length+5)/6)*57));
+            var area=core.Scroll(p,"Heroes",98,listTop,372,249-listTop,Math.Max(249-listTop,((available.Length+5)/6)*57));
             episodeHeroScroll=area;
             episodeHeroFilter=filter;
             for(int i=0;i<available.Length;i++)
@@ -302,7 +307,7 @@ namespace BattleArena.Presentation
                 var portrait=EpisodePortraitCell(area.content,h,x,y,42);
                 if(chosen.Contains(h.Id))
                 {
-                    Box(area.content,"ChosenShade",x,y,42,42,new Color(0,0,0,.32f));
+                    CampaignView.Box(area.content,"ChosenShade",x,y,42,42,new Color(0,0,0,.32f));
                     EpisodeArt(area.content,"Chosen",x+22,y+21,32,25);
                 }
                 EpisodeClick(area.content,"Hero"+h.Id,x-3,y-2,52,52,()=>toggle(h.Id),required<0||required==h.Id,portrait);
@@ -343,7 +348,7 @@ namespace BattleArena.Presentation
                 EpisodePortraitCell(p,team[i],x+4,86,60);
                 EpisodeArt(p,"ExperienceBar",x+3,154,62,13);
                 // The original progress skin retains a rounded leading cap even at 0 XP.
-                Box(p,"ExperienceFill",x+5,156,10+48*team[i].Experience,8,EnergyBlue);
+                CampaignView.Box(p,"ExperienceFill",x+5,156,10+48*team[i].Experience,8,CampaignView.EnergyBlue);
                 if(heroXp>0 && !team[i].Hired) EpisodeModalText(p,"HeroExperience","Опыт: +"+heroXp,x-2,167,72,14,10);
             }
             EpisodeModalText(p,"TrophyLabel","Трофеи:",80,189,320,16,12);
@@ -351,14 +356,14 @@ namespace BattleArena.Presentation
             var reveals=new CanvasGroup[items.Length];
             for(int i=0;i<items.Length;i++)
             {
-                var itemLayer=Area(p,"Trophy"+i,0,0,480,320);
+                var itemLayer=CampaignView.Area(p,"Trophy"+i,0,0,480,320);
                 reveals[i]=itemLayer.gameObject.AddComponent<CanvasGroup>();
                 reveals[i].alpha=0;
                 EpisodeLoot(itemLayer,items[i],i,(480-items.Length*step)/2+i*step,210,Mathf.Min(51,step-2));
             }
             if(items.Length==0) EpisodeModalText(p,"NoLoot","Нет трофеев",80,215,320,39,12);
             float pos=20;
-            var wallet=Area(p,"SettledRewards",0,0,480,320);
+            var wallet=CampaignView.Area(p,"SettledRewards",0,0,480,320);
             if(gold>0){EpisodeModalText(wallet,"Gold","+"+gold,pos,280,54,25,12,TextAnchor.MiddleRight); EpisodeArt(wallet,"Coin",pos+56,284,18,18); pos+=85;}
             if(teamXp>0){EpisodeModalText(wallet,"TeamXP","+"+teamXp,pos,280,45,25,12,TextAnchor.MiddleRight); EpisodeArt(wallet,"Experience",pos+47,284,18,18); pos+=80;}
             if(energy>0){EpisodeModalText(wallet,"EnergyReturn","+"+energy,pos,280,40,25,12,TextAnchor.MiddleRight); EpisodeArt(wallet,"Energy",pos+43,284,18,18);}
@@ -372,10 +377,10 @@ namespace BattleArena.Presentation
             var face=EpisodeArt(p,"DisabledFight",347,279,118,28);
             EpisodeModalText(p,"NextLabel","Далее",347,279,118,28,10);
             var confirm=EpisodeClick(p,"Next",347,279,118,28,next,false,face);
-            StartCoroutine(RevealEpisodeRewards(p,reveals,wallet,face,confirm,tutorial,step));
+            core.StartCoroutine(RevealEpisodeRewards(p,reveals,wallet,face,confirm,tutorial,step));
         }
 
-        private IEnumerator RevealEpisodeRewards(RectTransform panel,CanvasGroup[] rewards,RectTransform wallet,
+        internal IEnumerator RevealEpisodeRewards(RectTransform panel,CanvasGroup[] rewards,RectTransform wallet,
             RawImage face,Button confirm,bool tutorial,float step)
         {
             var flare=EpisodeArt(panel,"LootGlow",0,200,71,67);
@@ -394,9 +399,9 @@ namespace BattleArena.Presentation
                 yield return null;
             }
             if(!panel || !panel.gameObject.activeInHierarchy) yield break;
-            Destroy(flare.gameObject);
+            global::UnityEngine.Object.Destroy(flare.gameObject);
             wallet.gameObject.SetActive(true);
-            face.texture=Art("FirstEpisode/GoldButton");
+            face.texture=core.Art("FirstEpisode/GoldButton");
             confirm.interactable=true;
             if(!tutorial) yield break;
             yield return new WaitForSecondsRealtime(.85f);
@@ -409,31 +414,31 @@ namespace BattleArena.Presentation
         public void ShowEpisodeEquipmentHint(Action equip,EpisodeTrophy[] earned=null,int gold=0)
         {
             // Anchor to the real chapter's Heroes entry: it can move when the map layout changes.
-            var target=screen.Find("Collection") as RectTransform;
-            if(!target) target=screen.Find("OpeningIslands/Collection") as RectTransform;
-            if(!target) target=screen.Find("ChapterHeroes") as RectTransform;
+            var target=core.screen.Find("Collection") as RectTransform;
+            if(!target) target=core.screen.Find("OpeningIslands/Collection") as RectTransform;
+            if(!target) target=core.screen.Find("ChapterHeroes") as RectTransform;
             if(!target) return;
             var corners=new Vector3[4];
             target.GetWorldCorners(corners);
-            var top=screen.InverseTransformPoint(corners[1]);
-            var bottom=screen.InverseTransformPoint(corners[3]);
-            var focus=new Rect(top.x+Width/2,Height/2-top.y,bottom.x-top.x,top.y-bottom.y);
-            float display=EpisodeViewportWidth,left=(Width-display)/2;
+            var top=core.screen.InverseTransformPoint(corners[1]);
+            var bottom=core.screen.InverseTransformPoint(corners[3]);
+            var focus=new Rect(top.x+CampaignView.Width/2,CampaignView.Height/2-top.y,bottom.x-top.x,top.y-bottom.y);
+            float display=EpisodeViewportWidth,left=(CampaignView.Width-display)/2;
             focus.x-=left;
-            var overlay=Area(screen,"FirstEquipmentGuide",left,0,display,Height);
-            Box(overlay,"InputShield",0,0,display,Height,Color.clear).raycastTarget=true;
-            EpisodeFocus(overlay,focus,display,Height);
-            var bubble=Area(overlay,"Hint",focus.x,focus.y-204,181,89);
+            var overlay=CampaignView.Area(core.screen,"FirstEquipmentGuide",left,0,display,CampaignView.Height);
+            CampaignView.Box(overlay,"InputShield",0,0,display,CampaignView.Height,Color.clear).raycastTarget=true;
+            EpisodeFocus(overlay,focus,display,CampaignView.Height);
+            var bubble=CampaignView.Area(overlay,"Hint",focus.x,focus.y-204,181,89);
             bubble.localScale=new Vector3(2.2f,2.2f,1);
             EpisodeTip(bubble,"Давайте посмотрим, как экипировать героя!",0,0);
             EpisodeArt(overlay,"TutorialHand",focus.xMax-31,focus.y-7,58,66);
             EpisodeClick(overlay,"EpisodeHeroes",focus.x,focus.y,focus.width,focus.height,equip);
-            if(earned!=null && earned.Length>0) StartCoroutine(EpisodeMapRewardFlight(overlay,earned,gold));
+            if(earned!=null && earned.Length>0) core.StartCoroutine(EpisodeMapRewardFlight(overlay,earned,gold));
         }
 
-        private IEnumerator EpisodeMapRewardFlight(RectTransform overlay,EpisodeTrophy[] loot,int gold)
+        internal IEnumerator EpisodeMapRewardFlight(RectTransform overlay,EpisodeTrophy[] loot,int gold)
         {
-            var wallet=screen.Find("OpeningIslands/ReturnWallet") as RectTransform;
+            var wallet=core.screen.Find("OpeningIslands/ReturnWallet") as RectTransform;
             var balance=wallet ? wallet.Find("GoldBalance")?.GetComponent<Text>() : null;
             long finish=0;
             if(gold>0 && balance && long.TryParse(balance.text,out finish))
@@ -444,18 +449,18 @@ namespace BattleArena.Presentation
             var sprites=new RectTransform[loot.Length+(gold>0?1:0)];
             for(int i=0;i<loot.Length;i++)
             {
-                var token=Area(overlay,"EarnedItem"+i,0,0,58,52);
+                var token=CampaignView.Area(overlay,"EarnedItem"+i,0,0,58,52);
                 var mask=EpisodeArt(token,"ItemMask",0,0,58,52);
                 mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
-                Picture(mask.rectTransform,"Item",0,0,58,52,loot[i].Image,true);
+                CampaignView.Picture(mask.rectTransform,"Item",0,0,58,52,loot[i].Image,true);
                 EpisodeArt(token,"ItemFrame",0,0,58,52);
                 if(loot[i].Scroll) EpisodeArt(token,"ScrollType",3,4,19,19);
                 sprites[i]=token;
             }
             if(gold>0)
             {
-                sprites[loot.Length]=Area(overlay,"EarnedGold",0,0,134,48);
-                EpisodeModalText(sprites[loot.Length],"Value","+"+gold,0,0,87,44,25,TextAnchor.MiddleRight,Gold);
+                sprites[loot.Length]=CampaignView.Area(overlay,"EarnedGold",0,0,134,48);
+                EpisodeModalText(sprites[loot.Length],"Value","+"+gold,0,0,87,44,25,TextAnchor.MiddleRight,CampaignView.Gold);
                 EpisodeArt(sprites[loot.Length],"Coin",91,2,37,37);
             }
             float start=Time.unscaledTime;
@@ -466,15 +471,15 @@ namespace BattleArena.Presentation
                 for(int i=0;i<sprites.Length;i++)
                 {
                     float t=Mathf.Clamp01((age-.055f*i)/.72f);
-                    var source=new Vector2(Width*.5f+(i-(sprites.Length-1)*.5f)*60,-Height*.54f);
-                    var goal=i==loot.Length ? new Vector2(112,-18) : new Vector2(220,-Height+70);
+                    var source=new Vector2(CampaignView.Width*.5f+(i-(sprites.Length-1)*.5f)*60,-CampaignView.Height*.54f);
+                    var goal=i==loot.Length ? new Vector2(112,-18) : new Vector2(220,-CampaignView.Height+70);
                     sprites[i].anchoredPosition=Vector2.LerpUnclamped(source,goal,t*t)+Vector2.up*(112*Mathf.Sin(Mathf.PI*t));
                     sprites[i].localScale=Vector3.one*(1-.42f*t);
                 }
                 if(age>.72f+.055f*sprites.Length) break;
                 yield return null;
             }
-            foreach(var sprite in sprites) if(sprite) Destroy(sprite.gameObject);
+            foreach(var sprite in sprites) if(sprite) global::UnityEngine.Object.Destroy(sprite.gameObject);
             if(wallet) wallet.gameObject.SetActive(false);
         }
     }

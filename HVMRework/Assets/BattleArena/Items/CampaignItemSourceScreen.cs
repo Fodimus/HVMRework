@@ -70,7 +70,7 @@ namespace BattleArena
                     Reward=string.Join("\n", new[]{first,repeat}.Where(t => t.Length > 0)),
                     Unlocked=progress.IsUnlocked(level) };
             }).ToArray();
-            view.ShowEquipmentSources(ProfileText(), item.Name, ItemIcon(item), profile.GetItemCount(item.Id), rows,
+            view.EquipmentSourcesView.ShowEquipmentSources(ProfileText(), item.Name, ItemIcon(item), profile.GetItemCount(item.Id), rows,
                 sourcePage, pages, delta => { sourcePage += delta; ShowItemSources(); }, id =>
                 {
                     if (current != Screen.ItemSources || !rows.Any(r => r.Id == id && r.Unlocked)) return;

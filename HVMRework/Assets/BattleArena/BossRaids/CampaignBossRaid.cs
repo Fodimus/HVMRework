@@ -14,8 +14,8 @@ namespace BattleArena
     {
         void BindBossRaid()
         {
-            view.BossRaidRequested += ShowBossRaid;
-            view.BossRaidStageSelected += ShowBossRaidSquad;
+            view.BossRaidView.BossRaidRequested += ShowBossRaid;
+            view.BossRaidView.BossRaidStageSelected += ShowBossRaidSquad;
         }
 
         void ShowBossRaid()
@@ -29,7 +29,7 @@ namespace BattleArena
                 Eligible = catalog.CanEnter(p.teamLevel, raid), Energy = p.energy
             }).ToArray();
             string requestId = Guid.NewGuid().ToString("N");
-            view.ShowBossRaids(ProfileText(), cards, p.BossRaidChestCount(4), p.BossRaidChestCount(5),
+            view.BossRaidView.ShowBossRaids(ProfileText(), cards, p.BossRaidChestCount(4), p.BossRaidChestCount(5),
                 type => OpenRaidChest(type,requestId), p.LastBossRaidChestReceipt == null ? null :
                     () => ShowRaidChestLoot(progress.Profile.LastBossRaidChestReceipt));
         }
@@ -44,7 +44,7 @@ namespace BattleArena
         void ShowRaidChestLoot(BossRaidChestReceipt receipt)
         {
             current = Screen.BossRaidChest;
-            view.ShowRaidChestLoot(ProfileText(),receipt.chestId,progress.Profile.gems,ChestLootRows(receipt.rewards),ShowBossRaid);
+            view.BossRaidView.ShowRaidChestLoot(ProfileText(),receipt.chestId,progress.Profile.gems,ChestLootRows(receipt.rewards),ShowBossRaid);
         }
 
         RaidLootRow[] ChestLootRows(IEnumerable<BossRaidChestReward> rewards)
@@ -79,7 +79,7 @@ namespace BattleArena
             stage = raid.Battle;
             current = Screen.BossRaidSquad;
             var p = progress.Profile;
-            view.ShowSquad(new SquadPage { StageName = $"{stage.Name} · уровень {raid.Level}", Profile = ProfileText(), Capacity = 5,
+            view.CampaignMenuView.ShowSquad(new SquadPage { StageName = $"{stage.Name} · уровень {raid.Level}", Profile = ProfileText(), Capacity = 5,
                 Boss = ArenaCard(raid.BossUnitId, raid.Level), Fighters = SquadCards(p), CanFight = p.team.Length > 0 && p.energy >= stage.EnergyCost });
         }
 
@@ -99,7 +99,7 @@ namespace BattleArena
             if (won && rewardSound) sound.PlayOneShot(rewardSound, .5f);
             var reward = won ? $"{BossRaidStage.ChestDisplayName(prize.ChestKey)} × 1   ·   Золото +{prize.Gold}\n" +
                 $"Опыт каждого героя +{prize.ExperiencePerHero}" : $"Энергия потрачена: {stage.EnergyCost}";
-            view.ShowResult(new ResultPage { Victory = won, StageName = stage.Name,
+            view.CampaignMenuView.ShowResult(new ResultPage { Victory = won, StageName = stage.Name,
                 Summary = $"Волна {battle.WaveNumber} из {battle.WaveCount}", Reward = reward, BackText = "К боссам" });
         }
     }

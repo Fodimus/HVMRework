@@ -37,7 +37,7 @@ namespace BattleArena
                 choosingRelic = chosen;
                 var heroes = p.heroes.Where(h => chosen.tag=="any" || fighters.TryGetFighter(h.unitId,out var f) && f.HasTag(chosen.tag))
                     .OrderByDescending(h => h.level).ThenBy(h => h.unitId).ToArray();
-                view.ShowRelicRecipients(chosen, heroes, HeroName, Portrait,
+                view.HeroRelicBagView.ShowRelicRecipients(chosen, heroes, HeroName, Portrait,
                     p.EquippedRelic,(id,slot)=>p.RelicEquipIssue(chosen,id,slot),(id,slot)=>
                     {
                         if(slot==0){Move(id);return;}
@@ -48,7 +48,7 @@ namespace BattleArena
                         },error=>ShowBagRelics(chosen,error));
                     },()=>ShowBagRelics(chosen));
             }
-            view.ShowRelicInventory(rows, chosen, row => ShowBagRelics(row), HeroName, Portrait,
+            view.HeroRelicBagView.ShowRelicInventory(rows, chosen, row => ShowBagRelics(row), HeroName, Portrait,
                 Choose, () =>
                 {
                     if(chosen.slot==0) Move(0);
@@ -77,7 +77,7 @@ namespace BattleArena
         void ConfirmSocket(HeroRelicStack item,bool installing,Action cancel,Action commit,Action<string> reportError)
         {
             OpenRelicWindow(cancel);
-            view.ShowSocketConfirm(item,installing,()=>
+            view.HeroRelicSocketView.ShowSocketConfirm(item,installing,()=>
             {
                 windowOrigins.Forget(Screen.RelicWindow);
                 try {commit();}
@@ -100,7 +100,7 @@ namespace BattleArena
                     .Where(r=>r!=null && r.heroId==0 && r.count>0).OrderBy(r=>p.RelicEquipIssue(r,heroId,slot)!=null)
                     .ThenBy(r=>r.Name).ThenBy(r=>r.variantId).ToArray();
                 OpenRelicWindow(slot==0 && relic==null ? origin : Redraw);
-                view.ShowSocketCandidates(fighters.TryGetFighter(heroId,out var fighter)?fighter.DisplayName:"Герой",stock,
+                view.HeroRelicSocketView.ShowSocketCandidates(fighters.TryGetFighter(heroId,out var fighter)?fighter.DisplayName:"Герой",stock,
                     item=>p.RelicEquipIssue(item,heroId,slot),item=>
                     {
                         if(slot==0)
@@ -115,7 +115,7 @@ namespace BattleArena
             if(slot==0)
             {
                 if(relic==null) Select();
-                else view.ShowPrimaryRelic(relic,()=>
+                else view.HeroRelicSocketView.ShowPrimaryRelic(relic,()=>
                 {
                     try {progress.MoveHeroRelic(relic,0,revision);Back();}
                     catch(InvalidOperationException e){ShowError(e);}
@@ -125,7 +125,7 @@ namespace BattleArena
             var catalog=ItemCatalog.Load();
             var cores=Enumerable.Range(7105,3).Select(id=>
                 (catalog.TryGetItem(id,out var core)?core.Name:"Ядро реликвии",p.GetItemCount(id))).ToArray();
-            view.ShowSocketSetup(slot,hero.RelicSocketQuality(slot),relic,p.relicSocketCoins,cores,Select,
+            view.HeroRelicSocketView.ShowSocketSetup(slot,hero.RelicSocketQuality(slot),relic,p.relicSocketCoins,cores,Select,
                 ()=>ConfirmSocket(relic,false,Redraw,()=>{progress.RemoveSocketRelic(relic,revision);Redraw();},Failure),
                 Back,notice);
         }

@@ -15,31 +15,31 @@ namespace BattleArena
 
         void BindBag()
         {
-            view.BagRequested += () =>
+            view.BagSaleView.BagRequested += () =>
             {
                 RememberWindowOrigin(Screen.Bag);
-                view.ResetBagPosition();
+                view.BagSaleView.ResetBagPosition();
                 bagTab = InventoryCategory.Equipment;
                 ShowBag(0);
             };
-            view.BagTabRequested += tab =>
+            view.BagSaleView.BagTabRequested += tab =>
             {
                 if (current != Screen.Bag || tab == bagTab) return;
                 bagTab = tab;
                 ShowBag(0);
             };
-            view.BagSelected += id => selectedBagItem = id;
-            view.BagPotionRequested += id => ShowBagPotion(id,false);
-            view.BagFragmentsRequested += ShowBagFragments;
-            view.QuantumHeroesRequested += ShowQuantumHeroes;
-            view.BagSaleRequested += id =>
+            view.BagSaleView.BagSelected += id => selectedBagItem = id;
+            view.BagSaleView.BagPotionRequested += id => ShowBagPotion(id,false);
+            view.BagSaleView.BagFragmentsRequested += ShowBagFragments;
+            view.BagQuantumView.QuantumHeroesRequested += ShowQuantumHeroes;
+            view.BagSaleView.BagSaleRequested += id =>
             {
                 var quote = progress.GetBagSale(id);
                 if (quote.Unavailable != null) { ShowBag(id, quote.Unavailable); return; }
                 current = Screen.ItemSale;
-                view.ShowBagSale(ProfileText(), quote, ItemIcon(quote.Item));
+                view.BagSaleView.ShowBagSale(ProfileText(), quote, ItemIcon(quote.Item));
             };
-            view.BagSaleConfirmed += (quote, quantity) =>
+            view.BagSaleView.BagSaleConfirmed += (quote, quantity) =>
             {
                 if (current != Screen.ItemSale) return;
                 string note;
@@ -102,16 +102,16 @@ namespace BattleArena
                 }
                 catch (InvalidOperationException error) { progress.GetBagSale(itemId); return error.Message; }
             }
-            view.ShowBagPotion(ProfileText(),stack.Item.Name,ItemIcon(stack.Item),pets,recipients,
+            view.BagPotionView.ShowBagPotion(ProfileText(),stack.Item.Name,ItemIcon(stack.Item),pets,recipients,
                 ()=>progress.Profile.GetItemCount(itemId),Read,Use,tab=>ShowBagPotion(itemId,tab));
         }
 
         void ShowBag(int id, string notice = null)
         {
-            view.BagRelicsUnlocked = progress.Profile.HeroRelicsAvailable;
+            view.BagSaleView.BagRelicsUnlocked = progress.Profile.HeroRelicsAvailable;
             if (bagTab == InventoryCategory.Relics)
             {
-                if (view.BagRelicsUnlocked) { ShowBagRelics(null, notice); return; }
+                if (view.BagSaleView.BagRelicsUnlocked) { ShowBagRelics(null, notice); return; }
                 bagTab = InventoryCategory.Equipment;
             }
             if (bagTab == InventoryCategory.Runes) { ShowBagRunes(notice); return; }
@@ -119,7 +119,7 @@ namespace BattleArena
             var selected = items.FirstOrDefault(i => i.ItemId == id) ?? items.FirstOrDefault();
             selectedBagItem = selected?.ItemId ?? 0;
             current = Screen.Bag;
-            view.ShowBag(bagTab, items, selected, ItemIcon, notice,
+            view.BagSaleView.ShowBag(bagTab, items, selected, ItemIcon, notice,
                 itemId => EquipmentCraftingCatalog.Load().TryGetFragmentRecipe(itemId, out _));
         }
 
@@ -131,7 +131,7 @@ namespace BattleArena
             if (!catalog.TryGetItem(fragmentId, out var fragment) || !catalog.TryGetItem(recipe.ItemId, out var product)) return;
             var quote = progress.GetCraftingQuote(recipe.ItemId);
             current = Screen.BagFragments;
-            view.ShowBagFragments(fragment, product, ItemIcon, quote, quantity =>
+            view.BagFragmentsView.ShowBagFragments(fragment, product, ItemIcon, quote, quantity =>
             {
                 if (current != Screen.BagFragments) return;
                 try

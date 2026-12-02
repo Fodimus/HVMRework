@@ -26,7 +26,7 @@ namespace BattleArena
         {
             var origin=dungeonQuestOrigin;
             dungeonQuestOrigin=null;
-            if (origin==Screen.Quests) ShowDailyQuests("",view.LastQuestPosition);
+            if (origin==Screen.Quests) ShowDailyQuests("",view.QuestView.LastQuestPosition);
             else if (origin==Screen.IntroQuests) ShowIntroQuests(introGroup);
             else ShowCity();
         }
@@ -42,7 +42,7 @@ namespace BattleArena
                 Id=q.Id, Title=q.Title, Requirement=q.Claimable?q.Description:q.RequirementText, Reward=q.RewardText,
                 Claimable=q.Claimable, Claimed=q.Claimed
             }).ToArray();
-            view.ShowQuests(ProfileText(),cards,message,scrollPosition,progress.Profile.gems);
+            view.QuestView.ShowQuests(ProfileText(),cards,message,scrollPosition,progress.Profile.gems);
         }
 
         void SelectQuestTab(bool daily)
@@ -67,14 +67,14 @@ namespace BattleArena
                 CanVisitArena=status.Quest.Id == Quests.DailyQuestCatalog.ArenaBattles && !status.Claimed && !status.Claimable
             }).ToArray();
             var board = progress.GetDailyChestBoard();
-            view.ShowQuests(ProfileText(),cards,notice,scrollPosition,progress.Profile.gems,true,dailyJournalDay,board);
+            view.QuestView.ShowQuests(ProfileText(),cards,notice,scrollPosition,progress.Profile.gems,true,dailyJournalDay,board);
         }
 
         void VisitDailyObjective(int id)
         {
             if (current != Screen.Quests || !dailyQuestTab) return;
             if (dailyJournalDay != Progression.CampaignProgress.CurrentQuestDay) { ShowDailyQuests(""); return; }
-            if (Progression.CampaignProgress.Pending(progress.Profile)) { ShowDailyQuests("Сначала завершите текущий бой.",view.LastQuestPosition); return; }
+            if (Progression.CampaignProgress.Pending(progress.Profile)) { ShowDailyQuests("Сначала завершите текущий бой.",view.QuestView.LastQuestPosition); return; }
             if (id == DailyQuestCatalog.DungeonBattles) { OpenQuestDungeon(Screen.Quests); return; }
             if (id == DailyQuestCatalog.EnchantEquipment) { OpenEnchanting(Screen.Quests); return; }
             if (id == DailyQuestCatalog.WorkshopChests) { OpenWorkshop(true); return; }
@@ -107,10 +107,10 @@ namespace BattleArena
             {
                 var receipt = progress.ClaimDailyChest(slot,day);
                 current = Screen.DailyChestLoot;
-                view.ShowDailyChestLoot(ProfileText(),receipt.chestId,progress.Profile.gems,ChestLootRows(receipt.rewards),
-                    () => ShowDailyQuests("",view.LastQuestPosition));
+                view.BossRaidView.ShowDailyChestLoot(ProfileText(),receipt.chestId,progress.Profile.gems,ChestLootRows(receipt.rewards),
+                    () => ShowDailyQuests("",view.QuestView.LastQuestPosition));
             }
-            catch (InvalidOperationException e) { ShowDailyQuests(e.Message,view.LastQuestPosition); }
+            catch (InvalidOperationException e) { ShowDailyQuests(e.Message,view.QuestView.LastQuestPosition); }
             catch (Exception e) { ShowError(e); }
         }
 
@@ -127,7 +127,7 @@ namespace BattleArena
                     returnToDailyAfterReward = true;
                     ShowTeamReward(reward);
                 }
-                else ShowDailyQuests(dailyQuestReceipt,view.LastQuestPosition);
+                else ShowDailyQuests(dailyQuestReceipt,view.QuestView.LastQuestPosition);
             }
             catch (InvalidOperationException e) { ShowDailyQuests(e.Message); }
             catch (Exception e) { ShowError(e); }
@@ -140,9 +140,9 @@ namespace BattleArena
             {
                 var claimed = progress.ClaimCampaignQuest(id);
                 if (id==40001 && OpenEarnedReward()) return;
-                ShowQuests("Получено · " + claimed.RewardText, view.LastQuestPosition);
+                ShowQuests("Получено · " + claimed.RewardText, view.QuestView.LastQuestPosition);
             }
-            catch (InvalidOperationException e) { ShowQuests(e.Message, view.LastQuestPosition); }
+            catch (InvalidOperationException e) { ShowQuests(e.Message, view.QuestView.LastQuestPosition); }
             catch (Exception e) { ShowError(e); }
         }
 
@@ -166,7 +166,7 @@ namespace BattleArena
             {
                 RememberWindowOrigin(Screen.Collection, ReturnToMap);
                 collectionFilter="";
-                view.ResetRosterPosition();
+                view.CollectionRosterView.ResetRosterPosition();
                 ShowHeroRoster();
                 return true;
             }
@@ -178,7 +178,7 @@ namespace BattleArena
             current=Screen.TeamReward;
             campaign.TryGetTeamLevel(reward.SourceLevel,out var oldLevel);
             campaign.TryGetTeamLevel(reward.Level,out var newLevel);
-            view.ShowTeamReward(ProfileText(),reward.Level,oldLevel.MaxHeroLevel,newLevel.MaxHeroLevel,
+            view.QuestView.ShowTeamReward(ProfileText(),reward.Level,oldLevel.MaxHeroLevel,newLevel.MaxHeroLevel,
                 oldLevel.MaxEnergy,newLevel.MaxEnergy,reward.RewardText);
         }
 

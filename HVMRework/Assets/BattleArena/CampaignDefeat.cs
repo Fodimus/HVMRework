@@ -12,7 +12,7 @@ namespace BattleArena
         {
             string heading=battle.Status==BattleStatus.Draw?"Ничья":battle.RemainingSeconds<=0?"Время вышло":"Поражение";
             var advice=progress.DefeatSuggestions(progress.Profile.pets?.activePetId??0,CanFarmEquipmentItem);
-            view.ShowEpisodeDefeat(heading,advice,OpenDefeatSuggestion,Back);
+            view.DefeatPart.ShowEpisodeDefeat(heading,advice,OpenDefeatSuggestion,Back);
         }
 
         bool CanFarmEquipmentItem(int itemId)

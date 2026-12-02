@@ -49,7 +49,7 @@ namespace BattleArena
                 failed=true;
                 arenaNotice=e is HttpRequestException || e is TaskCanceledException ?
                     "Нет связи с тестовым сервером. Ожидаем подключения." : e.Message;
-                if(arenaWaiting && !tournamentOpen) view.SetArenaSearchError(arenaNotice);
+                if(arenaWaiting && !tournamentOpen) view.ArenaMatchSearchView.SetArenaSearchError(arenaNotice);
             }
             finally
             {
@@ -135,7 +135,7 @@ namespace BattleArena
             if(joining || queue.status=="queued") arenaSearchUnrated=joining?!rated:queue.mode=="unrated";
             arenaWaiting=queue.status=="queued";
             if(!arenaWaiting) arenaCancelPending=false;
-            view.SetArenaSearchError("");
+            view.ArenaMatchSearchView.SetArenaSearchError("");
             arenaNotice=!arenaWaiting ? "" : queue.mode=="unrated" ?
                 "Идёт поиск соперника для боя без рейтинга…" : "Идёт поиск соперника для рейтингового боя…";
             lastFinishedMatch=null;
@@ -157,13 +157,13 @@ namespace BattleArena
                 try
                 {
                     var self=packet.players[seat].badge==null?ArenaSearchSelf():ArenaMatchParticipant(packet.players[seat]);
-                    view.ShowArenaMatchSearch(self,arenaSearchUnrated);
+                    view.ArenaMatchSearchView.ShowArenaMatchSearch(self,arenaSearchUnrated);
                     if(!wasWaiting) await Task.Delay(900);
                     if(!InArena(generation)) return;
-                    view.ShowArenaOpponentFound(self,ArenaMatchParticipant(packet.players[1-seat]));
+                    view.ArenaMatchSearchView.ShowArenaOpponentFound(self,ArenaMatchParticipant(packet.players[1-seat]));
                     await Task.Delay(800);
                     if(!InArena(generation)) return;
-                    view.ExitArenaMatchSearch();
+                    view.ArenaMatchSearchView.ExitArenaMatchSearch();
                     await Task.Delay(500);
                     if(!InArena(generation)) return;
                 }
@@ -313,7 +313,7 @@ namespace BattleArena
             current=Screen.ArenaResult;
             var self=packet.players[arenaSeat];
             var rival=packet.players[1-arenaSeat];
-            view.ShowArenaOutcome((tournamentOpen ? $"Турнир · этап {replayRound?.phase ?? cup.phase} · " : "Арена · ")+rival.displayName,
+            view.ArenaView.ShowArenaOutcome((tournamentOpen ? $"Турнир · этап {replayRound?.phase ?? cup.phase} · " : "Арена · ")+rival.displayName,
                 outcome,details,tournamentOpen,self.heroes.Select(h=>ArenaCard(h.unitId,h.level)).ToArray(),
                 rival.heroes.Select(h=>ArenaCard(h.unitId,h.level)).ToArray(),self.displayName);
         }

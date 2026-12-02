@@ -22,12 +22,12 @@ namespace BattleArena
                 {
                     current=Screen.World;
                     DrawWorldMap();
-                    view.HighlightCampaignChapter(chapter,()=>{ if(current==Screen.World) SelectWorldChapter(chapter); });
+                    view.ChapterNoticesPart.HighlightCampaignChapter(chapter,()=>{ if(current==Screen.World) SelectWorldChapter(chapter); });
                 }
                 else dismissed();
             }
             dismissChapterNotice=()=>Close(false);
-            view.ShowChapterAnnouncement(chapter,dismissChapterNotice,()=>Close(true));
+            view.ChapterNoticesPart.ShowChapterAnnouncement(chapter,dismissChapterNotice,()=>Close(true));
             return true;
         }
 

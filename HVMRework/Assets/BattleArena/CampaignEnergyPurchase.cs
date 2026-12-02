@@ -12,7 +12,7 @@ namespace BattleArena
         {
             displayedEnergyOffer = progress.GetEnergyPurchase();
             current = Screen.EnergyPurchase;
-            view.ShowEnergyPurchase(ProfileText(), displayedEnergyOffer, notice);
+            view.EnergyPurchaseView.ShowEnergyPurchase(ProfileText(), displayedEnergyOffer, notice);
             displayedEnergySecond = -1;
             UpdateEnergyPurchaseClock();
         }
@@ -39,7 +39,7 @@ namespace BattleArena
                 ShowEnergyPurchase("");
                 return;
             }
-            view.UpdateEnergyClock(displayedEnergyOffer, now);
+            view.EnergyPurchaseView.UpdateEnergyClock(displayedEnergyOffer, now);
         }
     }
 }

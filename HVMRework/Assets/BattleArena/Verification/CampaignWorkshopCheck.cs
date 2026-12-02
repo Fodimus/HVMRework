@@ -46,7 +46,7 @@ namespace BattleArena.Verification
                 int boundary=ids.Length/3;
                 for (int step=boundary;step<=boundary+1;step++)
                 {
-                    view.PaintWorkshopPortraits(Presentation.CampaignView.WorkshopPortraitSeconds*step+2);
+                    view.WorkshopView.PaintWorkshopPortraits(global::BattleArena.Presentation.WorkshopView.WorkshopPortraitSeconds*step+2);
                     for (int i=0;i<3;i++)
                     {
                         int id=ids[(step*3+i)%ids.Length];
@@ -56,7 +56,7 @@ namespace BattleArena.Verification
                     }
                     if (step==boundary) Capture("workshop-carousel-wrap.png");
                 }
-                view.PaintWorkshopPortraits(Presentation.CampaignView.WorkshopPortraitSeconds-.7);
+                view.WorkshopView.PaintWorkshopPortraits(global::BattleArena.Presentation.WorkshopView.WorkshopPortraitSeconds-.7);
                 var overlays=FindObjectsByType<UnityEngine.UI.RawImage>(FindObjectsSortMode.None)
                     .Where(image=>image.name=="NextPortrait").ToArray();
                 Require(overlays.Length==3 && overlays.All(image=>image.enabled && image.texture && Mathf.Abs(image.color.a-.5f)<.01f),

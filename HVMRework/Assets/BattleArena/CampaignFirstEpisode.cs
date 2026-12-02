@@ -34,7 +34,7 @@ namespace BattleArena
         {
             var p=progress.Profile;
             campaign.TryGetTeamLevel(p.teamLevel,out var teamLevel);
-            view.ShowOpeningArchipelago(CampaignStages(),p.energy+"/"+teamLevel.MaxEnergy,p.coins,SavedDifficulty,list,
+            view.EpisodeMapPart.ShowOpeningArchipelago(CampaignStages(),p.energy+"/"+teamLevel.MaxEnergy,p.coins,SavedDifficulty,list,
                 !p.introductoryBattleWon && !p.completedStages.Contains(1),NeedsTutorialEquipment(),episodeMuted,
                 ToggleCampaignSound,
                 mode=>{progress.RememberMap(BattleArena.Campaign.LandingMap.Chapter,1,mode);ShowCampaign();},
@@ -119,7 +119,7 @@ namespace BattleArena
             }
             var offer=progress.GetStageAutoBattle(stage.Id);
             campaign.TryGetTeamLevel(p.teamLevel,out var teamLevel);
-            view.ShowEpisodeCard("Эпизод "+stage.StageNumber+": "+stage.Name,stage.ChapterId,stage.ChapterName,stage.Level,
+            view.FirstEpisodePart.ShowEpisodeCard("Эпизод "+stage.StageNumber+": "+stage.Name,stage.ChapterId,stage.ChapterName,stage.Level,
                 p.energy,teamLevel.MaxEnergy,progress.EntryCost(stage),p.BestStageStars(stage.Id),enemies,
                 CampaignPreviewDrops(stage.Id),
                 episodeTutorial,offer.CanRun,offer.Unavailable,OpenEpisodeSquad,
@@ -165,7 +165,7 @@ namespace BattleArena
             if(pet!=null) selected.Add(Pets.PetSquadRating.Measure(pet,p.teamLevel));
             string power=CampaignSquadObservations.Read(stage.Id,p,episodeSelection)??CampaignSquadMemberRating.Caption(selected);
             bool ready=p.PendingCampaignHire==null && required<=0 && display.Length>0 && p.energy>=progress.EntryCost(stage);
-            view.ShowEpisodeSquad(roster,display,episodeRole,required,power,ready,
+            view.FirstEpisodePart.ShowEpisodeSquad(roster,display,episodeRole,required,power,ready,
                 id=>ChooseEpisodeHero(id,required),role=>{episodeRole=role; DrawEpisodeSquad();},
                 ()=>{if(ready) ConfirmEpisodeSquad();},ShowEpisodeCard,()=>{episodeTeamVisible=false;Back();},pet:CampaignSquadPet(p),
                 hire:episodeTutorial ? null : OpenCampaignHire, canHire:p.teamLevel>=GuildTeamLevel &&
@@ -219,7 +219,7 @@ namespace BattleArena
             int selected=episodeSelection.Count+(p.FieldsMercenary?1:0);
             if(selected<AvailableCampaignSlots(p))
             {
-                view.ConfirmShortCampaignSquad(EnterEpisodeBattle);
+                view.ShortSquadPart.ConfirmShortCampaignSquad(EnterEpisodeBattle);
                 return;
             }
             EnterEpisodeBattle();
@@ -256,7 +256,7 @@ namespace BattleArena
                 ? award.Items.OrderBy(q=>{int index=Array.IndexOf(order,q.id);return index<0?order.Length:index;}).AsEnumerable()
                 : award.Items;
             var items=rewards.Select(q=>EpisodeItem(q.id,q.count)).ToArray();
-            view.ShowEpisodeVictory(award.Stars,heroes,items,award.Gold,award.TeamExperience,award.ExperiencePerHero,
+            view.FirstEpisodePart.ShowEpisodeVictory(award.Stars,heroes,items,award.Gold,award.TeamExperience,award.ExperiencePerHero,
                 award.ReturnedEnergy,award.Introductory,()=>
                 {
                     if(stage.Id!=1) { Continue(); return; }
@@ -270,7 +270,7 @@ namespace BattleArena
         {
             if(!OpeningChapterProfile()){ ShowEquipment(1); return; }
             ShowWorldMap();
-            view.ShowEpisodeEquipmentHint(()=>ShowEquipment(1),earned,gold);
+            view.FirstEpisodePart.ShowEpisodeEquipmentHint(()=>ShowEquipment(1),earned,gold);
         }
     }
 }

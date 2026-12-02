@@ -7,27 +7,30 @@ using UnityEngine.UI;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class WorkshopView
     {
-        readonly Dictionary<int,Text> workshopTimers = new();
-        readonly RawImage[] workshopPortraits=new RawImage[3];
-        readonly RawImage[] incomingPortraits=new RawImage[3];
-        readonly Text[] workshopNames=new Text[3];
-        Func<int,Texture2D> workshopPortrait;
+
+        readonly CampaignView core;
+        internal WorkshopView(CampaignView core) => this.core = core;
+        internal         readonly Dictionary<int,Text> workshopTimers = new();
+        internal         readonly RawImage[] workshopPortraits=new RawImage[3];
+        internal         readonly RawImage[] incomingPortraits=new RawImage[3];
+        internal         readonly Text[] workshopNames=new Text[3];
+        internal Func<int,Texture2D> workshopPortrait;
         internal const double WorkshopPortraitSeconds=7.2;
-        const double WorkshopFadeSeconds=1.4;
-        double workshopPreviewStart;
-        int[] workshopLegendIds;
-        int workshopFirstPortrait;
+        internal         const double WorkshopFadeSeconds=1.4;
+        internal double workshopPreviewStart;
+        internal int[] workshopLegendIds;
+        internal int workshopFirstPortrait;
 
         public void ShowWorkshop(string profile,WorkshopCard[] cards,long now,long gold,long gems,string notice,
             Action<WorkshopCard,int,bool,int> open,Action lastReward,Func<int,Texture2D> portrait)
         {
-            HeroBackdrop("Workshop","Мастерская сундуков",profile,"Interface/WorkshopHall");
-            Label(screen,"WorkshopWallet",$"Кристаллы · {gems:N0}",62,103,265,50,23,Gold,bold:true);
-            Label(screen,"WorkshopNotice",notice,336,103,690,50,20,Paper,TextAnchor.MiddleCenter);
+            core.HeroDetailsView.HeroBackdrop("Workshop","Мастерская сундуков",profile,"Interface/WorkshopHall");
+            core.Label(core.screen,"WorkshopWallet",$"Кристаллы · {gems:N0}",62,103,265,50,23,CampaignView.Gold,bold:true);
+            core.Label(core.screen,"WorkshopNotice",notice,336,103,690,50,20,CampaignView.Paper,TextAnchor.MiddleCenter);
             if (lastReward!=null)
-                ActionButton(screen,"LastWorkshopLoot","Последняя награда",1075,106,300,46,lastReward);
+                core.ActionButton(core.screen,"LastWorkshopLoot","Последняя награда",1075,106,300,46,lastReward);
             workshopTimers.Clear();
             workshopPortrait=portrait;
             workshopPreviewStart=Time.unscaledTimeAsDouble;
@@ -37,32 +40,32 @@ namespace BattleArena.Presentation
             {
                 var card=cards[i];
                 var offer=card.Offer;
-                var tile=Box(screen,"WorkshopChest"+offer.ChestId,58+449*i,171,426,562,Panel).rectTransform;
-                Box(tile,"Edge",0,0,426,3,Brass);
-                Label(tile,"Name",JournalChestName(offer.ChestId),14,18,398,55,30,Gold,TextAnchor.MiddleCenter,true);
-                workshopTimers[offer.ChestId]=Label(tile,"FreeTimer",null,16,75,394,48,22,Paper,TextAnchor.MiddleCenter);
-                Picture(tile,"ChestIcon",128,137,170,168,JournalChestIcon(offer.ChestId));
+                var tile=CampaignView.Box(core.screen,"WorkshopChest"+offer.ChestId,58+449*i,171,426,562,CampaignView.Panel).rectTransform;
+                CampaignView.Box(tile,"Edge",0,0,426,3,CampaignView.Brass);
+                core.Label(tile,"Name",DailyChestView.JournalChestName(offer.ChestId),14,18,398,55,30,CampaignView.Gold,TextAnchor.MiddleCenter,true);
+                workshopTimers[offer.ChestId]=core.Label(tile,"FreeTimer",null,16,75,394,48,22,CampaignView.Paper,TextAnchor.MiddleCenter);
+                CampaignView.Picture(tile,"ChestIcon",128,137,170,168,core.DailyChestView.JournalChestIcon(offer.ChestId));
                 if (card.FeaturedHeroes != null && card.FeaturedHeroes.Length > 0)
                 {
                     workshopLegendIds=card.FeaturedHeroes;
                     for (int h=0;h<3;h++)
                     {
-                        workshopPortraits[h]=Portrait(tile,53+h*133,303,53,null);
-                        incomingPortraits[h]=Picture(workshopPortraits[h].rectTransform,"NextPortrait",0,0,53,53,null);
-                        workshopNames[h]=Label(tile,"LegendName"+h,"",14+h*133,358,130,33,17,Muted,TextAnchor.MiddleCenter);
+                        workshopPortraits[h]=core.Portrait(tile,53+h*133,303,53,null);
+                        incomingPortraits[h]=CampaignView.Picture(workshopPortraits[h].rectTransform,"NextPortrait",0,0,53,53,null);
+                        workshopNames[h]=core.Label(tile,"LegendName"+h,"",14+h*133,358,130,33,17,CampaignView.Muted,TextAnchor.MiddleCenter);
                     }
                 }
-                else Label(tile,"ArenaLevel","Арена · уровень "+card.Level,17,318,392,52,22,Muted,TextAnchor.MiddleCenter);
+                else core.Label(tile,"ArenaLevel","Арена · уровень "+card.Level,17,318,392,52,22,CampaignView.Muted,TextAnchor.MiddleCenter);
                 bool ready=card.FreeReady(now);
                 int price=offer.Price(card.Level,false);
                 long wallet=offer.Currency==1 ? gold : gems;
                 string coin=offer.Currency==1 ? " золота" : " кристаллов";
-                ActionButton(tile,"WorkshopOpen"+offer.ChestId,ready ? "Открыть бесплатно" : price.ToString("N0")+coin,
+                core.ActionButton(tile,"WorkshopOpen"+offer.ChestId,ready ? "Открыть бесплатно" : price.ToString("N0")+coin,
                     28,399,370,63,()=>open(card,1,ready,ready ? 0 : price),ready || wallet>=price,true);
                 if (offer.PackSize>1 && !ready)
                 {
                     int packPrice=offer.Price(card.Level,true);
-                    ActionButton(tile,"WorkshopPack"+offer.ChestId,$"{offer.PackSize} шт. · {packPrice:N0}"+coin,
+                    core.ActionButton(tile,"WorkshopPack"+offer.ChestId,$"{offer.PackSize} шт. · {packPrice:N0}"+coin,
                         28,477,370,54,()=>open(card,offer.PackSize,false,packPrice),wallet>=packPrice);
                 }
             }

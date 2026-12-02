@@ -6,30 +6,33 @@ using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class EpisodeModalPart
     {
-        Material episodeFocus;
-        BattleToken focusedSpeaker;
-        bool focusApplied;
-        bool episodeDialogPose;
-        RawImage speakerBubble;
-        RawImage dialogLeft, dialogRight;
-        Image dialogPanel;
-        Sprite dialogPanelSprite;
-        Text dialogTitle, dialogText, dialogHint;
-        System.Action dialogueAdvance;
-        Vector2 dialogSize;
-        int lastStoryPressFrame = -1;
-        bool mapStory;
-        int dialogAllyId, dialogEnemyId;
-        double questPageEnds;
-        Transform hiddenBattleControls;
-        RectTransform pauseSoundControl;
-        int soundSibling;
-        readonly Dictionary<RawImage,Material> tintedParts=new Dictionary<RawImage,Material>();
-        bool EpisodeModalOpen => episodeModal && episodeModal.gameObject.activeSelf;
 
-        void SetEpisodeFocus(BattleToken speaker,bool active,float strength=1f)
+        readonly CampaignView core;
+        internal EpisodeModalPart(CampaignView core) => this.core = core;
+        internal Material episodeFocus;
+        internal BattleToken focusedSpeaker;
+        internal bool focusApplied;
+        internal bool episodeDialogPose;
+        internal RawImage speakerBubble;
+        internal RawImage dialogLeft, dialogRight;
+        internal Image dialogPanel;
+        internal Sprite dialogPanelSprite;
+        internal Text dialogTitle, dialogText, dialogHint;
+        internal System.Action dialogueAdvance;
+        internal Vector2 dialogSize;
+        internal int lastStoryPressFrame = -1;
+        internal bool mapStory;
+        internal int dialogAllyId, dialogEnemyId;
+        internal double questPageEnds;
+        internal Transform hiddenBattleControls;
+        internal RectTransform pauseSoundControl;
+        internal int soundSibling;
+        internal         readonly Dictionary<RawImage,Material> tintedParts=new Dictionary<RawImage,Material>();
+        internal bool EpisodeModalOpen => core.EpisodeBattlePart.episodeModal && core.EpisodeBattlePart.episodeModal.gameObject.activeSelf;
+
+        internal void SetEpisodeFocus(BattleToken speaker,bool active,float strength=1f)
         {
             if(!active || speaker!=focusedSpeaker)
             {
@@ -51,8 +54,8 @@ namespace BattleArena.Presentation
                 tintedParts[part]=part.material;
                 part.material=episodeFocus;
             }
-            Tint(backdropImage);
-            foreach(var token in allied.Concat(hostile))
+            Tint(core.CampaignBattleView.backdropImage);
+            foreach(var token in core.CampaignBattleView.allied.Concat(core.CampaignBattleView.hostile))
                 if(token!=speaker)
                     foreach(var part in token.Actor.GetComponentsInChildren<RawImage>(true)) Tint(part);
         }
@@ -60,7 +63,7 @@ namespace BattleArena.Presentation
         public void OpenEpisodeDialog(bool boss)
         {
             ShowStoryLine(boss, boss ? "Вы зашли на нашу территорию. Прощайтесь с жизнью!" :
-                "Используйте все способности! В атаку!", false, () => EpisodeDialogRequested?.Invoke());
+                "Используйте все способности! В атаку!", false, () => core.EpisodeBattlePart.EpisodeDialogRequested?.Invoke());
         }
 
         public void ShowMapStoryLine(bool enemySpeaks, string text, System.Action advance)
@@ -81,10 +84,10 @@ namespace BattleArena.Presentation
                 AdvanceStoryLine();
         }
 
-        void ShowStoryLine(bool boss, string text, bool onMap, System.Action advance,
+        internal void ShowStoryLine(bool boss, string text, bool onMap, System.Action advance,
             int allyId=1,int enemyId=19,string allyName="Гром",string enemyName="Черный лорд",Texture2D allyPortrait=null,Texture2D enemyPortrait=null)
         {
-            bool create = !dialogTitle || !episodeModal || mapStory != onMap || dialogAllyId!=allyId || dialogEnemyId!=enemyId;
+            bool create = !dialogTitle || !core.EpisodeBattlePart.episodeModal || mapStory != onMap || dialogAllyId!=allyId || dialogEnemyId!=enemyId;
             if (create) CloseEpisodeModal();
             mapStory = onMap;
             dialogAllyId=allyId;
@@ -96,46 +99,46 @@ namespace BattleArena.Presentation
             episodeFocus.SetFloat("_Strength", 1);
             if (!onMap)
             {
-                var speaker = (boss ? hostile : allied).FirstOrDefault(f => f.Id == (boss ? enemyId : allyId));
+                var speaker = (boss ? core.CampaignBattleView.hostile : core.CampaignBattleView.allied).FirstOrDefault(f => f.Id == (boss ? enemyId : allyId));
                 SetEpisodeFocus(speaker,true);
-                if (speakerBubble) Drop(speakerBubble.rectTransform);
+                if (speakerBubble) CampaignBattleView.Drop(speakerBubble.rectTransform);
                 if (speaker != null)
-                    speakerBubble = EpisodeImage(speaker.Plate,"SpeechBubble",
-                        speaker.Plate.rect.width/BattleHudScale/2-8,5,22,18);
-                if (effects) effects.gameObject.SetActive(false);
-                abilities.gameObject.SetActive(false);
-                if (!episodeHud && !hiddenBattleControls)
+                    speakerBubble = core.EpisodeBattlePart.EpisodeImage(speaker.Plate,"SpeechBubble",
+                        speaker.Plate.rect.width/core.EpisodeBattlePart.BattleHudScale/2-8,5,22,18);
+                if (core.CampaignBattleView.effects) core.CampaignBattleView.effects.gameObject.SetActive(false);
+                core.CampaignBattleView.abilities.gameObject.SetActive(false);
+                if (!core.EpisodeBattlePart.episodeHud && !hiddenBattleControls)
                 {
-                    hiddenBattleControls=screen.Find("BattleControls");
+                    hiddenBattleControls=core.screen.Find("BattleControls");
                     if (hiddenBattleControls) hiddenBattleControls.gameObject.SetActive(false);
                 }
             }
 
             if (create)
             {
-                var parent = onMap ? canvasRect : screen;
-                episodeModal = Area(parent,"EpisodeDialogue",0,0,0,0);
-                Stretch(episodeModal);
-                var host = Area(episodeModal,"EpisodeDialogNext",0,0,0,0);
-                Stretch(host);
+                var parent = onMap ? core.canvasRect : core.screen;
+                core.EpisodeBattlePart.episodeModal = CampaignView.Area(parent,"EpisodeDialogue",0,0,0,0);
+                CampaignView.Stretch(core.EpisodeBattlePart.episodeModal);
+                var host = CampaignView.Area(core.EpisodeBattlePart.episodeModal,"EpisodeDialogNext",0,0,0,0);
+                CampaignView.Stretch(host);
                 var hit = host.gameObject.AddComponent<Image>();
                 hit.color = Color.clear;
                 var button = host.gameObject.AddComponent<EpisodeDialogueButton>();
                 button.targetGraphic = hit;
                 button.onClick.AddListener(AdvanceStoryLine);
-                dialogPanel = Area(host,"DialogPanel",0,0,0,0).gameObject.AddComponent<Image>();
+                dialogPanel = CampaignView.Area(host,"DialogPanel",0,0,0,0).gameObject.AddComponent<Image>();
                 if (!dialogPanelSprite)
                 {
-                    var atlas = EpisodeArt("DialogPanel");
+                    var atlas = core.EpisodeBattlePart.EpisodeArt("DialogPanel");
                     dialogPanelSprite = Sprite.Create(atlas,new Rect(0,0,atlas.width,atlas.height),
                         Vector2.one*.5f,100,0,SpriteMeshType.FullRect,new Vector4(10,10,10,10));
                 }
                 dialogPanel.sprite = dialogPanelSprite;
                 dialogPanel.type = Image.Type.Sliced;
                 dialogPanel.raycastTarget = false;
-                dialogLeft = Picture(host,"Speaker"+allyId,0,0,1,1,allyId==1 ? EpisodeArt("Speaker1") : allyPortrait);
-                dialogRight = Picture(host,"Speaker"+enemyId,0,0,1,1,enemyId==19 ? EpisodeArt("Speaker19") : enemyPortrait);
-                BindDialogPortraits(dialogLeft,dialogRight,boss,allyId,enemyId);
+                dialogLeft = CampaignView.Picture(host,"Speaker"+allyId,0,0,1,1,allyId==1 ? core.EpisodeBattlePart.EpisodeArt("Speaker1") : allyPortrait);
+                dialogRight = CampaignView.Picture(host,"Speaker"+enemyId,0,0,1,1,enemyId==19 ? core.EpisodeBattlePart.EpisodeArt("Speaker19") : enemyPortrait);
+                core.DialogPortraitsPart.BindDialogPortraits(dialogLeft,dialogRight,boss,allyId,enemyId);
                 dialogTitle = StoryLabel(host,"Speaker");
                 dialogText = StoryLabel(host,"Line");
                 dialogHint = StoryLabel(host,"ContinueHint");
@@ -151,16 +154,16 @@ namespace BattleArena.Presentation
             LayoutStoryLine();
         }
 
-        void AdvanceStoryLine()
+        internal void AdvanceStoryLine()
         {
             if(dialogueAdvance == null || lastStoryPressFrame == Time.frameCount) return;
             lastStoryPressFrame = Time.frameCount;
             dialogueAdvance.Invoke();
         }
 
-        Text StoryLabel(RectTransform parent,string name)
+        internal Text StoryLabel(RectTransform parent,string name)
         {
-            var line = Label(parent,name,"",0,0,1,1,16,Color.white,TextAnchor.UpperLeft,true);
+            var line = core.Label(parent,name,"",0,0,1,1,16,Color.white,TextAnchor.UpperLeft,true);
             if(name=="Speaker")
             {
                 var outline = line.gameObject.AddComponent<Outline>();
@@ -170,10 +173,10 @@ namespace BattleArena.Presentation
             return line;
         }
 
-        void LayoutStoryLine()
+        internal void LayoutStoryLine()
         {
-            if (!dialogTitle || !episodeModal) return;
-            var size = episodeModal.rect.size;
+            if (!dialogTitle || !core.EpisodeBattlePart.episodeModal) return;
+            var size = core.EpisodeBattlePart.episodeModal.rect.size;
             if (size.y <= 0 || size.x <= 0 || size == dialogSize) return;
             dialogSize = size;
             float s = size.y/320f, width = size.x/s;
@@ -206,7 +209,7 @@ namespace BattleArena.Presentation
             dialogPanel.pixelsPerUnitMultiplier=2/s;
             float leftScale=leftMargin/170, rightScale=rightMargin/160;
             Portrait(dialogLeft,-16*leftScale,320-128*leftScale,181*leftScale,128*leftScale);
-            var enemy=DialogPose(dialogEnemyId);
+            var enemy=core.DialogPortraitsPart.DialogPose(dialogEnemyId);
             float faceHeight=(enemy?.Height??139)*rightScale;
             Portrait(dialogRight,width-(enemy?.RightInset??150)*rightScale,320-faceHeight,
                 (enemy?.Width??150)*rightScale,faceHeight);
@@ -217,9 +220,9 @@ namespace BattleArena.Presentation
 
         public void CloseEpisodeModal()
         {
-            if (pauseSoundControl && episodeTop)
+            if (pauseSoundControl && core.EpisodeBattlePart.episodeTop)
             {
-                pauseSoundControl.SetParent(episodeTop,false);
+                pauseSoundControl.SetParent(core.EpisodeBattlePart.episodeTop,false);
                 pauseSoundControl.SetSiblingIndex(soundSibling);
             }
             pauseSoundControl=null;
@@ -230,64 +233,64 @@ namespace BattleArena.Presentation
             dialogPanel=null;
             dialogLeft=dialogRight=null;
             episodeDialogPose=false;
-            if(episodeModal) Drop(episodeModal);
-            if(speakerBubble) Drop(speakerBubble.rectTransform);
+            if(core.EpisodeBattlePart.episodeModal) CampaignBattleView.Drop(core.EpisodeBattlePart.episodeModal);
+            if(speakerBubble) CampaignBattleView.Drop(speakerBubble.rectTransform);
             speakerBubble=null;
-            episodeModal=null;
+            core.EpisodeBattlePart.episodeModal=null;
             SetEpisodeFocus(null,false);
             if(hiddenBattleControls) hiddenBattleControls.gameObject.SetActive(true);
             hiddenBattleControls=null;
-            if(effects) effects.gameObject.SetActive(true);
-            if(abilities) abilities.gameObject.SetActive(true);
+            if(core.CampaignBattleView.effects) core.CampaignBattleView.effects.gameObject.SetActive(true);
+            if(core.CampaignBattleView.abilities) core.CampaignBattleView.abilities.gameObject.SetActive(true);
         }
 
         public void OpenEpisodePause(CombatCard[] team,System.Action retire=null)
         {
             CloseEpisodeModal();
-            float width=Width/BattleHudScale, s=BattleHudScale;
-            episodeModal=EpisodeArea(screen,"EpisodePauseWindow",0,0,width,320);
-            var shade=Box(episodeModal,"Backdrop",0,0,Width,screen.rect.height,new Color(0,0,0,.86f));
+            float width=CampaignView.Width/core.EpisodeBattlePart.BattleHudScale, s=core.EpisodeBattlePart.BattleHudScale;
+            core.EpisodeBattlePart.episodeModal=core.EpisodeBattlePart.EpisodeArea(core.screen,"EpisodePauseWindow",0,0,width,320);
+            var shade=CampaignView.Box(core.EpisodeBattlePart.episodeModal,"Backdrop",0,0,CampaignView.Width,core.screen.rect.height,new Color(0,0,0,.86f));
             shade.raycastTarget=true;
-            pauseSoundControl=episodeTop.Find("EpisodeSound") as RectTransform;
+            pauseSoundControl=core.EpisodeBattlePart.episodeTop.Find("EpisodeSound") as RectTransform;
             if (pauseSoundControl)
             {
                 soundSibling=pauseSoundControl.GetSiblingIndex();
-                pauseSoundControl.SetParent(episodeModal,false);
+                pauseSoundControl.SetParent(core.EpisodeBattlePart.episodeModal,false);
             }
-            var window=EpisodeArea(episodeModal,"Window",(width-440)/2,45,440,230);
-            EpisodeImage(window,"PauseWindow",0,0,440,230,Art("FirstEpisode/PauseWindow"));
-            BattleHudText(window,"Title","Пауза",25,1,360,29,15);
-            var close=EpisodeButton(window,"EpisodePauseClose",410,3,24,24,()=>EpisodeResumeRequested?.Invoke());
-            close.targetGraphic=EpisodeImage((RectTransform)close.transform,"CloseButton",0,0,24,24,Art("FirstEpisode/CloseButton"));
-            EpisodeImage((RectTransform)close.transform,"Cross",5,4,15,16,Art("FirstEpisode/Cross"));
+            var window=core.EpisodeBattlePart.EpisodeArea(core.EpisodeBattlePart.episodeModal,"Window",(width-440)/2,45,440,230);
+            core.EpisodeBattlePart.EpisodeImage(window,"PauseWindow",0,0,440,230,core.Art("FirstEpisode/PauseWindow"));
+            core.EpisodeBattlePart.BattleHudText(window,"Title","Пауза",25,1,360,29,15);
+            var close=core.EpisodeBattlePart.EpisodeButton(window,"EpisodePauseClose",410,3,24,24,()=>core.EpisodeBattlePart.EpisodeResumeRequested?.Invoke());
+            close.targetGraphic=core.EpisodeBattlePart.EpisodeImage((RectTransform)close.transform,"CloseButton",0,0,24,24,core.Art("FirstEpisode/CloseButton"));
+            core.EpisodeBattlePart.EpisodeImage((RectTransform)close.transform,"Cross",5,4,15,16,core.Art("FirstEpisode/Cross"));
             var cards=team.Where(c=>c.SummonInstance==0).OrderBy(c=>c.FormationOrder).ToArray();
             for(int i=0;i<cards.Length;i++)
             {
                 var c=cards[i];
                 float x=(440-cards.Length*64)/2+i*64;
-                var portrait=EpisodeArt("Portrait"+c.Id);
-                EpisodeImage(window,"Face",x+9,83,52,52,portrait?portrait:c.Portrait);
-                EpisodeImage(window,"Frame",x+9,83,52,52);
-                EpisodeImage(window,"BarBack",x+10,72,51,7);
-                Box(window,"Energy",(x+11)*s,74*s,48*s*(c.MaxEnergy>0?Mathf.Clamp01(c.Energy/c.MaxEnergy):0),3*s,new Color32(88,205,70,255));
-                var printed=EpisodeArt("Skill"+c.Id);
-                EpisodeImage(window,"Skill"+c.Id,x+4,70,13,12,printed ? printed : c.SkillIcon);
-                EpisodeImage(window,"SkillRing",x+3,69,15,14);
-                EpisodeImage(window,"Level",x+2,123,19,19);
-                BattleHudText(window,"LevelValue",c.Level.ToString(),x+4,123,15,17,8);
-                if(c.Hired) EpisodeImage(window,"HireCoin",x+47,82,16,16,Art("FirstEpisode/Coin"));
-                BattleCardStars(window,c.Stars,x+37,126,14,15);
+                var portrait=core.EpisodeBattlePart.EpisodeArt("Portrait"+c.Id);
+                core.EpisodeBattlePart.EpisodeImage(window,"Face",x+9,83,52,52,portrait?portrait:c.Portrait);
+                core.EpisodeBattlePart.EpisodeImage(window,"Frame",x+9,83,52,52);
+                core.EpisodeBattlePart.EpisodeImage(window,"BarBack",x+10,72,51,7);
+                CampaignView.Box(window,"Energy",(x+11)*s,74*s,48*s*(c.MaxEnergy>0?Mathf.Clamp01(c.Energy/c.MaxEnergy):0),3*s,new Color32(88,205,70,255));
+                var printed=core.EpisodeBattlePart.EpisodeArt("Skill"+c.Id);
+                core.EpisodeBattlePart.EpisodeImage(window,"Skill"+c.Id,x+4,70,13,12,printed ? printed : c.SkillIcon);
+                core.EpisodeBattlePart.EpisodeImage(window,"SkillRing",x+3,69,15,14);
+                core.EpisodeBattlePart.EpisodeImage(window,"Level",x+2,123,19,19);
+                core.EpisodeBattlePart.BattleHudText(window,"LevelValue",c.Level.ToString(),x+4,123,15,17,8);
+                if(c.Hired) core.EpisodeBattlePart.EpisodeImage(window,"HireCoin",x+47,82,16,16,core.Art("FirstEpisode/Coin"));
+                core.EpisodeBattlePart.BattleCardStars(window,c.Stars,x+37,126,14,15);
             }
             if(retire!=null)
             {
-                var button=EpisodeButton(window,"EpisodeRetire",100,175,118,28,retire);
-                button.targetGraphic=EpisodeImage((RectTransform)button.transform,"Retire",0,0,118,28);
+                var button=core.EpisodeBattlePart.EpisodeButton(window,"EpisodeRetire",100,175,118,28,retire);
+                button.targetGraphic=core.EpisodeBattlePart.EpisodeImage((RectTransform)button.transform,"Retire",0,0,118,28);
             }
-            else EpisodeImage(window,"Retire",100,175,118,28);
-            BattleHudText(window,"RetireLabel","Отступить",100,176,118,25,9);
-            var resume=EpisodeButton(window,"EpisodeResume",220,175,118,28,()=>EpisodeResumeRequested?.Invoke());
-            resume.targetGraphic=EpisodeImage((RectTransform)resume.transform,"Resume",0,0,118,28);
-            BattleHudText((RectTransform)resume.transform,"ResumeLabel","Продолжить бой",1,0,116,27,9);
+            else core.EpisodeBattlePart.EpisodeImage(window,"Retire",100,175,118,28);
+            core.EpisodeBattlePart.BattleHudText(window,"RetireLabel","Отступить",100,176,118,25,9);
+            var resume=core.EpisodeBattlePart.EpisodeButton(window,"EpisodeResume",220,175,118,28,()=>core.EpisodeBattlePart.EpisodeResumeRequested?.Invoke());
+            resume.targetGraphic=core.EpisodeBattlePart.EpisodeImage((RectTransform)resume.transform,"Resume",0,0,118,28);
+            core.EpisodeBattlePart.BattleHudText((RectTransform)resume.transform,"ResumeLabel","Продолжить бой",1,0,116,27,9);
         }
     }
 }

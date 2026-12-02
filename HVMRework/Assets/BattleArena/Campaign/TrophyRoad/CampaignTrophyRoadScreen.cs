@@ -12,7 +12,7 @@ namespace BattleArena
 
         void BindCampaignTrophyRoad()
         {
-            view.CampaignTrophiesRequested += () =>
+            view.CampaignTrophyRoadView.CampaignTrophiesRequested += () =>
             {
                 if (current != Screen.Quests) return;
                 var rows = CampaignTrophyRoadCatalog.Load().Milestones;
@@ -20,11 +20,11 @@ namespace BattleArena
                 while (first < rows.Count - 1 && progress.Profile.HasCampaignTrophy(rows[first].Id)) ++first;
                 ShowCampaignTrophyRoad(first / TrophyPageSize);
             };
-            view.CampaignTrophyPageRequested += page =>
+            view.CampaignTrophyRoadView.CampaignTrophyPageRequested += page =>
             {
                 if (current == Screen.TrophyRoad) ShowCampaignTrophyRoad(page);
             };
-            view.CampaignTrophyClaimRequested += id =>
+            view.CampaignTrophyRoadView.CampaignTrophyClaimRequested += id =>
             {
                 if (current != Screen.TrophyRoad) return;
                 try
@@ -55,7 +55,7 @@ namespace BattleArena
                 Balance = progress.Profile.CampaignTrophyBalance(row)
             }).ToArray();
             current = Screen.TrophyRoad;
-            view.ShowCampaignTrophyRoad(ProfileText(), stars, ungraded, cards, trophyPage, pages, notice);
+            view.CampaignTrophyRoadView.ShowCampaignTrophyRoad(ProfileText(), stars, ungraded, cards, trophyPage, pages, notice);
         }
     }
 }

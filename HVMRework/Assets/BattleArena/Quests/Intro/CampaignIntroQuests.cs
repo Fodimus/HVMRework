@@ -13,13 +13,13 @@ namespace BattleArena
 
         void BindIntroQuests()
         {
-            view.IntroQuestsRequested+=()=>
+            view.IntroQuestsView.IntroQuestsRequested+=()=>
             {
                 if(current==Screen.Quests) ShowIntroQuests(progress.Profile.OpenIntroGroup());
             };
-            view.IntroDungeonRequested+=()=>{if(current==Screen.IntroQuests) OpenQuestDungeon(Screen.IntroQuests);};
-            view.IntroGroupRequested+=g=>{if(current==Screen.IntroQuests) ShowIntroQuests(g);};
-            view.ClaimIntroRequested+=id=>
+            view.IntroQuestsView.IntroDungeonRequested+=()=>{if(current==Screen.IntroQuests) OpenQuestDungeon(Screen.IntroQuests);};
+            view.IntroQuestsView.IntroGroupRequested+=g=>{if(current==Screen.IntroQuests) ShowIntroQuests(g);};
+            view.IntroQuestsView.ClaimIntroRequested+=id=>
             {
                 if(current!=Screen.IntroQuests) return;
                 try
@@ -52,7 +52,7 @@ namespace BattleArena
                 CanVisitDungeon=q.Id==9 && p.teamLevel>=Dungeon.DungeonCatalog.Load().RequiredTeamLevel && !Progression.CampaignProgress.Pending(p),
                 Claimed=p.introQuests.claimed?.Contains(q.Id)==true
             }).ToArray();
-            view.ShowIntroQuests(ProfileText(),introGroup,open,p.introQuests.points,rows,notice);
+            view.IntroQuestsView.ShowIntroQuests(ProfileText(),introGroup,open,p.introQuests.points,rows,notice);
         }
     }
 }

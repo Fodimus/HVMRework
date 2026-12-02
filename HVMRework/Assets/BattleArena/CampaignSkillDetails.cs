@@ -67,7 +67,7 @@ namespace BattleArena
                     RememberWindowOrigin(Screen.SkillDetails, () => ShowSkills(heroId));
                 skillDetailHero = heroId;
                 current = Screen.SkillDetails;
-                view.ShowIndividualSkill(ProfileText(), heroId, hero.DisplayName, OwnedHeroPortrait(heroId), CollectionSkills(hero),
+                view.IndividualSkillView.ShowIndividualSkill(ProfileText(), heroId, hero.DisplayName, OwnedHeroPortrait(heroId), CollectionSkills(hero),
                     AssignedSkillIcon(slot), info);
                 return;
             }

@@ -71,16 +71,16 @@ namespace BattleArena
                     }
                     catch (InvalidOperationException e) {ShowDungeonMarket(e.Message);}
                 }
-                view.ConfirmMarket(DungeonMarketTitle,wallet,card,()=>Purchase(unit),DungeonMarketPage,
+                view.CityMarketView.ConfirmMarket(DungeonMarketTitle,wallet,card,()=>Purchase(unit),DungeonMarketPage,
                     all==null ? null : (Action)(()=>Purchase(all)),all?.Cost??0,all!=null && p.dungeonCoins>=all.Cost);
             }
             var selected=openItem==0 ? null : cards.FirstOrDefault(c=>c.Offer.item==openItem && !c.Offer.sold);
             if (selected!=null) Confirm(selected);
-            else view.ShowMarket(DungeonMarketTitle,wallet,"21:00 UTC",notice,cards,resetCost,Confirm,()=>
+            else view.CityMarketView.ShowMarket(DungeonMarketTitle,wallet,"21:00 UTC",notice,cards,resetCost,Confirm,()=>
             {
                 if (!Active()) return;
                 dungeonMarketConfirming=true;
-                view.ConfirmMarketRefresh(DungeonMarketTitle,wallet,resetCost,p.gems>=resetCost,()=>
+                view.CityMarketView.ConfirmMarketRefresh(DungeonMarketTitle,wallet,resetCost,p.gems>=resetCost,()=>
                 {
                     if (!Active() || !dungeonMarketConfirming) return;
                     try {progress.RefreshDungeonMarket(stock.batch,resetCost); ShowDungeonMarket("Витрина обновлена.");}

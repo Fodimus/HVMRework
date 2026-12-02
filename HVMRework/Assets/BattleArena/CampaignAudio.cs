@@ -16,8 +16,8 @@ namespace BattleArena
         void BindAudio()
         {
             audioPlayer=new BattleAudio(sound,gameObject.AddComponent<AudioSource>());
-            view.SettingsRequested+=ShowAudioSettings;
-            view.AudioChanged+=(music,effects)=>
+            view.AudioSettingsView.SettingsRequested+=ShowAudioSettings;
+            view.AudioSettingsView.AudioChanged+=(music,effects)=>
             {
                 bool changedEffects=effectsLevel!=effects;
                 musicLevel=music; effectsLevel=effects;
@@ -38,7 +38,7 @@ namespace BattleArena
         void ShowAudioSettings()
         {
             current=Screen.AudioSettings;
-            view.ShowAudioSettings(musicLevel,effectsLevel);
+            view.AudioSettingsView.ShowAudioSettings(musicLevel,effectsLevel);
         }
 
         void SaveAudio()

@@ -43,7 +43,7 @@ namespace BattleArena
                 if(current!=Screen.CollectionHero || collectionHero!=hero.unitId) return;
                 RememberWindowOrigin(Screen.HeroOverviewWindow,()=>ShowCollectionHero(hero.unitId));
                 current=Screen.HeroOverviewWindow;
-                view.ShowHeroOverviewWindow(page,tab,Back,petId=>
+                view.CollectionOverviewView.ShowHeroOverviewWindow(page,tab,Back,petId=>
                 {
                     if(current!=Screen.HeroOverviewWindow || collectionHero!=hero.unitId) return;
                     try

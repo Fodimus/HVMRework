@@ -4,26 +4,29 @@ using UnityEngine.UI;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class AudioSettingsView
     {
-        public event Action SettingsRequested;
+
+        readonly CampaignView core;
+        internal AudioSettingsView(CampaignView core) => this.core = core;
+        public  Action SettingsRequested;
         public event Action<int,int> AudioChanged;
 
         public void ShowAudioSettings(int music,int effects)
         {
-            Open("AudioSettings");
-            TopBar("Настройки", "", true);
-            var panel=Box(screen,"AudioPanel",282,205,876,380,Panel).rectTransform;
-            Label(panel,"Title","Звук",56,26,700,62,39,Paper,TextAnchor.MiddleLeft,true);
+            core.Open("AudioSettings");
+            core.TopBar("Настройки", "", true);
+            var panel=CampaignView.Box(core.screen,"AudioPanel",282,205,876,380,CampaignView.Panel).rectTransform;
+            core.Label(panel,"Title","Звук",56,26,700,62,39,CampaignView.Paper,TextAnchor.MiddleLeft,true);
             void Row(string id,string caption,int y,int initial,Action<int> change)
             {
-                Label(panel,id+"Caption",caption,56,y,200,58,25,Paper);
-                var value=Label(panel,id+"Value",initial+"%",719,y,100,58,25,Gold,TextAnchor.MiddleRight);
-                var track=Box(panel,id,265,y+8,437,42,PanelLight);
+                core.Label(panel,id+"Caption",caption,56,y,200,58,25,CampaignView.Paper);
+                var value=core.Label(panel,id+"Value",initial+"%",719,y,100,58,25,CampaignView.Gold,TextAnchor.MiddleRight);
+                var track=CampaignView.Box(panel,id,265,y+8,437,42,CampaignView.PanelLight);
                 track.raycastTarget=true;
                 var control=track.gameObject.AddComponent<Slider>();
-                var lane=Area(track.rectTransform,"Lane",14,4,409,34);
-                var marker=Box(lane,"Handle",0,0,25,34,Gold);
+                var lane=CampaignView.Area(track.rectTransform,"Lane",14,4,409,34);
+                var marker=CampaignView.Box(lane,"Handle",0,0,25,34,CampaignView.Gold);
                 marker.raycastTarget=true;
                 marker.rectTransform.pivot=new Vector2(.5f,.5f);
                 marker.rectTransform.sizeDelta=new Vector2(25,0);

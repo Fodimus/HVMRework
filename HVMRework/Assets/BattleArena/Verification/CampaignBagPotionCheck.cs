@@ -20,7 +20,7 @@ namespace BattleArena.Verification
             ProfileStores.OpenJourney(folder,()=>PlayerJourney.Create(stages,100)).Change(p=>
             {
                 p.teamLevel=p.teamRewardEarnedThrough=p.teamRewardClaimedThrough=checkMode switch {
-                    "bag-dose-pet"=>65,"feature-windows"=>Presentation.CampaignView.CollectionFilterLevel,_=>14
+                    "bag-dose-pet"=>65,"feature-windows"=>global::BattleArena.Presentation.CollectionRosterView.CollectionFilterLevel,_=>14
                 };
                 p.introductoryBattleWon=true;
                 p.landingMap=LandingMap.City;

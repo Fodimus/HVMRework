@@ -20,7 +20,7 @@ namespace BattleArena
         {
             var now=CampaignProgress.CityEventNow;
             var season=CityEventCatalog.Load().Season(progress.Profile.teamLevel,now.ToUnixTimeSeconds());
-            view.SetCityEventButtons(CityLetters(now).Any(m=>m.CanTake),season!=null);
+            view.CityEventView.SetCityEventButtons(CityLetters(now).Any(m=>m.CanTake),season!=null);
             eventControlsMinute=now.ToUnixTimeSeconds()/60;
         }
 
@@ -46,7 +46,7 @@ namespace BattleArena
             var now=CampaignProgress.CityEventNow;
             var season=CityEventCatalog.Load().Season(progress.Profile.teamLevel,now.ToUnixTimeSeconds());
             mailFingerprint=InboxState(now);
-            view.ShowCityMail(mailShowsEvents,CityLetters(now),openedMail,season,now.ToUnixTimeSeconds(),ShowCity,
+            view.CityEventView.ShowCityMail(mailShowsEvents,CityLetters(now),openedMail,season,now.ToUnixTimeSeconds(),ShowCity,
                 actionTab=>{selectedMailTab=true;mailShowsEvents=actionTab;openedMail=null;DrawCityMail();},
                 id=>{openedMail=openedMail==id?null:id;DrawCityMail();},
                 TakeCityLetter,
@@ -67,7 +67,7 @@ namespace BattleArena
             var season=progress.OpenValor(now);
             if(season==null) { CloseValor(); return; }
             current=Screen.CityValor;
-            view.ShowCityValor(season,progress.Profile.valorJourney,valorLevel,valorSelection,now,CloseValor,
+            view.CityEventView.ShowCityValor(season,progress.Profile.valorJourney,valorLevel,valorSelection,now,CloseValor,
                 delta=>{valorLevel+=delta;valorSelection=0;DrawCityValor();},
                 id=>{valorSelection=id;ShowValorSelection();},
                 id=>{progress.CollectValor(season.id,id,CampaignProgress.CityEventNow.ToUnixTimeSeconds());
@@ -83,7 +83,7 @@ namespace BattleArena
             if(node?.type==43 && node.choose)
             {
                 var condition=CampaignProgress.ValorRuneCondition(progress.Profile,season,node,now);
-                view.ShowValorRuneChoice(node,condition,groups=>
+                view.BagRunesView.ShowValorRuneChoice(node,condition,groups=>
                 {
                     progress.ClaimValorRunes(season.id,node.num,groups,CampaignProgress.CityEventNow.ToUnixTimeSeconds());
                     valorSelection=0;
@@ -94,7 +94,7 @@ namespace BattleArena
             var chest=progress.Profile.valorJourney.chests?.Find(c=>c.node==valorSelection);
             if(chest==null){DrawCityValor();return;}
             valorChestOpen=true;
-            view.ShowValorChest(ProfileText(),progress.Profile.gems,ChestLootRows(chest.rewards),()=>{valorSelection=0;DrawCityValor();});
+            view.CityEventView.ShowValorChest(ProfileText(),progress.Profile.gems,ChestLootRows(chest.rewards),()=>{valorSelection=0;DrawCityValor();});
         }
         void CloseValor()
         {
@@ -119,18 +119,18 @@ namespace BattleArena
             var profile=progress.Profile;
             if(profile.teamLevel<rules.spaceportLevel)
             {
-                view.ShowSpaceportGate(rules.spaceportLevel,ShowCity);
+                view.SpaceportView.ShowSpaceportGate(rules.spaceportLevel,ShowCity);
                 return;
             }
             if (portLevels)
             {
-                view.ShowSpaceportLevels(rules,Math.Max(1,profile.spaceportMaxLevel),profile.spaceportExpedition,portTier,portPreview,
+                view.SpaceportView.ShowSpaceportLevels(rules,Math.Max(1,profile.spaceportMaxLevel),profile.spaceportExpedition,portTier,portPreview,
                     () => { if(profile.spaceportExpedition>0){portLevels=false;DrawSpaceport();} else ShowCity(); },
                     tier=>{portTier=tier;portPreview=0;DrawSpaceport();},
                     id=>{portPreview=id;DrawSpaceport();},
                     id=>{progress.StartSpaceportExpedition(id,CampaignProgress.CityEventNow.ToUnixTimeSeconds());
                         portLevels=progress.Profile.spaceportExpedition==0;portPoint=0;DrawSpaceport();});
-                if(portPreview==0)view.AddPortNetworkButton(true,OpenPortNetwork);
+                if(portPreview==0)view.NetworkSpaceportView.AddPortNetworkButton(true,OpenPortNetwork);
                 return;
             }
             var flight=rules.flights.Single(f=>f.id==profile.spaceportExpedition);
@@ -139,10 +139,10 @@ namespace BattleArena
             long coins=profile.eventCurrencies?.Find(c=>c.type==5)?.amount ?? 0;
             var enemies=preview?.Heroes.Select(h=>ArenaCard(h.UnitId,h.Level)).ToArray();
             var avatar=preview!=null && fighters.TryGetFighter(preview.AvatarKey,out var fighter)?Portrait(fighter.UnitId):null;
-            view.ShowSpaceportMap(flight,profile.spaceportMapOffset,map,coins,portPoint,preview?.DisplayName,avatar,enemies,ShowCity,
+            view.SpaceportView.ShowSpaceportMap(flight,profile.spaceportMapOffset,map,coins,portPoint,preview?.DisplayName,avatar,enemies,ShowCity,
                 id=>{portPoint=id;DrawSpaceport();},()=>{portLevels=true;portPreview=0;DrawSpaceport();},
                 ()=>{portRole=0;DrawPortSquad();});
-            if(portPoint==0)view.AddPortNetworkButton(false,OpenPortNetwork);
+            if(portPoint==0)view.NetworkSpaceportView.AddPortNetworkButton(false,OpenPortNetwork);
         }
 
         void DrawPortSquad()
@@ -152,14 +152,14 @@ namespace BattleArena
             var heroes=p.heroes.OrderBy(h=>EpisodeOrder(h.unitId)).Select(EpisodeHero).ToArray();
             if(editingPortTeam)
             {
-                view.ShowEpisodeSquad(heroes,p.team,portRole,-1,progress.PortSquadPower(p.team).ToString(),p.team.Length>0,
+                view.FirstEpisodePart.ShowEpisodeSquad(heroes,p.team,portRole,-1,progress.PortSquadPower(p.team).ToString(),p.team.Length>0,
                     Toggle,role=>{portRole=role;DrawPortSquad();},
                     ()=>{CloseNetworkSquad();PortRequest(async()=>{await OnlineClient.PublishPortDefense(PortParty());portNotice="Защитники обновлены.";});},
                     CloseNetworkSquad,CloseNetworkSquad);
                 return;
             }
             var enemies=CampaignProgress.PortPracticeOpponent(portPoint).Heroes.Select(h=>ArenaCard(h.UnitId,h.Level)).ToArray();
-            view.ShowEpisodeSquad(heroes,p.team,portRole,-1,progress.PetAssignmentPower(p.team).ToString(),p.team.Length>0,
+            view.FirstEpisodePart.ShowEpisodeSquad(heroes,p.team,portRole,-1,progress.PetAssignmentPower(p.team).ToString(),p.team.Length>0,
                 Toggle,role=>{portRole=role;DrawPortSquad();},()=>StartPortDuel(portPoint),DrawSpaceport,DrawSpaceport,enemies);
         }
 
@@ -186,7 +186,7 @@ namespace BattleArena
             current=Screen.SpaceportResult;
             string reward=result.victory?$"Опыт команды: +{result.experience}":"Сектор можно атаковать снова.";
             if(result.bonusGold>0)reward+=$"\nЭкспедиция пройдена! Золото: +{result.bonusGold:N0}";
-            view.ShowPortBattleResult(result.victory,draw,result.stars,"Тренировочный бой · сектор "+result.sector,
+            view.SpaceportView.ShowPortBattleResult(result.victory,draw,result.stars,"Тренировочный бой · сектор "+result.sector,
                 reward,allies,trainingOpponent.DisplayName,enemies,ReturnFromPortResult);
         }
 
@@ -231,7 +231,7 @@ namespace BattleArena
             long unix=now.ToUnixTimeSeconds();
             if(current==Screen.City && eventControlsMinute!=unix/60) AddCityEventButtons();
             if(current==Screen.CityMail && mailFingerprint!=InboxState(now)) DrawCityMail();
-            if(current==Screen.CityValor && !view.TickCityValor(unix)) DrawCityValor();
+            if(current==Screen.CityValor && !view.CityEventView.TickCityValor(unix)) DrawCityValor();
         }
     }
 }

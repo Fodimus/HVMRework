@@ -61,7 +61,7 @@ namespace BattleArena
             {
                 hirePage=HirePage.Closed;
                 int mission=stage.Id;
-                view.CloseCampaignHireLayers();
+                view.CampaignHireView.CloseCampaignHireLayers();
                 ShowGuilds();
                 RememberWindowOrigin(Screen.Guilds,()=>
                 {
@@ -75,7 +75,7 @@ namespace BattleArena
         }
 
         void DrawHireMessage(string title,string body,string button,Action action) =>
-            view.ShowHireMessage(title,body,button,action,ReturnFromCampaignHire);
+            view.CampaignHireView.ShowHireMessage(title,body,button,action,ReturnFromCampaignHire);
 
         void DrawHireRoster()
         {
@@ -83,7 +83,7 @@ namespace BattleArena
             var entries=availableAllies.Where(post=>hireTag=="" ||
                 fighters.TryGetFighter(post.hero.unitId,out var def) && def.HasTag(hireTag)).ToArray();
             if(candidateAlly==null || !entries.Contains(candidateAlly)) candidateAlly=entries.FirstOrDefault();
-            view.ShowCampaignHireRoster(entries,candidateAlly,hireTag,hireMessage,EpisodeUnit,CampaignHireReason,
+            view.CampaignHireView.ShowCampaignHireRoster(entries,candidateAlly,hireTag,hireMessage,EpisodeUnit,CampaignHireReason,
                 tag=>{hireTag=tag; DrawHireRoster();},post=>{candidateAlly=post; hireMessage=""; DrawHireRoster();},
                 ()=>{if(candidateAlly!=null) DrawHireConfirmation();},ReturnFromCampaignHire);
         }
@@ -93,7 +93,7 @@ namespace BattleArena
             hirePage=HirePage.Confirmation;
             var post=candidateAlly;
             string reason=CampaignHireReason(post);
-            view.ShowCampaignHireConfirmation(post,EpisodeUnit(post.hero.unitId,post.hero.level,post.hero.stars),
+            view.CampaignHireView.ShowCampaignHireConfirmation(post,EpisodeUnit(post.hero.unitId,post.hero.level,post.hero.stars),
                 progress.Profile.coins,CampaignHireQuote(post),reason,hireMessage,waitingForHire,()=>
                 {
                     if(waitingForHire || hirePage!=HirePage.Confirmation) return;
@@ -125,7 +125,7 @@ namespace BattleArena
             waitingForHire=false;
             if(current==Screen.Squad && episodeTeamVisible)
             {
-                view.CloseCampaignHireLayers();
+                view.CampaignHireView.CloseCampaignHireLayers();
                 DrawEpisodeSquad();
             }
         }

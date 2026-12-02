@@ -3,31 +3,34 @@ using UnityEngine;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class NetworkSpaceportView
     {
+
+        readonly CampaignView core;
+        internal NetworkSpaceportView(CampaignView core) => this.core = core;
         public void AddPortNetworkButton(bool levels,Action open)
         {
-            var parent=screen.Find(levels?"Window":"Expedition") as RectTransform;
-            if(parent) WindowButton(parent,"NetworkSpaceport","Сетевая экспедиция","Blue",levels?255:8,levels?5:275,132,27,open);
+            var parent=core.screen.Find(levels?"Window":"Expedition") as RectTransform;
+            if(parent) core.GameWindowsPart.WindowButton(parent,"NetworkSpaceport","Сетевая экспедиция","Blue",levels?255:8,levels?5:275,132,27,open);
         }
         public void ShowPortLobby(bool registered,bool busy,string status,string action,Action close,
             Action<string> register,Action proceed,Action refresh,Action chooseTeam,bool inBattle,Action forfeit)
         {
-            var p=OpenGameWindow("PortNetworkLobby","PortOpponent",359,276,close);
-            EpisodeModalText(p,"PortNetworkTitle","Сетевая экспедиция",22,6,310,27,15,TextAnchor.MiddleCenter,Gold);
-            EpisodeModalText(p,"PortNetworkStatus",status,23,47,313,64,12);
+            var p=core.GameWindowsPart.OpenGameWindow("PortNetworkLobby","PortOpponent",359,276,close);
+            core.FirstEpisodePart.EpisodeModalText(p,"PortNetworkTitle","Сетевая экспедиция",22,6,310,27,15,TextAnchor.MiddleCenter,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(p,"PortNetworkStatus",status,23,47,313,64,12);
             if(!registered)
             {
-                var name=GuildInput(p,"PortGuestName",33,144,290,"","Имя игрока",32,_=>{});
-                WindowButton(p,"RegisterPortGuest","Создать профиль","Green",96,218,168,31,()=>register(name.text),!busy);
+                var name=core.GuildView.GuildInput(p,"PortGuestName",33,144,290,"","Имя игрока",32,_=>{});
+                core.GameWindowsPart.WindowButton(p,"RegisterPortGuest","Создать профиль","Green",96,218,168,31,()=>register(name.text),!busy);
                 return;
             }
             if(forfeit!=null)
-                WindowButton(p,"PortNetworkForfeit","Сдаться","Blue",25,143,135,31,forfeit,!busy);
+                core.GameWindowsPart.WindowButton(p,"PortNetworkForfeit","Сдаться","Blue",25,143,135,31,forfeit,!busy);
             else
-                WindowButton(p,"PortChooseTeam","Мой отряд","Blue",25,143,135,31,chooseTeam,!busy && !inBattle);
-            WindowButton(p,"PortNetworkRefresh","Обновить","Blue",198,143,135,31,refresh,!busy);
-            WindowButton(p,"PortNetworkContinue",action,"Green",86,219,187,31,proceed,!busy);
+                core.GameWindowsPart.WindowButton(p,"PortChooseTeam","Мой отряд","Blue",25,143,135,31,chooseTeam,!busy && !inBattle);
+            core.GameWindowsPart.WindowButton(p,"PortNetworkRefresh","Обновить","Blue",198,143,135,31,refresh,!busy);
+            core.GameWindowsPart.WindowButton(p,"PortNetworkContinue",action,"Green",86,219,187,31,proceed,!busy);
         }
     }
 }

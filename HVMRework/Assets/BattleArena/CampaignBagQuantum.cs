@@ -19,11 +19,11 @@ namespace BattleArena
                 return;
             }
             current = Screen.QuantumHeroes;
-            view.ShowQuantumHeroes(recipients, Portrait, selected =>
+            view.BagQuantumView.ShowQuantumHeroes(recipients, Portrait, selected =>
             {
                 if (current != Screen.QuantumHeroes || !ItemCatalog.Load().TryGetItem(selected.Hero.SoulStoneId, out var product)) return;
                 current = Screen.QuantumExchange;
-                view.ShowQuantumExchange(source, product, selected, stock, ItemIcon, quantity =>
+                view.BagQuantumView.ShowQuantumExchange(source, product, selected, stock, ItemIcon, quantity =>
                 {
                     if (current != Screen.QuantumExchange) return false;
                     try

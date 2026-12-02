@@ -7,75 +7,71 @@ using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class ArenaMatchSearchView
     {
-        [Serializable] sealed class ArenaSearchEntry { public float[] offsets; public int fps; }
-        struct SearchCard
-        {
-            public RectTransform Root;
-            public Text Name,Guild,Level,Rating;
-            public RawImage Avatar;
-            public IllustrationMotionGraphic Reel;
-        }
-        ArenaSearchEntry searchEntrance;
-        RectTransform searchStage, searchCancel;
-        SearchCard searchAlly,searchOpponent;
-        IllustrationMotionGraphic searchSwords;
-        Text searchError;
-        Coroutine searchEntryMotion;
-        float searchWidth;
+
+        readonly CampaignView core;
+        internal ArenaMatchSearchView(CampaignView core) => this.core = core;
+        internal ArenaSearchEntry searchEntrance;
+        internal RectTransform searchStage, searchCancel;
+        internal SearchCard searchAlly,searchOpponent;
+        internal IllustrationMotionGraphic searchSwords;
+        internal Text searchError;
+        internal Coroutine searchEntryMotion;
+        internal float searchWidth;
 
         public void ShowArenaMatchSearch(ArenaPlayerCard player,bool unrated)
         {
-            if(screenType=="ArenaSearch" && searchStage) return;
-            Open("ArenaSearch");
-            searchWidth=Width/EpisodeScale;
-            searchStage=Area(screen,unrated?"ArenaUnratedSearch":"ArenaRatedSearch",0,0,searchWidth,320);
-            searchStage.localScale=Vector3.one*EpisodeScale;
+            if(core.screenType=="ArenaSearch" && searchStage) return;
+            core.Open("ArenaSearch");
+            searchWidth=CampaignView.Width/FirstEpisodePart.EpisodeScale;
+            searchStage=CampaignView.Area(core.screen,unrated?"ArenaUnratedSearch":"ArenaRatedSearch",0,0,searchWidth,320);
+            searchStage.localScale=Vector3.one*FirstEpisodePart.EpisodeScale;
             searchError=null;
-            Box(searchStage,"Shade",0,0,searchWidth,320,new Color(0,0,0,.55f)).raycastTarget=true;
+            CampaignView.Box(searchStage,"Shade",0,0,searchWidth,320,new Color(0,0,0,.55f)).raycastTarget=true;
             float center=searchWidth/2;
             searchSwords=ArenaSearchMotion(searchStage,"Swords","Idle",center-52.4f,89.6f,102,102,true);
             searchAlly=DrawSearchCard(false,player);
             searchOpponent=DrawSearchCard(true,null);
-            searchCancel=Area(searchStage,"CancelControl",center-60,184,120,28);
-            var cancel=ArenaArt(searchCancel,"Search",0,0,120,28);
-            EpisodeModalText(searchCancel,"Caption","Отмена",0,0,120,28,13);
-            EpisodeClick(searchCancel,"ArenaCancel",0,0,120,28,()=>ArenaCancel?.Invoke(),face:cancel);
+            searchCancel=CampaignView.Area(searchStage,"CancelControl",center-60,184,120,28);
+            var cancel=core.ArenaMapView.ArenaArt(searchCancel,"Search",0,0,120,28);
+            core.FirstEpisodePart.EpisodeModalText(searchCancel,"Caption","Отмена",0,0,120,28,13);
+            core.FirstEpisodePart.EpisodeClick(searchCancel,"ArenaCancel",0,0,120,28,()=>core.ArenaView.ArenaCancel?.Invoke(),face:cancel);
             searchEntrance??=GameData.Read<ArenaSearchEntry>("BattleArena/Presentation/ArenaSearch/Entry");
-            searchEntryMotion=StartCoroutine(BringInSearchCards(searchStage));
+            searchEntryMotion=core.StartCoroutine(BringInSearchCards(searchStage));
         }
 
         public void SetArenaSearchError(string message)
         {
-            if(screenType!="ArenaSearch" || !searchStage) return;
+            if(core.screenType!="ArenaSearch" || !searchStage) return;
             if(!searchError && !string.IsNullOrEmpty(message))
-                searchError=EpisodeModalText(searchStage,"Connection","",searchWidth/2-175,220,350,35,11);
+                searchError=core.FirstEpisodePart.EpisodeModalText(searchStage,"Connection","",searchWidth/2-175,220,350,35,11);
             if(searchError) searchError.text=message;
         }
 
-        SearchCard DrawSearchCard(bool enemy,ArenaPlayerCard player)
+        internal SearchCard DrawSearchCard(bool enemy,ArenaPlayerCard player)
         {
             float avatarX=enemy?98:0, plateX=enemy?0:30, starX=enemy?2:126;
-            var root=Area(searchStage,enemy?"SearchOpponent":"SearchPlayer",SearchCardX(enemy),114,150,120);
-            ArenaArt(root,"Panel",plateX,4,120,26);
-            ArenaArt(root,"TeamLevel",starX,6,22,22);
-            var level=EpisodeModalText(root,"Level",player?.Level?.ToString()??"?",starX,6,22,22,8);
+            var root=CampaignView.Area(searchStage,enemy?"SearchOpponent":"SearchPlayer",SearchCardX(enemy),114,150,120);
+            core.ArenaMapView.ArenaArt(root,"Panel",plateX,4,120,26);
+            core.ArenaMapView.ArenaArt(root,"TeamLevel",starX,6,22,22);
+            var level=core.FirstEpisodePart.EpisodeModalText(root,"Level",player?.Level?.ToString()??"?",starX,6,22,22,8);
             var align=enemy?TextAnchor.MiddleRight:TextAnchor.MiddleLeft;
-            var name=EpisodeModalText(root,"PlayerName",player?.Name??"Поиск…",plateX+30,player==null?10:6,60,12,10,align);
+            var name=core.FirstEpisodePart.EpisodeModalText(root,"PlayerName",player?.Name??"Поиск…",plateX+30,player==null?10:6,60,12,10,align);
             name.supportRichText=false;
-            var guild=EpisodeModalText(root,"GuildName","",plateX+30,17,60,9,8,align);
+            var guild=core.FirstEpisodePart.EpisodeModalText(root,"GuildName","",plateX+30,17,60,9,8,align);
             SetArenaGuild(guild,player);
-            var flag=Picture(root,"RatingFlag",avatarX+8,36,35,33,Art("ArenaSearch/RatingFlag"));
-            var rating=EpisodeModalText(flag.rectTransform,"Rating",player?.Rating?.ToString()??"?",8,15,19,11,8);
-            var mask=ArenaArt(root,"AvatarMask",avatarX+4,4,44,44);
+            var flag=CampaignView.Picture(root,"RatingFlag",avatarX+8,36,35,33,core.Art("ArenaSearch/RatingFlag"));
+            var rating=core.FirstEpisodePart.EpisodeModalText(flag.rectTransform,"Rating",player?.Rating?.ToString()??"?",8,15,19,11,8);
+            var mask=core.ArenaMapView.ArenaArt(root,"AvatarMask",avatarX+4,4,44,44);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
-            var avatar=Picture(mask.rectTransform,"Avatar",0,0,44,44,player?.Avatar);
+            var avatar=CampaignView.Picture(mask.rectTransform,"Avatar",0,0,44,44,player?.Avatar);
             var reel=enemy?ArenaSearchMotion(mask.rectTransform,"Reel","Loop",0,0,44,44,true):null;
-            ArenaArt(root,"AvatarFrame",avatarX,0,52,52);
+            core.ArenaMapView.ArenaArt(root,"AvatarFrame",avatarX,0,52,52);
             return new SearchCard {Root=root,Name=name,Guild=guild,Level=level,Rating=rating,Avatar=avatar,Reel=reel};
         }
 
+        internal 
         static void SetArenaGuild(Text label,ArenaPlayerCard player)
         {
             label.supportRichText=false;
@@ -83,28 +79,28 @@ namespace BattleArena.Presentation
             label.color=string.IsNullOrEmpty(player?.Guild)?new Color32(187,187,187,255):new Color32(15,231,255,255);
         }
 
-        IllustrationMotionGraphic ArenaSearchMotion(RectTransform parent,string rig,string clip,float x,float y,float w,float h,bool loop)
+        internal IllustrationMotionGraphic ArenaSearchMotion(RectTransform parent,string rig,string clip,float x,float y,float w,float h,bool loop)
         {
-            var graphic=Area(parent,rig,x,y,w,h).gameObject.AddComponent<IllustrationMotionGraphic>();
+            var graphic=CampaignView.Area(parent,rig,x,y,w,h).gameObject.AddComponent<IllustrationMotionGraphic>();
             PlaySearchMotion(graphic,rig,clip,loop);
             return graphic;
         }
 
-        void PlaySearchMotion(IllustrationMotionGraphic graphic,string rig,string clip,bool loop)
+        internal void PlaySearchMotion(IllustrationMotionGraphic graphic,string rig,string clip,bool loop)
         {
             graphic.Play(GameAssets.Load<TextAsset>("BattleArena/Presentation/ArenaSearch/"+rig+clip),
-                Art("ArenaSearch/"+rig+"Atlas"),0,loop,clip);
+                core.Art("ArenaSearch/"+rig+"Atlas"),0,loop,clip);
         }
 
-        float SearchCardX(bool enemy) => searchWidth/2+(enemy?170-124:-170-26);
+        internal float SearchCardX(bool enemy) => searchWidth/2+(enemy?170-124:-170-26);
 
-        void SetCardArrival(float offset)
+        internal void SetCardArrival(float offset)
         {
             searchAlly.Root.anchoredPosition=new Vector2(SearchCardX(false)+offset,-114);
             searchOpponent.Root.anchoredPosition=new Vector2(SearchCardX(true)-offset,-114);
         }
 
-        IEnumerator BringInSearchCards(RectTransform owner)
+        internal IEnumerator BringInSearchCards(RectTransform owner)
         {
             var offsets=searchEntrance.offsets;
             SetCardArrival(offsets[0]);
@@ -124,8 +120,8 @@ namespace BattleArena.Presentation
 
         public void ShowArenaOpponentFound(ArenaPlayerCard ally,ArenaPlayerCard player)
         {
-            if(screenType!="ArenaSearch" || !searchStage) return;
-            if(searchEntryMotion!=null) StopCoroutine(searchEntryMotion);
+            if(core.screenType!="ArenaSearch" || !searchStage) return;
+            if(searchEntryMotion!=null) core.StopCoroutine(searchEntryMotion);
             SetCardArrival(0);
             searchCancel.gameObject.SetActive(false);
             searchAlly.Name.text=ally.Name;
@@ -143,11 +139,11 @@ namespace BattleArena.Presentation
             PlaySearchMotion(searchSwords,"Swords","Stop",false);
             PlaySearchMotion(searchOpponent.Reel,"Reel","Choice",false);
             var glow=ArenaSearchMotion(searchOpponent.Root,"Glow","Choice",124-122,26-122,244,244,false);
-            var found=EpisodeModalText(searchStage,"OpponentFound","Соперник найден!",searchWidth/2-100,183,200,29,15);
-            StartCoroutine(RevealSearchOpponent(searchStage,player.Avatar,glow,found));
+            var found=core.FirstEpisodePart.EpisodeModalText(searchStage,"OpponentFound","Соперник найден!",searchWidth/2-100,183,200,29,15);
+            core.StartCoroutine(RevealSearchOpponent(searchStage,player.Avatar,glow,found));
         }
 
-        IEnumerator RevealSearchOpponent(RectTransform owner,Texture2D avatar,IllustrationMotionGraphic glow,Text label)
+        internal IEnumerator RevealSearchOpponent(RectTransform owner,Texture2D avatar,IllustrationMotionGraphic glow,Text label)
         {
             float started=Time.unscaledTime;
             var group=label.gameObject.AddComponent<CanvasGroup>();
@@ -168,10 +164,10 @@ namespace BattleArena.Presentation
 
         public void ExitArenaMatchSearch()
         {
-            if(screenType=="ArenaSearch" && searchStage) StartCoroutine(MoveSearchCardsToHud(searchStage));
+            if(core.screenType=="ArenaSearch" && searchStage) core.StartCoroutine(MoveSearchCardsToHud(searchStage));
         }
 
-        IEnumerator MoveSearchCardsToHud(RectTransform owner)
+        internal IEnumerator MoveSearchCardsToHud(RectTransform owner)
         {
             float begin=Time.unscaledTime;
             var fade=owner.gameObject.AddComponent<CanvasGroup>();
@@ -187,4 +183,14 @@ namespace BattleArena.Presentation
             }
         }
     }
+
+    [Serializable] internal sealed class ArenaSearchEntry { public float[] offsets; public int fps; }
+
+    internal struct SearchCard
+        {
+            public RectTransform Root;
+            public Text Name,Guild,Level,Rating;
+            public RawImage Avatar;
+            public IllustrationMotionGraphic Reel;
+        }
 }

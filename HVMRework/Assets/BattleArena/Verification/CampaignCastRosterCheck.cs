@@ -19,7 +19,7 @@ namespace BattleArena.Verification
             yield return null;
             const string path = "BattleArena/Presentation/SkillActors/";
             var catalog=FighterCatalog.Load();
-            var clips=JsonUtility.FromJson<CampaignView.SkillFigureClips>(GameAssets.Load<TextAsset>(path+"Clips").text).clips;
+            var clips=JsonUtility.FromJson<global::BattleArena.Presentation.SkillFigureClips>(GameAssets.Load<TextAsset>(path+"Clips").text).clips;
             var pairs=new HashSet<(int unit,int skill)>();
             var rosterManuals=new HashSet<int>();
             var rows=new List<string>{"unit_id\tskill_id\taction\tart_seconds\tcombat_seconds\tframes\tvisible_at_32px\troster_ultimate\tdetail\towner_type\troute\tpresentation_seconds"};

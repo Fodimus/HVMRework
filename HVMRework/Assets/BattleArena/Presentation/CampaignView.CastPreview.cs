@@ -3,64 +3,67 @@ using UnityEngine.UI;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class CastPreviewPart
     {
-        private RectTransform castOverlay;
-        private FigureAnimation castPreview;
 
-        void AddCastPreviewButton(RectTransform parent, float x, float y, float width,
+        readonly CampaignView core;
+        internal CastPreviewPart(CampaignView core) => this.core = core;
+        internal RectTransform castOverlay;
+        internal FigureAnimation castPreview;
+
+        internal void AddCastPreviewButton(RectTransform parent, float x, float y, float width,
             int unitId, int skillId, bool basic, string fighterName, string actionName)
         {
-            EnsureFigureCatalog();
-            if (!figureClips.TryGetValue((unitId,0),out var actor)) return;
+            core.BattleFigureAnimation.EnsureFigureCatalog();
+            if (!core.BattleFigureAnimation.figureClips.TryGetValue((unitId,0),out var actor)) return;
             SkillFigureClip cast = null;
-            if (!basic && (!skillFigureClips.TryGetValue(unitId,out var actions) ||
+            if (!basic && (!core.BattleFigureAnimation.skillFigureClips.TryGetValue(unitId,out var actions) ||
                            !actions.TryGetValue(skillId,out cast))) return;
-            ActionButton(parent,"PreviewAction","Анимация",x,y,width,48,
+            core.ActionButton(parent,"PreviewAction","Анимация",x,y,width,48,
                 ()=>ShowCastPreview(unitId,skillId,fighterName,actionName,actor,cast,true));
         }
 
-        void ShowCastPreview(int unitId, int skillId, string fighterName, string actionName,
+        internal void ShowCastPreview(int unitId, int skillId, string fighterName, string actionName,
             FigureClip actor, SkillFigureClip cast, bool closeUp)
         {
             CloseCastPreview();
-            var backdrop = Box(screen,"CastPreview",0,0,Width,Height,new Color32(4,9,16,222));
+            var backdrop = CampaignView.Box(core.screen,"CastPreview",0,0,CampaignView.Width,CampaignView.Height,new Color32(4,9,16,222));
             backdrop.raycastTarget = true;
             castOverlay = backdrop.rectTransform;
-            var panel = Box(castOverlay,"PreviewPanel",180,85,1080,640,Navy).rectTransform;
-            Label(panel,"PreviewFighter",fighterName,32,16,780,32,21,Muted);
-            Label(panel,"PreviewActionName",actionName,32,47,810,55,33,Paper,bold:true);
-            ActionButton(panel,"CloseCastPreview","Закрыть",875,28,174,56,CloseCastPreview);
+            var panel = CampaignView.Box(castOverlay,"PreviewPanel",180,85,1080,640,CampaignView.Navy).rectTransform;
+            core.Label(panel,"PreviewFighter",fighterName,32,16,780,32,21,CampaignView.Muted);
+            core.Label(panel,"PreviewActionName",actionName,32,47,810,55,33,CampaignView.Paper,bold:true);
+            core.ActionButton(panel,"CloseCastPreview","Закрыть",875,28,174,56,CloseCastPreview);
             const float width=1016, height=423;
-            var stage=Box(panel,"PreviewStage",32,111,width,height,Panel).rectTransform;
+            var stage=CampaignView.Box(panel,"PreviewStage",32,111,width,height,CampaignView.Panel).rectTransform;
             stage.gameObject.AddComponent<RectMask2D>();
-            Picture(stage,"Backdrop",0,0,width,height,Art("Interface/SquadHall"),true);
-            Box(stage,"Shade",0,0,width,height,new Color32(8,15,24,85));
+            CampaignView.Picture(stage,"Backdrop",0,0,width,height,core.Art("Interface/SquadHall"),true);
+            CampaignView.Box(stage,"Shade",0,0,width,height,new Color32(8,15,24,85));
             float ratio=cast?.sideToHeight ?? actor.sideToHeight;
             closeUp &= ratio*170f>height-16;
             float body=closeUp ? 170f : Mathf.Min(170f,(height-16)/ratio);
             float side=body*ratio;
             float x=closeUp ? width*.36f : width*.5f+((cast?.footX ?? actor.footX)-.5f)*side;
             float foot=closeUp ? height*.8f : height*.5f+((cast?.footY ?? actor.footY)-.5f)*side;
-            castPreview=Figure(stage,unitId,0,false,x,foot,body,0);
+            castPreview=core.BattleFigureAnimation.Figure(stage,unitId,0,false,x,foot,body,0);
             if (castPreview==null) { CloseCastPreview(); return; }
             void Play() => castPreview.StartAction(skillId,cast?.duration ?? actor.attack);
-            ActionButton(panel,"ReplayCast","Повторить",32,550,256,61,Play,true,true);
+            core.ActionButton(panel,"ReplayCast","Повторить",32,550,256,61,Play,true,true);
             if (ratio*170f>height-16)
-                ActionButton(panel,"ScaleCast",closeUp ? "Весь эффект" : "Крупнее",311,550,233,61,
+                core.ActionButton(panel,"ScaleCast",closeUp ? "Весь эффект" : "Крупнее",311,550,233,61,
                     ()=>ShowCastPreview(unitId,skillId,fighterName,actionName,actor,cast,!closeUp));
             Play();
         }
 
-        void CloseCastPreview()
+        internal void CloseCastPreview()
         {
             if (!castOverlay) return;
             castOverlay.gameObject.SetActive(false);
-            Destroy(castOverlay.gameObject);
+            global::UnityEngine.Object.Destroy(castOverlay.gameObject);
             castOverlay = null;
-            if (castPreview != null) ReleaseSkillSheets(castPreview.UnitId);
+            if (castPreview != null) core.BattleFigureAnimation.ReleaseSkillSheets(castPreview.UnitId);
             castPreview = null;
-            ReleaseUnusedFigureSheets(true);
+            core.BattleFigureAnimation.ReleaseUnusedFigureSheets(true);
         }
     }
 }

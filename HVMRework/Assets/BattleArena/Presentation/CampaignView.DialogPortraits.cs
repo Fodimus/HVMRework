@@ -7,17 +7,14 @@ using BattleArena.Tables;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class DialogPortraitsPart
     {
-        [Serializable] sealed class DialogPortraitPose
-        {
-            public int UnitId, Frames;
-            public float Seconds, Width, Height, RightInset;
-        }
-        [Serializable] sealed class DialogPortraitList { public DialogPortraitPose[] Poses; }
-        readonly Dictionary<int,DialogPortraitPose> dialogPoses=new Dictionary<int,DialogPortraitPose>();
 
-        DialogPortraitPose DialogPose(int id)
+        readonly CampaignView core;
+        internal DialogPortraitsPart(CampaignView core) => this.core = core;
+        internal         readonly Dictionary<int,DialogPortraitPose> dialogPoses=new Dictionary<int,DialogPortraitPose>();
+
+        internal DialogPortraitPose DialogPose(int id)
         {
             if (dialogPoses.Count==0)
             {
@@ -27,17 +24,17 @@ namespace BattleArena.Presentation
             return dialogPoses.TryGetValue(id,out var found) ? found : null;
         }
 
-        void BindDialogPortraits(RawImage left, RawImage right, bool boss, int allyId, int enemyId)
+        internal void BindDialogPortraits(RawImage left, RawImage right, bool boss, int allyId, int enemyId)
         {
-            left.material = boss ? episodeFocus : null;
-            right.material = boss ? null : episodeFocus;
+            left.material = boss ? core.EpisodeModalPart.episodeFocus : null;
+            right.material = boss ? null : core.EpisodeModalPart.episodeFocus;
             // The battlefield is paused. Each close-up runs its own original idle
             // cycle throughout the dialogue, including the listening character.
             double started = Time.unscaledTimeAsDouble;
             var ally=DialogPose(allyId);
             if (ally!=null) BindDialogPortrait(left,ally,false,started);
-            else if (figureSheets.TryGetValue((allyId,0),out var actor) && actor.idle &&
-                figureClips.TryGetValue((allyId,0),out var clip) && clip.idle>0)
+            else if (core.BattleFigureAnimation.figureSheets.TryGetValue((allyId,0),out var actor) && actor.idle &&
+                core.BattleFigureAnimation.figureClips.TryGetValue((allyId,0),out var clip) && clip.idle>0)
             {
                 // When Thunder is absent the actual first living party member speaks.
                 // Frame its own animated sheet around the head and upper torso.
@@ -46,21 +43,22 @@ namespace BattleArena.Presentation
                 float leftEdge=Mathf.Clamp(clip.footX-width/2,0,1-width);
                 float top=Mathf.Clamp(clip.footY-body,0,1-height);
                 left.texture=actor.idle;
-                StartCoroutine(PlayDialogPortrait(left,8,clip.idle,false,started,4,new Rect(leftEdge,1-top-height,width,height)));
+                core.StartCoroutine(PlayDialogPortrait(left,8,clip.idle,false,started,4,new Rect(leftEdge,1-top-height,width,height)));
             }
             var enemy=DialogPose(enemyId);
             if (enemy!=null) BindDialogPortrait(right,enemy,true,started);
         }
 
-        void BindDialogPortrait(RawImage portrait, DialogPortraitPose pose,bool mirrored,double started)
+        internal void BindDialogPortrait(RawImage portrait, DialogPortraitPose pose,bool mirrored,double started)
         {
             portrait.uvRect = mirrored ? new Rect(1,0,-1,1) : new Rect(0,0,1,1);
-            var sheet = EpisodeArt("Speaker"+pose.UnitId+"Loop");
+            var sheet = core.EpisodeBattlePart.EpisodeArt("Speaker"+pose.UnitId+"Loop");
             if (!sheet) return;
             portrait.texture = sheet;
-            StartCoroutine(PlayDialogPortrait(portrait,pose.Frames,pose.Seconds,mirrored,started,5,new Rect(0,0,1,1)));
+            core.StartCoroutine(PlayDialogPortrait(portrait,pose.Frames,pose.Seconds,mirrored,started,5,new Rect(0,0,1,1)));
         }
 
+        internal 
         static IEnumerator PlayDialogPortrait(RawImage portrait, int frames, double duration,
             bool mirrored, double started,int columns,Rect crop)
         {
@@ -81,4 +79,12 @@ namespace BattleArena.Presentation
             }
         }
     }
+
+    [Serializable] internal sealed class DialogPortraitPose
+        {
+            public int UnitId, Frames;
+            public float Seconds, Width, Height, RightInset;
+        }
+
+    [Serializable] internal sealed class DialogPortraitList { public DialogPortraitPose[] Poses; }
 }

@@ -10,9 +10,9 @@ namespace BattleArena
         int selectedGuardian;
         void BindGuardians()
         {
-            view.GuardianIslandRequested += ShowGuardianIsland;
-            view.GuardianLocationSelected += node => { selectedGuardian = node; ShowGuardianIsland(); };
-            view.GuardianBattleSelected += ShowGuardianSquad;
+            view.GuardianIslandView.GuardianIslandRequested += ShowGuardianIsland;
+            view.GuardianIslandView.GuardianLocationSelected += node => { selectedGuardian = node; ShowGuardianIsland(); };
+            view.GuardianIslandView.GuardianBattleSelected += ShowGuardianSquad;
         }
 
         void ShowGuardianIsland()
@@ -21,7 +21,7 @@ namespace BattleArena
             var catalog = GuardianIslandCatalog.Load();
             if (!catalog.TryGetBattle(selectedGuardian,out var island,out _)) island = catalog.Islands[0];
             selectedGuardian = island.NodeId;
-            view.ShowGuardians(ProfileText(),progress.Profile,catalog,island,Portrait(island.BossId));
+            view.GuardianIslandView.ShowGuardians(ProfileText(),progress.Profile,catalog,island,Portrait(island.BossId));
         }
 
         void ShowGuardianSquad(int battleId)
@@ -31,7 +31,7 @@ namespace BattleArena
             selectedGuardian = island.NodeId;
             current = Screen.GuardianSquad;
             var enemy = stage.Waves[0].Enemies[0];
-            view.ShowSquad(new SquadPage {StageName = $"{island.Name} · {island.BossName}", Profile = ProfileText(),
+            view.CampaignMenuView.ShowSquad(new SquadPage {StageName = $"{island.Name} · {island.BossName}", Profile = ProfileText(),
                 Capacity = 5, Boss = ArenaCard(island.BossId,enemy.Level), Fighters = SquadCards(progress.Profile),
                 CanFight = progress.Profile.team.Length > 0});
         }
@@ -52,7 +52,7 @@ namespace BattleArena
             if (won && rewardSound) sound.PlayOneShot(rewardSound,.5f);
             string text = gold > 0 ? $"Первая победа   +{gold:N0} золота" :
                 won ? $"Побед в этом испытании: {progress.Profile.GuardianWinCount(stage.Id)}" : "Можно выбрать другой отряд.";
-            view.ShowResult(new ResultPage {Victory = won,StageName = stage.Name, Summary = "Остров стражей",
+            view.CampaignMenuView.ShowResult(new ResultPage {Victory = won,StageName = stage.Name, Summary = "Остров стражей",
                 Reward = text,BackText = "К стражам"});
         }
     }

@@ -19,7 +19,7 @@ namespace BattleArena
         void OpenCollection()
         {
             RememberWindowOrigin(Screen.Collection);
-            view.ResetRosterPosition();
+            view.CollectionRosterView.ResetRosterPosition();
             collectionFilter = "";
             ShowHeroRoster();
         }
@@ -67,13 +67,13 @@ namespace BattleArena
                 cards.Add(card);
             }
             bool hasNotifications=cards.Any(card=>card.Notify);
-            if(profile.teamLevel<CampaignView.CollectionFilterLevel || collectionFilter=="ready" && !hasNotifications)
+            if(profile.teamLevel<global::BattleArena.Presentation.CollectionRosterView.CollectionFilterLevel || collectionFilter=="ready" && !hasNotifications)
                 collectionFilter="";
             var filtered=cards.Where(card=>collectionFilter=="" || (collectionFilter=="ready" ? card.Notify :
                 fighters.TryGetFighter(card.Id,out var fighter) && fighter.HasTag(collectionFilter)));
             var ordered=filtered.OrderBy(card=>card.Group).ThenByDescending(card=>card.Level)
                 .ThenByDescending(card=>card.Stones).ThenBy(card=>card.Id).ToArray();
-            view.ShowCollection(ordered,profile.teamLevel,hasNotifications,collectionFilter,value=>
+            view.CollectionRosterView.ShowCollection(ordered,profile.teamLevel,hasNotifications,collectionFilter,value=>
             {
                 if (value==collectionFilter) return;
                 collectionFilter=value;
@@ -135,7 +135,7 @@ namespace BattleArena
                 {
                     if(current!=Screen.CollectionHero || collectionHero!=id) return;
                     RememberWindowOrigin(Screen.Bag,()=>ShowCollectionHero(id,onReturn));
-                    view.ResetBagPosition();
+                    view.BagSaleView.ResetBagPosition();
                     bagTab=InventoryCategory.Runes;
                     ShowBag(0);
                 },
@@ -166,7 +166,7 @@ namespace BattleArena
                 CanPurchase=priced && stones>=quote.StonesRequired && profile.coins>=quote.GoldRequired
             };
             if (hero!=null && profile.HeroRelicsAvailable) ConfigureHeroRelics(detail,hero,()=>ShowCollectionHero(id,onReturn));
-            view.ShowCollectionHero(detail, () =>
+            view.CollectionView.ShowCollectionHero(detail, () =>
             {
                 if (hero==null) return;
                 RememberWindowOrigin(Screen.Equipment, () => ShowCollectionHero(id,onReturn));

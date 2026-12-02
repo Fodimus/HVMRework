@@ -19,7 +19,7 @@ namespace BattleArena.Verification
             const string root="BattleArena/Presentation/Actors/";
             var metadata=GameAssets.Load<TextAsset>(root+"Clips");
             Require(metadata,"Missing battle figure manifest in Player.");
-            var clips=JsonUtility.FromJson<CampaignView.FigureClips>(metadata.text).actors;
+            var clips=JsonUtility.FromJson<global::BattleArena.Presentation.FigureClips>(metadata.text).actors;
             var catalog=FighterCatalog.Load();
             Require(clips.Length==477 && clips.Select(c=>c.unitId).OrderBy(id=>id)
                 .SequenceEqual(catalog.Fighters.Select(f=>f.UnitId).OrderBy(id=>id)),

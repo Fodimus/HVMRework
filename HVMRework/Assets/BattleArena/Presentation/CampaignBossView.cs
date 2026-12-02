@@ -22,15 +22,18 @@ namespace BattleArena
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class CampaignBossView
     {
-        void DrawCampaignBossPreview(RectTransform party, FighterCard boss)
+
+        readonly CampaignView core;
+        internal CampaignBossView(CampaignView core) => this.core = core;
+        internal void DrawCampaignBossPreview(RectTransform party, FighterCard boss)
         {
-            var card = Box(party, "CampaignBoss", 21, 488, 466, 75, Navy).rectTransform;
-            Portrait(card, 7, 6, 63, boss.Portrait);
-            Label(card, "Role", "Босс", 84, 4, 190, 27, 18, Gold, bold: true);
-            Label(card, "Name", boss.Name, 84, 30, 290, 38, 23, Paper, bold: true);
-            Label(card, "Level", boss.Detail, 370, 30, 83, 38, 19, Muted, TextAnchor.MiddleRight);
+            var card = CampaignView.Box(party, "CampaignBoss", 21, 488, 466, 75, CampaignView.Navy).rectTransform;
+            core.Portrait(card, 7, 6, 63, boss.Portrait);
+            core.Label(card, "Role", "Босс", 84, 4, 190, 27, 18, CampaignView.Gold, bold: true);
+            core.Label(card, "Name", boss.Name, 84, 30, 290, 38, 23, CampaignView.Paper, bold: true);
+            core.Label(card, "Level", boss.Detail, 370, 30, 83, 38, 19, CampaignView.Muted, TextAnchor.MiddleRight);
         }
     }
 }

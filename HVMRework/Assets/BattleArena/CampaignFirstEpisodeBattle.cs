@@ -20,43 +20,43 @@ namespace BattleArena
 
         void BindEpisodeBattle()
         {
-            view.EpisodePauseRequested+=()=>{
-                if (!IsCampaignBattle || view.EpisodeFrozen || travelSeconds>0 || episodeVictoryShown) return;
-                view.EpisodeFrozen=true;
-                view.OpenEpisodePause(battle.Heroes.Select(Card).ToArray(),IsFirstEpisodeBattle && !progress.Profile.introductoryBattleWon
+            view.EpisodeBattlePart.EpisodePauseRequested+=()=>{
+                if (!IsCampaignBattle || view.EpisodeBattlePart.EpisodeFrozen || travelSeconds>0 || episodeVictoryShown) return;
+                view.EpisodeBattlePart.EpisodeFrozen=true;
+                view.EpisodeModalPart.OpenEpisodePause(battle.Heroes.Select(Card).ToArray(),IsFirstEpisodeBattle && !progress.Profile.introductoryBattleWon
                     ? null : ()=>
                     {
-                        if(!IsCampaignBattle || !view.EpisodeFrozen || settling) return;
-                        view.CloseEpisodeModal();
-                        view.EpisodeFrozen=false;
+                        if(!IsCampaignBattle || !view.EpisodeBattlePart.EpisodeFrozen || settling) return;
+                        view.EpisodeModalPart.CloseEpisodeModal();
+                        view.EpisodeBattlePart.EpisodeFrozen=false;
                         battle.RetireFromCampaign();
                         Conclude();
                     });
             };
-            view.EpisodeResumeRequested+=()=>{
-                if (!IsCampaignBattle || !view.EpisodeFrozen || dialogLine!=0) return;
-                view.CloseEpisodeModal();
-                view.EpisodeFrozen=false;
+            view.EpisodeBattlePart.EpisodeResumeRequested+=()=>{
+                if (!IsCampaignBattle || !view.EpisodeBattlePart.EpisodeFrozen || dialogLine!=0) return;
+                view.EpisodeModalPart.CloseEpisodeModal();
+                view.EpisodeBattlePart.EpisodeFrozen=false;
             };
-            view.EpisodeDialogRequested+=()=>{
+            view.EpisodeBattlePart.EpisodeDialogRequested+=()=>{
                 if (!IsFirstEpisodeBattle || dialogLine==0) return;
-                if(dialogLine==1) { dialogLine=2; view.OpenEpisodeDialog(false); }
-                else { dialogLine=0; view.CloseEpisodeModal(); view.EpisodeFrozen=false; }
+                if(dialogLine==1) { dialogLine=2; view.EpisodeModalPart.OpenEpisodeDialog(false); }
+                else { dialogLine=0; view.EpisodeModalPart.CloseEpisodeModal(); view.EpisodeBattlePart.EpisodeFrozen=false; }
             };
-            view.EpisodeSpeedRequested+=()=>{
-                if(!IsCampaignBattle || view.EpisodeFrozen) return;
+            view.EpisodeBattlePart.EpisodeSpeedRequested+=()=>{
+                if(!IsCampaignBattle || view.EpisodeBattlePart.EpisodeFrozen) return;
                 episodeSpeed=episodeSpeed==1?2:1;
-                view.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
+                view.EpisodeBattlePart.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
             };
-            view.EpisodeAutoRequested+=()=>{
-                if(!IsCampaignBattle || view.EpisodeFrozen) return;
+            view.EpisodeBattlePart.EpisodeAutoRequested+=()=>{
+                if(!IsCampaignBattle || view.EpisodeBattlePart.EpisodeFrozen) return;
                 battle.AutoPartyUltimates=!battle.AutoPartyUltimates;
-                view.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
+                view.EpisodeBattlePart.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
             };
-            view.EpisodeSoundRequested+=()=>{
+            view.EpisodeBattlePart.EpisodeSoundRequested+=()=>{
                 if(!IsCampaignBattle) return;
                 ToggleCampaignSound();
-                view.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
+                view.EpisodeBattlePart.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
             };
         }
 
@@ -68,18 +68,18 @@ namespace BattleArena
             runningToWave=false;
             episodeVictoryShown=false;
             episodeDialoguePending=false;
-            view.EpisodeFrozen=false;
+            view.EpisodeBattlePart.EpisodeFrozen=false;
         }
 
         void ObserveEpisode(BattleEvent e)
         {
             if(e.Kind==BattleEventKind.Haste && e.Target!=null)
-                view.ShowEpisodeLichHaste(IsAlly(e.Target),SideIndex(e.Target),e.Amount);
+                view.ActorMotionPart.ShowEpisodeLichHaste(IsAlly(e.Target),SideIndex(e.Target),e.Amount);
             if(e.Kind==BattleEventKind.Death && e.Target!=null)
             {
-                view.ShowFigureDeath(IsAlly(e.Target),SideIndex(e.Target));
+                view.ActorMotionPart.ShowFigureDeath(IsAlly(e.Target),SideIndex(e.Target));
                 if(!e.Target.IsEnemy || e.Target.IsSummon) return;
-                if(e.Actor!=null && !e.Actor.IsEnemy) view.ShowEpisodeKill(true,SideIndex(e.Actor));
+                if(e.Actor!=null && !e.Actor.IsEnemy) view.ActorMotionPart.ShowEpisodeKill(true,SideIndex(e.Actor));
                 episodeKills++;
                 if(IsFirstEpisodeBattle && !progress.Profile.introductoryBattleWon)
                 {
@@ -91,25 +91,25 @@ namespace BattleArena
                     var enemy=stage.Waves[battle.WaveNumber-1].Enemies.FirstOrDefault(m=>m.Slot==e.Target.Slot);
                     if(enemy!=null) episodeGold+=enemy.Money;
                 }
-                view.EpisodeCounters(episodeGold,episodeLoot);
+                view.EpisodeBattlePart.EpisodeCounters(episodeGold,episodeLoot);
             }
             if(e.Kind==BattleEventKind.WaveStarted && battle.WaveNumber>1)
             {
                 travelSeconds=WaveHoldSeconds+WavePanSeconds+WaveFadeSeconds;
                 runningToWave=false;
-                view.EpisodeTransition(false,0);
+                view.EpisodeBattlePart.EpisodeTransition(false,0);
             }
         }
 
         bool UpdateEpisodePresentation()
         {
-            if(view.EpisodeFrozen) return true;
+            if(view.EpisodeBattlePart.EpisodeFrozen) return true;
             float dt=Time.deltaTime*episodeSpeed;
             if(episodeRevealSeconds>0)
             {
                 CountTravelClock(Mathf.Min(dt,episodeRevealSeconds));
                 episodeRevealSeconds=Mathf.Max(0,episodeRevealSeconds-dt);
-                view.EpisodeTransition(false,episodeRevealSeconds/WaveFadeSeconds);
+                view.EpisodeBattlePart.EpisodeTransition(false,episodeRevealSeconds/WaveFadeSeconds);
                 if(episodeRevealSeconds<=0 && IsFirstEpisodeBattle && battle.WaveNumber==3 && !progress.Profile.introductoryBattleWon)
                 {
                     episodeDialoguePending=true;
@@ -124,14 +124,14 @@ namespace BattleArena
                 CountTravelClock(Mathf.Max(0,Mathf.Min(before,WavePanSeconds+WaveFadeSeconds)-travelSeconds));
                 if(travelSeconds>WavePanSeconds+WaveFadeSeconds)
                 {
-                    view.EpisodeTransition(travelSeconds<WaveHoldSeconds+WavePanSeconds+WaveFadeSeconds-.4f,0);
+                    view.EpisodeBattlePart.EpisodeTransition(travelSeconds<WaveHoldSeconds+WavePanSeconds+WaveFadeSeconds-.4f,0);
                     return true;
                 }
-                if(!runningToWave) { view.BeginWaveTravel(WavePanSeconds); runningToWave=true; }
+                if(!runningToWave) { view.ActorMotionPart.BeginWaveTravel(WavePanSeconds); runningToWave=true; }
                 float portion=Mathf.Clamp01(1-(travelSeconds-WaveFadeSeconds)/WavePanSeconds);
-                view.AdvanceWaveTravel(portion);
-                view.EpisodeCamera(battle.WaveNumber-2+Mathf.SmoothStep(0,1,portion));
-                view.EpisodeTransition(false,1-Mathf.Clamp01(travelSeconds/WaveFadeSeconds));
+                view.ActorMotionPart.AdvanceWaveTravel(portion);
+                view.EpisodeBattlePart.EpisodeCamera(battle.WaveNumber-2+Mathf.SmoothStep(0,1,portion));
+                view.EpisodeBattlePart.EpisodeTransition(false,1-Mathf.Clamp01(travelSeconds/WaveFadeSeconds));
                 if(travelSeconds>0) return true;
                 DrawBattle();
                 episodeRevealSeconds=WaveFadeSeconds;
@@ -149,13 +149,13 @@ namespace BattleArena
         void CountTravelClock(float delta)
         {
             battle.CountEpisodeTravel(delta);
-            view.EpisodeClock(battle.RemainingSeconds);
+            view.EpisodeBattlePart.EpisodeClock(battle.RemainingSeconds);
         }
 
         void TickEpisodeBattle(float elapsed)
         {
             float step=1f/BattleSession.ArenaTicksPerSecond;
-            while(elapsed>0 && battle.Status==BattleStatus.Running && travelSeconds<=0 && !view.EpisodeFrozen)
+            while(elapsed>0 && battle.Status==BattleStatus.Running && travelSeconds<=0 && !view.EpisodeBattlePart.EpisodeFrozen)
             {
                 float portion=Mathf.Min(elapsed,step);
                 battle.Tick(portion);
@@ -173,9 +173,9 @@ namespace BattleArena
                     {
                         episodeDialoguePending=false;
                         DrawBattle();
-                        view.EpisodeFrozen=true;
+                        view.EpisodeBattlePart.EpisodeFrozen=true;
                         dialogLine=1;
-                        view.OpenEpisodeDialog(true);
+                        view.EpisodeModalPart.OpenEpisodeDialog(true);
                     }
                 }
             }
@@ -187,7 +187,7 @@ namespace BattleArena
             episodeVictoryShown=true;
             episodeVictorySeconds=1.15f;
             DrawBattle();
-            view.ShowBattleCheer();
+            view.ActorMotionPart.ShowBattleCheer();
             return true;
         }
     }

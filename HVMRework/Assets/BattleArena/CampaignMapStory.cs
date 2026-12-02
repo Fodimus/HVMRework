@@ -34,7 +34,7 @@ namespace BattleArena
             }
             if (page >= 5)
             {
-                view.AddSecretMissionShortcut(progress.SecretMissionSecondsLeft,()=>OpenSecretMission(onChapter));
+                view.EpisodeMapPart.AddSecretMissionShortcut(progress.SecretMissionSecondsLeft,()=>OpenSecretMission(onChapter));
                 return;
             }
             if (page == 4)
@@ -43,11 +43,11 @@ namespace BattleArena
                 return;
             }
             current = Screen.MapStory;
-            view.ShowMapStoryLine(page == 2, ForbiddenBookDialogue[page-1], () =>
+            view.EpisodeModalPart.ShowMapStoryLine(page == 2, ForbiddenBookDialogue[page-1], () =>
             {
                 if (current != Screen.MapStory || progress.Profile.forbiddenBookIntroduction != page) return;
                 progress.AcknowledgeBookIntroduction(page);
-                if (page == 3) view.CloseEpisodeModal();
+                if (page == 3) view.EpisodeModalPart.CloseEpisodeModal();
                 current = onChapter ? Screen.Campaign : Screen.World;
                 ShowBookOnMap();
             });
@@ -63,7 +63,7 @@ namespace BattleArena
             bookOnChapter=onChapter;
             progress.RememberBookWindow(1);
             current = Screen.SecretMission;
-            view.ShowSecretMission(progress.SecretMissionStars, progress.Profile.HasBookReward,
+            view.SecretMissionPart.ShowSecretMission(progress.SecretMissionStars, progress.Profile.HasBookReward,
                 () =>
                 {
                     if (current != Screen.SecretMission) return;
@@ -85,7 +85,7 @@ namespace BattleArena
                         OpenSecretMission(onChapter);
                     }
                     if (receipt==null) Return();
-                    else view.ShowBookChestLoot(ProfileText(),receipt.chestId,progress.Profile.gems,ChestLootRows(receipt.rewards),Return);
+                    else view.SecretMissionPart.ShowBookChestLoot(ProfileText(),receipt.chestId,progress.Profile.gems,ChestLootRows(receipt.rewards),Return);
                 });
         }
 
@@ -100,7 +100,7 @@ namespace BattleArena
             int readable=StoryBookCatalog.Load().CanOpen(chapter,progress.SecretMissionStars)?chapter:1;
             progress.RememberBookWindow(2,readable);
             current=Screen.SecretBook;
-            view.ShowSecretBook(readable,progress.SecretMissionStars,turned=>
+            view.SecretBookPart.ShowSecretBook(readable,progress.SecretMissionStars,turned=>
             {
                 if (current==Screen.SecretBook) progress.RememberBookWindow(2,turned);
             },CloseSecretReader);
@@ -124,19 +124,19 @@ namespace BattleArena
 #endif
                 if (back)
                 {
-                    if (current==Screen.SecretBook) CloseSecretReader(); else view.BackFromSecretMission();
+                    if (current==Screen.SecretBook) CloseSecretReader(); else view.SecretMissionPart.BackFromSecretMission();
                     return;
                 }
             }
             if (Time.unscaledTime<nextBookClock || progress.Profile.forbiddenBookStartedAt<=0) return;
             nextBookClock=Time.unscaledTime+1f;
             long remaining=progress.SecretMissionSecondsLeft;
-            if (current is Screen.World or Screen.Campaign) view.UpdateSecretMissionShortcut(remaining);
+            if (current is Screen.World or Screen.Campaign) view.EpisodeMapPart.UpdateSecretMissionShortcut(remaining);
             else if (remaining==0 && (current is Screen.SecretMission or Screen.SecretBook
                 || (current==Screen.MapStory && (progress.Profile.forbiddenBookIntroduction is >= 1 and <= 3))))
             {
-                view.CloseSecretMission();
-                if (current==Screen.MapStory) { view.CloseEpisodeModal(); ShowCampaign(); }
+                view.SecretMissionPart.CloseSecretMission();
+                if (current==Screen.MapStory) { view.EpisodeModalPart.CloseEpisodeModal(); ShowCampaign(); }
                 else if (bookOnChapter) ShowCampaign(); else ShowWorldMap();
             }
         }
@@ -148,14 +148,14 @@ namespace BattleArena
             string text = line == 0
                 ? "Никогда не видел, чтобы кто-нибудь так сражался! Пора выбирать, на чьей ты стороне!"
                 : "Приготовься узнать это!";
-            view.ShowMapStoryLine(line == 0, text, () =>
+            view.EpisodeModalPart.ShowMapStoryLine(line == 0, text, () =>
             {
                 if (current != Screen.MapStory || progress.Profile.sideIntroductionLinesRead != line) return;
                 progress.AcknowledgeSideIntroduction(line);
                 if (progress.HasSideIntroduction) ShowSideIntroduction();
                 else
                 {
-                    view.CloseEpisodeModal();
+                    view.EpisodeModalPart.CloseEpisodeModal();
                     ReturnToMap();
                 }
             });

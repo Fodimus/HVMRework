@@ -84,7 +84,7 @@ namespace BattleArena
             var defender=ticket.defender.player;
             var enemies=defender.heroes.Select(h=>ArenaCard(h.unitId,h.level)).ToArray();
             current=Screen.SpaceportResult;
-            view.ShowPortBattleResult(receipt.victory,false,receipt.stars,"Сетевая экспедиция · сектор "+receipt.sector,
+            view.SpaceportView.ShowPortBattleResult(receipt.victory,false,receipt.stars,"Сетевая экспедиция · сектор "+receipt.sector,
                 PortReceiptText(receipt),allies,defender.displayName,enemies,ReturnFromPortResult);
         }
 
@@ -93,8 +93,8 @@ namespace BattleArena
             if(!receipt.victory)return "Сектор можно атаковать снова.";
             string reward="Опыт команды: +"+receipt.experience+".";
             if(receipt.gold>0) reward+=" Золото: +"+receipt.gold.ToString("N0")+".";
-            if(!string.IsNullOrEmpty(receipt.chestType)) reward+="\n"+Presentation.CampaignView.PortChest(receipt.chestType)+" закреплён за сектором.";
-            if(!string.IsNullOrEmpty(receipt.finalChestType)) reward+="\nЗа экспедицию: "+Presentation.CampaignView.PortChest(receipt.finalChestType)+".";
+            if(!string.IsNullOrEmpty(receipt.chestType)) reward+="\n"+global::BattleArena.Presentation.SpaceportView.PortChest(receipt.chestType)+" закреплён за сектором.";
+            if(!string.IsNullOrEmpty(receipt.finalChestType)) reward+="\nЗа экспедицию: "+global::BattleArena.Presentation.SpaceportView.PortChest(receipt.finalChestType)+".";
             return reward;
         }
         NetworkPortPublish PortParty()
@@ -119,7 +119,7 @@ namespace BattleArena
                 var clone=netPortCandidate?.cloneSource;
                 string source=string.IsNullOrEmpty(clone?.sourceGuestId)?null:
                     $"Копия состава · мощность {netPortCandidate.power}\nЗдоровье {clone.hpMod}% · физический урон {clone.pdMod}%";
-                view.ShowSpaceportMap(flight,run.offset,map,0,netPortPoint,entry?.displayName,
+                view.SpaceportView.ShowSpaceportMap(flight,run.offset,map,0,netPortPoint,entry?.displayName,
                     cards?.FirstOrDefault()?.Portrait,cards,()=>{netPortMap=false;netPortPoint=0;PaintNetworkPort();},
                     InspectNetworkSector,()=>{netPortMap=false;netPortPoint=0;PaintNetworkPort();},
                     ()=>PortRequest(()=>StartNetworkSector(netPortPoint)),true,portBusy?"Поиск отряда…":portNotice,source);
@@ -135,7 +135,7 @@ namespace BattleArena
             int max=CityEventCatalog.Load().flights.Last().id;
             string action=inBattle?(pending?.outcome>0?"Отправить результат":"Продолжить бой"):
                 complete && run.flight<max?"Следующая экспедиция":inFlight?"Карта экспедиции":"Начать экспедицию";
-            view.ShowPortLobby(OnlineClient.HasIdentity,portBusy,status,action,
+            view.NetworkSpaceportView.ShowPortLobby(OnlineClient.HasIdentity,portBusy,status,action,
                 ()=>{if(!portBusy && !inBattle){portOnline=false;DrawSpaceport();}},
                 name=>PortRequest(async()=>{await OnlineClient.Register(name);await RefreshNetworkPort();}),
                 ()=>PortRequest(async()=>

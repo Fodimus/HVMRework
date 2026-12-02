@@ -18,21 +18,21 @@ namespace BattleArena
 
         void BindDungeon()
         {
-            view.DungeonLeadersRequested+=OpenDungeonLeaders;
-            view.DungeonLeadersRefresh+=()=>LoadDungeonLeaders();
-            view.DungeonGuestRequested+=name=>LoadDungeonLeaders(name);
-            view.DungeonGateRequested+=ShowDungeonGate;
-            view.DungeonSquadRequested+=ShowDungeonSquad;
-            view.DungeonMarketRequested+=OpenDungeonMarket;
-            view.DungeonChestsRequested+=()=>ShowDungeonChests("");
-            view.DungeonResultAccepted+=ReturnFromDungeonResult;
-            view.DungeonChestRequested+=OpenDungeonChest;
-            view.DungeonAdvanceRequested+=AdvanceDungeonFloor;
-            view.DungeonMilestoneRequested+=ClaimDungeonFloorMilestone;
-            view.DungeonMilestonePageRequested+=page=>{ dungeonMilestonePage=page; DrawDungeonHub(""); };
-            view.DungeonResetRequested+=ShowDungeonReset;
-            view.DungeonResetCancelled+=ShowDungeonSquad;
-            view.DungeonResetAccepted+=ResetDungeonTeam;
+            view.DungeonLeaderboardView.DungeonLeadersRequested+=OpenDungeonLeaders;
+            view.DungeonLeaderboardView.DungeonLeadersRefresh+=()=>LoadDungeonLeaders();
+            view.DungeonLeaderboardView.DungeonGuestRequested+=name=>LoadDungeonLeaders(name);
+            view.DungeonView.DungeonGateRequested+=ShowDungeonGate;
+            view.DungeonView.DungeonSquadRequested+=ShowDungeonSquad;
+            view.DungeonView.DungeonMarketRequested+=OpenDungeonMarket;
+            view.DungeonView.DungeonChestsRequested+=()=>ShowDungeonChests("");
+            view.DungeonView.DungeonResultAccepted+=ReturnFromDungeonResult;
+            view.DungeonView.DungeonChestRequested+=OpenDungeonChest;
+            view.DungeonView.DungeonAdvanceRequested+=AdvanceDungeonFloor;
+            view.DungeonView.DungeonMilestoneRequested+=ClaimDungeonFloorMilestone;
+            view.DungeonView.DungeonMilestonePageRequested+=page=>{ dungeonMilestonePage=page; DrawDungeonHub(""); };
+            view.DungeonView.DungeonResetRequested+=ShowDungeonReset;
+            view.DungeonView.DungeonResetCancelled+=ShowDungeonSquad;
+            view.DungeonView.DungeonResetAccepted+=ResetDungeonTeam;
         }
 
         string DungeonWalletText() => $"Энергия {progress.Profile.energy:N0}    Кристаллы {progress.Profile.gems:N0}";
@@ -59,7 +59,7 @@ namespace BattleArena
             }
             int pages=(milestones.Count+2)/3;
             dungeonMilestonePage=Mathf.Clamp(dungeonMilestonePage,0,Math.Max(0,pages-1));
-            view.ShowDungeonHub(DungeonWalletText(),p.dungeonCoins,p.DungeonFloorNumber,
+            view.DungeonView.ShowDungeonHub(DungeonWalletText(),p.dungeonCoins,p.DungeonFloorNumber,
                 catalog.TryGetFloor(p.DungeonFloorNumber,out _),p.dungeon?.floorCleared==true,p.teamLevel>=catalog.RequiredTeamLevel,
                 catalog.RequiredTeamLevel,milestones.Skip(dungeonMilestonePage*3).Take(3).ToArray(),dungeonMilestonePage,pages,notice,
                 p.DungeonSelectedTeam.Select(Portrait).ToArray());
@@ -124,7 +124,7 @@ namespace BattleArena
                     HealthFraction=fraction,Portrait=DungeonGatePortrait(floor.GatePortraits[position],fighter)});
             }
             current=Screen.DungeonGate;
-            view.ShowDungeonGate(DungeonWalletText(),p.dungeonCoins,floor.Number,floor.EnergyCost,floor.VictoryCoins,
+            view.DungeonView.ShowDungeonGate(DungeonWalletText(),p.dungeonCoins,floor.Number,floor.EnergyCost,floor.VictoryCoins,
                 cards.ToArray(),p.energy>=floor.EnergyCost);
         }
 
@@ -143,7 +143,7 @@ namespace BattleArena
             var hp=cards.Select(h=>p.DungeonHeroHealthFraction(h.Id)).ToArray();
             var mp=cards.Select(h=>p.DungeonHeroEnergy(h.Id)).ToArray();
             bool hasLosses=p.dungeon?.enemyHealth?.Length>0 || hp.Any(h=>h<1) || mp.Any(e=>e>0);
-            view.ShowDungeonRoster(DungeonWalletText(),floor.Number,cards,hp,mp,floor.EnergyCost,
+            view.DungeonView.ShowDungeonRoster(DungeonWalletText(),floor.Number,cards,hp,mp,floor.EnergyCost,
                 team.Length>0 && p.energy>=floor.EnergyCost,hasLosses);
         }
 
@@ -167,7 +167,7 @@ namespace BattleArena
             var p=progress.Profile;
             dungeonResetOpen=true;
             int price=progress.DungeonResetCost;
-            view.ShowDungeonResetPrompt(DungeonWalletText(),p.DungeonFloorNumber,p.DungeonRevision,
+            view.DungeonView.ShowDungeonResetPrompt(DungeonWalletText(),p.DungeonFloorNumber,p.DungeonRevision,
                 price,p.gems>=price,progress.DungeonNextFreeResetUnix);
         }
 
@@ -199,7 +199,7 @@ namespace BattleArena
             if (won && OnlineClient.HasIdentity) PublishDungeonVictory();
             current=Screen.DungeonResult;
             if (won && rewardSound) sound.PlayOneShot(rewardSound,.5f);
-            view.ShowDungeonBattleResult(DungeonWalletText(),dungeonResult.floor,dungeonResult.victory,dungeonResult.damage,
+            view.DungeonView.ShowDungeonBattleResult(DungeonWalletText(),dungeonResult.floor,dungeonResult.victory,dungeonResult.damage,
                 dungeonResult.progress,dungeonResult.coins,dungeonResult.teamExperience,dungeonResult.returnedEnergy);
         }
 
@@ -230,7 +230,7 @@ namespace BattleArena
             }
             current=Screen.DungeonChests;
             string pool=string.Join("   ·   ",floor.ChestPool.Select(DungeonRewardLabel).Distinct());
-            view.ShowDungeonChestRoom(DungeonWalletText(),p.dungeonCoins,floor.Number,cards,opened,
+            view.DungeonView.ShowDungeonChestRoom(DungeonWalletText(),p.dungeonCoins,floor.Number,cards,opened,
                 catalog.TryGetFloor(floor.Number+1,out _),pool,notice);
         }
 

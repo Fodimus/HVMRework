@@ -6,32 +6,35 @@ using UnityEngine.UI;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class ChapterNoticesPart
     {
+
+        readonly CampaignView core;
+        internal ChapterNoticesPart(CampaignView core) => this.core = core;
         public void ShowChapterAnnouncement(int chapter,Action close,Action show)
         {
             var copy=CampaignChapterNotices.Load();
-            var panel=OpenGameWindow("ChapterNotice","ChapterNotice",360,269,close);
-            EpisodeModalText(panel,"Heading",copy.Heading,14,1,318,27,15);
-            var icon=Art("ChapterNotices/Chapter"+chapter);
+            var panel=core.GameWindowsPart.OpenGameWindow("ChapterNotice","ChapterNotice",360,269,close);
+            core.FirstEpisodePart.EpisodeModalText(panel,"Heading",copy.Heading,14,1,318,27,15);
+            var icon=core.Art("ChapterNotices/Chapter"+chapter);
             float fit=Mathf.Min(200f/icon.width,136f/icon.height);
             float w=icon.width*fit,h=icon.height*fit;
-            Picture(panel,"ChapterIcon",180-w/2,108-h/2,w,h,icon);
-            EpisodeModalText(panel,"Description",copy.Description.Replace("${stage}",chapter.ToString()),
-                30,176,300,46,13,TextAnchor.MiddleCenter,EpisodeIce);
-            WindowButton(panel,"ShowChapter",copy.Show,"Green",120,228,120,28,show);
+            CampaignView.Picture(panel,"ChapterIcon",180-w/2,108-h/2,w,h,icon);
+            core.FirstEpisodePart.EpisodeModalText(panel,"Description",copy.Description.Replace("${stage}",chapter.ToString()),
+                30,176,300,46,13,TextAnchor.MiddleCenter,FirstEpisodePart.EpisodeIce);
+            core.GameWindowsPart.WindowButton(panel,"ShowChapter",copy.Show,"Green",120,228,120,28,show);
         }
 
         public void HighlightCampaignChapter(int chapter,Action after)
         {
-            var scroll=screen ? screen.GetComponentInChildren<ScrollRect>() : null;
+            var scroll=core.screen ? core.screen.GetComponentInChildren<ScrollRect>() : null;
             var title=scroll ? scroll.content.Find("WorldChapter"+chapter) as RectTransform : null;
             var island=scroll ? scroll.content.Find("Island"+chapter)?.GetComponent<RawImage>() : null;
             var fog=scroll ? scroll.content.GetComponentInChildren<CampaignAtlasFog>() : null;
             if (!title || !island || !fog) { after(); return; }
 
             var content=scroll.content;
-            var lockIcon=Picture(content,"ChapterUnlockLock",0,0,18,20,Art("City/ChapterLock"));
+            var lockIcon=CampaignView.Picture(content,"ChapterUnlockLock",0,0,18,20,core.Art("City/ChapterLock"));
             var lockRect=lockIcon.rectTransform;
             float focus=title.anchoredPosition.x+title.rect.width/2;
             lockRect.pivot=new Vector2(.5f,.5f);
@@ -47,7 +50,7 @@ namespace BattleArena.Presentation
             scroll.horizontal=false;
             island.color=new Color(1,1,1,0);
             fog.BeginChapterReveal(chapter);
-            StartCoroutine(ShowOpening());
+            core.StartCoroutine(ShowOpening());
 
             IEnumerator ShowOpening()
             {
@@ -61,12 +64,12 @@ namespace BattleArena.Presentation
                     {
                         if(!scroll || !scroll.gameObject.activeInHierarchy) yield break;
                         float blend=(1-Mathf.Cos(Mathf.PI*t/1.2f))*.5f;
-                        CenterMap(scroll,Mathf.Lerp(start,finish,blend));
+                        NavigationMapView.CenterMap(scroll,Mathf.Lerp(start,finish,blend));
                         yield return null;
                     }
                 }
                 if(!scroll || !scroll.gameObject.activeInHierarchy) yield break;
-                CenterMap(scroll,finish);
+                NavigationMapView.CenterMap(scroll,finish);
                 const float lightDuration=.85f, ramp=lightDuration/4;
                 for(float t=0;t<lightDuration+ramp;t+=Time.unscaledDeltaTime)
                 {

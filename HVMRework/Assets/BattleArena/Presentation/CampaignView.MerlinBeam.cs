@@ -7,26 +7,19 @@ using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class MerlinBeamPart
     {
-        [Serializable]
-        sealed class BeamClip
-        {
-            public int SkillId=0, Frames=0, Columns=0, Rows=0;
-            public string Sheet="", Effect="";
-            public float Duration=0, Width=0, Height=0, OriginX=0, OriginY=0, EndX=0, EndY=0;
-            [NonSerialized] public Texture2D Texture;
-        }
 
-        [Serializable]
-        sealed class BeamClips { public BeamClip[] Entries=Array.Empty<BeamClip>(); }
+        readonly CampaignView core;
+        internal MerlinBeamPart(CampaignView core) => this.core = core;
 
+        internal 
         static readonly BeamClip MerlinClip = new BeamClip {
             Frames=8, Columns=1, Rows=8, Duration=.2f, Width=1, Height=.15f, OriginY=.5f, EndX=1, EndY=.5f
         };
-        Dictionary<int,BeamClip> singleLinkBeams;
+        internal Dictionary<int,BeamClip> singleLinkBeams;
 
-        bool TryGetSingleLinkBeam(int skillId, out BeamClip clip)
+        internal bool TryGetSingleLinkBeam(int skillId, out BeamClip clip)
         {
             if (singleLinkBeams==null)
             {
@@ -47,53 +40,53 @@ namespace BattleArena.Presentation
 
         public void ShowSingleLinkBeam(int skillId, bool originAllied, int originIndex, bool targetAllied, int targetIndex)
         {
-            if (screenType!="Battle" || !effects || !isActiveAndEnabled || !TryGetSingleLinkBeam(skillId,out var clip)) return;
-            var sources=originAllied ? allied : hostile;
-            var targets=targetAllied ? allied : hostile;
+            if (core.screenType!="Battle" || !core.CampaignBattleView.effects || !core.isActiveAndEnabled || !TryGetSingleLinkBeam(skillId,out var clip)) return;
+            var sources=originAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
+            var targets=targetAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
             if (originIndex<0 || originIndex>=sources.Count || targetIndex<0 || targetIndex>=targets.Count) return;
             var source=sources[originIndex];
             var target=targets[targetIndex];
-            if (source!=target) StartCoroutine(PlayBeam(source,target,clip.Texture,clip));
+            if (source!=target) core.StartCoroutine(PlayBeam(source,target,clip.Texture,clip));
         }
 
         public void ShowSingleLinkAmount(bool targetAllied, int index, float amount, bool healing, bool critical)
         {
-            var targets=targetAllied ? allied : hostile;
-            if (screenType!="Battle" || !effects || !isActiveAndEnabled || index<0 || index>=targets.Count || amount<=0) return;
+            var targets=targetAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
+            if (core.screenType!="Battle" || !core.CampaignBattleView.effects || !core.isActiveAndEnabled || index<0 || index>=targets.Count || amount<=0) return;
             var fighter=targets[index];
             var at=new Vector2(fighter.StartX,fighter.StartY);
-            if (healing) StartCoroutine(FloatAmount(effects,at,"+"+Mathf.CeilToInt(amount),HealthGreen,29));
-            else StartCoroutine(FloatDamage(effects,at,amount,critical));
+            if (healing) core.StartCoroutine(core.CampaignBattleView.FloatAmount(core.CampaignBattleView.effects,at,"+"+Mathf.CeilToInt(amount),CampaignView.HealthGreen,29));
+            else core.StartCoroutine(core.CampaignBattleView.FloatDamage(core.CampaignBattleView.effects,at,amount,critical));
         }
 
         public void ShowMerlinBeam(bool originAllied, int originIndex, bool targetAllied, int targetIndex, float amount, bool critical=false)
         {
-            if (screenType != "Battle" || !effects || !isActiveAndEnabled) return;
-            var sources = originAllied ? allied : hostile;
-            var targets = targetAllied ? allied : hostile;
+            if (core.screenType != "Battle" || !core.CampaignBattleView.effects || !core.isActiveAndEnabled) return;
+            var sources = originAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
+            var targets = targetAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
             if (originIndex < 0 || originIndex >= sources.Count || targetIndex < 0 || targetIndex >= targets.Count) return;
-            var sheet = Art("Effects/MerlinBeam5163");
+            var sheet = core.Art("Effects/MerlinBeam5163");
             var origin = sources[originIndex];
             var target = targets[targetIndex];
-            if (sheet) StartCoroutine(PlayBeam(origin, target, sheet, MerlinClip));
+            if (sheet) core.StartCoroutine(PlayBeam(origin, target, sheet, MerlinClip));
             if (amount > 0)
-                StartCoroutine(FloatDamage(effects, new Vector2(target.StartX, target.StartY), amount, critical));
+                core.StartCoroutine(core.CampaignBattleView.FloatDamage(core.CampaignBattleView.effects, new Vector2(target.StartX, target.StartY), amount, critical));
         }
 
-        IEnumerator PlayBeam(BattleToken origin, BattleToken target, Texture2D sheet, BeamClip clip)
+        internal IEnumerator PlayBeam(BattleToken origin, BattleToken target, Texture2D sheet, BeamClip clip)
         {
-            var layer = effects;
-            int wave = drawnWave;
+            var layer = core.CampaignBattleView.effects;
+            int wave = core.CampaignBattleView.drawnWave;
             var localAxis = new Vector2((clip.EndX-clip.OriginX)*clip.Width,(clip.EndY-clip.OriginY)*clip.Height);
             if (localAxis.sqrMagnitude<.0001f) yield break;
             float axisLength=localAxis.magnitude;
             float axisAngle=Mathf.Atan2(localAxis.y,localAxis.x)*Mathf.Rad2Deg;
-            var beam = Picture(layer, sheet.name, 0, 0, 1, 1, sheet);
+            var beam = CampaignView.Picture(layer, sheet.name, 0, 0, 1, 1, sheet);
             var tr = beam.rectTransform;
             tr.pivot = new Vector2(clip.OriginX,clip.OriginY);
             for (float elapsed = 0; elapsed < clip.Duration; elapsed += Time.deltaTime)
             {
-                if (!beam || !layer || !layer.gameObject.activeInHierarchy || drawnWave != wave || !origin.Root || !target.Root)
+                if (!beam || !layer || !layer.gameObject.activeInHierarchy || core.CampaignBattleView.drawnWave != wave || !origin.Root || !target.Root)
                     break;
                 var from = new Vector2(origin.StartX, -origin.StartY);
                 var to = new Vector2(target.StartX, -target.StartY);
@@ -109,7 +102,19 @@ namespace BattleArena.Presentation
                 beam.uvRect=new Rect((float)column/clip.Columns,1-(row+1f)/clip.Rows,1f/clip.Columns,1f/clip.Rows);
                 yield return null;
             }
-            if (beam) Destroy(beam.gameObject);
+            if (beam) global::UnityEngine.Object.Destroy(beam.gameObject);
         }
     }
+
+    [Serializable]
+internal         sealed class BeamClip
+        {
+            public int SkillId=0, Frames=0, Columns=0, Rows=0;
+            public string Sheet="", Effect="";
+            public float Duration=0, Width=0, Height=0, OriginX=0, OriginY=0, EndX=0, EndY=0;
+            [NonSerialized] public Texture2D Texture;
+        }
+
+    [Serializable]
+internal         sealed class BeamClips { public BeamClip[] Entries=Array.Empty<BeamClip>(); }
 }

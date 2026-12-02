@@ -59,10 +59,10 @@ namespace BattleArena
             BindEpisodeBattle();
             BindNavigation();
             view.StageSelected += ShowSquad;
-            view.StageAutoBattleRequested += RunAutoBattle;
-            view.ActivitiesRequested += ShowActivities;
-            view.TimePortalRequested += ShowTimePortal;
-            view.PortalIslandSelected += ShowPortalSquad;
+            view.CampaignAutoBattle.StageAutoBattleRequested += RunAutoBattle;
+            view.CampaignActivities.ActivitiesRequested += ShowActivities;
+            view.TimePortalView.TimePortalRequested += ShowTimePortal;
+            view.TimePortalView.PortalIslandSelected += ShowPortalSquad;
             BindBossRaid();
             BindGuardians();
             BindTrialPortal();
@@ -73,47 +73,47 @@ namespace BattleArena
             view.BackRequested += Back;
             view.ContinueRequested += Continue;
             view.RetryRequested += Retry;
-            view.InventoryRequested += () => ShowEquipment(inspectingHero);
-            view.InspectEnchantRequested += slot => OpenEnchanting(Screen.Equipment,slot);
+            view.EquipmentView.InventoryRequested += () => ShowEquipment(inspectingHero);
+            view.EquipmentView.InspectEnchantRequested += slot => OpenEnchanting(Screen.Equipment,slot);
             BindBag();
-            view.EquipmentHeroSelected += ShowEquipment;
-            view.EquipSlotRequested += Equip;
+            view.EquipmentView.EquipmentHeroSelected += ShowEquipment;
+            view.EquipmentView.EquipSlotRequested += Equip;
             BindCrafting();
-            view.EquipmentSourceRequested += OpenItemSources;
-            view.RankPromotionRequested += PromoteRank;
-            view.RankResultClosed += Back;
-            view.EquipAllRequested += ShowEquipAll;
-            view.EquipAllConfirmed += ConfirmEquipAll;
-            view.HeroExperienceRequested += OpenHeroExperience;
-            view.PotionRequested += UsePotion;
-            view.CollectionRequested += OpenCollection;
-            view.CollectionSelected += SelectRosterHero;
-            view.CollectionPurchase += PurchaseHero;
-            view.HeroSheetRequested += () => ShowHeroSheet(HeroSheetMode.Details);
-            view.HeroSheetClosed += ReturnToCollection;
-            view.StoneSourcesRequested += ShowStoneSources;
-            view.EnergyWindowRequested += () => ShowEnergyPurchase("");
-            view.EnergyPurchaseRequested += BuyCampaignEnergy;
-            view.InspectSkillRequested += InspectHeroSkill;
-            view.StoneQuestClaim += ClaimStoneQuest;
-            view.StoneStageRequested += VisitStoneStage;
-            view.QuestsRequested += () =>
+            view.EquipmentSourcesView.EquipmentSourceRequested += OpenItemSources;
+            view.EquipmentView.RankPromotionRequested += PromoteRank;
+            view.EquipmentView.RankResultClosed += Back;
+            view.EquipmentView.EquipAllRequested += ShowEquipAll;
+            view.EquipmentView.EquipAllConfirmed += ConfirmEquipAll;
+            view.HeroExperienceView.HeroExperienceRequested += OpenHeroExperience;
+            view.HeroExperienceView.PotionRequested += UsePotion;
+            view.CollectionView.CollectionRequested += OpenCollection;
+            view.CollectionView.CollectionSelected += SelectRosterHero;
+            view.CollectionView.CollectionPurchase += PurchaseHero;
+            view.HeroDetailsView.HeroSheetRequested += () => ShowHeroSheet(HeroSheetMode.Details);
+            view.HeroDetailsView.HeroSheetClosed += ReturnToCollection;
+            view.HeroDetailsView.StoneSourcesRequested += ShowStoneSources;
+            view.EnergyPurchaseView.EnergyWindowRequested += () => ShowEnergyPurchase("");
+            view.EnergyPurchaseView.EnergyPurchaseRequested += BuyCampaignEnergy;
+            view.IndividualSkillView.InspectSkillRequested += InspectHeroSkill;
+            view.HeroDetailsView.StoneQuestClaim += ClaimStoneQuest;
+            view.HeroDetailsView.StoneStageRequested += VisitStoneStage;
+            view.CollectionView.QuestsRequested += () =>
             {
                 if (current==Screen.Arena) RememberWindowOrigin(Screen.Quests, OpenArena);
                 ShowQuests();
             };
-            view.ClaimQuestRequested += ClaimQuest;
-            view.ClaimDailyQuestRequested += ClaimDailyReward;
-            view.DailyChestSelected += OpenDailyChest;
-            view.DailyObjectiveRequested += VisitDailyObjective;
-            view.QuestTabSelected += SelectQuestTab;
+            view.QuestView.ClaimQuestRequested += ClaimQuest;
+            view.QuestView.ClaimDailyQuestRequested += ClaimDailyReward;
+            view.QuestView.DailyChestSelected += OpenDailyChest;
+            view.QuestView.DailyObjectiveRequested += VisitDailyObjective;
+            view.QuestView.QuestTabSelected += SelectQuestTab;
             BindCampaignTrophyRoad();
             BindIntroQuests();
-            view.TeamRewardAccepted += AcceptTeamReward;
-            view.SkillsRequested += () => ShowSkills(inspectingHero);
-            view.SkillHeroSelected += ShowSkills;
-            view.TrainSkillRequested += TrainSkill;
-            view.GuildsRequested += ShowGuilds;
+            view.QuestView.TeamRewardAccepted += AcceptTeamReward;
+            view.HeroSkillsView.SkillsRequested += () => ShowSkills(inspectingHero);
+            view.HeroSkillsView.SkillHeroSelected += ShowSkills;
+            view.HeroSkillsView.TrainSkillRequested += TrainSkill;
+            view.GuildView.GuildsRequested += ShowGuilds;
             BindHydra();
             BindArena();
             fighters = FighterCatalog.Load();
@@ -160,7 +160,7 @@ namespace BattleArena
                 Debug.LogWarning(error.Message);
             else Debug.LogException(error);
             current = Screen.Result;
-            view.ShowResult(new ResultPage { StageName = stage?.DisplayName ?? "Кампания",
+            view.CampaignMenuView.ShowResult(new ResultPage { StageName = stage?.DisplayName ?? "Кампания",
                 Summary = error.Message, Reward = "", CanContinue = false });
         }
 
@@ -180,13 +180,13 @@ namespace BattleArena
 
         void DrawChapterMap()
         {
-            view.FocusCampaignStage(SavedChapter,SavedDifficulty);
+            view.CampaignMenuView.FocusCampaignStage(SavedChapter,SavedDifficulty);
             if (OpeningChapterProfile()) OpeningArchipelago(true);
             else
             {
                 var p=progress.Profile;
                 campaign.TryGetTeamLevel(p.teamLevel,out var level);
-                view.ShowCampaign(new CampaignPage
+                view.CampaignMenuView.ShowCampaign(new CampaignPage
                 {
                     Stages=CampaignStages(), Energy=p.energy+"/"+level.MaxEnergy, Gold=p.coins,
                     Muted=episodeMuted, ToggleSound=ToggleCampaignSound, Drops=CampaignPreviewDrops,
@@ -257,7 +257,7 @@ namespace BattleArena
                     Icon = AssignedSkillIcon(assigned), Level = quote.IsUnlocked ? quote.CurrentLevel : 0, Requirement = reason,
                     Available = quote.CanIncrease && affordable });
             }
-            view.ShowHeroSkills(ProfileText(), RosterCards(heroId), cards.ToArray(), p.skillPoints,
+            view.HeroSkillsView.ShowHeroSkills(ProfileText(), RosterCards(heroId), cards.ToArray(), p.skillPoints,
                 progress.SkillRules.MaxSkillPoints);
         }
 
@@ -283,7 +283,7 @@ namespace BattleArena
             string promotionText=promotion.CanPromote ? $"Слияние даст ранг {promotion.NextRank} и израсходует надетый комплект." : promotion.Reason;
             if(promotion.CanPromote && hero.wornEnchantments?.Count>0)
                 promotionText=$"Ранг {promotion.NextRank} · Снаряжение сгорит. Возврат пыльцой: {hero.PromotionDustPoints()} очк.";
-            view.ShowEquipment(heroes, gear,
+            view.EquipmentView.ShowEquipment(heroes, gear,
                 hero.rank, notice ?? promotionText, promotion.CanPromote);
         }
 
@@ -314,7 +314,7 @@ namespace BattleArena
             if (!campaign.TryGetStage(id, out var chosen) || !progress.IsUnlocked(chosen)) return;
             stage = chosen;
             progress.RememberMap(LandingMap.Chapter,stage.ChapterId,stage.Level);
-            view.FocusCampaignStage(stage.ChapterId,stage.Level);
+            view.CampaignMenuView.FocusCampaignStage(stage.ChapterId,stage.Level);
             current = Screen.Squad;
             ShowEpisodeCard();
         }
@@ -440,16 +440,16 @@ namespace BattleArena
             }
             if (IsArenaScreen()) { UpdateArena(); return; }
             if (current != Screen.Battle || battle == null) return;
-            if(IsCampaignBattle && view.EpisodeFrozen)
+            if(IsCampaignBattle && view.EpisodeBattlePart.EpisodeFrozen)
             {
-                view.UpdateQuestStoryClock();
+                view.EpisodeModalPart.UpdateQuestStoryClock();
                 return;
             }
             if (IsCampaignBattle && UpdateEpisodePresentation()) return;
             if (HasPendingQuestDialogue) TickUntilQuestDialogue(Time.deltaTime*episodeSpeed);
             else if (IsCampaignBattle) TickEpisodeBattle(Time.deltaTime*episodeSpeed);
             else battle.Tick(Time.deltaTime);
-            if (IsCampaignBattle && (view.EpisodeFrozen || travelSeconds > 0 || WaitForEpisodeResult())) return;
+            if (IsCampaignBattle && (view.EpisodeBattlePart.EpisodeFrozen || travelSeconds > 0 || WaitForEpisodeResult())) return;
             if (battle.Status != BattleStatus.Running) { Conclude(); return; }
             if (Time.unscaledTime >= nextPaint) DrawBattle();
             else if (IsCampaignBattle) PositionBattleActors();
@@ -460,7 +460,7 @@ namespace BattleArena
             if (current == Screen.ArenaOnline || current == Screen.ArenaTraining) { ArenaUltimate(id); return; }
             if (current != Screen.Battle || battle == null) return;
             if (HasPendingQuestDialogue && battle.WaveNumber==3) return;
-            if (IsCampaignBattle && (view.EpisodeFrozen || travelSeconds > 0 || episodeVictorySeconds > 0)) return;
+            if (IsCampaignBattle && (view.EpisodeBattlePart.EpisodeFrozen || travelSeconds > 0 || episodeVictorySeconds > 0)) return;
             battle.TryUseUltimate(id);
             if (battle.Status == BattleStatus.Running) DrawBattle();
             else if (!IsCampaignBattle || !WaitForEpisodeResult()) Conclude();
@@ -474,17 +474,17 @@ namespace BattleArena
             if (e.IsRecovery || e.IsLifeSteal)
             {
                 if (e.IsWaveRecovery) waveGains.Add(e);
-                else view.ShowResourceGain(IsAlly(e.Target),SideIndex(e.Target),e.Amount,e.Kind==BattleEventKind.Energy,e.IsLifeSteal);
+                else view.CampaignBattleView.ShowResourceGain(IsAlly(e.Target),SideIndex(e.Target),e.Amount,e.Kind==BattleEventKind.Energy,e.IsLifeSteal);
                 return;
             }
             if (e.Kind==BattleEventKind.Miss)
             {
-                view.ShowPhysicalMiss(IsAlly(e.Target),SideIndex(e.Target));
+                view.CampaignBattleView.ShowPhysicalMiss(IsAlly(e.Target),SideIndex(e.Target));
                 return;
             }
             if (e.IsPeriodic && e.Kind == BattleEventKind.Damage && e.Target != null)
             {
-                view.ShowPeriodicDamage(IsAlly(e.Target), SideIndex(e.Target), e.Amount);
+                view.CampaignBattleView.ShowPeriodicDamage(IsAlly(e.Target), SideIndex(e.Target), e.Amount);
                 return;
             }
             if (battle.IsCampaignPet(e.Actor))
@@ -494,32 +494,32 @@ namespace BattleArena
                 else if (e.Kind==BattleEventKind.PetMineExploded)
                 {
                     message=name+" · взрыв мины";
-                    view.ShowPetMineBlast(IsAlly(e.Target),SideIndex(e.Target));
+                    view.CampaignBattleView.ShowPetMineBlast(IsAlly(e.Target),SideIndex(e.Target));
                     nextPaint=0;
                 }
                 else if (e.Kind==BattleEventKind.PetVolleyLaunched)
                 {
                     message=name+" · залп";
-                    view.ShowPetProjectile(e.Projectile,IsAlly(e.Actor),IsAlly(e.Target),SideIndex(e.Target));
+                    view.PetEffectsPart.ShowPetProjectile(e.Projectile,IsAlly(e.Actor),IsAlly(e.Target),SideIndex(e.Target));
                     nextPaint=0;
                 }
                 else if (e.Kind==BattleEventKind.PetVolleyImpact)
                 {
-                    view.ShowPetVolleyImpact(IsAlly(e.Target),SideIndex(e.Target));
+                    view.PetEffectsPart.ShowPetVolleyImpact(IsAlly(e.Target),SideIndex(e.Target));
                     nextPaint=0;
                 }
                 else if (e.Kind==BattleEventKind.PetPulse)
                 {
                     message=name+" · кольцо замедления";
-                    view.ShowOctopusPulse(IsAlly(e.Target),SideIndex(e.Target));
+                    view.PetEffectsPart.ShowOctopusPulse(IsAlly(e.Target),SideIndex(e.Target));
                     nextPaint=0;
                 }
-                else if (e.Kind==BattleEventKind.Damage) view.ShowProjectileDamage(IsAlly(e.Target),SideIndex(e.Target),e.Amount,e.IsCritical);
+                else if (e.Kind==BattleEventKind.Damage) view.ProjectilesPart.ShowProjectileDamage(IsAlly(e.Target),SideIndex(e.Target),e.Amount,e.IsCritical);
                 return;
             }
             if (e.Kind == BattleEventKind.ProjectileLaunched)
             {
-                view.ShowProjectile(e.Projectile, IsAlly(e.Actor), SideIndex(e.Actor), IsAlly(e.Target), SideIndex(e.Target));
+                view.ProjectilesPart.ShowProjectile(e.Projectile, IsAlly(e.Actor), SideIndex(e.Actor), IsAlly(e.Target), SideIndex(e.Target));
                 return;
             }
             if (e.Kind == BattleEventKind.Ultimate && fighters.TryGetSkill(e.SkillId, out var skill))
@@ -530,29 +530,29 @@ namespace BattleArena
                     battle.WaveNumber > 1 ? "Гильдия заработала душу" : "";
                 if (current == Screen.Battle && travelSeconds <= 0) DrawBattle();
                 foreach (var gain in waveGains)
-                    view.ShowResourceGain(IsAlly(gain.Target),SideIndex(gain.Target),gain.Amount,gain.Kind==BattleEventKind.Energy,false);
+                    view.CampaignBattleView.ShowResourceGain(IsAlly(gain.Target),SideIndex(gain.Target),gain.Amount,gain.Kind==BattleEventKind.Energy,false);
                 waveGains.Clear();
             }
             if (e.Actor == null) return;
             if (e.Kind == BattleEventKind.SingleLinkContact)
             {
-                view.ShowSingleLinkBeam(e.SkillId, IsAlly(e.Actor), SideIndex(e.Actor), IsAlly(e.Target), SideIndex(e.Target));
+                view.MerlinBeamPart.ShowSingleLinkBeam(e.SkillId, IsAlly(e.Actor), SideIndex(e.Actor), IsAlly(e.Target), SideIndex(e.Target));
                 return;
             }
             if (e.Kind == BattleEventKind.BatContact)
             {
-                view.ShowNosferatuBats(IsAlly(e.Target), SideIndex(e.Target));
+                view.RavenPart.ShowNosferatuBats(IsAlly(e.Target), SideIndex(e.Target));
                 return;
             }
             if (e.Kind == BattleEventKind.Attack || e.Kind == BattleEventKind.Ultimate)
-                view.ShowAttackStarted(IsAlly(e.Actor), SideIndex(e.Actor), e.SkillId, e.Actor.CastTime, e.Actor.AudioAction);
+                view.CampaignBattleView.ShowAttackStarted(IsAlly(e.Actor), SideIndex(e.Actor), e.SkillId, e.Actor.CastTime, e.Actor.AudioAction);
             if (IsCampaignBattle && e.Kind == BattleEventKind.Ultimate)
-                view.PlayEpisodeUltimate(IsAlly(e.Actor), SideIndex(e.Actor), e.SkillId);
+                view.ActorMotionPart.PlayEpisodeUltimate(IsAlly(e.Actor), SideIndex(e.Actor), e.SkillId);
             if (e.Kind == BattleEventKind.Stun && e.Target != null)
-                view.ShowCastInterrupted(IsAlly(e.Target), SideIndex(e.Target));
+                view.CampaignBattleView.ShowCastInterrupted(IsAlly(e.Target), SideIndex(e.Target));
             if (e.Kind == BattleEventKind.Energy && e.Target != null)
             {
-                view.ShowEnergyChange(IsAlly(e.Target),SideIndex(e.Target),e.Amount);
+                view.CampaignBattleView.ShowEnergyChange(IsAlly(e.Target),SideIndex(e.Target),e.Amount);
                 return;
             }
             bool heal = e.Kind == BattleEventKind.Heal;
@@ -562,16 +562,16 @@ namespace BattleArena
             int actorIndex = SideIndex(e.Actor);
             int targetIndex = SideIndex(target);
             if (e.Kind == BattleEventKind.Damage && (e.SkillId == 42 || e.SkillId == 43))
-                view.ShowRavenImpact(e.SkillId, IsAlly(target), targetIndex);
+                view.RavenPart.ShowRavenImpact(e.SkillId, IsAlly(target), targetIndex);
             if (e.BeamOrigin != null)
-                view.ShowMerlinBeam(IsAlly(e.BeamOrigin), SideIndex(e.BeamOrigin), IsAlly(target), targetIndex, e.Amount, e.IsCritical);
-            else if (!ultimate && battle.UsesSingleLinkSpells && BattleSession.IsSingleLinkSpell(e.SkillId) && view.HasSingleLinkBeam(e.SkillId))
-                view.ShowSingleLinkAmount(IsAlly(target), targetIndex, e.Amount, heal, e.IsCritical);
+                view.MerlinBeamPart.ShowMerlinBeam(IsAlly(e.BeamOrigin), SideIndex(e.BeamOrigin), IsAlly(target), targetIndex, e.Amount, e.IsCritical);
+            else if (!ultimate && battle.UsesSingleLinkSpells && BattleSession.IsSingleLinkSpell(e.SkillId) && view.MerlinBeamPart.HasSingleLinkBeam(e.SkillId))
+                view.MerlinBeamPart.ShowSingleLinkAmount(IsAlly(target), targetIndex, e.Amount, heal, e.IsCritical);
             else if (e.Kind == BattleEventKind.Damage && (e.Projectile != null || e.SkillId == 5472 || e.SkillId == 102 ||
                 e.SkillId == 7002 && battle.UsesNosferatuBats))
-                view.ShowProjectileDamage(IsAlly(target), targetIndex, e.Amount, e.IsCritical);
+                view.ProjectilesPart.ShowProjectileDamage(IsAlly(target), targetIndex, e.Amount, e.IsCritical);
             else if (actorIndex >= 0 && targetIndex >= 0)
-                view.ShowCombatAction(IsAlly(e.Actor), actorIndex, IsAlly(target), targetIndex,
+                view.CampaignBattleView.ShowCombatAction(IsAlly(e.Actor), actorIndex, IsAlly(target), targetIndex,
                     e.Amount, heal, ultimate, e.IsCritical);
         }
 
@@ -634,7 +634,7 @@ namespace BattleArena
         void DrawBattle()
         {
             nextPaint = Time.unscaledTime + 0.10f;
-            view.ShowBattle(new BattlePage { StageName = stage.DisplayName, Wave = battle.WaveNumber,
+            view.CampaignBattleView.ShowBattle(new BattlePage { StageName = stage.DisplayName, Wave = battle.WaveNumber,
                 CampaignHud = IsCampaignBattle, FirstEpisode = IsFirstEpisodeBattle,
                 Introductory = IsFirstEpisodeBattle && !progress.Profile.introductoryBattleWon,
                 EarnedGold = episodeGold, EarnedLoot = episodeLoot,
@@ -645,16 +645,16 @@ namespace BattleArena
                 BossHealth = fightingHydra == null ? null : $"{Math.Ceiling(battle.Enemies[0].Health):N0} / {battle.Enemies[0].MaxHealth:N0} HP",
                 BackgroundKey = stage.Waves[battle.WaveNumber - 1].Background, Message = message,
                 Allies = battle.Heroes.Select(Card).ToArray(), Enemies = battle.Enemies.Select(Card).ToArray() });
-            if (IsCampaignBattle) view.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
+            if (IsCampaignBattle) view.EpisodeBattlePart.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
             PositionBattleActors();
         }
 
         void PositionBattleActors()
         {
             for (int i = 0; i < battle.Heroes.Count; i++)
-                view.SetCombatPosition(true, i, battle.Heroes[i].PositionX, battle.Heroes[i].PositionY,battle.Heroes[i].KnockbackLift);
+                view.CampaignBattleView.SetCombatPosition(true, i, battle.Heroes[i].PositionX, battle.Heroes[i].PositionY,battle.Heroes[i].KnockbackLift);
             for (int i = 0; i < battle.Enemies.Count; i++)
-                view.SetCombatPosition(false, i, battle.Enemies[i].PositionX, battle.Enemies[i].PositionY,battle.Enemies[i].KnockbackLift);
+                view.CampaignBattleView.SetCombatPosition(false, i, battle.Enemies[i].PositionX, battle.Enemies[i].PositionY,battle.Enemies[i].KnockbackLift);
         }
 
         void Conclude()
@@ -682,16 +682,16 @@ namespace BattleArena
 
         void Back()
         {
-            if(view.CloseMissionHint()) return;
-            if(current==Screen.CollectionHero && view.CloseHeroRuneSummary()) return;
-            if(current==Screen.CollectionHero && view.CloseHeroAppearances()) return;
+            if(view.MissionHintsPart.CloseMissionHint()) return;
+            if(current==Screen.CollectionHero && view.CollectionHeroTabs.CloseHeroRuneSummary()) return;
+            if(current==Screen.CollectionHero && view.HeroAppearancesPart.CloseHeroAppearances()) return;
             if (ReturnFromHireChild()) return;
-            if(current==Screen.Squad && view.CloseSquadPets()) return;
+            if(current==Screen.Squad && view.CampaignSquadPetsView.CloseSquadPets()) return;
             if (current == Screen.Bag && choosingRelic != null) { ShowBagRelics(choosingRelic); return; }
             if(current == Screen.CampaignRaidReceipt) { CollectRaidReceipt(); return; }
-            if(current is Screen.World or Screen.Campaign && view.CloseRegionLock()) return;
+            if(current is Screen.World or Screen.Campaign && view.RegionAtlasPart.CloseRegionLock()) return;
             if(current==Screen.ChapterNotice) { dismissChapterNotice?.Invoke(); return; }
-            if(current==Screen.Guilds && view.BackFromGuildChild()) return;
+            if(current==Screen.Guilds && view.GuildView.BackFromGuildChild()) return;
             if (BackFromCityEvent()) return;
             if (current is Screen.MapStory or Screen.SecretMission or Screen.SecretBook) return;
             if(current==Screen.Squad && episodeTeamVisible){ ShowEpisodeCard(); return; }
@@ -702,14 +702,14 @@ namespace BattleArena
             if (current == Screen.WorkshopLoot) { DrawWorkshop(""); return; }
             if (current == Screen.Workshop)
             {
-                if (workshopFromDaily) ShowDailyQuests("",view.LastQuestPosition); else ShowCity();
+                if (workshopFromDaily) ShowDailyQuests("",view.QuestView.LastQuestPosition); else ShowCity();
                 return;
             }
-            if (current == Screen.DailyChestLoot) { ShowDailyQuests("",view.LastQuestPosition); return; }
+            if (current == Screen.DailyChestLoot) { ShowDailyQuests("",view.QuestView.LastQuestPosition); return; }
             if (guardianFromDailyQuest && (current == Screen.GuardianIsland || current == Screen.GuardianResult))
             {
                 guardianFromDailyQuest=false;
-                ShowDailyQuests("",view.LastQuestPosition);
+                ShowDailyQuests("",view.QuestView.LastQuestPosition);
                 return;
             }
             if (current == Screen.Pets) { BackFromPets(); return; }

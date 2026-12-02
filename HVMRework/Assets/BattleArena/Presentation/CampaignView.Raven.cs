@@ -3,46 +3,49 @@ using UnityEngine;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class RavenPart
     {
+
+        readonly CampaignView core;
+        internal RavenPart(CampaignView core) => this.core = core;
         public void ShowRavenImpact(int skillId, bool targetAllied, int targetIndex)
         {
-            if ((skillId != 42 && skillId != 43) || screenType != "Battle" || !effects || !isActiveAndEnabled) return;
-            var team = targetAllied ? allied : hostile;
+            if ((skillId != 42 && skillId != 43) || core.screenType != "Battle" || !core.CampaignBattleView.effects || !core.isActiveAndEnabled) return;
+            var team = targetAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
             if (targetIndex < 0 || targetIndex >= team.Count) return;
-            var texture = Art("Effects/RavenImpact" + skillId);
-            if (texture) StartCoroutine(PlayRavenImpact(team[targetIndex], texture, skillId == 42 ? 2f : 1.6667f));
+            var texture = core.Art("Effects/RavenImpact" + skillId);
+            if (texture) core.StartCoroutine(PlayRavenImpact(team[targetIndex], texture, skillId == 42 ? 2f : 1.6667f));
         }
 
         public void ShowNosferatuBats(bool targetAllied, int targetIndex)
         {
-            if (screenType != "Battle" || !effects || !isActiveAndEnabled) return;
-            var team = targetAllied ? allied : hostile;
+            if (core.screenType != "Battle" || !core.CampaignBattleView.effects || !core.isActiveAndEnabled) return;
+            var team = targetAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
             if (targetIndex < 0 || targetIndex >= team.Count) return;
             // The target effect is itself a flock. Repeated picks share the same artwork on that recipient.
             string name = "BatImpact7002-" + (targetAllied ? "ally-" : "enemy-") + targetIndex;
-            if (effects.Find(name)) return;
-            var texture = Art("Effects/BatImpact7002");
-            if (texture) StartCoroutine(PlayRavenImpact(team[targetIndex], texture, 1.3333f, name));
+            if (core.CampaignBattleView.effects.Find(name)) return;
+            var texture = core.Art("Effects/BatImpact7002");
+            if (texture) core.StartCoroutine(PlayRavenImpact(team[targetIndex], texture, 1.3333f, name));
         }
 
-        IEnumerator PlayRavenImpact(BattleToken target, Texture2D texture, float duration, string effectName = null)
+        internal IEnumerator PlayRavenImpact(BattleToken target, Texture2D texture, float duration, string effectName = null)
         {
-            var layer = effects;
-            int wave = drawnWave;
+            var layer = core.CampaignBattleView.effects;
+            int wave = core.CampaignBattleView.drawnWave;
             float side = target.BodyHeight * 1.65f;
-            var sprite = Picture(layer, effectName ?? texture.name, 0, 0, side, side, texture);
+            var sprite = CampaignView.Picture(layer, effectName ?? texture.name, 0, 0, side, side, texture);
             var rect = sprite.rectTransform;
             rect.pivot = new Vector2(.5f, .5f);
             for (float elapsed = 0; elapsed < duration; elapsed += Time.deltaTime)
             {
-                if (!sprite || !target.Root || !layer || !layer.gameObject.activeInHierarchy || drawnWave != wave) break;
+                if (!sprite || !target.Root || !layer || !layer.gameObject.activeInHierarchy || core.CampaignBattleView.drawnWave != wave) break;
                 int frame = Mathf.Min(15, (int)(16 * elapsed / duration));
                 sprite.uvRect = new Rect(frame % 4 * .25f, (3 - frame / 4) * .25f, .25f, .25f);
                 rect.anchoredPosition = new Vector2(target.StartX, -target.StartY);
                 yield return null;
             }
-            if (sprite) Destroy(sprite.gameObject);
+            if (sprite) global::UnityEngine.Object.Destroy(sprite.gameObject);
         }
     }
 }

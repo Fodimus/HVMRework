@@ -50,7 +50,7 @@ namespace BattleArena
                 string explanation=isArena && profile.teamLevel>=catalog.RequiredLevel ?
                     "Завершите тренировки и войдите в рейтинговый поиск, чтобы открыть магазин Арены." :
                     $"Рынок откроется на {catalog.RequiredLevel}-м уровне отряда";
-                view.ShowMarketLocked(title,wallet,explanation);
+                view.CityMarketView.ShowMarketLocked(title,wallet,explanation);
                 return;
             }
             long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -68,11 +68,11 @@ namespace BattleArena
                     Owned=profile.GetItemCount(item.Id), Icon=icon,
                     LeagueLocked=offer.requiredArenaLeague>league, Affordable=profile.MarketBalance(offer.currency)>=offer.total };
             }).ToArray();
-            view.ShowMarket(title,wallet,reset,notice,cards,refreshCost,card=>
+            view.CityMarketView.ShowMarket(title,wallet,reset,notice,cards,refreshCost,card=>
             {
                 if (current!=marketScreen || generation!=marketGeneration) return;
                 confirmingMarket=true;
-                view.ConfirmMarket(title,wallet,card,()=>
+                view.CityMarketView.ConfirmMarket(title,wallet,card,()=>
                 {
                     if (!confirmingMarket || current!=marketScreen || generation!=marketGeneration) return;
                     try
@@ -87,7 +87,7 @@ namespace BattleArena
             {
                 if (current!=marketScreen || generation!=marketGeneration) return;
                 confirmingMarket=true;
-                view.ConfirmMarketRefresh(title,wallet,refreshCost,profile.gems>=refreshCost,()=>
+                view.CityMarketView.ConfirmMarketRefresh(title,wallet,refreshCost,profile.gems>=refreshCost,()=>
                 {
                     if (!confirmingMarket || current!=marketScreen || generation!=marketGeneration) return;
                     try { progress.RefreshCityMarket(stock.batch,refreshCost,kind,league); DrawCityMarket(kind,"Ассортимент обновлён."); }

@@ -80,8 +80,6 @@ namespace BattleArena.GuildBosses.Editor
             try
             {
                 // Inspect the actual idle and attack sheet selected by the normal figure presenter.
-                var figure = typeof(CampaignView).GetMethod("Figure", System.Reflection.BindingFlags.NonPublic |
-                    System.Reflection.BindingFlags.Instance);
                 var host = new GameObject("Guild Hydra figure test", typeof(RectTransform));
                 SceneManager.MoveGameObjectToScene(host, scene);
                 var view = host.AddComponent<CampaignView>();
@@ -92,8 +90,8 @@ namespace BattleArena.GuildBosses.Editor
                         new[] { 1 }).Enemies.Single();
                     var group = new GameObject("level " + level, typeof(RectTransform));
                     group.transform.SetParent(host.transform, false);
-                    var anim = figure.Invoke(view, new object[] { (RectTransform)group.transform, boss.UnitId,
-                        boss.FigureForm, true, 100f, 100f, 90f, 0f });
+                    var anim = view.BattleFigureAnimation.Figure((RectTransform)group.transform, boss.UnitId,
+                        boss.FigureForm, true, 100f, 100f, 90f, 0f);
                     var image = group.GetComponentInChildren<RawImage>();
                     string prefix = row.Skin == 0 ? "15001" : "15001_" + row.Skin;
                     Require(anim != null && image && image.texture && image.texture.name == prefix + "_idle" &&

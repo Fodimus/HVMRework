@@ -40,7 +40,7 @@ namespace BattleArena
             workshopCards = progress.GetWorkshop(displayedWorkshopTime);
             var last = progress.Profile.workshopReceipts?.LastOrDefault();
             string confirmation = Guid.NewGuid().ToString("N");
-            view.ShowWorkshop(ProfileText(),workshopCards,displayedWorkshopTime,progress.Profile.coins,progress.Profile.gems,notice,
+            view.WorkshopView.ShowWorkshop(ProfileText(),workshopCards,displayedWorkshopTime,progress.Profile.coins,progress.Profile.gems,notice,
                 (card,count,free,price) => BuyWorkshop(card,count,free,price,confirmation,Screen.Workshop),
                 last == null ? null : () => ShowWorkshopReceipt(last),Portrait);
         }
@@ -55,7 +55,7 @@ namespace BattleArena
 
         void UpdateWorkshopClock()
         {
-            view.AnimateWorkshopPortraits();
+            view.WorkshopView.AnimateWorkshopPortraits();
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             if (now == displayedWorkshopTime) return;
             if (now/86400 != displayedWorkshopTime/86400 ||
@@ -65,7 +65,7 @@ namespace BattleArena
                 return;
             }
             displayedWorkshopTime=now;
-            view.UpdateWorkshopTimers(workshopCards,now);
+            view.WorkshopView.UpdateWorkshopTimers(workshopCards,now);
         }
 
         void ShowWorkshopReceipt(WorkshopReceipt receipt)
@@ -77,7 +77,7 @@ namespace BattleArena
             string caption=(receipt.count>1 ? $"Открыть ещё {receipt.count}" : "Открыть ещё")+" · "+
                 price.ToString("N0")+(card.Offer.Currency==1 ? " золота" : " кристаллов");
             long balance=card.Offer.Currency==1 ? progress.Profile.coins : progress.Profile.gems;
-            view.ShowWorkshopLoot(ProfileText(),receipt.chestId,progress.Profile.gems,ChestLootRows(receipt.rewards),
+            view.BossRaidView.ShowWorkshopLoot(ProfileText(),receipt.chestId,progress.Profile.gems,ChestLootRows(receipt.rewards),
                 ()=>DrawWorkshop(""),caption,balance>=price,()=>BuyWorkshop(card,receipt.count,false,price,repeatId,Screen.WorkshopLoot));
         }
     }

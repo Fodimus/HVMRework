@@ -206,7 +206,7 @@ namespace BattleArena
                 var soul=leagueChestState.souls;
                 if(showingSoulChest)
                 {
-                    view.UpdateSoulChestTimer(soul,now);
+                    view.ArenaChestView.UpdateSoulChestTimer(soul,now);
                     if (!leagueChestBusy && soul?.nextAtUnixSeconds>0 && now>=soul.nextAtUnixSeconds &&
                         Time.realtimeSinceStartupAsDouble>=retryAfter)
                     {
@@ -215,8 +215,8 @@ namespace BattleArena
                     }
                     continue;
                 }
-                if(view.UpdateChestDock(leagueChestState,now) && !leagueChestBusy) DrawArenaChests();
-                if(string.IsNullOrEmpty(leagueChestNotice)) view.UpdateChestCard(now,leagueChestBusy);
+                if(view.ArenaChestView.UpdateChestDock(leagueChestState,now) && !leagueChestBusy) DrawArenaChests();
+                if(string.IsNullOrEmpty(leagueChestNotice)) view.ArenaChestView.UpdateChestCard(now,leagueChestBusy);
                 if (leagueChestState.autoEnabled && !leagueChestBusy && Time.realtimeSinceStartupAsDouble>=retryAfter &&
                     leagueChestState.chests?.Any(c=>c.startedAtUnixSeconds>0 && c.readyAtUnixSeconds<=now)==true)
                 {
@@ -242,7 +242,7 @@ namespace BattleArena
             {
                 var soul=leagueChestState?.souls;
                 DrawArenaHub();
-                view.ShowArenaSoulChest(soul,LeagueChestNow,leagueChestNotice,leagueChestBusy,
+                view.ArenaChestView.ShowArenaSoulChest(soul,LeagueChestNow,leagueChestNotice,leagueChestBusy,
                     ()=>RequestArenaChests(OnlineClient.ArenaChests),
                     ()=>RequestArenaChests(()=>OnlineClient.ReserveSoulChest((soul.reserved?.Length??0)+1)));
                 return;
@@ -265,11 +265,11 @@ namespace BattleArena
                     };
                     return (LeagueChestPrizeName(r),r.amount,icon,item);
                 }).ToArray();
-                view.ShowChestReceipt(selectedChestSlot,selectedChest.typeId,selectedChest.level,items,progress.Profile.coins,
+                view.ArenaChestView.ShowChestReceipt(selectedChestSlot,selectedChest.typeId,selectedChest.level,items,progress.Profile.coins,
                     progress.Profile.gems,progress.Profile.arenaCoins,LeaveArenaChests);
                 return;
             }
-            if(selectedChest==null) { view.ShowChestPrivilege(LeaveArenaChests); return; }
+            if(selectedChest==null) { view.ArenaChestView.ShowChestPrivilege(LeaveArenaChests); return; }
             var status=ArenaChestSlots.Read(leagueChestState,selectedChestSlot,LeagueChestNow);
             var active=ArenaChestSlots.At(leagueChestState,selectedChestSlot);
             if(active?.id!=selectedChest.id)
@@ -279,7 +279,7 @@ namespace BattleArena
                 return;
             }
             selectedChest=active;
-            view.ShowChestCard(active,status,LeagueChestNow,progress.Profile.gems,leagueChestBusy,leagueChestNotice,
+            view.ArenaChestView.ShowChestCard(active,status,LeagueChestNow,progress.Profile.gems,leagueChestBusy,leagueChestNotice,
                 LeaveArenaChests,AcceptArenaChest,()=>RequestArenaChests(()=>ReconcileArenaChestPayment(arenaGuest.id)));
         }
     }

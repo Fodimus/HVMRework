@@ -5,9 +5,12 @@ using BattleArena.Progression;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class CampaignAutoBattle
     {
-        public event Action<int,long> StageAutoBattleRequested;
+
+        readonly CampaignView core;
+        internal CampaignAutoBattle(CampaignView core) => this.core = core;
+        public  Action<int,long> StageAutoBattleRequested;
     }
 }
 
@@ -28,7 +31,7 @@ namespace BattleArena
                 campaign.TryGetTeamLevel(player.teamLevel,out var level);
                 ShowEpisodeCard();
                 current = Screen.CampaignRaidReceipt;
-                view.ShowRaidReceipt(player.energy+"/"+level.MaxEnergy,next.Cost,receipt.Outcome.Gold,receipt.Outcome.TeamExperience,
+                view.CampaignRaidView.ShowRaidReceipt(player.energy+"/"+level.MaxEnergy,next.Cost,receipt.Outcome.Gold,receipt.Outcome.TeamExperience,
                     RaidTrophies(receipt.Trophies),RaidTrophies(receipt.ExperiencePotions),next.CanRun,
                     () => RunAutoBattle(stageId,next.Sequence),CollectRaidReceipt);
             }
@@ -40,7 +43,7 @@ namespace BattleArena
         void CollectRaidReceipt()
         {
             if (current != Screen.CampaignRaidReceipt) return;
-            view.CloseRaidReceipt();
+            view.CampaignRaidView.CloseRaidReceipt();
             current = Screen.Squad;
             if (progress.GetPendingTeamReward() is { } reward)
             {

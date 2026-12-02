@@ -8,22 +8,14 @@ using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class ProjectilesPart
     {
-        [Serializable] sealed class ProjectileClip
-        {
-            public int skillId, textureSkillId;
-            public int columns, rows, frames;
-            public float seconds, size, pivotX, heightAboveFoot;
-            public bool directional, holdLastFrame;
-            public string primaryRendering;
-            public BlendLayer[] blendLayers;
-        }
 
-        [Serializable] sealed class BlendLayer { public string mode,texture; }
-        [Serializable] sealed class ProjectileClips { public ProjectileClip[] clips; }
-        static ProjectileClips projectileClips;
+        readonly CampaignView core;
+        internal ProjectilesPart(CampaignView core) => this.core = core;
+        internal         static ProjectileClips projectileClips;
 
+        internal 
         static ProjectileClip ReadProjectileClip(int skillId)
         {
             if (projectileClips == null)
@@ -33,27 +25,7 @@ namespace BattleArena.Presentation
             return Array.Find(projectileClips.clips, entry => entry.skillId == skillId);
         }
 
-        sealed class FlightGraphic
-        {
-            public RawImage Root;
-            public RawImage[] Images;
-            public int Columns,Rows,Frames,LoopTicks;
-            public bool Hold;
-
-            public void SetAge(int age)
-            {
-                int elapsed=Hold?Mathf.Min(age,LoopTicks-1):age%LoopTicks;
-                SetFrame(elapsed*Frames/LoopTicks);
-            }
-
-            public void SetFrame(int frame)
-            {
-                var uv=new Rect((float)(frame%Columns)/Columns,(float)(Rows-1-frame/Columns)/Rows,1f/Columns,1f/Rows);
-                foreach(var image in Images) image.uvRect=uv;
-            }
-        }
-
-        FlightGraphic CreateFlightGraphic(RectTransform parent,int id,ProjectileClip clip,float width)
+        internal FlightGraphic CreateFlightGraphic(RectTransform parent,int id,ProjectileClip clip,float width)
         {
             int columns=clip?.columns>0?clip.columns:4,rows=clip?.rows>0?clip.rows:4;
             var layers=clip?.blendLayers;
@@ -62,15 +34,15 @@ namespace BattleArena.Presentation
             bool layered=textures.Length>0;
             for(int i=0;i<textures.Length;i++)
             {
-                textures[i]=Art("Effects/"+layers[i].texture);
+                textures[i]=core.Art("Effects/"+layers[i].texture);
                 materials[i]=GameAssets.Load<Material>("BattleArena/Presentation/Effects/Materials/"+layers[i].mode);
                 if (!textures[i] || !materials[i] || !materials[i].shader || !materials[i].shader.isSupported) layered=false;
             }
-            var texture=layered?textures[0]:(clip!=null?Art("Effects/Projectile"+(clip.textureSkillId>0?clip.textureSkillId:id)):null);
+            var texture=layered?textures[0]:(clip!=null?core.Art("Effects/Projectile"+(clip.textureSkillId>0?clip.textureSkillId:id)):null);
             if (!texture) width=10;
             float height=texture?width*(texture.height/(float)rows)/(texture.width/(float)columns):width;
-            var root=Picture(parent,"Projectile"+id,0,0,width,height,texture?texture:Texture2D.whiteTexture);
-            if (!texture) root.color=Gold;
+            var root=CampaignView.Picture(parent,"Projectile"+id,0,0,width,height,texture?texture:Texture2D.whiteTexture);
+            if (!texture) root.color=CampaignView.Gold;
             root.rectTransform.pivot=new Vector2(clip?.pivotX>0?clip.pivotX:.5f,.5f);
             var result=new FlightGraphic {Root=root,Images=new[]{root},Columns=texture?columns:1,Rows=texture?rows:1,
                 Frames=texture?(clip.frames>0?clip.frames:columns*rows):1,
@@ -82,8 +54,8 @@ namespace BattleArena.Presentation
                 result.Images=new RawImage[layers.Length];
                 for(int i=0;i<layers.Length;i++)
                 {
-                    var image=Picture(root.rectTransform,$"Layer{i:D2}_{layers[i].mode}",0,0,width,height,textures[i]);
-                    Stretch(image.rectTransform);
+                    var image=CampaignView.Picture(root.rectTransform,$"Layer{i:D2}_{layers[i].mode}",0,0,width,height,textures[i]);
+                    CampaignView.Stretch(image.rectTransform);
                     image.material=materials[i];
                     result.Images[i]=image;
                 }
@@ -92,6 +64,7 @@ namespace BattleArena.Presentation
             return result;
         }
 
+        internal 
         static void FaceFlight(RectTransform rect,Vector2 direction)
         {
             if (direction.sqrMagnitude<.0001f) return;
@@ -103,42 +76,42 @@ namespace BattleArena.Presentation
 
         public void ShowProjectile(BattleProjectile flight, bool actorAllied, int actorIndex, bool targetAllied, int targetIndex)
         {
-            if (flight == null || screenType != "Battle" || !effects || !isActiveAndEnabled) return;
-            var actors = actorAllied ? allied : hostile;
-            var targets = targetAllied ? allied : hostile;
+            if (flight == null || core.screenType != "Battle" || !core.CampaignBattleView.effects || !core.isActiveAndEnabled) return;
+            var actors = actorAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
+            var targets = targetAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
             if (actorIndex < 0 || actorIndex >= actors.Count || targetIndex < 0 || targetIndex >= targets.Count) return;
-            if (flight.IsEpisodeFireArrow && episodeHud)
+            if (flight.IsEpisodeFireArrow && core.EpisodeBattlePart.episodeHud)
             {
-                StartCoroutine(PlayEpisodeFireArrow(flight,actors[actorIndex]));
+                core.StartCoroutine(PlayEpisodeFireArrow(flight,actors[actorIndex]));
                 return;
             }
-            StartCoroutine(PlayProjectile(flight, actors[actorIndex], targets[targetIndex], ReadProjectileClip(flight.SkillId)));
+            core.StartCoroutine(PlayProjectile(flight, actors[actorIndex], targets[targetIndex], ReadProjectileClip(flight.SkillId)));
         }
 
-        Vector2 EpisodeWorldGround(float x,float y)
+        internal Vector2 EpisodeWorldGround(float x,float y)
         {
-            float h=screen.rect.height;
+            float h=core.screen.rect.height;
             // Fit each formation to its own reference shot. The second wave places the
             // caster and archer behind two infantry. Project the ground effects through
             // this same transform so a landed arrow stays attached to its impact point.
-            float origin=drawnWave==2 ? 90 : 0;
-            float span=drawnWave==2 ? 445 : drawnWave==3 ? 420 : 355;
-            return new Vector2(Width*.5f+(x-origin)*h/span, -h*.63f+y*h/520f);
+            float origin=core.CampaignBattleView.drawnWave==2 ? 90 : 0;
+            float span=core.CampaignBattleView.drawnWave==2 ? 445 : core.CampaignBattleView.drawnWave==3 ? 420 : 355;
+            return new Vector2(CampaignView.Width*.5f+(x-origin)*h/span, -h*.63f+y*h/520f);
         }
 
-        IEnumerator PlayEpisodeFireArrow(BattleProjectile flight,BattleToken source)
+        internal IEnumerator PlayEpisodeFireArrow(BattleProjectile flight,BattleToken source)
         {
             var clip=ReadProjectileClip(flight.SkillId);
-            var layer=effects;
-            int wave=drawnWave;
+            var layer=core.CampaignBattleView.effects;
+            int wave=core.CampaignBattleView.drawnWave;
             var graphic=CreateFlightGraphic(layer,flight.SkillId,clip,source.BodyHeight*clip.size);
             var rect=graphic.Root.rectTransform;
             var start=EpisodeWorldGround(flight.LaunchX,flight.LaunchY);
             float speed=flight.Ability.Number("tile_speed_xy"),zSpeed=flight.Ability.Number("tile_speed_z");
             float gravity=flight.Ability.Number("tile_gravity");
-            while (flight.IsFlying && rect && layer && screenType=="Battle" && drawnWave==wave)
+            while (flight.IsFlying && rect && layer && core.screenType=="Battle" && core.CampaignBattleView.drawnWave==wave)
             {
-                float h=screen.rect.height;
+                float h=core.screen.rect.height;
                 var p=EpisodeWorldGround(flight.X,flight.Y);
                 rect.anchoredPosition=p+Vector2.up*(flight.Height*h/320f);
                 // Project the analytical tangent as well as the actual position. This
@@ -150,37 +123,37 @@ namespace BattleArena.Presentation
                 graphic.SetAge(flight.AgeTicks);
                 yield return null;
             }
-            if(rect) Drop(rect);
-            if(flight.EpisodeFireArrowLanded && drawnWave==wave && screenType=="Battle" && companionLayer)
+            if(rect) CampaignBattleView.Drop(rect);
+            if(flight.EpisodeFireArrowLanded && core.CampaignBattleView.drawnWave==wave && core.screenType=="Battle" && core.CampaignBattleView.companionLayer)
                 yield return PlayEpisodeFlame(flight.X,flight.Y,wave);
         }
 
-        IEnumerator PlayEpisodeFlame(float worldX,float worldY,int wave)
+        internal IEnumerator PlayEpisodeFlame(float worldX,float worldY,int wave)
         {
             const float seconds=.8666f;
-            var sheet=Art("Effects/BlendLayers/Impact10008-layer00-additive");
+            var sheet=core.Art("Effects/BlendLayers/Impact10008-layer00-additive");
             if(!sheet) yield break;
-            float size=screen.rect.height*.82f;
+            float size=core.screen.rect.height*.82f;
             // z=-300 in the published point effect: below the fighters, at the
             // actual landing coordinates, even if nobody occupied the blast radius.
-            var fire=Picture(companionLayer,"Impact10008",0,0,size,size,sheet);
+            var fire=CampaignView.Picture(core.CampaignBattleView.companionLayer,"Impact10008",0,0,size,size,sheet);
             fire.rectTransform.pivot=new Vector2(.5f,.5f);
             fire.rectTransform.anchoredPosition=EpisodeWorldGround(worldX,worldY);
             fire.material=GameAssets.Load<Material>("BattleArena/Presentation/Effects/Materials/additive");
-            float start=FigureTime;
-            while(fire && screenType=="Battle" && drawnWave==wave && FigureTime-start<seconds)
+            float start=core.ActorMotionPart.FigureTime;
+            while(fire && core.screenType=="Battle" && core.CampaignBattleView.drawnWave==wave && core.ActorMotionPart.FigureTime-start<seconds)
             {
-                int i=Mathf.Clamp((int)((FigureTime-start)*16/seconds),0,15);
+                int i=Mathf.Clamp((int)((core.ActorMotionPart.FigureTime-start)*16/seconds),0,15);
                 fire.uvRect=new Rect(i%4/4f,(3-i/4)/4f,.25f,.25f);
                 yield return null;
             }
-            if(fire) Drop(fire.rectTransform);
+            if(fire) CampaignBattleView.Drop(fire.rectTransform);
         }
 
-        IEnumerator PlayProjectile(BattleProjectile flight, BattleToken source, BattleToken target, ProjectileClip clip)
+        internal IEnumerator PlayProjectile(BattleProjectile flight, BattleToken source, BattleToken target, ProjectileClip clip)
         {
-            var layer = effects;
-            int wave = drawnWave;
+            var layer = core.CampaignBattleView.effects;
+            int wave = core.CampaignBattleView.drawnWave;
             var start = new Vector2(source.StartX, -source.StartY);
             var aim = new Vector2(target.StartX, -target.StartY);
             if (clip?.heightAboveFoot>0)
@@ -200,7 +173,7 @@ namespace BattleArena.Presentation
             var rect=graphic.Root.rectTransform;
             Vector2 previous=start;
             if (clip?.directional==true && !string.IsNullOrEmpty(clip.primaryRendering)) FaceFlight(rect,aim-start);
-            while (flight.IsFlying && rect && (flight.IsPiercing || target.Root) && layer && layer.gameObject.activeInHierarchy && wave == drawnWave)
+            while (flight.IsFlying && rect && (flight.IsPiercing || target.Root) && layer && layer.gameObject.activeInHierarchy && wave == core.CampaignBattleView.drawnWave)
             {
                 if (flight.IsPiercing)
                 {
@@ -224,16 +197,51 @@ namespace BattleArena.Presentation
                 graphic.SetAge(flight.AgeTicks);
                 yield return null;
             }
-            if (rect) Destroy(rect.gameObject);
+            if (rect) global::UnityEngine.Object.Destroy(rect.gameObject);
         }
 
         public void ShowProjectileDamage(bool targetAllied, int index, float amount, bool critical=false)
         {
-            var targets = targetAllied ? allied : hostile;
-            if (screenType != "Battle" || !effects || index < 0 || index >= targets.Count || amount <= 0) return;
+            var targets = targetAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
+            if (core.screenType != "Battle" || !core.CampaignBattleView.effects || index < 0 || index >= targets.Count || amount <= 0) return;
             var target = targets[index];
-            float y=episodeHud ? target.Foot-target.BodyHeight : target.StartY;
-            StartCoroutine(FloatDamage(effects, new Vector2(target.StartX, y), amount, critical));
+            float y=core.EpisodeBattlePart.episodeHud ? target.Foot-target.BodyHeight : target.StartY;
+            core.StartCoroutine(core.CampaignBattleView.FloatDamage(core.CampaignBattleView.effects, new Vector2(target.StartX, y), amount, critical));
         }
     }
+
+    [Serializable] internal sealed class ProjectileClip
+        {
+            public int skillId, textureSkillId;
+            public int columns, rows, frames;
+            public float seconds, size, pivotX, heightAboveFoot;
+            public bool directional, holdLastFrame;
+            public string primaryRendering;
+            public BlendLayer[] blendLayers;
+        }
+
+    [Serializable] internal sealed class BlendLayer { public string mode,texture; }
+
+    [Serializable] internal sealed class ProjectileClips { public ProjectileClip[] clips; }
+
+    internal 
+        sealed class FlightGraphic
+        {
+            public RawImage Root;
+            public RawImage[] Images;
+            public int Columns,Rows,Frames,LoopTicks;
+            public bool Hold;
+
+            public void SetAge(int age)
+            {
+                int elapsed=Hold?Mathf.Min(age,LoopTicks-1):age%LoopTicks;
+                SetFrame(elapsed*Frames/LoopTicks);
+            }
+
+            public void SetFrame(int frame)
+            {
+                var uv=new Rect((float)(frame%Columns)/Columns,(float)(Rows-1-frame/Columns)/Rows,1f/Columns,1f/Rows);
+                foreach(var image in Images) image.uvRect=uv;
+            }
+        }
 }

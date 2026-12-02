@@ -22,7 +22,7 @@ namespace BattleArena
 
         void BindTournamentHistory()
         {
-            view.TournamentHistoryRequested += () =>
+            view.TournamentHistoryView.TournamentHistoryRequested += () =>
             {
                 if (current != Screen.Arena || !tournamentOpen || arenaBusy) return;
                 var ids = HistoricalCupIds().ToArray();
@@ -31,8 +31,8 @@ namespace BattleArena
                 current = Screen.TournamentHistory;
                 ReadTournamentHistory(ids.Length - 1);
             };
-            view.TournamentHistorySelected += index => ReadTournamentHistory(index);
-            view.TournamentHistoryReplay += round => ReadTournamentHistory(historyIndex, round);
+            view.TournamentHistoryView.TournamentHistorySelected += index => ReadTournamentHistory(index);
+            view.TournamentHistoryView.TournamentHistoryReplay += round => ReadTournamentHistory(historyIndex, round);
         }
 
         async void ReadTournamentHistory(int index, TournamentRound replay = null)
@@ -70,7 +70,7 @@ namespace BattleArena
         void DrawTournamentHistory(bool loading, string notice)
         {
             int number = progress.Profile.enteredTournamentCups.IndexOf(historyIds[historyIndex]) + 1;
-            view.ShowTournamentHistory(ProfileText(), historyIndex, historyIds.Length, number, historyCup, arenaGuest.id, loading, notice);
+            view.TournamentHistoryView.ShowTournamentHistory(ProfileText(), historyIndex, historyIds.Length, number, historyCup, arenaGuest.id, loading, notice);
         }
 
         void ReturnToArenaTable()

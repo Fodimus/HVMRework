@@ -25,32 +25,32 @@ namespace BattleArena
         void BindHydra()
         {
             BindGuildEvents();
-            view.HydraRequested += OpenHydra;
-            view.HydraStartEvent += () => RequestHydra(() => OnlineClient.StartHydra(hydra.eventId));
-            view.HydraOpenChest += () => RequestHydra(() => OnlineClient.OpenHydraArenaChest(hydra.eventId, hydra.arenaChestMatchIds.First()));
-            view.HydraClaim += () => RequestHydra(() => OnlineClient.ClaimHydraChest(hydra.unclaimedEventIds.First()), _ => OpenHydra());
-            view.HydraSelect += SelectHydraTeam;
-            view.HydraToggleAuto += () =>
+            view.GuildHydraView.HydraRequested += OpenHydra;
+            view.GuildHydraView.HydraStartEvent += () => RequestHydra(() => OnlineClient.StartHydra(hydra.eventId));
+            view.GuildHydraView.HydraOpenChest += () => RequestHydra(() => OnlineClient.OpenHydraArenaChest(hydra.eventId, hydra.arenaChestMatchIds.First()));
+            view.GuildHydraView.HydraClaim += () => RequestHydra(() => OnlineClient.ClaimHydraChest(hydra.unclaimedEventIds.First()), _ => OpenHydra());
+            view.GuildHydraView.HydraSelect += SelectHydraTeam;
+            view.GuildHydraView.HydraToggleAuto += () =>
             {
                 if (current != Screen.HydraSquad) return;
                 progress.SetHydraAutoUltimates(!progress.Profile.hydraAutoUltimates);
                 DrawHydraTeam();
             };
-            view.HydraResume += () => { if (hydra?.active?.status == "active") LaunchHydra(hydra.active); };
-            view.HydraLast += () => ShowHydraResult(hydra.last);
-            view.HydraRanking += ShowHydraRanking;
-            view.HydraRankingGuild += InspectHydraGuild;
-            view.HydraRankingClaim += () =>
+            view.GuildHydraView.HydraResume += () => { if (hydra?.active?.status == "active") LaunchHydra(hydra.active); };
+            view.GuildHydraView.HydraLast += () => ShowHydraResult(hydra.last);
+            view.GuildHydraView.HydraRanking += ShowHydraRanking;
+            view.GuildHydraRankings.HydraRankingGuild += InspectHydraGuild;
+            view.GuildHydraRankings.HydraRankingClaim += () =>
             {
                 if (current == Screen.HydraRanking && hydra?.canClaim == true)
                     RequestHydra(() => OnlineClient.ClaimHydraChest(hydra.eventId), _ => ShowHydraRanking());
             };
-            view.HydraRankingRefresh += () =>
+            view.GuildHydraRankings.HydraRankingRefresh += () =>
             {
                 if (current == Screen.HydraRanking)
                     RequestHydra(() => OnlineClient.Hydra(hydra.eventId), _ => ShowHydraRanking());
             };
-            view.HydraArena += () => { hydraGeneration++; tournamentOpen = false; OpenArena(); };
+            view.GuildHydraView.HydraArena += () => { hydraGeneration++; tournamentOpen = false; OpenArena(); };
         }
 
         void ShowHydraRanking()
@@ -58,22 +58,22 @@ namespace BattleArena
             if ((current != Screen.HydraHub && current != Screen.HydraRanking) || hydra?.rankings == null) return;
             hydraGuildLookup++;
             current = Screen.HydraRanking;
-            view.ShowHydraRankings(hydra, hydraReadAt);
+            view.GuildHydraRankings.ShowHydraRankings(hydra, hydraReadAt);
         }
 
         async void InspectHydraGuild(HydraStanding standing)
         {
             if (current != Screen.HydraRanking || !hydra.rankings.Contains(standing)) return;
             int token = ++hydraGuildLookup;
-            view.ShowHydraGuild(standing, null, null);
+            view.GuildHydraRankings.ShowHydraGuild(standing, null, null);
             try
             {
                 var info = await OnlineClient.Details(standing.guildId);
-                if (current == Screen.HydraRanking && token == hydraGuildLookup) view.ShowHydraGuild(standing, info, null);
+                if (current == Screen.HydraRanking && token == hydraGuildLookup) view.GuildHydraRankings.ShowHydraGuild(standing, info, null);
             }
             catch (Exception failure)
             {
-                if (current == Screen.HydraRanking && token == hydraGuildLookup) view.ShowHydraGuild(standing, null, failure.Message);
+                if (current == Screen.HydraRanking && token == hydraGuildLookup) view.GuildHydraRankings.ShowHydraGuild(standing, null, failure.Message);
             }
         }
 
@@ -85,12 +85,12 @@ namespace BattleArena
             if(progress.Profile.teamLevel<GuildTeamLevel)
             {
                 guilds?.Close();
-                view.ShowGuildGate(GuildTeamLevel);
+                view.GuildView.ShowGuildGate(GuildTeamLevel);
                 return;
             }
-            view.GuildCampPortrait=EpisodeUnit;
-            view.GuildShopItemArt=ItemIcon;
-            view.GuildCampHasTag=(id,tag)=>fighters.TryGetFighter(id,out var fighter) && fighter.HasTag(tag);
+            view.GuildMercenaryView.GuildCampPortrait=EpisodeUnit;
+            view.GuildExpeditionShopView.GuildShopItemArt=ItemIcon;
+            view.GuildMercenaryView.GuildCampHasTag=(id,tag)=>fighters.TryGetFighter(id,out var fighter) && fighter.HasTag(tag);
             guilds ??= new GuildScreenFlow(view, OnlineClient, progress,
                 h=>NetworkArenaHero.FromProfile(h,PetBondFor(h.unitId)));
             guilds.Open();
@@ -195,7 +195,7 @@ namespace BattleArena
             }
         }
 
-        void DrawHydra() => view.ShowHydra(hydra, progress.Profile.teamLevel, Portrait(GuildBossCatalog.Load().UnitId),
+        void DrawHydra() => view.GuildHydraView.ShowHydra(hydra, progress.Profile.teamLevel, Portrait(GuildBossCatalog.Load().UnitId),
             hydraNotice, hydraBusy, progress.Profile.hydraChests?.Count ?? 0);
 
         IEnumerable<FighterCard> AvailableHydraFighters()
@@ -224,7 +224,7 @@ namespace BattleArena
             current = Screen.HydraSquad;
             var choices = AvailableHydraFighters().ToArray();
             foreach (var card in choices) card.Selected = hydraTeam.Contains(card.Id);
-            view.ShowSquad(new SquadPage { StageName = "Гильдейская Гидра", Profile = ProfileText(), Capacity = hydra.maxHeroes,
+            view.CampaignMenuView.ShowSquad(new SquadPage { StageName = "Гильдейская Гидра", Profile = ProfileText(), Capacity = hydra.maxHeroes,
                 Fighters = choices, CanFight = hydraTeam.Count >= hydra.minHeroes && hydraTeam.Count <= hydra.maxHeroes,
                 AutoUltimates = progress.Profile.hydraAutoUltimates, ConfirmText = "Атаковать Гидру" });
         }
@@ -302,7 +302,7 @@ namespace BattleArena
         {
             if (receipt?.status != "finished") { DrawHydra(); return; }
             current = Screen.HydraResult;
-            view.ShowHydraResult(receipt, hydra.souls);
+            view.GuildHydraView.ShowHydraResult(receipt, hydra.souls);
         }
     }
 }

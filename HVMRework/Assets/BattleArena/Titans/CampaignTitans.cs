@@ -27,7 +27,7 @@ namespace BattleArena
             if (progress.Profile.teamLevel<TitanCollectionCatalog.OpenLevel)
             {
                 titanPlace=TitanPlace.Gate;
-                view.ShowTitanGate(ProfileText(),TitanCollectionCatalog.OpenLevel);
+                view.TitanCollectionView.ShowTitanGate(ProfileText(),TitanCollectionCatalog.OpenLevel);
                 return;
             }
             titanCatalog??=new TitanCollectionCatalog(fighters);
@@ -39,7 +39,7 @@ namespace BattleArena
         {
             current=Screen.TitanCollection;
             titanPlace=TitanPlace.Home;
-            view.ShowTitanHome(ProfileText(),titanMaps.Home,titanHomeSelection,id=>{
+            view.TitanMapView.ShowTitanHome(ProfileText(),titanMaps.Home,titanHomeSelection,id=>{
                 titanHomeSelection=id;
                 switch (id)
                 {
@@ -48,7 +48,7 @@ namespace BattleArena
                     case 4: ShowTitanStock(false,false); break;
                     default:
                         titanPlace=TitanPlace.Unavailable;
-                        view.ShowTitanUnavailable(ProfileText(),id);
+                        view.TitanMapView.ShowTitanUnavailable(ProfileText(),id);
                         break;
                 }
             });
@@ -58,7 +58,7 @@ namespace BattleArena
         {
             current=Screen.TitanCollection;
             titanPlace=TitanPlace.Pve;
-            view.ShowTitanMap(ProfileText(),titanMaps,titanPoint,titanMapZoom,titanMapCenter,
+            view.TitanMapView.ShowTitanMap(ProfileText(),titanMaps,titanPoint,titanMapZoom,titanMapCenter,
                 id=>{titanPoint=id; ShowTitanMap();}, z=>{titanMapZoom=z; ShowTitanMap();},
                 center=>titanMapCenter=center);
         }
@@ -79,7 +79,7 @@ namespace BattleArena
                         throw new InvalidOperationException("Нет кванта титана "+t.Id);
                     return Row((int)id,t.Fighter.LoadPortrait(),0);
                 });
-            view.ShowTitanStock(ProfileText(),rows.Where(x=>includeEmpty || x.Count>0).ToArray(),
+            view.TitanMapView.ShowTitanStock(ProfileText(),rows.Where(x=>includeEmpty || x.Count>0).ToArray(),
                 potions,includeEmpty,ShowTitanStock);
         }
 
@@ -87,7 +87,7 @@ namespace BattleArena
         {
             current=Screen.TitanCollection;
             titanPlace=TitanPlace.Collection;
-            view.ShowTitanList(ProfileText(),titanCatalog.Filter(titanElement),titanElement,titanListPage,
+            view.TitanCollectionView.ShowTitanList(ProfileText(),titanCatalog.Filter(titanElement),titanElement,titanListPage,
                 key=>{titanElement=key; titanListPage=0; ShowTitans();},
                 page=>{titanListPage=page; ShowTitans();},
                 titan=>{selectedTitan=titan; ShowTitanCard(-1);});
@@ -96,7 +96,7 @@ namespace BattleArena
         void ShowTitanCard(int skill)
         {
             current=Screen.TitanCard;
-            view.ShowTitanCard(ProfileText(),selectedTitan,skill,titanCatalog.Fighters,AssignedSkillIcon,ShowTitanCard);
+            view.TitanCollectionView.ShowTitanCard(ProfileText(),selectedTitan,skill,titanCatalog.Fighters,AssignedSkillIcon,ShowTitanCard);
         }
 
         bool BackFromTitans()

@@ -7,22 +7,25 @@ using BattleArena.Ports;
 
 namespace BattleArena.Presentation
 {
-    public sealed partial class CampaignView
+    internal sealed class SecretMissionPart
     {
-        RectTransform missionLayer,missionInfo;
-        ScrollRect missionTrack;
-        float? returnMissionPosition;
-        Action missionClose;
+
+        readonly CampaignView core;
+        internal SecretMissionPart(CampaignView core) => this.core = core;
+        internal RectTransform missionLayer,missionInfo;
+        internal ScrollRect missionTrack;
+        internal float? returnMissionPosition;
+        internal Action missionClose;
 
         public void ShowBookChestLoot(string profile,int chestId,long gems,RaidLootRow[] rewards,Action close)
         {
-            ShowChestLoot(profile,chestId,gems,rewards,close,"BookChestLoot","Секретная миссия","BookChestDone","К книге");
+            core.BossRaidView.ShowChestLoot(profile,chestId,gems,rewards,close,"BookChestLoot","Секретная миссия","BookChestDone","К книге");
             missionClose=close;
         }
 
         public void CloseSecretMission()
         {
-            if(missionLayer) Drop(missionLayer);
+            if(missionLayer) CampaignBattleView.Drop(missionLayer);
             missionLayer=null;
             missionInfo=null;
             missionTrack=null;
@@ -33,35 +36,35 @@ namespace BattleArena.Presentation
         {
             if(missionInfo)
             {
-                Drop(missionInfo);
+                CampaignBattleView.Drop(missionInfo);
                 missionInfo=null;
                 return;
             }
             missionClose?.Invoke();
         }
 
-        RawImage MissionArt(RectTransform parent,string resource,float x,float y,float w,float h)
-            => Picture(parent,resource,x,y,w,h,Art("SecretMission/"+resource));
+        internal RawImage MissionArt(RectTransform parent,string resource,float x,float y,float w,float h)
+            => CampaignView.Picture(parent,resource,x,y,w,h,core.Art("SecretMission/"+resource));
 
         public void ShowSecretMission(int stars,Func<int,bool> isClaimed,Action close,Action<int> read,Action<int> claimReward)
         {
-            EnsureCanvas();
+            core.EnsureCanvas();
             CloseSecretMission();
-            missionLayer=Area(canvasRect,"SecretMission",0,0,1,1);
-            Stretch(missionLayer);
-            var shade=Box(missionLayer,"MissionBackdrop",0,0,1,1,new Color(0,0,0,.73f));
-            Stretch(shade.rectTransform); shade.raycastTarget=true;
-            var root=Area(missionLayer,"MissionLayout",0,0,1,1);
-            var center=Area(root,"MissionCenter",0,0,440,320);
-            var dismiss=Area(root,"MissionDismiss",0,0,25,26);
-            StartCoroutine(FitMissionWindow(root,center,dismiss));
-            EpisodeModalText(center,"MissionTitle","Секретная миссия",55,17,330,23,15,
+            missionLayer=CampaignView.Area(core.canvasRect,"SecretMission",0,0,1,1);
+            CampaignView.Stretch(missionLayer);
+            var shade=CampaignView.Box(missionLayer,"MissionBackdrop",0,0,1,1,new Color(0,0,0,.73f));
+            CampaignView.Stretch(shade.rectTransform); shade.raycastTarget=true;
+            var root=CampaignView.Area(missionLayer,"MissionLayout",0,0,1,1);
+            var center=CampaignView.Area(root,"MissionCenter",0,0,440,320);
+            var dismiss=CampaignView.Area(root,"MissionDismiss",0,0,25,26);
+            core.StartCoroutine(FitMissionWindow(root,center,dismiss));
+            core.FirstEpisodePart.EpisodeModalText(center,"MissionTitle","Секретная миссия",55,17,330,23,15,
                 TextAnchor.MiddleCenter,new Color32(255,205,50,255));
             MissionArt(center,"StarsPanel",0,18,50,26);
-            EpisodeModalText(center,"MissionStars",stars.ToString(),4,18,16,23,12,TextAnchor.MiddleRight);
-            EpisodeArt(center,"BigStar",22,22,15,15);
-            var cross=EpisodeArt(dismiss,"CloseButton",0,0,25,26);
-            EpisodeArt(dismiss,"Cross",5,5,15,15);
+            core.FirstEpisodePart.EpisodeModalText(center,"MissionStars",stars.ToString(),4,18,16,23,12,TextAnchor.MiddleRight);
+            core.FirstEpisodePart.EpisodeArt(center,"BigStar",22,22,15,15);
+            var cross=core.FirstEpisodePart.EpisodeArt(dismiss,"CloseButton",0,0,25,26);
+            core.FirstEpisodePart.EpisodeArt(dismiss,"Cross",5,5,15,15);
             void Leave(Action next,bool remember)
             {
                 returnMissionPosition=remember && missionTrack ? missionTrack.horizontalNormalizedPosition : (float?)null;
@@ -69,13 +72,13 @@ namespace BattleArena.Presentation
                 next?.Invoke();
             }
             missionClose=()=>Leave(close,false);
-            EpisodeClick(dismiss,"MissionClose",0,0,25,26,BackFromSecretMission,face:cross);
+            core.FirstEpisodePart.EpisodeClick(dismiss,"MissionClose",0,0,25,26,BackFromSecretMission,face:cross);
 
-            var panel=Area(center,"MissionPanel",0,48,440,224);
+            var panel=CampaignView.Area(center,"MissionPanel",0,48,440,224);
             MissionArt(panel,"MissionFrame",0,0,440,224);
-            var track=Area(panel,"MissionTrack",6,0,428,224);
+            var track=CampaignView.Area(panel,"MissionTrack",6,0,428,224);
             missionTrack=track.gameObject.AddComponent<ScrollRect>();
-            var viewport=Box(track,"Viewport",0,0,428,224,Color.clear);
+            var viewport=CampaignView.Box(track,"Viewport",0,0,428,224,Color.clear);
             viewport.raycastTarget=true;
             viewport.gameObject.AddComponent<RectMask2D>();
             MissionArt(viewport.rectTransform,"PurpleGlow",-150,0,728,224);
@@ -96,7 +99,7 @@ namespace BattleArena.Presentation
                     contentWidth+=116;
                 }
             }
-            var content=Area(viewport.rectTransform,"Content",0,5,contentWidth,216);
+            var content=CampaignView.Area(viewport.rectTransform,"Content",0,5,contentWidth,216);
             missionTrack.viewport=viewport.rectTransform;
             missionTrack.content=content;
             missionTrack.horizontal=true; missionTrack.vertical=false;
@@ -118,12 +121,12 @@ namespace BattleArena.Presentation
                 }
                 previousStars=next; fillEnd=end;
             }
-            Box(content,"StarTrack",23,105,contentWidth-23,16,new Color32(29,111,142,255));
-            Box(content,"StarTrackInside",23,106,contentWidth-23,14,new Color32(5,43,58,255));
+            CampaignView.Box(content,"StarTrack",23,105,contentWidth-23,16,new Color32(29,111,142,255));
+            CampaignView.Box(content,"StarTrackInside",23,106,contentWidth-23,14,new Color32(5,43,58,255));
             if(fillEnd>23)
             {
-                Box(content,"StarFillEdge",23,107,fillEnd-23,12,new Color32(250,218,131,255));
-                Box(content,"StarFill",23,109,fillEnd-23,8,new Color32(255,188,47,255));
+                CampaignView.Box(content,"StarFillEdge",23,107,fillEnd-23,12,new Color32(250,218,131,255));
+                CampaignView.Box(content,"StarFill",23,109,fillEnd-23,8,new Color32(255,188,47,255));
             }
             DrawMissionPass(content,()=>MissionPassInfo(root));
             foreach(var chapterEntry in book.chapters)
@@ -149,12 +152,12 @@ namespace BattleArena.Presentation
             missionTrack.StopMovement();
         }
 
-        IEnumerator FitMissionWindow(RectTransform root,RectTransform center,RectTransform dismiss)
+        internal IEnumerator FitMissionWindow(RectTransform root,RectTransform center,RectTransform dismiss)
         {
             var previous=Vector2.zero;
             while(root && root.gameObject.activeInHierarchy)
             {
-                var size=canvasRect.rect.size;
+                var size=core.canvasRect.rect.size;
                 if(size!=previous && size.x>0 && size.y>0)
                 {
                     previous=size;
@@ -169,34 +172,35 @@ namespace BattleArena.Presentation
             }
         }
 
-        void DrawMissionCover(RectTransform content,StoryBookChapter chapterEntry,float x,bool unlocked,Action read)
+        internal void DrawMissionCover(RectTransform content,StoryBookChapter chapterEntry,float x,bool unlocked,Action read)
         {
             int chapter=chapterEntry.number;
-            var cell=Area(content,"ChapterCover"+chapter,x+4,6,108,202);
+            var cell=CampaignView.Area(content,"ChapterCover"+chapter,x+4,6,108,202);
             var face=MissionArt(cell,unlocked?chapterEntry.cover:"LockedCover",0,0,108,202);
             if(unlocked && chapter<=2)
             {
-                var loop=Art(chapter==1?"SecretMission/CoverLoop":"SecretMission/Cover2Loop");
+                var loop=core.Art(chapter==1?"SecretMission/CoverLoop":"SecretMission/Cover2Loop");
                 if(loop)
                 {
                     face.texture=loop;
-                    StartCoroutine(PlayMissionCover(face,chapter==1?12:6));
+                    core.StartCoroutine(PlayMissionCover(face,chapter==1?12:6));
                 }
             }
             else if (unlocked)
             {
-                var viewport=Area(cell,"CoverViewport",0,0,108,202);
+                var viewport=CampaignView.Area(cell,"CoverViewport",0,0,108,202);
                 viewport.gameObject.AddComponent<RectMask2D>();
-                var animation=Area(viewport,"CoverAnimation",0,0,108,202).gameObject.AddComponent<IllustrationMotionGraphic>();
+                var animation=CampaignView.Area(viewport,"CoverAnimation",0,0,108,202).gameObject.AddComponent<IllustrationMotionGraphic>();
                 var motion=GameAssets.Load<TextAsset>("BattleArena/Presentation/SecretMission/Cover"+chapter+"Motion");
-                animation.Play(motion,Art("SecretMission/Cover"+chapter+"Atlas"),0,true,"Cover"+chapter);
+                animation.Play(motion,core.Art("SecretMission/Cover"+chapter+"Atlas"),0,true,"Cover"+chapter);
             }
             MissionArt(cell,"CoverFrame",0,0,108,202);
             if(!unlocked) return;
-            EpisodeModalText(cell,"ReadLabel","Читать...",4,179,100,20,10);
-            EpisodeClick(cell,"MissionRead"+chapter,0,0,108,202,read,face:face);
+            core.FirstEpisodePart.EpisodeModalText(cell,"ReadLabel","Читать...",4,179,100,20,10);
+            core.FirstEpisodePart.EpisodeClick(cell,"MissionRead"+chapter,0,0,108,202,read,face:face);
         }
 
+        internal 
         static IEnumerator PlayMissionCover(RawImage face,int rows)
         {
             double start=Time.unscaledTimeAsDouble;
@@ -213,10 +217,10 @@ namespace BattleArena.Presentation
             }
         }
 
-        void DrawMissionReward(RectTransform content,float x,StoryBookReward entry,bool advanced,int stars,bool claimed,Action claim,Action inspectPass)
+        internal void DrawMissionReward(RectTransform content,float x,StoryBookReward entry,bool advanced,int stars,bool claimed,Action claim,Action inspectPass)
         {
             int star=entry.stars;
-            var node=Area(content,"Milestone"+star,x,0,80,216);
+            var node=CampaignView.Area(content,"Milestone"+star,x,0,80,216);
             MissionArt(node,"PremiumCard",6,6,68,94);
             MissionArt(node,"FreeCard",6,125,68,83);
             MissionArt(node,"Glow",6,15,68,68);
@@ -224,94 +228,94 @@ namespace BattleArena.Presentation
             MissionArt(node,advanced?"AdvancedStamp":"PassStamp",57,1,23,29);
             string icon=claimed && star==3 ? "ClaimedEnergy" : claimed && star==12 ? "ClaimedGold" : "Free"+star;
             var reward=MissionArt(node,icon,16,139,48.5f,41.5f);
-            EpisodeClick(node,"MissionRewardInfo"+star,16,139,48.5f,41.5f,
+            core.FirstEpisodePart.EpisodeClick(node,"MissionRewardInfo"+star,16,139,48.5f,41.5f,
                 ()=>ShowBookRewardInfo(node,entry,stars,claimed),face:reward);
             MissionArt(node,"Counter",21,96,36,34);
             if(claimed)
             {
                 reward.color=new Color(.55f,.55f,.55f);
                 MissionArt(node,"Claimed",26,103,27,20);
-                EpisodeModalText(node,"MissionClaimed","Собрано",9,182,62,20,10,TextAnchor.MiddleCenter,new Color32(110,213,222,255));
+                core.FirstEpisodePart.EpisodeModalText(node,"MissionClaimed","Собрано",9,182,62,20,10,TextAnchor.MiddleCenter,new Color32(110,213,222,255));
             }
             else
             {
-                EpisodeModalText(node,"StarThreshold",star.ToString(),21,99,17,25,11,TextAnchor.MiddleRight);
-                EpisodeArt(node,"BigStar",37,105,14,14);
+                core.FirstEpisodePart.EpisodeModalText(node,"StarThreshold",star.ToString(),21,99,17,25,11,TextAnchor.MiddleRight);
+                core.FirstEpisodePart.EpisodeArt(node,"BigStar",37,105,14,14);
             }
             if(stars>=star)
             {
                 var premium=MissionArt(node,"Unlock",10,76,60,21);
-                EpisodeModalText(node,"PassLabel","Разблокировать",10,76,60,20,8);
-                EpisodeClick(node,"MissionPremium"+star,10,76,60,21,inspectPass,face:premium);
+                core.FirstEpisodePart.EpisodeModalText(node,"PassLabel","Разблокировать",10,76,60,20,8);
+                core.FirstEpisodePart.EpisodeClick(node,"MissionPremium"+star,10,76,60,21,inspectPass,face:premium);
             }
             if(!entry.CanGrant || claimed || stars<star) return;
             var button=MissionArt(node,"Claim",10,184,60,21);
-            EpisodeModalText(node,"ClaimLabel","Собрать",10,184,60,21,10);
-            EpisodeClick(node,"MissionClaim"+star,10,184,60,21,claim,face:button);
+            core.FirstEpisodePart.EpisodeModalText(node,"ClaimLabel","Собрать",10,184,60,21,10);
+            core.FirstEpisodePart.EpisodeClick(node,"MissionClaim"+star,10,184,60,21,claim,face:button);
         }
 
-        void ShowBookRewardInfo(RectTransform node,StoryBookReward entry,int stars,bool claimed)
+        internal void ShowBookRewardInfo(RectTransform node,StoryBookReward entry,int stars,bool claimed)
         {
-            if(missionInfo) { Drop(missionInfo); missionInfo=null; }
-            missionInfo=Area(missionLayer,"BookRewardInfo",0,0,1,1);
-            Stretch(missionInfo);
-            var shield=Box(missionInfo,"RewardDismiss",0,0,1,1,Color.clear);
-            Stretch(shield.rectTransform);
+            if(missionInfo) { CampaignBattleView.Drop(missionInfo); missionInfo=null; }
+            missionInfo=CampaignView.Area(missionLayer,"BookRewardInfo",0,0,1,1);
+            CampaignView.Stretch(missionInfo);
+            var shield=CampaignView.Box(missionInfo,"RewardDismiss",0,0,1,1,Color.clear);
+            CampaignView.Stretch(shield.rectTransform);
             shield.raycastTarget=true;
             shield.gameObject.AddComponent<Button>().onClick.AddListener(BackFromSecretMission);
             float scale=node.lossyScale.x/missionInfo.lossyScale.x;
             var anchor=missionInfo.InverseTransformPoint(node.TransformPoint(new Vector3(40,-139)));
-            var card=Area(missionInfo,"RewardHint",0,0,196,54);
+            var card=CampaignView.Area(missionInfo,"RewardHint",0,0,196,54);
             card.localScale=new Vector3(scale,scale,1);
             card.anchoredPosition=new Vector2(Mathf.Clamp(anchor.x-missionInfo.rect.xMin-98*scale,0,
                 Mathf.Max(0,missionInfo.rect.width-196*scale)),anchor.y-missionInfo.rect.yMax+56*scale);
-            EpisodeArt(card,"RegionWindow",0,0,196,54);
+            core.FirstEpisodePart.EpisodeArt(card,"RegionWindow",0,0,196,54);
             string title=entry.kind switch { "energy"=>"Энергия", "gold"=>"Золото",
                 "skillPoints"=>"Бонусные очки способностей", "item"=>BattleArena.Items.ItemCatalog.Load()
                     .TryGetItem(entry.itemId,out var item) ? item.Name : "", _=>entry.name };
-            EpisodeModalText(card,"RewardName",title,5,3,186,22,11);
+            core.FirstEpisodePart.EpisodeModalText(card,"RewardName",title,5,3,186,22,11);
             string status=claimed ? "Собрано" : stars<entry.stars ? $"Необходимо ещё {entry.stars-stars} ★"
                 : entry.CanGrant ? "Можно получить" : "Состав добычи не подтверждён";
-            EpisodeModalText(card,"RewardStatus",status,5,26,186,22,10,TextAnchor.MiddleCenter,new Color32(45,214,238,255));
+            core.FirstEpisodePart.EpisodeModalText(card,"RewardStatus",status,5,26,186,22,10,TextAnchor.MiddleCenter,new Color32(45,214,238,255));
         }
 
-        void DrawMissionPass(RectTransform content,Action inspect)
+        internal void DrawMissionPass(RectTransform content,Action inspect)
         {
-            var card=Area(content,"PassOffer",2,6,168,202);
+            var card=CampaignView.Area(content,"PassOffer",2,6,168,202);
             var tile=MissionArt(card,"PassTile",0,0,168,202);
             tile.texture.wrapMode=TextureWrapMode.Repeat;
             tile.uvRect=new Rect(0,0,6,7);
             MissionArt(card,"PassLight",0,0,168,202);
             MissionArt(card,"PassBorder",0,0,168,202);
             MissionArt(card,"PassStamp",147,-8,25,31);
-            EpisodeModalText(card,"PassHeading","Разблокируйте доступ к\nнаградам пропуска:",4,4,159,29,11,TextAnchor.MiddleCenter,Gold);
+            core.FirstEpisodePart.EpisodeModalText(card,"PassHeading","Разблокируйте доступ к\nнаградам пропуска:",4,4,159,29,11,TextAnchor.MiddleCenter,CampaignView.Gold);
             MissionArt(card,"PassCharacter",47,34,71,93);
             MissionArt(card,"PassGems20",4,87,30,29);
             MissionArt(card,"PassGems90",132,87,30,29);
             MissionArt(card,"PassBonusItems",20,120,128,30);
-            EpisodeModalText(card,"BonusCaption","Моментальная награда:",5,149,158,15,9);
-            EpisodeModalText(card,"BonusValue","◆ ×360  +180 очков VIP",4,162,160,15,9,TextAnchor.MiddleCenter,Gold);
+            core.FirstEpisodePart.EpisodeModalText(card,"BonusCaption","Моментальная награда:",5,149,158,15,9);
+            core.FirstEpisodePart.EpisodeModalText(card,"BonusValue","◆ ×360  +180 очков VIP",4,162,160,15,9,TextAnchor.MiddleCenter,CampaignView.Gold);
             var button=MissionArt(card,"Unlock",39,176,90,22);
-            EpisodeModalText(card,"PassDetails","О пропуске",39,176,90,22,10);
-            EpisodeClick(card,"MissionPassDetails",39,176,90,22,inspect,face:button);
+            core.FirstEpisodePart.EpisodeModalText(card,"PassDetails","О пропуске",39,176,90,22,10);
+            core.FirstEpisodePart.EpisodeClick(card,"MissionPassDetails",39,176,90,22,inspect,face:button);
         }
 
-        void MissionPassInfo(RectTransform root)
+        internal void MissionPassInfo(RectTransform root)
         {
             if(missionInfo) return;
-            missionInfo=Area(root,"PassInformation",0,0,1,1);
-            Stretch(missionInfo);
-            var shield=Box(missionInfo,"InputShield",0,0,1,1,new Color(0,0,0,.72f));
-            Stretch(shield.rectTransform); shield.raycastTarget=true;
-            var card=Area(missionInfo,"PassDescription",0,0,230,120);
+            missionInfo=CampaignView.Area(root,"PassInformation",0,0,1,1);
+            CampaignView.Stretch(missionInfo);
+            var shield=CampaignView.Box(missionInfo,"InputShield",0,0,1,1,new Color(0,0,0,.72f));
+            CampaignView.Stretch(shield.rectTransform); shield.raycastTarget=true;
+            var card=CampaignView.Area(missionInfo,"PassDescription",0,0,230,120);
             card.anchorMin=card.anchorMax=card.pivot=new Vector2(.5f,.5f);
             card.anchoredPosition=Vector2.zero;
-            EpisodeArt(card,"RegionWindow",0,0,230,120);
-            EpisodeModalText(card,"Heading","Награды пропуска",8,4,214,24,15,TextAnchor.MiddleCenter,Gold);
-            EpisodeModalText(card,"Details","Пропуск открывает верхний ряд наград.\nМоментальная награда — 360 кристаллов и 180 очков VIP.",11,34,208,45,10);
+            core.FirstEpisodePart.EpisodeArt(card,"RegionWindow",0,0,230,120);
+            core.FirstEpisodePart.EpisodeModalText(card,"Heading","Награды пропуска",8,4,214,24,15,TextAnchor.MiddleCenter,CampaignView.Gold);
+            core.FirstEpisodePart.EpisodeModalText(card,"Details","Пропуск открывает верхний ряд наград.\nМоментальная награда — 360 кристаллов и 180 очков VIP.",11,34,208,45,10);
             var button=MissionArt(card,"Unlock",78,86,74,22);
-            EpisodeModalText(card,"OK","Закрыть",78,86,74,22,10);
-            EpisodeClick(card,"MissionPassClose",78,86,74,22,BackFromSecretMission,face:button);
+            core.FirstEpisodePart.EpisodeModalText(card,"OK","Закрыть",78,86,74,22,10);
+            core.FirstEpisodePart.EpisodeClick(card,"MissionPassClose",78,86,74,22,BackFromSecretMission,face:button);
         }
     }
 }

@@ -53,8 +53,8 @@ namespace BattleArena
             var ally=Participant(battle.Heroes,line.AllySpeaks ? line.SpeakerId : line.OtherId);
             var opponent=Participant(battle.Enemies,line.AllySpeaks ? line.OtherId : line.SpeakerId);
             string token=attemptToken;
-            view.EpisodeFrozen=true;
-            view.ShowQuestStoryLine(!line.AllySpeaks,line.Text,ally.UnitId,ally.Name,
+            view.EpisodeBattlePart.EpisodeFrozen=true;
+            view.EpisodeModalPart.ShowQuestStoryLine(!line.AllySpeaks,line.Text,ally.UnitId,ally.Name,
                 Portrait(ally.UnitId),opponent.UnitId,opponent.Name,Portrait(opponent.UnitId),()=>
             {
                 if (current!=Screen.Battle || token!=attemptToken || !HasPendingQuestDialogue
@@ -63,8 +63,8 @@ namespace BattleArena
                 if (HasPendingQuestDialogue) ShowQuestDialogueLine();
                 else
                 {
-                    view.CloseEpisodeModal();
-                    view.EpisodeFrozen=false;
+                    view.EpisodeModalPart.CloseEpisodeModal();
+                    view.EpisodeBattlePart.EpisodeFrozen=false;
                 }
             });
         }
