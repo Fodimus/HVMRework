@@ -7,6 +7,9 @@ using BattleArena.Online;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Ports;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -307,10 +310,10 @@ namespace BattleArena.Presentation
             var take=core.GameWindowsPart.WindowButton(p,"ChestDone","Забрать","Green",350,245,110,28,close);
             var contents=scroll.gameObject.AddComponent<CanvasGroup>();
             var start=new Vector2((w-280+62*slot-(w-480*scale)/2)/scale,(282-(320-320*scale)/2)/scale);
-            core.StartCoroutine(RevealChestReceipt(chest,art,start,contents,take));
+            RevealChestReceipt(chest,art,start,contents,take, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator RevealChestReceipt(IllustrationMotionGraphic chest,string art,Vector2 start,CanvasGroup contents,Button take)
+        internal async UniTask RevealChestReceipt(IllustrationMotionGraphic chest,string art,Vector2 start,CanvasGroup contents,Button take, CancellationToken cancel)
         {
             float began=Time.unscaledTime;
             var destination=new Vector2(282,90);
@@ -324,9 +327,9 @@ namespace BattleArena.Presentation
                 var pos=Vector2.Lerp(start,destination,(elapsed-.2f)/.3f)-new Vector2(80,124)*size;
                 chest.rectTransform.localScale=Vector3.one*size;
                 chest.rectTransform.anchoredPosition=new Vector2(pos.x,-pos.y);
-                yield return null;
+                await Frames.Next(cancel);
             }
-            if(!chest) yield break;
+            if(!chest) return;
             chest.rectTransform.localScale=Vector3.one*.45f;
             chest.rectTransform.anchoredPosition=new Vector2(246,-34.2f);
             PlayChestMotion(chest,art,"Distribute");
@@ -334,9 +337,9 @@ namespace BattleArena.Presentation
             while(chest && Time.unscaledTime-reveal<.4f)
             {
                 contents.alpha=Mathf.Clamp01((Time.unscaledTime-reveal)/.3f);
-                yield return null;
+                await Frames.Next(cancel);
             }
-            if(!chest) yield break;
+            if(!chest) return;
             PlayChestMotion(chest,art,"Opened");
             contents.alpha=1;
             contents.blocksRaycasts=true;

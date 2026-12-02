@@ -5,6 +5,9 @@ using BattleArena.Campaign;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Ports;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -19,14 +22,14 @@ namespace BattleArena.Presentation
         internal         const float StagePanelRevealDuration=.18f;
 
         internal 
-        static IEnumerator RevealStagePanel(CanvasGroup panel,float started)
+        static async UniTask RevealStagePanel(CanvasGroup panel,float started, CancellationToken cancel)
         {
             while(panel)
             {
                 float fraction=(Time.unscaledTime-started)/StagePanelRevealDuration;
                 panel.alpha=Mathf.SmoothStep(0,1,fraction);
-                if(fraction>=1) yield break;
-                yield return null;
+                if(fraction>=1) return;
+                await Frames.Next(cancel);
             }
         }
 
@@ -146,7 +149,7 @@ namespace BattleArena.Presentation
                 visibleStageChapter=chapterId;
                 if(!sameRegion) stagePanelRevealStarted=Time.unscaledTime;
                 if(Time.unscaledTime-stagePanelRevealStarted<StagePanelRevealDuration)
-                    core.StartCoroutine(RevealStagePanel(visibility,stagePanelRevealStarted));
+                    RevealStagePanel(visibility,stagePanelRevealStarted, cancel: core.destroyCancellationToken).Forget();
                 string[] captions={"Норма","Трудный","Эксперт"};
                 var first=chapters[chapterId].ToArray();
                 for(int m=1;m<=3;m++)

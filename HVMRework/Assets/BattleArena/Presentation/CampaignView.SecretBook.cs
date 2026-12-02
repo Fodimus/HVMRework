@@ -5,6 +5,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
 using BattleArena.Ports;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -83,14 +86,14 @@ namespace BattleArena.Presentation
             var opening=CampaignView.Area(bookSpread,"BookOpening",21,-7,433,298).gameObject.AddComponent<IllustrationMotionGraphic>();
             var motion=GameAssets.Load<TextAsset>("BattleArena/Presentation/SecretBook/"+clip+"Motion");
             opening.Play(motion,core.Art("SecretBook/MotionAtlas"),(lowerChapter-1)*2,false,clip=="Open"?"Opening"+number:clip);
-            core.StartCoroutine(PlayBookMotion(opening,pages));
+            PlayBookMotion(opening,pages, cancel: core.destroyCancellationToken).Forget();
         }
 
         internal 
-        static IEnumerator PlayBookMotion(IllustrationMotionGraphic image,RectTransform printedPages)
+        static async UniTask PlayBookMotion(IllustrationMotionGraphic image,RectTransform printedPages, CancellationToken cancel)
         {
             printedPages.gameObject.SetActive(false);
-            while (image && image.isActiveAndEnabled && !image.Finished) yield return null;
+            while (image && image.isActiveAndEnabled && !image.Finished) await Frames.Next(cancel);
             if (printedPages) printedPages.gameObject.SetActive(true);
             if (image) global::UnityEngine.Object.Destroy(image.gameObject);
         }

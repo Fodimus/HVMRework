@@ -7,6 +7,9 @@ using BattleArena.Market;
 using BattleArena.Presentation;
 using BattleArena.Progression;
 using UnityEngine;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena
 {
@@ -98,18 +101,18 @@ namespace BattleArena
                 });
             });
             long midnight=(now/86400+1)*86400;
-            core.StartCoroutine(WatchMarketReset(kind,marketScreen,generation,Math.Min(next,midnight),next<=midnight));
+            WatchMarketReset(kind,marketScreen,generation,Math.Min(next,midnight),next<=midnight, cancel: core.destroyCancellationToken).Forget();
         }
-        internal IEnumerator WatchMarketReset(MarketKind kind,CampaignGameScreen marketScreen,int generation,long next,bool rotates)
+        internal async UniTask WatchMarketReset(MarketKind kind,CampaignGameScreen marketScreen,int generation,long next,bool rotates, CancellationToken cancel)
         {
             while(core.current==marketScreen && generation==marketGeneration)
             {
                 if(core.progress.UnixNow>=next)
                 {
                     DrawCityMarket(kind,rotates ? "Новый ассортимент." : "");
-                    yield break;
+                    return;
                 }
-                yield return new WaitForSecondsRealtime(1);
+                await Frames.Realtime(1, cancel);
             }
         }
     }

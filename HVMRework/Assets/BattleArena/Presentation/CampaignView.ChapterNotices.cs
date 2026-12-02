@@ -3,6 +3,9 @@ using System.Collections;
 using BattleArena.Campaign;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -50,9 +53,9 @@ namespace BattleArena.Presentation
             scroll.horizontal=false;
             island.color=new Color(1,1,1,0);
             fog.BeginChapterReveal(chapter);
-            core.StartCoroutine(ShowOpening());
+            ShowOpening(cancel: core.destroyCancellationToken).Forget();
 
-            IEnumerator ShowOpening()
+            async UniTask ShowOpening(CancellationToken cancel)
             {
                 float halfWidth=scroll.viewport.rect.width/2;
                 float start=-content.anchoredPosition.x+halfWidth;
@@ -62,33 +65,33 @@ namespace BattleArena.Presentation
                 {
                     for(float t=0;t<1.2f;t+=Time.unscaledDeltaTime)
                     {
-                        if(!scroll || !scroll.gameObject.activeInHierarchy) yield break;
+                        if(!scroll || !scroll.gameObject.activeInHierarchy) return;
                         float blend=(1-Mathf.Cos(Mathf.PI*t/1.2f))*.5f;
                         NavigationMapView.CenterMap(scroll,Mathf.Lerp(start,finish,blend));
-                        yield return null;
+                        await Frames.Next(cancel);
                     }
                 }
-                if(!scroll || !scroll.gameObject.activeInHierarchy) yield break;
+                if(!scroll || !scroll.gameObject.activeInHierarchy) return;
                 NavigationMapView.CenterMap(scroll,finish);
                 const float lightDuration=.85f, ramp=lightDuration/4;
                 for(float t=0;t<lightDuration+ramp;t+=Time.unscaledDeltaTime)
                 {
-                    if(!scroll || !scroll.gameObject.activeInHierarchy) yield break;
+                    if(!scroll || !scroll.gameObject.activeInHierarchy) return;
                     float blend=Mathf.Clamp01(t/.5f);
                     island.color=new Color(1,1,1,blend);
                     lockIcon.color=new Color(1,1,1,1-blend);
                     lockRect.localScale=Vector3.one*(1+blend);
                     float light=Mathf.Clamp01(Mathf.Min(t/ramp,(lightDuration+ramp-t)/ramp));
                     fog.SetChapterReveal(Mathf.Clamp01(t/lightDuration),light,t);
-                    yield return null;
+                    await Frames.Next(cancel);
                 }
-                if(!scroll || !scroll.gameObject.activeInHierarchy) yield break;
+                if(!scroll || !scroll.gameObject.activeInHierarchy) return;
                 island.color=Color.white;
                 lockIcon.gameObject.SetActive(false);
                 foreach(var star in stars) if(star) star.gameObject.SetActive(true);
                 fog.EndChapterReveal();
-                yield return new WaitForSecondsRealtime(.4f);
-                if(!scroll || !scroll.gameObject.activeInHierarchy) yield break;
+                await Frames.Realtime(.4f, cancel);
+                if(!scroll || !scroll.gameObject.activeInHierarchy) return;
                 scroll.horizontal=true;
                 controls.interactable=controls.blocksRaycasts=true;
                 after();

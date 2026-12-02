@@ -4,6 +4,8 @@ using BattleArena.CityEvents;
 using BattleArena.Progression;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena.Presentation
 {
@@ -123,7 +125,7 @@ namespace BattleArena.Presentation
             {
                 var face=core.CityEventView.EventArt(bounds,name,key,x,y,w,h);face.raycastTarget=false;
                 int countFrames=key=="spaceship"?31:30;
-                core.StartCoroutine(DialogPortraitsPart.PlayDialogPortrait(face,countFrames,countFrames/30d,false,0,6,new Rect(0,0,1,1)));
+                DialogPortraitsPart.PlayDialogPortrait(face,countFrames,countFrames/30d,false,0,6,new Rect(0,0,1,1), cancel: core.destroyCancellationToken).Forget();
             }
             foreach(int sector in Enumerable.Range(0,count+1).OrderBy(s=>territories.Markers[s]/flight.map_size))
             {

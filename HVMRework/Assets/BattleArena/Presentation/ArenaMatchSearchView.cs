@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
 using BattleArena.Ports;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -17,7 +20,7 @@ namespace BattleArena.Presentation
         internal SearchCard searchAlly,searchOpponent;
         internal IllustrationMotionGraphic searchSwords;
         internal Text searchError;
-        internal Coroutine searchEntryMotion;
+        internal CancellationTokenSource searchEntryMotion;
         internal float searchWidth;
 
         public void ShowArenaMatchSearch(ArenaPlayerCard player,bool unrated)
@@ -38,7 +41,9 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeModalText(searchCancel,"Caption","Отмена",0,0,120,28,13);
             core.FirstEpisodePart.EpisodeClick(searchCancel,"ArenaCancel",0,0,120,28,()=>core.ArenaView.ArenaCancel?.Invoke(),face:cancel);
             searchEntrance??=GameData.Read<ArenaSearchEntry>("BattleArena/Presentation/ArenaSearch/Entry");
-            searchEntryMotion=core.StartCoroutine(BringInSearchCards(searchStage));
+            searchEntryMotion?.Cancel();
+            searchEntryMotion=CancellationTokenSource.CreateLinkedTokenSource(core.destroyCancellationToken);
+            BringInSearchCards(searchStage, cancel: searchEntryMotion.Token).Forget();
         }
 
         public void SetArenaSearchError(string message)
@@ -100,11 +105,11 @@ namespace BattleArena.Presentation
             searchOpponent.Root.anchoredPosition=new Vector2(SearchCardX(true)-offset,-114);
         }
 
-        internal IEnumerator BringInSearchCards(RectTransform owner)
+        internal async UniTask BringInSearchCards(RectTransform owner, CancellationToken cancel)
         {
             var offsets=searchEntrance.offsets;
             SetCardArrival(offsets[0]);
-            yield return new WaitForSecondsRealtime(.5f);
+            await Frames.Realtime(.5f, cancel);
             float begin=Time.unscaledTime;
             while(owner && owner.gameObject.activeInHierarchy)
             {
@@ -112,16 +117,18 @@ namespace BattleArena.Presentation
                 int n=Mathf.FloorToInt(frame);
                 if(n>=offsets.Length-1) break;
                 SetCardArrival(Mathf.Lerp(offsets[n],offsets[n+1],frame-n));
-                yield return null;
+                await Frames.Next(cancel);
             }
             if(owner && owner.gameObject.activeInHierarchy) SetCardArrival(0);
+            searchEntryMotion?.Dispose();
             searchEntryMotion=null;
         }
 
         public void ShowArenaOpponentFound(ArenaPlayerCard ally,ArenaPlayerCard player)
         {
             if(core.screenType!="ArenaSearch" || !searchStage) return;
-            if(searchEntryMotion!=null) core.StopCoroutine(searchEntryMotion);
+            searchEntryMotion?.Cancel();
+            searchEntryMotion=null;
             SetCardArrival(0);
             searchCancel.gameObject.SetActive(false);
             searchAlly.Name.text=ally.Name;
@@ -140,10 +147,10 @@ namespace BattleArena.Presentation
             PlaySearchMotion(searchOpponent.Reel,"Reel","Choice",false);
             var glow=ArenaSearchMotion(searchOpponent.Root,"Glow","Choice",124-122,26-122,244,244,false);
             var found=core.FirstEpisodePart.EpisodeModalText(searchStage,"OpponentFound","Соперник найден!",searchWidth/2-100,183,200,29,15);
-            core.StartCoroutine(RevealSearchOpponent(searchStage,player.Avatar,glow,found));
+            RevealSearchOpponent(searchStage,player.Avatar,glow,found, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator RevealSearchOpponent(RectTransform owner,Texture2D avatar,IllustrationMotionGraphic glow,Text label)
+        internal async UniTask RevealSearchOpponent(RectTransform owner,Texture2D avatar,IllustrationMotionGraphic glow,Text label, CancellationToken cancel)
         {
             float started=Time.unscaledTime;
             var group=label.gameObject.AddComponent<CanvasGroup>();
@@ -157,17 +164,17 @@ namespace BattleArena.Presentation
                     searchOpponent.Avatar.texture=avatar;
                     searchOpponent.Avatar.enabled=avatar;
                 }
-                if(t>=.35f) {glow.gameObject.SetActive(false);yield break;}
-                yield return null;
+                if(t>=.35f) {glow.gameObject.SetActive(false);return;}
+                await Frames.Next(cancel);
             }
         }
 
         public void ExitArenaMatchSearch()
         {
-            if(core.screenType=="ArenaSearch" && searchStage) core.StartCoroutine(MoveSearchCardsToHud(searchStage));
+            if(core.screenType=="ArenaSearch" && searchStage) MoveSearchCardsToHud(searchStage, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator MoveSearchCardsToHud(RectTransform owner)
+        internal async UniTask MoveSearchCardsToHud(RectTransform owner, CancellationToken cancel)
         {
             float begin=Time.unscaledTime;
             var fade=owner.gameObject.AddComponent<CanvasGroup>();
@@ -178,8 +185,8 @@ namespace BattleArena.Presentation
                 searchAlly.Root.anchoredPosition=Vector2.Lerp(new Vector2(SearchCardX(false),-114),new Vector2(0,-1),move);
                 searchOpponent.Root.anchoredPosition=Vector2.Lerp(new Vector2(SearchCardX(true),-114),new Vector2(searchWidth-150,-1),move);
                 fade.alpha=1-p;
-                if(p>=1) yield break;
-                yield return null;
+                if(p>=1) return;
+                await Frames.Next(cancel);
             }
         }
     }

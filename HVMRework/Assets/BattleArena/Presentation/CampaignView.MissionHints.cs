@@ -2,6 +2,9 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -92,17 +95,17 @@ namespace BattleArena.Presentation
             // Keep the screen position of the arrow tip fixed while the balloon opens.
             panel.pivot=new Vector2((center.x-x)/width,below?1:0);
             panel.anchoredPosition=new Vector2(center.x,below ? -y : -y-height);
-            core.StartCoroutine(AnimateMissionHint(panel));
+            AnimateMissionHint(panel, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator AnimateMissionHint(RectTransform panel)
+        internal async UniTask AnimateMissionHint(RectTransform panel, CancellationToken cancel)
         {
             float elapsed=0;
             while(panel && panel.gameObject.activeInHierarchy && elapsed<.3f)
             {
                 float t=elapsed/.3f;
                 panel.localScale=Vector3.one*(1-Mathf.Pow(1-t,3)*Mathf.Cos(Mathf.PI*2*t));
-                yield return null;
+                await Frames.Next(cancel);
                 elapsed+=Time.unscaledDeltaTime;
             }
             if(panel) panel.localScale=Vector3.one;
@@ -113,9 +116,9 @@ namespace BattleArena.Presentation
                     !RectTransformUtility.RectangleContainsScreenPoint(panel,pointer.position.ReadValue()))
                 {
                     CloseMissionHint();
-                    yield break;
+                    return;
                 }
-                yield return null;
+                await Frames.Next(cancel);
             }
         }
     }

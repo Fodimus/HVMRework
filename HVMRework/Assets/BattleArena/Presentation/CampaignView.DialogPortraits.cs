@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -43,7 +46,7 @@ namespace BattleArena.Presentation
                 float leftEdge=Mathf.Clamp(clip.footX-width/2,0,1-width);
                 float top=Mathf.Clamp(clip.footY-body,0,1-height);
                 left.texture=actor.idle;
-                core.StartCoroutine(PlayDialogPortrait(left,8,clip.idle,false,started,4,new Rect(leftEdge,1-top-height,width,height)));
+                PlayDialogPortrait(left,8,clip.idle,false,started,4,new Rect(leftEdge,1-top-height,width,height), cancel: core.destroyCancellationToken).Forget();
             }
             var enemy=DialogPose(enemyId);
             if (enemy!=null) BindDialogPortrait(right,enemy,true,started);
@@ -55,12 +58,12 @@ namespace BattleArena.Presentation
             var sheet = core.EpisodeBattlePart.EpisodeArt("Speaker"+pose.UnitId+"Loop");
             if (!sheet) return;
             portrait.texture = sheet;
-            core.StartCoroutine(PlayDialogPortrait(portrait,pose.Frames,pose.Seconds,mirrored,started,5,new Rect(0,0,1,1)));
+            PlayDialogPortrait(portrait,pose.Frames,pose.Seconds,mirrored,started,5,new Rect(0,0,1,1), cancel: core.destroyCancellationToken).Forget();
         }
 
         internal 
-        static IEnumerator PlayDialogPortrait(RawImage portrait, int frames, double duration,
-            bool mirrored, double started,int columns,Rect crop)
+        static async UniTask PlayDialogPortrait(RawImage portrait, int frames, double duration,
+            bool mirrored, double started,int columns,Rect crop, CancellationToken cancel)
         {
             int rows = (frames+columns-1)/columns;
             int previous = -1;
@@ -75,7 +78,7 @@ namespace BattleArena.Presentation
                         (rows-1-y+crop.y)/rows, (mirrored ? -crop.width : crop.width)/columns, crop.height/rows);
                     previous = frame;
                 }
-                yield return null;
+                await Frames.Next(cancel);
             }
         }
     }

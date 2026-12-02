@@ -3,6 +3,9 @@ using System.Collections;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -48,8 +51,8 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeModalText(box,"Hint",message,4,2,width-8,36,11);
             void Close(){if(box) {box.gameObject.SetActive(false);global::UnityEngine.Object.Destroy(box.gameObject);}}
             core.FirstEpisodePart.EpisodeClick(box,"DismissOverviewTip",0,0,width,42,Close);
-            core.StartCoroutine(ExpireTip());
-            IEnumerator ExpireTip(){yield return new WaitForSecondsRealtime(4);Close();}
+            ExpireTip(cancel: core.destroyCancellationToken).Forget();
+            async UniTask ExpireTip(CancellationToken cancel){await Frames.Realtime(4, cancel);Close();}
         }
 
         public void ShowHeroOverviewWindow(HeroOverviewPage page,HeroOverviewTab tab,Action back,Action<int> choosePet)
@@ -97,7 +100,7 @@ namespace BattleArena.Presentation
             core.GameWindowsPart.WindowArt(panel,"HeroRareMana",149,10,19,18);
             core.FirstEpisodePart.EpisodeModalText(panel,"HeroName",page.Name,6,34,200,25,13);
             var ring=core.GameWindowsPart.WindowArt(panel,"HeroParagonRing",14,65,180,180);
-            core.StartCoroutine(OverviewRing(ring));
+            OverviewRing(ring, cancel: core.destroyCancellationToken).Forget();
             var figure=core.BattleFigureAnimation.Figure(panel,page.HeroId,0,false,104,206,92,0,page.StarterLook);
             if(figure!=null) core.BattleFigureAnimation.windowFigures.Add(figure);
             core.FirstEpisodePart.EpisodeModalText(panel,"Level","Уровень "+page.Paragon,6,261,200,22,13,color:CampaignView.Gold);
@@ -117,14 +120,14 @@ namespace BattleArena.Presentation
                     $"Возвышение откроется на уровне команды {HeroOverviewPage.ParagonTeamLevel}.",204,209,188));
         }
 
-        internal IEnumerator OverviewRing(RawImage image)
+        internal async UniTask OverviewRing(RawImage image, CancellationToken cancel)
         {
             float start=Time.unscaledTime;
             while(image)
             {
                 int frame=(int)((Time.unscaledTime-start)*16/HeroOverviewRingSeconds)%16;
                 image.uvRect=new Rect((frame%4)*.25f,(3-frame/4)*.25f,.25f,.25f);
-                yield return null;
+                await Frames.Next(cancel);
             }
         }
 

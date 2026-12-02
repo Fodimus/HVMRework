@@ -5,6 +5,9 @@ using System.Threading.Tasks;
 using BattleArena.Online;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -28,10 +31,10 @@ namespace BattleArena.Presentation
             var list=CampaignView.Area(panel,"GuildEventList",13,81,454,191);
             core.GameWindowsPart.WindowButton(panel,"GuildRecruitTab","Вербовка","Blue",13,277,90,28,recruitment);
             core.GameWindowsPart.WindowButton(panel,"GuildHydra","К Гидре","Green",370,277,97,28,()=>core.GuildHydraView.HydraRequested?.Invoke());
-            core.StartCoroutine(ReadGuildEventList(list,guildId));
+            ReadGuildEventList(list,guildId, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator ReadGuildEventList(RectTransform list,string guildId)
+        internal async UniTask ReadGuildEventList(RectTransform list,string guildId, CancellationToken cancel)
         {
             bool Visible() => list && core.screen && list.parent == core.screen.Find("Window") &&
                 core.GuildView.guildTab==GuildTab.Events && core.GuildView.selectedGuild==guildId && core.screen.name=="Guilds";
@@ -39,13 +42,13 @@ namespace BattleArena.Presentation
             while(Visible())
             {
                 var fetch=ReadGuildEvents(!contents);
-                while(!fetch.IsCompleted && Visible()) yield return null;
+                while(!fetch.IsCompleted && Visible()) await Frames.Next(cancel);
                 if(!Visible())
                 {
                     // Observe a failed request even if the player left while it was in flight.
                     if(!fetch.IsCompleted) _=fetch.ContinueWith(t=>{_ = t.Exception;},TaskContinuationOptions.OnlyOnFaulted);
                     else if(fetch.IsFaulted) _=fetch.Exception;
-                    yield break;
+                    return;
                 }
                 if(contents) { contents.gameObject.SetActive(false); global::UnityEngine.Object.Destroy(contents.gameObject); }
                 contents=CampaignView.Area(list,"EventCards",0,0,454,191);
@@ -55,17 +58,17 @@ namespace BattleArena.Presentation
                     core.FirstEpisodePart.EpisodeModalText(contents,"GuildEventReadError",message,4,4,340,40,10,TextAnchor.MiddleLeft).supportRichText=false;
                     bool retry=false;
                     core.GameWindowsPart.WindowButton(contents,"GuildEventRetry","Повторить","Blue",356,9,94,28,()=>retry=true);
-                    while(Visible() && !retry) yield return null;
+                    while(Visible() && !retry) await Frames.Next(cancel);
                     continue;
                 }
                 var state=fetch.Result;
-                if(state==null || state.guildId!=guildId) yield break;
+                if(state==null || state.guildId!=guildId) return;
                 if(!string.IsNullOrEmpty(state.eventId))
                     DrawHydraEventCard(CampaignView.Area(contents,"GuildBossEvent",0,4,454,54),state);
                 else contents.name="EmptyEventList";
                 long seconds=state.status=="active" ? state.closesAtUnixSeconds-state.serverTime : 15;
                 float next=Time.realtimeSinceStartup+Math.Max(1,Math.Min(15,seconds));
-                while(Visible() && Time.realtimeSinceStartup<next) yield return null;
+                while(Visible() && Time.realtimeSinceStartup<next) await Frames.Next(cancel);
             }
         }
 
@@ -86,7 +89,7 @@ namespace BattleArena.Presentation
                 var gold=core.GameWindowsPart.WindowArt(row,"GuildEventReward",328,4,122,46);
                 core.FirstEpisodePart.EpisodeModalText(row,"GuildEventRewardLabel","Забрать",332,7,64,38,12);
                 var chest=core.GameWindowsPart.WindowArt(row,"HydraChestReady",406,5,41,41);
-                core.StartCoroutine(core.GuildHydraRankings.HydraChestJump(chest));
+                core.GuildHydraRankings.HydraChestJump(chest, cancel: core.destroyCancellationToken).Forget();
                 core.FirstEpisodePart.EpisodeClick(row,"GuildEventClaim",328,4,122,46,()=>Open(GuildHydraAction.Claim),face:gold);
             }
             else if(state.status=="active" && state.eligible)

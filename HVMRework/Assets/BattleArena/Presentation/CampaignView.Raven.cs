@@ -1,5 +1,8 @@
 using System.Collections;
 using UnityEngine;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -14,7 +17,7 @@ namespace BattleArena.Presentation
             var team = targetAllied ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
             if (targetIndex < 0 || targetIndex >= team.Count) return;
             var texture = core.Art("Effects/RavenImpact" + skillId);
-            if (texture) core.StartCoroutine(PlayRavenImpact(team[targetIndex], texture, skillId == 42 ? 2f : 1.6667f));
+            if (texture) PlayRavenImpact(team[targetIndex], texture, skillId == 42 ? 2f : 1.6667f, cancel: core.destroyCancellationToken).Forget();
         }
 
         public void ShowNosferatuBats(bool targetAllied, int targetIndex)
@@ -26,10 +29,10 @@ namespace BattleArena.Presentation
             string name = "BatImpact7002-" + (targetAllied ? "ally-" : "enemy-") + targetIndex;
             if (core.CampaignBattleView.effects.Find(name)) return;
             var texture = core.Art("Effects/BatImpact7002");
-            if (texture) core.StartCoroutine(PlayRavenImpact(team[targetIndex], texture, 1.3333f, name));
+            if (texture) PlayRavenImpact(team[targetIndex], texture, 1.3333f, name, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator PlayRavenImpact(BattleToken target, Texture2D texture, float duration, string effectName = null)
+        internal async UniTask PlayRavenImpact(BattleToken target, Texture2D texture, float duration, string effectName = null, CancellationToken cancel = default)
         {
             var layer = core.CampaignBattleView.effects;
             int wave = core.CampaignBattleView.drawnWave;
@@ -43,7 +46,7 @@ namespace BattleArena.Presentation
                 int frame = Mathf.Min(15, (int)(16 * elapsed / duration));
                 sprite.uvRect = new Rect(frame % 4 * .25f, (3 - frame / 4) * .25f, .25f, .25f);
                 rect.anchoredPosition = new Vector2(target.StartX, -target.StartY);
-                yield return null;
+                await Frames.Next(cancel);
             }
             if (sprite) global::UnityEngine.Object.Destroy(sprite.gameObject);
         }

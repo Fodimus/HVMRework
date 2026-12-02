@@ -6,6 +6,9 @@ using BattleArena.Items;
 using BattleArena.Presentation;
 using BattleArena.Progression;
 using UnityEngine;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena
 {
@@ -91,15 +94,15 @@ namespace BattleArena
                 },DungeonMarketPage);
             },DungeonMarketPage);
             long next=Math.Min(stock.period+86400,(now/86400+1)*86400);
-            core.StartCoroutine(WatchDungeonMarket(generation,next));
+            WatchDungeonMarket(generation,next, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator WatchDungeonMarket(int generation,long nextChange)
+        internal async UniTask WatchDungeonMarket(int generation,long nextChange, CancellationToken cancel)
         {
             while (core.current==CampaignGameScreen.DungeonMarket && dungeonMarketGeneration==generation)
             {
-                if (core.progress.UnixNow>=nextChange) {OpenDungeonMarket();yield break;}
-                yield return new WaitForSecondsRealtime(1);
+                if (core.progress.UnixNow>=nextChange) {OpenDungeonMarket();return;}
+                await Frames.Realtime(1, cancel);
             }
         }
     }

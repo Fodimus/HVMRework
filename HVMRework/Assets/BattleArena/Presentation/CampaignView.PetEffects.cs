@@ -3,6 +3,9 @@ using System.Collections;
 using BattleArena.Combat;
 using UnityEngine;
 using BattleArena.Tables;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -59,10 +62,10 @@ namespace BattleArena.Presentation
             var target=PetEffectTarget(targetAllied,index);
             if (flight==null || target==null || source==null || !source.Figure) return;
             var texture=core.Art("Pets/ScreamerBomb");
-            if (texture) core.StartCoroutine(PlayPetProjectile(flight,source.Figure.rectTransform.anchoredPosition,target,texture));
+            if (texture) PlayPetProjectile(flight,source.Figure.rectTransform.anchoredPosition,target,texture, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator PlayPetProjectile(BattleProjectile flight,Vector2 start,BattleToken target,Texture2D texture)
+        internal async UniTask PlayPetProjectile(BattleProjectile flight,Vector2 start,BattleToken target,Texture2D texture, CancellationToken cancel)
         {
             var layer=core.CampaignBattleView.effects;
             int wave=core.CampaignBattleView.drawnWave;
@@ -74,7 +77,7 @@ namespace BattleArena.Presentation
                 var end=new Vector2(target.StartX,-target.StartY);
                 rect.anchoredPosition=Vector2.Lerp(start,end,flight.Progress)+Vector2.up*(flight.Height*.5f);
                 rect.localRotation=Quaternion.Euler(0,0,flight.AgeTicks*9f);
-                yield return null;
+                await Frames.Next(cancel);
             }
             if (shot) global::UnityEngine.Object.Destroy(shot.gameObject);
         }
@@ -83,17 +86,17 @@ namespace BattleArena.Presentation
         {
             var token=PetEffectTarget(targetAllied,index);
             var texture=core.Art("Pets/ScreamerImpact");
-            if (token!=null && texture) core.StartCoroutine(core.CampaignBattleView.PlayPetBlast(token,texture,"PetVolleyImpact"));
+            if (token!=null && texture) core.CampaignBattleView.PlayPetBlast(token,texture,"PetVolleyImpact", cancel: core.destroyCancellationToken).Forget();
         }
 
         public void ShowOctopusPulse(bool targetAllied,int index)
         {
             var target=PetEffectTarget(targetAllied,index);
             var texture=core.Art("Pets/OctopusPulse");
-            if (target!=null && texture) core.StartCoroutine(PlayOctopusPulse(target,texture));
+            if (target!=null && texture) PlayOctopusPulse(target,texture, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator PlayOctopusPulse(BattleToken target,Texture2D texture)
+        internal async UniTask PlayOctopusPulse(BattleToken target,Texture2D texture, CancellationToken cancel)
         {
             var layer=core.CampaignBattleView.effects;
             int wave=core.CampaignBattleView.drawnWave;
@@ -114,7 +117,7 @@ namespace BattleArena.Presentation
                 rect.localRotation=Quaternion.Euler(0,0,phase*150);
                 rect.localScale=Vector3.one*(.55f+.95f*phase);
                 pulse.color=second.color=new Color(.42f,.94f,1,1-phase*phase);
-                yield return null;
+                await Frames.Next(cancel);
             }
             if (pulse) global::UnityEngine.Object.Destroy(pulse.gameObject);
         }

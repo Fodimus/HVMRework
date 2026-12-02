@@ -5,6 +5,8 @@ using BattleArena.Portals;
 using BattleArena.Progression;
 using BattleArena.Trials;
 using UnityEngine;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 
 namespace BattleArena.Presentation
 {
@@ -21,8 +23,8 @@ namespace BattleArena.Presentation
             var group=alliedTarget ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
             if (core.screenType!="Battle" || !core.CampaignBattleView.effects || index<0 || index>=group.Count) return;
             var f=group[index];
-            core.StartCoroutine(core.CampaignBattleView.FloatAmount(core.CampaignBattleView.effects,new Vector2(f.StartX,f.StartY-20),label,
-                alliedTarget ? new Color32(175,229,123,255) : CampaignView.Gold,23));
+            core.CampaignBattleView.FloatAmount(core.CampaignBattleView.effects,new Vector2(f.StartX,f.StartY-20),label,
+                alliedTarget ? new Color32(175,229,123,255) : CampaignView.Gold,23, cancel: core.destroyCancellationToken).Forget();
         }
 
         public void ShowTrialPortal(string profile,PlayerJourney player,TrialPortalCatalog catalog,TrialIsland selected,CampaignStage stage,long day)

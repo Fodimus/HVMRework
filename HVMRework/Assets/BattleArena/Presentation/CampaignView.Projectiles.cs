@@ -5,6 +5,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
 using BattleArena.Ports;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -82,10 +85,10 @@ namespace BattleArena.Presentation
             if (actorIndex < 0 || actorIndex >= actors.Count || targetIndex < 0 || targetIndex >= targets.Count) return;
             if (flight.IsEpisodeFireArrow && core.EpisodeBattlePart.episodeHud)
             {
-                core.StartCoroutine(PlayEpisodeFireArrow(flight,actors[actorIndex]));
+                PlayEpisodeFireArrow(flight,actors[actorIndex], cancel: core.destroyCancellationToken).Forget();
                 return;
             }
-            core.StartCoroutine(PlayProjectile(flight, actors[actorIndex], targets[targetIndex], ReadProjectileClip(flight.SkillId)));
+            PlayProjectile(flight, actors[actorIndex], targets[targetIndex], ReadProjectileClip(flight.SkillId), cancel: core.destroyCancellationToken).Forget();
         }
 
         internal Vector2 EpisodeWorldGround(float x,float y)
@@ -99,7 +102,7 @@ namespace BattleArena.Presentation
             return new Vector2(CampaignView.Width*.5f+(x-origin)*h/span, -h*.63f+y*h/520f);
         }
 
-        internal IEnumerator PlayEpisodeFireArrow(BattleProjectile flight,BattleToken source)
+        internal async UniTask PlayEpisodeFireArrow(BattleProjectile flight,BattleToken source, CancellationToken cancel)
         {
             var clip=ReadProjectileClip(flight.SkillId);
             var layer=core.CampaignBattleView.effects;
@@ -121,18 +124,18 @@ namespace BattleArena.Presentation
                 if(forward.sqrMagnitude<.0001f && t>0) forward=(p-start)/t;
                 FaceFlight(rect,forward+Vector2.up*((zSpeed+gravity*t)*h/320f));
                 graphic.SetAge(flight.AgeTicks);
-                yield return null;
+                await Frames.Next(cancel);
             }
             if(rect) CampaignBattleView.Drop(rect);
             if(flight.EpisodeFireArrowLanded && core.CampaignBattleView.drawnWave==wave && core.screenType=="Battle" && core.CampaignBattleView.companionLayer)
-                yield return PlayEpisodeFlame(flight.X,flight.Y,wave);
+                await PlayEpisodeFlame(flight.X,flight.Y,wave, cancel: cancel);
         }
 
-        internal IEnumerator PlayEpisodeFlame(float worldX,float worldY,int wave)
+        internal async UniTask PlayEpisodeFlame(float worldX,float worldY,int wave, CancellationToken cancel)
         {
             const float seconds=.8666f;
             var sheet=core.Art("Effects/BlendLayers/Impact10008-layer00-additive");
-            if(!sheet) yield break;
+            if(!sheet) return;
             float size=core.screen.rect.height*.82f;
             // z=-300 in the published point effect: below the fighters, at the
             // actual landing coordinates, even if nobody occupied the blast radius.
@@ -145,12 +148,12 @@ namespace BattleArena.Presentation
             {
                 int i=Mathf.Clamp((int)((core.ActorMotionPart.FigureTime-start)*16/seconds),0,15);
                 fire.uvRect=new Rect(i%4/4f,(3-i/4)/4f,.25f,.25f);
-                yield return null;
+                await Frames.Next(cancel);
             }
             if(fire) CampaignBattleView.Drop(fire.rectTransform);
         }
 
-        internal IEnumerator PlayProjectile(BattleProjectile flight, BattleToken source, BattleToken target, ProjectileClip clip)
+        internal async UniTask PlayProjectile(BattleProjectile flight, BattleToken source, BattleToken target, ProjectileClip clip, CancellationToken cancel)
         {
             var layer = core.CampaignBattleView.effects;
             int wave = core.CampaignBattleView.drawnWave;
@@ -195,7 +198,7 @@ namespace BattleArena.Presentation
                 }
                 previous=rect.anchoredPosition;
                 graphic.SetAge(flight.AgeTicks);
-                yield return null;
+                await Frames.Next(cancel);
             }
             if (rect) global::UnityEngine.Object.Destroy(rect.gameObject);
         }
@@ -206,7 +209,7 @@ namespace BattleArena.Presentation
             if (core.screenType != "Battle" || !core.CampaignBattleView.effects || index < 0 || index >= targets.Count || amount <= 0) return;
             var target = targets[index];
             float y=core.EpisodeBattlePart.episodeHud ? target.Foot-target.BodyHeight : target.StartY;
-            core.StartCoroutine(core.CampaignBattleView.FloatDamage(core.CampaignBattleView.effects, new Vector2(target.StartX, y), amount, critical));
+            core.CampaignBattleView.FloatDamage(core.CampaignBattleView.effects, new Vector2(target.StartX, y), amount, critical, cancel: core.destroyCancellationToken).Forget();
         }
     }
 

@@ -3,6 +3,9 @@ using System.Collections;
 using System.Linq;
 using BattleArena.Online;
 using UnityEngine;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -86,7 +89,7 @@ namespace BattleArena.Presentation
                 var caption=core.FirstEpisodePart.EpisodeModalText(rows.content,"RecallLabel"+slot,"Отозвать",316,y+24,100,27,11);
                 var recall=core.FirstEpisodePart.EpisodeClick(rows.content,"RecallMercenary"+slot,316,y+24,100,28,()=>
                     {campSelected=post;campPage=CampPage.Recall;redraw();},face:faceButton);
-                IEnumerator Tick()
+                async UniTask Tick(CancellationToken cancel)
                 {
                     while(clock && clock.isActiveAndEnabled && IsCampOpen && !CampHasChild)
                     {
@@ -98,10 +101,10 @@ namespace BattleArena.Presentation
                         faceButton.color=recall.interactable?Color.white:new Color(.54f,.54f,.54f);
                         if(expired && caption.text!="Забрать")
                         {caption.text="Забрать";faceButton.texture=core.Art("Windows/MercenaryCollect");}
-                        yield return new WaitForSecondsRealtime(.5f);
+                        await Frames.Realtime(.5f, cancel);
                     }
                 }
-                core.StartCoroutine(Tick());
+                Tick(cancel: core.destroyCancellationToken).Forget();
             }
             if(camp.ownHistory?.Length>0) core.GameWindowsPart.WindowButton(p,"MercenaryHistory","Отработанные часы","Blue",287,279,167,28,()=>
                 {campPage=CampPage.History;redraw();});

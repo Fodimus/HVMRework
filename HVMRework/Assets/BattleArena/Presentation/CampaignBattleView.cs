@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Ports;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -60,10 +63,10 @@ namespace BattleArena.Presentation
             var team=targetAllied ? allied : hostile;
             if (core.screenType!="Battle" || !effects || index<0 || index>=team.Count) return;
             var texture=core.Art("Pets/MineBlast");
-            if (texture) core.StartCoroutine(PlayPetBlast(team[index],texture,"PetMineBlast"));
+            if (texture) PlayPetBlast(team[index],texture,"PetMineBlast", cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator PlayPetBlast(BattleToken carrier,Texture2D texture,string effectName)
+        internal async UniTask PlayPetBlast(BattleToken carrier,Texture2D texture,string effectName, CancellationToken cancel)
         {
             var layer=effects;
             int wave=drawnWave;
@@ -75,7 +78,7 @@ namespace BattleArena.Presentation
             {
                 int frame=Mathf.Min(8,(int)(9*time/duration));
                 effect.uvRect=new Rect(frame%3/3f,(2-frame/3)/3f,1/3f,1/3f);
-                yield return null;
+                await Frames.Next(cancel);
             }
             if (effect) global::UnityEngine.Object.Destroy(effect.gameObject);
         }
@@ -336,17 +339,17 @@ namespace BattleArena.Presentation
                 if(c.Health<t.LastHealth)
                 {
                     t.Figure?.Hurt();
-                    if(t.Photo && core.isActiveAndEnabled) core.StartCoroutine(FlashPortrait(t.Photo));
+                    if(t.Photo && core.isActiveAndEnabled) FlashPortrait(t.Photo, cancel: core.destroyCancellationToken).Forget();
                 }
                 t.LastHealth=c.Health;
             }
         }
 
-        internal static IEnumerator FlashPortrait(RawImage pic)
+        internal static async UniTask FlashPortrait(RawImage pic, CancellationToken cancel)
         {
-            if(!pic) yield break;
+            if(!pic) return;
             pic.color=new Color32(255,156,135,255);
-            yield return new WaitForSecondsRealtime(.10f);
+            await Frames.Realtime(.10f, cancel);
             // State (including a death during the flash) comes from the next battle snapshot.
         }
 
@@ -435,15 +438,15 @@ namespace BattleArena.Presentation
                 if(amount>0)
                 {
                     var end=new Vector2(b.StartX,b.Foot-b.BodyHeight);
-                    if(healing) core.StartCoroutine(FloatAmount(effects,end,"+"+Mathf.CeilToInt(amount),CampaignView.HealthGreen,25));
-                    else core.StartCoroutine(FloatDamage(effects,end,amount,critical));
+                    if(healing) FloatAmount(effects,end,"+"+Mathf.CeilToInt(amount),CampaignView.HealthGreen,25, cancel: core.destroyCancellationToken).Forget();
+                    else FloatDamage(effects,end,amount,critical, cancel: core.destroyCancellationToken).Forget();
                 }
                 return;
             }
-            core.StartCoroutine(PlayAction(a,b,amount,healing,ultimate,critical));
+            PlayAction(a,b,amount,healing,ultimate,critical, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator PlayAction(BattleToken a,BattleToken b,float amount,bool healing,bool ultimate,bool critical)
+        internal async UniTask PlayAction(BattleToken a,BattleToken b,float amount,bool healing,bool ultimate,bool critical, CancellationToken cancel)
         {
             var layer=effects;
             var start=new Vector2(a.StartX,a.StartY);
@@ -458,19 +461,19 @@ namespace BattleArena.Presentation
                 Vector2 pos=Vector2.Lerp(start,end,t/.19f);
                 tr.anchoredPosition=new Vector2(pos.x,-pos.y);
                 t+=Time.unscaledDeltaTime;
-                yield return null;
+                await Frames.Next(cancel);
             }
             if(tr) global::UnityEngine.Object.Destroy(tr.gameObject);
-            if(!layer || !layer.gameObject.activeInHierarchy || amount<=0) yield break;
-            if (healing) yield return FloatAmount(layer,end,"+"+Mathf.CeilToInt(amount),color,ultimate?37:29);
-            else yield return FloatDamage(layer,end,amount,critical);
+            if(!layer || !layer.gameObject.activeInHierarchy || amount<=0) return;
+            if (healing) await FloatAmount(layer,end,"+"+Mathf.CeilToInt(amount),color,ultimate?37:29, cancel: cancel);
+            else await FloatDamage(layer,end,amount,critical, cancel: cancel);
         }
 
-        internal IEnumerator FloatDamage(RectTransform layer,Vector2 target,float amount,bool critical)
+        internal UniTask FloatDamage(RectTransform layer,Vector2 target,float amount,bool critical, CancellationToken cancel)
         {
             string value = (critical ? "Крит! −" : "−") + Mathf.CeilToInt(amount);
             return FloatAmount(layer,target,value,critical ? CampaignView.Gold : core.EpisodeBattlePart.episodeHud ? new Color32(249,87,56,255) : CampaignView.Paper,
-                core.EpisodeBattlePart.episodeHud ? (critical ? 27 : 23) : (critical ? 34 : 29),critical ? "CriticalDamage" : "Amount");
+                core.EpisodeBattlePart.episodeHud ? (critical ? 27 : 23) : (critical ? 34 : 29),critical ? "CriticalDamage" : "Amount", cancel: cancel);
         }
 
         public void ShowEnergyChange(bool isAlly,int index,float delta)
@@ -479,7 +482,7 @@ namespace BattleArena.Presentation
             if(core.screenType!="Battle" || !effects || index<0 || index>=group.Count) return;
             var fighter=group[index];
             string label=(delta>0 ? "+" : "−")+Mathf.RoundToInt(Mathf.Abs(delta))+" эн.";
-            core.StartCoroutine(FloatAmount(effects,new Vector2(fighter.StartX,fighter.StartY-22),label,CampaignView.EnergyBlue,25));
+            FloatAmount(effects,new Vector2(fighter.StartX,fighter.StartY-22),label,CampaignView.EnergyBlue,25, cancel: core.destroyCancellationToken).Forget();
         }
 
         public void ShowResourceGain(bool isAlly,int index,float amount,bool energy,bool lifeSteal)
@@ -489,8 +492,8 @@ namespace BattleArena.Presentation
             var fighter=team[index];
             string value=amount<.005f ? "<0,01" : amount.ToString("0.##",System.Globalization.CultureInfo.GetCultureInfo("ru-RU"));
             string label=energy ? "RecoveryEnergy" : lifeSteal ? "LifeStealAmount" : "RecoveryHealth";
-            core.StartCoroutine(FloatAmount(effects,new Vector2(fighter.StartX,fighter.StartY-14),
-                "+"+value+(energy ? " эн." : " HP"),energy ? CampaignView.EnergyBlue : CampaignView.HealthGreen,25,label));
+            FloatAmount(effects,new Vector2(fighter.StartX,fighter.StartY-14),
+                "+"+value+(energy ? " эн." : " HP"),energy ? CampaignView.EnergyBlue : CampaignView.HealthGreen,25,label, cancel: core.destroyCancellationToken).Forget();
         }
 
         public void ShowPeriodicDamage(bool targetAllied, int index, float amount)
@@ -498,8 +501,8 @@ namespace BattleArena.Presentation
             var targets = targetAllied ? allied : hostile;
             if (core.screenType != "Battle" || !effects || index < 0 || index >= targets.Count || amount <= 0) return;
             var target = targets[index];
-            core.StartCoroutine(FloatAmount(effects, new Vector2(target.StartX + 18, target.StartY + 32),
-                "−" + Mathf.CeilToInt(amount), new Color32(237, 176, 255, 255), 28, "PeriodicAmount"));
+            FloatAmount(effects, new Vector2(target.StartX + 18, target.StartY + 32),
+                "−" + Mathf.CeilToInt(amount), new Color32(237, 176, 255, 255), 28, "PeriodicAmount", cancel: core.destroyCancellationToken).Forget();
         }
 
         public void ShowPhysicalMiss(bool targetAllied,int index)
@@ -507,11 +510,11 @@ namespace BattleArena.Presentation
             var team=targetAllied ? allied : hostile;
             if (core.screenType!="Battle" || !effects || index<0 || index>=team.Count) return;
             var target=team[index];
-            core.StartCoroutine(FloatAmount(effects,new Vector2(target.StartX,target.StartY-10),
-                "Промах",new Color32(159,224,255,255),26,"PhysicalMiss"));
+            FloatAmount(effects,new Vector2(target.StartX,target.StartY-10),
+                "Промах",new Color32(159,224,255,255),26,"PhysicalMiss", cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator FloatAmount(RectTransform layer,Vector2 end,string text,Color color,int fontSize,string labelName="Amount")
+        internal async UniTask FloatAmount(RectTransform layer,Vector2 end,string text,Color color,int fontSize,string labelName="Amount", CancellationToken cancel = default)
         {
             float width=labelName=="CriticalDamage" ? 280 : 146;
             var number=core.Label(layer,labelName,text,end.x-width/2,end.y-53,width,48,fontSize,color,TextAnchor.MiddleCenter,true);
@@ -525,7 +528,7 @@ namespace BattleArena.Presentation
                 color.a=1-Mathf.Clamp01((t-.39f)/.28f);
                 number.color=color;
                 t+=Time.unscaledDeltaTime;
-                yield return null;
+                await Frames.Next(cancel);
             }
             if(number) global::UnityEngine.Object.Destroy(number.gameObject);
         }

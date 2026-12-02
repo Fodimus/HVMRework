@@ -9,6 +9,8 @@ using BattleArena.Online;
 using UnityEngine;
 using BattleArena.Ports;
 using Cysharp.Threading.Tasks;
+using System.Threading;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena
 {
@@ -86,7 +88,7 @@ namespace BattleArena
             leagueChestBusy=false;
             leagueChestNotice="";
             shownChestClaim=null;
-            core.StartCoroutine(LeagueChestClock(leagueChestPage));
+            LeagueChestClock(leagueChestPage, cancel: core.destroyCancellationToken).Forget();
         }
 
         internal void OpenArenaChestSlot(int slot)
@@ -202,13 +204,13 @@ namespace BattleArena
             }
         }
 
-        internal IEnumerator LeagueChestClock(int page)
+        internal async UniTask LeagueChestClock(int page, CancellationToken cancel)
         {
             double retryAfter=0;
             while(page==leagueChestPage && core.current==CampaignGameScreen.ArenaChests)
             {
-                yield return new WaitForSecondsRealtime(.25f);
-                if (page!=leagueChestPage || core.current!=CampaignGameScreen.ArenaChests) yield break;
+                await Frames.Realtime(.25f, cancel);
+                if (page!=leagueChestPage || core.current!=CampaignGameScreen.ArenaChests) return;
                 if (leagueChestState==null) continue;
                 long now=LeagueChestNow;
                 var soul=leagueChestState.souls;

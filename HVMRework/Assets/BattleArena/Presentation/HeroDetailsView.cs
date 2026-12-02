@@ -3,6 +3,9 @@ using System.Collections;
 using BattleArena.Collection;
 using UnityEngine.UI;
 using UnityEngine;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -178,10 +181,10 @@ namespace BattleArena.Presentation
             var close=core.FirstEpisodePart.EpisodeArt(scene,"CloseButton",right-30,5,25,26);
             core.FirstEpisodePart.EpisodeArt(scene,"Cross",right-25,9,15,16);
             core.FirstEpisodePart.EpisodeClick(scene,"Back",right-30,5,25,26,()=>HeroSheetClosed?.Invoke(),face:close);
-            core.StartCoroutine(PlaySummonRings(effects));
+            PlaySummonRings(effects, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator PlaySummonRings(RawImage effect)
+        internal async UniTask PlaySummonRings(RawImage effect, CancellationToken cancel)
         {
             const float startDuration=1.1667f,loopDuration=3.3333f;
             float start=Time.unscaledTime;
@@ -198,7 +201,7 @@ namespace BattleArena.Presentation
                 }
                 int frame=Mathf.Clamp((int)(16*phase),0,15);
                 effect.uvRect=new Rect(frame%4*.25f,(3-frame/4)*.25f,.25f,.25f);
-                yield return null;
+                await Frames.Next(cancel);
             }
         }
 

@@ -5,6 +5,9 @@ using BattleArena.Online;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Ports;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -26,7 +29,7 @@ namespace BattleArena.Presentation
             core.GuildView.guildChatList=core.Scroll(p, "Messages", 13, 36, 455, 240, 240);
             core.GuildView.guildChatStatus=core.FirstEpisodePart.EpisodeModalText(p, "ChatStatus", "", 13, 250, 452, 23, 10);
             UpdateGuildChat(history);
-            core.StartCoroutine(UpdateChatTimes(core.GuildView.guildChatList));
+            UpdateChatTimes(core.GuildView.guildChatList, cancel: core.destroyCancellationToken).Forget();
             var footer=CampaignView.Area(p,"ChatActions",13,279,454,28);
             void Footer()
             {
@@ -59,14 +62,14 @@ namespace BattleArena.Presentation
             Footer();
         }
 
-        internal IEnumerator UpdateChatTimes(ScrollRect owner)
+        internal async UniTask UpdateChatTimes(ScrollRect owner, CancellationToken cancel)
         {
             while(owner && owner==core.GuildView.guildChatList && owner.isActiveAndEnabled && core.GuildView.IsGuildChatOpen)
             {
                 long now=core.clock.UnixSeconds();
                 foreach(var time in chatTimes)
                     if(time.label) time.label.text=ChatAge(now-time.sent);
-                yield return new WaitForSecondsRealtime(5);
+                await Frames.Realtime(5, cancel);
             }
         }
 

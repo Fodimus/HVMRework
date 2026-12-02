@@ -5,6 +5,9 @@ using System.Linq;
 using BattleArena.Collection;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -127,7 +130,7 @@ namespace BattleArena.Presentation
                     float side=96*clip.sideToHeight;
                     var image=CampaignView.Picture(preview,"AppearanceIdleSheet",137-side*clip.footX,147-side*clip.footY,side,side,
                         assets.Motion(clip));
-                    core.StartCoroutine(AnimateAppearance(image,clip));
+                    AnimateAppearance(image,clip, cancel: core.destroyCancellationToken).Forget();
                 }
                 else
                     CampaignView.Picture(preview,"AppearancePortrait",81,17,112,143,assets.Portrait(look,basePortrait));
@@ -165,7 +168,7 @@ namespace BattleArena.Presentation
         }
 
         internal 
-        static IEnumerator AnimateAppearance(RawImage picture,HeroAppearanceMotion clip)
+        static async UniTask AnimateAppearance(RawImage picture,HeroAppearanceMotion clip, CancellationToken cancel)
         {
             float start=Time.unscaledTime;
             while (picture && picture.isActiveAndEnabled)
@@ -174,7 +177,7 @@ namespace BattleArena.Presentation
                 float w=1f/clip.columns,h=1f/clip.rows;
                 float px=1f/picture.texture.width,py=1f/picture.texture.height;
                 picture.uvRect=new Rect(frame%clip.columns*w+px*.5f,1-(frame/clip.columns+1)*h+py*.5f,w-px,h-py);
-                yield return null;
+                await Frames.Next(cancel);
             }
         }
     }

@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using BattleArena.Tables;
 using BattleArena.Ports;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -46,7 +49,7 @@ namespace BattleArena.Presentation
             if (originIndex<0 || originIndex>=sources.Count || targetIndex<0 || targetIndex>=targets.Count) return;
             var source=sources[originIndex];
             var target=targets[targetIndex];
-            if (source!=target) core.StartCoroutine(PlayBeam(source,target,clip.Texture,clip));
+            if (source!=target) PlayBeam(source,target,clip.Texture,clip, cancel: core.destroyCancellationToken).Forget();
         }
 
         public void ShowSingleLinkAmount(bool targetAllied, int index, float amount, bool healing, bool critical)
@@ -55,8 +58,8 @@ namespace BattleArena.Presentation
             if (core.screenType!="Battle" || !core.CampaignBattleView.effects || !core.isActiveAndEnabled || index<0 || index>=targets.Count || amount<=0) return;
             var fighter=targets[index];
             var at=new Vector2(fighter.StartX,fighter.StartY);
-            if (healing) core.StartCoroutine(core.CampaignBattleView.FloatAmount(core.CampaignBattleView.effects,at,"+"+Mathf.CeilToInt(amount),CampaignView.HealthGreen,29));
-            else core.StartCoroutine(core.CampaignBattleView.FloatDamage(core.CampaignBattleView.effects,at,amount,critical));
+            if (healing) core.CampaignBattleView.FloatAmount(core.CampaignBattleView.effects,at,"+"+Mathf.CeilToInt(amount),CampaignView.HealthGreen,29, cancel: core.destroyCancellationToken).Forget();
+            else core.CampaignBattleView.FloatDamage(core.CampaignBattleView.effects,at,amount,critical, cancel: core.destroyCancellationToken).Forget();
         }
 
         public void ShowMerlinBeam(bool originAllied, int originIndex, bool targetAllied, int targetIndex, float amount, bool critical=false)
@@ -68,17 +71,17 @@ namespace BattleArena.Presentation
             var sheet = core.Art("Effects/MerlinBeam5163");
             var origin = sources[originIndex];
             var target = targets[targetIndex];
-            if (sheet) core.StartCoroutine(PlayBeam(origin, target, sheet, MerlinClip));
+            if (sheet) PlayBeam(origin, target, sheet, MerlinClip, cancel: core.destroyCancellationToken).Forget();
             if (amount > 0)
-                core.StartCoroutine(core.CampaignBattleView.FloatDamage(core.CampaignBattleView.effects, new Vector2(target.StartX, target.StartY), amount, critical));
+                core.CampaignBattleView.FloatDamage(core.CampaignBattleView.effects, new Vector2(target.StartX, target.StartY), amount, critical, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator PlayBeam(BattleToken origin, BattleToken target, Texture2D sheet, BeamClip clip)
+        internal async UniTask PlayBeam(BattleToken origin, BattleToken target, Texture2D sheet, BeamClip clip, CancellationToken cancel)
         {
             var layer = core.CampaignBattleView.effects;
             int wave = core.CampaignBattleView.drawnWave;
             var localAxis = new Vector2((clip.EndX-clip.OriginX)*clip.Width,(clip.EndY-clip.OriginY)*clip.Height);
-            if (localAxis.sqrMagnitude<.0001f) yield break;
+            if (localAxis.sqrMagnitude<.0001f) return;
             float axisLength=localAxis.magnitude;
             float axisAngle=Mathf.Atan2(localAxis.y,localAxis.x)*Mathf.Rad2Deg;
             var beam = CampaignView.Picture(layer, sheet.name, 0, 0, 1, 1, sheet);
@@ -100,7 +103,7 @@ namespace BattleArena.Presentation
                 int row=frame/clip.Columns;
                 int column=frame%clip.Columns;
                 beam.uvRect=new Rect((float)column/clip.Columns,1-(row+1f)/clip.Rows,1f/clip.Columns,1f/clip.Rows);
-                yield return null;
+                await Frames.Next(cancel);
             }
             if (beam) global::UnityEngine.Object.Destroy(beam.gameObject);
         }

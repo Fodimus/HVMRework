@@ -6,6 +6,9 @@ using BattleArena.Online;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Ports;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -22,7 +25,7 @@ namespace BattleArena.Presentation
             var p = core.GameWindowsPart.OpenGameWindow("HydraRankings", "HydraRanking", 480, 320, () => core.BackRequested?.Invoke());
             var clockIcon=core.GameWindowsPart.WindowArt(p, "HydraClock", 11, 9, 16, 16);
             var clock = core.FirstEpisodePart.EpisodeModalText(p,"HydraCountdown","",29,4,58,24,10,TextAnchor.MiddleCenter,FirstEpisodePart.EpisodeIce);
-            core.StartCoroutine(HydraClock(clock,clockIcon,state,readAt));
+            HydraClock(clock,clockIcon,state,readAt, cancel: core.destroyCancellationToken).Forget();
             core.GameWindowsPart.WindowButton(p,"HydraRankingRules","Правила","Blue",95,3,80,28,ShowHydraRules);
             core.FirstEpisodePart.EpisodeModalText(p,"Heading","Гидра",178,1,124,28,15);
             core.GameWindowsPart.WindowButton(p,"HydraRankingMembers","Участники","Green",394,43,70,28,()=>ShowHydraMembers(state));
@@ -64,7 +67,7 @@ namespace BattleArena.Presentation
                     0,rows.Length*38,460,20,10);
         }
 
-        internal IEnumerator HydraClock(Text label, RawImage icon, HydraState state, float readAt)
+        internal async UniTask HydraClock(Text label, RawImage icon, HydraState state, float readAt, CancellationToken cancel)
         {
             long end=state.closesAtUnixSeconds>0?state.closesAtUnixSeconds:state.nextRoundAtUnixSeconds;
             while(label)
@@ -78,11 +81,11 @@ namespace BattleArena.Presentation
                     time.Hours>0 ? $"{time.Hours}ч. {time.Minutes:00}м." : $"{time.Minutes}м. {time.Seconds:00}с.";
                 if(left==0 && state.status=="active" && core.screen && core.screen.name=="HydraRankings")
                 {
-                    yield return null;
+                    await Frames.Next(cancel);
                     if(label && core.screen && core.screen.name=="HydraRankings") HydraRankingRefresh?.Invoke();
-                    yield break;
+                    return;
                 }
-                yield return new WaitForSecondsRealtime(.25f);
+                await Frames.Realtime(.25f, cancel);
             }
         }
 
@@ -92,7 +95,7 @@ namespace BattleArena.Presentation
             {
                 core.GameWindowsPart.WindowButton(p,"HydraRankingTake","Забрать","GoldButton",289,38,99,36,()=>HydraRankingClaim?.Invoke());
                 var image=core.GameWindowsPart.WindowArt(p,"HydraChestReady",356,39,30,30);
-                core.StartCoroutine(HydraChestJump(image));
+                HydraChestJump(image, cancel: core.destroyCancellationToken).Forget();
                 return;
             }
             if(state.status=="finished")
@@ -117,14 +120,14 @@ namespace BattleArena.Presentation
             core.FirstEpisodePart.EpisodeClick(p,"HydraChestDetails",260,34,130,44,()=>ShowHydraChestInfo(state,level,full));
         }
 
-        internal IEnumerator HydraChestJump(RawImage chest)
+        internal async UniTask HydraChestJump(RawImage chest, CancellationToken cancel)
         {
             float start=Time.unscaledTime;
             while(chest)
             {
                 int pose=(int)((Time.unscaledTime-start)*12)%12;
                 chest.uvRect=new Rect(pose/12f,0,1/12f,1);
-                yield return null;
+                await Frames.Next(cancel);
             }
         }
 

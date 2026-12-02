@@ -5,6 +5,9 @@ using System.Linq;
 using BattleArena.Online;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -116,7 +119,7 @@ namespace BattleArena.Presentation
             if(!busy && !string.IsNullOrEmpty(message))
                 core.GameWindowsPart.WindowButton(p,"Refresh","Обновить","Blue",14,279,85,28,()=>core.GuildView.GuildRefresh?.Invoke());
             bool hasTags=selectedActivities.Count==GuildRecruitmentRules.Required;
-            IEnumerator UpdateAvailability()
+            async UniTask UpdateAvailability(CancellationToken cancel)
             {
                 while(send && send.isActiveAndEnabled && IsGuildRecruitmentOpen && editAdvertisement)
                 {
@@ -126,10 +129,10 @@ namespace BattleArena.Presentation
                     if(string.IsNullOrEmpty(message)) status.text=remaining>0
                         ? "Следующее объявление через "+TimeSpan.FromSeconds(remaining).ToString(@"mm\:ss")
                         : gems<GuildRecruitmentRules.Price?"Недостаточно кристаллов.":"";
-                    yield return new WaitForSecondsRealtime(.5f);
+                    await Frames.Realtime(.5f, cancel);
                 }
             }
-            core.StartCoroutine(UpdateAvailability());
+            UpdateAvailability(cancel: core.destroyCancellationToken).Forget();
         }
     }
 }

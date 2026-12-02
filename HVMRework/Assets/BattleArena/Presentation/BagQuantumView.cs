@@ -3,6 +3,9 @@ using System.Collections;
 using BattleArena.Items;
 using BattleArena.Progression;
 using UnityEngine;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -71,11 +74,11 @@ namespace BattleArena.Presentation
             core.GameWindowsPart.WindowButton(panel, "ConfirmQuantumExchange", "Обменять", "Green", 13, 202, 219, 28, () =>
             {
                 var start = panel.TransformPoint(new Vector3(170.5f, -81));
-                if (confirm(quantity)) core.StartCoroutine(FlyReceivedQuantum(product, icon(product), start));
+                if (confirm(quantity)) FlyReceivedQuantum(product, icon(product), start, cancel: core.destroyCancellationToken).Forget();
             });
         }
 
-        internal IEnumerator FlyReceivedQuantum(ItemDefinition product, Texture2D icon, Vector3 start)
+        internal async UniTask FlyReceivedQuantum(ItemDefinition product, Texture2D icon, Vector3 start, CancellationToken cancel)
         {
             var reward = CampaignView.Area(core.screen, "ReceivedQuantum", 0, 0, 51, 46);
             reward.pivot = new Vector2(.5f, .5f);
@@ -101,8 +104,8 @@ namespace BattleArena.Presentation
                 float t = Mathf.Clamp01(elapsed / .8f);
                 reward.position = Vector3.Lerp(start, end, t) + lift * (4 * t * (1 - t));
                 group.alpha = Mathf.Clamp01((.8f - elapsed) / .05f);
-                if (t >= 1) { global::UnityEngine.Object.Destroy(reward.gameObject); yield break; }
-                yield return null;
+                if (t >= 1) { global::UnityEngine.Object.Destroy(reward.gameObject); return; }
+                await Frames.Next(cancel);
             }
         }
     }

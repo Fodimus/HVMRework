@@ -5,6 +5,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Tables;
 using BattleArena.Ports;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -110,7 +113,7 @@ namespace BattleArena.Presentation
         {
             var team=alliedKiller ? core.CampaignBattleView.allied : core.CampaignBattleView.hostile;
             if(!core.EpisodeBattlePart.episodeHud || core.screenType!="Battle" || index<0 || index>=team.Count) return;
-            core.StartCoroutine(EpisodeNotice(team[index],"EpisodeKill","Убийство",new Color32(255,148,54,255)));
+            EpisodeNotice(team[index],"EpisodeKill","Убийство",new Color32(255,148,54,255), cancel: core.destroyCancellationToken).Forget();
         }
 
         internal void UpdateEpisodeStun(BattleToken token,bool stunned)
@@ -121,10 +124,10 @@ namespace BattleArena.Presentation
             var root=token.Actor;
             var rings=CampaignView.Picture(root,"StunRings",root.rect.width*.5f-width*.5f,40,width,width*.75f,core.EpisodeBattlePart.EpisodeArt("Stun"));
             token.StunRings=rings;
-            core.StartCoroutine(AnimateEpisodeStun(token,rings));
+            AnimateEpisodeStun(token,rings, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator AnimateEpisodeStun(BattleToken token,RawImage rings)
+        internal async UniTask AnimateEpisodeStun(BattleToken token,RawImage rings, CancellationToken cancel)
         {
             float start=FigureTime;
             int wave=core.CampaignBattleView.drawnWave;
@@ -133,7 +136,7 @@ namespace BattleArena.Presentation
                 int sample=Mathf.Max(0,Mathf.FloorToInt((FigureTime-start)*24));
                 int frame=sample<12 ? sample : 12+(sample-12)%48;
                 rings.uvRect=new Rect(frame%8/8f,(7-frame/8)/8f,1/8f,1/8f);
-                yield return null;
+                await Frames.Next(cancel);
             }
             if(rings) CampaignBattleView.Drop(rings.rectTransform);
             token.StunRings=null;
@@ -146,7 +149,7 @@ namespace BattleArena.Presentation
             var token=team[index];
             if (token.LastHealth<=0) return;
             token.LichRuneExpires=FigureTime+duration;
-            core.StartCoroutine(EpisodeNotice(token,"LichHaste","Ускорение",new Color32(185,230,255,255)));
+            EpisodeNotice(token,"LichHaste","Ускорение",new Color32(185,230,255,255), cancel: core.destroyCancellationToken).Forget();
             if(token.LichRune) return;
             var sheet=core.EpisodeBattlePart.EpisodeArt("LichAura");
             if (!sheet) return;
@@ -158,10 +161,10 @@ namespace BattleArena.Presentation
             rune.transform.SetAsFirstSibling();
             rune.material=GameAssets.Load<Material>("BattleArena/Presentation/Effects/Materials/additive");
             token.LichRune=rune;
-            core.StartCoroutine(EpisodeRune(token,rune));
+            EpisodeRune(token,rune, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator EpisodeRune(BattleToken token,RawImage rune)
+        internal async UniTask EpisodeRune(BattleToken token,RawImage rune, CancellationToken cancel)
         {
             float start=FigureTime;
             int wave=core.CampaignBattleView.drawnWave;
@@ -185,14 +188,14 @@ namespace BattleArena.Presentation
                 int frame=tail>=0 ? 72+Mathf.Min(9,(int)(tail*20)) :
                     age<1f/3 ? Mathf.Min(7,(int)(age*24)) : 8+Mathf.FloorToInt((age-1f/3)*12)%64;
                 rune.uvRect=new Rect((frame%8)/8f,(10-frame/8)/11f,1/8f,1/11f);
-                yield return null;
+                await Frames.Next(cancel);
             }
             if(rune) CampaignBattleView.Drop(rune.rectTransform);
             if(faded) global::UnityEngine.Object.Destroy(faded);
             token.LichRune=null;
         }
 
-        internal IEnumerator EpisodeNotice(BattleToken token,string key,string value,Color color)
+        internal async UniTask EpisodeNotice(BattleToken token,string key,string value,Color color, CancellationToken cancel)
         {
             float x=token.Plate.rect.width/(2*core.EpisodeBattlePart.BattleHudScale);
             var text=core.EpisodeBattlePart.BattleHudText(token.Plate,key,value,x-42,-17,84,13,9);
@@ -203,7 +206,7 @@ namespace BattleArena.Presentation
                 float age=FigureTime-start;
                 text.rectTransform.anchoredPosition=original+Vector2.up*(age*20*core.EpisodeBattlePart.BattleHudScale);
                 text.color=new Color(color.r,color.g,color.b,Mathf.Clamp01((.95f-age)/.35f));
-                yield return null;
+                await Frames.Next(cancel);
             }
             if(text) CampaignBattleView.Drop(text.rectTransform);
         }
@@ -223,10 +226,10 @@ namespace BattleArena.Presentation
             core.EpisodeBattlePart.EpisodeImage(ultimateBadge,"Icon",1,1,18,17,face);
             core.EpisodeBattlePart.EpisodeImage(ultimateBadge,"Frame",0,0,20,19,core.EpisodeBattlePart.EpisodeArt("SkillRing"));
             core.EpisodeModalPart.SetEpisodeFocus(actor,true,0);
-            core.StartCoroutine(HoldUltimateFocus(actor,ultimateBadge,++ultimateFocusSerial,core.CampaignBattleView.drawnWave));
+            HoldUltimateFocus(actor,ultimateBadge,++ultimateFocusSerial,core.CampaignBattleView.drawnWave, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator HoldUltimateFocus(BattleToken actor,RectTransform badge,int serial,int wave)
+        internal async UniTask HoldUltimateFocus(BattleToken actor,RectTransform badge,int serial,int wave, CancellationToken cancel)
         {
             float start=FigureTime;
             while (serial==ultimateFocusSerial && badge && actor.Root && core.screenType=="Battle" &&
@@ -238,9 +241,9 @@ namespace BattleArena.Presentation
                 if (age>=1.2f) break;
                 float strength=Mathf.Min(Mathf.Clamp01(age/.35f),Mathf.Clamp01((1.2f-age)/.4f));
                 core.EpisodeModalPart.SetEpisodeFocus(actor,true,Mathf.SmoothStep(0,1,strength));
-                yield return null;
+                await Frames.Next(cancel);
             }
-            if (serial!=ultimateFocusSerial) yield break;
+            if (serial!=ultimateFocusSerial) return;
             if (core.screenType=="Battle" && !core.EpisodeModalPart.EpisodeModalOpen) core.EpisodeModalPart.SetEpisodeFocus(actor,false);
             if (badge) CampaignBattleView.Drop(badge);
             ultimateBadge=null;

@@ -3,6 +3,9 @@ using System.Collections;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -377,11 +380,11 @@ namespace BattleArena.Presentation
             var face=EpisodeArt(p,"DisabledFight",347,279,118,28);
             EpisodeModalText(p,"NextLabel","Далее",347,279,118,28,10);
             var confirm=EpisodeClick(p,"Next",347,279,118,28,next,false,face);
-            core.StartCoroutine(RevealEpisodeRewards(p,reveals,wallet,face,confirm,tutorial,step));
+            RevealEpisodeRewards(p,reveals,wallet,face,confirm,tutorial,step, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator RevealEpisodeRewards(RectTransform panel,CanvasGroup[] rewards,RectTransform wallet,
-            RawImage face,Button confirm,bool tutorial,float step)
+        internal async UniTask RevealEpisodeRewards(RectTransform panel,CanvasGroup[] rewards,RectTransform wallet,
+            RawImage face,Button confirm,bool tutorial,float step, CancellationToken cancel)
         {
             var flare=EpisodeArt(panel,"LootGlow",0,200,71,67);
             float start=Time.unscaledTime;
@@ -396,16 +399,16 @@ namespace BattleArena.Presentation
                 flare.rectTransform.anchoredPosition=new Vector2((480-rewards.Length*step)/2f+active*step-10,-198);
                 flare.color=new Color(1,1,1,rewards.Length==0 ? 0 : opacity);
                 if(age>=Mathf.Max(.38f,rewards.Length*interval+.22f)) break;
-                yield return null;
+                await Frames.Next(cancel);
             }
-            if(!panel || !panel.gameObject.activeInHierarchy) yield break;
+            if(!panel || !panel.gameObject.activeInHierarchy) return;
             global::UnityEngine.Object.Destroy(flare.gameObject);
             wallet.gameObject.SetActive(true);
             face.texture=core.Art("FirstEpisode/GoldButton");
             confirm.interactable=true;
-            if(!tutorial) yield break;
-            yield return new WaitForSecondsRealtime(.85f);
-            if(!panel || !panel.gameObject.activeInHierarchy) yield break;
+            if(!tutorial) return;
+            await Frames.Realtime(.85f, cancel);
+            if(!panel || !panel.gameObject.activeInHierarchy) return;
             EpisodeFocus(panel,new Rect(347,279,118,28),480,320);
             EpisodeTip(panel,"Вы нашли новое снаряжение. Используйте его для экипировки героев.",306,191,172,85);
             EpisodeArt(panel,"TutorialHand",426,231,30,34);
@@ -433,10 +436,10 @@ namespace BattleArena.Presentation
             EpisodeTip(bubble,"Давайте посмотрим, как экипировать героя!",0,0);
             EpisodeArt(overlay,"TutorialHand",focus.xMax-31,focus.y-7,58,66);
             EpisodeClick(overlay,"EpisodeHeroes",focus.x,focus.y,focus.width,focus.height,equip);
-            if(earned!=null && earned.Length>0) core.StartCoroutine(EpisodeMapRewardFlight(overlay,earned,gold));
+            if(earned!=null && earned.Length>0) EpisodeMapRewardFlight(overlay,earned,gold, cancel: core.destroyCancellationToken).Forget();
         }
 
-        internal IEnumerator EpisodeMapRewardFlight(RectTransform overlay,EpisodeTrophy[] loot,int gold)
+        internal async UniTask EpisodeMapRewardFlight(RectTransform overlay,EpisodeTrophy[] loot,int gold, CancellationToken cancel)
         {
             var wallet=core.screen.Find("OpeningIslands/ReturnWallet") as RectTransform;
             var balance=wallet ? wallet.Find("GoldBalance")?.GetComponent<Text>() : null;
@@ -477,7 +480,7 @@ namespace BattleArena.Presentation
                     sprites[i].localScale=Vector3.one*(1-.42f*t);
                 }
                 if(age>.72f+.055f*sprites.Length) break;
-                yield return null;
+                await Frames.Next(cancel);
             }
             foreach(var sprite in sprites) if(sprite) global::UnityEngine.Object.Destroy(sprite.gameObject);
             if(wallet) wallet.gameObject.SetActive(false);

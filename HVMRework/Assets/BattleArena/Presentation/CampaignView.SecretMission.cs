@@ -4,6 +4,9 @@ using BattleArena.Campaign;
 using UnityEngine;
 using UnityEngine.UI;
 using BattleArena.Ports;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using BattleArena.Presentation.Core;
 
 namespace BattleArena.Presentation
 {
@@ -57,7 +60,7 @@ namespace BattleArena.Presentation
             var root=CampaignView.Area(missionLayer,"MissionLayout",0,0,1,1);
             var center=CampaignView.Area(root,"MissionCenter",0,0,440,320);
             var dismiss=CampaignView.Area(root,"MissionDismiss",0,0,25,26);
-            core.StartCoroutine(FitMissionWindow(root,center,dismiss));
+            FitMissionWindow(root,center,dismiss, cancel: core.destroyCancellationToken).Forget();
             core.FirstEpisodePart.EpisodeModalText(center,"MissionTitle","Секретная миссия",55,17,330,23,15,
                 TextAnchor.MiddleCenter,new Color32(255,205,50,255));
             MissionArt(center,"StarsPanel",0,18,50,26);
@@ -152,7 +155,7 @@ namespace BattleArena.Presentation
             missionTrack.StopMovement();
         }
 
-        internal IEnumerator FitMissionWindow(RectTransform root,RectTransform center,RectTransform dismiss)
+        internal async UniTask FitMissionWindow(RectTransform root,RectTransform center,RectTransform dismiss, CancellationToken cancel)
         {
             var previous=Vector2.zero;
             while(root && root.gameObject.activeInHierarchy)
@@ -168,7 +171,7 @@ namespace BattleArena.Presentation
                     center.anchoredPosition=new Vector2((logical.x-440)/2,-(logical.y-320)/2);
                     dismiss.anchoredPosition=new Vector2(logical.x-30,-5);
                 }
-                yield return null;
+                await Frames.Next(cancel);
             }
         }
 
@@ -183,7 +186,7 @@ namespace BattleArena.Presentation
                 if(loop)
                 {
                     face.texture=loop;
-                    core.StartCoroutine(PlayMissionCover(face,chapter==1?12:6));
+                    PlayMissionCover(face,chapter==1?12:6, cancel: core.destroyCancellationToken).Forget();
                 }
             }
             else if (unlocked)
@@ -201,7 +204,7 @@ namespace BattleArena.Presentation
         }
 
         internal 
-        static IEnumerator PlayMissionCover(RawImage face,int rows)
+        static async UniTask PlayMissionCover(RawImage face,int rows, CancellationToken cancel)
         {
             double start=Time.unscaledTimeAsDouble;
             int previous=-1;
@@ -213,7 +216,7 @@ namespace BattleArena.Presentation
                     face.uvRect=new Rect(frame%16/16f,(rows-1-frame/16)/(float)rows,1/16f,1f/rows);
                     previous=frame;
                 }
-                yield return null;
+                await Frames.Next(cancel);
             }
         }
 
