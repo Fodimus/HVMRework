@@ -1,0 +1,16 @@
+<!-- IL2CPP keeps everything that Zenject, GreenT and JsonUtility reach through reflection: injected constructors and
+     fields, installers, serialized data types. The rest is stripped at Medium. -->
+<linker>
+  <assembly fullname="BattleArena.Domain" preserve="all" />
+  <assembly fullname="BattleArena.Application" preserve="all" />
+  <assembly fullname="BattleArena.Infrastructure" preserve="all" />
+  <assembly fullname="BattleArena.Composition" preserve="all" />
+  <assembly fullname="BattleArena.Presentation.Core" preserve="all" />
+  <assembly fullname="BattleArena.Game" preserve="all" />
+  <assembly fullname="BattleArena.DevTools" preserve="all" ignoreIfMissing="1" />
+  <assembly fullname="Zenject" preserve="all" />
+  <assembly fullname="GreenT.Modules" preserve="all" />
+  <assembly fullname="GreenT.Modules.Dates" preserve="all" />
+  <assembly fullname="GreenT.Modules.Steam" preserve="all" />
+  <assembly fullname="UniTask" preserve="all" />
+</linker>

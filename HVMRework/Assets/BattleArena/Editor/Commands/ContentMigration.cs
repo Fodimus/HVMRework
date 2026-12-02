@@ -165,7 +165,12 @@ namespace BattleArena.Editor.Commands
             return group;
         }
 
-        public static BundledAssetGroupSchema.BundlePackingMode BundleModeOf(string group) => group == "Tables"
+        // Groups of many small assets that screens load in bulk (tables, icon and portrait lists, appearance data) share
+        // one bundle per group: each loaded bundle costs about 0.1 MB of native memory, and a hero list loads hundreds.
+        // Large scene art stays one bundle per asset, so a screen opens only the bundles it shows.
+        static readonly HashSet<string> PackedGroups = new HashSet<string> { "Tables", "HeroAppearances", "Portraits", "SkillIcons", "ItemIcons" };
+
+        public static BundledAssetGroupSchema.BundlePackingMode BundleModeOf(string group) => PackedGroups.Contains(group)
             ? BundledAssetGroupSchema.BundlePackingMode.PackTogether
             : BundledAssetGroupSchema.BundlePackingMode.PackSeparately;
 

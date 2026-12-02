@@ -17,6 +17,7 @@ namespace BattleArena.Infrastructure
     {
         private readonly AddressableKeyLoader loader;
         private readonly Stopwatch blocking = new Stopwatch();
+        private readonly System.Collections.Generic.Dictionary<string, int> foldersLoaded = new System.Collections.Generic.Dictionary<string, int>();
         private int loads;
 
         public GreenTAssetProvider(AddressableKeyLoader loader)
@@ -27,6 +28,8 @@ namespace BattleArena.Infrastructure
                 Application.quitting += () =>
                 {
                     Debug.Log($"[Assets] blocking loads={loads} ms={blocking.ElapsedMilliseconds}");
+                    foreach (var folder in System.Linq.Enumerable.OrderByDescending(foldersLoaded, pair => pair.Value))
+                        Debug.Log($"[Assets] folder {folder.Key} loads={folder.Value}");
                     LogMemory();
                 };
         }
@@ -44,6 +47,9 @@ namespace BattleArena.Infrastructure
                 if (loads == 100) MemoryCheckpoints.Log("100-assets");
                 if (Debug.isDebugBuild)
                 {
+                    var slash = address.LastIndexOf('/');
+                    var folder = slash > 0 ? address.Substring(0, slash) : address;
+                    foldersLoaded[folder] = foldersLoaded.TryGetValue(folder, out var count) ? count + 1 : 1;
                     double ms = (blocking.Elapsed - before).TotalMilliseconds;
                     if (ms >= SlowLoadMilliseconds) Debug.Log($"[Assets] slow load {address} ({typeof(T).Name}) {ms:F0} ms");
                 }

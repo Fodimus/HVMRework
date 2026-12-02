@@ -15,18 +15,22 @@ Battle Arena — командная RPG. Этот репозиторий объ�
 
 ### Сборка Windows через Unity CLI
 
-Сборку выполняют методы `BattleArena.Editor.Builds.PlayerBuilds`: сначала они собирают содержимое Addressables, затем Player со сценой `Campaign`. Выходная папка `Builds/` исключена из Git. [Методы сборки](HVMRework/Assets/BattleArena/Editor/Commands/PlayerBuilds.cs)
+Сборки описаны профилями `Assets/Settings/Build Profiles/Windows Release` и `Windows Development`: сцена `Campaign`, IL2CPP, содержимое Addressables собирается вместе с Player. Профили создаёт и обновляет команда `ba_build_profiles`. Выходная папка `Builds/` исключена из Git. [Профили сборки](HVMRework/Assets/BattleArena/Editor/Commands/BuildProfiles.cs)
+
+```powershell
+unity run HVMRework --command ba_build_profiles
+```
 
 Релизная сборка (без сценариев проверки `DevTools`):
 
 ```powershell
-unity build HVMRework --target StandaloneWindows64 --execute-method BattleArena.Editor.Builds.PlayerBuilds.WindowsRelease --output-path Builds/BattleArena-Windows-x64/BattleArena.exe
+unity build HVMRework --profile "Windows Release" --output-path Builds/BattleArena-Windows-x64/BattleArena.exe
 ```
 
 Сборка для разработки и проверок в Player (`Tools/run_verification.ps1`):
 
 ```powershell
-unity build HVMRework --target StandaloneWindows64 --execute-method BattleArena.Editor.Builds.PlayerBuilds.WindowsDevelopment --output-path Builds/BattleArena-Dev-x64/BattleArena.exe
+unity build HVMRework --profile "Windows Development" --output-path Builds/BattleArena-Dev-x64/BattleArena.exe
 ```
 
 Тесты:

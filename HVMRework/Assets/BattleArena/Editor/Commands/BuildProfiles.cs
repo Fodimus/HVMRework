@@ -23,7 +23,7 @@ namespace BattleArena.Editor.Builds
 
         public static string PathOf(string name) => Folder + "/" + name + ".asset";
 
-        [CliCommand("ba_build_profiles", "Create or update the Windows Release and Windows Development build profiles (Assets/Settings/Build Profiles) with the Campaign scene, and build Addressables content with the Player. Not undoable via Ctrl+Z.")]
+        [CliCommand("ba_build_profiles", "Create or update the Windows Release and Windows Development build profiles (Assets/Settings/Build Profiles) with the Campaign scene, build Addressables content with the Player and use IL2CPP for Windows. Not undoable via Ctrl+Z.")]
         internal static ExitCode Create(CommandContext cmd)
         {
             try
@@ -40,9 +40,18 @@ namespace BattleArena.Editor.Builds
                     settings.BuildAddressablesWithPlayerBuild = AddressableAssetSettings.PlayerBuildOption.BuildWithPlayer;
                     EditorUtility.SetDirty(settings);
                 }
+                // IL2CPP: no JIT and no Mono metadata at run time. With Mono the Player stayed about 33 MB above the
+                // Resources baseline, most of it outside Unity's allocators (final measurement, decision log).
+                var standalone = UnityEditor.Build.NamedBuildTarget.Standalone;
+                PlayerSettings.SetScriptingBackend(standalone, ScriptingImplementation.IL2CPP);
+                PlayerSettings.SetManagedStrippingLevel(standalone, ManagedStrippingLevel.Medium);
+                PlayerSettings.SetIl2CppCodeGeneration(standalone, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSize);
                 AssetDatabase.SaveAssets();
                 cmd.Result.Write(new
                 {
+                    scriptingBackend = PlayerSettings.GetScriptingBackend(standalone).ToString(),
+                    stripping = PlayerSettings.GetManagedStrippingLevel(standalone).ToString(),
+                    codeGeneration = PlayerSettings.GetIl2CppCodeGeneration(standalone).ToString(),
                     profiles = new[] { Describe(release), Describe(development) },
                     addressablesWithPlayer = settings.BuildAddressablesWithPlayerBuild.ToString(),
                 });
