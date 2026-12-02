@@ -12,7 +12,7 @@ namespace BattleArena.Progression
         readonly CampaignProgress core;
         internal AssignmentsProgress(CampaignProgress core) => this.core = core;
         internal static long AssignmentDay(long now,AssignmentsCatalog rules) => (now-rules.ResetSeconds)/86400;
-        internal long AssignmentNow(PlayerJourney p) => Math.Max(PetAssignmentClock.At(core.UnixNow),p.petAssignments?.observedAt ?? 0);
+        internal long AssignmentNow(PlayerJourney p) => Math.Max(core.UnixNow,p.petAssignments?.observedAt ?? 0);
 
         // The source requires a minimum rating for each hero. The port derives its rating from the same stats as the hero sheet.
         internal 

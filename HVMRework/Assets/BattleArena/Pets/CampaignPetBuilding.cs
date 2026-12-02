@@ -91,7 +91,7 @@ namespace BattleArena
         {
             if (petNextBoundary==0 || Time.unscaledTime<petClockRefresh) return;
             petClockRefresh=Time.unscaledTime+0.5f;
-            long now=PetAssignmentClock.At(core.progress.UnixNow);
+            long now=core.progress.UnixNow;
             if (now>=petNextBoundary) DrawPetBuilding();
             else core.view.PetAssignmentView.RefreshPetClocks(now);
         }

@@ -65,16 +65,7 @@ namespace BattleArena.Progression
 
         readonly CampaignProgress core;
         internal CityEventProgress(CampaignProgress core) => this.core = core;
-        internal DateTimeOffset CityEventNow
-        {
-            get
-            {
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-                if(CampaignProgress.CityEventTestTime.HasValue) return CampaignProgress.CityEventTestTime.Value;
-#endif
-                return core.clock.Now;
-            }
-        }
+        internal DateTimeOffset CityEventNow => core.clock.Now;
         internal static long MailDay(DateTimeOffset local) => (local.Date.Ticks / TimeSpan.TicksPerDay);
         internal static long MailToken(MailOffer offer,DateTimeOffset now)
         {

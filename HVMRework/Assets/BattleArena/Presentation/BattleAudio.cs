@@ -31,10 +31,6 @@ namespace BattleArena.Presentation
         int soundFrame, soundsThisFrame;
         float nextFallback;
 
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-        internal event Action<string, long, int> Played;
-#endif
-
         internal BattleAudio(AudioSource effects, AudioSource music)
         {
             this.effects = effects;
@@ -90,9 +86,6 @@ namespace BattleArena.Presentation
             var clip = Clip(key);
             if (!clip) return;
             effects.PlayOneShot(clip, gain);
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-            Played?.Invoke(clip.name, tick, owner);
-#endif
         }
 
         internal void Observe(BattleSession battle, BattleEvent e)

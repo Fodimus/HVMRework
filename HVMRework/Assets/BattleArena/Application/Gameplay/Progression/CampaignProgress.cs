@@ -40,10 +40,6 @@ namespace BattleArena.Progression
         internal const long EnergyInterval = 720;
 
         internal readonly BattleArena.Ports.IClock clock;
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-        // Fixed city event time for development checks.
-        internal static DateTimeOffset? CityEventTestTime;
-#endif
         // items.category = 7 and items.exp in the published item table. Titan potions have category 17.
         internal static readonly (int ItemId, int Experience)[] HeroPotionValues =
         {

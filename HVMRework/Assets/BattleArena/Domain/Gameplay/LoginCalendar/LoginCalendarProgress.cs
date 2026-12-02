@@ -6,21 +6,6 @@ using BattleArena.BossRaids;
 using BattleArena.Collection;
 namespace BattleArena.Progression
 {
-    public static class LoginCalendarClock
-    {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        internal static Func<long> VerificationNow;
-#endif
-        // The given time, unless a development check fixed it.
-        public static long At(long unixSeconds)
-        {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (VerificationNow != null) return VerificationNow();
-#endif
-            return unixSeconds;
-        }
-    }
-
     [Serializable] public sealed class CalendarGift
     {
         public long day;

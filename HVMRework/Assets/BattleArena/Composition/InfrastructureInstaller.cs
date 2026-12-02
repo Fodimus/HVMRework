@@ -12,7 +12,7 @@ using GreenTSystemClock = GreenT.Modules.Time.SystemClock;
 namespace BattleArena.Composition
 {
     // Binds the game's external ports to their GreenT-backed implementations. The only place that chooses
-    // implementations; tests rebind the same ports (BattleArena.Testing.TestEnvironment).
+    // implementations.
     public sealed class InfrastructureInstaller : Installer<EnvironmentKind, InfrastructureInstaller>
     {
         public const string InterfaceLanguage = "ru";
@@ -39,7 +39,7 @@ namespace BattleArena.Composition
             Container.Bind<IDocumentStorageFactory>().To<GreenTDocumentStorageFactory>().AsSingle();
             Container.Bind<IDocumentFormat<PlayerJourney>>().To<JourneyFormat>().AsSingle();
             Container.Bind<IProfileLocation>().FromMethod(_ => new CommandLineProfileLocation()).AsSingle();
-            Container.Bind<IGameServiceConnection>().FromMethod(_ => new GreenTGameServiceConnection(GameServiceEndpoint.FromCommandLine())).AsSingle();
+            Container.Bind<IGameServiceConnection>().FromMethod(_ => new GreenTGameServiceConnection(GreenTGameServiceConnection.DefaultPort)).AsSingle();
 
             LocalizationInstaller.Install(Container, InterfaceLanguage);
             Container.Bind<ILocalization>().To<GreenTLocalization>().AsSingle();

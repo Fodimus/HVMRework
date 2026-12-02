@@ -9,9 +9,6 @@ namespace BattleArena
         readonly CampaignScene core;
         internal CampaignAudio(CampaignScene core) => this.core = core;
         internal BattleAudio audioPlayer;
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-        internal BattleAudio AudioForVerification => audioPlayer;
-#endif
         internal int musicLevel=50, effectsLevel=50;
         internal float audioSaveAt;
         internal bool audioDirty;

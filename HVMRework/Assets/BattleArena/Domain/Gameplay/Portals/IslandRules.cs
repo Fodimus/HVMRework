@@ -43,27 +43,6 @@ namespace BattleArena.Portals
             }
             return byStage.TryGetValue(id,out var result) ? result : throw new ArgumentOutOfRangeException(nameof(id));
         }
-        // The day of the given time, unless a development check fixed it.
-        public static long DayAt(long unixSeconds)
-        {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (verificationDay.HasValue) return verificationDay.Value;
-#endif
-            return unixSeconds/86400;
-        }
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        static long? verificationDay;
-        public static IDisposable UseVerificationDay(long day)
-        {
-            var scope=new DayScope{previous=verificationDay};
-            verificationDay=day;
-            return scope;
-        }
-        sealed class DayScope : IDisposable
-        {
-            public long? previous;
-            public void Dispose()=>verificationDay=previous;
-        }
-#endif
+        public static long DayAt(long unixSeconds) => unixSeconds/86400;
     }
 }

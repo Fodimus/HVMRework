@@ -1,4 +1,4 @@
-"""Bake casting animations for the manual and automatic assignments in the SkillCoverage TSV.
+"""Bake casting animations for the manual and automatic assignments in the skill routes TSV.
 
 Refresh the checked-in assignment list with --routes <report.tsv> --write-selection
 Tools/skill_figure_assignments.tsv. Use --work-dir <directory> to resume an interrupted bake.
@@ -293,7 +293,7 @@ def main():
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--work-dir", type=Path, help="Retain and verify per-skill receipts for a resumed run")
     parser.add_argument("--jobs", type=int, default=4)
-    parser.add_argument("--routes", type=Path, help="Use a fresh TSV from Tools/SkillCoverage")
+    parser.add_argument("--routes", type=Path, help="Use another skill routes TSV")
     parser.add_argument("--write-selection", type=Path, help="Write the compact selection from --routes and exit")
     parser.add_argument("--skill", nargs="+", type=int, help="Rebuild the selected skills and preserve the rest of the manifest")
     parser.add_argument("--force", action="store_true", help="Rebake even sheets with a valid saved checksum")

@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using Zenject;
 
@@ -9,7 +8,7 @@ namespace BattleArena.Composition
     {
         public override void InstallBindings()
         {
-            var environment = EnvironmentResolver.Resolve(Environment.GetCommandLineArgs(), Debug.isDebugBuild);
+            var environment = EnvironmentResolver.Resolve(Debug.isDebugBuild);
             InfrastructureInstaller.Install(Container, environment);
         }
     }

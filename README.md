@@ -21,26 +21,16 @@ Battle Arena — командная RPG. Этот репозиторий объ�
 unity run HVMRework --command ba_build_profiles
 ```
 
-Релизная сборка (без сценариев проверки `DevTools`):
+Релизная сборка:
 
 ```powershell
 unity build HVMRework --profile "Windows Release" --output-path Builds/BattleArena-Windows-x64/BattleArena.exe
 ```
 
-Сборка для разработки и проверок в Player (`Tools/run_verification.ps1`):
+Сборка для разработки (Development: журнал аналитики, замеры загрузок и памяти):
 
 ```powershell
 unity build HVMRework --profile "Windows Development" --output-path Builds/BattleArena-Dev-x64/BattleArena.exe
-```
-
-Тесты:
-
-```powershell
-unity test HVMRework --mode EditMode
-```
-
-```powershell
-unity test HVMRework --mode PlayMode
 ```
 
 ## Путеводитель по документации
@@ -61,7 +51,7 @@ unity test HVMRework --mode PlayMode
 
 - **Игра.** Код разделён на сборки: бой и правила — `Domain/`, порты и сценарии профиля — `Application/`, адаптеры модулей GreenT — `Infrastructure/`, привязки Zenject — `Composition/`, экраны — `BattleArena.Game` (`CampaignScene`, `CampaignCanvas` и компоненты в папках игровых систем). Таблицы и арт лежат в `Content/` и загружаются через ConfigTools и Addressables. [Архитектура сборок](<HVMRework/Docs/Архитектура сборок.md>) · [Игровые модули](HVMRework/Assets/BattleArena/) · [Содержимое](HVMRework/Assets/BattleArena/Content/BattleArena/)
 - **Сетевая часть.** `GuildService` обслуживает гостевые профили и сетевые режимы. Проект `CombatSimulation` подключает общий боевой код из Unity-проекта. [Служба](HVMRework/Server/GuildService/) · [Состав боевой библиотеки](HVMRework/Server/CombatSimulation/CombatSimulation.csproj)
-- **Инструменты и проверки.** Импортёры готовят игровые ресурсы, а диагностический Player проверяет действия через интерфейс и сохранение прогресса. [Инструменты](HVMRework/Tools/) · [Проверки в Player](HVMRework/Assets/BattleArena/DevTools/Verification/) · [Подготовка исходных материалов](BattleArenaRPG-184531/recovery-tools/)
+- **Инструменты.** Импортёры готовят игровые ресурсы. [Инструменты](HVMRework/Tools/) · [Подготовка исходных материалов](BattleArenaRPG-184531/recovery-tools/)
 
 ## Ресурсы и Git
 

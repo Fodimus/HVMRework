@@ -60,29 +60,4 @@ namespace BattleArena.Infrastructure
         static bool IsTimeout(UnityWebRequestException failure) =>
             failure.Error != null && failure.Error.IndexOf("timeout", StringComparison.OrdinalIgnoreCase) >= 0;
     }
-
-    // The service port: the default one, or the port a verification run passes on the command line.
-    public static class GameServiceEndpoint
-    {
-        public static int FromCommandLine()
-        {
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-            var args = Environment.GetCommandLineArgs();
-            int profile = Array.IndexOf(args, "-arena-verification-profile");
-            int option = Array.IndexOf(args, "-arena-service-port");
-            if (profile >= 0 && profile + 1 < args.Length && Guid.TryParse(args[profile + 1], out _) &&
-                option >= 0 && option + 1 < args.Length && int.TryParse(args[option + 1], out int port))
-                return port;
-#endif
-            return GreenTGameServiceConnection.DefaultPort;
-        }
-    }
-
-    // Connections for the verification scenarios that build service clients directly. Transitional, like ProfileStores.
-    public static class ServiceConnections
-    {
-        public static IGameServiceConnection Local() => new GreenTGameServiceConnection(GameServiceEndpoint.FromCommandLine());
-
-        public static IGameServiceConnection Local(int port) => new GreenTGameServiceConnection(port);
-    }
 }

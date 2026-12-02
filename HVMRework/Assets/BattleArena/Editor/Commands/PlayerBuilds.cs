@@ -15,7 +15,6 @@ namespace BattleArena.Editor.Builds
     {
         public static void WindowsRelease() => Build(BuildProfiles.ReleaseName);
 
-        // Development builds compile DEVELOPMENT_BUILD, which keeps the Verification scenarios in the Player.
         public static void WindowsDevelopment() => Build(BuildProfiles.DevelopmentName);
 
         static void Build(string profileName)

@@ -4,6 +4,4 @@ using System.Runtime.CompilerServices;
 // with the screens left there. Each feature that moves into its own assembly narrows this list.
 [assembly: InternalsVisibleTo("BattleArena.Game")]
 [assembly: InternalsVisibleTo("BattleArena.Game.Editor")]
-[assembly: InternalsVisibleTo("BattleArena.Game.Tests")]
-[assembly: InternalsVisibleTo("BattleArena.DevTools")]
 [assembly: InternalsVisibleTo("BattleArena.Infrastructure")]

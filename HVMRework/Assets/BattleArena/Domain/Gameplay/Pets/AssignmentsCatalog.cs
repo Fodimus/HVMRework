@@ -23,31 +23,4 @@ namespace BattleArena.Pets
             return loaded;
         }
     }
-
-    public static class PetAssignmentClock
-    {
-        // The given time, unless a development check fixed it.
-        public static long At(long unixSeconds)
-        {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (overrideUtc.HasValue) return overrideUtc.Value;
-#endif
-            return unixSeconds;
-        }
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        static long? overrideUtc;
-        sealed class Scope : IDisposable
-        {
-            internal long? Previous;
-            public void Dispose() => overrideUtc = Previous;
-        }
-        public static IDisposable UseVerificationTime(long unixSeconds)
-        {
-            if (unixSeconds<0) throw new ArgumentOutOfRangeException(nameof(unixSeconds));
-            var scope=new Scope { Previous=overrideUtc };
-            overrideUtc=unixSeconds;
-            return scope;
-        }
-#endif
-    }
 }

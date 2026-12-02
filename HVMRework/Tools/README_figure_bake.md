@@ -53,10 +53,9 @@ python Tools/import_battle_figures.py --units 1 2 --output ../staging/figures-sa
 python Tools/import_skill_figures.py --verify-only
 ```
 
-После изменения боевых правил обновите перечень назначений из отчёта движка. Полную пересборку можно выполнить в отдельную папку, а для выборочной передать ID навыков.
+Перечень назначений берётся из TSV маршрутов навыков (`--routes`). Полную пересборку можно выполнить в отдельную папку, а для выборочной передать ID навыков.
 
 ```powershell
-dotnet run --project Tools/SkillCoverage --artifacts-path "$env:TEMP/ba-skill-audit-build" -- Assets/BattleArena/Resources/BattleArena/Fighters.battlefighters "$env:TEMP/ba-skill-routes.tsv"
 python Tools/import_skill_figures.py --routes "$env:TEMP/ba-skill-routes.tsv" --write-selection Tools/skill_figure_assignments.tsv
 python Tools/import_skill_figures.py --output ../FigureStaging/SkillActors --jobs 4
 python Tools/import_skill_figures.py --output ../FigureStaging/SkillActors --skill 384 502 563 5393 5612
