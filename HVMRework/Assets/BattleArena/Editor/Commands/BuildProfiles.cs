@@ -19,11 +19,10 @@ namespace BattleArena.Editor.Builds
         public const string Folder = "Assets/Settings/Build Profiles";
         public const string ReleaseName = "Windows Release";
         public const string DevelopmentName = "Windows Development";
-        public const string Scene = "Assets/Scenes/Campaign.unity";
 
         public static string PathOf(string name) => Folder + "/" + name + ".asset";
 
-        [CliCommand("ba_build_profiles", "Create or update the Windows Release and Windows Development build profiles (Assets/Settings/Build Profiles) with the Campaign scene, build Addressables content with the Player and use IL2CPP for Windows. Not undoable via Ctrl+Z.")]
+        [CliCommand("ba_build_profiles", "Create or update the Windows Release and Windows Development build profiles (Assets/Settings/Build Profiles) with the Bootstrap and Campaign scenes, build Addressables content with the Player and use IL2CPP for Windows. Not undoable via Ctrl+Z.")]
         internal static ExitCode Create(CommandContext cmd)
         {
             try
@@ -87,7 +86,7 @@ namespace BattleArena.Editor.Builds
                            ?? throw new InvalidOperationException($"{path}: Unity created no Windows platform settings.");
             DevelopmentProperty(platform).SetValue(platform, development);
             Set(profile, "overrideGlobalScenes", true);
-            Set(profile, "scenes", new[] { new EditorBuildSettingsScene(Scene, true) });
+            Set(profile, "scenes", BattleArena.Editor.Commands.CompositionSetup.BuildScenes.Select(scene => new EditorBuildSettingsScene(scene, true)).ToArray());
             if (platform is UnityEngine.Object platformAsset) EditorUtility.SetDirty(platformAsset);
             EditorUtility.SetDirty(profile);
             return profile;

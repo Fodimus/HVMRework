@@ -18,7 +18,7 @@ Battle Arena — командная RPG. Этот репозиторий объ�
    dotnet run --project HVMRework/Server/GuildService/GuildService.csproj -c Release --no-launch-profile
    ```
 
-3. В редакторе откройте `Assets/Scenes/Campaign.unity` и нажмите **Play**. Эта же сцена включена в сборку Windows. [Стартовая сцена](HVMRework/Assets/Scenes/Campaign.unity)
+3. В редакторе нажмите **Play** в любой сцене. Запуск всегда идёт через загрузочную сцену `Assets/Scenes/Bootstrap.unity`, как в сборке: она поднимает сервисы Zenject, показывает экран загрузки и открывает сцену, которая была открыта в редакторе. Если открыта сама `Bootstrap`, запускается `Campaign`. Чтобы войти в Play сразу в открытой сцене, снимите галочку **BattleArena → Play From Bootstrap**. В сборке Windows порядок сцен такой: `Bootstrap`, затем `Campaign`. [Загрузочная сцена](HVMRework/Assets/Scenes/Bootstrap.unity) · [Код загрузки](HVMRework/Assets/BattleArena/Composition/GameBootstrap.cs) · [Сцена кампании](HVMRework/Assets/Scenes/Campaign.unity)
 
 ### Сборка Windows через Unity CLI
 
