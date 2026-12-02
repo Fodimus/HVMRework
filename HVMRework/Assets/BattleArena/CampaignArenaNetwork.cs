@@ -170,13 +170,13 @@ namespace BattleArena
                 {
                     var self=packet.players[seat].badge==null?ArenaSearchSelf():ArenaMatchParticipant(packet.players[seat]);
                     core.view.ArenaMatchSearchView.ShowArenaMatchSearch(self,arenaSearchUnrated);
-                    if(!wasWaiting) await Task.Delay(900);
+                    if(!wasWaiting) await UniTask.Delay(900,DelayType.Realtime);
                     if(!InArena(generation)) return;
                     core.view.ArenaMatchSearchView.ShowArenaOpponentFound(self,ArenaMatchParticipant(packet.players[1-seat]));
-                    await Task.Delay(800);
+                    await UniTask.Delay(800,DelayType.Realtime);
                     if(!InArena(generation)) return;
                     core.view.ArenaMatchSearchView.ExitArenaMatchSearch();
-                    await Task.Delay(500);
+                    await UniTask.Delay(500,DelayType.Realtime);
                     if(!InArena(generation)) return;
                 }
                 finally {if(generation==core.CampaignArena.arenaGeneration) arenaRevealingMatch=false;}

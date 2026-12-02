@@ -45,7 +45,7 @@ namespace BattleArena.Verification
         // All network operations in the observer are reads. Matchmaking, input and resume use the UI.
         async Task<ArenaCheckpoint> ObserveCheckpoint(int prefixTurns)
         {
-            using (var observer = new LocalGuildClient(folder))
+            using (var observer = new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local()))
             {
                 var identity = await observer.Me();
                 var queue = await observer.ArenaQueue();
@@ -235,7 +235,7 @@ namespace BattleArena.Verification
                         "The restarted Player did not reconnect to its unrated search.");
                     yield return PressVisibleWindowButton("ArenaCancel");
                     yield return ArenaWait(() => ButtonNamed(joinButton), 25);
-                    using (var observer = new LocalGuildClient(folder))
+                    using (var observer = new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local()))
                     {
                         var pending = observer.ArenaQueue();
                         yield return ArenaWait(() => pending.IsCompleted, 10);
@@ -378,7 +378,7 @@ namespace BattleArena.Verification
                 Require(end.coins == before.coins && end.gems == before.gems, "Unrated match changed the campaign wallet.");
                 if (unrated)
                 {
-                    using (var observer = new LocalGuildClient(folder))
+                    using (var observer = new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local()))
                     {
                         var observed = observer.ArenaMatch(proof.matchId, 0);
                         yield return ArenaWait(() => observed.IsCompleted, 10);

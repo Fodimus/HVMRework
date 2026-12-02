@@ -78,7 +78,7 @@ namespace BattleArena.Verification
                     p.SetTeam(new[]{hero.unitId});
                 });
                 var state=ProfileStores.OpenProgress(catalog,peerDir);
-                using(var api=new LocalGuildClient(peerDir))
+                using(var api=new LocalGuildClient(peerDir, BattleArena.Infrastructure.ServiceConnections.Local()))
                 {
                     if(!api.HasIdentity)yield return AwaitPortTask(api.Register("Вега"+Path.GetFileName(folder).Substring(0,5)));
                     yield return AwaitPortTask(api.PublishSquad(peer.team.Select(id=>NetworkArenaHero.FromProfile(peer.Hero(id))).ToArray(),

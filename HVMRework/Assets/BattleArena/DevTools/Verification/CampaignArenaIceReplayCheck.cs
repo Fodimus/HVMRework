@@ -36,7 +36,7 @@ namespace BattleArena.Verification
             Capture("ice-arena-reopened.png");
 
             NetworkArenaMatch packet;
-            using (var client = new LocalGuildClient(folder))
+            using (var client = new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local()))
             {
                 var read = client.ArenaMatch(proof.matchId, 0);
                 yield return ArenaWait(() => read.IsCompleted, 12);

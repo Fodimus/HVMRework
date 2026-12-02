@@ -16,6 +16,7 @@ namespace BattleArena.Testing
             container.Rebind<IProfileLocation>().FromInstance(new FixedProfileLocation(profileDirectory));
             container.Rebind<IAnalytics>().To<RecordingAnalytics>().AsSingle();
             container.Rebind<IPlatformServices>().To<FakePlatformServices>().AsSingle();
+            container.Rebind<IGameServiceConnection>().To<ScriptedGameService>().AsSingle();
         }
     }
 }

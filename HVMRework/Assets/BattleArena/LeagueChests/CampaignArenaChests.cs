@@ -254,7 +254,7 @@ namespace BattleArena
                 core.CampaignArena.DrawArenaHub();
                 core.view.ArenaChestView.ShowArenaSoulChest(soul,LeagueChestNow,leagueChestNotice,leagueChestBusy,
                     ()=>RequestArenaChests(core.CampaignArena.OnlineClient.ArenaChests).Forget(),
-                    ()=>RequestArenaChests(()=>core.CampaignArena.OnlineClient.ReserveSoulChest((soul.reserved?.Length??0)+1)).Forget());
+                    ()=>RequestArenaChests(()=>core.CampaignArena.OnlineClient.ReserveSoulChest((soul.reserved?.Length??0)+1,core.progress.Now.Offset)).Forget());
                 return;
             }
             core.CampaignArena.DrawArenaHub();

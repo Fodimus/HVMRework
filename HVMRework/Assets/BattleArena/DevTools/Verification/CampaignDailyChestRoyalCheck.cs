@@ -146,7 +146,7 @@ namespace BattleArena.Verification
             int port = 5184;
             if (arg >= 0 && (arg + 1 >= args.Length || !int.TryParse(args[arg + 1],out port)))
                 throw new ArgumentException("Expected a loopback port after -royal-service-port.");
-            using (var client = new LocalGuildClient(folder,port))
+            using (var client = new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local(port)))
             {
                 Require(client.HasIdentity,"Expected a bound guest with two earned and opened silver league chests.");
                 var me = client.Me();

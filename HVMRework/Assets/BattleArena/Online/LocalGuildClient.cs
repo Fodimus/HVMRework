@@ -1,10 +1,8 @@
 using System;
 using System.IO;
 using System.Net.Http;
-using System.Net.Http.Headers;
-using System.Text;
 using System.Threading.Tasks;
-using UnityEngine;
+using BattleArena.Ports;
 namespace BattleArena.Online
 {
 
@@ -14,61 +12,23 @@ namespace BattleArena.Online
         [Serializable] sealed class GuildRequest { public string name, description,region; public int badgeBackground,badgeEmblem,entryType,minFame; }
         [Serializable] sealed class AdmissionDecision { public bool accept; }
         [Serializable] sealed class GuildMessageInput { public string requestId,text; }
-        [Serializable] sealed class Failure { public string code, message; }
 
-        readonly HttpClient http;
+        readonly IGameServiceConnection service;
         readonly string credential;
         string token;
         public bool HasIdentity => !string.IsNullOrEmpty(token);
 
-        public LocalGuildClient(string directory) : this(directory,DefaultPort()) {}
-
-        static int DefaultPort()
+        // The guest credential lives in the profile folder; the transport comes from the container.
+        public LocalGuildClient(string directory, IGameServiceConnection service)
         {
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-            var args=Environment.GetCommandLineArgs();
-            int profile=Array.IndexOf(args,"-arena-verification-profile");
-            int option=Array.IndexOf(args,"-arena-service-port");
-            if (profile>=0 && profile+1<args.Length && Guid.TryParse(args[profile+1],out _) &&
-                option>=0 && option+1<args.Length && int.TryParse(args[option+1],out int port))
-                return port;
-#endif
-            return 5184;
-        }
-
-        internal LocalGuildClient(string directory,int loopbackPort)
-        {
-            if (loopbackPort < 1 || loopbackPort > 65535) throw new ArgumentOutOfRangeException(nameof(loopbackPort));
+            this.service = service ?? throw new ArgumentNullException(nameof(service));
             Directory.CreateDirectory(directory);
             credential = Path.Combine(directory, "guild-guest.key");
             if (File.Exists(credential)) token = File.ReadAllText(credential).Trim();
-            http = new HttpClient(new HttpClientHandler { UseProxy = false })
-            {
-                BaseAddress = new Uri($"http://127.0.0.1:{loopbackPort}/api/"),
-                Timeout = TimeSpan.FromSeconds(6)
-            };
         }
 
-        async Task<T> Send<T>(HttpMethod method, string path, object payload = null) where T : class
-        {
-            using (var request = new HttpRequestMessage(method, path))
-            {
-                if (HasIdentity) request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
-                if (payload != null) request.Content = new StringContent(JsonUtility.ToJson(payload), Encoding.UTF8, "application/json");
-                using (var response = await http.SendAsync(request))
-                {
-                    string text = await response.Content.ReadAsStringAsync();
-                    if (!response.IsSuccessStatusCode)
-                    {
-                        Failure error = null;
-                        try { error = JsonUtility.FromJson<Failure>(text); }
-                        catch (ArgumentException) { }
-                        throw new GuildServiceFailure(error?.code, error?.message ?? $"Ошибка сервиса ({(int)response.StatusCode}).");
-                    }
-                    return JsonUtility.FromJson<T>(text) ?? throw new InvalidDataException("Пустой ответ сервиса гильдий.");
-                }
-            }
-        }
+        Task<T> Send<T>(HttpMethod method, string path, object payload = null) where T : class =>
+            service.Send<T>(method.Method, path, payload, HasIdentity ? token : null);
 
         public async Task<GuestIdentity> Register(string displayName)
         {
@@ -99,6 +59,7 @@ namespace BattleArena.Online
             HttpMethod.Post,"guilds/"+Uri.EscapeDataString(id)+"/chat",new GuildMessageInput { requestId=requestId,text=text });
         public Task<GuildInfo> Join(string id) => Send<GuildInfo>(HttpMethod.Post,"guilds/"+Uri.EscapeDataString(id)+"/join");
         public Task<GuestIdentity> Leave(string id) => Send<GuestIdentity>(HttpMethod.Post,"guilds/"+Uri.EscapeDataString(id)+"/leave");
-        public void Dispose() => http.Dispose();
+        // The connection belongs to the container; nothing to release here.
+        public void Dispose() { }
     }
 }

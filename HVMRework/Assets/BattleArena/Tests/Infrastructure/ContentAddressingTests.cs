@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace BattleArena.Tests.Infrastructure
 {
-    // Content lives in Addressables under the addresses the code used to pass to Resources.Load.
+    // Content lives in Addressables under the keys the code used for the former Resources folders.
     public sealed class ContentAddressingTests
     {
         [Test]

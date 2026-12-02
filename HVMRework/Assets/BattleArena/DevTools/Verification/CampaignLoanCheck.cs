@@ -43,7 +43,7 @@ namespace BattleArena.Verification
             yield return PressVisibleWindowButton("EpisodeSelectSquad");
             if(checkMode=="campaign-loan-pending")
             {
-                var client=new LocalGuildClient(folder);
+                var client=new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local());
                 var identity=client.Me(); yield return new WaitUntil(()=>identity.IsCompleted);
                 var list=client.CampaignMercenaryOffers(identity.Result.guildId,Saved().teamLevel);
                 yield return new WaitUntil(()=>list.IsCompleted);
@@ -68,7 +68,7 @@ namespace BattleArena.Verification
             var charged=Saved();
             Require(charged.ActiveCampaignHire?.hero.unitId==LoanUnit && charged.ActiveCampaignHire.hero.level==12 &&
                 charged.FieldsMercenary && charged.PendingCampaignHire==null && charged.Hero(LoanUnit)==null,"Missing selected rental");
-            var online=new LocalGuildClient(folder);
+            var online=new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local());
             var me=online.Me(); yield return new WaitUntil(()=>me.IsCompleted);
             var quotes=online.CampaignMercenaryOffers(me.Result.guildId,charged.teamLevel);
             yield return new WaitUntil(()=>quotes.IsCompleted);
@@ -128,7 +128,7 @@ namespace BattleArena.Verification
 
         IEnumerator CampaignLoanMail()
         {
-            var client=new LocalGuildClient(folder);
+            var client=new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local());
             var inbox=client.CampaignMercenaryRewards(); yield return new WaitUntil(()=>inbox.IsCompleted);
             var mail=inbox.Result.rewards.Single(r=>r.unitId==LoanUnit);
             if(checkMode=="campaign-loan-owner-pending")

@@ -32,7 +32,7 @@ namespace BattleArena.Verification
             Application.runInBackground = true;
             bool resume = checkMode == "hydra-finish";
             // All profiles are isolated verification fixtures already enrolled under two distinct guest identities.
-            using var observer = new LocalGuildClient(folder);
+            using var observer = new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local());
             Require(observer.HasIdentity && File.Exists(Path.Combine(folder, "campaign-v1.json")), "Missing prepared guild guest/profile.");
             var me = observer.Me();
             yield return ArenaWait(() => me.IsCompleted, 15);

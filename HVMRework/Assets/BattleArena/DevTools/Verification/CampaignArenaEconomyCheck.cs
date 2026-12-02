@@ -26,7 +26,7 @@ namespace BattleArena.Verification
             yield return AwaitButton("ArenaPrevious");
             Require(ButtonNamed("ArenaPrevious") && ButtonNamed("ArenaMarket"),"Ranked guest has no finished match.");
             NetworkArenaHistory journal;
-            using (var observer=new LocalGuildClient(folder))
+            using (var observer=new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local()))
             {
                 var task=observer.ArenaHistory();
                 yield return ArenaWait(()=>task.IsCompleted,15);

@@ -41,15 +41,18 @@ namespace BattleArena
         internal IProfileLocation profileLocation;
         internal IDocumentFormat<PlayerJourney> journeyFormat;
         internal IClock clock;
+        internal IGameServiceConnection serviceConnection;
 
         // Called by the scene's Zenject SceneContext before Start; the bindings come from the ProjectContext.
         [Inject]
-        internal void Construct(IDocumentStorageFactory storageFactory, IProfileLocation profileLocation, IDocumentFormat<PlayerJourney> journeyFormat, IClock clock)
+        internal void Construct(IDocumentStorageFactory storageFactory, IProfileLocation profileLocation, IDocumentFormat<PlayerJourney> journeyFormat, IClock clock,
+            IGameServiceConnection serviceConnection)
         {
             this.storageFactory = storageFactory;
             this.profileLocation = profileLocation;
             this.journeyFormat = journeyFormat;
             this.clock = clock;
+            this.serviceConnection = serviceConnection;
         }
 
         internal void Start()

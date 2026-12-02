@@ -22,8 +22,9 @@ namespace BattleArena.Online
         public Task<ArenaQueueState> JoinArenaQueue(bool rated = true) =>
             Send<ArenaQueueState>(HttpMethod.Post, rated ? "arena/chest-queue" : "arena/unrated-queue");
         public Task<NetworkArenaChestState> ArenaChests() => Send<NetworkArenaChestState>(HttpMethod.Get,"arena/chests");
-        public Task<NetworkArenaChestState> ReserveSoulChest(int sequence) => Send<NetworkArenaChestState>(HttpMethod.Post,
-            "arena/soul-chests/"+sequence+"/reserve",new SoulReservation { utcOffsetMinutes=(int)DateTimeOffset.Now.Offset.TotalMinutes });
+        // The reservation carries the player's local UTC offset, taken from the game clock.
+        public Task<NetworkArenaChestState> ReserveSoulChest(int sequence,TimeSpan localOffset) => Send<NetworkArenaChestState>(HttpMethod.Post,
+            "arena/soul-chests/"+sequence+"/reserve",new SoulReservation { utcOffsetMinutes=(int)localOffset.TotalMinutes });
         public Task<NetworkArenaChestState> StartArenaChest(string id) => Send<NetworkArenaChestState>(HttpMethod.Post,"arena/chests/"+Uri.EscapeDataString(id)+"/start");
         public Task<NetworkArenaChestState> ClaimArenaChest(string id) => Send<NetworkArenaChestState>(HttpMethod.Post,"arena/chests/"+Uri.EscapeDataString(id)+"/claim");
         public Task<NetworkArenaChestState> RushArenaChest(string id,ArenaChestRushRequest order) =>

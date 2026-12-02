@@ -61,6 +61,30 @@ namespace GreenT.Modules.Net
                 sprite.name=Path.GetFileName(url);
                 return sprite;
             },cancellationToken);
+        // Sends any method with an optional JSON body. The server's refusals come back as a response with their
+        // status and body; only transport failures (no connection, timeout) throw UnityWebRequestException.
+        public static async UniTask<HttpResponse> Send(string method,string url,string json,IEnumerable<KeyValuePair<string,string>> headers=null,
+            int timeoutSeconds=40,CancellationToken cancellationToken=default)
+        {
+            await UniTask.SwitchToMainThread(cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+            using var request=new UnityWebRequest(url,method) { downloadHandler=new DownloadHandlerBuffer(), timeout=timeoutSeconds };
+            if(json!=null)
+            {
+                request.uploadHandler=new UploadHandlerRaw(Encoding.UTF8.GetBytes(json));
+                request.SetRequestHeader("Content-Type","application/json");
+            }
+            if(headers!=null) foreach(var header in headers) request.SetRequestHeader(header.Key,header.Value);
+            var operation=request.SendWebRequest();
+            try { while(!operation.isDone) await UniTask.Yield(cancellationToken); }
+            catch(OperationCanceledException)
+            {
+                if(!request.isDone) request.Abort();
+                throw;
+            }
+            if(request.result==UnityWebRequest.Result.ConnectionError) throw new UnityWebRequestException(request);
+            return new HttpResponse(request.responseCode,request.downloadHandler.text);
+        }
         static async UniTask<T> Send<T>(Func<UnityWebRequest> create,Func<UnityWebRequest,T> read,CancellationToken cancellationToken)
         {
             await UniTask.SwitchToMainThread(cancellationToken);

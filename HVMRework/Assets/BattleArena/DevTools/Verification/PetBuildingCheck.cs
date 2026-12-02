@@ -45,7 +45,7 @@ namespace BattleArena.Verification
 
         static async Task<int> PetCheckLeague(string directory, PlayerJourney profile, bool enroll)
         {
-            using (var client = new LocalGuildClient(directory))
+            using (var client = new LocalGuildClient(directory, BattleArena.Infrastructure.ServiceConnections.Local()))
             {
                 if (enroll)
                 {

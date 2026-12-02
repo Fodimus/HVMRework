@@ -38,6 +38,7 @@ namespace BattleArena.Composition
             Container.Bind<IDocumentStorageFactory>().To<GreenTDocumentStorageFactory>().AsSingle();
             Container.Bind<IDocumentFormat<PlayerJourney>>().To<JourneyFormat>().AsSingle();
             Container.Bind<IProfileLocation>().FromMethod(_ => new CommandLineProfileLocation()).AsSingle();
+            Container.Bind<IGameServiceConnection>().FromMethod(_ => new GreenTGameServiceConnection(GameServiceEndpoint.FromCommandLine())).AsSingle();
 
             LocalizationInstaller.Install(Container, InterfaceLanguage);
             Container.Bind<ILocalization>().To<GreenTLocalization>().AsSingle();

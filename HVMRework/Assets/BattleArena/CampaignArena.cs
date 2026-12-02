@@ -16,7 +16,7 @@ namespace BattleArena
         readonly CampaignGame core;
         internal CampaignArena(CampaignGame core) => this.core = core;
         internal LocalGuildClient onlineClient;
-        internal LocalGuildClient OnlineClient => onlineClient ??= new LocalGuildClient(core.profileLocation.Directory);
+        internal LocalGuildClient OnlineClient => onlineClient ??= new LocalGuildClient(core.profileLocation.Directory, core.serviceConnection);
         internal GuestIdentity arenaGuest;
         internal NetworkArenaHistory arenaHistory;
         internal ArenaTrainingOpponent trainingOpponent;

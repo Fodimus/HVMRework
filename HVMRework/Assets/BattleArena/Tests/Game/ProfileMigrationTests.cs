@@ -41,7 +41,7 @@ namespace BattleArena.Tests.Game
             string saved = File.ReadAllText(Path.Combine(Fixtures, name + ".json"));
             Directory.CreateDirectory(folder);
             File.WriteAllText(Path.Combine(folder, JourneyStore.FileName), saved);
-            var expected = JsonUtility.FromJson<PlayerJourney>(saved);
+            var expected = UnityJson.FromJson<PlayerJourney>(saved);
 
             var store = new JourneyStore(folder, () => throw new AssertionException("The saved profile was not found."),
                 new GreenTDocumentStorageFactory(), new JourneyFormat());
@@ -58,7 +58,7 @@ namespace BattleArena.Tests.Game
                 "Opening a current profile must not rewrite it.");
 
             store.Change(_ => { });
-            Assert.AreEqual(JsonUtility.ToJson(profile), File.ReadAllText(Path.Combine(folder, JourneyStore.FileName)),
+            Assert.AreEqual(UnityJson.ToJson(profile), File.ReadAllText(Path.Combine(folder, JourneyStore.FileName)),
                 "Saving again must write the profile JSON exactly as the previous store did.");
             Assert.AreEqual(saved, File.ReadAllText(Path.Combine(folder, JourneyStore.FileName + ".bak")),
                 "The previous file must become the backup copy.");
@@ -74,8 +74,8 @@ namespace BattleArena.Tests.Game
 
             var profile = new JourneyStore(folder, () => throw new AssertionException("unused"), new GreenTDocumentStorageFactory(), new JourneyFormat()).Load();
 
-            Assert.AreEqual(JsonUtility.FromJson<PlayerJourney>(saved).teamLevel, profile.teamLevel);
-            Assert.AreEqual(JsonUtility.ToJson(profile), File.ReadAllText(Path.Combine(folder, JourneyStore.FileName)),
+            Assert.AreEqual(UnityJson.FromJson<PlayerJourney>(saved).teamLevel, profile.teamLevel);
+            Assert.AreEqual(UnityJson.ToJson(profile), File.ReadAllText(Path.Combine(folder, JourneyStore.FileName)),
                 "The recovered profile is written back as the main file.");
         }
 

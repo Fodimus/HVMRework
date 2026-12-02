@@ -13,7 +13,7 @@ namespace BattleArena.Verification
         {
             yield return PressVisibleWindowButton("CityBuilding6");
             yield return PressVisibleWindowButton("GuildEventsTab");
-            using var observer=new LocalGuildClient(folder);
+            using var observer=new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local());
             var fetch=observer.Hydra();
             yield return ArenaWait(()=>fetch.IsCompleted,15);
             var state=fetch.GetAwaiter().GetResult();

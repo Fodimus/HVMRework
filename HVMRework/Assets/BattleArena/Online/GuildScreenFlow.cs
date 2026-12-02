@@ -71,7 +71,7 @@ namespace BattleArena.Online
             {
                 while(!cancel.IsCancellationRequested)
                 {
-                    await Task.Delay(4000,cancel);
+                    await UniTask.Delay(4000,DelayType.Realtime,cancellationToken:cancel);
                     if(!busy && visible && view.GuildView.IsGuildChatOpen && membership!=null)
                         await LoadChat(membership.id,cancel);
                 }

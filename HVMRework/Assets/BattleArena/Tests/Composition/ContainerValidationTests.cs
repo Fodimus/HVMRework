@@ -14,7 +14,7 @@ namespace BattleArena.Tests.Composition
         static readonly Type[] Ports =
         {
             typeof(IClock), typeof(IDocumentStorageFactory), typeof(IDocumentFormat<BattleArena.Progression.PlayerJourney>),
-            typeof(IProfileLocation), typeof(ILocalization),
+            typeof(IProfileLocation), typeof(ILocalization), typeof(IGameServiceConnection),
             typeof(IAnalytics), typeof(IPlatformServices), typeof(GreenT.Modules.Currency.ICurrencyService),
         };
 
@@ -66,10 +66,12 @@ namespace BattleArena.Tests.Composition
             Assert.IsInstanceOf<InMemoryDocumentStorageFactory>(test.Resolve<IDocumentStorageFactory>());
             Assert.IsInstanceOf<RecordingAnalytics>(test.Resolve<IAnalytics>());
             Assert.IsInstanceOf<FakePlatformServices>(test.Resolve<IPlatformServices>());
+            Assert.IsInstanceOf<ScriptedGameService>(test.Resolve<IGameServiceConnection>());
 
             var production = Compose(EnvironmentKind.Production, false);
             Assert.IsInstanceOf<GreenTDocumentStorageFactory>(production.Resolve<IDocumentStorageFactory>());
             Assert.IsInstanceOf<GreenTClock>(production.Resolve<IClock>());
+            Assert.IsInstanceOf<GreenTGameServiceConnection>(production.Resolve<IGameServiceConnection>());
             Assert.IsFalse(production.Resolve<IPlatformServices>().IsAvailable, "Without Steamworks.NET the platform is the dummy bridge.");
         }
 

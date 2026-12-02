@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Newtonsoft.Json;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -25,7 +26,7 @@ namespace BattleArena.Tests.Architecture
 
         static Dictionary<string, AssemblyDefinition> Definitions() =>
             Directory.GetFiles(Game, "*.asmdef", SearchOption.AllDirectories)
-                .Select(path => JsonUtility.FromJson<AssemblyDefinition>(File.ReadAllText(path)))
+                .Select(path => JsonConvert.DeserializeObject<AssemblyDefinition>(File.ReadAllText(path)))
                 .ToDictionary(definition => definition.name);
 
         [Test]

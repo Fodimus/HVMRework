@@ -11,7 +11,7 @@ using Newtonsoft.Json.Serialization;
 
 // Reads the Unity project's published tables for the replay and coverage tools.
 // "BattleArena/ItemsCatalog" resolves to <root>/**/Content/BattleArena/ItemsCatalog.json; the fighter catalog
-// to Fighters.battlefighters. Like JsonUtility, only public instance fields are deserialized.
+// to Fighters.battlefighters. Like Unity's serializer, only public instance fields are deserialized.
 internal sealed class ToolGameDataSource : IGameDataSource
 {
     private sealed class PublicFields : DefaultContractResolver

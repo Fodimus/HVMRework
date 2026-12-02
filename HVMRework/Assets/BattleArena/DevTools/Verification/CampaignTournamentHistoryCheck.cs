@@ -46,7 +46,7 @@ namespace BattleArena.Verification
             var before = Saved();
             int number = before.enteredTournamentCups.IndexOf(expected.cupId) + 1;
             Require(number > 0 && before.rewardedTournamentCups.Contains(expected.cupId), "Missing original cup receipts.");
-            using (var observer = new LocalGuildClient(folder))
+            using (var observer = new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local()))
             {
                 var state = observer.TournamentState();
                 yield return ArenaWait(() => state.IsCompleted, 12);

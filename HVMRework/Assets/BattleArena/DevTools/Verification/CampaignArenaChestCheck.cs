@@ -47,7 +47,7 @@ namespace BattleArena.Verification
 
         async Task<NetworkArenaChestState> ReadLeagueChestState()
         {
-            using(var observer=new LocalGuildClient(folder)) return await observer.ArenaChests();
+            using(var observer=new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local())) return await observer.ArenaChests();
         }
 
         IEnumerator ArenaSoulScenario()

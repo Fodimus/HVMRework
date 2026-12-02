@@ -145,7 +145,7 @@ namespace BattleArena.Verification
             string localReceipt = Path.Combine(folder, "tournament-result.json");
             var receipt = restore ? JsonUtility.FromJson<TournamentReceipt>(File.ReadAllText(localReceipt)) : new TournamentReceipt
                 { profile = Path.GetFileName(folder), process = System.Diagnostics.Process.GetCurrentProcess().Id };
-            using (var observer = new LocalGuildClient(folder))
+            using (var observer = new LocalGuildClient(folder, BattleArena.Infrastructure.ServiceConnections.Local()))
             {
                 var identity = observer.Me();
                 yield return ArenaWait(() => identity.IsCompleted, 12);
