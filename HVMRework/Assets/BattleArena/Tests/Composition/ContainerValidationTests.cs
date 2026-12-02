@@ -77,9 +77,10 @@ namespace BattleArena.Tests.Composition
         [Test]
         public void EnvironmentsChooseTheirImplementations()
         {
-            Assert.IsInstanceOf<NullAnalytics>(Compose(EnvironmentKind.Production, false).Resolve<IAnalytics>());
-            Assert.IsInstanceOf<LogAnalytics>(Compose(EnvironmentKind.Development, false).Resolve<IAnalytics>());
-            Assert.IsInstanceOf<NullAnalytics>(Compose(EnvironmentKind.Verification, false).Resolve<IAnalytics>());
+            Assert.IsInstanceOf<GreenTAnalytics>(Compose(EnvironmentKind.Production, false).Resolve<IAnalytics>());
+            Assert.IsInstanceOf<SilentAnalyticSender>(Compose(EnvironmentKind.Production, false).Resolve<GreenT.Modules.Analytics.IAnalyticSender<GameAnalyticsEvent>>());
+            Assert.IsInstanceOf<LogAnalyticSender>(Compose(EnvironmentKind.Development, false).Resolve<GreenT.Modules.Analytics.IAnalyticSender<GameAnalyticsEvent>>());
+            Assert.IsInstanceOf<SilentAnalyticSender>(Compose(EnvironmentKind.Verification, false).Resolve<GreenT.Modules.Analytics.IAnalyticSender<GameAnalyticsEvent>>());
 
             var test = Compose(EnvironmentKind.Test, false);
             Assert.IsInstanceOf<FakeClock>(test.Resolve<IClock>());

@@ -5,6 +5,7 @@ using BattleArena.Ports;
 using Cysharp.Threading.Tasks;
 using GreenT.Modules.Addressables;
 using UnityEngine;
+using UnityEngine.Profiling;
 using Debug = UnityEngine.Debug;
 using Object = UnityEngine.Object;
 
@@ -22,7 +23,11 @@ namespace BattleArena.Infrastructure
         {
             this.loader = loader ?? throw new ArgumentNullException(nameof(loader));
             if (Debug.isDebugBuild)
-                Application.quitting += () => Debug.Log($"[Assets] blocking loads={loads} ms={blocking.ElapsedMilliseconds}");
+                Application.quitting += () =>
+                {
+                    Debug.Log($"[Assets] blocking loads={loads} ms={blocking.ElapsedMilliseconds}");
+                    LogMemory();
+                };
         }
 
         public T Load<T>(string address) where T : Object
@@ -43,6 +48,24 @@ namespace BattleArena.Infrastructure
         }
 
         private const double SlowLoadMilliseconds = 15;
+
+        // Development builds: where the memory went at the end of the session, to compare content layouts.
+        private static void LogMemory()
+        {
+            const long mb = 1024 * 1024;
+            long bundles = 0, textures = 0;
+            int bundleCount = 0;
+            foreach (var bundle in AssetBundle.GetAllLoadedAssetBundles())
+            {
+                bundleCount++;
+                bundles += Profiler.GetRuntimeMemorySizeLong(bundle);
+            }
+            foreach (var texture in Resources.FindObjectsOfTypeAll<Texture>()) textures += Profiler.GetRuntimeMemorySizeLong(texture);
+            Debug.Log($"[Memory] allocated={Profiler.GetTotalAllocatedMemoryLong() / mb} reserved={Profiler.GetTotalReservedMemoryLong() / mb} " +
+                      $"monoHeap={Profiler.GetMonoHeapSizeLong() / mb} monoUsed={Profiler.GetMonoUsedSizeLong() / mb} " +
+                      $"graphics={Profiler.GetAllocatedMemoryForGraphicsDriver() / mb} textures={textures / mb} " +
+                      $"bundles={bundleCount} bundleMemory={bundles / mb}");
+        }
 
         public UniTask<T> LoadAsync<T>(string address, CancellationToken cancellationToken) where T : Object =>
             loader.LoadAsync<T>(address, cancellationToken);

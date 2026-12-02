@@ -226,14 +226,14 @@ namespace BattleArena.Tests.Infrastructure
         }
     }
 
-    public sealed class NullAnalyticsContractTests : AnalyticsContract
+    public sealed class SilentGreenTAnalyticsContractTests : AnalyticsContract
     {
-        protected override IAnalytics Create() => new NullAnalytics();
+        protected override IAnalytics Create() => new GreenTAnalytics(new SilentAnalyticSender());
     }
 
-    public sealed class LogAnalyticsContractTests : AnalyticsContract
+    public sealed class LoggedGreenTAnalyticsContractTests : AnalyticsContract
     {
-        protected override IAnalytics Create() => new LogAnalytics();
+        protected override IAnalytics Create() => new GreenTAnalytics(new LogAnalyticSender());
     }
 
     public sealed class RecordingAnalyticsContractTests : AnalyticsContract

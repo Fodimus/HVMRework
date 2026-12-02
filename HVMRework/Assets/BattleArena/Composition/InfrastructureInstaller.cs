@@ -47,8 +47,10 @@ namespace BattleArena.Composition
             Container.Bind<IWallet>().To<GreenTWallet>().AsSingle();
             Container.Bind<IDialogueService>().To<DatesDialogueService>().AsSingle();
 
-            if (environment == EnvironmentKind.Development) Container.Bind<IAnalytics>().To<LogAnalytics>().AsSingle();
-            else Container.Bind<IAnalytics>().To<NullAnalytics>().AsSingle();
+            // GreenT Analytics: development builds log the events, other builds drop them until a key is configured.
+            if (environment == EnvironmentKind.Development) Container.Bind<GreenT.Modules.Analytics.IAnalyticSender<GameAnalyticsEvent>>().To<LogAnalyticSender>().AsSingle();
+            else Container.Bind<GreenT.Modules.Analytics.IAnalyticSender<GameAnalyticsEvent>>().To<SilentAnalyticSender>().AsSingle();
+            Container.Bind<IAnalytics>().To<GreenTAnalytics>().AsSingle();
 
             // Steamworks.NET is not part of the project, so the GreenT dummy bridge stands in for Steam.
             Container.Bind<User>().FromInstance(new User());
