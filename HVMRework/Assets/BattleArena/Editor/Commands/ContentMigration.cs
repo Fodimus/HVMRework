@@ -141,16 +141,23 @@ namespace BattleArena.Editor.Commands
             var bundle = group.GetSchema<BundledAssetGroupSchema>()
                 ?? throw new InvalidOperationException("Group " + name + " has no bundle schema");
             // LZ4: measured no slower than uncompressed bundles and a third of the size (stage 4 decision log).
-            if (bundle.BundleMode != BundledAssetGroupSchema.BundlePackingMode.PackTogether
+            // Interface art loads one asset at a time and synchronously, so each asset gets its own bundle: opening a
+            // folder-sized bundle for its first asset took up to 3.4 s (final measurement). Tables stay together.
+            var mode = BundleModeOf(name);
+            if (bundle.BundleMode != mode
                 || bundle.Compression != BundledAssetGroupSchema.BundleCompressionMode.LZ4 || !bundle.IncludeInBuild)
             {
-                bundle.BundleMode = BundledAssetGroupSchema.BundlePackingMode.PackTogether;
+                bundle.BundleMode = mode;
                 bundle.Compression = BundledAssetGroupSchema.BundleCompressionMode.LZ4;
                 bundle.IncludeInBuild = true;
                 EditorUtility.SetDirty(bundle);
             }
             return group;
         }
+
+        public static BundledAssetGroupSchema.BundlePackingMode BundleModeOf(string group) => group == "Tables"
+            ? BundledAssetGroupSchema.BundlePackingMode.PackTogether
+            : BundledAssetGroupSchema.BundlePackingMode.PackSeparately;
 
         static void Count(Dictionary<string, int> counts, string name) => counts[name] = counts.TryGetValue(name, out var n) ? n + 1 : 1;
     }

@@ -27,14 +27,22 @@ namespace BattleArena.Infrastructure
 
         public T Load<T>(string address) where T : Object
         {
+            var before = blocking.Elapsed;
             blocking.Start();
             try { return loader.Load<T>(address); }
             finally
             {
                 blocking.Stop();
                 loads++;
+                if (Debug.isDebugBuild)
+                {
+                    double ms = (blocking.Elapsed - before).TotalMilliseconds;
+                    if (ms >= SlowLoadMilliseconds) Debug.Log($"[Assets] slow load {address} ({typeof(T).Name}) {ms:F0} ms");
+                }
             }
         }
+
+        private const double SlowLoadMilliseconds = 15;
 
         public UniTask<T> LoadAsync<T>(string address, CancellationToken cancellationToken) where T : Object =>
             loader.LoadAsync<T>(address, cancellationToken);

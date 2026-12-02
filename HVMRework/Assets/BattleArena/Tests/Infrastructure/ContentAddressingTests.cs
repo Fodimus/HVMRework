@@ -29,6 +29,20 @@ namespace BattleArena.Tests.Infrastructure
         }
 
         [Test]
+        public void GroupsUseTheirBundleLayout()
+        {
+            var settings = AddressableAssetSettingsDefaultObject.Settings;
+            var wrong = settings.groups
+                .Where(group => group != null && group.entries.Count > 0)
+                .Select(group => (group.Name, schema: group.GetSchema<UnityEditor.AddressableAssets.Settings.GroupSchemas.BundledAssetGroupSchema>()))
+                .Where(g => g.schema == null || g.schema.BundleMode != ContentMigration.BundleModeOf(g.Name)
+                    || g.schema.Compression != UnityEditor.AddressableAssets.Settings.GroupSchemas.BundledAssetGroupSchema.BundleCompressionMode.LZ4)
+                .Select(g => g.Name)
+                .ToList();
+            Assert.IsEmpty(wrong, "Run ba_addressables_assign: " + string.Join(", ", wrong));
+        }
+
+        [Test]
         public void ResourcesHoldOnlyTheProjectContext()
         {
             var game = Path.Combine(Application.dataPath, "BattleArena");
