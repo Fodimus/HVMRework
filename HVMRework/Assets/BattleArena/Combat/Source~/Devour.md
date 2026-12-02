@@ -11,5 +11,5 @@ The public Russian description for `HeroDemonRobot_atk3` specifies a sword strik
 
 The slot maps damage growth to `base_value` and healing growth to `script_arg1` with the localization key `recovery_hero_health`. A killing hit also counts as an enemy hit. The healing does not depend on the amount of damage dealt to that enemy.
 
-Source rows are in the archive’s `game-tables/live-balance/skills.json`, `skill_slots.json`, and `localization-ru.json`. The Unity import preserves the rows in `Fighters.battlefighters` and the base rig marker in `Combat/Resources/BattleArena/CombatTimings.json`.
+Source rows are in the archive’s `game-tables/live-balance/skills.json`, `skill_slots.json`, and `localization-ru.json`. The Unity import preserves the rows in `Fighters.battlefighters` and the base rig marker in `Combat/Content/BattleArena/CombatTimings.json`.
 
