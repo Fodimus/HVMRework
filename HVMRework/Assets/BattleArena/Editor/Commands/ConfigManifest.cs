@@ -22,6 +22,7 @@ namespace BattleArena.Editor.Commands
         {
             ("BattleArena/Presentation/", "Presentation"),
             ("BattleArena/Audio/", "Audio"),
+            ("BattleArena/Localization/", "Localization"),
         };
 
         static readonly Dictionary<string, string> Categories = new Dictionary<string, string>(StringComparer.Ordinal)

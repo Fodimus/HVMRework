@@ -15,18 +15,35 @@ Battle Arena — командная RPG. Этот репозиторий объ�
 
 ### Сборка Windows через Unity CLI
 
-Когда редактор открыл проект и закончил импорт, из корня репозитория можно собрать обычный Windows Player. Команда использует пакет Pipeline из манифеста проекта. Выходная папка `Builds/` исключена из Git. [Манифест пакетов](HVMRework/Packages/manifest.json)
+Сборку выполняют методы `BattleArena.Editor.Builds.PlayerBuilds`: сначала они собирают содержимое Addressables, затем Player со сценой `Campaign`. Выходная папка `Builds/` исключена из Git. [Методы сборки](HVMRework/Assets/BattleArena/Editor/Commands/PlayerBuilds.cs)
+
+Релизная сборка (без сценариев проверки `DevTools`):
 
 ```powershell
-$unityProject = (Resolve-Path ./HVMRework).Path
-$playerPath = Join-Path (Get-Location) 'Builds/BattleArena-Windows-x64/BattleArena.exe'
-unity command build run --project-path $unityProject --target StandaloneWindows64 --scenes '["Assets/Scenes/Campaign.unity"]' --output-path $playerPath --confirm true
+unity build HVMRework --target StandaloneWindows64 --execute-method BattleArena.Editor.Builds.PlayerBuilds.WindowsRelease --output-path Builds/BattleArena-Windows-x64
+```
+
+Сборка для разработки и проверок в Player (`Tools/run_verification.ps1`):
+
+```powershell
+unity build HVMRework --target StandaloneWindows64 --execute-method BattleArena.Editor.Builds.PlayerBuilds.WindowsDevelopment --output-path Builds/BattleArena-Windows-x64-Development
+```
+
+Тесты:
+
+```powershell
+unity test HVMRework --mode EditMode
+```
+
+```powershell
+unity test HVMRework --mode PlayMode
 ```
 
 ## Путеводитель по документации
 
 | Что нужно узнать | Где читать |
 | --- | --- |
+| Как устроен код: сборки, порты, внедрение зависимостей | [Архитектура сборок](<HVMRework/Docs/Архитектура сборок.md>) · [Как добавить фичу](<HVMRework/Docs/Как добавить фичу.md>) · [План рефакторинга](<HVMRework/Docs/Цели/Рефакторинг архитектуры.md>) |
 | Как устроен перенос и какие экраны проверены в игре | [Объём переноса](<HVMRework/Docs/Объём переноса.md>) · [Интерфейс и архитектура](<HVMRework/Docs/Покрытие интерфейса.md#архитектура-переноса>) · [Первый эпизод, видео и журнал прохождения](<HVMRework/Docs/Наблюдения/Первый эпизод/Первый эпизод.md>) |
 | Какие герои и противники есть в игре, каковы их характеристики и способности | [Иллюстрированный справочник героев и противников, PDF](<BattleArenaRPG-184531/output/pdf/Battle Arena — герои и противники.pdf>) · [Баланс героев, Excel](<BattleArenaRPG-184531/Баланс героев Battle Arena.xlsx>) · [Извлечённые таблицы баланса](BattleArenaRPG-184531/game-tables/live-balance/) |
 | Как рассчитывается бой и какие эффекты навыков реализованы | [Боевые навыки](<HVMRework/Docs/Боевые навыки.md>) · [Покрытие назначений навыков](<HVMRework/Docs/Покрытие назначений навыков.md>) · [Критические удары](<HVMRework/Docs/Критические удары.md>) |
@@ -38,9 +55,9 @@ unity command build run --project-path $unityProject --target StandaloneWindows6
 
 ## Где вносить изменения
 
-- **Игра.** В `Assets/BattleArena/` код сгруппирован по игровым системам. Интерфейс находится в `Presentation/`, данные профиля и правила прогрессии — в `Progression/`. Данные кампании, диалогов и городских событий загружаются из ресурсов. [Игровые модули](HVMRework/Assets/BattleArena/) · [Ресурсы](HVMRework/Assets/BattleArena/Content/BattleArena/)
+- **Игра.** Код разделён на сборки: бой и правила — `Domain/`, порты и сценарии профиля — `Application/`, адаптеры модулей GreenT — `Infrastructure/`, привязки Zenject — `Composition/`, экраны — `BattleArena.Game` (`CampaignScene`, `CampaignCanvas` и компоненты в папках игровых систем). Таблицы и арт лежат в `Content/` и загружаются через ConfigTools и Addressables. [Архитектура сборок](<HVMRework/Docs/Архитектура сборок.md>) · [Игровые модули](HVMRework/Assets/BattleArena/) · [Содержимое](HVMRework/Assets/BattleArena/Content/BattleArena/)
 - **Сетевая часть.** `GuildService` обслуживает гостевые профили и сетевые режимы. Проект `CombatSimulation` подключает общий боевой код из Unity-проекта. [Служба](HVMRework/Server/GuildService/) · [Состав боевой библиотеки](HVMRework/Server/CombatSimulation/CombatSimulation.csproj)
-- **Инструменты и проверки.** Импортёры готовят игровые ресурсы, а диагностический Player проверяет действия через интерфейс и сохранение прогресса. [Инструменты](HVMRework/Tools/) · [Проверки в Player](HVMRework/Assets/BattleArena/Verification/) · [Подготовка исходных материалов](BattleArenaRPG-184531/recovery-tools/)
+- **Инструменты и проверки.** Импортёры готовят игровые ресурсы, а диагностический Player проверяет действия через интерфейс и сохранение прогресса. [Инструменты](HVMRework/Tools/) · [Проверки в Player](HVMRework/Assets/BattleArena/DevTools/Verification/) · [Подготовка исходных материалов](BattleArenaRPG-184531/recovery-tools/)
 
 ## Ресурсы и Git
 

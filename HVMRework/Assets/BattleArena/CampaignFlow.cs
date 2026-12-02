@@ -28,7 +28,17 @@ namespace BattleArena
             core.view.CampaignMenuView.ShowResult(new ResultPage { StageName = core.stage?.DisplayName ?? "Кампания",
                 Summary = error.Message, Reward = "", CanContinue = false });
         }
-        internal string ProfileText() => $"Отряд · ур. {core.progress.Profile.teamLevel}    Золото {core.progress.Profile.coins}    Энергия {core.progress.Profile.energy}";
+        // The top bar reads the balances from the wallet (GreenT Currency) after publishing the profile's values,
+        // and its wording from the localization dictionary.
+        internal string ProfileText()
+        {
+            var profile = core.progress.Profile;
+            core.wallet.Publish(Currencies.Gold, profile.coins);
+            core.wallet.Publish(Currencies.Gems, profile.gems);
+            core.wallet.Publish(Currencies.Energy, profile.energy);
+            var format = core.localization.TryGet("hud.profile", out var text) ? text : "Отряд · ур. {0}    Золото {1}    Энергия {2}";
+            return string.Format(format, profile.teamLevel, core.wallet.Balance(Currencies.Gold), core.wallet.Balance(Currencies.Energy));
+        }
         internal void ShowCampaign()
         {
             core.CampaignItemSourceScreen.sourceBattleStage = 0;

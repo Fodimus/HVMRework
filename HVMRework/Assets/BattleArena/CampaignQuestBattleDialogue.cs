@@ -18,7 +18,7 @@ namespace BattleArena
                 var player=core.progress.Profile;
                 if (player.attempt?.Kind!=StageAttemptKind.Campaign || core.stage?.Id!=player.attempt.stageId ||
                     (!player.introductoryBattleWon && !player.completedStages.Contains(1))) return null;
-                var next=CampaignDialogueCatalog.Load().Next(player.completedStages);
+                var next=core.dialogues.NextBattleDialogue(player.completedStages);
                 return next!=null && next.StageId==core.stage.Id && player.attempt.questDialogueLinesRead<next.Lines.Length
                     ? next : null;
             }

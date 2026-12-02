@@ -7,14 +7,14 @@ namespace GreenT.Modules.Currency
     /// </summary>
     public interface ICurrencyService
     {
-        bool IsEnough(string currencyId, int amount);
-        bool TrySpend(string currencyId, int amount);
-        void Add(string currencyId, int amount);
-        void Set(string currencyId, int amount);
-        int GetBalance(string currencyId);
+        bool IsEnough(string currencyId, long amount);
+        bool TrySpend(string currencyId, long amount);
+        void Add(string currencyId, long amount);
+        void Set(string currencyId, long amount);
+        long GetBalance(string currencyId);
         bool HasCurrency(string currencyId);
-        IDisposable SubscribeBalance(string currencyId, Action<int> callback, bool notifyImmediately = true);
-        IDisposable OnSpend(string currencyId, Action<int> callback);
-        IDisposable OnAdd(string currencyId, Action<int> callback);
+        IDisposable SubscribeBalance(string currencyId, Action<long> callback, bool notifyImmediately = true);
+        IDisposable OnSpend(string currencyId, Action<long> callback);
+        IDisposable OnAdd(string currencyId, Action<long> callback);
     }
 }

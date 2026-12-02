@@ -24,21 +24,21 @@ namespace GreenT.Modules.Currency
     public sealed class CurrencyContainer
     {
         public string Id { get; }
-        public int Balance { get; private set; }
+        public long Balance { get; private set; }
 
-        public event Action<int> BalanceChanged;
-        public event Action<int> Spent;
-        public event Action<int> Added;
+        public event Action<long> BalanceChanged;
+        public event Action<long> Spent;
+        public event Action<long> Added;
 
-        public CurrencyContainer(string id, int initialBalance = 0)
+        public CurrencyContainer(string id, long initialBalance = 0)
         {
             Id = id ?? throw new ArgumentNullException(nameof(id));
             Balance = Math.Max(0, initialBalance);
         }
 
-        public bool IsEnough(int amount) => amount >= 0 && Balance >= amount;
+        public bool IsEnough(long amount) => amount >= 0 && Balance >= amount;
 
-        public bool TrySpend(int amount)
+        public bool TrySpend(long amount)
         {
             if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
             if (Balance < amount) return false;
@@ -49,7 +49,7 @@ namespace GreenT.Modules.Currency
             return true;
         }
 
-        public void Add(int amount)
+        public void Add(long amount)
         {
             if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
             if (amount == 0) return;
@@ -59,16 +59,16 @@ namespace GreenT.Modules.Currency
             Added?.Invoke(amount);
         }
 
-        public void Set(int amount)
+        public void Set(long amount)
         {
-            int clamped = Math.Max(0, amount);
+            long clamped = Math.Max(0, amount);
             if (Balance == clamped) return;
 
             Balance = clamped;
             BalanceChanged?.Invoke(Balance);
         }
 
-        public IDisposable SubscribeBalance(Action<int> callback, bool notifyImmediately = true)
+        public IDisposable SubscribeBalance(Action<long> callback, bool notifyImmediately = true)
         {
             if (callback == null) throw new ArgumentNullException(nameof(callback));
             BalanceChanged += callback;
@@ -76,14 +76,14 @@ namespace GreenT.Modules.Currency
             return new ActionSubscription(() => BalanceChanged -= callback);
         }
 
-        public IDisposable SubscribeOnSpend(Action<int> callback)
+        public IDisposable SubscribeOnSpend(Action<long> callback)
         {
             if (callback == null) throw new ArgumentNullException(nameof(callback));
             Spent += callback;
             return new ActionSubscription(() => Spent -= callback);
         }
 
-        public IDisposable SubscribeOnAdd(Action<int> callback)
+        public IDisposable SubscribeOnAdd(Action<long> callback)
         {
             if (callback == null) throw new ArgumentNullException(nameof(callback));
             Added += callback;

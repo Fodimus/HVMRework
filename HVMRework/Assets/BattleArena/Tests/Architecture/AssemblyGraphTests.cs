@@ -59,8 +59,8 @@ namespace BattleArena.Tests.Architecture
         {
             ["BattleArena.Domain"] = new string[0],
             ["BattleArena.Application"] = new[] { "BattleArena.Domain", "UniTask" },
-            ["BattleArena.Infrastructure"] = new[] { "BattleArena.Domain", "BattleArena.Application", "UniTask", "GreenT.Modules", "GreenT.Modules.Steam" },
-            ["BattleArena.Testing"] = new[] { "BattleArena.Domain", "BattleArena.Application", "Zenject" },
+            ["BattleArena.Infrastructure"] = new[] { "BattleArena.Domain", "BattleArena.Application", "UniTask", "GreenT.Modules", "GreenT.Modules.Dates", "GreenT.Modules.Steam" },
+            ["BattleArena.Testing"] = new[] { "BattleArena.Domain", "BattleArena.Application", "UniTask", "Zenject" },
             ["BattleArena.Presentation.Core"] = new[] { "BattleArena.Application", "UniTask", "UnityEngine.UI" },
             ["BattleArena.Composition"] = new[] { "BattleArena.Domain", "BattleArena.Application", "BattleArena.Infrastructure", "Zenject", "UniTask", "GreenT.Modules", "GreenT.Modules.Steam" },
             ["BattleArena.Game"] = new[] { "BattleArena.Domain", "BattleArena.Application", "BattleArena.Presentation.Core", "Zenject", "UniTask", "DOTween.Modules", "UnityEngine.UI", "Unity.InputSystem" },

@@ -46,6 +46,7 @@ namespace BattleArena
                 core.settling = false;
                 core.message = "";
                 core.current = CampaignScreen.Battle;
+                core.analytics.Track("battle_started", new Dictionary<string, object> { ["stage"] = core.stage.Id, ["kind"] = ticket.Kind.ToString() });
                 core.CampaignFirstEpisodeBattle.ResetEpisodePresentation();
                 DrawBattle();
             }
@@ -318,6 +319,7 @@ namespace BattleArena
             core.settling = true;
             core.battle.EventRaised -= OnBattleEvent;
             bool won = core.battle.Status == BattleStatus.Victory;
+            core.analytics.Track("battle_finished", new Dictionary<string, object> { ["stage"] = core.stage?.Id ?? 0, ["won"] = won });
             try
             {
                 if (core.CampaignGuildHydra.fightingHydra != null) { core.CampaignGuildHydra.ConcludeHydraFight(); return; }
@@ -328,6 +330,8 @@ namespace BattleArena
                 if (core.progress.Profile.attempt?.Kind == StageAttemptKind.GuardianIsland) { core.CampaignGuardians.ConcludeGuardian(won); return; }
                 int surviving = core.battle.Heroes.Count(f => !f.IsSummon && f.IsAlive);
                 var award = core.progress.Finish(core.stage, core.attemptToken, won, surviving);
+                if (won) core.analytics.Track("stage_completed", new Dictionary<string, object> { ["stage"] = core.stage.Id });
+                foreach (var achievement in ProgressAchievements.Earned(core.progress.Profile)) core.platform.UnlockAchievement(achievement);
                 if (won && core.rewardSound) core.sound.PlayOneShot(core.rewardSound, .5f);
                 core.current = CampaignScreen.Result;
                 core.CampaignFirstEpisode.ShowCampaignStageResult(award,won);

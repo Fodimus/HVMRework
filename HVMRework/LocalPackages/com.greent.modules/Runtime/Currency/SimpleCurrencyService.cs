@@ -15,7 +15,7 @@ namespace GreenT.Modules.Currency
         public IReadOnlyDictionary<string, CurrencyContainer> Containers => _containers;
         public IReadOnlyDictionary<string, RestorableCurrencyContainer> Restorables => _restorables;
 
-        public CurrencyContainer Register(string currencyId, int initialBalance = 0)
+        public CurrencyContainer Register(string currencyId, long initialBalance = 0)
         {
             if (_containers.TryGetValue(currencyId, out var existing))
             {
@@ -43,36 +43,36 @@ namespace GreenT.Modules.Currency
         public bool TryGetRestorable(string currencyId, out RestorableCurrencyContainer restorable)
             => _restorables.TryGetValue(currencyId, out restorable);
 
-        public bool IsEnough(string currencyId, int amount)
+        public bool IsEnough(string currencyId, long amount)
             => TryGet(currencyId, out var c) && c.IsEnough(amount);
 
-        public bool TrySpend(string currencyId, int amount)
+        public bool TrySpend(string currencyId, long amount)
             => TryGet(currencyId, out var c) && c.TrySpend(amount);
 
-        public void Add(string currencyId, int amount)
+        public void Add(string currencyId, long amount)
         {
             if (TryGet(currencyId, out var c))
                 c.Add(amount);
         }
 
-        public void Set(string currencyId, int amount)
+        public void Set(string currencyId, long amount)
         {
             if (TryGet(currencyId, out var c))
                 c.Set(amount);
         }
 
-        public int GetBalance(string currencyId)
+        public long GetBalance(string currencyId)
             => TryGet(currencyId, out var c) ? c.Balance : 0;
 
         public bool HasCurrency(string currencyId) => _containers.ContainsKey(currencyId);
 
-        public IDisposable SubscribeBalance(string currencyId, Action<int> callback, bool notifyImmediately = true)
+        public IDisposable SubscribeBalance(string currencyId, Action<long> callback, bool notifyImmediately = true)
             => TryGet(currencyId, out var c) ? c.SubscribeBalance(callback, notifyImmediately) : null;
 
-        public IDisposable OnSpend(string currencyId, Action<int> callback)
+        public IDisposable OnSpend(string currencyId, Action<long> callback)
             => TryGet(currencyId, out var c) ? c.SubscribeOnSpend(callback) : null;
 
-        public IDisposable OnAdd(string currencyId, Action<int> callback)
+        public IDisposable OnAdd(string currencyId, Action<long> callback)
             => TryGet(currencyId, out var c) ? c.SubscribeOnAdd(callback) : null;
 
         private bool TryGet(string currencyId, out CurrencyContainer container)

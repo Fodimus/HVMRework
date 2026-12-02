@@ -42,6 +42,11 @@ namespace BattleArena
         internal IDocumentFormat<PlayerJourney> journeyFormat;
         internal IClock clock;
         internal IGameServiceConnection serviceConnection;
+        internal IAnalytics analytics;
+        internal IPlatformServices platform;
+        internal IWallet wallet;
+        internal IDialogueService dialogues;
+        internal ILocalization localization;
 
 
 
@@ -125,13 +130,19 @@ internal CampaignBossViewComponent campaignBossViewComponentComponent;
         // Called by the scene's Zenject SceneContext before Start; the bindings come from the ProjectContext.
         [Inject]
         internal void Construct(IDocumentStorageFactory storageFactory, IProfileLocation profileLocation, IDocumentFormat<PlayerJourney> journeyFormat, IClock clock,
-            IGameServiceConnection serviceConnection)
+            IGameServiceConnection serviceConnection, IAnalytics analytics, IPlatformServices platform, IWallet wallet,
+            IDialogueService dialogues, ILocalization localization)
         {
             this.storageFactory = storageFactory;
             this.profileLocation = profileLocation;
             this.journeyFormat = journeyFormat;
             this.clock = clock;
             this.serviceConnection = serviceConnection;
+            this.analytics = analytics;
+            this.platform = platform;
+            this.wallet = wallet;
+            this.dialogues = dialogues;
+            this.localization = localization;
         }
 
         internal void Start()

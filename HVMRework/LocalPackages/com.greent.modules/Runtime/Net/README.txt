@@ -26,22 +26,28 @@ Net/
 ## Основные классы
 
 ### HttpRequestExecutor (static)
-Выполняет HTTP запросы через UnityWebRequest + UniRx.
+Выполняет HTTP запросы через UnityWebRequest и UniTask (с CancellationToken).
 
 **Методы:**
 ```csharp
-// POST JSON запросы
-IObservable<string> PostJSONRequest(string url, string jsonStr)
-IObservable<string> PostRequest(string url, IDictionary<string, string> fields)
-IObservable<T> PostRequest<T>(string url, IDictionary<string, string> fields)
+// Любой метод (GET, POST, PUT, DELETE) с необязательным JSON-телом и заголовками.
+// Ответы сервера с любым статусом (включая 4xx/5xx) возвращаются как HttpResponse (StatusCode, Text, IsSuccess);
+// UnityWebRequestException бросается только при сбое транспорта (нет соединения, таймаут).
+UniTask<HttpResponse> Send(string method, string url, string json, IEnumerable<KeyValuePair<string,string>> headers = null,
+    int timeoutSeconds = 40, CancellationToken cancellationToken = default)
 
-// GET запросы
-IObservable<string> GetRequest(string url, bool cached = false, ...)
-IObservable<T> GetRequest<T>(string url, bool cached = false, ...)
-IObservable<IEnumerable<T>> GetCollectionFromRequest<T>(string url, ...)
+// POST JSON / форма
+UniTask<string> PostJSONRequest(string url, string json, CancellationToken cancellationToken)
+UniTask<string> PostRequest(string url, IDictionary<string, string> fields, CancellationToken cancellationToken)
+UniTask<T> PostRequest<T>(string url, IDictionary<string, string> fields, CancellationToken cancellationToken)
+
+// GET
+UniTask<string> GetRequest(string url, bool cached = false, IEnumerable<KeyValuePair<string,string>> headers = null, CancellationToken cancellationToken = default)
+UniTask<T> GetRequest<T>(string url, bool cached = false, ...)
+UniTask<IEnumerable<T>> GetCollectionFromRequest<T>(string url, ...)
 
 // Sprite загрузка
-IObservable<Sprite> GetSprite(string url)
+UniTask<Sprite> GetSprite(string url, CancellationToken cancellationToken)
 ```
 
 ### PostJsonRequest<TResponse> / PostObjectJsonRequest<TResponse>

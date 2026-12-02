@@ -44,6 +44,8 @@ namespace BattleArena.Composition
             Container.Bind<ILocalization>().To<GreenTLocalization>().AsSingle();
 
             CurrencyInstaller.Install(Container);
+            Container.Bind<IWallet>().To<GreenTWallet>().AsSingle();
+            Container.Bind<IDialogueService>().To<DatesDialogueService>().AsSingle();
 
             if (environment == EnvironmentKind.Development) Container.Bind<IAnalytics>().To<LogAnalytics>().AsSingle();
             else Container.Bind<IAnalytics>().To<NullAnalytics>().AsSingle();

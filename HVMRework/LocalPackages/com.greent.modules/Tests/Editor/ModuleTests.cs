@@ -118,7 +118,7 @@ namespace GreenT.Modules.Tests
         {
             var service = new SimpleCurrencyService();
             service.Register("gold", 10);
-            var seen = new List<int>();
+            var seen = new List<long>();
             using (service.SubscribeBalance("gold", seen.Add))
             {
                 Assert.IsTrue(service.TrySpend("gold", 4));

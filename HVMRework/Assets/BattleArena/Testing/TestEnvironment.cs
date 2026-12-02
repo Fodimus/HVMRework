@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
 using BattleArena.Ports;
+using BattleArena.Progression;
+using BattleArena.Tables;
 using Zenject;
 
 namespace BattleArena.Testing
@@ -17,6 +20,12 @@ namespace BattleArena.Testing
             container.Rebind<IAnalytics>().To<RecordingAnalytics>().AsSingle();
             container.Rebind<IPlatformServices>().To<FakePlatformServices>().AsSingle();
             container.Rebind<IGameServiceConnection>().To<ScriptedGameService>().AsSingle();
+            container.Rebind<IAssetProvider>().To<InMemoryAssetProvider>().AsSingle();
+            container.Rebind<IGameDataSource>().To<DictionaryGameDataSource>().AsSingle();
+            container.Rebind<IDocumentFormat<PlayerJourney>>().To<JsonNetJourneyFormat>().AsSingle();
+            container.Rebind<ILocalization>().FromInstance(new DictionaryLocalization("ru", new Dictionary<string, string>()));
+            container.Rebind<IWallet>().To<InMemoryWallet>().AsSingle();
+            container.Rebind<IDialogueService>().FromInstance(new FixedDialogues());
         }
     }
 }

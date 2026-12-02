@@ -84,7 +84,7 @@ namespace GreenT.Modules.Currency
             if (elapsed >= Config.RegenInterval)
             {
                 int ticks = (int)(elapsed / Config.RegenInterval);
-                int toAdd = Mathf.Min(ticks * Config.RegenAmount, Config.MaxAmount - Currency.Balance);
+                long toAdd = Math.Min((long)ticks * Config.RegenAmount, Config.MaxAmount - Currency.Balance);
                 if (toAdd > 0)
                     Currency.Add(toAdd);
 
@@ -153,7 +153,7 @@ namespace GreenT.Modules.Currency
         [Serializable]
         public class RestorableMemento : Memento
         {
-            public int Balance;
+            public long Balance;
             public long LastRegenTimeBinary;
 
             public RestorableMemento(RestorableCurrencyContainer source) : base(source)

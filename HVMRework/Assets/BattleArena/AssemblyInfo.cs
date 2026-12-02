@@ -5,3 +5,4 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("BattleArena.Game.Editor")]
 [assembly: InternalsVisibleTo("BattleArena.Game.Tests")]
 [assembly: InternalsVisibleTo("BattleArena.DevTools")]
+[assembly: InternalsVisibleTo("BattleArena.PlayMode.Tests")]

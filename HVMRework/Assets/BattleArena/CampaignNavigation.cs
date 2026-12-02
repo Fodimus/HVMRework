@@ -143,7 +143,7 @@ namespace BattleArena
         {
             var p=core.progress.Profile;
             var task=p.introductoryBattleWon || p.completedStages.Contains(1)
-                ? CampaignDialogueCatalog.Load().Next(p.completedStages) : null;
+                ? core.dialogues.NextBattleDialogue(p.completedStages) : null;
             return core.campaign.Stages.Select(s=>new StageCard {
                 Id=s.Id, Name=s.DisplayName, Chapter=s.ChapterId, Number=s.StageNumber, ChapterName=s.ChapterName,
                 Difficulty=s.Level, Unlocked=core.progress.IsUnlocked(s), Completed=p.completedStages.Contains(s.Id),
