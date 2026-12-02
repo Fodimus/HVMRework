@@ -14,7 +14,8 @@
 BattleArenaRPG-184531/** -text
 HVMRework/Assets/**/Source~/** -text
 HVMRework/Tools/Source/** -text
-# Записи прохождений и иллюстрированный справочник.
+# Бинарные файлы хранятся в Git LFS: видео, PDF, изображения, анимации .bytes,
+# звук, шрифты, модели и таблицы. Новый тип: git lfs track "*.расширение".
 *.webm filter=lfs diff=lfs merge=lfs -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.pdf filter=lfs diff=lfs merge=lfs -text
