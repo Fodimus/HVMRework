@@ -28,11 +28,9 @@ done
 echo "== 5. Packages in the manifest"
 grep -E '"com\.(modesttree\.zenject|greent\.modules|cysharp\.unitask|unity\.addressables)"' Packages/manifest.json
 
-echo "== 5. GreenT modules behind ports (Infrastructure adapters)"
-for module in Saves ConfigTools Net Currency Localization Analytics Addressables Dates Steam; do
-  files=$(grep -rl "GreenT.Modules.$module\|GreenT.Modules.Configs" Assets/BattleArena/Infrastructure Assets/BattleArena/Composition 2>/dev/null | \
-      grep -l "" | xargs -r grep -l "GreenT.Modules.$module" 2>/dev/null | sed 's|Assets/BattleArena/||' | tr '\n' ' ')
-  echo "$module: $files"
+echo "== 5. GreenT modules behind ports (Infrastructure adapters and installers)"
+for ns in Saves Configs Net Currency Localization Analytics Addressables Dates Steam Time; do
+  echo "$ns: $(grep -rl "GreenT.Modules.$ns" Assets/BattleArena/Infrastructure Assets/BattleArena/Composition --include=*.cs | sed 's|Assets/BattleArena/||' | tr '\n' ' ')"
 done
 
 echo "== 6. Resources size"
