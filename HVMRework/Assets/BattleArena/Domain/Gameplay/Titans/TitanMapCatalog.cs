@@ -1,0 +1,40 @@
+using System;
+using System.Linq;
+using BattleArena.Tables;
+namespace BattleArena.Titans
+{
+    [Serializable] public sealed class TitanMapPoint
+    {
+        public int Id, Opponent, X, Y, OriginX, OriginY;
+        public string Kind;
+    }
+    [Serializable] public sealed class TitanFlag
+    {
+        public string Kind;
+        public int X,Y,Width,Height;
+    }
+    [Serializable] public sealed class TitanPotion { public int ItemId,Experience; }
+    [Serializable] public sealed class TitanMapCatalog
+    {
+        public int Width,Height;
+        public TitanMapPoint[] Home,Points;
+        public TitanFlag[] Markers;
+        public TitanPotion[] Potions;
+        public static TitanMapCatalog Load()
+        {
+            return GameData.Read<TitanMapCatalog>("BattleArena/TitanMaps/Maps");
+        }
+        public TitanFlag Flag(string kind) => Markers.First(m=>m.Kind==kind);
+        public static string TypeName(string kind) => kind switch
+        {
+            "common"=>"Обычный противник", "titans"=>"Титаны", "security"=>"Охрана",
+            "guard"=>"Страж", "double_boss"=>"Двойной босс", "main_boss"=>"Главный босс",
+            _=>throw new ArgumentException(kind)
+        };
+        public static string HomeName(int id) => id switch
+        {
+            1=>"Коллекция титанов", 2=>"Сундуки титанов", 3=>"Карта PvE", 4=>"Инвентарь титанов",
+            5=>"Магазин титанов", 7=>"Арена титанов", _=>throw new ArgumentOutOfRangeException(nameof(id))
+        };
+    }
+}

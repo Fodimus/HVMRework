@@ -1,15 +1,8 @@
 using System;
 using BattleArena.Quests;
 using UnityEngine;
-
 namespace BattleArena.Presentation
 {
-    public sealed class IntroQuestCard
-    {
-        public IntroQuest Quest;
-        public int Progress;
-        public bool Claimed, CanVisitDungeon;
-    }
 
     public sealed partial class CampaignView
     {

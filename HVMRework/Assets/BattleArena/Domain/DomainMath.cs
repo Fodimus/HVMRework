@@ -14,6 +14,7 @@ namespace BattleArena
         public static float Abs(float value) => Math.Abs(value);
         public static int Abs(int value) => Math.Abs(value);
         public static float Round(float value) => (float)Math.Round(value);
+        public static int RoundToInt(float value) => (int)Math.Round(value);
         public static float Sqrt(float value) => (float)Math.Sqrt(value);
         public static float Sign(float value) => value >= 0f ? 1f : -1f;
         public static float Lerp(float a, float b, float t) => a + (b - a) * Clamp01(t);

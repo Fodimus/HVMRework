@@ -23,6 +23,7 @@ namespace BattleArena.Tests.Domain
             foreach (var x in Samples())
             {
                 Assert.AreEqual(Mathf.Round(x), DomainMath.Round(x), "Round " + x);
+                if (Math.Abs(x) < 2e9f) Assert.AreEqual(Mathf.RoundToInt(x), DomainMath.RoundToInt(x), "RoundToInt " + x);
                 Assert.AreEqual(Mathf.Abs(x), DomainMath.Abs(x), "Abs " + x);
                 Assert.AreEqual(Mathf.Sign(x), DomainMath.Sign(x), "Sign " + x);
                 Assert.AreEqual(Mathf.Clamp01(x), DomainMath.Clamp01(x), "Clamp01 " + x);

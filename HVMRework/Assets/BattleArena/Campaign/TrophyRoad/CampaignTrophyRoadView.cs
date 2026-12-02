@@ -1,15 +1,8 @@
 using System;
 using BattleArena.Campaign;
 using UnityEngine;
-
 namespace BattleArena.Presentation
 {
-    public sealed class CampaignTrophyCard
-    {
-        public CampaignTrophyMilestone Milestone;
-        public bool Claimed;
-        public long Balance;
-    }
 
     public sealed partial class CampaignView
     {

@@ -12,7 +12,7 @@ namespace BattleArena.Tests.Game
     public sealed class CatalogLoadingTests
     {
         static IEnumerable<MethodInfo> Loaders() =>
-            new[] { typeof(CampaignGame).Assembly, typeof(FighterCatalog).Assembly }
+            new[] { typeof(CampaignGame).Assembly, typeof(FighterCatalog).Assembly, typeof(BattleArena.Progression.CampaignProgress).Assembly }
                 .SelectMany(assembly => assembly.GetTypes())
                 .Select(type => type.GetMethod("Load", BindingFlags.Public | BindingFlags.Static, null, Type.EmptyTypes, null))
                 .Where(method => method != null && method.ReturnType == method.DeclaringType)

@@ -5,3 +5,5 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("Assembly-CSharp")]
 [assembly: InternalsVisibleTo("Assembly-CSharp-Editor")]
 [assembly: InternalsVisibleTo("BattleArena.Domain.Tests")]
+[assembly: InternalsVisibleTo("BattleArena.Application")]
+[assembly: InternalsVisibleTo("BattleArena.Infrastructure")]

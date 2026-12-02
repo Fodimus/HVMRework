@@ -11,9 +11,9 @@
     <Content Include="../../Assets/BattleArena/Content/BattleArena/ArenaTraining.json" Link="ArenaTraining.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../Assets/BattleArena/Content/BattleArena/Fighters.battlefighters;../../Assets/BattleArena/Combat/Content/BattleArena/CombatTimings.json;../../Assets/BattleArena/Ranks/Content/BattleArena/HeroRankBonuses.json"
              Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Compile Include="../../Assets/BattleArena/Online/GuildRecruitmentRules.cs" Link="GuildRecruitmentRules.cs" />
-    <Compile Include="../../Assets/BattleArena/Online/GuildEntryRules.cs" Link="GuildEntryRules.cs" />
-    <Compile Include="../../Assets/BattleArena/CityEvents/SpaceportTerritories.cs" Link="SpaceportTerritories.cs" />
+    <Compile Include="../../Assets/BattleArena/Domain/Gameplay/Online/GuildRecruitmentRules.cs" Link="GuildRecruitmentRules.cs" />
+    <Compile Include="../../Assets/BattleArena/Domain/Gameplay/Online/GuildEntryRules.cs" Link="GuildEntryRules.cs" />
+    <Compile Include="../../Assets/BattleArena/Domain/Gameplay/CityEvents/SpaceportTerritories.cs" Link="SpaceportTerritories.cs" />
     <Content Include="../../Assets/BattleArena/Content/BattleArena/CityEvents.json" Link="CityEvents.json"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../Assets/BattleArena/Pets/Content/BattleArena/Pets.json" Link="Pets.json"
@@ -24,7 +24,7 @@
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../Assets/BattleArena/Content/BattleArena/EquipmentEnchanting.json" Link="EquipmentEnchanting.json"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Compile Include="../../Assets/BattleArena/Tournaments/LocalCupRules.cs" Link="LocalCupRules.cs" />
+    <Compile Include="../../Assets/BattleArena/Domain/Gameplay/Tournaments/LocalCupRules.cs" Link="LocalCupRules.cs" />
     <Content Include="../../Assets/BattleArena/Content/BattleArena/TournamentCatalog.json" Link="TournamentCatalog.json"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../Assets/BattleArena/Content/BattleArena/GuildBoss.json" Link="GuildBoss.json"

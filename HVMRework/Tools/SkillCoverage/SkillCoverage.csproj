@@ -7,7 +7,7 @@
     <DefineConstants>$(DefineConstants);DEVELOPMENT_BUILD</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(Game)/Domain/**/*.cs" Link="Domain/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(Game)/Domain/**/*.cs" Exclude="$(Game)/Domain/Gameplay/**" Link="Domain/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../../Server/CombatSimulation/FileGameDataSource.cs" Link="FileGameDataSource.cs" />
     <Compile Include="$(Game)/Verification/JokerRuptureCheck.cs" />
     <Compile Include="$(Game)/Verification/CombatSingleLinkCheck.cs" />

@@ -45,7 +45,7 @@ try {
     # The replay checks live with the Unity tests (Assets/BattleArena/Tests/Domain/Replay); the NUnit wrappers stay out.
     $replay = Join-Path $game 'Tests/Domain/Replay'
     $sources = @((Get-ChildItem $replay -File -Filter '*.cs' | Where-Object { $_.Name -notlike '*Tests.cs' }).FullName)
-    $sources += (Get-ChildItem (Join-Path $game 'Domain') -File -Filter '*.cs' -Recurse).FullName
+    $sources += (Get-ChildItem (Join-Path $game 'Domain') -File -Filter '*.cs' -Recurse | Where-Object { $_.FullName -notlike '*\Gameplay\*' }).FullName
     & "$data/NetCoreRuntime/dotnet.exe" "$data/DotNetSdkRoslyn/csc.dll" -nologo -langversion:latest -optimize+ -nostdlib+ -nowarn:0649 "-out:$output" "-r:$json" @references @sources
     if ($LASTEXITCODE) { throw "Ошибка компиляции проверки ($LASTEXITCODE)" }
     & "$data/MonoBleedingEdge/bin/mono.exe" $output $game (Resolve-Path -LiteralPath $Archive).Path "$EventLog" "$MineLog" "$CompanionLog" "$AccuracyLog" "$CriticalLog" "$ResourceLog" "$FactionLog" "$AllianceLog" "$EnchantmentLog" "$TaggedPetAuraLog" "$TaggedPetMatchLog" "$DefensivePetAuraLog" "$DefensivePetMatchLog" "$RavenWoundsLog" "$RavenWoundsMatchLog" "$FactionSkillMatchLog" "$CriticalPetAuraLog" "$UtilityPetAuraLog" "$UtilityPetMatchLog" "$AreaControlMatchLog" "$UltimateInjuryMatchLog" "$UltimateBypassMatchLog" "$EarlyHomingMatchLog"
