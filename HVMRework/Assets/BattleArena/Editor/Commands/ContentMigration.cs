@@ -143,13 +143,23 @@ namespace BattleArena.Editor.Commands
             // LZ4: measured no slower than uncompressed bundles and a third of the size (stage 4 decision log).
             // Interface art loads one asset at a time and synchronously, so each asset gets its own bundle: opening a
             // folder-sized bundle for its first asset took up to 3.4 s (final measurement). Tables stay together.
+            // The game loads by address only: GUIDs and labels in the catalog, long internal ids and readable bundle
+            // names only cost managed memory (the catalog held about 12 MB of the Player's heap, final measurement).
             var mode = BundleModeOf(name);
             if (bundle.BundleMode != mode
-                || bundle.Compression != BundledAssetGroupSchema.BundleCompressionMode.LZ4 || !bundle.IncludeInBuild)
+                || bundle.Compression != BundledAssetGroupSchema.BundleCompressionMode.LZ4 || !bundle.IncludeInBuild
+                || bundle.IncludeGUIDInCatalog || bundle.IncludeLabelsInCatalog || !bundle.IncludeAddressInCatalog
+                || bundle.InternalIdNamingMode != BundledAssetGroupSchema.AssetNamingMode.Dynamic
+                || bundle.BundleNaming != BundledAssetGroupSchema.BundleNamingStyle.OnlyHash)
             {
                 bundle.BundleMode = mode;
                 bundle.Compression = BundledAssetGroupSchema.BundleCompressionMode.LZ4;
                 bundle.IncludeInBuild = true;
+                bundle.IncludeAddressInCatalog = true;
+                bundle.IncludeGUIDInCatalog = false;
+                bundle.IncludeLabelsInCatalog = false;
+                bundle.InternalIdNamingMode = BundledAssetGroupSchema.AssetNamingMode.Dynamic;
+                bundle.BundleNaming = BundledAssetGroupSchema.BundleNamingStyle.OnlyHash;
                 EditorUtility.SetDirty(bundle);
             }
             return group;

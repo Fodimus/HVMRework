@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using BattleArena.Ports;
 using BattleArena.Tables;
 using GreenT.Modules.Configs;
 
@@ -22,6 +23,7 @@ namespace BattleArena.Infrastructure
             var manifest = reader.ReadText(ManifestKey)
                 ?? throw new InvalidOperationException("The game configuration manifest is missing: " + ManifestKey);
             tables = Index(ConfigParser.GetConfigFolder(manifest));
+            MemoryCheckpoints.Log("config-manifest");
         }
 
         public IReadOnlyCollection<string> Keys => tables.Keys;

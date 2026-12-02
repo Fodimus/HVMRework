@@ -143,10 +143,12 @@ internal CampaignBossViewComponent campaignBossViewComponentComponent;
             this.wallet = wallet;
             this.dialogues = dialogues;
             this.localization = localization;
+            MemoryCheckpoints.Log("scene-inject");
         }
 
         internal void Start()
         {
+            MemoryCheckpoints.Log("scene-start");
             view = gameObject.AddComponent<CampaignCanvas>();
             view.clock = clock;
             sound = gameObject.AddComponent<AudioSource>();

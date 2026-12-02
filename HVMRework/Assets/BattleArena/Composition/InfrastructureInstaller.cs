@@ -27,6 +27,7 @@ namespace BattleArena.Composition
             Container.Bind<GreenTClockSource>().To<GreenTSystemClock>().AsSingle();
             Container.Bind<IClock>().To<GreenTClock>().AsSingle();
 
+            MemoryCheckpoints.Log("install-bindings");
             AddressablesInstaller.Install(Container);
             Container.Bind<IAssetProvider>().To<GreenTAssetProvider>().AsSingle();
             Container.Bind<GameAssetsBridge>().AsSingle().NonLazy();
@@ -56,6 +57,7 @@ namespace BattleArena.Composition
             Container.Bind<User>().FromInstance(new User());
             Container.Bind<ISteamBridge>().To<DummySteamBridge>().AsSingle();
             Container.Bind<IPlatformServices>().To<SteamPlatformServices>().AsSingle();
+            MemoryCheckpoints.Log("bindings-installed");
         }
     }
 }

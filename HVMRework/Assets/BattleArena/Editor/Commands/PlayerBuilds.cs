@@ -1,42 +1,31 @@
 using System;
-using System.Linq;
 using UnityEditor;
 using UnityEditor.Build;
+using UnityEditor.Build.Profile;
 using UnityEditor.Build.Reporting;
 
 namespace BattleArena.Editor.Builds
 {
-    // Windows Player builds for the Unity CLI:
-    //   unity build HVMRework --target StandaloneWindows64 --execute-method BattleArena.Editor.Builds.PlayerBuilds.WindowsRelease --output-path <exe>
-    //   unity build HVMRework --target StandaloneWindows64 --execute-method BattleArena.Editor.Builds.PlayerBuilds.WindowsDevelopment --output-path <exe>
-    // The CLI passes --output-path to Unity as -buildOutput. A failed build throws, so the batch Editor exits non-zero.
+    // Windows Player builds. The build profiles (ba_build_profiles) are the source of truth:
+    //   unity build HVMRework --profile "Windows Release" --output-path Builds/BattleArena-Windows-x64/BattleArena.exe
+    //   unity build HVMRework --profile "Windows Development" --output-path Builds/BattleArena-Dev-x64/BattleArena.exe
+    // These methods build the same profiles for callers that use --execute-method; Addressables content is built with
+    // the Player (BuildAddressablesWithPlayerBuild). The CLI passes --output-path as -buildOutput.
     public static class PlayerBuilds
     {
-        public static void WindowsRelease() => Build(BuildOptions.None);
+        public static void WindowsRelease() => Build(BuildProfiles.ReleaseName);
 
         // Development builds compile DEVELOPMENT_BUILD, which keeps the Verification scenarios in the Player.
-        public static void WindowsDevelopment() => Build(BuildOptions.Development);
+        public static void WindowsDevelopment() => Build(BuildProfiles.DevelopmentName);
 
-        static void Build(BuildOptions options)
+        static void Build(string profileName)
         {
             var output = Argument("-buildOutput")
                 ?? throw new InvalidOperationException("Pass the Player path with --output-path.");
-            var scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray();
-            if (scenes.Length == 0)
-                throw new InvalidOperationException("No enabled scenes in Build Settings.");
-
-            // Addressables content first: the Player loads every table and asset from these bundles.
-            UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.BuildPlayerContent(out var content);
-            if (!string.IsNullOrEmpty(content.Error))
-                throw new BuildFailedException("Addressables content build failed: " + content.Error);
-
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerWithProfileOptions
             {
-                scenes = scenes,
+                buildProfile = BuildProfiles.Load(profileName),
                 locationPathName = output,
-                target = BuildTarget.StandaloneWindows64,
-                targetGroup = BuildTargetGroup.Standalone,
-                options = options,
             });
             var summary = report.summary;
             if (summary.result != BuildResult.Succeeded)

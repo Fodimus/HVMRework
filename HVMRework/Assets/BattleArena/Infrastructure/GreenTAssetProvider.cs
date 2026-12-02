@@ -22,6 +22,7 @@ namespace BattleArena.Infrastructure
         public GreenTAssetProvider(AddressableKeyLoader loader)
         {
             this.loader = loader ?? throw new ArgumentNullException(nameof(loader));
+            MemoryCheckpoints.Log("asset-provider");
             if (Debug.isDebugBuild)
                 Application.quitting += () =>
                 {
@@ -39,6 +40,8 @@ namespace BattleArena.Infrastructure
             {
                 blocking.Stop();
                 loads++;
+                if (loads == 1) MemoryCheckpoints.Log("first-asset");
+                if (loads == 100) MemoryCheckpoints.Log("100-assets");
                 if (Debug.isDebugBuild)
                 {
                     double ms = (blocking.Elapsed - before).TotalMilliseconds;
