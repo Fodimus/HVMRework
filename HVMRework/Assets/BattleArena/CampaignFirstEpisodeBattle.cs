@@ -6,61 +6,64 @@ using UnityEngine;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignFirstEpisodeBattle
     {
-        const float WaveHoldSeconds=1.8f, WavePanSeconds=2.1f, WaveFadeSeconds=.26f;
-        bool IsCampaignBattle => current==Screen.Battle && battle!=null && !battle.IsArena && stage!=null &&
-            progress.Profile.attempt?.Kind==StageAttemptKind.Campaign;
-        bool IsFirstEpisodeBattle => IsCampaignBattle && stage.Id==1;
-        int episodeSpeed=1,episodeGold,episodeLoot,episodeKills,dialogLine;
-        bool episodeMuted,episodeVictoryShown,episodeDialoguePending;
-        float travelSeconds,episodeVictorySeconds,episodeRevealSeconds;
-        long episodeThirdWaveTick;
-        bool runningToWave;
 
-        void BindEpisodeBattle()
+        readonly CampaignGame core;
+        internal CampaignFirstEpisodeBattle(CampaignGame core) => this.core = core;
+        internal         const float WaveHoldSeconds=1.8f, WavePanSeconds=2.1f, WaveFadeSeconds=.26f;
+        internal bool IsCampaignBattle => core.current==CampaignGameScreen.Battle && core.battle!=null && !core.battle.IsArena && core.stage!=null &&
+            core.progress.Profile.attempt?.Kind==StageAttemptKind.Campaign;
+        internal bool IsFirstEpisodeBattle => IsCampaignBattle && core.stage.Id==1;
+        internal int episodeSpeed=1,episodeGold,episodeLoot,episodeKills,dialogLine;
+        internal bool episodeMuted,episodeVictoryShown,episodeDialoguePending;
+        internal float travelSeconds,episodeVictorySeconds,episodeRevealSeconds;
+        internal long episodeThirdWaveTick;
+        internal bool runningToWave;
+
+        internal void BindEpisodeBattle()
         {
-            view.EpisodeBattlePart.EpisodePauseRequested+=()=>{
-                if (!IsCampaignBattle || view.EpisodeBattlePart.EpisodeFrozen || travelSeconds>0 || episodeVictoryShown) return;
-                view.EpisodeBattlePart.EpisodeFrozen=true;
-                view.EpisodeModalPart.OpenEpisodePause(battle.Heroes.Select(Card).ToArray(),IsFirstEpisodeBattle && !progress.Profile.introductoryBattleWon
+            core.view.EpisodeBattlePart.EpisodePauseRequested+=()=>{
+                if (!IsCampaignBattle || core.view.EpisodeBattlePart.EpisodeFrozen || travelSeconds>0 || episodeVictoryShown) return;
+                core.view.EpisodeBattlePart.EpisodeFrozen=true;
+                core.view.EpisodeModalPart.OpenEpisodePause(core.battle.Heroes.Select(core.Card).ToArray(),IsFirstEpisodeBattle && !core.progress.Profile.introductoryBattleWon
                     ? null : ()=>
                     {
-                        if(!IsCampaignBattle || !view.EpisodeBattlePart.EpisodeFrozen || settling) return;
-                        view.EpisodeModalPart.CloseEpisodeModal();
-                        view.EpisodeBattlePart.EpisodeFrozen=false;
-                        battle.RetireFromCampaign();
-                        Conclude();
+                        if(!IsCampaignBattle || !core.view.EpisodeBattlePart.EpisodeFrozen || core.settling) return;
+                        core.view.EpisodeModalPart.CloseEpisodeModal();
+                        core.view.EpisodeBattlePart.EpisodeFrozen=false;
+                        core.battle.RetireFromCampaign();
+                        core.Conclude();
                     });
             };
-            view.EpisodeBattlePart.EpisodeResumeRequested+=()=>{
-                if (!IsCampaignBattle || !view.EpisodeBattlePart.EpisodeFrozen || dialogLine!=0) return;
-                view.EpisodeModalPart.CloseEpisodeModal();
-                view.EpisodeBattlePart.EpisodeFrozen=false;
+            core.view.EpisodeBattlePart.EpisodeResumeRequested+=()=>{
+                if (!IsCampaignBattle || !core.view.EpisodeBattlePart.EpisodeFrozen || dialogLine!=0) return;
+                core.view.EpisodeModalPart.CloseEpisodeModal();
+                core.view.EpisodeBattlePart.EpisodeFrozen=false;
             };
-            view.EpisodeBattlePart.EpisodeDialogRequested+=()=>{
+            core.view.EpisodeBattlePart.EpisodeDialogRequested+=()=>{
                 if (!IsFirstEpisodeBattle || dialogLine==0) return;
-                if(dialogLine==1) { dialogLine=2; view.EpisodeModalPart.OpenEpisodeDialog(false); }
-                else { dialogLine=0; view.EpisodeModalPart.CloseEpisodeModal(); view.EpisodeBattlePart.EpisodeFrozen=false; }
+                if(dialogLine==1) { dialogLine=2; core.view.EpisodeModalPart.OpenEpisodeDialog(false); }
+                else { dialogLine=0; core.view.EpisodeModalPart.CloseEpisodeModal(); core.view.EpisodeBattlePart.EpisodeFrozen=false; }
             };
-            view.EpisodeBattlePart.EpisodeSpeedRequested+=()=>{
-                if(!IsCampaignBattle || view.EpisodeBattlePart.EpisodeFrozen) return;
+            core.view.EpisodeBattlePart.EpisodeSpeedRequested+=()=>{
+                if(!IsCampaignBattle || core.view.EpisodeBattlePart.EpisodeFrozen) return;
                 episodeSpeed=episodeSpeed==1?2:1;
-                view.EpisodeBattlePart.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
+                core.view.EpisodeBattlePart.EpisodeSettings(episodeSpeed,core.battle.AutoPartyUltimates,episodeMuted);
             };
-            view.EpisodeBattlePart.EpisodeAutoRequested+=()=>{
-                if(!IsCampaignBattle || view.EpisodeBattlePart.EpisodeFrozen) return;
-                battle.AutoPartyUltimates=!battle.AutoPartyUltimates;
-                view.EpisodeBattlePart.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
+            core.view.EpisodeBattlePart.EpisodeAutoRequested+=()=>{
+                if(!IsCampaignBattle || core.view.EpisodeBattlePart.EpisodeFrozen) return;
+                core.battle.AutoPartyUltimates=!core.battle.AutoPartyUltimates;
+                core.view.EpisodeBattlePart.EpisodeSettings(episodeSpeed,core.battle.AutoPartyUltimates,episodeMuted);
             };
-            view.EpisodeBattlePart.EpisodeSoundRequested+=()=>{
+            core.view.EpisodeBattlePart.EpisodeSoundRequested+=()=>{
                 if(!IsCampaignBattle) return;
-                ToggleCampaignSound();
-                view.EpisodeBattlePart.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
+                core.CampaignFirstEpisode.ToggleCampaignSound();
+                core.view.EpisodeBattlePart.EpisodeSettings(episodeSpeed,core.battle.AutoPartyUltimates,episodeMuted);
             };
         }
 
-        void ResetEpisodePresentation()
+        internal void ResetEpisodePresentation()
         {
             episodeSpeed=1;
             episodeGold=episodeLoot=episodeKills=dialogLine=0;
@@ -68,52 +71,52 @@ namespace BattleArena
             runningToWave=false;
             episodeVictoryShown=false;
             episodeDialoguePending=false;
-            view.EpisodeBattlePart.EpisodeFrozen=false;
+            core.view.EpisodeBattlePart.EpisodeFrozen=false;
         }
 
-        void ObserveEpisode(BattleEvent e)
+        internal void ObserveEpisode(BattleEvent e)
         {
             if(e.Kind==BattleEventKind.Haste && e.Target!=null)
-                view.ActorMotionPart.ShowEpisodeLichHaste(IsAlly(e.Target),SideIndex(e.Target),e.Amount);
+                core.view.ActorMotionPart.ShowEpisodeLichHaste(core.CampaignArena.IsAlly(e.Target),core.SideIndex(e.Target),e.Amount);
             if(e.Kind==BattleEventKind.Death && e.Target!=null)
             {
-                view.ActorMotionPart.ShowFigureDeath(IsAlly(e.Target),SideIndex(e.Target));
+                core.view.ActorMotionPart.ShowFigureDeath(core.CampaignArena.IsAlly(e.Target),core.SideIndex(e.Target));
                 if(!e.Target.IsEnemy || e.Target.IsSummon) return;
-                if(e.Actor!=null && !e.Actor.IsEnemy) view.ActorMotionPart.ShowEpisodeKill(true,SideIndex(e.Actor));
+                if(e.Actor!=null && !e.Actor.IsEnemy) core.view.ActorMotionPart.ShowEpisodeKill(true,core.SideIndex(e.Actor));
                 episodeKills++;
-                if(IsFirstEpisodeBattle && !progress.Profile.introductoryBattleWon)
+                if(IsFirstEpisodeBattle && !core.progress.Profile.introductoryBattleWon)
                 {
                     episodeGold+=100;
-                    episodeLoot=Math.Min(episodeKills,stage.FirstRewards.Count(r=>r.Type==1 && r.Amount>0));
+                    episodeLoot=Math.Min(episodeKills,core.stage.FirstRewards.Count(r=>r.Type==1 && r.Amount>0));
                 }
                 else
                 {
-                    var enemy=stage.Waves[battle.WaveNumber-1].Enemies.FirstOrDefault(m=>m.Slot==e.Target.Slot);
+                    var enemy=core.stage.Waves[core.battle.WaveNumber-1].Enemies.FirstOrDefault(m=>m.Slot==e.Target.Slot);
                     if(enemy!=null) episodeGold+=enemy.Money;
                 }
-                view.EpisodeBattlePart.EpisodeCounters(episodeGold,episodeLoot);
+                core.view.EpisodeBattlePart.EpisodeCounters(episodeGold,episodeLoot);
             }
-            if(e.Kind==BattleEventKind.WaveStarted && battle.WaveNumber>1)
+            if(e.Kind==BattleEventKind.WaveStarted && core.battle.WaveNumber>1)
             {
                 travelSeconds=WaveHoldSeconds+WavePanSeconds+WaveFadeSeconds;
                 runningToWave=false;
-                view.EpisodeBattlePart.EpisodeTransition(false,0);
+                core.view.EpisodeBattlePart.EpisodeTransition(false,0);
             }
         }
 
-        bool UpdateEpisodePresentation()
+        internal bool UpdateEpisodePresentation()
         {
-            if(view.EpisodeBattlePart.EpisodeFrozen) return true;
+            if(core.view.EpisodeBattlePart.EpisodeFrozen) return true;
             float dt=Time.deltaTime*episodeSpeed;
             if(episodeRevealSeconds>0)
             {
                 CountTravelClock(Mathf.Min(dt,episodeRevealSeconds));
                 episodeRevealSeconds=Mathf.Max(0,episodeRevealSeconds-dt);
-                view.EpisodeBattlePart.EpisodeTransition(false,episodeRevealSeconds/WaveFadeSeconds);
-                if(episodeRevealSeconds<=0 && IsFirstEpisodeBattle && battle.WaveNumber==3 && !progress.Profile.introductoryBattleWon)
+                core.view.EpisodeBattlePart.EpisodeTransition(false,episodeRevealSeconds/WaveFadeSeconds);
+                if(episodeRevealSeconds<=0 && IsFirstEpisodeBattle && core.battle.WaveNumber==3 && !core.progress.Profile.introductoryBattleWon)
                 {
                     episodeDialoguePending=true;
-                    episodeThirdWaveTick=battle.CurrentTick;
+                    episodeThirdWaveTick=core.battle.CurrentTick;
                 }
                 return true;
             }
@@ -124,70 +127,70 @@ namespace BattleArena
                 CountTravelClock(Mathf.Max(0,Mathf.Min(before,WavePanSeconds+WaveFadeSeconds)-travelSeconds));
                 if(travelSeconds>WavePanSeconds+WaveFadeSeconds)
                 {
-                    view.EpisodeBattlePart.EpisodeTransition(travelSeconds<WaveHoldSeconds+WavePanSeconds+WaveFadeSeconds-.4f,0);
+                    core.view.EpisodeBattlePart.EpisodeTransition(travelSeconds<WaveHoldSeconds+WavePanSeconds+WaveFadeSeconds-.4f,0);
                     return true;
                 }
-                if(!runningToWave) { view.ActorMotionPart.BeginWaveTravel(WavePanSeconds); runningToWave=true; }
+                if(!runningToWave) { core.view.ActorMotionPart.BeginWaveTravel(WavePanSeconds); runningToWave=true; }
                 float portion=Mathf.Clamp01(1-(travelSeconds-WaveFadeSeconds)/WavePanSeconds);
-                view.ActorMotionPart.AdvanceWaveTravel(portion);
-                view.EpisodeBattlePart.EpisodeCamera(battle.WaveNumber-2+Mathf.SmoothStep(0,1,portion));
-                view.EpisodeBattlePart.EpisodeTransition(false,1-Mathf.Clamp01(travelSeconds/WaveFadeSeconds));
+                core.view.ActorMotionPart.AdvanceWaveTravel(portion);
+                core.view.EpisodeBattlePart.EpisodeCamera(core.battle.WaveNumber-2+Mathf.SmoothStep(0,1,portion));
+                core.view.EpisodeBattlePart.EpisodeTransition(false,1-Mathf.Clamp01(travelSeconds/WaveFadeSeconds));
                 if(travelSeconds>0) return true;
-                DrawBattle();
+                core.DrawBattle();
                 episodeRevealSeconds=WaveFadeSeconds;
                 return true;
             }
             if(episodeVictorySeconds>0)
             {
                 episodeVictorySeconds=Mathf.Max(0,episodeVictorySeconds-dt);
-                if(episodeVictorySeconds<=0) Conclude();
+                if(episodeVictorySeconds<=0) core.Conclude();
                 return true;
             }
             return false;
         }
 
-        void CountTravelClock(float delta)
+        internal void CountTravelClock(float delta)
         {
-            battle.CountEpisodeTravel(delta);
-            view.EpisodeBattlePart.EpisodeClock(battle.RemainingSeconds);
+            core.battle.CountEpisodeTravel(delta);
+            core.view.EpisodeBattlePart.EpisodeClock(core.battle.RemainingSeconds);
         }
 
-        void TickEpisodeBattle(float elapsed)
+        internal void TickEpisodeBattle(float elapsed)
         {
             float step=1f/BattleSession.ArenaTicksPerSecond;
-            while(elapsed>0 && battle.Status==BattleStatus.Running && travelSeconds<=0 && !view.EpisodeBattlePart.EpisodeFrozen)
+            while(elapsed>0 && core.battle.Status==BattleStatus.Running && travelSeconds<=0 && !core.view.EpisodeBattlePart.EpisodeFrozen)
             {
                 float portion=Mathf.Min(elapsed,step);
-                battle.Tick(portion);
+                core.battle.Tick(portion);
                 elapsed-=portion;
                 if(episodeDialoguePending)
                 {
-                    var boss=battle.Enemies.FirstOrDefault(e=>e.UnitId==19);
-                    var leader=battle.Heroes.FirstOrDefault(e=>e.UnitId==1 && e.IsAlive) ??
-                        battle.Heroes.FirstOrDefault(e=>e.IsAlive);
+                    var boss=core.battle.Enemies.FirstOrDefault(e=>e.UnitId==19);
+                    var leader=core.battle.Heroes.FirstOrDefault(e=>e.UnitId==1 && e.IsAlive) ??
+                        core.battle.Heroes.FirstOrDefault(e=>e.IsAlive);
                     // In the web introduction both speakers have finished their approach.
                     // A ranged replacement leader can engage from farther back on a restored save.
                     bool engaged=boss!=null && leader!=null && Mathf.Abs(boss.PositionX-leader.PositionX)<=
                         Mathf.Min(leader.BasicSkill.Fields.Number("max_range")+2,130) && leader.CastTime>0;
-                    if(engaged || battle.CurrentTick-episodeThirdWaveTick>=5*BattleSession.ArenaTicksPerSecond)
+                    if(engaged || core.battle.CurrentTick-episodeThirdWaveTick>=5*BattleSession.ArenaTicksPerSecond)
                     {
                         episodeDialoguePending=false;
-                        DrawBattle();
-                        view.EpisodeBattlePart.EpisodeFrozen=true;
+                        core.DrawBattle();
+                        core.view.EpisodeBattlePart.EpisodeFrozen=true;
                         dialogLine=1;
-                        view.EpisodeModalPart.OpenEpisodeDialog(true);
+                        core.view.EpisodeModalPart.OpenEpisodeDialog(true);
                     }
                 }
             }
         }
 
-        bool WaitForEpisodeResult()
+        internal bool WaitForEpisodeResult()
         {
-            if(battle.Status!=BattleStatus.Victory || episodeVictoryShown) return false;
+            if(core.battle.Status!=BattleStatus.Victory || episodeVictoryShown) return false;
             episodeVictoryShown=true;
             episodeVictorySeconds=1.15f;
-            DrawBattle();
-            view.ActorMotionPart.ShowBattleCheer();
+            core.DrawBattle();
+            core.view.ActorMotionPart.ShowBattleCheer();
             return true;
         }
     }

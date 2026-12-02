@@ -284,7 +284,7 @@ namespace BattleArena.Verification
                 var game=FindFirstObjectByType<CampaignGame>();
                 CampaignCatalog.Load().TryGetTeamLevel(player.teamLevel,out var teamLevel);
                 return CampaignSquadMemberRating.Caption(heroes.Select(id=>
-                    game.CampaignHeroRating(player.Hero(id),player.teamLevel,teamLevel.MaxHeroLevel)));
+                    game.CampaignFirstEpisode.CampaignHeroRating(player.Hero(id),player.teamLevel,teamLevel.MaxHeroLevel)));
             }
             string basePower=ComputedGrovePower(changed);
             Require(CampaignSquadObservations.Read(2,changed,heroes)=="350 (31%)","The measured grove fixture was not recognized");
@@ -503,8 +503,8 @@ namespace BattleArena.Verification
             yield return new WaitForSecondsRealtime(.5f);yield return Press("StartBattle");
             var game=FindFirstObjectByType<CampaignGame>();
             float until=Time.realtimeSinceStartup+20;
-            while(game.CombatCheckBattle==null && Time.realtimeSinceStartup<until)yield return null;
-            battle=game.CombatCheckBattle;
+            while(game.CampaignCombatEnergyCheck.CombatCheckBattle==null && Time.realtimeSinceStartup<until)yield return null;
+            battle=game.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(battle!=null,"First stage did not enter the combat engine.");
             StartCoroutine(TraceFirstEpisodePoses(battle));
             var waves=new HashSet<int>();var visibleWaves=new HashSet<int>();var sampledWaves=new HashSet<int>();var casts=new List<int>();

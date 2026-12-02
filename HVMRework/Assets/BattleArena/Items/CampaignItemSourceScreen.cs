@@ -6,52 +6,55 @@ using BattleArena.Progression;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignItemSourceScreen
     {
-        CampaignItemSources itemSources;
-        int sourceItem, sourcePage, sourceBattleStage;
-        bool sourceFromRecipe;
-        CampaignItemSources ItemSources => itemSources ??= new CampaignItemSources(campaign);
 
-        EquipmentSourceReturn SourceForAttempt(int stageId) => sourceBattleStage != stageId ? null :
-            new EquipmentSourceReturn { itemId=sourceItem, heroId=inspectingHero, page=sourcePage,
-                recipes=sourceFromRecipe ? craftingPath.ToArray() : Array.Empty<int>() };
+        readonly CampaignGame core;
+        internal CampaignItemSourceScreen(CampaignGame core) => this.core = core;
+        internal CampaignItemSources itemSources;
+        internal int sourceItem, sourcePage, sourceBattleStage;
+        internal bool sourceFromRecipe;
+        internal CampaignItemSources ItemSources => itemSources ??= new CampaignItemSources(core.campaign);
 
-        void RestoreSourceRoute(StageAttempt attempt)
+        internal EquipmentSourceReturn SourceForAttempt(int stageId) => sourceBattleStage != stageId ? null :
+            new EquipmentSourceReturn { itemId=sourceItem, heroId=core.inspectingHero, page=sourcePage,
+                recipes=sourceFromRecipe ? core.CampaignCrafting.craftingPath.ToArray() : Array.Empty<int>() };
+
+        internal void RestoreSourceRoute(StageAttempt attempt)
         {
             var origin = attempt.equipmentSource;
             if (sourceBattleStage != 0 || origin == null || origin.itemId <= 0 ||
-                progress.Profile.Hero(origin.heroId) == null ||
+                core.progress.Profile.Hero(origin.heroId) == null ||
                 !ItemSources.ForItem(origin.itemId).Any(s => s.Stage.Id == attempt.stageId)) return;
             sourceItem = origin.itemId;
             sourcePage = origin.page;
             sourceBattleStage = attempt.stageId;
-            inspectingHero = origin.heroId;
-            craftingPath.Clear();
+            core.inspectingHero = origin.heroId;
+            core.CampaignCrafting.craftingPath.Clear();
             if (origin.recipes != null && origin.recipes.All(id =>
                 Items.Crafting.EquipmentCraftingCatalog.Load().TryGetRecipe(id, out _)))
-                craftingPath.AddRange(origin.recipes);
-            sourceFromRecipe = craftingPath.Count > 0;
+                core.CampaignCrafting.craftingPath.AddRange(origin.recipes);
+            sourceFromRecipe = core.CampaignCrafting.craftingPath.Count > 0;
         }
 
-        void OpenItemSources(int item)
+        internal void OpenItemSources(int item)
         {
-            if ((current != Screen.Equipment && current != Screen.Crafting) || !ItemSources.HasItem(item)) return;
-            sourceFromRecipe = current == Screen.Crafting;
+            if ((core.current != CampaignGameScreen.Equipment && core.current != CampaignGameScreen.Crafting) || !ItemSources.HasItem(item)) return;
+            sourceFromRecipe = core.current == CampaignGameScreen.Crafting;
             sourceItem = item;
             sourcePage = 0;
             ShowItemSources();
         }
 
-        void ShowItemSources()
+        internal void ShowItemSources()
         {
             if (!ItemCatalog.Load().TryGetItem(sourceItem, out var item)) return;
-            current = Screen.ItemSources;
+            core.current = CampaignGameScreen.ItemSources;
             sourceBattleStage = 0;
-            var profile = progress.Profile;
+            var profile = core.progress.Profile;
             var sources = ItemSources.ForItem(sourceItem)
                 .Where(s => s.Repeat.Count > 0 || !profile.completedStages.Contains(s.Stage.Id))
-                .OrderByDescending(s => progress.IsUnlocked(s.Stage))
+                .OrderByDescending(s => core.progress.IsUnlocked(s.Stage))
                 .ThenBy(s => s.Stage.Level).ThenBy(s => s.Stage.ChapterId).ThenBy(s => s.Stage.StageNumber).ToArray();
             const int pageSize = 5;
             int pages = Math.Max(1, (sources.Length + pageSize - 1) / pageSize);
@@ -66,37 +69,37 @@ namespace BattleArena
                     repeat = "При повторе: " + CampaignItemSources.DescribeRolls(s.Repeat);
                 string difficulty = level.Level == 1 ? "Обычная" : level.Level == 2 ? "Трудная" : "Экспертная";
                 return new EquipmentSourceRow { Id=level.Id, Name=level.DisplayName,
-                    Location=$"{level.ChapterId}–{level.StageNumber} · {difficulty} · Энергия {progress.EntryCost(level)}",
+                    Location=$"{level.ChapterId}–{level.StageNumber} · {difficulty} · Энергия {core.progress.EntryCost(level)}",
                     Reward=string.Join("\n", new[]{first,repeat}.Where(t => t.Length > 0)),
-                    Unlocked=progress.IsUnlocked(level) };
+                    Unlocked=core.progress.IsUnlocked(level) };
             }).ToArray();
-            view.EquipmentSourcesView.ShowEquipmentSources(ProfileText(), item.Name, ItemIcon(item), profile.GetItemCount(item.Id), rows,
+            core.view.EquipmentSourcesView.ShowEquipmentSources(core.ProfileText(), item.Name, core.ItemIcon(item), profile.GetItemCount(item.Id), rows,
                 sourcePage, pages, delta => { sourcePage += delta; ShowItemSources(); }, id =>
                 {
-                    if (current != Screen.ItemSources || !rows.Any(r => r.Id == id && r.Unlocked)) return;
+                    if (core.current != CampaignGameScreen.ItemSources || !rows.Any(r => r.Id == id && r.Unlocked)) return;
                     sourceBattleStage = id;
-                    ShowSquad(id);
+                    core.ShowSquad(id);
                 });
         }
 
-        bool LeaveEquipmentSourceRoute()
+        internal bool LeaveEquipmentSourceRoute()
         {
-            if (current == Screen.TeamReward && sourceBattleStage != 0)
+            if (core.current == CampaignGameScreen.TeamReward && sourceBattleStage != 0)
             {
                 ShowItemSources();
                 return true;
             }
-            if (current == Screen.ItemSources)
+            if (core.current == CampaignGameScreen.ItemSources)
             {
                 sourceItem = 0;
-                if (sourceFromRecipe) { current = Screen.Crafting; DrawRecipe(""); }
-                else ShowEquipment(inspectingHero);
+                if (sourceFromRecipe) { core.current = CampaignGameScreen.Crafting; core.CampaignCrafting.DrawRecipe(""); }
+                else core.ShowEquipment(core.inspectingHero);
                 return true;
             }
-            if (sourceBattleStage == 0 || stage?.Id != sourceBattleStage ||
-                (current != Screen.Squad && current != Screen.Result)) return false;
-            if (current == Screen.Result && progress.GetPendingTeamReward() is { } reward)
-                ShowTeamReward(reward);
+            if (sourceBattleStage == 0 || core.stage?.Id != sourceBattleStage ||
+                (core.current != CampaignGameScreen.Squad && core.current != CampaignGameScreen.Result)) return false;
+            if (core.current == CampaignGameScreen.Result && core.progress.GetPendingTeamReward() is { } reward)
+                core.CampaignQuestsScreen.ShowTeamReward(reward);
             else ShowItemSources();
             return true;
         }

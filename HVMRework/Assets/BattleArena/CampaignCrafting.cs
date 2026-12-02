@@ -7,68 +7,71 @@ using BattleArena.Presentation;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignCrafting
     {
-        private readonly List<int> craftingPath = new List<int>();
 
-        private void BindCrafting()
+        readonly CampaignGame core;
+        internal CampaignCrafting(CampaignGame core) => this.core = core;
+        internal readonly List<int> craftingPath = new List<int>();
+
+        internal void BindCrafting()
         {
-            view.EquipmentCraftingView.SlotRecipeRequested += id =>
+            core.view.EquipmentCraftingView.SlotRecipeRequested += id =>
             {
-                if (current != Screen.Equipment) return;
+                if (core.current != CampaignGameScreen.Equipment) return;
                 craftingPath.Clear();
                 ShowRecipe(id);
             };
-            view.EquipmentCraftingView.IngredientRecipeRequested += id =>
+            core.view.EquipmentCraftingView.IngredientRecipeRequested += id =>
             {
-                if (current != Screen.Crafting || craftingPath.Count == 0) return;
-                var root = progress.GetCraftingQuote(craftingPath[craftingPath.Count - 1]);
+                if (core.current != CampaignGameScreen.Crafting || craftingPath.Count == 0) return;
+                var root = core.progress.GetCraftingQuote(craftingPath[craftingPath.Count - 1]);
                 if (root.Ingredients.Any(c => c.ItemId == id && c.HasRecipe)) ShowRecipe(id);
             };
-            view.EquipmentCraftingView.CraftConfirmed += ConfirmCraft;
+            core.view.EquipmentCraftingView.CraftConfirmed += ConfirmCraft;
         }
 
-        private void ShowRecipe(int id)
+        internal void ShowRecipe(int id)
         {
             if (!EquipmentCraftingCatalog.Load().TryGetRecipe(id, out _) || craftingPath.Contains(id)) return;
             craftingPath.Add(id);
-            current = Screen.Crafting;
+            core.current = CampaignGameScreen.Crafting;
             DrawRecipe(string.Empty);
         }
 
-        private void DrawRecipe(string notice)
+        internal void DrawRecipe(string notice)
         {
-            var quote = progress.GetCraftingQuote(craftingPath[craftingPath.Count - 1]);
+            var quote = core.progress.GetCraftingQuote(craftingPath[craftingPath.Count - 1]);
             var catalog = ItemCatalog.Load();
             if (!catalog.TryGetItem(quote.ItemId, out var item)) throw new InvalidOperationException("Предмет рецепта не найден.");
             var ingredients = quote.Ingredients.Select(balance =>
             {
                 if (!catalog.TryGetItem(balance.ItemId, out var component)) throw new InvalidOperationException("Ингредиент рецепта не найден.");
                 return new CraftingIngredientCard { Id = component.Id, Name = component.Name,
-                    Icon = ItemIcon(component), Required = balance.Required, Owned = balance.Owned, HasRecipe = balance.HasRecipe,
-                    HasSource = ItemSources.HasItem(component.Id) };
+                    Icon = core.ItemIcon(component), Required = balance.Required, Owned = balance.Owned, HasRecipe = balance.HasRecipe,
+                    HasSource = core.CampaignItemSourceScreen.ItemSources.HasItem(component.Id) };
             }).ToArray();
-            view.EquipmentCraftingView.ShowCrafting(ProfileText(), item.Id, item.Name, ItemIcon(item), quote.Owned, quote.GoldOwned,
+            core.view.EquipmentCraftingView.ShowCrafting(core.ProfileText(), item.Id, item.Name, core.ItemIcon(item), quote.Owned, quote.GoldOwned,
                 quote.GoldCost, quote.Revision, quote.UnavailableReason, notice, ingredients);
         }
 
-        private void ConfirmCraft(int id, long revision)
+        internal void ConfirmCraft(int id, long revision)
         {
-            if (current != Screen.Crafting || craftingPath.Count == 0 || craftingPath[craftingPath.Count - 1] != id) return;
+            if (core.current != CampaignGameScreen.Crafting || craftingPath.Count == 0 || craftingPath[craftingPath.Count - 1] != id) return;
             try
             {
-                progress.CraftEquipmentItem(id, revision);
+                core.progress.CraftEquipmentItem(id, revision);
                 if (!ItemCatalog.Load().TryGetItem(id, out var item)) throw new InvalidOperationException("Предмет не найден.");
                 LeaveCrafting($"Изготовлено: {item.Name}");
             }
             catch (InvalidOperationException e) { DrawRecipe(e.Message); }
-            catch (Exception e) { ShowError(e); }
+            catch (Exception e) { core.ShowError(e); }
         }
 
-        private void LeaveCrafting(string notice = null)
+        internal void LeaveCrafting(string notice = null)
         {
             if (craftingPath.Count > 0) craftingPath.RemoveAt(craftingPath.Count - 1);
-            if (craftingPath.Count == 0) ShowEquipment(inspectingHero, notice);
+            if (craftingPath.Count == 0) core.ShowEquipment(core.inspectingHero, notice);
             else DrawRecipe(notice);
         }
     }

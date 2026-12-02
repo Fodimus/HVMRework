@@ -4,38 +4,41 @@ using BattleArena.Progression;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignBagQuantum
     {
-        void ShowQuantumHeroes(int sourceId)
+
+        readonly CampaignGame core;
+        internal CampaignBagQuantum(CampaignGame core) => this.core = core;
+        internal void ShowQuantumHeroes(int sourceId)
         {
-            if (selectedBagItem != sourceId || (current != Screen.Bag && current != Screen.QuantumExchange)) return;
-            var recipients = progress.GetQuantumRecipients(sourceId);
-            var profile = progress.Profile;
+            if (core.CampaignBag.selectedBagItem != sourceId || (core.current != CampaignGameScreen.Bag && core.current != CampaignGameScreen.QuantumExchange)) return;
+            var recipients = core.progress.GetQuantumRecipients(sourceId);
+            var profile = core.progress.Profile;
             long stock = profile.GetItemCount(sourceId);
             long revision = profile.quantumExchangeRevision;
             if (stock == 0 || !ItemCatalog.Load().TryGetItem(sourceId, out var source))
             {
-                ShowBag(sourceId);
+                core.CampaignBag.ShowBag(sourceId);
                 return;
             }
-            current = Screen.QuantumHeroes;
-            view.BagQuantumView.ShowQuantumHeroes(recipients, Portrait, selected =>
+            core.current = CampaignGameScreen.QuantumHeroes;
+            core.view.BagQuantumView.ShowQuantumHeroes(recipients, core.Portrait, selected =>
             {
-                if (current != Screen.QuantumHeroes || !ItemCatalog.Load().TryGetItem(selected.Hero.SoulStoneId, out var product)) return;
-                current = Screen.QuantumExchange;
-                view.BagQuantumView.ShowQuantumExchange(source, product, selected, stock, ItemIcon, quantity =>
+                if (core.current != CampaignGameScreen.QuantumHeroes || !ItemCatalog.Load().TryGetItem(selected.Hero.SoulStoneId, out var product)) return;
+                core.current = CampaignGameScreen.QuantumExchange;
+                core.view.BagQuantumView.ShowQuantumExchange(source, product, selected, stock, core.ItemIcon, quantity =>
                 {
-                    if (current != Screen.QuantumExchange) return false;
+                    if (core.current != CampaignGameScreen.QuantumExchange) return false;
                     try
                     {
-                        progress.ExchangeQuantum(sourceId, selected.Hero.UnitId, quantity, stock, revision);
-                        audioPlayer.Interface("purchase_item");
-                        ShowBag(progress.Profile.GetItemCount(sourceId) > 0 ? sourceId : product.Id,
+                        core.progress.ExchangeQuantum(sourceId, selected.Hero.UnitId, quantity, stock, revision);
+                        core.CampaignAudio.audioPlayer.Interface("purchase_item");
+                        core.CampaignBag.ShowBag(core.progress.Profile.GetItemCount(sourceId) > 0 ? sourceId : product.Id,
                             $"Получено ×{quantity}. {product.Name}");
                         return true;
                     }
-                    catch (InvalidOperationException error) { ShowBag(sourceId, error.Message); }
-                    catch (OverflowException) { ShowBag(sourceId, "Переполнен запас квантов."); }
+                    catch (InvalidOperationException error) { core.CampaignBag.ShowBag(sourceId, error.Message); }
+                    catch (OverflowException) { core.CampaignBag.ShowBag(sourceId, "Переполнен запас квантов."); }
                     return false;
                 });
             });

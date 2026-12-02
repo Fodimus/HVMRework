@@ -5,57 +5,60 @@ using BattleArena.Presentation;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignTrophyRoadScreen
     {
-        int trophyPage;
-        const int TrophyPageSize = 5;
 
-        void BindCampaignTrophyRoad()
+        readonly CampaignGame core;
+        internal CampaignTrophyRoadScreen(CampaignGame core) => this.core = core;
+        internal int trophyPage;
+        internal         const int TrophyPageSize = 5;
+
+        internal void BindCampaignTrophyRoad()
         {
-            view.CampaignTrophyRoadView.CampaignTrophiesRequested += () =>
+            core.view.CampaignTrophyRoadView.CampaignTrophiesRequested += () =>
             {
-                if (current != Screen.Quests) return;
+                if (core.current != CampaignGameScreen.Quests) return;
                 var rows = CampaignTrophyRoadCatalog.Load().Milestones;
                 int first = 0;
-                while (first < rows.Count - 1 && progress.Profile.HasCampaignTrophy(rows[first].Id)) ++first;
+                while (first < rows.Count - 1 && core.progress.Profile.HasCampaignTrophy(rows[first].Id)) ++first;
                 ShowCampaignTrophyRoad(first / TrophyPageSize);
             };
-            view.CampaignTrophyRoadView.CampaignTrophyPageRequested += page =>
+            core.view.CampaignTrophyRoadView.CampaignTrophyPageRequested += page =>
             {
-                if (current == Screen.TrophyRoad) ShowCampaignTrophyRoad(page);
+                if (core.current == CampaignGameScreen.TrophyRoad) ShowCampaignTrophyRoad(page);
             };
-            view.CampaignTrophyRoadView.CampaignTrophyClaimRequested += id =>
+            core.view.CampaignTrophyRoadView.CampaignTrophyClaimRequested += id =>
             {
-                if (current != Screen.TrophyRoad) return;
+                if (core.current != CampaignGameScreen.TrophyRoad) return;
                 try
                 {
-                    var paid = progress.ClaimCampaignTrophy(id);
+                    var paid = core.progress.ClaimCampaignTrophy(id);
                     CampaignTrophyRoadCatalog.Load().TryGet(id, out var row);
                     ShowCampaignTrophyRoad(trophyPage, paid ? $"Получено · {row.RewardName} × {row.Amount:N0}" : "Награда уже получена");
                 }
                 catch (InvalidOperationException e) { ShowCampaignTrophyRoad(trophyPage, e.Message); }
-                catch (Exception e) { ShowError(e); }
+                catch (Exception e) { core.ShowError(e); }
             };
         }
 
-        void ReturnFromCampaignTrophyRoad()
+        internal void ReturnFromCampaignTrophyRoad()
         {
-            if (dailyQuestTab) ShowDailyQuests(""); else ShowQuests();
+            if (core.CampaignQuestsScreen.dailyQuestTab) core.CampaignQuestsScreen.ShowDailyQuests(""); else core.CampaignQuestsScreen.ShowQuests();
         }
 
-        void ShowCampaignTrophyRoad(int page, string notice = "")
+        internal void ShowCampaignTrophyRoad(int page, string notice = "")
         {
             var rows = CampaignTrophyRoadCatalog.Load().Milestones;
             int pages = (rows.Count + TrophyPageSize - 1) / TrophyPageSize;
             trophyPage = Math.Max(0, Math.Min(page, pages - 1));
-            int stars = progress.CampaignTrophyStars(out int ungraded);
+            int stars = core.progress.CampaignTrophyStars(out int ungraded);
             var cards = rows.Skip(trophyPage * TrophyPageSize).Take(TrophyPageSize).Select(row => new CampaignTrophyCard
             {
-                Milestone = row, Claimed = progress.Profile.HasCampaignTrophy(row.Id),
-                Balance = progress.Profile.CampaignTrophyBalance(row)
+                Milestone = row, Claimed = core.progress.Profile.HasCampaignTrophy(row.Id),
+                Balance = core.progress.Profile.CampaignTrophyBalance(row)
             }).ToArray();
-            current = Screen.TrophyRoad;
-            view.CampaignTrophyRoadView.ShowCampaignTrophyRoad(ProfileText(), stars, ungraded, cards, trophyPage, pages, notice);
+            core.current = CampaignGameScreen.TrophyRoad;
+            core.view.CampaignTrophyRoadView.ShowCampaignTrophyRoad(core.ProfileText(), stars, ungraded, cards, trophyPage, pages, notice);
         }
     }
 }

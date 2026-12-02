@@ -125,7 +125,7 @@ namespace BattleArena.Verification
                 yield return press("EpisodeSelectSquad",0,null);
                 yield return AwaitButton("StartBattle"); yield return press("StartBattle",0,null);
             }
-            var battle=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            var battle=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(battle!=null,"Stage "+stage+" did not start. "+QuestScreenDescription());
             int[] team=initial.team;
             IEnumerator FightUntil(bool stopAtDialogue)

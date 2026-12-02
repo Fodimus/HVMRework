@@ -9,292 +9,295 @@ using UnityEngine;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignArena
     {
-        LocalGuildClient onlineClient;
-        LocalGuildClient OnlineClient => onlineClient ??= new LocalGuildClient(profileLocation.Directory);
-        GuestIdentity arenaGuest;
-        NetworkArenaHistory arenaHistory;
-        ArenaTrainingOpponent trainingOpponent;
-        bool trainingSquad;
-        int arenaSquadRole;
-        string arenaNotice = "", lastFinishedMatch;
-        int arenaGeneration, arenaSeat, queuedUltimate;
-        bool arenaBusy, arenaWaiting, surrenderAsked, surrenderSent, arenaAutomatic;
-        float nextArenaPoll;
-        NetworkArenaMatch match;
 
-        void BindArena()
+        readonly CampaignGame core;
+        internal CampaignArena(CampaignGame core) => this.core = core;
+        internal LocalGuildClient onlineClient;
+        internal LocalGuildClient OnlineClient => onlineClient ??= new LocalGuildClient(core.profileLocation.Directory);
+        internal GuestIdentity arenaGuest;
+        internal NetworkArenaHistory arenaHistory;
+        internal ArenaTrainingOpponent trainingOpponent;
+        internal bool trainingSquad;
+        internal int arenaSquadRole;
+        internal string arenaNotice = "", lastFinishedMatch;
+        internal int arenaGeneration, arenaSeat, queuedUltimate;
+        internal bool arenaBusy, arenaWaiting, surrenderAsked, surrenderSent, arenaAutomatic;
+        internal float nextArenaPoll;
+        internal NetworkArenaMatch match;
+
+        internal void BindArena()
         {
-            view.ArenaView.ArenaRequested += () => { tournamentOpen = false; OpenArena(); };
-            view.TournamentView.TournamentRequested += () => { tournamentOpen = true; OpenArena(); };
-            view.TournamentView.TournamentClaim += ClaimTournamentTickets;
-            view.TournamentView.TournamentReplay += row => RunArenaRequest(() => ReplayTournamentRound(row));
-            BindTournamentHistory();
-            view.ArenaView.ArenaReturn += ReturnToArenaTable;
-            view.ArenaView.ArenaTrain += () => OpenArenaSquad(true);
-            view.ArenaView.ArenaEdit += () => OpenArenaSquad(false);
-            view.ArenaView.ArenaQueue += () => RunArenaRequest(() => JoinQueue(true));
-            view.ArenaView.ArenaUnratedQueue += () => RunArenaRequest(() => JoinQueue(false));
-            view.ArenaView.ArenaCancel += RequestArenaQueueCancellation;
-            view.ArenaView.ArenaRegister += name => RunArenaRequest(() => RegisterArenaGuest(name));
-            view.ArenaView.ArenaRefresh += OpenArena;
-            view.ArenaView.ArenaPrevious += () => RunArenaRequest(ReopenArenaResult);
-            view.ArenaView.ArenaForfeit += RequestSurrender;
-            view.ArenaBattleHud.ArenaAutoRequested += () =>
+            core.view.ArenaView.ArenaRequested += () => { core.CampaignTournament.tournamentOpen = false; OpenArena(); };
+            core.view.TournamentView.TournamentRequested += () => { core.CampaignTournament.tournamentOpen = true; OpenArena(); };
+            core.view.TournamentView.TournamentClaim += core.CampaignTournament.ClaimTournamentTickets;
+            core.view.TournamentView.TournamentReplay += row => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignTournament.ReplayTournamentRound(row));
+            core.CampaignTournamentHistory.BindTournamentHistory();
+            core.view.ArenaView.ArenaReturn += core.CampaignTournamentHistory.ReturnToArenaTable;
+            core.view.ArenaView.ArenaTrain += () => OpenArenaSquad(true);
+            core.view.ArenaView.ArenaEdit += () => OpenArenaSquad(false);
+            core.view.ArenaView.ArenaQueue += () => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignArenaNetwork.JoinQueue(true));
+            core.view.ArenaView.ArenaUnratedQueue += () => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignArenaNetwork.JoinQueue(false));
+            core.view.ArenaView.ArenaCancel += core.CampaignArenaNetwork.RequestArenaQueueCancellation;
+            core.view.ArenaView.ArenaRegister += name => core.CampaignArenaNetwork.RunArenaRequest(() => core.CampaignArenaNetwork.RegisterArenaGuest(name));
+            core.view.ArenaView.ArenaRefresh += OpenArena;
+            core.view.ArenaView.ArenaPrevious += () => core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.ReopenArenaResult);
+            core.view.ArenaView.ArenaForfeit += RequestSurrender;
+            core.view.ArenaBattleHud.ArenaAutoRequested += () =>
             {
-                if(current!=Screen.ArenaTraining && current!=Screen.ArenaOnline) return;
+                if(core.current!=CampaignGameScreen.ArenaTraining && core.current!=CampaignGameScreen.ArenaOnline) return;
                 arenaAutomatic=!arenaAutomatic;
                 DrawArenaBattle();
             };
-            view.ArenaChestView.ArenaChestSlotRequested += OpenArenaChestSlot;
-            view.ArenaChestView.ArenaChestAutoRequested += ToggleArenaChestAuto;
-            view.ArenaView.ArenaSoulChestRequested += ()=>OpenArenaChests(true);
-            view.ArenaView.ArenaMarketRequested += () => OpenArenaMarket(arenaHistory?.self?.league ?? 0);
-            view.ArenaView.ArenaLadderRequested += () =>
+            core.view.ArenaChestView.ArenaChestSlotRequested += core.CampaignArenaChests.OpenArenaChestSlot;
+            core.view.ArenaChestView.ArenaChestAutoRequested += core.CampaignArenaChests.ToggleArenaChestAuto;
+            core.view.ArenaView.ArenaSoulChestRequested += ()=>core.CampaignArenaChests.OpenArenaChests(true);
+            core.view.ArenaView.ArenaMarketRequested += () => core.CityMarketScreen.OpenArenaMarket(arenaHistory?.self?.league ?? 0);
+            core.view.ArenaView.ArenaLadderRequested += () =>
             {
-                current=Screen.ArenaLadder;
-                view.ArenaView.ShowArenaLadder(arenaHistory,ProfileText());
+                core.current=CampaignGameScreen.ArenaLadder;
+                core.view.ArenaView.ShowArenaLadder(arenaHistory,core.ProfileText());
             };
         }
 
-        bool IsArenaScreen() => current == Screen.Arena || current == Screen.ArenaSquad ||
-            current == Screen.ArenaOnline || current == Screen.ArenaTraining || current == Screen.ArenaResult ||
-            current == Screen.TournamentReplay || current == Screen.TournamentHistory;
-        bool IsAlly(BattleFighter f) => (current == Screen.ArenaOnline || current == Screen.TournamentReplay) && arenaSeat == 1 ? f.IsEnemy : !f.IsEnemy;
+        internal bool IsArenaScreen() => core.current == CampaignGameScreen.Arena || core.current == CampaignGameScreen.ArenaSquad ||
+            core.current == CampaignGameScreen.ArenaOnline || core.current == CampaignGameScreen.ArenaTraining || core.current == CampaignGameScreen.ArenaResult ||
+            core.current == CampaignGameScreen.TournamentReplay || core.current == CampaignGameScreen.TournamentHistory;
+        internal bool IsAlly(BattleFighter f) => (core.current == CampaignGameScreen.ArenaOnline || core.current == CampaignGameScreen.TournamentReplay) && arenaSeat == 1 ? f.IsEnemy : !f.IsEnemy;
 
-        void OpenArena()
+        internal void OpenArena()
         {
             arenaGeneration++;
             trainingSquad=false;
-            if (battle != null) battle.EventRaised -= OnBattleEvent;
-            battle = null;
-            current = Screen.Arena;
+            if (core.battle != null) core.battle.EventRaised -= core.OnBattleEvent;
+            core.battle = null;
+            core.current = CampaignGameScreen.Arena;
             match = null;
             arenaBusy = arenaWaiting = surrenderAsked = surrenderSent = false;
-            arenaCancelPending=arenaRevealingMatch=false;
+            core.CampaignArenaNetwork.arenaCancelPending=core.CampaignArenaNetwork.arenaRevealingMatch=false;
             arenaNotice = "";
-            cup = null;
-            historyIds = null;
-            historyCup = null;
-            replayRound = null;
+            core.CampaignTournament.cup = null;
+            core.CampaignTournamentHistory.historyIds = null;
+            core.CampaignTournamentHistory.historyCup = null;
+            core.CampaignTournament.replayRound = null;
             arenaGuest = null;
             arenaHistory = null;
-            leagueChestState = null;
+            core.CampaignArenaChests.leagueChestState = null;
             DrawArenaHub();
-            if ((tournamentOpen ? TournamentUnlocked : progress.GetArenaTraining().Completed) && OnlineClient.HasIdentity)
-                RunArenaRequest(RefreshArena);
+            if ((core.CampaignTournament.tournamentOpen ? core.CampaignTournament.TournamentUnlocked : core.progress.GetArenaTraining().Completed) && OnlineClient.HasIdentity)
+                core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.RefreshArena);
         }
 
-        FighterCard ArenaCard(int id,int level)
+        internal FighterCard ArenaCard(int id,int level)
         {
-            if (!fighters.TryGetFighter(id,out var f)) throw new InvalidOperationException($"В каталоге нет бойца {id}.");
-            return new FighterCard { Id=id, Name=f.DisplayName, Portrait=Portrait(id), Detail="Ур. "+level };
+            if (!core.fighters.TryGetFighter(id,out var f)) throw new InvalidOperationException($"В каталоге нет бойца {id}.");
+            return new FighterCard { Id=id, Name=f.DisplayName, Portrait=core.Portrait(id), Detail="Ур. "+level };
         }
 
-        void DrawArenaHub()
+        internal void DrawArenaHub()
         {
-            if (tournamentOpen) { DrawTournament(); return; }
+            if (core.CampaignTournament.tournamentOpen) { core.CampaignTournament.DrawTournament(); return; }
             if(arenaWaiting)
             {
-                view.ArenaMatchSearchView.ShowArenaMatchSearch(ArenaSearchSelf(),arenaSearchUnrated);
+                core.view.ArenaMatchSearchView.ShowArenaMatchSearch(core.CampaignArenaNetwork.ArenaSearchSelf(),core.CampaignArenaNetwork.arenaSearchUnrated);
                 return;
             }
-            var state=progress.GetArenaTraining();
-            view.ArenaMapView.ShowArena(state,
-                progress.Profile.team.Select(id=>ArenaCard(id,progress.Profile.Hero(id).level)).ToArray(),
+            var state=core.progress.GetArenaTraining();
+            core.view.ArenaMapView.ShowArena(state,
+                core.progress.Profile.team.Select(id=>ArenaCard(id,core.progress.Profile.Hero(id).level)).ToArray(),
                 arenaGuest?.displayName,onlineClient?.HasIdentity==true,arenaWaiting,arenaBusy,arenaNotice,lastFinishedMatch!=null,
-                arenaHistory,progress.Profile.arenaCoins,leagueChestState,LeagueChestNow);
+                arenaHistory,core.progress.Profile.arenaCoins,core.CampaignArenaChests.leagueChestState,core.CampaignArenaChests.LeagueChestNow);
         }
 
-        void OpenArenaSquad(bool train)
+        internal void OpenArenaSquad(bool train)
         {
             trainingSquad=train;
             arenaSquadRole=0;
             ShowArenaSquad();
         }
 
-        void ShowArenaSquad()
+        internal void ShowArenaSquad()
         {
-            current=Screen.ArenaSquad;
-            var p=progress.Profile;
-            if (!tournamentOpen)
+            core.current=CampaignGameScreen.ArenaSquad;
+            var p=core.progress.Profile;
+            if (!core.CampaignTournament.tournamentOpen)
             {
                 var squad=p.team??Array.Empty<int>();
-                var candidates=p.heroes.OrderBy(h=>EpisodeOrder(h.unitId)).Select(EpisodeHero).ToArray();
-                view.FirstEpisodePart.ShowEpisodeSquad(candidates,squad,arenaSquadRole,-1,progress.PetAssignmentPower(squad).ToString(),
-                    squad.Length>0,Toggle,role=>{arenaSquadRole=role;ShowArenaSquad();},
+                var candidates=p.heroes.OrderBy(h=>core.CampaignFirstEpisode.EpisodeOrder(h.unitId)).Select(core.CampaignFirstEpisode.EpisodeHero).ToArray();
+                core.view.FirstEpisodePart.ShowEpisodeSquad(candidates,squad,arenaSquadRole,-1,core.progress.PetAssignmentPower(squad).ToString(),
+                    squad.Length>0,core.Toggle,role=>{arenaSquadRole=role;ShowArenaSquad();},
                     ()=>{if(trainingSquad)StartTraining();else OpenArena();},OpenArena,OpenArena);
                 return;
             }
-            var roster=RosterCards(0);
-            int[] selected = tournamentOpen ? progress.GetTournamentTeam() : p.team;
-            if (tournamentOpen) roster = roster.Where(h => p.Hero(h.Id).level >= Tournaments.LocalCupRules.MinimumHeroLevel).ToArray();
+            var roster=core.RosterCards(0);
+            int[] selected = core.CampaignTournament.tournamentOpen ? core.progress.GetTournamentTeam() : p.team;
+            if (core.CampaignTournament.tournamentOpen) roster = roster.Where(h => p.Hero(h.Id).level >= Tournaments.LocalCupRules.MinimumHeroLevel).ToArray();
             foreach(var h in roster) h.Selected=selected.Contains(h.Id);
-            view.CampaignMenuView.ShowSquad(new SquadPage {StageName=tournamentOpen ? $"Турнирный отряд · герои от {Tournaments.LocalCupRules.MinimumHeroLevel} уровня" : "Отряд арены",Profile=ProfileText(),Fighters=roster,
+            core.view.CampaignMenuView.ShowSquad(new SquadPage {StageName=core.CampaignTournament.tournamentOpen ? $"Турнирный отряд · герои от {Tournaments.LocalCupRules.MinimumHeroLevel} уровня" : "Отряд арены",Profile=core.ProfileText(),Fighters=roster,
                 Capacity=5,CanFight=selected.Length>0,ConfirmText="Сохранить состав"});
         }
 
-        ArenaPetBond PetBondFor(int heroId) => progress.Profile.BattlePetBond(heroId);
+        internal ArenaPetBond PetBondFor(int heroId) => core.progress.Profile.BattlePetBond(heroId);
 
-        NetworkArenaHero[] Snapshot(int[] ids) => ids.Select(id => NetworkArenaHero.FromProfile(progress.Profile.Hero(id), PetBondFor(id))).ToArray();
+        internal NetworkArenaHero[] Snapshot(int[] ids) => ids.Select(id => NetworkArenaHero.FromProfile(core.progress.Profile.Hero(id), PetBondFor(id))).ToArray();
 
-        void StartTraining()
+        internal void StartTraining()
         {
             try
             {
-                var state=progress.GetArenaTraining();
+                var state=core.progress.GetArenaTraining();
                 trainingOpponent=state.PendingOpponent ?? state.NextOpponent;
                 if(trainingOpponent==null) { OpenArena(); return; }
-                StartOfflineDuel(progress.EnterArenaTraining(trainingOpponent.Id),trainingOpponent);
+                StartOfflineDuel(core.progress.EnterArenaTraining(trainingOpponent.Id),trainingOpponent);
             }
-            catch(Exception e) { ShowError(e); }
+            catch(Exception e) { core.ShowError(e); }
         }
 
-        void StartOfflineDuel(StageAttempt ticket,ArenaTrainingOpponent opponent)
+        internal void StartOfflineDuel(StageAttempt ticket,ArenaTrainingOpponent opponent)
         {
-            attemptToken=ticket.token;
+            core.attemptToken=ticket.token;
             trainingOpponent=opponent;
             var camp=ArenaTrainingCatalog.Load();
             var us=new ArenaParty { Members=Snapshot(ticket.team).Select(h=>h.ToMember()).ToArray(),
-                Companion=NetworkArenaCompanion.FromLoadout(progress.Profile.SelectedCampaignPet())?.ToLoadout() };
+                Companion=NetworkArenaCompanion.FromLoadout(core.progress.Profile.SelectedCampaignPet())?.ToLoadout() };
             var them=new ArenaParty { IsBot=true, Members=opponent.Heroes.Select(h=>new ArenaMember {
                 UnitId=h.UnitId, Level=h.Level, Stars=h.Stars, Rank=h.Rank }).ToArray() };
-            battle=BattleSession.CreateArena(fighters,us,them,Convert.ToUInt32(ticket.token.Substring(0,8),16),
+            core.battle=BattleSession.CreateArena(core.fighters,us,them,Convert.ToUInt32(ticket.token.Substring(0,8),16),
                 camp.TimeoutSeconds,camp.LeagueHpMultiplier);
-            battle.EventRaised+=OnBattleEvent;
-            current=Screen.ArenaTraining;
+            core.battle.EventRaised+=core.OnBattleEvent;
+            core.current=CampaignGameScreen.ArenaTraining;
             arenaSeat=0;
             surrenderAsked=false;
-            message="";
+            core.message="";
             DrawArenaBattle();
         }
 
-        void EndTraining(bool surrendered)
+        internal void EndTraining(bool surrendered)
         {
-            bool won=!surrendered && battle.ArenaResult==ArenaBattleResult.LeftVictory;
-            bool draw=!surrendered && battle.ArenaResult==ArenaBattleResult.Draw;
+            bool won=!surrendered && core.battle.ArenaResult==ArenaBattleResult.LeftVictory;
+            bool draw=!surrendered && core.battle.ArenaResult==ArenaBattleResult.Draw;
             try
             {
-                if(progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportPractice) { FinishSpaceportPractice(won,draw); return; }
-                if(progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportNetwork) { FinishNetworkPort(won);return; }
-                var receipt=progress.FinishArenaTraining(attemptToken,won);
-                battle.EventRaised-=OnBattleEvent;
-                current=Screen.ArenaResult;
-                var state=progress.GetArenaTraining();
+                if(core.progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportPractice) { core.CampaignEventNavigation.FinishSpaceportPractice(won,draw); return; }
+                if(core.progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportNetwork) { core.CampaignNetworkSpaceport.FinishNetworkPort(won);return; }
+                var receipt=core.progress.FinishArenaTraining(core.attemptToken,won);
+                core.battle.EventRaised-=core.OnBattleEvent;
+                core.current=CampaignGameScreen.ArenaResult;
+                var state=core.progress.GetArenaTraining();
                 string details=$"Победы в лагере   {receipt.Wins} / {state.RequiredWins}";
                 if(receipt.Completed) details+="\nОткрыт поиск соперников.";
-                view.ArenaView.ShowArenaOutcome(trainingOpponent.DisplayName,won?"Победа":draw?"Ничья":"Поражение",details,false,
-                    progress.Profile.team.Select(id=>ArenaCard(id,progress.Profile.Hero(id).level)).ToArray(),
+                core.view.ArenaView.ShowArenaOutcome(trainingOpponent.DisplayName,won?"Победа":draw?"Ничья":"Поражение",details,false,
+                    core.progress.Profile.team.Select(id=>ArenaCard(id,core.progress.Profile.Hero(id).level)).ToArray(),
                     trainingOpponent.Heroes.Select(h=>ArenaCard(h.UnitId,h.Level)).ToArray(),arenaGuest?.displayName);
             }
-            catch(Exception e) { ShowError(e); }
+            catch(Exception e) { core.ShowError(e); }
         }
 
-        void LeaveArenaScreen()
+        internal void LeaveArenaScreen()
         {
-            if(current==Screen.Arena && !tournamentOpen && (arenaWaiting || arenaRevealingMatch))
+            if(core.current==CampaignGameScreen.Arena && !core.CampaignTournament.tournamentOpen && (arenaWaiting || core.CampaignArenaNetwork.arenaRevealingMatch))
             {
-                if(arenaWaiting && !arenaRevealingMatch) RequestArenaQueueCancellation();
+                if(arenaWaiting && !core.CampaignArenaNetwork.arenaRevealingMatch) core.CampaignArenaNetwork.RequestArenaQueueCancellation();
                 return;
             }
-            if(current==Screen.Arena && view.ArenaMapView.CloseArenaLeagueCard()) return;
-            if(current==Screen.ArenaOnline || current==Screen.ArenaTraining) { RequestSurrender(); return; }
-            if(current==Screen.ArenaSquad || current==Screen.ArenaResult || current==Screen.TournamentReplay || current==Screen.TournamentHistory)
-            { ReturnToArenaTable(); return; }
+            if(core.current==CampaignGameScreen.Arena && core.view.ArenaMapView.CloseArenaLeagueCard()) return;
+            if(core.current==CampaignGameScreen.ArenaOnline || core.current==CampaignGameScreen.ArenaTraining) { RequestSurrender(); return; }
+            if(core.current==CampaignGameScreen.ArenaSquad || core.current==CampaignGameScreen.ArenaResult || core.current==CampaignGameScreen.TournamentReplay || core.current==CampaignGameScreen.TournamentHistory)
+            { core.CampaignTournamentHistory.ReturnToArenaTable(); return; }
             arenaGeneration++;
             arenaBusy=false;
-            ReturnToMap();
+            core.CampaignNavigation.ReturnToMap();
         }
 
-        void RequestSurrender()
+        internal void RequestSurrender()
         {
-            if(current!=Screen.ArenaTraining && current!=Screen.ArenaOnline) return;
+            if(core.current!=CampaignGameScreen.ArenaTraining && core.current!=CampaignGameScreen.ArenaOnline) return;
             if(!surrenderAsked) { surrenderAsked=true; DrawArenaBattle(); return; }
-            if(current==Screen.ArenaTraining) { EndTraining(true); return; }
+            if(core.current==CampaignGameScreen.ArenaTraining) { EndTraining(true); return; }
             surrenderSent=true;
             nextArenaPoll=0;
         }
 
-        void ArenaUltimate(int id)
+        internal void ArenaUltimate(int id)
         {
-            if(battle==null || battle.ArenaResult!=ArenaBattleResult.Running) return;
+            if(core.battle==null || core.battle.ArenaResult!=ArenaBattleResult.Running) return;
             surrenderAsked=false;
-            if(current==Screen.ArenaTraining) QueueLocalDuelUltimate(id);
+            if(core.current==CampaignGameScreen.ArenaTraining) core.CampaignNetworkSpaceport.QueueLocalDuelUltimate(id);
             else queuedUltimate=id;
             DrawArenaBattle();
         }
 
-        void DrawArenaBattle()
+        internal void DrawArenaBattle()
         {
-            bool online=current==Screen.ArenaOnline || current==Screen.TournamentReplay;
+            bool online=core.current==CampaignGameScreen.ArenaOnline || core.current==CampaignGameScreen.TournamentReplay;
             bool mirrored=online && arenaSeat==1;
-            var ours=mirrored?battle.Enemies:battle.Heroes;
-            var theirs=mirrored?battle.Heroes:battle.Enemies;
-            string note=message;
+            var ours=mirrored?core.battle.Enemies:core.battle.Heroes;
+            var theirs=mirrored?core.battle.Heroes:core.battle.Enemies;
+            string note=core.message;
             if(surrenderAsked) note="Нажмите «Сдаться» ещё раз для подтверждения.";
             else if(online && !string.IsNullOrEmpty(arenaNotice)) note=arenaNotice;
-            else if(online && queuedUltimate!=0 && fighters.TryGetFighter(queuedUltimate,out var selected))
+            else if(online && queuedUltimate!=0 && core.fighters.TryGetFighter(queuedUltimate,out var selected))
                 note=selected.DisplayName+" · способность выбрана на следующий ход";
-            string offlineTitle=progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportPractice ?
-                "Космопорт · тренировочный бой · сектор "+progress.Profile.attempt.portSector : "Тренировочный лагерь";
-            if(progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportNetwork)
-                offlineTitle="Космопорт · сетевая экспедиция · сектор "+progress.Profile.attempt.portSector;
-            view.CampaignBattleView.ShowBattle(new BattlePage { StageName=online?(tournamentOpen ? (replayRound != null ? $"Повтор · этап {replayRound.phase}" : $"Турнир · этап {cup.phase} из {Tournaments.LocalCupRules.Rounds}") : "Арена · "+match.players[arenaSeat].displayName):offlineTitle,
-                Replay=current==Screen.TournamentReplay,
-                AllyPet=BattlePetCard(mirrored),EnemyPet=BattlePetCard(!mirrored),
+            string offlineTitle=core.progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportPractice ?
+                "Космопорт · тренировочный бой · сектор "+core.progress.Profile.attempt.portSector : "Тренировочный лагерь";
+            if(core.progress.Profile.attempt?.Kind==StageAttemptKind.SpaceportNetwork)
+                offlineTitle="Космопорт · сетевая экспедиция · сектор "+core.progress.Profile.attempt.portSector;
+            core.view.CampaignBattleView.ShowBattle(new BattlePage { StageName=online?(core.CampaignTournament.tournamentOpen ? (core.CampaignTournament.replayRound != null ? $"Повтор · этап {core.CampaignTournament.replayRound.phase}" : $"Турнир · этап {core.CampaignTournament.cup.phase} из {Tournaments.LocalCupRules.Rounds}") : "Арена · "+match.players[arenaSeat].displayName):offlineTitle,
+                Replay=core.current==CampaignGameScreen.TournamentReplay,
+                AllyPet=core.BattlePetCard(mirrored),EnemyPet=core.BattlePetCard(!mirrored),
                 ArenaAlly=online?match.players[arenaSeat].displayName:arenaGuest?.displayName??"Ваш отряд",
-                ArenaAllyCard=online?arenaAllyCard:null,ArenaOpponentCard=online?arenaOpponentCard:null,
-                ArenaAllyLevel=progress.Profile.teamLevel, ArenaEnemyLevel=online?0:trainingOpponent.TeamLevel,
-                ArenaEnemyAvatar=!online && fighters.TryGetFighter(trainingOpponent.AvatarKey,out var avatar)?Portrait(avatar.UnitId):null,
+                ArenaAllyCard=online?core.CampaignArenaNetwork.arenaAllyCard:null,ArenaOpponentCard=online?core.CampaignArenaNetwork.arenaOpponentCard:null,
+                ArenaAllyLevel=core.progress.Profile.teamLevel, ArenaEnemyLevel=online?0:trainingOpponent.TeamLevel,
+                ArenaEnemyAvatar=!online && core.fighters.TryGetFighter(trainingOpponent.AvatarKey,out var avatar)?core.Portrait(avatar.UnitId):null,
                 ArenaOpponent=online?match.players[1-arenaSeat].displayName:trainingOpponent.DisplayName,
                 ArenaAutomatic=arenaAutomatic,
-                Wave=1,WaveCount=1, BackgroundKey="bg_arena_0", TimeRemaining=(float)(battle.RemainingSeconds ?? -1),
-                Message=note, Allies=ours.Select(Card).ToArray(), Enemies=theirs.Select(Card).ToArray() });
-            for(int i=0;i<ours.Count;i++) view.CampaignBattleView.SetCombatPosition(true,i,ours[i].PositionX*(mirrored?-1:1),ours[i].PositionY,ours[i].KnockbackLift);
-            for(int i=0;i<theirs.Count;i++) view.CampaignBattleView.SetCombatPosition(false,i,theirs[i].PositionX*(mirrored?-1:1),theirs[i].PositionY,theirs[i].KnockbackLift);
-            nextPaint=Time.unscaledTime+.1f;
+                Wave=1,WaveCount=1, BackgroundKey="bg_arena_0", TimeRemaining=(float)(core.battle.RemainingSeconds ?? -1),
+                Message=note, Allies=ours.Select(core.Card).ToArray(), Enemies=theirs.Select(core.Card).ToArray() });
+            for(int i=0;i<ours.Count;i++) core.view.CampaignBattleView.SetCombatPosition(true,i,ours[i].PositionX*(mirrored?-1:1),ours[i].PositionY,ours[i].KnockbackLift);
+            for(int i=0;i<theirs.Count;i++) core.view.CampaignBattleView.SetCombatPosition(false,i,theirs[i].PositionX*(mirrored?-1:1),theirs[i].PositionY,theirs[i].KnockbackLift);
+            core.nextPaint=Time.unscaledTime+.1f;
         }
 
-        void UpdateArena()
+        internal void UpdateArena()
         {
-            if(current == Screen.TournamentReplay) { UpdateTournamentReplay(); return; }
-            if(current==Screen.ArenaTraining)
+            if(core.current == CampaignGameScreen.TournamentReplay) { core.CampaignTournament.UpdateTournamentReplay(); return; }
+            if(core.current==CampaignGameScreen.ArenaTraining)
             {
                 if(arenaAutomatic)
-                    foreach(var hero in battle.Heroes)
-                        if(!hero.IsSummon && hero.CanUseUltimate) QueueLocalDuelUltimate(hero.UnitId);
-                battle.Tick(Time.deltaTime);
-                if(battle.ArenaResult!=ArenaBattleResult.Running) { EndTraining(false); return; }
-                if(Time.unscaledTime>=nextPaint) DrawArenaBattle();
+                    foreach(var hero in core.battle.Heroes)
+                        if(!hero.IsSummon && hero.CanUseUltimate) core.CampaignNetworkSpaceport.QueueLocalDuelUltimate(hero.UnitId);
+                core.battle.Tick(Time.deltaTime);
+                if(core.battle.ArenaResult!=ArenaBattleResult.Running) { EndTraining(false); return; }
+                if(Time.unscaledTime>=core.nextPaint) DrawArenaBattle();
             }
-            else if(current==Screen.ArenaOnline)
+            else if(core.current==CampaignGameScreen.ArenaOnline)
             {
-                AnimateConfirmedBattle();
-                if(!arenaBusy && Time.unscaledTime>=nextArenaPoll) RunArenaRequest(PollMatch,false);
-                if(current==Screen.ArenaOnline && Time.unscaledTime>=nextPaint) DrawArenaBattle();
+                core.CampaignArenaNetwork.AnimateConfirmedBattle();
+                if(!arenaBusy && Time.unscaledTime>=nextArenaPoll) core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.PollMatch,false);
+                if(core.current==CampaignGameScreen.ArenaOnline && Time.unscaledTime>=core.nextPaint) DrawArenaBattle();
             }
-            else if(current==Screen.Arena && arenaWaiting && !arenaBusy && (arenaCancelPending || Time.unscaledTime>=nextArenaPoll))
+            else if(core.current==CampaignGameScreen.Arena && arenaWaiting && !arenaBusy && (core.CampaignArenaNetwork.arenaCancelPending || Time.unscaledTime>=nextArenaPoll))
             {
-                if(arenaCancelPending)
+                if(core.CampaignArenaNetwork.arenaCancelPending)
                 {
-                    arenaCancelPending=false;
-                    RunArenaRequest(CancelQueue,false);
+                    core.CampaignArenaNetwork.arenaCancelPending=false;
+                    core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.CancelQueue,false);
                 }
-                else RunArenaRequest(RefreshQueue,false);
+                else core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.RefreshQueue,false);
             }
-            else if(current==Screen.Arena && !arenaWaiting && !tournamentOpen && leagueChestState!=null &&
-                Time.unscaledTime>=nextSoulRefresh)
+            else if(core.current==CampaignGameScreen.Arena && !arenaWaiting && !core.CampaignTournament.tournamentOpen && core.CampaignArenaChests.leagueChestState!=null &&
+                Time.unscaledTime>=core.CampaignArenaChests.nextSoulRefresh)
             {
-                long now=LeagueChestNow;
-                var souls=leagueChestState.souls;
+                long now=core.CampaignArenaChests.LeagueChestNow;
+                var souls=core.CampaignArenaChests.leagueChestState.souls;
                 bool refill=souls?.nextAtUnixSeconds>0 && now>=souls.nextAtUnixSeconds;
-                bool dockChanged=view.ArenaChestView.UpdateChestDock(leagueChestState,now);
-                if(souls!=null) view.ArenaMapView.UpdateArenaSoulDock(souls,now);
-                bool autoClaim=leagueChestState.autoEnabled && leagueChestState.chests?.Any(c=>c!=null &&
+                bool dockChanged=core.view.ArenaChestView.UpdateChestDock(core.CampaignArenaChests.leagueChestState,now);
+                if(souls!=null) core.view.ArenaMapView.UpdateArenaSoulDock(souls,now);
+                bool autoClaim=core.CampaignArenaChests.leagueChestState.autoEnabled && core.CampaignArenaChests.leagueChestState.chests?.Any(c=>c!=null &&
                     c.startedAtUnixSeconds>0 && now>=c.readyAtUnixSeconds)==true;
-                nextSoulRefresh=Time.unscaledTime+(refill || autoClaim?3f:.25f);
-                if ((refill || autoClaim) && !arenaBusy) RunArenaRequest(RefreshArena);
+                core.CampaignArenaChests.nextSoulRefresh=Time.unscaledTime+(refill || autoClaim?3f:.25f);
+                if ((refill || autoClaim) && !arenaBusy) core.CampaignArenaNetwork.RunArenaRequest(core.CampaignArenaNetwork.RefreshArena);
                 else if(dockChanged && !arenaBusy) DrawArenaHub();
             }
         }

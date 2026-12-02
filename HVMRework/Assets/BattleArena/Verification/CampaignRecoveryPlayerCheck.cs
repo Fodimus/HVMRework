@@ -42,8 +42,8 @@ namespace BattleArena.Verification
             { Click("NextChapter"); yield return null; }
             yield return AwaitButton("Stage"+RecoveryStage); Click("Stage"+RecoveryStage);
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle!=null,12);
-            var b=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle!=null,12);
+            var b=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(b.Heroes.Single(h=>h.UnitId==12).BondPetId==5101 && b.Heroes.Single(h=>h.UnitId==13).BondPetId==5106,
                 "Two profile bonds missing from battle");
             var counts=new Dictionary<int,int>();

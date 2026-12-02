@@ -15,58 +15,57 @@ using Zenject;
 namespace BattleArena
 {
     [DisallowMultipleComponent]
-    public sealed partial class CampaignGame : MonoBehaviour
+    public sealed class CampaignGame : MonoBehaviour
     {
-        enum Screen { City, World, Campaign, Squad, Battle, Result, CampaignRaidReceipt, Equipment, Skills, Guilds, Collection, CollectionHero, HeroSheet, StoneSources, Quests, TeamReward, EquipAll, Potions, RankResult, Arena, ArenaSquad, ArenaTraining, ArenaOnline, ArenaResult, Crafting, Bag, ItemSale, RelicWindow, SkillDetails, TournamentReplay, EnergyPurchase, TournamentHistory, Activities, TimePortal, PortalSquad, PortalResult, BossRaid, BossRaidSquad, BossRaidResult, HydraHub, HydraSquad, HydraResult, HydraRanking, TrophyRoad, IntroQuests, ItemSources, AudioSettings, GuardianIsland, GuardianSquad, GuardianResult, CityMarket, TrialPortal, TrialSquad, TrialResult, ArenaMarket, ArenaLadder, ArenaChests, Pets, BossRaidChest, DailyChestLoot, Enchanting, Workshop, WorkshopLoot, LoginCalendar, BagPotion, Dungeon, DungeonGate, DungeonSquad, DungeonResult, DungeonChests, DungeonMarket, DungeonLeaders, TitanCollection, TitanCard, MapStory, SecretMission, SecretBook, CityMail, CityValor, Spaceport, ChapterNotice, SpaceportSquad, SpaceportResult, BagFragments, QuantumHeroes, QuantumExchange, HeroOverviewWindow }
-        Screen current;
-        CampaignView view;
-        FighterCatalog fighters;
-        CampaignCatalog campaign;
-        CampaignProgress progress;
-        GuildScreenFlow guilds;
-        CampaignStage stage;
-        BattleSession battle;
-        readonly List<BattleEvent> waveGains = new List<BattleEvent>();
-        string attemptToken;
-        string message;
-        float nextPaint;
-        float nextEnergyCheck;
-        readonly Dictionary<int, Texture2D> portraits = new Dictionary<int, Texture2D>();
-        bool settling;
-        int inspectingHero = 1;
-        readonly Dictionary<string, Texture2D> itemIcons = new Dictionary<string, Texture2D>();
-        readonly Dictionary<string, Texture2D> skillIcons = new Dictionary<string, Texture2D>(StringComparer.Ordinal);
-        AudioSource sound;
-        AudioClip rewardSound;
-        IDocumentStorageFactory storageFactory;
-        IProfileLocation profileLocation;
+        internal CampaignGameScreen current;
+        internal CampaignView view;
+        internal FighterCatalog fighters;
+        internal CampaignCatalog campaign;
+        internal CampaignProgress progress;
+        internal GuildScreenFlow guilds;
+        internal CampaignStage stage;
+        internal BattleSession battle;
+        internal         readonly List<BattleEvent> waveGains = new List<BattleEvent>();
+        internal string attemptToken;
+        internal string message;
+        internal float nextPaint;
+        internal float nextEnergyCheck;
+        internal         readonly Dictionary<int, Texture2D> portraits = new Dictionary<int, Texture2D>();
+        internal bool settling;
+        internal int inspectingHero = 1;
+        internal         readonly Dictionary<string, Texture2D> itemIcons = new Dictionary<string, Texture2D>();
+        internal         readonly Dictionary<string, Texture2D> skillIcons = new Dictionary<string, Texture2D>(StringComparer.Ordinal);
+        internal AudioSource sound;
+        internal AudioClip rewardSound;
+        internal IDocumentStorageFactory storageFactory;
+        internal IProfileLocation profileLocation;
 
         // Called by the scene's Zenject SceneContext before Start; the bindings come from the ProjectContext.
         [Inject]
-        void Construct(IDocumentStorageFactory storageFactory, IProfileLocation profileLocation)
+internal         void Construct(IDocumentStorageFactory storageFactory, IProfileLocation profileLocation)
         {
             this.storageFactory = storageFactory;
             this.profileLocation = profileLocation;
         }
 
-        void Start()
+        internal void Start()
         {
             view = gameObject.AddComponent<CampaignView>();
             sound = gameObject.AddComponent<AudioSource>();
             sound.playOnAwake = false;
             rewardSound = GameAssets.Load<AudioClip>("BattleArena/Audio/level_up");
-            BindAudio();
-            BindEpisodeBattle();
-            BindNavigation();
+            CampaignAudio.BindAudio();
+            CampaignFirstEpisodeBattle.BindEpisodeBattle();
+            CampaignNavigation.BindNavigation();
             view.StageSelected += ShowSquad;
-            view.CampaignAutoBattle.StageAutoBattleRequested += RunAutoBattle;
-            view.CampaignActivities.ActivitiesRequested += ShowActivities;
-            view.TimePortalView.TimePortalRequested += ShowTimePortal;
-            view.TimePortalView.PortalIslandSelected += ShowPortalSquad;
-            BindBossRaid();
-            BindGuardians();
-            BindTrialPortal();
-            BindDungeon();
+            view.CampaignAutoBattle.StageAutoBattleRequested += CampaignAutoBattleComponent.RunAutoBattle;
+            view.CampaignActivities.ActivitiesRequested += CampaignActivitiesComponent.ShowActivities;
+            view.TimePortalView.TimePortalRequested += CampaignTimePortal.ShowTimePortal;
+            view.TimePortalView.PortalIslandSelected += CampaignTimePortal.ShowPortalSquad;
+            CampaignBossRaid.BindBossRaid();
+            CampaignGuardians.BindGuardians();
+            CampaignTrials.BindTrialPortal();
+            CampaignDungeon.BindDungeon();
             view.FighterToggled += Toggle;
             view.FightRequested += StartBattle;
             view.UltimateRequested += UseUltimate;
@@ -74,48 +73,48 @@ namespace BattleArena
             view.ContinueRequested += Continue;
             view.RetryRequested += Retry;
             view.EquipmentView.InventoryRequested += () => ShowEquipment(inspectingHero);
-            view.EquipmentView.InspectEnchantRequested += slot => OpenEnchanting(Screen.Equipment,slot);
-            BindBag();
+            view.EquipmentView.InspectEnchantRequested += slot => CampaignEnchanting.OpenEnchanting(CampaignGameScreen.Equipment,slot);
+            CampaignBag.BindBag();
             view.EquipmentView.EquipmentHeroSelected += ShowEquipment;
             view.EquipmentView.EquipSlotRequested += Equip;
-            BindCrafting();
-            view.EquipmentSourcesView.EquipmentSourceRequested += OpenItemSources;
+            CampaignCrafting.BindCrafting();
+            view.EquipmentSourcesView.EquipmentSourceRequested += CampaignItemSourceScreen.OpenItemSources;
             view.EquipmentView.RankPromotionRequested += PromoteRank;
             view.EquipmentView.RankResultClosed += Back;
-            view.EquipmentView.EquipAllRequested += ShowEquipAll;
-            view.EquipmentView.EquipAllConfirmed += ConfirmEquipAll;
-            view.HeroExperienceView.HeroExperienceRequested += OpenHeroExperience;
-            view.HeroExperienceView.PotionRequested += UsePotion;
-            view.CollectionView.CollectionRequested += OpenCollection;
-            view.CollectionView.CollectionSelected += SelectRosterHero;
-            view.CollectionView.CollectionPurchase += PurchaseHero;
-            view.HeroDetailsView.HeroSheetRequested += () => ShowHeroSheet(HeroSheetMode.Details);
-            view.HeroDetailsView.HeroSheetClosed += ReturnToCollection;
-            view.HeroDetailsView.StoneSourcesRequested += ShowStoneSources;
-            view.EnergyPurchaseView.EnergyWindowRequested += () => ShowEnergyPurchase("");
-            view.EnergyPurchaseView.EnergyPurchaseRequested += BuyCampaignEnergy;
-            view.IndividualSkillView.InspectSkillRequested += InspectHeroSkill;
-            view.HeroDetailsView.StoneQuestClaim += ClaimStoneQuest;
-            view.HeroDetailsView.StoneStageRequested += VisitStoneStage;
+            view.EquipmentView.EquipAllRequested += CampaignEquipmentBatch.ShowEquipAll;
+            view.EquipmentView.EquipAllConfirmed += CampaignEquipmentBatch.ConfirmEquipAll;
+            view.HeroExperienceView.HeroExperienceRequested += CampaignPotions.OpenHeroExperience;
+            view.HeroExperienceView.PotionRequested += CampaignPotions.UsePotion;
+            view.CollectionView.CollectionRequested += CampaignCollection.OpenCollection;
+            view.CollectionView.CollectionSelected += CampaignCollection.SelectRosterHero;
+            view.CollectionView.CollectionPurchase += CampaignCollection.PurchaseHero;
+            view.HeroDetailsView.HeroSheetRequested += () => CampaignHeroDetails.ShowHeroSheet(HeroSheetMode.Details);
+            view.HeroDetailsView.HeroSheetClosed += CampaignHeroDetails.ReturnToCollection;
+            view.HeroDetailsView.StoneSourcesRequested += CampaignHeroDetails.ShowStoneSources;
+            view.EnergyPurchaseView.EnergyWindowRequested += () => CampaignEnergyPurchase.ShowEnergyPurchase("");
+            view.EnergyPurchaseView.EnergyPurchaseRequested += CampaignEnergyPurchase.BuyCampaignEnergy;
+            view.IndividualSkillView.InspectSkillRequested += CampaignSkillDetails.InspectHeroSkill;
+            view.HeroDetailsView.StoneQuestClaim += CampaignHeroDetails.ClaimStoneQuest;
+            view.HeroDetailsView.StoneStageRequested += CampaignHeroDetails.VisitStoneStage;
             view.CollectionView.QuestsRequested += () =>
             {
-                if (current==Screen.Arena) RememberWindowOrigin(Screen.Quests, OpenArena);
-                ShowQuests();
+                if (current==CampaignGameScreen.Arena) CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Quests, CampaignArena.OpenArena);
+                CampaignQuestsScreen.ShowQuests();
             };
-            view.QuestView.ClaimQuestRequested += ClaimQuest;
-            view.QuestView.ClaimDailyQuestRequested += ClaimDailyReward;
-            view.QuestView.DailyChestSelected += OpenDailyChest;
-            view.QuestView.DailyObjectiveRequested += VisitDailyObjective;
-            view.QuestView.QuestTabSelected += SelectQuestTab;
-            BindCampaignTrophyRoad();
-            BindIntroQuests();
-            view.QuestView.TeamRewardAccepted += AcceptTeamReward;
+            view.QuestView.ClaimQuestRequested += CampaignQuestsScreen.ClaimQuest;
+            view.QuestView.ClaimDailyQuestRequested += CampaignQuestsScreen.ClaimDailyReward;
+            view.QuestView.DailyChestSelected += CampaignQuestsScreen.OpenDailyChest;
+            view.QuestView.DailyObjectiveRequested += CampaignQuestsScreen.VisitDailyObjective;
+            view.QuestView.QuestTabSelected += CampaignQuestsScreen.SelectQuestTab;
+            CampaignTrophyRoadScreen.BindCampaignTrophyRoad();
+            CampaignIntroQuests.BindIntroQuests();
+            view.QuestView.TeamRewardAccepted += CampaignQuestsScreen.AcceptTeamReward;
             view.HeroSkillsView.SkillsRequested += () => ShowSkills(inspectingHero);
             view.HeroSkillsView.SkillHeroSelected += ShowSkills;
             view.HeroSkillsView.TrainSkillRequested += TrainSkill;
-            view.GuildView.GuildsRequested += ShowGuilds;
-            BindHydra();
-            BindArena();
+            view.GuildView.GuildsRequested += CampaignGuildHydra.ShowGuilds;
+            CampaignGuildHydra.BindHydra();
+            CampaignArena.BindArena();
             fighters = FighterCatalog.Load();
             campaign = CampaignCatalog.Load();
             try
@@ -124,81 +123,81 @@ namespace BattleArena
                 progress.RecordLoginVisit();
                 if (progress.Profile.Hero(inspectingHero) == null && progress.Profile.heroes.Count > 0)
                     inspectingHero = progress.Profile.heroes[0].unitId;
-                RestoreAudio();
+                CampaignAudio.RestoreAudio();
                 if (CampaignProgress.Pending(progress.Profile) && progress.Profile.attempt.IsBossRaid)
-                    ResumeBossRaid();
+                    CampaignBossRaid.ResumeBossRaid();
                 else if (CampaignProgress.Pending(progress.Profile) && progress.Profile.attempt.Kind == StageAttemptKind.Dungeon)
-                    ResumeDungeon();
+                    CampaignDungeon.ResumeDungeon();
                 else if (CampaignProgress.Pending(progress.Profile) && progress.Profile.attempt.Kind == StageAttemptKind.GuardianIsland)
-                    ResumeGuardian();
+                    CampaignGuardians.ResumeGuardian();
                 else if (CampaignProgress.Pending(progress.Profile) && progress.Profile.attempt.Kind == StageAttemptKind.TrialPortal)
-                    ResumeTrial();
+                    CampaignTrials.ResumeTrial();
                 else if (CampaignProgress.Pending(progress.Profile) && progress.Profile.attempt.Kind == StageAttemptKind.TimePortal)
-                    ResumeTimePortal();
+                    CampaignTimePortal.ResumeTimePortal();
                 else if (CampaignProgress.Pending(progress.Profile) && progress.Profile.attempt.Kind == StageAttemptKind.SpaceportPractice)
-                    StartPortDuel(progress.Profile.attempt.portSector);
+                    CampaignEventNavigation.StartPortDuel(progress.Profile.attempt.portSector);
                 else if (CampaignProgress.Pending(progress.Profile) && progress.Profile.attempt.Kind == StageAttemptKind.SpaceportNetwork)
-                    ResumeNetworkPort();
+                    CampaignNetworkSpaceport.ResumeNetworkPort();
                 else if (CampaignProgress.Pending(progress.Profile) && progress.Profile.attempt.stageId < 0)
-                    StartTraining();
+                    CampaignArena.StartTraining();
                 else if (CampaignProgress.Pending(progress.Profile)
                     && campaign.TryGetStage(progress.Profile.attempt.stageId, out stage))
                     StartBattle();
-                else if (progress.Profile.PendingHydra != null) OpenHydra();
-                else if (NeedsTutorialEquipment()) FirstEpisodeEquipmentMap();
+                else if (progress.Profile.PendingHydra != null) CampaignGuildHydra.OpenHydra();
+                else if (NeedsTutorialEquipment()) CampaignFirstEpisode.FirstEpisodeEquipmentMap();
                 else if (progress.HasBookIntroduction) ShowCampaign();
-                else if (progress.HasOpenBookWindow) ReturnToMap();
-                else if (OpenEarnedReward()) return;
-                else ReturnToMap();
+                else if (progress.HasOpenBookWindow) CampaignNavigation.ReturnToMap();
+                else if (CampaignQuestsScreen.OpenEarnedReward()) return;
+                else CampaignNavigation.ReturnToMap();
             }
             catch (Exception failure) { ShowError(failure); }
         }
 
-        void ShowError(Exception error)
+        internal void ShowError(Exception error)
         {
             if (error is IOException || error is InvalidOperationException)
                 Debug.LogWarning(error.Message);
             else Debug.LogException(error);
-            current = Screen.Result;
+            current = CampaignGameScreen.Result;
             view.CampaignMenuView.ShowResult(new ResultPage { StageName = stage?.DisplayName ?? "Кампания",
                 Summary = error.Message, Reward = "", CanContinue = false });
         }
 
-        string ProfileText() => $"Отряд · ур. {progress.Profile.teamLevel}    Золото {progress.Profile.coins}    Энергия {progress.Profile.energy}";
+        internal string ProfileText() => $"Отряд · ур. {progress.Profile.teamLevel}    Золото {progress.Profile.coins}    Энергия {progress.Profile.energy}";
 
-        void ShowCampaign()
+        internal void ShowCampaign()
         {
-            sourceBattleStage = 0;
-            stageFromStoneSources=0;
+            CampaignItemSourceScreen.sourceBattleStage = 0;
+            CampaignHeroDetails.stageFromStoneSources=0;
             guilds?.Close();
-            current = Screen.Campaign;
-            progress.RememberMap(LandingMap.Chapter,SavedChapter,SavedDifficulty);
+            current = CampaignGameScreen.Campaign;
+            progress.RememberMap(LandingMap.Chapter,CampaignNavigation.SavedChapter,CampaignNavigation.SavedDifficulty);
             DrawChapterMap();
-            NoticeOnCampaignMap();
-            ShowBookOnMap();
+            CampaignChapterNoticesComponent.NoticeOnCampaignMap();
+            CampaignMapStory.ShowBookOnMap();
         }
 
-        void DrawChapterMap()
+        internal void DrawChapterMap()
         {
-            view.CampaignMenuView.FocusCampaignStage(SavedChapter,SavedDifficulty);
-            if (OpeningChapterProfile()) OpeningArchipelago(true);
+            view.CampaignMenuView.FocusCampaignStage(CampaignNavigation.SavedChapter,CampaignNavigation.SavedDifficulty);
+            if (CampaignFirstEpisode.OpeningChapterProfile()) CampaignFirstEpisode.OpeningArchipelago(true);
             else
             {
                 var p=progress.Profile;
                 campaign.TryGetTeamLevel(p.teamLevel,out var level);
                 view.CampaignMenuView.ShowCampaign(new CampaignPage
                 {
-                    Stages=CampaignStages(), Energy=p.energy+"/"+level.MaxEnergy, Gold=p.coins,
-                    Muted=episodeMuted, ToggleSound=ToggleCampaignSound, Drops=CampaignPreviewDrops,
-                    OpenSecretMission=p.forbiddenBookIntroduction>=5 ? () => OpenSecretMission(true) : null,
+                    Stages=CampaignNavigation.CampaignStages(), Energy=p.energy+"/"+level.MaxEnergy, Gold=p.coins,
+                    Muted=CampaignFirstEpisodeBattle.episodeMuted, ToggleSound=CampaignFirstEpisode.ToggleCampaignSound, Drops=CampaignFirstEpisode.CampaignPreviewDrops,
+                    OpenSecretMission=p.forbiddenBookIntroduction>=5 ? () => CampaignMapStory.OpenSecretMission(true) : null,
                     SecretMissionTimeLeft=()=>progress.SecretMissionSecondsLeft
                 });
             }
         }
 
-        void OnDestroy() { dungeonLeaderboardGeneration++; hydraGeneration++; arenaGeneration++; guilds?.Dispose(); onlineClient?.Dispose(); }
+        internal void OnDestroy() { CampaignDungeonLeaderboard.dungeonLeaderboardGeneration++; CampaignGuildHydra.hydraGeneration++; CampaignArena.arenaGeneration++; guilds?.Dispose(); CampaignArena.onlineClient?.Dispose(); }
 
-        Texture2D Portrait(int id)
+        internal Texture2D Portrait(int id)
         {
             if (!portraits.TryGetValue(id, out var portrait))
             {
@@ -208,7 +207,7 @@ namespace BattleArena
             return portrait;
         }
 
-        Texture2D ItemIcon(ItemDefinition item)
+        internal Texture2D ItemIcon(ItemDefinition item)
         {
             if (item == null || string.IsNullOrEmpty(item.Icon)) return null;
             if (item.Category == 4 && BattleArena.Collection.HeroCollectionRules.Load().TryGetBySoulStone(item.Id, out var owner))
@@ -222,23 +221,23 @@ namespace BattleArena
             return icon;
         }
 
-        FighterCard[] RosterCards(int heroId)
+        internal FighterCard[] RosterCards(int heroId)
         {
             return progress.Profile.heroes.Select(h =>
             {
                 fighters.TryGetFighter(h.unitId, out var fighter);
-                return new FighterCard { Id = h.unitId, Name = fighter.DisplayName, Portrait = OwnedHeroPortrait(h.unitId),StarterCostume=UsesStarterAppearance(h.unitId),
+                return new FighterCard { Id = h.unitId, Name = fighter.DisplayName, Portrait = CampaignCollection.OwnedHeroPortrait(h.unitId),StarterCostume=CampaignCollection.UsesStarterAppearance(h.unitId),
                     Detail = $"Ур. {h.level}  ·  Ранг {h.rank}", Selected = h.unitId == heroId };
             }).ToArray();
         }
 
-        void ShowSkills(int heroId)
+        internal void ShowSkills(int heroId)
         {
             var p = progress.Profile;
             var hero = p.Hero(heroId);
             if (hero == null || !fighters.TryGetFighter(heroId, out var fighter)) return;
             inspectingHero = heroId;
-            current = Screen.Skills;
+            current = CampaignGameScreen.Skills;
             var cards = new List<HeroSkillCard>();
             for (int index = 0; index < fighter.AssignedSkills.Count; index++)
             {
@@ -254,31 +253,31 @@ namespace BattleArena
                     : $"Улучшить · {quote.GoldCost}";
                 cards.Add(new HeroSkillCard { Slot = index, SkillId = skill.Id, Name = skill.DisplayName,
                     Description = Collection.HeroSkillDetails.ReadDescription(skill),
-                    Icon = AssignedSkillIcon(assigned), Level = quote.IsUnlocked ? quote.CurrentLevel : 0, Requirement = reason,
+                    Icon = CampaignSkillDetails.AssignedSkillIcon(assigned), Level = quote.IsUnlocked ? quote.CurrentLevel : 0, Requirement = reason,
                     Available = quote.CanIncrease && affordable });
             }
             view.HeroSkillsView.ShowHeroSkills(ProfileText(), RosterCards(heroId), cards.ToArray(), p.skillPoints,
                 progress.SkillRules.MaxSkillPoints);
         }
 
-        void TrainSkill(int index)
+        internal void TrainSkill(int index)
         {
-            if (current != Screen.Skills) return;
+            if (current != CampaignGameScreen.Skills) return;
             try { progress.Train(inspectingHero, index); ShowSkills(inspectingHero); }
             catch (Exception e) { ShowError(e); }
         }
 
-        void ShowEquipment(int heroId) => ShowEquipment(heroId,null);
+        internal void ShowEquipment(int heroId) => ShowEquipment(heroId,null);
 
-        void ShowEquipment(int heroId,string notice)
+        internal void ShowEquipment(int heroId,string notice)
         {
             var player = progress.Profile;
             var hero = player.Hero(heroId);
             if (hero == null) return;
             inspectingHero = heroId;
-            current = Screen.Equipment;
+            current = CampaignGameScreen.Equipment;
             var heroes = RosterCards(heroId);
-            var gear = ReadEquipment(hero);
+            var gear = CampaignCollection.ReadEquipment(hero);
             var promotion = progress.GetRankPromotion(heroId);
             string promotionText=promotion.CanPromote ? $"Слияние даст ранг {promotion.NextRank} и израсходует надетый комплект." : promotion.Reason;
             if(promotion.CanPromote && hero.wornEnchantments?.Count>0)
@@ -287,52 +286,52 @@ namespace BattleArena
                 hero.rank, notice ?? promotionText, promotion.CanPromote);
         }
 
-        void PromoteRank(int expectedRank)
+        internal void PromoteRank(int expectedRank)
         {
-            if(current is not (Screen.Equipment or Screen.CollectionHero)) return;
-            int id=current==Screen.CollectionHero ? collectionHero : inspectingHero;
+            if(current is not (CampaignGameScreen.Equipment or CampaignGameScreen.CollectionHero)) return;
+            int id=current==CampaignGameScreen.CollectionHero ? CampaignCollection.collectionHero : inspectingHero;
             try
             {
                 int beforePower=(int)Math.Floor(CampaignProgress.PortHeroPower(progress.Profile,progress.Profile.Hero(id)));
                 progress.Promote(id,expectedRank);
-                RememberWindowOrigin(Screen.RankResult,current==Screen.CollectionHero ? ()=>ShowCollectionHero(id) : ()=>ShowEquipment(id));
+                CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.RankResult,current==CampaignGameScreen.CollectionHero ? ()=>CampaignCollection.ShowCollectionHero(id) : ()=>ShowEquipment(id));
                 inspectingHero=id;
-                ShowRankResult(expectedRank,beforePower);
+                CampaignRankResult.ShowRankResult(expectedRank,beforePower);
             }
             catch (Exception failure) { ShowError(failure); }
         }
 
-        void Equip(int slot)
+        internal void Equip(int slot)
         {
-            if (current != Screen.Equipment) return;
+            if (current != CampaignGameScreen.Equipment) return;
             try { progress.Equip(inspectingHero, slot); ShowEquipment(inspectingHero); }
             catch (Exception failure) { ShowError(failure); }
         }
 
-        void ShowSquad(int id)
+        internal void ShowSquad(int id)
         {
             if (!campaign.TryGetStage(id, out var chosen) || !progress.IsUnlocked(chosen)) return;
             stage = chosen;
             progress.RememberMap(LandingMap.Chapter,stage.ChapterId,stage.Level);
             view.CampaignMenuView.FocusCampaignStage(stage.ChapterId,stage.Level);
-            current = Screen.Squad;
-            ShowEpisodeCard();
+            current = CampaignGameScreen.Squad;
+            CampaignFirstEpisode.ShowEpisodeCard();
         }
 
-        FighterCard[] SquadCards(PlayerJourney p) => p.heroes.Select(h =>
+        internal FighterCard[] SquadCards(PlayerJourney p) => p.heroes.Select(h =>
         {
             if (!fighters.TryGetFighter(h.unitId, out var unit))
                 throw new InvalidDataException($"Не найден герой {h.unitId}.");
-            return new FighterCard { Id = h.unitId, Name = unit.DisplayName, Portrait = OwnedHeroPortrait(h.unitId),StarterCostume=UsesStarterAppearance(h.unitId),
+            return new FighterCard { Id = h.unitId, Name = unit.DisplayName, Portrait = CampaignCollection.OwnedHeroPortrait(h.unitId),StarterCostume=CampaignCollection.UsesStarterAppearance(h.unitId),
                 Detail = $"Ур. {h.level}  ·  Ранг {h.rank}", Selected = p.team.Contains(h.unitId) };
         }).ToArray();
 
-        void Toggle(int id)
+        internal void Toggle(int id)
         {
-            if (current == Screen.DungeonSquad) { ToggleDungeonHero(id); return; }
-            if (current == Screen.HydraSquad) { ToggleHydraHero(id); return; }
-            if (current != Screen.Squad && current != Screen.ArenaSquad && current != Screen.PortalSquad && current != Screen.BossRaidSquad && current != Screen.GuardianSquad && current != Screen.TrialSquad && current != Screen.SpaceportSquad) return;
-            bool tournamentTeam = current == Screen.ArenaSquad && tournamentOpen;
+            if (current == CampaignGameScreen.DungeonSquad) { CampaignDungeon.ToggleDungeonHero(id); return; }
+            if (current == CampaignGameScreen.HydraSquad) { CampaignGuildHydra.ToggleHydraHero(id); return; }
+            if (current != CampaignGameScreen.Squad && current != CampaignGameScreen.ArenaSquad && current != CampaignGameScreen.PortalSquad && current != CampaignGameScreen.BossRaidSquad && current != CampaignGameScreen.GuardianSquad && current != CampaignGameScreen.TrialSquad && current != CampaignGameScreen.SpaceportSquad) return;
+            bool tournamentTeam = current == CampaignGameScreen.ArenaSquad && CampaignTournament.tournamentOpen;
             var team = (tournamentTeam ? progress.GetTournamentTeam() : progress.Profile.team).ToList();
             if (!team.Remove(id))
             {
@@ -343,51 +342,51 @@ namespace BattleArena
             {
                 if (tournamentTeam) progress.SelectTournamentTeam(team.ToArray());
                 else progress.Select(team);
-                if (current == Screen.ArenaSquad) ShowArenaSquad();
-                else if (current == Screen.SpaceportSquad) DrawPortSquad();
-                else if (current == Screen.BossRaidSquad) ShowBossRaidSquad(stage.Id);
-                else if (current == Screen.TrialSquad) ShowTrialSquad(stage.Id);
-                else if (current == Screen.GuardianSquad) ShowGuardianSquad(stage.Id);
-                else if (current == Screen.PortalSquad) ShowPortalSquad(stage.Id);
+                if (current == CampaignGameScreen.ArenaSquad) CampaignArena.ShowArenaSquad();
+                else if (current == CampaignGameScreen.SpaceportSquad) CampaignEventNavigation.DrawPortSquad();
+                else if (current == CampaignGameScreen.BossRaidSquad) CampaignBossRaid.ShowBossRaidSquad(stage.Id);
+                else if (current == CampaignGameScreen.TrialSquad) CampaignTrials.ShowTrialSquad(stage.Id);
+                else if (current == CampaignGameScreen.GuardianSquad) CampaignGuardians.ShowGuardianSquad(stage.Id);
+                else if (current == CampaignGameScreen.PortalSquad) CampaignTimePortal.ShowPortalSquad(stage.Id);
                 else ShowSquad(stage.Id);
             }
             catch (Exception e) { ShowError(e); }
         }
 
-        void StartBattle()
+        internal void StartBattle()
         {
-            if (current == Screen.HydraSquad) { BeginHydraFight(); return; }
-            if (current == Screen.ArenaSquad) { OpenArena(); return; }
-            if (current == Screen.Battle || stage == null) return;
+            if (current == CampaignGameScreen.HydraSquad) { CampaignGuildHydra.BeginHydraFight(); return; }
+            if (current == CampaignGameScreen.ArenaSquad) { CampaignArena.OpenArena(); return; }
+            if (current == CampaignGameScreen.Battle || stage == null) return;
             try
             {
                 var ticket = current switch {
-                    Screen.DungeonSquad => progress.EnterDungeon(progress.Profile.DungeonFloorNumber),
-                    Screen.PortalSquad => progress.EnterTimePortal(stage.Id),
-                    Screen.BossRaidSquad => progress.EnterBossRaid(stage.Id),
-                    Screen.TrialSquad => progress.EnterTrial(stage.Id),
-                    Screen.GuardianSquad => progress.EnterGuardian(stage.Id),
-                    _ => progress.Enter(stage, SourceForAttempt(stage.Id))
+                    CampaignGameScreen.DungeonSquad => progress.EnterDungeon(progress.Profile.DungeonFloorNumber),
+                    CampaignGameScreen.PortalSquad => progress.EnterTimePortal(stage.Id),
+                    CampaignGameScreen.BossRaidSquad => progress.EnterBossRaid(stage.Id),
+                    CampaignGameScreen.TrialSquad => progress.EnterTrial(stage.Id),
+                    CampaignGameScreen.GuardianSquad => progress.EnterGuardian(stage.Id),
+                    _ => progress.Enter(stage, CampaignItemSourceScreen.SourceForAttempt(stage.Id))
                 };
-                if (ticket.Kind == StageAttemptKind.Campaign) RestoreSourceRoute(ticket);
+                if (ticket.Kind == StageAttemptKind.Campaign) CampaignItemSourceScreen.RestoreSourceRoute(ticket);
                 if ((ticket.Kind == StageAttemptKind.TrialPortal || ticket.Kind == StageAttemptKind.TimePortal) && ticket.islandRulesVersion==0)
                     stage=Portals.IslandBattleCatalog.GetLegacyStage(ticket.stageId);
-                stageFromStoneSources=0;
+                CampaignHeroDetails.stageFromStoneSources=0;
                 attemptToken = ticket.token;
-                battle = LoadBattleParty(ticket);
+                battle = CampaignHiredParty.LoadBattleParty(ticket);
                 if (ticket.Kind == StageAttemptKind.Dungeon)
                     RestoreDungeonFighters();
                 battle.EventRaised += OnBattleEvent;
                 settling = false;
                 message = "";
-                current = Screen.Battle;
-                ResetEpisodePresentation();
+                current = CampaignGameScreen.Battle;
+                CampaignFirstEpisodeBattle.ResetEpisodePresentation();
                 DrawBattle();
             }
             catch (Exception e) { ShowError(e); }
         }
 
-        void RestoreDungeonFighters()
+        internal void RestoreDungeonFighters()
         {
             var profile = progress.Profile;
             var enemyHealth = profile.dungeon?.enemyHealth;
@@ -408,83 +407,83 @@ namespace BattleArena
             }
         }
 
-        void Update()
+        internal void Update()
         {
-            if (progress!=null) UpdateCityEventWindows();
-            if (progress!=null) UpdateLoginCalendarDay();
-            if (progress!=null) UpdateSecretMissionClock();
-            if (current == Screen.Workshop) UpdateWorkshopClock();
-            if (current == Screen.Pets) UpdatePetTimers();
-            if (current == Screen.TrialPortal && displayedTrialDay != CampaignProgress.TrialDay) ShowTrialPortal();
-            if (current == Screen.TimePortal && displayedPortalDay != CampaignProgress.PortalDay) ShowTimePortal();
-            if (current == Screen.Quests && dailyQuestTab && Progression.CampaignProgress.CurrentQuestDay != dailyJournalDay)
-                ShowDailyQuests("");
-            if (current == Screen.EnergyPurchase) UpdateEnergyPurchaseClock();
-            if (progress != null && current != Screen.Battle && Time.unscaledTime >= nextEnergyCheck)
+            if (progress!=null) CampaignEventNavigation.UpdateCityEventWindows();
+            if (progress!=null) CampaignLoginCalendar.UpdateLoginCalendarDay();
+            if (progress!=null) CampaignMapStory.UpdateSecretMissionClock();
+            if (current == CampaignGameScreen.Workshop) CampaignWorkshop.UpdateWorkshopClock();
+            if (current == CampaignGameScreen.Pets) CampaignPetBuilding.UpdatePetTimers();
+            if (current == CampaignGameScreen.TrialPortal && CampaignTrials.displayedTrialDay != CampaignProgress.TrialDay) CampaignTrials.ShowTrialPortal();
+            if (current == CampaignGameScreen.TimePortal && CampaignTimePortal.displayedPortalDay != CampaignProgress.PortalDay) CampaignTimePortal.ShowTimePortal();
+            if (current == CampaignGameScreen.Quests && CampaignQuestsScreen.dailyQuestTab && Progression.CampaignProgress.CurrentQuestDay != CampaignQuestsScreen.dailyJournalDay)
+                CampaignQuestsScreen.ShowDailyQuests("");
+            if (current == CampaignGameScreen.EnergyPurchase) CampaignEnergyPurchase.UpdateEnergyPurchaseClock();
+            if (progress != null && current != CampaignGameScreen.Battle && Time.unscaledTime >= nextEnergyCheck)
             {
                 nextEnergyCheck = Time.unscaledTime + 5f;
                 if (progress.RefreshEnergy())
                 {
-                    if (current == Screen.City) ShowCity();
-                    else if (current == Screen.World) ShowWorldMap();
-                    else if (current == Screen.Campaign) ShowCampaign();
-                    else if (current == Screen.Squad && episodeTeamVisible) DrawEpisodeSquad();
-                    else if (current == Screen.Squad) ShowSquad(stage.Id);
-                    else if (current == Screen.BossRaid) ShowBossRaid();
-                    else if (current == Screen.BossRaidSquad) ShowBossRaidSquad(stage.Id);
-                    else if (current == Screen.TrialSquad) ShowTrialSquad(stage.Id);
-                    else if (current == Screen.GuardianSquad) ShowGuardianSquad(stage.Id);
-                    else if (current == Screen.Equipment) ShowEquipment(inspectingHero);
-                    else if (current == Screen.Skills) ShowSkills(inspectingHero);
+                    if (current == CampaignGameScreen.City) CampaignNavigation.ShowCity();
+                    else if (current == CampaignGameScreen.World) CampaignNavigation.ShowWorldMap();
+                    else if (current == CampaignGameScreen.Campaign) ShowCampaign();
+                    else if (current == CampaignGameScreen.Squad && CampaignFirstEpisode.episodeTeamVisible) CampaignFirstEpisode.DrawEpisodeSquad();
+                    else if (current == CampaignGameScreen.Squad) ShowSquad(stage.Id);
+                    else if (current == CampaignGameScreen.BossRaid) CampaignBossRaid.ShowBossRaid();
+                    else if (current == CampaignGameScreen.BossRaidSquad) CampaignBossRaid.ShowBossRaidSquad(stage.Id);
+                    else if (current == CampaignGameScreen.TrialSquad) CampaignTrials.ShowTrialSquad(stage.Id);
+                    else if (current == CampaignGameScreen.GuardianSquad) CampaignGuardians.ShowGuardianSquad(stage.Id);
+                    else if (current == CampaignGameScreen.Equipment) ShowEquipment(inspectingHero);
+                    else if (current == CampaignGameScreen.Skills) ShowSkills(inspectingHero);
                 }
             }
-            if (IsArenaScreen()) { UpdateArena(); return; }
-            if (current != Screen.Battle || battle == null) return;
-            if(IsCampaignBattle && view.EpisodeBattlePart.EpisodeFrozen)
+            if (CampaignArena.IsArenaScreen()) { CampaignArena.UpdateArena(); return; }
+            if (current != CampaignGameScreen.Battle || battle == null) return;
+            if(CampaignFirstEpisodeBattle.IsCampaignBattle && view.EpisodeBattlePart.EpisodeFrozen)
             {
                 view.EpisodeModalPart.UpdateQuestStoryClock();
                 return;
             }
-            if (IsCampaignBattle && UpdateEpisodePresentation()) return;
-            if (HasPendingQuestDialogue) TickUntilQuestDialogue(Time.deltaTime*episodeSpeed);
-            else if (IsCampaignBattle) TickEpisodeBattle(Time.deltaTime*episodeSpeed);
+            if (CampaignFirstEpisodeBattle.IsCampaignBattle && CampaignFirstEpisodeBattle.UpdateEpisodePresentation()) return;
+            if (CampaignQuestBattleDialogue.HasPendingQuestDialogue) CampaignQuestBattleDialogue.TickUntilQuestDialogue(Time.deltaTime*CampaignFirstEpisodeBattle.episodeSpeed);
+            else if (CampaignFirstEpisodeBattle.IsCampaignBattle) CampaignFirstEpisodeBattle.TickEpisodeBattle(Time.deltaTime*CampaignFirstEpisodeBattle.episodeSpeed);
             else battle.Tick(Time.deltaTime);
-            if (IsCampaignBattle && (view.EpisodeBattlePart.EpisodeFrozen || travelSeconds > 0 || WaitForEpisodeResult())) return;
+            if (CampaignFirstEpisodeBattle.IsCampaignBattle && (view.EpisodeBattlePart.EpisodeFrozen || CampaignFirstEpisodeBattle.travelSeconds > 0 || CampaignFirstEpisodeBattle.WaitForEpisodeResult())) return;
             if (battle.Status != BattleStatus.Running) { Conclude(); return; }
             if (Time.unscaledTime >= nextPaint) DrawBattle();
-            else if (IsCampaignBattle) PositionBattleActors();
+            else if (CampaignFirstEpisodeBattle.IsCampaignBattle) PositionBattleActors();
         }
 
-        void UseUltimate(int id)
+        internal void UseUltimate(int id)
         {
-            if (current == Screen.ArenaOnline || current == Screen.ArenaTraining) { ArenaUltimate(id); return; }
-            if (current != Screen.Battle || battle == null) return;
-            if (HasPendingQuestDialogue && battle.WaveNumber==3) return;
-            if (IsCampaignBattle && (view.EpisodeBattlePart.EpisodeFrozen || travelSeconds > 0 || episodeVictorySeconds > 0)) return;
+            if (current == CampaignGameScreen.ArenaOnline || current == CampaignGameScreen.ArenaTraining) { CampaignArena.ArenaUltimate(id); return; }
+            if (current != CampaignGameScreen.Battle || battle == null) return;
+            if (CampaignQuestBattleDialogue.HasPendingQuestDialogue && battle.WaveNumber==3) return;
+            if (CampaignFirstEpisodeBattle.IsCampaignBattle && (view.EpisodeBattlePart.EpisodeFrozen || CampaignFirstEpisodeBattle.travelSeconds > 0 || CampaignFirstEpisodeBattle.episodeVictorySeconds > 0)) return;
             battle.TryUseUltimate(id);
             if (battle.Status == BattleStatus.Running) DrawBattle();
-            else if (!IsCampaignBattle || !WaitForEpisodeResult()) Conclude();
+            else if (!CampaignFirstEpisodeBattle.IsCampaignBattle || !CampaignFirstEpisodeBattle.WaitForEpisodeResult()) Conclude();
         }
 
-        void OnBattleEvent(BattleEvent e)
+        internal void OnBattleEvent(BattleEvent e)
         {
-            audioPlayer.Observe(battle,e);
-            if (IsCampaignBattle) ObserveEpisode(e);
-            ShowTrialImpact(e);
+            CampaignAudio.audioPlayer.Observe(battle,e);
+            if (CampaignFirstEpisodeBattle.IsCampaignBattle) CampaignFirstEpisodeBattle.ObserveEpisode(e);
+            CampaignTrials.ShowTrialImpact(e);
             if (e.IsRecovery || e.IsLifeSteal)
             {
                 if (e.IsWaveRecovery) waveGains.Add(e);
-                else view.CampaignBattleView.ShowResourceGain(IsAlly(e.Target),SideIndex(e.Target),e.Amount,e.Kind==BattleEventKind.Energy,e.IsLifeSteal);
+                else view.CampaignBattleView.ShowResourceGain(CampaignArena.IsAlly(e.Target),SideIndex(e.Target),e.Amount,e.Kind==BattleEventKind.Energy,e.IsLifeSteal);
                 return;
             }
             if (e.Kind==BattleEventKind.Miss)
             {
-                view.CampaignBattleView.ShowPhysicalMiss(IsAlly(e.Target),SideIndex(e.Target));
+                view.CampaignBattleView.ShowPhysicalMiss(CampaignArena.IsAlly(e.Target),SideIndex(e.Target));
                 return;
             }
             if (e.IsPeriodic && e.Kind == BattleEventKind.Damage && e.Target != null)
             {
-                view.CampaignBattleView.ShowPeriodicDamage(IsAlly(e.Target), SideIndex(e.Target), e.Amount);
+                view.CampaignBattleView.ShowPeriodicDamage(CampaignArena.IsAlly(e.Target), SideIndex(e.Target), e.Amount);
                 return;
             }
             if (battle.IsCampaignPet(e.Actor))
@@ -494,65 +493,65 @@ namespace BattleArena
                 else if (e.Kind==BattleEventKind.PetMineExploded)
                 {
                     message=name+" · взрыв мины";
-                    view.CampaignBattleView.ShowPetMineBlast(IsAlly(e.Target),SideIndex(e.Target));
+                    view.CampaignBattleView.ShowPetMineBlast(CampaignArena.IsAlly(e.Target),SideIndex(e.Target));
                     nextPaint=0;
                 }
                 else if (e.Kind==BattleEventKind.PetVolleyLaunched)
                 {
                     message=name+" · залп";
-                    view.PetEffectsPart.ShowPetProjectile(e.Projectile,IsAlly(e.Actor),IsAlly(e.Target),SideIndex(e.Target));
+                    view.PetEffectsPart.ShowPetProjectile(e.Projectile,CampaignArena.IsAlly(e.Actor),CampaignArena.IsAlly(e.Target),SideIndex(e.Target));
                     nextPaint=0;
                 }
                 else if (e.Kind==BattleEventKind.PetVolleyImpact)
                 {
-                    view.PetEffectsPart.ShowPetVolleyImpact(IsAlly(e.Target),SideIndex(e.Target));
+                    view.PetEffectsPart.ShowPetVolleyImpact(CampaignArena.IsAlly(e.Target),SideIndex(e.Target));
                     nextPaint=0;
                 }
                 else if (e.Kind==BattleEventKind.PetPulse)
                 {
                     message=name+" · кольцо замедления";
-                    view.PetEffectsPart.ShowOctopusPulse(IsAlly(e.Target),SideIndex(e.Target));
+                    view.PetEffectsPart.ShowOctopusPulse(CampaignArena.IsAlly(e.Target),SideIndex(e.Target));
                     nextPaint=0;
                 }
-                else if (e.Kind==BattleEventKind.Damage) view.ProjectilesPart.ShowProjectileDamage(IsAlly(e.Target),SideIndex(e.Target),e.Amount,e.IsCritical);
+                else if (e.Kind==BattleEventKind.Damage) view.ProjectilesPart.ShowProjectileDamage(CampaignArena.IsAlly(e.Target),SideIndex(e.Target),e.Amount,e.IsCritical);
                 return;
             }
             if (e.Kind == BattleEventKind.ProjectileLaunched)
             {
-                view.ProjectilesPart.ShowProjectile(e.Projectile, IsAlly(e.Actor), SideIndex(e.Actor), IsAlly(e.Target), SideIndex(e.Target));
+                view.ProjectilesPart.ShowProjectile(e.Projectile, CampaignArena.IsAlly(e.Actor), SideIndex(e.Actor), CampaignArena.IsAlly(e.Target), SideIndex(e.Target));
                 return;
             }
             if (e.Kind == BattleEventKind.Ultimate && fighters.TryGetSkill(e.SkillId, out var skill))
                 message = e.Actor.Name + " · " + skill.DisplayName;
             else if (e.Kind == BattleEventKind.WaveStarted && !battle.IsArena)
             {
-                message = fightingHydra == null ? "Волна " + battle.WaveNumber :
+                message = CampaignGuildHydra.fightingHydra == null ? "Волна " + battle.WaveNumber :
                     battle.WaveNumber > 1 ? "Гильдия заработала душу" : "";
-                if (current == Screen.Battle && travelSeconds <= 0) DrawBattle();
+                if (current == CampaignGameScreen.Battle && CampaignFirstEpisodeBattle.travelSeconds <= 0) DrawBattle();
                 foreach (var gain in waveGains)
-                    view.CampaignBattleView.ShowResourceGain(IsAlly(gain.Target),SideIndex(gain.Target),gain.Amount,gain.Kind==BattleEventKind.Energy,false);
+                    view.CampaignBattleView.ShowResourceGain(CampaignArena.IsAlly(gain.Target),SideIndex(gain.Target),gain.Amount,gain.Kind==BattleEventKind.Energy,false);
                 waveGains.Clear();
             }
             if (e.Actor == null) return;
             if (e.Kind == BattleEventKind.SingleLinkContact)
             {
-                view.MerlinBeamPart.ShowSingleLinkBeam(e.SkillId, IsAlly(e.Actor), SideIndex(e.Actor), IsAlly(e.Target), SideIndex(e.Target));
+                view.MerlinBeamPart.ShowSingleLinkBeam(e.SkillId, CampaignArena.IsAlly(e.Actor), SideIndex(e.Actor), CampaignArena.IsAlly(e.Target), SideIndex(e.Target));
                 return;
             }
             if (e.Kind == BattleEventKind.BatContact)
             {
-                view.RavenPart.ShowNosferatuBats(IsAlly(e.Target), SideIndex(e.Target));
+                view.RavenPart.ShowNosferatuBats(CampaignArena.IsAlly(e.Target), SideIndex(e.Target));
                 return;
             }
             if (e.Kind == BattleEventKind.Attack || e.Kind == BattleEventKind.Ultimate)
-                view.CampaignBattleView.ShowAttackStarted(IsAlly(e.Actor), SideIndex(e.Actor), e.SkillId, e.Actor.CastTime, e.Actor.AudioAction);
-            if (IsCampaignBattle && e.Kind == BattleEventKind.Ultimate)
-                view.ActorMotionPart.PlayEpisodeUltimate(IsAlly(e.Actor), SideIndex(e.Actor), e.SkillId);
+                view.CampaignBattleView.ShowAttackStarted(CampaignArena.IsAlly(e.Actor), SideIndex(e.Actor), e.SkillId, e.Actor.CastTime, e.Actor.AudioAction);
+            if (CampaignFirstEpisodeBattle.IsCampaignBattle && e.Kind == BattleEventKind.Ultimate)
+                view.ActorMotionPart.PlayEpisodeUltimate(CampaignArena.IsAlly(e.Actor), SideIndex(e.Actor), e.SkillId);
             if (e.Kind == BattleEventKind.Stun && e.Target != null)
-                view.CampaignBattleView.ShowCastInterrupted(IsAlly(e.Target), SideIndex(e.Target));
+                view.CampaignBattleView.ShowCastInterrupted(CampaignArena.IsAlly(e.Target), SideIndex(e.Target));
             if (e.Kind == BattleEventKind.Energy && e.Target != null)
             {
-                view.CampaignBattleView.ShowEnergyChange(IsAlly(e.Target),SideIndex(e.Target),e.Amount);
+                view.CampaignBattleView.ShowEnergyChange(CampaignArena.IsAlly(e.Target),SideIndex(e.Target),e.Amount);
                 return;
             }
             bool heal = e.Kind == BattleEventKind.Heal;
@@ -562,51 +561,51 @@ namespace BattleArena
             int actorIndex = SideIndex(e.Actor);
             int targetIndex = SideIndex(target);
             if (e.Kind == BattleEventKind.Damage && (e.SkillId == 42 || e.SkillId == 43))
-                view.RavenPart.ShowRavenImpact(e.SkillId, IsAlly(target), targetIndex);
+                view.RavenPart.ShowRavenImpact(e.SkillId, CampaignArena.IsAlly(target), targetIndex);
             if (e.BeamOrigin != null)
-                view.MerlinBeamPart.ShowMerlinBeam(IsAlly(e.BeamOrigin), SideIndex(e.BeamOrigin), IsAlly(target), targetIndex, e.Amount, e.IsCritical);
+                view.MerlinBeamPart.ShowMerlinBeam(CampaignArena.IsAlly(e.BeamOrigin), SideIndex(e.BeamOrigin), CampaignArena.IsAlly(target), targetIndex, e.Amount, e.IsCritical);
             else if (!ultimate && battle.UsesSingleLinkSpells && BattleSession.IsSingleLinkSpell(e.SkillId) && view.MerlinBeamPart.HasSingleLinkBeam(e.SkillId))
-                view.MerlinBeamPart.ShowSingleLinkAmount(IsAlly(target), targetIndex, e.Amount, heal, e.IsCritical);
+                view.MerlinBeamPart.ShowSingleLinkAmount(CampaignArena.IsAlly(target), targetIndex, e.Amount, heal, e.IsCritical);
             else if (e.Kind == BattleEventKind.Damage && (e.Projectile != null || e.SkillId == 5472 || e.SkillId == 102 ||
                 e.SkillId == 7002 && battle.UsesNosferatuBats))
-                view.ProjectilesPart.ShowProjectileDamage(IsAlly(target), targetIndex, e.Amount, e.IsCritical);
+                view.ProjectilesPart.ShowProjectileDamage(CampaignArena.IsAlly(target), targetIndex, e.Amount, e.IsCritical);
             else if (actorIndex >= 0 && targetIndex >= 0)
-                view.CampaignBattleView.ShowCombatAction(IsAlly(e.Actor), actorIndex, IsAlly(target), targetIndex,
+                view.CampaignBattleView.ShowCombatAction(CampaignArena.IsAlly(e.Actor), actorIndex, CampaignArena.IsAlly(target), targetIndex,
                     e.Amount, heal, ultimate, e.IsCritical);
         }
 
-        int SideIndex(BattleFighter unit)
+        internal int SideIndex(BattleFighter unit)
         {
             var side = unit.IsEnemy ? battle.Enemies : battle.Heroes;
             for (int i = 0; i < side.Count; i++) if (side[i] == unit) return i;
             return -1;
         }
 
-        CombatCard Card(BattleFighter f)
+        internal CombatCard Card(BattleFighter f)
         {
             string ultimate = "";
-            if (IsAlly(f) && fighters.TryGetSkill(f.UltimateSkillId, out var ability)) ultimate = ability.DisplayName;
-            var manual=IsCampaignBattle && !f.IsEnemy
+            if (CampaignArena.IsAlly(f) && fighters.TryGetSkill(f.UltimateSkillId, out var ability)) ultimate = ability.DisplayName;
+            var manual=CampaignFirstEpisodeBattle.IsCampaignBattle && !f.IsEnemy
                 ? f.Definition.AssignedSkills.FirstOrDefault(a=>a.SkillId==f.UltimateSkillId) : null;
             bool hired=!f.IsEnemy && !f.IsSummon && progress.Profile.attempt?.HasHiredHero==true &&
                 progress.Profile.attempt.campaignHire.hero.unitId==f.UnitId;
             bool own=!f.IsEnemy && !f.IsSummon && !hired;
-            return new CombatCard { Id = f.UnitId, Name = f.Name, Portrait=own?OwnedHeroPortrait(f.UnitId):Portrait(f.UnitId),
-                StarterCostume=own && UsesStarterAppearance(f.UnitId),Hired=hired,
-                Level=f.Level, Stars=f.Stars, FormationOrder=IsFirstEpisodeBattle ? f.UnitId switch
+            return new CombatCard { Id = f.UnitId, Name = f.Name, Portrait=own?CampaignCollection.OwnedHeroPortrait(f.UnitId):Portrait(f.UnitId),
+                StarterCostume=own && CampaignCollection.UsesStarterAppearance(f.UnitId),Hired=hired,
+                Level=f.Level, Stars=f.Stars, FormationOrder=CampaignFirstEpisodeBattle.IsFirstEpisodeBattle ? f.UnitId switch
                 {2=>0,45=>1,1=>2,_=>3+(int)f.Definition.UnitFields.Number("position")}
                     : (int)f.Definition.UnitFields.Number("position"),
-                SkillIcon=manual!=null ? AssignedSkillIcon(manual) : null,
+                SkillIcon=manual!=null ? CampaignSkillDetails.AssignedSkillIcon(manual) : null,
                 Stunned = f.IsAlive && f.StunRemaining > 0,
                 MovementStatus = !f.IsAlive ? null : f.PetRootUntil>battle.CurrentTick ? "Обездвижен" :
                     f.OctopusMovementFactor<1 ? "Замедлен" : null,
                 VisualScale = f.VisualScale, FigureForm = f.FigureForm, SummonInstance = f.IsSummon ? f.Slot : 0,
                 SummonerIndex = f.IsSummon ? SideIndex(f.Summoner) : -1,
                 Health = (float)f.Health, MaxHealth = (float)f.MaxHealth, Energy = (float)f.Energy,
-                MaxEnergy = (float)f.MaxEnergy, CanUltimate = current != Screen.TournamentReplay && f.CanUseUltimate, UltimateName = ultimate };
+                MaxEnergy = (float)f.MaxEnergy, CanUltimate = current != CampaignGameScreen.TournamentReplay && f.CanUseUltimate, UltimateName = ultimate };
         }
 
-        CombatPetCard BattlePetCard(bool rightSide)
+        internal CombatPetCard BattlePetCard(bool rightSide)
         {
             var actor=battle.PetActor(rightSide);
             if (actor==null) return null;
@@ -628,28 +627,28 @@ namespace BattleArena
             }
             return new CombatPetCard {Id=actor.UnitId,Tick=battle.CurrentTick,LastCastTick=battle.PetLastCastTick(rightSide),
                 Name=definition.Name,Portrait=Portrait(actor.UnitId),Clock=status,
-                TargetIndex=target==null ? -1 : SideIndex(target),TargetAllied=target!=null && IsAlly(target)};
+                TargetIndex=target==null ? -1 : SideIndex(target),TargetAllied=target!=null && CampaignArena.IsAlly(target)};
         }
 
-        void DrawBattle()
+        internal void DrawBattle()
         {
             nextPaint = Time.unscaledTime + 0.10f;
             view.CampaignBattleView.ShowBattle(new BattlePage { StageName = stage.DisplayName, Wave = battle.WaveNumber,
-                CampaignHud = IsCampaignBattle, FirstEpisode = IsFirstEpisodeBattle,
-                Introductory = IsFirstEpisodeBattle && !progress.Profile.introductoryBattleWon,
-                EarnedGold = episodeGold, EarnedLoot = episodeLoot,
+                CampaignHud = CampaignFirstEpisodeBattle.IsCampaignBattle, FirstEpisode = CampaignFirstEpisodeBattle.IsFirstEpisodeBattle,
+                Introductory = CampaignFirstEpisodeBattle.IsFirstEpisodeBattle && !progress.Profile.introductoryBattleWon,
+                EarnedGold = CampaignFirstEpisodeBattle.episodeGold, EarnedLoot = CampaignFirstEpisodeBattle.episodeLoot,
                 AllyPet=BattlePetCard(false),
                 WaveCount = battle.WaveCount, TimeRemaining = (float)(battle.RemainingSeconds ?? -1),
-                WaveCaption = fightingHydra == null ? battle.TrialWaveCaption : "Гидра · уровень " + battle.WaveNumber,
-                Score = fightingHydra == null ? null : "Души: " + (battle.WaveNumber - 1),
-                BossHealth = fightingHydra == null ? null : $"{Math.Ceiling(battle.Enemies[0].Health):N0} / {battle.Enemies[0].MaxHealth:N0} HP",
+                WaveCaption = CampaignGuildHydra.fightingHydra == null ? battle.TrialWaveCaption : "Гидра · уровень " + battle.WaveNumber,
+                Score = CampaignGuildHydra.fightingHydra == null ? null : "Души: " + (battle.WaveNumber - 1),
+                BossHealth = CampaignGuildHydra.fightingHydra == null ? null : $"{Math.Ceiling(battle.Enemies[0].Health):N0} / {battle.Enemies[0].MaxHealth:N0} HP",
                 BackgroundKey = stage.Waves[battle.WaveNumber - 1].Background, Message = message,
                 Allies = battle.Heroes.Select(Card).ToArray(), Enemies = battle.Enemies.Select(Card).ToArray() });
-            if (IsCampaignBattle) view.EpisodeBattlePart.EpisodeSettings(episodeSpeed,battle.AutoPartyUltimates,episodeMuted);
+            if (CampaignFirstEpisodeBattle.IsCampaignBattle) view.EpisodeBattlePart.EpisodeSettings(CampaignFirstEpisodeBattle.episodeSpeed,battle.AutoPartyUltimates,CampaignFirstEpisodeBattle.episodeMuted);
             PositionBattleActors();
         }
 
-        void PositionBattleActors()
+        internal void PositionBattleActors()
         {
             for (int i = 0; i < battle.Heroes.Count; i++)
                 view.CampaignBattleView.SetCombatPosition(true, i, battle.Heroes[i].PositionX, battle.Heroes[i].PositionY,battle.Heroes[i].KnockbackLift);
@@ -657,7 +656,7 @@ namespace BattleArena
                 view.CampaignBattleView.SetCombatPosition(false, i, battle.Enemies[i].PositionX, battle.Enemies[i].PositionY,battle.Enemies[i].KnockbackLift);
         }
 
-        void Conclude()
+        internal void Conclude()
         {
             if (settling) return;
             settling = true;
@@ -665,125 +664,243 @@ namespace BattleArena
             bool won = battle.Status == BattleStatus.Victory;
             try
             {
-                if (fightingHydra != null) { ConcludeHydraFight(); return; }
-                if (progress.Profile.attempt?.Kind == StageAttemptKind.Dungeon) { ConcludeDungeon(won); return; }
-                if (progress.Profile.attempt?.Kind == StageAttemptKind.TimePortal) { ConcludeTimePortal(won); return; }
-                if (progress.Profile.attempt?.IsBossRaid == true) { ConcludeBossRaid(won); return; }
-                if (progress.Profile.attempt?.Kind == StageAttemptKind.TrialPortal) { ConcludeTrial(won); return; }
-                if (progress.Profile.attempt?.Kind == StageAttemptKind.GuardianIsland) { ConcludeGuardian(won); return; }
+                if (CampaignGuildHydra.fightingHydra != null) { CampaignGuildHydra.ConcludeHydraFight(); return; }
+                if (progress.Profile.attempt?.Kind == StageAttemptKind.Dungeon) { CampaignDungeon.ConcludeDungeon(won); return; }
+                if (progress.Profile.attempt?.Kind == StageAttemptKind.TimePortal) { CampaignTimePortal.ConcludeTimePortal(won); return; }
+                if (progress.Profile.attempt?.IsBossRaid == true) { CampaignBossRaid.ConcludeBossRaid(won); return; }
+                if (progress.Profile.attempt?.Kind == StageAttemptKind.TrialPortal) { CampaignTrials.ConcludeTrial(won); return; }
+                if (progress.Profile.attempt?.Kind == StageAttemptKind.GuardianIsland) { CampaignGuardians.ConcludeGuardian(won); return; }
                 int surviving = battle.Heroes.Count(f => !f.IsSummon && f.IsAlive);
                 var award = progress.Finish(stage, attemptToken, won, surviving);
                 if (won && rewardSound) sound.PlayOneShot(rewardSound, .5f);
-                current = Screen.Result;
-                ShowCampaignStageResult(award,won);
+                current = CampaignGameScreen.Result;
+                CampaignFirstEpisode.ShowCampaignStageResult(award,won);
             }
             catch (Exception e) { ShowError(e); }
         }
 
-        void Back()
+        internal void Back()
         {
             if(view.MissionHintsPart.CloseMissionHint()) return;
-            if(current==Screen.CollectionHero && view.CollectionHeroTabs.CloseHeroRuneSummary()) return;
-            if(current==Screen.CollectionHero && view.HeroAppearancesPart.CloseHeroAppearances()) return;
-            if (ReturnFromHireChild()) return;
-            if(current==Screen.Squad && view.CampaignSquadPetsView.CloseSquadPets()) return;
-            if (current == Screen.Bag && choosingRelic != null) { ShowBagRelics(choosingRelic); return; }
-            if(current == Screen.CampaignRaidReceipt) { CollectRaidReceipt(); return; }
-            if(current is Screen.World or Screen.Campaign && view.RegionAtlasPart.CloseRegionLock()) return;
-            if(current==Screen.ChapterNotice) { dismissChapterNotice?.Invoke(); return; }
-            if(current==Screen.Guilds && view.GuildView.BackFromGuildChild()) return;
-            if (BackFromCityEvent()) return;
-            if (current is Screen.MapStory or Screen.SecretMission or Screen.SecretBook) return;
-            if(current==Screen.Squad && episodeTeamVisible){ ShowEpisodeCard(); return; }
-            if (BackFromTitans()) return;
-            if (current == Screen.DungeonMarket) { LeaveDungeonMarket(); return; }
-            if (BackFromDungeon()) return;
-            if (current==Screen.LoginCalendar) { BackFromLoginCalendar(); return; }
-            if (current == Screen.WorkshopLoot) { DrawWorkshop(""); return; }
-            if (current == Screen.Workshop)
+            if(current==CampaignGameScreen.CollectionHero && view.CollectionHeroTabs.CloseHeroRuneSummary()) return;
+            if(current==CampaignGameScreen.CollectionHero && view.HeroAppearancesPart.CloseHeroAppearances()) return;
+            if (CampaignMercenarySelection.ReturnFromHireChild()) return;
+            if(current==CampaignGameScreen.Squad && view.CampaignSquadPetsView.CloseSquadPets()) return;
+            if (current == CampaignGameScreen.Bag && CampaignBagRelics.choosingRelic != null) { CampaignBagRelics.ShowBagRelics(CampaignBagRelics.choosingRelic); return; }
+            if(current == CampaignGameScreen.CampaignRaidReceipt) { CampaignAutoBattleComponent.CollectRaidReceipt(); return; }
+            if(current is CampaignGameScreen.World or CampaignGameScreen.Campaign && view.RegionAtlasPart.CloseRegionLock()) return;
+            if(current==CampaignGameScreen.ChapterNotice) { CampaignChapterNoticesComponent.dismissChapterNotice?.Invoke(); return; }
+            if(current==CampaignGameScreen.Guilds && view.GuildView.BackFromGuildChild()) return;
+            if (CampaignEventNavigation.BackFromCityEvent()) return;
+            if (current is CampaignGameScreen.MapStory or CampaignGameScreen.SecretMission or CampaignGameScreen.SecretBook) return;
+            if(current==CampaignGameScreen.Squad && CampaignFirstEpisode.episodeTeamVisible){ CampaignFirstEpisode.ShowEpisodeCard(); return; }
+            if (CampaignTitans.BackFromTitans()) return;
+            if (current == CampaignGameScreen.DungeonMarket) { DungeonMarketScreen.LeaveDungeonMarket(); return; }
+            if (CampaignDungeon.BackFromDungeon()) return;
+            if (current==CampaignGameScreen.LoginCalendar) { CampaignLoginCalendar.BackFromLoginCalendar(); return; }
+            if (current == CampaignGameScreen.WorkshopLoot) { CampaignWorkshop.DrawWorkshop(""); return; }
+            if (current == CampaignGameScreen.Workshop)
             {
-                if (workshopFromDaily) ShowDailyQuests("",view.QuestView.LastQuestPosition); else ShowCity();
+                if (CampaignWorkshop.workshopFromDaily) CampaignQuestsScreen.ShowDailyQuests("",view.QuestView.LastQuestPosition); else CampaignNavigation.ShowCity();
                 return;
             }
-            if (current == Screen.DailyChestLoot) { ShowDailyQuests("",view.QuestView.LastQuestPosition); return; }
-            if (guardianFromDailyQuest && (current == Screen.GuardianIsland || current == Screen.GuardianResult))
+            if (current == CampaignGameScreen.DailyChestLoot) { CampaignQuestsScreen.ShowDailyQuests("",view.QuestView.LastQuestPosition); return; }
+            if (CampaignQuestsScreen.guardianFromDailyQuest && (current == CampaignGameScreen.GuardianIsland || current == CampaignGameScreen.GuardianResult))
             {
-                guardianFromDailyQuest=false;
-                ShowDailyQuests("",view.QuestView.LastQuestPosition);
+                CampaignQuestsScreen.guardianFromDailyQuest=false;
+                CampaignQuestsScreen.ShowDailyQuests("",view.QuestView.LastQuestPosition);
                 return;
             }
-            if (current == Screen.Pets) { BackFromPets(); return; }
-            if (current==Screen.AudioSettings) { SaveAudio(); ShowCity(); return; }
-            if (current==Screen.CityMarket || current==Screen.ArenaMarket) { LeaveCityMarket(); return; }
-            if (current==Screen.ArenaChests) { LeaveArenaChests(); return; }
-            if (ReturnToTrialQuestJournal()) return;
-            if (current==Screen.ArenaLadder) { OpenArena(); return; }
-            if (current==Screen.TrialSquad || current==Screen.TrialResult) { ShowTrialPortal(); return; }
-            if (current==Screen.TrialPortal) { if (trialFromCity) ShowCity(); else ShowActivities(); return; }
-            if (current==Screen.GuardianSquad || current==Screen.GuardianResult) { ShowGuardianIsland(); return; }
-            if (current==Screen.GuardianIsland) { if (guardianFromCity) ShowCity(); else ShowActivities(); return; }
-            if (LeaveEquipmentSourceRoute()) return;
-            if (current == Screen.City) return;
-            if (current == Screen.World) { ShowCity(); return; }
-            if (current == Screen.Campaign) { ShowWorldMap(); return; }
-            if (current == Screen.TimePortal && portalFromCity) { ShowCity(); return; }
-            if (TryReturnFromWindow()) return;
-            if (current == Screen.TrophyRoad || current == Screen.IntroQuests) { ReturnFromCampaignTrophyRoad(); return; }
-            if (current == Screen.HydraHub) { ShowGuilds(); return; }
-            if (current == Screen.HydraSquad || current == Screen.HydraResult || current == Screen.HydraRanking) { OpenHydra(); return; }
-            if (current == Screen.PortalSquad || current == Screen.PortalResult) { ShowTimePortal(); return; }
-            if (current == Screen.BossRaidSquad || current == Screen.BossRaidResult || current == Screen.BossRaidChest) { ShowBossRaid(); return; }
-            if (current == Screen.TimePortal || current == Screen.BossRaid) { ShowActivities(); return; }
-            if (current == Screen.QuantumExchange) { ShowQuantumHeroes(selectedBagItem); return; }
-            if (current == Screen.ItemSale && runeSaleFromTools) { ShowRuneTools(2); return; }
-            if (current == Screen.QuantumHeroes || current == Screen.ItemSale || current == Screen.BagPotion || current == Screen.BagFragments) { ShowBag(selectedBagItem); return; }
-            if (current == Screen.Enchanting) { LeaveEnchanting(); return; }
-            if (IsArenaScreen()) { LeaveArenaScreen(); return; }
-            if (current==Screen.HeroSheet || current==Screen.StoneSources) { ReturnToCollection(); return; }
-            if (current==Screen.Squad && stageFromStoneSources==stage?.Id)
+            if (current == CampaignGameScreen.Pets) { CampaignPetBuilding.BackFromPets(); return; }
+            if (current==CampaignGameScreen.AudioSettings) { CampaignAudio.SaveAudio(); CampaignNavigation.ShowCity(); return; }
+            if (current==CampaignGameScreen.CityMarket || current==CampaignGameScreen.ArenaMarket) { CityMarketScreen.LeaveCityMarket(); return; }
+            if (current==CampaignGameScreen.ArenaChests) { CampaignArenaChests.LeaveArenaChests(); return; }
+            if (CampaignTrials.ReturnToTrialQuestJournal()) return;
+            if (current==CampaignGameScreen.ArenaLadder) { CampaignArena.OpenArena(); return; }
+            if (current==CampaignGameScreen.TrialSquad || current==CampaignGameScreen.TrialResult) { CampaignTrials.ShowTrialPortal(); return; }
+            if (current==CampaignGameScreen.TrialPortal) { if (CampaignNavigation.trialFromCity) CampaignNavigation.ShowCity(); else CampaignActivitiesComponent.ShowActivities(); return; }
+            if (current==CampaignGameScreen.GuardianSquad || current==CampaignGameScreen.GuardianResult) { CampaignGuardians.ShowGuardianIsland(); return; }
+            if (current==CampaignGameScreen.GuardianIsland) { if (CampaignNavigation.guardianFromCity) CampaignNavigation.ShowCity(); else CampaignActivitiesComponent.ShowActivities(); return; }
+            if (CampaignItemSourceScreen.LeaveEquipmentSourceRoute()) return;
+            if (current == CampaignGameScreen.City) return;
+            if (current == CampaignGameScreen.World) { CampaignNavigation.ShowCity(); return; }
+            if (current == CampaignGameScreen.Campaign) { CampaignNavigation.ShowWorldMap(); return; }
+            if (current == CampaignGameScreen.TimePortal && CampaignNavigation.portalFromCity) { CampaignNavigation.ShowCity(); return; }
+            if (CampaignWindowNavigation.TryReturnFromWindow()) return;
+            if (current == CampaignGameScreen.TrophyRoad || current == CampaignGameScreen.IntroQuests) { CampaignTrophyRoadScreen.ReturnFromCampaignTrophyRoad(); return; }
+            if (current == CampaignGameScreen.HydraHub) { CampaignGuildHydra.ShowGuilds(); return; }
+            if (current == CampaignGameScreen.HydraSquad || current == CampaignGameScreen.HydraResult || current == CampaignGameScreen.HydraRanking) { CampaignGuildHydra.OpenHydra(); return; }
+            if (current == CampaignGameScreen.PortalSquad || current == CampaignGameScreen.PortalResult) { CampaignTimePortal.ShowTimePortal(); return; }
+            if (current == CampaignGameScreen.BossRaidSquad || current == CampaignGameScreen.BossRaidResult || current == CampaignGameScreen.BossRaidChest) { CampaignBossRaid.ShowBossRaid(); return; }
+            if (current == CampaignGameScreen.TimePortal || current == CampaignGameScreen.BossRaid) { CampaignActivitiesComponent.ShowActivities(); return; }
+            if (current == CampaignGameScreen.QuantumExchange) { CampaignBagQuantum.ShowQuantumHeroes(CampaignBag.selectedBagItem); return; }
+            if (current == CampaignGameScreen.ItemSale && CampaignBagRunes.runeSaleFromTools) { CampaignBagRunes.ShowRuneTools(2); return; }
+            if (current == CampaignGameScreen.QuantumHeroes || current == CampaignGameScreen.ItemSale || current == CampaignGameScreen.BagPotion || current == CampaignGameScreen.BagFragments) { CampaignBag.ShowBag(CampaignBag.selectedBagItem); return; }
+            if (current == CampaignGameScreen.Enchanting) { CampaignEnchanting.LeaveEnchanting(); return; }
+            if (CampaignArena.IsArenaScreen()) { CampaignArena.LeaveArenaScreen(); return; }
+            if (current==CampaignGameScreen.HeroSheet || current==CampaignGameScreen.StoneSources) { CampaignHeroDetails.ReturnToCollection(); return; }
+            if (current==CampaignGameScreen.Squad && CampaignHeroDetails.stageFromStoneSources==stage?.Id)
             {
-                stageFromStoneSources=0;
-                ShowStoneSources();
+                CampaignHeroDetails.stageFromStoneSources=0;
+                CampaignHeroDetails.ShowStoneSources();
                 return;
             }
-            if (progress == null || current == Screen.Battle || current == Screen.Campaign) return;
-            if (current==Screen.RankResult) { ShowEquipment(inspectingHero); return; }
-            if (current==Screen.Crafting) { LeaveCrafting(); return; }
-            if (current==Screen.Potions)
+            if (progress == null || current == CampaignGameScreen.Battle || current == CampaignGameScreen.Campaign) return;
+            if (current==CampaignGameScreen.RankResult) { ShowEquipment(inspectingHero); return; }
+            if (current==CampaignGameScreen.Crafting) { CampaignCrafting.LeaveCrafting(); return; }
+            if (current==CampaignGameScreen.Potions)
             {
-                if (potionsFromSkills) ShowSkills(inspectingHero); else ShowEquipment(inspectingHero);
+                if (CampaignPotions.potionsFromSkills) ShowSkills(inspectingHero); else ShowEquipment(inspectingHero);
                 return;
             }
-            if (current == Screen.EquipAll) { ShowEquipment(inspectingHero); return; }
-            if (current == Screen.Result && !progress.HasBookIntroduction && OpenEarnedReward()) return;
-            ReturnToMap();
+            if (current == CampaignGameScreen.EquipAll) { ShowEquipment(inspectingHero); return; }
+            if (current == CampaignGameScreen.Result && !progress.HasBookIntroduction && CampaignQuestsScreen.OpenEarnedReward()) return;
+            CampaignNavigation.ReturnToMap();
         }
-        void Continue()
+        internal void Continue()
         {
-            if (current != Screen.Result || progress == null) return;
-            if (progress.PendingChapterAnnouncement>0 && ShowChapterAnnouncement(() => { current=Screen.Result; Continue(); })) return;
-            if (LeaveEquipmentSourceRoute()) return;
+            if (current != CampaignGameScreen.Result || progress == null) return;
+            if (progress.PendingChapterAnnouncement>0 && CampaignChapterNoticesComponent.ShowChapterAnnouncement(() => { current=CampaignGameScreen.Result; Continue(); })) return;
+            if (CampaignItemSourceScreen.LeaveEquipmentSourceRoute()) return;
             if (progress.HasBookIntroduction) ShowCampaign();
             else if (NeedsTutorialEquipment()) ShowEquipment(1);
-            else if (OpenEarnedReward()) return;
+            else if (CampaignQuestsScreen.OpenEarnedReward()) return;
             else if (stage != null && campaign.TryGetNextStage(stage.Id, out var next) && progress.IsUnlocked(next))
                 ShowSquad(next.Id);
             else ShowCampaign();
         }
 
-        bool NeedsTutorialEquipment()
+        internal bool NeedsTutorialEquipment()
         {
             var p = progress.Profile;
             return p.introductoryBattleWon && p.Hero(1) != null && p.Hero(1).rank == 1 && !p.Hero(1).equipment.Contains(102)
                 && p.items.Any(i => i.id == 102 && i.count > 0);
         }
-        void Retry()
+        internal void Retry()
         {
-            if (current == Screen.PortalResult) { ShowPortalSquad(stage.Id); return; }
-            if (current == Screen.BossRaidResult) { ShowBossRaidSquad(stage.Id); return; }
-            if (current == Screen.TrialResult) { ShowTrialSquad(stage.Id); return; }
-            if (current == Screen.GuardianResult) { ShowGuardianSquad(stage.Id); return; }
-            if (current == Screen.Result && progress != null && stage != null) ShowSquad(stage.Id);
+            if (current == CampaignGameScreen.PortalResult) { CampaignTimePortal.ShowPortalSquad(stage.Id); return; }
+            if (current == CampaignGameScreen.BossRaidResult) { CampaignBossRaid.ShowBossRaidSquad(stage.Id); return; }
+            if (current == CampaignGameScreen.TrialResult) { CampaignTrials.ShowTrialSquad(stage.Id); return; }
+            if (current == CampaignGameScreen.GuardianResult) { CampaignGuardians.ShowGuardianSquad(stage.Id); return; }
+            if (current == CampaignGameScreen.Result && progress != null && stage != null) ShowSquad(stage.Id);
         }
+CampaignAudio campaignAudioComponent;
+internal CampaignAudio CampaignAudio => campaignAudioComponent ??= new CampaignAudio(this);
+CampaignBossRaid campaignBossRaidComponent;
+internal CampaignBossRaid CampaignBossRaid => campaignBossRaidComponent ??= new CampaignBossRaid(this);
+CampaignBagQuantum campaignBagQuantumComponent;
+internal CampaignBagQuantum CampaignBagQuantum => campaignBagQuantumComponent ??= new CampaignBagQuantum(this);
+CampaignWorkshop campaignWorkshopComponent;
+internal CampaignWorkshop CampaignWorkshop => campaignWorkshopComponent ??= new CampaignWorkshop(this);
+CampaignIntroQuests campaignIntroQuestsComponent;
+internal CampaignIntroQuests CampaignIntroQuests => campaignIntroQuestsComponent ??= new CampaignIntroQuests(this);
+CampaignCollection campaignCollectionComponent;
+internal CampaignCollection CampaignCollection => campaignCollectionComponent ??= new CampaignCollection(this);
+CampaignHeroDetails campaignHeroDetailsComponent;
+internal CampaignHeroDetails CampaignHeroDetails => campaignHeroDetailsComponent ??= new CampaignHeroDetails(this);
+CampaignTitans campaignTitansComponent;
+internal CampaignTitans CampaignTitans => campaignTitansComponent ??= new CampaignTitans(this);
+CampaignFirstEpisode campaignFirstEpisodeComponent;
+internal CampaignFirstEpisode CampaignFirstEpisode => campaignFirstEpisodeComponent ??= new CampaignFirstEpisode(this);
+CampaignArena campaignArenaComponent;
+internal CampaignArena CampaignArena => campaignArenaComponent ??= new CampaignArena(this);
+DungeonMarketScreen dungeonMarketScreenComponent;
+internal DungeonMarketScreen DungeonMarketScreen => dungeonMarketScreenComponent ??= new DungeonMarketScreen(this);
+CampaignTimePortal campaignTimePortalComponent;
+internal CampaignTimePortal CampaignTimePortal => campaignTimePortalComponent ??= new CampaignTimePortal(this);
+CampaignDungeonLeaderboard campaignDungeonLeaderboardComponent;
+internal CampaignDungeonLeaderboard CampaignDungeonLeaderboard => campaignDungeonLeaderboardComponent ??= new CampaignDungeonLeaderboard(this);
+CityMarketScreen cityMarketScreenComponent;
+internal CityMarketScreen CityMarketScreen => cityMarketScreenComponent ??= new CityMarketScreen(this);
+CampaignHiredParty campaignHiredPartyComponent;
+internal CampaignHiredParty CampaignHiredParty => campaignHiredPartyComponent ??= new CampaignHiredParty(this);
+CampaignItemSourceScreen campaignItemSourceScreenComponent;
+internal CampaignItemSourceScreen CampaignItemSourceScreen => campaignItemSourceScreenComponent ??= new CampaignItemSourceScreen(this);
+CampaignBagRelics campaignBagRelicsComponent;
+internal CampaignBagRelics CampaignBagRelics => campaignBagRelicsComponent ??= new CampaignBagRelics(this);
+CampaignRankResult campaignRankResultComponent;
+internal CampaignRankResult CampaignRankResult => campaignRankResultComponent ??= new CampaignRankResult(this);
+CampaignMercenarySelection campaignMercenarySelectionComponent;
+internal CampaignMercenarySelection CampaignMercenarySelection => campaignMercenarySelectionComponent ??= new CampaignMercenarySelection(this);
+CampaignTournamentHistory campaignTournamentHistoryComponent;
+internal CampaignTournamentHistory CampaignTournamentHistory => campaignTournamentHistoryComponent ??= new CampaignTournamentHistory(this);
+CampaignSkillDetails campaignSkillDetailsComponent;
+internal CampaignSkillDetails CampaignSkillDetails => campaignSkillDetailsComponent ??= new CampaignSkillDetails(this);
+CampaignBag campaignBagComponent;
+internal CampaignBag CampaignBag => campaignBagComponent ??= new CampaignBag(this);
+CampaignBagRunes campaignBagRunesComponent;
+internal CampaignBagRunes CampaignBagRunes => campaignBagRunesComponent ??= new CampaignBagRunes(this);
+CampaignActivitiesComponent campaignActivitiesComponentComponent;
+internal CampaignActivitiesComponent CampaignActivitiesComponent => campaignActivitiesComponentComponent ??= new CampaignActivitiesComponent(this);
+CampaignTrophyRoadScreen campaignTrophyRoadScreenComponent;
+internal CampaignTrophyRoadScreen CampaignTrophyRoadScreen => campaignTrophyRoadScreenComponent ??= new CampaignTrophyRoadScreen(this);
+CampaignNetworkSpaceport campaignNetworkSpaceportComponent;
+internal CampaignNetworkSpaceport CampaignNetworkSpaceport => campaignNetworkSpaceportComponent ??= new CampaignNetworkSpaceport(this);
+CampaignChapterNoticesComponent campaignChapterNoticesComponentComponent;
+internal CampaignChapterNoticesComponent CampaignChapterNoticesComponent => campaignChapterNoticesComponentComponent ??= new CampaignChapterNoticesComponent(this);
+CampaignNavigation campaignNavigationComponent;
+internal CampaignNavigation CampaignNavigation => campaignNavigationComponent ??= new CampaignNavigation(this);
+CampaignPetBuilding campaignPetBuildingComponent;
+internal CampaignPetBuilding CampaignPetBuilding => campaignPetBuildingComponent ??= new CampaignPetBuilding(this);
+CampaignHeroOverview campaignHeroOverviewComponent;
+internal CampaignHeroOverview CampaignHeroOverview => campaignHeroOverviewComponent ??= new CampaignHeroOverview(this);
+CampaignGuildEvents campaignGuildEventsComponent;
+internal CampaignGuildEvents CampaignGuildEvents => campaignGuildEventsComponent ??= new CampaignGuildEvents(this);
+CampaignQuestBattleDialogue campaignQuestBattleDialogueComponent;
+internal CampaignQuestBattleDialogue CampaignQuestBattleDialogue => campaignQuestBattleDialogueComponent ??= new CampaignQuestBattleDialogue(this);
+CampaignEnergyPurchase campaignEnergyPurchaseComponent;
+internal CampaignEnergyPurchase CampaignEnergyPurchase => campaignEnergyPurchaseComponent ??= new CampaignEnergyPurchase(this);
+CampaignArenaChests campaignArenaChestsComponent;
+internal CampaignArenaChests CampaignArenaChests => campaignArenaChestsComponent ??= new CampaignArenaChests(this);
+CampaignPotions campaignPotionsComponent;
+internal CampaignPotions CampaignPotions => campaignPotionsComponent ??= new CampaignPotions(this);
+CampaignEnchanting campaignEnchantingComponent;
+internal CampaignEnchanting CampaignEnchanting => campaignEnchantingComponent ??= new CampaignEnchanting(this);
+CampaignTrials campaignTrialsComponent;
+internal CampaignTrials CampaignTrials => campaignTrialsComponent ??= new CampaignTrials(this);
+CampaignLoginCalendar campaignLoginCalendarComponent;
+internal CampaignLoginCalendar CampaignLoginCalendar => campaignLoginCalendarComponent ??= new CampaignLoginCalendar(this);
+CampaignArenaNetwork campaignArenaNetworkComponent;
+internal CampaignArenaNetwork CampaignArenaNetwork => campaignArenaNetworkComponent ??= new CampaignArenaNetwork(this);
+CampaignQuestsScreen campaignQuestsScreenComponent;
+internal CampaignQuestsScreen CampaignQuestsScreen => campaignQuestsScreenComponent ??= new CampaignQuestsScreen(this);
+CampaignCrafting campaignCraftingComponent;
+internal CampaignCrafting CampaignCrafting => campaignCraftingComponent ??= new CampaignCrafting(this);
+CampaignFirstEpisodeBattle campaignFirstEpisodeBattleComponent;
+internal CampaignFirstEpisodeBattle CampaignFirstEpisodeBattle => campaignFirstEpisodeBattleComponent ??= new CampaignFirstEpisodeBattle(this);
+CampaignGuildHydra campaignGuildHydraComponent;
+internal CampaignGuildHydra CampaignGuildHydra => campaignGuildHydraComponent ??= new CampaignGuildHydra(this);
+CampaignHireMailbox campaignHireMailboxComponent;
+internal CampaignHireMailbox CampaignHireMailbox => campaignHireMailboxComponent ??= new CampaignHireMailbox(this);
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+CampaignCombatEnergyCheck campaignCombatEnergyCheckComponent;
+#endif
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+internal CampaignCombatEnergyCheck CampaignCombatEnergyCheck => campaignCombatEnergyCheckComponent ??= new CampaignCombatEnergyCheck(this);
+#endif
+CampaignDungeon campaignDungeonComponent;
+internal CampaignDungeon CampaignDungeon => campaignDungeonComponent ??= new CampaignDungeon(this);
+CampaignGuardians campaignGuardiansComponent;
+internal CampaignGuardians CampaignGuardians => campaignGuardiansComponent ??= new CampaignGuardians(this);
+CampaignEquipmentBatch campaignEquipmentBatchComponent;
+internal CampaignEquipmentBatch CampaignEquipmentBatch => campaignEquipmentBatchComponent ??= new CampaignEquipmentBatch(this);
+CampaignTournament campaignTournamentComponent;
+internal CampaignTournament CampaignTournament => campaignTournamentComponent ??= new CampaignTournament(this);
+CampaignAutoBattleComponent campaignAutoBattleComponentComponent;
+internal CampaignAutoBattleComponent CampaignAutoBattleComponent => campaignAutoBattleComponentComponent ??= new CampaignAutoBattleComponent(this);
+CampaignEventNavigation campaignEventNavigationComponent;
+internal CampaignEventNavigation CampaignEventNavigation => campaignEventNavigationComponent ??= new CampaignEventNavigation(this);
+CampaignMapStory campaignMapStoryComponent;
+internal CampaignMapStory CampaignMapStory => campaignMapStoryComponent ??= new CampaignMapStory(this);
+CampaignWindowNavigation campaignWindowNavigationComponent;
+internal CampaignWindowNavigation CampaignWindowNavigation => campaignWindowNavigationComponent ??= new CampaignWindowNavigation(this);
+CampaignDefeat campaignDefeatComponent;
+internal CampaignDefeat CampaignDefeat => campaignDefeatComponent ??= new CampaignDefeat(this);
+CampaignBossViewComponent campaignBossViewComponentComponent;
+internal CampaignBossViewComponent CampaignBossViewComponent => campaignBossViewComponentComponent ??= new CampaignBossViewComponent(this);
+void LateUpdate() { CampaignAudio.LateUpdate(); }
+void OnApplicationQuit() { CampaignAudio.OnApplicationQuit(); }
     }
+
+    internal enum CampaignGameScreen { City, World, Campaign, Squad, Battle, Result, CampaignRaidReceipt, Equipment, Skills, Guilds, Collection, CollectionHero, HeroSheet, StoneSources, Quests, TeamReward, EquipAll, Potions, RankResult, Arena, ArenaSquad, ArenaTraining, ArenaOnline, ArenaResult, Crafting, Bag, ItemSale, RelicWindow, SkillDetails, TournamentReplay, EnergyPurchase, TournamentHistory, Activities, TimePortal, PortalSquad, PortalResult, BossRaid, BossRaidSquad, BossRaidResult, HydraHub, HydraSquad, HydraResult, HydraRanking, TrophyRoad, IntroQuests, ItemSources, AudioSettings, GuardianIsland, GuardianSquad, GuardianResult, CityMarket, TrialPortal, TrialSquad, TrialResult, ArenaMarket, ArenaLadder, ArenaChests, Pets, BossRaidChest, DailyChestLoot, Enchanting, Workshop, WorkshopLoot, LoginCalendar, BagPotion, Dungeon, DungeonGate, DungeonSquad, DungeonResult, DungeonChests, DungeonMarket, DungeonLeaders, TitanCollection, TitanCard, MapStory, SecretMission, SecretBook, CityMail, CityValor, Spaceport, ChapterNotice, SpaceportSquad, SpaceportResult, BagFragments, QuantumHeroes, QuantumExchange, HeroOverviewWindow }
 }

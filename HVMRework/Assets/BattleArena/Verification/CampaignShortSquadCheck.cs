@@ -95,10 +95,10 @@ namespace BattleArena.Verification
             var game=FindFirstObjectByType<CampaignGame>();
             CampaignCatalog.Load().TryGetTeamLevel(profile.teamLevel,out var level);
             var raven=new HeroProgress{unitId=4,rank=1,level=1,stars=1};
-            var rated=game.CampaignHeroRating(raven,profile.teamLevel,level.MaxHeroLevel);
+            var rated=game.CampaignFirstEpisode.CampaignHeroRating(raven,profile.teamLevel,level.MaxHeroLevel);
             Debug.Log("CAMPAIGN_RAVEN_GS power="+rated.Power+" maximum="+rated.Maximum);
             Require(CampaignSquadMemberRating.Caption(new[]{rated})=="124 (24%)","The new Raven must have the observed 124 (24%) rating");
-            var other=game.CampaignHeroRating(new HeroProgress{unitId=39,level=3,rank=1,stars=1},profile.teamLevel,level.MaxHeroLevel);
+            var other=game.CampaignFirstEpisode.CampaignHeroRating(new HeroProgress{unitId=39,level=3,rank=1,stars=1},profile.teamLevel,level.MaxHeroLevel);
             Require(!other.Maximum.HasValue && !CampaignSquadMemberRating.Caption(new[]{other,rated}).Contains("%"),
                 "A partly known squad advertised an unverified power percentage");
             var tie=new[]{

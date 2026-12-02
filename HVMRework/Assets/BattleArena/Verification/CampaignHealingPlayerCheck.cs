@@ -52,8 +52,8 @@ namespace BattleArena.Verification
             yield return AwaitButton("WorldChapter"+stage.ChapterId); Click("WorldChapter"+stage.ChapterId);
             yield return AwaitButton("Stage"+HealingStage); Click("Stage"+HealingStage);
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle!=null,12);
-            var battle=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle!=null,12);
+            var battle=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             var actor=battle.Heroes.Single(x=>x.UnitId==45);
             Require(actor.TryGetAbility(450,out var skill) && skill.Level==22 && actor.GetAttribute("HEAL")==80,
                 "5454 not added to the Priestess");

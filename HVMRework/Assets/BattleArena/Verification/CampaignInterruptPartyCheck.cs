@@ -45,7 +45,7 @@ namespace BattleArena.Verification
             var skills = InterruptPartySkills;
             yield return AwaitButton("Stage14"); Click("Stage14");
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var fight = FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var fight = FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(fight != null && Saved().attempt?.stageId == 14, "Stage 14 did not open.");
             var hits = new HashSet<int>();
             var casts = new HashSet<int>();

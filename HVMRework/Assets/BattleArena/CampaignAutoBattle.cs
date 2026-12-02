@@ -16,52 +16,55 @@ namespace BattleArena.Presentation
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignAutoBattleComponent
     {
-        int raidRewardReturnStage;
 
-        void RunAutoBattle(int stageId, long expectedSequence)
+        readonly CampaignGame core;
+        internal CampaignAutoBattleComponent(CampaignGame core) => this.core = core;
+        internal int raidRewardReturnStage;
+
+        internal void RunAutoBattle(int stageId, long expectedSequence)
         {
-            if ((current != Screen.Squad && current != Screen.CampaignRaidReceipt) || episodeTeamVisible || stage?.Id != stageId) return;
+            if ((core.current != CampaignGameScreen.Squad && core.current != CampaignGameScreen.CampaignRaidReceipt) || core.CampaignFirstEpisode.episodeTeamVisible || core.stage?.Id != stageId) return;
             try
             {
-                var receipt = progress.SettleStageRaid(stageId,expectedSequence);
-                var next = progress.GetStageAutoBattle(stageId);
-                var player = progress.Profile;
-                campaign.TryGetTeamLevel(player.teamLevel,out var level);
-                ShowEpisodeCard();
-                current = Screen.CampaignRaidReceipt;
-                view.CampaignRaidView.ShowRaidReceipt(player.energy+"/"+level.MaxEnergy,next.Cost,receipt.Outcome.Gold,receipt.Outcome.TeamExperience,
+                var receipt = core.progress.SettleStageRaid(stageId,expectedSequence);
+                var next = core.progress.GetStageAutoBattle(stageId);
+                var player = core.progress.Profile;
+                core.campaign.TryGetTeamLevel(player.teamLevel,out var level);
+                core.CampaignFirstEpisode.ShowEpisodeCard();
+                core.current = CampaignGameScreen.CampaignRaidReceipt;
+                core.view.CampaignRaidView.ShowRaidReceipt(player.energy+"/"+level.MaxEnergy,next.Cost,receipt.Outcome.Gold,receipt.Outcome.TeamExperience,
                     RaidTrophies(receipt.Trophies),RaidTrophies(receipt.ExperiencePotions),next.CanRun,
                     () => RunAutoBattle(stageId,next.Sequence),CollectRaidReceipt);
             }
-            catch (Exception error) { ShowError(error); }
+            catch (Exception error) { core.ShowError(error); }
         }
 
-        EpisodeTrophy[] RaidTrophies(ItemQuantity[] rows) => rows.Select(row => EpisodeItem(row.id,row.count)).ToArray();
+        internal EpisodeTrophy[] RaidTrophies(ItemQuantity[] rows) => rows.Select(row => core.CampaignFirstEpisode.EpisodeItem(row.id,row.count)).ToArray();
 
-        void CollectRaidReceipt()
+        internal void CollectRaidReceipt()
         {
-            if (current != Screen.CampaignRaidReceipt) return;
-            view.CampaignRaidView.CloseRaidReceipt();
-            current = Screen.Squad;
-            if (progress.GetPendingTeamReward() is { } reward)
+            if (core.current != CampaignGameScreen.CampaignRaidReceipt) return;
+            core.view.CampaignRaidView.CloseRaidReceipt();
+            core.current = CampaignGameScreen.Squad;
+            if (core.progress.GetPendingTeamReward() is { } reward)
             {
-                raidRewardReturnStage = stage.Id;
-                ShowTeamReward(reward);
+                raidRewardReturnStage = core.stage.Id;
+                core.CampaignQuestsScreen.ShowTeamReward(reward);
             }
         }
 
-        bool ReturnFromRaidLevelReward()
+        internal bool ReturnFromRaidLevelReward()
         {
             if (raidRewardReturnStage == 0) return false;
-            if (progress.GetPendingTeamReward() is { } pending) ShowTeamReward(pending);
+            if (core.progress.GetPendingTeamReward() is { } pending) core.CampaignQuestsScreen.ShowTeamReward(pending);
             else
             {
                 int id = raidRewardReturnStage;
                 raidRewardReturnStage = 0;
-                DrawChapterMap();
-                ShowSquad(id);
+                core.DrawChapterMap();
+                core.ShowSquad(id);
             }
             return true;
         }

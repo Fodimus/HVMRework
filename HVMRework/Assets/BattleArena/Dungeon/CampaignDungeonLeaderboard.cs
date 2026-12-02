@@ -6,29 +6,34 @@ using UnityEngine;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignDungeonLeaderboard
     {
-        int dungeonLeaderboardGeneration;
-        bool dungeonLeaderboardBusy;
-        DungeonStandings dungeonStandings;
 
-        void OpenDungeonLeaders()
+        readonly CampaignGame core;
+        internal CampaignDungeonLeaderboard(CampaignGame core) => this.core = core;
+        internal int dungeonLeaderboardGeneration;
+        internal bool dungeonLeaderboardBusy;
+        internal DungeonStandings dungeonStandings;
+
+        internal void OpenDungeonLeaders()
         {
-            current=Screen.DungeonLeaders;
+            core.current=CampaignGameScreen.DungeonLeaders;
             dungeonLeaderboardGeneration++;
             dungeonLeaderboardBusy=false;
             dungeonStandings=null;
             LoadDungeonLeaders();
         }
 
-        Task PublishDungeonRecordIfEarned()
+        internal Task PublishDungeonRecordIfEarned()
         {
-            var p=progress.Profile;
+            var p=core.progress.Profile;
             return p.DungeonClearedThrough>0
-                ? OnlineClient.PublishDungeonRecord(p.DungeonClearedThrough+1,p.teamLevel)
+                ? core.CampaignArena.OnlineClient.PublishDungeonRecord(p.DungeonClearedThrough+1,p.teamLevel)
                 : Task.CompletedTask;
         }
 
+        // Finishing a floor offline is sufficient. Opening the board later publishes the local best.
+        internal 
         // Finishing a floor offline is sufficient. Opening the board later publishes the local best.
         async void PublishDungeonVictory()
         {
@@ -36,34 +41,35 @@ namespace BattleArena
             catch (Exception error) { Debug.Log("Запись Подземелья будет отправлена при открытии рейтинга. "+error.GetType().Name); }
         }
 
+        internal 
         async void LoadDungeonLeaders(string registrationName=null)
         {
-            if (current!=Screen.DungeonLeaders || dungeonLeaderboardBusy) return;
+            if (core.current!=CampaignGameScreen.DungeonLeaders || dungeonLeaderboardBusy) return;
             int generation=++dungeonLeaderboardGeneration;
             string notice="";
             dungeonLeaderboardBusy=true;
             try
             {
-                if (OnlineClient.HasIdentity || registrationName!=null)
+                if (core.CampaignArena.OnlineClient.HasIdentity || registrationName!=null)
                 {
-                    view.DungeonLeaderboardView.ShowDungeonLeaders(DungeonWalletText(),dungeonStandings,OnlineClient.HasIdentity,true,"Загрузка…");
-                    if (!OnlineClient.HasIdentity)
+                    core.view.DungeonLeaderboardView.ShowDungeonLeaders(core.CampaignDungeon.DungeonWalletText(),dungeonStandings,core.CampaignArena.OnlineClient.HasIdentity,true,"Загрузка…");
+                    if (!core.CampaignArena.OnlineClient.HasIdentity)
                     {
                         if (string.IsNullOrWhiteSpace(registrationName)) throw new InvalidOperationException("Введите имя игрока.");
-                        await OnlineClient.Register(registrationName.Trim());
+                        await core.CampaignArena.OnlineClient.Register(registrationName.Trim());
                     }
                     await PublishDungeonRecordIfEarned();
-                    var standings=await OnlineClient.DungeonLeaders();
-                    if (generation!=dungeonLeaderboardGeneration || current!=Screen.DungeonLeaders) return;
+                    var standings=await core.CampaignArena.OnlineClient.DungeonLeaders();
+                    if (generation!=dungeonLeaderboardGeneration || core.current!=CampaignGameScreen.DungeonLeaders) return;
                     dungeonStandings=standings;
                 }
             }
             catch (HttpRequestException) { notice="Сервис недоступен. Запустите GuildService и нажмите «Обновить»."; }
             catch (TaskCanceledException) { notice="Сервис не ответил вовремя. Нажмите «Обновить»."; }
             catch (Exception failure) { notice=failure.Message; }
-            if (generation!=dungeonLeaderboardGeneration || current!=Screen.DungeonLeaders) return;
+            if (generation!=dungeonLeaderboardGeneration || core.current!=CampaignGameScreen.DungeonLeaders) return;
             dungeonLeaderboardBusy=false;
-            view.DungeonLeaderboardView.ShowDungeonLeaders(DungeonWalletText(),dungeonStandings,OnlineClient.HasIdentity,false,notice);
+            core.view.DungeonLeaderboardView.ShowDungeonLeaders(core.CampaignDungeon.DungeonWalletText(),dungeonStandings,core.CampaignArena.OnlineClient.HasIdentity,false,notice);
         }
     }
 }

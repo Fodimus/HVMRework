@@ -8,23 +8,26 @@ namespace BattleArena
 {
     using CityEvents;
 
-    public sealed partial class CampaignGame
+    internal sealed class CampaignHireMailbox
     {
-        const string HireLetterPrefix="Hire-";
-        bool syncingHireMail,selectedMailTab;
-        float nextHireMailSync;
-        string hireMailStatus;
 
-        CityInboxLetter[] CityLetters(DateTimeOffset now)
+        readonly CampaignGame core;
+        internal CampaignHireMailbox(CampaignGame core) => this.core = core;
+        internal         const string HireLetterPrefix="Hire-";
+        internal bool syncingHireMail,selectedMailTab;
+        internal float nextHireMailSync;
+        internal string hireMailStatus;
+
+        internal CityInboxLetter[] CityLetters(DateTimeOffset now)
         {
             var rows=new List<CityInboxLetter>();
-            string pending=progress.Profile.pendingHireRoyaltyRequestId;
+            string pending=core.progress.Profile.pendingHireRoyaltyRequestId;
             long utc=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            if(OnlineClient.HasIdentity && progress.Profile.campaignHireMail!=null)
-            foreach(var reward in progress.Profile.campaignHireMail)
+            if(core.CampaignArena.OnlineClient.HasIdentity && core.progress.Profile.campaignHireMail!=null)
+            foreach(var reward in core.progress.Profile.campaignHireMail)
             {
                 if(reward==null || (reward.expiresAt<=utc && reward.requestId!=pending)) continue;
-                string hero=fighters.TryGetFighter(reward.unitId,out var unit) ? unit.DisplayName : "№"+reward.unitId;
+                string hero=core.fighters.TryGetFighter(reward.unitId,out var unit) ? unit.DisplayName : "№"+reward.unitId;
                 string name=reward.renterName??"";
                 bool rich=name.IndexOfAny(new[]{'<','>'})<0 && hero.IndexOfAny(new[]{'<','>'})<0;
                 if(rich) { name="<color=#0fe7ff>"+name+"</color>"; hero="<color=#0fe7ff>"+hero+"</color>"; }
@@ -33,71 +36,72 @@ namespace BattleArena
                     Body=name+" использовал вашего героя "+hero+". Вы получаете награду.",RichText=rich,Gold=reward.gold,
                     Status=waiting ? hireMailStatus : null,CanTake=string.IsNullOrEmpty(pending) || (waiting && !syncingHireMail) });
             }
-            rows.AddRange(progress.Inbox(now).Select(m=>new CityInboxLetter { Key=m.id.ToString(),Title=m.title,
-                Body=m.Description(progress.Profile.teamLevel),CanTake=progress.CanTakeMail(m,now) }));
+            rows.AddRange(core.progress.Inbox(now).Select(m=>new CityInboxLetter { Key=m.id.ToString(),Title=m.title,
+                Body=m.Description(core.progress.Profile.teamLevel),CanTake=core.progress.CanTakeMail(m,now) }));
             return rows.ToArray();
         }
 
-        void TakeCityLetter(string key)
+        internal void TakeCityLetter(string key)
         {
             if(key.StartsWith(HireLetterPrefix,StringComparison.Ordinal))
             {
-                if(!OnlineClient.HasIdentity || !progress.ReserveHireRoyalty(key.Substring(HireLetterPrefix.Length))) return;
-                openedMail=key;
+                if(!core.CampaignArena.OnlineClient.HasIdentity || !core.progress.ReserveHireRoyalty(key.Substring(HireLetterPrefix.Length))) return;
+                core.CampaignEventNavigation.openedMail=key;
                 hireMailStatus="Проверяем выплату…";
                 nextHireMailSync=0;
                 SyncHireMail();
             }
             else if(int.TryParse(key,out int id))
             {
-                progress.TakeMail(id,CampaignProgress.CityEventNow);
-                openedMail=null;
+                core.progress.TakeMail(id,CampaignProgress.CityEventNow);
+                core.CampaignEventNavigation.openedMail=null;
             }
-            DrawCityMail();
+            core.CampaignEventNavigation.DrawCityMail();
         }
 
+        internal 
         async void SyncHireMail()
         {
-            if(syncingHireMail || Time.unscaledTime<nextHireMailSync || !OnlineClient.HasIdentity) return;
+            if(syncingHireMail || Time.unscaledTime<nextHireMailSync || !core.CampaignArena.OnlineClient.HasIdentity) return;
             syncingHireMail=true;
-            string pending=progress.Profile.pendingHireRoyaltyRequestId;
+            string pending=core.progress.Profile.pendingHireRoyaltyRequestId;
             nextHireMailSync=Time.unscaledTime+20f;
             try
             {
                 if(!string.IsNullOrEmpty(pending))
                 {
-                    var receipt=await OnlineClient.ClaimCampaignMercenaryReward(pending);
-                    if(!this) return;
+                    var receipt=await core.CampaignArena.OnlineClient.ClaimCampaignMercenaryReward(pending);
+                    if(!core) return;
                     if(receipt?.requestId!=pending) throw new InvalidOperationException("Не удалось сверить выплату.");
-                    progress.CollectHireRoyalty(receipt);
+                    core.progress.CollectHireRoyalty(receipt);
                 }
-                var inbox=await OnlineClient.CampaignMercenaryRewards();
-                if(!this) return;
-                progress.RememberHireMail(inbox.rewards);
+                var inbox=await core.CampaignArena.OnlineClient.CampaignMercenaryRewards();
+                if(!core) return;
+                core.progress.RememberHireMail(inbox.rewards);
                 hireMailStatus=null;
             }
             catch(GuildServiceFailure error) when(error.Code=="hire_mail_expired" || error.Code=="hire_mail_missing")
             {
-                if(this && !string.IsNullOrEmpty(pending)) progress.DiscardUnavailableHireLetter(pending);
+                if(core && !string.IsNullOrEmpty(pending)) core.progress.DiscardUnavailableHireLetter(pending);
             }
             catch(Exception)
             {
-                if(this && !string.IsNullOrEmpty(pending)) hireMailStatus="Нет подтверждения. Можно повторить.";
+                if(core && !string.IsNullOrEmpty(pending)) hireMailStatus="Нет подтверждения. Можно повторить.";
             }
             finally
             {
                 syncingHireMail=false;
-                if(this)
+                if(core)
                 {
-                    if(string.IsNullOrEmpty(pending) && !string.IsNullOrEmpty(progress.Profile.pendingHireRoyaltyRequestId))
+                    if(string.IsNullOrEmpty(pending) && !string.IsNullOrEmpty(core.progress.Profile.pendingHireRoyaltyRequestId))
                         nextHireMailSync=0;
-                    if(current==Screen.City) AddCityEventButtons();
-                    if(current==Screen.CityMail)
+                    if(core.current==CampaignGameScreen.City) core.CampaignEventNavigation.AddCityEventButtons();
+                    if(core.current==CampaignGameScreen.CityMail)
                     {
                         var now=CampaignProgress.CityEventNow;
                         if(!selectedMailTab && CityLetters(now).Any(m=>m.Key.StartsWith(HireLetterPrefix,StringComparison.Ordinal)))
-                            mailShowsEvents=false;
-                        if(mailFingerprint!=InboxState(now)) DrawCityMail();
+                            core.CampaignEventNavigation.mailShowsEvents=false;
+                        if(core.CampaignEventNavigation.mailFingerprint!=core.CampaignEventNavigation.InboxState(now)) core.CampaignEventNavigation.DrawCityMail();
                     }
                 }
             }

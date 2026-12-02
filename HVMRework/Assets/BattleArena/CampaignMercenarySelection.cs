@@ -7,34 +7,37 @@ using UnityEngine;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignMercenarySelection
     {
-        enum HirePage { Closed, Loading, Join, Roster, Confirmation, Unavailable }
-        HirePage hirePage;
-        int hireRead;
-        CampaignMercenaryOffer[] availableAllies = Array.Empty<CampaignMercenaryOffer>();
-        CampaignMercenaryOffer candidateAlly;
-        string hireTag="", hireMessage="";
-        string hireGuestId;
-        bool waitingForHire;
 
+        readonly CampaignGame core;
+        internal CampaignMercenarySelection(CampaignGame core) => this.core = core;
+        internal HirePage hirePage;
+        internal int hireRead;
+        internal CampaignMercenaryOffer[] availableAllies = Array.Empty<CampaignMercenaryOffer>();
+        internal CampaignMercenaryOffer candidateAlly;
+        internal string hireTag="", hireMessage="";
+        internal string hireGuestId;
+        internal bool waitingForHire;
+
+        internal 
         async void OpenCampaignHire()
         {
-            if(current!=Screen.Squad || !episodeTeamVisible || episodeTutorial || progress.Profile.teamLevel<GuildTeamLevel ||
-                progress.Profile.ActiveCampaignHire!=null || progress.Profile.PendingCampaignHire!=null) return;
+            if(core.current!=CampaignGameScreen.Squad || !core.CampaignFirstEpisode.episodeTeamVisible || core.CampaignFirstEpisode.episodeTutorial || core.progress.Profile.teamLevel<CampaignGuildHydra.GuildTeamLevel ||
+                core.progress.Profile.ActiveCampaignHire!=null || core.progress.Profile.PendingCampaignHire!=null) return;
             int read=++hireRead;
             hireTag=hireMessage="";
             candidateAlly=null;
-            if(!OnlineClient.HasIdentity) { AskToJoinForHire(); return; }
+            if(!core.CampaignArena.OnlineClient.HasIdentity) { AskToJoinForHire(); return; }
             hirePage=HirePage.Loading;
             DrawHireMessage("Наемники вашего альянса","Загрузка…",null,null);
             try
             {
-                var me=await OnlineClient.Me();
+                var me=await core.CampaignArena.OnlineClient.Me();
                 if(!HireRequestCurrent(read)) return;
                 hireGuestId=me.id;
                 if(string.IsNullOrEmpty(me.guildId)) { AskToJoinForHire(); return; }
-                var camp=await OnlineClient.CampaignMercenaryOffers(me.guildId,progress.Profile.teamLevel);
+                var camp=await core.CampaignArena.OnlineClient.CampaignMercenaryOffers(me.guildId,core.progress.Profile.teamLevel);
                 if(!HireRequestCurrent(read)) return;
                 availableAllies=(camp.offers ?? Array.Empty<CampaignMercenaryOffer>())
                     .Where(post=>post?.hero!=null && post.ownerId!=me.id)
@@ -52,87 +55,87 @@ namespace BattleArena
             }
         }
 
-        bool HireRequestCurrent(int read) => this && hireRead==read && current==Screen.Squad && episodeTeamVisible;
+        internal bool HireRequestCurrent(int read) => core && hireRead==read && core.current==CampaignGameScreen.Squad && core.CampaignFirstEpisode.episodeTeamVisible;
 
-        void AskToJoinForHire()
+        internal void AskToJoinForHire()
         {
             hirePage=HirePage.Join;
             DrawHireMessage("Наемники альянса","Для использования наемников вы должны состоять в альянсе.","Вступить",()=>
             {
                 hirePage=HirePage.Closed;
-                int mission=stage.Id;
-                view.CampaignHireView.CloseCampaignHireLayers();
-                ShowGuilds();
-                RememberWindowOrigin(Screen.Guilds,()=>
+                int mission=core.stage.Id;
+                core.view.CampaignHireView.CloseCampaignHireLayers();
+                core.CampaignGuildHydra.ShowGuilds();
+                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Guilds,()=>
                 {
-                    guilds?.Close();
-                    ShowCampaign();
-                    ShowSquad(mission);
-                    episodeTeamVisible=true;
-                    DrawEpisodeSquad();
+                    core.guilds?.Close();
+                    core.ShowCampaign();
+                    core.ShowSquad(mission);
+                    core.CampaignFirstEpisode.episodeTeamVisible=true;
+                    core.CampaignFirstEpisode.DrawEpisodeSquad();
                 });
             });
         }
 
-        void DrawHireMessage(string title,string body,string button,Action action) =>
-            view.CampaignHireView.ShowHireMessage(title,body,button,action,ReturnFromCampaignHire);
+        internal void DrawHireMessage(string title,string body,string button,Action action) =>
+            core.view.CampaignHireView.ShowHireMessage(title,body,button,action,ReturnFromCampaignHire);
 
-        void DrawHireRoster()
+        internal void DrawHireRoster()
         {
             hirePage=HirePage.Roster;
             var entries=availableAllies.Where(post=>hireTag=="" ||
-                fighters.TryGetFighter(post.hero.unitId,out var def) && def.HasTag(hireTag)).ToArray();
+                core.fighters.TryGetFighter(post.hero.unitId,out var def) && def.HasTag(hireTag)).ToArray();
             if(candidateAlly==null || !entries.Contains(candidateAlly)) candidateAlly=entries.FirstOrDefault();
-            view.CampaignHireView.ShowCampaignHireRoster(entries,candidateAlly,hireTag,hireMessage,EpisodeUnit,CampaignHireReason,
+            core.view.CampaignHireView.ShowCampaignHireRoster(entries,candidateAlly,hireTag,hireMessage,core.CampaignFirstEpisode.EpisodeUnit,core.CampaignHiredParty.CampaignHireReason,
                 tag=>{hireTag=tag; DrawHireRoster();},post=>{candidateAlly=post; hireMessage=""; DrawHireRoster();},
                 ()=>{if(candidateAlly!=null) DrawHireConfirmation();},ReturnFromCampaignHire);
         }
 
-        void DrawHireConfirmation()
+        internal void DrawHireConfirmation()
         {
             hirePage=HirePage.Confirmation;
             var post=candidateAlly;
-            string reason=CampaignHireReason(post);
-            view.CampaignHireView.ShowCampaignHireConfirmation(post,EpisodeUnit(post.hero.unitId,post.hero.level,post.hero.stars),
-                progress.Profile.coins,CampaignHireQuote(post),reason,hireMessage,waitingForHire,()=>
+            string reason=core.CampaignHiredParty.CampaignHireReason(post);
+            core.view.CampaignHireView.ShowCampaignHireConfirmation(post,core.CampaignFirstEpisode.EpisodeUnit(post.hero.unitId,post.hero.level,post.hero.stars),
+                core.progress.Profile.coins,core.CampaignHiredParty.CampaignHireQuote(post),reason,hireMessage,waitingForHire,()=>
                 {
                     if(waitingForHire || hirePage!=HirePage.Confirmation) return;
-                    string why=CampaignHireReason(post);
+                    string why=core.CampaignHiredParty.CampaignHireReason(post);
                     if(why!=null) { hireMessage=why; DrawHireConfirmation(); return; }
                     waitingForHire=true;
                     hireMessage="Подтверждаем наём…";
                     DrawHireConfirmation();
-                    ConfirmCampaignHire(post);
+                    core.CampaignHiredParty.ConfirmCampaignHire(post);
                 },()=>{if(!waitingForHire) {hireMessage=""; DrawHireRoster();}});
         }
 
-        void CampaignHireFailure(string message)
+        internal void CampaignHireFailure(string message)
         {
             waitingForHire=false;
             if(hirePage==HirePage.Confirmation) { hireMessage=message; DrawHireConfirmation(); }
-            else if(current==Screen.Squad && episodeTeamVisible)
+            else if(core.current==CampaignGameScreen.Squad && core.CampaignFirstEpisode.episodeTeamVisible)
             {
                 hirePage=HirePage.Unavailable;
                 DrawHireMessage("Наемники вашего альянса",message,null,null);
             }
         }
 
-        void ReturnFromCampaignHire()
+        internal void ReturnFromCampaignHire()
         {
             hireRead++;
             hirePage=HirePage.Closed;
             candidateAlly=null;
             waitingForHire=false;
-            if(current==Screen.Squad && episodeTeamVisible)
+            if(core.current==CampaignGameScreen.Squad && core.CampaignFirstEpisode.episodeTeamVisible)
             {
-                view.CampaignHireView.CloseCampaignHireLayers();
-                DrawEpisodeSquad();
+                core.view.CampaignHireView.CloseCampaignHireLayers();
+                core.CampaignFirstEpisode.DrawEpisodeSquad();
             }
         }
 
-        bool ReturnFromHireChild()
+        internal bool ReturnFromHireChild()
         {
-            if(current!=Screen.Squad || hirePage==HirePage.Closed) return false;
+            if(core.current!=CampaignGameScreen.Squad || hirePage==HirePage.Closed) return false;
             if(!waitingForHire)
             {
                 if(hirePage==HirePage.Confirmation) { hireMessage=""; DrawHireRoster(); }
@@ -141,4 +144,6 @@ namespace BattleArena
             return true;
         }
     }
+
+    internal enum HirePage { Closed, Loading, Join, Roster, Confirmation, Unavailable }
 }

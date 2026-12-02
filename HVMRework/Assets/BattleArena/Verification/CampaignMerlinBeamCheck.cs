@@ -32,7 +32,7 @@ namespace BattleArena.Verification
             Click("Stage39");
             yield return AwaitButton("StartBattle");
             Click("StartBattle");
-            var battle = FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var battle = FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(battle != null && battle.Heroes[0].UnitId == 516 && Saved().attempt?.stageId == 39,
                 "Merlin's squad did not enter stage 39.");
             BattleEvent link = default;

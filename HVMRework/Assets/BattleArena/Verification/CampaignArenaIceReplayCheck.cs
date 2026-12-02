@@ -29,7 +29,7 @@ namespace BattleArena.Verification
             yield return AwaitButton("ArenaPrevious");
             Click("ArenaPrevious");
             yield return AwaitButton("ArenaReturn");
-            var original = FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var original = FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(original != null && original.IsArena && original.ArenaResult != ArenaBattleResult.Running &&
                 original.ArenaStateHash() == proof.stateHash, "Opening the saved online encounter gave a different result.");
             yield return new WaitForEndOfFrame();

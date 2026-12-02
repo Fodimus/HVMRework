@@ -40,7 +40,7 @@ namespace BattleArena.Verification
             { Click("NextChapter"); yield return null; }
             yield return AwaitButton("Stage55"); Click("Stage55");
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var b=FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var b=FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(b!=null && Saved().attempt?.stageId==55, "Missing stage 55 encounter");
             var rows = new List<string>{"tick\twave\tskill\tevent\ttarget\tslot\tx\ty\tvalue"};
             var last=new Dictionary<BattleFighter,(int skill,float x,float y)>();

@@ -4,58 +4,62 @@ using BattleArena.Progression;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignWorkshop
     {
-        bool workshopFromDaily;
-        int workshopVisit;
-        long displayedWorkshopTime;
-        WorkshopCard[] workshopCards;
 
+        readonly CampaignGame core;
+        internal CampaignWorkshop(CampaignGame core) => this.core = core;
+        internal bool workshopFromDaily;
+        internal int workshopVisit;
+        internal long displayedWorkshopTime;
+        internal WorkshopCard[] workshopCards;
+
+        internal 
         async void OpenWorkshop(bool fromDaily)
         {
             workshopFromDaily = fromDaily;
             int visit = ++workshopVisit;
             DrawWorkshop("");
-            if (!OnlineClient.HasIdentity) return;
+            if (!core.CampaignArena.OnlineClient.HasIdentity) return;
             try
             {
                 long requestedAt=DateTime.UtcNow.Ticks;
-                var history = await OnlineClient.ArenaHistory();
-                if (!this || current != Screen.Workshop || workshopVisit != visit || history.self == null) return;
+                var history = await core.CampaignArena.OnlineClient.ArenaHistory();
+                if (!core || core.current != CampaignGameScreen.Workshop || workshopVisit != visit || history.self == null) return;
                 int oldLevel = workshopCards[0].Level;
-                progress.RememberWorkshopLeague(history.self.league,requestedAt);
+                core.progress.RememberWorkshopLeague(history.self.league,requestedAt);
                 if (oldLevel != Math.Max(1,history.self.league)) DrawWorkshop("");
             }
             catch (Exception e)
             {
-                if (this && current == Screen.Workshop && workshopVisit == visit)
+                if (core && core.current == CampaignGameScreen.Workshop && workshopVisit == visit)
                     UnityEngine.Debug.LogWarning("Мастерская использует сохранённый уровень Арены. " + e.Message);
             }
         }
 
-        void DrawWorkshop(string notice)
+        internal void DrawWorkshop(string notice)
         {
-            current = Screen.Workshop;
+            core.current = CampaignGameScreen.Workshop;
             displayedWorkshopTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            workshopCards = progress.GetWorkshop(displayedWorkshopTime);
-            var last = progress.Profile.workshopReceipts?.LastOrDefault();
+            workshopCards = core.progress.GetWorkshop(displayedWorkshopTime);
+            var last = core.progress.Profile.workshopReceipts?.LastOrDefault();
             string confirmation = Guid.NewGuid().ToString("N");
-            view.WorkshopView.ShowWorkshop(ProfileText(),workshopCards,displayedWorkshopTime,progress.Profile.coins,progress.Profile.gems,notice,
-                (card,count,free,price) => BuyWorkshop(card,count,free,price,confirmation,Screen.Workshop),
-                last == null ? null : () => ShowWorkshopReceipt(last),Portrait);
+            core.view.WorkshopView.ShowWorkshop(core.ProfileText(),workshopCards,displayedWorkshopTime,core.progress.Profile.coins,core.progress.Profile.gems,notice,
+                (card,count,free,price) => BuyWorkshop(card,count,free,price,confirmation,CampaignGameScreen.Workshop),
+                last == null ? null : () => ShowWorkshopReceipt(last),core.Portrait);
         }
 
-        void BuyWorkshop(WorkshopCard card,int count,bool free,int price,string confirmation,Screen origin)
+        internal void BuyWorkshop(WorkshopCard card,int count,bool free,int price,string confirmation,CampaignGameScreen origin)
         {
-            if (current != origin) return;
-            try { ShowWorkshopReceipt(progress.OpenWorkshopChest(card.Offer.ChestId,count,free,price,card.Level,confirmation)); }
+            if (core.current != origin) return;
+            try { ShowWorkshopReceipt(core.progress.OpenWorkshopChest(card.Offer.ChestId,count,free,price,card.Level,confirmation)); }
             catch (InvalidOperationException e) { DrawWorkshop(e.Message); }
-            catch (Exception e) { ShowError(e); }
+            catch (Exception e) { core.ShowError(e); }
         }
 
-        void UpdateWorkshopClock()
+        internal void UpdateWorkshopClock()
         {
-            view.WorkshopView.AnimateWorkshopPortraits();
+            core.view.WorkshopView.AnimateWorkshopPortraits();
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             if (now == displayedWorkshopTime) return;
             if (now/86400 != displayedWorkshopTime/86400 ||
@@ -65,20 +69,20 @@ namespace BattleArena
                 return;
             }
             displayedWorkshopTime=now;
-            view.WorkshopView.UpdateWorkshopTimers(workshopCards,now);
+            core.view.WorkshopView.UpdateWorkshopTimers(workshopCards,now);
         }
 
-        void ShowWorkshopReceipt(WorkshopReceipt receipt)
+        internal void ShowWorkshopReceipt(WorkshopReceipt receipt)
         {
-            current=Screen.WorkshopLoot;
-            var card=progress.GetWorkshop(DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Single(c=>c.Offer.ChestId==receipt.chestId);
+            core.current=CampaignGameScreen.WorkshopLoot;
+            var card=core.progress.GetWorkshop(DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Single(c=>c.Offer.ChestId==receipt.chestId);
             int price=card.Offer.Price(card.Level,receipt.count>1);
             string repeatId=Guid.NewGuid().ToString("N");
             string caption=(receipt.count>1 ? $"Открыть ещё {receipt.count}" : "Открыть ещё")+" · "+
                 price.ToString("N0")+(card.Offer.Currency==1 ? " золота" : " кристаллов");
-            long balance=card.Offer.Currency==1 ? progress.Profile.coins : progress.Profile.gems;
-            view.BossRaidView.ShowWorkshopLoot(ProfileText(),receipt.chestId,progress.Profile.gems,ChestLootRows(receipt.rewards),
-                ()=>DrawWorkshop(""),caption,balance>=price,()=>BuyWorkshop(card,receipt.count,false,price,repeatId,Screen.WorkshopLoot));
+            long balance=card.Offer.Currency==1 ? core.progress.Profile.coins : core.progress.Profile.gems;
+            core.view.BossRaidView.ShowWorkshopLoot(core.ProfileText(),receipt.chestId,core.progress.Profile.gems,core.CampaignBossRaid.ChestLootRows(receipt.rewards),
+                ()=>DrawWorkshop(""),caption,balance>=price,()=>BuyWorkshop(card,receipt.count,false,price,repeatId,CampaignGameScreen.WorkshopLoot));
         }
     }
 }

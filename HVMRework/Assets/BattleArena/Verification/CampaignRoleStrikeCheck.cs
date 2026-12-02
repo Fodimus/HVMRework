@@ -32,7 +32,7 @@ namespace BattleArena.Verification
             yield return AwaitButton("NextChapter"); Click("NextChapter");
             yield return AwaitButton("Stage39"); Click("Stage39");
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var battle = FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var battle = FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(battle != null && !battle.IsArena && Saved().attempt?.stageId == 39 && battle.Heroes[0].UnitId == 660,
                 "Wrong native stage or fixture.");
             var source = battle.Heroes[0];

@@ -73,7 +73,7 @@ namespace BattleArena.Verification
             while(!ButtonNamed("Next") && !ButtonNamed("Retry") && Time.realtimeSinceStartup<deadline)
             {
                 if(ButtonNamed("EpisodeDialogNext")) Click("EpisodeDialogNext");
-                var session=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+                var session=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
                 bool finalWave=id!=18 || session?.WaveNumber==3;
                 foreach(int unit in team)
                     if((unit!=2 || finalWave) && ButtonNamed("Ultimate"+unit)) Click("Ultimate"+unit);

@@ -47,8 +47,8 @@ namespace BattleArena.Verification
             { Click("NextChapter"); yield return null; }
             yield return AwaitButton("Stage"+JokerStage); Click("Stage"+JokerStage);
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle!=null,12);
-            var battle=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle!=null,12);
+            var battle=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             var actor=battle.Heroes.Single(h=>h.UnitId==578);
             Require(actor.TryGetAbility(5785,out var support) && support.Level==61,"Missing learned support.");
             var trace=new List<string>{"tick\twave\tevent\tskill\ttarget\tamount\tremaining_hp"};

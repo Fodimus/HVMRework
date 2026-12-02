@@ -7,16 +7,19 @@ using BattleArena.Progression;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignTimePortal
     {
-        long displayedPortalDay;
-        readonly System.Collections.Generic.Dictionary<int,int> selectedPortalTiers=new System.Collections.Generic.Dictionary<int,int>();
 
-        void ShowTimePortal()
+        readonly CampaignGame core;
+        internal CampaignTimePortal(CampaignGame core) => this.core = core;
+        internal long displayedPortalDay;
+        internal         readonly System.Collections.Generic.Dictionary<int,int> selectedPortalTiers=new System.Collections.Generic.Dictionary<int,int>();
+
+        internal void ShowTimePortal()
         {
-            current = Screen.TimePortal;
+            core.current = CampaignGameScreen.TimePortal;
             var catalog = TimePortalCatalog.Load();
-            var p = progress.Profile;
+            var p = core.progress.Profile;
             displayedPortalDay = CampaignProgress.PortalDay;
             var cards = catalog.Stages.Select(island =>
             {
@@ -28,61 +31,61 @@ namespace BattleArena
                 ItemCatalog.Load().TryGetItem(selected.Rewards[0].ItemId, out var item);
                 var finalWave = fight.Waves.Last();
                 var boss = finalWave.Enemies.FirstOrDefault(enemy => enemy.IsBoss);
-                string bossName = boss != null && fighters.TryGetFighter(boss.UnitId, out var fighter)
+                string bossName = boss != null && core.fighters.TryGetFighter(boss.UnitId, out var fighter)
                     ? fighter.DisplayName : "";
                 return new PortalIslandCard
                 {
                     Id = fight.Id, NodeId=rule.Id, Tier=tier, TierCount=rule.Stages.Length, Name = rule.Name, BossName = bossName,
-                    BossPortrait = boss == null ? null : Portrait(boss.UnitId),
+                    BossPortrait = boss == null ? null : core.Portrait(boss.UnitId),
                     WaveCount = fight.Waves.Length, EnemyLevel = finalWave.Enemies[0].Level,
-                    RewardName = string.Join("    ·    ",selected.Rewards.Select(r=>r.Display)), RewardIcon = ItemIcon(item),
+                    RewardName = string.Join("    ·    ",selected.Rewards.Select(r=>r.Display)), RewardIcon = core.ItemIcon(item),
                     Remaining = CampaignProgress.IslandAttemptsLeft(p, rule, displayedPortalDay),
                     Schedule=rule.Schedule, Gate=CampaignProgress.IslandEntryRequirement(p,rule,selected,displayedPortalDay),
                     TeamXp=selected.TeamXp,HeroXp=selected.HeroXp,DailyLimit = rule.Limit
                 };
             }).ToArray();
-            view.TimePortalView.ShowTimePortal(ProfileText(), p.teamLevel, catalog.RequiredTeamLevel, cards,(node,tier)=>
+            core.view.TimePortalView.ShowTimePortal(core.ProfileText(), p.teamLevel, catalog.RequiredTeamLevel, cards,(node,tier)=>
             {
                 selectedPortalTiers[node]=tier;
                 ShowTimePortal();
             });
         }
 
-        void ShowPortalSquad(int id)
+        internal void ShowPortalSquad(int id)
         {
             var catalog = TimePortalCatalog.Load();
-            if (progress.Profile.teamLevel < catalog.RequiredTeamLevel || !catalog.TryGetStage(id, out var island)) return;
+            if (core.progress.Profile.teamLevel < catalog.RequiredTeamLevel || !catalog.TryGetStage(id, out var island)) return;
             var (rule,tier)=IslandRules.Get(id);
             selectedPortalTiers[rule.Id]=tier.Tier;
-            var p = progress.Profile;
+            var p = core.progress.Profile;
             if (CampaignProgress.IslandEntryRequirement(p,rule,tier,CampaignProgress.PortalDay)!=null) { ShowTimePortal(); return; }
-            stage = island.Battle;
-            current = Screen.PortalSquad;
-            view.CampaignMenuView.ShowSquad(new SquadPage { StageName = stage.Name, Profile = ProfileText(), Capacity = 5,
-                Boss = CampaignBossCard(stage), Fighters = SquadCards(p), CanFight = p.team.Length > 0 });
+            core.stage = island.Battle;
+            core.current = CampaignGameScreen.PortalSquad;
+            core.view.CampaignMenuView.ShowSquad(new SquadPage { StageName = core.stage.Name, Profile = core.ProfileText(), Capacity = 5,
+                Boss = core.CampaignBossViewComponent.CampaignBossCard(core.stage), Fighters = core.SquadCards(p), CanFight = p.team.Length > 0 });
         }
 
-        void ResumeTimePortal()
+        internal void ResumeTimePortal()
         {
-            if (!TimePortalCatalog.Load().TryGetStage(progress.Profile.attempt.stageId, out var island))
+            if (!TimePortalCatalog.Load().TryGetStage(core.progress.Profile.attempt.stageId, out var island))
                 throw new InvalidOperationException("Для сохранённой попытки не найден остров Портала времени.");
-            stage = island.Battle;
-            current = Screen.PortalSquad;
-            StartBattle();
+            core.stage = island.Battle;
+            core.current = CampaignGameScreen.PortalSquad;
+            core.StartBattle();
         }
 
-        void ConcludeTimePortal(bool won)
+        internal void ConcludeTimePortal(bool won)
         {
-            progress.FinishTimePortal(stage.Id, attemptToken, won);
-            var receipt=progress.LastIslandReceipt;
-            current = Screen.PortalResult;
-            if (won && rewardSound) sound.PlayOneShot(rewardSound, .5f);
-            view.CampaignMenuView.ShowResult(new ResultPage { Victory = won, StageName = stage.Name,
-                Summary = $"Волна {battle.WaveNumber} из {battle.WaveCount}",
+            core.progress.FinishTimePortal(core.stage.Id, core.attemptToken, won);
+            var receipt=core.progress.LastIslandReceipt;
+            core.current = CampaignGameScreen.PortalResult;
+            if (won && core.rewardSound) core.sound.PlayOneShot(core.rewardSound, .5f);
+            core.view.CampaignMenuView.ShowResult(new ResultPage { Victory = won, StageName = core.stage.Name,
+                Summary = $"Волна {core.battle.WaveNumber} из {core.battle.WaveCount}",
                 Reward = won ? receipt.Text+(receipt.TeamExperience>0 ?
                     $"\nОпыт команды +{receipt.TeamExperience} · каждому герою +{receipt.HeroExperienceEach}" : "")
                     : "Можно повторить бой с другим отрядом.",
-                BackText = trialFromDailyQuest ? "К заданию" : "К островам" });
+                BackText = core.CampaignTrials.trialFromDailyQuest ? "К заданию" : "К островам" });
         }
     }
 }

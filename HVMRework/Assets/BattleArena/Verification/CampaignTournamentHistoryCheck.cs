@@ -20,8 +20,8 @@ namespace BattleArena.Verification
             Click("TournamentJoin");
             yield return ArenaWait(HasArenaHud, 40);
             var game = FindFirstObjectByType<CampaignGame>();
-            Require(HasArenaHud() && game.CombatCheckBattle != null, "New tournament did not start.");
-            yield return ArenaWait(() => game.CombatCheckBattle.CurrentTick >= 30, 30);
+            Require(HasArenaHud() && game.CampaignCombatEnergyCheck.CombatCheckBattle != null, "New tournament did not start.");
+            yield return ArenaWait(() => game.CampaignCombatEnergyCheck.CombatCheckBattle.CurrentTick >= 30, 30);
             if (checkMode == "tournament-next-left")
             {
                 Click("ArenaForfeit");

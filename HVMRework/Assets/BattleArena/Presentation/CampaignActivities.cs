@@ -4,14 +4,17 @@ using UnityEngine;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignActivitiesComponent
     {
-        void ShowActivities()
+
+        readonly CampaignGame core;
+        internal CampaignActivitiesComponent(CampaignGame core) => this.core = core;
+        internal void ShowActivities()
         {
-            guardianFromCity=trialFromCity=false;
-            current = Screen.Activities;
-            view.CampaignActivities.ShowActivities(ProfileText(),progress.Profile.teamLevel,TimePortalCatalog.Load().RequiredTeamLevel,
-                BossRaids.BossRaidCatalog.Load().RequiredTeamLevel,Portrait(5033));
+            core.CampaignNavigation.guardianFromCity=core.CampaignNavigation.trialFromCity=false;
+            core.current = CampaignGameScreen.Activities;
+            core.view.CampaignActivities.ShowActivities(core.ProfileText(),core.progress.Profile.teamLevel,TimePortalCatalog.Load().RequiredTeamLevel,
+                BossRaids.BossRaidCatalog.Load().RequiredTeamLevel,core.Portrait(5033));
         }
     }
 }

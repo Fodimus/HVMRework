@@ -43,7 +43,7 @@ namespace BattleArena.Verification
             {Click("NextChapter");yield return null;}
             yield return AwaitButton("Stage107");Click("Stage107");
             yield return AwaitButton("StartBattle");Click("StartBattle");
-            var b=FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var b=FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(b!=null && Saved().attempt?.stageId==107,"Campaign stage 107 did not open");
             var events=new List<string>{"tick\twave\tevent\tskill\tactor\ttarget\tamount"};
             var pending=new List<(BattleEvent impact,int wave,float time)>();

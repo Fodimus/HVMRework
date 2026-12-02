@@ -40,7 +40,7 @@ namespace BattleArena.Verification
             Click("Back"); yield return null; Click("Back"); yield return AwaitButton("CityBuilding1");
             Click("CityBuilding1"); yield return AwaitButton("WorldChapter"+stage.ChapterId); Click("WorldChapter"+stage.ChapterId);
             yield return AwaitButton("Stage55"); Click("Stage55"); yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var session=FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var session=FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(session!=null && session.CampaignPetId==5105 && GameObject.Find("PetCombatName")?.GetComponent<Text>()?.text=="Спрутти",
                 "Normal campaign entry did not show the selected Octopus.");
             var rows=new List<string>{"tick\twave\tevent\tunit\tslot\tskill\thp_before\tdamage\thp_after\tmove_factor\tarmor_delta\tresistance_delta"};

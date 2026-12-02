@@ -11,9 +11,12 @@ using UnityEngine;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignCombatEnergyCheck
     {
-        internal BattleSession CombatCheckBattle => battle;
+
+        readonly CampaignGame core;
+        internal CampaignCombatEnergyCheck(CampaignGame core) => this.core = core;
+        internal BattleSession CombatCheckBattle => core.battle;
     }
 }
 
@@ -183,7 +186,7 @@ namespace BattleArena.Verification
             Capture("energy-01-squad.png");
             Click("StartBattle");
 
-            var battle = FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var battle = global::UnityEngine.Object.FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(battle != null && !battle.IsArena && battle.Heroes.Select(x => x.UnitId).SequenceEqual(EnergyTeam)
                 && Saved().attempt?.stageId == EnergyStage, "The UI did not start ordinary stage 39 with the fixture team.");
             foreach (var ally in battle.Heroes)

@@ -5,37 +5,40 @@ using BattleArena.Presentation;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignPotions
     {
-        bool potionsFromSkills;
 
-        void OpenHeroExperience()
+        readonly CampaignGame core;
+        internal CampaignPotions(CampaignGame core) => this.core = core;
+        internal bool potionsFromSkills;
+
+        internal void OpenHeroExperience()
         {
-            potionsFromSkills=current==Screen.Skills;
+            potionsFromSkills=core.current==CampaignGameScreen.Skills;
             ShowHeroExperience();
         }
 
-        void ShowHeroExperience()
+        internal void ShowHeroExperience()
         {
-            var hero=progress.Profile.Hero(inspectingHero);
-            if(hero==null || !fighters.TryGetFighter(inspectingHero,out var fighter)) return;
-            current=Screen.Potions;
+            var hero=core.progress.Profile.Hero(core.inspectingHero);
+            if(hero==null || !core.fighters.TryGetFighter(core.inspectingHero,out var fighter)) return;
+            core.current=CampaignGameScreen.Potions;
             var catalog=ItemCatalog.Load();
-            var cards=progress.GetHeroPotions(inspectingHero).Select(p=>
+            var cards=core.progress.GetHeroPotions(core.inspectingHero).Select(p=>
             {
                 catalog.TryGetItem(p.ItemId,out var item);
                 return new PotionCard {Id=p.ItemId,Name=p.Name,Experience=p.Experience,Owned=p.Owned,
-                    CanUse=p.CanUse,Reason=p.UnavailableReason,Icon=ItemIcon(item)};
+                    CanUse=p.CanUse,Reason=p.UnavailableReason,Icon=core.ItemIcon(item)};
             }).ToArray();
-            view.HeroExperienceView.ShowExperience(ProfileText(),fighter.DisplayName,OwnedHeroPortrait(inspectingHero),hero.level,hero.experience,
-                progress.HeroExperienceRequired(hero.level),cards);
+            core.view.HeroExperienceView.ShowExperience(core.ProfileText(),fighter.DisplayName,core.CampaignCollection.OwnedHeroPortrait(core.inspectingHero),hero.level,hero.experience,
+                core.progress.HeroExperienceRequired(hero.level),cards);
         }
 
-        void UsePotion(int itemId)
+        internal void UsePotion(int itemId)
         {
-            if(current!=Screen.Potions) return;
-            try { progress.UseHeroPotion(inspectingHero,itemId); ShowHeroExperience(); }
-            catch(Exception failure) { ShowError(failure); }
+            if(core.current!=CampaignGameScreen.Potions) return;
+            try { core.progress.UseHeroPotion(core.inspectingHero,itemId); ShowHeroExperience(); }
+            catch(Exception failure) { core.ShowError(failure); }
         }
     }
 }

@@ -5,36 +5,39 @@ using UnityEngine;
 using BattleArena.Tables;
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignChapterNoticesComponent
     {
-        Action dismissChapterNotice;
 
-        bool ShowChapterAnnouncement(Action dismissed)
+        readonly CampaignGame core;
+        internal CampaignChapterNoticesComponent(CampaignGame core) => this.core = core;
+        internal Action dismissChapterNotice;
+
+        internal bool ShowChapterAnnouncement(Action dismissed)
         {
-            int chapter=progress.PendingChapterAnnouncement;
-            if (!progress.PresentChapterAnnouncement(chapter)) return false;
-            current=Screen.ChapterNotice;
+            int chapter=core.progress.PendingChapterAnnouncement;
+            if (!core.progress.PresentChapterAnnouncement(chapter)) return false;
+            core.current=CampaignGameScreen.ChapterNotice;
             void Close(bool enter)
             {
-                if (current!=Screen.ChapterNotice || !progress.ReadChapterAnnouncement(chapter,enter)) return;
+                if (core.current!=CampaignGameScreen.ChapterNotice || !core.progress.ReadChapterAnnouncement(chapter,enter)) return;
                 dismissChapterNotice=null;
                 if (enter)
                 {
-                    current=Screen.World;
-                    DrawWorldMap();
-                    view.ChapterNoticesPart.HighlightCampaignChapter(chapter,()=>{ if(current==Screen.World) SelectWorldChapter(chapter); });
+                    core.current=CampaignGameScreen.World;
+                    core.CampaignNavigation.DrawWorldMap();
+                    core.view.ChapterNoticesPart.HighlightCampaignChapter(chapter,()=>{ if(core.current==CampaignGameScreen.World) core.CampaignNavigation.SelectWorldChapter(chapter); });
                 }
                 else dismissed();
             }
             dismissChapterNotice=()=>Close(false);
-            view.ChapterNoticesPart.ShowChapterAnnouncement(chapter,dismissChapterNotice,()=>Close(true));
+            core.view.ChapterNoticesPart.ShowChapterAnnouncement(chapter,dismissChapterNotice,()=>Close(true));
             return true;
         }
 
-        void NoticeOnCampaignMap()
+        internal void NoticeOnCampaignMap()
         {
-            int chapter=progress.PendingChapterAnnouncement;
-            if (chapter>0) progress.ReadChapterAnnouncement(chapter,false);
+            int chapter=core.progress.PendingChapterAnnouncement;
+            if (chapter>0) core.progress.ReadChapterAnnouncement(chapter,false);
         }
     }
 }

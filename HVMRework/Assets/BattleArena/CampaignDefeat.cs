@@ -6,64 +6,67 @@ using BattleArena.Trials;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignDefeat
     {
-        void ShowCampaignDefeat()
+
+        readonly CampaignGame core;
+        internal CampaignDefeat(CampaignGame core) => this.core = core;
+        internal void ShowCampaignDefeat()
         {
-            string heading=battle.Status==BattleStatus.Draw?"Ничья":battle.RemainingSeconds<=0?"Время вышло":"Поражение";
-            var advice=progress.DefeatSuggestions(progress.Profile.pets?.activePetId??0,CanFarmEquipmentItem);
-            view.DefeatPart.ShowEpisodeDefeat(heading,advice,OpenDefeatSuggestion,Back);
+            string heading=core.battle.Status==BattleStatus.Draw?"Ничья":core.battle.RemainingSeconds<=0?"Время вышло":"Поражение";
+            var advice=core.progress.DefeatSuggestions(core.progress.Profile.pets?.activePetId??0,CanFarmEquipmentItem);
+            core.view.DefeatPart.ShowEpisodeDefeat(heading,advice,OpenDefeatSuggestion,core.Back);
         }
 
-        bool CanFarmEquipmentItem(int itemId)
+        internal bool CanFarmEquipmentItem(int itemId)
         {
-            if(ItemSources.ForItem(itemId).Any(source=>progress.IsUnlocked(source.Stage) &&
-                (source.Repeat.Count>0 || !progress.Profile.completedStages.Contains(source.Stage.Id)))) return true;
+            if(core.CampaignItemSourceScreen.ItemSources.ForItem(itemId).Any(source=>core.progress.IsUnlocked(source.Stage) &&
+                (source.Repeat.Count>0 || !core.progress.Profile.completedStages.Contains(source.Stage.Id)))) return true;
             var portals=TimePortalCatalog.Load().Stages.Select(row=>row.ExerciseId)
                 .Concat(TrialPortalCatalog.Load().Islands.Select(row=>row.NodeId));
             foreach(int node in portals)
             {
                 var island=IslandRules.Get(node).island;
                 if(island.Stages.Any(tier=>tier.Rewards.Any(drop=>drop.ItemId==itemId && drop.Max>0) &&
-                    CampaignProgress.IslandEntryRequirement(progress.Profile,island,tier,IslandRules.Today)==null)) return true;
+                    CampaignProgress.IslandEntryRequirement(core.progress.Profile,island,tier,IslandRules.Today)==null)) return true;
             }
             return false;
         }
 
-        void OpenDefeatSuggestion(DefeatSuggestion suggestion)
+        internal void OpenDefeatSuggestion(DefeatSuggestion suggestion)
         {
-            if(current!=Screen.Result || suggestion.UnitId<=0) return;
+            if(core.current!=CampaignGameScreen.Result || suggestion.UnitId<=0) return;
             int id=suggestion.UnitId;
             if(suggestion.Pet)
             {
-                current=Screen.Pets;
-                petId=id; petRoom=PetRoom.Detail; petNotice="";
-                RememberWindowOrigin(Screen.Pets,ReturnToMap);
-                DrawPetBuilding();
+                core.current=CampaignGameScreen.Pets;
+                core.CampaignPetBuilding.petId=id; core.CampaignPetBuilding.petRoom=PetRoom.Detail; core.CampaignPetBuilding.petNotice="";
+                core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Pets,core.CampaignNavigation.ReturnToMap);
+                core.CampaignPetBuilding.DrawPetBuilding();
                 return;
             }
-            inspectingHero=collectionHero=id;
+            core.inspectingHero=core.CampaignCollection.collectionHero=id;
             switch(suggestion.Action)
             {
                 case DefeatAction.Experience:
-                    RememberWindowOrigin(Screen.Potions,ReturnToMap);
-                    OpenHeroExperience();
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Potions,core.CampaignNavigation.ReturnToMap);
+                    core.CampaignPotions.OpenHeroExperience();
                     break;
                 case DefeatAction.Evolution:
-                    ShowCollectionHero(id);
-                    RememberWindowOrigin(Screen.CollectionHero,ReturnToMap);
+                    core.CampaignCollection.ShowCollectionHero(id);
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.CollectionHero,core.CampaignNavigation.ReturnToMap);
                     break;
                 case DefeatAction.Skills:
-                    RememberWindowOrigin(Screen.Skills,ReturnToMap);
-                    ShowSkills(id);
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Skills,core.CampaignNavigation.ReturnToMap);
+                    core.ShowSkills(id);
                     break;
                 case DefeatAction.Equipment:
-                    RememberWindowOrigin(Screen.Equipment,ReturnToMap);
-                    ShowEquipment(id);
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Equipment,core.CampaignNavigation.ReturnToMap);
+                    core.ShowEquipment(id);
                     break;
                 case DefeatAction.Enchantment:
-                    RememberWindowOrigin(Screen.Equipment,ReturnToMap);
-                    OpenEnchanting(Screen.Equipment,suggestion.Slot);
+                    core.CampaignWindowNavigation.RememberWindowOrigin(CampaignGameScreen.Equipment,core.CampaignNavigation.ReturnToMap);
+                    core.CampaignEnchanting.OpenEnchanting(CampaignGameScreen.Equipment,suggestion.Slot);
                     break;
             }
         }

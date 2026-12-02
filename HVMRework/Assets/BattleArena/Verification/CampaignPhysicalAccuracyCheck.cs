@@ -43,7 +43,7 @@ namespace BattleArena.Verification
             yield return AwaitButton("CityBuilding1"); Click("CityBuilding1");
             yield return AwaitButton("WorldChapter"+stage.ChapterId); Click("WorldChapter"+stage.ChapterId);
             yield return AwaitButton("Stage55"); Click("Stage55"); yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var fight=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            var fight=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(fight.CampaignPetId==5105 && fight.Heroes.Single(f=>f.UnitId==2).GetAttribute("DODGE")==25,
                 "Dodge gear or selected Octopus did not reach the campaign.");
             var catalog=FighterCatalog.Load();

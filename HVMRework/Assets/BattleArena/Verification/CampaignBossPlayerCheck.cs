@@ -33,12 +33,12 @@ namespace BattleArena.Verification
                 while (!ButtonNamed("Next") && !ButtonNamed("Retry") && Time.realtimeSinceStartup < end)
                 {
                     if (ButtonNamed("EpisodeDialogNext")) Click("EpisodeDialogNext");
-                    if (!sawFinalWave && FindFirstObjectByType<CampaignGame>().CombatCheckBattle?.WaveNumber==3 && GameObject.Find("EnemyStatus3"))
+                    if (!sawFinalWave && FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle?.WaveNumber==3 && GameObject.Find("EnemyStatus3"))
                     {
                         var hunter = GameObject.Find("Enemy3");
                         var ordinary = GameObject.Find("Enemy0");
                         var plate = GameObject.Find("EnemyStatus3");
-                        Require(hunter && ordinary && plate && FindFirstObjectByType<CampaignGame>().CombatCheckBattle.Enemies[3].UnitId==10,
+                        Require(hunter && ordinary && plate && FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle.Enemies[3].UnitId==10,
                             "Boss formation slot changed.");
                         float bossHeight = ((RectTransform)hunter.transform).rect.height;
                         float normalHeight = ((RectTransform)ordinary.transform).rect.height;

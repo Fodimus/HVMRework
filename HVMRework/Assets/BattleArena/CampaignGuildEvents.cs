@@ -6,76 +6,80 @@ using UnityEngine;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignGuildEvents
     {
-        bool guildEventChild;
 
-        void BindGuildEvents()
+        readonly CampaignGame core;
+        internal CampaignGuildEvents(CampaignGame core) => this.core = core;
+        internal bool guildEventChild;
+
+        internal void BindGuildEvents()
         {
-            view.GuildEventsView.ReadGuildEvents = ReadGuildEvents;
-            view.GuildEventsView.GuildEventSelected += OpenGuildEventAction;
+            core.view.GuildEventsView.ReadGuildEvents = ReadGuildEvents;
+            core.view.GuildEventsView.GuildEventSelected += OpenGuildEventAction;
         }
 
+        internal 
         async Task<HydraState> ReadGuildEvents(bool first)
         {
-            var state=await OnlineClient.Hydra();
-            if(first && progress.Profile.teamLevel>=state.requiredTeamLevel &&
+            var state=await core.CampaignArena.OnlineClient.Hydra();
+            if(first && core.progress.Profile.teamLevel>=state.requiredTeamLevel &&
                (state.status=="idle" || (state.status=="active" && !state.eligible && state.members?.Any(m=>m.isSelf)==true)))
-                return await OnlineClient.PublishHydraRoster(progress.Profile.teamLevel,
-                    progress.Profile.heroes.Select(h=>NetworkArenaHero.FromProfile(h,PetBondFor(h.unitId))).ToArray());
+                return await core.CampaignArena.OnlineClient.PublishHydraRoster(core.progress.Profile.teamLevel,
+                    core.progress.Profile.heroes.Select(h=>NetworkArenaHero.FromProfile(h,core.CampaignArena.PetBondFor(h.unitId))).ToArray());
             return state;
         }
 
-        void ReturnToGuildEvents()
+        internal void ReturnToGuildEvents()
         {
             guildEventChild = false;
-            current = Screen.HydraHub;
-            ShowGuilds();
+            core.current = CampaignGameScreen.HydraHub;
+            core.CampaignGuildHydra.ShowGuilds();
         }
 
-        void OpenGuildEventAction(HydraState state, GuildHydraAction action)
+        internal void OpenGuildEventAction(HydraState state, GuildHydraAction action)
         {
-            if (current != Screen.Guilds || state == null || string.IsNullOrEmpty(state.eventId)) return;
-            guilds?.Close();
-            hydraGeneration++;
-            hydraGuildLookup++;
-            hydraBusy = false;
-            hydraNotice = "";
-            hydra = state;
-            hydraReadAt = Time.realtimeSinceStartup;
+            if (core.current != CampaignGameScreen.Guilds || state == null || string.IsNullOrEmpty(state.eventId)) return;
+            core.guilds?.Close();
+            core.CampaignGuildHydra.hydraGeneration++;
+            core.CampaignGuildHydra.hydraGuildLookup++;
+            core.CampaignGuildHydra.hydraBusy = false;
+            core.CampaignGuildHydra.hydraNotice = "";
+            core.CampaignGuildHydra.hydra = state;
+            core.CampaignGuildHydra.hydraReadAt = Time.realtimeSinceStartup;
             guildEventChild = true;
-            current = Screen.HydraRanking;
+            core.current = CampaignGameScreen.HydraRanking;
             switch (action)
             {
                 case GuildHydraAction.Group:
-                    ShowHydraRanking();
+                    core.CampaignGuildHydra.ShowHydraRanking();
                     break;
                 case GuildHydraAction.Members:
-                    view.GuildHydraRankings.ShowHydraMembers(state,ReturnToGuildEvents);
+                    core.view.GuildHydraRankings.ShowHydraMembers(state,ReturnToGuildEvents);
                     break;
                 case GuildHydraAction.Claim:
-                    RequestHydra(() => OnlineClient.ClaimHydraChest(state.eventId), _ => ReturnToGuildEvents());
+                    core.CampaignGuildHydra.RequestHydra(() => core.CampaignArena.OnlineClient.ClaimHydraChest(state.eventId), _ => ReturnToGuildEvents());
                     break;
                 case GuildHydraAction.Battle when state.active?.status == "active":
                     guildEventChild = false;
-                    LaunchHydra(state.active);
+                    core.CampaignGuildHydra.LaunchHydra(state.active);
                     break;
-                case GuildHydraAction.Battle when state.eligible && state.attemptsLeft > 0 && AvailableHydraFighters().Any():
+                case GuildHydraAction.Battle when state.eligible && state.attemptsLeft > 0 && core.CampaignGuildHydra.AvailableHydraFighters().Any():
                     guildEventChild = false;
-                    SelectHydraTeam();
+                    core.CampaignGuildHydra.SelectHydraTeam();
                     break;
                 default:
-                    view.GuildEventsView.ShowGuildEventAttempts(state,ReturnToGuildEvents,() =>
+                    core.view.GuildEventsView.ShowGuildEventAttempts(state,ReturnToGuildEvents,() =>
                     {
                         if (state.arenaChestMatchIds?.Length > 0)
-                            RequestHydra(() => OnlineClient.OpenHydraArenaChest(state.eventId,state.arenaChestMatchIds[0]),
+                            core.CampaignGuildHydra.RequestHydra(() => core.CampaignArena.OnlineClient.OpenHydraArenaChest(state.eventId,state.arenaChestMatchIds[0]),
                                 _ => ReturnToGuildEvents());
                         else
                         {
                             guildEventChild = false;
-                            hydraGeneration++;
-                            tournamentOpen = false;
-                            OpenArena();
+                            core.CampaignGuildHydra.hydraGeneration++;
+                            core.CampaignTournament.tournamentOpen = false;
+                            core.CampaignArena.OpenArena();
                         }
                     });
                     break;

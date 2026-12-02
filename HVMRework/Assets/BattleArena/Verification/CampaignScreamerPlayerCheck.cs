@@ -51,8 +51,8 @@ namespace BattleArena.Verification
             yield return AwaitButton("StartBattle");
             var before=Saved();
             Click("StartBattle");
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle!=null,12);
-            var battle=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle!=null,12);
+            var battle=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             var entry=Saved();
             Require(CampaignProgress.Pending(entry) && entry.attempt.stageId==ScreamerStage && before.energy-entry.energy==stage.EnergyCost &&
                 battle.CampaignPetId==5104 && battle.Heroes.Count==5 && battle.Heroes.All(h=>h.UnitId!=5104) &&

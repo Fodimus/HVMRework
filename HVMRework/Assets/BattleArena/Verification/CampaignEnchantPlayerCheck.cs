@@ -72,8 +72,8 @@ namespace BattleArena.Verification
                     id=>initial.Hero(id).stars);
                 var baseHero=baseFight.Heroes.Single(h=>h.UnitId==1);
                 Click("Stage1");yield return AwaitButton("StartBattle");Click("StartBattle");
-                yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle!=null,12);
-                var fight=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+                yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle!=null,12);
+                var fight=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
                 var hero=fight.Heroes.Single(h=>h.UnitId==1);
                 Require(Math.Abs(hero.GetAttribute("PHYSICAL_ARMOR")-baseHero.GetAttribute("PHYSICAL_ARMOR")-3)<0.0001f &&
                     hero.GetAttribute("HP_RECOVERY")==baseHero.GetAttribute("HP_RECOVERY")+60,"Paid helmet absent from actual battle.");

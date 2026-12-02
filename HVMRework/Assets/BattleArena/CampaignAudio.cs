@@ -3,21 +3,24 @@ using BattleArena.Presentation;
 using UnityEngine;
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignAudio
     {
-        BattleAudio audioPlayer;
+
+        readonly CampaignGame core;
+        internal CampaignAudio(CampaignGame core) => this.core = core;
+        internal BattleAudio audioPlayer;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
         internal BattleAudio AudioForVerification => audioPlayer;
 #endif
-        int musicLevel=50, effectsLevel=50;
-        float audioSaveAt;
-        bool audioDirty;
+        internal int musicLevel=50, effectsLevel=50;
+        internal float audioSaveAt;
+        internal bool audioDirty;
 
-        void BindAudio()
+        internal void BindAudio()
         {
-            audioPlayer=new BattleAudio(sound,gameObject.AddComponent<AudioSource>());
-            view.AudioSettingsView.SettingsRequested+=ShowAudioSettings;
-            view.AudioSettingsView.AudioChanged+=(music,effects)=>
+            audioPlayer=new BattleAudio(core.sound,core.gameObject.AddComponent<AudioSource>());
+            core.view.AudioSettingsView.SettingsRequested+=ShowAudioSettings;
+            core.view.AudioSettingsView.AudioChanged+=(music,effects)=>
             {
                 bool changedEffects=effectsLevel!=effects;
                 musicLevel=music; effectsLevel=effects;
@@ -28,35 +31,35 @@ namespace BattleArena
             };
         }
 
-        void RestoreAudio()
+        internal void RestoreAudio()
         {
-            musicLevel=progress.Profile.MusicLevel;
-            effectsLevel=progress.Profile.EffectsLevel;
+            musicLevel=core.progress.Profile.MusicLevel;
+            effectsLevel=core.progress.Profile.EffectsLevel;
             audioPlayer.Volume(musicLevel,effectsLevel);
         }
 
-        void ShowAudioSettings()
+        internal void ShowAudioSettings()
         {
-            current=Screen.AudioSettings;
-            view.AudioSettingsView.ShowAudioSettings(musicLevel,effectsLevel);
+            core.current=CampaignGameScreen.AudioSettings;
+            core.view.AudioSettingsView.ShowAudioSettings(musicLevel,effectsLevel);
         }
 
-        void SaveAudio()
+        internal void SaveAudio()
         {
-            if (!audioDirty || progress==null) return;
-            progress.SaveAudio(musicLevel,effectsLevel);
+            if (!audioDirty || core.progress==null) return;
+            core.progress.SaveAudio(musicLevel,effectsLevel);
             audioDirty=false;
         }
 
-        void LateUpdate()
+        internal void LateUpdate()
         {
-            if (audioPlayer==null || progress==null) return;
-            bool fighting=current==Screen.Battle || current==Screen.ArenaOnline || current==Screen.ArenaTraining || current==Screen.TournamentReplay;
-            audioPlayer.Tick(fighting ? battle : null);
+            if (audioPlayer==null || core.progress==null) return;
+            bool fighting=core.current==CampaignGameScreen.Battle || core.current==CampaignGameScreen.ArenaOnline || core.current==CampaignGameScreen.ArenaTraining || core.current==CampaignGameScreen.TournamentReplay;
+            audioPlayer.Tick(fighting ? core.battle : null);
             if (audioDirty && Time.unscaledTime>=audioSaveAt) SaveAudio();
         }
 
-        void OnApplicationPause(bool paused) { if (paused) SaveAudio(); }
-        void OnApplicationQuit() => SaveAudio();
+        internal void OnApplicationPause(bool paused) { if (paused) SaveAudio(); }
+        internal void OnApplicationQuit() => SaveAudio();
     }
 }

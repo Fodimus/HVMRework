@@ -172,11 +172,11 @@ namespace BattleArena.Verification
                         yield return AwaitButton("TournamentJoin");
                         Click("TournamentJoin");
                         yield return ArenaWait(HasArenaHud, 120);
-                        Require(HasArenaHud() && game.CombatCheckBattle?.IsArena == true, $"Two tournament formations missing in phase {phase}.");
+                        Require(HasArenaHud() && game.CampaignCombatEnergyCheck.CombatCheckBattle?.IsArena == true, $"Two tournament formations missing in phase {phase}.");
                         string entered = Saved().enteredTournamentCups.Single();
                         if (phase == 1) receipt.cupId = entered;
                         CheckTournamentWallet(Saved(), receipt.cupId, 0);
-                        var session = game.CombatCheckBattle;
+                        var session = game.CampaignCombatEnergyCheck.CombatCheckBattle;
                         int[] casts = { 0, 0 };
                         void Observe(BattleEvent e)
                         {

@@ -10,38 +10,40 @@ using BattleArena.Quests;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignHeroDetails
     {
-        enum HeroSheetMode { Details, Summoned, Evolved }
-        int stageFromStoneSources;
-        static readonly CultureInfo StatCulture=CultureInfo.GetCultureInfo("ru-RU");
 
-        void ReturnToCollection()
+        readonly CampaignGame core;
+        internal CampaignHeroDetails(CampaignGame core) => this.core = core;
+        internal int stageFromStoneSources;
+        internal         static readonly CultureInfo StatCulture=CultureInfo.GetCultureInfo("ru-RU");
+
+        internal void ReturnToCollection()
         {
-            view.HeroDetailsView.DismissSummonCelebration();
-            ShowCollectionHero(collectionHero);
+            core.view.HeroDetailsView.DismissSummonCelebration();
+            core.CampaignCollection.ShowCollectionHero(core.CampaignCollection.collectionHero);
         }
 
-        BattleFighter ProjectCollectionHero(FighterDefinition definition,HeroProgress hero,int stars,bool natural=false) =>
-            new BattleFighter(fighters,definition,1,hero.level,stars,false,false,0,1,1,
+        internal BattleFighter ProjectCollectionHero(FighterDefinition definition,HeroProgress hero,int stars,bool natural=false) =>
+            new BattleFighter(core.fighters,definition,1,hero.level,stars,false,false,0,1,1,
                 natural ? null : hero.equipment,default(CampaignRankStats),_=>false,hero.rank,
                 (_,skill)=>natural ? 0 : hero.SkillLevelOverride(skill),
-                petBond:natural ? null : PetBondFor(hero.unitId),
+                petBond:natural ? null : core.CampaignArena.PetBondFor(hero.unitId),
                 enchantmentLevels:natural ? null : hero.GetEnchantmentLevels());
 
-        HeroParameterValue[] ReadHeroParameterSummary(int id)
+        internal HeroParameterValue[] ReadHeroParameterSummary(int id)
         {
-            var hero=progress.Profile.Hero(id);
-            if(hero==null || !fighters.TryGetFighter(id,out var definition)) return Array.Empty<HeroParameterValue>();
+            var hero=core.progress.Profile.Hero(id);
+            if(hero==null || !core.fighters.TryGetFighter(id,out var definition)) return Array.Empty<HeroParameterValue>();
             return HeroParameterValue.Read(ProjectCollectionHero(definition,hero,hero.stars,true),
                 ProjectCollectionHero(definition,hero,hero.stars));
         }
 
-        void ShowHeroSheet(HeroSheetMode mode,int oldStars=0,HeroCollectionQuote paid=default)
+        internal void ShowHeroSheet(HeroSheetMode mode,int oldStars=0,HeroCollectionQuote paid=default)
         {
-            var hero=progress.Profile.Hero(collectionHero);
-            if(hero==null || !fighters.TryGetFighter(collectionHero,out var definition)) return;
-            bool preview=mode==HeroSheetMode.Details && HeroCollectionRules.Load().TryGetEvolution(collectionHero,hero.stars,out _);
+            var hero=core.progress.Profile.Hero(core.CampaignCollection.collectionHero);
+            if(hero==null || !core.fighters.TryGetFighter(core.CampaignCollection.collectionHero,out var definition)) return;
+            bool preview=mode==HeroSheetMode.Details && HeroCollectionRules.Load().TryGetEvolution(core.CampaignCollection.collectionHero,hero.stars,out _);
             int from=mode==HeroSheetMode.Evolved ? oldStars : hero.stars;
             int to=preview ? hero.stars+1 : hero.stars;
             var before=ProjectCollectionHero(definition,hero,from);
@@ -54,19 +56,19 @@ namespace BattleArena
                 Number(definition.UnitFields.Number(key+to)));
             string summary=mode==HeroSheetMode.Summoned ? "Новый герой" : mode==HeroSheetMode.Evolved ? "Эволюция" : "Параметры героя";
             string price=mode==HeroSheetMode.Details ? "" : $"Потрачено квантов: {paid.StonesRequired}    ·    Золото: {paid.GoldRequired.ToString("N0",StatCulture)}";
-            current=Screen.HeroSheet;
-            string bondText=progress.Profile.TryGetPetBond(hero.unitId,out var bonded,out var pet)
+            core.current=CampaignGameScreen.HeroSheet;
+            string bondText=core.progress.Profile.TryGetPetBond(hero.unitId,out var bonded,out var pet)
                 ? $"{pet.Name} · связь ур. {bonded.connectionLevel} · {pet.BonusLabel} +{Number(before.BondAmount)}" : "";
-            view.HeroDetailsView.ShowHeroSheet(new HeroSheetPage
+            core.view.HeroDetailsView.ShowHeroSheet(new HeroSheetPage
             {
-                Title=summary,HeroName=definition.DisplayName,Profile=ProfileText(),Portrait=OwnedHeroPortrait(collectionHero),PetBond=bondText,
+                Title=summary,HeroName=definition.DisplayName,Profile=core.ProfileText(),Portrait=core.CampaignCollection.OwnedHeroPortrait(core.CampaignCollection.collectionHero),PetBond=bondText,
                 UnitId=hero.unitId,Level=hero.level,Rank=hero.rank,FromStars=from,ToStars=to,Preview=preview,
                 NewHero=mode==HeroSheetMode.Summoned,Evolved=mode==HeroSheetMode.Evolved,
                 HeaderHealth=(int)Math.Floor((mode==HeroSheetMode.Evolved?after:before).RawMaxHealth),
                 Primary=mode==HeroSheetMode.Details ? HeroParameterValue.Read(ProjectCollectionHero(definition,hero,from,true),before) : null,
                 Premium=definition.UnitFields.Number("class_type")>=2,
-                Power=CollectionHeroRating.Read(fighters,hero,mode==HeroSheetMode.Evolved?after:before),
-                RevealSkills=mode==HeroSheetMode.Summoned ? CollectionSkills(definition).Where(s=>s.SkillId!=definition.BasicSkillId).Take(5).ToArray() : null,
+                Power=CollectionHeroRating.Read(core.fighters,hero,mode==HeroSheetMode.Evolved?after:before),
+                RevealSkills=mode==HeroSheetMode.Summoned ? core.CampaignSkillDetails.CollectionSkills(definition).Where(s=>s.SkillId!=definition.BasicSkillId).Take(5).ToArray() : null,
                 Payment=price,Stats=new[]{Stat("Здоровье","HP"),Stat("Физическая атака","PHYSICAL_DAMAGE"),
                     Stat("Магическая сила","MAGIC_STRENGTH"),Stat("Физическая броня","PHYSICAL_ARMOR"),
                     Stat("Магическая защита","MAGIC_RESISTANCE"),Stat("Сила","STRENGTH"),
@@ -82,12 +84,12 @@ namespace BattleArena
             });
         }
 
-        void ShowStoneSources()
+        internal void ShowStoneSources()
         {
-            if(!HeroCollectionRules.Load().TryGetHero(collectionHero,out var entry)) return;
-            var player=progress.Profile;
+            if(!HeroCollectionRules.Load().TryGetHero(core.CampaignCollection.collectionHero,out var entry)) return;
+            var player=core.progress.Profile;
             var catalog=CampaignQuestCatalog.Load();
-            var currentIds=progress.GetCampaignQuests().Select(q=>q.Id).ToHashSet();
+            var currentIds=core.progress.GetCampaignQuests().Select(q=>q.Id).ToHashSet();
             var rows=catalog.FindByRewardItem(entry.SoulStoneId).Select(quest=>
             {
                 var status=catalog.Get(player,quest.Id);
@@ -95,35 +97,37 @@ namespace BattleArena
                 int stageId=0;
                 if(currentIds.Contains(quest.Id) && !status.Claimed && !status.Claimable &&
                     player.teamLevel>=quest.RequiredTeamLevel &&
-                    campaign.TryGetStage(quest.StageId,out var target) && progress.IsUnlocked(target) &&
+                    core.campaign.TryGetStage(quest.StageId,out var target) && core.progress.IsUnlocked(target) &&
                     !player.completedStages.Contains(target.Id)) stageId=target.Id;
                 return new StoneSourceRow {QuestId=quest.Id,StageId=stageId,Title=quest.Title,
                     Count=count,Detail=status.Claimable?quest.Description:status.RequirementText,
                     Claimable=status.Claimable,Claimed=status.Claimed,Current=currentIds.Contains(quest.Id)};
             }).OrderBy(r=>r.Claimed).ThenByDescending(r=>r.Claimable).ThenByDescending(r=>r.Current).ToArray();
-            current=Screen.StoneSources;
-            bool hasQuote=CampaignProgress.TryGetHeroPurchase(player,collectionHero,out var quote);
-            view.HeroDetailsView.ShowStoneSources(entry.Name,OwnedHeroPortrait(collectionHero),entry.ClassType,
-                player.GetItemCount(entry.SoulStoneId),hasQuote?quote.StonesRequired:0,HeroStoneOrigins.GetText(collectionHero),rows);
+            core.current=CampaignGameScreen.StoneSources;
+            bool hasQuote=CampaignProgress.TryGetHeroPurchase(player,core.CampaignCollection.collectionHero,out var quote);
+            core.view.HeroDetailsView.ShowStoneSources(entry.Name,core.CampaignCollection.OwnedHeroPortrait(core.CampaignCollection.collectionHero),entry.ClassType,
+                player.GetItemCount(entry.SoulStoneId),hasQuote?quote.StonesRequired:0,HeroStoneOrigins.GetText(core.CampaignCollection.collectionHero),rows);
         }
 
-        void ClaimStoneQuest(int id)
+        internal void ClaimStoneQuest(int id)
         {
-            if(current!=Screen.StoneSources) return;
+            if(core.current!=CampaignGameScreen.StoneSources) return;
             try
             {
-                progress.ClaimCampaignQuest(id);
-                if(id==40001 && OpenEarnedReward()) return;
+                core.progress.ClaimCampaignQuest(id);
+                if(id==40001 && core.CampaignQuestsScreen.OpenEarnedReward()) return;
                 ShowStoneSources();
             }
-            catch(Exception e) { ShowError(e); }
+            catch(Exception e) { core.ShowError(e); }
         }
 
-        void VisitStoneStage(int id)
+        internal void VisitStoneStage(int id)
         {
-            if(current!=Screen.StoneSources || !campaign.TryGetStage(id,out var target) || !progress.IsUnlocked(target)) return;
+            if(core.current!=CampaignGameScreen.StoneSources || !core.campaign.TryGetStage(id,out var target) || !core.progress.IsUnlocked(target)) return;
             stageFromStoneSources=id;
-            ShowSquad(id);
+            core.ShowSquad(id);
         }
     }
+
+    internal enum HeroSheetMode { Details, Summoned, Evolved }
 }

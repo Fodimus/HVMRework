@@ -62,7 +62,7 @@ namespace BattleArena.Verification
         {
             yield return AwaitButton("Stage" + BypassStage); Click("Stage" + BypassStage);
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var fight = FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            var fight = FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             var shots = new List<(int cast,int index,long tick,long start,bool critical,int target,float amount)>();
             int series = 0;
             long start = 0;
@@ -112,7 +112,7 @@ namespace BattleArena.Verification
                 !profile.completedStages.Contains(BypassStage), "Expected a fresh stage 145 Ranger fixture");
             yield return AwaitButton("Stage" + BypassStage); Click("Stage" + BypassStage);
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var fight = FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            var fight = FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             var health = new Dictionary<BattleFighter, float>();
             var absorbed = new Dictionary<BattleFighter, (long tick, float amount)>();
             var rows = new List<string> {

@@ -90,7 +90,7 @@ namespace BattleArena.Verification
                 Require(Saved().hydraAutoUltimates == wallet.leader, "Personal auto mode did not persist.");
                 Click("StartBattle");
                 yield return ArenaWait(HasArenaHud, 15);
-                var battle = FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+                var battle = FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
                 var pending = Saved().PendingHydra;
                 Require(battle != null && !battle.IsArena && pending?.eventId == proof.eventId && battle.WaveNumber == 1 &&
                     battle.Enemies.Count == 1 && battle.Enemies[0].UnitId == 15001 && battle.Enemies[0].MaxHealth == 60000,
@@ -118,7 +118,7 @@ namespace BattleArena.Verification
                     member.attempts == proof.attemptsBefore + 1, "Restart changed the pending attempt or charged again.");
                 int cap = state.active.damageCap;
                 Click("HydraResume"); yield return ArenaWait(HasArenaHud, 15);
-                var battle = FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+                var battle = FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
                 Require(battle != null && battle.Enemies[0].UnitId == 15001 && battle.WaveNumber == 1 &&
                     battle.Heroes.Select(h => h.UnitId).SequenceEqual(proof.heroes) &&
                     battle.AutoPartyUltimates == state.leader, "Wrong resumed battle or auto mode.");

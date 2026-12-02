@@ -52,7 +52,7 @@ namespace BattleArena.Verification
             Require(Saved().Hero(4)!=null && Saved().claimedCampaignQuests.Contains(40001),"Raven introduction unfinished.");
             yield return DungeonPress("Stage"+PiercingStage);
             yield return DungeonPress("StartBattle");
-            var battle=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            var battle=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(battle!=null && battle.Heroes.Select(h=>h.UnitId).SequenceEqual(PiercingParty),"Unexpected piercing test party.");
             var shots=new Dictionary<BattleProjectile,PiercingFlightRecord>();
             var visible=new HashSet<int>();

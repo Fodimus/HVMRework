@@ -55,8 +55,8 @@ namespace BattleArena.Verification
             var campaign=CampaignCatalog.Load();Require(campaign.TryGetStage(LifeStealStage,out var stage),"Missing stage 112");
             Click("CityBuilding1");yield return AwaitButton("WorldChapter"+stage.ChapterId);Click("WorldChapter"+stage.ChapterId);
             yield return AwaitButton("Stage112");Click("Stage112");yield return AwaitButton("StartBattle");Click("StartBattle");
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle!=null,12);
-            var battle=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle!=null,12);
+            var battle=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             var lord=battle.Heroes.Single(h=>h.UnitId==19);
             Require(lord.BondPetId==5168 && lord.BondAmount==2 && Math.Abs(lord.GetAttribute("VAMPIREV")-(51+25+2+6.3f+40.3f+32))<.01f,
                 "Rank, equipped helmet, Mortik, and three auras did not reach the owner.");

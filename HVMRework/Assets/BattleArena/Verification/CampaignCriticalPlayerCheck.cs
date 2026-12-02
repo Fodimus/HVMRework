@@ -59,8 +59,8 @@ namespace BattleArena.Verification
             Click("CityBuilding1"); yield return AwaitButton("WorldChapter"+stage.ChapterId); Click("WorldChapter"+stage.ChapterId);
             yield return AwaitButton("Stage"+CriticalStage); Click("Stage"+CriticalStage); yield return AwaitButton("StartBattle");
             var start=Saved(); Click("StartBattle");
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle!=null,12);
-            var battle=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle!=null,12);
+            var battle=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             var siren=battle.Heroes.Single(f=>f.UnitId==5);
             Require(Math.Abs(siren.GetAttribute("PHYSICAL_CRIT")-ownPhysical-601)<.02f &&
                 Math.Abs(siren.GetAttribute("MAGICAL_CRIT")-ownMagic-1377)<.02f,"Roster critical bonuses failed to reach Siren.");

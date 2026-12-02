@@ -40,7 +40,7 @@ namespace BattleArena.Verification
             Click("Stage39");
             yield return AwaitButton("StartBattle");
             Click("StartBattle");
-            var battle = FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var battle = FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(battle != null && Saved().attempt?.stageId == 39 && battle.Heroes[0].UnitId == 4, "Wrong encounter.");
             var logs = new List<string> {"tick\twave\tevent\tskill\ttargetSlot\ttargetId\tamount"};
             int flockWave = 0, flameWave = 0, flockSlot = 0;

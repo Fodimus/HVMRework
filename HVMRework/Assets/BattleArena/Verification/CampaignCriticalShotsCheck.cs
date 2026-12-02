@@ -42,8 +42,8 @@ namespace BattleArena.Verification
             { Click("NextChapter"); yield return null; }
             yield return AwaitButton("Stage"+CriticalShotsStage); Click("Stage"+CriticalShotsStage);
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle!=null,12);
-            var battle=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle!=null,12);
+            var battle=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             string failure=null;
             int fires=0,cartridges=0;
             var critAmounts=new HashSet<int>();

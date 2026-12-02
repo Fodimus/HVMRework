@@ -5,54 +5,57 @@ using BattleArena.Progression;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignGuardians
     {
-        int selectedGuardian;
-        void BindGuardians()
+
+        readonly CampaignGame core;
+        internal CampaignGuardians(CampaignGame core) => this.core = core;
+        internal int selectedGuardian;
+        internal void BindGuardians()
         {
-            view.GuardianIslandView.GuardianIslandRequested += ShowGuardianIsland;
-            view.GuardianIslandView.GuardianLocationSelected += node => { selectedGuardian = node; ShowGuardianIsland(); };
-            view.GuardianIslandView.GuardianBattleSelected += ShowGuardianSquad;
+            core.view.GuardianIslandView.GuardianIslandRequested += ShowGuardianIsland;
+            core.view.GuardianIslandView.GuardianLocationSelected += node => { selectedGuardian = node; ShowGuardianIsland(); };
+            core.view.GuardianIslandView.GuardianBattleSelected += ShowGuardianSquad;
         }
 
-        void ShowGuardianIsland()
+        internal void ShowGuardianIsland()
         {
-            current = Screen.GuardianIsland;
+            core.current = CampaignGameScreen.GuardianIsland;
             var catalog = GuardianIslandCatalog.Load();
             if (!catalog.TryGetBattle(selectedGuardian,out var island,out _)) island = catalog.Islands[0];
             selectedGuardian = island.NodeId;
-            view.GuardianIslandView.ShowGuardians(ProfileText(),progress.Profile,catalog,island,Portrait(island.BossId));
+            core.view.GuardianIslandView.ShowGuardians(core.ProfileText(),core.progress.Profile,catalog,island,core.Portrait(island.BossId));
         }
 
-        void ShowGuardianSquad(int battleId)
+        internal void ShowGuardianSquad(int battleId)
         {
-            if (!CampaignProgress.CanEnterGuardian(progress.Profile,battleId) ||
-                !GuardianIslandCatalog.Load().TryGetBattle(battleId,out var island,out stage)) return;
+            if (!CampaignProgress.CanEnterGuardian(core.progress.Profile,battleId) ||
+                !GuardianIslandCatalog.Load().TryGetBattle(battleId,out var island,out core.stage)) return;
             selectedGuardian = island.NodeId;
-            current = Screen.GuardianSquad;
-            var enemy = stage.Waves[0].Enemies[0];
-            view.CampaignMenuView.ShowSquad(new SquadPage {StageName = $"{island.Name} · {island.BossName}", Profile = ProfileText(),
-                Capacity = 5, Boss = ArenaCard(island.BossId,enemy.Level), Fighters = SquadCards(progress.Profile),
-                CanFight = progress.Profile.team.Length > 0});
+            core.current = CampaignGameScreen.GuardianSquad;
+            var enemy = core.stage.Waves[0].Enemies[0];
+            core.view.CampaignMenuView.ShowSquad(new SquadPage {StageName = $"{island.Name} · {island.BossName}", Profile = core.ProfileText(),
+                Capacity = 5, Boss = core.CampaignArena.ArenaCard(island.BossId,enemy.Level), Fighters = core.SquadCards(core.progress.Profile),
+                CanFight = core.progress.Profile.team.Length > 0});
         }
 
-        void ResumeGuardian()
+        internal void ResumeGuardian()
         {
-            if (!GuardianIslandCatalog.Load().TryGetBattle(progress.Profile.attempt.stageId,out var island,out stage))
+            if (!GuardianIslandCatalog.Load().TryGetBattle(core.progress.Profile.attempt.stageId,out var island,out core.stage))
                 throw new InvalidOperationException("Не найден сохранённый бой на Острове стражей.");
             selectedGuardian = island.NodeId;
-            current = Screen.GuardianSquad;
-            StartBattle();
+            core.current = CampaignGameScreen.GuardianSquad;
+            core.StartBattle();
         }
 
-        void ConcludeGuardian(bool won)
+        internal void ConcludeGuardian(bool won)
         {
-            int gold = progress.FinishGuardian(stage.Id,attemptToken,won);
-            current = Screen.GuardianResult;
-            if (won && rewardSound) sound.PlayOneShot(rewardSound,.5f);
+            int gold = core.progress.FinishGuardian(core.stage.Id,core.attemptToken,won);
+            core.current = CampaignGameScreen.GuardianResult;
+            if (won && core.rewardSound) core.sound.PlayOneShot(core.rewardSound,.5f);
             string text = gold > 0 ? $"Первая победа   +{gold:N0} золота" :
-                won ? $"Побед в этом испытании: {progress.Profile.GuardianWinCount(stage.Id)}" : "Можно выбрать другой отряд.";
-            view.CampaignMenuView.ShowResult(new ResultPage {Victory = won,StageName = stage.Name, Summary = "Остров стражей",
+                won ? $"Побед в этом испытании: {core.progress.Profile.GuardianWinCount(core.stage.Id)}" : "Можно выбрать другой отряд.";
+            core.view.CampaignMenuView.ShowResult(new ResultPage {Victory = won,StageName = core.stage.Name, Summary = "Остров стражей",
                 Reward = text,BackText = "К стражам"});
         }
     }

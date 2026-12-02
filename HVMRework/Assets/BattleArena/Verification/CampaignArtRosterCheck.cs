@@ -50,7 +50,7 @@ namespace BattleArena.Verification
             {
                 Require(catalog.TryGetFighter(id,out var unit),"Missing shared-ability unit "+id);
                 var slot=unit.AssignedSkills.Single(s=>s.SkillId==5625);
-                var icon=game.AssignedSkillIcon(slot);
+                var icon=game.CampaignSkillDetails.AssignedSkillIcon(slot);
                 Require(icon && icon.name==(id==562 ? "5625" : "10001"),"Shared skill displayed another fighter's icon");
             }
             Debug.Log($"BATTLE_PORTRAITS_VERIFIED {portraits} portraits, {verifiedIcons.Count} icons, {assignments} assignments");

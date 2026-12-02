@@ -57,8 +57,8 @@ namespace BattleArena.Verification
             yield return AwaitButton("WorldChapter" + stage.ChapterId); Click("WorldChapter" + stage.ChapterId);
             yield return AwaitButton("Stage" + FactionStage); Click("Stage" + FactionStage);
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            yield return ArenaWait(() => FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle != null, 12);
-            var fight = FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            yield return ArenaWait(() => FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle != null, 12);
+            var fight = FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             var champion = fight.Heroes.Single(h => h.UnitId == 56);
             const string armorStat = "PHYSICAL_ARMOR";
             foreach (var hero in fight.Heroes)

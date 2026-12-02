@@ -10,37 +10,40 @@ using UnityEngine;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CityMarketScreen
     {
-        int marketGeneration;
-        bool confirmingMarket;
-        int marketArenaLeague;
 
-        void OpenCityMarket() => DrawCityMarket(MarketKind.City,"");
-        void OpenArenaMarket(int currentLeague)
+        readonly CampaignGame core;
+        internal CityMarketScreen(CampaignGame core) => this.core = core;
+        internal int marketGeneration;
+        internal bool confirmingMarket;
+        internal int marketArenaLeague;
+
+        internal void OpenCityMarket() => DrawCityMarket(MarketKind.City,"");
+        internal void OpenArenaMarket(int currentLeague)
         {
-            arenaGeneration++;
-            arenaBusy=false;
+            core.CampaignArena.arenaGeneration++;
+            core.CampaignArena.arenaBusy=false;
             marketArenaLeague=currentLeague;
             DrawCityMarket(MarketKind.Arena,"");
         }
-        void LeaveCityMarket()
+        internal void LeaveCityMarket()
         {
-            bool arena=current==Screen.ArenaMarket;
+            bool arena=core.current==CampaignGameScreen.ArenaMarket;
             if (confirmingMarket) DrawCityMarket(arena ? MarketKind.Arena : MarketKind.City,"");
-            else if (arena) OpenArena();
-            else ShowCity();
+            else if (arena) core.CampaignArena.OpenArena();
+            else core.CampaignNavigation.ShowCity();
         }
-        void DrawCityMarket(MarketKind kind,string notice)
+        internal void DrawCityMarket(MarketKind kind,string notice)
         {
             bool isArena=kind==MarketKind.Arena;
-            var marketScreen=isArena ? Screen.ArenaMarket : Screen.CityMarket;
-            current=marketScreen;
+            var marketScreen=isArena ? CampaignGameScreen.ArenaMarket : CampaignGameScreen.CityMarket;
+            core.current=marketScreen;
             confirmingMarket=false;
             int generation=++marketGeneration;
             int league=isArena ? marketArenaLeague : 0;
-            var stock=progress.GetCityMarket(kind,league);
-            var profile=progress.Profile;
+            var stock=core.progress.GetCityMarket(kind,league);
+            var profile=core.progress.Profile;
             var catalog=CityMarketCatalog.Load(kind);
             string title=isArena ? "Магазин Арены" : "Рынок";
             string wallet=(isArena ? $"Монеты Арены {profile.arenaCoins:N0}" : $"Золото {profile.coins:N0}")+
@@ -50,7 +53,7 @@ namespace BattleArena
                 string explanation=isArena && profile.teamLevel>=catalog.RequiredLevel ?
                     "Завершите тренировки и войдите в рейтинговый поиск, чтобы открыть магазин Арены." :
                     $"Рынок откроется на {catalog.RequiredLevel}-м уровне отряда";
-                view.CityMarketView.ShowMarketLocked(title,wallet,explanation);
+                core.view.CityMarketView.ShowMarketLocked(title,wallet,explanation);
                 return;
             }
             long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -61,45 +64,45 @@ namespace BattleArena
             {
                 if (!ItemCatalog.Load().TryGetItem(offer.item,out var item))
                     throw new InvalidOperationException("Не найден товар "+offer.item);
-                var icon=ItemIcon(item);
+                var icon=core.ItemIcon(item);
                 if (!icon && item.Category==4 && HeroCollectionRules.Load().TryGetBySoulStone(item.Id,out var hero))
-                    icon=Portrait(hero.UnitId);
+                    icon=core.Portrait(hero.UnitId);
                 return new CityMarketCard { Offer=offer, Name=item.Category==4 ? $"Кванты «{item.Name}»" : item.Name,
                     Owned=profile.GetItemCount(item.Id), Icon=icon,
                     LeagueLocked=offer.requiredArenaLeague>league, Affordable=profile.MarketBalance(offer.currency)>=offer.total };
             }).ToArray();
-            view.CityMarketView.ShowMarket(title,wallet,reset,notice,cards,refreshCost,card=>
+            core.view.CityMarketView.ShowMarket(title,wallet,reset,notice,cards,refreshCost,card=>
             {
-                if (current!=marketScreen || generation!=marketGeneration) return;
+                if (core.current!=marketScreen || generation!=marketGeneration) return;
                 confirmingMarket=true;
-                view.CityMarketView.ConfirmMarket(title,wallet,card,()=>
+                core.view.CityMarketView.ConfirmMarket(title,wallet,card,()=>
                 {
-                    if (!confirmingMarket || current!=marketScreen || generation!=marketGeneration) return;
+                    if (!confirmingMarket || core.current!=marketScreen || generation!=marketGeneration) return;
                     try
                     {
-                        bool bought=progress.BuyCityMarketOffer(stock.batch,card.Offer.slot,kind,league);
-                        if (bought) audioPlayer.Interface("purchase_item");
+                        bool bought=core.progress.BuyCityMarketOffer(stock.batch,card.Offer.slot,kind,league);
+                        if (bought) core.CampaignAudio.audioPlayer.Interface("purchase_item");
                         DrawCityMarket(kind,bought ? $"Получено: {card.Name} ×{card.Offer.quantity}." : "Товар уже куплен.");
                     }
                     catch(InvalidOperationException e) { DrawCityMarket(kind,e.Message); }
                 });
             },()=>
             {
-                if (current!=marketScreen || generation!=marketGeneration) return;
+                if (core.current!=marketScreen || generation!=marketGeneration) return;
                 confirmingMarket=true;
-                view.CityMarketView.ConfirmMarketRefresh(title,wallet,refreshCost,profile.gems>=refreshCost,()=>
+                core.view.CityMarketView.ConfirmMarketRefresh(title,wallet,refreshCost,profile.gems>=refreshCost,()=>
                 {
-                    if (!confirmingMarket || current!=marketScreen || generation!=marketGeneration) return;
-                    try { progress.RefreshCityMarket(stock.batch,refreshCost,kind,league); DrawCityMarket(kind,"Ассортимент обновлён."); }
+                    if (!confirmingMarket || core.current!=marketScreen || generation!=marketGeneration) return;
+                    try { core.progress.RefreshCityMarket(stock.batch,refreshCost,kind,league); DrawCityMarket(kind,"Ассортимент обновлён."); }
                     catch(InvalidOperationException e) { DrawCityMarket(kind,e.Message); }
                 });
             });
             long midnight=(now/86400+1)*86400;
-            StartCoroutine(WatchMarketReset(kind,marketScreen,generation,Math.Min(next,midnight),next<=midnight));
+            core.StartCoroutine(WatchMarketReset(kind,marketScreen,generation,Math.Min(next,midnight),next<=midnight));
         }
-        IEnumerator WatchMarketReset(MarketKind kind,Screen marketScreen,int generation,long next,bool rotates)
+        internal IEnumerator WatchMarketReset(MarketKind kind,CampaignGameScreen marketScreen,int generation,long next,bool rotates)
         {
-            while(current==marketScreen && generation==marketGeneration)
+            while(core.current==marketScreen && generation==marketGeneration)
             {
                 if(DateTimeOffset.UtcNow.ToUnixTimeSeconds()>=next)
                 {

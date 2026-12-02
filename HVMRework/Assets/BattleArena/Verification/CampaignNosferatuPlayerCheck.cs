@@ -42,8 +42,8 @@ namespace BattleArena.Verification
             }
             yield return AwaitButton("Stage112");Click("Stage112");
             yield return AwaitButton("StartBattle");Click("StartBattle");
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle!=null,12);
-            var fight=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle!=null,12);
+            var fight=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             var caster=fight.Heroes.Single();
             var catalog=FighterCatalog.Load();
             Require(caster.UnitId==700 && catalog.TryGetSkill(7002,out var skill) && skill.DisplayName=="Крылатая смерть" &&

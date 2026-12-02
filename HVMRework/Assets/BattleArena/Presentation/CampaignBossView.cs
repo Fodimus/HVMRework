@@ -4,16 +4,19 @@ using UnityEngine;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignBossViewComponent
     {
-        FighterCard CampaignBossCard(CampaignStage selected)
+
+        readonly CampaignGame core;
+        internal CampaignBossViewComponent(CampaignGame core) => this.core = core;
+        internal FighterCard CampaignBossCard(CampaignStage selected)
         {
             foreach (var wave in selected.Waves)
             foreach (var enemy in wave.Enemies)
             {
-                if (!enemy.ShowAsBoss || !fighters.TryGetFighter(enemy.UnitId, out var unit)) continue;
+                if (!enemy.ShowAsBoss || !core.fighters.TryGetFighter(enemy.UnitId, out var unit)) continue;
                 return new FighterCard { Id = unit.UnitId, Name = unit.DisplayName, Detail = "Ур. " + enemy.Level,
-                    Portrait = Portrait(unit.UnitId) };
+                    Portrait = core.Portrait(unit.UnitId) };
             }
             return null;
         }

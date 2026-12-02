@@ -49,7 +49,7 @@ namespace BattleArena.Verification
             yield return AwaitButton("Stage" + stage);
             Click("Stage" + stage);
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var fight = FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var fight = FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(fight != null && Saved().attempt?.stageId == stage, "Early campaign battle did not open.");
             var health = new Dictionary<BattleFighter, float>();
             var released = new HashSet<BattleProjectile>();

@@ -58,6 +58,12 @@ static class Program
         // Component names from file names.
         var componentOf = new Dictionary<SyntaxTree, string>();
         var used = new HashSet<string>(compilation.GetSymbolsWithName(_ => true, SymbolFilter.Type).Select(s => s.Name));
+        void CollectNames(INamespaceSymbol space)
+        {
+            foreach (var t in space.GetTypeMembers()) used.Add(t.Name);
+            foreach (var child in space.GetNamespaceMembers()) CollectNames(child);
+        }
+        CollectNames(compilation.GlobalNamespace);
         foreach (var part in parts)
         {
             if (part == coreParts[0]) continue;
@@ -102,12 +108,21 @@ static class Program
         }
         Console.WriteLine("events turned into delegate fields: " + string.Join(", ", raisedElsewhere.OrderBy(n => n)));
 
+        // Hoisted nested types keep their name unless another type anywhere (source or references) has it.
+        var allTypeNames = new HashSet<string>();
+        void Collect(INamespaceSymbol ns)
+        {
+            foreach (var t in ns.GetTypeMembers()) allTypeNames.Add(t.Name);
+            foreach (var child in ns.GetNamespaceMembers()) Collect(child);
+        }
+        Collect(compilation.GlobalNamespace);
         foreach (var nested in target.GetTypeMembers())
         {
-            var clash = compilation.GetSymbolsWithName(nested.Name, SymbolFilter.Type)
-                .OfType<INamedTypeSymbol>().Where(s => s.ContainingType == null && s.ContainingNamespace.ToDisplayString() == target.ContainingNamespace.ToDisplayString()).ToList();
-            if (clash.Count > 0) throw new Exception($"Nested {nested.Name} clashes with a namespace type when hoisted");
+            bool clash = allTypeNames.Contains(nested.Name) || compilation.GetSymbolsWithName(nested.Name, SymbolFilter.Type)
+                .Any(s => !SymbolEqualityComparer.Default.Equals(s, nested));
+            if (clash) Rewriter.Renamed[nested.Name] = target.Name + nested.Name;
         }
+        Console.WriteLine("renamed hoisted types: " + string.Join(", ", Rewriter.Renamed.Select(kv => kv.Key + "->" + kv.Value)));
 
         var changes = new Dictionary<string, string>();
         foreach (var tree in compilation.SyntaxTrees)
@@ -126,6 +141,10 @@ static class Program
         }
         Console.WriteLine($"{parts.Count - 1} components, {changes.Count} files changed");
         foreach (var (k, v) in componentOf) Console.WriteLine($"  {Path.GetFileName(k.FilePath)} -> {v}");
+        var outIndex = Array.IndexOf(args, "--out");
+        if (outIndex >= 0)
+            foreach (var (path, text) in changes)
+                File.WriteAllText(Path.Combine(args[outIndex + 1], Path.GetFileName(path)), text);
         if (apply)
             foreach (var (path, text) in changes) File.WriteAllText(path, text, new System.Text.UTF8Encoding(false));
         else
@@ -166,6 +185,7 @@ static class Program
 sealed class Rewriter : CSharpSyntaxRewriter
 {
     public const string Hoisted = "<hoisted>";
+    public static readonly Dictionary<string, string> Renamed = new();
     readonly SemanticModel model;
     readonly INamedTypeSymbol target;
     readonly Dictionary<ISymbol, string> owner;
@@ -208,6 +228,15 @@ sealed class Rewriter : CSharpSyntaxRewriter
     SyntaxNode RewriteSimple(SimpleNameSyntax original, SyntaxNode visited)
     {
         if (original is IdentifierNameSyntax { IsVar: true }) return visited;
+        if (Renamed.Count > 0 && visited is SimpleNameSyntax simpleVisited && Renamed.TryGetValue(original.Identifier.Text, out var newName))
+        {
+            var bound = OwnedSymbol(original);
+            if (bound is INamedTypeSymbol nt && IsTargetMember(nt))
+            {
+                Changed = true;
+                visited = simpleVisited.WithIdentifier(SyntaxFactory.Identifier(newName).WithTriviaFrom(simpleVisited.Identifier));
+            }
+        }
         var parent = original.Parent;
         // Only bare names: not the right side of x.Name, not a declaration, not a named argument.
         if (parent is MemberAccessExpressionSyntax ma && ma.Name == original) return RewriteQualified(ma, original, visited);
@@ -342,6 +371,20 @@ sealed class Rewriter : CSharpSyntaxRewriter
 
     SyntaxNode RewriteQualifiedName(QualifiedNameSyntax qn, SimpleNameSyntax original, SyntaxNode visited) => visited;
 
+    public override SyntaxNode VisitMemberBindingExpression(MemberBindingExpressionSyntax node)
+    {
+        var symbol = OwnedSymbol(node.Name);
+        var visited = (MemberBindingExpressionSyntax)base.VisitMemberBindingExpression(node);
+        if (!IsTargetMember(symbol) || symbol.IsStatic || symbol is INamedTypeSymbol) return visited;
+        if (!owner.TryGetValue(symbol, out var memberOwner) || memberOwner == null || memberOwner == Hoisted) return visited;
+        var conditional = node.Ancestors().OfType<ConditionalAccessExpressionSyntax>().FirstOrDefault();
+        var receiverType = conditional == null ? null : model.GetTypeInfo(conditional.Expression).Type;
+        if (!SymbolEqualityComparer.Default.Equals(receiverType?.OriginalDefinition, target)) return visited;
+        Changed = true;
+        return SyntaxFactory.MemberAccessExpression(SyntaxKind.SimpleMemberAccessExpression,
+            SyntaxFactory.MemberBindingExpression(SyntaxFactory.IdentifierName(memberOwner)), visited.Name).WithTriviaFrom(visited);
+    }
+
     public override SyntaxNode VisitQualifiedName(QualifiedNameSyntax node)
     {
         var symbol = OwnedSymbol(node.Right);
@@ -398,7 +441,7 @@ sealed class PartReshaper : CSharpSyntaxRewriter
                     .Concat(c.Members.OfType<DelegateDeclarationSyntax>()).ToList();
                 var reshaped = (ClassDeclarationSyntax)VisitClassDeclaration(c.RemoveNodes(nested, SyntaxRemoveOptions.KeepNoTrivia));
                 updated.Add(reshaped);
-                foreach (var type in nested) updated.Add(OpenAccess(type).WithLeadingTrivia(SyntaxFactory.EndOfLine("\n"), SyntaxFactory.Whitespace("    ")));
+                foreach (var type in nested) updated.Add(OpenAccess(RenameDeclaration(type)).WithLeadingTrivia(SyntaxFactory.EndOfLine("\n"), SyntaxFactory.Whitespace("    ")));
             }
             else updated.Add(member);
         }
@@ -449,6 +492,19 @@ sealed class PartReshaper : CSharpSyntaxRewriter
             .WithIdentifier(SyntaxFactory.Identifier(here).WithTriviaFrom(node.Identifier))
             .WithBaseList(null)
             .WithMembers(SyntaxFactory.List(new[] { header, ctor }.Concat(members)));
+    }
+
+    static MemberDeclarationSyntax RenameDeclaration(MemberDeclarationSyntax type)
+    {
+        if (type is not BaseTypeDeclarationSyntax declaration || !Rewriter.Renamed.TryGetValue(declaration.Identifier.Text, out var name)) return type;
+        var oldName = declaration.Identifier.Text;
+        if (declaration is TypeDeclarationSyntax withMembers)
+        {
+            var ctors = withMembers.Members.OfType<ConstructorDeclarationSyntax>().Where(c => c.Identifier.Text == oldName).ToList();
+            withMembers = withMembers.ReplaceNodes(ctors, (o, n) => n.WithIdentifier(SyntaxFactory.Identifier(name).WithTriviaFrom(n.Identifier)));
+            declaration = withMembers;
+        }
+        return declaration.WithIdentifier(SyntaxFactory.Identifier(name).WithTriviaFrom(declaration.Identifier));
     }
 
     // private (explicit or implicit) -> internal, so other components and the core can reach the member.

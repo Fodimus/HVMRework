@@ -106,7 +106,7 @@ namespace BattleArena.Verification
             yield return new WaitForEndOfFrame(); Capture(checkMode+"-ritual.png");
             yield return DungeonPress("Back"); yield return DungeonPress("Back"); yield return DungeonPress("Stage"+RitualStage);
             yield return DungeonPress("StartBattle");
-            var fight=FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            var fight=FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(fight!=null && fight.PetAuraSkillId(false)==pet*10+4 && fight.CampaignPetId==pet,"Selected companion missing");
             var plain=new BattleSession(catalog,campaign,stage,profile.team,id=>profile.Hero(id).level,id=>profile.Hero(id).equipment,
                 id=>profile.Hero(id).rank,(id,skill)=>profile.Hero(id).SkillLevelOverride(skill),id=>profile.Hero(id).stars);

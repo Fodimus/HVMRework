@@ -4,47 +4,50 @@ using BattleArena.Progression;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignBagRunes
     {
-        HeroRuneStack selectedRune;
-        bool runeSaleFromTools;
 
-        void ShowBagRunes(string notice=null)
+        readonly CampaignGame core;
+        internal CampaignBagRunes(CampaignGame core) => this.core = core;
+        internal HeroRuneStack selectedRune;
+        internal bool runeSaleFromTools;
+
+        internal void ShowBagRunes(string notice=null)
         {
-            var rows=progress.LooseRunes();
+            var rows=core.progress.LooseRunes();
             selectedRune=rows.FirstOrDefault(r=>selectedRune!=null && r.Matches(selectedRune.group,selectedRune.quality,selectedRune.level))
                 ?? rows.FirstOrDefault();
-            selectedBagItem=0;
-            current=Screen.Bag;
+            core.CampaignBag.selectedBagItem=0;
+            core.current=CampaignGameScreen.Bag;
             runeSaleFromTools=false;
-            view.BagRunesView.ShowBagRunes(rows,selectedRune,notice,r=>{selectedRune=r;ShowBagRunes();},()=>ShowRuneTools(0),()=>OpenRuneDissolve(false));
+            core.view.BagRunesView.ShowBagRunes(rows,selectedRune,notice,r=>{selectedRune=r;ShowBagRunes();},()=>ShowRuneTools(0),()=>OpenRuneDissolve(false));
         }
 
-        void ShowRuneTools(int page)
+        internal void ShowRuneTools(int page)
         {
-            var rows=progress.LooseRunes();
+            var rows=core.progress.LooseRunes();
             if(rows.Length==0) {ShowBagRunes();return;}
             selectedRune=rows.FirstOrDefault(r=>selectedRune!=null && r.Matches(selectedRune.group,selectedRune.quality,selectedRune.level))??rows[0];
-            current=Screen.ItemSale;
+            core.current=CampaignGameScreen.ItemSale;
             runeSaleFromTools=false;
-            view.BagRunesView.ShowRuneManagement(rows,selectedRune,page,progress.Profile.GetItemCount,
+            core.view.BagRunesView.ShowRuneManagement(rows,selectedRune,page,core.progress.Profile.GetItemCount,
                 r=>{selectedRune=r;ShowRuneTools(page);},ShowRuneTools,()=>OpenRuneDissolve(true),()=>ShowBagRunes());
         }
 
-        void OpenRuneDissolve(bool fromTools)
+        internal void OpenRuneDissolve(bool fromTools)
         {
             if(selectedRune==null || selectedRune.level!=1) return;
             var shown=selectedRune;
-            long revision=progress.Profile.runeBagRevision;
-            current=Screen.ItemSale;
+            long revision=core.progress.Profile.runeBagRevision;
+            core.current=CampaignGameScreen.ItemSale;
             runeSaleFromTools=fromTools;
-            view.BagRunesView.ShowRuneDissolve(shown,quantity=>
+            core.view.BagRunesView.ShowRuneDissolve(shown,quantity=>
             {
-                if(current!=Screen.ItemSale) return;
+                if(core.current!=CampaignGameScreen.ItemSale) return;
                 string message;
                 try
                 {
-                    progress.DissolveLooseRunes(shown,quantity,revision);
+                    core.progress.DissolveLooseRunes(shown,quantity,revision);
                     message="Получено искр: "+quantity;
                 }
                 catch(InvalidOperationException error){message=error.Message;}

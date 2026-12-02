@@ -3,24 +3,27 @@ using BattleArena.Presentation.Core;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignWindowNavigation
     {
-        readonly WindowOrigins<Screen> windowOrigins = new WindowOrigins<Screen>();
 
-        void RememberWindowOrigin(Screen destination, Action returnTo = null)
+        readonly CampaignGame core;
+        internal CampaignWindowNavigation(CampaignGame core) => this.core = core;
+        internal         readonly WindowOrigins<CampaignGameScreen> windowOrigins = new WindowOrigins<CampaignGameScreen>();
+
+        internal void RememberWindowOrigin(CampaignGameScreen destination, Action returnTo = null)
         {
-            int hero = inspectingHero;
-            windowOrigins.Remember(destination, returnTo ?? (current switch
+            int hero = core.inspectingHero;
+            windowOrigins.Remember(destination, returnTo ?? (core.current switch
             {
-                Screen.Equipment => () => ShowEquipment(hero),
-                Screen.City => ShowCity,
-                Screen.Arena => OpenArena,
-                Screen.World => ShowWorldMap,
-                Screen.Campaign => ShowCampaign,
-                _ => (Action)ReturnToMap
+                CampaignGameScreen.Equipment => () => core.ShowEquipment(hero),
+                CampaignGameScreen.City => core.CampaignNavigation.ShowCity,
+                CampaignGameScreen.Arena => core.CampaignArena.OpenArena,
+                CampaignGameScreen.World => core.CampaignNavigation.ShowWorldMap,
+                CampaignGameScreen.Campaign => core.ShowCampaign,
+                _ => (Action)core.CampaignNavigation.ReturnToMap
             }));
         }
 
-        bool TryReturnFromWindow() => windowOrigins.TryReturn(current);
+        internal bool TryReturnFromWindow() => windowOrigins.TryReturn(core.current);
     }
 }

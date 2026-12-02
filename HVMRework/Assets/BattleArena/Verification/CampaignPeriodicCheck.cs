@@ -65,7 +65,7 @@ namespace BattleArena.Verification
             { Click("NextChapter"); yield return null; }
             yield return AwaitButton("Stage107"); Click("Stage107"); yield return null;
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var battle = FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var battle = FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(battle != null && Saved().attempt?.stageId == PeriodicStage, "The normal campaign entry did not open");
             var events = new List<string> {"tick\twave\tevent\tskill\tsource\ttarget\tamount\ttarget_hp"};
             var counted = new HashSet<int>();

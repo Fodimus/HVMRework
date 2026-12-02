@@ -9,104 +9,110 @@ using UnityEngine;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignTournament
     {
-        bool tournamentOpen;
-        NetworkTournament cup;
-        TournamentRound replayRound;
-        bool TournamentUnlocked => TournamentCatalog.Load().IsUnlocked(progress.Profile.teamLevel);
-        bool TournamentTeamEligible => progress.GetTournamentTeam().Length > 0;
 
-        void DrawTournament()
+        readonly CampaignGame core;
+        internal CampaignTournament(CampaignGame core) => this.core = core;
+        internal bool tournamentOpen;
+        internal NetworkTournament cup;
+        internal TournamentRound replayRound;
+        internal bool TournamentUnlocked => TournamentCatalog.Load().IsUnlocked(core.progress.Profile.teamLevel);
+        internal bool TournamentTeamEligible => core.progress.GetTournamentTeam().Length > 0;
+
+        internal void DrawTournament()
         {
             var rules = TournamentCatalog.Load();
-            var p = progress.Profile;
-            var squad = progress.GetTournamentTeam().Select(id => ArenaCard(id, p.Hero(id).level)).ToArray();
+            var p = core.progress.Profile;
+            var squad = core.progress.GetTournamentTeam().Select(id => core.CampaignArena.ArenaCard(id, p.Hero(id).level)).ToArray();
             bool claimable = TournamentUnlocked && p.claimedCampaignQuests?.Contains(rules.OpeningQuest.Id) != true;
-            view.TournamentView.ShowTournament(ProfileText(), rules, TournamentUnlocked, squad, TournamentTeamEligible, claimable,
-                p.tournamentTickets, p.tournamentCoins, arenaGuest, OnlineClient.HasIdentity, cup, arenaBusy, arenaNotice,
-                HistoricalCupIds().Any());
+            core.view.TournamentView.ShowTournament(core.ProfileText(), rules, TournamentUnlocked, squad, TournamentTeamEligible, claimable,
+                p.tournamentTickets, p.tournamentCoins, core.CampaignArena.arenaGuest, core.CampaignArena.OnlineClient.HasIdentity, cup, core.CampaignArena.arenaBusy, core.CampaignArena.arenaNotice,
+                core.CampaignTournamentHistory.HistoricalCupIds().Any());
         }
 
-        void ClaimTournamentTickets()
+        internal void ClaimTournamentTickets()
         {
             try
             {
-                progress.ClaimCampaignQuest(TournamentCatalog.Load().OpeningQuest.Id);
-                arenaNotice = "";
+                core.progress.ClaimCampaignQuest(TournamentCatalog.Load().OpeningQuest.Id);
+                core.CampaignArena.arenaNotice = "";
             }
-            catch (InvalidOperationException ex) { arenaNotice = ex.Message; }
+            catch (InvalidOperationException ex) { core.CampaignArena.arenaNotice = ex.Message; }
             DrawTournament();
         }
 
+        internal 
         async Task JoinTournament()
         {
             if (!TournamentUnlocked || cup == null) throw new InvalidOperationException("Обновите турнирную таблицу.");
             var state = cup;
-            int generation = arenaGeneration;
+            int generation = core.CampaignArena.arenaGeneration;
             if (state.status != "between")
             {
                 if (!TournamentTeamEligible) throw new InvalidOperationException("Выберите героев уровня 20 или выше.");
-                if (progress.Profile.tournamentTickets < state.ticketCost) throw new InvalidOperationException("Недостаточно билетов.");
-                await OnlineClient.PublishTournamentSquad(progress.Profile.teamLevel, Snapshot(progress.GetTournamentTeam()),progress.Profile.SelectedCampaignPet());
-                if (!InArena(generation)) return;
+                if (core.progress.Profile.tournamentTickets < state.ticketCost) throw new InvalidOperationException("Недостаточно билетов.");
+                await core.CampaignArena.OnlineClient.PublishTournamentSquad(core.progress.Profile.teamLevel, core.CampaignArena.Snapshot(core.progress.GetTournamentTeam()),core.progress.Profile.SelectedCampaignPet());
+                if (!core.CampaignArenaNetwork.InArena(generation)) return;
             }
-            await ApplyTournament(await OnlineClient.EnterTournament(state), generation);
+            await ApplyTournament(await core.CampaignArena.OnlineClient.EnterTournament(state), generation);
         }
 
+        internal 
         async Task ApplyTournament(NetworkTournament state, int generation)
         {
-            if (!InArena(generation)) return;
+            if (!core.CampaignArenaNetwork.InArena(generation)) return;
             if (state == null || string.IsNullOrEmpty(state.status)) throw new InvalidDataException("Неизвестное состояние турнира.");
-            if (!string.IsNullOrEmpty(state.cupId) && progress.Profile.enteredTournamentCups?.Contains(state.cupId) != true)
-                progress.EnterTournamentCup(state.cupId, state.ticketCost);
-            if (state.status == "finished" && progress.Profile.rewardedTournamentCups?.Contains(state.cupId) != true)
+            if (!string.IsNullOrEmpty(state.cupId) && core.progress.Profile.enteredTournamentCups?.Contains(state.cupId) != true)
+                core.progress.EnterTournamentCup(state.cupId, state.ticketCost);
+            if (state.status == "finished" && core.progress.Profile.rewardedTournamentCups?.Contains(state.cupId) != true)
             {
-                var own = state.standings?.SingleOrDefault(s => s.guestId == arenaGuest.id);
+                var own = state.standings?.SingleOrDefault(s => s.guestId == core.CampaignArena.arenaGuest.id);
                 if (own == null || own.place < 1) throw new InvalidDataException("В итоговой таблице нет результата участника.");
-                progress.ReceiveTournamentPrize(state.cupId, own.coins);
+                core.progress.ReceiveTournamentPrize(state.cupId, own.coins);
             }
             cup = state;
-            arenaWaiting = state.status == "queued" || (state.status == "between" && state.ready);
-            arenaNotice = arenaWaiting ? "Ожидаем соперника…" : "";
-            lastFinishedMatch = state.status == "between" || state.status == "finished" ? state.matchId : null;
+            core.CampaignArena.arenaWaiting = state.status == "queued" || (state.status == "between" && state.ready);
+            core.CampaignArena.arenaNotice = core.CampaignArena.arenaWaiting ? "Ожидаем соперника…" : "";
+            core.CampaignArena.lastFinishedMatch = state.status == "between" || state.status == "finished" ? state.matchId : null;
             if (state.status != "matched") return;
-            var packet = await OnlineClient.ArenaMatch(state.matchId, 0, true);
-            if (!InArena(generation)) return;
-            RestoreMatch(packet);
-            if (packet.Terminal) ShowOnlineOutcome(packet);
+            var packet = await core.CampaignArena.OnlineClient.ArenaMatch(state.matchId, 0, true);
+            if (!core.CampaignArenaNetwork.InArena(generation)) return;
+            core.CampaignArenaNetwork.RestoreMatch(packet);
+            if (packet.Terminal) core.CampaignArenaNetwork.ShowOnlineOutcome(packet);
         }
 
+        internal 
         async Task ReplayTournamentRound(TournamentRound round)
         {
-            int generation = arenaGeneration;
-            var packet = await OnlineClient.ArenaMatch(round.matchId, 0, true);
-            if (!InArena(generation)) return;
+            int generation = core.CampaignArena.arenaGeneration;
+            var packet = await core.CampaignArena.OnlineClient.ArenaMatch(round.matchId, 0, true);
+            if (!core.CampaignArenaNetwork.InArena(generation)) return;
             if (packet.status != "finished" || packet.id != round.matchId)
                 throw new InvalidDataException("Сервер не подтвердил этот бой.");
-            RestoreMatch(packet, round);
+            core.CampaignArenaNetwork.RestoreMatch(packet, round);
         }
 
-        void UpdateTournamentReplay()
+        internal void UpdateTournamentReplay()
         {
-            arenaFrameTicks += Time.deltaTime * 3 * BattleSession.ArenaTicksPerSecond;
-            long steps = (long)arenaFrameTicks;
-            arenaFrameTicks -= steps;
-            battle.AdvanceArenaTo(Math.Min(confirmedTick, battle.CurrentTick + steps));
-            if (battle.CurrentTick >= confirmedTick || battle.ArenaResult != ArenaBattleResult.Running)
+            core.CampaignArenaNetwork.arenaFrameTicks += Time.deltaTime * 3 * BattleSession.ArenaTicksPerSecond;
+            long steps = (long)core.CampaignArenaNetwork.arenaFrameTicks;
+            core.CampaignArenaNetwork.arenaFrameTicks -= steps;
+            core.battle.AdvanceArenaTo(Math.Min(core.CampaignArenaNetwork.confirmedTick, core.battle.CurrentTick + steps));
+            if (core.battle.CurrentTick >= core.CampaignArenaNetwork.confirmedTick || core.battle.ArenaResult != ArenaBattleResult.Running)
             {
-                string hash = battle.ArenaStateHash();
+                string hash = core.battle.ArenaStateHash();
                 if (!string.IsNullOrEmpty(replayRound.stateHash) && hash != replayRound.stateHash)
                 {
-                    battle.EventRaised -= OnBattleEvent;
-                    current = Screen.ArenaResult;
-                    view.ArenaView.ShowArenaOutcome("Повтор", "Запись несовместима", "Состояние боя отличается от сохранённого результата.", true);
+                    core.battle.EventRaised -= core.OnBattleEvent;
+                    core.current = CampaignGameScreen.ArenaResult;
+                    core.view.ArenaView.ShowArenaOutcome("Повтор", "Запись несовместима", "Состояние боя отличается от сохранённого результата.", true);
                     return;
                 }
-                Debug.Log($"TOURNAMENT_REPLAY_OK {match.id} {hash}");
-                ShowOnlineOutcome(match);
+                Debug.Log($"TOURNAMENT_REPLAY_OK {core.CampaignArena.match.id} {hash}");
+                core.CampaignArenaNetwork.ShowOnlineOutcome(core.CampaignArena.match);
             }
-            else if (Time.unscaledTime >= nextPaint) DrawArenaBattle();
+            else if (Time.unscaledTime >= core.nextPaint) core.CampaignArena.DrawArenaBattle();
         }
     }
 }

@@ -32,7 +32,7 @@ namespace BattleArena.Verification
             yield return AwaitButton("NextChapter"); Click("NextChapter");
             yield return AwaitButton("Stage39"); Click("Stage39");
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var battle = FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var battle = FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(battle != null && Saved().attempt?.stageId == 39, "Wrong projectile fixture");
             var launches = new Dictionary<int, BattleProjectile>();
             var points = new Dictionary<BattleProjectile, Vector2>();

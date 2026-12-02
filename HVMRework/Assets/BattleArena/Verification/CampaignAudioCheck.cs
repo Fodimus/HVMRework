@@ -48,7 +48,7 @@ namespace BattleArena.Verification
                 if (owner==1 && key=="snd_blow_sword_2") thunder=true;
                 if (owner==1 && key=="snd_biara_ability_1_ult") ultimate=true;
             }
-            game.AudioForVerification.Played+=Played;
+            game.CampaignAudio.AudioForVerification.Played+=Played;
             float speed=Time.timeScale;
             try
             {
@@ -72,7 +72,7 @@ namespace BattleArena.Verification
             finally
             {
                 Time.timeScale=speed;
-                game.AudioForVerification.Played-=Played;
+                game.CampaignAudio.AudioForVerification.Played-=Played;
                 File.WriteAllLines(Path.Combine(folder,"audio-events.tsv"),lines);
             }
         }

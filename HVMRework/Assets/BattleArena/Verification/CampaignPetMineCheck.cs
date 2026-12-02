@@ -86,8 +86,8 @@ namespace BattleArena.Verification
                 proof.energyAtEntry=entered.energy; proof.token=entered.attempt.token; proof.petRevision=entered.pets.revision;
                 File.WriteAllText(path,JsonUtility.ToJson(proof,true));
             }
-            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle!=null,12);
-            var battle=FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            yield return ArenaWait(()=>FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle!=null,12);
+            var battle=FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(battle!=null && battle.CampaignPetId==5110 && battle.Heroes.Count==5 &&
                 battle.Heroes.All(h=>h.UnitId!=5110) && Saved().attempt.token==proof.token &&
                 Saved().energy==proof.energyAtEntry && GameObject.Find("PetCombatPanel") &&

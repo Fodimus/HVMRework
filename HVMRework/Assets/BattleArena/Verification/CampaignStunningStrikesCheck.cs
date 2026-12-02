@@ -43,7 +43,7 @@ namespace BattleArena.Verification
             Debug.Log("STUNNING_ARENA "+CombatStunningStrikesCheck.Run());
             yield return AwaitButton("Stage14"); Click("Stage14");
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var battle=FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle;
+            var battle=FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(battle!=null && Saved().attempt?.stageId==14,"Missing ordinary campaign stage 14.");
             var rows=new List<string>{"tick\twave\tevent\tskill\tactor\ttarget\tslot\ttargetLevel\thpBefore\thpAfter\tamount\tx\ty\tstunRemaining"};
             int stunned=0,pushed=0;

@@ -137,7 +137,7 @@ namespace BattleArena.Verification
                 !profile.completedStages.Contains(InjuryStage), "Expected an unused Napalm fixture.");
             yield return AwaitButton("Stage" + InjuryStage); Click("Stage" + InjuryStage);
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            var fight = FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            var fight = FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             Require(fight != null && Saved().attempt?.stageId == InjuryStage, "The ordinary campaign fight did not start.");
             var live = new InjuryObserver(fight);
             var control = new BattleSession(FighterCatalog.Load(), campaign, stage, profile.team, id => profile.Hero(id).level,

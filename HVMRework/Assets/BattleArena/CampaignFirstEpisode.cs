@@ -11,47 +11,50 @@ using BattleArena.Ports;
 
 namespace BattleArena
 {
-    public sealed partial class CampaignGame
+    internal sealed class CampaignFirstEpisode
     {
-        private static readonly int[] FirstSelections={2,1,45};
-        private static readonly int[] FirstPortraitOrder={2,45,1};
-        private static readonly int[] FirstEnemyPreviewOrder={108,168,117,19};
-        private static readonly int[] SecondEnemyPreviewOrder={112,104,18};
-        private readonly List<int> episodeSelection=new List<int>();
-        private bool episodeTeamVisible,episodeTutorial;
-        private int episodeRole;
 
-        private bool OpeningChapterProfile()
+        readonly CampaignGame core;
+        internal CampaignFirstEpisode(CampaignGame core) => this.core = core;
+        internal static readonly int[] FirstSelections={2,1,45};
+        internal static readonly int[] FirstPortraitOrder={2,45,1};
+        internal static readonly int[] FirstEnemyPreviewOrder={108,168,117,19};
+        internal static readonly int[] SecondEnemyPreviewOrder={112,104,18};
+        internal readonly List<int> episodeSelection=new List<int>();
+        internal bool episodeTeamVisible,episodeTutorial;
+        internal int episodeRole;
+
+        internal bool OpeningChapterProfile()
         {
-            var p=progress.Profile;
+            var p=core.progress.Profile;
             bool openingMap = !p.completedStages.Contains(2)
                 || (p.forbiddenBookStartedAt > 0 && !p.completedStages.Contains(3));
-            return SavedChapter==1 && openingMap
+            return core.CampaignNavigation.SavedChapter==1 && openingMap
                 && p.heroes.Count==FirstSelections.Length && FirstSelections.All(id=>p.Hero(id)!=null);
         }
 
-        private void OpeningArchipelago(bool list)
+        internal void OpeningArchipelago(bool list)
         {
-            var p=progress.Profile;
-            campaign.TryGetTeamLevel(p.teamLevel,out var teamLevel);
-            view.EpisodeMapPart.ShowOpeningArchipelago(CampaignStages(),p.energy+"/"+teamLevel.MaxEnergy,p.coins,SavedDifficulty,list,
-                !p.introductoryBattleWon && !p.completedStages.Contains(1),NeedsTutorialEquipment(),episodeMuted,
+            var p=core.progress.Profile;
+            core.campaign.TryGetTeamLevel(p.teamLevel,out var teamLevel);
+            core.view.EpisodeMapPart.ShowOpeningArchipelago(core.CampaignNavigation.CampaignStages(),p.energy+"/"+teamLevel.MaxEnergy,p.coins,core.CampaignNavigation.SavedDifficulty,list,
+                !p.introductoryBattleWon && !p.completedStages.Contains(1),core.NeedsTutorialEquipment(),core.CampaignFirstEpisodeBattle.episodeMuted,
                 ToggleCampaignSound,
-                mode=>{progress.RememberMap(BattleArena.Campaign.LandingMap.Chapter,1,mode);ShowCampaign();},
+                mode=>{core.progress.RememberMap(BattleArena.Campaign.LandingMap.Chapter,1,mode);core.ShowCampaign();},
                 CampaignPreviewDrops,
-                list?(Action)ShowWorldMap:ShowCity,p.forbiddenBookStartedAt>0 && !p.completedStages.Contains(3) ? 2 : 0);
+                list?(Action)core.CampaignNavigation.ShowWorldMap:core.CampaignNavigation.ShowCity,p.forbiddenBookStartedAt>0 && !p.completedStages.Contains(3) ? 2 : 0);
         }
 
-        bool ToggleCampaignSound()
+        internal bool ToggleCampaignSound()
         {
-            episodeMuted=!episodeMuted;
-            audioPlayer.Volume(episodeMuted?0:musicLevel,episodeMuted?0:effectsLevel);
-            return episodeMuted;
+            core.CampaignFirstEpisodeBattle.episodeMuted=!core.CampaignFirstEpisodeBattle.episodeMuted;
+            core.CampaignAudio.audioPlayer.Volume(core.CampaignFirstEpisodeBattle.episodeMuted?0:core.CampaignAudio.musicLevel,core.CampaignFirstEpisodeBattle.episodeMuted?0:core.CampaignAudio.effectsLevel);
+            return core.CampaignFirstEpisodeBattle.episodeMuted;
         }
 
-        EpisodeTrophy[] CampaignPreviewDrops(int id)
+        internal EpisodeTrophy[] CampaignPreviewDrops(int id)
         {
-            if(!campaign.TryGetStage(id,out var selected)) return Array.Empty<EpisodeTrophy>();
+            if(!core.campaign.TryGetStage(id,out var selected)) return Array.Empty<EpisodeTrophy>();
             var items=ItemCatalog.Load();
             var drops=selected.Rewards.Where(r=>r.Type==1).Select(r=>r.ItemId).Distinct();
             if(id>2)
@@ -60,55 +63,55 @@ namespace BattleArena
             return drops.Select(item=>EpisodeItem(item,1,true)).ToArray();
         }
 
-        private EpisodePortrait EpisodeUnit(int id,int level,int stars)
+        internal EpisodePortrait EpisodeUnit(int id,int level,int stars)
         {
-            fighters.TryGetFighter(id,out var def);
+            core.fighters.TryGetFighter(id,out var def);
             Texture2D portrait=null;
             if(Array.IndexOf(FirstPortraitOrder,id)>=0)
                 portrait=GameAssets.Load<Texture2D>("BattleArena/Presentation/EpisodeBattle/Portrait"+id);
             return new EpisodePortrait { Id=id,Level=level,Stars=stars,Name=def?.DisplayName,
                 Role=def!=null && def.UnitFields.TryGetNumber("role",out var role) ? (int)role : 0,
-                Image=portrait ? portrait : Portrait(id) };
+                Image=portrait ? portrait : core.Portrait(id) };
         }
 
-        private EpisodePortrait EpisodeHero(HeroProgress hero)
+        internal EpisodePortrait EpisodeHero(HeroProgress hero)
         {
             var result=EpisodeUnit(hero.unitId,hero.level,hero.stars);
-            if(stage?.Id!=1) result.Image=OwnedHeroPortrait(hero.unitId);
-            int threshold=progress.HeroExperienceRequired(hero.level);
+            if(core.stage?.Id!=1) result.Image=core.CampaignCollection.OwnedHeroPortrait(hero.unitId);
+            int threshold=core.progress.HeroExperienceRequired(hero.level);
             result.Experience=threshold>0 ? Mathf.Clamp01((float)hero.experience/threshold) : 1f;
             return result;
         }
 
-        private EpisodeTrophy EpisodeItem(int id,long amount,bool preview=false)
+        internal EpisodeTrophy EpisodeItem(int id,long amount,bool preview=false)
         {
             ItemCatalog.Load().TryGetItem(id,out var item);
-            var trophy=new EpisodeTrophy { Name=item?.Name ?? "№"+id, Description=item?.Description, Image=ItemIcon(item), Count=amount,
-                Owned=progress.Profile.GetItemCount(id),Scroll=item?.Category==3 };
+            var trophy=new EpisodeTrophy { Name=item?.Name ?? "№"+id, Description=item?.Description, Image=core.ItemIcon(item), Count=amount,
+                Owned=core.progress.Profile.GetItemCount(id),Scroll=item?.Category==3 };
             if(preview && item!=null)
-                trophy.Preview=Campaign.StageTrophyDetails.Read(item,progress.Profile);
+                trophy.Preview=Campaign.StageTrophyDetails.Read(item,core.progress.Profile);
             return trophy;
         }
 
-        private void ShowEpisodeCard()
+        internal void ShowEpisodeCard()
         {
-            var p=progress.Profile;
+            var p=core.progress.Profile;
             episodeTeamVisible=false;
-            episodeTutorial=stage.Id==1 && !p.introductoryBattleWon && !p.completedStages.Contains(1)
+            episodeTutorial=core.stage.Id==1 && !p.introductoryBattleWon && !p.completedStages.Contains(1)
                 && p.heroes.Count==FirstSelections.Length && FirstSelections.All(id=>p.Hero(id)!=null);
-            var groups=stage.Waves.SelectMany(w=>w.Enemies.Select(enemy=>(enemy,w.Id))).GroupBy(entry=>entry.enemy.UnitId);
+            var groups=core.stage.Waves.SelectMany(w=>w.Enemies.Select(enemy=>(enemy,w.Id))).GroupBy(entry=>entry.enemy.UnitId);
             var preview=groups.Select(g=>{
                 var entry=g.OrderByDescending(w=>w.enemy.ShowAsBoss).ThenByDescending(w=>w.enemy.Level).First();
                 var e=entry.enemy;
                 var row=EpisodeUnit(e.UnitId,e.Level,e.Stars);
                 row.Opponent=true;
-                row.Boss=stage.Id<=2 ? g.Any(s=>s.enemy.IsBoss) : g.Any(s=>s.enemy.ShowAsBoss);
+                row.Boss=core.stage.Id<=2 ? g.Any(s=>s.enemy.IsBoss) : g.Any(s=>s.enemy.ShowAsBoss);
                 return (row,wave:g.Max(w=>w.Id));
             }).ToArray();
             EpisodePortrait[] enemies;
-            if(stage.Id==1 || stage.Id==2)
+            if(core.stage.Id==1 || core.stage.Id==2)
             {
-                var order=stage.Id==1 ? FirstEnemyPreviewOrder : SecondEnemyPreviewOrder;
+                var order=core.stage.Id==1 ? FirstEnemyPreviewOrder : SecondEnemyPreviewOrder;
                 enemies=preview.OrderBy(e=>Array.IndexOf(order,e.row.Id)).Select(e=>e.row).ToArray();
             }
             else
@@ -117,26 +120,26 @@ namespace BattleArena
                 enemies=preview.OrderByDescending(e=>e.row.Boss).ThenByDescending(e=>e.wave)
                     .Take(withBoss ? 5 : 6).Reverse().Select(e=>e.row).ToArray();
             }
-            var offer=progress.GetStageAutoBattle(stage.Id);
-            campaign.TryGetTeamLevel(p.teamLevel,out var teamLevel);
-            view.FirstEpisodePart.ShowEpisodeCard("Эпизод "+stage.StageNumber+": "+stage.Name,stage.ChapterId,stage.ChapterName,stage.Level,
-                p.energy,teamLevel.MaxEnergy,progress.EntryCost(stage),p.BestStageStars(stage.Id),enemies,
-                CampaignPreviewDrops(stage.Id),
+            var offer=core.progress.GetStageAutoBattle(core.stage.Id);
+            core.campaign.TryGetTeamLevel(p.teamLevel,out var teamLevel);
+            core.view.FirstEpisodePart.ShowEpisodeCard("Эпизод "+core.stage.StageNumber+": "+core.stage.Name,core.stage.ChapterId,core.stage.ChapterName,core.stage.Level,
+                p.energy,teamLevel.MaxEnergy,core.progress.EntryCost(core.stage),p.BestStageStars(core.stage.Id),enemies,
+                CampaignPreviewDrops(core.stage.Id),
                 episodeTutorial,offer.CanRun,offer.Unavailable,OpenEpisodeSquad,
-                ()=>RunAutoBattle(offer.StageId,offer.Sequence),Back);
+                ()=>core.CampaignAutoBattleComponent.RunAutoBattle(offer.StageId,offer.Sequence),core.Back);
         }
 
-        private void OpenEpisodeSquad()
+        internal void OpenEpisodeSquad()
         {
             episodeSelection.Clear();
-            if(!episodeTutorial) episodeSelection.AddRange(progress.Profile.team);
+            if(!episodeTutorial) episodeSelection.AddRange(core.progress.Profile.team);
             episodeRole=0;
             episodeTeamVisible=true;
             DrawEpisodeSquad();
-            ResumeCampaignHire();
+            core.CampaignHiredParty.ResumeCampaignHire();
         }
 
-        private int EpisodeOrder(int id)
+        internal int EpisodeOrder(int id)
         {
             int priority=Array.IndexOf(FirstPortraitOrder,id);
             return priority<0 ? FirstPortraitOrder.Length : priority;
@@ -144,87 +147,88 @@ namespace BattleArena
 
         internal CampaignSquadMemberRating CampaignHeroRating(HeroProgress hero,int teamLevel,int maxHeroLevel)
         {
-            if(!fighters.TryGetFighter(hero.unitId,out var fighter)) throw new InvalidOperationException("Не найден герой "+hero.unitId);
-            var rating=CollectionHeroRating.Measure(fighters,hero,ProjectCollectionHero(fighter,hero,hero.stars),teamLevel,maxHeroLevel);
+            if(!core.fighters.TryGetFighter(hero.unitId,out var fighter)) throw new InvalidOperationException("Не найден герой "+hero.unitId);
+            var rating=CollectionHeroRating.Measure(core.fighters,hero,core.CampaignHeroDetails.ProjectCollectionHero(fighter,hero,hero.stars),teamLevel,maxHeroLevel);
             return new CampaignSquadMemberRating(hero.unitId,hero.level,rating.power,rating.maximum);
         }
 
-        private void DrawEpisodeSquad()
+        internal void DrawEpisodeSquad()
         {
-            var p=progress.Profile;
+            var p=core.progress.Profile;
             var hire=p.ActiveCampaignHire;
-            int cap=campaign.TryGetTeamLevel(p.teamLevel,out var teamLevel)?teamLevel.MaxHeroLevel:0;
+            int cap=core.campaign.TryGetTeamLevel(p.teamLevel,out var teamLevel)?teamLevel.MaxHeroLevel:0;
             var ratings=p.heroes.Select(h=>CampaignHeroRating(h,p.teamLevel,episodeSelection.Contains(h.unitId)?cap:0)).ToList();
             if(hire!=null) ratings.Add(new CampaignSquadMemberRating(-hire.hero.unitId,hire.hero.level,hire.power,null));
-            var roster=CampaignSquadMemberRating.Sort(ratings).Select(r=>r.Id<0?HiredPortrait(hire):EpisodeHero(p.Hero(r.Id))).ToArray();
+            var roster=CampaignSquadMemberRating.Sort(ratings).Select(r=>r.Id<0?core.CampaignHiredParty.HiredPortrait(hire):EpisodeHero(p.Hero(r.Id))).ToArray();
             int required=episodeTutorial ? episodeSelection.Count<3 ? FirstSelections[episodeSelection.Count] : 0 : -1;
             var display=episodeSelection.OrderBy(EpisodeOrder).ToArray();
             if(p.FieldsMercenary) display=display.Append(-hire.hero.unitId).ToArray();
             var selected=ratings.Where(r=>display.Contains(r.Id)).ToList();
             var pet=p.GetPet(p.pets?.activePetId??0);
             if(pet!=null) selected.Add(Pets.PetSquadRating.Measure(pet,p.teamLevel));
-            string power=CampaignSquadObservations.Read(stage.Id,p,episodeSelection)??CampaignSquadMemberRating.Caption(selected);
-            bool ready=p.PendingCampaignHire==null && required<=0 && display.Length>0 && p.energy>=progress.EntryCost(stage);
-            view.FirstEpisodePart.ShowEpisodeSquad(roster,display,episodeRole,required,power,ready,
+            string power=CampaignSquadObservations.Read(core.stage.Id,p,episodeSelection)??CampaignSquadMemberRating.Caption(selected);
+            bool ready=p.PendingCampaignHire==null && required<=0 && display.Length>0 && p.energy>=core.progress.EntryCost(core.stage);
+            core.view.FirstEpisodePart.ShowEpisodeSquad(roster,display,episodeRole,required,power,ready,
                 id=>ChooseEpisodeHero(id,required),role=>{episodeRole=role; DrawEpisodeSquad();},
-                ()=>{if(ready) ConfirmEpisodeSquad();},ShowEpisodeCard,()=>{episodeTeamVisible=false;Back();},pet:CampaignSquadPet(p),
-                hire:episodeTutorial ? null : OpenCampaignHire, canHire:p.teamLevel>=GuildTeamLevel &&
+                ()=>{if(ready) ConfirmEpisodeSquad();},ShowEpisodeCard,()=>{episodeTeamVisible=false;core.Back();},pet:CampaignSquadPet(p),
+                hire:episodeTutorial ? null : core.CampaignMercenarySelection.OpenCampaignHire, canHire:p.teamLevel>=CampaignGuildHydra.GuildTeamLevel &&
                     p.ActiveCampaignHire==null && p.PendingCampaignHire==null, availableSlots:AvailableCampaignSlots(p));
         }
 
-        SquadPetSlot CampaignSquadPet(PlayerJourney p)
+        internal SquadPetSlot CampaignSquadPet(PlayerJourney p)
         {
             var catalogue=Pets.PetCatalog.Load();
             var pets=p.pets?.roster?.Where(r=>catalogue.TryGet(r.id,out _)).OrderByDescending(r=>r.level).ThenBy(r=>r.id)
                 .Select(r=>new EpisodePortrait { Id=r.id, Name=catalogue.Get(r.id).Name, Tag=catalogue.Get(r.id).Tag,
-                    Level=r.level, Stars=r.stars, Image=Portrait(r.id) }).ToArray() ?? Array.Empty<EpisodePortrait>();
+                    Level=r.level, Stars=r.stars, Image=core.Portrait(r.id) }).ToArray() ?? Array.Empty<EpisodePortrait>();
             long revision=p.pets?.revision ?? 0;
             return new SquadPetSlot { Pets=pets, ActiveId=p.pets?.activePetId??0, UnlockLevel=catalogue.OpenLevel,
                 Unlocked=p.teamLevel>=catalogue.OpenLevel || pets.Length>0, Select=id=>
                 {
-                    if(current!=Screen.Squad || !episodeTeamVisible) return;
-                    try { progress.SelectActivePet(id,revision); DrawEpisodeSquad(); }
-                    catch(InvalidOperationException error) { ShowError(error); }
+                    if(core.current!=CampaignGameScreen.Squad || !episodeTeamVisible) return;
+                    try { core.progress.SelectActivePet(id,revision); DrawEpisodeSquad(); }
+                    catch(InvalidOperationException error) { core.ShowError(error); }
                 } };
         }
 
-        private void ChooseEpisodeHero(int id,int required)
+        internal void ChooseEpisodeHero(int id,int required)
         {
             if(!episodeTeamVisible || (episodeTutorial && required!=id)) return;
             if(id<0)
             {
-                if(progress.Profile.ActiveCampaignHire?.hero.unitId!=-id) return;
-                try { progress.SelectHiredHero(!progress.Profile.FieldsMercenary); DrawEpisodeSquad(); }
-                catch(InvalidOperationException error) { CampaignHireFailure(error.Message); }
+                if(core.progress.Profile.ActiveCampaignHire?.hero.unitId!=-id) return;
+                try { core.progress.SelectHiredHero(!core.progress.Profile.FieldsMercenary); DrawEpisodeSquad(); }
+                catch(InvalidOperationException error) { core.CampaignMercenarySelection.CampaignHireFailure(error.Message); }
                 return;
             }
             if(!episodeSelection.Remove(id))
             {
-                if(episodeSelection.Count+(progress.Profile.FieldsMercenary?1:0)>=5 || progress.Profile.Hero(id)==null ||
-                    (progress.Profile.FieldsMercenary && progress.Profile.ActiveCampaignHire.hero.unitId==id)) return;
+                if(episodeSelection.Count+(core.progress.Profile.FieldsMercenary?1:0)>=5 || core.progress.Profile.Hero(id)==null ||
+                    (core.progress.Profile.FieldsMercenary && core.progress.Profile.ActiveCampaignHire.hero.unitId==id)) return;
                 episodeSelection.Add(id);
             }
             if (!episodeTutorial)
             {
-                try { progress.Select(episodeSelection); }
-                catch (Exception error) { ShowError(error); return; }
+                try { core.progress.Select(episodeSelection); }
+                catch (Exception error) { core.ShowError(error); return; }
             }
             DrawEpisodeSquad();
         }
 
-        private void ConfirmEpisodeSquad()
+        internal void ConfirmEpisodeSquad()
         {
-            if(!episodeTeamVisible || (episodeSelection.Count==0 && !progress.Profile.FieldsMercenary) || (episodeTutorial && episodeSelection.Count<3)) return;
-            var p=progress.Profile;
+            if(!episodeTeamVisible || (episodeSelection.Count==0 && !core.progress.Profile.FieldsMercenary) || (episodeTutorial && episodeSelection.Count<3)) return;
+            var p=core.progress.Profile;
             int selected=episodeSelection.Count+(p.FieldsMercenary?1:0);
             if(selected<AvailableCampaignSlots(p))
             {
-                view.ShortSquadPart.ConfirmShortCampaignSquad(EnterEpisodeBattle);
+                core.view.ShortSquadPart.ConfirmShortCampaignSquad(EnterEpisodeBattle);
                 return;
             }
             EnterEpisodeBattle();
         }
 
+        internal 
         static int AvailableCampaignSlots(PlayerJourney profile)
         {
             var hire=profile.ActiveCampaignHire;
@@ -232,45 +236,45 @@ namespace BattleArena
             return Math.Min(5,profile.heroes.Count+mercenarySlot);
         }
 
-        private void EnterEpisodeBattle()
+        internal void EnterEpisodeBattle()
         {
-            if(current!=Screen.Squad || !episodeTeamVisible) return;
+            if(core.current!=CampaignGameScreen.Squad || !episodeTeamVisible) return;
             try
             {
-                if (stage.Id==1) progress.Select(episodeSelection.OrderBy(EpisodeOrder).ToArray());
+                if (core.stage.Id==1) core.progress.Select(episodeSelection.OrderBy(EpisodeOrder).ToArray());
                 episodeTeamVisible=false;
-                StartBattle();
+                core.StartBattle();
             }
-            catch(Exception error){ShowError(error);}
+            catch(Exception error){core.ShowError(error);}
         }
 
-        private void ShowCampaignStageResult(StageOutcome award,bool won)
+        internal void ShowCampaignStageResult(StageOutcome award,bool won)
         {
-            if(!won) { ShowCampaignDefeat(); return; }
-            var p=progress.Profile;
+            if(!won) { core.CampaignDefeat.ShowCampaignDefeat(); return; }
+            var p=core.progress.Profile;
             var heroes=p.team.OrderBy(EpisodeOrder).Select(p.Hero).Where(h=>h!=null).Select(EpisodeHero).ToArray();
-            if(award.HiredAlly!=null) heroes=heroes.Append(HiredPortrait(award.HiredAlly)).ToArray();
+            if(award.HiredAlly!=null) heroes=heroes.Append(core.CampaignHiredParty.HiredPortrait(award.HiredAlly)).ToArray();
             // Browser presents the first reward as claw, book scroll, rune.
             int[] order={101,116,102};
-            var rewards=stage.Id==1
+            var rewards=core.stage.Id==1
                 ? award.Items.OrderBy(q=>{int index=Array.IndexOf(order,q.id);return index<0?order.Length:index;}).AsEnumerable()
                 : award.Items;
             var items=rewards.Select(q=>EpisodeItem(q.id,q.count)).ToArray();
-            view.FirstEpisodePart.ShowEpisodeVictory(award.Stars,heroes,items,award.Gold,award.TeamExperience,award.ExperiencePerHero,
+            core.view.FirstEpisodePart.ShowEpisodeVictory(award.Stars,heroes,items,award.Gold,award.TeamExperience,award.ExperiencePerHero,
                 award.ReturnedEnergy,award.Introductory,()=>
                 {
-                    if(stage.Id!=1) { Continue(); return; }
-                    if(LeaveEquipmentSourceRoute()) return;
-                    if(NeedsTutorialEquipment()) FirstEpisodeEquipmentMap(items,award.Gold);
-                    else ShowCampaign();
-                },stage.Id>1 ? Back : null);
+                    if(core.stage.Id!=1) { core.Continue(); return; }
+                    if(core.CampaignItemSourceScreen.LeaveEquipmentSourceRoute()) return;
+                    if(core.NeedsTutorialEquipment()) FirstEpisodeEquipmentMap(items,award.Gold);
+                    else core.ShowCampaign();
+                },core.stage.Id>1 ? core.Back : null);
         }
 
-        private void FirstEpisodeEquipmentMap(EpisodeTrophy[] earned=null,int gold=0)
+        internal void FirstEpisodeEquipmentMap(EpisodeTrophy[] earned=null,int gold=0)
         {
-            if(!OpeningChapterProfile()){ ShowEquipment(1); return; }
-            ShowWorldMap();
-            view.FirstEpisodePart.ShowEpisodeEquipmentHint(()=>ShowEquipment(1),earned,gold);
+            if(!OpeningChapterProfile()){ core.ShowEquipment(1); return; }
+            core.CampaignNavigation.ShowWorldMap();
+            core.view.FirstEpisodePart.ShowEpisodeEquipmentHint(()=>core.ShowEquipment(1),earned,gold);
         }
     }
 }

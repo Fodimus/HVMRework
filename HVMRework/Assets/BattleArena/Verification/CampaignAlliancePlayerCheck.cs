@@ -72,8 +72,8 @@ namespace BattleArena.Verification
             Click("Back"); yield return null; Click("Back");
             yield return AwaitButton("Stage" + AllianceStage); Click("Stage" + AllianceStage);
             yield return AwaitButton("StartBattle"); Click("StartBattle");
-            yield return ArenaWait(() => FindFirstObjectByType<CampaignGame>()?.CombatCheckBattle != null, 12);
-            var fight = FindFirstObjectByType<CampaignGame>().CombatCheckBattle;
+            yield return ArenaWait(() => FindFirstObjectByType<CampaignGame>()?.CampaignCombatEnergyCheck.CombatCheckBattle != null, 12);
+            var fight = FindFirstObjectByType<CampaignGame>().CampaignCombatEnergyCheck.CombatCheckBattle;
             foreach (var hero in fight.Heroes)
             {
                 float expectedMagic = hero.UnitId == 645 || hero.UnitId == 516 ? 656 : 246;
