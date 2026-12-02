@@ -311,7 +311,7 @@ namespace BattleArena.Presentation
                 image.uvRect = new Rect(mirror ? u + w : u, v, mirror ? -w : w, h);
                 if (detailed) detailImage.uvRect = image.uvRect;
             }
-[System.NonSerialized] CanvasActorMotion campaignViewActorMotionComponent;
-internal CanvasActorMotion CanvasActorMotion => campaignViewActorMotionComponent ??= new CanvasActorMotion(this);
+        [System.NonSerialized] CanvasActorMotion campaignViewActorMotionComponent;
+        internal CanvasActorMotion CanvasActorMotion => campaignViewActorMotionComponent ??= new CanvasActorMotion(this);
         }
 }

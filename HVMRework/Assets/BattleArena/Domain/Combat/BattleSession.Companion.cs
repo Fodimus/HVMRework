@@ -201,9 +201,9 @@ namespace BattleArena.Combat
             internal List<OctopusContact> OctopusContacts;
             internal OctopusValues Octopus;
             public ScreamerVolley Volley;
-[System.NonSerialized] BattleSessionOctopusComponent battleSessionOctopusComponentComponent;
-internal BattleSessionOctopusComponent BattleSessionOctopusComponent => battleSessionOctopusComponentComponent ??= new BattleSessionOctopusComponent(this);
-[System.NonSerialized] BattleSessionScreamer battleSessionScreamerComponent;
-internal BattleSessionScreamer BattleSessionScreamer => battleSessionScreamerComponent ??= new BattleSessionScreamer(this);
+        [System.NonSerialized] BattleSessionOctopusComponent battleSessionOctopusComponentComponent;
+        internal BattleSessionOctopusComponent BattleSessionOctopusComponent => battleSessionOctopusComponentComponent ??= new BattleSessionOctopusComponent(this);
+        [System.NonSerialized] BattleSessionScreamer battleSessionScreamerComponent;
+        internal BattleSessionScreamer BattleSessionScreamer => battleSessionScreamerComponent ??= new BattleSessionScreamer(this);
         }
 }

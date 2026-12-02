@@ -258,7 +258,7 @@ namespace BattleArena.Online
             view.GuildView.GuildSendRequested -= SendChat;
             view.GuildView.GuildChatRequested -= RequestChat;
         }
-[System.NonSerialized] GuildMercenaryFlow guildMercenaryFlowComponent;
-internal GuildMercenaryFlow GuildMercenaryFlow => guildMercenaryFlowComponent ??= new GuildMercenaryFlow(this);
+        [System.NonSerialized] GuildMercenaryFlow guildMercenaryFlowComponent;
+        internal GuildMercenaryFlow GuildMercenaryFlow => guildMercenaryFlowComponent ??= new GuildMercenaryFlow(this);
     }
 }

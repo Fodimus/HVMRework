@@ -350,11 +350,11 @@ namespace BattleArena.Combat
             CastTime = 0;
             CastGeneration++;
         }
-[System.NonSerialized] BattleSessionCriticalShots battleSessionCriticalShotsComponent;
-internal BattleSessionCriticalShots BattleSessionCriticalShots => battleSessionCriticalShotsComponent ??= new BattleSessionCriticalShots(this);
-[System.NonSerialized] BattleSessionOctopus battleSessionOctopusComponent;
-internal BattleSessionOctopus BattleSessionOctopus => battleSessionOctopusComponent ??= new BattleSessionOctopus(this);
-[System.NonSerialized] BattleSessionRecovery battleSessionRecoveryComponent;
-internal BattleSessionRecovery BattleSessionRecovery => battleSessionRecoveryComponent ??= new BattleSessionRecovery(this);
+        [System.NonSerialized] BattleSessionCriticalShots battleSessionCriticalShotsComponent;
+        internal BattleSessionCriticalShots BattleSessionCriticalShots => battleSessionCriticalShotsComponent ??= new BattleSessionCriticalShots(this);
+        [System.NonSerialized] BattleSessionOctopus battleSessionOctopusComponent;
+        internal BattleSessionOctopus BattleSessionOctopus => battleSessionOctopusComponent ??= new BattleSessionOctopus(this);
+        [System.NonSerialized] BattleSessionRecovery battleSessionRecoveryComponent;
+        internal BattleSessionRecovery BattleSessionRecovery => battleSessionRecoveryComponent ??= new BattleSessionRecovery(this);
     }
 }

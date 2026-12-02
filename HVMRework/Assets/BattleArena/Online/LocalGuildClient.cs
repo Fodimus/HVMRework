@@ -57,22 +57,22 @@ namespace BattleArena.Online
         public Task<GuestIdentity> Leave(string id) => Send<GuestIdentity>(HttpMethod.Post,"guilds/"+Uri.EscapeDataString(id)+"/leave");
         // The connection belongs to the container; nothing to release here.
         public void Dispose() { }
-[System.NonSerialized] SpaceportNetworkClient spaceportNetworkClientComponent;
-internal SpaceportNetworkClient SpaceportNetworkClient => spaceportNetworkClientComponent ??= new SpaceportNetworkClient(this);
-[System.NonSerialized] ArenaServiceClient arenaServiceClientComponent;
-internal ArenaServiceClient ArenaServiceClient => arenaServiceClientComponent ??= new ArenaServiceClient(this);
-[System.NonSerialized] DungeonLeaderboardClient dungeonLeaderboardClientComponent;
-internal DungeonLeaderboardClient DungeonLeaderboardClient => dungeonLeaderboardClientComponent ??= new DungeonLeaderboardClient(this);
-[System.NonSerialized] GuildMercenaryClient guildMercenaryClientComponent;
-internal GuildMercenaryClient GuildMercenaryClient => guildMercenaryClientComponent ??= new GuildMercenaryClient(this);
-[System.NonSerialized] HydraClient hydraClientComponent;
-internal HydraClient HydraClient => hydraClientComponent ??= new HydraClient(this);
-[System.NonSerialized] CampaignMercenariesPart campaignMercenariesPartComponent;
-internal CampaignMercenariesPart CampaignMercenariesPart => campaignMercenariesPartComponent ??= new CampaignMercenariesPart(this);
-[System.NonSerialized] RecruitmentPart recruitmentPartComponent;
-internal RecruitmentPart RecruitmentPart => recruitmentPartComponent ??= new RecruitmentPart(this);
-[System.NonSerialized] TournamentClient tournamentClientComponent;
-internal TournamentClient TournamentClient => tournamentClientComponent ??= new TournamentClient(this);
+        [System.NonSerialized] SpaceportNetworkClient spaceportNetworkClientComponent;
+        internal SpaceportNetworkClient SpaceportNetworkClient => spaceportNetworkClientComponent ??= new SpaceportNetworkClient(this);
+        [System.NonSerialized] ArenaServiceClient arenaServiceClientComponent;
+        internal ArenaServiceClient ArenaServiceClient => arenaServiceClientComponent ??= new ArenaServiceClient(this);
+        [System.NonSerialized] DungeonLeaderboardClient dungeonLeaderboardClientComponent;
+        internal DungeonLeaderboardClient DungeonLeaderboardClient => dungeonLeaderboardClientComponent ??= new DungeonLeaderboardClient(this);
+        [System.NonSerialized] GuildMercenaryClient guildMercenaryClientComponent;
+        internal GuildMercenaryClient GuildMercenaryClient => guildMercenaryClientComponent ??= new GuildMercenaryClient(this);
+        [System.NonSerialized] HydraClient hydraClientComponent;
+        internal HydraClient HydraClient => hydraClientComponent ??= new HydraClient(this);
+        [System.NonSerialized] CampaignMercenariesPart campaignMercenariesPartComponent;
+        internal CampaignMercenariesPart CampaignMercenariesPart => campaignMercenariesPartComponent ??= new CampaignMercenariesPart(this);
+        [System.NonSerialized] RecruitmentPart recruitmentPartComponent;
+        internal RecruitmentPart RecruitmentPart => recruitmentPartComponent ??= new RecruitmentPart(this);
+        [System.NonSerialized] TournamentClient tournamentClientComponent;
+        internal TournamentClient TournamentClient => tournamentClientComponent ??= new TournamentClient(this);
     }
 
     [Serializable] internal sealed class GuestRequest { public string displayName; }

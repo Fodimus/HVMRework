@@ -75,10 +75,10 @@ namespace BattleArena.Combat
             BattleSessionPiercing.LaunchX = X;
             BattleSessionPiercing.LaunchY = Y;
         }
-[System.NonSerialized] BattleSessionEpisodeProjectiles battleSessionEpisodeProjectilesComponent;
-internal BattleSessionEpisodeProjectiles BattleSessionEpisodeProjectiles => battleSessionEpisodeProjectilesComponent ??= new BattleSessionEpisodeProjectiles(this);
-[System.NonSerialized] BattleSessionPiercing battleSessionPiercingComponent;
-internal BattleSessionPiercing BattleSessionPiercing => battleSessionPiercingComponent ??= new BattleSessionPiercing(this);
+        [System.NonSerialized] BattleSessionEpisodeProjectiles battleSessionEpisodeProjectilesComponent;
+        internal BattleSessionEpisodeProjectiles BattleSessionEpisodeProjectiles => battleSessionEpisodeProjectilesComponent ??= new BattleSessionEpisodeProjectiles(this);
+        [System.NonSerialized] BattleSessionPiercing battleSessionPiercingComponent;
+        internal BattleSessionPiercing BattleSessionPiercing => battleSessionPiercingComponent ??= new BattleSessionPiercing(this);
     }
 
     internal sealed class ProjectilesPartComponent
