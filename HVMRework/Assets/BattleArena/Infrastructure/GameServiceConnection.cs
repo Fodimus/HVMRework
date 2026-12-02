@@ -30,14 +30,23 @@ namespace BattleArena.Infrastructure
             var headers = string.IsNullOrEmpty(bearerToken)
                 ? null
                 : new[] { new KeyValuePair<string, string>("Authorization", "Bearer " + bearerToken) };
-            HttpResponse response;
+            HttpResponse response = null;
+            Exception failure = null;
             try
             {
                 response = await HttpRequestExecutor.Send(method, root + path, payload != null ? UnityJson.ToJson(payload) : null,
                     headers, TimeoutSeconds);
             }
-            catch (UnityWebRequestException failure) when (IsTimeout(failure)) { throw new TaskCanceledException(failure.Error, failure); }
-            catch (UnityWebRequestException failure) { throw new HttpRequestException(failure.Error, failure); }
+            catch (UnityWebRequestException transport)
+            {
+                failure = IsTimeout(transport) ? new TaskCanceledException(transport.Error, transport)
+                    : (Exception)new HttpRequestException(transport.Error, transport);
+            }
+            // GreenT Net completes in UniTask's Update step, before the frame's coroutines. Resuming through Unity's
+            // synchronization context runs the caller after them, where the previous HttpClient transport resumed it,
+            // so screens built from an answer appear in the same frame order as before.
+            await Task.Yield();
+            if (failure != null) throw failure;
             if (!response.IsSuccess)
             {
                 Failure error = null;

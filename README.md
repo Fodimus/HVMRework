@@ -20,13 +20,13 @@ Battle Arena — командная RPG. Этот репозиторий объ�
 Релизная сборка (без сценариев проверки `DevTools`):
 
 ```powershell
-unity build HVMRework --target StandaloneWindows64 --execute-method BattleArena.Editor.Builds.PlayerBuilds.WindowsRelease --output-path Builds/BattleArena-Windows-x64
+unity build HVMRework --target StandaloneWindows64 --execute-method BattleArena.Editor.Builds.PlayerBuilds.WindowsRelease --output-path Builds/BattleArena-Windows-x64/BattleArena.exe
 ```
 
 Сборка для разработки и проверок в Player (`Tools/run_verification.ps1`):
 
 ```powershell
-unity build HVMRework --target StandaloneWindows64 --execute-method BattleArena.Editor.Builds.PlayerBuilds.WindowsDevelopment --output-path Builds/BattleArena-Windows-x64-Development
+unity build HVMRework --target StandaloneWindows64 --execute-method BattleArena.Editor.Builds.PlayerBuilds.WindowsDevelopment --output-path Builds/BattleArena-Dev-x64/BattleArena.exe
 ```
 
 Тесты:
